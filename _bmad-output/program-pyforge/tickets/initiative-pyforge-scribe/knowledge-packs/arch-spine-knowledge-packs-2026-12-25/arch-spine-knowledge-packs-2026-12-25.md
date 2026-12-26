@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.1.0
+version: 1.2.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -34,9 +34,9 @@ The **PRD** is [version 1.4.2](../prd-knowledge-packs-2026-12-25/prd-knowledge-p
 are cited as INV-1 to INV-18, its epics as `E01` to `E13` and its releases as Keep, Show, Prove and Share. "Ruling
 19" means number 19 of the [Dream's](../../../../../../docs/dreams/knowledge-packs.md) operator rulings. T2 to T5 are
 the research digests, as the PRD cites them. A decision of this document is headed and cited `knowledge-packs:AD-n`,
-because a bare `AD-n` in this initiative is scribe's own. One independent session read version 1.0.0;
-[its findings and their answers](../reviews/review-spine-2026-12-25.md) are beside this document, and nobody has read
-this version.
+because a bare `AD-n` in this initiative is scribe's own. One independent session read version 1.0.0 and a second one
+checked version 1.1.0; [their findings and the answers](../reviews/review-spine-2026-12-25.md) are beside this
+document, and nobody has read this version.
 
 **What binds a builder of the first release, Keep:**
 
@@ -115,10 +115,10 @@ The unit has no capability line yet, so no decision here names one.
   `conda: <address>`. 3,197 of its 3,233 package entries are of that kind and carry neither a `name` nor a `version`
   key, so both come from the archive's file name: 3,166 end in `.conda` and 31 in `.tar.bz2`, and every one splits
   from the right into name, version and build on two hyphens. The other 36 are `conda_source` entries of the form
-  `<name>[<digits>] @ <path>`, with no version. The lock held no `pypi` entry.
-- In that lock one package stands at more than one version: `rattler-build` at 0.81.0 in most environments and at
-  0.76.1 in the environment `grayskull`.
-- A `uv.lock` outside this repository, on the operator's machine, reads `version = 1`, with `revision`,
+  `<name>[<hex>] @ <path>`, with no version. The lock held no `pypi` entry.
+- In that lock one package stands at more than one version: of its 34 environments, nine hold `rattler-build`
+  0.81.0, one, `grayskull`, holds 0.76.1, and the rest hold none.
+- The `uv.lock` of a checkout of the public project `kedro-dagster`, on the operator's machine, reads `version = 1`, with `revision`,
   `requires-python` and `resolution-markers` beside its `[[package]]` tables. One of its 187 packages, the project
   itself, has no `version`.
 - `docs-site/package-lock.json` reads `lockfileVersion: 3`. Its `packages` are keyed by path, and 8 of its 453 names
@@ -263,10 +263,14 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **The repository's root** is found first, the same way by every command: the folder given by `--root`; else the
   nearest folder at or above the working directory that holds an entry named `.git`, a folder or a file; else the
   working directory. Every path in the config, and every path a command prints, is relative to that root, wherever
-  the config file itself sits.
+  the config file itself sits. A relative path given on the command line or in the environment variable is read
+  against the working directory, as any argument is.
 - **The file** is `knowledge-packs.toml`. A command finds it in this order: the `--config` argument; the environment
   variable `PYFORGE_KNOWLEDGE_PACKS_CONFIG`; `knowledge-packs.toml` at the root; `.agents/knowledge-packs.toml` under
-  the root. A command other than `init` that finds none cannot judge: exit 2.
+  the root. A file named by the argument or the variable that does not exist cannot be judged, and nothing else is
+  tried. A config **exists** when this order finds one. `check`, `new`, `links`, `skill` and `refresh` need one and
+  exit 2 without it (`config-missing`); `init`, `page`, `--version` and `--help` need none. `init` writes
+  `knowledge-packs.toml` at the root, or the path given with `--config`.
 - **Its keys** (*proposed*; the owner is `E01`, which writes the first file):
 
   | Where | Key | Holds | Unless set |
@@ -286,7 +290,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   | `[[pack.snapshot]]` | `file` | The snapshot's file name under the pack's `references/` | Required |
   | `[[pack.snapshot.pin]]` | `name` | The pin's name, as the record has it | Required |
   | | `held` | `false` where the repository does not hold this pin at all | `true` |
-  | | `reader`, `file`, `lookup` | Which reader, which file, and the package name, key path or pattern | Required where `held` |
+  | | `reader`, `file`, `lookup` | Which reader, which file, and the package name, key path or pattern | Required where `held`; `adopt` leaves them out until a person fills them (`pin-unmapped`) |
   | | `value` | For a key or pattern reader: `version` or `requirement` (knowledge-packs:AD-6) | `version` |
   | | `rule` | `equal` or `floor` | `equal` |
   | | `environments`, `platforms`, `groups`, `markers`, `paths` | The places the pin speaks for: lists of exact strings | Empty: every place |
@@ -295,12 +299,19 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
   How a snapshot is refreshed is in the snapshot's own record and nowhere in this file. No block holds a version, but
   for a known gap (INV-12).
+- **The schema.** The table above is schema `1` in full, the keys of later releases among it: the first release
+  accepts them all and uses its own. Any change to the set of keys or to what one means raises the number, and a
+  release reads every schema it lists. An unknown key in a known schema is a typing error and is refused. An unknown
+  `schema` cannot be judged (`contract-unknown`), and the message names the command that prints the page on how to
+  move (INV-18).
 - **Who writes it:** `init` writes the file once. `new` and, later, `adopt` add a block at its end as text; each first
   builds the new text, parses it whole, and writes nothing if it does not parse or if a pack of that name is already
   there. No command rewrites a line that is already there, so a person's comments and order survive, and no command
   writes a `[[known-gap]]` or a `[[wanted]]` row (INV-14; PRD `E09`, line 3).
-- **A config that cannot be read** cannot be judged: a file that does not parse, an unknown `schema`, two `[[pack]]`
-  blocks of one name, or a key this release does not know. Exit 2, with the line named where the parser gives one.
+- **A config that cannot be read** cannot be judged (`config-invalid`): a file that does not parse, two `[[pack]]`
+  blocks of one name, a key this release does not know, a required key that is missing, or a value outside its
+  allowed set. A pin block with no reader is the one exception (knowledge-packs:AD-21). Exit 2, with the line named
+  where the parser gives one.
 - **The estate** keeps its file at its own path and passes `--config`; nothing in the product knows that path.
 
 ### knowledge-packs:AD-5 — The pack contract, version 1
@@ -328,13 +339,14 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   not judged.
 - **`pack.toml`** holds what travels with the pack because it is true of the tool and not of a repository: its
   upstream sources (`[[upstream]]`: where its releases are listed, the pin a release is compared with, the pattern
-  that finds a version in a tag, and the address of its documents where it has them); the packages it covers
+  that finds a version in a tag, and, where upstream has them, the address of its documents and of its `changes`); the packages it covers
   (`[[package]]`: an `ecosystem`, one of `conda`, `pypi`, `npm` or `other`, and a `name`); and `tools`, a list of
   names that no check judges. *The PRD left this place to this document. It is in the pack so that a pack taken by
   another repository arrives whole (`E13`).* The scaffold lays the file and the standard judges its form.
 - **A snapshot's record.** YAML frontmatter: `captured`, a quoted date; `refresh`, `addendum` or `rewrite`; and
   `verified-against`, a map of pin name to quoted version. An unquoted version is refused, because YAML reads `3.10`
   as a number. A pack that is no draft names at least one pin in each record (PRD `E02`, line 4).
+  A record that does not parse, or that holds an unquoted version, cannot be judged (`record-invalid`).
 - **Questions.** `references/questions.md` holds list items, each with an `Answer:` line, a `Source:` line that names a
   snapshot file and one of its headings, and an `Expect:` line of one or more quoted strings (scribe's AD-10). A pack
   that is no draft holds at least ten.
@@ -356,14 +368,16 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   name; the **kind**, `held` or `declared`; the version, where the kind is `held`, or the specifier, where it is
   `declared`, or neither; the file; and the **place**, which has five optional parts: environment, platform, group,
   marker and path. A reader never picks one sighting for its caller.
-- **Kinds.** A lock reader gives `held` sightings. A key or pattern reader gives what the pin's `value` says. With
-  `value = "version"` the text found is the version, and the sighting is `held`. With `value = "requirement"` the text
-  is read as a requirement or a bare specifier in the form of PEP 440 and PEP 508: one exact clause, `==<version>`,
-  gives a `held` sighting of that version, and any other gives a `declared` one. A text that is neither cannot be
-  judged. In the first release no other range grammar is read: a conda match specification that is not also a PEP 440
-  specifier, and an npm range, cannot be judged.
-- **A value that is not text.** A key reader that finds an integer reads its digits. One that finds a float, a date or
-  a table cannot judge, because the file's own parser has already changed what was written.
+- **Kinds.** A lock reader gives `held` sightings. A key or pattern reader gives what the pin's `value` says: with
+  `value = "version"` the text found is a version and the sighting is `held`; with `value = "requirement"` it is a
+  specifier and the sighting is `declared`. A requirements file is a manifest: the `requirements` reader gives
+  `declared` sightings, each with its specifier (PRD `E04`, line 5).
+- **A requirement text** is read as a requirement or a bare specifier in the form of PEP 440 and PEP 508. A text
+  that is neither cannot be judged (`value-not-read`). In the first release no other range grammar is read: a conda
+  match specification that is not also a PEP 440 specifier, and an npm range, cannot be judged.
+- **A value that is not text.** A TOML or JSON reader that finds an integer reads its digits; one that finds a
+  float, a date or a table cannot judge (`value-not-text`), because the parser has already changed what was
+  written. The `yaml-key` reader reads every scalar as the text that stands in the file, so `3.10` stays `3.10`.
 - **The readers of the first release** (*proposed*; a reader that fails its trial leaves only on the operator's word):
 
   | Reader | Reads | Format versions it accepts | How it finds name and version |
@@ -373,19 +387,26 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   | `pylock` | `pylock.toml` | `1.0` | `[[packages]]` `name` and the optional `version` (T2) |
   | `poetry-lock` | `poetry.lock` | Lock versions 2.x | `[[package]]` `name` and `version`; groups and markers are the place |
   | `requirements` | A requirements file | None exists | See below |
-  | `package-lock` | `package-lock.json` | 2 and 3 | The last name in an entry's path and its `version`; the path is the place |
+  | `package-lock` | `package-lock.json` | 2 and 3 | The name is what follows the last `node_modules/` in an entry's path, so a scoped name keeps its scope; the `version` beside it; the path is the place. The root entry `""` is skipped |
   | `toml-key`, `json-key`, `yaml-key` | Any such file | None | A key path; the pin's `value` says what the text is |
   | `text-pattern` | Any text file | None | A regular expression with one group; the pin's `value` says what the group is |
 
-- **The `requirements` reader** joins a line that ends in a backslash with the next; drops comments and `--hash`
-  options; skips a line that starts with `-`, such as `-r`, `-c` and `-e`, and a line that is an address; and reads
-  each line left as a PEP 508 requirement. A marker after `;` is the place. Each line it skipped or could not read is
-  counted. A lookup that finds nothing in a file with such lines cannot be judged.
+- **The `requirements` reader** reads one file. It joins a line that ends in a backslash with the next; drops
+  comments and `--hash` options; skips a line that starts with `-`, such as `-r`, `-c` and `-e`, and a line that is
+  an address; and reads each line left as a PEP 508 requirement. A marker after `;` is the place. It follows no
+  other file: a repository that splits its pins names each file in a pin of its own. A skipped or unreadable line
+  whose text holds the pin's name makes that pin cannot-judge (`lines-skipped`), and so does a lookup that finds
+  nothing in a file with any such line.
 - **A key path** is a list of keys joined by dots. `[n]` picks the n-th item of a list, and `[field=value]` picks the
-  one row of a list whose field has that value, as in `source[name=skf].ref`. A path that matches nothing, or more
-  than one row, cannot be judged.
-- **No sighting is not an answer.** A pin that the repository holds and for which the reader returns no sighting
-  cannot be judged (knowledge-packs:AD-8, code `pin-not-found`). A misspelt name must not pass.
+  one row of a list whose field has that value, as in `source[name=skf].ref`. A key or a value that holds a dot,
+  a bracket or `=` is written in double quotes inside the path, as in `dependencies."ruamel.yaml"` and
+  `source[ref="v14.2.0"].commit`. A path that matches nothing, or more than one row, cannot be judged
+  (`path-not-found`).
+- **No sighting is not an answer.** A pin that the repository holds and that speaks for no sighting cannot be
+  judged (`pin-not-found`), whether the reader returned none or the pin's places left none
+  (knowledge-packs:AD-7). A misspelt name, a misspelt environment and a place that this reader never sets must not
+  pass. The message lists the places the reader did find. Where a reader skipped lines, the code is
+  `lines-skipped` in its place.
 - **An unknown format version** is refused, never guessed at: the check exits 2 and names the file and the version
   (PRD `E04`, line 3). A reader accepts a format version only when a fixture of that version stands in its tests.
 - **A file larger than `max-read-bytes`** cannot be judged.
@@ -405,11 +426,15 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   than one version, the pin cannot be judged: the check lists the versions with their places (code `pin-ambiguous`).
   Where a pin gives places, every sighting it speaks for is judged by itself.
 - **The rules:**
-  - `equal` judges a `held` sighting. It is a finding when the version differs from the record.
-  - `floor` judges a `declared` sighting. It takes the highest of the specifier's lower bounds, among its `>=`, `>`,
-    `==` and `~=` clauses, and is a finding when that is above the record: the repository now asks for more than the
-    pack was verified against. A specifier with no lower bound cannot be judged.
-  - A rule used on the other kind of sighting, and a sighting with no version, cannot be judged.
+  - `equal` judges a `held` sighting's version, and is a finding when it differs from the record. It judges a
+    `declared` sighting only where the specifier is one `==<version>` clause with no wildcard, and then compares that
+    version.
+  - `floor` judges a `declared` sighting. It takes the highest of the specifier's lower bounds, among its `>=`,
+    `>`, `==` and `~=` clauses, a `==1.2.*` counting as `1.2`, and is a finding when that is above the record: the
+    repository now asks for more than the pack was verified against.
+  - These cannot be judged: a rule used on a sighting it does not judge (`rule-not-for-kind`), a specifier with no
+    lower bound under `floor` (`no-lower-bound`), a sighting with neither version nor specifier
+    (`version-missing`), and a `floor` side that does not parse as a version (`version-not-compared`).
 - **How versions compare:** as PEP 440 versions where both parse, so that `1.0` equals `1.0.0`; otherwise, for
   `equal`, as exact strings, which is how a commit, a tag or a conda version that PEP 440 does not read is compared.
   `floor` needs both to parse. A pre-release and a local version label compare as PEP 440 orders them. A conda build
@@ -427,27 +452,42 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   that word the same problem two ways.
 - **The join** (PRD `E05`, line 1). The packs are the `[[pack]]` blocks of the config and the folders under the skills
   root whose card carries the pack mark. The check goes through them in the order of their names:
-  1. a block with no folder, and a marked folder with no block, are findings;
+  1. a block with no folder is `pack-folder-missing`; a block whose card carries no pack mark is
+     `pack-not-marked`; a marked folder with no block is `pack-not-in-registry`. A card that cannot be parsed and
+     whose text holds `knowledge-pack` cannot be judged (`file-unreadable`); one whose text does not is no pack;
   2. a draft is listed as a note, and nothing more of it is judged;
-  3. a snapshot block with no file, and a snapshot file with a record and no block, are findings;
+  3. a snapshot block with no file, and a snapshot file with a record and no block, are findings; a record that
+     cannot be read is `record-invalid`, and its pins are not joined;
   4. a pin in a record with no block, and a pin block with no entry in the record, are findings;
-  5. a pin with `held = false` is listed as a note, and nothing is asked of it;
+  5. a pin with `held = false` is listed as a note, and nothing is asked of it; a pin block with no reader is
+     `pin-unmapped`;
   6. every other pin goes to its reader, its sightings through the places and the rule of knowledge-packs:AD-7.
 - **A finding** has a **code**, a **level**, the pack, snapshot and pin it is about, the recorded and the held
   version, where the held one was read, and the next step. The levels are `finding`, `cannot-judge` and `note`.
-- **The codes of the first release** are a closed list in `model`, owned by `E02`, which builds the first checker. A
-  code is never renamed after a release, and its level never changes; a new code may be added.
+- **The codes of the first release** are a closed list in `model`, begun by the thin path, which builds the first
+  join, and completed by `E02`. A code is never renamed after a release, and its level never changes; a new code
+  may be added. Each code belongs to the standard, to the currency join, or to both.
 
-  | Level | Codes |
-  |---|---|
-  | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `pack-not-in-registry`, `pack-folder-missing`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `card-invalid`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `record-invalid`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale` |
-  | `cannot-judge` | `config-missing`, `config-invalid`, `skills-root-missing`, `contract-unknown`, `file-unreadable`, `file-too-large`, `format-unknown`, `pin-not-found`, `pin-ambiguous`, `version-missing`, `value-not-text`, `value-not-read`, `rule-not-for-kind`, `path-not-found`, `path-leaves-root`, `lines-skipped` |
-  | `note` | `draft`, `draft-lacks`, `known-gap`, `pin-not-held`, `skill-older`, `limits-in-force` |
+  | Half | Level | Codes |
+  |---|---|---|
+  | standard | `finding` | `card-invalid`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale` |
+  | standard | `note` | `draft-lacks`, `skill-older`, `limits-in-force` |
+  | currency | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `pin-unmapped` |
+  | currency | `cannot-judge` | `pin-not-found`, `pin-ambiguous`, `version-missing`, `value-not-text`, `value-not-read`, `rule-not-for-kind`, `no-lower-bound`, `version-not-compared`, `path-not-found`, `lines-skipped`, `format-unknown`, `file-too-large` |
+  | currency | `note` | `known-gap`, `pin-not-held` |
+  | both | `finding` | `pack-not-in-registry`, `pack-folder-missing`, `pack-not-marked` |
+  | both | `cannot-judge` | `config-missing`, `config-invalid`, `skills-root-missing`, `contract-unknown`, `file-unreadable`, `record-invalid`, `path-leaves-root` |
+  | both | `note` | `draft`, `no-packs` |
 
+  A config with no `[[pack]]` block and no skills root is the note `no-packs`; with a block, a missing skills root
+  is `skills-root-missing`.
 - **A known gap** has the seven fields of knowledge-packs:AD-4, its reason and its date among them. A gap for a pin
-  matches one sighting: the record holds the gap's `recorded` and that sighting holds its `tree`. A matched sighting's
-  difference is a note; every other sighting of the pin is judged as if the gap were not there. A gap that matches no
-  sighting is the finding `gap-closed`, so a closed gap cannot stay in the file (INV-14). A gap that names a statement
+  excuses every sighting the pin speaks for that holds the gap's `tree`, while the record holds its `recorded`. For a
+  `declared` sighting, `tree` is the version the rule compares: the exact version under `equal`, the lower bound under
+  `floor`. An excused sighting's difference is a note; a sighting that holds any other version is judged as if the gap
+  were not there. A gap that excuses no sighting is the finding `gap-closed`, so a closed gap cannot stay in the file
+  (INV-14). A gap never makes an ambiguous pin unambiguous, and the gaps of a pin that cannot be judged are neither
+  matched nor closed. A gap that names a statement
   and no pin is a note and is never judged (scribe's AD-10).
 - **The exit** is computed in `cli` alone: 2 when any item is `cannot-judge`, else 1 when any is a `finding`, else 0.
   Every item is printed whatever the exit. A `note` never changes it.
@@ -458,8 +498,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   repository's own (ruling 21), and the JSON holds them.
 - **Two forms of output:** text for a person, and with `--format json` one document with `schema: 1` that holds the
   same items, so that a tool of the repository can show them without importing the product (PRD `E05`, line 4).
-- **One command checks both.** `check` runs the standard and then the join; `--only standard` or `--only currency`
-  runs one. The message for `pin-moved` and for `floor-passed` holds the seven parts that INV-8 names.
+- **One command checks both.** `check` runs the standard and then the join; `--only standard` reports the codes of
+  the standard and of both halves, and `--only currency` those of the join and of both. The message for `pin-moved` and for `floor-passed` holds the seven parts that INV-8 names.
 - **Test:** for every code, a fixture that raises it and the expected exit; the text and the JSON of one run hold the
   same items.
 
@@ -469,20 +509,28 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **Rule:** a command of release Keep writes in four places only: the config file (once, by `init`; then blocks added
   at its end), a new pack's folder under the skills root, the entries of the link folders, and the product's own
   skill. `init` refuses where a config exists, and `new` refuses where the pack's folder or its block exists, each
-  with exit 2 and nothing written. Every write is listed on standard output.
-- **Two things are the product's own, and it may write them again:** the folder of its own skill, which the `skill`
-  command lays again from the installed package (PRD `E07`, line 3); and the entries of the link folders, which the
-  `links` command makes or repairs for every pack. No other file is ever overwritten.
+  with exit 2 and nothing written. Every write is listed on standard output. Later releases add two writes: `pages`
+  writes its own files in the pages folder again on every run, and `proof` adds a row.
+- **Every refusal comes before the first write.** The name, the free paths and the parse of the config with the new
+  block are all checked first; `init` with a tool's name checks the pack's name before it writes the config. If `new`
+  still fails after it made the pack's folder, it removes that folder, which it made in the same run.
+- **Two things are the product's own, and it may write them again:** its own skill, whose folder and whose entries in
+  the link folders the `skill` command lays again from the installed package (PRD `E07`, line 3); and the entries of
+  the link folders for packs, which the `links` command makes or repairs. No other file is overwritten by a command
+  of Keep.
 - **Links.** An entry of a link folder is a relative symbolic link to the pack's folder. A link folder that itself
   resolves to the skills root needs none, and none is written. Where the settings say `copy`, the entry is a copy of
-  the pack's folder, and `links` copies it again. `new` writes the pack's folder, then its block, then its entries; if
-  an entry cannot be made the command says so, names the `copy` setting and exits 2, and `links` finishes the work
-  later (PRD `E01`, line 5).
+  the pack's folder. `links` never removes what it did not make: in `symlink` mode it replaces only a symbolic link
+  or a missing entry, and in `copy` mode only a folder whose card names the same pack and carries the pack mark, which
+  it removes and copies anew. Anything else it leaves, reports as `link-broken` and names. `new` writes the pack's
+  folder, then its block, then its entries; if an entry cannot be made the command says so, names the `copy` setting
+  and exits 2, and `links` finishes the work later (PRD `E01`, line 5).
 - **What the standard holds of them:** an entry that is missing (`link-missing`), one that is neither a link to the
   pack nor, in `copy` mode, a folder (`link-broken`, which is what a checkout without symbolic links leaves), and a
   copy that differs from its pack (`copy-stale`).
 - **Test:** a watch on the file system around each command on a fixture repository; a second run of `init` and of
-  `new` changes nothing; a fixture checkout in which links arrive as plain files.
+  `new` changes nothing; a fixture checkout in which links arrive as plain files; a link folder that holds a folder
+  of the repository's own.
 
 ### knowledge-packs:AD-10 — The scaffold lays what the standard accepts as a draft
 
@@ -492,10 +540,11 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   which then replaces it (PRD `E03`, line 3). `new <tool>` lays the card, `pack.toml`, one snapshot with its record
   and the questions file. `init <tool>` writes the config and then calls the same function (PRD `E03`, line 4).
 - **The pack's name** is formed from the tool's name: lower case; every run of characters outside `a` to `z`, `0` to
-  `9` turned into one hyphen; hyphens taken off both ends; then `-knowledge`. A name that comes out empty, or longer
-  than the 64 characters the specification allows, is refused with exit 2, and the person gives a name with `--name`.
+  `9` turned into one hyphen; hyphens taken off both ends; then `-knowledge`. Where nothing is left before
+  `-knowledge` is added, or the whole name is longer than the 64 characters the specification allows, the command
+  refuses with exit 2, and the person gives a name with `--name`.
 - **Test:** what `new` lays passes the standard as a draft, with a `draft-lacks` note for each part still missing;
-  `C++` and a name of 80 characters are refused.
+  a name of 80 characters and a name of punctuation alone are refused; `C++` gives `c-knowledge`.
 
 ### knowledge-packs:AD-11 — What the product knows of a harness is one dated table
 
@@ -510,13 +559,15 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 ### knowledge-packs:AD-12 — The pages a message names ship in the package, and a command prints them
 
-- **Binds:** E05, E06.
+- **Binds:** E02, E05, E06.
 - **Rule:** the page that says how to refresh a pack, and the page that says how to move a pack to a newer contract,
   are Markdown files inside the package. A message names the command that prints the page,
   `pyforge-knowledge-packs page <name>`, so that the text a person reads is the text of the release that is
   installed, and no address has to be right. Where the settings give `refresh-page`, the check's message names that
   path of the repository in its place (INV-8). `refresh <pack>` prints, for each record, the pins that moved with
-  both versions, and the upstream's page of changes where `pack.toml` names one. It writes nothing.
+  both versions, and the upstream's page of changes where `pack.toml` names one. It judges nothing and writes nothing:
+  it exits 0 when it could read what it prints, and 2 when it could not. `E02`, the first epic whose message names the
+  `page` command, builds that command and the page on how to move.
 
 ### knowledge-packs:AD-13 — The product's own skill is laid like a pack, and is none
 
@@ -550,10 +601,11 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 - **Binds:** all.
 - **Rule:** no command executes, imports or evaluates anything it finds in a pack or in the config. YAML is read with
-  the safe loader. Every path that comes from the config, and the folder of every pack, is resolved, and one that
-  leaves the repository's root, by `..` or through a link, cannot be judged (`path-leaves-root`). An entry of a link
-  folder must resolve into the skills root. A pattern given to `text-pattern` is the repository's own and runs on the
-  repository's own files, on at most `max-read-bytes` of them. What a card or a snapshot says in prose is never
+  the safe loader, and for a key lookup with the base loader, which makes only text, lists and maps. Every path that comes from the config, and the folder of every pack, is resolved, and one that
+  leaves the repository's root, by `..` or through a link, cannot be judged (`path-leaves-root`). A symbolic link in a
+  link folder must resolve into the skills root; one that points elsewhere is `link-broken`. A copied entry is a
+  folder of its own and is judged by knowledge-packs:AD-9. A pattern given to `text-pattern` is the repository's own and runs on the
+  repository's own files; a file over `max-read-bytes` is not read and cannot be judged. What a card or a snapshot says in prose is never
   resolved; its relative links are the standard's to judge (knowledge-packs:AD-5).
 - **Test:** fixtures with a config path that escapes, a link folder entry that escapes, and a pattern on a file over
   the bound.
@@ -566,7 +618,7 @@ Each fixes only what release Keep must not block. The epic that builds it may ad
 
 - **Binds:** E08. **Keeps:** INV-11.
 - **Rule:** `pages` writes `index.md` (the catalog), `<pack>.md` (the card) and `<pack>--<snapshot>.md` into the pages
-  folder, from the config, the packs, the proof rows and the list of tools, and from nothing else. It skips a draft
+  folder, from the config, the packs, the list of tools and, from `E10` on, the proof rows, and from nothing else. It skips a draft
   (INV-15). Where the settings say `publish-snapshots = false` it writes no snapshot page (PRD `E08`, line 4). Packs
   and rows are written in the order of their names. No page holds a date of generation, or anything that changes when
   only a version in a version file moves. `--check` compares and writes nothing.
@@ -585,8 +637,8 @@ Each fixes only what release Keep must not block. The epic that builds it may ad
 - **Binds:** E12.
 - **Rule:** the table of knowledge-packs:AD-11 gains, for each harness, a level and the file that is its evidence: a
   note of a person's sighting with the harness's version and the day, or the proof rows. A row with no file stands at
-  "documented". A row whose vendor page was read more than 90 days before the release is marked as old (PRD `E12`,
-  line 2).
+  "documented". A row whose vendor page was read more than 90 days ago, counted on the day a release is built, is marked as old
+  (PRD `E12`, line 2).
 
 ### knowledge-packs:AD-19 — The proof drives a harness through one small adapter (Prove)
 
@@ -614,8 +666,8 @@ Each fixes only what release Keep must not block. The epic that builds it may ad
 - **Binds:** E13.
 - **Rule:** `adopt <pack>` reads a pack that is already under the skills root, adds its `[[pack]]` block to the
   config with the `origin` the person gives (PRD `E13`, line 3), and writes one `[[pack.snapshot.pin]]` for each pin
-  of each record with no reader. A pin block with no reader is a finding until a person fills it or sets `held` to
-  `false`. It downloads nothing.
+  of each record with no reader, file or lookup. Such a pin is the finding `pin-unmapped` until a person fills it or
+  sets `held` to `false`. It downloads nothing.
 
 ## Alternatives considered
 
@@ -658,8 +710,8 @@ Each fixes only what release Keep must not block. The epic that builds it may ad
   terminal. Standard error holds only what stopped the command.
 - **Files.** UTF-8, read and written; a line ends with a line feed. Lists that a command writes are sorted by name.
 - **Dates** in a record are `YYYY-MM-DD`. A version of the product is `YYYY.M.D`.
-- **No clock, no host name, no user name** in anything a command writes, the proof's row excepted, which holds the
-  day of the run.
+- **No clock, no host name, no user name** in anything a command writes, but for two dates: `captured` in a new
+  pack's record, which `new` sets to the day of the run, and the day in a proof row.
 
 ## Stack
 
@@ -705,8 +757,8 @@ src/domains/pyforge-knowledge-packs/
 - **True to its fixtures:** every reader gives the written answer for every fixture of every format version it
   accepts; every finding code has a fixture; the specification's validator accepts what the standard accepts.
 - **On the estate's own tree:** the wheel, installed outside this repository's environment, runs `check` on a copy of
-  this repository, and its sightings for the estate's six kinds of source are compared by hand with what the estate's
-  one currency test reads. This is a rehearsal by hand, not a lane, until the estate has packs.
+  this repository, and its sightings for the estate's six kinds of source are compared by hand: with what the estate's
+  one currency test reads, for the three kinds that test reads, and with the files themselves for the others. This is a rehearsal by hand, not a lane, until the estate has packs.
 - **Supply:** the package's licence scan, the sdist's contents listed and read, the attestations made, and the tag
   equal to the version.
 
@@ -733,9 +785,9 @@ epic that needs the contract, so that no epic waits for a later one.
 | The config, schema 1, with the keys of knowledge-packs:AD-4 | E01 | Every epic; the estate's wiring |
 | The harness table | E01 | E07, E12 |
 | The pack, version 1: card, `pack.toml`, record, questions | E02 | Every epic; scribe's recall (the estate's Story 52.1), which reads packs without importing the product |
-| A finding, the list of codes, and the JSON output, schema 1 | E02 | E05, E06, E08, E09, E13; a repository's own tools |
-| A sighting | E04 | E05, E09, E11, E13 |
-| The proof row | E10 | E08 |
+| A finding, the list of codes, and the JSON output, schema 1 | The thin path, then E02 | E05, E06, E08, E09, E13; a repository's own tools |
+| A sighting | The thin path, then E04 | E05, E09, E11, E13 |
+| The proof row | E10 | E10, whose pages show it |
 
 ## Capability map
 
@@ -745,7 +797,7 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 | Epic | Decisions that bind it |
 |---|---|
 | E01 Install and prepare | knowledge-packs:AD-9, knowledge-packs:AD-10, knowledge-packs:AD-11, knowledge-packs:AD-14 |
-| E02 The standard | knowledge-packs:AD-5, knowledge-packs:AD-8 |
+| E02 The standard | knowledge-packs:AD-5, knowledge-packs:AD-8, knowledge-packs:AD-12 |
 | E03 The scaffold | knowledge-packs:AD-5, knowledge-packs:AD-9, knowledge-packs:AD-10 |
 | E04 Registry and readers | knowledge-packs:AD-6, knowledge-packs:AD-7 |
 | E05 The currency check | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-7, knowledge-packs:AD-8, knowledge-packs:AD-12 |
@@ -762,12 +814,9 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 
 | The PRD says | This document says | Which stands |
 |---|---|---|
-| The thin path is one reader and the join, on fixtures (*Epic map*) | Three lock readers, the key readers, the join and the build alone, on fixtures and on a copy of this repository ([What must be proved first](#what-must-be-proved-first)) | This document: the estate's own six sources need the key readers, and a folder that does not build alone voids INV-1. The PRD follows in its next version |
-| Its contract table keeps `refresh` in the record and is silent on the registry, where scribe's AD-10 holds it a second time | The record alone holds it (knowledge-packs:AD-4) | This document; the PRD's table says so since 1.4.2 |
 | The check's message names "the page that says how to refresh" (INV-8) | It names the command that prints that page, or the repository's own page (knowledge-packs:AD-12) | Both: the command is how the page is named |
-| The folder is `src/domains/<slug>/` and the tag `<slug>-YYYY.M.D` | Both carry the prefix, as reported (see [Context](#context-and-inherited-invariants)) | This document, once steward's record holds the rule; the PRD says the same since 1.4.1 |
-| Up to version 1.4.0 the PRD said that a floor "never goes red on a breaking change", and the press release that such a pin stays green "while the library moves up" | `floor` judges the lowest version a manifest allows (knowledge-packs:AD-7) | This document; the PRD is corrected since 1.4.1 and the press release since 1.2.1 |
 | A package that a pack names is a plain name (`E09`) | It has an ecosystem (knowledge-packs:AD-5) | This document: one name can stand in two ecosystems |
+| No command repairs the entries of a link folder, prints a page or lays the skill again by name | The commands `links`, `page` and `skill` (knowledge-packs:AD-9, knowledge-packs:AD-12, knowledge-packs:AD-13) | This document; the design system names them |
 
 ## Explicitly deferred decisions
 

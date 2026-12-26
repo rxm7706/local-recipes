@@ -1,6 +1,6 @@
-# Review of the architecture spine, version 1.0.0
+# Reviews of the architecture spine, versions 1.0.0 and 1.1.0
 
-## What was reviewed, by whom, and what came of it
+## The first review: what was reviewed, by whom, and what came of it
 
 One fresh session read version 1.0.0 of the architecture spine on 2026-12-25, as committed at `29b768e1`. It had no
 part in writing it, changed no file, ran no test and used no web tool. It parsed the files the spine says it read,
@@ -9,8 +9,8 @@ concrete cases. Its findings follow as it wrote them: 13 blockers, 18 should-fix
 line of version 1.0.0 at that commit.
 
 The author checked against the tree the findings that rest on a fact of the tree (B2, B13, N1), and each held.
-Version 1.1.0 of the spine answers all of them, with PRD 1.4.2 beside it; the last section says how. No session has
-read version 1.1.0.
+Version 1.1.0 of the spine answers all of them, with PRD 1.4.2 beside it; the section after the findings says how. A
+second session then checked those answers; its findings and their answers are the second half of this file.
 
 `spine:N` = that file, line N. `prd:N` = prd-knowledge-packs-2026-12-25.md (1.4.1). Scripts are beside this file.
 
@@ -136,7 +136,7 @@ read version 1.1.0.
 - No web fact behind T1 to T4; of T1 only the validator lines. No test, pixi or uv command; no harness.
 - First product's spine: first 60 lines, some headings, two decisions.
 
-## What became of each finding
+## What became of each finding of the first review
 
 "The spine" is version 1.1.0. A decision is written `knowledge-packs:AD-n`.
 
@@ -185,3 +185,153 @@ read version 1.1.0.
 | N10 | Fixed. A message names the command that prints the page, not an address (knowledge-packs:AD-12) |
 | N11 | Fixed. The 90-day mark is in knowledge-packs:AD-18 |
 | N12 | Fixed. *Context* says where the `uv.lock` was; the Readers trial uses one that uv makes for a fixture |
+
+## The second check: version 1.1.0
+
+A second fresh session read version 1.1.0 as committed at `a5847864`, with the first review and the table above. It
+was asked which answers do not hold and what the rewrite broke. Its findings follow as it wrote them: 7 of 43 answers
+that did not hold, 6 new blockers, 14 new should-fix and 9 notes. Every line number is a line of version 1.1.0 at that
+commit. Version 1.2.0 answers them, and the table after the findings says how. No third session has read version
+1.2.0.
+
+`spine:N` = arch-spine-knowledge-packs-2026-12-25.md, `prd:N` = prd-knowledge-packs-2026-12-25.md (1.4.2), line N.
+Tags: [blocker], [should-fix], [minor]. Each defect is listed once.
+
+### Answers that do not hold
+
+- **B3** [blocker] A held pin whose places filter leaves no sighting still passes. The rule covers only a reader that returns none.
+  - `spine:387` "for which the reader returns no sighting cannot be judged"; `spine:406` "Where a pin gives places, every sighting it speaks for is judged by itself". Zero sightings means nothing judged, exit 0 (INV-7). A misspelt environment does this. So does `platforms=["osx-arm64"]` on this lock, whose keys are `linux-64`, `osx-arm64-min`, `win-64`; so does any place on a reader that sets none (`uv-lock`, `toml-key`); and a marker string is "compared exactly" with no canonical form.
+  - True if: a held pin that speaks for no sighting after the places cannot be judged.
+- **B5** [should-fix] A skipped line that may name the pinned package is ignored when another line matches.
+  - `spine:382` "A lookup that finds nothing in a file with such lines cannot be judged". `pyyaml==6.0.3` beside `-r more.txt` or an address line for another pyyaml is judged on the first line alone.
+  - True if: a skipped line that could name a pinned package makes that pin cannot-judge, or the limit is stated.
+- **B6** [blocker] The `requirements` reader gives no kind.
+  - `spine:358-359` "A lock reader gives `held` sightings. A key or pattern reader gives what the pin's `value` says". `requirements` is neither, and `value` is "For a key or pattern reader" (`spine:289`). One builder calls `pyyaml==6.0.3` held (green under `equal`); one follows `prd:675` (manifest = declared) and exits 2.
+  - True if: the reader states the kind for an exact line and for a range line.
+- **B7** [blocker] "Matches one sighting" breaks the gap on a lock, and a gap cannot match a `floor` pin at all.
+  - `spine:447-448` "A gap for a pin matches one sighting ... that sighting holds its `tree`". `pixi.lock` gives one sighting per environment and platform, many with the same version; one is excused, or all are, as the builder reads it. A gap has no place field. A declared sighting holds a specifier and no version (`spine:355-356`). Whether a gap applies before `pin-ambiguous` is also unsaid.
+  - True if: a gap excuses every sighting that holds `tree`, and says what `tree` is for a declared sighting.
+- **B10** [should-fix] In `copy` mode no command may refresh the link-folder copies of the product's own skill.
+  - `spine:473-475` `skill` may write "the folder of its own skill"; `links` repairs entries "for every pack"; "No other file is ever overwritten". The skill is no pack (`spine:525-526`).
+  - True if: one of the two commands is named for the skill's entries.
+- **S2** [should-fix] A contract owner is later than a reader in an earlier release, and codes are owned after their first use.
+  - `spine:738` "The proof row | E10 | E08": `E08` is Show, `E10` is Prove, and `prd:563` has `E08 --> E10`. `spine:569` makes proof rows an input of `pages`; `prd:764` ("from `E10` on") is not repeated. The codes are `E02`'s (`spine:437`), but `E04` lines 1 to 4 and the join are built first (`prd:657`, thin path).
+  - True if: the row is owned by `E08` or `E08` reads none, and the code list belongs to the thin path.
+- **N12** [minor] The `uv.lock` still has no path.
+  - `spine:121` "A `uv.lock` outside this repository, on the operator's machine". The answer says Context says where it was. The fact cannot be repeated from the document (the Readers trial can).
+  - True if: the path or project is named.
+
+### New blockers
+
+- `copy` mode breaks knowledge-packs:AD-15 by construction. New in 1.1.0.
+  - `spine:554` "An entry of a link folder must resolve into the skills root". `spine:476-477` in `copy` mode "the entry is a copy of the pack's folder", which resolves to itself. 1.0.0 bound only "A link in a link folder". A plain-file entry is also `link-broken` (exit 1) or unresolvable (exit 2).
+  - True if: the sentence binds symbolic links only, and names the code for one that points elsewhere.
+- The name test contradicts the name rule.
+  - `spine:497` "`C++` and a name of 80 characters are refused"; by `spine:493-495` `C++` gives `c-knowledge`, neither empty nor over 64 (sim.py: `('c-knowledge', 'accepted')`).
+  - True if: the test drops `C++`, or the rule says why it is refused.
+- The `package-lock` name is wrong or ambiguous for scoped packages. New wording.
+  - `spine:375` "The last name in an entry's path". By last segment, 14 names in `docs-site/package-lock.json` merge (`@astrojs/mdx`, `@mdx-js/mdx`, `@types/mdx`; `@astrojs/sitemap`, `sitemap`). The count at `spine:124` (453) uses the scoped names.
+  - True if: the name is what follows the last `node_modules/`.
+- An invalid or unreadable record has no cannot-judge path, and `--only` is not defined by the six steps.
+  - `spine:442` `record-invalid` is level `finding`; steps at `spine:429-434` say nothing of a record that does not parse or has an unquoted version; `spine:460-461` `--only currency` "runs one". One builder exits 0 (`prd:359` forbids), one reports `pin-not-in-record`, one compares `3.1`. Which half owns `pack-not-in-registry`, `no-pin`, `too-many-packs`, `gap-closed`, `link-*`, `draft`, `skill-older` is unsaid.
+  - True if: each code is assigned to a half, and a record the join cannot read is `cannot-judge`.
+- A relative `--config` (or variable) path, and a named file that is absent, are not determined.
+  - `spine:264` covers only "Every path in the config, and every path a command prints"; `spine:266-268` gives an order and no failure rule. From a sub-folder one builder resolves against the root, one against the working directory; an absent named file is exit 2 or a silent fall-back to the root's file.
+  - True if: the base of each argument is stated, and a named file that is absent is exit 2.
+- A pin block with no reader has two exits and no code.
+  - `spine:616-617` "A pin block with no reader is a finding"; `spine:288` `reader` is "Required where `held`"; `spine:301-302` does not list a missing required key or a bad value as unreadable; `spine:442-444` has no code for it.
+  - True if: one level and one code are named, and missing keys and bad values are placed.
+
+### New should-fix
+
+- Where `init` writes, and which of four places makes "a config exists", is unsaid; by the letter `page` and `--version` need a config.
+  - `spine:268` "A command other than `init` that finds none cannot judge"; `spine:298`, `spine:470`; against `spine:230` and `spine:515`. True if: `init`'s target and the config-free commands are named.
+- Keys across releases are undetermined.
+  - `spine:302` "or a key this release does not know"; `spine:283-284`, `spine:293` list keys of later releases without saying Keep accepts them; `spine:273` never says when `schema` rises. True if: both are stated.
+- INV-18 is not kept for the registry.
+  - `prd:411` "Every pack and every registry shall name the version of the contract", refused with the page on how to move; the config has only `schema` (`spine:273`), and `spine:302` exits 2 with a line number and no page. True if: an unknown `schema` names the page.
+- A key path cannot name a key or a value that holds a dot.
+  - `spine:383-384` "a list of keys joined by dots"; `pixi.toml:2351` `"ruamel.yaml"`, `pixi.toml:2518` `"pdfminer.six"`; `[ref=v14.2.0]` splits too. True if: there is a quoting rule.
+- `refresh` prints a field that `pack.toml` does not define.
+  - `spine:518-519` "the upstream's page of changes where `pack.toml` names one" (`prd:723`); `spine:329-331` lists release list, pin, tag pattern, documents. True if: `[[upstream]]` has the field.
+- Described situations with no code; codes are permanent.
+  - No code fits: a specifier with no lower bound (`spine:410`), a `floor` side that does not parse (`spine:414`). `lines-skipped` and `pin-not-found` both fit `spine:382`. True if: each has one code.
+- A block whose folder has no pack mark, and a card that cannot be parsed in an unlisted folder, fall through.
+  - `spine:427-429` steps name only "a block with no folder, and a marked folder with no block"; INV-18 says an unmarked skill "is no pack to any command". The second case is skipped, exit 0. True if: both have a code.
+- `links` may destroy a folder it did not make.
+  - `spine:474-481` entries are the product's to write again; in `symlink` mode a real folder is `link-broken`. 1.0.0's `new` refused where "its link" existed; `spine:470` dropped that. `copy` again does not say overlay or replace. True if: a foreign folder is refused, never replaced.
+- A failure after the first write cannot be finished by any command.
+  - `spine:477` `new` writes folder, then block; `spine:470` `new` then refuses the folder. `spine:492` `init <tool>` writes the config, then may refuse the name; `init` then refuses the config. True if: all checks run before the first write.
+- knowledge-packs:AD-9 forbids what knowledge-packs:AD-16 needs, and binds `E08`.
+  - `spine:475` "No other file is ever overwritten"; `spine:568` `pages` writes the same files on each run. True if: the sentence is limited to Keep or lists pages and proof rows.
+- A lone `==` cannot be judged by `floor`, though `floor` lists `==`; and `prd:675` is contradicted without a row.
+  - `spine:360-361` "`==<version>`, gives a `held` sighting"; `spine:408-409` `floor` takes `==` bounds of a declared one. `prd:675` "A reader of a manifest shall call what it finds declared, not held". True if: one rule, and the difference listed.
+- Two rows of the difference table are false against PRD 1.4.2.
+  - `spine:765` "The PRD follows in its next version": `prd:527` already says "The spine widens the thin path to four trials". `spine:766` says the PRD "is silent on the registry": `prd:449` now states it. True if: rows removed or rewritten.
+- The exit of `refresh` is open.
+  - `spine:451` any `finding` gives 1; `spine:654-655` "For a command that judges nothing ... 1 is never used"; `spine:517-518` `refresh` prints moved pins. True if: `refresh` is named as one or the other.
+- What date `new` writes is open (also in 1.0.0).
+  - `spine:661` "No clock ... in anything a command writes, the proof's row excepted"; `spine:335` and `prd:639` need `captured`, a quoted date. True if: `captured` is excepted or a placeholder is named.
+
+### Notes
+
+- `spine:118` `<name>[<digits>]`: 35 of 36 `conda_source` brackets hold hex with letters.
+- `spine:119` "most environments": 0.81.0 is in 9 of 34 (24 hold no rattler-build). `spine:671` hatchling 1.33.0 is in 17 of 34; 1.32.4 in `grayskull` is unsaid. True only of environments that hold the package.
+- `spine:708-709`: the currency test reads three of the six kinds of source, so half cannot be compared with it (also in 1.0.0).
+- `spine:514-516` with `spine:343-345`: `E02` must name the `page` command, which only `E05` and `E06` are bound to build; no epic delivers the move page.
+- `spine:588` "90 days before the release"; `prd:857` "90 days ago". Not in the difference table.
+- `spine:555-556` "on at most `max-read-bytes` of them" reads as truncation; `spine:390` says cannot-judge.
+- Bare `init` makes no skills root, so `check` right after may exit 2 (`skills-root-missing`, `spine:443`).
+- `spine:364` integers: YAML reads `010` as 8 and `1:30` as 90, the change the float rule guards against.
+- `spine:494`: "comes out empty" is unreachable if tested after `-knowledge` is added (`+++`).
+
+### Checked and found true
+
+- The other 36 answers hold as claimed (B1, B2, B4, B8, B9, B11 to B13; S1, S3 to S18; N1 to N11).
+- Pin walk. (i) `rattler-build`, no place: `pin-ambiguous`, exit 2. (ii) `cfe`: 0.81.0 on three platforms, green. (iii) `>=0.85.0` floor, record 0.87.0: declared, green. (iv) `conda-smithy==2026.12.22` equal: held, green against that record. (v) float 3.1: `value-not-text`, exit 2. (vi) commit, `equal`: exact string, determined. (vii) hash lines: name and version determined, kind open (B6). (viii) two paths, two versions: `pin-ambiguous` (name open for scoped, above). (ix) misspelt pin name: `pin-not-in-registry` and `pin-not-in-record`, exit 1; a misspelt environment is B3.
+- Lock: 3,197 of 3,233 `conda` with no `name`/`version`; 3,166 `.conda`, 31 `.tar.bz2`, all split; 36 `conda_source`; no `pypi`; 0.76.1 only in `grayskull`.
+- Currency test: the five pins are read as `spine:129-132` says. `pyforge-guild` linux-64: Python 3.14.10, PyYAML 6.0.5, packaging 26.4, python-build 1.6.1, pytest 9.2.0.
+- `uv.lock`: version 1, 187 packages, one with no version. `package-lock.json`: 3, 453, 8.
+- Capability map equals the "Binds" lines in all 13 rows (binds.py). Links and anchors resolve; all knowledge-packs:AD, INV and E references exist; no capability id, prefix, epic ticket or Story minted; no bare FR or NFR.
+- Quotes match their sources, the two older ones included (3fa7c336).
+- The statement that no command of Keep starts a program fits every listed action; the sandbox gate is runnable on Linux.
+
+### Not read or not run
+
+- No web, pixi, uv or test command. pixi 0.87.0 on the workstation and pixi reading `pyproject.toml` were not checked.
+- T1 to T5, the first product's spine and PRD lines 1 to 170 were not re-checked.
+
+### What became of each finding of the second check
+
+"The spine" is version 1.2.0.
+
+| Finding | Answer |
+|---|---|
+| B3 | Fixed. A held pin that speaks for no sighting, after its places too, cannot be judged (knowledge-packs:AD-6) |
+| B5 | Fixed. The `requirements` reader reads one file and says so; a skipped line that holds the pin's name makes the pin cannot-judge |
+| B6 | Fixed. A requirements file is a manifest: its sightings are `declared`. `equal` judges one exact clause, `floor` the lower bounds (knowledge-packs:AD-6, knowledge-packs:AD-7) |
+| B7 | Fixed. A gap excuses every sighting that holds its `tree`, and the decision says what `tree` is for a declared sighting (knowledge-packs:AD-8) |
+| B10 | Fixed. The `skill` command writes its own entries again (knowledge-packs:AD-9) |
+| S2 | Fixed. The proof row belongs to `E10`, whose pages show it; the code list and the sighting begin with the thin path |
+| N12 | Fixed. *Context* names the project whose `uv.lock` was read |
+| `copy` mode and knowledge-packs:AD-15 | Fixed. The rule binds symbolic links; a copied entry is judged by knowledge-packs:AD-9 |
+| The `C++` test | Fixed. The test names what is refused, and `C++` gives `c-knowledge` |
+| Scoped package names | Fixed. The name follows the last `node_modules/` |
+| Unreadable record; `--only` | Fixed. `record-invalid` cannot be judged; each code belongs to the standard, the join or both (knowledge-packs:AD-8) |
+| Relative `--config`; an absent file | Fixed. Arguments are read against the working directory; a named file that is absent cannot be judged |
+| A pin block with no reader | Fixed. `pin-unmapped`, a finding; other missing keys and bad values are `config-invalid` |
+| Where `init` writes; which commands need a config | Fixed in knowledge-packs:AD-4 |
+| Keys across releases | Fixed. Schema 1 is the whole table; a change to the keys raises the number |
+| INV-18 for the registry | Fixed. An unknown `schema` is `contract-unknown` and names the page |
+| A dot in a key path | Fixed. Such a key or value is quoted |
+| The field `refresh` prints | Fixed. `[[upstream]]` has `changes` |
+| Situations with no code | Fixed: `no-lower-bound`, `version-not-compared`, `lines-skipped` |
+| A block or card with no mark | Fixed: `pack-not-marked`; a card that cannot be parsed and names the mark cannot be judged |
+| `links` and a folder it did not make | Fixed. It never removes what it did not make |
+| A failure after the first write | Fixed. Every refusal comes before the first write; `new` removes the folder it made |
+| knowledge-packs:AD-9 against knowledge-packs:AD-16 | Fixed. The later releases' writes are listed |
+| A lone `==` under `floor`; PRD `E04`, line 5 | Fixed by the rule of B6 |
+| Two rows of the difference table | Fixed. Both are gone |
+| The exit of `refresh` | Fixed: 0 or 2 |
+| The date `new` writes | Fixed. It is the day of the run, named as an exception to the no-clock rule |
+| Notes on counts and wording | Fixed: the `conda_source` form, the environment counts, the three kinds the estate's test reads, the `page` command and the move page in `E02`, the 90 days, the file over the bound, a repository with no pack and no skills root (`no-packs`), and the reading of YAML scalars as text |
