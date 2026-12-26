@@ -8,7 +8,7 @@
  * deleted the Jinja one). Node builtins only, and YAML is parsed by the caller (`src/loaders/herald-pages-loader.ts`):
  * the herald tests import this module with node's type stripping and no `node_modules`.
  *
- * One current version per export (CAP-53; AD-4 as amended 2026-09-28): `pyforge.herald.deck_versions`
+ * One current version per export (CAP-53; AD-4): `pyforge.herald.deck_versions`
  * is the writers' one definition of current. This module lists the one dated file per kind the tree
  * holds and never chooses a newest date; a kind holding more than one dated file is refused, naming
  * every file.
@@ -219,7 +219,7 @@ export class MoreThanOneCurrentExport extends Error {
     const lines = problems.map((files) => `  ${files.join(', ')}`);
     super(
       `more than one dated export of one kind (CAP-53 keeps one current version per kind; ` +
-        `\`python -m pyforge.herald.deck_versions\` names the superseded files):\n${lines.join('\n')}`,
+        `\`python -m pyforge.herald.deck_versions\` names each file that is not the newest of its kind):\n${lines.join('\n')}`,
     );
     this.name = 'MoreThanOneCurrentExport';
     this.files = problems.flat();
@@ -703,7 +703,7 @@ ${BACKBAR_STYLE}`;
 
 /**
  * The reader's page under the one header (Story 53.1, CAP-63): the header, then a `<main>` holding the page's `h1`,
- * the back-bar as a row of its own (no longer fixed over the page) and the twin's frame filling what is left. The
+ * the back-bar as a row of its own (not fixed over the page) and the twin's frame filling what is left. The
  * back-bar's own style pads the body for its fixed form, later in the document and `!important`; the head rule here
  * outranks it by specificity (the review of Story 53.3).
  */

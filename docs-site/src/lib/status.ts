@@ -1,7 +1,6 @@
 /**
  * The fleet board (`/status/`), the guild status page (`/status/ci/`) and the dossier's CI surfaces tile, read as
- * data (herald Stories 39.1 and 42.1, CAP-59 and CAP-60; ported from the retired Jinja path's `status_pages.py` and
- * `ci_surfaces_tile.py` by Story 43.7, CAP-61).
+ * data (herald Stories 39.1, 42.1 and 43.7; CAP-59, CAP-60 and CAP-61).
  *
  * Two build inputs, both steward's output read as data and re-derived from nothing:
  *

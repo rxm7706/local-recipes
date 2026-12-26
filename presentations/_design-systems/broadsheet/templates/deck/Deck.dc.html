@@ -99,9 +99,7 @@ deck-stage {
    bottom center targets included — they sit on the seam where the
    photograph meets the copy panel, the trim line a pressman would
    register — and the furniture lifts above the plate (z-index) so the
-   sheet's marks print over the photograph, as press furniture does.
-   Round 4's tipped-in-plate reading (marks under the photo, centers
-   removed) is superseded by this request. */
+   sheet's marks print over the photograph, as press furniture does. */
 .half-bleed::before { z-index: 1; }
 /* The press color bar — the four process patches, cover and close only
    (the sheet's first and last page carry the control strip). A real
@@ -259,8 +257,8 @@ deck-stage[data-no-page-furniture] .page-foot, deck-stage[data-no-page-furniture
 .divider .rise { display: flex; flex-direction: column; align-items: flex-start; }
 .divider .slide-title { margin-top: -1cap; /* cap-trimmed onto the 4th gridline, as on .content */ }
 /* The halftone field — three process screens at the press angles (C 15°,
-   M 75°, Y 0°; the K screen is retired with the K plate — round 4's rule
-   is that darkness only ever arrives as overlap), each a dot lattice
+   M 75°, Y 0°; there is no K screen and no K plate: darkness only ever
+   arrives as overlap), each a dot lattice
    rotated to its angle and nudged out of register, multiplied over each
    other on the paper: the rosette moiré of a print under the loupe,
    bleeding off the right of the sheet. Review round 5 (Barron: smaller

@@ -28,4 +28,4 @@ The value each leader gets, an air-gap-ready station whose live fetches are flag
 
 ## Scene 07 — Act VI · The road ahead
 
-Now the plane, the faces and the boards run, and the kill switches retire on their cleanup date. Next nothing is queued: the open halves are blocked until the operator moves them, and the attended events wait on an operator. Later the legacy retires on signed parity and B rebuilds Atlas from its foundry seed.
+Now the plane, the faces and the boards run, and the kill switches retire on their cleanup date. Next nothing is queued: the open halves are blocked until the operator moves them, and the attended events wait on an operator. Later the conda_forge_atlas orchestrator retires on signed parity and B rebuilds Atlas from its foundry seed.

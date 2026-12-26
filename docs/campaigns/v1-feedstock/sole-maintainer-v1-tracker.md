@@ -38,10 +38,10 @@ The rerender box inside the pull request body stays unchecked until the `MNT:` c
 |---|---|
 | `draft-pr-opened` | Draft pull request opened |
 | `rerender-requested` | Rerender comment posted |
-| `rerender-landed` | `MNT:` commit is on the branch and checks are no longer pending |
+| `rerender-landed` | `MNT:` commit is on the branch and no check is pending |
 | `linter-excellent` | Newest linter comment has no hints |
 | `checks-green` | Checks are green after the rerender |
-| `ready-for-review` | Pull request is no longer a draft |
+| `ready-for-review` | Pull request is marked ready for review |
 | `co-maintainer-review` | Co-maintainers have had time to review |
 | `merged` | Merged with a merge commit |
 

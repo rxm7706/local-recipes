@@ -40,4 +40,4 @@ The differentiator versus Mason: Mason's job ends when the artifact reaches the 
 
 ## Scene 10 — Keep the lights on
 
-Close on the creed: nothing the factory needs is missing, and nothing it no longer needs stays privileged. Provision the line, hold the keys, keep the lights on.
+Close on the creed: nothing the factory needs is missing, and nothing it does not need stays privileged. Provision the line, hold the keys, keep the lights on.

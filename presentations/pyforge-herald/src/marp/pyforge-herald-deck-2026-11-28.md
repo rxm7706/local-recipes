@@ -49,7 +49,7 @@ The factory ships constantly. Herald makes sure **anyone can see it** — and th
 ## Invisible engineering is failed engineering
 
 - The work is real; its story lives in commit logs and scrollback.
-- A page written from memory is wrong by the next merge — a count that moved, a command the station no longer has.
+- A page written from memory is wrong by the next merge — a count that moved, a command the station does not have.
 - Herald **derives, never declares**: every number a ledger row, every command one its station's contract lists.
 
 ---

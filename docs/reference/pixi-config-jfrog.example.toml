@@ -65,7 +65,7 @@ default-channels = [
 #                org's MDM / `update-ca-certificates`)
 #
 # "native" is the deprecated name of "system", and "all" (both sets merged)
-# is no longer supported: pixi 0.87.0 warns on each and falls back to "system".
+# is not supported: pixi 0.87.0 warns on each and falls back to "system".
 #
 # `SSL_CERT_FILE=<CA file>` in the environment is trusted under either value.
 # pixi does not read `REQUESTS_CA_BUNDLE`.
@@ -114,7 +114,7 @@ disable-sharded = true
 # repodata format optimizations:
 # disable-zstd  = true   # if .json.zst fetches return 404
 # disable-bzip2 = true   # if .json.bz2 fetches return 404
-# (`disable-jlap` is no longer a key: pixi 0.87.0 ignores it with a warning.)
+# (`disable-jlap` is not a key: pixi 0.87.0 ignores it with a warning.)
 
 # ── (3) Mirrors — what routes `pixi install` through JFrog ─────────────────
 # pixi sends a request for a URL under a key to the mirror instead, with the

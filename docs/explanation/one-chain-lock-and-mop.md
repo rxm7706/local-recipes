@@ -28,7 +28,7 @@ The living station files are `docs/dreams/pyforge-<s>.md` and the station's init
 
 On a still-open PR the repair is a rewrite. Move the work onto a dated station-Dream section and a capability line on the station's initiative ticket, then drop the extra file. Once that satellite has merged to `main`, a rewrite in place is not enough; the station needs a mop PR so the initiative ticket remains the one open contract.
 
-Two requirement namespaces (`FR-n` in PRDs, `CAP-n` in Specs) made the same kind of split inside a station that already had one PRD. The rule that closes it is the Charter's reading: the PRD is the Spec's decomposition, so every FR minted after the rule date cites its source CAP. Stories still cite both ids; they no longer invent FRs that have no CAP.
+Two requirement namespaces (`FR-n` in PRDs, `CAP-n` in Specs) made the same kind of split inside a station that already had one PRD. The rule that closes it is the Charter's reading: the PRD is the Spec's decomposition, so every FR minted after the rule date cites its source CAP. Stories cite both ids and invent no FR that has no CAP.
 
 ## The exemption list is closed
 

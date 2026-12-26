@@ -37,7 +37,7 @@ Herald makes the factory seen: every Dream argued as a deck, every deck **derive
 One deck per station in one Modernist system and one six-act arc — a React deck, a poster, an Infographic Deck, a summary and the Marp and PowerPoint exports.
 
 **True on the day it is refreshed**
-One command re-derives every deck from hashed inputs; one check names any page that cites what the tree no longer has. Every number is a ledger row.
+One command re-derives every deck from hashed inputs; one check names any page that cites what the tree does not have. Every number is a ledger row.
 
 **The story after the ship**
 Progress records, success claims with their evidence, notices with a migration path — plus the Pages site and the dossier, built from the tree.

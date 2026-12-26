@@ -1,7 +1,7 @@
 ---
 /**
- * `/status/` -- the fleet board (Story 42.1, HERALD-CAP-60; ported from the retired Jinja path by Story
- * 43.7, CAP-61): one row per entry of its input, counted from each station's ticket tree when the site was built, and
+ * `/status/` -- the fleet board (Stories 42.1 and 43.7; HERALD-CAP-60 and HERALD-CAP-61):
+ * one row per entry of its input, counted from each station's ticket tree when the site was built, and
  * an attention block of every blocked and backlog story. Story 74.2 shows each station's `built` count (steward Story
  * 165.11 writes it) in a column of its own, as built and not yet accepted, never as done. The input is `fleet-status.json`, which a Guild step of steward's
  * Pages workflow writes from `sprint-ledger-query --format json` (`src/lib/status.ts` reads and shapes it; a missing or

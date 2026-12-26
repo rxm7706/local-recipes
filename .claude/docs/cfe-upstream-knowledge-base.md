@@ -259,7 +259,7 @@ names what holds this page.
 - F-recipe-25. `files: []` packages nothing (RF:773-793). `post_process`, `prefix_detection`, `always_include_files`, `always_copy_files`, `merge_build_and_host_envs`, `variant.{use_keys,ignore_keys,down_prioritize_variant}` are build keys.
 - F-recipe-26. `overlinking_behavior` and `overdepending_behavior` default to `ignore` in source (stage1/build.rs:677-682) and docs (build_options.md:290-293). SCHEMA:1471 says `error`. The source wins. `ignore` and `error` are the only values; `warn` fails the parse **[run]**.
 - F-recipe-27. `python.version_independent` makes the output `noarch: python` per subdir and drops run exports from `python`; `cpython >=X` comes from the run export of `python-abi3` in host, so an abi3 recipe with no `python-abi3` gets no Python floor (resolved_dependencies.rs:853-865). `python-abi3 ${{ python_min }}.*` belongs in host (snippets/recipes/py-rattler.yaml:28).
-- F-recipe-28. `build.flags` needs no `--v3` (v0.78.0; v3.md:46). RF:485-488 still says it does and is stale. `requirements.extras` is accepted without `--v3` **[run]**; consuming `pkg[extras=[x]]`, `flags=[..]` or `when=".."` needs `--v3`, which is beta and not for shared channels (v3.md:3-23).
+- F-recipe-28. `build.flags` does not need `--v3` (from v0.78.0; v3.md:46). RF:485-488 says it does and is stale. `requirements.extras` is accepted without `--v3` **[run]**; consuming `pkg[extras=[x]]`, `flags=[..]` or `when=".."` needs `--v3`, which is beta and not for shared channels (v3.md:3-23).
 - F-recipe-29. SCHEMA:395-411 allows only literal `generic`/`python` for `noarch`; the parser also accepts `${{ "python" if x }}` (PARSER/build.rs:156-160). Editors may red a valid recipe.
 - F-recipe-30. `$schema` is an accepted top-level key in single-output recipes (PARSER/mod.rs:258-270). The multi-output key list (output_parser.rs:124-139) does not include it, though SCHEMA ComplexRecipe does.
 
@@ -343,7 +343,7 @@ names what holds this page.
 | pixi config files not read; shared rattler config | 0.74.0 | release notes, `config.rs:71` |
 | `files: []` packages nothing; malformed `skip` errors; `PATHS_JSON`/`INDEX_JSON` at test time | 0.76.0 (breaking) | release notes |
 | `--parallel-builds`, `--continue-on-failure=skip-dependents`, `cran --tree` behaviour change | 0.77.0 (behaviour change) | release notes |
-| `build.flags` needs no `--v3` | 0.78.0 | `U/CHANGELOG.md:230` |
+| `build.flags` does not need `--v3` | 0.78.0 | `U/CHANGELOG.md:230` |
 | `cran --staged-recipes`; generators emit `schema_version: 1` | 0.79.0 | release notes |
 | `--render-only` honours `--skip-existing`; `package attest` | 0.80.2 | release notes |
 | Source key `attestation` renamed `attestations`; no `--experimental` needed | 0.81.0 (breaking for experimental users) | release notes, `parser/source.rs:547` |

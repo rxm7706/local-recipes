@@ -92,7 +92,7 @@ Six fields, all present and non-empty:
 | `provider` | `openfeature-file`, the one provider (canopy:AD-11: one tree, no egress). |
 | `default` | The default per environment, as a mapping (`production`, `staging`, `dev`). A retrofit flag defaults ON, so it works as a kill switch. |
 | `scope` | `global`. Targeting rules (user, tenant) are a later CAP (Q5). |
-| `fallback` | One line: the legacy behaviour that holds while the flag is OFF. |
+| `fallback` | One line: the behaviour that holds while the flag is OFF. |
 | `cleanup` | When the flag is removed: 90 days after it is ON in every environment (Q4). The owning station files the removal story. |
 
 A flagged story:
@@ -106,7 +106,7 @@ flag:
   provider: openfeature-file
   default: {production: off, staging: on, dev: on}
   scope: global
-  fallback: "the legacy behaviour"
+  fallback: "the behaviour with the flag off"
   cleanup: 90 days after ON in every environment (Q4)
 ---
 ```
@@ -174,7 +174,7 @@ retires-flag: pyforge.atlas.old_capability   # one key, or a list of keys
   segment has no known owner once it leaves the tree: its declaration then retires nothing and is
   not judged.
 - **The key's history stays.** Once the owner retires the key and it leaves the tree, a `done`
-  (or `built`) story whose `flag:` block names it is history: the gate no longer asks for the key
+  (or `built`) story whose `flag:` block names it is history: the gate does not ask for the key
   in the tree or for its two-state test. The story is never rewritten.
 - **No reader may stay.** Once a declared key leaves the tree, every tracked file that still names
   it is a defect that names the file, whoever declared the retirement. A read of a missing key

@@ -1014,7 +1014,7 @@ depending on them without adding them first:
 | beautifulsoup4               | `from bs4 import BeautifulSoup`              |
 | pillow                       | `from PIL import Image`                      |
 | pdfminer.six                 | `import pdfminer`                            |
-| pymupdf                      | `import pymupdf` (legacy alias `fitz`)       |
+| pymupdf                      | `import pymupdf` (also `import fitz`)        |
 | python-docx / python-pptx    | `import docx` / `import pptx`                |
 | getdaft                      | `import daft`                                |
 | dask-core                    | `import dask`                                |

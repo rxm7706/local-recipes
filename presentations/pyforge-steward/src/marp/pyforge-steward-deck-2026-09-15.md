@@ -117,7 +117,7 @@ The differentiator versus Mason: **Mason's job ends when the artifact reaches th
 
 ## The creed
 
-# Nothing the factory needs is missing. Nothing it no longer needs stays privileged.
+# Nothing the factory needs is missing. Nothing it does not need stays privileged.
 
 Provision the line. Hold the keys. Keep the lights on.
 

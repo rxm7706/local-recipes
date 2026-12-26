@@ -12,7 +12,7 @@ Act I frames the problem and the model: what a procedural orchestrator costs, an
 
 ## Scene 03 — The problem
 
-The legacy conda_forge_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.
+The conda_forge_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.
 
 ## Scene 04 — Monolith and DAG
 
@@ -92,7 +92,7 @@ Act VI: now, next and later, then the creed. The road is scoped honestly: blocke
 
 ## Scene 23 — Now · next · later
 
-Now: the plane, the faces and the boards run, and the kill switches on the older runtime capabilities retire on their cleanup date. Next: nothing is queued; the one recorded run, the estate source producer and the NFR citations are blocked until the operator moves them, and the attended events wait on an operator. Later: the legacy retires on signed parity, B rebuilds Atlas from its foundry seed with A as oracle, and a new ecosystem arrives as a pipeline plus a module.
+Now: the plane, the faces and the boards run, and the kill switches on the older runtime capabilities retire on their cleanup date. Next: nothing is queued; the one recorded run, the estate source producer and the NFR citations are blocked until the operator moves them, and the attended events wait on an operator. Later: the conda_forge_atlas orchestrator retires on signed parity, B rebuilds Atlas from its foundry seed with A as oracle, and a new ecosystem arrives as a pipeline plus a module.
 
 ## Scene 24 — Close
 

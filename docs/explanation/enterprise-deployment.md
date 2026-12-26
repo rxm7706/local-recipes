@@ -245,7 +245,7 @@ Older recipes carry it; rewrite to the predictable form on touch.
 
 Every form ends on `files.pythonhosted.org`. On 2026-12-23 `https://pypi.org/packages/source/r/requests/requests-2.31.0.tar.gz` answered 301 to the same path on `files.pythonhosted.org`, and that path answered 302 to the hashed object. So a recipe's source fetch needs a route to `files.pythonhosted.org`: the second remote that § 4 sets up for `pixi install`.
 
-An earlier version of this section required `pypi.org/packages/...`, on the ground that one `pypi.org` remote proxies it and a `files.pythonhosted.org` URL bypasses that remote. Neither that claim nor the layout of a `files.pythonhosted.org` remote behind Artifactory was run for this page. Check your own proxy with the commands below before a build queue depends on it.
+Whether one `pypi.org` remote proxies `pypi.org/packages/...` while a `files.pythonhosted.org` URL bypasses that remote was not run for this page, and neither was the layout of a `files.pythonhosted.org` remote behind Artifactory. Check your own proxy with the commands below before a build queue depends on it.
 
 ### Verification
 
@@ -431,7 +431,7 @@ Build matrix (7 subdirs, latest per subdir from anaconda.org)
 ### What you lose on the fallback
 
 - **`upload_time`** — `current_repodata.json` carries `timestamp` (build time, in millis), not upload time. The renderer prints the date column as empty when this happens. The data is still there; it's just a slightly different timestamp.
-- **Stale-only builds** — `current_repodata.json` is a subset of `repodata.json`: only the latest version per Python tag per subdir. If a package had a build that's been superseded for the same Python version, it won't appear. In practice this is what you want anyway.
+- **Stale-only builds** — `current_repodata.json` is a subset of `repodata.json`: only the latest version per Python tag per subdir. An older build of a package for the same Python version won't appear. In practice this is what you want anyway.
 - **Deprecated subdirs** — `win-32` (deprecated 2018) is excluded from the standard subdir set. If the atlas record happens to track a historical win-32 build, it won't show on the fallback path. You'll see `linux-64`, `linux-aarch64`, `linux-ppc64le`, `noarch`, `osx-64`, `osx-arm64`, `win-64`.
 
 ### Verifying the fallback

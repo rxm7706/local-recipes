@@ -72,7 +72,7 @@ items:
     history: []
 
   - id: staged-recipes-lfx-bundles-superseded
-    title: Close superseded staged-recipes PRs #33977 and #33978
+    title: Close staged-recipes PRs #33977 and #33978, whose bundles the langflow feedstock publishes
     source: finding:mason-25.15
     evidence:
       - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-six-duplicate-recipe-directories-retire-into-rec-plan.md
@@ -349,7 +349,7 @@ items:
       - that record gives its own version as 0.13.2; the last release tag is v0.13.2 (2026-10-10), which has no top-level skills/ folder and no module record
       - bmad-agent-dev is the build skill of BMAD-METHOD v7.3.0, which deprecates the one that record requires, and the only build skill the estate installs (operator, 2026-12-23, STEWRD-CAP-211)
       - docs/governance/bmad-module-set.toml holds bmad-loop as three skills at v0.13.2 with no module record (operator, 2026-12-23, "Wait for upstream (Recommended)")
-      - marshal's loop verbs are parked (MARSHL-CAP-309) for two reasons the park names, and this item is the second; the first is that the released bmad-loop reads a story feed the ticket tree no longer writes, its ticket mode unreleased
+      - marshal's loop verbs are parked (MARSHL-CAP-309) for two reasons the park names, and this item is the second; the first is that the released bmad-loop reads a story feed the ticket tree does not write, its ticket mode unreleased
       - clears when a bmad-loop release builds through bmad-agent-dev and its record requires that skill; the module set's row then moves to the module form at that tag. Un-parking the loop verbs asks more, as the park says
     target:
       tracker: github

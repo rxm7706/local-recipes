@@ -44,8 +44,8 @@ few files, the `kedro-viz-standalone` example repository, the VS Code extension'
 - No mark: a reading of source or documentation, cited beside the statement.
 - **[run]**: observed on 2026-12-24 with the versions above, on a small toy project in a scratch folder or in memory:
   package functions, `kedro viz build`, commands that end before a server starts, and the web applications called in
-  process without a socket. No server was started, and no node was executed: where a run was needed, the runner's `run`
-  method was stubbed.
+  process without a socket. No server was started, and no node was executed: where a run was needed, a stand-in took the
+  place of the runner's `run` method.
 - **[inferred]**: a conclusion from the source that nobody observed here.
 - **[main]**: true on upstream's `main` branch only; not in 12.6.0.
 
@@ -1294,8 +1294,8 @@ Reading the difference:
 | You see | It means |
 |---|---|
 | A dataset changes from a real type to `MemoryDataset` | Its catalog entry is gone, or does not work. Stop and look |
-| A new free input | A producer is gone or renamed, or a name has a typing error. The most common break |
-| A new final output | A consumer is gone or renamed |
+| A new free input | A producer is gone or has a new name, or a name has a typing error. The most common break |
+| A new final output | A consumer is gone or has a new name |
 | Many tasks removed and added with the same function | A rename or a new namespace. Confirm that it was asked for |
 | No difference, but the task was to change the graph | The new pipeline is not registered, or another environment is loaded |
 
