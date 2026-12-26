@@ -1,6 +1,6 @@
 name: Test All Platforms
 
-# Only run on manual trigger to preserve GitHub Actions quota
+# Runs on a manual trigger only: recipe platform builds are on demand, for the recipes the dispatch names
 on:
   workflow_dispatch:
     inputs:

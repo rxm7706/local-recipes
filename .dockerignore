@@ -269,13 +269,9 @@ src/platform/.dev-keys/
 # their host's assets into the image, where the runtime stage's own
 # three-pass collectstatic runs over (never `--clear`s) them -- making image
 # content depend on which machine built it. The image generates both
-# directories itself; neither is ever an input.
-# NOTE, because an earlier revision of this comment got it wrong: only
-# `staticfiles/` is also gitignored. `src/platform/.gitignore` carries a
-# stale cookiecutter `platform/media/` pattern, and this app's package is
-# `platformapp`, so `platformapp/media/` is NOT gitignored -- verified with
-# `git check-ignore`. These two lines cover the IMAGE; the repo-side gap is
-# recorded as deferred work against Story 10.1's tree.
+# directories itself; neither is ever an input. `src/platform/.gitignore`
+# names both too (`staticfiles/`, `platformapp/media/`); these two lines
+# cover the IMAGE.
 src/platform/staticfiles/
 src/platform/platformapp/media/
 
