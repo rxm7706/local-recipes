@@ -234,7 +234,7 @@ These parts do not transfer to this estate:
 
 ## 2026-12-24 — The flag rule does not reach a Story built under BMAD v7
 
-The closure check of guild Epic 3 on 2026-12-24 found the rule inert for new work. BMAD v7 writes no such value: a Story's `type` is `story`, `spike` or `bug`, and a build's result file carries no type. So every Story minted under v7 reads out of scope, the gate and marshal's dispatch refusal pass it, and the ten Stories minted on 2026-12-24 carry neither a `flag:` block nor a `flag-exempt:` value. A fresh run of the inventory also gives 110 runtime capabilities with no flag, where the checked-in reports say 102.
+The closure check of guild Epic 3 on 2026-12-24 found the rule inert for new work. The rule reads a plan of `type: feature`, and BMAD writes no such value: a Story's `type` is `story`, `spike` or `bug`, and a build's result file carries no type. So every Story minted under v7 reads out of scope, the gate and marshal's dispatch refusal pass it, and the ten Stories minted on 2026-12-24 carry neither a `flag:` block nor a `flag-exempt:` value. A fresh run of the inventory also gives 110 runtime capabilities with no flag, where the checked-in reports say 102.
 
 The operator ruled on 2026-12-24 that the epics that could not close are fixed in this effort: "All four now" (the steward Dream's entry of that date).
 

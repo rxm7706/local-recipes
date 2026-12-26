@@ -8,12 +8,13 @@ and must not appear here.
 
 The seed is the Dream, the station's initiative ticket and that ticket's
 `.memlog.md` (operator ruling 2026-12-07 (as)). A Frame points at the seed and
-never stands in for it. Each station Frame carries three `` - Seed: `<path>` ``
-lines, its station Dream (`docs/dreams/pyforge-<station>.md`), its initiative
-ticket and that ticket's `.memlog.md`, and one `- Derived: ` line naming the
-companions derived from them, `contract.md` (steward adds `oracle-map.md`). A
-derived file is never named on a `Seed:` line, and `frame-preflight` fails on a
-pointer path that does not exist (steward Story 165.7). The rule lines a Frame keeps are few; the full surface is the one
+never stands in for it. Each station Frame carries three
+`` - Seed: `<path>` `` lines, its station Dream (`docs/dreams/pyforge-<station>.md`),
+its initiative ticket and that ticket's `.memlog.md`, and one `- Derived: ` line
+naming the companions derived from them, `contract.md` (steward adds
+`oracle-map.md`). A derived file is never named on a `Seed:` line, and
+`frame-preflight` fails on a pointer path that does not exist (steward Story
+165.7). The rule lines a Frame keeps are few; the full surface is the one
 `contract.md` lists.
 
 A (`rxm7706/local-recipes`) writes these nine Frames, like every Dream, Spec and
@@ -48,9 +49,8 @@ which §5.3 reserves as the version separator.
 slug-constrained** — it is a human label, not a key. So `name` carries the
 prose form the Charter's branding law asks for (`PyForge Steward`), and the
 slug `pyforge-steward` stays reserved for code, where it is also the Python
-distribution name. Before 53.6 the two were the same string, and the preflight
-keyed identity off `name` — the wrong element, and one that collided with the
-dist name.
+distribution name. The preflight keys identity off `identifier`, never off
+`name`.
 
 ## Spelling: keep `name` and `inherits`
 
@@ -71,9 +71,8 @@ Apache-2.0 IRI.
 
 The draft's 2026-09-14 revision (§6.2.1) says the working draft *carries no
 version number until a release assigns one*; a document written to it omits
-the token, and upstream's own examples now read bare `type: frame`. Our
-`frame [0.3]` stamped a version no release has assigned, so the nine Frames
-are bare. **Which draft we conform to is recorded by the pin below, not by
+the token, and upstream's own examples read bare `type: frame`. The nine
+Frames are bare for that reason. **Which draft we conform to is recorded by the pin below, not by
 the token.** `frame [0.2]` remains valid and denotes the released spec.
 
 ## Upstream pin (the one declared source)
@@ -84,7 +83,7 @@ estate conforms to — the working draft
 `spec/v0.3-working-draft`) and the reference validator
 (#29 (ot-ai/frame-spec),
 `spec/v0.3-validator`, based on #28). We operate as if these heads become
-v0.3. Re-pin only with a memlog line on `spec-pyforge-steward` naming the new
+v0.3. Re-pin only with a memlog line on steward's initiative ticket naming the new
 SHAs and what moved. **Nothing is ever committed or commented upstream.**
 
 ## Conformance profile (Story 64.2)
@@ -95,7 +94,7 @@ in-repo reader: reads Markdown, writes nothing, resolves no composition,
 `visibility` is declared intent, and — §9 — it says plainly that no trust
 configuration exists yet because the only source it reads is this repository.
 The first PyForge component that loads a Frame into a model's context revises
-this file *before* it lands (`spec-pyforge-steward` Constraint STEWRD-CAP-6).
+this file *before* it lands (steward's constraint STEWRD-CAP-6).
 
 ## Preflight and upstream check
 

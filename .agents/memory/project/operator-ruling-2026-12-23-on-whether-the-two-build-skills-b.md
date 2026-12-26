@@ -5,9 +5,10 @@ metadata:
   type: project
 ---
 
+Operator ruling, 2026-12-23, on whether a build skill that BMAD-METHOD deprecates stays installed for bmad-loop's sake: 'I dont want legacy -- I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+ than introduce / keep depereciated skills and methods around - we have a feature flag capability that we can use for this..'. The estate builds with `bmad-agent-dev` alone (STEWRD-CAP-211), and marshal's loop verbs refuse with a line that names the missing build skill.
 
 **Why:** the operator wants one line of BMAD in the estate, 7.3, with no legacy code, docs, knowledge, surface or skills.
 
-**How to apply:** do not reinstall either skill to make bmad-loop run. The Story that un-parks the loop homes needs a bmad-loop release that drives bmad-agent-dev. Ruled the same day, on whether a feature flag should replace the park's switch in code: 'lets go with the recommendation - Recommend: both, each for its own job. That flag is a retrofit kill switch with cleanup_by 2027-01-24, and marshal Story 110.38 removes it on that date if it still reads on in every environment, as it does today (a key the operator has turned off in any environment stays, and its removal is a Story of its own); the recommendation the operator ruled on named the date and not what follows from it, so after that date only the switch in code remains unless the operator turns the flag off first or rules otherwise. Still open on 2026-12-23: whether marshal factory dispatch, which runs no bmad-loop, stays on (it does today); and whether the flag leaves on 2027-01-24 as its row schedules.
+**How to apply:** never install a deprecated skill to make bmad-loop run. The loop homes un-park through a Story that proves the loop in one home, on a bmad-loop release that drives `bmad-agent-dev` (`TICKET_MODE_VERIFIED` in marshal's `core/status.py`). `marshal factory dispatch` runs no bmad-loop and stays on.
 
-Enforcement: detector — src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py
+Enforcement: detector — scripts/canonical_names_check.py

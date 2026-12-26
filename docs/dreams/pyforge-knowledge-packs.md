@@ -3,7 +3,7 @@ title: Any repository gives its agents current knowledge of the tools it uses, f
 type: dream
 owner: scribe
 # owner: ruled by the operator on 2026-12-25 (ruling 16 below). The unit was registered under steward for a few
-# hours the same day, on the lead session's reading of "the same pattern as the pyforge-pipeline-workbench product".
+# hours the same day, on the lead session's reading of ruling 9: the pattern of the pyforge-pipeline-workbench product.
 status: dreamt
 fold-exemption: different-lifecycle   # the lead session's reading, as for pyforge-pipeline-workbench: a product with its own
                                       # users and releases, which no station's chain can carry as a dated entry.
@@ -135,8 +135,8 @@ Each is the operator's own words, or the operator's choice among options the lea
    model sessions, so each needs your explicit ask."; "The standard says when packs merge into one family pack and how
    many skill names knowledge may take. Claude Code already cuts the skill list short at 118 names."; and of the
    numbers, "Five packs today, so seven free. Smallest snapshot today is 798 lines, so none is affected."
-9. **A product.** "i want the knowledge base creation and update to be the same pattern as the pyforge-pipeline-workbench
-   product, built here - and able to be installed / used by another repo - resuable independent product"
+9. **A product.** In the operator's words, paraphrased: the creation and update of knowledge bases follows the pattern of
+   the pyforge-pipeline-workbench product, built here, an independent product that another repository installs and uses.
 10. **One repository.** Shown an option that gave each product a repository of its own: "ok this is a problem if
     both need their own repository - i wanted everything to be in a single repository / monorepo style - built
     here in local recipes and eventually python-foundary becomes the target state monorepo". The ruling speaks
@@ -149,12 +149,12 @@ Each is the operator's own words, or the operator's choice among options the lea
     registry, the scaffold, the standard and currency check, the refresh procedure, the page generator, the
     coverage list, the growth rule, the upstream watch, the proof, and a skill that teaches a harness to use
     them; none of this estate's own packs.
-13. **Planning documents.** Of three offered: "Full pyforge-pipeline-workbench set". A PRD, a press release with its hard
+13. **Planning documents.** Of three offered, the full set that pyforge-pipeline-workbench has: a PRD, a press release with its hard
     questions, a naming study, an architecture spine, a design system, a test design and reviews. Its line read: "Adds PR/FAQ,
     naming study and a UX system for the generated pages. More sessions, more of your rulings." The recommended option
     was "PRD, spine, test design".
-14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)". Its line read: "Same as pyforge-pipeline-workbench. Its
-    code is already public here, since this repository is public."
+14. **Licence.** Of two offered: "Apache-2.0, open source (Recommended)". Its line said that pyforge-pipeline-workbench has the
+    same licence, and that its code is already public here, since this repository is public.
 15. **The first plan's tooling.** Asked what happens to the ten Stories that describe tooling the product
     would hold: "Hold until product Spec (Recommended)". Its line read: each is marked with an open question, which
     blocks its build; the product is built first, and the estate then moves its packs with the installed
@@ -279,16 +279,16 @@ and their lines to the session that kept this page. No note was typed.
     person carries it."
 41. **The five interviews.** "Release 1 counts first (Recommended)", whose line read: "Publishing release 1 is the
     first of the five asks."
-42. **The other documents.** Asked "No approval of yours names the pyforge-knowledge-packs Dream, research, press release or
-    naming study. You have not read them in this session. Approve them as they stand?", "Approve as they stand
+42. **The other documents.** Told that no approval names this product's Dream, research, press release or naming study, and
+    that the operator had not read them in this session, and asked whether they are approved as they stand: "Approve as they stand
     (Recommended)", whose line read: "Recorded as your approval of the four; each had at least one fresh review."
 
 Ruling 43 was given on 2026-12-25 in the lead session, which passed it to the session that kept this page. No note was
 typed.
 
-43. **Release Keep approved.** Asked "Approve the wording of the pyforge-knowledge-packs release 1 (Keep): 34 Stories at commit
-    fa404ab4? You approved them earlier today; 28 of 34 changed since, after three fresh reviews. The last four small
-    fixes had no review. Its first Story also waits for you to turn on GitHub private vulnerability reporting.", the
+43. **Release Keep approved.** Asked to approve the wording of this product's release 1 (Keep), 34 Stories at commit
+    fa404ab4, and told that 28 of the 34 had changed since an approval earlier that day, after three fresh reviews, that the last
+    four small fixes had no review, and that its first Story also waits for GitHub private vulnerability reporting, the
     operator chose "Approve at fa404ab4 (Recommended)", whose line read: "Release 1 locks. The session records it, runs
     the full gate and merges. Releases 2 to 4 stay unapproved until their revisits." The commit is
     `fa404ab406d4cd9081e657185e3bbc0e0a88dd6c`.
@@ -298,8 +298,8 @@ note was typed.
 
 44. **Starting the builds.** Asked "How may the fresh session start Story builds?", the operator chose "Per release
     go-ahead", whose line read: "One yes per release; it dispatches that release's Stories itself".
-45. **Before building release 1.** Asked "How much pyforge-knowledge-packs work do you want done before building its release
-    1?", the operator chose "Everything listed", whose line read: "Fix all seven and all nine additions before any
+45. **Before building release 1.** Asked how much work on this product should be done before its release 1 is built,
+    the operator chose "Everything listed", whose line read: "Fix all seven and all nine additions before any
     building". The list is a second reading of the plan for gaps, made after ruling 43.
 
 Ruling 46 was given on 2026-12-26 in the lead session, which passed it to the session that kept this page. No note was
@@ -382,7 +382,7 @@ installed product. It keeps no private copy of the tooling.
 
 1. Answered by ruling 22: the package and the command are `pyforge-knowledge-packs`. The name was searched in four
    package registries and in no trademark register; a project named `pyforge` stands on PyPI, and whose it is was
-   not looked up. `pyforge-knowledge-packs` stays the name of the Spec unit.
+   not looked up. `pyforge-knowledge-packs` is the name of the Spec unit too.
 2. Answered by ruling 12: all of the tooling, and none of this estate's own packs.
 3. Answered by the pattern (ruling 11): one folder under `src/domains/`.
 4. Answered by the pattern (ruling 11) and by ruling 17: a release carries a tag with the product's slug, and

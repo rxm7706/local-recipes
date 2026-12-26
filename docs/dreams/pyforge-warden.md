@@ -28,7 +28,8 @@ the host or the source.
 
 ## What is real
 
-- FR1–FR40 frozen, schema 1.1.0, honest dashboard live. Built loop-driven by [[pyforge-marshal]].
+- **Shipped and merged, epic by epic.** The ticket tree is the story and epic count of record; this Dream states none.
+  FR1–FR40 frozen, schema 1.1.0, honest dashboard live. Built loop-driven by [[pyforge-marshal]].
   Epics 7–11 post-date the original v1 scope: the eligibility union (7), the web face (8), the
   PR-gate hook book + scanner plugins (9), the skill/persona/portal slice (10), and the two advisory
   lenses (11). Epic 12 was minted 2026-09-09 for golden-path-conda-blind-spot.

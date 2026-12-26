@@ -823,12 +823,6 @@ data.locks/
 _bmad-output/program-pyforge/tickets/initiative-*/deferred-work-ledger.md.lock
 /.marshal-kit.lock
 
-# The BMAD v6-to-v7 migration's backup of `_bmad/` and the output folder
-# (`migrate_v6.py --clean`, the method migration): never committed, and it
-# writes its own `.gitignore` holding `*`; named here too so a copy without
-# that file stays out (steward Story 165.8, STEWRD-CAP-194).
-/.v6-v7-migration-backup-*/
-
 # spec_surface_check.py --write-baseline (Story 12.5, DW-13-5-2/-3): the
 # advisory-flock sidecar (deliberately never unlinked) and the atomic-replace
 # temp file next to the committed baseline.
@@ -1023,11 +1017,6 @@ _bmad-output/projects/*/_root-fallback-fork-*/
 .steward/preflight/
 .steward/estate-verify/
 .steward/workspace-archive/
-# The machine-local baseline the retired steward `deck-drift` duty wrote
-# (Story 59.4; retired with the Design bridge by Story 152.1). Nothing writes
-# or reads it now; a machine that ran the duty may still hold one, so it
-# stays ignored until its owner deletes it -- host-scratch, not repo content.
-.steward/deck-integrity-baseline.json
 .steward/ci-vars.json
 .steward/ci-status.json
 
@@ -1078,15 +1067,11 @@ docs/dashboard/vizro/
 # the Vizro export's staging and swap-aside siblings (.vizro-*, .vizro-old-*), left only by a killed run
 docs/dashboard/.vizro-*/
 
-# Story 43.7 retired docsite/: a checkout that merged the deletion keeps its ignored leftovers (__pycache__/, the
-# old build inputs under docsite/content/), which stay out of sight here instead of showing as untracked files.
-/docsite/
-
 # Story 42.1: the fleet board's build input, written by a Guild step of steward's Pages workflow
 # (docs-site/src/lib/status.ts reads it); a fixture lives under pyforge-herald's tests/fixtures/.
 # Story 43.6 (CAP-61): the changes page's and the runs page's build inputs, written by Guild steps
 # of steward's Pages workflow (absent is a normal build; docs-site/src/lib/agent-surface.ts).
-# Story 43.7 moved all four beside the generator's committed content (docs-site/src/content/).
+# All four sit beside the generator's committed content (docs-site/src/content/).
 docs-site/src/content/fleet-status.json
 docs-site/src/content/changes.json
 docs-site/src/content/marshal-status.json
