@@ -213,3 +213,55 @@ a new knowledge pack is laid by one command (station Dream entry 2026-12-25, 'A 
 ## SCRIBE-CAP-50
 
 a pack is shown to help, or not (station Dream entry 2026-12-25, 'A new knowledge pack is one command, and the catalog says what has none'; the operator's choice of that day, 'Proof a pack helps'). On the operator's explicit ask, a proof run asks each question of a pack in a fresh session whose copy holds the pack and in one whose copy holds no file of it, and counts an answer as agreeing when it holds every string of the question's `Expect:` line. It starts no session without that ask, takes one harness for each run, gives a session the tools that read and search files and no other, and works in scratch copies. Both answers of each question go to a results file outside the tree, and the tracked result is one row of the proofs file. The catalog shows for each pack the date, the harness and the two scores of its last proof, and marks a pack whose questions were answered no better with it than without it, for the operator to keep, rework or retire. Success: on recorded transcripts the grading test scores a run and marks a pack with no gain; without the operator's ask the script exits 2 and starts no process; the catalog's generator shows the last proof of a fixture pack.
+
+## KNWPCK-CAP-1
+
+A repository that has never been prepared installs a built package and runs one command. It then holds the one config file and, where a tool was named, that tool's pack in draft. A second run writes nothing. Success: On a clean fixture repository the installed product answers `--version`, `init` leaves a config, and a second `init` changes nothing (PRD `E01`).
+
+## KNWPCK-CAP-2
+
+The card, the snapshots, their records, the questions, the marks and the limits of growth have one form. A check names each rule broken; a draft is told what it still lacks and does not fail for it. Success: A fixture pack made by hand fails for each rule with a message that names it, and a fixture draft passes with a list of what it lacks (PRD `E02`).
+
+## KNWPCK-CAP-3
+
+One command lays the card, one snapshot with its record, the questions file, the registry block and the link-folder entries. Every refusal comes before the first write. Success: On a fixture repository the command lays a pack on which the standard passes as a draft (PRD `E03`).
+
+## KNWPCK-CAP-4
+
+A registry says which reader reads which file for each pin. A reader answers with every version it finds and where. What it cannot read it says it cannot read. Success: For each named reader a fixture file gives the reader's whole answer, and each of the estate's six kinds of source is read by a reader that does not know the estate (PRD `E04`).
+
+## KNWPCK-CAP-5
+
+The check joins each record with the registry and the repository. It exits 0 only when everything it was to judge was judged and agreed. The message holds the pack, snapshot, pin, both versions, where the held one was read and the page that says how to refresh. Success: On a fixture for each reader the check exits 0, then 1 after one version moves, with the message of INV-8, and 2 on an unreadable config (PRD `E05`).
+
+## KNWPCK-CAP-6
+
+One page ships with the package, for both refresh modes and for adding a pack. A command prints what moved since each record and changes nothing. Success: A person who has not seen the product refreshes a fixture pack from a red check to a green one with the page alone (PRD `E06`).
+
+## KNWPCK-CAP-7
+
+One skill in the Agent Skills form ships in the package and a command lays it. It names no harness and counts as no pack. Success: The laid skill passes the specification's validator and the card rules, and in a watched session on each of Claude Code, Cursor and Antigravity the harness lists the skill and a fixture pack (PRD `E07`, ruling 18).
+
+## KNWPCK-CAP-8
+
+Plain Markdown, the same bytes from the same input, no date of generation, no draft. Success: `--check` exits 0 on a fixture tree and 1 after the registry or a pack changes, and writes nothing (PRD `E08`).
+
+## KNWPCK-CAP-9
+
+The catalog reads the declared names of the repository's manifests, or a list file the repository names, and keeps the owner's wanted tools. Success: On a fixture repository the catalog lists every direct dependency of its manifest, each with a pack or none (PRD `E09`).
+
+## KNWPCK-CAP-10
+
+One harness for each run, on a person's ask. Neither copy holds the answers. The result is one row and is never averaged. Success: On recorded transcripts the grading scores a run and marks a pack with no gain; one real run on one harness, on the operator's ask, writes a row; `--check` exits 1 after a proof row changes (PRD `E10`).
+
+## KNWPCK-CAP-11
+
+A report and no check: it warns and never fails a build, and it sends nothing of the repository. Success: On a recorded answer the command names the pack, its version and the newer release; with the network cut it exits 2 (PRD `E11`).
+
+## KNWPCK-CAP-12
+
+Three levels, documented, seen and measured, and no row above its evidence. Success: The table's rows for Claude Code, Cursor and Antigravity hold the evidence of seen; Copilot and Devin stand as documented until someone runs them; no page claims more than the table (PRD `E12`, rulings 18 and 24).
+
+## KNWPCK-CAP-13
+
+A pack brought by the Skills CLI or a copy gets a registry block, and each of its pins is mapped or marked as not held. Nothing is downloaded. Success: A pack made with a `pixi.lock` is held to the versions of a repository with a `uv.lock`, right both ways (PRD `E13`).

@@ -1,0 +1,32 @@
+---
+id: 2
+type: story
+title: "Snapshot pages, and a repository may leave them out"
+parent: epic-knowledge-packs-publish-the-catalog-cards-and-snapshots
+covers: [KNWPCK-CAP-8, E08-L04]
+invariants: [INV-11]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [1]
+refined: false
+hitl: false
+risk: low
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# Snapshot pages, and a repository may leave them out
+
+## Description
+
+A page for each snapshot with its record as a table and its body unchanged; `publish-snapshots = false` writes none.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A fixture with the setting writes no snapshot page; the body of a snapshot page equals the snapshot's.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-publish-the-catalog-cards-and-snapshots/epic-knowledge-packs-publish-the-catalog-cards-and-snapshots.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E08`, lines 4
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions, `knowledge-packs:AD-16`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

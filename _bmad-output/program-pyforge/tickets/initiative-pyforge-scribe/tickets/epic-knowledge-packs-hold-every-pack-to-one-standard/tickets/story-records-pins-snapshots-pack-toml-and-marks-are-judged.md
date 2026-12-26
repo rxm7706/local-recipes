@@ -1,0 +1,32 @@
+---
+id: 3
+type: story
+title: "Records, pins, snapshots, pack.toml and marks are judged"
+parent: epic-knowledge-packs-hold-every-pack-to-one-standard
+covers: [KNWPCK-CAP-2, E02-L04, E02-L06, E02-L07]
+invariants: []
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [1]
+refined: false
+hitl: false
+risk: medium
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# Records, pins, snapshots, pack.toml and marks are judged
+
+## Description
+
+`pack.toml` is judged for its upstream sources, packages and tools. A record reads with quoted versions; a pack that is no draft names at least one pin in each record and holds at least one the repository holds; a lone snapshot under the limit joins a family pack; the eight marks and the retired ones.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures with an empty record, an unquoted version, every pin not held, a 299 and a 300 line lone snapshot, a retired mark in a rewrite and in an addendum.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-hold-every-pack-to-one-standard/epic-knowledge-packs-hold-every-pack-to-one-standard.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E02`, lines 4, 6, 7
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions, `knowledge-packs:AD-5`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md
