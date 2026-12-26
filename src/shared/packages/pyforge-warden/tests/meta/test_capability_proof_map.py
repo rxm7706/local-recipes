@@ -1,22 +1,22 @@
 """Story 26.2 (WARDEN-CAP-28, FR-45): every warden capability names the test modules that prove it.
 
-``proof-map.md``, beside ``SPEC.md`` and ``contract.md``, holds one row per capability ``SPEC.md`` defines: the
-capability, its lane, the test modules that fail when its success clause is false, and the command that runs that
+``proof-map.md``, beside warden's initiative ticket and ``contract.md``, holds one row per capability the ticket
+defines: the capability, its lane, the test modules that fail when its success clause is false, and the command that runs that
 lane (CHAIN-STANDARD section 2: a success clause names its proof). A clause no module proves is a row under *Gaps*
 naming its deferred-work ledger row. This test holds the map to the tree:
 
-* every capability the initiative defines (a ``- WARDEN-CAP-n:`` line of warden's initiative ticket, where the
-  Spec's capability lines live since the fold of steward Story 164.4) has a row, and every row names one it defines;
+* every capability the initiative defines (a ``- WARDEN-CAP-n:`` line of warden's initiative ticket) has a row, and
+  every row names one it defines;
 * every cited module exists: a ``tests/...`` path under this package, a ``src/...`` path from the repository root;
   a cell names test modules and nothing finer (no ``::``);
 * each row's lane agrees with its module: ``slow`` when the module-level ``pytestmark`` carries ``slow`` (the
   corpus-oracle task, ``-m slow``, runs it whatever else it carries; the live-tree half is
   ``live_tree and not slow``, Story 27.1), else ``live-tree`` when it carries ``live_tree``, else ``platform`` when
   the path starts ``src/platform/``, else ``package``; and each row's command is its lane's command from *Lanes*;
-* every *Gaps* row names a capability ``SPEC.md`` defines and a ledger id that exists as a ``### <id>:`` row of
+* every *Gaps* row names a capability the ticket defines and a ledger id that exists as a ``### <id>:`` row of
   warden's ``deferred-work-ledger.md``.
 
-The module reads ``SPEC.md``, ``proof-map.md`` and the ledger from the planning tree and the cited modules (under
+The module reads the ticket, ``proof-map.md`` and the ledger from the planning tree and the cited modules (under
 ``src/platform/tests`` too), so it is marked ``live_tree``. The repository root is computed in a fixture, never at
 import, so the package half can collect this module from an export of the package. Negative tests use synthetic
 tables and synthetic module sources, never a mutated tracked file.
@@ -69,7 +69,7 @@ Problems = list[str]
 
 
 # ---------------------------------------------------------------------------
-# Reading SPEC.md and proof-map.md
+# Reading the initiative ticket and proof-map.md
 # ---------------------------------------------------------------------------
 
 

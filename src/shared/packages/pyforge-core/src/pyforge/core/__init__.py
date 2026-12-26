@@ -6,8 +6,9 @@ from a module of this package, never from the package itself, which binds
 only ``__version__`` (not part of the contract).
 
 Every module, with the capability that governs it and the public names a
-station may import, is listed in the Spec's companion ``contract.md``
-(``_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/``,
+station may import, is listed in ``contract.md``, the companion of marshal's
+initiative
+(``_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/``,
 CORE-CAP-12); ``tests/meta/test_public_contract.py`` fails the
 core suite when the source and that contract differ.
 """

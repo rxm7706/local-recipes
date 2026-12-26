@@ -1,9 +1,9 @@
 """The legacy-surface view registry + the AD-14 parity-scope boundary (B4).
 
-Q1's adopted default (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §11 / ARCHITECTURE-SPINE AD-19):
+Q1's adopted default (ARCHITECTURE-SPINE AD-19):
 parity is proven by **exact row-count + value parity on the ``v_actionable_packages``-family views**,
 with timestamp/ordering-only diffs documented benign. This module freezes that
-family (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.3 view discipline; cf-atlas-legacy
+family (the view discipline of cf-atlas-legacy
 ``engineering-contracts.md`` § View discipline) and encodes the **AD-14 boundary**: B4 compares LEGACY-SURFACE
 outputs only — the B8/B9/B10 new-signal datasets (basilisk / release-velocity /
 migration-readiness) are NEVER parity-gated.
@@ -29,7 +29,7 @@ class LegacySurfaceView:
       reads ``SELECT * FROM <view>`` directly (the legacy DB already defines it).
     - ``kedro_datasets``: the migrated Parquet output(s) that BACK the view; the
       comparator composes the Kedro-side comparable frame from these.
-    - ``scope_note``: the ``# scope:`` justification (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §3.3
+    - ``scope_note``: the ``# scope:`` justification (the view-discipline
       meta-test).
     """
 
@@ -78,8 +78,7 @@ LEGACY_SURFACE_VIEWS: tuple[LegacySurfaceView, ...] = (
 
 # --- AD-14: the parity-scope boundary -------------------------------------
 # B8/B9/B10 are additive NEW-SIGNAL stories, NEVER parity-gated
-# (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md §9 preamble;
-# ARCHITECTURE-SPINE AD-14). Their output datasets are OUT of B4's parity set. The
+# (ARCHITECTURE-SPINE AD-14). Their output datasets are OUT of B4's parity set. The
 # names below are the planned new-signal outputs; the invariant that MATTERS is
 # that NONE of them is ever a legacy-surface view (test_legacy_surface_scope).
 @dataclass(frozen=True)

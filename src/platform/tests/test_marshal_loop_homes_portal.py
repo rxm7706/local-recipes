@@ -10,6 +10,7 @@ import pytest
 from django.test import RequestFactory
 from django_marshal_portal import mcp_asgi as marshal_mcp
 from django_marshal_portal import views as marshal_views
+from django_pyforge.assertion import client as portal_client
 from django_pyforge.assertion.client import PortalClient
 from django_pyforge.roles import group_claim_name
 
@@ -26,7 +27,7 @@ _HTTP_TOPLEVEL = frozenset({"httpx", "requests", "http.client"})
 
 def _provision(root: Path, slug: str, marker: str | None = None) -> None:
     home = root / slug
-    marker_path = home / "_bmad" / "custom" / ".active-project"
+    marker_path = home / portal_client._MARKER  # noqa: SLF001
     marker_path.parent.mkdir(parents=True, exist_ok=True)
     marker_path.write_text(marker if marker is not None else slug, encoding="utf-8")
 

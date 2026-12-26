@@ -1,7 +1,6 @@
 """Official ``mcp`` SDK registration wrapper for the atlas MCP surface.
 
-``kedro-mcp`` is wrapped-where-helpful, NEVER load-bearing (archive/docs/specs/cfe-atlas-datapipeline-kedro-migration.md
-§ 4.5 / § 5.5, FR-7, AD-1): nothing here (or anywhere in the package) imports
+``kedro-mcp`` is wrapped-where-helpful, NEVER load-bearing (FR-7, AD-1): nothing here (or anywhere in the package) imports
 ``kedro_mcp``, and the trigger/read surface (``tools.py``) works with it
 absent. ``mcp`` is imported LAZILY inside :func:`build_server` so this
 module — and the whole ``pyforge.atlas.mcp`` package — imports with

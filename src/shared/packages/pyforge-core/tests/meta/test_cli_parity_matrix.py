@@ -103,7 +103,7 @@ def introspect_verbs(station_dir: Path) -> set[str]:
 
 def _preparatory_spec_path(stem: str, repo: Path | None = None) -> Path | None:
     """The record of a preparatory story: the plan (else the story file) of the ticket whose ``v6_key`` is the stem's
-    ledger key, in the owning station's initiative (steward Story 165.11: the ticket tree replaced the v6 story spec);
+    ledger key, in the owning station's initiative;
     ``None`` when no ticket holds the key."""
     root = PACKAGES_ROOT.parents[2] if repo is None else repo
     station = "atlas" if stem.startswith(("spec-24-3-atlas", "spec-25-3-atlas")) else "steward"

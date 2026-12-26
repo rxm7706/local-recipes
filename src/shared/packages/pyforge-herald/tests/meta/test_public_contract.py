@@ -647,19 +647,19 @@ def test_deck_help_lists_its_verbs_from_the_parser() -> None:
     assert helps["herald deck"] == f"manage decks ({'/'.join(deck_verbs)})"
 
 
-RETIRED_DECK_VERBS = ("seed", "pull", "push", "watch", "status")
-"""The Claude Design verbs that retired on 2026-11-28 with spec-pyforge-herald CAP-4 (herald Story 67.3)."""
+ROUND_TRIP_VERBS = ("seed", "pull", "push", "watch", "status")
+"""Verbs a round trip with a design tool would need: a deck's only source is ``presentations/`` (HERALD-CAP-1)."""
 
 
-@pytest.mark.parametrize("verb", RETIRED_DECK_VERBS)
-def test_neither_the_parser_nor_the_contract_has_a_retired_design_verb(tree: Tree, verb: str) -> None:
+@pytest.mark.parametrize("verb", ROUND_TRIP_VERBS)
+def test_neither_the_parser_nor_the_contract_has_a_round_trip_verb(tree: Tree, verb: str) -> None:
     """HERALD-CAP-1's oracle: ``contract.md`` lists no ``deck seed``, ``pull``, ``push``, ``watch`` or
     ``status`` verb, and this test fails by name while the CLI still has one."""
     path = f"herald deck {verb}"
     in_parser = path in cli_verbs(cli._build_parser())
     listed, _ = contract_verbs(tree.tables["CLI verbs"])
-    assert not in_parser, f"`{path}` is still a CLI verb; it retired with spec-pyforge-herald CAP-4"
-    assert path not in listed, f"contract.md still lists `{path}`; it retired with spec-pyforge-herald CAP-4"
+    assert not in_parser, f"`{path}` is a CLI verb; a deck's only source is presentations/"
+    assert path not in listed, f"contract.md lists `{path}`; a deck's only source is presentations/"
 
 
 def test_mcp_tools_match_the_face(tree: Tree) -> None:

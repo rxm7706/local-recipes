@@ -498,7 +498,7 @@ def test_handle_on_pr_close_retry_is_idempotent_when_the_first_attempt_actually_
     payload = {"merged": True, "gates_passed": True, "project_name": "Marshal S-1.10"}
     result = webhook.handle_on_pr_close(tmp_path, payload, sleep=sleeps.append)
     assert result.status == 201
-    # `create` was called exactly once: the retry's second attempt found
+    # `create` ran exactly once: the retry's second attempt found
     # the committed row via `claims.read_one` and never re-called `create`.
     assert calls == 1
     assert sleeps == [1.0]

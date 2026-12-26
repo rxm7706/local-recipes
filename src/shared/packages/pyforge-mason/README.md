@@ -6,7 +6,6 @@ Mason — the Artisan Builder's station. `mason recipe` / `package` / `environme
 
 - **Dream:** `docs/dreams/pyforge-mason.md`
 - **Planning:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` (mason's initiative in the program store)
-- **Practice it tends:** `archive/docs/dreams/packaging-factory.md`
 
 Mason ships its three verb-bearing nouns and `self-check`: `recipe` (`new`, `validate`,
 `build`, `diagnose`, `optimize`, `scan`, `submit`, `update`), `package` (`build`,

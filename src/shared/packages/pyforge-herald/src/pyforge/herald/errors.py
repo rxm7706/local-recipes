@@ -7,12 +7,9 @@ owner of the error-to-exit-code projection -- mirroring
 via ``isinstance``, so a narrower subclass can be given its own entry above
 a broader ancestor's without disturbing it.
 
-The transport branch (``TransportError`` and the four classes under it), the
-seed/pull/export conflict errors, ``ReadBackMismatchError`` and
-``PaginationStalledError`` retired on 2026-11-28 with the Claude Design
-bridge (HERALD-CAP-4, HERALD-CAP-34, HERALD-CAP-48; herald Story 67.3), and
-with them exit codes ``3`` and ``4``. No error message in this package ever
-carries token material.
+Herald reaches no remote deck store, so it has no transport error and no exit
+code ``3`` or ``4``. No error message in this package ever carries token
+material.
 """
 
 from __future__ import annotations
@@ -68,7 +65,7 @@ class ClaimNotFoundError(HeraldError):
 
 
 class ClaimStateError(HeraldError):
-    """``herald success publish`` was called on a claim that is not
+    """``herald success publish`` ran on a claim that is not
     currently ``draft`` (Story 9.3) -- e.g. already ``published``. Falls
     through to the default exit code (``1``)."""
 

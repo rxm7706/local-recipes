@@ -337,11 +337,8 @@ def test_min_epss_unset_leaves_cvss_only_gating_unaffected(monkeypatch, tmp_path
     """With no --min-epss flag, the SAME EPSS-matching cache is never
     consulted -- every finding's epss stays null, and the MEDIUM-tier
     match's default warn/exit-0 CVSS-only gating survives untouched (no
-    regression to pre-6.7 behavior). Review finding: renamed from a prior
-    "byte identical" name that overclaimed a full byte-for-byte report
-    comparison this test never actually performed -- it pins the specific
-    fields that matter (status/exit/epss/epss_data), not the whole
-    document."""
+    regression to pre-6.7 behavior). It pins the specific fields that matter
+    (status/exit/epss/epss_data), not the whole document."""
     monkeypatch.setenv(feeds.FEED_CACHE_DIR_ENV_VAR, str(_epss_cache_with_match(tmp_path)))
     rc, out, err = run_scan(capsys, VULN_KEV_FAIL_ON_KEV_FALSE)
     document = parse_report(out)

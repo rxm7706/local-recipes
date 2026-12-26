@@ -204,9 +204,8 @@ Values can be injected at runtime: `${globals:key}` (from `conf/base/globals.yml
 ## Atlas overrides
 
 This project's catalog conventions are enforced by `tests/unit/catalog/*`
-(`pixi run -e pyforge-atlas kedro-catalog-check`) — audited
-against the guidance above in
-`archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/kedro-skills-audit-report.md`.
+(`pixi run -e pyforge-atlas kedro-catalog-check`), and the guidance above
+is audited against them.
 Two confirmed corrections; everything else above passes as written.
 
 1. **Layer tag** (corrects "Dataset type naming" → `Top-level layer:`). Ignore
