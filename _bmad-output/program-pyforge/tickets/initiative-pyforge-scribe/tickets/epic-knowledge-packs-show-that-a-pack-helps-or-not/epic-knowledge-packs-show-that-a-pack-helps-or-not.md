@@ -3,7 +3,7 @@ type: epic
 title: "Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-10]
-invariants: [INV-3]
+invariants: [INV-3, INV-10, INV-15]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
@@ -26,6 +26,8 @@ A person has a measure, for one pack on one harness, of whether it carries its a
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
 - INV-3 — A person's ask, each time: This epic shall keep the rule as the PRD states it.
+- INV-10 — Writes are named: This epic shall keep the rule as the PRD states it.
+- INV-15 — A draft is called a draft: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -43,7 +45,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- On recorded transcripts the grading scores a run and marks a pack with no gain; one real run on one harness, on the operator's ask, writes a row; `--check` exits 1 after a proof row changes (PRD `E10`).
+- on recorded transcripts the grading scores a run and marks a pack with no gain; one real run on one harness, on the operator's ask, writes a row; and the catalog's `--check` exits 1 after a proof row changes. (PRD `E10`)
 
 ## Boundaries
 

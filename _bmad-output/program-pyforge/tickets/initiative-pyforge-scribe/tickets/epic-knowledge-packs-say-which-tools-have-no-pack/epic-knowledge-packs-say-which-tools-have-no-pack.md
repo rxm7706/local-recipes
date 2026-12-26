@@ -3,12 +3,12 @@ type: epic
 title: "Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-9]
-invariants: []
+invariants: [INV-2, INV-6, INV-15]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
 refined: true
-risk: low
+risk: medium
 ---
 
 # Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
@@ -20,6 +20,14 @@ Release Show. An owner sees which tools have a pack, which have none and which a
 ## Outcome
 
 An owner sees which tools have a pack, which have none and which are wanted next.
+
+## Invariants
+
+The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
+
+- INV-2 — Installed, never copied: This epic shall keep the rule as the PRD states it.
+- INV-6 — Released from its folder: This epic shall keep the rule as the PRD states it.
+- INV-15 — A draft is called a draft: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -33,7 +41,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- On a fixture repository the catalog lists every direct dependency of its manifest, each with a pack or none (PRD `E09`).
+- on a fixture repository the catalog lists every direct dependency of its manifest, each with a pack or none. (PRD `E09`)
 
 ## Boundaries
 

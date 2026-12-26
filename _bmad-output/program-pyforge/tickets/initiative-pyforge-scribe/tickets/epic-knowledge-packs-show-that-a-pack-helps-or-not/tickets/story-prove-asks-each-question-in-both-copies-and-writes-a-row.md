@@ -1,0 +1,32 @@
+---
+id: 2
+type: story
+title: "`prove` asks each question in both copies and writes a row"
+parent: epic-knowledge-packs-show-that-a-pack-helps-or-not
+covers: [KNWPCK-CAP-10, E10-L01, E10-L02, E10-L03, E10-L08]
+invariants: [INV-3, INV-10, INV-15]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [1]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# `prove` asks each question in both copies and writes a row
+
+## Description
+
+The run: two scratch copies of the tracked files outside the repository, each question asked in both through an adapter, the transcripts graded, the results file written, the row appended, and each pack's last proof shown in the catalog.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. With a fixture adapter that replays transcripts, a listing shows that neither copy holds the questions file and the second holds no file of the pack; a question whose transcript shows a read outside its copy counts for neither side and the row says how many; an adapter that cannot limit tools or list opened files is not started; the catalog shows the row and `--check` exits 1 after a row changes; without `--ask` nothing starts and the exit is 2; a draft has no proof.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-show-that-a-pack-helps-or-not/epic-knowledge-packs-show-that-a-pack-helps-or-not.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E10`, lines 1, 2, 3, 8
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions for later releases, `knowledge-packs:AD-16`, `knowledge-packs:AD-19`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

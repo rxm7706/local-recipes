@@ -1,0 +1,32 @@
+---
+id: 5
+type: story
+title: "Thin path: the join gives the estate's answer on its five pins"
+parent: epic-knowledge-packs-prove-the-thin-path
+covers: [KNWPCK-CAP-5, E05-L01, E05-L02]
+invariants: [INV-12]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [4]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# Thin path: the join gives the estate's answer on its five pins
+
+## Description
+
+The join of records, pins and sightings in six steps, with the rules `equal` and `floor` and the version comparison, on values handed to it: no config file and no card is read yet. The spine's Join trial is run.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On fixtures, a pin that is right exits 0, a moved one exits 1, and a pin that names no environment for a package at two versions is `pin-ambiguous` and exits 2; golden comparison cases hold `1.0` equal to `1.0.0`, the bounds of `~=` and `==1.2.*`, the highest of several lower bounds and a pre-release; a pin in a record and not in the rows, and the other way round, is a finding. The Join trial on the estate's five pins, green, then red after each is moved in a copy, is run by hand and its result, with each command and its output, is written in the Story's result file; no test reads a file of this repository (INV-1).
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-prove-the-thin-path/epic-knowledge-packs-prove-the-thin-path.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E05`, lines 1, 2
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-7`, `knowledge-packs:AD-8`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

@@ -9201,7 +9201,7 @@ capabilities:
     initiative: "initiative-pyforge-scribe"
     ledger: "knowledge-packs:CAP-6"
     cited_as: ["spec-knowledge-packs CAP-6", "spec-knowledge-packs:CAP-6", "knowledge-packs:CAP-6"]
-    handle: "The product shall give a procedure and a command that show what moved and bring a pack up to date. (E06)"
+    handle: "The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)"
     marker: "(ready 2026-12-25)"
     provenance: ""
   - id: "KNWPCK-CAP-7"

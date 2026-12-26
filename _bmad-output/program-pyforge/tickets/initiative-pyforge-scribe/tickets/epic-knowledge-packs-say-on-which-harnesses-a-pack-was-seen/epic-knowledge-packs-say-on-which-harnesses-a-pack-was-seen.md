@@ -3,12 +3,12 @@ type: epic
 title: "Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-12]
-invariants: []
+invariants: [INV-2, INV-6]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
 refined: true
-risk: low
+risk: medium
 ---
 
 # Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)
@@ -21,6 +21,13 @@ Release Prove. A reader knows what each harness claim rests on. It is the PRD's 
 
 A reader knows what each harness claim rests on.
 
+## Invariants
+
+The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
+
+- INV-2 — Installed, never copied: This epic shall keep the rule as the PRD states it.
+- INV-6 — Released from its folder: This epic shall keep the rule as the PRD states it.
+
 ## Requirements
 
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
@@ -32,7 +39,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- The table's rows for Claude Code, Cursor and Antigravity hold the evidence of seen; Copilot and Devin stand as documented until someone runs them; no page claims more than the table (PRD `E12`, rulings 18 and 24).
+- the table's rows for Claude Code, Cursor and Antigravity hold the evidence of "seen" (ruling 18); Copilot and Devin stand as documented until someone runs them (ruling 24); and no page of the product claims more than the table. (PRD `E12`)
 
 ## Boundaries
 

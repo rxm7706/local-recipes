@@ -3,7 +3,7 @@ type: epic
 title: "Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-8]
-invariants: [INV-11, INV-15]
+invariants: [INV-10, INV-11, INV-15]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
@@ -25,6 +25,7 @@ A person reads what the repository's packs hold on any site that renders Markdow
 
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
+- INV-10 — Writes are named: This epic shall keep the rule as the PRD states it.
 - INV-11 — The same pages from the same input: This epic shall keep the rule as the PRD states it.
 - INV-15 — A draft is called a draft: This epic shall keep the rule as the PRD states it.
 
@@ -40,7 +41,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- `--check` exits 0 on a fixture tree and 1 after the registry or a pack changes, and writes nothing (PRD `E08`).
+- `--check` exits 0 on a fixture tree, and 1 after the registry or a pack changes, and writes nothing. (PRD `E08`)
 
 ## Boundaries
 

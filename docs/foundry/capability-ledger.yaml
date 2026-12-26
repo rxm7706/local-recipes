@@ -5037,7 +5037,7 @@ capabilities:
   - id: KNWPCK-CAP-6
     spec: knowledge-packs
     station: pyforge-scribe
-    heading: The product shall give a procedure and a command that show what moved and bring a pack up to date. (E06)
+    heading: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: A-only
     expiry: "flip"

@@ -1,5 +1,5 @@
 ---
-id: 5
+id: 6
 type: story
 title: "The check runs on a pull request and its findings feed a program"
 parent: epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack
@@ -21,12 +21,12 @@ The documented step for a workflow and the local pre-commit hook, and the JSON a
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The documented workflow step runs green and red on a fixture repository; a local hook runs `check`; the JSON parses and holds what the text holds.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository the documented workflow step is green, then red after a version moves; a local hook runs `check`; a test that imports nothing of the product parses the JSON and finds what the text holds.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack/epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack.md
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E05`, lines 4, 5
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions, `knowledge-packs:AD-8`
-- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-8`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

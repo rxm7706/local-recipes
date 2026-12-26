@@ -3,12 +3,12 @@ type: epic
 title: "Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-2]
-invariants: [INV-7, INV-13, INV-15, INV-16, INV-17, INV-18]
+invariants: [INV-13, INV-15, INV-16, INV-17, INV-18]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
 refined: true
-risk: high
+risk: medium
 ---
 
 # Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)
@@ -25,7 +25,6 @@ Every pack has one shape, and a person knows from one line which rule it breaks.
 
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
-- INV-7 — Three answers: This epic shall keep the rule as the PRD states it.
 - INV-13 — A pack is a skill: This epic shall keep the rule as the PRD states it.
 - INV-15 — A draft is called a draft: This epic shall keep the rule as the PRD states it.
 - INV-16 — Knowledge only: This epic shall keep the rule as the PRD states it.
@@ -50,7 +49,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- A fixture pack made by hand fails for each rule with a message that names it, and a fixture draft passes with a list of what it lacks (PRD `E02`).
+- a fixture pack made by hand fails for each rule, with a message that names the rule, and a fixture draft passes with a list of what it lacks. (PRD `E02`)
 
 ## Boundaries
 

@@ -3,7 +3,7 @@ type: epic
 title: "Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-13]
-invariants: [INV-10]
+invariants: [INV-2, INV-6, INV-10]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
@@ -25,6 +25,8 @@ A pack made in one repository is held to the versions of another.
 
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
+- INV-2 — Installed, never copied: This epic shall keep the rule as the PRD states it.
+- INV-6 — Released from its folder: This epic shall keep the rule as the PRD states it.
 - INV-10 — Writes are named: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
@@ -38,7 +40,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- A pack made with a `pixi.lock` is held to the versions of a repository with a `uv.lock`, right both ways (PRD `E13`).
+- a fixture pack made in one fixture repository with a `pixi.lock` is held to the versions of another with a `uv.lock`, and the check is right both ways. (PRD `E13`)
 
 ## Boundaries
 

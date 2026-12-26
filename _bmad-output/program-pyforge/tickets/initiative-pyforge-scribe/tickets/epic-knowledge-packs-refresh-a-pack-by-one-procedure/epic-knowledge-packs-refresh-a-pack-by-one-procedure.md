@@ -8,7 +8,7 @@ sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/i
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
 refined: true
-risk: low
+risk: medium
 ---
 
 # Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
@@ -31,7 +31,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
-- KNWPCK-CAP-6: The product shall give a procedure and a command that show what moved and bring a pack up to date. (E06)
+- KNWPCK-CAP-6: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
 - E06-L01 (PRD `E06` line 1): This epic shall meet line 1 of `E06` as the PRD states it. ← KNWPCK-CAP-6
 - E06-L02 (PRD `E06` line 2): This epic shall meet line 2 of `E06` as the PRD states it. ← KNWPCK-CAP-6
 - E06-L03 (PRD `E06` line 3): This epic shall meet line 3 of `E06` as the PRD states it. ← KNWPCK-CAP-6
@@ -40,7 +40,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- A person who has not seen the product refreshes a fixture pack from a red check to a green one with the page alone (PRD `E06`).
+- a person who has not seen the product refreshes a fixture pack from a red check to a green one with the page alone. (PRD `E06`)
 
 ## Boundaries
 

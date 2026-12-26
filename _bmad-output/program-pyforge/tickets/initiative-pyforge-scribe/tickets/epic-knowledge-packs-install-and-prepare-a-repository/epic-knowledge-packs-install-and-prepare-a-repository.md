@@ -3,7 +3,7 @@ type: epic
 title: "Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-1]
-invariants: [INV-1, INV-2, INV-4, INV-5, INV-6, INV-9, INV-10]
+invariants: [INV-2, INV-4, INV-6, INV-9, INV-10, INV-12, INV-18]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
@@ -25,13 +25,13 @@ A repository installs a released package and is ready for its first pack with on
 
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
-- INV-1 — Stands alone: This epic shall keep the rule as the PRD states it.
 - INV-2 — Installed, never copied: This epic shall keep the rule as the PRD states it.
 - INV-4 — No usage data: This epic shall keep the rule as the PRD states it.
-- INV-5 — Licence: This epic shall keep the rule as the PRD states it.
 - INV-6 — Released from its folder: This epic shall keep the rule as the PRD states it.
 - INV-9 — Offline: This epic shall keep the rule as the PRD states it.
 - INV-10 — Writes are named: This epic shall keep the rule as the PRD states it.
+- INV-12 — Where, never what: This epic shall keep the rule as the PRD states it.
+- INV-18 — The contract has a number: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -43,11 +43,10 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E01-L03 (PRD `E01` line 3): This epic shall meet line 3 of `E01` as the PRD states it. ← KNWPCK-CAP-1
 - E01-L04 (PRD `E01` line 4): This epic shall meet line 4 of `E01` as the PRD states it. ← KNWPCK-CAP-1
 - E01-L05 (PRD `E01` line 5): This epic shall meet line 5 of `E01` as the PRD states it. ← KNWPCK-CAP-1
-- E01-L06 (PRD `E01` line 6): This epic shall meet line 6 of `E01` as the PRD states it. ← KNWPCK-CAP-1
 
 ## Done when
 
-- On a clean fixture repository the installed product answers `--version`, `init` leaves a config, and a second `init` changes nothing (PRD `E01`).
+- on a clean fixture repository the installed product answers `--version`, `init` leaves a registry and settings, and a second `init` changes nothing. (PRD `E01`)
 
 ## Boundaries
 

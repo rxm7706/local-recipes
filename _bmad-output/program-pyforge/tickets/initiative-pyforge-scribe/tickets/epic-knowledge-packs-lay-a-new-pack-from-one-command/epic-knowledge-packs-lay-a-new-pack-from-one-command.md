@@ -40,7 +40,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- On a fixture repository the command lays a pack on which the standard passes as a draft (PRD `E03`).
+- on a fixture repository the command lays a pack on which the standard passes as a draft. (PRD `E03`)
 
 ## Boundaries
 

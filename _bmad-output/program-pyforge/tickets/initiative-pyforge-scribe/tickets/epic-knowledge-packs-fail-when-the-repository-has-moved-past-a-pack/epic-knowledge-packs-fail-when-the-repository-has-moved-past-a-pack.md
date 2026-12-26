@@ -3,7 +3,7 @@ type: epic
 title: "Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)"
 parent: initiative-pyforge-scribe
 covers: [KNWPCK-CAP-5]
-invariants: [INV-7, INV-8, INV-12, INV-14]
+invariants: [INV-7, INV-8, INV-10, INV-14, INV-15]
 sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
@@ -27,8 +27,9 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 - INV-7 — Three answers: This epic shall keep the rule as the PRD states it.
 - INV-8 — The message is the next step: This epic shall keep the rule as the PRD states it.
-- INV-12 — Where, never what: This epic shall keep the rule as the PRD states it.
+- INV-10 — Writes are named: This epic shall keep the rule as the PRD states it.
 - INV-14 — A gap is a person's, and a closed gap leaves: This epic shall keep the rule as the PRD states it.
+- INV-15 — A draft is called a draft: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -36,14 +37,13 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 - KNWPCK-CAP-5: IF a repository has moved past a pack's recorded version, THEN the product shall fail its check and name the next step. (E05)
 - E05-L01 (PRD `E05` line 1): This epic shall meet line 1 of `E05` as the PRD states it. ← KNWPCK-CAP-5
-- E05-L02 (PRD `E05` line 2): This epic shall meet line 2 of `E05` as the PRD states it. ← KNWPCK-CAP-5
 - E05-L03 (PRD `E05` line 3): This epic shall meet line 3 of `E05` as the PRD states it. ← KNWPCK-CAP-5
 - E05-L04 (PRD `E05` line 4): This epic shall meet line 4 of `E05` as the PRD states it. ← KNWPCK-CAP-5
 - E05-L05 (PRD `E05` line 5): This epic shall meet line 5 of `E05` as the PRD states it. ← KNWPCK-CAP-5
 
 ## Done when
 
-- On a fixture for each reader the check exits 0, then 1 after one version moves, with the message of INV-8, and 2 on an unreadable config (PRD `E05`).
+- on a fixture for each reader the check exits 0, then 1 after one version moves, with the message of INV-8; and it exits 2 on an unreadable registry. (PRD `E05`)
 
 ## Boundaries
 

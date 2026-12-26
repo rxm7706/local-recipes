@@ -124,7 +124,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - KNWPCK-CAP-3: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
 - KNWPCK-CAP-4: The product shall read where a repository holds each version, from lock files, manifests and keyed files. (E04)
 - KNWPCK-CAP-5: IF a repository has moved past a pack's recorded version, THEN the product shall fail its check and name the next step. (E05)
-- KNWPCK-CAP-6: The product shall give a procedure and a command that show what moved and bring a pack up to date. (E06)
+- KNWPCK-CAP-6: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
 - KNWPCK-CAP-7: The product shall ship a skill that teaches an agent to lay, check and refresh packs. (E07)
 - KNWPCK-CAP-8: WHEN a person asks for pages, the product shall write a catalog, a page for each card and a page for each snapshot. (E08)
 - KNWPCK-CAP-9: The product shall list each tool that a repository uses beside the pack that covers it, or none. (E09)

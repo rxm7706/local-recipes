@@ -38,7 +38,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- The laid skill passes the specification's validator and the card rules, and in a watched session on each of Claude Code, Cursor and Antigravity the harness lists the skill and a fixture pack (PRD `E07`, ruling 18).
+- the laid skill passes the specification's validator and the product's own rules for a card; and in a watched session on each of Claude Code, Cursor and Antigravity, each on the operator's ask, the harness lists the skill and a fixture pack (ruling 18). (PRD `E07`)
 
 ## Boundaries
 

@@ -1,7 +1,7 @@
 ---
 id: 2
 type: story
-title: "`new` refuses before it writes"
+title: "`new` refuses before it writes, and takes what the person gives"
 parent: epic-knowledge-packs-lay-a-new-pack-from-one-command
 covers: [KNWPCK-CAP-3, E03-L01, E03-L02]
 invariants: [INV-10]
@@ -13,20 +13,20 @@ risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
 ---
 
-# `new` refuses before it writes
+# `new` refuses before it writes, and takes what the person gives
 
 ## Description
 
-A pack of the name, a name that cannot be formed or is over 64 characters, or a config that would not parse after the new block each end the run with exit 2 and nothing written; a failure after the pack folder is made removes it.
+A pack of the name, a name that cannot be formed or is over 64 characters, or a config that would not parse after the new block each end the run with exit 2 and nothing written; a failure after the pack folder is made removes it. The name, owner, refresh mode and snapshot file name are taken where given.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A second run of the same name writes nothing; names of punctuation alone and of 80 characters are refused; `C++` gives `c-knowledge`; a forced failure after the folder leaves no folder.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A second run of the same name writes nothing; names of punctuation alone and of 80 characters are refused; `C++` gives `c-knowledge`; a forced failure after the folder leaves no folder; a given name, `--owner`, `--refresh` and `--snapshot` each appear in the laid files.
 
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-lay-a-new-pack-from-one-command/epic-knowledge-packs-lay-a-new-pack-from-one-command.md
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E03`, lines 1, 2
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions, `knowledge-packs:AD-9`, `knowledge-packs:AD-10`
-- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-9`, `knowledge-packs:AD-10`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
 - design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

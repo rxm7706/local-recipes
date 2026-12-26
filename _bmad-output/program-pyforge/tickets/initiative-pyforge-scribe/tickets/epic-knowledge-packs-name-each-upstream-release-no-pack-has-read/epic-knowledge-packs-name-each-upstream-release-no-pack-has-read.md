@@ -8,7 +8,7 @@ sources: [docs/dreams/knowledge-packs.md, _bmad-output/program-pyforge/tickets/i
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md]
 after: []
 refined: true
-risk: low
+risk: medium
 ---
 
 # Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
@@ -38,7 +38,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 ## Done when
 
-- On a recorded answer the command names the pack, its version and the newer release; with the network cut it exits 2 (PRD `E11`).
+- on a recorded upstream answer the command names the pack, its recorded version and the newer release; with the network cut it exits 2 and names what it could not read. (PRD `E11`)
 
 ## Boundaries
 
