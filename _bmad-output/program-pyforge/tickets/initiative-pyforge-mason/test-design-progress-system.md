@@ -69,7 +69,7 @@ guidance this is reported once and the run continues without invoking the MCP to
 Open Questions, Assumptions); ARCHITECTURE-SPINE.md Invariants & Rules (AD-1 through AD-16,
 AD-25, AD-26); `tickets.toml` (Overview, Requirements Inventory, FR Coverage Map, Epic List, full
 Epic 6/12/13/14 bodies, Canopy/Operating-model obligations, Validation/Reconciliation notes);
-`sprint-status-ledger.yaml` (61 stories, all `done` except `14-1` = `backlog`);
+the Story statuses (61 stories, all `done` except `14-1` = `backlog`);
 `deferred-work-ledger.md` (60+ open findings scanned for risk-relevant, currently-true gaps);
 the machine-generated `test-architecture.md` baseline (39 test files, story-coverage matrix) for
 cross-reference only, not reproduced here; `pyforge-mason/tests/` tree (50 test files across

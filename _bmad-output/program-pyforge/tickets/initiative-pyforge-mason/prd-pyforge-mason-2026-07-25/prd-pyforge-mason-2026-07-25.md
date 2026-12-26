@@ -35,9 +35,9 @@ FR-1 … FR-64 since 2026-11-10, the later ones registered in the dated Currency
 
 It builds on, and does not duplicate: the product brief and its addendum
 (`../brief-pyforge-mason-2026-07-25/`), the two research reports
-(`../research/`), and the adopted brownfield kernel
-`spec-packaging-factory/SPEC.md`, which governs the existing conda-forge-expert surface Mason
-delegates to.
+(`../research/`), and the adopted brownfield kernel, the packaging-factory
+capabilities that Mason's initiative ticket carries (`../initiative-pyforge-mason.md`, MASON-CAP-23 to
+MASON-CAP-26), which govern the existing conda-forge-expert surface Mason delegates to.
 
 **§10 is the load-bearing section.** It records D-1, the wrap-vs-build decision this PRD exists to
 resolve, plus eight subsidiary decisions. Downstream work that contradicts a D-record is a defect,
@@ -1883,7 +1883,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 

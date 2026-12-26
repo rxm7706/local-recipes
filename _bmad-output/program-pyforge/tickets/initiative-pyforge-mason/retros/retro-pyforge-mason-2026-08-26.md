@@ -5,7 +5,7 @@ project: pyforge-mason
 created: "2026-08-26"
 updated: "2026-08-26"
 scope: "Epics 1-11 completion arc, 2026-08-02 through 2026-08-26 (station complete per fleet ledger 2026-08-21)"
-evidence: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-mason (54 commits, 2026-08-09..2026-08-26); sprint-status-ledger.yaml (50/50 stories done); as-built tree src/shared/packages/pyforge-mason/"
+evidence: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-mason (54 commits, 2026-08-09..2026-08-26); the Story statuses (50/50 stories done); as-built tree src/shared/packages/pyforge-mason/"
 ---
 
 # Retrospective — pyforge-mason close-out (2026-08-26)
