@@ -107,12 +107,12 @@ def test_each_numbered_step_has_verified_pass(runbook_text: str) -> None:
 
 
 def test_verified_pass_blocks_name_owner_command_exit(runbook_text: str) -> None:
-    blocks = re.findall(
-        r"\*\*Verified pass.*?\*\* owner \*\*(\w+)\*\* \|.*?exit \*\*(\d+|0)\*\*",
-        runbook_text,
-        re.DOTALL,
-    )
-    assert len(blocks) >= 9, f"expected at least 9 Verified pass blocks with owner/exit, found {len(blocks)}"
+    """Each block, from its heading to its evidence, names an owner and the exit code of what the owner ran."""
+    blocks = [block.split("evidence:", 1)[0] for block in runbook_text.split("**Verified pass")[1:]]
+    assert len(blocks) >= 9, f"expected a Verified pass block for each of the nine steps, found {len(blocks)}"
+    named = re.compile(r"\):\*\* owner \*\*\w+\*\*.*?\|.*?\bexit\s+\*\*\d+\*\*", re.DOTALL)
+    silent = [block.splitlines()[0] for block in blocks if named.search(block) is None]
+    assert silent == [], f"Verified pass blocks that name no owner or no exit code: {silent}"
 
 
 def test_next_rehearsal_argv_matches_next_rehearsal_argv_constant(runbook_text: str) -> None:
