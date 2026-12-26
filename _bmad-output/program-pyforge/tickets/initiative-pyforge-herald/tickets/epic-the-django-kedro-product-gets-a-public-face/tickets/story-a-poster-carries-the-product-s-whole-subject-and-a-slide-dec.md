@@ -30,5 +30,5 @@ Verify: the poster meets each floor of `infographic-standard.md`, measured as th
 
 ## Notes
 
-- gated: the product's name (operator ruling 5 of docs/dreams/django-kedro.md: "A new brand, not `django-kedro`. None is chosen."); the poster's masthead and file name carry it
+- gated: the operator's word; the poster's masthead and file name carry the product's name, PyForge Pipeline Workbench (operator rulings 65 to 68 of docs/dreams/django-kedro.md), and no trademark search has cleared it yet
 - the poster joins the Pages gallery only if the operator says so (the epic's open question)

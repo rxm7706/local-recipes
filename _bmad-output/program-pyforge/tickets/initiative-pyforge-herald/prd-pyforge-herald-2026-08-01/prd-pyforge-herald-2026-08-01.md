@@ -2180,6 +2180,11 @@ operator lifts that. Stories 76.1 and 76.5 do not wait: the ledger holds no name
 `django-kedro` and say that it is one. `presentations/django-kedro/` does not exist yet. The product is itself a plan:
 its Dream reads `dreamt`.
 
+**Added 2026-12-25: the product has its name.** It is PyForge Pipeline Workbench, and its package is
+`pyforge-pipeline-workbench` (operator rulings 65 to 68 of the product's Dream). No trademark search has cleared it
+yet. Stories 76.2, 76.3 and 76.4 stay blocked until the operator lifts that. What the pages of Story 76.5 call the
+product is an open question on Epic 76.
+
 ### Feature Group 18: The django-kedro product's public face (registered 2026-12-24)
 
 This group is new: Group 9 holds the versions of a deck's exports, Group 16 what herald's outputs may say, and Groups
@@ -2212,7 +2217,7 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
 - The currency check holds this deck to fewer rules than a station's. `scripts/deck_currency.py` judges ledger rows,
   cited paths, structural marks, cited capabilities and history markers only for a folder whose name starts with
   `pyforge-` (lines 785, 886 and 1135); for any other it judges the cited commands and the stamps. So the present tense
-  of this deck's prose is a reviewer's to read. Story 76.2, which waits on the name.
+  of this deck's prose is a reviewer's to read. Story 76.2, which waits for the operator's word.
 
 **FR-18.3: The poster meets the standard and is the source of the Infographic Deck** ← HERALD-CAP-68
 - The poster is one self-contained page in six act bands, written from the ledger. It meets each floor of
@@ -2223,7 +2228,7 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
 - `deck-trio django-kedro --deck` derives the Infographic Deck from the poster, and a second run writes nothing.
 - The poster does not join the infographic gallery or the deck families on the Pages site.
   `docs-site/src/content/site.yml` lists ten PyForge posters by name, and whether this one joins them is the operator's
-  open question on the epic. Story 76.3, which waits on the name.
+  open question on the epic. Story 76.3, which waits for the operator's word.
 
 **FR-18.4: The summary and the export set carry the product's own figures** ← HERALD-CAP-68
 - The executive summary and the three Marp sources tell the deck's story. `deck-export django-kedro --format all` writes
@@ -2234,7 +2239,7 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
   unit's rows. The band of every other deck stays as it is, that of `pyforge-unifying-strategy` among them.
 - A second `herald deck sync-all --slug django-kedro` reports the deck `unchanged`, and
   `python -m pyforge.herald.deck_versions` exits 0. Publishing the deck and the poster to claude.ai stays the operator's
-  act (FR-16.4) and is no part of the Story. Story 76.4, which waits on the name.
+  act (FR-16.4) and is no part of the Story. Story 76.4, which waits for the operator's word.
 
 **FR-18.5: Two docs pages and a dossier entry explain the product and its plan** ← HERALD-CAP-68
 - The docs site gains one explanation of what the product is and why it is wanted, and one how-to for reading its
@@ -2244,7 +2249,8 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
   dossier already has: HERALD-CAP-64 closes the list, and
   `test_55_1_the_sections_are_the_cutover_the_spine_the_eight_stations_and_what_is_verified` in
   `tests/unit/test_dossier_structure.py` holds it closed.
-- No page and no entry types a count, and each calls `django-kedro` a working name.
+- No page and no entry types a count. Each names the product as the answer to the open question of Epic 76 on its name
+  says.
 - `pixi run -e site pages-check` exits 0 on a build that holds both pages and the entry, and
   `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0. Story 76.5.
 
@@ -2260,8 +2266,8 @@ to one other deck. FR-12.6 stands: the dossier gains an entry and no section. No
 
 **ONE FR space now Feature Groups 1–12 and 14–18** (FR-18.6 is the next free id in Group 18).
 
-**Open, the operator's.** The product's name, which three of the five Stories wait on, and whether the poster joins the
-gallery and the deck families on the Pages site.
+**Open, the operator's.** Whether a page may show the product's name before a trademark search has cleared it (an open
+question on Epic 76), and whether the poster joins the gallery and the deck families on the Pages site.
 
 **Content changed:** this section added (Feature Group 18, FR-18.1..FR-18.5) and `updated:`. No FR renumbered, amended
 or removed. The spine's section of this date says what the group asks of its decisions. § Success Metrics is unchanged:

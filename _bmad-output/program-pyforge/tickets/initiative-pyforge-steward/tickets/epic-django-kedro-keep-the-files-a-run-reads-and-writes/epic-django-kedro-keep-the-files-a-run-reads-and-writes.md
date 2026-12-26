@@ -99,7 +99,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
 - Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
 - Parked: OKR-3 — named only in the measure of OKR-13.
-- Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
+- Waits on the trademark search for the product's name because: the PRD's decision *Name* has the name cleared before the first code. The name is chosen (rulings 65 to 68).
 - Source conflict: INV-30 asks each refusal for one next act, and `django-kedro:AD-21` has the refusal of an input without a version offer two answers, to import a file or to mark a cache.
 - Source conflict: PRD `E19` line 12 has an owner order each prune, while `django-kedro:AD-34`, the design's sketch of a pruned version and the test design's handoff (`P1-017`) speak of a standing rule that removes versions by itself.
 - Source conflict: INV-14 and `P0-026` ask the refusals against each backend, with a project that writes another's name into its own catalog; release Run has the `file` backend alone and no class that names a dataset (`django-kedro:AD-35`, `E04`). Files are tried here, and `E04` runs them again on rows.

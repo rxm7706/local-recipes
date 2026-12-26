@@ -545,28 +545,70 @@ read a sample of them. Nobody read in full those that came after that reading; a
 them in the tree by their words. No reviewer read the renamed files: the check was the mapping back and the tools. The
 lead session did not read every Story word by word.
 
+## Rulings 65 to 68, the product's name, 2026-12-25
+
+The operator named the product after the change above had landed. This section says what was ruled, what the documents
+now say, and what is left.
+
+**What was ruled.**
+
+- Ruling 65: the package is `pyforge-pipeline-workbench`. The prefix `pyforge-` is the estate's brand, and every
+  product's package carries it. The lead session reads this as changing ruling 5, which asked for a new brand.
+- Ruling 66: the product's folder is `src/domains/pyforge-pipeline-workbench/`, and a release's tag is
+  `pyforge-pipeline-workbench-YYYY.M.D`. The rule holds for every product.
+- Ruling 67: the command that a person types is the package's name.
+- Ruling 68: in a title and on a page the name is PyForge Pipeline Workbench.
+
+**What the documents now say.** The PRD is version 1.11.0, the spine 1.4.0, the design 1.3.0 and the stress test
+1.3.4. The PRD moves the name to its settled rows and keeps an open row for what is left. Its check of INV-21 now says
+what the name review has to look at. The spine writes the name, the folder and the command. `django-kedro:AD-1` gains
+two rules on the product's own names: the import names stand outside the estate's `pyforge` namespace, and the
+product's command is no sub-command of the estate's. They are the lead session's instruction and no ruling, and the
+architect confirms them. The design writes the ruled form in every sentence in which the product acts. The test design
+names the product and the new versions. The stress test notes the name at its head and keeps its body. The naming study
+gains a section on the ruled name. Steward's Dream has an entry of this date, [*Every product's package, folder and
+release tag carry the brand's
+prefix*](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--every-products-package-folder-and-release-tag-carry-the-brands-prefix),
+with what holds for every product.
+
+**What is not ruled.**
+
+- The name of the client's package, the names under which the two packages are imported, and which of the two brings
+  the command. The spine asks the architect, before the first code Story.
+- How the design's brand slot, drawn for a name of 5 to 11 letters, holds a name of 24, and whether a sentence on a
+  page may use a shorter form. The design asks both. Its sketches keep `[NAME]` until each is redrawn (ruling 46).
+
+**What is not checked.** No trademark register and no domain was searched, so nobody can say yet that the name meets
+INV-21. The lead session's lookups of 2026-12-25 found the package name free on PyPI, conda-forge and npm, the bare
+name `pyforge` taken on PyPI by another author. A web search that day found no trademark record for "PyForge" and no
+product called "Pipeline Workbench", which is no clearance. None of this was repeated for this record. It says what was
+found on that day, and it reserves nothing.
+
+> **To be added by the lead session:** how this change was reviewed, and what ran on it.
+
 ## What other files owe
 
 The review's edits stayed inside the PRD and the spine. On 2026-12-25 the documents, steward's ticket and its
-epics took over most of what their rows listed, and what of rulings 43 to 64 touches them (the three sections
-above). The rows on the design and on the reference project's `orchestration/definitions.py` are those of the
-close-out, the row on atlas now names its Story, and the other rows are rewritten. The Notes of steward's ticket
+epics took over most of what their rows listed, and what of rulings 43 to 68 touches them (the four sections
+above). The row on the reference project's `orchestration/definitions.py` is that of the close-out, the row on atlas
+now names its Story, herald's row is new, and the other rows are rewritten. The Notes of steward's ticket
 and of the epics hold the open questions that came with the Stories, and the rows of the PRD, the spine and the design
 do not repeat them. Nor do they repeat what a document owes for a *Source conflict* of the epics' Notes; the row on the
 epics names those. What each file still owes:
 
 | File | Owner | What is needed |
 |---|---|---|
-| The PRD | Product manager | Version 1.10.0 carries rulings 43 to 64. Still open: `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4, which each need a numbered line before an epic can hold them |
-| The spine | Architect | Version 1.3.0 carries rulings 43 to 64. Still open: what the estate's own runner waits for (a row of its *Open questions*); where the check of INV-23 runs and where its list is kept; what starts the product's test lanes in this repository; the six seams that the test design asks for; the store trial stands before `E04`, and `E02`, a release earlier, needs its answer (`django-kedro:AD-20`); whether a change of a repository address needs a sign-in of the last 10 minutes (`django-kedro:AD-43`) |
-| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.2.0 carries rulings 44, 46 and 47, and its one page is rendered from it. Still open: each sketch, when its epic is taken up (ruling 46); the look, a second time, at the first real page of `E16` (ruling 47); the end of a session against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; when `E01` and `E02` are taken up, a place that names the hosts a run could not reach and a state for the supervisor's old heartbeat |
-| The stress test | Product manager | Nothing owed: version 1.3.3 points its rows on the hook and on the stop rules to the PRD, marks its row on standing alone as answered in part, and its page is rendered from it. It is a dated text whose body stands as written, its sentences on a public repository of the product and on code built in a private repository included |
-| The test design | Test architect | It carries rulings 43 to 64. Still open: what the estate's own runner waits for, which the operator decides; how one virtual machine serves as a runner and as the machine with no route to a network, when the runner comes (ruling 59); who runs the second machine; what "the estate's own load" is; who builds the load seeder in release Run; a scenario for a project that was registered before any fetch; an estimate of the effort |
-| Steward's ticket | Product owner | The ticket carries rulings 43 to 64, PRD 1.10.0 and spine 1.3.0, and its memlog and the rules of the ledger's modes record what the new rulings change. The capabilities companion needed no change. Still open before the first code: the product's name; the address for security reports, with the time for an answer; where the check of INV-23 runs and where its list is kept, all three the operator's, the last with the architect; and, from steward, what starts the product's test lanes and whether the product's lock may carry the test environments. Still open before the trials: whether the rows that read the host, reach for other hosts, fill a disk, flood or fork may run on the workstation (the operator). Still open later: what the estate's own runner waits for, where outside changes are taken, where the packages are published, and, before the root of record moves, where the public source stands from then on and which mode the ledger rows take (all the operator's). The Notes hold the rest, each with its person and its moment. In the companion, `P1-033` stands in no block, because no numbered line of the PRD holds the short lane, and some older scenarios are missing from blocks whose PRD lines they cite. The ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
-| The trials epic and the four Run epics | Product owner | They carry their requirement lines and 90 Stories, and the trials epic carries ruling 60. No Story is refined and none has a plan. Still open: Story 174.1, the first code, is blocked until the operator names the product, and it needs the other answers that the row above lists before the first code. With it the ticket's `surface:` gets the product's folder. Before Story 174.2 steward sets up the virtual machine and marks it as disposable. Before Story 178.1 the owner of Epic 178 says which fields of a catalog entry count as its path. The operator looks a second time at the first real page, Story 177.5 (ruling 47), and says whether Epic 177's risk is raised for Story 177.3, where the test design scores the risk of a secret that reaches a reader at 9. In 21 lines, *Source conflict*, the Notes name two documents that say different things: the Stories follow the PRD, or a ruling where one speaks, unless a Note there says otherwise, and whoever keeps the other document brings it into line or says why not. What a line leaves to a later epic is marked in the Notes as parked or not carried here |
+| The PRD | Product manager | Version 1.11.0 carries rulings 43 to 68. Still open: the trademark search on the product's name, which is the operator's and due before the first code; `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4, which each need a numbered line before an epic can hold them |
+| The spine | Architect | Version 1.4.0 carries rulings 43 to 68. Still open: the name of the client's package, the import names of both packages, which of them brings the command, and the lead session's two rules on the product's own names (`django-kedro:AD-1`), all before the first code Story; what the estate's own runner waits for (a row of its *Open questions*); where the check of INV-23 runs and where its list is kept; what starts the product's test lanes in this repository; the six seams that the test design asks for; the store trial stands before `E04`, and `E02`, a release earlier, needs its answer (`django-kedro:AD-20`); whether a change of a repository address needs a sign-in of the last 10 minutes (`django-kedro:AD-43`) |
+| The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.3.0 carries rulings 44, 46, 47 and 68, and its one page is rendered from it. Still open: how the brand slot holds the product's name, and whether a sentence on a page may use a shorter form, which is the operator's to say; each sketch, when its epic is taken up (ruling 46); the look, a second time, at the first real page of `E16` (ruling 47); the end of a session against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; when `E01` and `E02` are taken up, a place that names the hosts a run could not reach and a state for the supervisor's old heartbeat |
+| The stress test | Product manager | Nothing owed: version 1.3.4 says at its head that the name is chosen, points its rows on the hook and on the stop rules to the PRD, marks its row on standing alone as answered in part, and its page is rendered from it. It is a dated text whose body stands as written, its sentences on a public repository of the product and on code built in a private repository included |
+| The test design | Test architect | It carries rulings 43 to 68. Still open: what the estate's own runner waits for, which the operator decides; how one virtual machine serves as a runner and as the machine with no route to a network, when the runner comes (ruling 59); who runs the second machine; what "the estate's own load" is; who builds the load seeder in release Run; a scenario for a project that was registered before any fetch; an estimate of the effort |
+| Steward's ticket | Product owner | The ticket carries rulings 43 to 68, PRD 1.11.0 and spine 1.4.0, and its memlog and the rules of the ledger's modes record what the new rulings change. The capabilities companion needed no change. Still open before the first code: the trademark search on the product's name; the address for security reports, with the time for an answer; where the check of INV-23 runs and where its list is kept, all three the operator's, the last with the architect; from the architect, the name of the client's package and the import names; and, from steward, what starts the product's test lanes and whether the product's lock may carry the test environments. Still open before the trials: whether the rows that read the host, reach for other hosts, fill a disk, flood or fork may run on the workstation (the operator). Still open later: what the estate's own runner waits for, where outside changes are taken, where the packages are published, and, before the root of record moves, where the public source stands from then on and which mode the ledger rows take (all the operator's). The Notes hold the rest, each with its person and its moment. In the companion, `P1-033` stands in no block, because no numbered line of the PRD holds the short lane, and some older scenarios are missing from blocks whose PRD lines they cite. The ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
+| The trials epic and the four Run epics | Product owner | They carry their requirement lines and 90 Stories, and the trials epic carries ruling 60. No Story is refined and none has a plan. Still open: Story 174.1, the first code, is still marked blocked, and only the operator lifts that. The mark said that the product had no name; the operator has named it, and the mark now waits for the trademark search. The Story also needs the other answers that the row above lists before the first code. With it the ticket's `surface:` gets the product's folder. Before Story 174.2 steward sets up the virtual machine and marks it as disposable. Before Story 178.1 the owner of Epic 178 says which fields of a catalog entry count as its path. The operator looks a second time at the first real page, Story 177.5 (ruling 47), and says whether Epic 177's risk is raised for Story 177.3, where the test design scores the risk of a secret that reaches a reader at 9. In 21 lines, *Source conflict*, the Notes name two documents that say different things: the Stories follow the PRD, or a ruling where one speaks, unless a Note there says otherwise, and whoever keeps the other document brings it into line or says why not. What a line leaves to a later epic is marked in the Notes as parked or not carried here |
 | The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
 | The reference project's station, atlas | Atlas | A chain of its own for the hook in the reference project (ruling 51): the hook in its lock and settings, its marks and its run counter. Story 177.10 waits on it, and no Story of atlas is minted yet |
-| The Dream, `docs/dreams/django-kedro.md` | Lead session | Nothing owed: it carries rulings 60 to 64 |
+| The Dream, `docs/dreams/django-kedro.md` | Lead session | Nothing owed: it carries rulings 60 to 68 |
+| Herald's Epic 76 and its texts on this product | Herald | They still say that the product has no name: the epic's Notes, Stories 76.2 to 76.5, *Feature Group 18* of herald's PRD and `HERALD-CAP-68`. Stories 76.2, 76.3 and 76.4 carry a blocked mark for that reason, and only the operator lifts a mark |
 | The cutover ledger | Steward | The unit's rows read `A-only` with the expiry `flip` until the root of record moves (ruling 57). The folder moves as it is (ruling 64), and no mode names a move. The expiry raises the question of the rows' mode at the flip. Steward's ticket asks the operator which mode and which expiry they take, before the root of record moves |
 
 ## What was not checked

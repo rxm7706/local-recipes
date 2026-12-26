@@ -2,7 +2,7 @@
 title: "[NAME]: working backwards from the first public release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.3.3
+version: 1.3.4
 status: draft
 created: "2026-12-23"
 updated: "2026-12-25"
@@ -16,8 +16,8 @@ sources:
 
 # [NAME]: working backwards from the first public release
 
-> This tests a product idea, as of 2026-12-23. Nothing here is built. `[NAME]` stands for a name that is not
-> chosen. Both quotes in the press release are invented for the test; nobody said them. Kedro is a mark of LF
+> This tests a product idea, as of 2026-12-23. Nothing here is built. `[NAME]` stands for a name that was not
+> chosen then. Both quotes in the press release are invented for the test; nobody said them. Kedro is a mark of LF
 > Projects, and this product is not affiliated with or endorsed by LF Projects or the Kedro project. Facts come
 > from four research digests of 2026-12-23, which name the public pages linked here; those pages were not
 > re-opened for this document. The seed is [the Dream](../../../../../../docs/dreams/django-kedro.md).
@@ -27,6 +27,10 @@ sources:
 > run button and the reporting hook ship together (11); a run started elsewhere reports through a hook and only
 > loads from the store (11 and 12); the licence is Apache-2.0 (13); and the operator holds the right to build on
 > the concept (26). Ruling 14 names the first customer: the estate's own Kedro work.
+>
+> **Read on 2026-12-25.** The name is chosen: the package is `pyforge-pipeline-workbench` (ruling 65), and in a
+> title and on a page the product is PyForge Pipeline Workbench (ruling 68). This text stands as written and
+> keeps `[NAME]`. No trademark register has been searched.
 >
 > A rendered copy stands beside this file: [prfaq-django-kedro.html](prfaq-django-kedro.html).
 
@@ -355,7 +359,7 @@ disciplined and keep the product off ground that schedulers and trackers already
 
 | Question | Who | By when |
 |---|---|---|
-| What is the product called? | Operator | Before any public page |
+| What is the product called? | Operator | Answered after this test: rulings 65 and 68 |
 | Which licence? | Operator | Before the product's first commit |
 | Is project code trusted, and what isolates a run? | Architect proposes, operator rules | Before architecture |
 | Who is the first customer, and will three teams commit? | Analyst | Before the run engine is built |
