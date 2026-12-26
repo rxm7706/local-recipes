@@ -9,6 +9,7 @@ refined: true
 hitl: true
 risk: medium
 flag-exempt: no-new-user-surface   # the repository runs an installed command on itself; a session starts only on the operator's ask
+surface: ["docs/governance/knowledge-packs.toml", "docs/governance/knowledge-proofs.toml", "docs/reference/knowledge/**", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # a proof run asks a pack's questions with and without the pack

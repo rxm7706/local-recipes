@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # one setting of the skill compiler, and the block it renders in an instruction file
+surface: ["_bmad/custom/config.toml", "AGENTS.md", "scripts/v6_planning_path_baseline.toml", ".agents/skills/.export-manifest.json", ".agents/skills/pyforge-*/*/pyforge-*/context-snippet.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the skill block of `AGENTS.md` names the neutral folder

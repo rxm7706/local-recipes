@@ -9,6 +9,7 @@ refined: true
 hitl: true
 risk: medium
 flag-exempt: docs-only   # a how-to, marks and corrections in documentation, and one setting of a config file
+surface: ["docs/how-to/refresh-a-knowledge-pack.md", "docs/how-to/README.md", "docs/map.yaml", "docs/MAP.md", "docs/governance/knowledge-packs.toml", ".agents/skills/*-knowledge/references/**", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the runbook, one set of marks, and the pages the check found behind

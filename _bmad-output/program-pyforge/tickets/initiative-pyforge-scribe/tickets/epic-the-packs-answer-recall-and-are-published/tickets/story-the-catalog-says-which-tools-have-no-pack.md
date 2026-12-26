@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # rows in two tracked files and more lines of a generated page
+surface: ["scripts/knowledge_tools*.py", "tests/scripts/test_knowledge_tools*.py", "tests/scripts/scripts-lib-test.txt", "docs/governance/knowledge-tools*", "docs/governance/knowledge-packs.toml", ".agents/skills/*-knowledge/pack.toml", "docs/reference/knowledge/**", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the catalog says which tools have no pack

@@ -9,6 +9,7 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # a group in a governance list and one file removed
+surface: ["docs/governance/estate-skills.toml", ".claude/.headroom_wrap_settings.lock", ".gitignore", "tests/scripts/test_skill_lock_check.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the estate's list names the knowledge packs

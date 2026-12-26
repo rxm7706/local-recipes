@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -4145,6 +4145,14 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 ## Currency reconciliation — 2026-12-25 (the shared page's raised bar)
 
 *Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that the operator asked for the raised bar to be written once for every product, from the station Dream's entry of that date, "The raised bar is written once, and every product follows it", and the ticket gains one Constraints line: every product follows the shared page, builds no Story of its first release before its level 1 holds, and none of a later release before that release's plan is revisited. No capability is minted, so this PRD registers no FR.
+
+**FR space:** unchanged. FR-91 is the next free id.
+
+**Content changed:** this section and `updated:`.
+
+## Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)
+
+*Chain-currency cascade (spec -> PRD).* 2026-12-26: the initiative memlog records the operator's "merge pr 54" and "Add them here", from the station Dream's entry of that date, "Two rules a Story needs before it can be dispatched". The ticket's Constraints line on the shared page stops saying its earlier wording is awaited, and this station's pack Stories gain surfaces. No requirement of this PRD is added, changed or retired.
 
 **FR space:** unchanged. FR-91 is the next free id.
 

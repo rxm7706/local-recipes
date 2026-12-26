@@ -2387,6 +2387,22 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
 ]
+"181" = [  # The estate knows the knowledge packs (STEWRD-CAP-216) (STEWRD-CAP-216), added 2026-12-26.
+  "docs/how-to/refresh-the-estate.md",
+  "scripts/harness_live_probe.py",
+  "tests/scripts/test_harness_live_probe.py",
+  "docs/how-to/configure-your-coding-agent.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "docs/governance/estate-skills.toml",
+  ".claude/.headroom_wrap_settings.lock",
+  ".gitignore",
+  "tests/scripts/test_skill_lock_check.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+]
 
 [dispatch]
 max_parallel = 1

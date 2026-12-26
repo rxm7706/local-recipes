@@ -797,6 +797,9 @@ verify_commands = [
   "src/shared/packages/pyforge-scribe/docs/**",
   "src/shared/packages/pyforge-steward/docs/**",
   "tests/scripts/test_docs_github_workflows.py",
+  # Every registered page is read, and the documentation currency checks fail (spec-pyforge-doctor CAP-84) (DOCTOR-CAP-84), added 2026-12-26.
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-result.md",
 ]
 "60" = [  # The documentation refresh's deferred rows close (spec-pyforge-doctor CAP-84, CAP-2, CAP-3), added 2026-11-18.
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md",
@@ -923,6 +926,29 @@ verify_commands = [
   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py",
   "tests/scripts/scripts-lib-test.txt",
   "tests/scripts/test_fleet_picture_deck_currency.py",
+]
+"90" = [  # A watch names an upstream release no pack has read (DOCTOR-CAP-116) (DOCTOR-CAP-116), added 2026-12-26.
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py",
+  "src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json",
+  "src/shared/packages/pyforge-doctor/tests/unit/**",
+  "src/shared/packages/pyforge-doctor/tests/meta/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md",
+  ".agents/skills/pyforge-doctor/0.1.8/**",
+  ".agents/skills/pyforge-doctor/skill-brief.yaml",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "docs/how-to/pixi-tasks.md",
+  "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
 ]
 
 # dispatch (Story 102.1 / spec-pyforge-marshal CAP-161), added 2026-10-15: a re-landing reuses this station's own
