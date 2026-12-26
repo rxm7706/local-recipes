@@ -80,8 +80,6 @@ These guides map the internal PyForge scripts to their corresponding human opera
 |-----------------|----------|-------|
 | `README.md` § Quick start, § Building, § Pixi tasks, § GitHub Actions | [`docs/tutorials/getting-started.md`](tutorials/getting-started.md) + [`docs/how-to/`](how-to/) | README links to these pages |
 | `docs/reference/developer-guide.md` (mixed) | Split across tutorials, how-to, and reference | Reference file retains formats + config |
-| `docs/reference/antigravity-developer-startup.md` | [`docs/how-to/antigravity-developer-startup.md`](how-to/antigravity-developer-startup.md) | Redirect stub at old path |
-| `docs/reference/manticore-studio.md` | [`docs/how-to/manticore-studio.md`](how-to/manticore-studio.md) | Redirect stub at old path |
 | `docs/explanation/enterprise-deployment.md` §1 procedural steps | [`docs/how-to/air-gapped-mirror-setup.md`](how-to/air-gapped-mirror-setup.md) | Explanation doc retains architecture rationale |
 
 ## Per-file classification: `docs/reference/`
@@ -114,25 +112,11 @@ The hand-classified files of `docs/reference/`, and the ones that moved out of i
 | [`enterprise-deployment.md`](explanation/enterprise-deployment.md) | Architecture rationale | Air-gap + Artifactory deployment design (procedural §§ 1–4 flagged for How-to split in Story 22.5, done; §1 "What actually deploys", the mirror-provisioning checklist, and JFROG_API_KEY Pattern D refreshed from the marshal binders in Story 23.2; the whole page re-verified 2026-11-17) |
 | [`airgap-distribution-contract.md`](explanation/airgap-distribution-contract.md) | Architecture rationale | Mason air-gap distributable contract ("socket, not installer") |
 
-`mcp-server-architecture.md` keeps a redirect stub at its former `docs/reference/` path.
-`enterprise-deployment.md` and `airgap-distribution-contract.md` do not: their stubs were
-deleted (Story 23.2) once their inbound references pointed at `docs/explanation/`.
-
-### Redirect stubs still at the old `docs/reference/` paths
-
-| Stub | Kind | Points at |
-|------|------|-----------|
-| [`antigravity-developer-startup.md`](reference/antigravity-developer-startup.md) | Redirect stub (Story 22.5) | [`how-to/antigravity-developer-startup.md`](how-to/antigravity-developer-startup.md) |
-| [`manticore-studio.md`](reference/manticore-studio.md) | Redirect stub (Story 22.5) | [`how-to/manticore-studio.md`](how-to/manticore-studio.md) |
-| [`mcp-server-architecture.md`](reference/mcp-server-architecture.md) | Redirect stub (Story 22.4) | [`explanation/mcp-server-architecture.md`](explanation/mcp-server-architecture.md) |
-
 ### Split or relocated
 
 | File | Classification | Result |
 |------|----------------|--------|
 | [`developer-guide.md`](reference/developer-guide.md) | Reference (split) | Formats, platform matrix, config reference only; pointers to tutorials/how-to |
-| [`antigravity-developer-startup.md`](how-to/antigravity-developer-startup.md) | How-to | Moved; redirect stub at old `reference/` path |
-| [`manticore-studio.md`](how-to/manticore-studio.md) | How-to | Moved; redirect stub at old `reference/` path |
 
 ## Per-file classification: `src/platform/` (Estate Alignment)
 
@@ -196,7 +180,6 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/air-gapped-mirror-setup.md`](how-to/air-gapped-mirror-setup.md) | fleet | authored |
 | [`how-to/antigravity-developer-startup.md`](how-to/antigravity-developer-startup.md) | fleet | authored |
 | [`how-to/bootstrap-a-machine-with-steward.md`](how-to/bootstrap-a-machine-with-steward.md) | steward | authored |
-| [`how-to/build-a-story-on-the-bmad-v7-execution-branch.md`](how-to/build-a-story-on-the-bmad-v7-execution-branch.md) | steward | authored |
 | [`how-to/configure-your-coding-agent.md`](how-to/configure-your-coding-agent.md) | scribe | authored |
 | [`how-to/cut-over-to-bmad-v7.md`](how-to/cut-over-to-bmad-v7.md) | steward | authored |
 | [`how-to/deploy-the-docs-site-to-github-enterprise-pages.md`](how-to/deploy-the-docs-site-to-github-enterprise-pages.md) | herald | authored |
@@ -254,7 +237,6 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`reference/agent-instruction-notes.md`](reference/agent-instruction-notes.md) | scribe | authored |
 | [`reference/agent-memory-lifecycle.md`](reference/agent-memory-lifecycle.md) | fleet | authored |
 | [`reference/agents-md-on-trigger.md`](reference/agents-md-on-trigger.md) | scribe | authored |
-| [`reference/antigravity-developer-startup.md`](reference/antigravity-developer-startup.md) | fleet | pointer |
 | [`reference/bmad-estate-llms-full.md`](reference/bmad-estate-llms-full.md) | scribe | generated |
 | [`reference/bmad-v7-agent-card.md`](reference/bmad-v7-agent-card.md) | scribe | authored |
 | [`reference/bmad-v7-field-guides.md`](reference/bmad-v7-field-guides.md) | scribe | authored |
@@ -270,10 +252,8 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`reference/herald-webhook-endpoint.md`](reference/herald-webhook-endpoint.md) | herald | authored |
 | [`reference/judgement-vocabulary.md`](reference/judgement-vocabulary.md) | doctor | authored |
 | [`reference/library-llms-full.md`](reference/library-llms-full.md) | fleet | authored |
-| [`reference/manticore-studio.md`](reference/manticore-studio.md) | fleet | pointer |
 | [`reference/marshal-seed-findings.md`](reference/marshal-seed-findings.md) | marshal | authored |
 | [`reference/marshal-seed-managed-regions.md`](reference/marshal-seed-managed-regions.md) | marshal | authored |
-| [`reference/mcp-server-architecture.md`](reference/mcp-server-architecture.md) | fleet | pointer |
 | [`reference/roadmap.md`](reference/roadmap.md) | herald | generated |
 | [`reference/skills-catalog.md`](reference/skills-catalog.md) | steward | generated |
 | [`reference/station-cheat-sheet.md`](reference/station-cheat-sheet.md) | fleet | generated |

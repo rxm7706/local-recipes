@@ -251,10 +251,6 @@ pages:
     quadrant: reference
     owner: scribe
     kind: authored
-  - path: reference/antigravity-developer-startup.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
   - path: reference/conda-forge-packaging-inventory-operations_prompt.md
     quadrant: reference
     owner: fleet
@@ -322,14 +318,6 @@ pages:
     quadrant: reference
     owner: fleet
     kind: authored
-  - path: reference/manticore-studio.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
-  - path: reference/mcp-server-architecture.md
-    quadrant: reference
-    owner: fleet
-    kind: pointer
   - path: reference/roadmap.md
     quadrant: reference
     owner: herald
