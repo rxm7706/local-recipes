@@ -10,7 +10,7 @@
     "presentations/pyforge-atlas/src/marp/pyforge-atlas-infographic-2026-09-15.md": "50e64a5937c1ed17c1083175dabc272845f45433a759e9de8f82e8ac07b73ee3"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"

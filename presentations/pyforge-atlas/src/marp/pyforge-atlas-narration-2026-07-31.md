@@ -12,7 +12,7 @@ Act I frames the problem and the model: what a procedural orchestrator costs, an
 
 ## Scene 03 — The problem
 
-The legacy cf_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.
+The legacy conda_forge_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.
 
 ## Scene 04 — Monolith and DAG
 
