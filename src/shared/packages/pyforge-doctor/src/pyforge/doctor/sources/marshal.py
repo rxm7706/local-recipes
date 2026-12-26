@@ -70,12 +70,12 @@ from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import MAIN
 from ..rekey import load_rekey_maps, reverse_map
 from . import store
-from .feed_status import TERMINAL
 from .ledger import epic_ids, plan_statuses_at
+from .story_status import TERMINAL
 
 __all__ = ("gather", "gather_story_status")
 
-#: Doctor Story 83.5 (DOCTOR-CAP-9 and DOCTOR-CAP-79): v7 has no sprint ledger and no Tier-3 feed of statuses.
+#: Doctor Story 83.5 (DOCTOR-CAP-9 and DOCTOR-CAP-79): a Story's status is its plan's.
 #: ``gather`` compares each plan's status in the working tree with ``HEAD``'s, and ``gather_story_status`` audits
 #: every entry whose plan reads ``done``. Both reach the plans through the store adapter (``sources/store.py``).
 #: ``built`` is its own count, never a completion (operator ruling 2026-12-07 (aw)); ``dropped`` is terminal and
@@ -422,7 +422,7 @@ def _parse_sha_subject_lines(raw: str) -> list[tuple[str, str]]:
 def gather(target: Path) -> tuple[Finding, ...]:
     """Judge the Marshal's durability guarantees from the durable record alone.
 
-    Two questions, both answered without asking Marshal (doctor Story 83.5: over the plans, not a sprint ledger):
+    Two questions, both answered without asking Marshal (doctor Story 83.5: over the plans):
 
     1. **Does the tracked record still hold every completion it once held?**
        Compares each plan's committed status (``HEAD``) with its working-tree status, one ``git grep`` each. A

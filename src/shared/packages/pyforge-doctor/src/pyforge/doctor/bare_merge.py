@@ -12,7 +12,7 @@ did. Marshal's own ``34-3`` landed exactly this way on 2026-09-12
 the feed, no merge commit anywhere (PR #1471).
 
 Story 27.3 tried gating the bare form on "the querying station's OWN
-tracked ledger knows the key" alone. Its own review found the gap: with
+tickets know the key" alone. Its own review found the gap: with
 eight stations sharing one story-numbering grammar, two stations knowing the
 SAME integer key is the common case, not the exception — that rule reopened
 the exact cross-station collision Story 27.1 (CAP-78) had just closed. It
@@ -70,8 +70,8 @@ surface that (a WARN naming the sha, folded into its own existing
 Finding-emission idiom); this module never builds a ``Finding`` itself,
 mirroring ``rekey.py``'s own "reader, not judge" posture.
 
-**The independence rule.** Reads the DURABLE ARTIFACTS only — a tracked
-ledger and ``git diff`` — and never imports ``pyforge.marshal`` (or any
+**The independence rule.** Reads the DURABLE ARTIFACTS only — the tracked
+tickets and ``git diff`` — and never imports ``pyforge.marshal`` (or any
 other station package). Mirrors ``sources/marshal.py``'s and ``sources/
 ledger.py``'s own independence rationale (see either module's own
 docstring).

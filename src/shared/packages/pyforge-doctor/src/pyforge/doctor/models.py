@@ -67,17 +67,17 @@ class Source(StrEnum):
     MARSHAL_DURABILITY = "marshal-durability"
     ADOPTION = "adoption"
     # Story 6.4 (FR-15): the closed taxonomy EXTENDED again -- Doctor's
-    # verdict on the tracked sprint ledger's own regression-freedom (ported
-    # from scripts/ledger_regression_check.py) and on the Tier-3 sprint-status
-    # feed's false-green stories (ported from scripts/story_status_check.py).
+    # verdict on the plans' statuses: none un-finishes a story (ported
+    # from scripts/ledger_regression_check.py), and none reads done with no
+    # landing evidence (ported from scripts/story_status_check.py).
     # Both judge a Marshal-produced artifact; see sources/ledger.py and
     # sources/marshal.py's gather_story_status for the independence rationale.
     LEDGER_REGRESSION = "ledger-regression"
     STORY_STATUS = "story-status"
     # Story 15.2 (marshal FR-137/FR-138): standalone ledger-vs-git drift with
     # DIRECTION — landed-but-unpromoted (merged in git, not done in the
-    # tracked twin) and the converse. Reads merge history + tracked ledgers
-    # only; never the Tier-3 feed. See sources/ledger.py::gather_direction.
+    # plan) and the converse. Reads merge history + the plans' statuses
+    # only; never a Tier-3 file. See sources/ledger.py::gather_direction.
     LEDGER_DIRECTION = "ledger-direction"
     # Story 6.5 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the fleet-status board's own truthfulness: every open Spec a
@@ -107,10 +107,10 @@ class Source(StrEnum):
     DEFERRED_WORK = "deferred-work"
     # Story 6.7 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the one defect bmad-loop's own picker is blind to: a story
-    # whose documented **Deps:** names a story in a LATER epic, which the
+    # whose ``after`` names a story in a LATER epic, which the
     # engine's strict within-epic file-order scan cannot see (ported from
     # scripts/forward_dependency_check.py). Judges a Marshal-produced artifact
-    # (each station's epics doc + tracked ledger); see sources/deps.py for the
+    # (each station's ticket tree); see sources/deps.py for the
     # independence rationale and AD-13 for why it restates the harness's
     # ACTIONABLE_STATUSES rather than importing it.
     FORWARD_DEPENDENCY = "forward-dependency"
@@ -127,7 +127,7 @@ class Source(StrEnum):
     BMAD_DRIFT = "bmad-drift"
     # Story 9.2 (CAP-8): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the fleet's OWN planning-artifact hygiene: Story 9.1's five
-    # pure predicates (dead test scaffolding, a hollow Tier-3 sprint-status,
+    # pure predicates (dead test scaffolding, a plan with no readable status,
     # an orphan planning-artifact, a README still carrying its unfilled
     # template stub, a Dream's status lagging its station's own completed
     # work) given production evidence by sources/hygiene.py, which walks all

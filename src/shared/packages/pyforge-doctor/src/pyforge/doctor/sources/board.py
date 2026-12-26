@@ -650,9 +650,9 @@ def _feeds_edges(
 ) -> tuple[list[dict], list[dict]]:
     """The feeds edges one station's audit judges, and those it retires (doctor Story 83.10).
 
-    After the move to the ticket tree one file can hold two stages: the initiative
+    One file can hold two stages: the initiative
     ticket can hold the Spec and the PRD, and the ticket tree's breakdowns hold the
-    epics and the statuses the sprint ledger held. Marshal's reader reports a stage
+    epics. Marshal's reader reports a stage
     every file of which an earlier stage also holds as merged into that stage
     (``merged``, the fleet row's map, marshal Story 139.14). An edge is judged only
     where both of its ends are files of their own (operator ruling 2026-12-07 (al),

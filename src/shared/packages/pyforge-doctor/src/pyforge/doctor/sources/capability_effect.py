@@ -15,8 +15,8 @@ never authors a ``verified:`` line (doctor NFR-1).
 Both read the planning store through the store
 adapter (``sources/store.py``, doctor Story 83.3): a capability is a requirement line
 ``<PREFIX>-CAP-<n>`` of an initiative ticket, its ``verified:`` line an
-indented line under it (a line of the capability's section in the initiative's capabilities companion once the
-rewrite of converted history has moved it there, doctor Story 84.6), and its Spec's status the initiative ticket's
+indented line under it or a line of the capability's section in the initiative's capabilities companion (doctor Story
+84.6), and its Spec's status the initiative ticket's
 ``status`` (``done`` is terminal beside ``shipped`` and ``realized``). Caller
 reach joins a capability to the entries whose ``covers`` names its id; the
 last such entry's ``Surface`` is its plan's ``surface``, else its story

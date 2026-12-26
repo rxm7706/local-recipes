@@ -700,27 +700,6 @@ class StatusCommentScanStats:
     unresolvable: int = 0
 
 
-def _parse_ledger_statuses(text: str) -> dict[str, str]:
-    """``key: value`` pairs under ``development_status:`` (Story 21.15 / CAP-4)."""
-    out: dict[str, str] = {}
-    in_block = False
-    for raw in text.splitlines():
-        if raw.startswith("development_status:"):
-            in_block = True
-            continue
-        if not in_block:
-            continue
-        if raw and not raw.startswith((" ", "\t")):
-            break
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        key, sep, value = line.partition(":")
-        if sep:
-            out[key.strip()] = value.strip()
-    return out
-
-
 def _store_statuses(target: Path) -> dict[str, dict[str, str]]:
     """Each initiative's statuses by project slug (doctor Story 83.5): each entry's status under its ``v6_key`` and
     its ``<epic>-<id>`` key, and each epic's under ``epic-<id>``. An initiative whose tickets cannot be read has none."""

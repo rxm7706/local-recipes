@@ -29,8 +29,7 @@ keeps for the capability. Two rules run side by side in this one source:
 * **The post-PIN rule and the verified claims** (``DOCTOR-CAP-87``, Story 35.1, unchanged): an
   unclassified live ``CAP-N`` and ``A-only`` without an expiry are HARD, as is a ``verified-in-foundry`` claim
   without a 54.1 case-list id; ``--append`` (WARN) names a live capability added after the ledger ``source_sha``,
-  which on the converted store is a capability the id map does not carry (the map holds every capability the fold
-  carried). For heading, Spec, mode and expiry the HARD findings point at ``DOCTOR-CAP-95``.
+  which is a capability the id map does not carry. For heading, Spec, mode and expiry the HARD findings point at ``DOCTOR-CAP-95``.
 
 A missing ledger, or one with no ``capabilities`` list, is one cannot-evaluate WARN (``capability-ledger-unevaluable``,
 evidence ``unevaluable: true``), never an OK (``spec-pyforge-doctor:AD-15``).
@@ -209,7 +208,7 @@ def extract_caps(text: str) -> list[CapHeading]:
 
 def _intent_and_success(text: str) -> tuple[str, str]:
     """A capability's text split at its ``Success:`` clause, as the fold writes ``<intent>. Success: <success>``: the
-    text of its line, or, once the rewrite of converted history has shortened the line to one intent clause, the former
+    text of its line, or, for a line of one intent clause, the full
     text its initiative's capabilities companion keeps (``store.capability_companion``)."""
     parts = _SUCCESS_SPLIT_RE.split(text, maxsplit=1)
     return parts[0].strip(), (parts[1].strip() if len(parts) > 1 else "")

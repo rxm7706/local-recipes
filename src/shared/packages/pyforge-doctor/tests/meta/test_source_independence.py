@@ -354,7 +354,7 @@ def test_env_hygiene_is_out_of_scope_by_design():
 #: nothing itself. ``store.py`` joined on 2026-12-12 with doctor Story 83.1 (DOCTOR-CAP-104): it is the
 #: store adapter every source reads the ticket tree through, judges no station, and gathers nothing itself; it is held
 #: to the rule by ``test_the_store_adapter_imports_no_station_and_spawns_nothing`` below.
-NON_SOURCE_MODULES = frozenset({"__init__.py", "__main__.py", "feed_status.py", "store.py"})
+NON_SOURCE_MODULES = frozenset({"__init__.py", "__main__.py", "store.py", "story_status.py"})
 
 
 def test_every_real_sources_file_is_mapped_by_at_least_one_source():

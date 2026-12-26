@@ -66,7 +66,7 @@ from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import MAIN, ORIGIN_MAIN, display_ref
 from ..rekey import RekeyMap, parse_rekey
 from . import store
-from .feed_status import TERMINAL, is_epic_aggregate_key
+from .story_status import TERMINAL, is_epic_aggregate_key
 
 __all__ = ("gather", "gather_direction")
 
