@@ -10,7 +10,7 @@
     "presentations/pyforge-mason/src/marp/pyforge-mason-deck-2026-09-15.md": "4cac7cb8fb3bd22dceab9db29963d8791d6a4caef593feda3302cabf949e319b"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"
