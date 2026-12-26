@@ -6,7 +6,7 @@ sources:
   - .github/workflows/test-windows.yml
   - .github/workflows/sync-pypi-mappings.yml
   - .github/workflows/platform-deploy.yml
-verified: 2026-12-17
+verified: 2026-12-26
 ---
 
 # GitHub Actions recipe CI

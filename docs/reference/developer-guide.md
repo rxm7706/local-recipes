@@ -4,7 +4,7 @@ sources:
   - .ci_support
   - test-recipes.py
   - .github/workflows/test-linux.yml
-verified: 2026-12-03
+verified: 2026-12-26
 ---
 
 # Local-Recipes Developer Guide

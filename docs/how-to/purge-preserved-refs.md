@@ -3,7 +3,7 @@ sources:
   - docs/governance/preserve-purge-list.json
   - docs/governance/rulesets/protected-refs.json
   - src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py
-verified: 2026-12-18
+verified: 2026-12-26
 ---
 
 # Purge preserved refs
