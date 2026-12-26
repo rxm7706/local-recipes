@@ -609,8 +609,13 @@ cannot currently reach it.*
 
 ## FR-16 — The classifier recognizes a spike report ← DOCTOR-CAP-11, DOCTOR-CAP-12
 
+`pyforge.doctor.sources.factory::classify()` recognizes a design spike's PASS/FAIL report in an
+initiative's folder, so a legitimate, story-mandated artifact shape does not HARD-fail
+`detectors-ci` as `uncovered`.
 
 **Consequences (testable):**
+- A `spike-<n>-<slug>-report/spike-<n>-<slug>-report.md` in an initiative's folder classifies as a
+  known shape; `check_coverage` emits no `uncovered` finding for it.
 - The rule is one dated, git-reviewed clause in `classify()` beside the earlier shape additions
   (fourteen on 2026-07-28, eleven on 2026-08-08), and a fixture pins it.
 
@@ -976,7 +981,9 @@ steward's, in the shape of ruling D1.
 
 Added 2026-12-06 (the station Dream's 2026-12-06 entry, "Doctor's detectors read the v7 ticket tree"; the operator's
 rulings (a) to (k) of that day, recorded on `docs/dreams/pyforge-steward.md`). Ruling (a) makes the v7 ticket tree the
-planning store and archives `tickets.toml`, the sprint ledger, the initiative ticket and the story spec files.
+planning store and takes the epic lists, the sprint ledger, the Spec files and the story spec files of the earlier store
+out of use. Measured that day: twenty-three modules of the package and eleven scripts named one of those, or a path of
+that store, in a string constant, each building its path from a pattern of its own.
 
 The adapter serves nine initiatives, the two forms of a requirement line, a story file's
 frontmatter and the Tier-3 folder (the operator's rulings (ae), (ag), (ah), (ai), (aj), (be) and (bf) of 2026-12-07, recorded on
@@ -991,8 +998,22 @@ literal in 280 distinct constants, 212 in 19 modules of the package and 107 in 1
 twenty-three modules of the paragraph of 2026-12-06 are the count of the Story's Given, which another reader took. The
 guard's list of literals also holds `docs/governance/spec-`, the folders of the four governance Specs (CAP-104).
 
+**Consequences (testable):** one adapter module in the package, `sources/store.py`, wraps the store-path resolver and
+ticket-tree reader of `pyforge-core` (`marshal:139.1`) and hands a source an initiative's folder, its initiative ticket
+(requirement lines and frontmatter), its epic and entry tables, each entry's story file and plan with the frontmatter of
+each, its deferred-work ledger and, for a station, the folder of its untracked run artifacts, which may be empty or
+absent; it serves nine initiatives, the eight stations' and the guild's, which holds the four governance Specs and has no
+station; a capability's requirement line is read with its Spec's prefix before its number as minted, and a requirement
+derived from a PRD with its prefixed `REQ` id (`<PREFIX>-REQ-<n> (FR-<n>)`); a fixture program of two initiatives proves
+each of those, one of them holding two Specs whose capabilities share a number and no epic; a store that cannot be
+resolved is one unevaluable WARN, never a pass; no module of Doctor spells a store path
+(`src/shared/packages/pyforge-doctor/tests/meta/test_doctor_spells_no_path_another_module_owns.py`), and
+`canonical-names-check` names the file and line of a retired planning path; the adapter spawns nothing and imports no
+station package.
+
 Doctor's findings stay advisory.
 
+**Non-goals:** no store path built outside the adapter.
 
 *Decomposed as Epic 83 — Stories 83.1 and 83.12. `flag-exempt: detector-or-gate`. Each Story was minted `blocked`
 until the operator releases it; Story 83.1 is `done` (closed 2026-12-12).*
@@ -1269,6 +1290,11 @@ minted as an FR here.
 cross-station surface-reconcile, below) while this PRD sat at 2026-09-04, past the runbook's
 2-day grace window.*
 
+**What moved, and why none of it is a new FR.** Marshal's Story 31.1 (TEA equivalence run against all 8 stations)
+added five new file shapes under each station's planning folder (`test-design-architecture.md`, `test-design-qa.md`,
+`test-design-progress-system.md`, `test-design/<slug>-handoff.md`, `reviews/*.md`) — a new artifact class this PRD's
+FR-14/FR-15 detector-infrastructure sections already cover in kind (Doctor recognizes new planning shapes as they
+appear; it does not enumerate every shape in the PRD itself).
 The new shapes tripped two existing detectors for the first time — `factory.py::classify()`
 (`test_bmad_artifacts_integrity`, HARD `uncovered`) and `hygiene_definitions.py::is_orphan_file`
 (`test_live_repo_gather_reports_no_finding_naming_warden`, orphan-file WARN) — both fixed with

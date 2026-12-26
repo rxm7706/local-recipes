@@ -12,7 +12,8 @@ updated: "2026-09-07"
 
 **This is a cross-station retro, not an epic closeout.** The owning effort is marshal
 Epic 32 (`spec-fleet-consistency-standard`); this records what changed *inside
-pyforge-warden* and what its maintainer should know.
+pyforge-warden* and what its maintainer should know. The full effort retro is that epic's own,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-operating-model-matches-its-own-instruments/epic-the-operating-model-matches-its-own-instruments-retrospective.md`.
 
 ## What changed here
 

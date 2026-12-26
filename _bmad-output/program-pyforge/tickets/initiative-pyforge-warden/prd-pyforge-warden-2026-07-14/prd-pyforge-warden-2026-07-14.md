@@ -106,6 +106,9 @@ created: '2026-07-14'
 > internal-subpackage-exclude; `# [sel]`/`if-then-else` → union both branches + mark; expression logic → degrade to
 > name-only+marked. *(D1/FR9 does **not** change — the waiver stays `.yaml` via `yaml.safe_dump`; the earlier
 > TOML-reversal is withdrawn.)*
+>
+> **nebi workspaces are pixi workspaces** (the 2026-07-12 ecosystem survey): they are scannable with zero new code, and
+> nebi-versioned envs with decision-determinism give diffable reports.
 
 
 ## Executive Summary
@@ -432,6 +435,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 - **Gate/policy:** `--fail-on=<severity>` (default `critical`+KEV, FR18), `--warn-only` (report + exit 0 — the sanctioned J6 adoption on-ramp), `--fail-under-coverage=<pct>` (default off), `--require-full-coverage` (residual role post-triad: under `--warn-only`, re-escalates skipped/partial-coverage axes to non-zero — the default path already routes skipped → `indeterminate`), `--allow-empty` (downgrades the no-manifest guard for monorepo sweeps).
 - **Axis gates (D12, v1 — flag-activated):** security `--fail-on-kev` (in the default) + `--min-epss <0..1>`; license `--allow-licenses <SPDX,…>` / `--deny-licenses <SPDX,…>`; currency `--max-lag <n>` / `--require-lts` / `--fail-on-eol` (freshness-preconditioned). Setting any axis flag flips that axis to gating (FR-33/FR-35/FR36).
 - **Adoption & remediation (D12, v1):** `--baseline <file>` + `--baseline-emit` (FR39 — read-only, stdout stanza); `--open-fix-prs` + `--fix-prs-dry-run` (FR40 — opt-in post-verdict actuator, env credentials).
+- **Self-check:** `scan --self-check` (D8 — flag on the one verb; exit 0 healthy / 2 typed error, never 1).
 - **Data source:** `--offline` / `--offline-vulnerabilities`, (contradictory combos like `--offline` + an online-only feature → typed exit-2 error, never silent last-wins).
 - **Bypass:** `--bypass --reason "<text>"` (inline, never prompts).
 - **Output control:** `--format text|json` (default `text`), `--output <file>` (report), `--sbom-output <file>` (SBOM — **orthogonal** to `--output`; `--format` governs the report only; the SBOM is always CycloneDX; file extension is not a contract), `--no-color` (auto-off when stdout isn't a TTY), `--quiet` (lowers **our** diagnostics only).
@@ -916,7 +920,10 @@ the lens is post-v1 advisory surface, recorded in these sections rather than FR1
 
 ## Currency reconciliation — 2026-09-28
 
-Each FR is derived from its CAP (`one-chain-per-station`).*
+*Trigger: the chain-currency `spec→prd` edge — `spec-pyforge-warden` gained WARDEN-CAP-24, WARDEN-CAP-25 and WARDEN-CAP-26 on 2026-09-28
+(the station Dream's entry *the fix-PR actuator finishes the fix, SAST joins as a plugin, and Warden scans the
+enterprise fleet*, triaged from the intake's `system_architecture_specification.md` under operator rulings of
+that date) while this PRD sat at 2026-09-27. Each FR is derived from its CAP (`one-chain-per-station`).*
 
 ### The FR space: FR-41..FR-43 registered
 

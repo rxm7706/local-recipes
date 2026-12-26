@@ -28,6 +28,8 @@ created: '2026-07-12'
 
 | Type | Status | File |
 |---|---|---|
+| **PRD** | ✅ present (whole, no duplicates) | `prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (92.5 KB, 2026-07-12 — post-architecture + Phase-0-review reconciliation callouts) |
+| **Architecture** | ✅ present (whole, no duplicates) | `architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md` (36.4 KB, 2026-07-12 — status: complete; 7→4 exit projection) |
 | **Epics & Stories** | ✅ present (whole, no duplicates) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (39.8 KB, 2026-07-12 — 5 vertical-slice epics / 20 stories, post-Tier-1 corrections) |
 | UX Design | ⏭ N/A by design (non-interactive CI CLI; confirmed by the 2026-07-11 report) | — |
 

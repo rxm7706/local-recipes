@@ -337,6 +337,7 @@ src/shared/packages/pyforge-warden/
     ├── fixtures/               # corpus, eligibility_corpus, lockfiles, osv-db, projects, SAST rules and trips, adversarial names
     ├── unit/                   # per-module
     ├── meta/                   # AST-denylist, sole-ownership walls, socket guard, public contract + proof map, live_tree marker
+    └── integration/            # corpus, oracles, determinism, egress, performance
 ```
 
 ### Boundary contracts

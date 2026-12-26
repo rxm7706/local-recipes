@@ -27,6 +27,7 @@ created: '2026-07-11'
 
 | Type | Status | File |
 |---|---|---|
+| **PRD** | ✅ present (whole, no duplicates) | `prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (~601 lines, 83.8 KB) |
 | Architecture | ⚠️ not yet created | — |
 | Epics & Stories | ⚠️ not yet created | — |
 | UX Design | ⏭ N/A (non-interactive CI CLI; UX skipped in PRD) | — |

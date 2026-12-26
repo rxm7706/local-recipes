@@ -1,7 +1,8 @@
 # pyforge-doctor — planning artifacts
 
 **Doctor** — pre-flight and fleet diagnostics (`doctor check`, `monitor`, `diagnose`) and the detectors that judge
-the other stations. Distribution `pyforge-doctor`, module `pyforge.doctor`, CLI `doctor`.
+the other stations. It consolidates the atlas health and watch CLIs and Warden's self-check, and orders its findings
+into prescriptions. Distribution `pyforge-doctor`, module `pyforge.doctor`, CLI `doctor`.
 
 This folder is Doctor's initiative. Its Spec is
 [`initiative-pyforge-doctor.md`](initiative-pyforge-doctor.md). What each kind of file is for, who writes it and which check

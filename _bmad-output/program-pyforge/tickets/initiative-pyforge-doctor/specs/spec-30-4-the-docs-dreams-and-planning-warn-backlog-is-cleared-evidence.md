@@ -85,7 +85,8 @@ Detector results after the edits (exit codes read directly):
   ORPHAN-DIR, patch-equivalent reporting). The page had already been rewritten for these; verified each verdict,
   flag, the remote KEEP/DELETE/INSPECT rules, the `sweep-<sha8>` preserve tag, the code floor and the ruleset refusal
   against the current script. No claim wrong.
-- The marker + two symlinks and `BMAD_ACTIVE_PROJECT` precedence still hold. No change the page relies on.
+- The project switch script -> re-exec under `pixi run -e pyforge-guild` when the scope primitive cannot load. The
+  marker + two symlinks and `BMAD_ACTIVE_PROJECT` precedence still hold. No change the page relies on.
 - Dead reference fixed: `.claude/worktrees` (resolves only where a worktree has been made; ignored only through the
   primary checkout's `.git/info/exclude`, so dead in a fresh clone or worktree). Rewritten as the placeholder paths
   `.claude/worktrees/<name>/` etc., with "which exist only once an agent has made a worktree there".
@@ -259,9 +260,15 @@ every claim, including those edits.
 
 ## docs/reference/agent-instruction-notes.md (no frontmatter; dead reference only)
 
-- The page is the verbatim record of what AGENTS.md and CLAUDE.md said before 2026-09-26, and its
-  intro says so. The verbatim text is unchanged. The marker inside the numbered list is indented
-  so the list still renders as one list.
+- Dead reference `docs/specs`: the legacy intake folder was emptied and the tier retired by
+  doctor Story 37.1 on 2026-10-10 (`070f73edad`/`c9e4f1539c`; files in the archive folder,
+  `feedstock-refresh.md` moved into `spec-pyforge-mason`). The page is the verbatim record of
+  what AGENTS.md and CLAUDE.md said before 2026-09-26, and its intro says so. Fixed by wrapping
+  the five citations (PR-gates item 1, the Tier rules paragraph, and the § *Intake specs* heading
+  plus its legacy blockquote) in a `governance-currency:ignore-start` / `ignore-end` pair of
+  markers, whose reason says that the legacy intake tier is quoted as it stood, was emptied on
+  2026-10-10, and has its files in the archive folder. The verbatim text is unchanged. The marker
+  inside the numbered list is indented so the list still renders as one list.
 
 ## docs/reference/agent-memory-lifecycle.md (verified 2026-09-20 → 2026-10-24)
 
@@ -399,6 +406,8 @@ every claim, including those edits.
   - The tier table is now 0 / 2 / 3. The Tier 1 row was removed by doctor 37.1 on 2026-10-10.
   - Story specs are drafted in Tier 3 and promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` after merge.
   - The ledger write path is the Tier-3 feed, then the ledger sync with `-- --project <station>`.
+  - Pitfall: only `implementation-artifacts/` is backlinked across worktrees.
+    The planning folder is per-worktree.
 
   Corrected:
   - Tier 1 is rewritten as retired.
@@ -410,7 +419,8 @@ every claim, including those edits.
   itself still carries a Tier 1 `docs/specs/` row (line 26), which is outside my set (see the
   report). Nothing else on the page relies on it.
 - **docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md** (touched 2026-09-29): §11, a
-  Dream is live or archived, never both. Corrected: added that sentence to Tier 0.
+  Dream is live or archived, never both. A folded Dream moves to the archive folder once its
+  body is in the station Dream. Corrected: added that sentence to Tier 0.
 - **The ledger promote script** (touched 2026-10-08, marshal 54.1): a bare sync now
   repairs a feed that is behind the twin, names each repaired key, then promotes.
   `--allow-regression` is the only way out of `done`. Corrected: Tier 3's sync sentence now says
@@ -445,7 +455,8 @@ From `pyforge-doctor/src/pyforge/doctor/sources/chain.py`:
   `status:` and contains `#`.
 - `kinship-wikilink-dead` scans the whole body after the frontmatter, not only `## Kinships`. It
   resolves `[[target]]` or `[[target|label]]` (the target is the part before `|`) against
-  top-level `docs/dreams/*.md` stems only.
+  top-level `docs/dreams/*.md` stems only. A file under `docs/dreams/archive/` or in the
+  repo-root archive folder never resolves.
 - `realization-log-missing` fires for pitched, specified, realized or archived Dreams with no
   line matching `^## (The )?Realization( log)?$`.
 
@@ -495,6 +506,8 @@ duplicated.
 
 | Dead slug | History | Current holder | Treatment |
 |---|---|---|---|
+| `deckcraft`, `design-code-bridge`, `modernist-identity`, `video-scripts` | Seeded 2026-07-23 (`46e0b7d7cd`, `39a65489db`; video-scripts `c659043efa` 2026-08-01). Deleted 2026-08-01 by `409b3357bd`, whose message says all five were consolidated into the new `herald-pitch` Dream / `spec-herald-pitch`. Copies are in the repo-root archive folder. `herald-pitch.md` is itself `archived`: *"Consolidated into [[pyforge-herald]] on 2026-09-17"*, narrative in pyforge-herald since 2026-08-02. `pyforge-herald.md` § What is real names all four: "design-code-bridge + deckcraft + video-scripts + modernist-identity … lived in `spec-herald-pitch`"; spec-deckcraft is now HER-5. | `pyforge-herald` | Retarget with an alias: `[[pyforge-herald|<slug>]]` |
+| `pyforge-genesis` | Seeded 2026-07-23 (`46e0b7d7cd`). Deleted 2026-08-08 by `a3b5fefae8` ("charter: absorb pyforge-genesis"). `pyforge-charter.md` § *Satellite: The Seed* says it was "Absorbed 2026-08-08 from the retired `pyforge-genesis` Dream … The name retires, the content does not." Copy in the archive folder. | `pyforge-charter` | Retarget `[[pyforge-charter|pyforge-genesis]]`, but unlinked to backticks inside the Charter itself, where a link would point at its own page |
 | `presentation-deck` | Never a Dream file (no git history under `docs/dreams/`). It is `docs/how-to/presentation-deck.md`, which `pyforge-unifying-strategy.md` already calls "a legacy Tier-1 spec, not a Dream". | none (a how-to) | Relative markdown link `[presentation-deck](../how-to/presentation-deck.md)`; the file exists |
 | `data-visualization-dashboards` | Never a Dream file here (no history). The prose calls it the "source dream" whose "WF source" describes the pattern, which is a sibling org's (FT) Dream. | none | Unlinked to `` `data-visualization-dashboards` `` |
 | `developer-workspace-management` | Never a Dream file here (no history). The prose names "a sibling org's `bmad-workspace-integration` dream" and the capability it depends on, which this repo "doesn't have yet". | none | Unlinked to `` `developer-workspace-management` `` |
@@ -517,6 +530,7 @@ Backticked bare slugs match none of docs-currency's skill, script or path token 
 | # | File:line | Was | Now | Why |
 |---|---|---|---|---|
 | 1 | atlas-query-dashboards.md:29 | `[[data-visualization-dashboards]]'s WF source` | `` `data-visualization-dashboards`'s WF source `` | sibling-org Dream, never here |
+| 2 | the switch-scope-enforcement Dream:80 | `([[developer-workspace-management]]-shaped)` | `` (`developer-workspace-management`-shaped) `` | sibling-org capability, never here |
 | 3 | enterprise-airgap.md:36 | `**[[deckcraft]]**` | `**[[pyforge-herald|deckcraft]]**` | deckcraft → herald-pitch → pyforge-herald |
 | 4 | enterprise-airgap.md:49 | `([[pyforge-genesis]]` | `([[pyforge-charter|pyforge-genesis]]` | absorbed into Charter § Satellite: The Seed |
 | 5 | factory-console.md:64 | `[[modernist-identity]] (a candidate restyle…` | `[[pyforge-herald|modernist-identity]]` | Modernist identity is held by pyforge-herald |
@@ -539,6 +553,7 @@ Backticked bare slugs match none of docs-currency's skill, script or path token 
 | 22 | pyforge-marshal.md:5568 | `[[pyforge-genesis]] (the operating model this completes…` | `[[pyforge-charter|pyforge-genesis]]` | same |
 | 23 | pyforge-steward.md:3624 | `**[[deckcraft]]**` | `**[[pyforge-herald|deckcraft]]**` | folded copy of #3 |
 | 24 | pyforge-steward.md:3637 | `([[pyforge-genesis]]` | `([[pyforge-charter|pyforge-genesis]]` | folded copy of #4 |
+| 25 | regenerable-factory.md:41 | `Piloted on [[design-code-bridge]]` | `[[pyforge-herald|design-code-bridge]]` | the first Dream-first run of the Spec skill was SPEC-design-code-bridge, now under pyforge-herald |
 | 26 | regenerable-factory.md:44 | `[[modernist-identity]],` | `[[pyforge-herald|modernist-identity]],` | → pyforge-herald |
 | 27 | regenerable-factory.md:66 | `[[pyforge-genesis]] (the operating model…` | `[[pyforge-charter|pyforge-genesis]]` | → Charter |
 | 28 | scribe-code-navigation-owner.md:41 | `[[marshal-token-economy]] · [[intelligence-before-foundry]]` | `[[marshal-token-economy]]` | dropped: no target ever existed, and the bare slug has no gloss. I did not guess `intelligence-hub`, since nothing in the tree or history ties the two. |
@@ -547,6 +562,10 @@ Backticked bare slugs match none of docs-currency's skill, script or path token 
 | 31 | unity-data-stack.md:43 | `Where [[pyforge-genesis]] installs the *operating model*` | `[[pyforge-charter|pyforge-genesis]]` | the Charter's Seed: "the bootstrapper that installs the operating model anywhere" |
 | 32 | unity-data-stack.md:62 | `[[pyforge-genesis]] (the installer would bootstrap Unity instances)` | `[[pyforge-charter|pyforge-genesis]]` | same. The Seed section also routes the installer half to the Marshal. |
 
+Folded copies were changed identically: enterprise-airgap and pyforge-steward,
+switch-scope-enforcement and pyforge-marshal, factory-console and pyforge-marshal,
+regenerable-factory and pyforge-marshal. The paragraph text in each pair still matches, which
+matters to `fold-complete` if those files later move to the archive folder.
 
 ## 3. realization-log-missing (2 files)
 
@@ -556,6 +575,7 @@ text and `git log --follow`. Each entry cites the commit it rests on.
 - **docs-shelf-alignment.md**
   - 2026-09-14: seeded (`4e533c54e7`); Spec `ready` and Epic 23 decomposing CAP-1..7 the same day (the file's own § Settled 2026-09-14).
   - 2026-09-17: folded into [[pyforge-doctor]] (`4d3ae19674`): specified → archived, `archived-reason: folded-into-station-dream`, banner added.
+  - 2026-10-10: the agentic-sdlc Kinship path repointed to that dump's place in the archive folder by doctor Story 37.1 (`c9e4f1539c`).
   - 2026-10-24: log added (Story 30.4); no status change.
 - **fleet-hygiene-verification-exemplar-program.md**
   - 2026-08-15: seeded (`92355c3eba`) with the EXEMPLAR-STANDARD refresh; the hygiene-sweep angle converged into `spec-deferred-work-visibility` CAP-8/9 (`2ffa858b5d`); the INV-A blind spot (`DW-CHAIN-COMPLETENESS-1`) added to Category 1 (`fbde190a47`).

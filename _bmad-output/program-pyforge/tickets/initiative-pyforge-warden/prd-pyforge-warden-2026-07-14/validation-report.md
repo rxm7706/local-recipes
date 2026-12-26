@@ -60,7 +60,9 @@ Deferred: narrative FR-label rewrite to canonical IDs (crosswalk + inline clarif
 
 ## Disposition
 
-The adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
+All critical, high, and medium findings were fixed in-place during this pass (the PRD skill's update
+intent, headless — each change memlogged); two lows deferred with recorded rationale. The
+adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
 highest-value outcomes: both were invisible to the earlier direct-authoring sweeps and to the
 first gap-extraction subagent.
 

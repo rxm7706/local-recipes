@@ -30,6 +30,8 @@ created: '2026-07-16'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ present — re-baselined by **D12** (owner-directed): the former "v1.1 NOW" bucket is now v1 | `docs/specs/pyforge-warden.md` |
+| **PRD** | ✅ present | `prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (2026-07-16 — canonical **FR1–FR40**; new § L Adoption & Remediation; FR33/FR35/FR36/FR37 re-baselined) |
+| **Architecture** | ✅ present | `architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md` (2026-07-16 — two-mode policy, `first-epss` contract, `baseline.py` + `actuator.py`) |
 | **Epics & Stories** | ✅ present | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (2026-07-16 — 6 epics / **29 stories**; Epic 6 = 6.1–6.9) |
 | UX Design | ⏭ N/A by design | — |
 

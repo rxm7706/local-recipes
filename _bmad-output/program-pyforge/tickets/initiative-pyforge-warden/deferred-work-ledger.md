@@ -280,7 +280,7 @@ severity: low
 reason: The follow-up-review damping cap (limits.max_followup_reviews = 1) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260723-184834-a653; this entry preserves the lingering recommendation for a deliberate later review.
 status: open
 
-verified: 2026-07-30 — CONFIRMED STILL OPEN — the recommended independent follow-up review never happened. `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` holds one adversarial review (`adversarial-review-pyforge-warden-spec-2026-07-15.md`, which predates this 2026-07-23 story) and five implementation-readiness reports, none covering `6-3-currency-axis-producer-gate-flags`. Standing note: the four 6-3-* entries verified alongside this one are themselves the unreviewed residue.
+verified: 2026-07-30 — CONFIRMED STILL OPEN — the recommended independent follow-up review never happened. `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` holds one adversarial review (`adversarial-review-pyforge-warden-spec-2026-07-15.md`, which predates this 2026-07-23 story) and five implementation-readiness reports, none covering `6-3-currency-axis-producer-gate-flags`. Grepping the whole planning folder for that story slug matches only the sprint ledger file and this ledger — no review artifact exists. Standing note: the four 6-3-* entries verified alongside this one are themselves the unreviewed residue.
 
 ## Deferred from: code review of spec-6-5-two-mode-policy-integration (2026-07-24, Blind Hunter + Edge Case Hunter, Opus)
 
@@ -421,7 +421,7 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-multi-axis-expansion-license-currency-kev-epss-a/tickets/story-baseline-grandfathering-plan.md`
   summary: `architecture.md`'s "Project Structure" tree (§ around the `waiver.py`/`report.py`/`verdict.py` entries) is stale for the whole of Epic 6 — it lists none of `license.py`, `currency.py`, `feeds.py`, `actuator.py`, or the FR39 baseline addition to `waiver.py`, even though 6.2/6.3/6.4/6.7/6.8 have all now shipped. This story's own review corrected the (separate) "Module structure" list and the F8/FR39 prose bullets to reflect the single-module `waiver.py` design (see the same file's Architectural-deltas section, corrected 2026-07-24), but the older "Project Structure" tree was already out of date before this story and stayed out of date after it — a full Epic-6 reconciliation of that specific tree is out of this story's scope.
-  evidence: Raised by the Blind Hunter review pass (documentation drift, not a code defect).
+  evidence: The "Project Structure" tree of the station's `architecture.md` (the block containing `waiver.py               # FR24-26 — .yaml read (safe_load) + --bypass stanza (safe_dump)`) has no sibling entries for any Epic 6 module; the separate "Module structure" list a few hundred lines earlier in the same file DOES track them (and was corrected by this review pass for the baseline/waiver consolidation). Raised by the Blind Hunter review pass (documentation drift, not a code defect).
 
   status: open
   severity: low
@@ -431,6 +431,7 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
 
 ## Deferred from: follow-up code review of spec-6-8-baseline-grandfathering (2026-07-24, bmad-agent-dev follow-up review pass)
 
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: the station's architecture.md, _bmad-output/projects/pyforge-warden/implementation-artifacts/spec-6-8-baseline-grandfathering.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-11-11 — still-open — DW-6-8-1: the Project Structure tree still lists `waiver.py` with the stale comment (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md:298) and no `license.py`, `currency.py`, `feeds.py` or `actuator.py`; they appear only in the module list (ARCHITECTURE-SPINE.md:231-238).
 
@@ -632,7 +633,7 @@ severity: low
 reason: The follow-up-review damping cap (limits.max_followup_reviews = 1) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260724-162245-3440; this entry preserves the lingering recommendation for a deliberate later review.
 status: open
 
-verified: 2026-07-30 — CONFIRMED STILL OPEN — same as its 6-3 twin, and by the same measurement. The damping cap spent its one follow-up and the recommendation has sat unactioned since 2026-07-24.
+verified: 2026-07-30 — CONFIRMED STILL OPEN — same as its 6-3 twin, and by the same measurement. No review artifact for `5-1-actionable-diagnostics-safe-by-default-posture` exists anywhere in the planning folder; the story slug matches only the sprint ledger file and this ledger. The damping cap spent its one follow-up and the recommendation has sat unactioned since 2026-07-24.
 
 ## Deferred from: code review of spec-5-2-fleet-scale-validation-corpus-oracle-maturation (2026-07-24, bmad-agent-dev review pass)
 
@@ -849,7 +850,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-11-11 — done — every close_when condition holds. Steward's Story 32.1 is done, and warden's 9.1 to 9.3 are done (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-warden-publishes-the-pr-gate-hook-book-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-current-scanners-become-optional-plugins-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:6) and on main.
+  verified: 2026-11-11 — done — every close_when condition holds. Steward's Story 32.1 is done, and warden's 9.1 to 9.3 are done (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-warden-publishes-the-pr-gate-hook-book-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-current-scanners-become-optional-plugins-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:6) and on main (`git merge-base --is-ancestor 4104636b34 origin/main` exit 0); the PR-gate hook specs are hooks.py:30-32, and cli.py:1730 keeps Warden the only publisher of the PR-gate verdict.
 
 ### DW-FU-11-2: Whether the suite:AD-9 roster lacking a `tea` entry entirely (never provisioned via `steward provision --module tea`) should make the advisory scanner loudly refuse, distinct from today's silent fail-open when only the binary is absent from PATH.
 
@@ -999,7 +1000,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
   status: done 2026-11-11
-  verified: 2026-11-11 — done — the follow-up review ran on 2026-10-08 (0 patches, `pyforge-warden-test` 2266 passed), the plan reads `followup_review_recommended: false` (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:9), and its merge is on main.
+  verified: 2026-11-11 — done — the follow-up review ran on 2026-10-08 (the 9.3 follow-up dispatch: 0 patches, `pyforge-warden-test` 2266 passed; a team-memory record of that day), the plan reads `followup_review_recommended: false` (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:9), and its merge is on main (`git merge-base --is-ancestor f36516e340 origin/main` exit 0).
 
 ### DW-warden-14-1: Default pixi-lock solver seam is not exercised end-to-end in CI; unit tests inject the seam only.
 

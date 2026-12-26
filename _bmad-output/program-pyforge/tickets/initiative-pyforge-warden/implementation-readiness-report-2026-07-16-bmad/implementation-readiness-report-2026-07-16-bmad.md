@@ -30,6 +30,8 @@ created: '2026-07-16'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ D12 tiering (v1 / v1.x / vision); wins conflicts | `docs/specs/pyforge-warden.md` |
+| **PRD** | ✅ BMAD-refined (update + validate intents; 24 extraction gaps + 2C/3H/9M reviewer findings fixed; `validation-report.md`) | `prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` — canonical **FR1–FR40**, 23 NFR IDs + C0 |
+| **Architecture** | ✅ BMAD-refined (3-lens gate: good-spine PASS · versions 2H corrected · adversarial 3C/4H/3M all closed as binding rules) | `architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md` |
 | **Epics & Stories** | ✅ BMAD-refined (closing rules folded into ACs; verifier + this gate's triage applied) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` — **6 epics / 31 stories** (1.1–1.4 shipped; 2.6 + 6.10 gate-added) |
 | UX Design | ⏭ N/A by design | — |
 

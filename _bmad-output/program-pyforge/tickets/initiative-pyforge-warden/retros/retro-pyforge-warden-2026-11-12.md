@@ -12,6 +12,7 @@ scope: 'Epics 25, 26 and 27 of the single cutover-readiness PR (branch cutover-r
 evidence:
   - 'range e48d98cdeb^..HEAD on cutover-readiness-2026-11-10 (HEAD bf0b000be4 at the time of reading): 50 commits, 0 merges (merge_count 0, merges_measured 0); scripts/git_evidence.py output kept in the build scratch folder'
   - 'story commits: e48d98cdeb (the mint), 6a48762004 (25.1, 25.3, 25.4, 26.1, 26.3, 27.1; waves BUILD-1 and BUILD-2), fd92346310 (26.2, BUILD-3); bf0b000be4 (steward 124.3, the package pixi.toml floor); Story 25.2 is uncommitted at the time of writing (the wave gate commits it)'
+  - 'the retro script''s detect-epic on epics 25, 26 and 27 over the Tier-3 sprint feed (2026-11-12)'
   - 'pixi run --frozen -e pyforge-warden pyforge-warden-test (2251 + 264 passed) and pyforge-warden-live-test (148 passed), 2026-11-12'
 ---
 
@@ -30,10 +31,14 @@ evidence:
   BUILD-2), 26.2 (`fd92346310`, BUILD-3). Each build commit records an independent review and a wave gate. Story 25.2 is
   the story writing this document (BUILD-14). The cross-station dependencies landed first: steward 121.7 (`d2951f07fd`,
   the capability ledger's warden rows) and steward 124.3 (`bf0b000be4`, the package `pixi.toml` floor).
-- The tracked ledger reads the same (five `backlog`, three `blocked`; 76 of 84 stories done). The change's ledger
-  close promotes every key, after this retro.
-- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the gate records and
-  the commits, nothing else.
+- **Stories not `done` in the feed** (the retro script's `detect-epic --epic <n>` on the Tier-3 sprint feed,
+  2026-11-12): Epic 25: 25-1, 25-2, 25-3, 25-4; Epic 26: 26-1, 26-2, 26-3; Epic 27: 27-1. The tracked ledger reads the
+  same (five `backlog`, three `blocked`; 76 of 84 stories done). The change's ledger close promotes every key, after this
+  retro.
+- **Evidence inventory.** Available: the epic list's § Epic 25 to § Epic 27, the eight story specs (`spec-25-*` to
+  `spec-27-*`), the build commits, the gate records two story specs carry (25.4 and 26.3 § *Gate findings*), the Spec
+  memlog, both suite halves and the three contract tests run today. Missing: the build agents' session logs (not kept in
+  the tree), so process lessons come from the gate records and the commits, nothing else.
 
 ## Findings
 
@@ -139,8 +144,9 @@ The change moved no runtime behaviour (documentation, manifests and tests only; 
 
 The previous retro is
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/retro-pyforge-warden-2026-09-20.md` (the fleet
-lint and type gate). Its one open note, the `call-arg` mypy baseline to fix "when that module is next touched", still
-stands (`pyproject.toml:120`, `disable_error_code = ["call-arg"]`); no module it covers was touched by Epics 25 to 27,
+lint and type gate). It records two carry-forward lessons and no tracked action items; the Tier-3 sprint feed carries no
+`action_items` key at all, so nothing is addressable by id. Its one open note, the `call-arg` mypy baseline to fix "when
+that module is next touched", still stands (`pyproject.toml:120`, `disable_error_code = ["call-arg"]`); no module it covers was touched by Epics 25 to 27,
 so no evidence it landed and no status to propose.
 
 ## Action items
