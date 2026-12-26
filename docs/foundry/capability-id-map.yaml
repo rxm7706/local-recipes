@@ -8130,7 +8130,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-315"
     cited_as: ["spec-pyforge-marshal CAP-315", "spec-pyforge-marshal:CAP-315", "pyforge-marshal:CAP-315"]
-    handle: "`marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current"
+    handle: "`marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook"
     marker: "(ready 2026-12-25)"
     provenance: ""
   - id: "CORE-CAP-1"

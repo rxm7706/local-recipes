@@ -4,9 +4,9 @@
 id = 1
 type = "story"
 title = "a watch a person starts names an upstream release no pack has read"
-description = "A source a person starts reads the upstream sources each pack names in scribe's registry and names each pack whose upstream holds a release newer than its record. It asks the network, so it only warns. Builds after scribe Story 51.1, which brings the registry."
-verify = "with a recorded upstream answer the source names the pack, its recorded version and the newer release; with the network cut it exits 2 and names what it could not read; it never exits 1; `detectors-ci` does not run it"
-unknown = "Has scribe Story 51.1 landed? It brings the registry this source reads. Does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'."
+description = "A thin doctor source that a person starts calls the installed product's watch and reports what it says, as advice: each pack whose upstream holds a release newer than its record. The watch asks the network, so the source only warns."
+verify = "with a stubbed `watch` answer the source names the pack, its recorded version and the newer release; when `watch` exits 2 the source exits 2 and names what could not be read; it never exits 1; `detectors-ci` does not run it"
+unknown = "Is release Prove of pyforge-knowledge-packs published and locked in the estate's environment (scribe Story 67.2 publishes it)? Have scribe Stories 50.1 and 50.2 landed? They bring the config and the packs that the watch reads."
 covers = ["DOCTOR-CAP-116", "DOCTOR-REQ-45"]
 after = []
 hitl = false

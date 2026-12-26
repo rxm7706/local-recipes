@@ -5,55 +5,46 @@ title: "a proof run asks a pack's questions with and without the pack"
 parent: epic-a-pack-is-shown-to-help-or-not
 covers: [SCRIBE-CAP-50, SCRIBE-REQ-37]
 after: ['50.2', '52.3']
-refined: true
+refined: false
 hitl: true
 risk: medium
-flag-exempt: no-new-user-surface   # a script the repository runs on itself; it starts a session only with the operator's ask on its command line
+flag-exempt: no-new-user-surface   # the repository runs an installed command on itself; a session starts only on the operator's ask
 ---
 
 # a proof run asks a pack's questions with and without the pack
 
 ## Description
 
-On the operator's ask, a proof run asks each question of a pack in a fresh session that has the pack and in one that has none, and records both answers. The catalog shows each pack's last proof and marks a pack that gave no gain. A person gives the ask and reads the result.
+The estate runs the installed product's proof on the operator's ask and keeps the rows in its proofs file, and the generated catalog shows each pack's last proof. This repository writes no proof script. A person gives the ask and reads the result.
 
 ## Requirements
 
-- **SCRIBE-CAP-50 — with the pack:** WHEN the operator asks, the proof run shall ask each question of a pack in a fresh session that has the pack.
-- **SCRIBE-CAP-50 — without the pack:** The proof run shall ask each question in a fresh session whose copy holds no file of the pack.
-- **SCRIBE-CAP-50 — agrees:** The grading shall count an answer as agreeing when it holds every `Expect:` string of its question.
-- **SCRIBE-CAP-50 — results:** The proof run shall write both answers of each question to a results file outside the tree.
-- **SCRIBE-CAP-50 — row:** The proof run shall add one row to the proofs file: pack, date, harness, questions and both scores.
-- **SCRIBE-CAP-50 — no ask:** IF the run is started without `--operator-ask`, THEN it shall exit 2 and start no session.
-- **SCRIBE-CAP-50 — one harness:** The proof run shall take one harness for each run.
-- **SCRIBE-CAP-50 — scratch copies:** The proof run shall work in scratch copies and change no tracked file but the proofs file.
-- **SCRIBE-CAP-50 — tools:** Each session shall have the tools that read and search files, and no shell, edit or web tool.
-- **SCRIBE-CAP-50 — transcripts:** WHERE the script launches no session of a harness, it shall grade transcripts the operator supplies.
-- **SCRIBE-CAP-50 — catalog:** The catalog shall show each pack's last proof: its date, its harness and both scores.
-- **SCRIBE-CAP-50 — no gain:** IF a pack's score with the pack is not above its score without it, THEN the catalog shall mark the pack.
-- **SCRIBE-CAP-50 — grading offline:** The grading shall run on recorded transcripts and start no session.
+- **SCRIBE-CAP-50 — proof:** WHEN the operator asks, the estate shall run `pyforge-knowledge-packs prove` on the pack with that ask and its config.
+- **SCRIBE-CAP-50 — proofs file:** The config's `proofs-file` setting shall name `docs/governance/knowledge-proofs.toml`.
+- **SCRIBE-CAP-50 — rows kept:** The estate shall keep each proof row, tracked, in that file.
+- **SCRIBE-CAP-50 — tools:** Each session that the proof run starts shall have the tools that read and search files, and no other.
+- **SCRIBE-CAP-50 — transcripts:** WHERE the product starts no session of a harness, the run shall be graded from transcripts a person captures.
+- **SCRIBE-CAP-50 — no ask:** IF the operator has given no ask, THEN the Story shall start no session.
+- **SCRIBE-CAP-50 — catalog:** WHEN a row is added, the estate shall regenerate the knowledge pages.
 
 ## Invariants & Boundaries
 
 - A person does part of this work: the operator gives the ask for a run and reads its result.
 - The Story's own proof starts no session. It grades recorded transcripts.
-- The copy without the pack lacks the pack's folder, its links and its pages under `docs/reference/knowledge/`.
-- The script is `scripts/knowledge_proof.py`. It launches the harnesses `scripts/harness_live_probe.py` launches, and takes `--operator-ask` as that probe does.
+- The scratch copies, the grading, the results file outside the tree and the mark for no gain are the product's.
 - Must not change: a pack, on the strength of a proof. The catalog marks; the operator decides.
-- Builds after Story 52.3, which edits the same generator.
+- Builds after Story 52.3, which fills the catalog that shows the proof.
 
 ## Verification
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| grading | recorded transcripts of a pack that helps and of one that does not | two scores each; the second pack is marked | `tests/scripts/test_knowledge_proof.py` (new) |
-| agrees | an answer that holds every `Expect:` string in another letter case; one that lacks a string | agrees; does not | the same file |
-| no ask | the script with no `--operator-ask` | exit 2; no process of a harness starts | the same file |
-| without the pack | the copy the script makes for the second session | no file of the pack is in it | the same file |
-| catalog | a fixture proofs file | the catalog shows the last proof of each pack | the generator's test |
-| red first | the tests before the script exists | fail | shown in the Story's proof |
+| grading | recorded transcripts of a pack that helps and of one that does not, in a scratch copy | a row each with two scores; no session starts | `pyforge-knowledge-packs prove --grade`, read from its output |
+| catalog | the same copy | the catalog shows the last proof of each pack and marks the second | the installed `pages` command on the copy |
+| settings | the config as landed | it names the proofs file | a search in the Story's proof |
+| no session | the Story's run | no harness process starts | the Story's proof |
 
-Verify: on recorded transcripts the grading test scores a run and marks a pack with no gain; without `--operator-ask` the script exits 2 and starts no process; the copy for the second session holds no file of the pack; the catalog's generator shows the last proof of a fixture pack
+Verify: on recorded transcripts `pyforge-knowledge-packs prove --grade` writes a row in a scratch copy with no session; the catalog generated from that copy shows the row and marks a pack with no gain; the config names the proofs file; a real run is the operator's ask
 
 ## References
 
@@ -61,8 +52,14 @@ Verify: on recorded transcripts the grading test scores a run and marks a pack w
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-50
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, section "Commands"
 
 ## Notes
 
-- Assumption: the script's name and the proofs file are the lead's design (AD-10).
-- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.
+- Assumption: the proofs file's path is the lead's design (scribe:AD-10).
+- A real run is `pyforge-knowledge-packs prove PACK --harness NAME --scratch DIR --ask TEXT`, one harness at a time.
+- Unknown: is release Prove of pyforge-knowledge-packs published and locked in the estate's environment (scribe Story 67.2 publishes it)? The run is the product's. The lead removes this line, and the question on the entry, once it has.
+- scribe:AD-10 still describes this repository's own tooling, which is not built. Where it differs from the PRD's section, the section is the later text. Shrinking AD-10 is scribe's architect's.
+- The PRD's section calls this rewrite proposed. The operator has not approved it, so this Story reads `refined: false`.

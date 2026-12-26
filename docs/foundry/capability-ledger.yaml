@@ -4316,7 +4316,7 @@ capabilities:
   - id: MARSHL-CAP-315
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current'
+    heading: '`marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: never built; marshal Story 143.1 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)

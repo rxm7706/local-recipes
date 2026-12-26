@@ -910,7 +910,6 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 | Is the folder's lock a pixi lock, as the first product's is, though the product itself is published to PyPI? | Operator, on this document's proposal | Before the first code |
 | May the product depend on PyYAML and `packaging`, and on nothing else? | Operator, on this document's proposal | Before the first code |
 | Is the name clear to use, and who owns the PyPI project? | Operator (the PRD's decision table) | Before the first release |
-| Does the estate keep its config at `docs/governance/knowledge-packs.toml` and pass `--config`, or move it to the root? | Scribe's architect, in the rewrite of scribe 50.1 | The estate's adoption |
 
 ## Assumptions
 

@@ -898,7 +898,8 @@ first; this document changes none. Each held entry stays held until its own rewr
 **The rule this document follows.** A capability line that states an outcome for the estate stays, and its companion
 names the installed product as the means. A Story whose whole work is to build a tool that the product now holds
 shrinks to the estate's wiring of the product. None retires: each still covers a capability or requirement line, which
-stays or changes with it. No file that AD-10 names as a script of this repository is written.
+stays or changes with it. No script of this repository holds pack tooling; two thin callers of the product take the names that the estate's
+detector and docs checks look for.
 
 **The five capabilities, each with its requirement line.**
 
@@ -922,10 +923,10 @@ five; the second check found these.
 
 | Entry | As written | What it becomes | Waits for |
 |---|---|---|---|
-| scribe 50.1 | Kedro's three snapshots become a pack; a meta-test in scribe's package holds the standard | Rewritten: the pack is laid and checked with the installed product. The meta-test is not written; the estate's gate runs the product's check. The registry comes with this first pack, because a record's pin without a registry row is a finding (`E05`, line 1) | Keep |
-| scribe 51.1 | The registry and a check script; the conda-forge test hands over | Shrinks: the registry is already there, so what is left is a task named `knowledge-currency-check` that calls the installed check and joins the estate's detectors, and the conda-forge test handed over as planned. `scripts/knowledge_currency_check.py` is not written | Keep |
+| scribe 50.1 | Kedro's three snapshots become a pack; a meta-test in scribe's package holds the standard | Rewritten: the pack is laid and checked with the installed product, which this Story adds to the estate's `pyforge-guild` environment. The meta-test is not written; the estate's gate runs the product's check. The registry comes with this first pack, because a record's pin without a registry row is a finding (`E05`, line 1) | Keep |
+| scribe 51.1 | The registry and a check script; the conda-forge test hands over | Shrinks: the registry is already there, so what is left is a task named `knowledge-currency-check` that calls the installed check and joins the estate's detectors, and the conda-forge test handed over as planned. `scripts/knowledge_currency_check.py` only runs the installed check, because the detector list finds a script of that name form | Keep |
 | scribe 51.2 | The runbook, one set of marks, and the pages found behind | Rewritten: the runbook keeps its path and shrinks to the estate's own steps and a pointer to the product's page; the marks are the product's, with the estate's two old marks listed as retired; correcting the pages that are behind stays whole | Keep |
-| scribe 52.2 | A generator script writes the catalog, cards and snapshots | Rewritten as wiring: the product's generator writes into the estate's docs folder, and the docs map lists the pages. `scripts/docs_knowledge_pages.py` is not written | Show |
+| scribe 52.2 | A generator script writes the catalog, cards and snapshots | Rewritten as wiring: the product's generator writes into the estate's docs folder, and the docs map lists the pages. `scripts/docs_knowledge_pages.py` only runs the installed generator, because the docs check runs no other form of generator | Show |
 | scribe 52.3 | The catalog lists each library of the estate with its pack or none, by section | Rewritten: estate code writes the list file of `E09`, line 1 from the library catalog, with its sections as groups, and the estate keeps its wanted rows | Show |
 | scribe 54.1 | A scaffold script, a pixi task and a template folder | Shrinks to wiring: a task of the estate calls the product's scaffold and sees to the estate's skill list, as the row for SCRIBE-CAP-49 says. The script and the template folder are not written | Keep |
 | scribe 54.2 | The standard caps the names and says when a tool joins a family pack | Shrinks to configuration: the limits are the product's standard, and the estate's numbers stand in its registry, which ruling 21 lets a repository set. The rule for when a tool joins a family pack is on the product's page (`E06`, line 5). It still covers SCRIBE-REQ-38 | Keep |
