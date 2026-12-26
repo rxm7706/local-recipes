@@ -2,7 +2,7 @@
 title: "[NAME]: working backwards from the first public release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.3.2
+version: 1.3.3
 status: draft
 created: "2026-12-23"
 updated: "2026-12-25"
@@ -368,7 +368,7 @@ disciplined and keep the product off ground that schedulers and trackers already
 | Are the stop rules accepted, with these numbers? Three of the five are, in the PRD's words: isolation, a console from Kedro, and six months without an outside team. The PRD's table [Settled since the first draft](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#settled-since-the-first-draft) holds them, beside one rule of its own. The ten interviews and the second maintainer are rows of its table [Decisions someone must take](../prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md#decisions-someone-must-take) | Operator | Answered in part after this test: ruling 43 |
 | Django 5.2 or 6.2 LTS? | Architect | Before April 2027 |
 | Is the right to build on the earlier proof confirmed? | Operator | Answered after this test: ruling 26 |
-| Does the product stand alone, and how does its code reach the public? | Architect and operator | At architecture |
+| Does the product stand alone, and how does its code reach the public? It stands alone, and its code is public in this repository until the root of record moves to the foundry. Where the public source stands after that is open | Architect and operator | Answered in part after this test: rulings 31, 57, 60 and 63 |
 | Which lock formats and git hosts are supported? | PM and architect | At the PRD |
 | How does this compare with open-source lineage and metadata catalogues? The research did not look | Analyst | Before the PRD |
 

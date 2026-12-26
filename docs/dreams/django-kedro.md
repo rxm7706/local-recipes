@@ -3,11 +3,12 @@ title: Every Kedro run can be watched, repeated and proved, by a person or by an
 type: dream
 owner: steward
 # owner: ruled by the operator on 2026-12-23 (ruling 9 below). Steward owns the platform host and the
-# foundry cutover. The product is built in the foundry and stands alone from the platform host (ruling 31).
+# foundry cutover. The product is built in this repository, moves to the foundry later (rulings 57, 60 and
+# 64) and stands alone from the platform host (ruling 31).
 status: specified
-fold-exemption: different-lifecycle   # the lead session's reading, not a ruling: a product with its own
-                                      # users, releases and repository, which no station's chain can carry
-                                      # as a dated entry.
+fold-exemption: different-lifecycle   # the lead session's reading, not a ruling: a product with a name,
+                                      # users and releases of its own, which no station's chain can carry
+                                      # as a dated entry. It gets no repository of its own (ruling 60).
 ---
 
 # Every Kedro run can be watched, repeated and proved
@@ -17,11 +18,12 @@ fold-exemption: different-lifecycle   # the lead session's reading, not a ruling
 > name of this Dream only. The product gets a name of its own (open question 2).
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
-own repositories, of which this one holds the plans. A *station* is one of the estate's work areas, each with a
-chain of Dream, Spec and Stories; *steward* is the station that provisions and deploys, and it carries this
-product's chain. A *Spec unit* is one product's or one topic's requirement lines inside a station's Spec. The
-*foundry* is the private repository where the estate's code is rebuilt from these plans. The *lead session* is
-the AI session that wrote this page with the operator.
+own repositories. This one holds the plans, and this product's code is built here (ruling 57). A *station* is one
+of the estate's work areas, each with a chain of Dream, Spec and Stories; *steward* is the station that
+provisions and deploys, and it carries this product's chain. A *Spec unit* is one product's or one topic's
+requirement lines inside a station's Spec. The *foundry* is the private repository that becomes the estate's one
+monorepo later. The estate's code is rebuilt there from these plans, and this product's folder moves there as it
+is (rulings 60 and 64). The *lead session* is the AI session that wrote this page with the operator.
 
 ## The Dream
 
@@ -334,8 +336,26 @@ Ruling 60 was given on 2026-12-25 in the operator's own words, not chosen from o
     then bring the operator one question. The lead session reads this ruling as changing ruling 53, which left a
     public repository of the product's own open, and the condition of ruling 59 that the runner waits for a
     private repository of the product's folder. It may also change the sentence of ruling 57 that has the folder
-    move to the foundry as it is. The header of this file, the PRD, the spine and steward's ticket do not carry
-    this ruling yet: they follow with the pattern.
+    move to the foundry as it is. When this note was written, the header of this file, the PRD, the spine and
+    steward's ticket did not carry the ruling. They have carried it since the change that recorded rulings 61 to 64.
+
+Rulings 61 to 64 were given on 2026-12-25. The session that plans the estate's second product put four
+questions to the operator on one card. The two planning sessions had agreed the questions, and the operator
+confirmed the four answers to the lead session ("Yes, all four"). They hold for every product. The entry of
+that date on `docs/dreams/pyforge-steward.md`, *A product is built here, stands alone and moves as it is*,
+records the card and what the two sessions had agreed before it. The items below say what each answer means
+for this product.
+
+61. **Where the plan lives.** "Spec unit under a station (Recommended)". This product stays a Spec unit under
+    steward, and there is no tier for products. Open question 1 below is answered.
+62. **The tag of a release.** "<slug>-YYYY.M.D (Recommended)". Where the product's packages are published stays
+    open until the first release.
+63. **Public source.** "Here until cutover, decide then (Recommended)". So the product's code is public here until
+    the root of record moves to the foundry. Where the public source stands after that is open. The operator
+    decides it before the root of record moves, because the foundry is private.
+64. **How the folder reaches the foundry.** "Moves as it is (Recommended)". The foundry rebuilds code and does not
+    copy it across: the estate's rule reads "No package fold and no tree copy". A product's folder is the named
+    exception. So ruling 57 still holds: the folder later moves to the foundry as it is.
 
 The name is not ruled. Offered the study's five, the operator answered: "something that goes with the Pyforge /
 Foundary theme is what id prefer". Offered four of the study's words from the casting floor and the workshop,
@@ -429,14 +449,16 @@ An agent may propose a description or a term; a person accepts it, and the recor
 
 ## Open questions for the Spec
 
-1. Answered by ruling 9: steward carries the chain, in a Spec folder under steward's initiative. What stays
-   open is whether a second foundry product should bring a tier of its own.
+1. Answered by rulings 9 and 61: steward carries the chain, in a Spec folder under steward's initiative, and
+   there is no tier for products.
 2. What is the product called?
-3. The foundry is private and the product is open source. How does the code reach the public?
+3. Answered in part by rulings 57, 60 and 63: this repository is public and holds the code until the root of
+   record moves to the foundry, and the product gets no repository of its own. Where the public source stands
+   after that is open. The operator decides it before the root of record moves, because the foundry is private.
 4. Answered by ruling 10: project code is untrusted, and each run has a container. What a container costs
    on every start is still to be measured.
-5. Answered by rulings 11 and 22: one machine first, with root used once at install. When a cluster install
-   with an identity provider follows stays open.
+5. Answered by rulings 11, 22 and 52: one machine first, with root used at install and again for four things.
+   When a cluster install with an identity provider follows stays open.
 6. Which git hosts, beyond GitHub?
 7. Answered by ruling 31: the run engine stands alone, so that the product installs without the platform host
    (`django-kedro:AD-1`).
@@ -457,8 +479,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
 ## Kinships
 
 - [[pyforge-steward]]: the platform host, supervised runs, deployment and the foundry cutover.
-- [[foundry-regenerate-not-fold]] and [[foundry-capability-ledger]]: a foundry product is rebuilt from its
-  seed, and each of its capabilities gets a row.
+- [[foundry-regenerate-not-fold]] and [[foundry-capability-ledger]]: what the foundry takes over is rebuilt from
+  its seed, and each capability gets a row. A product's folder is the exception: it moves as it is (ruling 64).
 - [[pyforge-unifying-strategy]]: the lanes, and the rule that keeps Kedro out of Django views.
 - [[pyforge-atlas]]: the estate's Kedro home, with a session-backed MCP face to learn from.
 - [[pyforge-warden]]: the dependency and vulnerability gate a run's environment should pass.
@@ -540,3 +562,15 @@ An agent may propose a description or a term; a person accepts it, and the recor
   session defines first. Before the first code the operator still owes the name, the place of the check for the
   earlier private proof, and an address and a response time for security reports. The record of the review lists
   what each file still owes.
+- **2026-12-25, rulings 60 to 64 and the Stories of the Run epics.** The estate gets one monorepo and the
+  product no repository of its own (ruling 60), and the pattern for products is ruled: the plan stays a Spec
+  unit under steward (61), a release carries the tag `<slug>-YYYY.M.D` (62), the code is public here until the
+  cutover (63), and the folder moves to the foundry as it is (64). This file, PRD 1.10.0, spine 1.3.0, the test
+  design and steward's ticket are in line with these rulings, and the stress test 1.3.3 marks the question that
+  they answer. What the runner of ruling 48 waits for is open again, and the operator decides it. The five Run
+  epics have their Stories, 90 in all (rulings 55 and 56). They were read by independent reviewers in up to four
+  rounds. Nothing is built. The first Story writes the first code, and it is blocked until the product has a
+  name. Before that code the operator also owes an address and a response time for security reports and, with
+  the architect, the place of the check for the earlier private proof. Steward owes what starts the product's
+  test lanes here, and its word on whether the product's lock may carry the test environments. The record of the
+  review says how all this was checked, and lists what each file still owes.

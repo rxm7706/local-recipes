@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Test execution recipe for whoever writes and runs the tests of the first release, and for the owner who slices it into stories. What to test, how, and what is needed from others.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.9.0, spine 1.2.0, the design's version 1.2.0 and rulings 27 to 59
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.10.0, spine 1.3.0, the design's version 1.2.0 and rulings 27 to 64
 **Author:** Murat, Master Test Architect
 **Status:** Draft
 **Project:** django-kedro (working name; the product has no name yet)
@@ -214,8 +214,9 @@ The DuckLake proof before `E15` is later work.
      second machine drives load, listens for stray packets and receives the restore and offline installs.
    - A self-hosted runner must never take pull requests of the public repository, because they carry untrusted code.
    - **The two trials**: by hand, on the workstation and on the local virtual machine, with the results kept as files
-     (rulings 48 and 59). The virtual machine becomes a runner of the estate's own when the product's folder has a
-     private repository. One point waits with the runner: it needs a way to the server that gives it work (general
+     (rulings 48 and 59). The virtual machine is also to become a runner of the estate's own. Ruling 59 has it come when
+     the product's folder has a private repository. Ruling 60 gives the product no repository of its own, so what the
+     runner waits for is open, and the operator decides it. One point waits with the runner: it needs a way to the server that gives it work (general
      knowledge), and the destructive and egress cases run with no route to any real network (item 3).
 
 3. **Hostile-project suite** - QA with the `E01` owner
@@ -629,8 +630,8 @@ folder. `QG-007` reads this from the record of each lane. Nobody has measured wh
 A test here runs under 1.5 minutes. Unit, database and browser tests run in parallel with `pytest-xdist`, and browser shards with `pytest-split`. Within a lane P0 runs first, then P1, then the rest; a P0 failure fails the lane. Feature flags are exercised on and off, by a fixture of the product's own (ruling 54).
 
 The two trials run by hand (ruling 59), the reference run of the nightly lane included. Their rows repeat on each change
-once the estate has a runner of its own, which comes when the product's folder has a private repository. Nobody has
-measured how long they take.
+once the estate has a runner of its own. When that comes is open: ruling 59 waits for a private repository of the
+product's folder, and ruling 60 gives the product none. Nobody has measured how long they take.
 
 ### Nightly: installed machine (~3 hours)
 
@@ -686,7 +687,7 @@ knowledge), and for the lanes on an installed machine, because the estate has no
 | Coverage manifest and markers | QA | Run | `QG-003` |
 | Replay server from the reference project's recorded answers | QA | Run | OKR-10, reference run |
 | Virtual machine of the trials, which run there by hand | Steward | Before the trials | Rulings 48 and 59; R-044 |
-| A runner of the estate's own on that machine | Steward | When the product's folder has a private repository | Ruling 59 |
+| A runner of the estate's own on that machine | Steward | Open: the operator says what it waits for | Rulings 48, 59 and 60 |
 | Second machine; who runs it is open | Steward and the operator | End of Run | R-044 |
 | Accessibility scanner added to the catalog | Steward | Run | `QG-006` |
 | Windows and Mac for screen-reader walks | Operator | Run | `QG-006` |
@@ -717,7 +718,7 @@ The estate holds `pytest`, `pytest-django`, `pytest-xdist`, `pytest-split`, `pyt
 
 **Access requests needed:**
 
-- [ ] A second machine for the end of Run, and who runs it. Ruling 48 settles the virtual machine of the trials. The estate's own runner waits for a private repository (ruling 59)
+- [ ] A second machine for the end of Run, and who runs it. Ruling 48 settles the virtual machine of the trials. What the estate's own runner waits for is open (rulings 59 and 60)
 - [ ] A Windows machine and a Mac for the walks
 - [ ] The estate's identity provider for one manual pass with offline access
 

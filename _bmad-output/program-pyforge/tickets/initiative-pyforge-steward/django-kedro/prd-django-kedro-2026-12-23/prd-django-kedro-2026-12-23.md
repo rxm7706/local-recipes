@@ -2,7 +2,7 @@
 title: "Kedro runs a team can watch, repeat and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.9.0
+version: 1.10.0
 status: draft
 created: "2026-12-23"
 updated: "2026-12-25"
@@ -60,9 +60,9 @@ sources:
 **For** the people who will design this, slice it into tickets and build it. It builds on five documents:
 
 - the Dream, [Every Kedro run can be watched, repeated and proved](../../../../../../docs/dreams/django-kedro.md). Its
-  59 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
+  64 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
   "ruling 11" here means number 11 there. Rulings 27 to 38 were given on 2026-12-24, after the review of this document,
-  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 59 on 2026-12-25;
+  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 64 on 2026-12-25;
 - the [architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md), whose
   architecture decisions (AD) are cited as `django-kedro:AD-n`, because a bare `AD-n` in this initiative is steward's
   own;
@@ -73,12 +73,14 @@ sources:
 The **operator** is the person who commissioned the product. The **estate** is the operator's own set of repositories
 and the machine that runs them. **Steward** is the estate's work area for provisioning and deployment. It carries this
 plan (ruling 9), and a decision that a table below gives to Steward is taken there. The product is built in this
-repository, in one folder that can be moved and installed by itself. The folder later moves to the **foundry**, the
-estate's private repository (ruling 57, which changes ruling 4). **The Spec** is the list of this product's requirements
-in [steward's initiative ticket](../../initiative-pyforge-steward.md), the lines `DJKDRO-CAP-n`. It was a draft until
-2026-12-25. On that day the operator accepted the stop rules (ruling 43), the last decision that it waited for, and it
-is ready. No row of the [decision table](#deferred-decisions-and-risks) holds it back. Linked facts come from research
-digests of 2026-12-23; the author read the digests, not the pages behind them.
+repository, in one folder that can be moved and installed by itself, and it gets no repository of its own (rulings 57
+and 60). The folder later moves as it is to the **foundry** (ruling 64). The foundry is the estate's private repository,
+and later its one monorepo. The **cutover** is the day on which the foundry takes over from this repository as the
+estate's root of record: the one place where its plans and its capability ledger are written. **The Spec** is
+the list of this product's requirements in [steward's initiative ticket](../../initiative-pyforge-steward.md), the lines
+`DJKDRO-CAP-n`. It was a draft until 2026-12-25. On that day the operator accepted the stop rules (ruling 43), the last
+decision that it waited for, and it is ready. No row of the [decision table](#deferred-decisions-and-risks) holds it
+back. Linked facts come from research digests of 2026-12-23; the author read the digests, not the pages behind them.
 
 **The problem.** A team writes its pipelines in Kedro and runs them from terminals. Nobody else can see what is
 running. A run's code, settings and input data are known only to the person who started it, so a year later nobody can
@@ -1962,7 +1964,7 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | **Outside evidence** | Ten interviews and three named teams before anyone is offered the product. Ruling 14 puts this off and does not answer it | About six weeks | Operator | The end of Repeat |
 | **Second maintainer** | Two people who can merge and release, and a written support promise, before anyone is offered the product. Without them, publish it as a worked example | Someone's time | Operator | The first offer outside |
 | **A design against a part of the service that somebody has taken over** (ruling 41) | None yet. The first release has no such design, and the spine lists [what it does not protect against](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md#what-this-design-does-not-protect-against) | Without one, assume that whoever takes over the web process, the store, the account for runs or the database gets the secrets of every project that runs afterwards, and can falsify a record. With one, a design that nobody has yet: two drafts failed their [review](../reviews/review-egm-staged-2026-12-24.md) | Operator, a second time | The first offer outside |
-| **Road to the public** (Dream 3) | When they are decided: publish that one folder to a repository of the product's own on every merge, take outside changes there, and publish an address for security reports with it. Both stay open, and the operator decides on them later (ruling 53). This repository is public, so the code is public from its first commit here (ruling 57) | For the repository of its own: an export to keep working, and each outside change carried back by hand | Operator | First public code, which since ruling 57 is the first code. The operator may set another date |
+| **Road to the public** (Dream 3) | The public source is this repository until the cutover, and the product gets no repository of its own (rulings 60 and 63). The code is public from its first commit here (ruling 57). Three points stay open. No ruling says where outside changes are taken. After the cutover the public source needs a place, because the foundry is private: the operator decides on it before the root of record moves (ruling 63). And the product needs an address for security reports: publish one with the first public code | Someone must read the reports and answer in the time that the product names | Operator | The address: the first public code, which since ruling 57 is the first code; the operator may set another date. The place after the cutover: before the root of record moves to the foundry. Outside changes: before the first one is taken |
 | **What comes after the first release** | Ask, Show, Leave nothing, Hand over, Grow, Start | Dagster waits, though ruling 15 names it | Operator | The end of Prove |
 | **How far to depend on Vizro** | As one plug-in that the core never imports, in the version that a project's own lock holds. Its maintainers said in October 2026 that they are [reducing public work](https://github.com/mckinsey/vizro/issues/1157#issuecomment-6341131313) | A saved picture and an export must do where a dashboard would (`E19`, line 7) | Operator | `E25` |
 | **How much meaning to keep here** | Owner, description, classification and terms for what the ledger holds. Send them on where a team has a catalogue, and rebuild none | A company-wide glossary stays elsewhere | Operator | `E30` |
@@ -1971,7 +1973,6 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | **DuckDB and Ibis** | The reference project moves to an Ibis that works with DuckDB 2.0 first, or stays on DuckDB 1.5 inside its own runs | Two DuckDB versions side by side for a time | Keeper of the reference project | `E15` |
 | **Agent protocols** (Dream 9) | The 2026-07-28 revision only. No agent-to-agent protocol | Clients on older revisions cannot connect | `E10` owner | `E10` |
 | **Git hosts for pull requests** (Dream 6) | GitHub first, GitLab next. Registering and running work with any listed host from `E01` | Two levels of support to explain | `E12` owner | `E12` |
-| **A tier for products** (rest of Dream 1) | Leave it until a second foundry product is proposed | This product's folder may move then | Operator | A second product |
 
 ### Settled since the first draft
 
@@ -2009,13 +2010,14 @@ The last column says when each one is needed. "Dream 3" means question 3 of the 
 | Which project is "the estate's Kedro work" (ruling 14) | Ruling 51: `pyforge-atlas`. Every trial and three OKRs rest on it |
 | How far to slice before the trials are read | Ruling 55: the thin path and all four epics of Run, which are steward's five Run epics. What may be built before then does not change (ruling 30), and a trial's result may rewrite a Story |
 | Whether Stories are cut before the product has a name | Ruling 56: yes, with `[NAME]` in its place. The name is still due before the first code |
-| Where the product is built | Ruling 57, which changes ruling 4: in this repository, in one folder with its own manifest, lock and tests. The folder imports nothing of the estate and reads nothing outside itself, and every test lane runs from the installed packages (django-kedro:AD-56). It later moves to the foundry as it is |
+| Where the product is built | Ruling 57, which changes ruling 4, and ruling 60: in this repository, in one folder with its own manifest, lock and tests, and in no repository of its own. The folder imports nothing of the estate and reads nothing outside itself, and every test lane runs from the installed packages (django-kedro:AD-56). It later moves to the foundry as it is (ruling 64). Its releases carry tags of their own (ruling 62). What every product of the estate shares is in [steward's record](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is) |
+| A tier for products (rest of Dream 1) | Ruling 61: none. This plan stays a Spec unit under steward |
 | Which lock formats there are (ruling 33 says when each comes); how datasets reach the store; the meaning of "latest" | The draft spine: django-kedro:AD-13; django-kedro:AD-19 and django-kedro:AD-21; django-kedro:AD-32 |
 
 ### Where this document and the two beside it differ
 
 This table holds the differences that are known. Both are with the design, version 1.2.0. In both, the design says the
-same thing in a way of its own, so nobody has to settle them. No row on the spine, version 1.2.0, is left since the
+same thing in a way of its own, so nobody has to settle them. No row on the spine, version 1.3.0, is left since the
 operator ruled on the uses of root (ruling 52). A rule that the spine has and this document does not name is no row
 here; the record of the staged review [lists those that the review
 found](../reviews/review-egm-staged-2026-12-24.md#the-prd-catch-up-2026-12-25). The spine's [own
