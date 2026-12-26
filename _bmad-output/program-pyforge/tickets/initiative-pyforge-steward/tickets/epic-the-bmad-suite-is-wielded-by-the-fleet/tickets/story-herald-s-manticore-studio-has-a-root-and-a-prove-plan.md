@@ -262,7 +262,7 @@ it produces video output.
    - AC: `test -f _bmad/custom/config.user.toml` fails in this worktree
      (file absent) — recorded as the reason nothing was removed here.
 7. **Record the memlog event and flip the ledger.**
-   - AC: `.memlog.md` gains one `(event)` line; `sprint-status-ledger.yaml`'s
+   - AC: `.memlog.md` gains one `(event)` line; the ledger's
      `46-6-...` key reads `done`.
 
 ## Spec Change Log
@@ -465,8 +465,8 @@ this environment cannot answer it; the story is left incomplete, not done.**
   not written (writing "what `mc-setup` writes and where" or naming real
   `mc-*` skill locations would be fabrication — nothing was ever installed
   to observe). `install-class-playbook.md`, `adoption-register.md`,
-  `.memlog.md`, and `sprint-status-ledger.yaml` were left untouched;
-  `sprint-status-ledger.yaml`'s `46-6-...` key remains `backlog`, per the
+  `.memlog.md`, and the station's ledger were left untouched;
+  the ledger's `46-6-...` key remains `backlog`, per the
   explicit "do not mark the story done if this happens" instruction. This
   spec's own `status:` frontmatter field is likewise untouched (still
   `ready-for-dev`), per this agent's own boundaries.
@@ -567,7 +567,7 @@ Matrix originally showed.
   touched. `_bmad/custom/config.user.toml` absence in this worktree (Task 6)
   was independently re-confirmed (`test -f ...` → exit 1, file absent) since
   that check does not depend on the install succeeding.
-  `sprint-status-ledger.yaml`'s `46-6-...` key remains `backlog`; no
+  The ledger's `46-6-...` key remains `backlog`; no
   `.memlog.md` event line was added (there is no completed proof to record,
   and adding an event line implying progress would misstate the story's
   actual state); this spec's `status:` frontmatter remains untouched
@@ -712,7 +712,7 @@ npx bmad-method install --directory /home/rxm7706/pyforge-studio --custom-source
     `spec-bmad-suite-lifecycle/.memlog.md` recording the live proof, the
     digest match, the flag-discovery history, the observed shape
     divergence, and the register correction;
-    `sprint-status-ledger.yaml`'s `46-6-...` key flipped `backlog` →
+    the ledger's `46-6-...` key flipped `backlog` →
     `done`. This spec's own `status:` frontmatter is left untouched
     (`ready-for-dev`) per this resumption's own boundary #4 — the
     coordinator owns that flip.

@@ -216,7 +216,7 @@ workspace `--from base` with another.
     per-worktree ref; otherwise it gets the baseline's verdict. Its own clean still loses a detached commit, as at
     the baseline (`DW-steward-13-6`). Every clean unregisters only its own worktree, never a sibling (review 8).
 - Never change `ahead`/`behind`, the bookkeeping format, the exit codes or the CLI flags.
-- Never hand-edit `sprint-status-ledger.yaml`, and never edit the initiative ticket except by the approved render script.
+- Never change a plan's `status` by hand, and never edit the initiative ticket except by the approved render script.
 
 **At landing:** `workspace.py` and the new test are in `spec-pyforge-steward`'s surface; `spec-surface-check` names
 any co-governor. Append the reconcile to each Spec it names, then one scoped stamp each. Promote the story to `done`

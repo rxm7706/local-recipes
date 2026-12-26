@@ -75,7 +75,7 @@ the runbook and cross-checks the rehearsal argv plus the nine verification block
 - `tests/meta/test_release_cadence_runbook.py` — add meta tests for blocks, argv, disclaimer,
   no-improvised — CI gate.
 - `spec-bmad-suite-lifecycle/.memlog.md` — append dated `(event)` — audit trail.
-- Tier-3 feed + `sprint-ledger-sync` — promote ledger key `46-10-…` to `done`.
+- Tier-3 feed — promote ledger key `46-10-…` to `done`.
 
 **Acceptance Criteria:**
 - Given `release-cadence.md`, when each numbered step 1–9 is read, then it contains a `Verified
@@ -114,7 +114,7 @@ Status: done
 - `tests/meta/test_release_cadence_runbook.py` — new meta gate (5 tests)
 - `spec-46-10-…md` — story contract (this file)
 - `spec-bmad-suite-lifecycle/.memlog.md` — CAP-8 runbook verification event
-- `sprint-status-ledger.yaml` — `46-10` → `done`, `epic-46` → `done`
+- Story status — `46-10` → `done`, `epic-46` → `done`
 
 **Verification:** `pixi run -e pyforge-steward pyforge-steward-test -- -k release_cadence_runbook -q` — 5 passed.
 

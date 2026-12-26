@@ -37,7 +37,7 @@ declared_low_risk: false
 
 **Always:** Defaults must render under `helm template` without extra `--set`. Resource limits stay values-driven (not hardcoded in templates except validation). Vizro/BSL runs in the web pod — its memory is part of web sizing, not a separate Deployment. HPA targets web (`app.kubernetes.io/component: web`) and general worker only (not worker-builds). Chart invariant tests remain green; add `HorizontalPodAutoscaler` and `PodDisruptionBudget` to the vanilla-kinds allowlist.
 
-**Never:** Do not add transformers/diffusers/llama.cpp to the platform image. Do not size NetworkPolicy (Story 48.3). Do not change redis-broker sizing semantics (Story 40.2). Do not hand-edit `sprint-status-ledger.yaml`.
+**Never:** Do not add transformers/diffusers/llama.cpp to the platform image. Do not size NetworkPolicy (Story 48.3). Do not change redis-broker sizing semantics (Story 40.2). Do not change a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 
@@ -109,7 +109,7 @@ Files changed:
 - `test_chart_invariants.py` — vanilla-kinds allowlist + Story 48.2 invariant tests
 - `deploy/README.md` — sizing/HPA/PDB and external LLM note
 - `spec-48-2-r-18-sizing-rewrite.md` — story spec (this file)
-- `sprint-status-ledger.yaml` — 48-2 promoted to `done`
+- Story status — 48-2 promoted to `done`
 
 Review: 5 medium patches applied (HPA guards, 3 new tests, header fix, workers guard); 3 low deferred (beat/events/migrate sizing, README knobs, metrics-server note); 2 false rejected.
 

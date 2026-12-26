@@ -29,7 +29,7 @@ final_revision: '1ff4b6d212084d74e3be6112221a4261822d74f0'
 
 ## Intent
 
-**Problem:** eight stations each keep a tracked `sprint-status-ledger.yaml` and a `tickets.toml`;
+**Problem:** eight stations each keep a tracked status ledger and a `tickets.toml`;
 operators, agent tools, execution runners and dashboards read them by ad-hoc scans, and every
 consumer that wants a different shape (Herald facts, an Atlas dataset, Jira, GitHub Projects,
 Marshal's runnable set) re-implements the parse.
@@ -180,7 +180,7 @@ Minted 2026-09-19 at the review of PR #1507: the session that opened the PR had 
 - **Files changed:** see Code Map, plus the chain: `docs/dreams/pyforge-steward.md` (seed entry),
   `docs/dreams/sprint-ledger-query-module.md` (removed) + its `docs/dreams/README.md` row,
   `specs/spec-sprint-ledger-query-module/` (removed; record folded into the station memlog),
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/{the initiative ticket,.memlog.md}`, `tickets.toml` (Epic 65), `sprint-status-ledger.yaml`,
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/{the initiative ticket,.memlog.md}`, `tickets.toml` (Epic 65), the Story's status,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-work-passports-and-dated-extracts/tickets/story-work-passport-and-core-schema-plan.md` (note), `docs/foundry/capability-ledger.yaml`,
   co-governor memlogs (`pyforge-marshal/spec-pyforge-core`, `pyforge-scribe/spec-pyforge-scribe`,
   `pyforge-steward/spec-work-passports-dated-extracts`), `scripts/.spec-surface-baseline.json` (scoped).

@@ -71,7 +71,7 @@ Assuming migration ran because `/api/health` returned 200.
 **Execution:**
 - `.github/workflows/platform-ci.yml` — confirm Story 43.7 steps present after health poll — implements SQLite store + API round-trip under both engines (already landed `182500bfbd0`; verify, do not duplicate).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-sidecar-runtime-validation-on-python-3-14-plan.md` — promote to tracked story spec with verification evidence.
-- Tier-3 `tickets.toml` feed — set `43-7-sidecar-runtime-validation-on-python-3-14: done`; run `sprint-ledger-sync --project pyforge-steward`.
+- Tier-3 `tickets.toml` feed — set `43-7-sidecar-runtime-validation-on-python-3-14: done`.
 
 **Acceptance Criteria:**
 - Given the `dbgpt-sidecar` container healthy on 3.14, when `container-dbgpt` runs, then it asserts the SQLite metadata store exists at its in-container path under `$HOME/.dbgpt/workspace`, is non-empty, and carries the `alembic_version` row.
@@ -105,7 +105,7 @@ verification reproduced both CI assertions: SQLite store at
 | File | Change |
 |---|---|
 | `spec-43-7-sidecar-runtime-validation-on-python-3-14.md` | Tracked story spec authored and closed |
-| `sprint-status-ledger.yaml` | `43-7-sidecar-runtime-validation-on-python-3-14` → `done` |
+| Story status | `43-7-sidecar-runtime-validation-on-python-3-14` → `done` |
 
 ### Verification (local)
 

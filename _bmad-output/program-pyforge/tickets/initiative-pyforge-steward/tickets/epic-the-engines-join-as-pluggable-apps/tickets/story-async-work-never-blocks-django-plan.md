@@ -56,7 +56,7 @@ warnings: []
 - [x] `src/platform/dbgpt_integration/tasks.py` -- add `soft_time_limit=`/`time_limit=` kwargs to `text_to_sql`'s `@shared_task(...)` decorator, sized above its own documented ~27s-direct/longer-through-the-hop reality (with headroom), without touching `CELERY_TASK_SOFT_TIME_LIMIT`'s global default
 - [x] `src/platform/langflow_integration/tasks.py` (new) -- one small, real, verifiable `@shared_task` that calls something Langflow-side in-process (Pattern A), proving the registry-driven dispatch shape is symmetric across both patterns; add a matching test
 - [x] Real verification (see Verification section): bring up the full compose stack including the new `worker` service, dispatch `text_to_sql.delay(...)` for real, confirm `/ht/` stays responsive concurrently, confirm a deliberately-wrong sidecar host/port produces `DbgptSidecarUnreachableError` (not a hang or a raw exception)
-- [x] Update `sprint-status-ledger.yaml`: `11-3-async-work-never-blocks-django: done`
+- [x] Update the Story's status: `11-3-async-work-never-blocks-django: done`
 
 **Acceptance Criteria:**
 - Given the compose stack with the new `worker` service running, when `text_to_sql.delay(...)` is dispatched, then the task executes out-of-process through a real Celery broker/worker and its result is retrievable (AC1)

@@ -96,7 +96,7 @@ interpreter shim.
 - [x] `scripts/pixi_env_matrix.py` + test; Dream table replaced.
 - [x] Review report S-5 / R-16 + readiness wording (done 2026-09-02 with this amendment; verify).
 - [x] Dream Grounding "Python floor" bullet (done 2026-09-02; verify).
-- [x] Ledger `43-5-one-interpreter-story` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-5-one-interpreter-story` → `review` then `done`.
 
 ## Auto Run Result
 

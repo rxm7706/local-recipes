@@ -348,7 +348,7 @@ directly.
   `steward_paths`, exit 0, 2856 passed, 2 skipped, 1 warning, in 535 s.
 - `pixi run --frozen -e pyforge-guild python scripts/ci_surface_gates.py --check`: exit 0.
 - `marshal-policy.toml` read with `tomllib`: `"105"` and `"106"` both whole.
-- `sprint-ledger-sync -- --project steward` from a worktree-local feed (deleted after): exit 0, `# stories: 598`,
+- the status sync for steward, from a worktree-local feed (deleted after): exit 0, `# stories: 598`,
   `106-1-…: done`, `epic-106: done`; `story-status-check` exit 0 (373 audited) before and after the feed was removed.
 - `bmad_tea_playwright.py --project pyforge-steward`: exit 0, 386 stories, 138 test files, 106 epics.
 - Planning detectors, each `pixi run --frozen -e pyforge-guild <task>`: chain-completeness, dream-chain,

@@ -224,7 +224,7 @@ Status: done
 - `_bmad/custom/config.toml` -- new `[modules.utility-skills]` section (addition-only diff, verified).
 - `_bmad/config.yaml` -- the stray hand-provisioned `utility-skills:` block removed this review pass (see findings below); `cis:` entry untouched.
 - `.claude/skills/bmad-os-*/` (10 new dirs) -- vendored upstream skill content, provisioned live during planning; untouched by this story's authored work.
-- Memlog and sprint-status-ledger updates recording the story's landing.
+- Memlog and Story-status updates recording the story's landing.
 
 **Review findings breakdown** (this pass, 29 findings from 4 independent context-free reviewers -- Blind Hunter, Edge Case Hunter, Verification Gap, Intent Alignment):
 - Patched (10 medium-verdict findings, several sharing a fix): removed the orphaned `_bmad/config.yaml` duplicate roster entry; fixed the section-matcher to stop at the first blank/comment/next-header line rather than swallowing trailing content on rewrite (fixes both the "swallows comments" and "collapses blank-line separator on non-last-section rewrite" findings, proven by a new test); restored a malformed-destination-TOML refusal (replacing the deleted legacy "must be a mapping" guard); added direct + integration test coverage for `_manifest_location_label`'s previously-unverified branches; widened `_module_install_state_or_none`'s except tuple to catch `UnicodeDecodeError` (which `tomllib.load` actually raises for invalid UTF-8, not `TOMLDecodeError`), restoring the documented degrade-to-`None` contract the legacy reader had.

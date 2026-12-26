@@ -290,7 +290,7 @@ Ledger key `42-3-bus-delivery-semantics-and-a-deployed-consumer`. Host never imp
 - [x] traceparent extension + Celery header propagation
 - [x] Tests incl. real redis-server
 - [x] Review-pass findings P1–P17 applied (2026-09-03; see Verification § Review pass)
-- [x] Ledger `42-3-bus-delivery-semantics-and-a-deployed-consumer` → `review` (done 2026-09-03 via `sprint-ledger-sync --project steward`); `done` follows landing.
+- [x] Ledger `42-3-bus-delivery-semantics-and-a-deployed-consumer` → `review` (done 2026-09-03); `done` follows landing.
 
 ## Verification
 

@@ -79,7 +79,7 @@ pre-release, add a channel, or loosen a pin locally to make the solve pass.
 - [x] Containerfiles: no change expected; verify builder stage pulls the 3.14 env.
 - [ ] Parity proof: image import test for atlas/doctor; CI green.
 - [x] Dream sizing/Multi-Python references updated to the measured matrix (43.5 generator).
-- [x] Ledger `43-6-platform-image-moves-to-python-3-14` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-6-platform-image-moves-to-python-3-14` → `review` then `done`.
 
 ## Review Triage Log
 

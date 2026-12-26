@@ -99,7 +99,7 @@ lives in `pyforge-core`, portals reach it through `django-pyforge`). HTMX stays 
 - [x] Kit contract test
 - [x] Form-error bridge
 - [x] Dream example
-- [x] Ledger `43-2-station-api-contract` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `43-2-station-api-contract` → `review` then `done`.
 
 ## Verification
 

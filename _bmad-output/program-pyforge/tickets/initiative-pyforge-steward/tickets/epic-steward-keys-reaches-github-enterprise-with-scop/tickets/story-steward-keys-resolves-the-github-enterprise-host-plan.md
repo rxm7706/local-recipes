@@ -178,7 +178,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not accept a secret through a CLI flag, print one, or write one to a log or journal.
 - Do not add a webhook, a listener, a scheduler or a GitHub API call (no provider API integration, no calendar rotation).
 - Do not commit a real token or a real enterprise hostname; tests use fixtures.
-- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket; do not flip warden's `blocked` row.
+- Do not hand-edit an initiative ticket or a plan's `status`; do not flip warden's `blocked` row.
 
 ## I/O & Edge-Case Matrix
 

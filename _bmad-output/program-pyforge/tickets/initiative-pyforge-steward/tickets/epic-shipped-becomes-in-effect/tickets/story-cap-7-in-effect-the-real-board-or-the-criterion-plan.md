@@ -73,7 +73,7 @@ stays package-local (`dashboard-dryrun`, `:8050` serve) — out of STEWRD-CAP-11
 **Execution:**
 - `../../../initiative-pyforge-steward.md` — rewrite STEWRD-CAP-115 intent/success/verified with 2026-09-10 fixture ruling; remove STEWRD-CAP-115 from Residual six-cap list — docs
 - `convergence.md` — correct lines 38 and 129-131 to "adopted at fixture grade" — docs
-- `spec-secure-live-dashboards/SPEC.md` — record Django half deferred under fixture ruling — docs
+- `spec-secure-live-dashboards` — record Django half deferred under fixture ruling — docs
 - `test_host_board_row_isolation.py` — update module/test docstrings so fixture-grade boundary is documented as deliverable, not absence-as-failure — docs-only comment
 
 **Acceptance Criteria:**
@@ -113,7 +113,7 @@ stays package-local (`dashboard-dryrun`, `:8050` serve) — out of STEWRD-CAP-11
 ## Auto Run Result
 
 - **Summary:** Recorded 2026-09-10 operator ruling (Branch B): STEWRD-CAP-115's deliverable is the fixture-grade JSON board at `/stations/atlas/board/`. Rewrote STEWRD-CAP-115 intent/success/verified, removed STEWRD-CAP-115 from Residual, corrected convergence.md and spec-secure-live-dashboards, deferred Django half of secure-live-dashboards.
-- **Files changed:** `../../../initiative-pyforge-steward.md`, `convergence.md`, `spec-secure-live-dashboards/SPEC.md`, `test_host_board_row_isolation.py` (docstrings), `sprint-status-ledger.yaml`, new story spec.
+- **Files changed:** `../../../initiative-pyforge-steward.md`, `convergence.md`, `spec-secure-live-dashboards`, `test_host_board_row_isolation.py` (docstrings), the Story's status, new story spec.
 - **Review:** 4 patch / 2 defer / 13 reject.
 - **Follow-up review recommended:** false
 - **Verification:** `pyforge-steward-test -k dashboard` — all dashboard tests passed; `platform-ci-test` isolation tests — 3 static/AST tests passed (7 HTTP tests require PostgreSQL, unchanged behavior).

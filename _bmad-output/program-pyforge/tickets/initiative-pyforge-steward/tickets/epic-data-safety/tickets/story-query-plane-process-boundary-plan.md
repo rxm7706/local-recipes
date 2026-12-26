@@ -83,7 +83,7 @@ layers (canopy:FR-27). BSL stays the dashboard contract.
 - [x] Chart invariant for plane volumes
 - [x] Atlas writer module declaration + `read_only=True` sweep
 - [x] Dream / stack.md wording
-- [x] Ledger `41-2-query-plane-process-boundary` → `review` then `done` via `sprint-ledger-sync`.
+- [x] Ledger `41-2-query-plane-process-boundary` → `review` then `done`.
 
 ## Verification
 

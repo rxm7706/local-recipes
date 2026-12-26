@@ -398,8 +398,8 @@ matching established `--branch`/`--installer` precedent).
 
 **Files changed (this pass):** `upgrade.py` (removals + docstring bump), `cli.py` (`--loops-home`
 removed, `--no-shims` help reworded), `test_upgrade_apply.py` (3 tests deleted, 5 rewritten/renamed,
-1 added), plus governing-spec corrections: `spec-bmad-method-core-upgrade/SPEC.md` (CAP-9),
-`spec-bmad-611-era-alignment/SPEC.md` (STEWRD-CAP-12, pyforge-marshal), `spec-bmad-suite-lifecycle/SPEC.md`
+1 added), plus governing-spec corrections: `spec-bmad-method-core-upgrade` (CAP-9),
+`spec-bmad-611-era-alignment` (STEWRD-CAP-12, pyforge-marshal), `spec-bmad-suite-lifecycle`
 (STEWRD-CAP-39), both projects' tickets.toml (Story 14.9 and marshal Story 30.5 text), 4 memlogs, and
 `scripts/.spec-surface-baseline.json` (2 specs re-stamped).
 

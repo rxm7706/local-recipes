@@ -34,7 +34,7 @@ declared_low_risk: false
 
 **Always:** Default-deny must use `podSelector: {}` with both `Ingress` and `Egress` policy types. Per-workload allows must be release-scoped (`platform.selectorLabels` on peers). Keep existing redis and mcp-host ingress policies unchanged in semantics. DNS egress to kube-system CoreDNS must be allowed for every pod that needs cluster service discovery. Web egress follows R-19: postgres, both redis roles, mcp-host:8090, dbgpt:5670. Worker egress: postgres, both redis roles, dbgpt:5670 (chart env wires dbgpt on all platform pods). Data services (postgres, redis) get ingress-only peer policies plus minimal DNS egress. Document operator knobs for Route/Ingress source namespaces and worker-builds external egress.
 
-**Never:** Do not change sizing/HPA/PDB (Story 48.2). Do not add Secrets or credential values to templates. Do not hand-edit `sprint-status-ledger.yaml`. Do not require mTLS or mesh policies (deferred to deploy profile). Do not break `helm template` default render.
+**Never:** Do not change sizing/HPA/PDB (Story 48.2). Do not add Secrets or credential values to templates. Do not change a plan's `status` by hand. Do not require mTLS or mesh policies (deferred to deploy profile). Do not break `helm template` default render.
 
 ## I/O & Edge-Case Matrix
 
@@ -105,7 +105,7 @@ Files changed:
 - `test_chart_invariants.py` — Story 48.3 tests + ingress-filter fixes for redis/mcp-host
 - `deploy/README.md` — network baseline + CRC bring-up note
 - `spec-48-3-r-19-network-baseline.md` — story spec
-- `sprint-status-ledger.yaml` — 48-3 promoted to `done`
+- Story status — 48-3 promoted to `done`
 
 Verification: `pytest -c /dev/null src/platform/tests/test_chart_invariants.py -q` — 91 passed
 

@@ -504,5 +504,5 @@ story's new batch mode surfaces more consequentially rather than causes outright
 differs from its recorded per-field baseline is selected as a candidate and reconciled through
 the existing single-pair `reconcile()` engine, in one run, with no `--github-item`/
 `--jira-issue` pair required per invocation.
-**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): sprint-status-ledger.yaml
+**Status:** done — *corrected 2026-08-15 (fleet-wide decomposition audit): the station's ledger
 already carried this as `done`; this inline line was simply never updated.*

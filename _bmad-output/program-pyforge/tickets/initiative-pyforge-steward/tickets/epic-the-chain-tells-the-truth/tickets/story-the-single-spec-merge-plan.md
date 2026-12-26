@@ -31,7 +31,7 @@ declared_low_risk: false
 
 **Always:** Preserve `pap:CAP-*` and `pap:AD-*` qualified ids everywhere outside definitional headings. Keep `[feature.python-agent-platform]` pixi env id unchanged. Run chain detectors after edits.
 
-**Never:** Hand-edit `sprint-status-ledger.yaml`. Do not rename `[feature.python-agent-platform]`. Do not fold `pap:` into `canopy:`. Do not edit mason's `spec-django-accelerator-framework` (relay only — note in Auto Run Result).
+**Never:** Change a plan's `status` by hand. Do not rename `[feature.python-agent-platform]`. Do not fold `pap:` into `canopy:`. Do not edit mason's `spec-django-accelerator-framework` (relay only — note in Auto Run Result).
 
 ## I/O & Edge-Case Matrix
 
@@ -49,8 +49,8 @@ declared_low_risk: false
 ## Code Map
 
 - `../../../initiative-pyforge-steward.md:22,67-86` — remove `extends:`; replace inherited-host table with full CAP text from pap SPEC L65-120; move `single-spec-merge-timing` open_question to § Residual
-- `spec-python-agent-platform/SPEC.md:1-5` — `status: superseded`; add `absorbed-into: spec-pyforge-unifying-strategy`; keep § Superseded block
-- `spec-asgi-multiplexer-monolith/SPEC.md:5`, `spec-langflow-django-plugin/SPEC.md:5`, `spec-enterprise-multi-agent-orchestration/SPEC.md:5`, `spec-db-gpt-django-plugin/SPEC.md:5` — retarget `absorbed-into`
+- `spec-python-agent-platform` — `status: superseded`; add `absorbed-into: spec-pyforge-unifying-strategy`; keep § Superseded block
+- `spec-asgi-multiplexer-monolith`, `spec-langflow-django-plugin`, `spec-enterprise-multi-agent-orchestration`, `spec-db-gpt-django-plugin` — retarget `absorbed-into`
 - `ARCHITECTURE-SPINE.md:281-283,617-618` — parent pointer → Unifying SPEC; keep `pap:AD-n` cite form
 - `convergence.md:18,122` — extension binding → merged-into-Unifying wording
 - `tickets.toml:847-848,917-918,979-980` — Epic 10–12 spec binding headers
@@ -60,7 +60,7 @@ declared_low_risk: false
 
 **Execution:**
 - `../../../initiative-pyforge-steward.md` — merge full `pap:PLTFRM-CAP-1..6` text; retire `extends:`; update Residual — host contract is inline
-- `spec-python-agent-platform/SPEC.md` — supersede with pointer to Unifying
+- `spec-python-agent-platform` — supersede with pointer to Unifying
 - Four sibling the initiative ticket files — retarget `absorbed-into` frontmatter
 - `ARCHITECTURE-SPINE.md` — retarget parent Spec references at L281 and L617
 - `convergence.md` — update extension-binding prose
@@ -113,7 +113,7 @@ The merge follows the DAF absorption pattern (Story 48.7 namespace pass): qualif
 ## Criteria (Story 48.8)
 
 **Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** Dream Grounding "Single-Spec merge — parked"; Spec § Residual • `fnd:AD-18`
-**Surface:** `../../../initiative-pyforge-steward.md` (inherited-host table → full `pap:PLTFRM-CAP-1..6` text), `specs/spec-python-agent-platform/SPEC.md` (`absorbed-into`), Epic 10–12 citations in `tickets.toml`, `convergence.md`, **plus the six artifacts that name the parent and were omitted** (fleet readiness 2026-09-09, stA-B13 / stB-B9): the four sibling Specs whose own frontmatter reads `absorbed-into: spec-python-agent-platform` and would otherwise become pointers to a superseded pointer — `spec-asgi-multiplexer-monolith/SPEC.md:5`, `spec-db-gpt-django-plugin/SPEC.md:5`, `spec-enterprise-multi-agent-orchestration/SPEC.md:5`, `spec-langflow-django-plugin/SPEC.md:5`; steward's own spine `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md:281,:617` (parent pointer + the `pap:AD-n` citation form); and — **cross-station, a relay not an edit** — `_bmad-output/projects/pyforge-mason/…/spec-django-accelerator-framework/SPEC.md:11,:95`
+**Surface:** `../../../initiative-pyforge-steward.md` (inherited-host table → full `pap:PLTFRM-CAP-1..6` text), `spec-python-agent-platform` (`absorbed-into`), Epic 10–12 citations in `tickets.toml`, `convergence.md`, **plus the six artifacts that name the parent and were omitted** (fleet readiness 2026-09-09, stA-B13 / stB-B9): the four sibling Specs whose own frontmatter reads `absorbed-into: spec-python-agent-platform` and would otherwise become pointers to a superseded pointer — `spec-asgi-multiplexer-monolith`, `spec-db-gpt-django-plugin`, `spec-enterprise-multi-agent-orchestration`, `spec-langflow-django-plugin`; steward's own spine `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md:281,:617` (parent pointer + the `pap:AD-n` citation form); and — **cross-station, a relay not an edit** — mason's `spec-django-accelerator-framework`
 **Given** the operator's 2026-09-09 ruling ("now, before any 44.x flip") **When** `pap:PLTFRM-CAP-1..6` full text is copied into the Unifying SPEC, Epic 10–12 citations retarget to `pap:CAP-*` / `pap:AD-*`, and the parent Spec is superseded **Then** `dream-chain-check` and `chain-completeness-check` stay green, `extends:` is retired, and **`[feature.python-agent-platform]` is not renamed** — that is a separate named story if ever
 **And** the story states as a rule that **`pap:` stays a live id prefix** — 280 citation sites across 60 files and four other stations (`_bmad-output/projects/pyforge-{doctor,marshal,mason,scribe}/…`, `AGENTS.md`, `pixi.toml`), with `scripts/ad_citation_check.py:123-124` special-casing it in its lookbehind; the merge moves the **TEXT**, never the namespace, and folding `pap:` into `canopy:` is the exact namespace collapse Story 48.7 exists to undo
 **And** the parent Dream's two knowingly-false lines are fixed **before or inside** this merge, never carried forward by it: `docs/dreams/python-agent-platform.md`'s "no `src/platform/` tree" claim (struck through and dated 2026-09-09) and its absolutely-stated `pyforge.*` import ban — a regeneration over dangling parents and false absolutes is the failure the drill exists to catch, and 48.8 explicitly precedes that drill

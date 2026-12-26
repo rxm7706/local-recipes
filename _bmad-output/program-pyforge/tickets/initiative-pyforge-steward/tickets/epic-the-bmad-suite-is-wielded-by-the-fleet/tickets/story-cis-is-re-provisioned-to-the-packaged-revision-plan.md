@@ -106,7 +106,7 @@ else, confirm the retired-ID guard stays green, and re-check the atlas ledger's
 ### 2026-09-06 — Review pass
 - verdicts: 9 findings — high 0, medium 0, low 3, false 6, maybe-false 0
 - findings:
-  - `[low]` `[defer]` Blind Hunter: sprint-status-ledger.yaml still lists `46-8-...` as `backlog` — verified true. Deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
+  - `[low]` `[defer]` Blind Hunter: the station's ledger still lists `46-8-...` as `backlog` — verified true. Deferred to step 11 (PR-landing), which syncs all touched stories' ledger rows together.
   - `[low]` `[defer]` Blind Hunter: `fleet-drain-queue.yaml` still lists `46-8-...` under pyforge-steward's queue — verified true; same root cause as the ledger row above, same deferral (step 11). No active fleet-drain supervisor is running against this branch in this session, so the "respawns forever" risk this memory note warns about does not apply here — it will be cleared as part of the same step-11 ledger sync.
   - `[low]` `[patch]` Blind Hunter: `customization-inventory.md` row C11 lacked the "DONE" annotation sibling rows (C10, C14) carry once their story lands — verified true against the doc's own established convention. Fixed: appended a dated DONE note with the verification evidence.
   - `[low]` `[defer]` Blind Hunter: `tickets.toml`'s Story 46.8 block has no `**Status:** done` / `**Outcome**` block, unlike other completed stories in the same file — verified true (confirmed the convention exists at the cited lines). Deferred to step 11, which explicitly adds each story's Outcome note in `tickets.toml` as part of PR landing.

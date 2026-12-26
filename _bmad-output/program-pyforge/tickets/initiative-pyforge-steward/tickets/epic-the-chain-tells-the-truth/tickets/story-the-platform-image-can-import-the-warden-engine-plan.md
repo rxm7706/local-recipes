@@ -30,7 +30,7 @@ declared_low_risk: true
 
 **Always:** Path dep uses `{ path = "src/shared/packages/pyforge-warden" }` beside the steward line in `[feature.python-agent-platform.dependencies]`. Regenerate `environment.yaml` via `pixi project export conda-environment -e build > environment.yaml`. PR carries the `maintenance` label (operator action at PR open).
 
-**Never:** No change to `django_warden_fabric/tasks.py` lazy-import boundary. No hand-edit of `sprint-status-ledger.yaml`. Do not add warden to `platform-ci-test` (that env is intentionally lean; the image env is `python-agent-platform`).
+**Never:** No change to `django_warden_fabric/tasks.py` lazy-import boundary. No change to a plan's `status` by hand. Do not add warden to `platform-ci-test` (that env is intentionally lean; the image env is `python-agent-platform`).
 
 ## I/O & Edge-Case Matrix
 

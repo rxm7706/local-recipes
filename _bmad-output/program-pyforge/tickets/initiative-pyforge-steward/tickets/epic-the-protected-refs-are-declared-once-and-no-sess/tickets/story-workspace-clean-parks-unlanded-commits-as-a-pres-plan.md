@@ -76,7 +76,7 @@ Parent: `spec-pyforge-steward` STEWRD-CAP-165 (FR-38), STEWRD-CAP-157 (amended 2
 Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-04 (later) entry.
 Research: drafts' Story 85.3, corrected by review B2 (a local tag suffices; push failure is debt) and minor 8.
 Ledger key: `85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree`.
-Ledger status at mint: `blocked` (cross-project gate: marshal Story 87.3 ships `pyforge.core.preserve_refs`; the operator flips it). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling, through the Tier-3 feed and `sprint-ledger-sync --project steward --allow-regression`.
+Ledger status at mint: `blocked` (cross-project gate: marshal Story 87.3 ships `pyforge.core.preserve_refs`; the operator flips it). Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling, through the Tier-3 feed.
 Deps: — (cross-project, see above).
 Minted 2026-10-04 under the operator's ruling of the same day.
 

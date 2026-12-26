@@ -472,7 +472,7 @@ never through a pipe.
   `lanes_dump.py`): byte-identical to the base revision's dump (`cmp` exit 0), 36 rows.
 - `pixi project export conda-environment -e build` compared with `environment.yaml`: byte-identical (`cmp` exit 0);
   `pixi.lock` unchanged. `python scripts/docs_pixi_tasks.py --check`: exit 0.
-- `sprint-ledger-sync -- --project steward --allow-regression` from the worktree-local feed with the old key removed:
+- the status sync for steward, with the regression allowed, from the worktree-local feed with the old key removed:
   exit 0, `droping 1 key(s): 107-1-a-preflight-lane-runs-with-its-dependencies-in-the-runner-and-under-pixi-run`,
   `# stories: 601`; `story-status-check` and `ledger-regression-check` exit 0 after it.
 - `bmad_tea_playwright.py --project pyforge-steward`: exit 0, 387 stories, 140 test files.

@@ -115,16 +115,16 @@ Summary: Added nineteen `**verified:**` lines to `../../../initiative-pyforge-st
 Files changed:
 - `../../../initiative-pyforge-steward.md` — nineteen verified lines appended per CAP
 - `spec-49-1-the-verified-column-on-every-capability.md` — story contract (new)
-- `sprint-status-ledger.yaml` — promoted `49-1-the-verified-column-on-every-capability` to `done`
+- Story status — promoted `49-1-the-verified-column-on-every-capability` to `done`
 
 Review: four layers run; patches applied for anchor normalization and STEWRD-CAP-9 whitespace; verification-gap found no gaps.
 
 Follow-up review recommended: false
 
 Verification:
-- `grep -c '  - \*\*verified:\*\*' …/SPEC.md` → 19
+- a count of the `**verified:**` lines in the Spec → 19
 - `chain-completeness-check` → exit 0 (pre-existing spec-not-decomposed advisory only)
-- `sprint-ledger-sync --project steward` → wrote steward (314)
+- the status sync for steward → wrote steward (314)
 
 Residual risks: verified lines are prose, not a structured schema — Story 49.2 (`capability-effect-check`) may need tolerant parsing; six partial CAPs (4, 7, 11, 12, 14, 17) remain for Epic 49 effect stories.
 

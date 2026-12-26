@@ -33,7 +33,7 @@ baseline_revision: d1c30b5286
 
 ## Code Map
 
-- Parent: `spec-developer-machine-bootstrap/SPEC.md` (STEWRD-CAP-48, 17.2 scope)
+- Parent: `spec-developer-machine-bootstrap` (STEWRD-CAP-48, 17.2 scope)
 - `src/shared/packages/pyforge-steward/` CLI: `setup`, `initrepo`
 - Container/integration proof for validate-fast path
 - Tests: setup + initrepo flows, `--json` if applicable

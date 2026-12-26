@@ -37,7 +37,7 @@ deferred: []
 
 - [x] `build_estate_cache_model` + `load_estate_cache`.
 - [x] Test over planted Parquet; no postgres DSN on the loader.
-- [x] Ledger via `sprint-ledger-sync`.
+- [x] Story status moved.
 
 ## Verification
 

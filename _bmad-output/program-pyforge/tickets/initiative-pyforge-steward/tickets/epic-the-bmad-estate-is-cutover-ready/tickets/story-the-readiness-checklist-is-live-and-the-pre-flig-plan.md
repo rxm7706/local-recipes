@@ -95,7 +95,7 @@ re-derived from memory.
 | `cutover-readiness.md` P13 row | State cell updated: dated 2026-09-07, re-confirms "5 of 9 ungoverned" (count re-derived, not assumed), names all 9 files' governed/ungoverned split |
 | `docs/dreams/bmad-suite-lifecycle.md` § Realization log | One new dated bullet |
 | `.memlog.md` (spec-bmad-suite-lifecycle) | One new `(event)` line |
-| `sprint-status-ledger.yaml` | `47-1-...: backlog` → `done` |
+| Story status | `47-1-...: backlog` → `done` |
 
 </intent-contract>
 
@@ -367,7 +367,7 @@ exactly.
 - `.memlog.md` (spec-bmad-suite-lifecycle): one new `(event)` line appended
   via `memlog.py append` (not hand-edited), which also advanced the
   frontmatter `updated:` timestamp as that script always does.
-- `sprint-status-ledger.yaml`: `47-1-the-readiness-checklist-is-live-and-
+- Story status: `47-1-the-readiness-checklist-is-live-and-
   the-pre-flight-is-its-p7-signal` flipped `backlog` → `done`.
 
 Full `pyforge-steward-test` suite run green after all edits — this story

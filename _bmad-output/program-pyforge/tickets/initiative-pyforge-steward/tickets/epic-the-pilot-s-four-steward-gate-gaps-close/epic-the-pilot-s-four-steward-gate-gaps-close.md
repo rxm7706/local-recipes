@@ -28,7 +28,7 @@ Minted 2026-11-30 from the station Dream's entry of the same date for Phase 3 of
 - Each `session_denials` change is a governance act landed with its matcher in one commit; the hook still asserts its matchers equal the list.
 - Marshal finalize's promote push stays inside marshal's own process; `required-checks.json`'s bypass does not change (ruling D20).
 - `PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out of the pre-push preflight.
-- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 

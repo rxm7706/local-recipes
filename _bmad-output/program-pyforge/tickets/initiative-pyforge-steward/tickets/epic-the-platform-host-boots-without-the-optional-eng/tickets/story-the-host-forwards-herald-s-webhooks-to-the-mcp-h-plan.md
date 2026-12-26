@@ -239,7 +239,7 @@ by the same ruling (its spec's banner).
 - Never forward a herald path outside `/stations/herald/api/v1/webhooks/`.
 - Never write `import pyforge` or `from pyforge` under `src/platform/`.
 - Never change herald's code, the chart, compose or the Containerfile. The chart and compose are AC (13)'s row.
-- Never hand-edit the initiative ticket, `sprint-status-ledger.yaml`, or a derived file.
+- Never hand-edit the initiative ticket, a plan's `status`, or a derived file.
 - Never flip herald's `19-2-…` ledger key. It is herald's to write.
 
 ## I/O & Edge-Case Matrix

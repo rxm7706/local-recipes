@@ -108,7 +108,7 @@ worktree.
   - `[false]` `[reject]` CAP-6 env not captured in rehearsal test — isolated test `test_apply_passes_env_to_keyword_aware_runner_and_prepends_pixi_bin` still covers env; rehearsal asserts the same `env_note` path.
   - `[false]` `[reject]` No packaged `6.12.1-next.0.yaml` catalog — rehearsal uses fixture `catalog_directory`; stable catalogs unchanged.
   - `[false]` `[reject]` No `_VERSION_RE` unit tests — prerelease acceptance proven by rehearsal integration test calling `load_release_catalog`.
-  - `[low]` `[reject]` Ledger not updated — fixed: Tier-3 feed flipped 14-10 to `done`, `sprint-ledger-sync` promoted.
+  - `[low]` `[reject]` Ledger not updated — fixed: Tier-3 feed flipped 14-10 to `done`, and the ledger key promoted.
   - `[low]` `[patch]` Spec verification used `--keyword` but pytest expects `-k` — fixed in spec and AC.
   - `[low]` `[patch]` Unused `import os` in new test module — removed.
   - `[low]` `[patch]` `NEXT_REHEARSAL_ARGV` omitted `--catalog-dir` — added placeholder matching CLI flag.
@@ -127,7 +127,7 @@ Status: done
 - `tests/unit/test_upgrade_next_rehearsal.py` — new rehearsal test + `NEXT_REHEARSAL_ARGV` recipe constant
 - `upgrade.py` — `_VERSION_RE` accepts `6.12.1-next.0`-style targets
 - `spec-bmad-method-core-upgrade/.memlog.md` — dated rehearsal `(event)` line
-- `sprint-status-ledger.yaml` — 14-10 promoted to `done`
+- Story status — 14-10 promoted to `done`
 - Story spec (this file) — contract + review record
 
 **Review:** 3 low patches applied (pytest `-k`, dead import, argv constant); 8 false/reject; 2 defer pre-existing.

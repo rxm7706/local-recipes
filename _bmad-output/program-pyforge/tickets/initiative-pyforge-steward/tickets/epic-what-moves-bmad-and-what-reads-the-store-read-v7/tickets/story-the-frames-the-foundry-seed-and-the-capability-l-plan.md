@@ -243,7 +243,7 @@ the trigger-map ids (the lead's integration), `test_no_station_assumes_local_rec
    "The BMAD chain is seeded from Dreams and memlogs." → "The BMAD chain is seeded from the Dreams, the initiative
    tickets and their memlogs."; CUTOVR-CAP-9 "re-derives Spec, spine and epics on B from Dream plus memlog" →
    "re-derives the initiative's capabilities, spine and epics on B from the Dream, the ticket and its memlog";
-   CAPBLT-CAP-1 "Every extracted `CAP-N` of a live Spec, `docs/governance/spec-*/SPEC.md` and prefixed headings
+   CAPBLT-CAP-1 "Every extracted `CAP-N` of a live Spec, each governance Spec and prefixed headings
    included, has a row" → "Every requirement line of a live initiative ticket, the guild's included, has a row keyed
    by its prefixed id".
 7. `docs/foundry/capability-id-map.yaml` header: after "its capability-ledger row" add "(the `ledger` column is the

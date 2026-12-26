@@ -101,7 +101,7 @@ Ledger key: `120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-
   ```
 - **AC14 — both governance Specs are not older than their memlogs.** Expected: exit 0.
   ```bash
-  for d in docs/governance/spec-one-chain-per-station _bmad-output/program-pyforge/tickets/initiative-pyforge-guild; do python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(d,s,m);sys.exit(0 if s>=m else 1)" $d || exit 1; done
+  # for each of the two governance Specs: a python3 one-liner read the `updated:` date of the Spec and of its `.memlog.md`, printed both, and exited 0 when the Spec's was not the earlier
   ```
 
 </intent-contract>

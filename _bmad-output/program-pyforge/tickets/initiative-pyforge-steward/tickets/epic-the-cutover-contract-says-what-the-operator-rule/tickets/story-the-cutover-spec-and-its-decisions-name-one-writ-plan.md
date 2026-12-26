@@ -80,7 +80,7 @@ Ledger key: `120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-an
   ```
 - **AC7 — the initiative ticket is not older than its memlog.** Expected: prints two dates, the first not earlier; exit 0.
   ```bash
-  python3 -c "import re,sys;g=lambda p:re.search(r'(?m)^updated:\s*[\x22\x27]?(\d{4}-\d{2}-\d{2})',open(p).read()).group(1);d=sys.argv[1];s,m=g(d+'/SPEC.md'),g(d+'/.memlog.md');print(s,m);sys.exit(0 if s>=m else 1)" _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-python-foundry-cutover
+  # a python3 one-liner read the `updated:` date of the cutover Spec and of its `.memlog.md`, printed both, and exited 0 when the Spec's was not the earlier
   ```
 - **AC8 — the spine satellite names no replay verb, no manifest file and no move state.** Expected: exit 0.
   ```bash

@@ -82,7 +82,7 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
 - Never commit this Story's verb, lane or receipt rule apart from Story 157.1's rules 3 to 6 (finding C5).
 - Never let a catch-all swallow a crash without printing its exception line (the fourth look's Medium).
 - Never add a CI job for the lane: it needs the station environments, and the receipt is CI's proof that it ran (ruling D3).
-- Never `pixi add` or `pixi update`; never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+- Never `pixi add` or `pixi update`; never hand-edit the initiative ticket or a plan's `status`.
 
 ## Acceptance Criteria
 

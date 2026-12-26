@@ -92,8 +92,8 @@ Type / Effort / Deps: fix / S / —.
 - Given the roster on `b364823896` When the new test runs Then it fails, naming `python scripts/worktree_sweep.py
   --retire <branch>` (in two reasons) and `pyforge marshal preserve tag`.
 - Given the fixed roster When the new test runs Then it passes: `python scripts/spec_surface_check.py --write-baseline
-  --spec <project>/<spec>`, `uv run _bmad/scripts/memlog.py`, `pixi run -e pyforge-guild sprint-ledger-sync --
-  --project <station>`, `pixi run -e pyforge-guild {task}` and `pyforge steward workspace start <slug>` resolve, and
+  --spec <project>/<spec>`, `uv run _bmad/scripts/memlog.py`, the status sync's pixi task with
+  `-- --project <station>`, `pixi run -e pyforge-guild {task}` and `pyforge steward workspace start <slug>` resolve, and
   the third-party spans are skipped.
 - Given a fixture roster whose reason names `python scripts/worktree_sweep.py --no-such-flag` When the test runs
   Then it fails naming the flag; a reason naming `python scripts/no_such_script.py` fails naming the path; a reason
@@ -128,7 +128,7 @@ Type / Effort / Deps: fix / S / —.
 | `python scripts/spec_surface_check.py --write-baseline --spec <project>/<spec>` | repo script | file exists, parser accepts both flags |
 | `python scripts/worktree_sweep.py --retire <branch>` | repo script | never on `b364823896`: `--retire` rejected |
 | `uv run _bmad/scripts/memlog.py` | repo script | file exists |
-| `pixi run -e pyforge-guild sprint-ledger-sync -- --project <station>` | pixi task | env and task declared |
+| the status sync's pixi task with `-- --project <station>` | pixi task | env and task declared |
 | `pixi run -e pyforge-guild {task}` | pixi task | env declared; `{task}` is a placeholder |
 | `pyforge steward workspace start <slug>` | station verb | steward's parser accepts `workspace start` |
 | `pyforge marshal preserve tag` | station verb | not until marshal Story 87.3 |

@@ -364,11 +364,11 @@ inbound reading"). Re-derive `standup_htmx_view`/`shipped_htmx_view` and their t
 
 - verdicts: 17 findings — high 2, medium 1, low 11, false 3, maybe-false 0
 - findings:
-  - `[false]` (Blind Hunter) `sprint-status-ledger.yaml`/`tickets.toml` still read `backlog` for
+  - `[false]` (Blind Hunter) the ledger and `tickets.toml` still read `backlog` for
     `61-3-as-of-glass-and-mailed-query` despite this diff landing the implementation. Refuted:
     per this repo's own convention (AGENTS.md) and 61.1/61.2's own identical, already-litigated
     findings, the spec's internal dev-loop `status` and the ledger's story status are two
-    intentionally decoupled tracks — ledger promotion happens via a separate `sprint-ledger-sync`
+    intentionally decoupled tracks — ledger promotion happens in a separate
     step at landing time, never automatically during dev.
   - `[high]` `[bad_spec]` (Blind Hunter, grouped with Intent Alignment Auditor below — same
     defect) `shipped_htmx_view`/the Code Map assign "shipped" to `direction="outbound"`
@@ -779,8 +779,8 @@ re-running the full suite, but not by a third independent review pass.
   step-03/04's "judge against the diff" instruction.
 
 **Residual risks.**
-- No ledger/PR mechanics were run: `sprint-status-ledger.yaml`/`tickets.toml` still read `backlog` for
-  `61-3-as-of-glass-and-mailed-query` (ledger promotion via `sprint-ledger-sync`, and any PR/label
+- No ledger/PR mechanics were run: the ledger and `tickets.toml` still read `backlog` for
+  `61-3-as-of-glass-and-mailed-query` (ledger promotion, and any PR/label
   mechanics, are a separate step per AGENTS.md from this single-story `bmad-agent-dev` dispatch);
   this PR (once opened) touches only non-`recipes/` paths and needs the `maintenance` label; no
   `pixi.toml` change was made, so `pr-preflight`/the shared-surface station-test rule does not

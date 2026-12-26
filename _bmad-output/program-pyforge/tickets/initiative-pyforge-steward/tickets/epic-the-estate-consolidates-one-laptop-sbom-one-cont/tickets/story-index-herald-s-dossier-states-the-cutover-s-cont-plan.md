@@ -70,7 +70,7 @@ Flipped `done` 2026-09-26, on operator confirmation. AGENTS.md requires that con
 - Herald Story 26.1 landed through PR #1619, merge `df7a651aa9` ("Merge pyforge-herald/26-1 into main").
   - `git merge-base --is-ancestor` confirms its commits are on `main`.
   - Herald's tracked ledger on `main` reads `26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact: done` and `epic-26: done`.
-- Steward changed only its own index row: this spec, the Story 67.6 status line in `tickets.toml`, and the ledger row through `sprint-ledger-sync`. No herald artifact was edited.
+- Steward changed only its own index row: this spec, the Story 67.6 status line in `tickets.toml`, and the ledger row. No herald artifact was edited.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test`: 1695 passed, 2 skipped.
 
 ## Criteria (Story 67.6)

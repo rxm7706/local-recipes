@@ -163,7 +163,7 @@ broker and cache. Deleting the DLQ on restart.
       (Story 40.2)"; `spec-local-ocp-hybrid-environment` CAP-3: note the
       broker supersession; Dream sizing table storage row.
 - [x] Ledger `40-2-redis-broker-is-durable-and-bounded` → `review` then
-      `done` via `sprint-ledger-sync`.
+      `done`.
 
 ## Design notes
 

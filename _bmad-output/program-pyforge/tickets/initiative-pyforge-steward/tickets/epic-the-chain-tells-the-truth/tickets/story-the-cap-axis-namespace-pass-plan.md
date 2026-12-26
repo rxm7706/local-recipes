@@ -34,7 +34,7 @@ declared_low_risk: false
 
 **Always:** Preserve referent — rewrite form only, never renumber. Inside a Spec's own § Capabilities block, bare `CAP-n` stays definitional. `pap:` remains a live prefix (never fold into `canopy:`). Re-stamp CAP baseline only when the known set shrinks.
 
-**Never:** Hand-edit `sprint-status-ledger.yaml`. Do not rename `[feature.python-agent-platform]`. Do not merge Single-Spec text (48.8). Do not fix unrelated bare AD cites unless introduced by this diff.
+**Never:** Change a plan's `status` by hand. Do not rename `[feature.python-agent-platform]`. Do not merge Single-Spec text (48.8). Do not fix unrelated bare AD cites unless introduced by this diff.
 
 ## I/O & Edge-Case Matrix
 

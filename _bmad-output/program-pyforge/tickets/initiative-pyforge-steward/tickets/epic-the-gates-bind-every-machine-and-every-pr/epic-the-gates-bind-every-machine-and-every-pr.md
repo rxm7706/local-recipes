@@ -21,7 +21,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the gates bi
 - `steward init` still installs nothing and writes nothing; a new requirement is a row, and only a new kind of probe is code.
 - Adding `gh-pr-merge-admin` to `session_denials` is a governance act landed with its PR; the hook still asserts its matchers equal the list.
 - The operator applies the ruleset on GitHub; an agent never does.
-- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
+- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or of a plan's `status`.
 
 ## Outcome
 

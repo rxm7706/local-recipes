@@ -207,7 +207,7 @@ Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. O
 - [x] Streaming proxy + timeouts
 - [x] NetworkPolicy template + invariant
 - [x] Tests on both paths
-- [ ] Ledger `42-1-mcp-transport-authorization` → `review` then `done` via `sprint-ledger-sync`.
+- [ ] Ledger `42-1-mcp-transport-authorization` → `review` then `done`.
 
 ## Verification
 
@@ -232,7 +232,7 @@ Ledger key `42-1-mcp-transport-authorization`. Host never imports `pyforge.*`. O
   into JSON), and a read budget floored at the Celery hard limit (300s;
   `MCP_PROXY_TIMEOUT_SECONDS` may raise it, nothing may lower it). Forwarded
   request headers are an ALLOWLIST, so no unnamed credential can ride along.
-- **Ledger not advanced.** `sprint-ledger-sync` promotes the Tier-3 feed to the
+- **Ledger not advanced.** A Story's status is promoted from the Tier-3 feed to the
   tracked twin, and neither worktree can produce the row: this dispatch
   worktree has no `implementation-artifacts/`, and the main worktree's feed
   predates Epic 42 (no `42-1` key) and is ~30 `done` keys behind the twin, so a

@@ -121,7 +121,7 @@ story proves exactly that, decisively, with a real network block and a cache-evi
 against a false-green warm-cache pass; the pip layer is a stated, deliberate non-goal here, not a
 silent gap. Do not stand up a real JFrog/Artifactory instance -- the mirror is a plain local
 directory. Do not re-prove the Ingress path (12.2 already does) or add OCP-specific checks
-(12.7's job, needs a live cluster, not available here). Do not touch `sprint-status-ledger.yaml`
+(12.7's job, needs a live cluster, not available here). Do not move this Story's status
 or promote this spec -- that is the coordinating session's job after PR review.
 
 ## I/O & Edge-Case Matrix

@@ -219,7 +219,7 @@ Type / Effort / Deps: fix / M / S-87.1.
 - Never change `[feature.platform-ci-test]`'s entries, `[feature.python-agent-platform]` or `[feature.platform-dev]`.
   The image, `platform-dev` and Platform CI envs stay byte-identical in `pixi.lock`.
 - Never raise a `postgresql` or `libpq` pin to 18, or lift a psycopg, psycopg2 or pgvector cap, to clear the solve.
-- Never hand-edit `sbom-gaps.md`, `environments.md`, `environment.yaml`, the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit `sbom-gaps.md`, `environments.md`, `environment.yaml`, the initiative ticket or a plan's `status`.
 - Never write `import pyforge` or `from pyforge` under `src/platform/`.
 - Never change the deployed stage-1 refusal for `LANGFLOW_SUPERUSER_PASSWORD` (`config/startup/stage_one.py:103`). A
   deployed image always carries Langflow, and the local runtime skips stage 1.

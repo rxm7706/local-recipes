@@ -38,7 +38,7 @@ deferred: []
 
 - [x] Mason skill cell → CFE. `DECLARED_COMPLETE = STATIONS`.
 - [x] Live matrix test requires zero holes.
-- [x] Ledger via `sprint-ledger-sync`.
+- [x] Story status moved.
 
 ## Verification
 

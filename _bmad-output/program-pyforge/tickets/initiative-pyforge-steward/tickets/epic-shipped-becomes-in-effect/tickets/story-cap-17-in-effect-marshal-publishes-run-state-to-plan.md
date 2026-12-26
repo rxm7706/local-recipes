@@ -105,7 +105,7 @@ now landed, so this story is no longer blocked and dispatches standalone.
 ### 2026-09-12 — Review pass
 - verdicts: 13 findings — high 0, medium 0, low 1, false 8, maybe-false 4
 - findings:
-  - `[false]` `[reject]` Ledger out of sync with spec status — fixed via Tier-3 feed + sprint-ledger-sync; ledger now reads `done`
+  - `[false]` `[reject]` Ledger out of sync with spec status — fixed via the Tier-3 feed; ledger now reads `done`
   - `[false]` `[reject]` grep verification expects STEWRD-CAP-17 at line 223 — grep finds STEWRD-CAP-17 at line 226; command succeeds, line anchor in spec is cosmetic only
   - `[low]` `[defer]` Non-Goals still says "All STEWRD-CAP-17 engineering is marshal 33.4's" — pre-existing stale prose; Intent correction block is authoritative
   - `[false]` `[reject]` Intent Problem still says ledger-blocked — superseded by Spec Change Log correction dated same day
@@ -161,7 +161,7 @@ spec was written correctly against, but I never re-checked this earlier-authored
 Fixed by correcting the Verification section (moving the original three checks to an informal
 "Additional checks" list, matching the recovered pattern) and re-verifying independently. Also
 reverted one unrelated, incorrect edit the dev session's own tooling made to
-`sprint-status-ledger.yaml`'s header comment (`# stories: 324`, counting all `development_status`
+the station ledger's header comment (`# stories: 324`, counting all `development_status`
 keys including epic rollups instead of stories alone — the real count is 222, confirmed by parsing
 the file directly); the `epic-51: in-progress` → `done` rollup fix in the same diff was verified
 correct (all three Epic 51 stories are independently `done`) and kept.

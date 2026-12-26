@@ -31,7 +31,7 @@ declared_low_risk: false
 
 **Always:** Build context is repo root (`docker build -f Containerfile -t … .`). Post-build `volumes-roundtrip` uses the three mount paths declared in the Containerfile (`/pyforge/.steward`, `/pyforge/.claude/data/conda-forge-expert`, `/root/.bmad-loops`). Podman matrix leg shims `docker` on PATH for `volumes-roundtrip` (that subcommand hardcodes the `docker` binary name). Free runner disk before the build (same precedent as platform-ci container job). Path filters on the workflow include `Containerfile`, `.dockerignore`, `scripts/container-gates`, and `scripts/guild_image_ci.sh`.
 
-**Never:** No change to the Containerfile gates themselves unless the build surfaces a defect. No `environment.yaml` regeneration (no pixi dep change). No hand-edit of `sprint-status-ledger.yaml`.
+**Never:** No change to the Containerfile gates themselves unless the build surfaces a defect. No `environment.yaml` regeneration (no pixi dep change). No change to a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

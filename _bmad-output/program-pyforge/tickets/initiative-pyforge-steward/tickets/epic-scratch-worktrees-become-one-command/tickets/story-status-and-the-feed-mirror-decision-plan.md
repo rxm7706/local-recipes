@@ -115,7 +115,7 @@ Ahead/behind: `git rev-list --left-right --count <source>...<branch>` from the w
   - `cli.py` — `status` subparser with optional slug + `--json`
   - `test_workspace.py` — STEWRD-CAP-106 matrix + foreign invisibility + missing-path soft-fail
   - `spec-13-2-…` — Spec Change Log decisions + triage/result
-  - `spec-scratch-worktree-lifecycle/SPEC.md` — open questions closed; pointer to 13.2 log
+  - `spec-scratch-worktree-lifecycle` — open questions closed; pointer to 13.2 log
 - **Review findings:** 1 medium patch applied; 1 low deferred (no-fetch); ~6 rejected (out of scope / intentional decisions / cosmetic).
 - **Follow-up review recommendation:** false (patched: medium 1, low 0 → score 3 < 5; no high)
 - **Verification:** `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests -q` → **754 passed** (workspace unit 22 passed after patch).

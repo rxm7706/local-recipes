@@ -70,7 +70,7 @@ Flipped `done` 2026-09-26, on operator confirmation. AGENTS.md requires that con
 - Scribe Story 21.1 landed through PR #1621, merge `b031a4d695` ("Merge pyforge-scribe/21-1 into main").
   - `git merge-base --is-ancestor` confirms its commits are on `main`.
   - Scribe's tracked ledger on `main` reads `21-1-agents-md-opens-with-what-this-repository-is: done` and `epic-21: done`.
-- Steward changed only its own index row: this spec, the Story 67.7 status line in `tickets.toml`, and the ledger row through `sprint-ledger-sync`. No scribe artifact was edited.
+- Steward changed only its own index row: this spec, the Story 67.7 status line in `tickets.toml`, and the ledger row. No scribe artifact was edited.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test`: 1695 passed, 2 skipped.
 
 ## Criteria (Story 67.7)

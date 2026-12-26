@@ -252,7 +252,7 @@ as STEWRD-CAP-9 shipped them. Liquibase from the conda feedstock on the platform
 - [x] Driver assert-only path + tests
 - [x] Rollback policy doc
 - [x] CI `sqlmigrate` gate still green
-- [x] Ledger `41-3-scribe-ddl-moves-into-the-changelog` → `review`; **`done` is the landing step's** (the Tier-3 feed `sprint-ledger-sync` promotes from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
+- [x] Ledger `41-3-scribe-ddl-moves-into-the-changelog` → `review`; **`done` is the landing step's** (the Tier-3 feed a status is promoted from does not exist in a dispatch worktree, so the tracked twin carries the row directly).
 
 ## Dev Notes
 

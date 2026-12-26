@@ -38,7 +38,7 @@ deferred: []
 - [x] `config/estate_dsn.py` gate + `QUERY_PLANE_ESTATE_DSN`.
 - [x] DB-GPT register payload uses the plane.
 - [x] Tests: plane DSN ok; postgres OLTP fails.
-- [x] Ledger → `done` via `sprint-ledger-sync`.
+- [x] Ledger → `done`.
 
 ## Verification
 
