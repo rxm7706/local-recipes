@@ -51,7 +51,7 @@
       ],
       "pixi_envs_note": "Re-grounded 2026-12-06: recipe work runs in `cfe` since steward Epic 159 (CFE v8.107.0). The `conda-smithy` environment left `pixi.toml`; the lint reaches conda-smithy through `pixi exec`. `local-recipes` still exists and exposes no task.",
       "version_pin": "v8.109.0",
-      "version_pin_note": "Canonical source is `config/skill-config.yaml` (`skill.version: 8.109.0`); `SKILL.md` frontmatter and `MANIFEST.yaml` agree (re-checked 2026-12-06, marshal Story 25.9). The 2026-07-25 note that both declared a stale `7.0.0` no longer holds.",
+      "version_pin_note": "Canonical source is `config/skill-config.yaml` (`skill.version: 8.109.0`); `SKILL.md` frontmatter and `MANIFEST.yaml` agree (re-checked 2026-12-06, marshal Story 25.9).",
       "subdirectories": {
         "SKILL.md": "primary spine, 4,933 lines: critical constraints, the 9+3-step lifecycle, recipe authoring gotchas G1–G131",
         "INDEX.md": "task→tool navigator",
@@ -155,7 +155,7 @@
       "part_id": "mcp-server",
       "display_name": "MCP server (official SDK)",
       "project_type_id": "backend",
-      "description": "Server on the official MCP Python SDK (`MCPServer(\"conda-forge-expert\")`) exposing 46 MCP tools (verified by `grep -c '@mcp.tool'` 2026-12-06; 2,352 lines) across recipe-authoring, atlas-intelligence, project-scanning and infra surfaces. 44 sync + 2 async (`update_cve_database`, `trigger_build`). Transport is stdio. Two launch configs are tracked, `.cursor/mcp.json` and `.agents/mcp_config.json`, both `pixi run --frozen -e cfe python .agents/mcp/conda_forge_server.py`; Claude Code has no tracked `.mcp.json` and takes the server from user-level registration. A session hook denies `migrate_to_v1` outright, and `submit_pr` and `prepare_submission_branch` unless `dry_run` is true. Each tool is a thin wrapper around a Tier-1 canonical script from Part 1. Since 2026-07-25 this is no longer the repo's only MCP server: pyforge-atlas (Part 5) ships a second, independent MCP server of its own (13 `@mcp.tool` on `MCPServer`, counted 2026-12-06; Part 5's own text still gives its 2026-07-25 figures).",
+      "description": "Server on the official MCP Python SDK (`MCPServer(\"conda-forge-expert\")`) exposing 46 MCP tools (verified by `grep -c '@mcp.tool'` 2026-12-06; 2,352 lines) across recipe-authoring, atlas-intelligence, project-scanning and infra surfaces. 44 sync + 2 async (`update_cve_database`, `trigger_build`). Transport is stdio. Two launch configs are tracked, `.cursor/mcp.json` and `.agents/mcp_config.json`, both `pixi run --frozen -e cfe python .agents/mcp/conda_forge_server.py`; Claude Code has no tracked `.mcp.json` and takes the server from user-level registration. A session hook denies `migrate_to_v1` outright, and `submit_pr` and `prepare_submission_branch` unless `dry_run` is true. Each tool is a thin wrapper around a Tier-1 canonical script from Part 1. This is not the repo's only MCP server: pyforge-atlas (Part 5) ships a second, independent MCP server of its own (13 `@mcp.tool` on `MCPServer`, counted 2026-12-06; Part 5's own text still gives its 2026-07-25 figures).",
       "root_paths": [
         ".agents/mcp/conda_forge_server.py",
         ".claude/tools/gemini_server.py",
@@ -587,7 +587,7 @@
       "from": "pyforge-packages",
       "to": "conda-forge-atlas",
       "type": "parallel reimplementation (NOT a replacement)",
-      "details": "pyforge-atlas re-expresses the conda_forge_atlas pipeline on Kedro + Dagster + Parquet/Ibis-DuckDB across 7 Kedro pipelines. The skill CHANGELOG v8.79.0 entry states explicitly that it does NOT replace the legacy 22-executable-phase SQLite pipeline in Part 2; both exist. Do not describe either as superseding the other."
+      "details": "pyforge-atlas re-expresses the conda_forge_atlas pipeline on Kedro + Dagster + Parquet/Ibis-DuckDB across 7 Kedro pipelines. The skill CHANGELOG v8.79.0 entry states explicitly that it does NOT replace the 22-executable-phase SQLite pipeline in Part 2; both exist. Do not describe either as superseding the other."
     },
     {
       "from": "pyforge-packages",

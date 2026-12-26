@@ -185,7 +185,7 @@ The portability charter (`docs/dreams/agent-portability.md`, re-scoped from Hera
 
 ### 6.1 What changed
 
-`bmad-loop` 0.9.0 ships **six declarative adapter profiles** — `claude`, `codex`, `gemini`, `copilot`, `antigravity`, `opencode` — each naming the binary, prompt template, bypass arguments, model flag, usage parser, hook dialect, seed files, and **skill tree**. The `copilot` profile drives the **GitHub Copilot CLI directly** (`copilot -i --allow-all-tools --allow-all-paths`). The sanctioned headless path to Copilot therefore already exists upstream, and the HTTP-proxy premise of the legacy bridge spec is obsolete for this charter.
+`bmad-loop` 0.9.0 ships **six declarative adapter profiles** — `claude`, `codex`, `gemini`, `copilot`, `antigravity`, `opencode` — each naming the binary, prompt template, bypass arguments, model flag, usage parser, hook dialect, seed files, and **skill tree**. The `copilot` profile drives the **GitHub Copilot CLI directly** (`copilot -i --allow-all-tools --allow-all-paths`). The sanctioned headless path to Copilot therefore already exists upstream, and the HTTP-proxy premise of the bridge spec is obsolete for this charter.
 
 Research reinforces this from the other side. There is no published GitHub statement permitting or forbidding third-party OpenAI/Anthropic-format clients against Copilot inference, but the mechanism is an undocumented token-exchange endpoint plus mandatory spoofed editor headers — unversioned, reverse-engineered, and abuse-detection-exposed — while GitHub shipped `copilot --acp` in public preview on 2026-01-28 with "CI/CD pipeline orchestration" named as an intended use case. And `vscode.lm` is unusable for unattended work on four independent grounds: no headless VS Code exists, first-use consent cannot be pre-granted or suppressed, extension tool invocations always confirm, and the API draws the same rate-limited Copilot quota.
 
@@ -919,7 +919,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 - **No IDE extension, no chat participant, no marketplace artifact.** §6. *(Q-13 resolved 2026-07-31: exclusion retained. The enterprise-seam ask dissolved into existing seams — adapter profiles, the policy-declared tool surface, installer-materialized site policy — and this Non-Goal stands.)*
 - **No HTTP proxy against any vendor's inference endpoint.** §6.
 - **No sandbox or container implementation.** Worktree isolation is in scope; process and network isolation is Steward's provisioning territory. *A worktree isolates the filesystem and branch, not the process or network — this boundary is stated, not hidden.*
-- **No PR-lifecycle automation beyond opening and updating a batch PR** — no CI watching, no auto-merge. (Q-3.) *(AMENDED 2026-07-31: Q-3 resolved — Marshal owns the PR lifecycle, per `docs/dreams/pr-lifecycle.md`. This non-goal narrows at the Spec's memlog-driven re-derivation; the line is annotated rather than deleted so the amendment stays visible.)*
+- **No PR-lifecycle automation beyond opening and updating a batch PR** — no CI watching, no auto-merge. (Q-3.) *(Q-3 is resolved: Marshal owns the PR lifecycle and merges a verified story's PR when CI is green.)*
 - **No fleet-level resource budgeting across concurrent runs.** Per-run ceilings only. (Q-4.)
 - **Marshal does not claim to be "the orchestrator."** It is the station around one. *(Q-14 resolved 2026-07-31: this Non-Goal stands with its scope clarified — it targets the engine claim. Marshal may sequence on verdicts it never authors; the route-verb surface belongs to the `spec-one-front-door` derivation.)*
 
@@ -2134,7 +2134,7 @@ it calls.
 
 ## 18. Currency reconciliation — 2026-08-26
 
-The Spec (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spec-pyforge-marshal/`, memlog re-stamped 2026-08-22) and `tickets.toml`
+The Spec (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spec-pyforge-marshal/`) and `tickets.toml`
 (2026-08-25) both moved past this PRD's 2026-08-14 update. This section folds that motion
 in — the same INV-A discipline the 2026-08-11/08-14 header lines applied, extended to the
 Epic 21–27 era — and re-grounds the document's live claims. Nothing above is renumbered.
@@ -2186,7 +2186,7 @@ document when tests moved) is Story 19.4's title verbatim and its acceptance sub
 FR-193 is the dispatch Spec's id alone; no fresh number was needed. The promoted story
 spec `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-testing-charter-enforced/tickets/story-test-architecture-stays-current-as-stories-land-plan.md` retains its
 historical FR-193 mention as a dev-run record.
-**2026-12-06 (the move to BMAD v7; built 2026-12-12, Story 139.2):** the session is launched on v7's build contract: one ticket named by its initiative folder and reference, or a plan path; the result read from the plan's frontmatter; `built` the last status a build writes; `done` written by marshal alone, after it has verified and landed (that write is Story 139.6's; Story 139.2 ends at `built` and hands the plan over).
+The session is launched on v7's build contract: one ticket named by its initiative folder and reference, or a plan path; the result read from the plan's frontmatter; `built` the last status a build writes; `done` written by marshal alone, after it has verified and landed (that write is Story 139.6's; Story 139.2 ends at `built` and hands the plan over).
 **2026-12-07 (operator ruling (ag): 'Story file frontmatter (Recommended)'; built 2026-12-12, Story 139.2):** a ticket's `surface` and `difficulty`, and the flag block beside them, are read from its story file's frontmatter, and from its plan's only where the story file declares none; a ticket whose story file declares no surface is refused by name before any session starts.
 
 #### FR-194: Velocity captures hand-driven work ← MARSHL-CAP-84, MARSHL-CAP-85, MARSHL-CAP-86
@@ -2490,16 +2490,16 @@ PRD is the Spec's decomposition, never an independent namespace.*
 
 Doctor 24.2 and 24.3 (PRs #1577/#1578, #1579/#1580) each landed cleanly but needed a hand
 `--repair-feed` + hand-promote + separate PR to reach the tracked ledger, because
-`sprint-ledger-sync`'s regression guard correctly refused over unrelated stale Tier-3 feed keys
+the hand ledger sync's regression guard correctly refused over unrelated stale Tier-3 feed keys
 (13 and 14, respectively). FR-211 decomposes into **Epic 54** (Story 54.1) — a new epic because
 Epic 51 (the `dispatch_land_finalize` reliability thread this continues) is `done`.
 
-#### FR-211: The hand ledger sync repairs unrelated feed drift itself ← MARSHL-CAP-265 *(amended 2026-09-28, § 31.7)*
+#### FR-211: The hand ledger sync repairs unrelated feed drift itself ← MARSHL-CAP-265
 ~~`dispatch_land_finalize`'s promotion retries with the Tier-3 feed's stale-but-safe keys pulled
 forward from the tracked twin … whenever the regression guard's refusal names only keys other than
 the one being promoted.~~ Re-scoped by operator ruling 2026-09-28 (the automatic promotion never
-depended on the feed; its 24.2/24.3 failures were the push timeout, FR-223): `sprint-ledger-sync --
---project <station>` pulls the twin's `done` / story `blocked` values and twin-only keys forward into
+depended on the feed; its 24.2/24.3 failures were the push timeout, FR-223): the hand ledger sync
+pulls the twin's `done` / story `blocked` values and twin-only keys forward into
 a stale Tier-3 feed — `--repair-feed`'s own move, never away from `done`, never rewriting a key the
 feed advances — then promotes and names every key it repaired, instead of refusing;
 `--allow-regression` stays the one way out of `done`; the feed's trailing metadata survives.
@@ -2552,7 +2552,7 @@ JSON row — a git fact — with the run's own story as `dispatch_story`; `main`
 per sweep, and an unreadable `main` or a policy ERROR leaves the marker off. Because a post-merge
 promote + ledger failure journals the same `MRS-DISP-020`, `fleet-picture` lists a refusal as not
 waiting on the operator only when the marker is set AND the tracked ledger reads the story `done`;
-otherwise it stays in ATTENTION (amended 2026-09-27 after the story's review). Fixture: doctor
+otherwise it stays in ATTENTION. Fixture: doctor
 30.3 / marshal 46.6. Story 56.1.
 
 **ONE FR space now FR-1..FR-212** (FR-213 = next free id).
@@ -2596,7 +2596,7 @@ Same-day reconcile; FR derived from the CAP per `one-chain-per-station`.*
 ### 25.1 The FR space: FR-214 registered
 
 Story 28.20's landing heal never saw a conflict: `merge_tree_conflict_paths` parsed a line that
-the legacy three-arg `git merge-tree` never prints. FR-214 decomposes into **Epic 58** (Story 58.1)
+the three-arg `git merge-tree` never prints. FR-214 decomposes into **Epic 58** (Story 58.1)
 — a new epic because Epic 28, which owns the heal, is `done`.
 
 #### FR-214: The landing heal sees every merge conflict ← MARSHL-CAP-268
@@ -2856,7 +2856,7 @@ Story 71.1.
 Operator ruling 2026-09-28: MARSHL-CAP-265's premise was a misread. Doctor 24.2's and 24.3's automatic
 promotions computed the promotion and died on the pre-push push timeout (FR-223, Story 68.1);
 `cli/land._promote_sprint_ledger` advances the landed key in the twin directly and only warns about
-feed drift. Feed drift blocked only the human fallback, `sprint-ledger-sync`, whose regression guard
+feed drift. Feed drift blocked only the human fallback, the hand ledger sync, whose regression guard
 refuses a whole sync over keys the operator is not promoting. FR-211 is amended in place (§ 22) to
 that hand path; its number, Epic 54 and Story 54.1's ledger key are kept. No FR renumbered.
 
@@ -2896,7 +2896,7 @@ row's state gates a follow-up; the ledger key stays `done` and is never re-queue
 `dispatch.max_followup_reviews_per_campaign` follow-ups (Marshal default 2; 0 turns scheduling off),
 counted across its stations and cycles and resolved from the repository's policy layers, newest
 landings first; the rest wait for a later campaign, named in one INFO finding.
-*(Amended 2026-10-01, operator rulings on Story 73.1's intent gap.)* A follow-up run's launch INTENT
+A follow-up run's launch INTENT
 records `origin/main`'s tip at launch; the run counts only merges that reach `origin/main` after it, so a reused,
 pre-merge dispatch worktree cannot read the story's first landing as its own. Every reader of a run's merge facts
 (the supervisor, `dispatch land`, the CAP-4 land-only retry, the session verdict, the drain's block facts,
@@ -3032,7 +3032,7 @@ beside `check_run_status`. `updated:` bumped.
 
 ### 35.1 The FR space: FR-232 registered
 
-On 2026-10-02 Cursor no longer listed `grok-4.6`, which the medium tier of four stations named, and listed a new
+On 2026-10-02 Cursor did not list `grok-4.6`, which the medium tier of four stations named, and listed a new
 `grok-4.7-high`. The ids were found and corrected by hand (#1754); nothing in marshal reads a harness's live model list.
 FR-232 decomposes into **Epic 84** (Story 84.1).
 
@@ -3264,7 +3264,7 @@ story.
 - **2026-10-08, Stories 22.20 and 22.21 minted** (fixes, no CAP, no flag; Epic 22) and both landed. In a fix turn the
   ruff pass runs after the WIP commit and before the spec-surface reconcile, so one reconcile names the fix and its
   formatting (22.20). A landing writes the follow-up review's `DW-FRR-<story>` row on the branch and commits it before
-  its push, so the PR's marshal-test no longer reds on a done-and-flagged spec; finalize's carry stays as the backstop
+  its push, so the PR's marshal-test does not red on a done-and-flagged spec; finalize's carry stays as the backstop
   (22.21).
 - **2026-10-08, other landings:** herald 27.2, 30.2, 32.1 and 34.1, steward 62.3 and 67.2, and doctor 38.1 touched
   paths this Spec co-governs; Story 46.9 recorded its own surface reconcile.
@@ -3352,7 +3352,7 @@ surface reconciles of 2026-10-22 (atlas Story 37.4's flag row in `pyforge-core`'
   realizes FR-193 as written.
 - It realizes FR-234 as written; no flag, and every push stays operator-gated.
 - **Story 87.18** (Epic 87, MARSHL-CAP-287 / FR-234): the promoter's inventory lists every legacy ref Story 87.12 names (nested
-  names, `origin`'s kept branches, the legacy tag table's `archive/` tags). It realizes FR-234 as written.
+  names, `origin`'s kept branches, the tag table's `archive/` tags). It realizes FR-234 as written.
 
 ### The FR space: no FR registered
 
@@ -3517,7 +3517,7 @@ each written to a Tier-3 file and refused with the usage code when it cuts nothi
 the `[challenge].plugin_version` policy key pins (default `0.1.0`), or with Claude Code below 2.1.271 or a version it
 cannot read (§ 50), the verb refuses with the usage code and a journaled `challenge-refused` entry before any spawn.
 Behind `pyforge.marshal.egm_challenge`, default off; off, the verb stays listed and refuses with the usage code.
-**2026-12-06 (the move to BMAD v7; built 2026-12-12, Story 139.12):** the stages take their targets from the ticket tree (an initiative ticket, an epic range of its `tickets.toml`, a story ticket with its plan) and their standards from files present after the install.
+The stages take their targets from the ticket tree (an initiative ticket, an epic range of its `tickets.toml`, a story ticket with its plan) and their standards from files present after the install.
 **2026-12-07 (operator rulings (ah): 'Move into the store now', (ai): 'A ninth initiative (Recommended)', (be): 'Prefix every Spec' and (bd): 'One real tree for everything'; built 2026-12-12, Story 139.12):** the chain standard and its Spec are read in the guild initiative through the core resolver (FR-263); a capability selector takes an id that carries its Spec's prefix, and a bare `CAP-n` is refused with the usage code where the initiative holds more than one Spec; a standard or a station skill that is a file of an installed skill is read under `.agents/skills/`.
 
 #### FR-241: The `[challenge]` policy block configures the challenger, and absent means off ← MARSHL-CAP-299
@@ -3579,7 +3579,7 @@ and rejected ids, with the notes and reasons, back into the report, and never ed
 spec; when it accepted a finding it names the next step, a `bmad-agent-po` re-derive of the owning Spec in the same
 change, which stays the operator's (§ 53). Behind `pyforge.marshal.egm_resolve_bridge`, default off; off, the subverb
 refuses with the usage code.
-**2026-12-07 (operator ruling (ap): 'The report only (Recommended)'; built 2026-12-12, Story 139.12):** from the move to BMAD v7 `resolve` writes the challenge report and nothing else in the tree: it appends to no memlog, for marshal's own initiative or any other, prints no `memlog.py` command, and for each accepted finding prints the finding and, last, the hand-off to `bmad-agent-po`, which changes the tickets of the owning initiative (`cli/challenge.py:1098`); this line governs where it differs from the body above, which is the form of 2026-11-01.
+**2026-12-07 (operator ruling (ap): 'The report only (Recommended)'; built 2026-12-12, Story 139.12):** `resolve` writes the challenge report and nothing else in the tree: it appends to no memlog, for marshal's own initiative or any other, prints no `memlog.py` command, and for each accepted finding prints the finding and, last, the hand-off to `bmad-agent-po`, which changes the tickets of the owning initiative (`cli/challenge.py:1098`); this line governs where it differs from the body above, which is the form of 2026-11-01.
 
 **ONE FR space now FR-1..FR-245** (FR-246 = next free id). No NFR changes.
 

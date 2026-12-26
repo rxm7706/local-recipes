@@ -36,7 +36,7 @@ skill**. The hand that builds is never the gate that judges.
 
 ## Mission
 
-> **Provide a multi-project BMAD-METHOD 6.11.0 installation — six-layer config merge, render-pipeline
+> **Provide a multi-project BMAD installation (`docs/reference/bmad-estate-llms-full.md` lists what is installed) — six-layer config merge, render-pipeline
 > skill snapshots, marker+symlink active-project resolution, 90 installed skills, a deterministic
 > loop harness, and the detectors that bind every tracked file to a Spec — so any of the 8 active
 > Smith-station projects can be specced, planned, built, reviewed and retro'd without
@@ -759,7 +759,7 @@ scripts/bmad-loop-worktree --list            # loop-home worktrees + their activ
 ```
 
 **Loop homes moved 2026-07-25 to a short root**: `DEFAULT_LOOP_HOME_ROOT = ~/.bmad-loops/<slug>`,
-overridable with **`BMAD_LOOP_HOME_ROOT`** (set it to the repo's parent to restore the legacy sibling
+overridable with **`BMAD_LOOP_HOME_ROOT`** (set it to the repo's parent to place the homes in the sibling
 layout). The reason is the same path-length trap as `--frozen`: the sibling layout put the build
 `workDirectory` at roughly 238 characters versus roughly 197 under the short root, and long paths
 panic `pixi-build-python`.
@@ -1075,7 +1075,7 @@ durable scratchpad.
 
 ## AI Provenance Tracking (FX.8) — retired 2026-11-25
 
-`.claude/hooks/post-tool-call.py` was retired with its test on 2026-11-25 (steward Story 134.2). It
+The tree holds no `.claude/hooks/post-tool-call.py`. It
 was a stdlib-only script that posted `{"file_path", "timestamp"}` for each edited file over
 `HTTPConnection` to `localhost` at `/api/provenance/call`, reading the port from a
 `<md5 of CLAUDE_PROJECT_DIR>-provenance-port.txt` file in the temporary directory.
