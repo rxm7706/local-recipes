@@ -1409,65 +1409,37 @@ def test_inputs_name_every_source(contract: ContractFacts) -> None:
     assert _diff("Inputs each source reads", {(member.value,) for member in Source}, contract.input_sources) == []
 
 
-#: Doctor Story 83.12 (DOCTOR-CAP-104, DOCTOR-CAP-97): what no Source reads any more. The v6 planning store's paths
-#: (the retired-path guard's list, ``test_no_source_reads_a_retired_planning_path.RETIRED``, with the v6 projects
-#: folder and the v6 module config) and a skill reached through a harness folder's link (doctor Story 83.14). An
-#: Inputs row that names one names a file its source no longer reads. A token naming ``archive-v6/`` is exempt by
-#: name: the conversion's archive is where a carried v6 file now sits.
-_RETIRED_READS: tuple[str, ...] = (
-    "epics.md",
-    "sprint-status",
-    "SPEC.md",
-    "planning-artifacts",
-    "implementation-artifacts",
-    "specs/spec-",
-    "_bmad/_config/",
-    "_bmad/bmm/",
-    "_bmad/scripts/memlog.py",
-    "docs/governance/spec-",
-    "_bmad-output/projects/",
-    ".claude/skills",
-    ".devin/skills",
-)
-_EXEMPT_READS: tuple[str, ...] = ("archive-v6/",)
+#: What no Inputs row names (DOCTOR-CAP-104, DOCTOR-CAP-97): the Tier-3 folder, which a source takes from the store
+#: adapter and a row names in words, and a skill reached through a harness folder's link (doctor Story 83.14).
+_UNNAMED_READS: tuple[str, ...] = ("implementation-artifacts", ".claude/skills", ".devin/skills")
 
 
-def _retired_reads(input_reads: Mapping[str, list[str]]) -> list[str]:
+def _misnamed_reads(input_reads: Mapping[str, list[str]]) -> list[str]:
     return [
-        f"{source}: names `{token}`, which holds {literal!r}; the source no longer reads it"
+        f"{source}: names `{token}`, which holds {literal!r}; no source reads a file by that name"
         for source, tokens in sorted(input_reads.items())
         for token in tokens
-        if not any(exempt in token for exempt in _EXEMPT_READS)
-        for literal in _RETIRED_READS
+        for literal in _UNNAMED_READS
         if literal in token
     ]
 
 
-def test_no_inputs_row_names_a_file_its_source_no_longer_reads(contract: ContractFacts) -> None:
-    assert _retired_reads(contract.input_reads) == []
+def test_no_inputs_row_names_a_file_no_source_reads(contract: ContractFacts) -> None:
+    assert _misnamed_reads(contract.input_reads) == []
 
 
 @pytest.mark.parametrize(
     ("token", "literal"),
     [
-        ("_bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md", "epics.md"),
-        ("sprint-status.yaml", "sprint-status"),
+        ("_bmad-output/projects/pyforge-marshal/implementation-artifacts/deferred-work.md", "implementation-artifacts"),
         (".claude/skills/pyforge-doctor/", ".claude/skills"),
-        ("_bmad/bmm/config.yaml", "_bmad/bmm/"),
     ],
 )
-def test_mutation_an_inputs_row_naming_a_retired_path_is_named(token: str, literal: str) -> None:
+def test_mutation_an_inputs_row_naming_such_a_path_is_named(token: str, literal: str) -> None:
     facts = _contract_facts(f"## Inputs each source reads\n\n| Source | Reads |\n|---|---|\n| `ghost` | `{token}` |\n")
-    assert f"ghost: names `{token}`, which holds {literal!r}; the source no longer reads it" in _retired_reads(
-        facts.input_reads
-    )
-
-
-def test_mutation_an_archived_path_is_exempt_by_name() -> None:
-    facts = _contract_facts(
-        "## Inputs each source reads\n\n| Source | Reads |\n|---|---|\n| `ghost` | `archive-v6/specs/<spec>/SPEC.md` |\n"
-    )
-    assert _retired_reads(facts.input_reads) == []
+    assert _misnamed_reads(facts.input_reads) == [
+        f"ghost: names `{token}`, which holds {literal!r}; no source reads a file by that name"
+    ]
 
 
 #: Doctor Stories 83.12, 84.3 and 84.4: ``ticket-trace`` and ``spec-lint`` are gates (operator ruling 2026-12-07 (au),

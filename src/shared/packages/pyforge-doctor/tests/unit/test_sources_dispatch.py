@@ -95,8 +95,6 @@ _EXPECTED_DISPATCH = {
     # Doctor Epic 25 -- both in detectors-ci from day one.
     "chain-sprawl": one_chain.gather_chain_sprawl,
     "fr-without-cap": one_chain.gather_fr_without_cap,
-    # Story 36.1 (CHNSTN-CAP-11).
-    "fold-complete": one_chain.gather_fold_complete,
     # Story 30.1 (DOCTOR-CAP-83): docs/MAP.md hygiene.
     "docs-map-hygiene": docs_map_hygiene.gather,
     # Story 30.2 (DOCTOR-CAP-84): docs/map.yaml vs its render,

@@ -1607,7 +1607,7 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the identity gist export classifies every recipe directory under repo_root/recipes",
     ),
     "DOCTOR_WHOLE_CHECK": (
-        ("docs/dreams/**", "docs/governance/**", "archive/**", "pixi.toml", ".claude/skills/**", *_PLAN),
+        ("docs/dreams/**", "docs/governance/**", "pixi.toml", ".claude/skills/**", *_PLAN),
         "`doctor check <root>` runs every registered source over the live tree",
     ),
     "PYTHON_SOURCES": (_PYTHON_TREES, "env_hygiene discovers every python file under the root"),
@@ -1667,7 +1667,6 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
             "docs/intake/**",
             "docs/reference/**",
             "docs/tutorials/**",
-            "archive/**",
             "_bmad-output/program-pyforge/**",
             "AGENTS.md",
             "CLAUDE.md",
@@ -1678,7 +1677,7 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         ),
         "doctor Story 86.2 (DOCTOR-CAP-111): home_path_citations lists the root's tracked files with `git ls-files -s` "
         "and reads the markup, TOML, YAML and JSON ones under the real skill tree, team memory, the Cursor rules, every "
-        "folder of docs/ and its top-level pages, archive/ and the planning store, the root instruction files, and "
+        "folder of docs/ and its top-level pages, the planning store, the root instruction files, and "
         "skills-lock.json (which names the vendored skills it leaves out)",
     ),
     "POLICY_ENFORCERS": (
@@ -1696,11 +1695,11 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "name, and parses each test file a row of the map names",
     ),
     "DOCTOR_PLANNING_AND_DOCS": (
-        (*_PLAN, "docs/dreams/**", "docs/governance/**", "archive/**", "recipes/*/recipe.yaml"),
-        "the hygiene gatherer reads the sprint ledgers, dreams and recipes under the root",
+        (*_PLAN, "docs/dreams/**", "docs/governance/**", "recipes/*/recipe.yaml"),
+        "the hygiene gatherer reads the ticket trees, dreams and recipes under the root",
     ),
     "DOCTOR_CHAIN": (
-        (*_PLAN, "docs/dreams/**", "docs/governance/**", "archive/**", "recipes/*/recipe.yaml"),
+        (*_PLAN, "docs/dreams/**", "docs/governance/**", "recipes/*/recipe.yaml"),
         "the chain, one-chain and status-body gatherers read every dream, spec, ledger and recipe under the root",
     ),
     "PLANNING": (_PLAN, "the gatherer reads the planning artifacts of every project under the root"),
@@ -1902,11 +1901,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "the child runs detectors-ci's own doctor-source path from scripts/detectors.py",
         ),
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py": _H["PYTHON_SOURCES"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_hygiene_definitions.py": (
-            ("_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml",),
-            "doctor Story 58.1 as restated by steward Story 165.6: planning_store.initiative_dir names doctor's "
-            "initiative folder at the root, where the archived v6 sprint ledger is the fixture a predicate judges",
-        ),
         # Doctor Story 57.3 (DOCTOR-CAP-94, DOCTOR-CAP-95,
         # DOCTOR-CAP-100): frozen-path-changed, capability-ledger and
         # writer-lock gather this checkout.
@@ -1921,9 +1915,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_due_for_verification.py": _H[
             "DOCTOR_CHAIN"
         ],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_source_spec_resolution.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_docs_shelf.py": _H["DOCS_DIATAXIS"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_factory.py": _H["DOCTOR_FACTORY"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py": _H["DOCS_ALL"],
@@ -1936,9 +1927,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "LIVE_PROOF_CATALOGUE"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py": _H["DOCTOR_CHAIN"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py": _H["DOCTOR_CHAIN"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_standard.py": (
             (
@@ -1948,7 +1936,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
                 "AGENTS.md",
                 "CLAUDE.md",
                 "_bmad/**",
-                "archive/**",
                 "docs/**",
                 "pixi.toml",
                 "scripts/**",
@@ -1965,9 +1952,6 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "DOCTOR_CHAIN"
         ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_promissory.py": _H["DOCTOR_CHAIN"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_status_comment.py": _H[
-            "DOCTOR_CHAIN"
-        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_ticket_trace.py": _H[
             "TICKET_STORE_AND_SCRIPT"
         ],
@@ -3075,7 +3059,6 @@ def _declared_globs(job: str) -> list[str]:
     [
         ("doctor_live", "docs/dreams/a-dream.md"),
         ("doctor_live", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml"),
-        ("doctor_live", "archive/_bmad-output/x.md"),
         ("marshal_live", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml"),
         ("marshal_live", f"{PACKAGES}/pyforge-atlas/tests/unit/test_x.py"),
     ],

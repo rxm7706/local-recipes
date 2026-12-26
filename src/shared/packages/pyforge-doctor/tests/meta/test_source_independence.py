@@ -133,7 +133,6 @@ SOURCE_MODULE: dict[Source, str] = {
     Source.CAPABILITY_LEDGER: "capability_ledger.py",  # Story 55.2
     Source.CHAIN_SPRAWL: "one_chain.py",  # Story 25.1 (CHNSTN-CAP-2)
     Source.FR_WITHOUT_CAP: "one_chain.py",  # Story 25.2 (CHNSTN-CAP-5)
-    Source.FOLD_COMPLETE: "one_chain.py",  # Story 36.1 (CHNSTN-CAP-11)
     Source.DOCS_MAP_HYGIENE: "docs_map_hygiene.py",  # Story 30.1 (DOCTOR-CAP-83)
     Source.DOCS_SHELF_OCCUPANCY: "docs_shelf.py",  # Story 23.7 (DOCTOR-CAP-54)
     Source.LIVE_PROOF_SURFACE: "live_proof_surfaces.py",  # Story 26.1 (DOCTOR-CAP-77)

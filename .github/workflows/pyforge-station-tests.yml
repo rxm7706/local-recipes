@@ -368,7 +368,6 @@ jobs:
             _bmad-output/program-pyforge
             '_bmad-output/projects/*/README.md'
             _bmad-output/projects/pyforge-doctor/README.md
-            archive
             docs
             docs-site
             docs/404.md
