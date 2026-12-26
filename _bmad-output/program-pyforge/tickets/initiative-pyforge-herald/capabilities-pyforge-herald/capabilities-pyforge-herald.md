@@ -23,7 +23,7 @@ Every surface Herald produces (decks, infographics, the Guildhall) draws on one 
 
 ## HERALD-CAP-4
 
-It was the mechanism behind HERALD-CAP-1's seed and pull. The repository holds every deck source (HERALD-CAP-1, HERALD-CAP-30), and published Claude Artifacts are where people view, comment and edit, each edit merged into the repository by hand at the start of a refresh run (HERALD-CAP-66). The five verbs, `transport/`, `bridge.py`, the bridge state in `state.py` and each deck README's `## Design project` section leave the tree with herald Story 67.3; companion `bridge-protocol.md` stays as the record of the retired loop.
+It was the mechanism behind HERALD-CAP-1's seed and pull. The repository holds every deck source (HERALD-CAP-1, HERALD-CAP-30), and published Claude Artifacts are where people view, comment and edit, each edit merged into the repository by hand at the start of a refresh run (HERALD-CAP-66). The five verbs, `transport/`, `bridge.py`, the bridge state in `state.py` and each deck README's `## Design project` section are not in the tree (herald Story 67.3); companion `bridge-protocol.md` holds the loop that stands, between the repository and a published artifact.
 
 ## HERALD-CAP-5
 
