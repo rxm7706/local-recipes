@@ -278,7 +278,7 @@ fold-exemption:
 - STEWRD-CAP-143: The quarantine shall hold unlinked inbound rows for a human, minting a passport into it only during the first 14 days.
 - STEWRD-CAP-144: Live collectors shall feed stamps from the Jira and Internal GH boards we own, never the vendor private project, starting only on an operator date.
 - STEWRD-CAP-145: The BMAD projection onto Internal GH shall keep the ledger as source, its GH cards saying projected.
-- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the tracked ledgers of all eight stations.
+- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the ticket tree of every initiative.
 - STEWRD-CAP-147: Formatters, sources and lifecycle hooks shall be registered, not hard-coded, every optional integration sitting behind a flag resolved from `flags.json`, environment or CLI override.
 - STEWRD-CAP-148: One query result shall render as `markdown`, `summary`, `table`, schema-validated `json`, Herald's facts-ledger shape or an `atlas-dataset` payload.
 - STEWRD-CAP-149: `steward ledger-query`, the `sprint-ledger-query` task and the `sprint-ledger-postgres-sync` task shall be three front doors to one engine.

@@ -777,6 +777,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 33.15 | The tier map names Cursor models before any unattended drain | none observed |
 | 33.16 | A tier stage bmad-loop cannot launch keeps the baseline | none observed |
 | 34.2 | A dispatch or loop session's worktree is checkpointed before it can be lost t... | none observed |
+| 34.1 | `factory loop` refuses a second launch against a live loop home | none observed |
 | 34.3 | `factory drain` tells a crashed session apart from a genuinely failed one | none observed |
 | 34.4 | The ATTENTION-block's own refused-verdict check gets the same test coverage i... | none observed |
 | 35.1 | A templated-form merge subject is corroborated against the querying project's... | none observed |

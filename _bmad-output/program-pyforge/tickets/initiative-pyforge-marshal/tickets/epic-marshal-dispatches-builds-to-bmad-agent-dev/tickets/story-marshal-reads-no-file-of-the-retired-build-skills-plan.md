@@ -15,7 +15,7 @@ surface: ["src/shared/packages/pyforge-marshal/**", "_bmad-output/program-pyforg
 
 ## Intent
 
-The estate carries neither `bmad-agent-dev` nor `bmad-agent-dev` (steward Story 170.5). Marshal's park says so,
+The estate carries no build skill but `bmad-agent-dev` (steward Story 170.5). Marshal's park says so,
 and nothing of marshal's reads a file of the two skills.
 
 ## Tasks

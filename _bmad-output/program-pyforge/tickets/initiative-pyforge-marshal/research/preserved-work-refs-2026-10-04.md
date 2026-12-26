@@ -14,7 +14,7 @@ measured_at: "origin/main 33a7af0cb5 (2026-10-04), live `git ls-remote origin`, 
 > **Operator ask (2026-10-04).** The repo keeps work under many ref names, made by different
 > processes at different times. Standardize them correctly. Cover every execution mode: the
 > bmad-loop engine, `marshal factory loop`, `marshal factory dispatch` on every harness,
-> `marshal factory drain`, `bmad-agent-dev`, `bmad-agent-dev` (bare and dispatched), and hand-driven
+> `marshal factory drain`, `bmad-agent-dev` (bare and dispatched), and hand-driven
 > sessions (`land/*` rebuilds, `steward workspace`, Claude Code and Cursor agent worktrees).
 >
 > **Status: research draft.** Nothing here is decided. No tracked file changed outside this folder.
@@ -163,7 +163,7 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | `.claude/worktrees/<adjective>-<name>-<hex6>` (e.g. `nervous-jemison-4f6c71`, detached HEAD) | Claude Code desktop session worktrees | Claude Code itself | A session that runs in a worktree | local |
 | `~/.cursor/worktrees/<name>/`, `.cursor/worktrees/<name>/` | Cursor parallel/background agents | Cursor itself | Cursor agent sessions | local. **All 6 present today are empty, unregistered directories dated 2026-09-05** |
 | unnamed intent-gap patch | `bmad-agent-dev` skill text | `.claude/skills/bmad-agent-dev/step-04-review.md:71` ("Save the attempted change as a patch file in `{{.implementation_artifacts}}`… then revert") | Intent gap | gitignored Tier-3 file |
-| *(nothing; revert)* | `bmad-agent-dev` and `bmad-agent-dev` skill text | `bmad-agent-dev/step-04-review.md:72` (bad_spec: "Revert code changes"); `bmad-agent-dev/step-04-review.md:63-64` (intent_gap and bad_spec revert with no patch) | Intent gap or bad spec | **the attempt is discarded** unless an auto-checkpoint commit happened to capture it |
+| *(nothing; revert)* | `bmad-agent-dev` skill text | `bmad-agent-dev/step-04-review.md:72` (bad_spec: "Revert code changes"); `bmad-agent-dev/step-04-review.md:63-64` (intent_gap and bad_spec revert with no patch) | Intent gap or bad spec | **the attempt is discarded** unless an auto-checkpoint commit happened to capture it |
 
 ### 2.3 Consumers, detectors and protections
 
@@ -498,7 +498,7 @@ Each requirement is stated so a test or a detector can check it.
   knobs it already renders (`preserve_keep`). An upstream PR is only an option, and only on an
   explicit operator ask.
 - **R8 One rule for every mode.** spin, dispatch (every harness profile), drain, bare bmad-loop,
-  `bmad-agent-dev`, `bmad-agent-dev` (bare and dispatched), hand `land/*`, `steward workspace`, and
+  `bmad-agent-dev` (bare and dispatched), hand `land/*`, `steward workspace`, and
   Claude Code and Cursor agent worktrees each meet R1–R5 at their failure, abandon, re-arm,
   send-back and teardown events.
 - **R9 Fail closed.** A detector that cannot observe returns could-not-observe, never 0 findings.

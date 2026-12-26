@@ -62,7 +62,7 @@ Each station reads its shared rules from one initiative of the program.
 - CHNSTN-CAP-4: The station Spec's memlog shall be a per-CAP-range shard set that `memlog.py append` routes by CAP (retired, never built).
 - CHNSTN-CAP-5: Every PRD requirement shall cite one or more defined capabilities, never a Constraint, a Charter clause, an AD or a decision id.
 - CHNSTN-CAP-6: Each of the eight station initiatives shall stay `in-progress`, `done` belonging to its epics, its Stories and its capabilities.
-- CHNSTN-CAP-7: The memlog of `spec-foundry-regenerate-not-fold` shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
+- CHNSTN-CAP-7: The steward initiative's memlog shall name the eight folded station Specs and this standard as B's starting five-fields and discipline.
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.

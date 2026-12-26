@@ -53,7 +53,7 @@ Type / Effort / Deps: feature / S / S-87.3.
 
 ## Acceptance Criteria
 
-- Given the rendered `bmad-agent-dev` and `bmad-agent-dev` skills When `render_skill.py` resolves their customization Then the persistent facts say: before any `intent_gap` or `bad_spec` revert, run `marshal preserve tag --producer build --story <slug> <N.M> --from .`, cite the tag in the triage log, and leave the push to the dispatch supervisor or the operator.
+- Given the rendered `bmad-agent-dev` skills When `render_skill.py` resolves their customization Then the persistent facts say: before any `intent_gap` or `bad_spec` revert, run `marshal preserve tag --producer build --story <slug> <N.M> --from .`, cite the tag in the triage log, and leave the push to the dispatch supervisor or the operator.
 - Given the installed step files When the story's diff is read Then no file under `.claude/skills/bmad-agent-dev*/` changed.
 - Given the recovery-landing convention in `landing_evidence.py`, the baseline-drift remedy text and `docs/how-to/pixi-tasks.md` When they are read Then step 1 is "preserve the source (`--producer hand`) before cutting `land/…`"; `landing_evidence`'s parse behaviour is unchanged.
 - Given `docs/how-to/troubleshoot-bmad-agent-loops.md` When it is read Then it states that `--restore-patch` is refused for worktree-isolation runs, matching the resolve skill; the team-memory reference is corrected by a `scribe capture` entry.
@@ -136,7 +136,7 @@ So that a discarded attempt is a reviewed choice, not an accident.
 **Type:** feature • **Effort:** S • **Deps:** S-87.3 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234); AD-81 •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: the fact's command reports the verb disabled and the skill proceeds as today)
 **Surface:** `_bmad/custom/bmad-agent-dev.toml`, `_bmad/custom/bmad-agent-dev.toml` (new; installed step files are never edited), `src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py` (convention text), `scripts/bmad_loop_baseline_drift_check.py` (remedy text), `docs/how-to/pixi-tasks.md`, `docs/how-to/troubleshoot-bmad-agent-loops.md`; a team-memory correction through `scribe capture`
-**Given** the rendered `bmad-agent-dev` and `bmad-agent-dev` skills
+**Given** the rendered `bmad-agent-dev` skills
 **When** `render_skill.py` resolves their customization
 **Then** the persistent facts say: before any `intent_gap` or `bad_spec` revert, run `marshal preserve tag --producer build`, cite the tag in the triage log, and leave the push to the supervisor or the operator
 **And** the recovery recipe's first step preserves the source (`--producer hand`); the troubleshooting doc matches the resolve skill's `--restore-patch` refusal; `governance-currency` and the instruction-parity meta-test stay green

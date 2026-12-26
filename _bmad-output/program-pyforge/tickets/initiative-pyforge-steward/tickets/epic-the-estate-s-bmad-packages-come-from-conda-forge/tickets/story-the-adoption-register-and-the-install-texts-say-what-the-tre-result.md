@@ -171,7 +171,7 @@ stands above this section is the first round. `$R` is `$S/r2` and `CO` is
 
 `BMAD_PKG=<the Guild environment>/lib/node_modules/bmad-method REF_METHOD=v7.3.0 REF_TEA=v4.10.3 unshare -rn node
 $R/plan.mjs`, exit 0. It calls `chosenModules` and `moduleCalls` of the locked package, as the review's probe does; "this
-tree" is the review's model of it, in which `method` lacks `bmad-agent-dev` and `bmad-agent-dev`:
+tree" is the review's model of it, in which `method` lacks `bmad-agent-dev`:
 
 ```
 -- before: tea alone: -m tea#v4.10.3 (empty tree)

@@ -56,7 +56,7 @@ package, CI pixi config) — the exact shape this PRD's own memlog already
 excludes elsewhere (durable-runs MARSHL-CAP-1/MARSHL-CAP-2; fidelity-enforcement MARSHL-CAP-2/5/7/8:
 "repo-level detector/BMAD-skill tooling... not the marshal CLI package, so no
 marshal FR"). `spec-pyforge-testing-charter` stands alone, `status: ready`,
-implementable directly (`bmad-agent-dev`/`bmad-agent-dev` against the Spec) —
+implementable directly (`bmad-agent-dev` against the Spec) —
 it does not block or extend this readiness gate.
 
 `spec-pyforge-marshal-loop-orchestrator` is a retirement record only (duplicate

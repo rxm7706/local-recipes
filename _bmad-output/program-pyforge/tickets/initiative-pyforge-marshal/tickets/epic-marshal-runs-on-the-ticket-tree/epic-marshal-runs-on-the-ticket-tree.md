@@ -57,7 +57,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
 - MARSHL-CAP-41: Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer
 - MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
-- MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
+- MARSHL-CAP-60: Run journals, plan statuses and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
 - MARSHL-CAP-80: A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths
 - MARSHL-CAP-81: Marshal shall discover each project's initiative through the resolver, so a new station appears without an edit
 - MARSHL-CAP-83: `resolve_project()` and `check_project_coverage()` shall catch a slug missing from the table, naming it

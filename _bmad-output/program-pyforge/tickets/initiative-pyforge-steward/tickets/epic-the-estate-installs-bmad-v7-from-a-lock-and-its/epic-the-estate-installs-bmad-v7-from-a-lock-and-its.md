@@ -46,7 +46,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 - STEWRD-CAP-104: `steward workspace start` shall create a worktree at a conventional scratch path on a new branch off the given source, record it and print the path.
 - STEWRD-CAP-117: Estate listings shall be edited in git, with backends and sources named in config so ship path and feed swap without a rewrite.
 - STEWRD-CAP-124: `bmad-module-template` shall be an authoring tool, never an installed skill.
-- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the tracked ledgers of all eight stations.
+- STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the ticket tree of every initiative.
 - STEWRD-CAP-151: `pixi.toml` shall declare `pyforge-foundry-full` as the union of every PyForge feature, so the fleet's whole dependency closure is one locked artifact.
 - STEWRD-CAP-165: Steward shall declare the protected refs once in `guild-roster.json`, prove the live rulesets match them, and let no session delete what would orphan commits.
 - STEWRD-CAP-167: `docs/governance/pin-policy.yaml` shall declare every held package once, so the estate's library and BMAD pins move on one policy-driven, measured, repeatable path.

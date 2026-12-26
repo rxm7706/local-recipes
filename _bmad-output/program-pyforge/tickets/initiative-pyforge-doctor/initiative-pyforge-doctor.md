@@ -105,7 +105,7 @@ covers-dreams:
 - DOCTOR-CAP-30: The sweep's selector and verifier shall read any project's source tree, not only the owning project's.
 - DOCTOR-CAP-31: The sweep shall surface near-duplicate entries across projects' ledgers as one defect-class group.
 - DOCTOR-CAP-32: `fleet_picture.py`'s ATTENTION block shall show the percentage of tracked entries verified within N days, per project.
-- DOCTOR-CAP-33: DOCTOR-CAP-10 shall carry the intent and success of the backlog-intake capability, retired from this Spec on 2026-08-21 when it split out to `spec-backlog-intake-check`.
+- DOCTOR-CAP-33: DOCTOR-CAP-10 shall carry the intent and success of the backlog-intake capability.
 - DOCTOR-CAP-34: Doctor's deferred-work intake shall refuse or flag an entry that cites no resolvable `location:`.
 - DOCTOR-CAP-35: A review pass that defers something shall produce an entry whose id follows the owning station's own convention.
 - DOCTOR-CAP-36: Doctor shall report anonymous Tier-3 entries instead of skipping them, so every Tier-3 deferral has a tracked twin.

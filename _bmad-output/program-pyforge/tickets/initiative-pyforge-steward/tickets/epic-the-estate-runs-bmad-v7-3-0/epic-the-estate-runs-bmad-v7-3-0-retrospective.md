@@ -35,7 +35,7 @@ No line of `AGENTS.md` was judged stale here, and none is proposed for it.
 
 ## Verdict
 
-`accepted-with-open-items`. Both `## Done when` lines hold as far as this run read them. Every Story is `done`; STEWRD-CAP-196, CAP-209, CAP-210 and CAP-211 each read `shipped` in `docs/foundry/capability-id-map.yaml`. The five BMAD-METHOD rows of the module set read `ref = "v7.3.0"`. No folder, harness link, Cursor rule, `_bmad/custom` file or lock row of `bmad-agent-dev` or `bmad-agent-dev` exists. All seven requirement copies equal the initiative ticket's lines. No row of steward's ledger names a Story of this epic.
+`accepted-with-open-items`. Both `## Done when` lines hold as far as this run read them. Every Story is `done`; STEWRD-CAP-196, CAP-209, CAP-210 and CAP-211 each read `shipped` in `docs/foundry/capability-id-map.yaml`. The five BMAD-METHOD rows of the module set read `ref = "v7.3.0"`. No folder, harness link, Cursor rule, `_bmad/custom` file or lock row of `bmad-agent-dev` exists. All seven requirement copies equal the initiative ticket's lines. No row of steward's ledger names a Story of this epic.
 
 A closure check will have to weigh:
 

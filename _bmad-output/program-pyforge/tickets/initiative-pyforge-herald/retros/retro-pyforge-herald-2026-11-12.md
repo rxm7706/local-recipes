@@ -66,7 +66,7 @@ next one.
    automation yet", which had none); the four station-level entries, the Guildhall dependency and the design-system
    home restored by memlog entries of 2026-11-12, and on round 3 "Replacing Moment 1" and "Marketing proclamation"
    restored and "Multi-surface readiness" narrowed past spec-pyforge-herald:HERALD-CAP-6, so every Constraints and
-   Non-goals bullet of herald's the initiative ticket at `4251c42229^` is rendered or retired and the note's "below"
+   Non-goals bullet of herald's initiative ticket at `4251c42229^` is rendered or retired and the note's "below"
    and spec-pyforge-herald:HERALD-CAP-30's "see Assumptions" resolve again. Not restored, and tracked by
    `DW-herald-50-2-2` (medium): the nine absorbed Specs' 54 bullets and 6 paragraphs, and the 58 archived typed
    entries; recovering, retiring or ruling out each one is a Spec pass that a Story of its own carries (action 6).

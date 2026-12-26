@@ -105,7 +105,7 @@ fold-exemption:
 - SCRIBE-CAP-35: Scribe's suite shall fail, naming the ticket and the entry, when an initiative ticket's memlog holds a decision its requirement lines have not followed.
 - SCRIBE-CAP-36: Team memory shall hold a two-tier index, one `MEMORY.md` line per hub and one hub line per record, never a landing receipt.
 - SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort in its intake folder (retired 2026-12-26).
-- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or archive, each live team-memory rule that names a retired planning artifact, keeping dated rulings as written.
+- SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or remove, each live team-memory rule that names a planning artifact the tree does not hold.
 - SCRIBE-CAP-39: Scribe shall promote each live reusable rule held only in private memory into its topic hub, naming the rule's enforcement tier.
 - SCRIBE-CAP-40: Scribe's promotion shall file each private rule in its topic hub from any worktree and report each unpromoted rule's age.
 - SCRIBE-CAP-41: A scribe check shall fail a team-memory record that cites a missing path or a retired name, or names no enforcement tier.

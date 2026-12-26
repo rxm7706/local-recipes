@@ -87,7 +87,7 @@ It's 11pm in a SCIF.
 - MASON-REQ-58 (FR-58): `mason recipe build factory/recipes/<r>` shall build a factory-island recipe with the native build. ← MASON-CAP-36
 - MASON-REQ-59 (FR-59): Mason's build-engine hook, air-gap distribution registry and boot re-index shall each hold their contract. ← MASON-CAP-37
 - MASON-REQ-60 (FR-60): Mason's suite shall fail when the CLI paths, environment variables, exit codes, error identifiers or MCP names differ between the code and `contract.md`. ← MASON-CAP-5
-- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175
+- MASON-REQ-61 (FR-61): Mason's suite shall split into a package half that reads only the package and a live-tree half that holds every repository-reading module. ← MASON-CAP-7, STEWRD-CAP-175
 - MASON-REQ-62 (FR-62): Mason's adapters shall pass a wrapped script only options it declares, and name only scripts that exist at the resolved CFE root. ← MASON-CAP-7
 - MASON-REQ-63 (FR-63): Every git-tracked Containerfile shall follow the estate's one pixi base-layer convention, with pinned `FROM` tags and no credential-shaped `ENV` key. ← MASON-CAP-27
 - MASON-REQ-64 (FR-64): The four recipe build workflows shall diff the changed-recipe set from the full remote-tracking ref `refs/remotes/origin/<base>`. ← MASON-CAP-28

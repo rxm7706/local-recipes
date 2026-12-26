@@ -152,7 +152,7 @@ Type / Effort / Deps: fix / M / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-5: the environment and task registry. Features are composed by
   name and never copied, a task exists in exactly one feature, and back-compatibility comes from environment
-  composition (STEWRD-CAP-5's constraint). No steward CAP names `pyforge-ci` (`grep -n pyforge-ci` of steward's the initiative ticket
+  composition (STEWRD-CAP-5's constraint). No steward CAP names `pyforge-ci` (`grep -n pyforge-ci` of steward's initiative ticket
   finds none); STEWRD-CAP-5 is the CAP whose rules govern this composition, and it already names the `python` feature in the
   Guild's. This story moves one package between features and keeps every other environment's package set. It mints
   no CAP and changes no initiative ticket.

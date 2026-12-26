@@ -571,7 +571,7 @@ Everything else in 87.1 stands.
 - `.claude/memory/reference/bmad-loop-escalation-and-landing-traps.md:10-14`, via a `scribe capture` correction, not a hand edit.
 
 **Acceptance criteria:**
-- **Given** the rendered `bmad-agent-dev` and `bmad-agent-dev` skills
+- **Given** the rendered `bmad-agent-dev` skills
   **When** `render_skill.py` resolves their customization
   **Then** the persistent facts say: before any `intent_gap` or `bad_spec` revert, run
   `marshal preserve tag --producer build --story <slug> <N.M> --from .`, and cite the tag in the

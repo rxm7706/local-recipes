@@ -366,7 +366,7 @@ fold-exemption:
 - MARSHL-CAP-57: bmad-loop shall drive each story from dev through multi-lens review, verify and merge under `per-story-spec-approval` gates, with escalation pausing the run
 - MARSHL-CAP-58: Marshal shall run loops for different projects simultaneously in per-loop worktrees with single-sourced Tier-3 state
 - MARSHL-CAP-59: `.bmad-loop/policy.toml` shall select the model per role through `[adapter.*]`, with the default sonnet and deliberate flips to opus for HARD stories
-- MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
+- MARSHL-CAP-60: Run journals, plan statuses and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
 - MARSHL-CAP-61: Marshal-side compensation at the adapter seam shall park the attempt as the deferred-story path does, before an intent-gap revert discards tracked changes
 - MARSHL-CAP-62: The escalation text shall name the exact preserve ref or patch path as well as the recommended contract fix
 - MARSHL-CAP-63: A post-hoc detector shall flag an intent-gap halt whose preserve artifact is missing, rather than let it pass silently

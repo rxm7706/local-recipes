@@ -486,10 +486,10 @@ same-line gloss (the CAP-1 guard, `test_no_retired_bmad_skill_ids.py`, still enf
 A separate persona/workflow family (`bmad-cis-*`, module CIS), provisioned by steward Story 46.8
 alongside `_bmad/config.yaml`'s CIS bookkeeping:
 
-`bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`, `bmad-creative-agent-director`,
-`bmad-creative-agent-director`, `bmad-creative-agent-director`, `bmad-creative-agent-director`.
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`,
+`bmad-creative-agent-director`.
 
 ### Skill Forge — `skf-*` (16)
 

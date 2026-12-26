@@ -139,7 +139,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-39: Herald shall compose weekly progress aggregation and 7-day evidence re-validation into one cron-shaped pass, `herald scheduler run`.
 - HERALD-CAP-40: Herald shall render `add_card`, `add_metric_box`, `add_table` and `add_section_label` calls into the 15.1 pipeline's decks, autofitted by Pillow font measurement.
 - HERALD-CAP-41: Herald shall parse a `.potx` or `.pptx` template once into a machine-readable `spec.json` contract, and fill placeholders mechanically from an agent-written `content_plan.json`.
-- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit, as `spec-pptx-custom-shapes` owns.
+- HERALD-CAP-42: Herald shall render cards, metric boxes, tables and section labels beyond template placeholders, with Pillow real-font-measured autofit.
 - HERALD-CAP-43: The dossier YAML shall be the only source of truth: the Pages site, the infographic gallery and the Claude Artifact build are renders of it.
 - HERALD-CAP-44: Herald shall deploy the repository's one Pages artifact, built at `docs-site/build/site`, through `pages.yml`, the one `deploy-pages` caller.
 - HERALD-CAP-45: Operators shall run a local pixi loop of `pages-build` and `pages-check`, without growing the `build` environment export.

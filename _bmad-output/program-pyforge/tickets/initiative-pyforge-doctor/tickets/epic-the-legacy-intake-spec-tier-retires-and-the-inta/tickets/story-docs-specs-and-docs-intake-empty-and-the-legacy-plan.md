@@ -147,7 +147,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
    - `spec-pyforge-herald` (the stub, and its surface entry);
    - `spec-pyforge-mason` (the companion);
    - any other that `spec-surface-check` names.
-3. Make the moves with `git mv`, then render the two the initiative ticket frontmatter changes (mason `companions:`, herald surface)
+3. Make the moves with `git mv`, then render the two initiative ticket frontmatter changes (mason `companions:`, herald surface)
    by script.
 4. Edit doctor's `factory.py` and its tests; edit `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/specs.mdc` and the
    allowlist.

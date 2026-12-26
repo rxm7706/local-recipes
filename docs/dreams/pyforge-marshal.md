@@ -3001,7 +3001,7 @@ dashboard's velocity chart shows no bars for 8.1–8.4 — verified by reading
 - Not retrofitting timing for stories with no spec file at all (truly pre-instrumentation,
   no revision fields to derive from) — those stay absent, correctly.
 - Not building a NEW orchestration path — this only affects how already-shipped work
-  (via `bmad-agent-dev`/`bmad-agent-dev`, whichever route a story actually took) gets
+  (via `bmad-agent-dev`, whichever route a story actually took) gets
   reflected in the console, not how it gets built.
 
 ## Kinships
@@ -7209,7 +7209,7 @@ choice about workflow quality.
   context-free subagent and get a synchronous result back in the same turn? A cheap probe modeled
   on the Blind Hunter prompt shape (fixed diff in, "launch a context-free subagent that reviews
   CONTENT" instruction, real output back) is enough to answer it either way.
-- If the probe succeeds: `.mdc` routing is the whole gap, and `bmad-agent-dev`/`bmad-agent-dev` run
+- If the probe succeeds: `.mdc` routing is the whole gap, and `bmad-agent-dev` run
   inside Cursor's chat with full parity to Claude Code — no quality degradation.
 - If the probe fails: the workflow HALTs `blocked`/`no subagents` exactly as designed rather than
   silently skipping the review it depends on, and the honest fallback gets documented (e.g., route

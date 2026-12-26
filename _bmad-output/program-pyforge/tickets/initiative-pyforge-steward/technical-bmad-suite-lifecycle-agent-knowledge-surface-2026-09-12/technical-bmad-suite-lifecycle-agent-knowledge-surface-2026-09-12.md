@@ -215,8 +215,8 @@ live proof (2026-09-10).
    Co-Authored-By line"; `CLAUDE.md` is silent, so the harness default applies. The SKF
    block is duplicated verbatim in both files (paid twice where both load).
 2. **Stale skill names in `CLAUDE.md`.** The Skill Reference (lines ~140–145, ~219) leads
-   with `bmad-agent-dev`, `bmad-agent-dev`, `bmad-agent-pm/-architecture/-story`,
-   `bmad-agent-dev`, `bmad-project-context`, `bmad-project-context` — all absent
+   with `bmad-agent-dev`, `bmad-agent-pm/-architecture/-story`,
+   `bmad-agent-dev`, `bmad-project-context` — all absent
    from disk (`installShims: false`), deliberately hidden from `governance-currency` by
    ignore markers. `open-items-register.md` row "AGENTS.md shim pitfall line" is still `S`.
 3. **No installed-version statement anywhere agent-facing.** `CLAUDE.md` never says "core

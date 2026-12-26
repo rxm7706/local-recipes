@@ -450,7 +450,7 @@ Herald is the factory's **voice and visual surface**. Invisible engineering is f
 
 1. **Architecture Spec** (`bmad-agent-architect`) — Design & tech specs for Design-Code-Bridge, Deckcraft pipeline, Modernist tokens, Vite build, Herald CLI
 2. **Epics & Stories** (`bmad-agent-po`) — Decompose into actionable stories (seed, design, pull, extract, build, export, validate, ship per station/format)
-3. **Implementation** (`bmad-agent-dev` or `bmad-agent-dev`) — Execute stories via Herald CLI, Pixi tasks, Design authoring, manual validation gates
+3. **Implementation** (`bmad-agent-dev`) — Execute stories via Herald CLI, Pixi tasks, Design authoring, manual validation gates
 
 ---
 

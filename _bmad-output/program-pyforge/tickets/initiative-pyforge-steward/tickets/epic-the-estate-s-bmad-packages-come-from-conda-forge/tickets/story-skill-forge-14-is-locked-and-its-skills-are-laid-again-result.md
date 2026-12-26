@@ -131,9 +131,9 @@ Found with `grep` for `tea-migrate-customizations` and for Skill Forge's `migrat
 | Skill file under `.agents/skills/` | The session tells the person to run it when |
 | --- | --- |
 | `bmad-tea/SKILL.md:22` | the agent starts and `bmad-tea.toml` or `bmad-tea.user.toml` has a `skill` value that begins `bmad-testarch-` or is `bmad-tea-teach-me-testing` |
-| `bmad-tea-automate/SKILL.md:32` | a `.toml` or `.user.toml` named `bmad-tea-automate`, `bmad-tea-automate` or `bmad-tea-atdd` exists |
+| `bmad-tea-automate/SKILL.md:32` | a `.toml` or `.user.toml` named `bmad-tea-automate` or `bmad-tea-atdd` exists |
 | `bmad-tea-evaluate/SKILL.md:37` | one named `bmad-tea-evaluate` exists |
-| `bmad-tea-framework/SKILL.md:27` | one named `bmad-tea-framework`, `bmad-tea-framework` or `bmad-tea-ci` exists, or `bmad-tea-framework.toml` or `.user.toml` has `ci_platform` directly under `[workflow]` |
+| `bmad-tea-framework/SKILL.md:27` | one named `bmad-tea-framework` or `bmad-tea-ci` exists, or `bmad-tea-framework.toml` or `.user.toml` has `ci_platform` directly under `[workflow]` |
 | `bmad-tea-nfr/SKILL.md:26` | one named `bmad-tea-nfr` exists |
 | `bmad-tea-teach-me-testing/SKILL.md:27` | one named `bmad-tea-teach-me-testing` exists |
 | `bmad-tea-test-design/SKILL.md:25` | one named `bmad-tea-test-design` exists |

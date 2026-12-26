@@ -56,7 +56,7 @@ live hazard:
 | 1.1 | Triggering story | Done | None; trigger is the review + Dream § Where next. Root causes span the syncer (`scripts/`), shipped Epics 21/23/24/26/28/34 (the six CAPs), the 2026-09-08 normalisation pass, and the Spec's own frontmatter. |
 | 1.2 | Problem type | Done | Mixed: *technical limitation* (syncer guards only `done`), *misunderstanding of done* (mechanism ≠ effect), *documentation drift* (residual, namespace, floor), *strategic pivot* (operator retires the length constraint; the realization gate becomes the definition of done). |
 | 1.3 | Evidence | Done | Review § 0–1 with file:line for every claim, each re-verified by the reviewing session; Dream § Where next table of nine instances. |
-| 2.1 | Current epics completable | Done | Epics 18–47 unchanged; nothing reopened. Epic 44 stays `blocked` as gated. 44.2's scope shrinks by the two the initiative ticket floor lines this proposal fixes directly. |
+| 2.1 | Current epics completable | Done | Epics 18–47 unchanged; nothing reopened. Epic 44 stays `blocked` as gated. 44.2's scope shrinks by the two initiative ticket floor lines this proposal fixes directly. |
 | 2.2 | Epic-level change | Done | **Add Epics 48 and 49.** 48 = the chain tells the truth (syncer, residue, namespace, merge). 49 = shipped becomes in effect (the realization gate + six effect stories). Two epics, not one: 49's *home* is an open operator decision (§ 3). |
 | 2.3 | Remaining epics | Done | Epic 44: Order gains "Epic 47 P1–P18 green" before 44.3 (already in the Dream; tickets.toml paragraph updated here). 44.5 already carries `S-14.9` (47.5). Marshal Epic 33 (token economy) is cross-referenced, minted by marshal's own correct-course. |
 | 2.4 | Obsolete / new | Done | Nothing obsolete. New: 48, 49. |

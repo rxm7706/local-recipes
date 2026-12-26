@@ -159,7 +159,7 @@ covers-dreams:
 - ATLAS-CAP-47: Bokeh and Panel asset URLs shall resolve to locally served or mirrored assets, for static fragments and WebSocket apps alike (retired 2026-09-09)
 - ATLAS-CAP-48: The query plane shall serve its library face behind one pixi-sourced boot script and raise the HTTP face only when the platform stack is up
 - ATLAS-CAP-49: A named downstream plane pipeline shall derive the composed semantic stores that the dashboard pages bind to, leaving the seven closed pipelines sealed
-- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, porting the remaining 19 of 28 CLI pages BSL-routed once the CIS two-spine specs exist
+- ATLAS-CAP-50: Atlas shall complete the Vizro page inventory, every CLI page routed through the BSL
 - ATLAS-CAP-51: Atlas shall regenerate the packaging inventory on a clean workspace from live indexes and curated feeds materialized as Parquet, with an inspectable ranking
 - ATLAS-CAP-52: Atlas shall give each OT-universe library that lacks an `OT_Issue_URL` one tracking issue, and each ranked row its Mason handoff
 - ATLAS-CAP-53: The dataflow shall ingest GitHub-trending Python repos by HTML scrape with a GitHub Search API fallback, and never fail the pipeline on scrape drift

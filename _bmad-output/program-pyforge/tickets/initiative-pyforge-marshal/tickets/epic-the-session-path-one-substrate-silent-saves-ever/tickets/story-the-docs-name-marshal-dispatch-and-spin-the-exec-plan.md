@@ -68,7 +68,7 @@ Contract recovered from `tickets.toml` Story 46.7 (Intent + ACs) so `marshal fac
 ## Code Map
 
 - `.claude/skills/bmad-agent-dev/SKILL.md` -- the skill note agents load on bare invocation; needed the default-vs-unmeasured contrast added directly after its render-command instructions.
-- `CLAUDE.md` -- § Skill Reference, the `bmad-agent-dev`/`bmad-agent-dev` table row, inside the existing `governance-currency:ignore-start`/`ignore-end` block (lines 153–157) — edited in place, block markers preserved verbatim.
+- `CLAUDE.md` -- § Skill Reference, the `bmad-agent-dev` table row, inside the existing `governance-currency:ignore-start`/`ignore-end` block (lines 153–157) — edited in place, block markers preserved verbatim.
 - `AGENTS.md` -- § Dream-first workflow, numbered item 3 ("Autonomy") — amended in place rather than inserting a new list item, since item 5 ("Spec → Story before code") is cross-referenced by number from `docs/dreams/library-catalog-manifest-sync.md` and `docs/dreams/pyforge-marshal.md`; renumbering would have broken those citations.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/{main.py,spin.py,dispatch.py}` -- read-only: confirmed the real `marshal factory dispatch` (Story 22.1) / `drain` (Story 22.7) / `loop` (Story 3.3) grammar to cite accurately; not modified.
 
@@ -76,7 +76,7 @@ Contract recovered from `tickets.toml` Story 46.7 (Intent + ACs) so `marshal fac
 
 **Execution:**
 - `.claude/skills/bmad-agent-dev/SKILL.md` -- append a "Default execution path" note -- names `marshal factory dispatch`/`loop` as default and bare invocation as sanctioned-but-unmeasured, at the point an agent following this skill would read it.
-- `CLAUDE.md` -- amend the `bmad-agent-dev`/`bmad-agent-dev` row -- same contrast at the doc every Claude Code session loads by default.
+- `CLAUDE.md` -- amend the `bmad-agent-dev` row -- same contrast at the doc every Claude Code session loads by default.
 - `AGENTS.md` -- amend Dream-first item 3 -- same contrast in the cross-tool contract every harness reads.
 
 **Acceptance Criteria:**
@@ -130,7 +130,7 @@ with no code-level I/O.
 
 **Files changed:**
 - `.claude/skills/bmad-agent-dev/SKILL.md` — added a "Default execution path" paragraph after the render-command instructions.
-- `CLAUDE.md` — amended the `bmad-agent-dev`/`bmad-agent-dev` Skill Reference row (inside the existing `governance-currency` ignore-block, markers untouched) with the same contrast.
+- `CLAUDE.md` — amended the `bmad-agent-dev` Skill Reference row (inside the existing `governance-currency` ignore-block, markers untouched) with the same contrast.
 - `AGENTS.md` — amended Dream-first-workflow item 3 ("Autonomy") in place with the same contrast, preserving the existing item numbering that `docs/dreams/library-catalog-manifest-sync.md` and `docs/dreams/pyforge-marshal.md` cross-reference.
 - This spec file — added `## Code Map` / `## Tasks & Acceptance` / `## Spec Change Log` / `## Review Triage Log` / `## Design Notes`, a `deferred:` frontmatter entry, and the frontmatter lifecycle fields (`baseline_revision`, `followup_review_recommended`, `status`).
 
