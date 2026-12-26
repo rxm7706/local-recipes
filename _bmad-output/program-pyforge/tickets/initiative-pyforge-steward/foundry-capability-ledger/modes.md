@@ -243,6 +243,14 @@ That `A-only` with the expiry
 too, is the product owner's reading. This file records the ruling, and
 `remode-2026-11-10.md` does not.
 
+Every row of `knowledge-packs` (`KNWPCK-CAP-n`) is `A-only`, expiry `"flip"`,
+for the same reason: it is the second product of the pattern for products
+(`docs/dreams/pyforge-steward.md`, entry of 2026-12-25), its code is built on
+A in one movable folder, and its rows stay on A until the root of record moves.
+The folder moves to B as it is (operator 2026-12-25, "Moves as it is
+(Recommended)"). That this is the mode for it, and for a later line of the
+unit, is the product owner's reading.
+
 Every other row takes the first rule that matches, in this order:
 
 | # | When | Mode | Expiry or marker |

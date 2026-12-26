@@ -8,25 +8,27 @@ after: [1]
 refined: true
 hitl: false
 risk: low
-flag-exempt: no-new-user-surface   # one more case of a meta-test and three rules in a how-to
+flag-exempt: no-new-user-surface   # two settings in a config file and a line in a how-to
 ---
 
 # the standard says how knowledge packs grow
 
 ## Description
 
-The pack standard caps the skill names knowledge takes, and the runbook says when a tool gets its own pack and when it joins a family pack. A full list is answered by a family pack, not by a higher number.
+The limits on growth are the product's standard, and the estate's numbers stand in its config, which a repository may set. The rule for when a tool joins a family pack is on the product's page, and the estate's runbook points there.
 
 ## Requirements
 
-- **SCRIBE-REQ-38 — limit:** IF the estate list's knowledge group names more than twelve packs, THEN the pack-standard test shall fail and name the count and the limit.
-- **SCRIBE-REQ-38 — one family:** The runbook shall say that one pack covers one tool family.
-- **SCRIBE-REQ-38 — small snapshot:** The runbook shall say that a snapshot under 300 lines joins a family pack.
-- **SCRIBE-REQ-38 — never a higher limit:** The runbook shall say that a full list is answered by a family pack, not by a higher limit.
+- **SCRIBE-REQ-38 — numbers:** The estate's config shall set `max-packs` to 12 and `min-snapshot-lines` to 300.
+- **SCRIBE-REQ-38 — limit:** IF the config lists more than twelve packs, THEN `knowledge-currency-check` shall exit 1.
+- **SCRIBE-REQ-38 — family rule:** The runbook shall point at the product's page for when a tool gets its own pack or joins a family pack.
 
 ## Invariants & Boundaries
 
-- The numbers twelve and 300 are the operator's ruling of 2026-12-25: '12 packs, 300 lines (Recommended)'.
+- The numbers twelve and 300 are the operator's ruling of 2026-12-25: '12 packs, 300 lines (Recommended)'. Ruling 21 of the product's Dream makes them defaults that a repository may set.
+- The product counts the packs in the config, not in the estate's skill list.
+- The product reads 300 lines as: a pack that is no draft and whose only snapshot is shorter fails (PRD `E02`, line 6, proposed).
+- The product's standard and its page hold the rules. This repository writes no test of its own for them.
 - Builds after Story 54.1, which edits the same runbook; the runbook arrives with Story 51.2.
 - Must not change: an existing pack's name.
 
@@ -34,11 +36,12 @@ The pack standard caps the skill names knowledge takes, and the runbook says whe
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| at the limit | a fixture tree whose group names twelve packs | pass | the pack-standard test |
-| over the limit | a fixture tree whose group names thirteen | fail; the message names the count and the limit | the test's negative case |
-| rules | the runbook as landed | it holds the three rules | a search in the Story's proof |
+| numbers | the config as landed | it sets 12 and 300 | a search in the Story's proof |
+| at the limit | a scratch copy whose config lists twelve packs | no finding on the count; the limits in force are printed | the check task on the copy |
+| over the limit | a scratch copy whose config lists thirteen | exit 1; the message names the limit | the check task on the copy |
+| rule | the runbook as landed | it points at the product's page | a search in the Story's proof |
 
-Verify: the pack-standard test fails on a fixture tree with thirteen pack names and passes with twelve; the runbook holds the three rules
+Verify: the config sets twelve packs and 300 lines; `knowledge-currency-check` prints the limits in force and exits 1 on a scratch copy with thirteen packs; the runbook points at the product's page
 
 ## References
 
@@ -46,7 +49,11 @@ Verify: the pack-standard test fails on a fixture tree with thirteen pack names 
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-REQ-38
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
 
 ## Notes
 
-- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.
+- Unknown: is release Keep of pyforge-knowledge-packs published and locked in the estate's environment (scribe Epic 70 publishes it)? The standard is the product's. The lead removes this line, and the question on the entry, once it has.
+- scribe:AD-10 still describes this repository's own tooling, which is not built. Where it differs from the PRD's section, the section is the later text. Shrinking AD-10 is scribe's architect's.
+- The PRD's section calls this rewrite proposed. The operator has not approved it, so this Story reads `refined: false`.

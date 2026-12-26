@@ -33,7 +33,7 @@ A person who wants knowledge of a new tool in the estate starts from one command
 ## Boundaries
 
 - Non-goal: writing a pack's content. The command lays the shape.
-- Touch point: `marshal seed` lays what this command lays (marshal Story 143.1).
+- Touch point: `marshal seed` names the product and its first command, and lays no pack file (marshal Story 143.1).
 
 ## References
 

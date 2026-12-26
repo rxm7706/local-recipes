@@ -1,0 +1,32 @@
+---
+id: 1
+type: story
+title: "`check` runs the standard and the currency join over the repository"
+parent: epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack
+covers: [KNWPCK-CAP-5, E05-L01]
+invariants: [INV-7, INV-10, INV-15]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: ["57.5", "59.2", "56.3"]
+refined: true
+hitl: false
+risk: high
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# `check` runs the standard and the currency join over the repository
+
+## Description
+
+`check` reads the config, every pack with its records and the readers, runs the standard and the join, takes `--only standard` or `--only currency`, and reports each missing, broken or stale entry of the link folders.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On a fixture repository `check` exits 0, then 1 after a locked version moves, and 2 on a config that cannot be read; `--only standard` passes on a fixture whose lock cannot be read and `--only currency` passes on one whose card breaks a rule; a missing entry is `link-missing`, a link that points elsewhere is `link-broken` and an old copy is `copy-stale`; a draft is listed as a draft and none of its pins is judged; a watch of the file system shows no write. One fixture each, with its exact exit and code, raises `pack-folder-missing`, `pack-not-marked`, `pack-not-in-registry`, `snapshot-missing`, `snapshot-not-in-registry` (a file with a record and one without), `pin-not-held`, `no-packs` and `config-missing`; the text and the JSON of one run hold the same items in the same order.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack/epic-knowledge-packs-fail-when-the-repository-has-moved-past-a-pack.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E05`, lines 1
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-7`, `knowledge-packs:AD-8`, `knowledge-packs:AD-9`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

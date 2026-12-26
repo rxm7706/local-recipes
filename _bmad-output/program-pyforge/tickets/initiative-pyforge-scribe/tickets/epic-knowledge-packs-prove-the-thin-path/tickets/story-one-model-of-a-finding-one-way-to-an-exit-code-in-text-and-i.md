@@ -1,0 +1,37 @@
+---
+id: 2
+type: story
+title: "One model of a finding, one way to an exit code, in text and in JSON"
+parent: epic-knowledge-packs-prove-the-thin-path
+covers: [KNWPCK-CAP-2]
+invariants: [INV-7]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [1]
+refined: true
+hitl: false
+risk: high
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# One model of a finding, one way to an exit code, in text and in JSON
+
+## Description
+
+The finding model, the closed code list of release Keep with each code's one level, the line format, the last line, the limits note and the JSON document that every checking command uses, with its schema in `contracts/`.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. For each of the three levels a fixture gives its exit code; an uncaught error exits 2; a run with both cannot-judge items and findings exits 2; the model refuses a code that is not in the list; text and JSON hold the same items and the JSON validates against its schema; `--help`, `NO_COLOR` and ASCII output hold as the design system says.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-prove-the-thin-path/epic-knowledge-packs-prove-the-thin-path.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section Invariants
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-8`
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions for later releases, `knowledge-packs:AD-22`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md
+
+## Notes
+
+- The test that every code has a fixture is Epic 70's: the codes are raised by later Stories.

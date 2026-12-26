@@ -4316,7 +4316,7 @@ capabilities:
   - id: MARSHL-CAP-315
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current'
+    heading: '`marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: never built; marshal Story 143.1 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)
@@ -4994,6 +4994,110 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: B-only
     note: never built; scribe Story 55.1 (minted 2026-12-25 on the operator's choice of the four gaps, not done yet) carries it (rule 7)
+  - id: KNWPCK-CAP-1
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-2
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-3
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-4
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall read where a repository holds each version, from lock files, manifests and keyed files. (E04)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-5
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: IF a repository has moved past a pack's recorded version, THEN the product shall fail its check and name the next step. (E05)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-6
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-7
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall ship a skill that teaches an agent to lay, check and refresh packs. (E07)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-8
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a person asks for pages, the product shall write a catalog, a page for each card and a page for each snapshot. (E08)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-9
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall list each tool that a repository uses beside the pack that covers it, or none. (E09)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-10
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a person asks, the product shall measure a pack's own questions with the pack and without it. (E10)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-11
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a person asks, the product shall name each upstream release that no pack has read. (E11)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-12
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: The product shall state for each harness the evidence that a pack was seen or measured there. (E12)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: KNWPCK-CAP-13
+    spec: knowledge-packs
+    station: pyforge-scribe
+    heading: WHEN a person takes a pack from another repository, the product shall hold it to this repository's versions. (E13)
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: ACCEL-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

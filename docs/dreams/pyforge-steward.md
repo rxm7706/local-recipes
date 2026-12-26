@@ -13474,3 +13474,16 @@ So:
 Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `django-kedro` and `knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
+
+## 2026-12-25 — The two products share one way of planning, design and test
+
+The operator, of the two products planned on 2026-12-25: "we should try to learn, share, extend design, test systems
+from pyforge-pipeline-workbench ; after all pyforge-knowledge-packs and pyforge-pipeline-workbench though independent
+reusable product all launch and start in this one mono repo - within pyforge ecosystem ; and local-recipes".
+
+What the two planning sessions did with it: the order of planning, and the design, test, ticket and release rules that
+both products keep, are in `docs/how-to/plan-and-build-a-pyforge-product.md`. The products share no code, because each
+stands alone (the entry above, *A product is built here, stands alone and moves as it is*). That page copies none of
+the pattern's own rules.
+
+Owner `spec-pyforge-steward` (the Constraints of this station's ticket).

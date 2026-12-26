@@ -217,6 +217,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/one-chain-station-ops.md`](how-to/one-chain-station-ops.md) | doctor | authored |
 | [`how-to/pause-ci.md`](how-to/pause-ci.md) | pyforge-steward | authored |
 | [`how-to/pixi-tasks.md`](how-to/pixi-tasks.md) | steward | generated |
+| [`how-to/plan-and-build-a-pyforge-product.md`](how-to/plan-and-build-a-pyforge-product.md) | scribe | authored |
 | [`how-to/presentation-deck.md`](how-to/presentation-deck.md) | fleet | authored |
 | [`how-to/purge-preserved-refs.md`](how-to/purge-preserved-refs.md) | marshal | authored |
 | [`how-to/reach-a-station-mcp-endpoint.md`](how-to/reach-a-station-mcp-endpoint.md) | steward | authored |

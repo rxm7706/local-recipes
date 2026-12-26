@@ -13,7 +13,7 @@ fold-exemption: different-lifecycle   # the lead session's reading, as for djang
 
 > **Seed Dream.** Captured on 2026-12-25 from the operator's words in one working session. It grows from a plan
 > for the estate's own knowledge bases that landed on `main` the same day. `knowledge-packs` is the working name
-> of this Dream only; what the product is called is open question 1.
+> of this Dream only; what the product is called was open question 1, which ruling 22 answers.
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's
 own repositories; this one holds the estate's plans. A *station* is one of the estate's work areas, each with a
@@ -146,6 +146,87 @@ Each is the operator's own words, or the operator's choice among options the lea
 16. **The owning station.** Asked which station owns this product's Spec unit, steward as the first product's
     or scribe, whose subject knowledge is: "Scribe".
 
+Rulings 17 to 21 were given on 2026-12-25, after the product's PRD was drafted. Each is the operator's choice among
+options that the session which wrote the PRD offered; the PRD holds every option, in its section *Questions the
+operator answered*.
+
+17. **The channel.** Asked from which channel another repository installs the product, of four offered: "PyPI,
+    then conda-forge (Recommended)". Its line read: publish to PyPI first: any repository installs it with one
+    command. conda-forge follows on your ask, from a recipe that reads PyPI. Costs a PyPI account and a project name.
+18. **The harnesses.** Asked on which harnesses a person must have seen a pack load before the product is offered
+    outside the estate, and who runs those sessions, of four offered: "Installed 3, then Copilot, Devin
+    (Recommended)". Its line read: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin before
+    the first offer outside. You, or someone you name, run each session by hand. Ruling 24 came later and changes
+    this for Copilot and Devin.
+19. **The first release.** Of three offered: "Keep: E01 to E07 (Recommended)". Its line read: install, the standard,
+    the scaffold, the registry and its readers, the currency check, the refresh page and the skill. Six of the ten
+    held entries wait for exactly this. `E01` to `E07` are epics of the product's PRD.
+20. **Search.** Asked whether the product searches its own packs, of three offered: "No index (Recommended)". Its line
+    read: packs stay easy to search with each harness's own file tools, and the estate's recall stays scribe's
+    (Story 52.1).
+21. **The two numbers.** Asked whether twelve packs and 300 lines are limits for every repository that uses the
+    product, or defaults, of three offered: "Defaults, changeable (Recommended)". Its line read: the product ships 12
+    and 300. A repository may set its own in its registry, and the check prints the numbers in force.
+
+Rulings 22 to 25 were given the same day, after the product's naming study and its press release had been written and
+reviewed. The PRD holds the options of each, in its section *Questions the operator answered*.
+
+22. **The name.** Offered four names from the naming study, Driftpin, Toolcrib, Trueup and Gaugeblock, the operator
+    typed an answer of their own: "Knowledge". Told that the exact name `knowledge` is taken on PyPI and npm, and
+    asked which form, of four offered: "Knowledge, as pyforge-knowledge". Its line read: called Knowledge; package and
+    command `pyforge-knowledge`, free in all four registries. Ties the name to the estate's own packages, though the
+    product stands alone. Minutes later, in the operator's own words: "pyforge-knowledge-packs". The session that
+    wrote the PRD reads the last as the name of the package and of the command, in place of `pyforge-knowledge`.
+    Whether the product is still called Knowledge in prose is not said.
+23. **The first offer outside.** Asked when the product is first offered to repositories outside the estate, of three
+    offered: "With the first release". Its line read: invite others as soon as Keep ships. Earlier feedback; no proof
+    yet, and Copilot and Devin rest on vendor pages.
+24. **Copilot and Devin at the first offer.** Shown that ruling 18 put Copilot and Devin "before the first offer
+    outside", and asked what holds now that the first offer comes with the first release, of two offered: "Seen later
+    (Recommended)". Its line read: the first offer goes out with Claude Code, Cursor and Antigravity seen. Copilot and
+    Devin stand as 'documented', on their vendors' pages, until someone runs them. This is the line of the option you
+    chose.
+25. **Stop rules.** Asked whether three stop rules that the product's press release proposes are accepted, of three
+    offered: "Accept all three (Recommended)". The question named them: the check is noise (under half of ten red
+    results led to a text change), packs do not help (under three of five packs gain 40 points in the proof), nobody
+    comes (no outside repository six months after the first offer). Its line read: the three rules stand with their
+    numbers; each can still be changed once its figure has been measured.
+
+Rulings 26 to 28 were given on 2026-12-25, while the product's design system and test design were being written.
+
+26. **Story scope.** Asked which releases get full Stories now, of two offered: "All four releases". Its line read:
+    Stories for all thirteen epics now. Planning is fully complete, but later Stories will likely be rewritten after
+    the first release teaches us. The thirteen epics are those of the product's PRD.
+27. **Known gaps after adoption.** Asked whether a person may add a new known gap after a repository's first
+    adoption, of two offered: "Yes, with reason (Recommended)". Its line read: any time, with a reason and a date; the
+    list is printed on every run, and gaps older than 30 days are counted against the estate. The session that wrote
+    the PRD reads this as changing "the list of them only shrinks" under *Keeping it true*.
+28. **What stop rules 1 and 2 lead to.** Shown that the consequences of two accepted rules were written for a later
+    public offer, and rewritten: if the check is mostly noise, fix the pin rules before the next release; if packs do
+    not help in the proof, stop presenting packs as helpful knowledge (offer the check alone, or withdraw). Of two
+    offered: "Accept both (Recommended)".
+
+Ruling 29 is the operator's own words, given while the tickets were written.
+
+29. **Planning depth.** "All of it - I want to reach a point where the entire product and all releases are planning
+    complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit at
+    run ready".
+
+Rulings 30 to 33 answered four questions put to the operator when the planning was complete.
+
+30. **Approval of the plan.** Told that the whole plan was written (PRD, architecture, command design, test design and
+    49 Stories across four releases, with the shared how-to) and asked "Do you approve it?", of three offered: "Approve
+    all, merge (Recommended)". Its line read: I mark every Story approved, rerun the gate and merge. Each later release
+    is still revisited before it is built.
+31. **The folder's lock.** Asked which tool locks the product's own folder, of two offered: "pixi lock (Recommended)".
+    Its line read: Same as PyForge Pipeline Workbench and this repository; fits the later conda-forge release.
+32. **Dependencies.** Asked whether the product may depend only on PyYAML and `packaging`, with everything else from
+    Python's standard library, of two offered: "Only those two (Recommended)". Its line read: Small install, little to
+    keep current. A third library needs your yes.
+33. **The product's skill in this repository.** Asked whether a Story should install the product's own skill here, so
+    agents use the product correctly, of two offered: "Yes, add it (Recommended)". Its line read: One step added to the
+    estate's first plan.
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -211,31 +292,37 @@ installed product. It keeps no private copy of the tooling.
 
 ## Open questions for the Spec
 
-1. What is the product called? `knowledge-packs` names both the product and the things it makes, which a name
-   of its own would end.
+1. Answered by ruling 22: the package and the command are `pyforge-knowledge-packs`. The name was searched in four
+   package registries and in no trademark register; a project named `pyforge` stands on PyPI, and whose it is was
+   not looked up. `knowledge-packs` stays the name of the Spec unit.
 2. Answered by ruling 12: all of the tooling, and none of this estate's own packs.
 3. Answered by the pattern (ruling 11): one folder under `src/domains/`.
-4. Partly answered by the pattern (ruling 11): a release carries a tag with the product's slug. Still open:
-   from which channel another repository installs it.
+4. Answered by the pattern (ruling 11) and by ruling 17: a release carries a tag with the product's slug, and
+   another repository installs it from PyPI first, and from conda-forge later on the operator's ask.
 5. Answered by the pattern (ruling 11): it imports nothing of the estate's own code.
 6. Answered by ruling 14: Apache-2.0.
 7. What becomes of the capabilities minted on 2026-12-25 for the estate's own tooling (the check, the scaffold,
    the proof, the upstream watch, the seed's four files)? The lead session's reading: they become the estate's
-   use of the product, and the Spec says which lines stay, which change and which retire.
-8. What does `marshal seed` do for an adopting repository once a product can be installed (ruling 5)?
-9. What does a repository need that holds its versions in another kind of file than this estate does?
-10. Which harnesses does the product prove itself on, Copilot and Devin among them (ruling 1), and who runs
-    those proofs?
+   use of the product, and the Spec says which lines stay, which change and which retire. The product's PRD
+   proposes an answer in its section *What the first plan becomes*; the operator has not ruled on it.
+8. What does `marshal seed` do for an adopting repository once a product can be installed (ruling 5)? The
+   product's PRD proposes that the seed verifies the product as a dependency and lays no copy of it; not ruled.
+9. What does a repository need that holds its versions in another kind of file than this estate does? The
+   product's PRD proposes readers, in its epic `E04`; which ones is its architecture spine's to fix.
+10. Answered by rulings 18 and 24: Claude Code, Cursor and Antigravity in the first release; Copilot and Devin
+    stand on their vendors' pages until someone runs them; the operator, or someone the operator names, runs each
+    session by hand.
 11. Answered by ruling 13: the first product's full set.
-12. What is in the first release, and in what order?
+12. Answered by ruling 19 for the first release: `E01` to `E07` of the product's PRD. What the later releases
+    hold, and their order, is the PRD's proposal.
 13. Answered by ruling 11: a Spec unit under a station, and no tier.
 14. Answered for now by ruling 11: this repository, which is public, until the cutover. Due again before the
     root of record moves.
 15. Answered by ruling 11: its folder moves as it is, the named exception to the estate's rule.
-16. Does the product search its packs? Ruling 2 names libraries the estate holds that could; the first plan
-    gives recall to scribe and adds no index. Nothing is ruled.
-17. Are twelve packs and 300 lines (ruling 8) this estate's numbers or the product's, and may an adopting
-    repository set its own?
+16. Answered by ruling 20: no index in the product. Ruling 2 names libraries the estate holds that could build
+    one; the first plan gives recall to scribe.
+17. Answered by ruling 21: twelve packs and 300 lines (ruling 8) are the product's defaults, and an adopting
+    repository may set its own.
 18. Answered by ruling 15: they wait.
 19. Answered by ruling 16: scribe.
 
@@ -261,3 +348,14 @@ installed product. It keeps no private copy of the tooling.
   52.2, 52.3, 54.1, 54.2 and 55.1, doctor Story 90.1 and marshal Story 143.1. Scribe Story 50.2 waits behind
   50.1.
 - **2026-12-25, last.** The Spec unit moved from steward's initiative to scribe's (ruling 16).
+- **2026-12-25, the PRD.** The product's research and its PRD were written under scribe's initiative, in the folder
+  `knowledge-packs/`, and read twice by independent sessions. The operator answered the five questions that the PRD
+  carried (rulings 17 to 21). Nothing is built, and no capability line is minted.
+- **2026-12-25, the name and the first offer.** A naming study and a press release with its hard questions were
+  written and read by an independent session. The operator named the package and the command, put the first offer
+  outside the estate with the first release, and accepted three stop rules (rulings 22 to 25).
+- **2026-12-25, completing the plan.** The operator asked: "what remains to complete all planning for knowledge packs -
+  I want to be a point when the reusable pattern is defined, and all the planning is complete for knowledge banks
+  product", and then: "we should try to learn, share, extend design, test systems from pyforge-pipeline-workbench ;
+  after all pyforge-knowledge-packs and pyforge-pipeline-workbench though independent reusable product all launch and
+  start in this one mono repo - within pyforge ecosystem ; and local-recipes". Rulings 26 to 28 followed.

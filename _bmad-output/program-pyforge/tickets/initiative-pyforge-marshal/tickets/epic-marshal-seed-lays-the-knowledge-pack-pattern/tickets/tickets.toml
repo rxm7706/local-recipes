@@ -4,11 +4,11 @@
 id = 1
 type = "story"
 title = "an adopted repository gets the knowledge-pack pattern"
-description = "`marshal seed` lays a registry with one draft row and the template pack that row names, which the adopter then owns, and the currency check and the runbook, which it keeps current. Builds after scribe Stories 50.2, 51.2 and 54.1, which bring what it lays."
-verify = "on a scratch repository an applying `marshal seed adopt` lays the four artifacts, `marshal seed check` exits 0 and the laid currency check exits 0; with one removed, or the check or the runbook edited, it names that artifact; an edit to the registry is not reported; marshal's seed tests fail with the manifest entries removed"
-unknown = "How does the seed lay a folder of several files, and a whole file it does not render? Its manifest has no such kind today. Have scribe Stories 50.2, 51.2 and 54.1 landed? They bring what the seed lays. Does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'."
+description = "`marshal seed` names `pyforge-knowledge-packs` as a dependency it verifies and never installs, and tells an adopter the product's first command. It lays no registry, template pack, check or runbook."
+verify = "on a scratch repository `marshal seed check` reports the product when it is absent or below the floor and installs nothing, and reports nothing when it is present; an applying `marshal seed adopt` lays no file for it; the adoption how-to names `pyforge-knowledge-packs init`; marshal's seed tests fail with the manifest entry removed"
+unknown = "Is release Keep of pyforge-knowledge-packs published to PyPI, its first channel (scribe Epic 70 publishes it)?"
 covers = ["MARSHL-CAP-315", "MARSHL-REQ-271"]
 after = []
-hitl = false
+hitl = true
 risk = "medium"
 refine = true

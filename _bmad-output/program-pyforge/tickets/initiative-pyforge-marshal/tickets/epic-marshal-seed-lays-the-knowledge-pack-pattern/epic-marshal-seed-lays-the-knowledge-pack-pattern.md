@@ -18,12 +18,12 @@ Minted 2026-12-25 from the station Dream's entry of that date, "`marshal seed` l
 
 ## Outcome
 
-A repository adopted with `marshal seed` can add its first knowledge pack and have it held current, with no file copied by hand.
+A repository adopted with `marshal seed` is told of `pyforge-knowledge-packs` and the command that lays its first pack, with no file copied by hand.
 
 ## Requirements
 
-- MARSHL-CAP-315: `marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current
-- MARSHL-REQ-271 (FR-271): `marshal seed` shall lay the knowledge-pack pattern: a registry and template pack it seeds, a check and runbook it keeps current ← MARSHL-CAP-315
+- MARSHL-CAP-315: `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook
+- MARSHL-REQ-271 (FR-271): `marshal seed` shall verify `pyforge-knowledge-packs` without installing it, tell an adopter its first command, and lay no registry, template, check or runbook ← MARSHL-CAP-315
 
 ## Done when
 
