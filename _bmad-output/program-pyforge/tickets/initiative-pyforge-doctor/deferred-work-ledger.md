@@ -442,7 +442,7 @@ status: closed
 
 ## DW-FU-12-4 — A glob-less, trailing-slash spec-surface entry that can never match (foreign defect, surfaced by Story 12.4's review)
 
-The `spec-dream-to-code-model-self-verification` Spec declares the surface entry
+The `spec-dream-to-code-model-self-verification` Spec declares, at line 13 of its file, the surface entry
 `.claude/skills/conda-forge-expert/tests/meta/` — glob-less with a trailing slash, which
 `chain.py::_glob_to_re`'s exact-match rule can never match; the directory is actually
 governed by pyforge-mason's `spec-packaging-factory` blanket glob. Pre-existing and
@@ -5119,7 +5119,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: medium
   promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-24 — already fixed by steward Story 179.1 (done), the option "Tool plus check" the operator chose; the tests are steward's, so the lane that proves a `fixed` row of Doctor's ledger cannot run them. `scripts/capability_id_map.py --ship <id>` moves a marker from ready to shipped (scripts/capability_id_map.py:263; `src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py::test_ship_writes_the_shipped_marker_with_the_text_after_the_date_and_no_other_byte`), the fold's `--repair` left a marker that opened with a dated status, held by a test of that day, and `steward cutover plan --check` reports a ready marker whose covering Stories all read done (src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603; `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py::test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding`). The step is written at AGENTS.md:8 and in section 4 of the chain standard (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:222)
+  resolution: 2026-12-24 — already fixed by steward Story 179.1 (done), the option "Tool plus check" the operator chose; the tests are steward's, so the lane that proves a `fixed` row of Doctor's ledger cannot run them. `scripts/capability_id_map.py --ship <id>` moves a marker from ready to shipped (scripts/capability_id_map.py:263; `src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py::test_ship_writes_the_shipped_marker_with_the_text_after_the_date_and_no_other_byte`), the fold's `--repair` left a marker that opened with a dated status, held by a test of that day, and `steward cutover plan --check` reports a ready marker whose covering Stories all read done (src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:440; `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py::test_a_ready_marker_whose_covering_stories_all_read_done_is_a_finding`). The step is written at AGENTS.md:8 and in section 4 of the chain standard (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:176)
 
 ### DW-doctor-89-3-6: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
 
