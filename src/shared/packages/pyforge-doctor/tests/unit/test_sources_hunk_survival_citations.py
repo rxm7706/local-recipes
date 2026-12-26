@@ -293,6 +293,26 @@ def test_row_a_line_the_branch_corrected_is_judged_as_corrected(tmp_path: Path) 
     assert "correct the line this branch wrote" in failed["DW-c-2"]["message"]
 
 
+def test_row_a_line_of_main_taken_out_and_put_back_word_for_word_is_not_judged(tmp_path: Path) -> None:
+    """A line that stood on the row at the merge base was judged when it was written. A branch that takes it out and
+    puts it back word for word writes no new claim, so a citation that has gone since fails nothing; the same line in
+    new words is judged."""
+    line = f"{_ON_CUTOFF} — fixed: `src/app/gone.py:3` returns the value"
+    rows = {"DW-m-1": _Row("resolved", [line]), "DW-m-2": _Row("resolved", [line])}
+    repo = _Repo(tmp_path, rows)
+    rows["DW-m-1"].resolutions, rows["DW-m-2"].resolutions = [], []
+    repo.commit("the lines are lost", _ON_CUTOFF)
+    rows["DW-m-1"].resolutions = [line]
+    rows["DW-m-2"].resolutions = [line.replace("returns the value", "gives the value")]
+    repo.commit("the lines come back", _ON_CUTOFF)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    assert set(_failed(findings, _CITATION)) == {"DW-m-2"}, findings
+    assert set(_failed(findings, _UNBACKED)) == {"DW-m-2"}, findings
+
+
 def test_row_a_citation_of_a_file_that_is_not_text_fails_only_its_line(tmp_path: Path) -> None:
     rows = {"DW-b-1": _Row(), "DW-b-2": _Row(), "DW-b-3": _Row()}
     repo = _Repo(tmp_path, rows)
