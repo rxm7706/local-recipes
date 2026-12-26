@@ -2902,7 +2902,9 @@ These are decisions of the lead session, made under the operator's standing word
    Stories 74.1 to 74.4 leave, and both edit `test_dossier_structure.py`.
 3. **Seven status tags read built:** HERALD-CAP-46 and HERALD-CAP-60 twice each (Story 74.2) and HERALD-CAP-62 three times
    (Story 74.5). The decision lines on herald's memlog name them; no other word of the three capabilities moves.
-4. The lead session reads the skill's Thens of Story 74.5 as holding after the rebuild.
+4. **The skill's root line stays the harness link.** The rebuilt snippet and the managed section of `AGENTS.md` name the
+   root as `.claude/skills/pyforge-herald/`, as Skill Forge's config sets the root of every export. The lead session
+   reads the skill's Thens of Story 74.5 as holding after the rebuild.
 
 What stays open, and who owns it:
 

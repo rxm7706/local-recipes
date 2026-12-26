@@ -110,7 +110,7 @@
     "governance"
   ],
   "$comment_flag_exemptions": [
-    "The CLOSED list of reasons a story spec of `type: feature`, or a BMAD v7 Story of",
+    "The CLOSED list of reasons a story spec of `type: feature`, or a Story of",
     "`type: story` minted from 2026-12-24, may carry a `flag-exempt:` value instead of a",
     "`flag:` block (spec-feature-flag-governance CAP-1, operator ruling Q2",
     "2026-09-28). scripts/flag_rule.py reads THIS list and nothing else -- the code holds no",
@@ -162,8 +162,8 @@
     "pyforge-warden came to read `in-spec` while shipped 31/31, and deckcraft",
     "`dreamt` while holding a deck AND a Spec (both found + fixed 2026-07-25).",
     "",
-    "`pitched` (Ruling 6, archive/docs/dreams/vocabulary-one-name-one-job.md, operator",
-    "accepted 2026-09-15) is DECLARED, OPTIONAL, NOT REQUIRED. Never required",
+    "`pitched` (Ruling 6, operator accepted 2026-09-15) is DECLARED, OPTIONAL,",
+    "NOT REQUIRED. Never required",
     "to advance `dreamt` to `specified`; never backfilled onto an existing",
     "Dream. Use it only once Herald has actually made the case (a deck",
     "exists) and the Spec is still `draft` -- forcing the rung on every Dream",
