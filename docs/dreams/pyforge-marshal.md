@@ -3864,9 +3864,6 @@ holds, guarded by tests, until the next era.
    (`bmad-loop-setup` 217 diff lines, `-resolve` 134, `-sweep` 7, against
    `bmad_loop/data/skills/`; `init` deliberately refuses to overwrite without
    `--force-skills`).
-2. **Marshal's seed template ships a retired name to every NEW station** —
-   `seed/templates/files/dream-first-workflow.md.j2` says "`bmad-loop` /
-   `bmad-agent-dev`".
 3. **6 station planning artifacts name retired skills** in dispatch-instruction
    text: tickets.toml of warden/steward/atlas/doctor/marshal + marshal's PRD.md.
    Plus one reference in AGENTS.md and three auto-memory entries.
@@ -12811,9 +12808,9 @@ Owner `spec-pyforge-marshal` (Epic 139; MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-C
 
 BMAD v7.3.0 builds a Story with `bmad-agent-dev`. The operator ruled the full move on 2026-12-22 (the steward Dream, this date), marshal's dispatch included.
 
-Marshal names the old skill where it launches a build (`adapters/harness_bmadbuild.py`), where it reads the plan template (`cli/challenge.py`), where it names the team override it retrieves for (`core/planning_graph.py`) and where `marshal watch` labels a dispatch. `bmad-agent-dev` in auto mode has a factory contract marshal can hold: it writes `ready-for-dev`, `built` or `blocked` to the Story's existing plan, or to a result file beside a ticket that has none, and closes with one machine summary. Marshal's reader already joins any file that names its ticket, so a result file reads as a plan does.
+Marshal names `bmad-agent-dev` where it launches a build (`adapters/harness_bmadbuild.py`), where it reads the plan standard (`cli/challenge.py`), where it names the team override it retrieves for (`core/planning_graph.py`) and where `marshal watch` labels a dispatch. In auto mode that skill has a factory contract marshal can hold: it writes `ready-for-dev`, `built` or `blocked` to the Story's existing plan, or to a result file beside a ticket that has none, and closes with one machine summary. Marshal's reader already joins any file that names its ticket, so a result file reads as a plan does.
 
-So marshal launches `bmad-agent-dev` in auto mode, reads the status from the plan or the result file, and leads every live caller with the new skill id, as MARSHL-CAP-44 asks of a live id. History keeps the old name. In the rehearsal marshal's suites passed on a v7.3.0 tree, so this Story follows steward Story 170.2 and does not block it.
+So marshal launches `bmad-agent-dev` in auto mode, reads the status from the plan or the result file, and leads every live caller with that skill id, as MARSHL-CAP-44 asks of a live id. In the rehearsal marshal's suites passed on a v7.3.0 tree, so this Story follows steward Story 170.2 and does not block it.
 
 No harness session starts in this Story without the operator's ask: the launch text is proved by tests, and a live dispatch is the operator's to run.
 
@@ -12821,24 +12818,22 @@ Owner `spec-pyforge-marshal` (Epic 141; MARSHL-CAP-313).
 
 ## 2026-12-23 — The park names the build skill bmad-loop needs, and the Cursor `.mdc` pilot retires
 
-The operator ruled on 2026-12-23 that the estate carries no deprecated build skill (the steward Dream, this date). Three things in marshal stood on one.
+The operator ruled on 2026-12-23 that the estate carries no deprecated build skill (the steward Dream, this date). Three things in marshal follow from it.
 
 **The park.** Marshal launches no bmad-loop run: `marshal factory loop`, `attach` and `resume` refuse with `MRS-LOOP-019` (MARSHL-CAP-309). The reason they give names the sprint feed and the unreleased ticket mode. A second cause now holds: bmad-loop 0.13.2 drives a build skill the estate does not carry. The operator asked that the estate say so: "I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+". The operator also named the feature-flag capability as a way to do it. The park is a switch in code by operator ruling (bf) of 2026-12-07, and a flag would replace it; that choice is put to the operator and is not made here.
 
-**The capability text.** MARSHL-CAP-44, MARSHL-CAP-159 and MARSHL-CAP-310 (with MARSHL-REQ-260) name `bmad-agent-dev` as the live skill id, as the dispatched session and as the home of marshal's build rules. Story 141.1 and steward Story 170.3 moved all three to `bmad-agent-dev`; the lines did not follow.
+**The capability text.** MARSHL-CAP-44 names `bmad-agent-dev` as the live skill id and MARSHL-CAP-159 names it as the dispatched session; MARSHL-CAP-310 (with MARSHL-REQ-260) gives each behaviour marshal added to the build skill one named home.
 
-**The Cursor pilot.** MARSHL-CAP-47's generator wrote one `.cursor/rules/*.mdc` file for each of the two skills and nothing else.
+**The Cursor pilot.** MARSHL-CAP-47's generator wrote `.cursor/rules/*.mdc` files for deprecated build skills and nothing else.
 
 So:
 
-- **The park's one finding names both causes and the release that ends it.** `MRS-LOOP-019` says that the released bmad-loop drives a build skill the estate does not carry, and that the homes un-park after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev` (MARSHL-CAP-309). The first half of that condition stays word for word, because the run-watch skill, the compiled skill, the cut-over script and its runbook quote it. The finding does not spell the old skill's name: marshal's source names that skill only as history (Story 141.1).
-- **The capability text names the skill that builds.** The three lines and the requirement say `bmad-agent-dev`, or the build skill; their former text keeps its dated record in the companion.
-- **No marshal test, policy glob or capability reads a file of the two skills.** The flag-mandate tests read `_bmad/custom/bmad-agent-dev.toml`, and the policy's surfaces name no path under the two folders.
+- **The park's one finding names both causes and the release that ends it.** `MRS-LOOP-019` says that the released bmad-loop drives a build skill the estate does not carry, and that the homes un-park after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev` (MARSHL-CAP-309). The first half of that condition stays word for word, because the run-watch skill and the compiled skill quote it.
+- **The capability text names the skill that builds.** The three lines and the requirement say `bmad-agent-dev`, or the build skill.
+- **Marshal's flag-mandate tests read the build skill's override,** `_bmad/custom/bmad-agent-dev.toml`.
 - **The pilot retires.** MARSHL-CAP-47 is retired; its detector, its test and its two pixi tasks go (Story 141.2).
 
-`marshal adapters smoke` stays unparked, as Story 139.7 left it: it is the tool that verifies a bmad-loop release. Against bmad-loop 0.13.2 it can no longer pass, because bmad-loop's own pre-flight reports the missing build skill. That is the answer the un-park condition expects. It was not run for this entry: it starts a model session.
-
-MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name the old skill. The first is of the Cursor chat routing work; the other two are of bmad-loop's runs and the records of them. They are not changed here.
+`marshal adapters smoke` stays unparked, as Story 139.7 left it: it is the tool that verifies a bmad-loop release. Against bmad-loop 0.13.2 it cannot pass, because bmad-loop's own pre-flight reports the missing build skill. That is the answer the un-park condition expects. It was not run for this entry: it starts a model session.
 
 Out of scope: a change to bmad-loop; un-parking; a feature flag over the park.
 
