@@ -236,7 +236,6 @@
     "tests/meta/test_skf_skill_and_persona.py::test_compiled_skill_exists_with_active_pointer_and_provenance": 0.0,
     "tests/meta/test_skf_skill_and_persona.py::test_conda_forge_expert_not_replaced": 0.0,
     "tests/meta/test_skf_skill_and_persona.py::test_context_files_unchanged": 0.07,
-    "tests/meta/test_skf_skill_and_persona.py::test_does_not_replace_conda_forge_atlas_legacy": 0.0,
     "tests/meta/test_skf_skill_and_persona.py::test_freelance_filesystem_in_transcript_fails": 0.0,
     "tests/meta/test_skf_skill_and_persona.py::test_golden_transcript_is_grammar_and_mcp_only": 0.0,
     "tests/meta/test_skf_skill_and_persona.py::test_live_persona_skill_forbids_filesystem_and_adhoc_http": 0.0,
