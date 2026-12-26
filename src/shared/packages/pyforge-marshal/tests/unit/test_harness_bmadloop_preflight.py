@@ -371,11 +371,35 @@ def test_harness_version_is_major_mismatch_true_for_none():
     assert harness_version_is_major_mismatch(None) is True
 
 
-def test_a_loop_home_takes_its_station_from_bmad_active_project(tmp_path, monkeypatch):
-    """DW-marshal-139-17-13: the recall's station comes from ``BMAD_ACTIVE_PROJECT``; without it there is none."""
+def test_a_loop_home_takes_its_station_from_bmad_active_project_then_from_its_link(tmp_path, monkeypatch):
+    """DW-marshal-139-17-13: the recall's station comes from ``BMAD_ACTIVE_PROJECT``, then from the project the home's
+    top-level link names; with neither, and for a link of another shape, there is none."""
     from pyforge.marshal.adapters.harness_bmadloop import resolve_loop_home_station_slug
 
     monkeypatch.setenv("BMAD_ACTIVE_PROJECT", "pyforge-steward")
     assert resolve_loop_home_station_slug(tmp_path) == "pyforge-steward"
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT")
     assert resolve_loop_home_station_slug(tmp_path) is None
+    link = tmp_path / "_bmad-output" / "implementation-artifacts"
+    link.parent.mkdir()
+    link.symlink_to("projects/pyforge-doctor/implementation-artifacts")
+    assert resolve_loop_home_station_slug(tmp_path) == "pyforge-doctor"
+    link.unlink()
+    link.symlink_to("/somewhere/else")
+    assert resolve_loop_home_station_slug(tmp_path) is None
+
+
+def test_the_story_feed_path_is_the_one_the_installed_bmad_loop_reads(harness, tmp_path):
+    """The smoke's scaffold writes its feed where ``bmad_loop`` itself looks for it, so no name of it is typed here."""
+    from bmad_loop.bmadconfig import ProjectPaths
+
+    impl = tmp_path / "_bmad-output" / "implementation-artifacts"
+    paths = ProjectPaths(project=tmp_path, implementation_artifacts=impl, planning_artifacts=impl)
+    assert harness.story_feed_path(tmp_path, impl) == paths.sprint_status
+    assert harness.story_feed_path(tmp_path, impl).parent == impl
+
+
+def test_the_story_feed_path_without_bmad_loop_is_a_harness_error(harness, tmp_path, monkeypatch):
+    monkeypatch.setitem(sys.modules, "bmad_loop.bmadconfig", None)
+    with pytest.raises(HarnessError, match="not importable"):
+        harness.story_feed_path(tmp_path, tmp_path)

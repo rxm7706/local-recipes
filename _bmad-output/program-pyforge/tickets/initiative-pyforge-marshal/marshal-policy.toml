@@ -172,7 +172,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py",
-  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py",

@@ -291,6 +291,12 @@ def _forbidden_terms() -> tuple[re.Pattern[str], ...]:
     return patterns
 
 
+def _judged(found: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The unresolved names this guard reports: those that hold no term of ``canonical-names.toml``."""
+    terms = _forbidden_terms()
+    return [(capability, token) for capability, token in found if not any(term.search(token) for term in terms)]
+
+
 def _is_file_name(name: str) -> bool:
     stem, dot, extension = name.rpartition(".")
     return bool(dot) and extension in _KNOWN_EXTENSIONS and bool(stem.rsplit("/", 1)[-1])
@@ -378,12 +384,7 @@ def test_every_name_a_live_capability_carries_resolves_or_is_allowed(
     ticket_text: str, retired: frozenset[str], tree: _Tree
 ) -> None:
     allowed = {(capability, token) for capability, token, _reason in ALLOW}
-    terms = _forbidden_terms()
-    offenders = [
-        (capability, token)
-        for capability, token in _unresolved(ticket_text, tree, retired)
-        if (capability, token) not in allowed and not any(term.search(token) for term in terms)
-    ]
+    offenders = _judged([pair for pair in _unresolved(ticket_text, tree, retired) if pair not in allowed])
     assert offenders == [], (
         "capabilities name a file, script or check the tree does not hold (amend the text through the "
         "memlog, or add an ALLOW entry with its reason when the name is right by design): "
@@ -428,6 +429,11 @@ def test_a_retired_capability_and_a_templated_token_are_not_judged(tree: _Tree) 
 
     assert _unresolved(fixture, tree, frozenset({"MARSHL-CAP-3"})) == []
     assert _unresolved(fixture, tree) == [("MARSHL-CAP-3", "scripts/no_such_check.py"), ("MARSHL-CAP-3", "data.js")]
+
+
+def test_a_name_that_holds_a_forbidden_term_is_the_name_checks_to_report() -> None:
+    sample = "/".join(("archive", "docs", "gone.md"))
+    assert _judged([("MARSHL-CAP-1", sample), ("MARSHL-CAP-2", "docs/gone.md")]) == [("MARSHL-CAP-2", "docs/gone.md")]
 
 
 def test_the_id_map_retires_a_capability_by_its_marker_alone() -> None:

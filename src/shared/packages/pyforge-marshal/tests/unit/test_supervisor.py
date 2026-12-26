@@ -12,7 +12,7 @@ mechanism ever needs a real 60s tick.
 This module cannot import ``cli/loop_run.py``'s own ``FakeFs``/journal-line
 helpers (the AD-9 contract this story adds forbids ``supervisor`` from
 importing ``pyforge.marshal.cli``, and the fakes below stand in for
-``run_supervisor``'s OWN collaborators, not ``run_spin``'s) -- defined here
+``run_supervisor``'s OWN collaborators, not ``run_resume``'s) -- defined here
 independently, mirroring ``test_loop_run.py``'s own per-story-scoped fake
 convention.
 """
@@ -5212,7 +5212,7 @@ def test_main_rejects_a_run_id_that_escapes_the_run_directory(capsys):
         assert "invalid run id" in capsys.readouterr().err.lower()
 
 
-def test_main_accepts_a_real_spin_minted_run_id(monkeypatch):
+def test_main_accepts_a_real_minted_run_id(monkeypatch):
     """Negative control for the two guards above -- the real ``run_id``
     shape ``cli/loop_run.py`` mints (``<slug>-<timestamp>-<suffix>``) must still
     pass, or the guards would have broken every genuine invocation."""

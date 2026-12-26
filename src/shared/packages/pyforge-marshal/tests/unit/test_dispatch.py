@@ -700,7 +700,7 @@ def test_run_dispatch_surfaces_the_context_payload(
     """Story 28.1 (SPEC-marshal-token-economy CAP-1): `dispatch_once`'s
     returned AND journaled data both carry the SAME `context` payload
     `core/policy.py::resolve_context_layers` computes -- the one
-    composition site both `render_policy_toml` (bmad-loop spin) and this
+    composition site both `render_policy_toml` (a loop run) and this
     engine (factory dispatch) resolve from. Story 33.2 enables layers in the
     tracked marshal-policy.toml; this test pins an explicit layers-off
     composition to preserve the absent-block contract."""
@@ -3542,7 +3542,7 @@ def test_dispatch_drops_a_tier_mapped_model_catalogued_under_a_different_provide
 ) -> None:
     """2026-09-12 (dispatch-tier-routing-fails-safe): the dispatch engine's
     own counterpart to render_policy_toml's provider-mismatch guard on the
-    spin engine. `dev = "composer-2.5-fast"` carries no explicit harness,
+    loop-run engine. `dev = "composer-2.5-fast"` carries no explicit harness,
     so it was resolved BEFORE the live binary+authcheck walk below ran --
     when the declared cost catalog says that model belongs to `cursor` but
     the walk (here `FakeBuildHarness`, which always lands on the first

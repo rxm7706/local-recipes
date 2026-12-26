@@ -120,7 +120,7 @@ def test_main_attention_names_genuine_dispatch_refused(fleet, monkeypatch, capsy
 
 
 def test_main_attention_silent_when_refused_verdict_is_stale(fleet, monkeypatch, capsys, tmp_path):
-    """Spin session live (``dispatch_phase=None``) must not ATTENTION off stale refused."""
+    """Loop run live (``dispatch_phase=None``) must not ATTENTION off stale refused."""
     rc = _run_main_with_live(
         fleet,
         monkeypatch,

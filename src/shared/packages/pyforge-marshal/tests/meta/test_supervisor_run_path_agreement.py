@@ -163,7 +163,7 @@ def test_the_module_really_runs_under_dash_m(tmp_path):
     ``python -m pyforge.marshal.supervisor``. If ``supervisor/__main__.py``
     fell out of the wheel, or ``supervisor/__init__.py`` gained a failing
     import-time side effect, every sidecar would die at import while
-    ``spawn_detached`` still returned a pid, ``spin`` still printed
+    ``spawn_detached`` still returned a pid, ``resume`` still printed
     ``supervisor_pid`` and exited 0, and every run went unsupervised with
     the whole suite green.
 
