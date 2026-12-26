@@ -14,7 +14,7 @@ ticket tree: a `built` ticket shows as awaiting landing, a `blocked` one with it
 `done` one as landed only with its merge on `main` [AST:src/pyforge/marshal/cli/status.py:L1829]
 [AST:src/pyforge/marshal/cli/status.py:L1882]. `--reconcile-ledger` (needs `--project`) compares the story keys of
 the station's tickets that read `done` with the story keys git has durably merged, names each
-disagreement and writes nothing [SRC:src/pyforge/marshal/cli/status.py:L2845-L2934].
+disagreement and writes nothing [SRC:src/pyforge/marshal/cli/status.py:L2844-L2932].
 A home shows `home_state: parked` beside its run state (below).
 
 **Homes** (`marshal homes`) [AST:src/pyforge/marshal/cli/init.py:L306]:
@@ -25,7 +25,7 @@ lists every discovered `loop/<slug>` worktree and verifies isolation; each shows
 routes to `scripts/detectors.py` (`--scope repo|runtime|all`, default `all`).
 An advisory detector is read as one INFO note naming its count (`MRS-CHECK-006`), exit 0.
 
-**Seed check** (`marshal seed check`) [SRC:src/pyforge/marshal/cli/seed.py:L1348]: read-only Genesis conformance
+**Seed check** (`marshal seed check`) [SRC:src/pyforge/marshal/cli/seed.py:L1347]: read-only Genesis conformance
 report. Eight verbs total: `init`/`adopt`/`check`/`update`/`explain`/`version`/`kit`/`accept`. `init` runs `git init`
 in a folder that is no repository yet [SRC:src/pyforge/marshal/seed/verbs/init.py:L325]. A seed verb that writes files
 commits none of them.
@@ -38,7 +38,7 @@ journal entry to `.marshal/seed-state.yml` in the same atomic replace, on a
 clean worktree. It writes nothing else. A `copied-seeded` (repo-owned) file
 needs no accept: the guard follows the manifest's current class.
 
-**Seed kit** (`marshal seed kit`) [SRC:src/pyforge/marshal/cli/seed.py:L1374]:
+**Seed kit** (`marshal seed kit`) [SRC:src/pyforge/marshal/cli/seed.py:L1373]:
 provisions a LOOP HOME's token-economy kit (caveman skill + articulate
 carve-out, CCR store dir, codegraph index), each gated by its own
 `[context]` layer. Dry-run by default, `--apply` provisions; exits 0 on
@@ -143,7 +143,7 @@ bmad-loop reads a sprint-status story feed that the ticket tree does not write, 
 drives a build skill the estate does not carry. They un-park after (1) a released bmad-loop whose ticket
 mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story
 that proves `marshal factory loop` in one home. The park is one switch in code
-(`LOOP_HOMES_PARKED`), never a flag [SRC:src/pyforge/marshal/core/status.py:L359-L388]
+(`LOOP_HOMES_PARKED`), never a flag [SRC:src/pyforge/marshal/core/status.py:L358-L387]
 [AST:src/pyforge/marshal/cli/loop_run.py:L1123] [AST:src/pyforge/marshal/cli/loop_run.py:L1148]. Do not run loop, attach or resume, and do not
 describe loop as a launch that works today. While parked, `marshal homes` and `marshal status`
 show each home as `home_state: parked`; `marshal refresh` still fast-forwards a home and skips its

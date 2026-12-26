@@ -46,14 +46,14 @@ components still act through the CLI (see Usage).
 
 ### `src/pyforge/steward/pages_duty.py`
 
-- `class PagesDeps` — everything a verb reaches outside itself: `root`, `runner`, `flag_on`, `registry_verdict`, `write_fleet_status`, `now`, `sleep`. [AST:src/pyforge/steward/pages_duty.py:L112]
-- `def head_commit_time(root: Path) -> str | None` — `git log -1 --format=%cI HEAD` at `root`, or `None` when `root` is not a git checkout. [AST:src/pyforge/steward/pages_duty.py:L126]
-- `def write_fleet_status(root: Path) -> Path` — writes the fleet board's input from the tracked ledgers, stamped with HEAD's commit time. [AST:src/pyforge/steward/pages_duty.py:L144]
-- `def ci_registry_verdict(root: Path, runner: SubprocessRunner) -> tuple[str | None, str]` — the `pages` row's verdict through `ci status`'s reader, or why it is unavailable. [AST:src/pyforge/steward/pages_duty.py:L160]
-- `def run_build(deps: PagesDeps, *, json_out: bool = False, dry_run: bool = False, stamp: bool = False, site_url: str | None = None) -> DutyResult` — the `pages build` verb. [AST:src/pyforge/steward/pages_duty.py:L248]
-- `def run_deploy(deps: PagesDeps, *, dry_run: bool = False, wait: bool = False) -> DutyResult` — the `pages deploy` verb. [AST:src/pyforge/steward/pages_duty.py:L342]
-- `def run_status(deps: PagesDeps, *, json_out: bool = False, site_url: str | None = None) -> DutyResult` — the `pages status` verb. [AST:src/pyforge/steward/pages_duty.py:L501]
-- `class PagesDuty` — `name = "pages"`; `run(ns)` dispatches on `ns.pages_verb`. [AST:src/pyforge/steward/pages_duty.py:L526]
+- `class PagesDeps` — everything a verb reaches outside itself: `root`, `runner`, `flag_on`, `registry_verdict`, `write_fleet_status`, `now`, `sleep`. [AST:src/pyforge/steward/pages_duty.py:L111]
+- `def head_commit_time(root: Path) -> str | None` — `git log -1 --format=%cI HEAD` at `root`, or `None` when `root` is not a git checkout. [AST:src/pyforge/steward/pages_duty.py:L125]
+- `def write_fleet_status(root: Path) -> Path` — writes the fleet board's input from the tracked ledgers, stamped with HEAD's commit time. [AST:src/pyforge/steward/pages_duty.py:L143]
+- `def ci_registry_verdict(root: Path, runner: SubprocessRunner) -> tuple[str | None, str]` — the `pages` row's verdict through `ci status`'s reader, or why it is unavailable. [AST:src/pyforge/steward/pages_duty.py:L159]
+- `def run_build(deps: PagesDeps, *, json_out: bool = False, dry_run: bool = False, stamp: bool = False, site_url: str | None = None) -> DutyResult` — the `pages build` verb. [AST:src/pyforge/steward/pages_duty.py:L247]
+- `def run_deploy(deps: PagesDeps, *, dry_run: bool = False, wait: bool = False) -> DutyResult` — the `pages deploy` verb. [AST:src/pyforge/steward/pages_duty.py:L341]
+- `def run_status(deps: PagesDeps, *, json_out: bool = False, site_url: str | None = None) -> DutyResult` — the `pages status` verb. [AST:src/pyforge/steward/pages_duty.py:L500]
+- `class PagesDuty` — `name = "pages"`; `run(ns)` dispatches on `ns.pages_verb`. [AST:src/pyforge/steward/pages_duty.py:L525]
 
 ### `src/pyforge/steward/preflight_verify.py`
 

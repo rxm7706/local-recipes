@@ -69,7 +69,7 @@ conflicting worlds into one lockfile [SRC:src/pyforge/mason/cli.py:L113-L117]
 (spec-pyforge-mason:CAP-5): every parser path, option and positional, every
 environment variable, the exit codes, the error identifiers, the MCP tool and
 portal-job names and the feature-flag keys (none: Mason reads no flag), plus the
-JSON envelope, the ship states and the self-check report as prose [SRC:README.md:L35-L36].
+JSON envelope, the ship states and the self-check report as prose [SRC:README.md:L35-L35].
 The MCP names and exit codes in this skill are rows of that file; where they
 differ, the contract and the code win.
 

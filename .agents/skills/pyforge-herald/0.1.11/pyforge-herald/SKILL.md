@@ -164,7 +164,7 @@ and read the JSON report.
 Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L754]
 and `dispatch` [AST:src/pyforge/herald/cli.py:L1776] in `cli.py`; the other 71 exports are in
 § *Full API Reference* and § *Full Type Definitions*. Console script:
-`herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L64-L65].
+`herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L63-L64].
 Top-level commands: `deck`, `progress`, `success`, `notice`, `scheduler`
 [SRC:src/pyforge/herald/cli.py:L90].
 
