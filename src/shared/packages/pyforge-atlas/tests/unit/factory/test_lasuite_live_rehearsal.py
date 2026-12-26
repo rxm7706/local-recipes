@@ -6,7 +6,7 @@
 stub implementing `MockWagtail`'s same four routes + Bearer-token check. The stub runs on
 `127.0.0.1` only (ephemeral port), started and torn down inside the fixture itself -- no external
 network, no real credentials -- so this stays fully offline and belongs in the DEFAULT `kedro-test`
-gate (no new pytest marker; see `spec-wagtail-corporate-brain/SPEC.md`'s resolved open question 3).
+gate (no new pytest marker; see `story-httpx-opener-and-rehearsal-plan.md` in `initiative-pyforge-atlas`).
 
 `tools/` is not a packaged/importable path, so `build_httpx_opener` is loaded via
 `importlib.util.spec_from_file_location` rather than a normal `import` (mirrors how the bring-up

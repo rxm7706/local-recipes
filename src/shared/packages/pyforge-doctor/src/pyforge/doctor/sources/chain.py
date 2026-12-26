@@ -4,16 +4,14 @@ chain every station shares (Story 6.6, FR-15).
 **Why this module exists, and why it is HERE rather than in ``pyforge.marshal``.**
 
 Charter §6, ratified 2026-07-28: *"the Doctor holds the verdict on the Marshal's
-own conformance -- the one station that would otherwise grade itself."* Three
-read-only judges of the chain every station's planning artifacts travel through
-grew up OUTSIDE Doctor as repo-root scripts: ``scripts/dream_chain_check.py``
-(does every Dream have a Spec, in its owner's project, using the sharded build
-tree?), ``scripts/spec_surface_check.py`` (is every tracked file governed by a
-spec surface or an allowlist entry, and has a governed file drifted out from
-under its spec's contract?) and ``scripts/deferred_work_check.py`` (does every
-Tier-3 deferred-work id have a durable, tracked twin?). Stories 6.4 and 6.5
-proved the ledger and board port patterns; this module is the chain's turn,
-porting all three verbatim in behavior.
+own conformance -- the one station that would otherwise grade itself."* This
+module holds three read-only judges of the chain every station's planning
+artifacts travel through: ``dream-chain`` (does every Dream have a Spec, in its
+owner's project, using the sharded build tree?), ``spec-surface`` (is every
+tracked file governed by a spec surface or an allowlist entry, and has a
+governed file drifted out from under its spec's contract?) and
+``deferred-work`` (does every Tier-3 deferred-work id have a durable, tracked
+twin?).
 
 ``spec-regenerable-factory`` and ``spec-surface-drift-reconciliation`` are
 Marshal Specs, and the deferred-work refile mechanism this module's third
@@ -909,10 +907,9 @@ def dream_chain_orphan_index(target: Path) -> dict[str, list[str]]:
 
 def gather_dream_chain(target: Path) -> tuple[Finding, ...]:
     """Judge whether every Dream has a Spec in its owner's project and every
-    project uses the sharded planning tree -- the library form of
-    ``scripts/dream_chain_check.py``'s own ``main()``, minus the print/exit
-    CLI surface. Every INV-0/1/2/3 violation becomes one FAIL ``Finding``; a
-    clean chain degrades to a vacuous OK rather than raising.
+    project uses the sharded planning tree. Every INV-0/1/2/3 violation becomes
+    one FAIL ``Finding``; a clean chain degrades to a vacuous OK rather than
+    raising.
     """
     return degrade_on_exception(Source.DREAM_CHAIN, "dream-chain", lambda: _gather_dream_chain(target))
 

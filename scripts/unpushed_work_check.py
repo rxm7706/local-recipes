@@ -27,9 +27,9 @@ and no dangling objects, so this check would pass **vacuously and always** on a
 runner. That is a false green of the purest kind: a gate reporting success
 because it is standing somewhere the failure cannot occur.
 
-So it is `runtime`, it never runs in CI, and it joins dashboard_drift_check and
-loop_stall_check as a detector with nowhere to run automatically — which is the
-missing observation plane the Dream names, showing up for the third time.
+So it is `runtime`, it never runs in CI, and it joins loop_stall_check as a
+detector with nowhere to run automatically — which is the missing observation
+plane the Dream names.
 
 WHAT COUNTS AS AT RISK:
 
