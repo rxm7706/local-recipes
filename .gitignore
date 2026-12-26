@@ -1,4 +1,4 @@
-# marshal-seed:begin region=model-ignores model-version=1.0.0 sha=19d94484
+# marshal-seed:begin region=model-ignores model-version=1.0.0 sha=ae3e0959
 # BMAD: personal config (user-scoped) and per-developer artifacts.
 # Note: the planning store (`_bmad-output/program-*/`, `_bmad-output/initiative-*/`,
 # `_bmad-output/backlog/`) is committed team work.
@@ -25,7 +25,7 @@ _bmad-output/projects/*/.bmad-config.user.toml
 # repo permanently dirty -- the same failure the symlink rule above prevents.
 .bmad-loop/policy.toml
 # Derived artifact (Story 33.3, SPEC-marshal-token-economy CAP-2): the
-# wire-compression bmad-loop profile overlay marshal writes per
+# wire-compression bmad-loop profile overlay `factory loop` writes per
 # adapter when the `wire` layer is on. Untracked and not ignored, it makes
 # `bmad-loop run` refuse the loop home with "git worktree is not clean" --
 # the same failure shape `.bmad-loop/policy.toml` above already exists to

@@ -16,7 +16,7 @@
 model_version: 1.0.0
 seed_model_version: 0.1.0
 adopted_at: '2026-10-11T08:57:57Z'
-last_update: '2026-12-26T16:14:33Z'
+last_update: '2026-12-26T16:49:24Z'
 mode: adopt
 agents: []
 managed:
@@ -43,12 +43,12 @@ managed:
 - id: gitignore
   path: .gitignore
   class: hybrid-managed-region
-  body_sha: 19d94484
+  body_sha: ae3e0959
   inserted_region_spans:
   - name: model-ignores
     start: 75
-    end: 2442
-    body_sha: 19d94484
+    end: 2449
+    body_sha: ae3e0959
 - id: readme-badge
   path: README.md
   class: hybrid-managed-region
