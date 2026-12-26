@@ -27,7 +27,7 @@ SCRIBE · The Chronicler · `spec-pyforge-scribe`
 
 # Capture the decision. Keep the graph. Answer from memory.
 
-The inward voice: `scribe capture` files a decision the moment it is made into memory the whole team commits, `scribe graph compile` rebuilds the record nightly into a knowledge graph, and `scribe recall` answers from it — one cited answer, or an explicit "no grounded answer found". As of <span data-fact="tree_commit_date">2026-12-19</span>.
+The inward voice: `scribe capture` files a decision the moment it is made into memory the whole team commits, `scribe graph compile` rebuilds the record nightly into a knowledge graph, and `scribe recall` answers from it — one cited answer, or an explicit "no grounded answer found". As of <span data-fact="tree_commit_date">2026-12-26</span>.
 
 ---
 
@@ -45,12 +45,12 @@ Claude Code's auto-memory is per-machine and per-operator, invisible to teammate
 
 | Holds | What it means |
 | --- | --- |
-| **Capture** (CAP-1, CAP-17, CAP-36) | records under `.claude/memory/<type>/`, each line in a topic hub; an index of hubs every session imports; promotion and transcript mining propose, then wait |
+| **Capture** (CAP-1, CAP-17, CAP-36) | records under `.agents/memory/<type>/`, each line in a topic hub; an index of hubs every session imports; promotion and transcript mining propose, then wait |
 | **Compile** (CAP-2, CAP-8, CAP-10–13, CAP-18–20, CAP-26) | every named surface rebuilt nightly; supersession ends a record, never deletes it; every store keeps its compile time |
 | **Recall** (CAP-3, CAP-14, CAP-16, CAP-21–25) | a cited answer or the explicit miss; `--mode`, `--scope`, `--kind`; the same for every caller |
 | **The contract and its reach** (CAP-4, CAP-27, CAP-31, CAP-32) | one written `contract.md`; one `AGENTS.md` for every harness; the local cluster; the derived BMAD-estate catalog |
 
-<span data-fact="caps_shipped">35</span> shipped · <span data-fact="caps_ready">2</span> ready · Spec <span data-fact="spec_status">in-progress</span>
+<span data-fact="caps_shipped">43</span> shipped · <span data-fact="caps_ready">6</span> ready · Spec <span data-fact="spec_status">in-progress</span>
 
 ---
 
@@ -81,7 +81,7 @@ Mechanical acts run alone; anything that changes what the team believes waits fo
 
 ## Act IV — The product
 
-`pyforge scribe` <span data-fact="scribe_verbs">capture, recall, graph, index, catalog</span> — one tree, one written contract: every verb path and flag, the MCP tools, the flag key, every environment variable and exit code.
+`pyforge scribe` <span data-fact="scribe_verbs">capture, promotion-lag, recall, graph, index, catalog</span> — one tree, one written contract: every verb path and flag, the MCP tools, the flag key, every environment variable and exit code.
 
 The doctrine: append-only is the single source of truth; supersede, never delete (built into the compile; the capture flag is next); fix the port, not the engine; air-gapped by construction; the CLI is the sole public contract; recall never fabricates a citation.
 
@@ -110,4 +110,4 @@ The doctrine: append-only is the single source of truth; supersede, never delete
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
