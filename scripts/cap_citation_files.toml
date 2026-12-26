@@ -68,25 +68,17 @@
 
 [kept]
 "docs/foundry/capability-id-map.yaml" = "the map: its `cited_as` forms are the forms of before the move, read and never rewritten"
-"docs/governance/bmad-v7-conversion-judgments.toml" = "the conversion's and the fold's judgments: each quotes the forms it decided"
 "scripts/ad_citation_check.py" = "marshal Story 139.19's citation check: its text names the forms it resolves"
 "scripts/.ad-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "scripts/.cap-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "tests/scripts/test_ad_citation_check.py" = "marshal Story 139.19's tests: they plant the forms the check resolves"
-"src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_*.py" = "the conversion's and the fold's tests: they plant the forms the fold reads"
+"scripts/capability_citations.py" = "the tokenizer: its text names the forms it reads"
+"src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py" = "the id map writer's tests: a row's cited forms are what they read back"
 "scripts/cap_citation_*.py" = "this Story's rewrite and check: their text names the forms they read"
 "scripts/cap_citation_files.toml" = "this list: it names the forms it judges"
 "tests/scripts/test_cap_citation_*.py" = "this Story's tests: they plant the forms"
 "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py" = "steward's citation test: its text names the forms it reads"
 "tests/durations/*.json" = "test durations, keyed by test id: the timing tool writes them"
-
-[kept."scripts/bmad_v7_fold_guild.py"]
-reason = "the guild fold: its comments show a list a Spec's name at a line's end begins, and the bare form judgment G03 reads"
-lines = ["`spec-pyforge-testing-charter` at a line's end qualifies the `CAP-4` that starts the next", "a bare `CAP-n` right after a word that names another Spec (`doctor CAP-92`, `vocabulary CAP-6`)"]
-
-[kept."scripts/bmad_v7_fold.py"]
-reason = "the fold: its judgment F11 comment shows the form the fold writes inside the store, qualifier and prefixed id"
-lines = ["the qualifier stays as written and the id after it takes the prefix (`fcl:CAPBLT-CAP-2`)"]
 
 [kept."scripts/deck_currency.py"]
 reason = "the deck currency check's comment names the qualifier it never reads"

@@ -9,9 +9,10 @@
 # that initiative (`.` beside the ticket where the initiative folds one Spec), the qualifiers the estate cited it by
 # before the move, and the prefix of its capability-ledger row ids.
 #
-# `capabilities` is written by `scripts/bmad_v7_fold.py`, one row per capability the fold carried: its prefixed id,
-# its Spec and number, each form the estate cited it by before the move, its capability-ledger row, its handle and
-# its dated marker. Story 164.10 adds the rows of the four governance Specs.
+# `capabilities` holds one row per capability: its prefixed id, its Spec and number, its initiative, its
+# capability-ledger row, each form a citation may name it by, its handle, its dated marker and its provenance.
+# `scripts/capability_id_map.py` is its one writer: `--append-row` adds a new capability's row, `--ship` moves a marker
+# from ready to shipped.
 schema: "pyforge.capability-id-map/v1"
 prefixes:
   - prefix: "ATLAS"

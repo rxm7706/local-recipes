@@ -537,52 +537,6 @@ def test_a_dated_form_resolves_only_while_its_id_is_a_row_of_the_map(
     assert f"cannot run: {MAP} is unreadable" in capsys.readouterr().err
 
 
-def _tree(root: Path) -> dict[str, bytes]:
-    return {p.relative_to(root).as_posix(): p.read_bytes() for p in sorted((root / "_bmad-output").rglob("*")) if p.is_file()}
-
-
-@pytest.mark.parametrize("held_in", ["dated_forms", "cited_as"])
-def test_the_folds_repair_and_write_map_keep_the_dated_forms_and_rewrite_no_dated_record(
-    unifying: Path, monkeypatch: pytest.MonkeyPatch, held_in: str
-) -> None:
-    """Run on a scratch tree. The forms live in ``dated_forms``, outside every row's ``cited_as``: ``--repair`` reads
-    only ``cited_as`` and ``write_map`` keeps the head of the map. The control plants the same forms into
-    ``cited_as``, where the review found ``--repair`` rewrites the dated records that hold them."""
-    import bmad_v7_fold as fold  # noqa: PLC0415  (scripts/ is on sys.path above)
-
-    steward = planning_store.initiative_dir(unifying, "steward")
-    plan = steward / "tickets" / "epic-x" / "tickets" / "story-y-plan.md"
-    plan.parent.mkdir(parents=True)
-    plan.write_text("---\nspec: spec-pyforge-unifying-strategy\n---\n\nThe board is pap:CAP-7 in the dated ledger.\n", encoding="utf-8")
-    frontmatter = unifying / fold.FRONTMATTER_PY
-    frontmatter.parent.mkdir(parents=True)
-    frontmatter.write_bytes((REPO_ROOT / fold.FRONTMATTER_PY).read_bytes())
-    if held_in == "dated_forms":
-        assert _step(monkeypatch) == 0
-    else:
-        path = unifying / MAP
-        data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        for row in data["capabilities"]:
-            if row["id"].startswith("UNIFY-CAP-"):
-                row["cited_as"].append(f"pap:CAP-{row['n']}")
-        path.write_text(yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
-    before, map_before = _tree(unifying), (unifying / MAP).read_text(encoding="utf-8")
-
-    result = fold.repair(unifying, ["steward"])
-    rewritten = sorted(rel for rel, held in _tree(unifying).items() if before.get(rel) != held)
-    if held_in == "cited_as":
-        assert result["changed"] > 0 and any(rel.endswith(REMODE) for rel in rewritten), result
-        return
-    assert result["changed"] == 0 and rewritten == [], (result, rewritten)
-
-    rows = [row for row in yaml.safe_load(map_before)["capabilities"] if row["id"].startswith("UNIFY-CAP-")]
-    fold.write_map(unifying, rows)
-    after = (unifying / MAP).read_text(encoding="utf-8")
-    assert yaml.safe_load(after)["dated_forms"] == yaml.safe_load(map_before)["dated_forms"]
-    assert after.index("\ndated_forms:") < after.index("\ncapabilities:")
-    assert _tree(unifying) == before
-
-
 def test_the_committed_dated_forms_are_what_the_step_derives_from_the_remode_table() -> None:
     """Never typed by hand: the map's key equals the derivation, and it holds exactly the 14 `pap:CAP-7..20` rows."""
     forms = m._read_id_map(REPO_ROOT)["dated_forms"]

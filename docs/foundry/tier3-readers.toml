@@ -623,17 +623,3 @@ touch = "both"
 handling = "degrades"
 entry = "steward workspace start"
 evidence = "src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py:704 -- _link_tier3 skips a station when not canonical.is_dir() (:704, docstring: a fresh clone has none); else mkdirs the parent and symlinks (:706-707)"
-
-[[reader]]
-path = "scripts/bmad_v7_cutover.py"
-touch = "both"
-handling = "degrades"
-entry = "python scripts/bmad_v7_cutover.py copy | verify | restore (the cutover runbook, steward Story 165.9)"
-evidence = "scripts/bmad_v7_cutover.py:226 -- scan_folder returns None for an absent Tier-3 folder, which copy records as absent and verify compares as absent; restore makes the folder's parent before it writes (:480) and writes nothing for a folder the copy recorded as absent"
-
-[[reader]]
-path = "scripts/v6_planning_path_baseline.toml"
-touch = "inert"
-handling = "inert"
-entry = "read by scripts/v6_planning_path_check.py (pixi task v6-planning-path-check)"
-evidence = "scripts/v6_planning_path_baseline.toml -- a baseline entry's written reason names a Tier-3 path in prose; the guard reads the file as data and opens nothing under Tier 3"

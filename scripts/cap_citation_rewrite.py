@@ -11,8 +11,7 @@ it. It holds no form, prefix or id of its own:
 * the map, ``docs/foundry/capability-id-map.yaml``, is read through ``ad_citation_check._read_id_map``: a form
   resolves when a row's ``cited_as`` lists it, or the map's ``dated_forms`` does and its id is still a row (the rule
   of the check, so the two never disagree on what a form names); a qualifier is one the table's ``cited_by`` lists;
-* a line is cut into citations by the fold's own tokenizer, ``bmad_v7_fold.cite_tokens`` (a list is what its judgment
-  F03 calls one);
+* a line is cut into citations by ``capability_citations.cite_tokens`` (a list is what its ``GLUE`` joins);
 * a station's bare name (``steward CAP-165``) names that station's own Spec, as judgment G03 read it inside the store
   (steward bug 164.21): the stations are the table's rows whose initiative bears the Spec's own name, and
   ``cite_tokens`` below reads the form for this script and for the check.
@@ -67,7 +66,6 @@ from __future__ import annotations
 
 import argparse
 import ast
-import importlib.util
 import io
 import re
 import subprocess
@@ -76,7 +74,6 @@ import tokenize
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
-from types import ModuleType
 
 ROOT = Path(__file__).resolve().parents[1]
 _SCRIPTS = Path(__file__).resolve().parent
@@ -84,6 +81,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import ad_citation_check
+import capability_citations
 from pyforge.core import planning_store
 
 LIST_REL = "scripts/cap_citation_files.toml"
@@ -124,19 +122,6 @@ _HOW = re.compile(r"^\*\*How to apply:\*\*")
 
 class CannotRun(Exception):
     """The script cannot judge (exit 2)."""
-
-
-def _load_fold() -> ModuleType:
-    """The fold (steward Story 164.4), for its tokenizer: loaded by path, as the fold loads its own helpers."""
-    path = _SCRIPTS / "bmad_v7_fold.py"
-    spec = importlib.util.spec_from_file_location("bmad_v7_fold_for_cap_citation", path)
-    assert spec and spec.loader
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
-
-
-FOLD = _load_fold()
 
 
 # ----------------------------------------------------------------------------------------------------- the map
@@ -208,7 +193,7 @@ def cite_tokens(line: str, forms: Forms, above: str = "") -> list[dict]:
     that station's own Spec (``station``), and the bare ids of a list it begins continue it. A token after the name's
     possessive says so (``possessive``): its Spec is one reading of two. The line's first citation may begin on the
     line ``above`` it (``split``)."""
-    toks = FOLD.cite_tokens(line)
+    toks = capability_citations.cite_tokens(line)
     if toks:
         toks[0].update(_split_citation(above, line, toks[0], forms))
     for tok in toks:
@@ -545,10 +530,10 @@ def _qualifier_span(
     # a prefixed id (``DOCTOR-CAP-22``) has its prefix glued to the number: the qualifier stands before the prefix
     anchor = tok["start"] - (len(tok["prefix"]) + 1 if tok["prefix"] else 0)
     head = line[:anchor]
-    m = FOLD.QUAL_SPEC.search(head)
+    m = capability_citations.QUAL_SPEC.search(head)
     alias = False
     if m is None or re.match(r"spec-\d", m.group(1)):
-        m = FOLD.QUAL_WORD.search(head)
+        m = capability_citations.QUAL_WORD.search(head)
         alias = m is not None
         m = m or _WORD_BEFORE.search(head)
     assert m is not None, "the tokenizer read a qualifier here"
@@ -570,7 +555,7 @@ def _qualifier_span(
 def _spec_before_alias(before: str, alias: str, forms: Forms) -> int | None:
     """Where the Spec's name that stands just before a short alias starts (markup included), when it names the same
     Spec as the alias; None otherwise (a name of another Spec, a bracket or other text between)."""
-    m = FOLD.QUAL_SPEC.search(before)
+    m = capability_citations.QUAL_SPEC.search(before)
     if m is None or re.match(r"spec-\d", m.group(1)):
         return None
     prefix = forms.qualifier_prefix.get(alias)

@@ -605,10 +605,10 @@ def test_every_command_the_page_names_exists() -> None:
     "bad",
     [
         "```bash\npixi run -e pyforge-guild no-such-task-164-8\n```\n",
-        "```bash\npixi run -e no-such-env v6-planning-path-check\n```\n",
+        "```bash\npixi run -e no-such-env cap-citation-check\n```\n",
         "```bash\npython scripts/no_such_script_164_8.py\n```\n",
         "Run `pixi run --frozen -e pyforge-guild no-such-task-164-8` first.\n",
-        "```bash\npixi run -e pyforge-ci v6-planning-path-check\n```\n",
+        "```bash\npixi run -e pyforge-ci cap-citation-check\n```\n",
         "```console\n$ pixi run -e pyforge-guild no-such-task-164-8\n```\n",
         "   ```bash\n   python scripts/no_such_script_164_8.py\n   ```\n",
         "```text\nnot a command\n```\n\nProse.\n\n```bash\npixi run -e pyforge-guild no-such-task-164-8\n```\n",
