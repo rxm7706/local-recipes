@@ -70,6 +70,8 @@
 "scripts/.ad-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "scripts/.cap-citation-baseline.json" = "marshal Story 139.19's stamped baseline: each row is the check's own finding text"
 "tests/scripts/test_ad_citation_check.py" = "marshal Story 139.19's tests: they plant the forms the check resolves"
+"scripts/capability_citations.py" = "the tokenizer: its text names the forms it reads"
+"src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py" = "the id map writer's tests: a row's cited forms are what they read back"
 "scripts/cap_citation_*.py" = "this Story's rewrite and check: their text names the forms they read"
 "scripts/cap_citation_files.toml" = "this list: it names the forms it judges"
 "tests/scripts/test_cap_citation_*.py" = "this Story's tests: they plant the forms"

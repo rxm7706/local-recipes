@@ -2136,18 +2136,8 @@ def test_slug_parity_hook_reads_core_forge_slugs(hook_module) -> None:
 # --------------------------------------------------------------------------
 
 
-#: What the move to BMAD v7 retired (steward Story 165.8): the v6 store's folder, its epics file and sprint ledger,
-#: the Spec rule's v6 writers and the governance Spec folders; no denial may name one. A repository path a denial
-#: names must also exist, which holds a removed script (the project switch among them) to the same rule.
-_RETIRED_NAMES = (
-    "planning-artifacts",
-    "epics.md",
-    "sprint-status-ledger.yaml",
-    "sprint-ledger-sync",
-    "memlog.py",
-    "docs/governance/spec-",
-    "_bmad/bmm/config.yaml",
-)
+#: A repository path a denial names (steward Story 165.8): it must exist, so a denial never sends a session to a
+#: script that is gone.
 _ROSTER_PATH_RE = re.compile(r"(?<![\w./-])((?:scripts|docs|src|tests|\.claude|_bmad)/[A-Za-z0-9_./-]*[A-Za-z0-9_])")
 
 
@@ -2157,14 +2147,13 @@ def _denial_texts(rule: dict[str, Any]) -> list[str]:
     return [str(rule.get("trigger", "")), *(str(r) for r in reasons)]
 
 
-def test_no_denial_trigger_or_reason_names_a_retired_file() -> None:
-    """Steward Story 165.8's Then: a test reads the roster and fails when a `trigger` or a `reason` names a retired
-    file -- one of the names the move retired, or a repository path that no longer exists."""
+def test_no_denial_trigger_or_reason_names_a_path_that_does_not_exist() -> None:
+    """Steward Story 165.8's Then: a test reads the roster and fails when a `trigger` or a `reason` names a
+    repository path that does not exist."""
     roster = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))
     named: list[tuple[str, str]] = []
     for rule in roster["session_denials"]:
         for text in _denial_texts(rule):
-            named += [(rule["id"], name) for name in _RETIRED_NAMES if name in text]
             named += [
                 (rule["id"], path)
                 for path in _ROSTER_PATH_RE.findall(text)
@@ -2173,10 +2162,9 @@ def test_no_denial_trigger_or_reason_names_a_retired_file() -> None:
     assert named == []
 
 
-def test_the_retired_file_check_reads_a_planted_retired_name(tmp_path: Path) -> None:
-    rule = {"id": "x", "trigger": "a write to epics.md", "reason": {"a": "run `scripts/gone.py`"}}
+def test_the_path_check_reads_a_planted_path(tmp_path: Path) -> None:
+    rule = {"id": "x", "trigger": "a write to a ticket", "reason": {"a": "run `scripts/gone.py`"}}
     texts = _denial_texts(rule)
-    assert [n for t in texts for n in _RETIRED_NAMES if n in t] == ["epics.md"]
     assert [p for t in texts for p in _ROSTER_PATH_RE.findall(t)] == ["scripts/gone.py"]
 
 

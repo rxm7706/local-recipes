@@ -9,7 +9,7 @@ name, and a list one of these begins, and writes each as the id the map gives it
 * the map, ``docs/foundry/capability-id-map.yaml``, is read through ``ad_citation_check._read_id_map``: a form
   resolves when a row's ``cited_as`` lists it, or the map's ``dated_forms`` does and its id is still a row (the rule
   of the check, so the two never disagree on what a form names); a qualifier is one the table's ``cited_by`` lists;
-* a line is cut into citations by ``line_tokens``: a list is ids with only list glue between two neighbours;
+* a line is cut into citations by ``capability_citations.cite_tokens`` (a list is what its ``GLUE`` joins);
 * a station's bare name (``steward CAP-165``) names that station's own Spec (steward bug 164.21): the stations are the
   table's rows whose initiative bears the Spec's own name, and ``cite_tokens`` below reads the form for this script
   and for the check.
@@ -77,6 +77,7 @@ if str(_SCRIPTS) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS))
 
 import ad_citation_check
+import capability_citations
 from pyforge.core import planning_store
 
 LIST_REL = "scripts/cap_citation_files.toml"
@@ -117,80 +118,6 @@ _HOW = re.compile(r"^\*\*How to apply:\*\*")
 
 class CannotRun(Exception):
     """The script cannot judge (exit 2)."""
-
-
-# --------------------------------------------------------------------------------------------- the tokens of a line
-
-_CAP = re.compile(r"(?<![A-Za-z0-9_])CAP-(\d+)(?![0-9])")
-#: A citation's qualifier, read back from the token: ``spec-<slug>`` (a colon, a space or a possessive between) or a
-#: short ``<word>:`` prefix; ``spec-<digit>…`` is a story spec's file name, never a qualifier.
-QUAL_SPEC = re.compile(
-    r"(?<![A-Za-z0-9_-])(spec-[a-z][a-z0-9]*(?:-[a-z0-9]+)*)[`*]*(?:'s|’s)?[`*]*(?::|\s)\s*[`*(\[]*$"
-)
-QUAL_WORD = re.compile(r"(?<![A-Za-z0-9_-])([a-z][a-z0-9]*(?:-[a-z0-9]+)*):[`*]*$")
-_GLUED_BEFORE = re.compile(r"(?<![A-Za-z0-9_-])([A-Z][A-Z0-9]{0,5})-$")
-#: A list is CAP ids with only list glue between two neighbours (a comma, a semicolon, ``/``, ``&``, ``+``, ``and``,
-#: ``or``, ``to``, ``through``, a dash, ``..``, ``…``), markup, a possessive and one parenthetical remark allowed.
-_GLUE = re.compile(
-    r"^(?:'s|’s)?[`*)\]]*\s*(?:\([^()]*\))?\s*(?:,\s*and|,\s*or|;\s*and|,|;|/|&|\+|and|or|to|through|–|—|-|\.\.+|…)?"
-    r"\s*[`*(\[]*(?:[A-Z][A-Z0-9]{0,5}-)?$"
-)
-#: What ``_GLUE`` counts as a separator.
-_LIST_SEPARATOR = re.compile(r",|;|/|&|\+|\band\b|\bor\b|\bto\b|\bthrough\b|–|—|-|\.\.|…")
-_LINE_OPENING = re.compile(r"[\s>*`(\[-]*$")  # what may stand before the first id of a line
-_ARROW = re.compile(r"(?:←|<-|→|->)\s*[`*(\[]*$")
-#: What follows an id on the left-hand side of a re-key, ``CAP-1 -> CAP-288``: a forward arrow, then a capability id
-#: (or the line's end, where the re-key wraps).
-_REKEY = re.compile(
-    r"^[`*)\]]*\s*(?:→|->)\s*(?:[`*(\[]*(?:(?:spec-[a-z][a-z0-9-]*[`*]*[:\s]\s*|[a-z][\w-]*:)[`*]*)?"
-    r"(?:[A-Z][A-Z0-9]{0,5}-)?CAP-\d+|$)"
-)
-
-
-def _starts_pair(line: str, tok: dict, prev: dict, between: str) -> bool:
-    """A bare id on the left of a re-key (`CAP-1 -> CAP-288`) opens its own pair, never a list the id before it ends:
-    when only a bracket joins the two (`CAP-291 (CAP-1 -> ...`), or when the list before it is led by an arrow (the
-    targets of one re-key and the left-hand id of the next, `CAP-288, CAP-2 -> CAP-289`), on this line or, when the
-    list opens the line, at the end of the line before (a re-key wrapped after its arrow)."""
-    if _REKEY.match(line[tok["end"]:]) is None:
-        return False
-    head = prev.get("head", prev)
-    cut = head["start"] - (len(head["prefix"]) + 1 if head["prefix"] else 0)
-    return _LIST_SEPARATOR.search(between) is None or _ARROW.search(line[:cut]) is not None or _LINE_OPENING.match(line[:cut]) is not None
-
-
-def line_tokens(line: str) -> list[dict]:
-    """Every `CAP-<n>` of one line with how it is cited: `prefixed` (`<PREFIX>-CAP-n`), `qualified` (a Spec name or a
-    short prefix stands before it), `continued` (it continues a list), `bare`, or `glued` (part of another word)."""
-    out: list[dict] = []
-    prev: dict | None = None
-    for m in _CAP.finditer(line):
-        tok = {"start": m.start(), "end": m.end(), "n": int(m.group(1)), "kind": "bare", "qual": "", "prefix": ""}
-        head = line[: m.start()]
-        glued = _GLUED_BEFORE.search(head)
-        after = line[m.end(): m.end() + 2]
-        if re.match(r"-[A-Za-z0-9]", after):
-            tok["kind"] = "glued"
-        elif glued:
-            tok["kind"], tok["prefix"] = "prefixed", glued.group(1)
-            qual_head = head[: glued.start()]
-            qm = QUAL_SPEC.search(qual_head) or QUAL_WORD.search(qual_head)
-            tok["qual"] = qm.group(1) if qm else ""
-        elif head.endswith("-"):
-            tok["kind"] = "glued"
-        elif (qm := QUAL_SPEC.search(head)) is not None and not re.match(r"spec-\d", qm.group(1)) or (qm := QUAL_WORD.search(head)) is not None:
-            tok["kind"], tok["qual"] = "qualified", qm.group(1)
-        if tok["kind"] in ("bare", "prefixed") and prev is not None and prev["kind"] != "glued" and not tok["qual"]:
-            between = line[prev["end"]: m.start() - (len(tok["prefix"]) + 1 if tok["prefix"] else 0)]
-            listed = tok["kind"] == "bare" or prev["kind"] in ("qualified", "continued", "prefixed")
-            pair = tok["kind"] == "bare" and _starts_pair(line, tok, prev, between)
-            if _GLUE.match(between) and listed and not pair:
-                if tok["kind"] == "bare":
-                    tok["kind"] = "continued" if prev["kind"] in ("qualified", "continued", "prefixed") else "bare"
-                tok["head"] = prev.get("head", prev)
-        out.append(tok)
-        prev = tok
-    return out
 
 
 # ----------------------------------------------------------------------------------------------------- the map
@@ -258,11 +185,11 @@ def load_forms(root: Path) -> Forms:
 
 
 def cite_tokens(line: str, forms: Forms, above: str = "") -> list[dict]:
-    """``line_tokens`` of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
+    """The tokenizer's ids of one line, and one form more: a bare ``CAP-n`` right after a station's name is qualified by
     that station's own Spec (``station``), and the bare ids of a list it begins continue it. A token after the name's
     possessive says so (``possessive``): its Spec is one reading of two. The line's first citation may begin on the
     line ``above`` it (``split``)."""
-    toks = line_tokens(line)
+    toks = capability_citations.cite_tokens(line)
     if toks:
         toks[0].update(_split_citation(above, line, toks[0], forms))
     for tok in toks:
@@ -599,10 +526,10 @@ def _qualifier_span(
     # a prefixed id (``DOCTOR-CAP-22``) has its prefix glued to the number: the qualifier stands before the prefix
     anchor = tok["start"] - (len(tok["prefix"]) + 1 if tok["prefix"] else 0)
     head = line[:anchor]
-    m = QUAL_SPEC.search(head)
+    m = capability_citations.QUAL_SPEC.search(head)
     alias = False
     if m is None or re.match(r"spec-\d", m.group(1)):
-        m = QUAL_WORD.search(head)
+        m = capability_citations.QUAL_WORD.search(head)
         alias = m is not None
         m = m or _WORD_BEFORE.search(head)
     assert m is not None, "the tokenizer read a qualifier here"
@@ -624,7 +551,7 @@ def _qualifier_span(
 def _spec_before_alias(before: str, alias: str, forms: Forms) -> int | None:
     """Where the Spec's name that stands just before a short alias starts (markup included), when it names the same
     Spec as the alias; None otherwise (a name of another Spec, a bracket or other text between)."""
-    m = QUAL_SPEC.search(before)
+    m = capability_citations.QUAL_SPEC.search(before)
     if m is None or re.match(r"spec-\d", m.group(1)):
         return None
     prefix = forms.qualifier_prefix.get(alias)

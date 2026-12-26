@@ -245,9 +245,8 @@ def test_api_error_exits_two() -> None:
 
 def test_the_protected_ref_list_is_declared_once_in_the_roster() -> None:
     """Story 85.2: the list lives in guild-roster.json only. A copy in marshal-policy.toml duplicated it and
-    broke marshal's strict policy loader, which refuses unknown top-level keys. The policy file moved from
-    ``projects/pyforge-marshal/planning-artifacts`` into marshal's initiative folder of the v7 planning store, so the
-    test asks ``planning_store`` for it."""
+    broke marshal's strict policy loader, which refuses unknown top-level keys. The policy file is in
+    marshal's initiative folder of the planning store, so the test asks ``planning_store`` for it."""
     import tomllib
 
     policy = planning_store.initiative_dir(REPO_ROOT, "marshal") / "marshal-policy.toml"

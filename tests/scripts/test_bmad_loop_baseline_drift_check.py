@@ -9,9 +9,9 @@ Preserve refs are discovered via real ``git for-each-ref`` against a mini
 git REPO (not a monkeypatched ``preserve_refs``) so CAP-1's recover-from
 line cannot go green while the live helper is broken.
 
-Steward Story 165.11: a story reads ``done`` in marshal's initiative of the v7
+Steward Story 165.11: a story reads ``done`` in marshal's initiative of the
 ticket tree, which the testing kit builds under the fake ``REPO`` (every path
-from ``pyforge.core.planning_store``); the run journal names the story by its v6
+from ``pyforge.core.planning_store``); the run journal names the story by its
 ledger key, which the tree keeps as the entry's ``v6_key``.
 """
 

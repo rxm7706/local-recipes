@@ -5,11 +5,11 @@ the baseline entries whose initiative or Spec slug is gone. A scoped stamp of a
 gone Spec exits 2 (``unknown spec(s)``) and a full stamp is forbidden, so
 before this verb nothing sanctioned could drop a dead key.
 
-Doctor Story 83.4 (DOCTOR-CAP-59) restates it on the v7 ticket tree: a key is
+Doctor Story 83.4 (DOCTOR-CAP-59) states it on the ticket tree: a key is
 ``<initiative>/<spec slug>``, and discovery is every slug an initiative ticket's
 ``surface`` mapping names, read through the store adapter, its value readable
 or not. The cases: a key whose initiative is gone, a key whose slug is gone and
-a v6 ``<project>/spec-<slug>`` key are removed and printed; every live key stays
+a ``<project>/spec-<slug>`` key are removed and printed; every live key stays
 byte-identical; a key of an initiative whose ticket cannot be read stays, since
 its slugs are unknown; zero discovered Specs over a non-empty baseline exits 1
 and leaves the file untouched; a corrupt baseline exits 1 untouched;
@@ -22,10 +22,9 @@ file skips in ``pyforge-ci`` (stdlib-only) and runs in ``scripts-lib-test``
 script is loaded by path and its ``REPO_ROOT`` and ``BASELINE`` are
 monkeypatched to ``tmp_path``; the store is built with the testing kit. The
 prune reads discovery only, never ``git ls-files``, so the fixture needs no git
-repository. Marshal's ``tests/meta/test_spec_surface_stamp.py`` and CFE's
-``tests/meta/test_spec_surface_check.py`` test the stamp of v6; doctor's
-``tests/unit/test_live_sources_chain_spec_surface.py`` tests it on the ticket
-tree.
+repository. Marshal's ``tests/meta/test_spec_surface_stamp.py``, CFE's
+``tests/meta/test_spec_surface_check.py`` and doctor's
+``tests/unit/test_live_sources_chain_spec_surface.py`` test the stamp.
 """
 
 from __future__ import annotations
@@ -53,7 +52,7 @@ SCRIPT = REPO / "scripts" / "spec_surface_check.py"
 #: stamp would write it, but its ticket names the slug: its key is live.
 LIVE = ("doctor/alpha", "doctor/beta", "doctor/dark")
 #: Discovery finds none: an initiative the store does not hold, a slug the doctor
-#: ticket no longer names, and a v6 key (``<project>/spec-<slug>``).
+#: ticket no longer names, and a key of another form (``<project>/spec-<slug>``).
 DEAD = ("atlas/folded", "doctor/retired", "pyforge-doctor/spec-alpha")
 
 
