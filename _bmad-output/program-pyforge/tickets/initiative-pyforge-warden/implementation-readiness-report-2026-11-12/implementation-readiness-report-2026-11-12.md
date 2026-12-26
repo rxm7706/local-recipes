@@ -22,6 +22,7 @@ dated entry on the station Dream. The concerns below are recorded with owners an
 
 | Artifact | Path (under the initiative's folder unless noted) | Date |
 |---|---|---|
+| Dream | `docs/dreams/pyforge-warden.md` (`status: specified`; *What is real* points at the ledger for counts and at the archived `pyforge-warden.md` for the legacy intake) | Realization log through 2026-11-10 |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |
 | Brief | `../brief-pyforge-warden-2026-07-25/brief-pyforge-warden-2026-07-25.md` | 2026-11-12 |
 | Spec | `../initiative-pyforge-warden.md` (spec-pyforge-warden:WARDEN-CAP-1 to WARDEN-CAP-29, all 29 `shipped`; WARDEN-CAP-28 since 2026-11-11) with `verdict-contract.md`, `axes.md`, `extraction-contract.md`, `glossary.md`, `contract.md` and `proof-map.md` | 2026-11-12 |

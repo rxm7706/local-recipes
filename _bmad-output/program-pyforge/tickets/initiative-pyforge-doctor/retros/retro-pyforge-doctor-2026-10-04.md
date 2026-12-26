@@ -164,7 +164,7 @@ station suite. Each story's own Auto Run Result records its runs.
 
 ## Previous-retro follow-through
 
-There is nothing to follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
+The sprint feed of the Tier-3 folder carries no `action_items` key. There is nothing to follow through by selector. The 2026-09-20 retro's two carry-forwards were prose:
 
 - **Run `lint-types` before pushing.** Landed: every Epic 41 story spec records `lint-types` exit 0.
 - **Drop an unused `# type: ignore` when seen.** Not checked: no evidence gathered.

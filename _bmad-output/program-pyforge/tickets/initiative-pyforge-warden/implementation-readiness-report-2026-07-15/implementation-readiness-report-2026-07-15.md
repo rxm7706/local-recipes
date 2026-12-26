@@ -30,6 +30,8 @@ created: '2026-07-15'
 | Type | Status | File |
 |---|---|---|
 | **Spec (upstream)** | ✅ present — the sole source of truth since the 2026-07-15 spec-first replan | `docs/specs/pyforge-warden.md` (v1 / v1.x / vision tiering; § Reconciliation + § Release map + § Vision catalog) |
+| **PRD** | ✅ present (whole, no duplicates) | `prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (2026-07-15 — story-0.1 replan banner; canonical FRs grown to **FR1–FR38**, sections I–K; NFR-S9) |
+| **Architecture** | ✅ present (whole, no duplicates) | `architecture-pyforge-warden-2026-07-14/architecture-pyforge-warden-2026-07-14.md` (2026-07-15 — § Multi-axis reconciliation; axisDataContracts; four-axis pipeline) |
 | **Epics & Stories** | ✅ present (whole, no duplicates) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (2026-07-15 — 6 epics / **26 stories**; Epic 6 = multi-axis expansion 6.1–6.6) |
 | UX Design | ⏭ N/A by design (non-interactive CI CLI; confirmed 2026-07-11) | — |
 

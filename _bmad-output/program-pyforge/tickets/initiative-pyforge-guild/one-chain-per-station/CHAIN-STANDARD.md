@@ -93,8 +93,8 @@ initiative ticket that holds it, with `fold-exemption: cross-station-seam`. Toda
 every Smith (Charter §5; operator ruling 2026-12-07 (ai): it holds the four governance Specs). Plus **marshal's
 factory-doc set** (operator ruling 2026-10-26):
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md` and the `architecture-<part>.md` files beside
-it, the whole-factory rebuild contract. It is no chain PRD: it has no `FR-n`, `fr-without-cap` never reads it, and
-`bmad-drift` governs it.
+it, the whole-factory rebuild contract. It is no chain PRD: it has no `FR-n`, `fr-without-cap` never reads it,
+`bmad-drift` and marshal's `SYNC-RUNBOOK.md` govern it, and it is never moved into a `prd-*` folder.
 
 **Everything else is a section, a CAP, or a Story** — never a new Dream file or Spec. Record files are not new chain
 artifacts and stay permitted: a fold's re-key map (`rekey-<date>.md` in the initiative folder, §7 item 1), a retirement map (`retired-<date>.md` in the initiative folder), a PRD's
@@ -221,7 +221,7 @@ facts (CHNSTN-CAP-6).
 | Spec capability | `<PREFIX>-CAP-n` | per Spec unit, its prefix from `docs/foundry/capability-id-map.yaml` | CHNSTN-CAP-3; operator rulings 2026-12-07 (aj) and (be) |
 | Product requirement | `FR-n`, `NFR-n` — or a lettered NFR family `NFR-<L>n` where a PRD groups its NFRs (marshal `NFR-C2`, warden `NFR-S8`); the one grammar is `N?FR-[A-Z]?\d+(\.\d+)*`, always hyphenated; what is forbidden is mixing `NFR-n` with `NFR-<L>n` in one PRD or spelling an id outside the grammar (`NFR-R3a`, `NFR-P-warm`) | per PRD; each `← <PREFIX>-CAP-m` naming the defined CAP(s) it realizes (FR) or bounds (NFR), and nothing else (§2, §12) | CHNSTN-CAP-5 |
 | Requirement line | `<PREFIX>-REQ-n (FR-m)` in the initiative ticket, the requirement as one EARS clause | per Spec unit | operator ruling 2026-12-18 (dl) |
-| Architecture decision | `<spine>:AD-n`; a bare `AD-n` stands only where it means the citing project's own spine, in its planning prose and in its package's source (the two kernel packages take marshal's) | per spine | steward spine; `ad-citation-check` holds prose and station source |
+| Architecture decision | `<spine>:AD-n`; a bare `AD-n` stands only where it means the citing project's own spine, in its planning prose and in its package's source (the two kernel packages take marshal's) | per spine | steward spine; `ad-citation-check` holds prose and station source. It reports a bare number the home spine lacks and a qualified tag that does not resolve; a bare number two spines both define is caught only by reading |
 | Story | `E.S` | per station | vocabulary |
 | Deferred work | `DW-<STATION>-<n>` — **one** family, station token | per station | vocabulary. The ledgers hold further families (`DW-doctor-89-3`) |
 | Open question | `OQ-n` | per Spec, closed in frontmatter with the ruling; an initiative ticket also holds `Open question:` lines in its Notes (`DW-doctor-89-3-7`) | live |
@@ -229,7 +229,9 @@ facts (CHNSTN-CAP-6).
 | CFE gotcha | `G-nn` | recipe domain only | CFE skill |
 | Station rule / finding id | `<STATION>-<n>` — **one** family per station; the code holds longer families (`MRS-DISP-`, `HER-`, `GATE-`), and a module takes the one family when it is next touched (`DW-doctor-89-3-7`) | per station | Spec Constraint *Eventual consistency* |
 
-A planning artifact never waits on code to conform.
+**Ids the code cites** (Spec Constraint *Eventual consistency*). The planning artifacts re-key in the fold PR; a code
+citation re-keys when its module is next touched, with a memlog line. A planning artifact never waits on code to
+conform.
 
 ## 7. What a fold PR must show (the checklist the operator does not write)
 

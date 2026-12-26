@@ -32,7 +32,9 @@ first." pyforge-doctor has all three: a completed PRD
 (`prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`, FR-1..16, status `final`), a
 completed architecture spine (`architecture-pyforge-doctor-2026-07-25/ ARCHITECTURE-SPINE.md`,
 AD-1..AD-13, status `final`), and `tickets.toml` (20 epics, 113 stories). File-based detection
-(priority B) was not reached — priority A resolved first.
+(priority B) was not reached — priority A resolved first. Confirmed: the sprint feed does not exist in the Tier-3 folder
+for this project either way (only its tracked sprint ledger twin exists), which would itself have pointed at Epic-Level
+had priority A been ambiguous — it was not.
 
 **Prerequisite check (System-Level):** PRD ✓, architecture/ADR ✓, tech-spec ✓ (the
 spine doubles as both). All present — no HALT.

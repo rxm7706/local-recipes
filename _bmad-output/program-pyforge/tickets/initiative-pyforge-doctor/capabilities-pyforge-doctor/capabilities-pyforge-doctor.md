@@ -54,7 +54,7 @@ When a new story/spec is drafted for an epic, tracked deferred-work entries whos
 
 ## DOCTOR-CAP-11
 
-Success: `check_coverage` on a tree that holds a spike report, `spike-<n>-<slug>-report/spike-<n>-<slug>-report.md` in an initiative's folder, does not report it as `uncovered`, and `bmad-drift` is clean in `pixi run -e pyforge-guild detectors-ci`.
+`classify()` recognizes the spike-report shape: a design spike's PASS/FAIL report in an initiative's folder (e.g. `spike-0-copier-api-fit-report`) is classified rather than falling through to `UNKNOWN`, so `check_coverage` does not HARD-fail it as `uncovered`. `classify()` knows the ticket tree's shapes under each initiative folder (the initiative ticket, a `tickets.toml`, an epic folder and its ticket, a story leaf, a `story-<slug>-plan.md` and its `.patch`, an epic retrospective, the companion run folders), each as one rule in the same commented convention, and a file no rule matches HARD-fails as `uncovered` (Story 83.8). Success: `check_coverage` on a tree that holds a spike report, `spike-<n>-<slug>-report/spike-<n>-<slug>-report.md` in an initiative's folder, does not report it as `uncovered`, and `bmad-drift` is clean in `pixi run -e pyforge-guild detectors-ci`.
 
 ## DOCTOR-CAP-12
 
@@ -62,7 +62,7 @@ The fix ships as one classification rule, added in the same place and the same d
 
 ## DOCTOR-CAP-13
 
-Success: Given today's real state (`pixi.toml` `>=6.11.0`, `manifest.yaml` `6.10.0`), the new Source's Finding fires; given both agree, no Finding fires. Needs zero new infrastructure — both are already-tracked repo files.
+An operator or agent sees when `pixi.toml`'s declared `bmad-method` floor and the BMAD version actually installed disagree, without checking by hand. The installed version is read from the tracked `skills-lock.json` (the ref each BMAD-METHOD skill source is locked at) and the module records under `.agents/skills/`; a lock or a record that cannot be read is one unevaluable WARN, never a pass (Story 83.9). Success: Given today's real state (`pixi.toml` `>=6.11.0`, `manifest.yaml` `6.10.0`), the new Source's Finding fires; given both agree, no Finding fires. Needs zero new infrastructure — both are already-tracked repo files.
 
 ## DOCTOR-CAP-14
 
@@ -74,7 +74,7 @@ The drift Finding appears where operators already look — Doctor's own report/v
 
 ## DOCTOR-CAP-16
 
-The same ambient signal covers the installed bmad-suite, not just the core. None of it produced any ambient signal until a human checked. Success: The watched set is DERIVED from `pixi.toml`'s `bmad-*` pins (never a hardcoded list — a hardcoded list omits exactly the newest tool); installed environment versions are compared against latest upstream releases through the same fail-open live-query exception DOCTOR-CAP-14 already holds; warn-only per DOCTOR-CAP-15. Pointed at the 2026-08-21 pre-update state, it names `bmad-loop 0.9.0 < 0.11.0` and `TEA 1.19.1 < 1.23.2`; offline it degrades silently.
+The same ambient signal covers the installed bmad-suite, not just the core. On 2026-08-21 `bmad-loop` sat at 0.9.0, which stalled every unattended session, against upstream 0.11.0, and TEA at 1.19.1, whose `tea-test-review` bin was published empty, against 1.23.2. None of it produced any ambient signal until a human checked. Success: The watched set is DERIVED from `pixi.toml`'s `bmad-*` pins (never a hardcoded list — a hardcoded list omits exactly the newest tool); installed environment versions are compared against latest upstream releases through the same fail-open live-query exception DOCTOR-CAP-14 already holds; warn-only per DOCTOR-CAP-15. Pointed at the 2026-08-21 pre-update state, it names `bmad-loop 0.9.0 < 0.11.0` and `TEA 1.19.1 < 1.23.2`; offline it degrades silently.
 
 ## DOCTOR-CAP-17
 
@@ -214,7 +214,7 @@ Retired 2026-10-10: the intake-spec tier this capability judged by frontmatter `
 
 ## DOCTOR-CAP-51
 
-Do not mint Dream YAML onto gist dumps. Closed one-time campaign: Story 23.4 emptied the inbox per its own README. Success: Nothing a specified/realized/archived Dream already absorbed remains in intake.
+Route intake using `docs/intake/README.md`. Do not mint Dream YAML onto gist dumps. Closed one-time campaign: Story 23.4 emptied the inbox per its own README. Success: Nothing a specified/realized/archived Dream already absorbed remains in intake.
 
 ## DOCTOR-CAP-52
 
@@ -262,7 +262,7 @@ This class of drift gets a repeatable detector instead of staying a one-off manu
 
 ## DOCTOR-CAP-63
 
-Design and adopt a Diátaxis-adapted information architecture for the general-facing documentation layer (`README.md`, `docs/reference/`, `docs/intake/`, scattered onboarding/operational content), explicitly excluding the BMAD spec-driven tier. Success: A documented map exists naming four quadrants — Tutorials/Getting-Started, How-to Guides, Reference, and Explanation. `docs/reference/`'s existing content is preserved but split by kind: true reference material (config/CLI/schema specs) stays in the Reference quadrant; architecture-rationale/"why this works this way" content (e.g. `mcp-server-architecture.md`'s design reasoning, `enterprise-deployment.md`'s rationale) moves to the new Explanation quadrant. Files are relocated and split by kind, not rewritten from scratch.
+Design and adopt a Diátaxis-adapted information architecture for the general-facing documentation layer (`README.md`, `docs/reference/`, `docs/intake/`, scattered onboarding/operational content), explicitly excluding the BMAD spec-driven tier. Success: A documented map exists naming four quadrants — Tutorials/Getting-Started, How-to Guides, Reference, and Explanation. `docs/reference/`'s existing content is preserved but split by kind: true reference material (config/CLI/schema specs) stays in the Reference quadrant; architecture-rationale/"why this works this way" content (e.g. `mcp-server-architecture.md`'s design reasoning, `enterprise-deployment.md`'s rationale) moves to the new Explanation quadrant. Files are relocated and split by kind, not rewritten from scratch. The BMAD spec-driven tier (`docs/dreams/`, `_bmad-output/program-pyforge/`, `implementation-artifacts/`) is untouched by the map.
 
 ## DOCTOR-CAP-64
 
@@ -274,15 +274,15 @@ Give the general-facing docs layer a discoverable Tutorials/Getting-Started path
 
 ## DOCTOR-CAP-66
 
-Every commented-out `pixi.toml` candidate carries exactly one of five dispositions — blocked (names a re-check trigger), archived (upstream dead), stale (a dead duplicate or a replaced package), ready (verified clean), unexamined (the honest default). Success: Every one of the Dream's 44 candidates already carries one; a newly commented-out candidate with no disposition is the detectable gap this contract names.
+Every commented-out `pixi.toml` candidate carries exactly one of five dispositions — blocked (names a re-check trigger), archived (upstream dead), stale (a dead duplicate or a replaced package), ready (verified clean), unexamined (the honest default). Closed one-time campaign: its ledger, `### The full candidate ledger`, is in `docs/dreams/pyforge-doctor.md`. Success: Every one of the Dream's 44 candidates already carries one; a newly commented-out candidate with no disposition is the detectable gap this contract names.
 
 ## DOCTOR-CAP-67
 
-Success: A shared root cause blocking several packages at once (e.g. one feedstock pin) is recorded once and every dependent package cites it, not re-derived per package.
+Every active dependency below its conda-forge latest, after a `pixi update --dry-run` re-solve rules out a merely stale lock, carries blocked / platform-gap / deliberate-tradeoff / undiagnosed, naming the exact upstream package and `depends`/`constrains` spec read off an actually-resolved build — never "something conflicts." Closed one-time campaign: its ledger, `### The version currency ledger`, is in `docs/dreams/pyforge-doctor.md`. Success: A shared root cause blocking several packages at once (e.g. one feedstock pin) is recorded once and every dependent package cites it, not re-derived per package.
 
 ## DOCTOR-CAP-68
 
-Every active dependency not resolved from conda-forge (SelfExplainML or bare PyPI) carries permanent-by-necessity / pending-conda-forge-submission /needs-recheck, cross-referenced against the owning `recipes/<name>/`'s own `cfe-on-conda-forge-status` where one exists. Success: A recipe flagged `confirmed-on-conda-forge` whose package still locks from SelfExplainML (found live 2026-08-31: `fastmcp`, `slowapi`) is flagged `needs-recheck`, never silently accepted as consistent.
+Every active dependency not resolved from conda-forge (SelfExplainML or bare PyPI) carries permanent-by-necessity / pending-conda-forge-submission /needs-recheck, cross-referenced against the owning `recipes/<name>/`'s own `cfe-on-conda-forge-status` where one exists. Closed one-time campaign: its ledger, `### The channel-sourcing debt ledger`, is in `docs/dreams/pyforge-doctor.md`. Success: A recipe flagged `confirmed-on-conda-forge` whose package still locks from SelfExplainML (found live 2026-08-31: `fastmcp`, `slowapi`) is flagged `needs-recheck`, never silently accepted as consistent.
 
 ## DOCTOR-CAP-69
 
@@ -290,7 +290,7 @@ Retired 2026-12-06 with the four campaigns whose ledgers it read (DOCTOR-CAP-66 
 
 ## DOCTOR-CAP-70
 
-Every active dependency lacking a corresponding `[Conda-Forge Packaging] <name>`-shaped tracking item on OT-FT-CDO's own project board carries visibility-gap-with-recipe (real packaging debt, invisible externally) or visibility-gap-unverified (no local recipe, plausibly already fine upstream) — a distinct axis from DOCTOR-CAP-66..DOCTOR-CAP-68's packaging/currency dispositions. Success: Base conda/pixi ecosystem infra and this repo's own `pyforge-*` packages are excluded by construction, never miscounted as candidates; an external-tracking gap is never treated as a packaging verdict on its own.
+Every active dependency lacking a corresponding `[Conda-Forge Packaging] <name>`-shaped tracking item on OT-FT-CDO's own project board carries visibility-gap-with-recipe (real packaging debt, invisible externally) or visibility-gap-unverified (no local recipe, plausibly already fine upstream) — a distinct axis from DOCTOR-CAP-66..DOCTOR-CAP-68's packaging/currency dispositions. Closed one-time campaign: its ledger, `### The external-tracking gap ledger`, is in `docs/dreams/pyforge-doctor.md`. Success: Base conda/pixi ecosystem infra and this repo's own `pyforge-*` packages are excluded by construction, never miscounted as candidates; an external-tracking gap is never treated as a packaging verdict on its own.
 
 ## DOCTOR-CAP-71
 
