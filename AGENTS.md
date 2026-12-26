@@ -6,7 +6,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 1. **No work without a Dream + Spec**: a dated entry on `docs/dreams/pyforge-<station>.md`, carried as a requirement line by the station's initiative ticket under `_bmad-output/program-pyforge/`.
 2. **Keep status current**: a capability's marker, `(ready <date>)`, then `(shipped <date>)`, is in its row of `docs/foundry/capability-id-map.yaml`, and `scripts/capability_id_map.py --ship` moves it; a Story's only status sits in its plan, `story-<slug>-plan.md`, where it has one, else in its result file, `story-<slug>-result.md`, and moves as § Behavioural guidelines item 6 says.
-3. **The measured front door**: run a story with `marshal factory dispatch`; bare `bmad-agent-dev` is unmeasured.
+3. **The measured front door**: run a story with `marshal factory dispatch`; `marshal factory loop` is parked (`MRS-LOOP-019`); bare `bmad-agent-dev` is unmeasured.
 4. **Gap-closure is not exempt**: it starts with a Dream seed, then the initiative ticket and its memlog, never with plans.
 5. **Spec → Story before code**: a numbered Story, an entry of the station's ticket tree written through `bmad-agent-po`, comes first.
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>` and write the station's initiative by its path.
