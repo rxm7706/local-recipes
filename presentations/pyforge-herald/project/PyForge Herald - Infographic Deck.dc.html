@@ -104,7 +104,7 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
       <span class="tag tag-neutral">Four Moments of Proclamation</span>
       <span class="tag tag-neutral">The repository is the source</span>
       <span class="tag tag-neutral">Derive, never declare</span>
-      <span class="tag tag-accent"><span data-fact="spec_capabilities">66</span> · the whole contract</span>
+      <span class="tag tag-accent"><span data-fact="spec_capabilities">68</span> · the whole contract</span>
     </div>
   </header>
 
@@ -120,7 +120,7 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Capabilities by marker</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">55</span> shipped · <span data-fact="caps_ready">0</span> ready · <span data-fact="caps_retired">10</span> retired</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="caps_shipped">55</span> shipped · <span data-fact="caps_ready">0</span> ready · <span data-fact="caps_retired">12</span> retired</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Package</div>
@@ -168,9 +168,9 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
       <h2>The problem — real work nobody can see, and pages that stop being true</h2>
     </div>
 <div style="display:grid; grid-template-columns:1.25fr 1fr 1fr 1fr; gap:0;">
-      <p style="font-size:17px; line-height:1.5; margin:0; padding-right:32px;">The <span data-fact="guild_stations">8</span> stations ship code, verdicts, maps and packages, and the story of it lives in <b>commit logs and terminal scrollback</b>. A page written from memory is wrong by the next merge: it quotes a count that moved, teaches a command the station no longer has, shows a capability that is no longer running. Nobody can tell, because nothing names where its numbers came from.</p>
+      <p style="font-size:17px; line-height:1.5; margin:0; padding-right:32px;">The <span data-fact="guild_stations">8</span> stations ship code, verdicts, maps and packages, and the story of it lives in <b>commit logs and terminal scrollback</b>. A page written from memory is wrong by the next merge: it quotes a count that moved, teaches a command the station does not have, shows a capability that is not running. Nobody can tell, because nothing names where its numbers came from.</p>
       <div class="callout">
-        <div class="big"><span data-fact="fleet_stories_done_total">2341/2816</span></div>
+        <div class="big"><span data-fact="fleet_stories_done_total">2349/2824</span></div>
         <div class="cap">stories done across the guild's initiatives in the ticket tree — the motion Herald makes visible, re-read from each story's plan at every refresh</div>
       </div>
       <div class="callout">
@@ -215,13 +215,13 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
     </div>
   </section>
 
-  <section data-label="The contract at a glance — 66, counted by marker" style="box-sizing:border-box; width:100%; height:100%; background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden;">
+  <section data-label="The contract at a glance — 68, counted by marker" style="box-sizing:border-box; width:100%; height:100%; background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden;">
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
 <div class="sechead">
       <span class="secnum">03</span>
-      <h2>The contract at a glance — <span data-fact="spec_capabilities">66</span>, counted by marker</h2>
+      <h2>The contract at a glance — <span data-fact="spec_capabilities">68</span>, counted by marker</h2>
     </div>
-<p class="lede">One canonical Spec for the station. Each capability carries one marker — shipped, ready (stated and not yet met) or retired — and this page counts them from the Spec: <span data-fact="caps_shipped">55</span> shipped, <span data-fact="caps_ready">0</span> ready, <span data-fact="caps_retired">10</span> retired. The cards group the live ones; a retired capability is not shown.</p>
+<p class="lede">One canonical Spec for the station. Each capability carries one marker — shipped, ready (stated and not yet met) or retired — and this page counts them from the Spec: <span data-fact="caps_shipped">55</span> shipped, <span data-fact="caps_ready">0</span> ready, <span data-fact="caps_retired">12</span> retired. The cards group the live ones; a retired capability is not shown.</p>
 <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px;">
       <div class="card acc"><div class="kicker">CAP-1 · CAP-30 · the source</div><h4>A Dream becomes a deck, in the repository</h4><p>Every deck source is tracked under <span class="code">presentations/&lt;slug&gt;/</span>; an edit made on a published artifact reaches it only by the refresh run's hand merge.</p></div>
       <div class="card acc"><div class="kicker">CAP-65 · CAP-66 · currency</div><h4>Outputs state the present, and stay current</h4><p>No story id, no dated narrative; a structural check over every deck and herald's docs pages; a refresh run idempotent on hashed inputs.</p></div>
@@ -277,7 +277,7 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
         <div class="verbs code">herald deck sync-all · herald deck currency · herald progress · herald success · herald notice · herald scheduler run</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">The Commander</span><span><span class="chip">stories <span data-fact="marshal_stories_done_total">611/621</span></span> <span class="chip">epics <span data-fact="marshal_epics_done_total">129/136</span></span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">The Commander</span><span><span class="chip">stories <span data-fact="marshal_stories_done_total">618/628</span></span> <span class="chip">epics <span data-fact="marshal_epics_done_total">129/136</span></span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; BMAD Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
@@ -325,7 +325,7 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
         <div class="verbs code">scribe capture · scribe recall · scribe graph compile</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">The Provisioner</span><span><span class="chip">stories <span data-fact="steward_stories_done_total">665/1045</span></span> <span class="chip">epics <span data-fact="steward_epics_done_total">163/207</span></span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span style="font-size:11px; letter-spacing:0.1em; text-transform:uppercase; font-weight:800; color:var(--color-accent-700);">The Provisioner</span><span><span class="chip">stories <span data-fact="steward_stories_done_total">666/1046</span></span> <span class="chip">epics <span data-fact="steward_epics_done_total">163/207</span></span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -969,7 +969,7 @@ table.grid td .code, table.grid td.code { font-size:12.5px; }
     <div style="font-family:var(--font-heading); font-weight:800; font-size:52px; line-height:1.02; letter-spacing:-0.015em; margin-top:14px; max-width:1000px;">Make the factory seen — and make every claim true today.</div>
     <p style="font-size:18px; line-height:1.5; margin:18px 0 0; max-width:960px; opacity:0.94;">The Dream arrives as a deck. The build in flight is narrated. The ship is proclaimed with its evidence attached, and the long tail is announced instead of vanishing. Every page is derived from the repository and checked against it; every number names the row that proves it. Invisible engineering is failed engineering — so nothing here stays invisible, and nothing here is remembered when it can be derived.</p>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:36px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13px; font-weight:600;">
-      <span><b>PyForge Herald</b> · herald chain · <span class="code">initiative-pyforge-herald</span> · <span data-fact="spec_capabilities">66</span> · PyForge Guild · Dream to Code</span>
+      <span><b>PyForge Herald</b> · herald chain · <span class="code">initiative-pyforge-herald</span> · <span data-fact="spec_capabilities">68</span> · PyForge Guild · Dream to Code</span>
       <span><span class="code">docs/dreams/pyforge-herald.md</span> · <span class="code">src/shared/packages/pyforge-herald/</span> · <span class="code">presentations/pyforge-herald/facts.yaml</span></span>
     </div>
   </section>

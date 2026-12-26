@@ -3,8 +3,8 @@
 # Shape + source catalog: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md
 deck: pyforge-mason
 persona: "PyForge Mason"
-derived_at: "2026-12-26T10:20:47-06:00"
-tree: "52d27f20c185fcb4f6ec506503678383945ea638-dirty"
+derived_at: "2026-12-26T14:12:45-06:00"
+tree: "827cd7e9a71192898a3bb811d9fc2a682f70c21e-dirty"
 facts:
   - id: atlas_epics_done_total
     value: "52/57"
@@ -77,10 +77,10 @@ facts:
     method: "sum over every initiative the program holds of done/total epics of the initiative's breakdown (an epic's own file status `done`)"
     shown_as: ["633/718", "633 of 718"]
   - id: fleet_stories_done_total
-    value: "2341/2816"
+    value: "2349/2824"
     source: "_bmad-output/program-pyforge"
     method: "sum over every initiative the program holds of done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["2341/2816", "2341 of 2816"]
+    shown_as: ["2349/2824", "2349 of 2824"]
   - id: groundtruth_atlas_phases
     value: "22"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
@@ -132,10 +132,10 @@ facts:
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
     shown_as: ["129/136", "129 of 136"]
   - id: marshal_stories_done_total
-    value: "611/621"
+    value: "618/628"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["611/621", "611 of 621"]
+    shown_as: ["618/628", "618 of 628"]
   - id: mason_epics_done_total
     value: "47/51"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"
@@ -192,10 +192,10 @@ facts:
     method: "done/total epics of the initiative's breakdown (an epic's own file status `done`)"
     shown_as: ["163/207", "163 of 207"]
   - id: steward_stories_done_total
-    value: "665/1045"
+    value: "666/1046"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward"
     method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
-    shown_as: ["665/1045", "665 of 1045"]
+    shown_as: ["666/1046", "666 of 1046"]
   - id: stories_done_total
     value: "149/154"
     source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason"

@@ -94,7 +94,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">realized</span> · Spec <span data-fact="spec_status">in-progress</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
     </div>
     <h1 class="xp" style="font-weight:900; font-size:78px; line-height:0.94; letter-spacing:-0.02em; margin:0;">PyForge Doctor</h1>
-    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-doctor · module pyforge.doctor · console script <span data-fact="console_entry">doctor</span> · initiative-pyforge-doctor <span data-fact="spec_capabilities">114</span></div>
+    <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-doctor · module pyforge.doctor · console script <span data-fact="console_entry">doctor</span> · initiative-pyforge-doctor <span data-fact="spec_capabilities">116</span></div>
     <p style="max-width:1030px; font-size:20px; line-height:1.45; margin:20px 0 0; font-weight:500;">A factory is only as autonomous as its health checks. The instruments already beat inside the estate — Warden's engine self-check, conda_forge_atlas's staleness, advisory, upstream-lag, feedstock-health, cadence and adoption signals, the story plans in the ticket tree, the Specs and git itself — and each answers its own question in its own vocabulary. <b>Doctor is one bedside manner over all of them:</b> a pre-flight <span class="code">check</span> before the line spins, a continuous <span class="code">monitor</span> after anything ships, a <span class="code">diagnose --prescribe</span> that names a root cause and ranks the order of work — and the standing verdict on every other station's artifacts. <span style="color:var(--color-accent-700); font-weight:700;">Operability, not policy. Advisory, never a second PR gate. Never a false green.</span></p>
     <div style="display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;">
       <span class="tag tag-outline code">pyforge doctor &lt;verb&gt;</span>
@@ -325,7 +325,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <span class="num">04</span>
       <h2>The contract at a glance — what the Spec promises today</h2>
     </div>
-    <p class="lede">The Spec reads <span data-fact="spec_status">in-progress</span> and runs <span data-fact="spec_capabilities">114</span>: <span data-fact="caps_shipped">89</span> capabilities shipped, <span data-fact="caps_ready">2</span> ready and <span data-fact="caps_retired">23</span> retired as closed one-time campaigns or split out — a retired capability is never shown here as running. Every capability carries a success criterion written to fail when the capability is absent. The Dream reads <span data-fact="dream_status">realized</span>. The cards below group the contract by what an operator meets.</p>
+    <p class="lede">The Spec reads <span data-fact="spec_status">in-progress</span> and runs <span data-fact="spec_capabilities">116</span>: <span data-fact="caps_shipped">89</span> capabilities shipped, <span data-fact="caps_ready">2</span> ready and <span data-fact="caps_retired">25</span> retired as closed one-time campaigns or split out — a retired capability is never shown here as running. Every capability carries a success criterion written to fail when the capability is absent. The Dream reads <span data-fact="dream_status">realized</span>. The cards below group the contract by what an operator meets.</p>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:2px solid var(--color-divider); border-left:2px solid var(--color-divider);">
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px;">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-1</span><span class="chip ok">shipped</span></div>
@@ -432,7 +432,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">herald deck sync-all · deck currency · progress · success · notice · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">611/621</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">618/628</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; BMAD Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
@@ -480,7 +480,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">scribe capture · recall · graph compile · catalog bmad-estate</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">665/1045</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">666/1046</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -491,7 +491,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <table class="tbl" style="margin-top:18px;">
       <thead><tr><th>Ticket tree</th><th>Herald</th><th>Marshal</th><th>Atlas</th><th>Warden</th><th>Mason</th><th>Doctor</th><th>Scribe</th><th>Steward</th><th>Fleet</th></tr></thead>
       <tbody>
-        <tr><td><b>Stories</b></td><td><span data-fact="herald_stories_done_total">209/214</span></td><td><span data-fact="marshal_stories_done_total">611/621</span></td><td><span data-fact="atlas_stories_done_total">190/196</span></td><td><span data-fact="warden_stories_done_total">102/102</span></td><td><span data-fact="mason_stories_done_total">149/154</span></td><td><b><span data-fact="doctor_stories_done_total">265/267</span></b></td><td><span data-fact="scribe_stories_done_total">114/181</span></td><td><span data-fact="steward_stories_done_total">665/1045</span></td><td><b><span data-fact="fleet_stories_done_total">2341/2816</span></b></td></tr>
+        <tr><td><b>Stories</b></td><td><span data-fact="herald_stories_done_total">209/214</span></td><td><span data-fact="marshal_stories_done_total">618/628</span></td><td><span data-fact="atlas_stories_done_total">190/196</span></td><td><span data-fact="warden_stories_done_total">102/102</span></td><td><span data-fact="mason_stories_done_total">149/154</span></td><td><b><span data-fact="doctor_stories_done_total">265/267</span></b></td><td><span data-fact="scribe_stories_done_total">114/181</span></td><td><span data-fact="steward_stories_done_total">666/1046</span></td><td><b><span data-fact="fleet_stories_done_total">2349/2824</span></b></td></tr>
         <tr><td><b>Epics</b></td><td><span data-fact="herald_epics_done_total">71/72</span></td><td><span data-fact="marshal_epics_done_total">129/136</span></td><td><span data-fact="atlas_epics_done_total">52/57</span></td><td><span data-fact="warden_epics_done_total">36/36</span></td><td><span data-fact="mason_epics_done_total">47/51</span></td><td><b><span data-fact="doctor_epics_done_total">85/87</span></b></td><td><span data-fact="scribe_epics_done_total">46/68</span></td><td><span data-fact="steward_epics_done_total">163/207</span></td><td><b><span data-fact="fleet_epics_done_total">633/718</span></b></td></tr>
       </tbody>
     </table>
@@ -987,7 +987,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     <div class="xp" style="font-weight:900; font-size:52px; line-height:1.02; letter-spacing:-0.015em; margin-top:14px; max-width:1000px;">Check the vitals. Diagnose the fault. Keep the ecosystem alive.</div>
     <p style="font-size:18px; line-height:1.5; margin:18px 0 0; max-width:960px; opacity:0.94;">Pre-flight before the run. Pulse after the ship. Prescriptions with root causes and a ranked order of work — over instruments that already exist, in one vocabulary, on a closed exit domain that reports operability and never policy. The physician holds the verdict; the hands that build hold the fix.</p>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:36px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13px; font-weight:600;">
-      <span><b>PyForge Doctor</b> · doctor chain · <span class="code">initiative-pyforge-doctor</span> · <span data-fact="spec_capabilities">114</span> · <span class="code">pyforge-doctor</span> <span data-fact="package_version">0.1.0</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
+      <span><b>PyForge Doctor</b> · doctor chain · <span class="code">initiative-pyforge-doctor</span> · <span data-fact="spec_capabilities">116</span> · <span class="code">pyforge-doctor</span> <span data-fact="package_version">0.1.0</span> · as of <span data-fact="tree_commit_date">2026-12-26</span></span>
       <span>docs/dreams/pyforge-doctor.md · <span class="code">src/shared/packages/pyforge-doctor/</span> · PyForge Guild · Dream to Code</span>
     </div>
   </section>

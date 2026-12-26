@@ -130,7 +130,7 @@ table.tbl tr.hi td { background:#fbe4de; }
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Fleet stories</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2341/2816</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="fleet_stories_done_total">2349/2824</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Fleet epics</div>
@@ -184,7 +184,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">Dreams on Tier 0, in <span class="code">docs/dreams/</span> — each the versioned, human-written origin of a deliverable, not a ticket</div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 24px;">
-        <div class="bignum"><span data-fact="fleet_stories_done_total">2341/2816</span></div>
+        <div class="bignum"><span data-fact="fleet_stories_done_total">2349/2824</span></div>
         <div style="font-size:14px; line-height:1.4; margin-top:8px;">fleet stories done over stories tracked — the volume of work this model has actually carried from Dream to merge</div>
       </div>
       <div style="border-left:2px solid var(--color-divider); padding:0 0 0 24px;">
@@ -319,7 +319,7 @@ table.tbl tr.hi td { background:#fbe4de; }
 <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-top:20px;">
       <div class="doctrine"><div class="q">The hand that builds is never the gate that judges.</div><div class="w">Mason's build passes when Warden's gate says so. Marshal sequences on verdicts it never authors — reading another station's durable, revision-pinned verdict artifact, never invoking the judging station and never re-deriving its answer.</div></div>
       <div class="doctrine"><div class="q">Execution has one owner.</div><div class="w">Marshal alone runs the line. Skills are the unit of execution; the harness — gates, sandboxes, CI verify, no-LLM tools — is the unit of governance and is deliberately <i>not</i> a skill, so the thing that governs the agent is never a thing the agent authors.</div></div>
-      <div class="doctrine"><div class="q">Amendment, never silent edit.</div><div class="w">A constitutional change lands as a dated Realization-log entry naming what it superseded and why, with the superseded text quoted rather than deleted. A reader can reconstruct every change from the log alone.</div></div>
+      <div class="doctrine"><div class="q">Amendment, never silent edit.</div><div class="w">A constitutional change lands as a dated Realization-log entry naming what it replaces and why, with the replaced text quoted rather than deleted. A reader can reconstruct every change from the log alone.</div></div>
       <div class="doctrine"><div class="q">The station is the post, not the person.</div><div class="w">A dev session can die mid-story and the station holds: its verdicts stay valid, committed work stays recoverable, the frozen contracts stand. Swapping the model swaps the being at the post; the obligations do not move.</div></div>
       <div class="doctrine"><div class="q">Constants have exactly one home.</div><div class="w">The stations, the <span class="code">guild</span> Dreams and the Dream vocabulary are declared once in <span class="code">docs/governance/guild-roster.json</span> and read everywhere. A hardcoded copy is a finding on sight, never a maintenance obligation.</div></div>
       <div class="doctrine"><div class="q">Every Dream is owned by exactly one station.</div><div class="w">Ownership is not a label on Tier 0; it is the through-line carried onto every downstream row. An unowned Dream is work with no accountable post — precisely the condition the station model exists to make impossible.</div></div>
@@ -342,7 +342,7 @@ table.tbl tr.hi td { background:#fbe4de; }
 <table class="tbl">
       <thead><tr><th>Capability</th><th>What it demands</th><th>How it is judged</th><th>Standing today</th></tr></thead>
       <tbody>
-        <tr><td><b>Amendment, never silent edit</b></td><td>every substantive change lands as a dated Realization-log entry naming what it superseded and why</td><td>a reader can reconstruct every constitutional change from the log alone</td><td>held — the superseded text is quoted, not deleted, on every amendment recorded</td></tr>
+        <tr><td><b>Amendment, never silent edit</b></td><td>every substantive change lands as a dated Realization-log entry naming what it replaces and why</td><td>a reader can reconstruct every constitutional change from the log alone</td><td>held — the replaced text is quoted, not deleted, on every amendment recorded</td></tr>
         <tr class="hi"><td><b>Claims are backed</b></td><td>the Charter never asserts enforcement that does not exist</td><td>each "enforced, not merely asserted" claim names a check, and that check fails when the claim is violated</td><td>the binding constraint on everything below it — and the reason one capability is marked short rather than green</td></tr>
         <tr><td><b>Constants have one home</b></td><td>the stations, the <span class="code">guild</span> Dreams and the Dream vocabulary are declared once and read everywhere</td><td>a hardcoded copy is a finding on sight — not a maintenance obligation</td><td>held — the roster is the sole declaration, and the ownership check reads it there, with a named warning if it cannot</td></tr>
         <tr><td><b>The Lexicon stays exhaustive</b></td><td>a new organizational concept either maps to an existing noun or the Lexicon gains an entry — never a synonym smuggled into prose</td><td>every noun does one job; every job has one noun</td><td>held, with a standing ruling that an overlapping outside vocabulary is cross-walked and never merged</td></tr>
@@ -390,7 +390,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="verbs code">herald deck sync-all · deck currency · deck hand-merge · progress · success · notice · scheduler</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">611/621</span> · <span data-fact="marshal_epics_done_total">129/136</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">02 · The Commander</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="marshal_stories_done_total">618/628</span> · <span data-fact="marshal_epics_done_total">129/136</span></span></div>
         <h3>Marshal</h3>
         <div class="role">Autonomous Build Factory Supervisor &amp; Orchestrator</div>
         <div class="motto">"Enforce the spec. Guard the boundaries. Run the line."</div>
@@ -434,11 +434,11 @@ table.tbl tr.hi td { background:#fbe4de; }
         <h3>Scribe</h3>
         <div class="role">Knowledge Curator &amp; Team Memory Keeper</div>
         <div class="motto">"Capture the decision. Keep the graph. Answer from memory."</div>
-        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The inward voice: where Herald tells the world, Scribe tells the team. It is the cure for a specific disease — knowledge is lossy, the graph is there, nobody writes it down. Every load-bearing decision, rejected tradeoff and small-hours runbook lands in the record as it happens, is deduplicated, superseded and linked so memory stays true rather than becoming a landfill, and is compiled into a graph any session can answer from. A grounded miss is explicit; recall never invents an uncited answer.</p>
+        <p style="font-size:14px; line-height:1.45; margin:10px 0 0; font-weight:500;">The inward voice: where Herald tells the world, Scribe tells the team. It is the cure for a specific disease — knowledge is lossy, the graph is there, nobody writes it down. Every load-bearing decision, rejected tradeoff and small-hours runbook lands in the record as it happens, is deduplicated, linked and ended by the record that supersedes it, so memory stays true rather than becoming a landfill, and is compiled into a graph any session can answer from. A grounded miss is explicit; recall never invents an uncited answer.</p>
         <div class="verbs code">scribe capture · graph compile · recall</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">665/1045</span> · <span data-fact="steward_epics_done_total">163/207</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">08 · The Provisioner</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="steward_stories_done_total">666/1046</span> · <span data-fact="steward_epics_done_total">163/207</span></span></div>
         <h3>Steward</h3>
         <div class="role">Platform, Deployment &amp; Operations Officer</div>
         <div class="motto">"Provision the line. Hold the keys. Keep the lights on."</div>
@@ -451,7 +451,7 @@ table.tbl tr.hi td { background:#fbe4de; }
 
   <section data-label="The Guild — 8 Smiths, one accountable body (cont. 3/3)" style="box-sizing:border-box; width:100%; height:100%; background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden;">
     <div style="width:1240px; margin:0 auto; padding:56px 56px 0; box-sizing:border-box">
-<div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>The whole fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done across the <span data-fact="guild_stations">8</span> roster stations — each read from its plan's status by the one ticket-tree reader, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">bodies outlive rosters</span></div>
+<div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>The whole fleet, from the ticket tree:</b> <span data-fact="fleet_stories_done_total">2349/2824</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done across the <span data-fact="guild_stations">8</span> roster stations — each read from its plan's status by the one ticket-tree reader, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">bodies outlive rosters</span></div>
     </div>
   </section>
 
@@ -659,7 +659,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <tr><td><b><span class="code">pitched</span></b></td><td class="muted">no row</td><td>the case was made; a deck exists</td><td>the derivation produces no count for this status, so the poster prints none — a status without a row is named, never guessed</td></tr>
         <tr class="hi"><td><b><span class="code">specified</span></b></td><td><span data-fact="dreams_specified">13</span></td><td>the contract exists and is settled — a Spec past draft, with its open questions answered</td><td>not "a Spec file exists": every Dream carries one from birth, so existence cannot separate this from <span class="code">dreamt</span></td></tr>
         <tr><td><b><span class="code">realized</span></b></td><td><span data-fact="dreams_realized">3</span></td><td>it runs</td><td>not exempt from the chain — work that runs without a contract gets its contract backfilled rather than grandfathered</td></tr>
-        <tr><td><b><span class="code">archived</span></b></td><td class="muted">no row</td><td>it ended — finished, superseded or consolidated into a parent</td><td>not "abandoned": the work may have been folded into a station's one chain and carried on there</td></tr>
+        <tr><td><b><span class="code">archived</span></b></td><td class="muted">no row</td><td>it ended — finished, replaced or consolidated into a parent</td><td>not "abandoned": the work may have been folded into a station's one chain and carried on there</td></tr>
         <tr><td><b>All Dreams</b></td><td><b><span data-fact="dreams_total">17</span></b></td><td>every file carrying a frontmatter status</td><td>the total is the tier, not the backlog — perpetual practices sit outside the lifecycle entirely, tended and never finished</td></tr>
       </tbody>
     </table>
@@ -889,7 +889,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       </div>
     </div>
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:34px; padding-top:20px; border-top:2px solid var(--color-bg); font-size:13.5px; font-weight:600;">
-      <span>Each of the three is a Charter rule, and each change to one lands as a recorded amendment with the superseded text quoted.</span>
+      <span>Each of the three is a Charter rule, and each change to one lands as a recorded amendment with the replaced text quoted.</span>
       <span style="opacity:0.75;">Amendment, never silent edit.</span>
     </div>
   </div>
@@ -958,7 +958,7 @@ table.tbl tr.hi td { background:#fbe4de; }
             <tr class="hi"><td><b>Escalation</b></td><td>a session meets a contradiction or a gap its frozen contract cannot settle</td><td>a human, in an interactive session that disambiguates the spec so the story can be re-driven</td></tr>
             <tr><td><b>Deferred work</b></td><td>a real finding surfaces that is outside this story's contract — recorded, never silently done and never silently dropped</td><td>a triage pass that verifies every open entry against the actual code before anything is bundled into a new story</td></tr>
             <tr><td><b>The plan's status</b></td><td>always — it is the one statement of a story's state, from draft to done</td><td><span class="code">tickets.py mark</span>, never a hand edit; a build ends at built and marshal marks done</td></tr>
-            <tr><td><b>Course correction</b></td><td>something material changes mid-sprint and the plan no longer describes the work</td><td>a written impact assessment across the PRD, epics, architecture and UX — a proposal, not a quiet re-scope</td></tr>
+            <tr><td><b>Course correction</b></td><td>something material changes mid-sprint and the plan does not describe the work</td><td>a written impact assessment across the PRD, epics, architecture and UX — a proposal, not a quiet re-scope</td></tr>
           </tbody>
         </table>
       </div>
@@ -994,7 +994,7 @@ table.tbl tr.hi td { background:#fbe4de; }
       <div class="card">
         <div class="k">The engineering leader</div>
         <p>Every merged change walks backward to an aspiration a human wrote down, through a contract with machine-checkable criteria and an independent verdict. "Why is this in the codebase?" stops being an archaeology exercise.</p>
-        <p class="muted" style="font-size:13px;">And the fleet position is a number, not a feeling: <span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, read from the plans in the ticket tree.</p>
+        <p class="muted" style="font-size:13px;">And the fleet position is a number, not a feeling: <span data-fact="fleet_stories_done_total">2349/2824</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, read from the plans in the ticket tree.</p>
       </div>
       <div class="card">
         <div class="k">The platform leader</div>
@@ -1134,7 +1134,7 @@ table.tbl tr.hi td { background:#fbe4de; }
         <div class="k">Now — running, and measured</div>
         <ul style="margin:12px 0 0; padding-left:18px; font-size:14px; line-height:1.55;">
           <li><span data-fact="guild_stations">8</span> stations as real packages with real grammars — each with its own environment, station skill, portal and MCP face</li>
-          <li><span data-fact="fleet_stories_done_total">2341/2816</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, from the ticket tree</li>
+          <li><span data-fact="fleet_stories_done_total">2349/2824</span> stories and <span data-fact="fleet_epics_done_total">633/718</span> epics done, from the ticket tree</li>
           <li><span data-fact="dreams_specified">13</span> Dreams at <span class="code">specified</span> on Tier 0 — one chain per station, a new capability an append</li>
           <li>Unattended, gated story loops as the production ceiling — with escalation instead of guessing</li>
           <li>The whole chain checkable: chain completeness, Dream hygiene, ledger regression, story status, spec-surface drift — and every deck held to the tree by the currency check</li>

@@ -50,7 +50,7 @@ One cited answer, the same for every operator and worktree. A record a later one
 | --- | --- |
 | Stories done in the ticket tree | **<span data-fact="stories_done_total">114/181</span>** |
 | Epics done in the ticket tree | **<span data-fact="epics_done_total">46/68</span>** |
-| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">41</span>** |
+| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">42</span>** |
 | Command groups behind one written contract | **<span data-fact="scribe_verbs">6</span>** |
 
 ---
@@ -71,4 +71,4 @@ Scribe · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2349/2824</span>
