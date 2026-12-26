@@ -13487,3 +13487,26 @@ stands alone (the entry above, *A product is built here, stands alone and moves 
 the pattern's own rules.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
+
+## 2026-12-25 — A product is planned when it can be built, and products build side by side
+
+The entry above puts the two products' way of working on one page. The lead session read both products' plans the same day and found gaps, and the page did not say when a plan is complete.
+
+**The operator's words (2026-12-25).**
+
+1. On the plans: "Fix all blockers, make the entire product buildable for both Knowledge-Packs and Pipeline-Workbench - constantly communicate up to the pattern and rules of the shared way to plan a PyForge product. Refine product epics, stories and roadmaps after every release."
+2. On the goal: "being able to build both products (and in the future additional products) in parallel - with this same pattern is our goal"
+3. On how the products are run from here: "a new session that coordinates between the shared way to plan a PyForge product and the two products, products builds and release communicate up to the main session - constantly refining the shared methodology ; ebabling consistency and resuse", and "while being able to build and release and progress on  Knowledge-packs and Pipeline-workbench independently".
+4. Told that the first product's first Story waited on a trademark search of its name: "Lift the block - dont worry about trademark blocks, we can rename later if needed".
+5. On the order: "while the whole product needs to be planned, its more important to get to buildable first, and lock down the first release". Asked how deep later releases must be planned before the
+   first release starts building, of three offered: "Outline only", whose line read "Later epics and shaping decisions now; their Stories at each revisit".
+
+So:
+
+- **The shared page holds two levels** (word 5): the first release ready to build, which locks it, and the whole product planned, which delays it only if the first would have to be rebuilt. It also says what happens after each release and what still makes one product wait on another. The wording of the lines is the lead session's reading of the operator's words.
+- **The lead session's reading of word 3:** one session writes the shared page, and the products send it their lessons.
+- **The lead session's reading of word 4:** no build Story waits on a name search, and a search may stay a condition of publishing. Tickets and Stories that still carry the wait are changed by their own sessions.
+
+Out of scope: how to remove the waits between products, which needs its own entry and Story; any change to a product's own documents, which its own session makes.
+
+No ticket line yet: the wording of the two levels is the lead session's reading until the operator confirms it, and `bmad-agent-po` adds the line then. Owner `spec-pyforge-steward`.
