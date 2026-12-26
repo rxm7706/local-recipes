@@ -56,4 +56,4 @@ steps in one command.
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Unifying Strategy Infographic standalone.html` | 23 sections · 6 acts · 6 SVG · 5 tables · 27 marks over 34 facts rows · 221,624 B | as of the tree `facts.yaml` records; page 17,955 px at 1240 px, no remote request; Infographic Deck derived from it (33 slides) |
+| `PyForge Unifying Strategy Infographic standalone.html` | 23 sections · 6 acts · 6 SVG · 5 tables · 27 marks over 34 facts rows · 221,623 B | as of the tree `facts.yaml` records; page 17,955 px at 1240 px, no remote request; Infographic Deck derived from it (33 slides) |

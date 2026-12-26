@@ -26,7 +26,7 @@ Kedro dataflow over DuckDB and Parquet, scheduled by Dagster — **one plane** b
 | --- | --- | --- | --- |
 | A procedural monolith makes every phase hand-wire checkpointing, TTL and backoff | Pure nodes · catalog-declared IO · per-dataset TTLs · one producer per dataset | `pyforge atlas run --pipelines` · `POST /stations/atlas/mcp` · Vizro boards | Fixture gates, never credentials · a frozen exit convention · `contract.md` held to the code |
 
-**<span data-fact="caps_shipped">53</span>** capabilities shipped · **<span data-fact="stories_done_total">192/198</span>** stories done · Atlas measures, Warden judges, Mason builds.
+**<span data-fact="caps_shipped">53</span>** capabilities shipped · **<span data-fact="stories_done_total">190/196</span>** stories done · Atlas measures, Warden judges, Mason builds.
 
 ---
 
@@ -42,4 +42,4 @@ Kedro dataflow over DuckDB and Parquet, scheduled by Dagster — **one plane** b
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>

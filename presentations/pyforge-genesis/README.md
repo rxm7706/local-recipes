@@ -55,7 +55,7 @@ install script until `npm approve-scripts esbuild && npm rebuild esbuild`. Keyma
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Genesis Infographic standalone.html` | 27 sections · 6 acts · 4 SVG · 14 tables · facts 165/165 | as of the poster's generated stamp; page 24167 px at 1240 px wide; Infographic Deck derived from it |
+| `PyForge Genesis Infographic standalone.html` | 27 sections · 6 acts · 4 SVG · 14 tables · facts 167/167 | as of the poster's generated stamp; page 24167 px at 1240 px wide; Infographic Deck derived from it |
 
 Every floor of the standard holds: the cast cards are full for every roster station, the poster loads
 no remote reference, and the section set is the standard's with three subject adaptations — one
