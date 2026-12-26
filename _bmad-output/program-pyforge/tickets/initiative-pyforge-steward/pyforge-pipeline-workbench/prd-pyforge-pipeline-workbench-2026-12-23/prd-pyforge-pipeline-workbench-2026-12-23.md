@@ -585,7 +585,7 @@ stateDiagram-v2
     lost --> [*]
 ```
 
-An approval that no longer counts is not a state: what changed is a new request, and it waits with no approval.
+An approval that stops counting is not a state: what changed is a new request, and it waits with no approval.
 
 ### Extension points
 
@@ -1091,7 +1091,7 @@ Saved for this epic:
 6. WHEN a person opens Kedro-Viz for a project, the run engine shall build it in a container, as it does a run.
    *Check: a hostile sample fails there as in `E01`.*
 7. WHILE the connection is lost, the console shall show each state with the time at which it was last known. *Check:
-   cut the connection; the page no longer says "running" alone.*
+   cut the connection; the page does not say "running" alone.*
 8. The console shall offer a list that holds every fact the graph shows. *Check: compare the two for one run, then
    follow the run with a screen reader and the list only.*
 9. The console shall announce a change of state to a screen reader, at most once in 5 seconds (*proposed*). *Check: a
@@ -1389,7 +1389,7 @@ Saved for this epic:
    *Check: a sample that writes to an outside address.*
 7. WHERE an input was unpinned, the service shall say in the comparison whether its fingerprint differs from the
    original's. *Check: change an outside file between the two runs.*
-8. IF the environment of the original was removed and built again, THEN the service shall say so in the comparison
+8. IF the environment of the original has been removed and built again, THEN the service shall say so in the comparison
    (pyforge-pipeline-workbench:AD-13). *Check: delete the environment and the package cache, then replay.*
 9. The console shall say beside every replay that it repeats the ingredients and not necessarily the result. *Check:
    read the page before a replay and the page after one.*

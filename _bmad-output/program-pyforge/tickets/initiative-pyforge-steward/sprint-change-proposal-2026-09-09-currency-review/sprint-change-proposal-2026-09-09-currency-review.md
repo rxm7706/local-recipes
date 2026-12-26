@@ -23,8 +23,8 @@ corrections of the same day could not bind. Three of those findings are contract
 live hazard:
 
 1. **A live hazard the chain's own instructions route the operator into.** The Dream (now
-   withdrawn) and `AGENTS.md:49` both mandated `sprint-ledger-sync --repair-feed` before any ledger
-   write. `scripts/promote_sprint_status.py:91` guards only `done`; `blocked` is "deliberately NOT
+   withdrawn) and `AGENTS.md:49` both mandated a status sync with `--repair-feed` before any ledger
+   write. The syncer script (line 91) guards only `done`; `blocked` is "deliberately NOT
    guarded" (`:88-90`). The Tier-3 feed holds all 15 Epic 44 rows at `backlog` (mtime Sep 7, before
    the Sep 8 restore); the tracked twin holds 14 at `blocked`. `--repair-feed` writes the feed's
    values over the twin and sets `lost = []`, bypassing the refusal. **A bare sync is no safer:**
@@ -119,7 +119,7 @@ design, so two Specs disagreed about one rule.
 
 - **Always:** a ledger sync never moves a `blocked` story off `blocked` and never drops a key
   the tracked twin holds; the twin's `blocked` is sticky in both `sprint_plan.py` and
-  `promote_sprint_status.py` (48.1). **Never:** `--repair-feed` as a pre-write ritual until 48.1
+  the syncer script (48.1). **Never:** `--repair-feed` as a pre-write ritual until 48.1
   lands.
 - **Always:** every capability in this Spec carries a `**verified:**` line naming which clause of
   its success criterion has a live exercise and which is fixture-only (49.1). **Never:** a Dream
@@ -160,7 +160,7 @@ Heading and story shape mirror Epic 47. Ledger keys minted by `sprint_plan.py ge
 **Epic 48: The chain tells the truth (spec-pyforge-unifying-strategy Residual 2026-09-09)**
 
 - **48.1 The ledger syncer guards `blocked` and missing keys.** Type fix · S · Deps — ·
-  Surface `scripts/promote_sprint_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py`, `AGENTS.md` (§ Running and verifying, via `bmad-project-context` refresh — managed block), Dream § Cutover Order line.
+  Surface the syncer script, marshal's regression test of it, `AGENTS.md` (§ Running and verifying, via `bmad-project-context` refresh — managed block), Dream § Cutover Order line.
   Given a twin row `blocked` and the same key `backlog` in the feed When any sync runs (bare or
   `--repair-feed`) Then the twin's `blocked` survives (a `STICKY_STATUSES` set mirroring
   `sprint_plan.py:77`), and a key present in the twin but absent from the feed is restored or
@@ -260,9 +260,9 @@ any form until 48.1 lands**; the feed will lag the twin by these keys and that i
 
 ### 4.9 `AGENTS.md:49`
 
-Via `bmad-project-context` refresh (48.1): "Before any ledger write: `sprint-ledger-sync -- --project
-<station> --repair-feed`" → "Never run `sprint-ledger-sync --repair-feed` until Story 48.1 lands;
-after it, a bare sync is safe and refuses on any regression or missing key."
+Via `bmad-project-context` refresh (48.1): the instruction to run a status sync with `--repair-feed`
+before any ledger write becomes an instruction never to run one with `--repair-feed` until Story 48.1 lands;
+after it, a bare sync is safe and refuses on any regression or missing key.
 
 ## 5. Implementation handoff
 
@@ -281,7 +281,7 @@ Owner / Developer.
 | Warden | PR gate as usual; no second verdict. `capability-effect-check` is advisory. |
 
 **Success criteria.** 48.1: a test proves both guards fail-without / pass-with, and
-`sprint-ledger-sync --project steward --repair-feed` run against the current feed leaves all 14
+a status sync for steward with `--repair-feed` run against the current feed leaves all 14
 `blocked` rows intact. Epic 48 as a unit: `open_questions` is honest, no bare cross-spine `CAP-n`
 survives outside canopy, the parent Spec is superseded. Epic 49 as a unit:
 `capability-effect-check` reports zero unexercised `done` CAPs on this chain, and the Dream's next

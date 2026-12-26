@@ -76,7 +76,7 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
   sanctioned way to patch a skill's step-file prose** (this repo's
   `.claude/docs/bmad-skill-customization-mechanics.md`, 2026-09-10).
 - Its Adoption flow explicitly proposes "a `CLAUDE.md` reduced to `@AGENTS.md`".
-- **`llms.txt` / `llms-full.txt` are no longer published** (6.12.0 CHANGELOG;
+- **`llms.txt` / `llms-full.txt` are not published** (6.12.0 CHANGELOG;
   `docs.bmad-method.org/llms.txt` → 404).
 
 ### 1.2 bmad-loop
