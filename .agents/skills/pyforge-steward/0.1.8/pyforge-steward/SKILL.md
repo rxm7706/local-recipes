@@ -168,11 +168,11 @@ it is off, or when gh cannot read [SRC:src/pyforge/steward/ci.py:L22]
 [SRC:src/pyforge/steward/ci.py:L31-L32].
 
 **Pages** (`steward pages build|deploy|status`) [SRC:src/pyforge/steward/cli.py:L1418]
-[SRC:src/pyforge/steward/pages_duty.py:L1-L5]: the one Pages workflow — `build`
+[SRC:src/pyforge/steward/pages_duty.py:L1-L3]: the one Pages workflow — `build`
 writes the fleet board's input and runs `pages-check`, `deploy` runs `pages.yml`,
 `status` reads the live root and the last run. Behind the flag
 `pyforge.steward.pages_duty`: exit 3 while it is off, refused before any subprocess
-[SRC:src/pyforge/steward/pages_duty.py:L42-L43].
+[SRC:src/pyforge/steward/pages_duty.py:L41-L42].
 
 **Preflight** (`steward preflight verify-deferred [--since YYYY-MM-DD]`)
 [SRC:src/pyforge/steward/cli.py:L1464] [SRC:src/pyforge/steward/preflight_verify.py:L1-L13]:
@@ -288,7 +288,7 @@ remedy and who may run it (`agent` or `operator`).
 [AST:src/pyforge/steward/preflight_verify.py:L249].
 
 **Pages:** `pyforge steward pages status` → `PagesDuty`
-[AST:src/pyforge/steward/pages_duty.py:L526].
+[AST:src/pyforge/steward/pages_duty.py:L525].
 
 **Capability ledger:** `pyforge steward cutover plan --check` → `CutoverDuty`
 [AST:src/pyforge/steward/cutover.py:L265].
