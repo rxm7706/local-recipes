@@ -2450,8 +2450,7 @@ In-repo:
   referenced nowhere.
 - bmad-loop's review session is `/bmad-agent-dev` re-invoked on a `done` spec
   (`bmad_loop/engine.py`), routed to `step-04-review.md`; its findings are prose. The only
-  JSON-emitting reviewer surface is the layer prompt
-  `.claude/skills/bmad-agent-dev/review-prompts/edge-case-hunter.md` ("Return ONLY a valid JSON
+  JSON-emitting reviewer surface is the edge-case hunter's layer prompt ("Return ONLY a valid JSON
   array", `location` = `file:line`), byte-identical to the `bmad-code-review` copy.
 - Suite membership is single-sourced at `recipes/bmad-suite/suite-members.yaml` (13 active); it
   feeds the metapackage run deps, pyforge-doctor's watched set (`_SUITE_PREFIX = "bmad-"` and
