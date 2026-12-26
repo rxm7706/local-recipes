@@ -1,6 +1,6 @@
 """Unit tests for `detail_conda_forge_atlas.py`.
 
-Covers the v6.1.0 air-gap-friendly improvements:
+Covers the air-gap-friendly paths:
 
 - ``fetch_repodata_build_matrix`` (URL-chain fallback when api.anaconda.org
   is unreachable) — verifies shape parity with ``fetch_anaconda_files`` so
@@ -174,7 +174,7 @@ class TestRepodataBuildMatrix:
         assert "win-32" not in mod._STANDARD_CONDA_FORGE_SUBDIRS
 
 
-# ── --version flag (v6.0.1) ─────────────────────────────────────────────────
+# ── --version flag ──────────────────────────────────────────────────────────
 
 class TestVdbVersionOverride:
     """Verify `--version VER` substitutes into version-pinned purls."""

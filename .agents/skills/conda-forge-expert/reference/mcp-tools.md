@@ -3,7 +3,7 @@
 The conda-forge-expert skill exposes 46 tools through an MCP server at `.agents/mcp/conda_forge_server.py`, built on the official MCP Python SDK (`MCPServer("conda-forge-expert")` from `mcp.server.mcpserver`). Full schemas (parameters, defaults, return types) are surfaced at tool-call time; this file is a navigable index by purpose.
 
 The tools fall into three layers:
-1. **Recipe authoring** (the original v6.x tooling) — generate / validate / edit / build / migrate / submit.
+1. **Recipe authoring** — generate / validate / edit / build / migrate / submit.
 2. **Atlas intelligence** (added in v7.0.0) — query / report / classify / scan offline against `conda_forge_atlas.db`.
 3. **Project / SBOM scanning** (also v7.0.0) — unified `scan_project` covering manifests / images / SBOMs / live envs / Kubernetes / GitOps.
 

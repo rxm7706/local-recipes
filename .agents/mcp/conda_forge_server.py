@@ -979,7 +979,7 @@ async def trigger_build(
         # the cfe pixi env the build runs in (steward Story 159.2); pass it as an
         # additional --variant-config so
         # ${{ python_min }} and the python matrix resolve like upstream CI.
-        # See SKILL.md § Recipe Authoring Gotchas + v6.2.2 CHANGELOG entry.
+        # See SKILL.md § Recipe Authoring Gotchas + CHANGELOG entry 6.2.2.
         pinning_overlay = _pinning_config_path()
 
         cmd: List[str] = [
@@ -1059,7 +1059,7 @@ def lookup_feedstock(pkg_name: str, no_cache: bool = False) -> str:
 
     Results cached locally for 1 hour. Returns exists=False (and no error)
     when the feedstock simply doesn't exist — that's the common case for new
-    packages. v6.4.
+    packages.
 
     Args:
         pkg_name: Package name (e.g. 'numpy'). The feedstock repo name is
@@ -1077,7 +1077,7 @@ def lookup_feedstock(pkg_name: str, no_cache: bool = False) -> str:
 def enrich_from_feedstock(recipe_path: str, dry_run: bool = False) -> str:
     """Enrich a freshly-generated recipe with metadata from an existing conda-forge feedstock.
 
-    Field-by-field merge policy (v6.4 implementation of items 3a + 3b):
+    Field-by-field merge policy (items 3a + 3b):
       - extra.recipe-maintainers: union with feedstock's list, always include rxm7706
       - extra.recipe-maintainers-emeritus, extra.feedstock-name: carry over
       - about.homepage / repository / documentation: feedstock wins if grayskull empty
@@ -1111,7 +1111,7 @@ def enrich_from_feedstock(recipe_path: str, dry_run: bool = False) -> str:
 def get_feedstock_context(pkg_name: str, max_open: int = 50, max_closed: int = 10, no_cache: bool = False) -> str:
     """Surface open and recent-closed issues from an existing conda-forge feedstock as planning context.
 
-    v6.4 implementation of item 3c. Non-blocking — returns issues for the agent
+    Non-blocking — returns issues for the agent
     to surface to the user. Never auto-applied.
 
     Returns a JSON dict with:
@@ -1437,7 +1437,7 @@ def migrate_to_v1(recipe_path: str) -> str:
     }, indent=2)
 
 
-# ── conda_forge_atlas tool surface (v6.9 / v6.10 phases) ─────────────────────
+# ── conda_forge_atlas tool surface ───────────────────────────────────────────
 # Each MCP tool below thin-wraps the corresponding canonical CLI in
 # .agents/skills/conda-forge-expert/scripts/. The CLIs all accept --json.
 

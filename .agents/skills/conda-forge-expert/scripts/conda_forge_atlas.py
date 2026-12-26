@@ -336,7 +336,7 @@ CREATE INDEX IF NOT EXISTS idx_pvd_upload ON package_version_downloads(upload_un
 -- 'luarocks', 'maven', 'crates', 'rubygems', 'nuget', etc. Adding new
 -- registries means adding a new resolver, not new columns. The dedicated
 -- pypi_current_version / github_current_version columns are kept for
--- backward-compat with v6.7+ tooling but are also mirrored here so
+-- the readers that name them but are also mirrored here so
 -- queries that need cross-source comparison can use one place.
 CREATE TABLE IF NOT EXISTS upstream_versions (
     conda_name TEXT NOT NULL,
@@ -5138,7 +5138,7 @@ def phase_k_vcs_versions(conn: sqlite3.Connection) -> dict:
 
     Writes to BOTH the unified `upstream_versions` side table (source =
     'github'|'gitlab'|'codeberg') and the legacy `github_current_version`
-    column on packages (for github only; backward-compat with v6.7+).
+    column on packages (for github only; its readers name that column).
 
     Tunables:
       - PHASE_K_DISABLED            : "1" to skip

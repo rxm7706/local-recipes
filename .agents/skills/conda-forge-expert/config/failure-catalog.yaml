@@ -4,7 +4,7 @@
 # "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —
 # regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.
 schema_version: 1
-source_sha256: "04da756a5e07546113b095cfd68375f3a0470ef77682f7a3844f63cc5eca9d33"
+source_sha256: "1cbb3c9146093e3314acd812c658572a67d976a15caaab7b38ce1fd2776a1ecc"
 rows:
   - id: G1
     title: "Don't rely on env vars carrying across `script:` list entries — older rattler-build ran each entry in its own shell"

@@ -47,9 +47,7 @@ def test_an_older_table_keeps_its_rows_and_takes_the_column_name(tmp_path, atlas
 
         assert "conda_forge_atlas_category" in _cwe_columns(conn)
         assert "older_category" not in _cwe_columns(conn)
-        row = conn.execute(
-            "SELECT conda_forge_atlas_category FROM cwe_categories WHERE cwe_id = 'CWE-79'"
-        ).fetchone()
+        row = conn.execute("SELECT conda_forge_atlas_category FROM cwe_categories WHERE cwe_id = 'CWE-79'").fetchone()
         assert row[0] == "Injection"
         assert atlas_mod._load_cwe_categories(conn) == {"CWE-79": "Injection"}
         version = conn.execute("SELECT value FROM meta WHERE key = 'schema_version'").fetchone()[0]

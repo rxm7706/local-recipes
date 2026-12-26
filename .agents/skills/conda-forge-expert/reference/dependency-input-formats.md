@@ -207,7 +207,7 @@ deps it recognizes as `conda` or `pypi` ecosystem:
 
 ## VIII. Known gaps and prioritization
 
-After the v6.9.0 / scan-project parsers expansion + the deployment-context
+After the scan-project parsers expansion + the deployment-context
 sweep (k8s / helm / live envs / OCI archive / multi-image), these are the
 remaining gaps:
 
@@ -232,7 +232,7 @@ S/M/L/XS = small (<50 lines) / medium (50-200) / large (>200) / extra-small (<10
 - OCI manifest probe (Bearer-challenge dance against `*/v2/<repo>/manifests/<tag>`) — extracts image config + layer digests without syft/trivy ✅
 - Dockerfile multi-stage `COPY --from=<external-image>` attribution ✅
 
-**Recently flipped 📋 → ✅ in v6.9.0** (pre-7.0 sweep):
+**Shipped before 7.0** (📋 → ✅):
 - Native syft JSON ingestion (`syft.json`, `sbom.syft.json`) ✅
 - Native trivy JSON ingestion (`trivy.json`, `sbom.trivy.json`, `trivy-report.json`) ✅
 - CycloneDX XML 1.4/1.5/1.6 ingestion (xml.etree, built-in) ✅

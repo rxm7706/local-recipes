@@ -318,7 +318,7 @@ class TestPhaseKDispatch:
         # if the scheduler is wired. Here rps=5.0 + capacity=10 means the
         # 3 calls all come from the prefilled bucket → near-instant.
         # That's expected; the wiring assertion is "scheduler.acquire()
-        # was called at all", which we verify by ensuring all 3 calls
+        # is called at all", which we verify by ensuring all 3 calls
         # happened and the run completed under the cron-cap.
         assert len(call_times) == 3, (
             "default mode must invoke _phase_k_fetch_one exactly once per "

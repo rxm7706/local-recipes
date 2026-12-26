@@ -31,7 +31,6 @@ EXPECTED_SKIP_REASONS = (
     "conda_forge_atlas.db missing or empty",  # the atlas is built locally, never in CI
     "conda_forge_atlas.db has no dependency edges",  # a local atlas built before Phase J's split cache
     "does not implement --help",  # test_all_scripts_runnable: scripts without --help
-    "docs/dashboard/index.html not present",  # the dashboard is a generated page
     "no .git/info/exclude in this checkout",  # a git worktree has no info/exclude
 )
 

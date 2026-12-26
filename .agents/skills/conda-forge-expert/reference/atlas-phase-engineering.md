@@ -643,7 +643,7 @@ removed from the Wave 2 spec) or code patches (the column-DDL comment
 becomes misleading and needs an erratum).
 
 **(i) Step-04 adversarial review is load-bearing for Phase-F-class
-changes.** The bmad-quick-dev step-04 three-reviewer protocol (blind
+changes.** The bmad-agent-dev step-04 three-reviewer protocol (blind
 hunter + edge case hunter + acceptance auditor) surfaced 13 patches in
 v8.18.0 — 3 HIGH (stale zombie rows, NULL-overwrite of valid prior
 data, doc/code divergence on `'merged'`), 5 MED (non-atomic migration,

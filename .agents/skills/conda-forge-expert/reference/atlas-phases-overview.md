@@ -90,7 +90,7 @@ migration progress, maintainer-load distribution, license auditing.
 |---|---|---|---|---|
 | How many feedstocks have critical CVEs affecting current? | `pixi run -e cfe python -c "..."` against `vuln_critical_affecting_current` column (no dedicated CLI yet) | Phase G | Aggregate count + worst-offender list | ✅ shipped (SQL); 📋 dashboard CLI open |
 | What's the channel-wide CVE exposure delta? | `cve-watcher --severity C --only-increases --since-days 7` | Phase G snapshot history | Channel-wide changes; new critical CVEs landed | ✅ shipped |
-| How many feedstocks are bot-stuck? | `feedstock-health --filter stuck --limit 100` | Phase M | Channel-wide list (4,121 stuck channel-wide as of v6.9.0) | ✅ shipped |
+| How many feedstocks are bot-stuck? | `feedstock-health --filter stuck --limit 100` | Phase M | Channel-wide list (4,121 stuck channel-wide, 2026-05) | ✅ shipped |
 | How many feedstocks are flagged 'bad'? | `feedstock-health --filter bad` | Phase M | List of feedstocks cf-graph has marked unhealthy | ✅ shipped |
 | Channel migration progress (v0→v1)? | Aggregate `recipe_format` distribution | Phase E classifier | "%v0 / %v1 / %unknown" roll-up | ✅ shipped (SQL); 📋 dashboard CLI open |
 | Channel composition by source ecosystem (Python vs. R vs. Perl vs. system libraries, etc.) | Aggregate `conda_name` naming-convention prefixes (`r-*`, `perl-*`, compiler/toolchain names) — **not** the existing cross-ecosystem columns | Phase B | Per-ecosystem package/feedstock counts and share | 🆕 recommended (2026-07-16). Live-validated: R/CRAN alone is 11.6% of the *entire* 32,765-package channel — the real second-largest ecosystem, not a rounding error. The atlas's existing `npm_name`/`cran_name`/`cpan_name`/`luarocks_name`/`maven_coord` columns were checked live and found almost entirely unpopulated at scale (136 of 11,602 non-Python packages matched `npm_name`; 0 for CRAN/CPAN) — a composition report needs the naming-convention approach, not those columns. |
@@ -157,7 +157,7 @@ SBOM generation, license compliance.
 
 | Goal | Action | Data source | Outcome | Status |
 |---|---|---|---|---|
-| Evaluate a package before adding to my env | `detail-conda-forge-atlas <name>` (with all v6.9 enrichment sections) | Phases B/E/F/G/H/K/M | Health card: status, downloads, CVEs, behind-upstream, bot-stuck status, dependencies | ✅ shipped (most sections; bot/upstream sections in `detail-conda-forge-atlas` 📋 open) |
+| Evaluate a package before adding to my env | `detail-conda-forge-atlas <name>` (with all enrichment sections) | Phases B/E/F/G/H/K/M | Health card: status, downloads, CVEs, behind-upstream, bot-stuck status, dependencies | ✅ shipped (most sections; bot/upstream sections in `detail-conda-forge-atlas` 📋 open) |
 | Find maintained alternative to archived X | `find-alternative <archived-name>` (planned) | Phase E keywords + Phase J dep similarity (TF-IDF) | Ranked alternatives by health | 📋 open |
 | Predict package health trend | `release-cadence --package <pkg>` | Phase I | "actively maintained" vs "winding down" label | ✅ shipped |
 | Adoption stage classifier | Combine release-cadence + downloads + age | Phase F + Phase I + age | bleeding-edge / stable / mature / declining label | 📋 open |
@@ -225,7 +225,7 @@ SBOM generation, license compliance.
 | ❌ Gap | 0 | All originally-identified gaps now have a path forward; remaining items are operational/enhancement work, not feature blockers |
 
 The 📋 open items are tracked in
-[CHANGELOG.md](../CHANGELOG.md) v6.9.0 "Limitations / known follow-ups" and
+[CHANGELOG.md](../CHANGELOG.md) 6.9.0 "Limitations / known follow-ups" and
 in this catalog. Update both when shipping.
 
 **🆕 recommended (2026-07-16, not yet counted above):** 4 new catalog rows added following a live multi-stage ecosystem analysis — Basilisk conda-native vulnerability matching + its derived fix-availability signal (Security & Compliance), the release-to-availability velocity signal + its required 90-day-recency filter (Environment Auditing), and channel composition by naming convention (Channel Health). Full detail, evidence, and candidate FR-19/FR-20 in `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` § 15. These are proposals, not shipped or gated work — do not fold into the ✅/📋/❌ tallies until accepted at BMAD intake.
@@ -990,8 +990,8 @@ cost below $1/run.
 - **What gets written.**
   - `upstream_versions(conda_name, source IN
     ('github','gitlab','codeberg'), upstream_version, fetched_at)`.
-  - `packages.github_current_version` (legacy column, backward-compat
-    with v6.7+).
+  - `packages.github_current_version` (kept beside `upstream_versions`
+    for its readers).
 - **Tunables.** `PHASE_K_DISABLED`, `PHASE_K_TTL_DAYS=7`,
   `PHASE_K_CONCURRENCY=8` (REST fanout; only consulted under
   `PHASE_K_AGGRESSIVE=1`), `PHASE_K_GRAPHQL_DISABLED` (force REST),
@@ -1081,7 +1081,7 @@ cost below $1/run.
   - `feedstock-health … --filter open-pr` — open bot PRs awaiting
     review.
   - `feedstock-health … --filter bad` — cf-graph's overall unhealthy flag.
-  - Channel-wide stuck count (~4,121 stuck channel-wide as of v6.9.0)
+  - Channel-wide stuck count (~4,121 stuck channel-wide, 2026-05)
     is the admin's "where's the bot-failure pile?" query.
 
 ### Phase N — Live GitHub

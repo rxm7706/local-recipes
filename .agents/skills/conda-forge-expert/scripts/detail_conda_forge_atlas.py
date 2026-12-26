@@ -874,7 +874,7 @@ def render(record: dict[str, Any] | None,
             p(RULE)
             p(f"  ⚠  {source_status.get('artifact_msg', 'unavailable')}")
 
-    # ── Cached VDB risk (atlas v6+) ────────────────────────────────────────
+    # ── Cached VDB risk (Phase G) ────────────────────────────────────────
     # Renders only when live vdb data is NOT shown (no --vdb, or --no-vdb,
     # or vdb library unavailable) AND the atlas has a cached scan. Lets
     # cfe-env callers see the risk signal without spinning up
