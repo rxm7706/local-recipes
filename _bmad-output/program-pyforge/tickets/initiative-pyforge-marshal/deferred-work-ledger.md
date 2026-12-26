@@ -11938,7 +11938,7 @@ status: open
   severity: medium
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by two commits of steward Story 165.9 (lane M, then lane R after the review's send-back), which this repository's history holds only in its snapshot of main, commit ca9c1759f: every one of the 127 entries of marshal's table in the guard's baseline (its line 196) carries a written reason, none empty, held by the guard's own test that every baseline entry carries a written reason; the guard's task exited 0.
+  resolution: 2026-12-18 — already fixed by two commits of steward Story 165.9 (lane M, then lane R after the review's send-back), which this repository's history holds only in its snapshot of main, commit ca9c1759fc: every one of the 127 entries of marshal's table in the guard's baseline (its line 196) carries a written reason, none empty, held by the guard's own test that every baseline entry carries a written reason; the guard's task exited 0.
 
 ### DW-marshal-139-20-2: Skill Forge's config makes the managed section of `AGENTS.md` name every station skill's root through the harness link, so marshal's `root:` line reads `.claude/skills/pyforge-marshal/` after the export, not the real folder.
 
