@@ -26,6 +26,7 @@ enumerated the full 28-CLI read surface first, before letting Maya converge it â
 spine built on a fuzzy count would fail the AC's "a partial spine that skips pages does not
 satisfy the AC" bar.
 
+**Divergent inventory (Carson).** The 28-CLI surface is three buckets:
 
 - **17 atlas read CLIs** (canonical scripts under `.claude/skills/conda-forge-expert/scripts/`):
   `detail_conda_forge_atlas`, `staleness_report`, `feedstock_health`, `whodepends`, `behind_upstream`,

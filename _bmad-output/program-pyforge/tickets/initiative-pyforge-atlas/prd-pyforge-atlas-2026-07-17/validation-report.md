@@ -17,7 +17,15 @@ makes the headless provenance auditable. What was at risk was done-ness
 precision at the seams — the FR-9/SM-4 exception contradiction, a § 4
 preamble promising per-FR testability a third of the FRs didn't carry, an
 adjective-bar metric — plus dangling references (Q5, the trendshift index
-entry).
+entry). The adversarial cross-check against spec v5.6 materially sharpened the
+picture: FR substance, story arithmetic (32), the five attended events, the
+six verify gates, Q-defaults, and the § 12 boundary all verify clean (no
+scope drift in either direction), but it caught a fabricated headline
+population figure ("~29,000 feedstocks"), an SM coverage hole (the Universal
+SBOM family FR-13/16/17 and AC-3's orchestration substance had no validating
+metric), an unreconciled project-slug hazard, and three dropped spec § 2
+obligations (TEA/atdd fixtures, CIS two-spine before frontend, § 2.1
+agent-legibility).
 
 All findings from both reviewers were applied directly to the PRD in this
 run; none required re-elicitation.

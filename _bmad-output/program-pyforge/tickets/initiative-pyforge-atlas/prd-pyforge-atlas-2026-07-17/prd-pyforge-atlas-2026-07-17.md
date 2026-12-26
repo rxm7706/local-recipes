@@ -544,7 +544,9 @@ enters a wave whose gate doesn't exist; all gates are fixture-based (tracked
 test tree, never `.claude/data/`), non-credentialed, run `--frozen`. Loop runs
 are sequential. Wave B runs with TEA `atdd`-generated red-phase fixtures as
 the verify assets, per the spec § 14 per-wave operating loop (Q-drain → TEA
-test-design/atdd → loop → sweep → boundary event → PR per wave). Per CLAUDE.md
+test-design/atdd → loop → sweep → boundary event → PR per wave).
+Preconditions: hooks approval; worktree symlink bootstrap (validated by A3);
+heaviest-story budget review (B1/B2/F1). Per CLAUDE.md
 Rule 1, any story touching recipe code or atlas tooling invokes
 `conda-forge-expert`; per Rule 2, the effort closes with a CFE-skill retro.
 
@@ -560,8 +562,9 @@ timeline).
 
 > **Added 2026-07-25** when the four remaining the initiative ticket `open_questions[]` were
 > resolved. These are **committed-but-unscheduled capabilities**, not defects and not MVP
-> scope. Implementation-level gaps (the nine `DW-*` rows) stay there; contract-level
-> deferrals belong here.
+> scope. They live here, git-tracked, rather than in `implementation-artifacts/deferred-work.md`, which is
+> **gitignored** and would not survive a clone. Implementation-level gaps (the `DW-*` rows) are in
+> [`deferred-work-ledger.md`](../deferred-work-ledger.md); contract-level deferrals belong here.
 
 | ID | Deferred capability | Origin | Status |
 |---|---|---|---|
@@ -822,6 +825,11 @@ tagged inline):
 
 - Contract: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`.
 - Groundtruth: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/intake-groundtruth-2026-07-17.md`.
+- PRFAQ (kill-test) + distillate:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prfaq-cfe-atlas-kedro-migration/`.
+- Research (2026-07-16, all under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`):
+  corpus-gap-analysis, domain-conda-forge-atlas-domain-triad, market-conda-forge-atlas-intelligence-surface,
+  technical-agentic-sdlc-kedro-migration-execution.
 - Companion: `addendum.md` (this workspace) — rejected alternatives,
   null-alternative record, exit-ramp detail, verify-task inventory.
 

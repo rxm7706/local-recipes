@@ -12,6 +12,7 @@ inputs:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/technical-mason-cli-seam-research-2026-07-25/technical-mason-cli-seam-research-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/market-mason-packaging-automation-2026-08-08.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/cutover-readiness-audit-2026-11-10.md
+  - docs/dreams/pyforge-charter.md (§ 5 Mason)
 type: brief
 ---
 

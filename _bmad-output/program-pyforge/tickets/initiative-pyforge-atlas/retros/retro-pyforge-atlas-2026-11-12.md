@@ -34,9 +34,14 @@ evidence:
 - **Stories built and reviewed on the branch:** 46.1, 46.2, 48.1, 48.2, 48.3 (`a9349acaff`), 41.2 and 47.1
   (`d063699879`), 47.2 (`7554595df4`). Each build commit says the story passed an independent review and the wave gate.
   48.4 is the story writing this document.
-- The tracked ledger reads the same (lines 153-154 and 161-168: `blocked` or `backlog`).
+- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on the Tier-3 feed, 2026-11-12):
+  Epic 41: 41-2, 41-3; Epic 46: 46-1, 46-2; Epic 47: 47-1, 47-2; Epic 48: 48-1, 48-2, 48-3, 48-4.
+  The tracked ledger reads the same (lines 153-154 and 161-168: `blocked` or `backlog`).
   Every built key is promoted by the change's CLOSE-LEDGERS job, after this retro; 41.3 stays retired.
-- Missing: the build agents' session logs (not kept in the tree), and any build record in the Auto Run Results of
+- **Evidence inventory.** Available: the epics and story specs, the per-story commits, the review and gate records Story
+  41.2's spec carries (§ Review findings (build, round 1) and § Gate findings (build, BUILD-3)), the Auto Run Results of
+  41.2, 46.1 and 46.2, the Spec memlog, both test halves and the catalog gate run today.
+  Missing: the build agents' session logs (not kept in the tree), and any build record in the Auto Run Results of
   47.1, 47.2, 48.1, 48.2 and 48.3 (each still reads only its mint line), so the process lessons for those five stories
   come from their commits and the live tree, nothing else.
 
@@ -132,7 +137,8 @@ next one.
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-atlas-2026-10-25.md`, left six candidate fix stories (its § Candidate fix stories),
+The Tier-3 feed carries no `action_items` (read 2026-11-12: zero entries), so there was nothing to follow through on by
+id. The prior retro, `retro-pyforge-atlas-2026-10-25.md`, left six candidate fix stories (its § Candidate fix stories),
 none tracked as an item:
 
 - 1 (`pyforge-deps-test` in `pr-preflight-lanes`): landed, `pixi.toml` `pr-preflight-lanes` `depends-on` names

@@ -59,6 +59,7 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 
 **Trends Enabling This Work:**
 
+   1. **AI-Assisted Visual Authoring** (the hosted design service, Figma AI, Copilot Design)
    - Manual design labor increasingly replaced by human iteration over AI-generated drafts
    - Round-trip velocity matters: slow feedback loops kill adoption
 
@@ -94,6 +95,8 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 | **Marp** | Markdown-based (dev-first) | ✓ Native Git | 🟡 HTML + PPTX | ❌ No | Developer experience; limited visual polish |
 | **Pitch (SaaS)** | Modern web (strong UX) | ❌ None | 🟡 PPTX export | ❌ No | Cloud-only; expensive seats |
 | **Slides.com** | Reveal.js-based (technical) | 🟡 HTML first | 🟡 HTML + PDF | ❌ No | Powerful for web; no design-system sync |
+
+| **Hosted design service + Herald** | Modern AI | ✓ **Etagged round-trip** | ✓ **6 formats** | ✓ **Real footage** | **This work**: design-code bridge + video integration |
 
 **Herald's Unique Positioning:**
 - Only tool with automated, etagged Design ↔ Code round-trip
@@ -131,6 +134,8 @@ Herald reframes the deck problem as **four continuous moments** where the factor
    - 7 decks already shipped via design-code-bridge
    - Etagged protocol prevents overwrites; no competing tool has this
 
+- Only achieved via tight integration of the hosted design service and Claude Code
+
 2. **Design-System Token Portability (Modernist)**
    - Flat, architectural, machine-readable design language
    - Tokens round-trip through Figma variables, PPTX templates, deck engine, video bibles
@@ -155,6 +160,8 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 #### FR-1: Design-Code Round-Trip (HERALD-CAP-1)
 
 
+**Requirement:** Automate bidirectional sync between the prototypes of the hosted design service and repository code without manual file transfers or overwrites.
+
 **Sub-Requirements:**
 - **FR-1.1**: Seed operation creates Design project + initial prototype (1920×1080, Archivo, family palette) per station
 - **FR-1.2**: Pull operation reads `.dc.html` from Design cloud via MCP API, writes to local `project/`, extracts markdown, commits automatically
@@ -169,6 +176,7 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 - Herald CLI commands exit cleanly with deterministic output
 
 **Interfaces:**
+- Input: the MCP tools of the hosted design service (`read_file`, `write_files`); locally tracked git
 - Output: `.dc.html` tracked in `project/`; `.md` extracted to `src/marp/`; git commits automated
 
 ---
@@ -437,6 +445,7 @@ Herald reframes the deck problem as **four continuous moments** where the factor
 - MCP token rotation on design-code-bridge access (security by isolation)
 
 **Acceptance Criteria:**
+- Pre-commit hook test: attempt to edit `.dc.html` → commit fails with clear message ("Design protos are read-only; edit in the hosted design service")
 - Access control test: pull operation verifies MCP token validity before writing
 - Secrets scan: narration scripts and exported PPTX files contain no hardcoded API keys, passwords, or PII
 
@@ -470,6 +479,7 @@ Herald reframes the deck problem as **four continuous moments** where the factor
    - Test: `git clone` time on clean repo, `git fetch` for active contributors (target: <30s each)
 
 2. **Design Tool Limitations**
+   - The design service's MCP read_file/write_files have size limits (testing required for complex prototypes)
    - Etagged protocol assumes stable cloud API (Design service must guarantee etag consistency)
    - Fallback: manual pull if cloud API is unavailable (graceful degradation)
 
@@ -521,6 +531,7 @@ FR-10 (Multi-Format Export)
 
 2. **Modernist Design System (Source)**
    - Input: Figma tokens (or canonical JSON), exported to `tokens.json`
+   - Status: Already defined; available in Sentinel project + Modernist Design project
    - Risk: Token drift if Figma is edited without exporting; mitigation = CI/CD gate checks token freshness
 
 3. **bmad-manticore (Video Production)**

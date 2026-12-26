@@ -21,7 +21,9 @@ import statements and packaging**, with the relationship fixed as
 Discovery context: the architecture spine had *deliberately deferred*
 "physical scaffold naming (scaffold root dir, Python package name)" to the
 A1 story spec — so this change fills a designated open slot before its
-owner story starts.
+owner story starts. No shipped code is affected (the only Wave-0 code
+artifact, the `conda_forge_atlas` contextual skill, is execution scaffolding
+outside the product package).
 
 ## 2. Impact Analysis
 

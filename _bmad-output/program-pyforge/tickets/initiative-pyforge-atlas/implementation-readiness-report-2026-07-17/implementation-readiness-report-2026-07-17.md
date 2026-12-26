@@ -87,6 +87,7 @@ The PRD carries no separately-numbered NFR list; NFR content is embedded in FR c
 
 ### Additional Requirements & Constraints
 
+- Execution-model constraints (binding, § 6.2): graduated autonomy; sequential loop (`max_parallel=1`); verify-first (loop never enters a wave whose gate doesn't exist); attended boundary events (B4, C1, D3, F1, G2); preconditions (hooks approval, worktree symlink bootstrap, keystone budget review B1/B2/F1).
 - CLAUDE.md Rule 1/2 integration: recipe/atlas-touching stories invoke `conda-forge-expert`; closeout CFE retro mandatory.
 - Frozen contracts: FR numbering, story IDs, § 12 out-of-scope boundary, exit-code enum {0,1,2,130}.
 - Open questions Q1–Q4, Q6, Q7 adopted at § 11 defaults, re-checked at gating waves; Q5 retired into FR-22.
@@ -147,7 +148,7 @@ tickets.toml enumerates NFR-1..NFR-12 (extracted from PRD/Spine) and binds them 
 
 ### UX Document Status
 
-Not found — and **N/A by design**, not a gap.
+Not found — and **N/A by design**, not a gap. Verified: no `*ux*` artifact in the planning folder. tickets.toml D-11 records the rationale: no UX spine pair exists for this data-pipeline effort; zero UX-DRs is correct.
 
 ### UI-implied analysis
 
@@ -195,6 +196,7 @@ All 32 stories restate spec § 9 ACs in Given/When/Then with the spec named as b
 ### E. Cross-artifact consistency (PM+Architect joint checks)
 
 - Epics ↔ Spine: all 23 ADs referenced by at least one story invariant list; Spine `binds` covers FR-1..22; Capability→Architecture map agrees with story placement (FR-20/21 in `vcs_health`, FR-19 in `vulnerability`, FR-16/18 terminal in `universal_sbom`).
+- Epics ↔ PRD: Q-gate table matches PRD § 8 (Q1–Q4, Q6, Q7; Q5 retired); execution modes match PRD § 6.1; B4 parity wording conflict resolved identically in both (D-3 = PRD § 6.1/addendum § 3).
 
 ### Findings
 
@@ -224,6 +226,7 @@ None.
 - Document set complete (PRD final + addendum; Architecture Spine final, 23 ADs; epics final, 32/32 frozen-ID stories; UX N/A by recorded design).
 - FR traceability 100% (22/22 FRs → stories, verified both directions); NFRs bound via epics NFR-1..12 + AD invariants; whole-migration ACs mapped via SM-1..SM-12 (D-14).
 - No forward dependencies; epic chain strictly backward; verify-first gate wiring consistent across all three artifacts.
+- All cross-artifact contradiction hunts came back clean (Q-gates, execution modes, parity-harness wording D-3, gate inventory).
 
 ### Critical Issues Requiring Immediate Action
 
@@ -241,6 +244,7 @@ OBS-1 wave-shaped epics (D-1, contract-mandated) · OBS-2 scaffold at A1 (D-12) 
 ### Recommended Next Steps
 
 1. Run `bmad-agent-po` keyed on the spec § 9 story IDs (D-2); reconcile D-6 (11th LOOP-S slot) against the spec § 13.4 drivability map during that run.
+2. Execute Wave-0 preconditions before story 0.1: hooks approval, live `bmad-groundtruth` re-check (+ trendshift Phase T status, D-15), worktree symlink bootstrap, keystone budget review (B1/B2/F1).
 3. Schedule the CIS two-spine specs (`DESIGN.md` + `EXPERIENCE.md`) ahead of D2, and carry OBS-3's B5→C1 follow-through check into the Wave-C boundary review.
 
 ### Final Note

@@ -32,7 +32,9 @@ evidence:
 - **Diff range:** `34cec70dd2..HEAD`; `34cec70dd2` is main at the Dream's read and the parent of the first chain
   commit `3f188dc7c1`, so no epic commit falls outside the range. 14 commits, no merges (`merge_count` 0,
   `merges_measured` 0). The working tree adds the uncommitted verify-round-2 fixes (Epic summary evidence list).
-- Each story spec's last Spec Change Log line records the branch review: six independent adversarial reviewers,
+- **Stories:** all 20 are `done` in the tracked ledger (the sprint ledger file lines 182-201)
+  and in each story spec's frontmatter. `sprint_status.py detect-epic --epic 67` on the tracked ledger:
+  `story_count` 20, `pending_stories` []. Each story spec's last Spec Change Log line records the branch review: six independent adversarial reviewers,
   findings fixed in two rounds, each round verified by a separate reviewer.
 - **Evidence inventory.** Available: the Spec (the initiative ticket lines 399-406 for HERALD-CAP-65 and HERALD-CAP-66, the `.memlog.md`
   close-out entries), `tickets.toml` § Epic 67 (lines 3154-3482), the twenty story specs and their Spec Change Logs, the
@@ -187,7 +189,9 @@ next one.
 22. **No new cross-station edge; the check stays clone-pure.** Source: `git grep` finds no `pyforge.<other station>`
     import in herald's `src`; `scripts/deck_currency.py` imports the standard library and `yaml` only (AD-24). It is
     1,097 lines, the `scripts/deck_facts.py` pattern (1,349); AD-24 sets no size bound. *Instance:* accept.
-23. *Instance:* accept.
+23. **Five decks moved to the archive and three design-system trees landed.** Source: `git_evidence.py`:
+    the archive folder of decks, 195 paths (+26,945), the five `presentations/<slug>` trees removed; `presentations/_design-systems`
+    137 paths (+11,605, Story 67.1 and its widened scope). *Instance:* accept.
 
 ## Behavior verification
 
@@ -214,7 +218,8 @@ Run by this retrospective on 2026-11-28, from the worktree root; exit codes read
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-herald-2026-11-12.md`, listed six prose actions:
+The Tier-3 feed carries no `action_items` key (read 2026-11-28), so nothing is
+addressable by id. The prior retro, `retro-pyforge-herald-2026-11-12.md`, listed six prose actions:
 
 | Prior # | Action | Landed? | Evidence | Status it argues for |
 |---|---|---|---|---|
@@ -269,7 +274,9 @@ closes the failing criterion; a human may then override to **accepted-with-open-
 
 ## Assumptions
 
-- The tracked ledger in this worktree carries all twenty, so `detect-epic --epic 67` was run on it: `story_count`
+- The epic was taken from the invocation (67), not auto-detected. `detect-epic --epic 67` on the Tier-3 feed
+  (which is backlinked to the primary checkout and was last updated
+  2026-11-10) returned `story_count` 0: the feed carries no Epic 67 key. The tracked ledger in this worktree carries all twenty, so `detect-epic --epic 67` was run on it: `story_count`
   20, `pending_stories` [], retro key `epic-67-retrospective` at `optional`.
 - The machine verdict is **rejected** on one failing declared criterion; no human decision was available.
 - `bmad-review` was not invoked: six independent adversarial reviewers read the full branch and two verify rounds

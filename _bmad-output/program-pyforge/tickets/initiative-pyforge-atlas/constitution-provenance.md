@@ -1,9 +1,11 @@
-> See that archived path for the original.
+> `AD-27`/`AD-25`/`AD-26` below carry the numbers of Atlas's architecture spine. `FR-n` below is the Unity Data Stack
+> PRD's own numbering, independent of the primary Spec's `FR-1`..`FR-22`.
 
 # Constitution provenance — the 14-Article requirement spine
 
 Source: `docs/intake/gists/spec-kit/constitution.md` v1.2.0 (ratified 2025-11-20; next-review 2026-02-20 — already
-overdue). Every Mandate in the Constitution traces to the FR that carries it, or to its disposition below.
+overdue). Full detail: § 14 of the Unity Data Stack section of Atlas's PRD
+([`prd-pyforge-atlas-2026-07-17.md`](prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md)). Every Mandate in the Constitution traces to the FR that carries it, or to its disposition below.
 
 ## Articles I–XIV — disposition
 

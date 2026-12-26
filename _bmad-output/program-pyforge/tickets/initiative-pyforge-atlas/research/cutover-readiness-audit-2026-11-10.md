@@ -53,6 +53,7 @@ NICE TO UPDATE
 - Subtree AGENTS.md (verified 2026-09-06): binding Spec path is archived; `tests/catalog/…`, `tests/fixtures/parity/`, `tests/fixtures/credentials/` do not exist; says fastmcp, code loads the official `mcp` SDK; `kedro-test` is now the full suite.
 - 86 of 109 `tests/…` citations inside the package point at the pre-`tests/unit/` layout; 123 `spec §` citations point at the archived intake spec.
 - SKILL.md: every line citation checked resolves; one scoped commit since. context-snippet and root AGENTS block list 11 of 13 tools.
+- Frame: 4 bullets; names the conda_forge_atlas contextual skill; silent on env, data root, flags, exit domain.
 - the initiative ticket:921,953,1064 still say "32 stories", "status: shipped", Story 25.3 "backlog". PRD/spine `updated` 2026-11-05 are 16–17 re-stamps; `currency_review` 2026-08-01/02.
 - `observability.py:84` PRODUCER URL path does not exist; the ledger header names its sync task under `-e local-recipes`; `tests/durations/pyforge-atlas.json` cited by CI is absent.
 

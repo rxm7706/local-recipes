@@ -85,8 +85,8 @@ This phase ran end-to-end unattended in a remote container (2026-07-17),
 one orchestrator + one subagent per stage, commit+push between stages, no
 human pauses. Recipe (any future Tier-2 intake):
 
-1. **Scaffold**: create `_bmad-output/projects/<slug>/{planning,implementation}-artifacts`
-   + Commit.
+1. **Scaffold**: create the initiative folder and `_bmad-output/projects/<slug>/implementation-artifacts`;
+   groundtruth note; spec `status: in-progress`. Commit.
 2. **PRD**: subagent invokes `bmad-agent-pm` (create → validate → fix) with the
    spec + analysis artifacts as inputs. Unattended rules: no elicitation
    pauses; open questions at the spec's recommended defaults; every
@@ -120,7 +120,9 @@ content was altered beyond the slug string; FR/story/AD numbering untouched.
 
 ## Addendum — Wave 0 complete (2026-07-17, attended)
 
-Evidence: SKF gates 100/100; 130-entry provenance map; independent
+Story 0.1 signed off by the owner: the `conda_forge_atlas` contextual skill forged via
+**bmad-module-skill-forge@2.0.1** (SKF provisioned per owner decision;
+install commit `b18cbb5`, artifact commit `6658049`). Evidence: SKF gates 100/100; 130-entry provenance map; independent
 fresh-agent battery PASS (all citations line-exact, negative probe
 correct); meta-tests 1009/0; drift-check green post-landing. Wave-0
 preconditions ledger recorded in the Tier-3 story file — sole open item:

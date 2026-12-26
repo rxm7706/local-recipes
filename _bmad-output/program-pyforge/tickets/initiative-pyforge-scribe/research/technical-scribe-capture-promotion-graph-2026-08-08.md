@@ -102,4 +102,5 @@ A third finding in the same pass was the same pattern on a different axis: `_EXC
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/retros/retro-scribe-2026-08-08.md` (the dangling-commit incident, the recurring bug class, action items — read in full)
 - `src/shared/packages/pyforge-scribe/src/pyforge/scribe/{capture,promote,compile,graph_store,recall,models,cli}.py` (shipped source, read in full; line references current at `d68187f4b3`-descended HEAD)
 - Git evidence: `91d3571f10` (dangling snapshot), `70673665d7` (recovery cherry-pick), `d68187f4b3` (PR #168 merge), `a53b5c581e` (Epic 2 review-findings fix), `ccecbf5f1c` (Story 1.5 seed promotion — the 1-of-2 outcome), PRs #296/#301 (epic merges)
+- Scribe's epic list of that day (FR inventory, ACs), `.claude/memory/README.md` (shipped schema doc), `docs/dreams/pyforge-scribe.md`
 - Live state: `.claude/memory/feedback/bmad-runs-cfe-retro.md`, the user-local auto-memory note of the same name (pointer stub, `promoted_date: 2026-08-07`), `pixi.toml` (env wiring; loop-approve-startup operator decision)

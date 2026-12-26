@@ -92,6 +92,7 @@ deps.dev is "a service developed and hosted by Google to help developers better 
 - [Libraries.io — Wikipedia](https://en.wikipedia.org/wiki/Libraries.io) — founding, Tidelift acquisition, 2022 snapshot figures (fetched 2026-07-25 via WebFetch)
 - `gh api repos/librariesio/libraries.io` — repo metadata: AGPL-3.0, not archived, last push 2026-07-06 (2026-07-25)
 - `gh api repos/google/deps.dev` — repo metadata: not archived, last push 2026-07-21 (2026-07-25)
+- Internal: `docs/dreams/pyforge-atlas.md`, `docs/dreams/pyforge-charter.md` § Atlas/Warden, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md` and its epics — Atlas's own shipped design, read for comparison, not as external evidence
 
 ---
 

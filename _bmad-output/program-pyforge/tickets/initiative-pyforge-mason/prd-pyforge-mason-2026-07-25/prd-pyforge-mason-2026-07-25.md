@@ -1359,6 +1359,10 @@ campaign skills, and `conda-forge-expert`, still the recipe skill.
   stations' and documents `pyforge mason recipe|package|environment|doctor` and `POST /stations/mason/mcp`, sending every
   recipe question to `conda-forge-expert`; `AGENTS.md`'s SKF block lists it, written only by `skf-export-skill`, and no
   test pins the block's skill count or the skill's version.
+- `mason-package` and `mason-environment` are hand-authored skills that walk the native crafts (`package build|ship`,
+  `environment lock|check`); `mason-feedstock-platform-expansion` and `mason-feedstock-failure-remediation` carry the
+  two feedstock campaigns, linking CFE's guides for the timeless workflow; each how-to under `docs/how-to/` links its
+  skill.
 - No `*.md` in the Mason skill tier (the four hand-authored skills with their `references/`, and the station skill)
   carries a CFE gotcha heading, a copied CFE fix sentence or a G-id CFE's `SKILL.md` does not define, and the station
   skill names every verb `build_parser()` registers; `pyforge-mason-test`'s meta-tests prove each check with a planted

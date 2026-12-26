@@ -13,7 +13,8 @@ log_only: [F10, F11, F12, F13]
 
 # Story 1.2 follow-up review — gate verdict: **FIX-NOW**
 
-Everything below was reproduced against **main as merged**, not read off the story spec.
+Reviewed against the Spec and `bridge-protocol.md` of `spec-design-code-bridge`, the architecture spine of 2026-07-25
+(AD-1..8), the epic list § Story 1.2, and the 15 Story-1.2 entries in `implementation-artifacts/deferred-work.md`. Everything below was reproduced against **main as merged**, not read off the story spec.
 
 **Headline.** The story's own quality is high — the port, FR-24 enforcement, credential
 discipline and the egress-deny harness are all better than the bar. The failure is in the
@@ -269,6 +270,7 @@ documented-only invariant.
 | AC clause | Verdict | Evidence |
 | --- | --- | --- |
 | `DesignTransport` protocol defined in `transport/base.py` with the exact 8-tool surface | **PASS** | `runtime_checkable` Protocol, keyword-only, 8 methods; `test_port_exposes_exactly_the_eight_bridge_tools` pins the set. Correct `get_design_prompt` → `get_claude_design_prompt` translation, asserted. |
+| `McpTransport` against `mcp>=1.28.1`, reusing the stored `/design-login` credential, exercised against a real remote call | **PASS in substance, NOT reproducible from main** | Recorded live proof 2026-07-25 (`initialize` → `serverInfo(name=…)`, `list_tools` → 23 tools incl. all 8, `get_claude_design_prompt` → 33,985 chars), kept re-runnable as `test_live_design_spike.py`. But per F2 the herald env on main has no `mcp`, so the documented command cannot pass today, and per F1 the suite that proved it is 17 tests short. |
 | Either verified spike outcome recorded | **PASS** | Primary path proven; spine's Deferred `mcp`-placement question struck through and closed in favour of `[package.run-dependencies]`; 1.3 correctly re-scoped to fallback. |
 | Returns only sanitized `claude.ai/design/...` URLs; any raw `serve_url` stripped at the boundary | **PARTIAL** | Envelopes and server-error text scrubbed; `PreviewRef` structurally cannot hold a `serve_url`. Prose channel exempt with an undisclosed deviation and a near-vacuous guard (F8); no positive URL-origin validation (F12). |
 

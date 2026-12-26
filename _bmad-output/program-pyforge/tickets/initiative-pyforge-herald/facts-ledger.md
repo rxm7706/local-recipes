@@ -38,6 +38,7 @@ not guessed.
 |---|---|---|
 | Fleet totals — stories, epics, and one pair of per-station rows on every deck | the ticket tree of every initiative the program holds (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`; the guild's counts in the fleet totals only) | `pyforge.core.ticket_tree.read_statuses`: each Story at its plan's `status`, a `built` Story in the total and never done, a `dropped` one in neither; an epic is done where its own file reads `done` |
 | Station package version | `src/shared/packages/pyforge-<station>/pyproject.toml` | `version =` |
+| BMAD core / bmad-loop versions | `pixi.lock` | the version segment of the single locked `bmad-method` and `bmad-loop` conda package (a row is omitted when the lock holds more than one) |
 | conda-forge-expert skill version | `.claude/skills/conda-forge-expert/SKILL.md` frontmatter | `version:` |
 | MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e pyforge-guild bmad-groundtruth` | JSON keys |
 | Dream status | `docs/dreams/<slug>.md` frontmatter | `status:` |

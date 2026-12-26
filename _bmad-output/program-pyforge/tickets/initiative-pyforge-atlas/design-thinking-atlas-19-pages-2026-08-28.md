@@ -131,7 +131,7 @@ Converged to 3 structural concepts that govern all 19 pages (rather than 2-3 ind
 
 ### Prototype Approach
 
-The "prototype" for a 19-page information-architecture spine is a full technical + behavioral page-by-page specification — low-fidelity in the sense that no pixel-level mockup or code exists, but complete in the sense that every page names its `PageDef` shape, its BSL model, its layout, and its persona/journey/edge cases, so Story 20.5 has nothing left to invent.
+The "prototype" for a 19-page information-architecture spine is a full technical + behavioral page-by-page specification — low-fidelity in the sense that no pixel-level mockup or code exists, but complete in the sense that every page names its `PageDef` shape, its BSL model, its layout, and its persona/journey/edge cases, so Story 20.5 has nothing left to invent. This is captured in full in the companion documents `DESIGN.md` (technical/visual: BSL model, source dataset, layout, key columns, `kind`) and `EXPERIENCE.md` (behavioral: persona, POV, journey, interaction, edge cases, success metric) in this same folder — this workflow run is their authoring source; they are not a separate improvised substitute.
 
 ### Prototype Description
 

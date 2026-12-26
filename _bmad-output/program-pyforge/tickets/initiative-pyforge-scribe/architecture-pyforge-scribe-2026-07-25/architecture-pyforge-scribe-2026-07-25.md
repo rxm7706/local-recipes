@@ -505,7 +505,11 @@ boundary of scribe, so no decision moves.
 ## Currency reconciliation — 2026-12-06 (scribe's part of the move to BMAD v7)
 
 *Chain-currency cascade (PRD -> arch), Epic 44.* FR-57, FR-58 and FR-59 are registered and FR-16 is amended in place
-(the PRD's section of this date). No decision moves. The resolver and the reader are local, so the compile and recall
+(the PRD's section of this date). No decision moves. The compile still rebuilds a derived read-model from named surfaces
+(AD-1): the planning surfaces change where they are read from, the v7 ticket tree in place of the earlier store's
+planning folders, and the read goes through the one store-path resolver and ticket-tree reader of `pyforge-core`, a
+package scribe already depends on, so no port, adapter or store is added and the `GraphStore` port does not move (AD-5).
+The resolver and the reader are local, so the compile and recall
 still make no network call (AD-6). Recall still returns a cited answer or "no grounded answer found" (AD-8), and a
 scope still filters by citation prefix. The estate catalog changes its sources and not its shape: it still derives and
 never decides. The team-memory test reads `.claude/memory/` and writes nothing. Re-pointing or archiving a record is a

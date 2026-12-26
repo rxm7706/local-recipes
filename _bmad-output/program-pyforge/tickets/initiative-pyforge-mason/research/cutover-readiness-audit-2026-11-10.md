@@ -65,7 +65,8 @@ Root `R` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes`. `SPE
 ### Evidence
 | Finding | path:line | V/I | How |
 |---|---|---|---|
-| Campaign closed, mirrors retired | `…/spec-pyforge-mason/campaign-state.yaml:82,85,551,683` | V | read |
+| CFE "Spec" is a stub | the archived Spec file of `spec-packaging-factory`, lines 1-30 | V | read |
+|  Campaign closed, mirrors retired | `…/spec-pyforge-mason/campaign-state.yaml:82,85,551,683` | V | read |
 | Duplicate MASON-CAP-14..27 | `SPEC:88-153`, `688-740` | V | grep |
 | Dead path | `SPEC:697` | V | `ls` |
 | Presenton blocked but shipped | `SPEC:572,626-641` | V | read, `ls recipes/` |

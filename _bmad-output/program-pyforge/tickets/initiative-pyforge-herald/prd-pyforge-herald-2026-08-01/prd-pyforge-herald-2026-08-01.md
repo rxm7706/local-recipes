@@ -13,7 +13,9 @@ type: prd
 
 > **Consolidated 2026-08-02.** This PRD is now the single canonical PRD for the `pyforge-herald` station (explicit,
 > same-day user override of the keep-chains-separate convention). The content through "## Metadata" below is unchanged
-> from its original 2026-08-01 authoring. Its source Spec (`spec-herald-moments-2-4`) and Architecture
+> from its original 2026-08-01 authoring. Herald's Moments 2–4 PRD (`prd-herald-moments-2-4-2026-08-02`) is folded in
+> verbatim below as `## Satellite: Herald's Proclamation Surfaces — Moments 2–4`. Its source Spec
+> (`spec-herald-moments-2-4`) and Architecture
 > (`architecture-herald-moments-2-4-2026-08-02`) are likewise folded into this station's single Spec and Architecture
 > — see those documents for the equivalent notes.
 
@@ -95,6 +97,7 @@ Herald is the factory's **voice and visual surface**. Invisible engineering is f
 - ✓ Build outputs gitignored (regenerable in <5s for HTML, <60s for video)
 
 **Quality & Rendering**
+- ✓ All 9 HTML decks render without error; `retired-console-check` passes
 - ✓ All 9 PPTX files open and edit in Microsoft PowerPoint; fonts/colors/layouts preserved
 - ✓ All infographics render as inline SVG (zero `.png`/`.jpg`)
 - ✓ All decks follow six-act structure with ~28 slides, 90KB+ class, inline SVGs
@@ -456,6 +459,8 @@ Herald is the factory's **voice and visual surface**. Invisible engineering is f
 - **PRD Created**: 2026-08-01
 - **Status**: Draft (ready for architecture → epics decomposition)
 - **Project**: pyforge-herald (Tier 2: Moment 1 Orchestration)
+- **Spec Source**: `initiative-pyforge-herald.md` (capabilities HER-4..HER-10)
+- **Dream Source**: `docs/dreams/pyforge-herald.md`
 - **Reviewer**: (pending)
 
 ---
@@ -868,6 +873,8 @@ Herald is the factory's unified voice. The Four Moments ensure every idea is arg
 
 ## Appendix: References
 
+- **Spec source**: [`initiative-pyforge-herald.md`](../initiative-pyforge-herald.md) (capabilities HER-11–HER-13; design system and patterns under Moment 1's)
+- **Epic breakdown**: [`tickets/tickets.toml`](../tickets/tickets.toml) (story dependencies)
 - **Herald v0.1.0 CLI**: existing codebase (entry point for extension)
 
 <!-- END verbatim prd-herald-moments-2-4-2026-08-02/prd.md -->
@@ -1170,6 +1177,8 @@ this PRD's same-day re-stamp for HERALD-CAP-53. Reconciled the same day. The FRs
 following `one-chain-per-station`'s rule that the PRD is the Spec's decomposition, never an
 independent namespace.*
 
+**What moved in the Spec.** The Dream's 2026-09-28 (night) entry triaged an intake that proposed python-pptx bytes in
+a PostgreSQL `BYTEA` column, a CORS-open Django stream and a PPTXjs viewer.
 The need behind it is smaller: people inside the enterprise airgap read a deck in the browser
 without PowerPoint, from the django-herald portal and from an internal GitHub Enterprise Pages
 site, and git stops being the only place the exports live. The operator ruled three things on
@@ -1756,6 +1765,9 @@ unchanged. `updated:` bumped.
 *AMENDED: chain-currency cascade (spec → PRD) for HERALD-CAP-65 and HERALD-CAP-66 (minted), the capabilities amended and retired
 with the Design bridge, Epic 67. Same-day reconcile; each requirement derives from its capability.*
 
+A read of every herald output against main `34cec70dd2` on 2026-11-28 found the station decks' prose behind the tree
+and their facts last derived 2026-10-14 (the station Dream's 2026-11-28 entry), and the hosted design service, herald's
+editing surface, closes on 2026-12-14.
 The operator ruled the same day: the decks, posters and herald's docs pages state the present, the repository is the
 only source ("Repo-first"), a repeatable refresh, a check on the laptop and in an operator-owned cloud routine,
 artifact edits merged by hand, and everything in one pull request. `spec-pyforge-herald` minted HERALD-CAP-65
@@ -1810,7 +1822,8 @@ deck or herald docs page may say or how it is kept current.
 - Every presentation is tracked sources under `presentations/<slug>/`; no deck README carries a `## Design project`
   section, and the `deck seed`, `pull`, `push`, `watch` and `status` verbs, `transport/`, `bridge.py` and the bridge
   state leave the tree (CAP-4 retired). Story 67.3.
-- Stories 67.1, 67.2.
+- The repository holds the Design-only files herald keeps, and `presentations/` holds none of the five decks no station
+  carries (HERALD-CAP-23). Stories 67.1, 67.2.
 
 **FR-16.6: Each deck's facts carry the structural rows the currency check reads** ← HERALD-CAP-15, HERALD-CAP-66
 - Every station deck's `facts.yaml` carries `guild_stations`, its station's verb or duty list as recorded from
