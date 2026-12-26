@@ -5,7 +5,7 @@ sources:
   - docs/dreams/django-kedro.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t3-publishing-channels.md
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # How to plan and build a pyforge product
@@ -51,8 +51,9 @@ The operator, 2026-12-25: "Fix all blockers, make the entire product buildable f
 deep later releases must be planned before the first release starts building, of three offered the operator chose
 "Outline only", whose line read "Later epics and shaping decisions now; their Stories at each revisit".
 
-So a plan has two levels. **The wording of the lines below is the lead session's reading of those words and awaits
-the operator's word.**
+So a plan has two levels. The wording of lines 1 to 7 is the lead session's reading of those words, which the operator
+approved on 2026-12-25 ("Approve and merge"). Lines 4 and 7 have since been tightened; those changes, lines 8 and 9, the
+list below and this change's edits to the test rules await the operator's word.
 
 ### Level 1: the first release is ready to build
 
@@ -63,10 +64,16 @@ Building starts when every line holds, and the first release is then locked.
 | 1 | The release's scope is frozen: its epics and Stories are listed, and something new goes to a later release unless the operator says otherwise | Each of its epics names the release; the approval of line 6 names the commit, and a Story added after it cites the operator's word |
 | 2 | The PRD, spine, design system, test design and Stories cover the release. The PRD, press release, naming study, spine, design system, test design and Stories each have a review file that names what it read, and every finding has an outcome | The review files exist; each finding has an outcome |
 | 3 | At least one Story each covers the release's gates, its rehearsal by hand and its publication | Count them on the board |
-| 4 | Every Story names its check and what passes it (an exit code, or a signed record a command checks), says how a test is shown failing, and waits on the Stories it uses | Read each Story |
+| 4 | Every Story names its check and what passes it (a command and its exit value, or a signed record a command checks), says how a test is shown failing, and waits on the Stories it uses | Read each Story |
 | 5 | No Story of the release is blocked, no open question of the Dream, PRD or tickets stops one from starting, and every `unknown` names who answers it | List every `unknown` and open question with its answerer; no result file of a release Story reads `status: blocked` or carries a `blocked_reason` |
 | 6 | The operator has approved every Story of the release, and approves a Story again when its wording changes | The ruling in the product's Dream names the commit approved, and no Story's wording differs from it |
-| 7 | It follows this page's rules and steward's pattern, and each exception is named | A review walks each rule |
+| 7 | It follows this page's rules and steward's pattern, and each exception is named, in the operator's approval | A review walks each rule |
+| 8 | It carries [what every first release carries](#what-every-first-release-carries), or names the exception | A review walks the list |
+| 9 | A reader who wrote none of it has compared it with this page and with each other product, and the operator has chosen what to fix | The ruling in the product's Dream names what was compared and what the operator chose to fix |
+
+Building then starts on one yes of the operator's for each release. Asked how the session that builds may start Story
+builds, the operator chose "Per release go-ahead", whose line read "One yes per release; it dispatches that release's
+Stories itself". A publication, a tag or a repository setting still takes its own yes.
 
 ### Level 2: the whole product is planned
 
@@ -77,6 +84,86 @@ This runs beside building.
 - A later release's Stories, its test design and its detail are finished at its revisit, before its first Story. Stories
   already written stay.
 - A finding about a later release delays the first one only if the first would have to be rebuilt.
+
+## What every first release carries
+
+On 2026-12-25 a reader who wrote neither plan compared each product's first release with this page and with the other
+product. Asked how much to fix before building, the operator chose "Everything listed" for each. What follows comes
+from those lists and from lessons the products' sessions sent. **The wording is the lead session's reading of those lists and awaits the operator's
+word.**
+
+### Gates and signed records
+
+- Every gate of a release is some Story's work, and one command runs them all and exits 0.
+- What a gate reads is a file in the product's folder: the list of numbered lines with the PRD version it came from, the
+  risk register, the waivers, the signed records. The gate's Story names them, and the gate fails when the list and
+  that PRD version differ.
+- A gate judges the risks of the release it gates. A later release's untested risk does not fail it.
+- The list of ways to reach green without judging covers the gate itself: a sandbox that confines nothing, a lane
+  nothing starts, an empty lane, a line or a risk left out of the list, a row not run, a job not yet run, a record an
+  agent wrote. Each has a test that fails, except a record an agent commits under the operator's name, which is a stated
+  limit.
+- A signed record is a dated file committed by the operator, and the gate checks the commit's author. The limit is
+  stated: an agent session on the operator's machine commits under the operator's name, so this check cannot tell the
+  two apart.
+- A record speaks for the code that is released: the gate fails unless the record's commit is an ancestor of the release
+  with the product's source and lock unchanged, or a dated waiver says why.
+- A check that one machine cannot run (several systems, a sandbox) names its jobs, and publication needs them.
+- A trial leaves a record the gate reads, not only its builder's result file.
+- A Story that writes a record a gate reads comes before the gate's Story, and the rehearsal before the publication.
+- A Story that needs a machine or an account a dispatched session lacks says who provides it, how the session reaches
+  it and who runs it.
+
+### Stories
+
+- A check is a command with its exit value, or a signed record. A test scenario's id alone names no check.
+- A Story built before the command that would check it says how its tests assert the result until then.
+- Nothing the release waits on is missing: a Story that another unit owes exists before the release is locked.
+- Every trial belongs to a release, and every epic names the release it belongs to.
+- The order of Stories is the order in their `tickets.toml`, not their numbers. A Story that a workflow run proves is
+  dispatched with `--hold-landing`.
+
+### What a user meets
+
+- The design gives the words and the exit or status for a usage error, an unexpected error, an interruption, a broken
+  pipe and a failed write; a web service also for its server error page, its error body and an interrupted installer.
+- Text from outside the product (a repository's files, another process's output) has its control characters escaped,
+  NUL and invalid UTF-8 handled and the output encoding set, each with a fixture.
+- A Story owes the first steps, the settings, what a green result does not mean, what the product does not protect
+  against, and the release notes, before the first publication.
+
+### Publication
+
+- The release workflow runs once without publishing before the first real tag, and an attestation is checked where one
+  is made.
+- Only the publishing job can publish: actions pinned by commit and a tag ruleset that covers the product's tags
+  (`pyforge-knowledge-packs` also names a required reviewer). The repository settings for these are the operator's act.
+- There is a way to withdraw a bad release and to install the next one over it, and a re-run after an interrupted
+  install recovers.
+
+### Security and supply chain
+
+- A security report address stands before the first code Story. Both products take GitHub private reports and answer
+  within 14 days.
+- Dependency floors are set and tested. A Story runs a dependency licence rule, a vulnerability scan and a static scan.
+- A web service has a rule against cross-site requests, its test, and a lifetime for a sign-in.
+
+### Landing and testing
+
+- A Story's landing runs the product's own tests, not only the suite of the station that plans it. Whoever merges reads
+  that the product's own job ran: a dispatched landing does not check this today, since it waits only for the check runs
+  that exist. Checking it there needs a change in marshal, which no Story holds yet.
+- The product's tests run in a job of their own when its folder changes, and the repository's actions policy allows
+  its workflows (the operator's act).
+- The marker that ties a test to a line, an invariant and a priority is fixed before the first code.
+- A risk of score 6 or more names the test or the Story that closes it; a gate that passes falsely, a bad publication and
+  hostile input each have a risk.
+
+### The hand-off
+
+- One file says how to start: the first Story and its command, what the operator owes and by when, the open questions,
+  and what waits for a later release.
+- Every ruling stands word for word in the product's Dream and is carried into its documents and Stories.
 
 ## After each release
 
@@ -101,6 +188,9 @@ On 2026-12-25 they still waited on each other, and this is not solved:
   one moves it; and steward's ticket, memlog and Dream. A unit kept in another station's ticket, as `knowledge-packs` is
   in scribe's, shares less.
 - The estate's shared rules, such as the flag exemption a product's Stories carry, change for both at once.
+- Heavy test runs in one worktree may fail another's gate: on 2026-12-25 two lanes of a full gate failed and passed
+  alone, and load is the likely cause, not a proven one. Proposed, not ruled: treat such runs as a gate, one at a time.
+- The repository's `.gitignore` drops every new `pixi.lock`, so a product's own lock needs an exception.
 
 Proposed, and not ruled: keep a product's lines out of the ticket that holds the shared rules, and point a baseline at a
 heading or an id and not at a line number.
@@ -128,8 +218,10 @@ heading or an id and not at a line number.
 - A test names the line it covers (`E05-L01`) or the invariant (`INV-7`). A gate finds a passing test or a signed record
   for every numbered line in scope and every invariant.
 - Each gate is a command that exits 0, or a signed record a command checks: a person's walk or session with its commit,
-  date, steps and result.
-- A waiver has a reason, an owner and an expiry. No open risk of score 9.
+  date, steps and result, committed by the operator ([gates and signed records](#gates-and-signed-records)).
+- A waiver has a reason, an owner and an expiry. A person's walk may be waived for want of hardware, on the operator's
+  word (ruled for the workbench's screen-reader walks, its ruling 109). No open risk of score 9 among the risks of the
+  release being gated.
 - **Every way to reach a green result without judging needs a test that fails.** List the ways and give each a row.
 - Every refusal comes before the first write.
 - No test sleeps for a fixed time. A new test is shown failing with its change reverted.
