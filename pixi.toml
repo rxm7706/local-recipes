@@ -1692,7 +1692,7 @@ description = "Detector (doctor Story 86.3, DOCTOR-CAP-112; operator ruling 2026
 cmd = "python -m pyforge.doctor.sources policy-enforcers"
 
 [feature.guild-tasks.tasks.dream-chain-check]
-description = "Detector: the Dream-to-Code operating model holds — INV-0 every Spec declares owner-dream, INV-1 every Dream has a Spec (no status exempt), INV-2 the chain lives in the owning Smith's project, INV-3 the 6.10 sharded build tree. Rolls findings up BY OWNER, which is the accountability unit. Exits non-zero; the findings ARE the migration backlog."
+description = "Detector: the Dream-to-Code operating model holds — INV-0 every Spec declares owner-dream, INV-1 every Dream has a Spec (no status exempt), INV-2 the Spec sits in its owner's initiative, INV-3 each station's initiative holds its PRD folder, its architecture folder and its tickets.toml. Each finding names its owner, which is the accountability unit. Exit 0 holds / 2 a violation. Contract: _bmad-output/EXEMPLAR-STANDARD.md."
 cmd = "python -m pyforge.doctor.sources dream-chain"
 
 [feature.guild-tasks.tasks.dreams-hygiene-check]
@@ -1732,7 +1732,7 @@ description = "Detector: the eight station planning spines are CURRENT -- the CA
 cmd = "python scripts/chain_currency_sweep_check.py"
 
 [feature.guild-tasks.tasks.governance-currency]
-description = "Detector: every skill, script and path named in the governance documents (AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/*.mdc, docs/reference/test-charter.md, docs/reference/agents-md-on-trigger.md) still resolves. Story 32.6 / spec-fleet-consistency-standard CAP-6 -- INV-4's argument applied to the prose that governs the detectors. A name resolves as a skill, a script or a pixi task/dependency, all derived from the tree; deliberate historical citations are exempted only by an explicit governance-currency:ignore-start/end marker, never a heuristic. scope=repo. Exit 0 clean / 1 findings / 2 could-not-run. Flags: -- --json, -- --file <path>."
+description = "Detector: every skill, script and path named in the governance documents (_bmad-output/EXEMPLAR-STANDARD.md, AGENTS.md, CLAUDE.md, GEMINI.md, .github/copilot-instructions.md, .cursor/rules/*.mdc, docs/reference/test-charter.md, docs/reference/agents-md-on-trigger.md) still resolves. Story 32.6 / spec-fleet-consistency-standard CAP-6 -- INV-4's argument applied to the prose that governs the detectors. A name resolves as a skill, a script or a pixi task/dependency, all derived from the tree; deliberate historical citations are exempted only by an explicit governance-currency:ignore-start/end marker, never a heuristic. scope=repo. Exit 0 clean / 1 findings / 2 could-not-run. Flags: -- --json, -- --file <path>."
 cmd = "python scripts/governance_currency_check.py"
 
 [feature.guild-tasks.tasks.chain-layers-audit-check]

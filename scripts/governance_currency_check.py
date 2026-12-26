@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Detector: the governance documents' own references still resolve.
 
-The documents that define how this factory works — `AGENTS.md`, `CLAUDE.md`,
-`docs/reference/test-charter.md` and the rest of the list below — name skills, scripts and
-paths. A name that stops existing sends a reader to run what is not there, and no reader
-reports it, so this check does.
+The documents that define how this factory works — `_bmad-output/EXEMPLAR-STANDARD.md`,
+`AGENTS.md`, `CLAUDE.md`, `docs/reference/test-charter.md` and the rest of the list below —
+name skills, scripts and paths. A name that stops existing sends a reader to run what is
+not there, and no reader reports it, so this check does.
 
-This is INV-4's argument applied to prose: the instruments that enforce the model must
+This is that standard's INV-4 applied to prose: the instruments that enforce the model must
 themselves be inside it. A governance document is an instrument.
 
 What is checked, and only what can be checked mechanically:
@@ -61,6 +61,7 @@ from pyforge.core import planning_store  # noqa: E402  (sys.path must be set up 
 # The governed documents. A document that does not exist is itself a finding —
 # never a silent skip, which is how a "clean" run could mean "read nothing".
 _DOCUMENTS_STATIC = (
+    "_bmad-output/EXEMPLAR-STANDARD.md",
     "AGENTS.md",
     "CLAUDE.md",
     "GEMINI.md",
