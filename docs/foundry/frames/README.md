@@ -7,18 +7,13 @@ and must not appear here.
 ## A Frame is a pointer, not a seed (operator ruling 2026-11-10)
 
 The seed is the Dream, the station's initiative ticket and that ticket's
-`.memlog.md`, with the memlogs archived before the move (`archive/**/.memlog.md`)
-(operator ruling 2026-12-07 (as); the 2026-11-10 ruling 1 of
-`docs/dreams/pyforge-unifying-strategy.md` § Realization log named the Dream and
-the Spec's memlog before the move folded each Spec into its initiative). A Frame
-points at the seed and never stands in for it. Each station Frame carries three
-`` - Seed: `<path>` `` lines, its station Dream (`docs/dreams/pyforge-<station>.md`),
-its initiative ticket and that ticket's `.memlog.md`; one `- Derived: ` line naming
-the companions derived from them, `contract.md` (steward adds `oracle-map.md`);
-and one `- History: ` line naming its archived v6 `SPEC.md`, which is history and
-not seed. A derived or archived file is never named on a `Seed:` line, and
-`frame-preflight` fails on a pointer path that does not exist (steward Story
-165.7). The rule lines a Frame keeps are few; the full surface is the one
+`.memlog.md` (operator ruling 2026-12-07 (as)). A Frame points at the seed and
+never stands in for it. Each station Frame carries three `` - Seed: `<path>` ``
+lines, its station Dream (`docs/dreams/pyforge-<station>.md`), its initiative
+ticket and that ticket's `.memlog.md`, and one `- Derived: ` line naming the
+companions derived from them, `contract.md` (steward adds `oracle-map.md`). A
+derived file is never named on a `Seed:` line, and `frame-preflight` fails on a
+pointer path that does not exist (steward Story 165.7). The rule lines a Frame keeps are few; the full surface is the one
 `contract.md` lists.
 
 A (`rxm7706/local-recipes`) writes these nine Frames, like every Dream, Spec and
