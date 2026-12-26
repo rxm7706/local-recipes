@@ -567,7 +567,7 @@ which the Spec's Success sentence for DOCTOR-CAP-9 still carries; the independen
   station cannot alter the judgement. This is the FR's load-bearing half: the finding is worth nothing if
   Marshal can change what counts as passing.
 
-*Grounding: on 2026-08-08 one `sprint-ledger-sync` run destroyed 96 `done` markers
+*Grounding: on 2026-08-08 one run of the ledger sync destroyed 96 `done` markers
 across four stations and reported success. All three guards written in response live
 in Marshal's own surface, which §6 forbids as sufficient.*
 
@@ -601,8 +601,7 @@ authority to be the final word on itself.
 - `doctor check` remains inside **SM-C1 (5.0s)** after the additions — measured, not
   assumed.
 
-**Non-goals:** Marshal's pre-write guards are not removed. `promote_sprint_status.py`
-keeps refusing regressions; `--project` scoping stays. Two layers, not a transfer.
+**Non-goals:** Marshal's pre-write guards are not removed. Two layers, not a transfer.
 
 *Grounding: measured 2026-08-08. `scripts/spec_surface_allowlist.txt` carried a blanket
 `scripts/**` exemption whose stated reason named 2 detectors; the directory had grown to
@@ -1392,7 +1391,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 

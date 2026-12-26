@@ -83,7 +83,7 @@ headers/story Given-When-Then, Canopy + Operating-model obligations, Currency
 validation notes). Cross-checked against the as-built package:
 `src/shared/packages/pyforge-doctor/` (pyproject.toml, `sources/` module listing —
 15 modules incl. `bmad_method.py`; 61 test files across `tests/unit/` and
-`tests/meta/`) and `sprint-status-ledger.yaml` (113 stories; Epics 1–19 done,
+`tests/meta/`) and the sprint ledger (113 stories; Epics 1–19 done,
 **Epic 20 — Stories 20.1–20.3/20.5 `backlog`, 20.4 `blocked`** — the one
 undelivered surface).
 

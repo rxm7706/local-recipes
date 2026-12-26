@@ -713,7 +713,7 @@ the four axes, the frozen 7-rung lattice and `{0,1,2,130}` exit domain, the
 `ComplianceReport` at schema 1.1.0, waivers/baseline, the fix-PR actuator — matches the
 shipped package (2026-08-08 technical research re-measured it; nothing in the FR text
 required correction in this pass). All 31 v1 stories plus the ten post-v1 stories below
-read `done` in `sprint-status-ledger.yaml` (2026-08-26).
+read `done` (2026-08-26).
 
 **What grew beyond this PRD — governed by the 2026-08-22 specs + `tickets.toml`, not
 retrofitted into the FR text above:**
@@ -770,7 +770,7 @@ memlog moved 2026-09-07 for a CI/hygiene-sweep bug fix; this PRD had not moved s
 as-built `pyforge.warden.tea_advisory` module.*
 
 **Epic 11 — two advisory lenses beside the gate** (both stories `done`,
-`sprint-status-ledger.yaml`, 2026-09-07): `bmad-os-review-pr`/`bmad-os-findings-triage`
+2026-09-07): `bmad-os-review-pr`/`bmad-os-findings-triage`
 (Story 11.1) and TEA's `tea-test-review` (Story 11.2) are now warden-wielded advisory
 lenses, per `spec-bmad-suite-lifecycle` CAP-3/CAP-4. Both stay inside the FR20/J9 verdict
 contract this PRD already states: a lens produces `warn`-severity findings only, never
@@ -908,7 +908,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 
