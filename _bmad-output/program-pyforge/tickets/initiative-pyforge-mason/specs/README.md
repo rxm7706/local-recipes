@@ -1,15 +1,5 @@
-# pyforge-mason — story specs (tracked, durable)
+# pyforge-mason — `specs/`
 
-Per-story specs live here, **tracked in git**, not in gitignored
-`implementation-artifacts/`. In a spec-driven build the spec *is* the
-contract — see `CLAUDE.md` § *Spec-driven, framework-neutral layout*, "Story
-specs are durable (tracked), NOT Tier-3." After a story merges, its spec is
-promoted from the run's `implementation-artifacts/` into this directory and
-committed here as the source of record.
-
-**Status (2026-08-10, Phase 1 audit):** all 10 done stories (Epic 1
-complete; Epics 2-5 backlog, 28 stories) have a spec here — the 2026-08-08
-claim of "no promotion gap" was false: specs 1-5..1-10 lived only in
-gitignored Tier-3 and were promoted by the audit (the warden-loss failure
-mode, caught before a teardown could eat them).
-
+This folder holds no story record. A Story's record is its plan or result file, beside its entry:
+`../tickets/epic-<slug>/tickets/story-<slug>-plan.md` or its `-result.md` twin. The rule is in
+[`_bmad-output/EXEMPLAR-STANDARD.md`](../../../../EXEMPLAR-STANDARD.md) § *The initiative folder in detail*.

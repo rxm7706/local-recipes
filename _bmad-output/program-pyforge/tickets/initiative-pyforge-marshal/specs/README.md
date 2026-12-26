@@ -1,16 +1,10 @@
-# pyforge-marshal — story specs (tracked, durable)
+# pyforge-marshal — `specs/`
 
-Per-story specs live here, **tracked in git**, not in gitignored
-`implementation-artifacts/`. In a spec-driven build the spec *is* the
-contract — see `CLAUDE.md` § *Spec-driven, framework-neutral layout*, "Story
-specs are durable (tracked), NOT Tier-3." After a story merges, its spec is
-promoted from the run's `implementation-artifacts/` into this directory and
-committed here as the source of record.
+A Story's record is its plan or result file beside its entry in [`../tickets/`](../tickets/), as
+[`_bmad-output/EXEMPLAR-STANDARD.md`](../../../../EXEMPLAR-STANDARD.md) § *The initiative folder in detail* says. This
+folder holds only the files below, each belonging to one Story.
 
-**Status (2026-08-08):** all 50 done stories (of 86 total; Epics 1-6 shipped,
-7-9 backlog) have a spec here — no promotion gap.
-
-This directory also holds Dream-level Specs for Marshal-owned satellite Dreams
-(`spec-<dream-slug>/SPEC.md`, distinct from the per-story `spec-<epic>-<story>-...md`
-files above) — e.g. `spec-artifact-console`, `spec-loop-home-fleet-refresh`,
-`spec-dashboard-project-path-derivation`.
+| File | What it is | Story |
+|---|---|---|
+| [`spec-33-3-the-layers-are-enabled-on-factory-loop-or-loop-is-declared-a-two-layer-engine.memlog.md`](spec-33-3-the-layers-are-enabled-on-factory-loop-or-loop-is-declared-a-two-layer-engine.memlog.md) | the implementation ruling on the wire layer | [plan](../tickets/epic-token-economy-in-effect/tickets/story-the-layers-are-enabled-on-factory-loop-or-loop-i-plan.md) |
+| [`spec-44-1-marshal-watch-ports-the-operators-ritual-into-a-real-cli-verb.memlog.md`](spec-44-1-marshal-watch-ports-the-operators-ritual-into-a-real-cli-verb.memlog.md) | the build note for `marshal watch` | [plan](../tickets/epic-the-operator-stops-re-pasting-the-status-prompt/tickets/story-marshal-watch-ports-the-operator-s-ritual-into-a-plan.md) |
