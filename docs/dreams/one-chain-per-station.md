@@ -281,11 +281,13 @@ console and reader had to filter them apart.
 
 **The rulings (operator, 2026-09-29).**
 
-1. Nothing is deleted: every move is a `git mv`.
+1. **A retired artifact is removed, and git keeps it** (as amended by the
+   operator's ruling of 2026-12-26 on the archive: "Delete it
+   (Recommended)").
 2. **A fold is complete, and carries no banner.** A satellite's whole body
    goes, verbatim, into a dated section of its station Dream, with its
-   headings demoted one level. A Dream is live in `docs/dreams/` or
-   archived under `archive/`, never both.
+   headings demoted one level. The satellite's file is then removed: a
+   Dream is live in `docs/dreams/` or it is gone.
 3. **Scope and order.** Dreams first. Then the absorbed and archived Spec
    folders, each moving with its memlog and every companion. Then
    `docs/intake/`, which keeps only its README (the inbox rule stays), and
@@ -293,11 +295,8 @@ console and reader had to filter them apart.
    is unfinished, so it is carried into Mason's chain before its file
    moves.
 
-These amend two lines of the 2026-09-17 section above. "Absorbed Spec
-folders stay pointers plus memlog plus companions" now means they stay
-that way under `archive/`. CHAIN-STANDARD §7 item 4 (the banner) and §10
-lesson 44 are superseded. "Do not reset or un-archive" stands: a moved
-Dream is still archived.
+These amend the 2026-09-17 section above: an absorbed Spec folder goes
+with its fold, and no banner stands in its place.
 
 **How it lands.** This Dream entry and Spec CAP-11 state the rule, and
 CHAIN-STANDARD §7 and §11 carry it. The mechanism comes next, as Stories:

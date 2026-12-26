@@ -2887,8 +2887,9 @@ after BMAD-METHOD 6.12.0 (released 2026-09-04) and the 2026-09-05 refresh:
   name-collisions ×3 (unchanged), plus the G109 renumber hazard (manticore
   GitHub tag 1.0.1 vs recipe 3.1.0.dev0; eval-quality tag 0.1.0 vs
   0.2.0.dev0).
-- Doctor's core drift check is the only signal today (it warns 6.11.0 <
-  6.12.0). Relayed to steward's deferred-work ledger, not minted as a CAP.
+- **One hole in "the whole pipeline's truth".** For the installer-tree class (`bmad-method`) the `installed` stage reads
+  the pixi env's conda-meta, not what is applied in the tree, so pipeline-truth reads all-green while a core upgrade is
+  still unapplied. Doctor's core drift check is the only signal (it warns when the applied version is below the floor). Relayed to steward's deferred-work ledger, not minted as a CAP.
 
 ## Whose job this is
 
@@ -3671,7 +3672,8 @@ captured in the same investigation, not directly dependent on this one)
 
 ## Realization log
 
-- Deliberately flagged as the least evidence-backed of the three: no local incident, no existing
+- **2026-08-14** — Dream captured, with two others, while evaluating a sibling org's dream catalog for PyForge fit.
+  Deliberately flagged as the least evidence-backed of the three: no local incident, no existing
   partial tooling, no documented pain point — captured because the gap is plausible and the
   sibling org's shape is a reasonable starting blueprint, not because anything has been bitten by
   its absence yet. Ownership assigned to Steward, matching the source dream's own label and
@@ -6366,7 +6368,8 @@ this audit by hand:
 
 ## Realization log
 
-- Scoped down hard from the source dream's multi-repo `.code-workspace` shape to a single-repo
+- **2026-08-14** — Dream captured, with two others, while evaluating a sibling org's dream catalog for PyForge fit.
+  Scoped down hard from the source dream's multi-repo `.code-workspace` shape to a single-repo
   scratch-worktree lifecycle, grounded in this session's own directly-observed repetition (a
   dozen-plus hand-run `git worktree add`/`remove` cycles across landing passes, no tool wrapping
   any of it). Ownership investigated rather than assumed: Marshal's `marshal init` is explicitly
@@ -9977,7 +9980,8 @@ memlog.
 - **CAP-196, a BMAD move on v7 is a change of pinned refs, judged before and after.** The pin and its policy row
   lift in the change that installs v7; the upgrade duty's pre-flight, apply and verification gate read a v7 tree;
   a parked loop home is counted, not failed. Stories 164.5, 165.1, 165.2 and 165.3.
-- Stories 165.4, 165.5, 165.6, 165.10 (steward's own skill and persona) and 165.11 (the readers no other Story
+- **CAP-197, every tracked file names the planning store's own paths.** Steward's duties on the ticket tree, and the
+  tests, skills and persona files of atlas, mason and warden. Stories 165.4, 165.5, 165.6, 165.10 (steward's own skill and persona) and 165.11 (the readers no other Story
   owned).
 - **CAP-198, the Frames, the foundry seed and the capability ledger name what the v7 store holds.** Story 165.7.
 - **CAP-199, the cutover has an order, and the way back is run before it is needed** (ruling (d)), and, before the
@@ -11428,7 +11432,6 @@ Stories 44.8 and 44.7 passed their review and are `done` (scribe's Dream holds t
 The decisions below are the lead session's, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep
 final gate (Recommended)'. They are not the operator's words.
 
-1. Then the store lane merges without its output commit, and the conversion script runs once on the wave's tip.
 2. **A provisional base.** The reader Stories of every station wait on the converted store and on marshal Stories
    139.1 and 139.3. So that they do not also wait on five reviews, the branch `refs/heads/v7-w2-pbase` holds the
    wave's tip, the marshal lane, the store lane before its output commit, the lane of steward Story 164.13 and one run
@@ -11446,7 +11449,7 @@ final gate (Recommended)'. They are not the operator's words.
    Stories 139.1 and 139.3 each ran out of room before the next Story, as their briefs told them to say. So a Story of
    effort L that moves the store (164.3, 164.4, 164.10) gets a session of its own, and a group holds at most two
    other Stories.
-5. So on a tree that holds the converted store, a build session measures its station's two halves on the commit it
+5. **The bar on a converted tree.** On a tree that holds the converted store, a build session measures its station's two halves on the commit it
    starts from, and its Story's bar is that no test fails at the end that did not fail at the start, that the tests
    its Story names pass, and that each test still red is named with the Story that repairs it. This is the lead
    session's reading of operator ruling (p), "One bar", for the days between the conversion and the reader Stories.
@@ -12287,7 +12290,8 @@ The operator's rulings, as the lead's running notes give them; the letters conti
   move's Epics.
 - **(di)** 'Triage every row (Recommended)': each of the 503 rows is fixed, closed as obsolete or retired on file:line
   evidence, or kept open with a written reason.
-- The ids left go to the operator in one batch per station, each with a proposal to cover or drop it.
+- **(dj)** 'Restore, then I rule drops (Recommended)': a trace lane restores each cover that a done Story proves. The ids
+  left go to the operator in one batch per station, each with a proposal to cover or drop it.
 - **(dk)** 'Checkpoint pushes, journaled skip (Recommended)': at each milestone (the setup done, each lane merged
   back, the end of each day, and before a planned stop) the lead pushes the integration branch and the lane branches
   with `PYFORGE_PREFLIGHT_SKIP=1` and a written reason, journaled in `.steward/preflight-skips.log`. No pull request is
@@ -12540,7 +12544,7 @@ The estate refresh of 2026-12-21 left nodejs on the 24 line and Python on 3.14.1
 
 BMAD-METHOD released v7.3.0 on 2026-12-22, the day scribe Story 47.1 landed a card that names 7.2.1. The operator wrote (2026-12-22): "we need to make changes - while we we doing this BMAD 7.3 just got released". The ruling replaces the ref of ruling (by), v7.2.1, with v7.3.0.
 
-A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
+**What 7.3.0 changes.** `bmad-agent-dev` builds and reads its own settings, and `bmad-distill` is new. A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
 
 **Found, in a rehearsal the same day** on a disposable clone of `main` at `989f9e5f`:
 

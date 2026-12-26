@@ -285,7 +285,9 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   (Story 72.1, the Guild environment that answers `pyforge mason`), `spec-pixi-candidate-currency`
   (governs `pixi.lock`). Owner: mason. → `spec-pyforge-mason` CAP-30 / Epic 20 / Story 20.1
   (FR-52), specced 2026-09-28.
-- Packaging is not adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts
+- **2026-09-28 (night) — Proposed: Mason packages the intake toolchain: `git-pkgs`, `forge`,
+  `gitgres`, `opengrep` and `pptxgenjs-plus-jsx`.** Operator ruling 2026-09-28, at the triage of
+  three intakes: package all five. Packaging is not adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts
   `git-pkgs`, and Herald adopts `pptxgenjs-plus-jsx`. `gitgres` stays a design reference that
   nothing in the platform loads. None of the five is on conda-forge (checked 2026-09-28).
   **Upstream facts** (checked 2026-09-28):

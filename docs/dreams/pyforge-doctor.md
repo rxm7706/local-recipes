@@ -2131,7 +2131,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 
 ### Settled 2026-09-14 (Spec `ready`)
 
-1. Keep `in-progress` in place. Move each `workflow` body to
+1. **Workflow specs — stub, not a full move.** A shipped or superseded
+   spec goes. Keep `in-progress` in place. Move each `workflow` body to
    `docs/how-to/`; leave `docs/specs/<name>.md` as a stub with `status:
    workflow` so `bmad_drift_check.py --specs` and the CLAUDE.md filename
    index still see them.
@@ -3829,7 +3830,8 @@ and story file of each epic of an initiative, in path order (`ticket_files`); `b
 epic listing could not fail, and the docs-currency detector reds a page the Story adds. A fix session closed both and
 the review's test gaps, and a narrow re-review passed it.
 
-CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
+**Story 83.9** makes the version-drift check read `skills-lock.json` and the `[bmod]` module records under
+`.agents/skills/`. CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
 JSON, empty of a skills table or locked at a ref that is not a release tag is one unevaluable WARN;
 `bmad-method-manifest-divergence` compares the records with the lock. On this tree the check reports one OK row
 (installed 7.2.1 meets the floor `>=7.2.1`). One separate review sent it back on one finding, a class not rooted at

@@ -1207,7 +1207,7 @@ factory-console (Guildhall — Lane 1, realized/absorbed into marshal narrative)
      deletes `pyforge/atlas/views/` again (its 2026-09-18 return was a mistake). Warden CAP-26 splits
      into a kernel capability (`rebuild`) and a portal capability (`A-only`); its schema stays
      1.1.0, and the map-snapshot Constraint and the SBOM text are narrowed to what the code does.
-  7. Story 120.3 also re-derives `spec-coverage-gate-independence`. Two per-PR approvals are given: the initiative
+  7. **Seed and chores.** `scribe capture --supersedes` stays library-only. Story 120.3 also re-derives `spec-coverage-gate-independence`. Two per-PR approvals are given: the initiative
      ticket renders run through the anchored script render with both self-validate passes logged, and scribe Story
      32.1 refreshes the `bmad:context` block of `AGENTS.md` from these rulings with the whole block shown in the
      PR. The session refreshes `docs-site/src/content/ci-status.json` at the end of the branch; `DW-21-7-1` stays

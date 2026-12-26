@@ -4072,17 +4072,9 @@ story quietly produced nothing.
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
-   (tickets.toml → Tier-3, run once, never re-run automatically) and
-   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
-   also never automatic). A station's Tier-3 copy sat stale for **four days**,
-   missing two whole epics, while spin reported "0 done" every run with nothing
-   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
-   independent of git state, and `factory <slug> preflight` compares the
-   ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
-   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+3. **Two unsynced views of the same fact.** The dispatch path and the loop each read a story list of its own, and
+   nothing kept the two in step: a station's copy sat stale for **four days**, missing two whole epics, while the loop
+   reported "0 done" every run with nothing to contradict it. The ticket tree is the one list now.
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -9853,17 +9845,9 @@ story quietly produced nothing.
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
-   (tickets.toml → Tier-3, run once, never re-run automatically) and
-   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
-   also never automatic). A station's Tier-3 copy sat stale for **four days**,
-   missing two whole epics, while spin reported "0 done" every run with nothing
-   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
-   independent of git state, and `factory <slug> preflight` compares the
-   ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
-   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+3. **Two unsynced views of the same fact.** The dispatch path and the loop each read a story list of its own, and
+   nothing kept the two in step: a station's copy sat stale for **four days**, missing two whole epics, while the loop
+   reported "0 done" every run with nothing to contradict it. The ticket tree is the one list now.
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -14645,8 +14629,9 @@ trigger-map test is red. Both Stories stay `in-progress`.
 The decisions below are the lead session's, made under the operator's standing word of 2026-12-11, 'Pre-approve,
 keep final gate (Recommended)'. They are not the operator's words.
 
-1. A fix lane does it there, removes the live test's skip for a tree with no store, and adds the tests the review
-   found missing for eight stated rules of the reader.
+1. **The finding is fixed on the converted tree, with the part of Story 139.1 that waited on the store, and one
+   re-review covers both.** The read to declare is the store itself. A fix lane does it there, removes the live test's
+   skip for a tree with no store, and adds the tests the review found missing for eight stated rules of the reader.
 2. **The lane merges now, without `done`.** Every reader Story of every station builds on this code. The two ledger
    keys move to `in-progress`, an existing key's status and not `blocked`, so that the wave's conversion carries
    both story specs as plans: where a spec and its ledger row disagree, the conversion follows the row.
@@ -14656,7 +14641,8 @@ keep final gate (Recommended)'. They are not the operator's words.
    file's own status where no plan joins and an unknown plan status as `blocked`, as the script does; the guard
    counting docstrings; the two exemptions by exact path; the kit's names not re-exported; and
    `install_tickets_script`.
-4. The kit's three behaviours with no test and its import test's gap go to the session that builds Story 139.23.
+4. **The review's other findings have owners.** The reader's rules with no test go to the fix lane. The kit's three
+   behaviours with no test and its import test's gap go to the session that builds Story 139.23.
    That `uv` is in neither the core nor the testing-kit environment, that every exit 2 reads as a refusal, and
    that the script runs with no time limit become deferral rows when the Stories close; the first is checked
    against the wave's pull request, whose CI runs the kit's live test.
@@ -14745,9 +14731,8 @@ final gate (Recommended)'. None of them is the operator's wording.
 2. **Story 139.23 was minted and released on 2026-12-12**, when doctor's Story 83.1 stopped: the kit's builder wrote
    too little for a reader's fixture. The capability CAP-8 of the testing charter was amended to say what the builder
    writes, and doctor's Story 83.1 gains Story 139.23 as a dependency.
-3. All eight stations have a folder, so it never fires on the converted tree, and Story 139.6 retires it or names the
-   Story that does. `MRS-IDENT-001` serves as the completeness finding, because the Then names no code and
-   `contract.md` classes that code unevaluable.
+3. **`MRS-IDENT-001` serves as the completeness finding**, because the Then names no code and `contract.md` classes that
+   code unevaluable.
 4. **The refusal of Story 139.10 stands in its narrower form**: for a file the dispatching checkout holds and the
    worktree lacks. In the unconditional form 153 of 2,240 dispatch, drain and spin unit tests fail, since their
    fixture worktrees have no `_bmad/`. The gap that follows is a deferral of the plan.
@@ -14811,8 +14796,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 1. **The one wrong sentence of Story 139.11 is corrected at the close, with no second review of the code.** The
    reviewer advised it, and the code passed.
-2. CAP-312's success is read in two parts until then: the table and the board projection are built, and the wiring is
-   Story 139.18's, whose Surface holds both CLIs.
+2. **The status and watch CLIs stay a deferral of Story 139.18.** CAP-312's success is read in two parts: the table and
+   the board projection are built, and the wiring is Story 139.18's, whose Surface holds both CLIs.
 3. **Marshal still writes no `done`.** Story 139.2 calls no `mark`, so a drain over a dependency chain lands one ticket
    and stops until Story 139.6 lands; whoever runs a drain is told so. The tag on the success of CAP-159 that names
    Stories 139.2 and 139.6 stays unbuilt, and the three other tags of Story 139.2 read built.
@@ -15025,8 +15010,6 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    id of a story's Deps, so the build reads it as every ticket of the epic, met when each is `done`. The refusal reuses
    `MRS-DISP-070` because a new code would need `core/verdict.py`'s table, which the Story's Surface does not name. The
    review agreed all six decisions the two builds recommended.
-2. A marshal Story in Epic 139, after Story 139.18, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py`;
-   it is minted on the execution branch at the wave's close. The ledger note of `pyforge-marshal:CAP-307` says so.
 3. **`TicketRow` should carry `notes`.** Marshal reads each entry's notes from the breakdown files because core's row has
    none; a core Story that adds the field lets marshal's `ticket_notes` go. It is queued for the same minting.
 4. **The send-back of Story 139.22 is applied at the landing, with no re-review.** The fix is three lines the review
@@ -15287,8 +15270,8 @@ reviewed by a separate session under operator ruling (bx).
    would refuse before any write, adds the entry with `tickets.py add`, writes its description in the lead's form,
    appends one Dream entry per station, and checks `status`, `trace` and doctor's forward-dependency source after;
    it never marks a status. One full review passed it with seven low deferrals, three fixed at integration.
-2. Its scope was widened during the build, and the entry's Surface and Then are amended to it at the close.
-   MARSHL-CAP-307's ledger note now says the fallback is retired.
+2. **Story 139.26**: the drain reads the ticket tree alone. Its scope was widened during the build, and the entry's
+   Surface and Then are amended to it at the close.
 3. **Story 139.28**: the overlap guard, the cross-station advisory, the re-preflight and the fingerprint read an
    in-flight ticket through `core/dispatch.ticket_row`, which starts no process; `drain --plan --stories` refuses a
    ticket the launch would refuse, with the launch's own code and words.
