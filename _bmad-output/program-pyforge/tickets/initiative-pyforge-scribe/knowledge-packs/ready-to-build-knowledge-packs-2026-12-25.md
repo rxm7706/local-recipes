@@ -13,12 +13,14 @@ first Story, the acts owed, the open questions, and what waits for a later relea
 
 Release Keep is nine epics and 35 Stories, listed in scribe's `tickets.toml` in the order 69, 56, 57, 58, 59, 60, 61,
 62, 70. Epic 69 holds the trials that could sink the product. Story 70.1 builds the gates, 70.2 is the rehearsal by
-hand, 70.4 writes the folder's README and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
+hand, 70.4 writes the folder's README and 70.3 is the publication. Something new goes to a later release unless the
+operator says otherwise.
 
 The operator approved 34 Stories at commit `fa404ab4` (ruling 43 in the product's Dream). After that the operator had
-a list of gaps fixed before building (ruling 45): 14 of those Stories changed and Story 70.4 is new. All 15 read
-`refined: false` and wait for approval; nothing of release Keep is dispatched before it. Releases Show, Prove and Share are not approved: each is revisited first. Before a session dispatches, it reads
-the seven lines of the page's level 1 again. A Story whose wording has moved since that commit needs a new approval.
+a list of gaps fixed before building (ruling 45): 16 of those Stories changed and Story 70.4 is new. All 17 read
+`refined: false` and wait for approval; nothing of release Keep is dispatched before it. Releases Show, Prove and Share
+are not approved: each is revisited first. Before a session dispatches, it reads the seven lines of the page's level 1
+again. A Story whose wording has moved since its approval needs a new one.
 
 ## The first Story
 
@@ -31,28 +33,34 @@ pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-la
 ```
 
 The dispatched session commits and does not push. `--hold-landing` opens a draft pull request, on which the product's
-own workflow runs. Story 70.1 is built the same way. The command starts from `origin/main`.
+own workflow runs. Stories 56.4 and 70.1 are built the same way. Whoever merges a Story's pull request reads with
+`gh pr checks` that the product's own jobs ran, since a dispatched landing waits only for the check runs that exist. The
+command starts from `origin/main`.
 
 The building session takes one yes for each release and then dispatches that release's Stories itself (ruling 44:
 "One yes per release; it dispatches that release's Stories itself").
 
 ## Acts owed during release Keep
 
+Each act is owed before its Story closes.
+
 | Story | Act | Who |
 |---|---|---|
+| 70.3 | `.github/actions-policy.toml` allows the product's workflows. It reads `enabled = false` while GitHub reads Actions on (read 2026-12-25), so no run waits on it | The operator |
 | 61.3 | A person who has not seen the product takes the task; the record is committed | The operator asks and commits |
 | 62.3 | One watched session each on Claude Code, Cursor and Antigravity; each record is committed | The operator asks for each and commits |
 | 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed and committed (ruling 39) | The operator |
 | 70.3 | In GitHub, the environment `pypi-pyforge-knowledge-packs` is made with the operator as required reviewer | The operator |
 | 70.3 | In GitHub, a tag ruleset over `refs/tags/pyforge-knowledge-packs-*` refuses moving and deleting | The operator |
 | 70.3 | On PyPI, the project's publisher is registered with this repository, the release workflow and that environment; the name is searched; the tag is made | The operator |
+| 70.3 | Each signed record that the release gate calls stale is made again, or waived in a commit of the operator's | The operator |
 | Any release | A bad release is yanked on PyPI | The operator |
 
 ## Open questions
 
-No question of the operator's stops the building of release Keep. Story 70.3, the publication, waits on the name search
-and the PyPI project, listed above among the acts. Rulings 36 to 43
-answered the rest on 2026-12-25; ruling 42 approved the Dream, the research, the press release and the naming study as
+One thing of the operator's stops the building of release Keep: the approval of the 17 Stories above. Story 70.3, the
+publication, waits also on the name search and the PyPI project, listed above among the acts. Rulings 36 to 45 answered
+the rest on 2026-12-25; ruling 42 approved the Dream, the research, the press release and the naming study as
 they stood.
 
 The product's Dream holds two questions about the estate's own first plan (its questions 7 and 8). Neither blocks a
@@ -91,6 +99,8 @@ The page's level 1, line 7, asks each to be named.
   words "as the PRD states it". The plan's approval covered them.
 - Stories 61.3, 62.3 and 70.3 are a person's acts, and 70.2 is a rehearsal an agent runs and the operator signs.
   None shows a failing test first.
+- Story 70.2 writes the rehearsal record after the gate's Story: only `gate-release`, which runs at publication,
+  reads it.
 - A signed record is checked by the author of its commit. An agent session on the maintainer's machine commits under the
   same name, so the check cannot tell the two apart (test design, *Quality gates*).
 - The gate holds release Keep's invariants alone: INV-3, INV-11 and the second half of INV-2 cannot hold before a

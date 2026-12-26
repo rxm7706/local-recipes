@@ -34,3 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - conda-forge is not part of this Story; it comes on the operator's ask.
+- Build it with `marshal factory dispatch pyforge-scribe 56.4 --hold-landing`. The session commits and does not push; the landing opens a draft pull request, on which the release workflow's build job runs. The session that dispatched it reads the run with `gh pr checks`, writes its address into the result file and merges.

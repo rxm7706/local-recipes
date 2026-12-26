@@ -17,11 +17,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The folder's `README.md` says how to start on a repository, from install to a first green check and a first red one; names every key of the config's schema 1; says what a green run does not mean; says where each release's changes are written and what happens to a bad release. `CHANGELOG.md` holds release Keep's changes.
+The folder's `README.md` says how to start on a repository, from install to a first green check and a first red one; names every key of the config's schema 1; says what a green run does not mean and what the product does not protect against; says where each release's changes are written, how to move to a newer release and what happens to a bad one. `CHANGELOG.md` holds release Keep's changes.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A test fails unless `README.md` has a section for getting started, for the config, for what a green run does not mean, for changes between releases and for a bad release, unless it names every key of the config's schema, and unless `CHANGELOG.md` has an entry for the version in `pyproject.toml`; it is shown failing with each removed. A test runs the getting-started commands, in order, with the installed wheel on an empty fixture repository, and each ends with the exit value the section states.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A test fails unless `README.md` has a section for getting started, for the config, for what a green run does not mean, for what the product does not protect against, for changes between releases, for moving to a newer release and for a bad release, unless it names every key of the config's schema, and unless `CHANGELOG.md` has an entry for the version in `pyproject.toml`; it is shown failing with each removed. A test runs the commands of the getting-started section that follow the install, in order, with the edits the section states, with the installed wheel on an empty fixture repository, and each ends with the exit value the section states.
 
 ## References
 

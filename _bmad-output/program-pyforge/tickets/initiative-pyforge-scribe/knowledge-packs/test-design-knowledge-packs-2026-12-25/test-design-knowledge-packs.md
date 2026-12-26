@@ -155,8 +155,10 @@ All P0. Story 70.1 shows each one failing.
 
 | Way | What fails it |
 |---|---|
-| A line or an invariant left out of `gates/lines.toml` | The list names the PRD's version; the Story that lays it compares the list with the PRD by command and records both; a test marked with a line the list does not hold fails the gate |
-| A risk left out of `gates/risks.toml` | The same comparison with this register |
+| A line or an invariant left out of `gates/lines.toml` | A script compares the list with the PRD it names, in the release workflow and before the tag; a test marked with a line the list does not hold fails the gate |
+| A risk left out of `gates/risks.toml` | The same script, against this register |
+| A risk of score 6 or more that names no test and no record | It counts as open |
+| A lane that collects no test, or that no job runs | The gate, and the workflow script |
 | A sandbox that confines nothing | A planted command that opens a socket, and one that starts a process, each fail the gate |
 | A product workflow that never ran, so `gh pr checks` reads green | The Story names the jobs, and each is listed as pass |
 | A record anyone wrote with `result: pass` | The author of the record's last commit |
@@ -263,11 +265,13 @@ a record with its commit, date, steps and result. These rules are the workbench 
 - A signed record counts only where the commit that last changed the file is authored by the maintainer that the
   folder's `pyproject.toml` names. One limit: an agent session on the maintainer's machine commits under the same name,
   so this check cannot tell the maintainer's record from one an agent wrote.
-- At publication, the `commit` of each signed record is an ancestor of the tagged commit, and between the two no file
-  under the folder's `src/` and no dependency the package names has changed. Otherwise `gates/waivers.toml` holds an
+- At publication, the `commit` of each signed record is an ancestor of the tagged commit, and between the two no file under the folder's `src/`, nor its lock, has changed. Otherwise `gates/waivers.toml` holds an
   unexpired waiver that names the record.
-- Each trial of the thin path leaves a record under `gates/records/` (`trial-readers.md`, `trial-keys.md`,
-  `trial-join.md`) with `commit`, `date`, `by`, `result` and each command with its exit value. A trial record is the
+- The author rule holds for `gates/waivers.toml` too. The history checks are gates run in a checkout, not lanes of
+  INV-1's copy test, and they fail where there is no history. The author is matched on the git author name that the
+  folder's `pyproject.toml` lists.
+- Each trial of the thin path leaves a record under `gates/records/` (`trial-alone.md`, `trial-readers.md`,
+  `trial-keys.md`, `trial-join.md`) with `commit`, `date`, `by` and `result`, and each command with its exit value. A trial record is the
   builder's and no signed record: the gate fails where one is missing or its `result` is not `pass`, and checks neither
   its author nor its age.
 - Release Keep's invariants in scope are 1, the first half of 2, 4 to 10 and 12 to 18. INV-3 and INV-11 belong to
@@ -279,8 +283,9 @@ a record with its commit, date, steps and result. These rules are the workbench 
 - Supply: the sdist's contents listed and read; no file from outside the folder; attestations made and read back from
   PyPI; tag equals version.
 - Scans: `bandit` over `src/` reports no finding of medium severity or higher, and `pip-audit` reports no known
-  vulnerability in the package's locked dependencies, or a waiver names it. `pip-audit` reads an advisory service, so it
-  is a lane of its own and no test step.
+  vulnerability in the runtime dependencies exported from the folder's lock as a requirements file, or a waiver names
+  it. `pip-audit` reads an advisory service, so it is a lane of its own and no test step.
+- Licences: each runtime dependency's installed metadata names MIT, BSD-2-Clause, BSD-3-Clause or Apache-2.0.
 
 **Entry to build an epic:** its fixtures are named in its Stories. **Exit:** its rows above pass and each new test was
 seen to fail with its change reverted (the repository's rule).
@@ -295,7 +300,7 @@ release workflow's publish job needs each of them. No test step starts a model o
 ## For the tickets
 
 - Each Story names the fixtures it adds and the codes it raises.
-- The thin path's four trials come first. The Alone trial is the lanes themselves; the other three each leave a record under `gates/records/`.
+- The thin path's four trials come first. Each leaves a record under `gates/records/`.
 - Release Keep's gates (Story 70.1) own the code list's completeness test; `E04` owns the golden answers; `E05` owns
   the false-green set.
 - Two P0 sets depend on a tool nobody has chosen: the sandbox. The first Story of `E01` names it.

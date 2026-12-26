@@ -7,7 +7,7 @@ covers: [KNWPCK-CAP-1, E01-L01, E01-L02, E01-L03]
 invariants: [INV-4, INV-9, INV-10]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [1]
-refined: true
+refined: false
 hitl: false
 risk: medium
 flag-exempt: standalone-product   # this Story builds a product that stands alone
@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A watch of the file system shows only the named writes; a second run writes nothing and exits 2 with the design system's sentence for a config that exists; a fixture of JavaScript alone works; the installed `init` and `--version` run in the sandbox without network or the start of a process and end as they do outside.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A watch of the file system shows only the named writes; a second run writes nothing and exits 2 with the design system's sentence for a config that exists; a fixture of JavaScript alone works; the installed `init` and `--version` run in the sandbox without network or the start of a process and end as they do outside. An interrupt raised while the config is written leaves no config, and a second `init` then succeeds.
 
 ## References
 

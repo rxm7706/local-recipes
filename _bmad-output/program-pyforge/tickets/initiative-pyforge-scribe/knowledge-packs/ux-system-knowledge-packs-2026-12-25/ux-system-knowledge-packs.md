@@ -128,8 +128,8 @@ The word carries the meaning; colour adds nothing it lacks. `NO_COLOR` and `--no
 **Text** is ASCII: no symbols, no emoji, no spinner, no progress bar. Paths are relative to the repository's root,
 with forward slashes. Standard error holds only what stopped the command, in one sentence, with the next step.
 
-**A value read from a repository file** is printed with each control character, line breaks and the escape character
-among them, written as `\xNN`, so a file cannot move a terminal's cursor or forge a line. Standard output and standard
+**A value read from a repository file** is printed with each control character, NUL, line breaks and the escape
+character among them, and each byte that is not UTF-8, written as `\xNN`, so a file cannot move a terminal's cursor or forge a line. Standard output and standard
 error are written as UTF-8 on every system, so a letter outside ASCII in such a value never stops a run.
 
 **Example, a red pull request:**

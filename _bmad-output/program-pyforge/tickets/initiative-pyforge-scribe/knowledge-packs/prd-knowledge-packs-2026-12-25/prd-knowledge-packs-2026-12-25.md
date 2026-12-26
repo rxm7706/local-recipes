@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.7.0
+version: 1.7.1
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -360,8 +360,9 @@ each title is where the rule comes from; "proposed" means this document.
   built package.*
 - **INV-6 — Released from its folder** (the pattern): A release shall carry the tag `<slug>-YYYY.M.D` and build the
   folder's own package and nothing else of the repository. A second release on one day takes a fourth part, as the
-  estate's date rule has it. *Check: the release workflow starts on that tag form only
-  and on no bare version tag; the built package holds no file from outside the folder.*
+  estate's date rule has it. *Check: the release workflow publishes on that tag form only
+  and on no bare version tag, and a run for a pull request publishes nothing; the built package holds no file from
+  outside the folder.*
 
 **The checks**
 
