@@ -116,7 +116,7 @@ jobs:
   build-win-64:
     needs: detect-recipes
     if: needs.detect-recipes.outputs.has_recipes == 'true'
-    runs-on: windows-2022
+    runs-on: windows-2025  # standard x64 runner (4 vCPU, 16 GB)
     timeout-minutes: 360
     strategy:
       fail-fast: false
@@ -268,7 +268,7 @@ jobs:
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Configuration" >> $GITHUB_STEP_SUMMARY
           echo "- Platform: win-64" >> $GITHUB_STEP_SUMMARY
-          echo "- Runner: windows-2022" >> $GITHUB_STEP_SUMMARY
+          echo "- Runner: windows-2025" >> $GITHUB_STEP_SUMMARY
           echo "- Python: ${{ github.event.inputs.python_version || '3.14' }}" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Build Status: ${{ needs.build-win-64.result }}" >> $GITHUB_STEP_SUMMARY
