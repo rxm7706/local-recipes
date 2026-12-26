@@ -2,7 +2,7 @@
 title: 'Product Brief: Doctor (pyforge-doctor)'
 status: complete
 created: 2026-07-25
-updated: '2026-12-07'   # RE-STAMPED 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7): chain-currency cascade; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7). Prior '2026-12-06'   # RE-STAMPED 2026-12-06 (doctor's detectors read the v7 ticket tree): chain-currency cascade; vision, problem, scope and success criteria unchanged. See § Currency reconciliation — 2026-12-06 (doctor's detectors read the v7 ticket tree). Prior '2026-11-26'   # RE-STAMPED 2026-11-26 (the tag rule reaches station source): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; doctor Story 57.3): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/cutover-readiness-audit-2026-11-10.md; the product scope does not change. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior '2026-11-05'   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior '2026-11-01'
+updated: '2026-12-07'
 inputs:
   - 'docs/dreams/pyforge-doctor.md'
   - 'docs/dreams/ecosystem-crew.md § 6 Doctor'
@@ -372,7 +372,7 @@ gate. Two upstream tools, a coverage trace and a specification linter, join as a
 own posture (wrap an instrument that exists; add no engine). The work is planned and held: every Story waits for the
 operator's release. **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the operator's answers on BMAD v7 reach doctor's part)
 
 *Chain-currency cascade.* 2026-12-07: the operator answered what the plan of the estate's move to BMAD v7 had left
 open (recorded on `docs/dreams/pyforge-steward.md`), and the station Dream gained its entry for doctor's part the same

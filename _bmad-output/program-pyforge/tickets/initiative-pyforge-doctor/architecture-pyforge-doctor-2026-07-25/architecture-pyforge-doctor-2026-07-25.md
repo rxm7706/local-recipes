@@ -9,7 +9,7 @@ scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an
   pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
-updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
+updated: '2026-12-25'
 currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 landing;
   the PRD re-dated 2026-09-24 reconciling against spec-pyforge-doctor''s 2026-09-24T06:55
   memlog move). No AD added or changed — the five reference-page generators are
@@ -449,7 +449,7 @@ green row: on 2026-11-10, over an empty tree, 27 of the 29 `detectors-ci` Doctor
 that had passed.
 **Rule:** a Doctor source that cannot measure its subject reports one cannot-evaluate WARN (`<source>-unevaluable`,
 evidence `unevaluable: true`), never an OK and never nothing; a source returns no finding only after it measured.
-One exception, asked by its caller (amended 2026-11-30, doctor Story 78.2): a blocking CI step may run `hunk-survival`
+One exception, asked by its caller (doctor Story 78.2): a blocking CI step may run `hunk-survival`
 with `--fail-unevaluable`, and its cannot-evaluate finding is then a FAIL with check `hunk-survival-unevaluable` and
 evidence `unevaluable: true`. The source's own cannot-evaluate WARN keeps its check and evidence and changes only its
 status; a gather that raised, which `degrade_on_exception` leaves as a WARN with check `hunk-survival` and evidence
@@ -596,17 +596,6 @@ minted as an AD here.
 
 **No further content change required.** `updated:` bumped to record the cascade and
 the re-count.
-
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and rolled the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
-check ran.*
 
 ## Currency reconciliation — 2026-09-24
 
@@ -959,8 +948,8 @@ from the amended DOCTOR-CAP-102, and DOCTOR-CAP-29 is amended:
 
 ## Currency reconciliation — 2026-12-06 (the pixi-currency staleness check retires)
 
-*Chain-currency cascade (PRD -> arch), Story 21.17.* DOCTOR-CAP-69 is retired with the campaigns whose ledgers it read, and
-its source leaves the package: `sources/pixi_currency.py`, the `pixi-currency-ledger` `Source` member, its registry
+*Chain-currency cascade (PRD -> arch), Story 21.17.* DOCTOR-CAP-69 is retired, like the campaigns whose ledgers it read, and
+its source is out of the package: `sources/pixi_currency.py`, the `pixi-currency-ledger` `Source` member, its registry
 row, its dispatcher entry and its `report-schema.json` value.
 
 - **No AD moves.** One module behind the dispatcher leaves, as modules join behind it (the 2026-09-14 divergence
@@ -974,7 +963,7 @@ row, its dispatcher entry and its `report-schema.json` value.
 
 ## Currency reconciliation — 2026-12-06 (doctor's detectors read the v7 ticket tree)
 
-*Chain-currency cascade (PRD -> arch), Epic 83.* FR-37 to FR-39 are registered for the move to BMAD v7: one adapter
+*Chain-currency cascade (PRD -> arch), Epic 83.* FR-37 to FR-39 are registered for the BMAD v7 ticket tree: one adapter
 through which every source reads the planning store, and upstream's coverage trace and specification linter as two
 advisory sources. Twenty-one existing capabilities each gain one sentence, tagged unbuilt, on what they read after the
 cutover.
@@ -997,10 +986,10 @@ cutover.
 **Content changed:** this section and the `updated:` annotation (the date was already 2026-12-06). No AD added,
 removed or amended.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the operator's answers on BMAD v7 reach doctor's part)
 
 *Chain-currency cascade (PRD -> arch), Epics 83 and 84.* FR-40 is registered and FR-37 to FR-39 are restated for the
-operator's rulings (s) to (bf) of 2026-12-07 on the move to BMAD v7: nine initiatives, prefixed capability ids, a
+operator's rulings (s) to (bf) of 2026-12-07 on BMAD v7: nine initiatives, prefixed capability ids, a
 skill tree under `.agents/skills/`, and two sources that become gates once converted history is clean.
 
 - **No AD moves at the mint.** The adapter still sits behind the dispatcher and imports no station package (AD-11). It

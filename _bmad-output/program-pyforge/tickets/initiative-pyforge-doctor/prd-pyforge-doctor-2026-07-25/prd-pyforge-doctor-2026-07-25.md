@@ -1,7 +1,7 @@
 ---
 title: Doctor (pyforge-doctor)
 created: 2026-07-25
-updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
+updated: '2026-12-25'
 status: final
 currency_review: 'Reviewed 2026-09-24 — chain-currency sweep (doctor Story 30.3 landing).
   Story 30.2 (docs/map.yaml + the three docs-currency checks, hand-landed ''Merge
@@ -549,8 +549,7 @@ proves itself, per the Spec's own Assumptions.
 Doctor reports whether every tracked sprint ledger still holds the completions it
 held at HEAD.
 
-Restated 2026-12-17 (DOCTOR-CAP-9 as amended 2026-12-06, its status tag rendered built by the memlog's decision of
-2026-12-12; Story 83.5): from the cutover the durable artifact is each tracked build plan's `status`, read at two
+In the ticket tree (DOCTOR-CAP-9, Story 83.5) the durable artifact is each tracked build plan's `status`, read at two
 revisions through the store adapter (FR-37), since no sprint ledger exists; a story whose plan read `done` at the
 committed state and reads an earlier status now is the lost completion, and a `built` plan is counted on its own,
 never among the completions (`sources/marshal.py:78-82`). The consequences below state the form before the cutover,
@@ -595,8 +594,7 @@ authority to be the final word on itself.
   environment, which is a different act from judging an artifact.
 - Every Doctor source's `REGISTRY` entry names exactly one owning station, and an entry
   with no owner is refused when its registration is built (`ValueError`), never stored as a
-  silent exemption. *(Amended 2026-11-01, EGM fleet audit DOC-M-Z1 / DOC-M-D3 / DOC-M-C1, on
-  the operator's ruling that DOCTOR-CAP-93's owner clause narrows to the refusal the code enforces:
+  silent exemption. *(DOCTOR-CAP-93's owner clause is the refusal the code enforces:
   a `scripts/*_check.py` detector declares a scope, not an owner.)*
 - `doctor check` remains inside **SM-C1 (5.0s)** after the additions — measured, not
   assumed.
@@ -642,11 +640,11 @@ FR-15 its currency verdict is Doctor's. Two capabilities:
   are produced by generators from the code and manifests — never hand-edited. Every authored
   page carries `sources:` and `verified:`, or `checked_by:` naming the pixi task of the detector
   that owns its currency; no operator page sits under a package's `docs/` directory. A
-  `docs-currency` source fails (amended 2026-11-17; warn-first until then) a `MAP.md` that
+  `docs-currency` source fails a `MAP.md` that
   differs from its render, a generated page whose stamp is older than its sources, an authored
-  page whose `sources:` moved since `verified:` or that names a path that no longer resolves,
+  page whose `sources:` moved since `verified:` or that names a path that does not resolve,
   and an authored page with no stamp. Authored pages are re-verified through
-  `bmad-os-docs-audit → bmad-os-diataxis`. Amended 2026-11-28 (Epic 74, Story 74.2): the pages herald writes or
+  `bmad-os-docs-audit → bmad-os-diataxis`. The pages herald writes or
   documents (the seven `docs/map.yaml` assigns to owner `herald`, and `how-to/presentation-deck.md`; the ninth,
   `docs-site/README.md`, is outside the map and is judged through DOCTOR-CAP-101) are held to the
   same stamp and dead-reference rules, so a herald change that invalidates one reds the PR that made it; and the
@@ -693,7 +691,7 @@ truthy and has no row in its own project's tracked `deferred-work-ledger.md` nam
 `origin: dispatch-followup-review` or `review-budget-followup` — marshal 66.2's predicate, reimplemented here because
 Doctor imports no station's internals.
 
-Restated 2026-12-17 (DOCTOR-CAP-86 as amended 2026-12-06, built 2026-12-12; Story 83.6): from the cutover the story
+In the ticket tree (DOCTOR-CAP-86, Story 83.6) the story
 spec is the build plan (`story-<slug>-plan.md` under its epic's `tickets/`), whose frontmatter carries `status` and
 `followup_review_recommended`; the ledger is the initiative's `deferred-work-ledger.md`; and `source_spec:` names the
 plan's file. The text above and the consequences below say "story spec" and "its own project's" ledger in the form
@@ -717,8 +715,7 @@ added after the ledger's `source_sha`, whatever its status. A Spec that is absor
 can never be classified. On `main` that was eight permanent WARNs (seven `absorbed`, one `draft`). Doctor warns only for a
 post-PIN Spec that is live and that no row names.
 
-Restated 2026-12-17 (DOCTOR-CAP-87 as amended 2026-12-06 and 2026-12-07, built 2026-12-12; Story 83.3): from the
-cutover a live Spec is a Spec that one of the nine initiative tickets holds, and the post-PIN check reads a capability
+In the ticket tree (DOCTOR-CAP-87, Story 83.3) a live Spec is a Spec that one of the nine initiative tickets holds, and the post-PIN check reads a capability
 line an initiative ticket holds that the capability id map does not carry, and a Spec of the map's prefix table with
 no capability line and no ledger row, each one `--append` WARN; the id map, not the ledger's `source_sha`, marks the
 line the fold drew, since that SHA predates the fold. The text above and the consequences below state the form before
@@ -757,8 +754,7 @@ declared state, is stuck, or is past its `review_by`.
 then steward's `detail` when the row carries one, then its switch and its owner, so `fleet-picture`'s 110-character
 ATTENTION line keeps the reason; a report the source cannot read (steward's refusal, steward absent, a timeout, a
 malformed payload) is one `ci-pause-unobserved` WARN and never an OK, and `fleet-picture`'s probe outlasts the source's
-120-second bound so a hung steward reads as that WARN *(amended 2026-11-01, Story 45.4, EGM fleet audit DOC-M-Z3 /
-DOC-D-C5)*; a WARN never changes the exit code; `fleet-picture`'s ATTENTION block
+120-second bound so a hung steward reads as that WARN (Story 45.4); a WARN never changes the exit code; `fleet-picture`'s ATTENTION block
 shows one line per WARN; the source never calls `gh`, never imports `pyforge.steward`, and is not part of
 `detectors-ci`.
 
@@ -786,11 +782,10 @@ field; `docs-map-hygiene` yields one `sections` WARN for a duplicate `key` or `o
 infrastructure directory or the first segment of a path the table names, and never a FAIL from either class; `missing`
 and `unmapped` are unchanged; on `main` `docs-map-hygiene-check` exits 0 with the OK row, `docs-map-render`
 leaves `docs/MAP.md` byte-identical and `docs-currency-check` stays green; herald's menus follow `sections:` in
-`order` (herald's nav tests). *(Amended 2026-11-01, EGM fleet audit DOC-M-Z5 / DOC-M-D5: herald Story 43.7 retired
-`docsite/` and `sidebar_from_map.py`, so the clause no longer names the story's tree or those files.)*
+`order` (herald's nav tests).
 
 **Non-goals:** no renderer change (herald's), no row for a section that does not publish yet, no check that an `href`
-resolves in the built artifact, no rename of `docs-site/` (`docsite/` retired with herald Story 43.7).
+resolves in the built artifact, no rename of `docs-site/`.
 
 *Decomposed as Epic 48 — Story 48.1. `flag-exempt: docs-only` (coordinator assignment; memlog, 2026-10-14).*
 
@@ -803,8 +798,6 @@ from the reader's side: one HTTP request to the live Pages root for its `last-mo
 the header is sent), the latest first-parent commit on `refs/remotes/origin/main` that touched a published input (`pages.yml`'s own
 `on.push.paths` filter less five named build and deploy exclusions) through `cli_bridge.run_git`, and a WARN when an
 input that landed after the deploy has waited more than 24 hours by the clock. No token, no `gh`, no GitHub API.
-*(Amended 2026-11-01, Story 48.3, EGM fleet audit DOC-M-Z4 / DOC-M-D2 / DOC-M-C5 / DOC-D-C2; closes
-`DW-doctor-48-2-1`.)*
 
 **Consequences (testable):** on recorded fixtures, each with its clock, a site deployed after its latest input, an
 input that has waited 23 hours and one that has waited exactly 24 hours yield the OK row; one that has waited more than
@@ -837,8 +830,7 @@ Added 2026-11-10 (operator rulings 3 and 4 of 2026-11-10: rows on archived Specs
 expiry gains a detector that warns 30 days ahead and fails after). The source matched a row by id alone, read station
 Spec folders only, judged no expiry and answered OK when the ledger was absent.
 
-Restated 2026-12-17 (DOCTOR-CAP-95 as amended 2026-12-06 and 2026-12-07, built 2026-12-12; Story 83.3): from the
-cutover a row's id resolves to a requirement line `- <PREFIX>-CAP-<n>: <text>` of the initiative ticket that holds its
+In the ticket tree (DOCTOR-CAP-95, Story 83.3) a row's id resolves to a requirement line `- <PREFIX>-CAP-<n>: <text>` of the initiative ticket that holds its
 Spec, the guild's among the nine, through the prefix table of `steward:164.4`; its `heading` is compared with the
 heading `steward:164.4` keeps for that capability; and a `<station>:<epic>.<story>` expiry resolves to that entry's
 plan status. The consequences below say "live Spec" and "ledger key" in the form before the cutover.
@@ -919,10 +911,10 @@ or a `default` answer, is one cannot-evaluate WARN; the source never decides whe
 
 *Decomposed as Epic 56 — Story 56.5. `flag-exempt: detector-or-gate`.*
 
-## FR-33 — A baseline entry for a Spec that no longer exists can be removed without accepting any live Spec's drift ← DOCTOR-CAP-59
+## FR-33 — A baseline entry for a Spec that does not exist can be removed without accepting any live Spec's drift ← DOCTOR-CAP-59
 
-Added 2026-11-10 (the cutover readiness audit). 166 of the 180 keys in `scripts/.spec-surface-baseline.json` name a
-Spec discovery no longer finds; a scoped stamp of a gone Spec exits 2 and a bare stamp is forbidden, so no sanctioned
+Added 2026-11-10 (the cutover readiness audit), when 166 of the 180 keys in `scripts/.spec-surface-baseline.json` named a
+Spec that discovery did not find; a scoped stamp of a gone Spec exits 2 and a bare stamp is forbidden, so no sanctioned
 verb removes them.
 
 **Consequences (testable):** `spec_surface_check.py --prune` removes and prints each dead key under the stamp's lock;
@@ -942,7 +934,7 @@ they are current is Doctor's, read where the operator already looks.
 **Consequences (testable):** a `deck-currency` source runs herald's check script from Doctor's own checkout with
 `--json --root <target>` and imports no `pyforge.herald` module; a report whose verdict is `current` is one OK row, a
 report whose verdict is `drifted` is one `deck-currency-drift` WARN per drifted deck naming the deck, its number of
-findings and its first (amended 2026-11-29 from DOCTOR-CAP-101, Story 75.1; it was one WARN for the run), and any other outcome (exit 2, a traceback, a report the source cannot read, an absent script, a timeout) is one
+findings and its first (DOCTOR-CAP-101, Story 75.1), and any other outcome (exit 2, a traceback, a report the source cannot read, an absent script, a timeout) is one
 `deck-currency-unavailable` WARN, never an OK; every finding is the one OK row or a WARN, so the source never gates a
 PR; `fleet-picture` shows one line per WARN and `could not check deck currency` when its probe raises; the source is
 not in `detectors-ci`, `doctor check`'s default set or `monitor --fleet`'s axes.
@@ -961,15 +953,15 @@ row shipped a production change; nothing tied a later commit to a resolved row, 
 **Consequences (testable):** a `hunk-survival` source reads `origin/main..HEAD` as `ledger-regression` reads it and, for
 each row resolved or closed in the range, judges the diff of its fix commit outside the ledgers and planning files at
 `HEAD`. A hunk is undone when its added lines are gone and its removed lines are back. It also counts copies against the
-fix commit's own post-image (amended 2026-11-30 from DOCTOR-CAP-102, Story 78.2; before, it read membership in the whole file
-only, which stays the floor), so the revert of one site of a repeated line is undone and a refactor that folds two
+fix commit's own post-image (DOCTOR-CAP-102, Story 78.2; membership in the whole file
+stays the floor), so the revert of one site of a repeated line is undone and a refactor that folds two
 copies into one is not. A row whose `location:` names test paths only must be resolved by a
 commit that touches test paths only. A miss is a FAIL naming the row, the commit and the gone hunk or the out-of-scope
 path, unless the row is re-cited or reopened. A planning-only closure passes and is counted, unless its line reads
-`fixed:` and names no commit that changed code (amended 2026-11-30, Story 78.1). Each resolution
+`fixed:` and names no commit that changed code (Story 78.1). Each resolution
 line the range writes cites only a path, line, test and commit that exist at `HEAD` (DOCTOR-CAP-29's rule, judged here once,
-when written; amended 2026-11-30, Story 78.1). A range the source cannot read is a WARN, or a
-FAIL with `--fail-unevaluable`, as the blocking step runs it (amended 2026-11-30, Story 78.2).
+when written; Story 78.1). A range the source cannot read is a WARN, or a
+FAIL with `--fail-unevaluable`, as the blocking step runs it (Story 78.2).
 Replaying the burn-down range `29ed526669..870b8c6437` names the three reverted fixes and the
 out-of-scope row. The source reads plain git only. Doctor's report stays advisory; the step that blocks a PR on it is
 steward's, by the operator's ruling.
@@ -986,7 +978,7 @@ audit, warden Story 38.1, finding D4). The burn-down of PR #2460 was reviewed in
 of ruling D14 asks for a review in a fresh session or another harness, but only a rule held it: no source read whether
 the audit was written before the story closed.
 
-Restated 2026-12-17 (DOCTOR-CAP-103 as amended 2026-12-06, built 2026-12-12; Story 83.6): from the cutover the tracked
+In the ticket tree (DOCTOR-CAP-103, Story 83.6) the tracked
 story specs are the build plans (`git ls-files` matching
 `_bmad-output/program-pyforge/tickets/initiative-*/tickets/epic-*/tickets/*-plan.md`), read through the store adapter
 (FR-37); the `context:` rule, the Audit table rule and the verdicts do not change. The text above and the consequences
@@ -1010,10 +1002,9 @@ Added 2026-12-06 (the station Dream's 2026-12-06 entry, "Doctor's detectors read
 rulings (a) to (k) of that day, recorded on `docs/dreams/pyforge-steward.md`). Ruling (a) makes the v7 ticket tree the
 planning store and archives `tickets.toml`, the sprint ledger, the initiative ticket and the story spec files.
 
-Restated 2026-12-07 (the operator's rulings (ae), (ag), (ah), (ai), (aj), (be) and (bf) of that day, recorded on
-`docs/dreams/pyforge-steward.md`; the station Dream's 2026-12-07 entry, "The operator's answers reach doctor's part of
-the move to BMAD v7"): the adapter serves nine initiatives, the two forms of a requirement line, a story file's
-frontmatter and the Tier-3 folder.
+The adapter serves nine initiatives, the two forms of a requirement line, a story file's
+frontmatter and the Tier-3 folder (the operator's rulings (ae), (ag), (ah), (ai), (aj), (be) and (bf) of 2026-12-07, recorded on
+`docs/dreams/pyforge-steward.md`).
 
 Restated 2026-12-10 (the independent review of the planning change; the operator's ruling (bl) of that day, "Prefixed
 REQ ids (Recommended)", recorded on `docs/dreams/pyforge-steward.md`): a requirement derived from a PRD is read with a
@@ -1022,8 +1013,7 @@ prefixed `REQ` id. The consequence said `R<n> (FR-<n>)` before, under rulings (a
 Measured 2026-12-12 (Story 83.1, built and closed that day): the guard as built finds 319 hits of a retired planning
 literal in 280 distinct constants, 212 in 19 modules of the package and 107 in 11 of Doctor's 29 scripts. The
 twenty-three modules of the paragraph of 2026-12-06 are the count of the Story's Given, which another reader took. The
-guard's list of literals also holds `docs/governance/spec-`, the folders of the four governance Specs (CAP-104 as
-amended 2026-12-12).
+guard's list of literals also holds `docs/governance/spec-`, the folders of the four governance Specs (CAP-104).
 
 Doctor's findings stay advisory.
 
@@ -1057,7 +1047,7 @@ row or a WARN, so the exit code never moves; the source keeps no coverage rule o
 its count is zero, which is FR-40; no `doctor check` membership and no `monitor --fleet` axis; no repair of a gap
 (Doctor is read-only): the rewrite of converted history is each station's own Epic.
 
-**Amended 2026-12-19 (doctor Story 84.3, DOCTOR-CAP-107 and FR-40; operator ruling (au) of 2026-12-07):** the source is a gate. The consequences above read as the source stood in Epic 83: from Story 84.3 each WARN they name for a class of gap, and the undeclared finding, is a FAIL; the baseline is retired with its new-gap finding, so nothing is baselined or exempted; a report the source cannot read is the unavailable WARN, and a FAIL under `--fail-unevaluable`, the blocking step's option; the source is a row of `detectors-ci` and a blocking step of the Detectors workflow, and still no `doctor check` member and no `monitor --fleet` axis; the exit code is 2 on a FAIL.
+**The source is a gate (doctor Story 84.3, DOCTOR-CAP-107 and FR-40; operator ruling (au) of 2026-12-07).** Each WARN the consequences above name for a class of gap, and the undeclared finding, is a FAIL; there is no baseline and no new-gap finding, so nothing is baselined or exempted; a report the source cannot read is the unavailable WARN, and a FAIL under `--fail-unevaluable`, the blocking step's option; the source is a row of `detectors-ci` and a blocking step of the Detectors workflow, and still no `doctor check` member and no `monitor --fleet` axis; the exit code is 2 on a FAIL.
 
 *Decomposed as Epic 83 — Story 83.11, and Epic 84 — Story 84.3. `flag-exempt: detector-or-gate`. Minted `blocked` until the operator releases it; `done` (closed 2026-12-12).*
 
@@ -1075,7 +1065,7 @@ day; the station Dream's 2026-12-07 entry): one WARN for each of nine initiative
 why, the findings by file, the rewrite in place of an exemption, and the gate, which is FR-40.
 
 
-**2026-12-24 (built, Story 88.2, DOCTOR-CAP-115):** the source no longer passes a story, spike or bug whose result file reads
+**Story 88.2, DOCTOR-CAP-115:** the source does not hand the linter a story, spike or bug whose result file reads
 `done` or `dropped`, and lists it as skipped. The linter reads a status from a plan alone, so it judged a finished Story that has a
 result file and no plan. Every other ticket file is passed as the lines above say.
 
@@ -1084,7 +1074,7 @@ which is FR-40; no exemption of a carried-over line, which is rewritten until th
 Epics that follow the merge; no decision here on what ruling (am) asks beyond the linter's own reach, which is an open
 question for the operator.
 
-**Amended 2026-12-19 (doctor Story 84.4, DOCTOR-CAP-107 and FR-40; operator ruling (au) of 2026-12-07):** the source is a gate. The consequences above read as the source stood in Epic 83: from Story 84.4 the WARN for each initiative with a finding is a FAIL, and the source still never passes the linter the flag that makes it fail, so the linter's own exit code is not the gate; a report the source cannot read is the unavailable WARN, and a FAIL under `--fail-unevaluable`; the source is a row of `detectors-ci` and a blocking step of the Detectors workflow, and still no `doctor check` member and no `monitor --fleet` axis; the exit code is 2 on a FAIL. The heading this FR's capability has in the capability id map and the ledger now says each finding is a failure (written through `steward cutover plan --regenerate`).
+**The source is a gate (doctor Story 84.4, DOCTOR-CAP-107 and FR-40; operator ruling (au) of 2026-12-07).** The WARN the consequences above name for each initiative with a finding is a FAIL, and the source still never passes the linter the flag that makes it fail, so the linter's own exit code is not the gate; a report the source cannot read is the unavailable WARN, and a FAIL under `--fail-unevaluable`; the source is a row of `detectors-ci` and a blocking step of the Detectors workflow, and still no `doctor check` member and no `monitor --fleet` axis; the exit code is 2 on a FAIL. The heading this FR's capability has in the capability id map and the ledger now says each finding is a failure (written through `steward cutover plan --regenerate`).
 
 *Decomposed as Epic 83 — Story 83.11, and Epic 84 — Story 84.4. `flag-exempt: detector-or-gate`. Minted `blocked` until the operator releases it; `done` (closed 2026-12-12).*
 
@@ -1321,8 +1311,8 @@ capability.
 **What moved in the Spec, and why none of it is a new FR.**
 
 1. **A `surface-drift-exclude:` frontmatter block (7 paths, 2026-09-12).** Pure detector
-   bookkeeping for `spec-surface-check`: seven files this kernel Spec still *covers* under
-   `surface:` but no longer *drift-tracks*, because a narrower Spec
+   bookkeeping for `spec-surface-check`: seven files this kernel Spec *covers* under
+   `surface:` and does not *drift-track*, because a narrower Spec
    (`spec-sibling-dreams-drift`, `pyforge-marshal/spec-pyforge-core`) already reconciles each
    one. Coverage is unchanged. No FR describes drift-tracking bookkeeping, and none should.
 2. **Eight dated `verified:` lines on CAP-1..CAP-8 plus the Charter §6 CAP (2026-09-11
@@ -1383,17 +1373,6 @@ sign). It is minted here, not decomposed directly, because the capability is Doc
 (FR-15's "home for every detector judging another station's artifact" applied to the docs
 shelf), not a sibling Spec's. Epic 30 is its decomposition; the FR-inventory boundary paragraph
 in § Currency reconciliation — 2026-08-26 is amended to name it.
-
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
-check ran.*
 
 ## Currency reconciliation — 2026-09-24
 
@@ -1786,7 +1765,7 @@ removed. `updated:` bumped.
 *Chain-currency cascade (spec → PRD): the station Dream's 2026-12-06 entry and the operator's ruling of that day ("Yes,
 retire it"). `spec-pyforge-doctor`'s render of the same day retires DOCTOR-CAP-69, the advisory check that compared the four
 pixi-candidate-currency ledgers with `pixi.toml`'s commit history; the campaigns those ledgers served (DOCTOR-CAP-66 to
-DOCTOR-CAP-68, DOCTOR-CAP-70) were retired on 2026-11-10.*
+DOCTOR-CAP-68, DOCTOR-CAP-70) are closed (2026-11-10).*
 
 - **No FR moves:** no FR arrow names DOCTOR-CAP-69 (checked by grep of this file on 2026-12-06), and the four campaign
   capabilities carried none either.
@@ -1799,7 +1778,7 @@ DOCTOR-CAP-68, DOCTOR-CAP-70) were retired on 2026-11-10.*
 ## Currency reconciliation — 2026-12-06 (doctor's detectors read the v7 ticket tree)
 
 *Chain-currency cascade (spec → PRD): the station Dream's second entry of 2026-12-06 and the operator's rulings (a) to
-(k) of that day on the shape of the move to BMAD v7, recorded on `docs/dreams/pyforge-steward.md`. The Spec's memlog
+(k) of that day on the shape of the BMAD v7 ticket tree, recorded on `docs/dreams/pyforge-steward.md`. The Spec's memlog
 gained thirty entries that day: three capabilities minted, twenty-one amended by one dated sentence each, and a
 constraint, a non-goal, an assumption and a list of open questions. the initiative ticket itself is rendered by the lead session
 after the operator approves, so until then the three new arrows above name capabilities the rendered Spec does not yet
@@ -1826,10 +1805,10 @@ define.*
 **Content changed:** FR-37, FR-38 and FR-39 registered and this section added. No FR renumbered, restated or removed.
 `updated:` annotated; its date was already 2026-12-06.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers reach doctor's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-07 (the operator's answers on BMAD v7 reach doctor's part)
 
 *Chain-currency cascade (spec → PRD): the station Dream's entry of 2026-12-07 and the operator's rulings (s) to (bf)
-of that day on what the plan of the move to BMAD v7 had left open, recorded on `docs/dreams/pyforge-steward.md`. The
+of that day on what the BMAD v7 plan had left open, recorded on `docs/dreams/pyforge-steward.md`. The
 Spec's memlog gained twenty-six entries that day: one capability minted, twelve amended, the constraint, the non-goal
 and the assumption of Epic 83 restated, the six questions of 2026-12-06 each closed by a decision that names it, and
 three new questions put. the initiative ticket itself is rendered by the lead session after the operator approves, so until then
@@ -1862,7 +1841,7 @@ the new arrow above names a capability the rendered Spec does not yet define.*
 **The FR space now FR-1..FR-40** (FR-41 is the next free id).
 
 **Content changed:** FR-40 registered; FR-37, FR-38 and FR-39 restated in place; this section added; `updated:`
-re-stamped to 2026-12-07. No FR renumbered or removed.
+set to 2026-12-07. No FR renumbered or removed.
 
 ## Currency reconciliation — 2026-12-10 (the gates wait on eighteen rewrite Stories)
 
@@ -1900,9 +1879,9 @@ below are those before this reconcile. Each group read against this PRD:
   DOCTOR-CAP-92 and DOCTOR-CAP-104 amended, the Assumption, the Open Questions, the closed question (3) and the
   downstream note that names this PRD's FR-37), is the second section of 2026-12-10 and FR-37's dated paragraph;
   `grep -n 'R<n>'` finds the older form in FR-37 only, as the form that paragraph replaced and the fall-back. Ruling (bm)
-  (1358: a Story whose superseded story spec names a successor takes the successor's status, and only one that names none
-  becomes `dropped`) is a rule of the conversion, and no requirement here names a superseded status
-  (`grep -n 'superseded'` finds nothing; FR-39 names `dropped` only as the linter's own skip rule).
+  (1358: a Story whose story spec names a successor takes the successor's status, and only one that names none
+  becomes `dropped`) is a rule of the conversion, and no requirement here names such a status
+  (FR-39 names `dropped` only as the linter's own skip rule).
 - **The amendments of Epic 83 and DOCTOR-CAP-104 (1384 to 1386, decisions of 2026-12-12).** Story 83.1 gains
   `marshal:S-139.23` in its Deps and takes the guard as built; Stories 83.2, 83.4 and 83.11 gain `sources/store.py` on
   their Surface; Story 83.8's Then gains the planted-drift finding line and the clearing of the fourteen pin-missing
@@ -1922,7 +1901,7 @@ below are those before this reconcile. Each group read against this PRD:
   by the same grep: the memlog's ruling of 2026-12-02 (line 1201: PR #2469 lands doctor Stories 78.1, 78.2 and 78.3, so
   their tags drop from CAP-29, CAP-102 and CAP-103) and the three plans of Epic 78 reading `status: done` make them false,
   and the Spec carries none (`grep -n 'unbuilt; Story 78'` on the initiative ticket finds nothing). They are removed in
-  place; the dated notes of FR-35 ("amended 2026-11-30, Story 78.n") stay.
+  place.
 
 Read against the FRs that cite a capability whose tag moved (`grep -n -E 'DOCTOR-CAP-(9|11|86|87|88|93|95|103|104|105)'`):
 
