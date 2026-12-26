@@ -160,7 +160,7 @@ no re-port regardless of which scripts this retro touches.
   - `[false]` `[reject]` failure-catalog regeneration required — `generate-failure-catalog --check` passes in sync (117 rows); Version History addition triggered source_sha256 refresh only, now regenerated.
   - `[false]` `[reject]` CFE version triple lacks cross-file regression test — pre-existing gap; out of scope for docs-only retro.
   - `[defer]` `[defer]` `test_portal_last_diagnose.py::test_django_mason_has_no_raw_http_pyforge_or_minio` fails pre-existing at baseline `e16443693d` — not introduced by this story.
-  - `[defer]` `[defer]` `sprint-status-ledger.yaml` 15-2 still `backlog` — needs `sprint-ledger-sync` per AGENTS.md; not hand-edited here.
+  - `[defer]` `[defer]` the ledger row 15-2 still `backlog` — needs the sanctioned sync per AGENTS.md; not hand-edited here.
   - `[defer]` `[defer]` Spec Verification section omits CFE meta tests — spec improvement deferred; cannot edit spec verification without separate planning pass.
   - `[reject]` `[reject]` Add version-alignment meta test — out of scope for Story 15.2 chore retro.
   - `[reject]` `[reject]` Extend spec Verification Commands — rule forbids spec edit as patch fix in same build-auto pass.
@@ -196,7 +196,7 @@ Verification performed:
 - `pixi run --frozen -e pyforge-mason pytest src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` — 14 passed (after committing CFE surface edits)
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — 1578 passed, 1 failed (`test_django_mason_has_no_raw_http_pyforge_or_minio`, pre-existing at baseline)
 
-Residual risks: `sprint-status-ledger.yaml` still lists 15-2 as `backlog` — needs `sprint-ledger-sync` in a follow-up commit; feedstock PR #4 CI not re-verified here.
+Residual risks: the tracked ledger still lists 15-2 as `backlog` — needs the sanctioned sync in a follow-up commit; feedstock PR #4 CI not re-verified here.
 
 ### 2026-09-11 — Rescue verification (stuck dispatch, deferred failure fixed)
 - Rescued from a stuck dispatch worktree: the branch was already 8 commits ahead of

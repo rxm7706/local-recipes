@@ -102,7 +102,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
 
 **Never:**
 
-- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any initiative ticket or `sprint-status-ledger.yaml`.
+- Edit the PRD, re-derive MASON-CAP-4, or hand-edit any initiative ticket or a plan's `status`.
 - Append a repeated `--to`: an outward ship takes its targets from one flag only.
 - Change `--output`'s required shape or any other verb's flags.
 
@@ -270,7 +270,7 @@ Commands (each verdict read from `$?`):
 - Left to the session owner. These are landing steps, not failures of this story:
   - the `spec-pyforge-core` memlog entry;
   - the scoped stamps of `spec-pyforge-mason` and `spec-pyforge-core`, after `git add`;
-  - the ledger promotion through the Tier-3 feed and `sprint-ledger-sync`.
+  - the ledger promotion.
 - Follow-up: the station skill's `[SRC:cli.py:Lnnn]` anchors past line 435 (`L530`, `L583`, `L1106`, `L1119`,
   `L1510`) now sit about 30-57 lines early. Refresh them through `skf-update-skill` when the skill is next
   regenerated. They must never be hand-edited (AC 7).

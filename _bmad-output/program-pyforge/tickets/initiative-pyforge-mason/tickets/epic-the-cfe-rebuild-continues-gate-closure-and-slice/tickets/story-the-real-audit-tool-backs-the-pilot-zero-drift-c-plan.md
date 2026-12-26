@@ -161,7 +161,7 @@ inventing another substitute.
 - [x] `pixi run --frozen -e pyforge-mason pyforge-mason-test` — 1578 passed, 3 deselected
   (unaffected; this story touched no `pyforge.mason` code).
 - [x] No edits to `.claude/skills/conda-forge-expert/**`, `.claude/scripts/conda-forge-expert/**`,
-  `.claude/tools/conda_forge_server.py`, `tickets.toml`, or `sprint-status-ledger.yaml` — confirmed
+  `.claude/tools/conda_forge_server.py`, `tickets.toml`, or the tracked ledger — confirmed
   via `git status` before and after.
 
 **Acceptance Criteria:**
@@ -224,7 +224,7 @@ which is missing the CFE v8.84.0 HEAD-advance feature — exactly the divergence
 quantified and tool-confirmed. Recorded this honestly: `equivalence` flipped from `"green"` to
 `"stale"`, the clause-5 substitute language fully replaced, and `next_action` rewritten with the
 concrete remaining work (re-port `github_updater.py`). Did not fix the drift itself — out of this
-story's scope — and did not touch the CFE surface, `tickets.toml`, or `sprint-status-ledger.yaml`.
+story's scope — and did not touch the CFE surface, `tickets.toml`, or the tracked ledger.
 
 A subsequent adversarial review pass (see Review Triage Log below) then found the implementation
 had introduced a second false claim while writing up the honest one: the same `equivalence`

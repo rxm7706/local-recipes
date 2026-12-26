@@ -109,7 +109,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
   `skf-export-skill` if a check finds a real gap.
 - Rewrite a gotcha pointer that carries a one-line gist, or move any CFE gotcha.
 - Touch any CFE-surface path, so there is no `retro(cfe):` commit; hand-edit any initiative ticket or
-  `sprint-status-ledger.yaml`.
+  a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

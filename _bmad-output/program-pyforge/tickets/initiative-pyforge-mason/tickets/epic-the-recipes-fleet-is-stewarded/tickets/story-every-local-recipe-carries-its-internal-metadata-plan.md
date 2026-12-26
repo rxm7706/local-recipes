@@ -51,7 +51,7 @@ keeps the block parseable. No new implementation.
 - Never ship `cfe-*` keys or `# CFE` blocks in a feedstock / staged-recipes PR.
 - Never mint `.claude/skills/pyforge-mason/`.
 - Never edit `recipes/**` as part of this promotion.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 - Never treat the 2026-09-11 meta-test pass as independent proof of strip-on-push.
 
 ## I/O & Edge-Case Matrix

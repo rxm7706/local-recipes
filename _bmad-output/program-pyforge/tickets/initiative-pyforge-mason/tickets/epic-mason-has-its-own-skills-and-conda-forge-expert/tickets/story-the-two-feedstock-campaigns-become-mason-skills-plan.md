@@ -75,7 +75,7 @@ Type / Effort / Deps: docs / M / S-19.3.
 - Do not rewrite, summarize or reorder the campaign bodies; do not copy CFE guide or gotcha text into a skill.
 - Do not edit the CFE surface (AD-15) — its pointer back is Story 19.5's `retro(cfe):` commit.
 - Do not move `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` or edit any `recipes/**`.
-- Do not author a new file under `docs/specs/`; do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not author a new file under `docs/specs/`; do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

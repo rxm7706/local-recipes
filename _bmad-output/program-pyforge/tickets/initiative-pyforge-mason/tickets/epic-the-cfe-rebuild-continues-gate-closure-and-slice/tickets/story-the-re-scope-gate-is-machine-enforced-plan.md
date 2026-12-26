@@ -243,7 +243,7 @@ low, 0 high. Score = 3×1(medium) + 1×1(low) = 4 (< 5 threshold, no high-severi
 - `python3 -c "import yaml..."` confirms `campaign-state.yaml` and the spec's own frontmatter
   (including the new `deferred` list) both still parse cleanly.
 - `git status --short` confirms only the 5 intended files touched — no edits under the CFE
-  surface, `tickets.toml`, or `sprint-status-ledger.yaml` (all forbidden per the spec's Never
+  surface, `tickets.toml`, or the tracked ledger (all forbidden per the spec's Never
   clauses).
 - Matrix Test Audit: all four I/O & Edge-Case Matrix rows independently confirmed covered by
   a passing test (rows 1/4 via pre-existing tests that now also exercise clause (d); rows 2/3

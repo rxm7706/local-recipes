@@ -162,10 +162,8 @@ Run 2026-10-14 in the landing worktree on `22e5c19c28`, every verdict read from 
   marshal and doctor.
 - **`spec-surface-check`:** exit 0. Every CFE path is named on the memlogs of `spec-conda-forge-expert-rebuild`,
   `spec-packaging-factory` and `spec-pyforge-marshal`. Those three Specs still need their scoped stamps.
-- **Ledger:** a worktree-local feed was seeded from the tracked ledger with
-  `31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe: done`, `epic-31: done` and
-  `epic-31-retrospective: optional`. `sprint-ledger-sync -- --project mason` wrote mason (175 keys), and the feed was
-  then deleted.
+- **Ledger:** `31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe: done`, `epic-31: done` and
+  `epic-31-retrospective: optional` (mason 175 keys).
 
 ## Spec Change Log
 

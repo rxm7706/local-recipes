@@ -50,7 +50,7 @@ deferred:
 - (3) This story writes its own two rows (Notes) to its `deferred:`, then runs `python scripts/deferred_work_intake.py --fix --project mason` in the pyforge-guild environment for this station's story specs (Stories 37.1, 38.3 and 39.1 write their rows at build; every story spec carries `deferred: []` at mint).
 - (4) Story 5.4's first spec to `status: 'superseded'` with a pointer to the recheck spec (its ledger key stays done); `DW-mason-25-2-3` judged on its evidence: closed with the commits that prove it, or open with a dated note of what remains.
 - (5) One closing Realization-log line on `docs/dreams/pyforge-mason.md`, `- **<date> (cutover readiness, closed)** — ...` (CHAIN-STANDARD § 3 step 7).
-- (6) Ledger: story promotion to `done` for every story of this change runs once per project in the CLOSE-LEDGERS job (Tier-3 feed, then `sprint-ledger-sync -- --project mason`, then `story-status-check`); this story does not write `sprint-status-ledger.yaml`. Story 39.2 stays `blocked`.
+- (6) Ledger: story promotion to `done` for every story of this change runs once per project in the CLOSE-LEDGERS job, followed by `story-status-check`; this story does not write the tracked ledger. Story 39.2 stays `blocked`.
 
 Ledger key: `37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger`.
 Ledger status: `blocked` (forward dependency, 2026-11-10; unblocked only with operator confirmation once its later-epic deps are done).
@@ -68,7 +68,7 @@ Type / Effort / Deps: chore / M / S-37.1, S-37.2, S-37.3, S-38.1, S-38.2, S-38.3
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never write `sprint-status-ledger.yaml`; never use `--allow-regression`.
+- Never write a plan's `status` by hand; never use `--allow-regression`.
 - Never close a deferral on a bare note.
 - Never hand-edit an initiative ticket or a plan's `status`.
 
@@ -171,7 +171,7 @@ research = stage(f"{PA}/research/*.md")
 brief = stage(f"{PA}/briefs/brief-pyforge-mason-*/brief*.md")
 prd = stage(f"{PA}/prds/prd-pyforge-mason-*/prd.md")
 arch = stage(f"{PA}/architecture/architecture-pyforge-mason-*/*.md")
-spec = max(stage(f"{PA}/specs/spec-pyforge-mason/SPEC.md"), memlog_contract(f"{PA}/specs/spec-pyforge-mason/.memlog.md"))
+spec = max(stage(f"{PA}/initiative-pyforge-mason.md"), memlog_contract(f"{PA}/.memlog.md"))
 code = git_last(f"{PKG}/pyproject.toml")
 retro = stage(f"{PA}/retros/*pyforge-mason*.md")
 gate = stage(f"{PA}/implementation-readiness-report*.md", f"{PA}/validation-report-PRD*.md")

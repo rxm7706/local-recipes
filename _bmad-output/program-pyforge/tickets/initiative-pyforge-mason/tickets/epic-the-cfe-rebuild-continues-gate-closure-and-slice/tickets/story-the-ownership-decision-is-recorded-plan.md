@@ -30,10 +30,10 @@ deferred:
       SPEC's own Capabilities section or `sources:` frontmatter.
     evidence: |-
       Blind-hunter review confirmed by grep that CAP-19 belongs to a different BMAD project
-      (pyforge-steward) and is not cross-referenced from spec-conda-forge-expert-rebuild/SPEC.md,
+      (pyforge-steward) and is not cross-referenced from the Spec spec-conda-forge-expert-rebuild,
       making the citation unresolvable from this file alone.
     location: >-
-      spec-conda-forge-expert-rebuild/SPEC.md (Open Questions item 1, Resolved paragraph)
+      the Spec spec-conda-forge-expert-rebuild (Open Questions item 1, Resolved paragraph)
     severity: low
   - summary: >-
       The Operator ruling's rationale is not cross-referenced against the initiative ticket's own
@@ -44,7 +44,7 @@ deferred:
       (assigning Slice 3's brief to atlas specifically to force the convergence decision into
       atlas's hands) but neither section cross-references the other.
     location: >-
-      spec-conda-forge-expert-rebuild/SPEC.md (Open Questions item 1 vs Non-goals §3)
+      the Spec spec-conda-forge-expert-rebuild (Open Questions item 1 vs Non-goals §3)
     severity: low
   - summary: >-
       The Code Map's cited precedent ("Story 5.4's own recheck-spec resolution-record
@@ -164,7 +164,7 @@ from baseline commit `14e60c63c3d58edb89d28625174d9dd8ce3eddf7` (`git show <sha>
 shows no such section) — so it was not authored by this implementation pass.
 
 **Changes:**
-- `specs/spec-conda-forge-expert-rebuild/SPEC.md` — Open Questions item 1 gains a
+- the Spec `spec-conda-forge-expert-rebuild` — Open Questions item 1 gains a
   **Resolved — 2026-08-28 (Story 12.5)** paragraph beneath it, restating the per-slice
   ownership ruling and its rationale, in the same in-place-annotation style as Story 5.4's
   recheck-spec resolution-record pattern (Code Map's own reference).
@@ -196,7 +196,7 @@ established.
 ARCHITECTURE-SPINE, or Epic 5; does not close `re_scope_gate.pre_conditions.
 c_cross_slice_rederivation` (still `"open"` — that is Story 12.6's job) — so slice 2 briefing
 stays gated on 12.6/12.7/12.8's own Deps, consistent with "never let this story alone unblock
-Story 12.6"; does not touch `tickets.toml` or `sprint-status-ledger.yaml`.
+Story 12.6"; does not touch `tickets.toml` or the tracked ledger.
 
 **Verification performed:**
 - `python3 -c "import yaml; yaml.safe_load(open('campaign-state.yaml'))"` — parses clean;
@@ -241,7 +241,7 @@ the re-scope gate. Per-slice station ownership: mason keeps the campaign through
 owns the Slice-3 (atlas-intelligence) tier once slices 3–5 decompose after Story 12.8.
 
 **Files changed:**
-- `specs/spec-conda-forge-expert-rebuild/SPEC.md` — dated Resolved note added beneath Open
+- the Spec `spec-conda-forge-expert-rebuild` — dated Resolved note added beneath Open
   Questions item 1; frontmatter `updated:` bumped to `2026-08-28` (review patch).
 - `specs/spec-conda-forge-expert-rebuild/campaign-state.yaml` — `d_ownership_decision`
   precondition flipped `open` → `closed`; new `campaign.ownership_decision` field added with

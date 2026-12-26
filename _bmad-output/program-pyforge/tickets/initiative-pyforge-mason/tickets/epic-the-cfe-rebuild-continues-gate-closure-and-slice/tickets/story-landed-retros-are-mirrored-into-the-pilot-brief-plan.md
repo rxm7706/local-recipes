@@ -158,7 +158,7 @@ authored here.
   `github_updater.py` copy is now BEHIND live; re-port/re-validate before slice 1 advances
   past `compiled`; the recorded `equivalence: green` predates v8.84.0); `last_updated →
   2026-08-27`. Nothing else touched — no `status`/`equivalence` value changed, `tickets.toml`
-  and `sprint-status-ledger.yaml` untouched, CFE surface untouched (read-only `git show`).
+  and the tracked ledger untouched, CFE surface untouched (read-only `git show`).
 
 **Acceptance Criteria (verified):**
 - `pixi run -e local-recipes cfe-rebuild-guard-check` — exit 0, "clean", after reporting
@@ -234,7 +234,7 @@ intent-alignment). intent_gap 0; bad_spec 0; **8 patches applied** (1 medium, 7 
 documentation-surface accuracy fixes, no code or campaign-semantics change); **3 deferred**
 (2 medium, 1 low — in frontmatter `deferred`); 5 rejected. Intent alignment: the diff
 implements the Block-If's sanctioned "or reconstructed" reading; all Never-clauses hold
-(CFE surface, `tickets.toml`, `sprint-status-ledger.yaml` untouched; retro qualification never
+(CFE surface, `tickets.toml`, the tracked ledger untouched; retro qualification never
 subject-gated — the mirrored set includes a feature commit and two PR merges).
 
 **Follow-up review recommendation: true** — patched counts high 0, medium 1, low 7; score

@@ -117,7 +117,7 @@ Type / Effort / Deps: fix / L / —.
 - Rebuild a recipe outside Epic 25's.
 - Change `.claude/skills/conda-forge-expert/scripts/refresh_wave.py` except in a `retro(cfe):` commit, and only if a
   record field turns out not to be written by the build.
-- Hand-edit any initiative ticket or `sprint-status-ledger.yaml`, or move a done story's status.
+- Hand-edit any initiative ticket or a plan's `status`, or move a done story's status.
 
 ## I/O & Edge-Case Matrix
 
