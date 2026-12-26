@@ -245,7 +245,7 @@ Herald×Steward question), plus the locking prerequisite (§3 item 4).
 1. **`herald snapshot`** — one command exporting all three tabs' JSON with
    `generated_at` stamps. Closes risk #1 with zero new infrastructure.
 2. **Telemetry-derived defaults for `herald progress`** — read
-   `sprint-status-ledger.yaml` / loop journals to pre-fill `--shipped` and cost
+   Story statuses / loop journals to pre-fill `--shipped` and cost
    flags; operator confirms instead of types. Reconnects the shipped attested
    model to the 2026-07-25 market research's telemetry-native differentiator,
    still with a human in the loop.

@@ -881,7 +881,7 @@ Herald is the factory's unified voice. The Four Moments ensure every idea is arg
 
 Re-derived against the 2026-08-25 SPEC re-cut (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`), the
 2026-08-08 research wave, and the as-built package (`src/shared/packages/pyforge-herald/`,
-epics 1–17 all `done` in `sprint-status-ledger.yaml`, 61 stories). Both PRD bodies above are
+epics 1–17 all `done`, 61 stories). Both PRD bodies above are
 preserved as the historical requirements record; the deltas below are what changed under them:
 
 1. **Metadata correction.** "Status: Draft (ready for architecture → epics decomposition)"
@@ -1046,7 +1046,7 @@ grace period or not, so the whole chain reads current for the foundry cutover. T
 station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
 tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
 reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd` cascade). Bookkeeping only:
+and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
 no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
 check ran.*
 

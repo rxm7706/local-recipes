@@ -10,7 +10,6 @@ inputDocuments:
   - 'prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md'
   - 'architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md'
   - 'tickets.toml'
-  - 'sprint-status-ledger.yaml'
 ---
 
 # Test Design for Architecture: pyforge-herald (Moments 1–4 + Canopy Surface)
@@ -238,7 +237,7 @@ implementation evidence exists.
 - **Epic 18 (Manticore studio relay, release-comms routing, slides-generator) has zero
   implementation and zero test coverage** — confirmed by grep: no "narration" reference
   exists anywhere in `src/` or `tests/`. This is not a defect: all three Epic 18 stories are
-  cross-station-`blocked` on Steward 46.2/46.5/46.6 in `sprint-status-ledger.yaml` (AD-10).
+  cross-station-`blocked` on Steward 46.2/46.5/46.6 (AD-10).
   Test design for it is deferred; see companion QA doc's "Not in Scope" table rather than a
   scored risk here, since there is nothing yet to test.
 

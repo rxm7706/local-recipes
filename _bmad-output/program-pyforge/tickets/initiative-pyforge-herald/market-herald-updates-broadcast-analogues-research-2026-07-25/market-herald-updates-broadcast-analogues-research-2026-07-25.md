@@ -1,7 +1,7 @@
 ---
 stepsCompleted: [1, 5]
 inputDocuments:
-  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-design-code-bridge/SPEC.md (settled kernel — not researched)'
+  - 'the Spec spec-design-code-bridge (settled kernel — not researched)'
   - 'docs/dreams/pyforge-herald.md'
   - 'docs/dreams/ecosystem-crew.md § 1 Herald'
 workflowType: 'research'

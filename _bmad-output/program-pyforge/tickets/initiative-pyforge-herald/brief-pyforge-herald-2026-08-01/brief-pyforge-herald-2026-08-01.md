@@ -157,7 +157,7 @@ Feed this brief into **`bmad-agent-pm`** → **`bmad-agent-architect`** → **`b
 
 ---
 
-*Brief synthesized from Dream (herald-pitch.md) + Spec (spec-herald-pitch/SPEC.md) + Research (market-and-requirements-analysis.md). Created 2026-08-01.*
+*Brief synthesized from Dream (herald-pitch.md) + Spec (spec-herald-pitch) + Research (market-and-requirements-analysis.md). Created 2026-08-01.*
 
 ---
 
@@ -175,7 +175,7 @@ intake record; these deltas correct what a reader must no longer take at face va
    scheduler — the automation this brief deferred to "Moment 2 or beyond"), deck visual-QA
    gates, the PowerPoint-native editable-deck pipeline, exporter hook plugins, and the
    station SKF skill + `/stations/herald/` portal slice. Status lives in
-   `tickets.toml` + `sprint-status-ledger.yaml`, not in this brief's success-criteria checklists.
+   each Story's plan under `tickets/` (its `status:`), not in this brief's success-criteria checklists.
 2. **Market framing superseded** (per
    `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/market-herald-post-ship-landscape-research-2026-08-08/market-herald-post-ship-landscape-research-2026-08-08.md`): what shipped is a
    records-with-lifecycles + dashboard system, so Herald's nearest analogue category moved

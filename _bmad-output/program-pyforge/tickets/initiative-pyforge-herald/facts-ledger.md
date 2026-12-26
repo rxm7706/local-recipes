@@ -16,12 +16,14 @@ derived_at: "2026-09-13T01:50:22-05:00"   # HEAD commit date (not wall-clock), s
 tree: "ac3761abc550fdf25374618235a07793e6a719b3"   # HEAD sha; suffixed "-dirty" when tracked files were uncommitted at derive time
 facts:
   - id: stories_done_total
-    value: "248/249"
-    method: count story keys by status via the real parser (parse_sprint_status), retros excluded
-    shown_as: ["248/249", "248 of 249"]   # the literal tokens the poster may use for this row
+    value: "611/621"
+    source: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal"
+    method: "done/total stories of the initiative's ticket tree (pyforge.core.ticket_tree.read_statuses; a built story in the total, never done; a dropped story in neither)"
+    shown_as: ["611/621", "611 of 621"]   # the literal tokens the poster may use for this row
   - id: bmad_core_version
-    value: "6.12.0"
-    method: top-level version
+    value: "7.3.0"
+    source: "pixi.lock"
+    method: "version segment of the locked bmad-method conda package filename (the install keeps no manifest)"
 ```
 
 Rules: `id` is stable snake_case; `value` is a string exactly as shown; `source` is a tracked
@@ -34,7 +36,7 @@ not guessed.
 
 | Fact class | Source | Method |
 |---|---|---|
-| Fleet totals — stories, epics, and one pair of per-station rows on every deck | the tracked `sprint-status-ledger.yaml` of every guild-roster station (never `fleet-picture`, a report over Tier-3 feeds that can differ) | parse with `parse_sprint_status`; stories = non-`epic-` keys, epics = `epic-N` keys minus `-retrospective`, `done` is the literal (fleet-picture infers epics-done from stories, so the two may differ by design) |
+| Fleet totals — stories, epics, and one pair of per-station rows on every deck | the ticket tree of every initiative the program holds (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`; the guild's counts in the fleet totals only) | `pyforge.core.ticket_tree.read_statuses`: each Story at its plan's `status`, a `built` Story in the total and never done, a `dropped` one in neither; an epic is done where its own file reads `done` |
 | Station package version | `src/shared/packages/pyforge-<station>/pyproject.toml` | `version =` |
 | conda-forge-expert skill version | `.claude/skills/conda-forge-expert/SKILL.md` frontmatter | `version:` |
 | MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e pyforge-guild bmad-groundtruth` | JSON keys |

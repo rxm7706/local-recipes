@@ -102,7 +102,7 @@ Post-ship scoring:
 **What is now wrong or should be treated as non-authoritative (superseded):**
 1. **Status rows.** Moments 2–4 listed as "Planned Tier 2 feature" — they are
    shipped (scaled down). Any reader should take status from the retro and
-   `sprint-status-ledger.yaml`, not that file.
+   each Story's plan (its `status:`), not that file.
 2. **Market sizing.** The $5.3B TAM build-up, "$8.2B Gartner 2026," "67% faster
    iteration / 62% less drift," and the Forrester/Adobe citations are unverifiable
    — no source URLs, and this refresh could not corroborate the specific figures.

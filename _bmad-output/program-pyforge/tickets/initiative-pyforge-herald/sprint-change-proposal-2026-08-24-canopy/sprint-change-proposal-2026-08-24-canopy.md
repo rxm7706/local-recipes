@@ -33,9 +33,9 @@ owns vs which tiers steward delivers through the platform host.
 
 **Evidence:**
 
-- `sprint-status-ledger.yaml`: Epics 1–15 all `done`.
+- Story statuses: Epics 1–15 all `done`.
 - `initiative-pyforge-herald.md:137`: Herald explicitly **does not** own the Guildhall console.
-- `spec-herald-moments-2-4-live-backend/SPEC.md`: Herald adopts `spec-secure-live-dashboards`
+- `spec-herald-moments-2-4-live-backend`: Herald adopts `spec-secure-live-dashboards`
   (framework-neutral static dashboard) — second named adopter after atlas; operational hosting
   is steward-owned.
 - Unifying-strategy realization log (2026-08-24): Phase-5 scope is all eight stations; steward
