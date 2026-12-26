@@ -3,21 +3,21 @@
 This is a [Kedro](https://docs.kedro.org) project. These guidelines help AI coding assistants work with it correctly.
 
 <!-- bmad:context -->
-<!-- Verified 2026-11-25 against 21087f55c9. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
+<!-- Verified 2026-12-26 against 5b03fff798. Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
 ## pyforge-atlas (Kedro/Dagster/DuckDB conda_forge_atlas migration)
 
 The `pyforge.atlas` Kedro project: Kedro pipelines over a Parquet store read through DuckDB, Dagster glue, an MCP
 face; Python 3.14, pixi env `pyforge-atlas`. These rules are exclusive to `src/shared/packages/pyforge-atlas/`; the
-repo-wide surface is the root `AGENTS.md`. The binding contract is
-`_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/SPEC.md` and the companions its
+repo-wide surface is the root `AGENTS.md`. The binding contract is the initiative ticket,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, and the companions its
 `companions:` frontmatter lists.
 
 ## Policy
 
-- Testing contract (CAP-2, `gate-contract.md`): every verify gate is fixture-based, non-credentialed, runs `--frozen`,
-  and lives in the tracked `tests/` tree — never `.claude/data/` or another gitignored location. Credentialed runs are
-  attended-only.
+- Testing contract (the initiative ticket § Constraints, `gate-contract.md`): every verify gate is fixture-based,
+  non-credentialed, runs `--frozen`, and lives in the tracked `tests/` tree — never `.claude/data/` or another
+  gitignored location. Credentialed runs are attended-only.
 - Offline or air-gapped degradation is skip-and-mark-stale, never fail (`degradation-contract.md`): keep the last-good
   dataset and reuse it; use the `not-applicable` token for nodes that don't apply offline.
 - Import direction (AD-1): only `orchestration/definitions.py` imports `dagster`/`kedro_dagster`, nothing imports
@@ -26,19 +26,21 @@ repo-wide surface is the root `AGENTS.md`. The binding contract is
   `datasets/`; orchestration and MCP concerns are layered above.
 - The one cross-station code edge is `pipelines/universal_sbom/gate.py` importing `pyforge.warden` lazily inside its
   nodes, the optional `[gate]` extra in `pyproject.toml`; never vendor warden's schema or add a second station import.
-- Naming and schema: pipeline packages snake_case; dataset names `<domain>_<entity>` with a layer-tag suffix; canonical
-  join keys are `conda_name` / `pypi_name` / `(conda_name, advisory_id)` — never a purl as an internal join key;
-  timestamps normalize to epoch seconds at ingest (never ms or ISO strings in the columnar store); schema evolution is
-  additive-first (new columns only; a rename needs a deprecation period); degradation vocabulary is `stale` /
-  `unresolved` / `not-applicable` and the three are never interchanged; ported nodes carry a `# legacy: Phase <ID>`
-  provenance comment (`CFA` = `conda_forge_atlas.py @ b18cbb5`, the legacy monolith's commit pin).
-- Exit codes are frozen (`degradation-contract.md`, CAP-13): `0` pass, `1` policy fail, `2` error/crash, `130`
+- Naming and schema: pipeline packages snake_case; dataset names `<domain>_<entity>` snake_case, the layer declared in
+  the entry's `metadata.layer`; canonical join keys are `conda_name` / `pypi_name` / `(conda_name, advisory_id)` —
+  never a purl as an internal join key; timestamps normalize to epoch seconds at ingest (never ms or ISO strings in
+  the columnar store); schema evolution is additive-first (new columns are nullable; a breaking change to a persisted
+  dataset carries, in the same Story, a catalog version note, a migration node or re-materialization, and updated
+  contracts and fixtures); degradation vocabulary is `stale` / `unresolved` / `not-applicable` and the three are never
+  interchanged; ported nodes carry a `# legacy: Phase <ID>` provenance comment (`CFA` = `conda_forge_atlas.py @
+  b18cbb5`, the commit pin of conda-forge-expert's pipeline).
+- Exit codes are frozen (`degradation-contract.md`, ATLAS-CAP-13): `0` pass, `1` policy fail, `2` error/crash, `130`
   interrupted; indeterminate always maps to `1`. Never use any other code. The one exception is the attended La Suite
   bring-up, `tools/lasuite_bringup.py`, which is not a gate and keeps its own `0`–`4` (`3`: no `outputs/` stage or
   nothing synced; `4`: a local read error).
 - The `universal_sbom` gate node is the single producer of the four-axis `ComplianceReport` and takes its exit code from
-  `pyforge.warden.verdict` (CAP-13). `inventory-match` keeps a one-release `INVENTORY_MATCH_LEGACY_EXIT=1` deprecated
-  compatibility window.
+  `pyforge.warden.verdict` (ATLAS-CAP-13). `inventory-match` keeps a one-release `INVENTORY_MATCH_LEGACY_EXIT=1`
+  deprecated compatibility window.
 - MCP tool bodies in `mcp/tools.py` call only the session seam — `session.run(pipeline_names=[...], ...)` or
   `_provenance.load_with_provenance(catalog, ...)` — and a small stdlib allowlist; no `pandas`/`numpy`/`duckdb`/`ibis`/
   `pyarrow` there, data logic stays in `semantic/` and `datasets/` (AST-scanned:
@@ -56,13 +58,14 @@ repo-wide surface is the root `AGENTS.md`. The binding contract is
 - Pipeline registration (`pipeline_registry.py`) uses `find_pipelines(raise_errors=True)` and guards the empty-scaffold
   case (`sum()` over an empty dict is `int 0`, not a `Pipeline`). Pipelines wire nodes via `inputs=`/`outputs=`
   catalog-name strings, never procedural calls — Kedro resolves DAG order from the declared edges.
-- Semantic layer (CAP-8): metric expressions are Ibis; `semantic/query_helpers.py` shapes the returned frame with
+- Semantic layer (ATLAS-CAP-8): metric expressions are Ibis; `semantic/query_helpers.py` shapes the returned frame with
   pandas. Reads go through Ibis table objects (`con.read_parquet(...)` returns an Ibis table), never raw SQL;
   orchestration nodes stay `DataFrame→DataFrame` at the boundary only.
 - Pandera is the shipped default validator. Great Expectations participates only at conda-forge 1.18.2 semantics
   (`validation.py`, AD-9): the shipped path never imports `great_expectations`; `GreatExpectationsBoundaryValidator`
-  sits behind the validator-agnostic hook and is never load-bearing until conda-forge's own GX pin reaches 1.19.
-- Pixi-first, Python 3.14 floor, conda-forge-only toolchain; no pip-installed packages outside pixi (CAP-72).
+  sits behind the validator-agnostic hook and is never load-bearing: its `check` is a stub, and a real adapter is
+  enabled only where Great Expectations is pinned to 1.18.2.
+- Pixi-first, Python 3.14 floor, conda-forge-only toolchain; no pip-installed packages outside pixi (ATLAS-CAP-72).
 - Any story touching recipe code or atlas tooling invokes `conda-forge-expert` first, and a closed conda-forge effort
   ends with its retro (root `AGENTS.md` § Where things are).
 
@@ -79,8 +82,7 @@ repo-wide surface is the root `AGENTS.md`. The binding contract is
   `build_fixture_data.py`), `tests/fixtures/inventory_identity/`, `tests/fixtures/json_sources/`; the parity snapshots
   sit in `tests/unit/parity/fixtures/`.
 - Module layout is live and grows (`pipelines/`, `datasets/`, `mcp/`, `semantic/`, `a2a/`, `artifactory/`,
-  `trending_candidates/`, …) — read the directory, don't cite a frozen listing here; one already went stale between
-  2026-08-24 and 2026-09-06.
+  `trending_candidates/`, …) — read the directory, don't cite a frozen listing here.
 
 ## Running and verifying
 
@@ -92,13 +94,12 @@ repo-wide surface is the root `AGENTS.md`. The binding contract is
 
 ## Known pitfalls
 
-- Worktree/BMAD: loop stories run in worktrees only after the symlink bootstrap; all BMAD writes resolve through the
-  `_bmad-output` symlinks; switch the active project with `scripts/bmad-switch pyforge-atlas` (never hand-edit the
-  symlinks) — except from a parallel agent, which sets `BMAD_ACTIVE_PROJECT=pyforge-atlas` and writes
-  `_bmad-output/projects/pyforge-atlas/` paths, per the root `AGENTS.md`.
-- Incremental re-materialization is the headline claim (CAP-3) and must be benchmarked, not assumed. Cold-start
+- Worktree/BMAD: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-atlas` and write this station's initiative by its
+  path, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`, per the root `AGENTS.md` § Dream-first
+  workflow item 6.
+- Incremental re-materialization is the headline claim (ATLAS-CAP-3) and must be benchmarked, not assumed. Cold-start
   performance is benchmarked, never promised; per-node timeouts are explicit so the 1800s coarse-cap
-  silent-phase-drop stays structurally impossible (CAP-4).
+  silent-phase-drop stays structurally impossible (ATLAS-CAP-4).
 
 <!-- /bmad:context -->
 
