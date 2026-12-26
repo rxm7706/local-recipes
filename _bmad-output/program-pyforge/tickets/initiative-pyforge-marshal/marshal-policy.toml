@@ -1295,7 +1295,7 @@ command = "marshal-mcp"
 args = []
 
 # dispatch (Story 33.8, CAP-6): factory-dispatch wave concurrency -- independent
-# of bmad-loop scm max_parallel. Must sit BEFORE model_tier_map (TOML
+# of bmad-loop scm max_parallel (loop). Must sit BEFORE model_tier_map (TOML
 # table-scoping: trailing root keys nest under the last opened table).
 # [challenge] (Story 113.2, spec-pyforge-marshal CAP-299): the EGM challenger's one
 # configuration. Deliberately NOT declared here or in the repo default, so it is absent and off
@@ -1308,7 +1308,9 @@ args = []
 #                                       # never a model the station's sessions can run on (Story 113.9): its tier map,
 #                                       # an [adapter] or [adapter.review] baseline a tier can still fall to (Story
 #                                       # 113.16), and a dispatch's launch model. So claude-fable-5-1 refuses on marshal
-#                                       # (its frontier tier) and renders on the seven others.
+#                                       # (its frontier tier) and renders on the seven others. drift also refuses a
+#                                       # model a marshal factory loop session can run on (Story 113.17), so this
+#                                       # example runs every stage but drift.
 #   reviewers.readiness = ["implementation-readiness"]   # optional; defaults per stage
 #   standards.mint = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md"]  # optional
 #   artifact_dir = "implementation-artifacts/egm"        # optional
@@ -1326,7 +1328,7 @@ max_parallel = 2
 # baseline EXPLICITLY because `resolve_dispatch_model`'s unmapped-difficulty fallback
 # is `next(iter(tier_map))` -- without this entry a `difficulty: medium` story
 # dispatched via `marshal factory dispatch` would silently inherit the FIRST entry
-# (heavy -> opus dev) instead of the baseline. Spin is unaffected (unmapped -> no
+# (heavy -> opus dev) instead of the baseline. A loop run is unaffected (unmapped -> no
 # override there); this makes the two paths agree.
 # 2026-09-18: back on Claude Code (see harness_preference above) -- the same
 # sonnet-dev / opus-review pairing the plain [adapter]/[adapter.review]

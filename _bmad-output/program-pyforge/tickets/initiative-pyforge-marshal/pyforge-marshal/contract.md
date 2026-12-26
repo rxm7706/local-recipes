@@ -67,6 +67,7 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal factory dispatch-attach` | — |
 | `marshal factory dispatch-resume` | `--format`, `--json` |
 | `marshal factory drain` | `--mode`, `--station`, `--stories`, `--leave-remaining`, `--once`, `--max-cycles`, `--tick-seconds`, `--campaign`, `--format`, `--harness`, `--max-in-flight`, `--retry-environment-blocks`, `--plan`, `--all-stories`, `--check-env`, `--json` |
+| `marshal factory loop` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
 | `marshal factory resume` | `--format`, `--json` |
 | `marshal gate` | — |
 | `marshal gate evaluate` | `--project`, `--run`, `--scope-check`, `--story`, `--format`, `--json` |
@@ -176,6 +177,7 @@ core contract, not this table.
 | `pyforge.marshal.landing_ci_pauses` | A landing records which CI surfaces were paused when it merged (Story 100.1). |
 | `pyforge.marshal.landing_memlog_union` | Kill switch: a landing unions append-only memlogs instead of refusing (Story 110.32). |
 | `pyforge.marshal.ledger_promotion_to_origin` | Kill switch: a landing's ledger promotion reaches `origin/main`, and a failed one is never silent (Story 110.27). |
+| `pyforge.marshal.loop_homes` | Kill switch: loop homes and isolation (Story 110.2). |
 | `pyforge.marshal.loop_runner` | Not a `flags.json` key: the name of the `pyforge.core.hooks` hook spec marshal's loop runner plugs into (Story 26.1; `bmad-loop` is the default plugin's `plugin_id`, registered as `marshal-runner-bmad-loop`). The derivation admits it because it is shaped like one. |
 | `pyforge.marshal.managed_regions` | Kill switch: managed-region upgrades (Story 110.8). |
 | `pyforge.marshal.model_list_refresh` | Kill switch: an operator-run refresh reads every harness's live model list and reports drift (Story 110.33). |
@@ -467,12 +469,18 @@ registered code has a member (Story 126.1).
 | `MRS-LOOP-001` | `unevaluable` |
 | `MRS-LOOP-002` | `error` |
 | `MRS-LOOP-003` | `error` |
+| `MRS-LOOP-004` | `warn` |
+| `MRS-LOOP-005` | `error` |
 | `MRS-LOOP-006` | `warn` |
 | `MRS-LOOP-007` | `warn` |
 | `MRS-LOOP-008` | `warn` |
+| `MRS-LOOP-009` | `warn` |
 | `MRS-LOOP-010` | `error` |
 | `MRS-LOOP-011` | `error` |
 | `MRS-LOOP-012` | `warn` |
+| `MRS-LOOP-013` | `warn` |
+| `MRS-LOOP-014` | `unevaluable` |
+| `MRS-LOOP-015` | `warn` |
 | `MRS-LOOP-016` | `warn` |
 | `MRS-LOOP-017` | `warn` |
 | `MRS-LOOP-018` | `warn` |
@@ -498,6 +506,7 @@ registered code has a member (Story 126.1).
 | `MRS-PREFLIGHT-002` | `error` |
 | `MRS-PREFLIGHT-003` | `error` |
 | `MRS-PREFLIGHT-004` | `error` |
+| `MRS-PREFLIGHT-005` | `error` |
 | `MRS-PREFLIGHT-006` | `error` |
 | `MRS-PREFLIGHT-007` | `error` |
 | `MRS-PREFLIGHT-008` | `error` |
@@ -508,6 +517,7 @@ registered code has a member (Story 126.1).
 | `MRS-PREFLIGHT-013` | `warn` |
 | `MRS-PREFLIGHT-014` | `error` |
 | `MRS-PREFLIGHT-015` | `warn` |
+| `MRS-PREFLIGHT-016` | `warn` |
 | `MRS-PREFLIGHT-017` | `warn` |
 | `MRS-PRESERVE-001` | `error` |
 | `MRS-PRESERVE-002` | `gate-failed` |
