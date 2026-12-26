@@ -2,7 +2,7 @@
 title: "PyForge Pipeline Workbench: the spine under E01 to E33"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.6.0
+version: 1.7.0
 category: delivery
 status: draft
 created: "2026-12-23"
@@ -186,8 +186,8 @@ django-kedro:AD-41).
 
 ### Where this document differs from its neighbours
 
-This table holds the differences that are known. Its one row is on the design, version 1.4.0: this document and the
-design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.14.0, is left
+This table holds the differences that are known. Its one row is on the design, version 1.5.0: this document and the
+design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.15.0, is left
 since the operator ruled on the uses of root (ruling 52). A rule that this document has and the PRD does not name is no
 row here; the record of the staged review [lists those that the review
 found](../reviews/review-egm-staged-2026-12-24.md#the-prd-catch-up-2026-12-25).
@@ -406,7 +406,8 @@ carry this install's label:
 | Row | Container | What the supervisor does |
 |---|---|---|
 | Queued and claimed | None | Starts it |
-| Queued and claimed | Exists, hello not acknowledged | Removes it and starts again. No project code has run (django-kedro:AD-11) |
+| Queued and claimed | Exists for 60 seconds or more (*proposed*), hello not acknowledged | Removes it and starts again. No project code has run (django-kedro:AD-11) |
+| Queued and claimed | Exists for less, hello not acknowledged | Waits |
 | Running | Running | Follows the log after the last stored line |
 | Running | Exited | Moves the run to its end state |
 | Ended, log not complete | Exited | Stores the rest of the log, then removes it |
@@ -466,8 +467,8 @@ The install guide publishes this list and the last column of [the components](#c
   (django-kedro:AD-60).
 - A wrong clock, and runs that watch each other through shared processor caches.
 - What an outside system returned.
-- Personal data in a value, a name or a log that outlives pruned rows. The operator decides the remedy before release
-  Run ships kept files (ruling 38).
+- Personal data in a value, a name or a log that outlives pruned rows. Release Run ships kept files all the same, and says
+  that no personal data may be put in until its removal is decided (rulings 38 and 112).
 
 ## AI and probabilistic boundaries
 
@@ -817,7 +818,7 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 | **Store rows** | The catalog entry uses the product's dataset class | The pinned version, over the door | A new version, if written |
 | **Carried** | An owner marked it as *adds to its past* | Its newest version at the claim, or nothing the first time | A new version |
 | **Cache** | An owner marked it as *filled while it loads* | Its newest version at the claim, or nothing | A new version when the run succeeds |
-| **In the commit** | The pipeline reads it and the commit holds its path | The commit's own file | Nothing. The record names the commit and pins nothing |
+| **In the commit** | The pipeline reads it and does not write it, and the commit holds its path | The commit's own file | Nothing. The record names the commit and pins nothing |
 | **Kept file** | Its path lies in the workspace | The pinned version, if read and not written | A new version, if written |
 | **Outside** | Anything else | What the source answers | A ledger row with the location, unpinned |
 
@@ -862,11 +863,16 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 - **Rule:** Each container logs to a file of Podman's `k8s-file` driver with a cap of 1 GB, never to the machine's
   journal, which may drop lines. The supervisor follows it, joins the pieces of a line, and replaces the value of each
   secret that the job got with its name; for a secret of several lines it looks for each line that has 8 characters or
-  more. Only then does it number the lines, cut a line at 64 KB, and write chunks of at most 64 KB or 250 ms to
+  more. A NUL byte, which PostgreSQL's text does not take, and a byte that is no valid UTF-8 become the replacement
+  character, the codes that colour or move a terminal are left out, and a line changed in this way carries a mark
+  (*proposed*). Only then does it number the lines, cut a line at 64 KB, and write chunks of at most 64 KB or 250 ms to
   PostgreSQL. A reader sees nothing before that. After a restart it continues from the last stored line. Past 100 MB it
   keeps the start and the end and marks the cut, as it does for a file that turned over unread. **Log text reaches a
   reader through this path only:** events carry names, counts and error types. Kept files, rows and names that a project
-  chose take other ways and are not masked.
+  chose take other ways and are not masked. Those names, and every value that another process reports, are cleaned all
+  the same before the service stores or shows them: a NUL byte and a byte that is no valid UTF-8 become the replacement
+  character, and a control character is stored and shown escaped. Every command writes UTF-8 whatever the locale says,
+  and every page and every answer of the service names UTF-8 (*proposed*).
 
 ### django-kedro:AD-24 — PostgreSQL holds the queue and sends the notices; pages listen over one stream
 
@@ -932,6 +938,7 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   and says so. The service accepts protocol versions N and N-1.
 - **Where a lock gets it:** The project's lock names the package like any other (`E16`). It may take it from a package
   index, or from the package file that each release archive holds (django-kedro:AD-54); that is the project's choice.
+  Release Run goes to no package index (ruling 110), so in that release the file is the only way.
   The install itself serves no packages: a lock that names one install fails wherever that install is unreachable, and a
   build job, which runs scripts that nobody vouches for, would have to be let through to the service.
 
@@ -1041,6 +1048,14 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   without it the service refuses to make one. A project's token does not depend on a person.
 - **A fresh sign-in:** An approval, an import, and a change of a grant, a secret or a project's repository address
   (ruling 93) need a sign-in confirmed in the last 10 minutes.
+- **How long a sign-in lasts:** 24 hours (*proposed*), with no shorter limit for a page that nobody uses, and until the
+  person signs out. WCAG 2.2 (2.2.1) asks for no warning above 20 hours, and an act that matters asks for a fresh
+  sign-in all the same.
+- **A request from another site:** The cookie of a sign-in belongs to the console's host name alone, is `HttpOnly` and
+  `SameSite=Lax`, and is `Secure` on every address but the loopback one. An act that changes something and comes with
+  that cookie also needs the token of the console's own form and the console's own origin. Without both it is refused
+  before anything is written but the record of the refusal. The API takes a token in its header, and the cookie alone
+  opens no call there that changes something.
 
 ### django-kedro:AD-44 — One grant table, one question: may this actor do this to this object?
 
@@ -1106,7 +1121,9 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 - **Prevents:** An API that lags the console, and clients that break on an upgrade.
 - **Rule:** The API is JSON under `/api/v1`, written with django-ninja over the operations. Its OpenAPI 3.1 file is
   committed, and continuous integration shows any change. An error has a stable `code`, the reason and one next act
-  (INV-30). The API refuses an unknown field, and a request that sets requester, state, time or result. Lists page by
+  (INV-30). A fault that nobody foresaw answers with status 500, the code `internal_error` and a number that stands in
+  the service's own log, and never with the text of the error; the console's page says the same (*proposed*). The API
+  refuses an unknown field, and a request that sets requester, state, time or result. Lists page by
   cursor. A request that creates something accepts an idempotency key, and the console's forms send one. The service
   limits sign-ins, failed tokens, run requests and hook events with the rate limits that django-allauth and django-ninja
   bring where they fit; the counts are in Django's database cache, so they need no further service.
@@ -1184,9 +1201,9 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   DuckDB, for `compare` and `export` jobs), a sample project with its environment, systemd units, the installer, the
   client package and a package list. An online install downloads that same archive and follows the offline path. Run
   again over an install, the installer finds the existing database, changes nothing, says so and names the next step; it
-  never initialises over one (ruling 86). The service refuses to start with an example value. It listens on the loopback
-  address until an administrator gives it a certificate or names a trusted proxy, and never serves plain HTTP on another
-  address.
+  never initialises over one (ruling 86). Release Run is published as a release on GitHub alone (ruling 110). The service
+  refuses to start with an example value. It listens on the loopback address until an administrator gives it a
+  certificate or names a trusted proxy, and never serves plain HTTP on another address.
 - **Supported mode:** one step as root makes the six accounts of django-kedro:AD-59 with their id ranges, folders and
   units, the file system of the `runs` account with its quotas (django-kedro:AD-9), and a rule that lets a group of
   administrators start and stop the units. Nothing of the product runs as root afterwards. Upgrade and backup are units
@@ -1194,6 +1211,15 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   no root, unless a release changes a unit or an account; a restore on a clean machine is part of the root step there.
   After the install, root is used for these two and for two more: a higher ceiling of the disk limit (django-kedro:AD-9)
   and another number of files in a workspace (django-kedro:AD-60). Ruling 52 has all four.
+- **An unfinished install** (*proposed*): The installer writes a mark as its last act. Without that mark it takes what it
+  finds for an install that was broken off, goes on where that one stopped, and starts no database afresh over one that
+  it finds. With the mark, ruling 86 holds as above. The ruling speaks of a machine that already has the service.
+- **A newer build of release Run** (*proposed*): The root step, run again with that build, starts it and keeps the data. An upgrade
+  with a backup of its own comes with `E21`, so until then the guide has the person stop the service and copy the
+  database and the kept files first.
+- **Exit codes** of the installer and of each command (*proposed*): 0, done or nothing to do; 1, refused and nothing
+  changed; 2, the command was written wrongly; 3, broken off, by an interrupt, a closed pipe or a failed write, so run
+  it again; 70, a fault of the command itself.
 - **Release key:** An archive is signed with one key that the maintainers hold and no install has. The product publishes
   its fingerprint apart from the archive (`E06`, line 11). On a first install the guide has a person check the signature
   before unpacking, because the installer lies inside the archive. The installer checks it again. On an upgrade the
@@ -1258,6 +1284,9 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
   (ruling 75). A person also reads the first commit and large additions (ruling 100).
   The script is installed as a pre-push hook on that machine, so every push from it runs the check, an agent
   session's too, and a pull request that anyone else made waits for the operator's own run (ruling 108).
+- **Signed records:** A walk, a trial or a review that a person did leaves a dated file in `evidence/`, which the operator
+  commits. A command of the folder checks the author of that commit and refuses a record that is not whole (ruling 113).
+  An agent session on the operator's machine commits under the same name, so the command cannot tell the two apart.
 
 ### django-kedro:AD-57 — Kedro sits behind one adapter, from release 1.9.0 [ADOPTED]
 
@@ -1756,7 +1785,7 @@ reports on disk, commits are read before anyone asks, and environments become a 
 | Concern | Convention |
 |---|---|
 | Words | The PRD's shared nouns, verbatim: *held*, *package lock*, *Kedro configuration*; and the [words of this document](#words-this-document-uses). Also: *kept file*, *carried* and *cache* (django-kedro:AD-21), *import* (django-kedro:AD-64), *late report* (django-kedro:AD-27), *owner-set variable* (an environment variable that is no secret and is part of the record), *observed* and *reported* (django-kedro:AD-18), *stamp* (django-kedro:AD-49). A *session* is always a run that keeps nothing; a person has a *sign-in* |
-| Product name | PyForge Pipeline Workbench in a title and on a page; `pyforge-pipeline-workbench` for the package, the folder, the command and the start of a release's tag (rulings 65 to 68). `pyforge-pipeline-workbench-client` for the client's package, and `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client` where the two are imported (ruling 71). The name review of INV-21 is still to come, and no trademark register has been searched. No package, table, header or variable carries another party's mark |
+| Product name | PyForge Pipeline Workbench in a title and on a page; `pyforge-pipeline-workbench` for the package, the folder, the command and the start of a release's tag (rulings 65 to 68). `pyforge-pipeline-workbench-client` for the client's package, and `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client` where the two are imported (ruling 71). The name review of INV-21 is still to come, and no trademark register has been searched. Both are due before release Run publishes anything (rulings 70 and 111). No package, table, header or variable carries another party's mark |
 | Ids and addresses | Time-ordered UUIDs made in Python, kept through export and restore. Every project, pipeline, parameter, dataset, column, version and run has one stable path, the same in console and API |
 | Times | UTC with microseconds in storage and JSON. The console shows the reader's zone and names it |
 | Digests | Always `name:hex`, with the name of the method (django-kedro:AD-33) |
@@ -1873,11 +1902,11 @@ page shows when each disk will be full (django-kedro:AD-65).
 
 ```text
 src/domains/pyforge-pipeline-workbench/
-  pixi.toml  pixi.lock  LICENSE  SECURITY.md
+  pixi.toml  pixi.lock  README.md  LICENSE  SECURITY.md
   service/src/pyforge_pipeline_workbench/  host access record store evidence engine gateway faces
   client/src/pyforge_pipeline_workbench_client/  runner hook dataset loader cli kedro_adapter
   contracts/              one schema for each row of the contract index
-  evidence/               one folder for each released commit, with its signed reviews
+  evidence/               one folder for each commit that was looked at, with its signed reviews; trials/, the two trials
   images/                 job base, tool image
   install/                installer, units, sample project
   conformance/            one suite for each protocol of an extension point
@@ -1947,8 +1976,9 @@ Outside teams (OKR-2) waits for the estate's own use (ruling 14).
   four saves at once. Releases Run, Watch and Repeat run it at the estate's own load, and Prove at the PRD's reference
   load (ruling 35).
 - **People and supply:** the accessibility scan with a keyboard and a screen-reader walk (release Run
-  has no screen-reader walk, ruling 109); `osv-scanner`, `bandit` and
-  a secret scan; the package list and the signature.
+  has no screen-reader walk, ruling 109); `osv-scanner`, `pip-audit`, `bandit` and
+  a secret scan; the package list and, from release Prove on, the signature. Before release Run publishes anything, the
+  trademark search and the name review (INV-21, ruling 111).
 
 ### The reference project
 
@@ -1972,7 +2002,7 @@ catalog entry. Nothing is built, and the [reference run](#the-reference-run) tes
 | Addresses | 35, each with a variable that overrides it | Each host on the project's list, two for `seed_gaps`. A source that fails returns its last copy or nothing, and the run succeeds, so the run page lists what was not reachable |
 | Values from a form | One, `cross_channel`, changes a `url`; five change paths in the workspace | The owner names that one field (django-kedro:AD-16) |
 | Credentials | 8 names, all resolved before any pipeline runs | Secrets for the ones in use, empty entries for the rest (django-kedro:AD-12) |
-| Runs started elsewhere | Terminal, agent tools, a weekly job; a Dagster translation that nothing found starts, and whose jobs send no end of a run | **The one change that this document asks of the project:** the client package in its lock and its settings (`E16`). For its Dagster jobs see the [comparison](#the-estates-dagster-translation-behind-a-sign-in) |
+| Runs started elsewhere | Terminal, agent tools, a weekly job, which is measured where it is started on the machine that holds the service, because GitHub's runner reaches no service there; a Dagster translation that nothing found starts, and whose jobs send no end of a run | **The one change that this document asks of the project:** the client package in its lock and its settings (`E16`). For its Dagster jobs see the [comparison](#the-estates-dagster-translation-behind-a-sign-in) |
 
 **What does not run here as it is.** The refresh of the project's vulnerability store starts a second pixi environment
 with a command of its own, which no job has. That store then keeps its last good copy, and a run on the host, reported
@@ -1997,8 +2027,9 @@ fetch can find it.
 
 **Nothing else is built** before the containment trial and the reference run have been read. The row on Kedro-Viz waits
 for `E02`. After both, the rest of Run gets its estimate, and with it the operator sets the size above which Run is cut
-(ruling 36). Until then the PRD's first cut stands: if Run runs late, `E19` moves to Watch. The date of ruling 38 does
-not move with it. The thin path and the four epics of Run are sliced into Stories before the trials are read, and a
+(ruling 36). Until then the PRD's first cut stands: if Run runs late, `E19` moves to Watch. Kept files ship with
+the warning of ruling 112 in either release.
+The thin path and the four epics of Run are sliced into Stories before the trials are read, and a
 trial's result may rewrite a Story (ruling 55). That changes nothing in what may be built before then.
 
 **Two hosts** (ruling 48): the estate's workstation (Ubuntu 26.04, Podman 5.7.0), and a local virtual machine of 4
@@ -2093,6 +2124,8 @@ None exists yet.
 | Comparison result (django-kedro:AD-63) | E07 | `comparison.schema.json` |
 | Export document and stamp (django-kedro:AD-49), bundle layout (django-kedro:AD-50) | E08 | `export-document.schema.json`, `bundle.md` |
 | The PRD's numbered lines: each id, its release, whether it moved or is held, and the PRD version that it was copied from (ruling 103) | E19 | `numbered-lines.toml` |
+| The risk register of a release: each risk with its score, its release and what closes it | E19 | `risk-register.toml` |
+| The waivers of a gate or of a signed record: each with its reason, its owner and its end | E19 | `waivers.toml` |
 
 ## Capability map
 
@@ -2157,7 +2190,7 @@ django-kedro:AD-47, django-kedro:AD-51, django-kedro:AD-56 to django-kedro:AD-58
 | Lock formats beyond `uv.lock` and `pixi.lock` | E01 | A named team brings one |
 | Closed list of logical types; polars beside pandas; an index that is not a range; sizes at which rows warn and refuse; partitions of the row table | E04 | The store trial ends |
 | The fingerprint of a file read outside the store | E07 | Before `E07` compares runs |
-| What removes personal data from kept data, and which epic builds it. django-kedro:AD-34 prunes rows and files, and django-kedro:AD-50 leaves room, from the first record on, to blank a value. The operator takes both for the estate's own use (ruling 99): the blanking becomes a Story of its own, built before anyone outside the estate is offered the product, and counsel reads the rule | Operator, with counsel | Before release Run ships kept files (ruling 38) |
+| What removes personal data from kept data, and which epic builds it. django-kedro:AD-34 prunes rows and files, and django-kedro:AD-50 leaves room, from the first record on, to blank a value. The operator takes both for the estate's own use (ruling 99): the blanking becomes a Story of its own, built before anyone outside the estate is offered the product, and counsel reads the rule | Operator, with counsel | Before any outside team. Release Run ships kept files with a warning (ruling 112) |
 | A disk quota for each project; until then only the floor protects one project from another's use (django-kedro:AD-60) | E21 | Two teams share an install |
 | Role names beyond viewer, runner, owner | E05 | `E05` is sliced |
 | How the supervisor checks an approval that `web` wrote, for example by the approver's own key, which signs the request digest (django-kedro:AD-45) | E09 | `E09` is taken up |
@@ -2173,6 +2206,10 @@ django-kedro:AD-47, django-kedro:AD-51, django-kedro:AD-56 to django-kedro:AD-58
 | Does the product get a stronger design against a component that somebody has taken over? Ruling 41 leaves it out of the first release (django-kedro:AD-12) | No: [the list](#what-this-design-does-not-protect-against) says what is not protected | Operator, a second time | The first offer to an outside team |
 | What does the estate's own runner wait for? Ruling 59 names a private repository of the product's folder, and ruling 60 gives the product no repository of its own | Nothing yet: the trials run by hand | Operator | Before the rows of a trial are to repeat on each change (ruling 48) |
 | Is the command `pyforge-pipeline-workbench` also kept from being a sub-command of the estate's `pyforge` command (django-kedro:AD-1)? | It is: a command of its own | Architect | Before release Run ships |
+| May the command that checks a signed record ask `git` for the author of a commit, though `git` keeps its data outside the product's folder (django-kedro:AD-56, ruling 113)? And what stands in its place once the folder has moved without that history? | Yes: it is the one thing that a check of the folder reads from outside it | Architect | Story 174.33, which can build it as assumed |
+| From which file does the lock of `pyforge-atlas` take the client package before release Run is published (django-kedro:AD-28, ruling 110)? | The client's folder in this repository, by a path entry in the root manifest, as the estate's own packages are installed there; after the release, the file of the release. The rule that a repository installs the built package and never the path speaks of another repository | Architect, with atlas | Atlas's Story 60.1, which can build it as assumed |
+| How does an attempt to reach a name that nobody listed get on record, when a job's container has an address for listed names alone (django-kedro:AD-10; `E01`, line 9)? | Nothing yet. One way: the runner answers every other lookup itself with a loopback address and names the host to the door | Architect | Story 174.12, which can be built by what its Verify asks |
+| Which second factor does the one local account have, and how long does a sign-in last (django-kedro:AD-43)? | A six-digit code from an authenticator app, and 24 hours (django-kedro:AD-43) | Architect, with the operator | Stories 174.5 and 175.3, which can build it as assumed |
 | Does the estate's identity provider give this service offline access? (django-kedro:AD-43) | Yes | Steward | E05 |
 | Who refreshes the vulnerability store of the reference project? | A run on the host, reported | Keeper of the project | All 12 pipelines of OKR-10, its top band |
 | May a receipt show row counts and fingerprints of data that was not kept? (django-kedro:AD-41) | Yes, or the name alone if the owner chose so | Operator | E31 |

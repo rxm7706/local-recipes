@@ -16,7 +16,7 @@ risk: high
 
 ## Description
 
-A person picks a pipeline and a commit of a registered project, and gets a run in a container of its own with a stored log, a run record and a true end state. The person can cancel it, and the same acts work through the HTTP API. It is the PRD's `E01` and its riskiest epic. The runner ships in the client package, which Epic 177 shares.
+A person picks a pipeline and a commit of a registered project, and gets a run in a container of its own with a stored log, a run record and a true end state. The person can cancel it, and the same acts work through the HTTP API. It is the PRD's `E01`, in release Run, and its riskiest epic. The runner ships in the client package, which Epic 177 shares.
 
 ## Outcome
 
@@ -120,15 +120,15 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Decision: 2026-12-25, later the same day — an owner of a project changes its repository address in this epic (PRD `E01` line 23; ruling 44), and until `E05` that is the one account. A commit that no listed branch at the new address holds is refused from here on (`E05` line 11). That each secret entered for the old address counts as not set comes with `E20`, and the refusal of a replay with `E07`.
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
 - Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
-- The trademark search for the product's name is due before the first release (ruling 70) and holds no Story of this epic. The name is chosen (rulings 65 to 68).
+- The trademark search for the product's name is due before release Run publishes anything (rulings 70 and 111). It holds Story 178.16 alone, which publishes, and no Story of this epic. The name is chosen (rulings 65 to 68).
 - Parked: OKR-3 — named only in the measure of OKR-13.
 - Source conflict: the design's map reaches the run form from the page of one project and gives that page to `E03`, in release Watch, while the PRD delivers a run from a page with `E01`, in release Run.
-- Decision: 2026-12-25 — Story 176.3 follows the PRD and reaches the form from *Projects*. This is the product owner's reading; the designer settles the route when the sketch is redrawn (ruling 46).
+- Decision: 2026-12-25 — Story 176.3 follows the PRD and reaches the form from *Projects*, through the small page that the design now gives a project in release Run (`EXPERIENCE.md`, *Every place*; proposed). Its row of tabs holds only what works. The designer settles the route when the sketch is redrawn (ruling 46).
 - Decision: 2026-12-25 — ruling 83 settles what ends a run at two of its limits, on which PRD `E01` line 6 and `django-kedro:AD-9` differed: a run at its process limit is stopped by the limit's name, and one at its processor limit is slowed down and not stopped. PRD 1.14.0 and spine 1.6.0 say so.
 - Source conflict: PRD `E01` line 18 stops a run at its limit on rows, and `django-kedro:AD-60` refuses the save, so that its node fails. It counts from `E04` on, when a run can send rows.
 - Source conflict: PRD `E16` line 8 marks a reported commit that is in the registered repository, while `django-kedro:AD-27` marks it when a fetch finds it, and `django-kedro:AD-46` fetches no commit that no listed branch holds.
 - Source conflict: `django-kedro:AD-24` binds the live stream of a page from release Run on, and the PRD gives live states and the live log to `E02`, in release Watch.
-- Source conflict: INV-24 and `django-kedro:AD-18` mark each fact on every page of a run, and the design gives a run made here no marks (EXPERIENCE.md, State Patterns).
+- Decision: 2026-12-25 — INV-24 and `django-kedro:AD-18` mark each fact on every page of a run. The design gave a run made here no marks, and says since the review of release Run that it carries them too (EXPERIENCE.md, State Patterns).
 - Decision: 2026-12-25 — ruling 95 settles Kedro's usage reporting, on which PRD `E01` line 10 and `django-kedro:AD-57` differed: an administrator allows it for one project at a time, and the runner turns it off for every other.
 - Source conflict: the sketches of the run form (state `nolock`) and of the receipt (state `refused`) show `uv.lock` and `uv lock`, while the PRD (*Supported versions*) and `django-kedro:AD-13` read `pixi.lock` alone until `uv.lock` comes, before release Prove ends (ruling 33).
 - Source conflict: the PRD gives the state of each node of a run made here to `E02` (lines 1 and 5), and so does the spine's contract index, while `EXPERIENCE.md` (State Patterns) has a failed run name its node and the test design's screen-reader walk ends on that name.
@@ -142,3 +142,4 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories, and Story 176.1 waits for Story 174.30. It carries line 8 of `E16` as `E16-L08`, so it covers DJKDRO-CAP-8 and holds INV-24 too, and it carries the watched session of `E16` (`E16-M2`), which needs a page of both kinds of run. `tickets.toml` lets it wait on Epic 177, which builds the list of runs and the page of a run first; so each page here comes after the operator's second look at Story 177.5 (ruling 47). The risk stays high, as that of its Stories.
 - Decision: 2026-12-25, after the operator's list for release Run — rulings 77, 79, 81, 83, 84, 91 to 95, 101, 102, 104 and 107 answer the questions that held the Stories of this epic. One is left: the walks of 176.22 wait for the Windows machine and the Mac (ruling 80).
 - Decision: 2026-12-25, after ruling 109 — the screen-reader walks of 176.22 are waived for release Run. No question holds a Story of this epic.
+- Decision: 2026-12-26 — a Story that needs a person carries `hitl` and says in its Unknown line whom and what it waits for, as the ticket rules of `docs/how-to/plan-and-build-a-pyforge-product.md` ask. The ticket tool shows an approved Story with such a line as blocked until the line is cleared, which happens when its turn has come and the person has answered: through `bmad-agent-po`, with a line on this epic's memlog. Clearing it changes neither the description nor the Verify that the operator approved.

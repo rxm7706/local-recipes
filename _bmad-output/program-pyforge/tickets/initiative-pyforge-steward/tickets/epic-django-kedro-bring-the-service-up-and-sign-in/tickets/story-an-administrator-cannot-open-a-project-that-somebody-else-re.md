@@ -10,6 +10,7 @@ after: [8, '174.30']
 refined: false
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ An administrator who did not register a project can see that it exists and what 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a second administrator, whom the suite makes in a database of its own, and of what that administrator may see fail with the rule taken out and pass with it (this Story's part of `P0-017`), because the rule itself stands since 175.8; that administrator opens a project that the first one registered and is refused through every way in, with the same answer as for a project that does not exist (E22-L07); no grant on that project names the second administrator; the second administrator may see that the project exists and what it is called, and nothing else of it (INV-7); the administrator who registered it still opens it; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a second administrator, whom the suite makes in a database of its own, and of what that administrator may see fail with the rule taken out and pass with it (this Story's part of `P0-017`), because the rule itself stands since 175.8; that administrator opens a project that the first one registered and is refused through every way in, with the same answer as for a project that does not exist (E22-L07); no grant on that project names the second administrator; the second administrator may see that the project exists and what it is called, and nothing else of it (INV-7); the administrator who registered it still opens it; `pixi run test 175.11`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

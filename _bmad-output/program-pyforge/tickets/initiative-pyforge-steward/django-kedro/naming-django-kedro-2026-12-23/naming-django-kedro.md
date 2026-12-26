@@ -12,7 +12,7 @@ status: proposal
 > read the first round and asked for other words. The operator took none of the names of the two rounds. What was
 > ruled in their place is in [the last section](#the-name-that-was-chosen-2026-12-25).
 
-**My pick is Cuelight.** It is the backstage lamp that tells a crew to stand by, then to go. It shows the two things a user sees most: a run happening, and a run waiting for approval. It does not say "proof", so the tagline has to. Nothing here is decided, and no name is cleared for use.
+**This round's pick was Cuelight (superseded on 2026-12-25; not chosen).** It is the backstage lamp that tells a crew to stand by, then to go. It shows the two things a user sees most: a run happening, and a run waiting for approval. It does not say "proof", so the tagline has to. This is the first round. The name ruled on 2026-12-25 is in [the last section](#the-name-that-was-chosen-2026-12-25).
 
 Method: Clio's activation, headless. Her menu sends name ideation to the `bmad-brainstorming` skill, which I read and used in its headless, coach-generates form (metaphor mapping and cross-pollination). Title sampling from her `PACKAGE` reference cut the obvious first answers. No creative record holds a voice bible or audience notes yet, so the judgments below rest on the Dream alone.
 
@@ -235,13 +235,13 @@ If the family must speak casting floor only, Cuelight does not belong. In that c
 
 - **Which promise leads.** Watching and approval give Cuelight. Proof gives Millcert or Witnessmark.
 - **Whether the family keeps to the casting floor.**
-- **Clearance.** Before any name is used, someone must search trademark registers in the intended markets, check domains, search the web, and say the word to speakers of other languages. None of that was done.
+- **Clearance.** As this first round saw it: before any name is used, someone must search trademark registers in the intended markets, check domains, search the web, and say the word to speakers of other languages. None of that was done.
 
 ## Second round, 2026-12-25
 
-**My pick is Pipeworks. The runner-up is Sightglass.** Kedro is for building pipelines, and a pipeworks is where pipe is made. The name joins both worlds and needs no story. It does not say "watch", "replay" or "prove", so the tagline has to.
+**This round's pick was Pipeworks, and its runner-up Sightglass (superseded on 2026-12-25; not chosen).** The operator took none of this round's names; the name that was ruled is in [the last section](#the-name-that-was-chosen-2026-12-25). Kedro is for building pipelines, and a pipeworks is where pipe is made. The name joins both worlds and needs no story. It does not say "watch", "replay" or "prove", so the tagline has to.
 
-The operator read the first round and asked for three things: the forge and foundry theme, nothing built on "cert" or "mark", and a name that starts from what Kedro is for. This round drops every compound of that kind and every word that sounds like paperwork.
+The operator read the first round and answered in their own words, as the Dream records them after its rulings: "something that goes with the Pyforge / Foundary theme is what id prefer"; and "why so much focus on cert and mark ? doesnt gel with me at all - maybe look at purpose of kedro - kedro docs for better product names". This study reads that as a theme and a place to start from, and not as a list of rules. This round drops every compound of that kind and every word that sounds like paperwork.
 
 **Nothing below is cleared.** No package registry, trademark register, domain, app store or web page was checked in this round. Every remark about an existing product or company is my recollection, not a search. The trade meanings come from my own knowledge too, so someone from a foundry should confirm the one you choose.
 
@@ -419,7 +419,7 @@ No name here leads with proving. The words that say "proved" outright are the on
 - **One line:** Pulpit for Kedro: the control room for every run.
 - **Tagline:** The whole line, from one place.
 
-### My pick and the runner-up
+### This round's pick and runner-up (superseded)
 
 **Pipeworks**, which leads with control: the place where pipelines are run. It is the only name here that a Kedro user and a foundry worker would both understand without being told. Being understood at first hearing is worth more to a new open-source tool than a clever story, and the tagline can say what the name leaves out.
 
@@ -443,12 +443,13 @@ If only the game studio stands in the way, `pipemill` keeps the idea, but it sit
 
 ### What the operator ruled
 
-The long sentence under 65 is the operator's own. Each other answer in quotation marks is the operator's choice among two options that were offered.
+The long sentence under 65 is the operator's own. Each other answer in quotation marks is the operator's choice among the options offered.
 
 - **A rule for every product, and this name** (65): "i want to label products with the prefix of the brand pyforge - so I am leaning towards - pyforge-knowledge-packs for the other product - so here it would be pyforge-pipeline-workbench or pyforge-data-pipeline-workbench". Asked which of the two: "pyforge-pipeline-workbench".
-- **The folder and the tag of a release** (66): "With prefix (Recommended)".
-- **The command** (67): "Package name (Recommended)".
+- **The folder and the tag of a release** (66): "With prefix (Recommended)". So the folder is `src/domains/pyforge-pipeline-workbench/`, and a release's tag is `pyforge-pipeline-workbench-YYYY.M.D`.
+- **The command** (67): "Package name (Recommended)". A person types `pyforge-pipeline-workbench`.
 - **In a title and on a page** (68): "PyForge Pipeline Workbench (Recommended)".
+- **The search, and the other names** (70, 71, 90, 110 and 111): the trademark search is due before release Run publishes anything (70 and 111), and that release goes to GitHub alone (110). The client's package is `pyforge-pipeline-workbench-client` (71). The service's package is imported as `pyforge_pipeline_workbench` and the client's as `pyforge_pipeline_workbench_client` (71). There is no shorter form: every sentence on a page uses the full name (90).
 
 ### What the name does for the six promises
 
@@ -469,7 +470,7 @@ The lead session looked up words in public registries on 2026-12-25, without an 
 | pulpit | free | free | – |
 | `pyforge`, the bare word | taken: 1.3.0, a mocking framework by another author | – | – |
 
-So all six names of the second round were looked up on PyPI, and both of its picks are taken there. No lookup on GitHub was written down. Three words outside the study were free on PyPI and conda-forge as well: casthouse, runworks and castline. A web search for "PyForge" found projects for modding Minecraft and no data tool. Another found no trademark record for "PyForge" and no product called "Pipeline Workbench". A web search is no clearance.
+So all six names of the second round were looked up on PyPI, and both of its picks are taken there. No lookup on GitHub was written down. A web search for "PyForge" found projects for modding Minecraft and no data tool. A web search is no clearance.
 
 ### Sibling products
 
@@ -477,8 +478,9 @@ Each round proposed a rule for the names of sibling products. Ruling 65 takes th
 
 ### Still to check
 
-- Trademark registers in the intended markets, for software in particular: the whole name, and the word PyForge by itself. None was searched. The PRD's decision *Name* asks for it before the first code.
+- Trademark registers in the intended markets, for software in particular: the whole name, and the word PyForge by itself. None was searched. Ruling 70 moved the search from before the first code to before the first release, and ruling 111 says which release that is: the search is due before release Run publishes anything. No build Story waits for it. INV-21 also asks for a written name review before the first public package (ruling 100).
 - Domains. None was checked.
 - The bare name `pyforge` on PyPI. It is another author's, so the estate does not hold it there, and whoever installs it by mistake gets that author's package.
-- The name of the client's package and the import names: ruling 71 has since given them, `pyforge-pipeline-workbench-client`, `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`. The first name was not looked up in a registry.
+- The client's package name, `pyforge-pipeline-workbench-client` (ruling 71), was not looked up in a registry.
 - GitHub, and how the name sounds to speakers of other languages.
+- The Dream's constraint: the name holds no other party's mark. Kedro's marks belong to LF Projects, and the name contains none of them. The search has to look at the whole name and at the word PyForge.

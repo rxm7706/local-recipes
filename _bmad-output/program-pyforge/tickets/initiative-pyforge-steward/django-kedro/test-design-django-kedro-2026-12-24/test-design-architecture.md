@@ -24,7 +24,7 @@ inputDocuments:
 
 **Purpose:** Architectural concerns, testability gaps and NFR requirements for the team that will build the first release. It is a contract between test design and engineering on what must exist before test development begins.
 
-**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.14.0, spine 1.6.0, the design's version 1.4.0 and rulings 27 to 109
+**Date:** 2026-12-24, brought into line on 2026-12-25 with PRD 1.15.0, spine 1.7.0, the design's version 1.5.0 and rulings 27 to 113
 **Author:** Murat, Master Test Architect
 **Status:** Architecture Review Pending
 **Project:** PyForge Pipeline Workbench (`django-kedro` is the working name of its plan)
@@ -57,8 +57,8 @@ load stands in for it (ruling 35).
 
 **Risk Summary:**
 
-- **Total risks**: 45
-- **High-priority (≥6)**: 27, of which 4 score 9. Rulings 39 to 42 moved none of them
+- **Total risks**: 47
+- **High-priority (≥6)**: 29, of which 4 score 9. Rulings 39 to 42 moved none of them
   ([why](#scores-after-rulings-39-to-42))
 - **Test effort**: about 652 test cases in 77 scenarios; about 23 to 37 weeks for one engineer, 13 to 21 weeks for two
   `[ASSUMPTION: a person writes the tests; nobody has estimated any epic]`
@@ -124,7 +124,7 @@ load stands in for it (ruling 35).
 
 ### Risk Assessment
 
-**Total risks identified**: 45 (27 high-priority score ≥6, 16 medium, 2 low).
+**Total risks identified**: 47 (29 high-priority score ≥6, 16 medium, 2 low).
 
 Risk IDs are numbered by where the gap first appears: the PRD first, then the spine. A row's source is in brackets. "Trial" means the spine's table under "What must be proved first".
 
@@ -159,6 +159,8 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | **R-038** | DATA | A successful run loses its versions, for example when a project turns its logger down: the node-done signal wraps a private Kedro detail [django-kedro:AD-20, django-kedro:AD-31] | 2 | 3 | **6** | Seal all pending on success | `E19`, `E04` | Run |
 | **R-039** | DATA | A replay or a failed run becomes "latest" and feeds the next run [django-kedro:AD-32] | 2 | 3 | **6** | One definition of latest | `E04`, `E07` | Repeat |
 | **R-043** | SEC | One project gets or poisons another's code, image, snapshot or view through a kept result [django-kedro:AD-61] | 2 | 3 | **6** | Project in every key | `E01` | Before Run |
+| **R-046** | OPS | A gate of the release passes though nobody looked: an empty lane, a line or a risk left out, a record that is stale [ruling 113] | 2 | 3 | **6** | A failing test for each way to green | `E19` | Run |
+| **R-047** | OPS | A bad release is published: the tag, the version or a file is not what was rehearsed [ruling 110] | 2 | 3 | **6** | Planted cases, rehearsal, draft first, withdrawal | `E19` | Run |
 
 #### Medium-Priority Risks (Score 3-5)
 
@@ -173,7 +175,7 @@ Risk IDs are numbered by where the gap first appears: the PRD first, then the sp
 | R-016 | TECH | A node's state is wrong or missing under some runner: Kedro's documentation and source disagree on the parallel runner [`E02` line 5] | 2 | 2 | 4 | Test the three runners first | `E02` |
 | R-018 | PERF | Rows save too slowly or take too much space [store trial; JSONB risk] | 2 | 2 | 4 | Store trial sets limits | `E04` |
 | R-022 | PERF | Container start makes short runs slow: claim to first node over 10 s [deferred decision on cost] | 2 | 2 | 4 | Reference run, warm containers | `E01` |
-| R-023 | BUS | Personal data in values, names or logs cannot be removed from a lasting record [deferred decision; ruling 38: due before release Run ships kept files] | 2 | 2 | 4 | Guide says so; counsel | Operator |
+| R-023 | BUS | Personal data in values, names or logs cannot be removed from a lasting record [deferred decision; ruling 112: release Run ships kept files with a warning, and counsel still reads the rule] | 2 | 2 | 4 | Guide says so; counsel | Operator |
 | R-037 | TECH | A timer starts twice, never, or with rights its owner lost [django-kedro:AD-25] | 2 | 2 | 4 | One claim per timer and time | `E18` |
 | R-040 | SEC | A person who lost access keeps it [django-kedro:AD-43] | 2 | 2 | 4 | Re-read groups, close streams | `E05` |
 | R-041 | OPS | The installer changes a machine it should not, or a published default secret stays [django-kedro:AD-54] | 2 | 2 | 4 | Check before change | `E22` |
@@ -390,8 +392,8 @@ Test work for each plan is in the QA document under the same risk ID. Status of 
 3. Ship each state with the names, roles and live regions that the walks check.
 
 **Owner:** design and epic owners. **Timeline:** each stage from Run. **Status:** Planned. **Verification:** `QG-006`.
-For Run the screen-reader walks are waived by the operator until release Watch (ruling 109), which is the waiver with
-expiry that `QG-005` asks for a risk that scores 6.
+For Run the screen-reader walks are waived by the operator until release Watch (ruling 109). The waiver covers those
+walks alone: the scan and the keyboard walk still verify this risk at Run (`QG-005`, `QG-006`).
 
 #### R-013: the product claims more than it knows (Score: 6) - HIGH
 
@@ -617,14 +619,31 @@ grants (ruling 29).
 
 **Owner:** `E01` owner. **Timeline:** before Run. **Status:** Planned. **Verification:** name another project's commit; copy its lock and path packages.
 
+#### R-046: a gate passes though nobody looked (Score: 6) - HIGH
+
+**Mitigation Strategy:**
+
+1. Each way to a green result without judging has a test that fails (the QA document's list).
+
+**Owner:** `E19` owner. **Timeline:** Run. **Status:** Planned. **Verification:** the planted cases of Stories 174.33, 178.11 and 178.14.
+
+#### R-047: a bad release is published (Score: 6) - HIGH
+
+**Mitigation Strategy:**
+
+1. The release's workflow refuses a tag or a file that differs from what it is given, and makes a draft first (Stories 178.14 and 178.16).
+2. The release is rehearsed by hand before it is published, and can be withdrawn (Stories 178.15 and 178.13).
+
+**Owner:** `E19` owner. **Timeline:** Run. **Status:** Planned. **Verification:** the planted tag and digest of Story 178.14.
+
 ---
 
 ### Assumptions and Dependencies
 
 #### Assumptions
 
-1. `[ASSUMPTION: the spine, version 1.6.0, is the architecture to be built; its table of differences holds no row on PRD
-   1.14.0 since ruling 52]`
+1. `[ASSUMPTION: the spine, version 1.7.0, is the architecture to be built; its table of differences holds no row on PRD
+   1.15.0 since ruling 52]`
 2. `[ASSUMPTION: every control is planned, not satisfied, because no code exists; a risk is therefore scored from the gap statements and trial rows of the sources]`
 3. `[ASSUMPTION: the product's test lanes are defined in its folder, which stands in this public repository until it moves to the foundry (ruling 57, django-kedro:AD-56)]`
 
@@ -632,7 +651,7 @@ grants (ruling 29).
 
 1. Thin path (root step, supervisor, door with relay, runner, the import of a file, a command that calls operations) -
    required before the containment trial. `E16` is built beside it (ruling 30).
-2. The virtual machine of the trials (ruling 48) - required before the trials. A second virtual machine, which the
+2. The virtual machine of the trials (ruling 48) - required before Story 174.2, the first to use it. A second virtual machine, which the
    operator runs by hand (ruling 79) - required before Run is declared done.
 3. The accessibility scanner (ruling 102) - required before Run is declared done. Windows with NVDA in a virtual
    machine, and a borrowed Mac with VoiceOver or a written waiver (ruling 80) - required before Watch is declared done,

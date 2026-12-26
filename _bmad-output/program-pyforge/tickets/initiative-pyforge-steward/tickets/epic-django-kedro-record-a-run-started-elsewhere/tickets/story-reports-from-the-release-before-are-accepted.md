@@ -9,6 +9,7 @@ after: [3]
 refined: false
 hitl: false
 risk: low
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -20,7 +21,7 @@ A project whose lock holds the client package of the release before still report
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of versions that the service accepts and of a report in a version that is not on it pass (this Story's part of `P1-014`); one lane runs a sample project against one service with the client package of the service's own version and with that of the version before, and both runs stand on record; as long as no release came before, a client package that the test builds with the version before stands in for it, and the record of the lane says that no earlier client was tried; with the version before taken out of what the service accepts, the run of the stand-in is refused, so that the case can fail; a report in a version that the service does not know is refused with a code, its reason and one next act; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of versions that the service accepts and of a report in a version that is not on it pass (this Story's part of `P1-014`); one lane runs a sample project against one service with the client package of the service's own version and with that of the version before, and both runs stand on record; as long as no release came before, a client package that the test builds with the version before stands in for it, and the record of the lane says that no earlier client was tried; with the version before taken out of what the service accepts, the run of the stand-in is refused, so that the case can fail; a report in a version that the service does not know is refused with a code, its reason and one next act; `pixi run test 177.8`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

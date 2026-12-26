@@ -11,6 +11,7 @@ after: [12, 13, 15, 19]
 refined: false
 hitl: false
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -22,7 +23,7 @@ Every pipeline of the reference project runs on the host and here against the sa
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test that the harness takes all twelve pipelines, at each release, and gives each a count or a reason passes; each pipeline runs on the host and in the product against the same recorded answers of its outside sources; a pipeline counts when its outputs here equal those of the host by digest, or else by rows; no line of the project's nodes and catalog was changed for it; the count stands on record beside the bands of OKR-10 (proposed), with the reason for each pipeline that does not count; each dataset that a run read or wrote outside the store, the class *Outside* of `django-kedro:AD-21` and an attached folder, is marked as unpinned in its record (INV-3); the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test that the harness takes all twelve pipelines, at each release, and gives each a count or a reason passes; each pipeline runs on the host, which is the machine that the session runs on, and in the product, installed on the disposable machine of 174.32 and reached as the folder's `README.md` says, against the same recorded answers of its outside sources; a pipeline counts when its outputs here equal those of the host by digest, or else by rows; no line of the project's nodes and catalog was changed for it; the count stands on record beside the bands of OKR-10 (proposed), with the reason for each pipeline that does not count; each dataset that a run read or wrote outside the store, the class *Outside* of `django-kedro:AD-21` and an attached folder, is marked as unpinned in its record (INV-3); `pixi run test 176.21`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 

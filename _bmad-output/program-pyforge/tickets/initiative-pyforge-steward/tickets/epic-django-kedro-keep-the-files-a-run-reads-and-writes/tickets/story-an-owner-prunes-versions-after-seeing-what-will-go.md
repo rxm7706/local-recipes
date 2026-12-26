@@ -10,6 +10,7 @@ after: [3]
 refined: false
 hitl: false
 risk: high
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -21,7 +22,7 @@ An owner orders a prune by count, by age or of one version, sees what will go, a
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a prune by count, by age and of one version, of its preview and of a version that a run has fixed pass (this Story's part of `P1-017`); for a prune by count, by age and of one named version the owner first sees what will go, nothing is removed until the owner goes ahead, and then what was shown goes and nothing else; each pruned version keeps its ledger row marked as pruned, and the run that wrote it still opens and shows it as pruned; the pruned version's page says on which day and by which order its data was removed, and that it cannot be loaded; a version that a waiting or live run has fixed is removed by no prune, and the page says which run holds it and what to do next; each prune leaves an audit event; the test lane built the product's packages, installed them into a clean environment and ran from there; an owner can prune with every flag off, because it carries none (ruling 82); the guide says that the removal of personal data from a record is not solved until counsel has answered (ruling 99); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a prune by count, by age and of one version, of its preview and of a version that a run has fixed pass (this Story's part of `P1-017`); for a prune by count, by age and of one named version the owner first sees what will go, nothing is removed until the owner goes ahead, and then what was shown goes and nothing else; each pruned version keeps its ledger row marked as pruned, and the run that wrote it still opens and shows it as pruned; the pruned version's page says on which day and by which order its data was removed, and that it cannot be loaded; a version that a waiting or live run has fixed is removed by no prune, and the page says which run holds it and what to do next; each prune leaves an audit event; `pixi run test 178.8`, the task of 174.1 in the product's folder, exits 0; a run that collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there; an owner can prune with every flag off, because it carries none (ruling 82); the guide says that the removal of personal data from a record is not solved until counsel has answered (ruling 99); the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
 
 ## References
 
@@ -41,4 +42,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Check beyond the criteria: of two versions that hold the same bytes, pruning one leaves the other whole and able to be read (source: spine, `django-kedro:AD-34`).
-- Kept files ship only after the decision on personal data, which counsel still reads (rulings 38 and 99). Building this Story does not wait for it.
+- Kept files ship in release Run with the warning that no personal data may be put in until its removal is decided (ruling 112). The question for counsel stays open and stops no Story of release Run.

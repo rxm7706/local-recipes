@@ -1274,7 +1274,7 @@ title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-
 description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
 covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-11", "OKR-13"]
-after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }, { epic = 174, needs = "the first form of the client package and of the run's record, and an installed service, which three Stories of the thin path make; no trial" }]
+after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }, { epic = 174, needs = "the first form of the client package and of the run's record, and an installed service, which three Stories of the thin path make, and the command that checks a signed record (174.33); no trial" }]
 
 [[epic]]
 id = 176
@@ -1292,7 +1292,7 @@ title = "Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, 
 description = "The ledger opens with files: a run finds the right version of a kept file at its usual path, and what it writes becomes a new version that names the run that made it."
 covers = ["DJKDRO-CAP-9", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-10", "OKR-13", "OKR-14"]
-after = [{ epic = 176, needs = "a run in the product's own container, its door and its run record" }, { epic = 175, needs = "every numbered line of E22 built, for the count at the end of release Run (gate QG-003)" }, { epic = 177, needs = "every numbered line of E16 built, for the same count" }]
+after = [{ epic = 176, needs = "a run in the product's own container, its door and its run record" }, { epic = 175, needs = "every numbered line of E22 built, for the count at the end of release Run (gate QG-003)" }, { epic = 177, needs = "every numbered line of E16 built, for the same count, and the measured week of 177.10" }, { epic = 174, needs = "178.14 waits on 174.31" }]
 
 [[epic]]
 id = 179
@@ -1321,7 +1321,7 @@ slug = "epic-django-kedro-watch-a-run-as-it-happens"
 title = "Watch a run as it happens (django-kedro E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)"
 description = "Everyone allowed to see a run watches its nodes change state on the pipeline's graph beside its log, during the run and after it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-13"]
-after = [{ epic = 174, needs = "182.7 waits on 174.9; 182.9 waits on 174.14" }, { epic = 175, needs = "182.12 waits on 175.9" }, { epic = 176, needs = "182.4 waits on 176.4; 182.4 waits on 176.9; 182.4 waits on 176.10; 182.7 waits on 176.11; 182.9 waits on 176.16" }, { epic = 178, needs = "182.1 waits on 178.12" }]
+after = [{ epic = 174, needs = "182.7 waits on 174.9; 182.9 waits on 174.14" }, { epic = 175, needs = "182.12 waits on 175.9" }, { epic = 176, needs = "182.4 waits on 176.4; 182.4 waits on 176.9; 182.4 waits on 176.10; 182.7 waits on 176.11; 182.9 waits on 176.16" }, { epic = 178, needs = "182.1 waits on 178.16" }]
 
 [[epic]]
 id = 183

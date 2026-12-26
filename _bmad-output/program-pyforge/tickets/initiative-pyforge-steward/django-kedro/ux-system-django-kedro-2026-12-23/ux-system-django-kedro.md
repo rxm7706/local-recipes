@@ -2,7 +2,7 @@
 title: "The console: user-experience system"
 template: ux-system
 label: "System UX Design"
-version: 1.4.0
+version: 1.5.0
 category: ux-product
 status: draft
 created: "2026-12-23"
@@ -59,8 +59,10 @@ Version 1.2.0 adds who may change a project's repository address (ruling 44) and
 as latest (`E04`, line 19). Version 1.3.0 writes the product's name, which ruling 68 gives, and says that the [brand
 slot](DESIGN.md#brand--style) does not fit it as drawn. Version 1.4.0 says how the slot holds the name (ruling 90) and
 what the top bar and the list of projects show in release Run (ruling 89). The design keeps two things of its own: the
-word "Checked" for what the PRD calls observed, and five [slots](EXPERIENCE.md#optional-parts) for its six points. No
-version since 1.0.0 redraws a [sketch](#artifacts-and-handoffs).
+word "Checked" for what the PRD calls observed, and five [slots](EXPERIENCE.md#optional-parts) for its six points.
+Version 1.5.0 answers the review of release Run: what the run form, the small page of a project, sign-in, the receipt and
+the administration page hold in that release, and the warning on personal data (ruling 112). No version since 1.0.0
+redraws a [sketch](#artifacts-and-handoffs).
 
 **The job.** The operator wants "a modern UI / intuitive User Experience" to be a selling point. The design takes that to
 mean five moments: fill in a typed form, watch the graph and the log together, read a finished run as a receipt, lay two
@@ -178,6 +180,9 @@ taken up (ruling 46). Until then these show the earlier design, and the text win
 | [Found by day](mockups/dataset.html#state=day) | "Latest" comes from a run only | [An import counts too](EXPERIENCE.md#find-the-run-behind-a-version) (`E04`, line 19) |
 | [Set a timer](wireframes/the-rest-of-the-map.html#state=timer), [all timers](wireframes/the-rest-of-the-map.html#state=timers) | No late start; a pause as soon as a right has ended | [Timers](EXPERIENCE.md#timers) |
 | [Form](wireframes/the-rest-of-the-map.html#state=nform) and [session](wireframes/the-rest-of-the-map.html#state=session) of a run that keeps no data | 1 hour, and 30 minutes more at a press | [Runs that keep no data](EXPERIENCE.md#runs-that-keep-no-data) |
+| [The form](mockups/run-form.html), in release Run | Fields for values, a tag box and a choice of configuration | [No field for values](EXPERIENCE.md#fill-in-a-typed-form) until `E03` |
+| [The receipt](mockups/receipt.html), in release Run | "Yes, from the same four", and what changed since another run | [Not worked out](EXPERIENCE.md#read-a-finished-run-as-a-receipt) until `E07`; each fact marked "Checked" or "Reported" |
+| [First sign-in](wireframes/the-rest-of-the-map.html#state=setup) and [sign in](wireframes/the-rest-of-the-map.html#state=signin) | No step that sets up the second factor | The words on signing in under [state patterns](EXPERIENCE.md#state-patterns) (*proposed*) |
 
 **Checked by script on 2026-12-24**, in headless Chromium: 85 states, at 1440, 820, 375 and 320px, in both themes. No
 request left a file, no text fell under 4.5 to 1, no control was under 24px or without a name, and nothing ran off the
@@ -226,6 +231,10 @@ eleven, and the last column says what the design does now.
 | What may the receipt of a run that kept no data say about its sources? (Dream, question 14) | Row count and fingerprint | Operator | With ruling 17's epic |
 | May a file in the tray be fetched more than once, and by whom? | Yes, by anyone who may see the project, until it is deleted | Operator | With ruling 17's epic |
 | In which languages does the console speak? | English, with every string ready to translate | Operator | Before version 1.0 |
+| Which second factor does the one account have? | A six-digit code from an authenticator app, which django-allauth gives | Architect, with the operator | Story 174.5, which can build it as assumed |
+| How long does a sign-in last in release Run? | 24 hours, so no page has to warn before it ends | Architect | Story 175.3, which can build it as assumed |
+| Where does a project's name come from? | The last part of its directory, or of its address, with a number where that is taken | Designer, with the architect | Story 174.6, which can build it as assumed |
+| How does a person reach a project's pages before `E03`? | Through a small page at `/p/churn/` with the tabs that work | Designer, when the sketch is redrawn (ruling 46) | Story 177.5, which can build it as assumed |
 
 **Answered since version 1.0.0.** The timer belongs to the first release (`E18`, release Watch). The Parts page does
 not: it is held until the first part that a team chooses (`E17`; ruling 28). A runner starts runs and cancels their own;

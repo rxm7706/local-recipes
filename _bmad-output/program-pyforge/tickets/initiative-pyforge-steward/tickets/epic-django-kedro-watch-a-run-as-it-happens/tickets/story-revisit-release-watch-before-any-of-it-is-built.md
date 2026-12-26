@@ -5,7 +5,7 @@ title: "Revisit release Watch before any of it is built"
 parent: epic-django-kedro-watch-a-run-as-it-happens
 covers: [DJKDRO-CAP-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md]
-after: ['178.12']
+after: ['178.16']
 refined: false
 hitl: true
 risk: medium
@@ -32,6 +32,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- It changes tickets and no code. It waits on release Run through 178.12, which waits on 178.11.
+- It changes tickets and no code. It waits on release Run through 178.16, which publishes it.
 - The Stories of this release are drafts until this act is done: the lead session's choice under ruling 69 of the Dream.
 - The screen-reader walks of release Run's pages, waived by ruling 109 of the Dream, are due at release Watch, and no Story of this release is written to make them: this act names the Story that does.

@@ -81,11 +81,11 @@ flowchart TD
 
 | Place | Address | Reached from | What it is for | When |
 |---|---|---|---|---|
-| Set-up | `/setup/` | The link the installer prints | Make the first account with its second factor, run the sample; from `E05` on, connect an identity provider if there is one | E01, E05, E22 |
+| Set-up | `/setup/` | The link the installer prints | Make the first account with its second factor. No Story of release Run builds a sample run into set-up: it ends at the empty list of projects. From `E05` on, connect an identity provider if there is one | E01, E05, E22 |
 | Sign in | `/sign-in/` | Any address, signed out | Sign in, then return to that address | E05, E22 |
 | Projects | `/` | The top bar | Every project this person may see, with its last run and what is going now. In release Run: each project's name, repository address, directory and the day it was registered (ruling 89) | E22; the full list E03 |
-| Register a project | `/projects/new/` | Projects | Name a repository and a directory | E22 |
-| One project | `/p/churn/` | Projects | Its pipelines, and the tabs below | E03 |
+| Register a project | `/projects/new/` | Projects | Give a repository address and a directory. The project's name is the last part of the directory, or of the address where none is given, with a number where it is taken; it is the `churn` of every address and never changes [proposed] | E22 |
+| One project | `/p/churn/` | Projects | Its pipelines, and the tabs below. In release Run a small page: only the tabs that work (*Chrome*, below) | E16 and E01 as a small page; the full page E03 |
 | Run form | `/p/churn/pipelines/scoring/` | Project, or a past run | Fill in and start | E01, E03 |
 | Timer, and all timers of a project | `/p/churn/pipelines/scoring/timer/`, `/p/churn/timers/` | Run form, project | See and set when a pipeline runs by itself | E18 |
 | Runs | `/runs/`, `/p/churn/runs/` | Top bar, project tab | Find a run by project, pipeline, person, state and where it ran | E16 as a plain list; E03 |
@@ -93,14 +93,14 @@ flowchart TD
 | Before a replay | `/p/churn/runs/418/replay/` | A receipt | See what can be repeated, then start | E07 |
 | Two runs compared | `/p/churn/compare/412...418/` | A receipt, Runs | See what changed | E07 |
 | Export | `/p/churn/runs/418/export/` | A receipt | Make the evidence bundle | E08 |
-| Datasets | `/p/churn/datasets/` | Project tab | Every dataset the project's runs wrote | E19 |
+| Datasets | `/p/churn/datasets/` | Project tab | Every dataset that the catalog of the newest commit read keeps as a file or outside the store, and every dataset that holds a version | E19 |
 | A dataset | `/p/churn/datasets/scores/` | Datasets, a receipt | Its versions, and which one was in use on a day | E19 |
 | A dataset version | `/p/churn/datasets/scores/v31/` | Dataset, receipt, dashboard | Which run wrote it, what it holds, who reads it | E04, E19 |
 | Access | `/p/churn/access/` | Project tab | The project's reporting tokens; from `E05` on, who may see, run and manage, and which projects may read | E05, E16 |
-| Project settings | `/p/churn/settings/` | Project tab | The repository address; branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; secrets, limits, places, own links, first page; Kedro's usage reporting, off by default (ruling 95) | E01, E05, E20, ruling 15 |
+| Project settings | `/p/churn/settings/` | Project tab | The repository address; branches whose commits may run and, from `E05` on, blocked commits; packages that may be built from source; the hosts that runs may reach and the folders of the host, both set by an administrator (`E01`, lines 9 and 14); limits of this project, set by an administrator; secrets, places, own links, first page; Kedro's usage reporting, off by default (ruling 95) | E01, E05, E20, ruling 15 |
 | Dashboards | `/p/churn/dashboards/` | Project tab | Dashboards of the project, with the versions each shows | Part, ruling 15 |
 | Kedro-Viz hand-off | `/p/churn/pipelines/scoring/explore/` | "Open in" | Leave for a page the project controls | E02, part |
-| Administration | `/administration/` | The person's menu | Health, people and sign-in, limits, record and audit, appearance | E01, E21, E22 |
+| Administration | `/administration/` | A link on Your page, for an administrator | In release Run one list: the kept environments, each with its project, lock digest, the day it was built and "Remove", which a dialog confirms; a run that used a removed one says "Its environment was removed on 4 Nov 2027. The code is still kept." Health, people and sign-in, limits, record and audit, and appearance come later | E01, E21, E22 |
 | Your page | `/me/` | The top bar | API tokens, second factor, theme, density, time zone | E22 |
 | Find | `/find/?q=` | The top bar | One box for a run, a commit, a dataset, a digest | E03, E19 |
 | Not here | any | A wrong or closed address | One page for "does not exist" and "not yours" | E01 |
@@ -122,7 +122,12 @@ flowchart TD
 **Chrome.** One top bar: the brand slot, Projects, Runs, the find box, Help, the person. In release Run it holds only
 what works: the name, Projects and the person's page, and Runs from the first page of runs on. The find box and Help are
 absent until they lead somewhere (ruling 89). A breadcrumb under it. Inside a project, one row of tabs: Pipelines, Runs,
-Datasets, Dashboards (part), About (later), Access, Settings. A tab that a person may not use is absent. The foot of
+Datasets, Dashboards (part), About (later), Access, Settings. A tab that a person may not use is absent. Until `E03`
+brings the full page of a project, release Run has a small one at `/p/churn/`, reached from the project's name in the list
+of projects. It holds only the tabs that work, always in the order above. Runs comes first, with the runs of that project;
+Access, Settings, Pipelines and Datasets follow as their Stories come. Pipelines lists the pipelines of the newest commit read,
+each a link to its run form, and the page opens there once that tab works. [Proposed: the designer confirms it when
+the sketch is redrawn (ruling 46).] The foot of
 every page names the version and the licence, and the parts that are on once the Parts page has come (ruling 28).
 
 **Rules of address.**
@@ -220,7 +225,7 @@ Behaviour only. Looks are in [DESIGN.md](DESIGN.md#components); all sixteen are 
 | `running`, after a cancel | Cancelling. Its processes have up to 30 s to stop | Nothing |
 | `succeeded` | Succeeded, and how many versions it wrote | Replay, change and run, compare, export |
 | `failed` in a node | Failed, in which node, with the error and its line | Go to the error, change and run |
-| `failed` before a node | Failed before it started: its container could not be started | Run it again |
+| `failed` before a node | Failed before it started: its container could not be started | Change and run |
 | `stopped` | Stopped, and which limit it passed | See who can raise it |
 | `cancelled` | Cancelled, by whom | Change and run |
 | `cancelled`, by a block | Cancelled before it started, because Mirela blocked commit 8e35b31 at 10:02 | Choose another commit |
@@ -251,7 +256,30 @@ Eight that no sketch shows:
 | A replay (`E07`, line 2) | Run 418 cannot be replayed, and which cause it is: an input was pruned; its branch left the project's list; no listed branch at the new repository address holds its commit; an owner blocked its commit | Change and run |
 | A new repository address from somebody who may see churn and is no owner of it, from `E05` on (`E01`, line 23) | Only an owner of churn can change its repository address. Nothing was changed | An owner changes it in the project's settings |
 
-**A dataset version.** Held: the store has the rows. Pruned: the rows were removed on a day, by a rule; the record
+**A fault that nobody foresaw** is no refusal: something may have been done. Its words name no blame but the service's
+own, and show no text of the error (*proposed*).
+
+| What went wrong | The page or the command says | The next act |
+|---|---|---|
+| A page could not be made | PyForge Pipeline Workbench has failed, and it was not your doing. Fault 7f3a91 stands in the service's log. What you asked for may have been done or not | Look at the list of runs before you ask again. If it comes back, give the machine's administrator that number |
+| The same, through the API | Status 500, `internal_error`, the same number and the same next act | The same |
+| An install was broken off | The install stopped at step 4 of 7, starting the database, because the disk is full. The service is not running | Make room, then run the same command again. It goes on from step 4 and keeps what it finds |
+| A command failed by its own fault | `pyforge-pipeline-workbench` has failed. Fault 7f3a92 stands in the service's log. It ends with exit code 70 | Give the machine's administrator that number |
+
+A command ends with 0 when it did what it was asked or had nothing to do, 1 when it refused and changed nothing, 2 when
+it was written wrongly, 3 when it was broken off, and 70 on a fault of its own (django-kedro:AD-54).
+
+**A command that did not run to its end** (*proposed*):
+
+| What went wrong | The command says | The next act |
+|---|---|---|
+| It was written wrongly | `pyforge-pipeline-workbench` does not know the option `--pipline`. Nothing was done. It ends with exit code 2 | Run the same command with `--help` |
+| It was interrupted | The command was stopped before it was done. What you asked for may have been done or not. It ends with exit code 3 | Look at the list of runs before you ask again |
+| The reader of its output closed the pipe | Nothing more is printed, and no text of an error. It ends with exit code 3 | None |
+| It could not write its output or a file | `pyforge-pipeline-workbench` could not write `receipt.json`: no space is left on the device. It ends with exit code 3 | Make room, then run the same command again |
+
+**A dataset version.** Held: the store has the data, as rows or as a file. Pruned: the data was removed on a day, by an
+owner's order (`E19`, line 12) or, from `E04` on, by a rule that the project sets; the record
 stays. Unpinned: the store was only told where it is, and it may have changed since.
 
 **Who vouches for a run.** Three kinds, told apart by a tag beside the state.
@@ -260,14 +288,22 @@ stays. Unpinned: the store was only told where it is, and it may have changed si
 |---|---|---|---|
 | Started and run here | none | Fixed at 09:41:07, before anything ran | Nothing |
 | Handed to an orchestrator | On Dagster | Fixed at 09:41:07, then handed to Dagster | Limits, the log and the end are Dagster's; the page links there |
-| Started elsewhere, reported by the hook | Reported | Reported by the run, not fixed by PyForge Pipeline Workbench | No cancel, no exact replay, no log; outputs are unpinned |
+| Started elsewhere, reported by the hook | Reported | Reported by the run, not fixed by PyForge Pipeline Workbench | No cancel, no log, no isolation (`E16`, line 7); outputs are unpinned. From `E07` on, no exact replay |
 
-On the receipt of a reported run each line carries "Checked" or "Reported". Checked means that the service compared it
-with something it holds: the commit is in the repository, the store served the input. WHILE a reported run is going, the
+On every page of a run, made here or reported, each cell of the strip and each line of the receipt carries "Checked" or
+"Reported" (INV-24, django-kedro:AD-18). Checked means that the service fixed it, received it or compared it with
+something it holds: the commit is in the repository, the store served the input. Reported means that code inside the
+run, a hook or an orchestrator said it: on a run made here, the node that failed and the type of its error. WHILE a reported run is going, the
 console shall say "Running, last heard 14 s ago" and shall offer no cancel.
 IF it has been silent for 3 minutes, counted while the service is up, THEN the console shall show it as Lost, with the
 time it was last heard (`E16`, line 5), and shall not say that it failed. A Dagster job that holds no step for its end
 always ends so, even when it went well (ruling 39).
+
+**Words that release Run also needs.** A project that could not be fetched: "Not read yet:" and the reason, with "Read it
+again" (`E01`, line 1; ruling 92). A reported run without a run key: "One part of a run. This process gave no run key."
+(`E16`, line 6). A gap: "Reports are missing between 10:04 and 10:09." (`E16`, line 3). An input that the commit holds:
+"In the commit", and not Unpinned (ruling 97). A dataset that the catalog names twice or more: its page lists every
+name (ruling 98). A run page names each host it could not reach: "Could not reach api.example.org." (`E01`, line 9).
 
 **A kept file.** A version may be a file and not rows. Its page gives the name, size and digest in place of columns. A
 comparison counts the changed rows and columns of Parquet, CSV and JSON lines files. Any other file that changed is
@@ -439,7 +475,7 @@ Sketches: [dashboards](wireframes/the-rest-of-the-map.html#state=dashboards), [t
 |---|---|---|
 | A person | Theme, density, time zone; saved views with their columns, sort and filter | Your page; "Save this view" |
 | A project owner | The first page of the project, from blocks in an order: a note, saved views, dashboards, pipelines. Links of the team's own under "Open in". Where runs execute and rows live, among the parts that are on | Project settings |
-| An administrator | The name, the mark and its one hue; limits; parts | Appearance; Limits; the command line, until the Parts page has come (ruling 28) |
+| An administrator | The name, the mark and its one hue; limits; parts | Appearance; a project's settings for its limits, hosts and folders; the command line for parts, until the Parts page has come (ruling 28) |
 
 **Nobody may change** the words, shapes and hues of states; the four and their order; the questions of a receipt, their
 order and its last sentence; what the record holds; the columns Run and State in any list of runs. A receipt from one
@@ -519,6 +555,15 @@ and it owns every project. Four places show what that one account needs:
 | Sign in | A password and the second factor | The same, until a provider is connected; then "Continue with your organisation", and a link for the recovery administrator |
 | *Access* | "You own churn. Nobody else has an account here", and the project's reporting tokens | Those tokens, and which projects may read; with a provider also who may see, run and manage |
 | *People and sign-in* | One account and its second factor. "Nobody else can sign in" | The same, until a provider is connected; then the provider, its groups, and who may register projects (`E05`, line 10) |
+
+**Signing in, until `E05`** [proposed: the architect and the operator settle the kind of second factor, the password's length and whether there are recovery codes]. The second
+factor is a six-digit code from an authenticator app (TOTP, which django-allauth gives). Set-up asks for the set-up code,
+a name and a password of at least 15 characters; then it shows the key as text to copy and as a picture, asks for one
+code, and only then makes the account. Sign-in asks for name, password and code. A refusal says "That name, password or
+code is not right. Try again, or get a new set-up code on the machine." and never which of them. There are no recovery
+codes: the command on the machine is the way back (`E22`, line 13). With a new set-up code, set-up asks for a new password
+and a new second factor, and makes no account. A fresh sign-in (a new repository address, an import) asks for password
+and code again, then returns to the act. "Sign out" stands on Your page.
 
 - **Who asked** always has two halves: on whose behalf, and by which way in. "Ana, in the console." "Mirela, by the API
   with the token nightly." "Mirela, by the timer." "Ana's agent, for Ana, through the agent door." The first release
@@ -603,7 +648,10 @@ done, 1 running, 3 not started." Each node's name is its label, state, time and 
 **Motion and colour.** Nothing loops. A changed node, row or line fades once in 600 ms, or not at all when the reader asks
 for reduced motion. "Pause updates" stops everything that changes by itself. State never rests on hue.
 
-**Time.** A session or sign-in that is about to end says so at least 2 minutes before, and one press extends it. One
+**Time.** A session or sign-in that is about to end says so at least 2 minutes before, and one press extends it. In
+release Run a sign-in lasts 24 hours, more than the 20 hours from which WCAG 2.2 (2.2.1) asks for no
+warning, so no page warns [proposed: the
+architect confirms the length]. One
 end cannot be moved: 2 hours after a run that keeps no data (`E31`, line 1).
 
 **Checks, each release.** An automated scan of every page in both themes. A keyboard walk through the five moments. A
@@ -622,6 +670,15 @@ The five moments of the first release. Detail beyond this belongs to each epic's
 
 **For:** E01, E03. **Sketch:** [run-form.html](mockups/run-form.html). **Order:** what it does and when it last went well;
 code; parameters; tags; the strip "This run will use"; Run.
+
+In release Run (`E01`) the form takes no values. It has no parameter field, no tag box and no choice of Kedro
+configuration: those come with `E03` (lines 1, 5 and 7), and until then a request that carries values is refused
+(django-kedro:AD-15). Its order is: what it does; code; the name of the configuration it will use, as text; the strip
+"This run will use", whose Parameters cell lists the values of the commit; "This version runs the values of the commit.";
+Run. Its states say: "This pipeline takes no parameters. The commit and the inputs decide the result." "Reading the
+project at 15bb15d." "main has moved. This form still uses 8e35b31, the commit you were reading.", with "Use the new
+commit" and "Keep this one". "PyForge Pipeline Workbench could not read this project at 15bb15d. Its own code stopped
+with an error while it was being read:", then the error.
 
 - The form opens at the newest commit the service has already read, so it opens at once. "Check main for new commits" is an
   act of the person. WHEN a new commit is read, the console shall carry the changed values over and name any that no
@@ -662,7 +719,10 @@ notice; the strip; graph beside log.
 seven questions, the first five as in Reviewer's answers (OKR-6): who asked, who approved, what code, what data, what
 changed, can it be repeated, what happened.
 
-- "Can it be repeated" is worked out when the page is opened, because the answer can change. It says No, with the
+- Until `E07` (release Repeat) no run is compared or replayed. Both rows stay. "What changed" reads "Not worked out:
+  this version does not compare runs." "Can it be repeated" reads "Not worked out: this version cannot replay a run."
+  Neither says Yes or No.
+- From `E07` on, "Can it be repeated" is worked out when the page is opened, because the answer can change. It says No, with the
   cause, when an input was pruned, the commit's branch left the project's list, no listed branch at a new repository
   address holds the commit or, from `E05` on, an owner blocked it (`E07`, line 2).
 - Results that passed between nodes in memory and were not kept are named, so nobody looks for them.
@@ -694,6 +754,8 @@ day?"; the answer, with the run that wrote it; the versions.
 - A reviewer has a figure and a date, seldom a version id. The day question answers with what "latest" meant then: the
   newest version from an import or from a run here that succeeded, replays left out (`E04`, line 19).
 - "Written by run churn 287" is the first and largest line on a version.
+- A dataset with no version says "No version yet" and names the pipelines that read it. Its page offers an owner
+  "Import a file", so that an input that no run writes gets its first version.
 - IF an owner imported a version while a run was adding to the one before it, THEN the newest version does not hold the
   import. The dataset page opens with a notice: "v32 does not hold what Ana imported as v31. Run churn 431 built it on
   v30. To keep both, take v32, put the change into it and import the result" (django-kedro:AD-64).
@@ -703,6 +765,8 @@ day?"; the answer, with the run that wrote it; the versions.
   that a waiting or live run has fixed is not pruned until that run has ended (`E19`, line 8); an import needs a
   sign-in confirmed in the last 10 minutes, and asks for it (django-kedro:AD-64); with less than 10 GB free on the
   service's disk an import is refused until an administrator has freed space (`E01`, line 15).
+- Beside "Import a file" stands: "Do not put personal data in. This version cannot yet remove it from a run's record."
+  The command that imports a file says the same before it takes one (ruling 112; the words are proposed).
 - States: [found by day](mockups/dataset.html#state=day), [all versions](mockups/dataset.html#state=all),
   [held](mockups/dataset.html#state=one), [pruned](mockups/dataset.html#state=pruned),
   [unpinned](mockups/dataset.html#state=unpinned), [written by a replay](mockups/dataset.html#state=replayed),

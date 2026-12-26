@@ -54,10 +54,10 @@ Gate texts are in the QA document's Exit Criteria.
 
 | Epic | Gates | Before its first Story |
 | --- | --- | --- |
-| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The trademark search of the PRD's decision *Name* falls before the first release (ruling 70). The check of INV-23 falls earlier: the operator runs it before each push, from the first code on (ruling 73, django-kedro:AD-56), as a pre-push hook on the operator's machine (ruling 108) |
+| E22 | QG-001 to QG-007 | Access matrix (django-kedro:AD-59). The trademark search of the PRD's decision *Name* falls before release Run publishes anything (rulings 70 and 111). The check of INV-23 falls earlier: the operator runs it before each push, from the first code on (ruling 73, django-kedro:AD-56), as a pre-push hook on the operator's machine (ruling 108) |
 | E01 | QG-001 to QG-009 | Thin path, containment trial, reference run |
-| E16 | QG-001 to QG-003, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
-| E19 | QG-001 to QG-003, QG-009 | Reference run |
+| E16 | QG-001 to QG-007, QG-009 | No trial. It is built beside the thin path, with the sign-in and registration it needs from `E22` (ruling 30) |
+| E19 | QG-001 to QG-007, QG-009 | Reference run |
 | E02, E03, E20, E18, E21 | QG-001 to QG-007, QG-010 | Runner proof (`E02` line 5) |
 | E04 | QG-001 to QG-003, QG-011 | Store trial |
 | E05, E07, E17 | QG-001 to QG-007, QG-011 | Offline access proof (`E05`) |
@@ -177,7 +177,7 @@ suite makes.
 - P1-009 (R-024): If the whole ceiling is not free, then a run with a raised disk limit shall wait in the queue and say
   why.
 - P1-016: If an import comes with a token or an old sign-in, then the service shall refuse it.
-- P1-017: When retention removes a version's rows, the store shall keep its ledger row marked as pruned.
+- P1-017: When an owner's prune removes a version's data, the store shall keep its ledger row marked as pruned.
 - P1-017: When an owner orders a prune, the store shall first show what will go, and then remove nothing else.
 
 #### Watch: E02, E03, E20, E18, E21

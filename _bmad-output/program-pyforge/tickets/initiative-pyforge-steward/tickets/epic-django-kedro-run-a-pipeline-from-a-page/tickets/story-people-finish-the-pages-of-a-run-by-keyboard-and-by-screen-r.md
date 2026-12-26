@@ -10,6 +10,7 @@ after: [6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
 refined: false
 hitl: true
 risk: medium
+surface: ["src/domains/pyforge-pipeline-workbench/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-*/tickets/*-result.md", "_bmad-output/projects/pyforge-steward/implementation-artifacts/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
 ---
 
@@ -17,11 +18,11 @@ flag-exempt: standalone-product   # its capability is switched by a flag of the 
 
 ## Description
 
-Every step on the pages of a run can be finished by keyboard and by screen reader. People walk the pages by keyboard and sign the record, and what they find is fixed here. The walk by screen reader is waived for release Run (ruling 109).
+Every step on the pages of a run can be finished by keyboard. People walk the pages by keyboard and sign the record, and what they find is fixed here. The walk by screen reader is waived for release Run (ruling 109).
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault that a walk finds gets a test (this Story's part of `P0-003`); on every page of this epic and on the page of a reported run, the scan finds nothing in either theme, and a keyboard walk finishes every step (INV-19); the walks with NVDA and with VoiceOver, and with them the listener's naming of the node that failed and why, are waived for release Run under ruling 109 and are due at release Watch; the keyboard walk leaves a signed record with its commit, date, pages and result, and it names no fault that is still open (gate `QG-006`); the pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk finds a fault, and each fault that a walk finds gets a test (this Story's part of `P0-003`); on every page of this epic and on the page of a reported run, the scan finds nothing in either theme, and a keyboard walk finishes every step (INV-19); the walks with NVDA and with VoiceOver, and with them the listener's naming of the node that failed and why, are waived for release Run under ruling 109 and are due at release Watch; the keyboard walk leaves a signed record in `evidence/<commit>/reviews/` of the product's folder, which the operator commits (ruling 113), with its commit, date, pages and result, and it names no fault that is still open (gate `QG-006`); the pages work with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes; `pixi run check-record`, the command of 174.33, exits 0 on the record of the walk; `pixi run test`, the task of 174.1 in the product's folder, exits 0 at the commit that the record names; once a fault has given this Story a test, `pixi run test 176.22` exits 0 too, and a run that then collects no test of this Story, or skips one, exits with another code and does not pass; that lane built the product's packages, installed them into a clean environment and ran from there
 
 ## References
 
@@ -35,5 +36,6 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
+- Unknown: The operator says who walks the pages of a run by keyboard, and signs the record.
 - Each fault that is found gets a test. The watched session on the two kinds of run is 176.23, *People say what the service did not check of a reported run*.
 - Decision: 2026-12-25 — ruling 109 of `docs/dreams/django-kedro.md`: "No screen-reader walk in release Run; dated waiver, due at the next release." The operator owns the waiver; its reason, in the lead session's reading of the answer, is that the operator has no Windows or Mac machine to walk on in release Run; it expires at release Watch. The question about the two machines has left the Unknown line.

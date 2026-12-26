@@ -588,6 +588,44 @@ the operator's choice among the options offered, and each line quoted is that op
      on the operator's machine commits under the operator's name, so this check cannot tell the operator's record from
      one an agent wrote. It is one of the ways to green without judging that the test design lists.
 
+Ruling 114 was given on 2026-12-25 in answer to a question that another session of the operator's asked. That session
+passed the question, the option and its line on; this one did not see it asked.
+
+114. **Who starts a Story.** "How may the fresh session start Story builds?" "Per release go-ahead", line: "One yes per
+     release; it dispatches that release's Stories itself." The lead session reads it so: the approval of a release's
+     Stories at one commit and this yes are two acts, and a Story that waits for a person still waits.
+
+Rulings 115 to 121 were given on 2026-12-26 about release Run, in answer to seven questions. Each is the operator's
+choice among the options offered, and each line quoted is that option's line.
+
+115. **The reference project's weekly job.** "Workbench release Run must record the reference project's (atlas) weekly
+     job for one measured week. That job runs on GitHub's machines, which cannot reach the service on your machine. How
+     do its runs get in?" "Run it on your machine (Recommended)", line: "You start the weekly command once that week
+     where the service runs. GitHub's own weekly run goes on and is not counted."
+116. **The licences of what the release brings.** "The release file of workbench release Run brings other people's
+     software with it. Which licences do you accept there?" "Strict libs, open programs (Recommended)", line:
+     "Libraries our code imports: permissive, LGPL or MPL. Separate programs beside it, like PostgreSQL: any
+     open-source licence. All listed." Counsel has not read it.
+117. **The release tags.** "Should GitHub refuse to move or delete the workbench's release tags
+     (pyforge-pipeline-workbench-*)? You would add the rule yourself before the first release." "Yes, add the rule
+     (Recommended)", line: "A published version then always means the same code." Adding the rule on GitHub is the
+     operator's act, due before Story 178.16.
+118. **How the first Story is built.** "The first code Story (174.1) pushes to the public repository. You read the whole
+     first commit (ruling 100). When, and how is it built?" "Read before push (Recommended)", line: "One interactive
+     session builds 174.1, shows you the commit, and pushes only after your yes. Later Stories go through marshal."
+119. **Root on the throwaway machine.** "The page's new section asks who runs a Story that needs a machine. Four
+     workbench Stories install as root on the throwaway virtual machine (175.9, 176.20, 176.21, 178.13). May a build
+     session use root without a password on that machine only?" "Yes, on that VM (Recommended)", line: "Story 174.32
+     sets the account up. The four Stories run unattended. Your workstation gets no such account."
+120. **The one way to green with no test.** "The page lists ways a check can turn green without judging. One has no
+     test: a test that still passes when its change is taken out. Name it as a known limit for release Run?" "Name it
+     as a limit (Recommended)", line: "Each Story still shows its tests failing first; no program checks that
+     afterwards."
+121. **Stale records.** "Walks and trials leave signed records. The page says a record speaks only for the released code:
+     any later change to product source or lock voids it. Release Run follows that?" "Follow the page (Recommended)",
+     line: "Old records are redone, or you sign a dated waiver with a reason. Honest, but more of your time near
+     release."
+
 Before ruling 65 the operator had turned down two rounds of the naming study. Offered the study's five, the
 operator answered: "something that goes with the Pyforge / Foundary theme is what id prefer". Offered four of
 the study's words from the casting floor and the workshop, the operator answered: "why so much focus on cert and
@@ -860,3 +898,18 @@ An agent may propose a description or a term; a person accepts it, and the recor
   The operator then ruled that release Run publishes a GitHub release only, that release Run is the first release of
   ruling 70, that kept files ship with a warning against personal data, and that a signed record is a dated file the
   operator commits. The fixes and the review files follow this entry.
+- **2026-12-26, ruling 114, and a reading of release Run against the shared page.** The operator gives one yes for each
+  release, and the building session then dispatches its Stories itself (ruling 114). One reader held release Run against
+  the bar of `docs/how-to/plan-and-build-a-pyforge-product.md`, and the operator had every point of parts A and B fixed
+  before any building. PRD 1.15.0, spine 1.7.0, the design 1.5.0, the test design, steward's ticket, the five Run epics
+  and their Stories carry that and rulings 110 to 113. Release Run has 98 Stories. Three questions for the operator are
+  open: how the runs of the reference project's weekly job get on record, which licences the release archive may bring,
+  and whether a ruleset protects the release tags. The first holds Story 177.10 and the three that close the release.
+  The entry above on the name says that the trademark search is owed before the first code. Rulings 70 and 111 moved it:
+  it is due before release Run publishes anything. Nothing is built.
+- **2026-12-26, rulings 115 to 121, and release Run brought to the shared page's bar.** After rulings 110 to 113 one
+  session turned five reviews and a reading against the bar into changes, and three others that wrote none of them
+  reviewed the result, one against the page's section *What every first release carries*. Release Run has 98 Stories.
+  Atlas has its Epic 60 with two Stories. The operator ruled the weekly job, the licences, the release tags, how Story
+  174.1 is built, root on the throwaway machine, the one way to green with no test, and stale records. The operator has
+  not yet approved the Stories.
