@@ -39,7 +39,7 @@ Three options, picked by story size and blast radius. The measured way to launch
 | `marshal factory drain` | Several stories from the ticket tree, unattended. Each cycle launches one story per station by default, detached, and a campaign supervisor chains the next once a landing marks the last one `done`. `--mode` is required (`drain_to_zero`, `leave_one` or `skip_on_blocked`), `--station <slug>` keeps it to one station, and `--plan` reports what it would launch and launches nothing. |
 | `marshal factory loop` | A genuine unattended multi-story run of the `bmad-loop` engine, when you want a whole epic drained without checking in after each story. Parked. |
 
-Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live Design project, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
+Defaulting to `bmad-agent-dev` in auto mode for anything that writes outside the repo isn't overcaution. A single-line code fix that also proves itself against a live external service, for instance, still deserves the review pass, because the risk lives in the external write, not the line count.
 
 ## How do I dispatch a story safely?
 
