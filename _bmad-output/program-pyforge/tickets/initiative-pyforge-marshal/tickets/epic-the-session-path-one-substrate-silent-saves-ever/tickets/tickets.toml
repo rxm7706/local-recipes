@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-194"]
 after = []
 hitl = false
 risk = "low"
-ledger_key = "46-7-the-docs-name-marshal-dispatch-and-spin-the-execution-front-door"
+ledger_key = "46-7-the-docs-name-marshal-dispatch-and-loop-the-execution-front-door"
 
 [[entry]]
 id = 8

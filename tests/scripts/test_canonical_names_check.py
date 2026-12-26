@@ -149,6 +149,37 @@ def test_a_path_that_holds_a_term_is_named_at_line_0(
     ]
 
 
+RECORD_NAMES = (
+    NAMES.replace("[check]\n", '[check]\nrecords = ["*.memlog.md", "docs/log/*"]\n', 1)
+    + """
+[[term]]
+id = "telling-the-past"
+pattern = 'no longer'
+use = "say what is true now"
+state_only = true
+"""
+)
+
+
+def test_a_state_only_term_is_not_judged_in_a_dated_record(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A term marked ``state_only`` is judged in a state document and left alone in a file the ``records`` list names;
+    every other term is judged in both."""
+    files: dict[str, str | bytes] = {
+        "docs/log/2026.md": "It no longer runs, and it names the old-store.\n",
+        "docs/page.md": "It no longer runs.\n",
+        "plan/.memlog.md": "- (event) it no longer runs\n",
+    }
+    code, out, _ = _run(_repo(tmp_path, files, names=RECORD_NAMES), capsys)
+    assert code == 1
+    assert out[:2] == [
+        "docs/log/2026.md:1: old-store: old-store",
+        "docs/page.md:1: telling-the-past: no longer",
+    ]
+    assert out[-1] == "canonical-names-check: 2 match(es) in 2 file(s)"
+
+
 def test_more_than_one_process_finds_what_one_finds(tmp_path: Path) -> None:
     files = {f"docs/page-{n:03}.md": "x\nold-store\n" * (n % 3) for n in range(150)}
     root = _repo(tmp_path, files)

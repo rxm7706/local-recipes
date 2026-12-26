@@ -37,8 +37,8 @@ map only shrinks as each station's fix story lands (Story 93.1).
 The ruff verbs also cover the repository's own scripts in ``_bmad/scripts/`` (steward Story 93.2): the ones
 ``docs/governance/bmad-estate-scripts.toml`` lists, none since marshal Story 139.16 moved the TEA generator to
 ``scripts/`` (steward Story 164.2; the 6.x installer's manifest, read until then, is gone with v7). Every other ``*.py`` there must be one
-of v7 setup's shared scripts, a file of that name in the ``bmad`` skill's ``scripts/`` (the skill found by name in
-``.agents/skills/``, ``.claude/skills/`` or ``.devin/skills/``, through a link as readily as a folder); setup
+of v7 setup's shared scripts, a file of that name in the ``bmad`` skill's ``scripts/`` (the skill read from
+``.agents/skills/``, the one real skill tree; a harness folder holds only links to it and is not read); setup
 rewrites those, so they are left alone. The estate's scripts are checked with ``pyforge-marshal``'s
 ``[tool.ruff]``, the rules all ten ``pyforge-*`` packages share. A
 list that cannot be read, a listed script that is missing, or a script that is neither listed nor setup's is a
@@ -71,7 +71,7 @@ PACKAGES_DIR = ROOT / "src" / "shared" / "packages"
 #: [tool.ruff] they are checked with. Steward Story 164.2: the estate's list names them, and the `bmad` skill's
 #: own scripts/ folder names setup's.
 BMAD_ESTATE_SCRIPTS = "docs/governance/bmad-estate-scripts.toml"
-BMAD_SKILL_ROOTS = (".agents/skills", ".claude/skills", ".devin/skills")
+BMAD_SKILL_ROOT = ".agents/skills"
 BMAD_SCRIPTS_LABEL = "_bmad/scripts"
 BMAD_SCRIPTS_RUFF_CONFIG = PACKAGES_DIR / "pyforge-marshal" / "pyproject.toml"
 
@@ -129,12 +129,11 @@ def mypy_cache_dir(pkg: Path, environ: Mapping[str, str] | None = None) -> Path:
 
 
 def bmad_skill_dir(root: Path) -> Path:
-    """The ``bmad`` skill's folder, found by name in the skill roots; ``is_file`` follows a link."""
-    for skill_root in BMAD_SKILL_ROOTS:
-        candidate = root / skill_root / "bmad"
-        if (candidate / "SKILL.md").is_file():
-            return candidate
-    raise FileNotFoundError(f"no `bmad` skill under {', '.join(BMAD_SKILL_ROOTS)} of {root}")
+    """The ``bmad`` skill's folder under the real skill tree."""
+    candidate = root / BMAD_SKILL_ROOT / "bmad"
+    if (candidate / "SKILL.md").is_file():
+        return candidate
+    raise FileNotFoundError(f"no `bmad` skill under {BMAD_SKILL_ROOT} of {root}")
 
 
 def setup_shared_scripts(setup: Path) -> frozenset[str]:

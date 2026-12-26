@@ -285,6 +285,7 @@ fails when it is wrong. The registry of the kinds is the shape rules of
 | `deferred-work-ledger.md` | each deferral, its evidence and its resolution | `scripts/deferred_work_intake.py`; a person writes the resolution | `deferred-work` |
 | `marshal-policy.toml` | the station's settings for a dispatch, where they differ from marshal's defaults | by hand, reviewed | `marshal config` reads it |
 | `rekey-<date>.md` | the old and new id of everything a fold renumbered | the pull request that folds | `ledger-regression` reads it |
+| `retired-<date>.md` | the key of each `done` Story a pull request removes because what it built is gone | the pull request that removes them | `ledger-regression` reads it |
 | `README.md` | what the folder holds and where it differs from the others on purpose | by hand | no check |
 | `<unit>/` | the documents of one Spec unit: a seam's contract, or a product's whole plan | the unit's owner | the checks of each kind above |
 

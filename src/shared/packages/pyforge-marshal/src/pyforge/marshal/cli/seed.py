@@ -411,8 +411,7 @@ def _add_json_quiet_flags(parser: argparse.ArgumentParser) -> None:
 def _add_project_flag(parser: argparse.ArgumentParser) -> None:
     """Story 28.3: which project's policy layer supplies the ``[context]``
     declaration. Omitted resolves through ``BMAD_ACTIVE_PROJECT`` (see
-    ``_resolve_project_slug``; the loop home's active-project marker is not
-    read since marshal Story 139.17)."""
+    ``_resolve_project_slug``)."""
     parser.add_argument(
         "--project",
         dest="project",

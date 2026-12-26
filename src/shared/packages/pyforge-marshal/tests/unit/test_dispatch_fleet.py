@@ -1834,9 +1834,9 @@ def test_overlapping_declared_surfaces_advise_loudly_but_never_block(
 
 
 def test_merge_through_finalize_chains_the_stations_next_story(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """The chain step: the ledger advancing (CAP-4's scoped
-    ``sprint-ledger-sync``) plus the freed station slot is what hands the
-    station its next story on the following cycle -- no second landing path."""
+    """The chain step: the story leaving the backlog (CAP-4's finalize marks
+    its plan) plus the freed station slot is what hands the station its next
+    story on the following cycle -- no second landing path."""
     _init_git_repo(tmp_path)
     _seed_fleet(tmp_path, stories={"pyforge-marshal": ["22-7-fleet", "22-8-next"]})
     monkeypatch.chdir(tmp_path)
@@ -2262,9 +2262,8 @@ def test_eight_station_campaign_replays_without_session_discipline(
     assert held.complete is False
 
     # --- Cycle 3: merge-through-finalize chains each station's next story --
-    # CAP-4's composition (CI-green merge + scoped `sprint-ledger-sync
-    # --project <station>` + spec promotion) is what advances these two
-    # facts; the fleet mode adds no landing path of its own.
+    # CAP-4's composition (CI-green merge, then the plan marked done) is what
+    # advances these two facts; the fleet mode adds no landing path of its own.
     vcs.merged_branches.add(dispatch_core.dispatch_worktree_branch("pyforge-marshal", "22.8"))
     vcs.merged_branches.add(dispatch_core.dispatch_worktree_branch("pyforge-steward", "12.8"))
     process.alive = False
@@ -5275,7 +5274,8 @@ def test_the_harness_done_re_plan_judges_the_next_follow_up_by_its_own_runs_only
 def test_the_sprint_ledger_twin_reads_done_before_during_and_after(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """No ledger key is added, flipped or re-queued: the tracked twin is byte-identical across a launch."""
+    """No status is added, flipped or re-queued: a project `sprint-status-ledger.yaml` is byte-identical across a
+    launch, since nothing reads or writes it."""
     _fu_env(tmp_path, monkeypatch)
     vcs = _FollowupVcs(tmp_path)
     statuses = _fu_seed_station(tmp_path, vcs, _FU_SLUG, [(_FU_STORY, _fu_spec(), "open")])

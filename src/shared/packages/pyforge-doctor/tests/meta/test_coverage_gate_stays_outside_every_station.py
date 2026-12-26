@@ -1,6 +1,5 @@
-"""Structural contract -- CAP-3 of
-``docs/governance/spec-coverage-gate-independence/SPEC.md`` (doctor Story
-24.2).
+"""Structural contract -- GATCOV-CAP-3 of ``initiative-pyforge-guild``
+(doctor Story 24.2).
 
 Charter §5 -- the outcome/mechanism rule ("the hand that builds is never the
 gate that judges") -- is why this contract lives in Doctor's OWN package

@@ -28,7 +28,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 158-4-the-session-hook-covers-the-copilot-cloud-agent | blocked | yes |
 | 158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config | blocked | yes |
 | 164-1-the-installed-bmad-skills-come-from-one-module-set-and-a-committed-lock-records-them | blocked | no |
-| 164-2-v7-setup-runs-from-tracked-answers-the-v6-leftovers-go-and-every-override-renders-or-is-rehomed | blocked | no |
+| 164-2-bmad-setup-runs-from-tracked-answers-and-every-override-renders-or-is-rehomed | blocked | no |
 | 164-3-the-eight-projects-become-one-program-tree-by-a-tracked-script-and-a-verifier-per-station | blocked | no |
 | 164-4-each-station-s-specs-fold-into-its-initiative-the-citations-are-repaired-and-one-map-joins-the-ids | blocked | no |
 | 164-5-the-bmad-method-pin-lifts-to-7-2-0-with-its-policy-row-the-lock-and-environment-yaml | blocked | no |

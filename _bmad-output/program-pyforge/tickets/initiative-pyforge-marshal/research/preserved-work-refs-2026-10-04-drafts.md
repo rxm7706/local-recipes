@@ -678,7 +678,7 @@ Everything else in 87.1 stands.
 pyforge-marshal:
   87-2-the-unpushed-work-detector-fails-closed-and-sees-tags-and-custom-refs
   87-3-preserved-work-has-one-grammar-and-one-verb
-  87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it
+  87-4-loop-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it
   87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin
   87-6-land-retire-and-the-station-branch-never-fight-the-protected-list
   87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work

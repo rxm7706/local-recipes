@@ -1,7 +1,8 @@
 """S3-compatible object storage client (Story 50.3; pap:AD-1 dated exception).
 
 `pap:AD-1`'s 2026-09-10 dated exception (see
-`spec-pyforge-unifying-strategy/SPEC.md`) permits S3-compatible object storage
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`)
+permits S3-compatible object storage
 as a CONSUMED, never self-hosted, backing service -- the same shape
 `canopy:AD-19` already trusts for the external IdP: application config carries
 an endpoint URL and credentials only, never a server this platform image

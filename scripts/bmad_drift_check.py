@@ -319,6 +319,7 @@ PROGRAM_SHAPES: tuple[tuple[str, str], ...] = (
 #: file that landed `uncovered`; the dates are the incidents' (2026-07-28 the sharded station shape, 2026-08-08 the
 #: eleven standing findings, 2026-08-11 the spike report, 2026-08-21 the readiness assessment, 2026-09-07 tracked
 #: retros, 2026-09-12 benchmarks and flat spec memlogs, 2026-09-16 the re-key map, 2026-10-09 preserve manifests).
+#: A retirement map, ``retired-<date>.md``, is classed as a re-key map is: ``ledger-regression`` reads both.
 #: The last two rows are marshal's (marshal bug 139.31, 2026-12-25): its `adapters matrix` and
 #: `adapters models --write` write in the initiative folder, and pyforge-marshal:AD-37 keeps the matrix a tracked file, so
 #: without a rule the file of either was `uncovered`. Marshal names the matrix `<platform.node()>.md`, the host's name
@@ -346,6 +347,7 @@ _INITIATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"specs/(spec-[a-z0-9_-]+)(?:/[A-Za-z0-9._-]+|\.memlog)?\.md", "tracked:spec"),
         (r"retros/.+", "archive:retros"),
         (r"rekey-\d{4}-\d{2}-\d{2}\.md", "tracked:plan"),
+        (r"retired-\d{4}-\d{2}-\d{2}\.md", "tracked:plan"),
         (r"marshal-policy\.toml", "tracked:marshal-policy"),
         (r"fleet-drain-queue\.yaml", "tracked:marshal-queue"),
         (r"spike-\d+-[a-z0-9-]+-report\.md", "archive:spike-report"),

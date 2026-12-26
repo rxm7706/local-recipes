@@ -201,7 +201,7 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.4 -- ported from scripts/ledger_regression_check.py
+    ),  # Story 6.4
     SourceRegistration(
         source=Source.LEDGER_DIRECTION,
         scope="repo",
@@ -213,18 +213,16 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.4 -- ported from scripts/story_status_check.py; scope stays
-    # "repo" per the original script's own DETECTOR declaration even though
-    # gather_story_status reads the published plane FIRST (marshal Story 33.12
-    # re-pointed sources/marshal.py _harness_tasks/gather_story_status) and
-    # falls back to ~/.bmad-loops only when the plane is unreachable -- the
-    # CAP-17 retirement is landed, not merely scheduled.
+    ),  # Story 6.4; scope is "repo" even though gather_story_status reads the
+    # published plane FIRST (marshal Story 33.12: sources/marshal.py
+    # _harness_tasks/gather_story_status) and falls back to ~/.bmad-loops only
+    # when the plane is unreachable.
     SourceRegistration(
         source=Source.CHAIN_COMPLETENESS,
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.5 -- ported from scripts/chain_completeness_check.py
+    ),  # Story 6.5
     SourceRegistration(
         source=Source.DASHBOARD_DRIFT,
         scope="repo",
@@ -237,19 +235,13 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.5 -- ported from docs/dashboard/check_layout.py; scope stays
-    # "repo" per that script's own declaration -- preserve, don't redesign --
-    # even though gather_check_layout binds a loopback socket and launches
-    # chromium, which is not what this field's "runs anywhere" gloss implies.
-    # Nothing dispatches it yet; the choice has to be revisited when Story 6.9
-    # wires it, because `doctor check` reads scope_for() live and holds a 5s
-    # NFR-4 budget a browser sweep cannot meet (recorded in deferred-work.md).
+    ),  # Story 6.5; reads the tree only: a FAIL when the Guildhall console is back.
     SourceRegistration(
         source=Source.DREAM_CHAIN,
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.6 -- ported from scripts/dream_chain_check.py
+    ),  # Story 6.6
     SourceRegistration(
         source=Source.SPEC_SURFACE,
         scope="repo",
@@ -270,15 +262,10 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="marshal",
         owning_station="doctor",
-    ),  # Story 6.7 -- ported from scripts/forward_dependency_check.py; scope
-    # stays "repo" per that script's own DETECTOR declaration. Unlike every
-    # sibling row, this port CHANGED the module's dependencies rather than
-    # merely relocating it: the script imported
-    # bmad_loop.sprintstatus.ACTIONABLE_STATUSES, which sources/deps.py
-    # restates instead (AD-13). That is what makes this row's
-    # subject_station="marshal" honest -- the source now judges Marshal's
-    # artifacts while depending on nothing Marshal ships, which is the
-    # property S-6.10's meta-test will assert for every source.
+    ),  # Story 6.7. sources/deps.py restates
+    # bmad_loop.sprintstatus.ACTIONABLE_STATUSES (AD-13) instead of importing it,
+    # so this source judges Marshal's artifacts while depending on nothing
+    # Marshal ships -- which is what makes subject_station="marshal" honest.
     SourceRegistration(
         source=Source.BMAD_DRIFT,
         scope="repo",

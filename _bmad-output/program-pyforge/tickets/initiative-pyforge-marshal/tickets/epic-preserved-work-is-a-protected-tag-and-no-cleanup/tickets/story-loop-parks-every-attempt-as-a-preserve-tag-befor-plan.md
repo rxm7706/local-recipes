@@ -41,7 +41,7 @@ declared_low_risk: false
 - **Intent gap.** The intent gap writes `preserve/…/intent-gap-<sha8>` through `pyforge.core.preserve_refs`, with no `attempt-preserve/*` ref and no `git branch -f`. The patch file stays as a convenience.
 - **Push.** The tag is written locally first, which satisfies AD-81 predicate (a). It is pushed at the next stage boundary through Story 87.15's content gate, journaled as a `stage-push` entry. A refused or offline push leaves the local tag, which status reports as debt.
 
-Ledger key: `87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it`.
+Ledger key: `87-4-loop-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it`.
 Type / Effort / Deps: feature / M / S-87.3, S-87.13, S-87.15.
 
 ### Living CAP citations
@@ -71,7 +71,7 @@ Type / Effort / Deps: feature / M / S-87.3, S-87.13, S-87.15.
 Parent: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234, AD-81); FR-189 / AD-74 (amended 2026-10-04).
 Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-04 (preserved-work refs) entry.
 Research: drafts' Story 87.4; review minor 7 (the reconcile scan), B2 (local tag suffices), M7 (no second tag).
-Ledger key: `87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it`.
+Ledger key: `87-4-loop-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it`.
 Ledger status at mint: `backlog`.
 Deps: S-87.3, S-87.13, S-87.15.
 Minted 2026-10-04 under the operator's ruling of the same day.

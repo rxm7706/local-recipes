@@ -3,7 +3,8 @@
 
 That file is the one source of the estate's names. Each of its ``[[term]]`` tables gives a term's ``id``, the
 ``pattern`` that finds it, what a writer ``use``s in its place, and the path prefixes the term may stand under
-(``exempt``). Its ``[[check.skip]]`` tables name what this check never reads: a ``path`` (a file, or a folder and all
+(``exempt``). A term marked ``state_only`` tells of the past, which a dated record may do: it is not judged in a
+file that a glob of ``[check] records`` names (``*`` matches across folders). Its ``[[check.skip]]`` tables name what this check never reads: a ``path`` (a file, or a folder and all
 under it), or a ``lock``, which stands for every skill folder that lock pins by content hash, since that text is its
 publisher's and an edit breaks the hash. This check holds no name, pattern, path or exception of its own, and there is
 no list of files that may keep a term: a match is removed, or the names file says why it stays.
@@ -32,6 +33,7 @@ import sys
 import tomllib
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
+from fnmatch import fnmatchcase
 from functools import partial
 from pathlib import Path
 
@@ -55,6 +57,8 @@ class Term:
     id: str
     pattern: re.Pattern[str]
     exempt: tuple[str, ...]
+    #: Path globs of dated records in which this term is not judged: the ``records`` list, for a ``state_only`` term.
+    records: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -103,6 +107,7 @@ def read_rules(root: Path) -> Rules:
             skip += pinned_skill_folders(root / entry["lock"])
         else:
             skip.append(str(entry["path"]).rstrip("/"))
+    records = tuple(str(glob) for glob in data.get("check", {}).get("records", ()))
     terms: list[Term] = []
     for entry in data.get("term", []):
         name = entry.get("id")
@@ -114,7 +119,8 @@ def read_rules(root: Path) -> Rules:
             raise CannotJudge(
                 f"{NAMES_REL}: term {name}: its pattern does not compile: {exc!r}"
             ) from exc
-        terms.append(Term(name, pattern, tuple(entry.get("exempt", ()))))
+        in_records = records if entry.get("state_only") else ()
+        terms.append(Term(name, pattern, tuple(entry.get("exempt", ())), in_records))
     if not terms:
         raise CannotJudge(f"{NAMES_REL} names no [[term]]")
     return Rules(tuple(terms), tuple(skip))
@@ -151,7 +157,10 @@ def matches(root: Path, terms: tuple[Term, ...], rel: str) -> list[Match]:
     """Every match of ``terms`` in the path ``rel`` (line 0) and then in the file's text, in the order of its lines.
     A path is read whatever the file holds: a binary file and a link have a name too."""
     judged = [
-        term for term in terms if not (term.exempt and rel.startswith(term.exempt))
+        term
+        for term in terms
+        if not (term.exempt and rel.startswith(term.exempt))
+        and not any(fnmatchcase(rel, glob) for glob in term.records)
     ]
     in_path = [
         Match(rel, 0, term.id, hit.group(0))
