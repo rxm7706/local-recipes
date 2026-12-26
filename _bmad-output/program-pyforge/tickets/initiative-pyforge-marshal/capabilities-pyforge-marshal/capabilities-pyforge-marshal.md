@@ -152,7 +152,7 @@ no retired skill ID (the published 20-shim list) survives in live docs, seed tem
 
 ## MARSHL-CAP-35
 
-Retired 2026-12-26: Spec folders are gone. Each initiative holds one memlog, and `memlog.py append` succeeds against each of the nine.
+Retired 2026-12-26: Spec folders are gone. Each initiative holds one memlog, and `memlog.py append` succeeds against each of the nine. Success: each memlog holds frontmatter, each folder holds a genesis-baseline `.memlog.md` (the marshal S-13.7 bootstrap pattern), and `memlog.py append` succeeds against every one; the 22 Spec folders the clause counted are gone, and the nine initiative memlogs meet it.
 
 ## MARSHL-CAP-36
 
@@ -172,7 +172,7 @@ a hand-driven build-auto run's spec-frontmatter `deferred:` list reaches the tra
 
 ## MARSHL-CAP-40
 
-Retired 2026-12-26: the guard test is gone. `canonical-names-check` (STEWRD-CAP-197) holds the skill names.
+Retired 2026-12-26: the guard test is gone. `canonical-names-check` (STEWRD-CAP-197) holds the skill names. Success: the guard passes on the swept tree with the installed era's list and fails on a planted retired skill id, and no orphaned shim directory survives an apply; the guard, its list and the shims are gone.
 
 ## MARSHL-CAP-41
 
@@ -286,11 +286,11 @@ For a run Marshal did not spawn (a raw `bmad-loop run`/`resume` with no supervis
 
 ## MARSHL-CAP-67
 
-Retired 2026-12-26: the planning roots it cleaned are gone. The wired suites are at `src/shared/packages/pyforge-<station>/tests/`.
+Retired 2026-12-26: the planning roots it cleaned are gone. The wired suites are at `src/shared/packages/pyforge-<station>/tests/`. Success: none of the 7 station roots contains `tests/`, `pytest.ini` or `playwright.config.ts` with zero real tests, and no test runner or CI config anywhere in the repo references those paths; the roots are gone, and so is the archive folder that took the files.
 
 ## MARSHL-CAP-68
 
-Retired 2026-12-26: a Story's status is in its plan or result file, and no status file stands beside a ticket tree.
+Retired 2026-12-26: a Story's status is in its plan or result file, and no status file stands beside a ticket tree. Success: the status stub is absent from all 9 projects, and the `retired-console-check` and `bmad-drift-check` tasks (Doctor's `dashboard-drift` and `bmad-drift` sources) exit 0; the stub is gone, with the planning folders that held it and the archive folder that took it.
 
 ## MARSHL-CAP-69
 
@@ -302,7 +302,7 @@ The literal `[role]`/`[responsibilities]` placeholders live in each station's pr
 
 ## MARSHL-CAP-71
 
-Retired 2026-12-26: the planning roots it cleaned are gone.
+Retired 2026-12-26: the planning roots it cleaned are gone. Success: Atlas's `RESUME-EPIC-10.md` and Herald's `intake-video-scripts-manticore-2026-07-31.md` are absent from their original path and have zero remaining repo references to it; both files are gone, with the archive folder that took them.
 
 ## MARSHL-CAP-72
 
@@ -318,11 +318,11 @@ Success: each row of the Projects table leads to the station's own Dream, `docs/
 
 ## MARSHL-CAP-75
 
-Retired 2026-12-26: a checkout has no project marker and no planning link, so there is nothing for one primitive to judge. A call names its project.
+Retired 2026-12-26: a checkout has no project marker and no planning link, so there is nothing for one primitive to judge. A call names its project. Success: with marker and both links all pointing at slug B, the primitive returns a drift naming found-vs-expected for slug A; with a link target that matches no recognized shape, it returns a drift reporting "unrecognized" — closing DW-1-4-2's blind spots (2) and (1) respectively; the all-agree happy path returns `None`. The primitive, the marker and the planning link are gone; `marshal init` refuses both cases for the one link that stands (MARSHL-CAP-77).
 
 ## MARSHL-CAP-76
 
-Retired 2026-12-26: the project switch script and the shared primitive are gone. `marshal init` holds its one check itself (MARSHL-CAP-77).
+Retired 2026-12-26: the project switch script and the shared primitive are gone. `marshal init` holds its one check itself (MARSHL-CAP-77). Success: exactly one implementation of the check exists in the repo and every caller resolves to it; the one that stands is `cli/init.py`'s `_plan_top_level_link`, and the second caller is gone.
 
 ## MARSHL-CAP-77
 
@@ -824,7 +824,7 @@ After MARSHL-CAP-1, `classify_dispatch_block` (`core/dispatch_retry.py:115`, the
 
 ## MARSHL-CAP-201
 
-run inside a linked worktree, where the gitignored Tier-3 target (`projects/<slug>/implementation-artifacts`) does not exist; auto-provision it as an absolute symlink back to the main checkout's canonical dir (creating the canonical dir if absent), then switch normally. Refuse to replace a real non-empty local dir. Marker + planning symlinks remain per-worktree. From the cutover nothing reads the active-project marker or the two top-level artifact links: v7 has no `planning_artifacts` key, and a station is selected by `BMAD_ACTIVE_PROJECT` alone (spec-pyforge-core:CORE-CAP-16). A dispatch and the seed model stop writing them, the seed manifest lists the v7 store's artifacts and the module set the estate installs, and a parked loop home keeps what `marshal init` wrote. From that removal the behaviour this capability shipped has no object, and its success line describes the estate before the cutover; a caller that relied on the script to provision a worktree's nested Tier-3 link provisions it itself or is shown not to need it (Story 139.17).
+run inside a linked worktree, where the gitignored Tier-3 target (`projects/<slug>/implementation-artifacts`) does not exist; auto-provision it as an absolute symlink back to the main checkout's canonical dir (creating the canonical dir if absent), then switch normally. Refuse to replace a real non-empty local dir. Marker + planning symlinks remain per-worktree. From the cutover nothing reads the active-project marker or the two top-level artifact links: v7 has no `planning_artifacts` key, and a station is selected by `BMAD_ACTIVE_PROJECT` alone (spec-pyforge-core:CORE-CAP-16). A dispatch and the seed model stop writing them, the seed manifest lists the v7 store's artifacts and the module set the estate installs, and a parked loop home keeps what `marshal init` wrote. From that removal the behaviour this capability shipped has no object, and its success line describes the estate before the cutover; a caller that relied on the script to provision a worktree's nested Tier-3 link provisions it itself or is shown not to need it (Story 139.17). Success: a worktree that `scripts/bmad-loop-worktree` or `marshal init` provisions has an `implementation-artifacts` realpath equal to the main checkout's; the main checkout's own state is unchanged.
 
 ## MARSHL-CAP-202
 
@@ -936,7 +936,7 @@ The operator's bearer reaches the publisher by reference, and marshal is a stati
 
 ## MARSHL-CAP-229
 
-After a landing's verification passes and its merge is on `origin/main`, marshal runs `tickets.py mark <ref> done` on the ticket's initiative through `pyforge.core.ticket_tree` (CORE-CAP-17), and the changed plan reaches `origin/main` with the landing's bookkeeping. A failed mark is `MRS-DISP-071`, never silent. The fleet view reads the plans.
+After a landing's verification passes and its merge is on `origin/main`, marshal runs `tickets.py mark <ref> done` on the ticket's initiative through `pyforge.core.ticket_tree` (CORE-CAP-17), and the changed plan reaches `origin/main` with the landing's bookkeeping. A failed mark is `MRS-DISP-071`, never silent. The fleet view reads the plans. Success: a landed story's plan reads `done` on `origin/main` with its landing, without any human action, never sitting stale until someone asks.
 
 ## MARSHL-CAP-230
 
@@ -1080,7 +1080,7 @@ the claude harness profile's launch argv passes `--settings` with the `agents-md
 
 ## MARSHL-CAP-265
 
-Retired 2026-12-26: the hand sync, the Tier-3 feed it repaired and the ledger twin it wrote are gone. A plan holds its Story's status.
+Retired 2026-12-26: the hand sync, the Tier-3 feed it repaired and the ledger twin it wrote are gone. A plan holds its Story's status. Success: replaying doctor 24.2's hand-sync shape — the feed 13 unrelated keys behind the twin, the promoted key advanced to `done` in the feed — exits 0, the twin gains the promoted key `done`, the feed gains the 13 twin values, and stdout names each of the 13 keys; a feed whose metadata follows its status map keeps it byte-for-byte; a `done` key moves back only with the explicit regression flag, which names it; a key the feed advances is never rewritten; a twin-`blocked` key is restored to `blocked` in the feed; removing the automatic repair makes the replay refuse (mutation). Nothing of it can run: the sync, the feed and the twin are gone.
 
 ## MARSHL-CAP-266
 
@@ -1132,7 +1132,7 @@ after the dispatch supervisor lands a story from its terminal branch (`_land_or_
 
 ## MARSHL-CAP-278
 
-Retired 2026-12-26: the project switch script is gone. A call names its project with `BMAD_ACTIVE_PROJECT` or `--project`.
+Retired 2026-12-26: the project switch script is gone. A call names its project with `BMAD_ACTIVE_PROJECT` or `--project`. Success: with the primitive's import forced to fail, `--current` and `--list` re-execute once through a fake `pixi` on `PATH` that records its argv, print nothing before it, and return its exit code; with no `pixi` on `PATH` they exit 8 and the stderr line names the `pixi` command; with the guard already set they exit 8 without re-executing; `<slug>` and `--clear` never re-execute. Nothing of it can run: the script, the primitive and their tests are gone.
 
 ## MARSHL-CAP-279
 

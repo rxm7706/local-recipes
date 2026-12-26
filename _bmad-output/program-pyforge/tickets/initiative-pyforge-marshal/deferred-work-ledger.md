@@ -361,7 +361,7 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
   resolution: 2026-10-01 — obsolete: The hand-edited .bmad-loop/policy.toml is gone (rendered from EffectivePolicy since Story 1.10). Its HARD-STORY BATCH PROCEDURE is superseded by FR-51 model_tier_map (marshal tickets.toml:269 cites that block as the motivating evidence); max_followup_reviews lives in core/policy.py; A4/A6 live in atlas's retro SYNTHESIS; atlas's marshal-policy.toml:46-50 records its own --frozen reasoning.
   verified: 2026-10-01 — OBSOLETE — evidence in resolution. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
-  verified: 2026-07-30 — PARTIALLY RESOLVED, so held open for the remainder. Not verified as relocated: the hard-story model-escalation batch procedure, the atlas-gates restore instructions, and the `--frozen` verify rationale. Those still survive only in `git show 99ba90ea4e:.bmad-loop/policy.toml` and untracked per-home copies.
+  verified: 2026-07-30 — PARTIALLY RESOLVED, so held open for the remainder. Two fragments now DO have tracked homes: the `max_followup_reviews = 2` argument was relocated in full to `core/policy.py:141-150` (ten comment lines naming the repo-wide framing, the five damped stories and DW-AD23-3), and the A4/A6 authoring conventions live in atlas's tracked `retros/SYNTHESIS.md`. Not verified as relocated: the hard-story model-escalation batch procedure, the atlas-gates restore instructions, and the `--frozen` verify rationale. Those still survive only in `git show 99ba90ea4e:.bmad-loop/policy.toml` and untracked per-home copies.
 
 > **Promotion pass 2026-07-31 (Stories 1.7-1.9 audit)** — nine entries from the
 > gitignored Tier-3 ledger had no ids and therefore escaped `deferred-work-check`'s
@@ -534,7 +534,8 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
 
 - source: `scripts/dream_chain_check.py`
   summary: The repository-wide artifact audit ran `pixi run -e local-recipes dream-chain-check` and found four Dreams owned by Marshal without a corresponding Spec: `durable-runs`, `fidelity-enforcement`, `one-front-door`, and `pr-lifecycle`.
-  evidence: The detector reported `INV-1 — 4 finding(s)` on 2026-07-31, with `owner=marshal`.
+  evidence: The detector reported `INV-1 — 4 finding(s)` on 2026-07-31, with `owner=marshal`. Related discussion exists in Marshal and Genesis memlogs, but no complete four-Spec chain exists under `_bmad-output/projects/`.
+  action: For each Dream, either run the Spec skill and place the resulting Spec under the owning project, or record an explicit retirement/absorption decision in the Dream and its owning project memlog so the chain checker has a durable disposition.
   resolution: RESOLVED 2026-09-05 — all four Dreams now carry a durable disposition — `durable-runs` and `pr-lifecycle` read `status: realized`, `fidelity-enforcement` and `one-front-door` read `status: archived` — and `dream-chain` reports rc 0 on main (2026-09-05, PR #1063).
   status: resolved
 
@@ -564,26 +565,28 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
 ## DW-1-4-1 — `cli/init.py`'s project-existence check (`MRS-INIT-002`) reads `_bmad-output/pro…
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-provisioned-verified-loop-homes/tickets/story-provision-a-loop-home-plan.md`
-  summary: If the primary checkout is ever not actually on `main`, the two checks are validated against different git states (a project could be wrongly rejected, or a stale project could be wrongly accepted).
+  summary: `cli/init.py`'s project-existence check (`MRS-INIT-002`) reads the project's planning folder from whatever is checked out in the resolved repo root's LIVE working tree, not from the `main` ref specifically — while `add_worktree` bases the new branch on the literal `main` ref regardless. If the primary checkout is ever not actually on `main`, the two checks are validated against different git states (a project could be wrongly rejected, or a stale project could be wrongly accepted).
   evidence: Found during Story 1.4's adversarial review. Confirmed by code inspection: `fs.is_dir(planning_dir)` calls `Path.is_dir()` on the live filesystem, with no `git show main:...`/branch check anywhere in the path. Low real-world risk given this exact story's own AD-11 invariant (main is never checked out into a second worktree, so the primary checkout has no code path that moves it off main) — but that is an operating discipline, not an enforced guarantee, so a manual `git checkout <other-branch>` in the primary checkout during unrelated work would open the window. Needs a product decision (accept the AD-11-backed low-probability risk, or add a ref-based existence check) before treating it as a mechanical patch.
 
-  resolution: The two checks no longer validate against different git states.
+  resolution: RESOLVED 2026-09-05 — `cli/init.py:734-741` adds a BLOCKING in-home project gate (`home_planning_dir`, the project's planning folder under the home) that runs after the worktree step, against the home's own checkout — the tree the symlink actually resolves in; the main-checkout `MRS-INIT-002` probe at `:663` is now documented as the cheap fail-fast only. The two checks no longer validate against different git states.
   status: resolved
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
-  verified: 2026-09-02 — still-open
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: the project's planning folder, _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-1-4-provision-a-loop-home.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — RESOLVED: The two checks no longer validate against different git states. (`cli/init.py:734-741`)
+  verified: 2026-09-05 — RESOLVED — `cli/init.py:734-741` adds a BLOCKING in-home project gate (`home_planning_dir`, the project's planning folder under the home) that runs after the worktree step, against the home's own checkout — the tree the symlink actually resolves in; the main-checkout `MRS-INIT-002` probe at `:663` is now documented as the cheap fail-fast only. The two checks no longer validate against different git states.
 
 ## DW-1-4-2 — The `MRS-INIT-003` marker/symlink desync guard has two blind spots: (1) `_slug_f…
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-provisioned-verified-loop-homes/tickets/story-provision-a-loop-home-plan.md`
-  summary: — The `MRS-INIT-003` marker/symlink desync guard has two blind spots: (1) `_slug_f…
+  summary: The `MRS-INIT-003` marker/symlink desync guard has two blind spots: (1) `_slug_from_symlink_target` only recognizes the exact shape of a link to the project's planning folder — any other shape (a target written by a different tool, an absolute path) parses to `None`, so a real desync hiding behind an unrecognized shape evades the check; (2) the guard only compares the marker and symlink to EACH OTHER, never to the actually-requested slug, so a home whose marker and symlink consistently agree on a DIFFERENT project than the one just requested is treated as "not a desync" and gets silently reconciled onto the new slug with no warning that it was repurposed.
   evidence: Found during Story 1.4's adversarial review (two related findings merged). Confirmed by code inspection of `cli/init.py::_slug_from_symlink_target` and the `MRS-INIT-003` condition (`marker_slug is not None and link_slug is not None and marker_slug != link_slug`). Given each loop home's path is keyed by its own slug (`<root>/<slug>`), (2) can only arise from external tooling repointing a home's own marker/symlink to a different project — an anomalous, unlikely-but-real operator scenario. Needs a product decision on whether a third cross-check (against the directory's own slug) belongs to this story or to Story 1.6 (isolation verification, FR-4), which is explicitly the "prove homes are genuinely isolated" surface.
 
   status: closed
 
+  closed_by: Story 20.7 (spec-20-7-both-guards-hard-fail-on-drift)
+  closed_note: Both guards now consume the sole `verify_scope` primitive; the project switch script with `--current` hard-fails on drift; `marshal init` refuses homes whose marker/planning agree on a different project than requested (DW-1-4-2 blind spots (1) and (2)).
 
   verified: 2026-08-26 — resolved — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to resolved
 
@@ -738,18 +741,18 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
 ## DW-1-5-13 — `tier3_backlink`'s convergence check compares the raw (unresolved) symlink target…
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-provisioned-verified-loop-homes/tickets/story-single-sourced-tier-3-store-via-backlink-plan.md`
-  summary: — `tier3_backlink`'s convergence check compares the raw (unresolved) symlink target…
-  evidence: Found during Story 1.5's adversarial review.
+  summary: `tier3_backlink`'s convergence check compares the raw (unresolved) symlink target string against `canonical` (`tier3_link_target == canonical`), whereas the ported reference, the project switch script's `ensure_tier3_backlink`, uses `local.resolve() == canonical.resolve()`.
+  evidence: Found during Story 1.5's adversarial review. Both `local`'s stored target and `canonical` are always computed identically via the same deterministic `repo_common_root()`/path-join logic on every invocation (Marshal never hand-configures this symlink, unlike the more varied historical states the project switch script has to tolerate), so a divergence causing spurious non-convergence is unlikely in practice — but the inconsistency with the reference script's own comparison method is real and worth revisiting for full fidelity.
 
   status: closed
   severity: low
-  verified: 2026-10-01 — STANDS: Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage) (cli/init.py:767)
+  verified: 2026-10-01 — STANDS — cli/init.py:767 compares the raw readlink target ('tier3_link_target == canonical'); the project switch script (~:119-125) compares resolved paths. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-07-31 — promoted in the second pass of this audit. Missed by the first pass, which swept the id-less Tier-3 block without reconciling its entry count against the tracked ledger — the same anonymous-entry blind spot recorded as `DW-AUD-2026-07-31-3`, reproduced by the audit that reported it.
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-1-5-single-sourced-tier-3-store-via-backlink.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS: (`cli/init.py:769`)
+  verified: 2026-09-05 — STANDS — `cli/init.py:769` still compares the raw symlink target (`tier3_link_target == canonical`) while the project switch script's `ensure_tier3_backlink` compares `.resolve()` forms.
 
 ## DW-1-5-14 — A failed `ensure_dir`/`repoint_symlink_atomic` after `remove_empty_dir` leaves the…
 
@@ -770,25 +773,27 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
 ## DW-1-5-12 — A home provisioned by `marshal init` alone still lacks the TOP-LEVEL `_bmad-outp…
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-provisioned-verified-loop-homes/tickets/story-single-sourced-tier-3-store-via-backlink-plan.md`
-  summary: — A home provisioned by `marshal init` alone still lacks the TOP-LEVEL `_bmad-outp…
-  evidence: Found during Story 1.5's follow-up adversarial review. Needs a product decision: either a later Marshal story ports `repoint_links`' implementation-artifacts half (e.g. into 1.6/1.7's surface), or the FR-3 claim "every consumer sees the same path" is formally narrowed to nested-path consumers.
+  summary: A home provisioned by `marshal init` alone still lacks the TOP-LEVEL `_bmad-output/implementation-artifacts` symlink, yet the installer's module config file hard-codes `implementation_artifacts: "{project-root}/_bmad-output/implementation-artifacts"` — so every config-resolving BMAD consumer inside such a home sees a dangling path and would materialize a real top-level directory on first write, forking Tier-3 state one level above the nested backlink this story creates, and the desync warning of the project switch script's `--current` fires on every marshal-provisioned home.
+  evidence: Found during Story 1.5's follow-up adversarial review. Confirmed by inspection of the installer's module config file, line 8 (top-level path hard-coded), the project switch script's `_ARTIFACT_LINKS`/`desync_warning` (requires BOTH top-level links to agree with the marker), and the epics: no later story creates the link — Story 1.6 only VERIFIES Tier-3 realpaths, Story 1.7 seeds adapter configs. The spec deliberately scoped the top-level compatibility link out of Story 1.5 (its Never section + Design Notes: it belongs to the project switch script's `repoint_links`, shared with the planning folder), and today's operational mitigation is running the project switch script inside the home (auto-memory `feedback_bmad_loop_worktree_needs_switch_and_backlink.md`). Needs a product decision: either a later Marshal story ports `repoint_links`' implementation-artifacts half (e.g. into 1.6/1.7's surface), or the FR-3 claim "every consumer sees the same path" is formally narrowed to nested-path consumers.
 
   status: resolved
   resolution: 2026-12-06 — already fixed: marshal Story 136.8 (commit `50c846cbac`) ports the top-level link into `marshal init`, the first of the two product decisions this row offered. The row had read `closed` since the operator's close-and-keep batch of 2026-10-03 (commit `87980b7f3e`) with no resolution line, and the defect stood; on 2026-12-06 the session placed the fix here and the operator, asked to confirm, kept it ("Also change the gate"). The `symlink` step plans both top-level links (`_plan_top_level_links`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:2842`, called at `:858`) and writes `_bmad-output/implementation-artifacts` as a relative link to `projects/<slug>/implementation-artifacts` when it is absent; a link naming another project or an unshaped target is refused and never repointed, and a real directory or file there is never deleted or replaced. `test_top_level_implementation_link_is_created_relative_on_fresh_provision` (`src/shared/packages/pyforge-marshal/tests/unit/test_init.py:1308`) and fifteen more cases failed before the fix. The eight existing loop homes gained the link on 2026-12-06, when the operator ran `marshal init <slug>` for each (every run printed `symlink: done`); steward's `DW-steward-100-9` is closed with it. Closed as `already fixed` on the operator's ruling of 2026-12-06 ("Already fixed (Recommended)"): this line was written after the commits that fixed the code, so the full preflight's fail-first lane cannot judge the row at a fix commit. By hand, on a scratch copy of the package at commit `50c846cbac` with that commit's `init.py` put back as its parent held it, the named test fails (`assert None == PosixPath('projects/acme/implementation-artifacts')`), and it passes with the file restored (Story 136.8's change log).
   severity: medium
-  verified: 2026-10-01 — STANDS: Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — cli/init.py creates only the nested backlink (:759-809) and the planning link (:812-837); nothing in the package writes _bmad-output/implementation-artifacts, while the installer's module config file (line 8) still resolves implementation_artifacts to that top-level path and the project switch script's _ARTIFACT_LINKS (line 80) repoints both links. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/3 present (absent: _bmad-output/implementation-artifacts, _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-1-5-single-sourced-tier-3-store-via-backlink.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-05 — STANDS
+  verified: 2026-09-05 — STANDS — `cli/init.py` still creates only the nested backlink (`:761-762`) and its docstring (`:25-27`) still scopes the top-level `implementation-artifacts` compatibility link out; no code in the package writes `_bmad-output/implementation-artifacts`; the installer's module config file (line 8) still hard-codes that top-level path.
 
 ## DW-4-2-1 — `marshal teardown` reports every landed story as an unreachable promotion for …
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-landing-with-a-durable-paper-trail/tickets/story-teardown-reachability-and-spec-recovery-assistan-plan.md`
-  summary: When that directory is absent, every durable key lands in `plan.missing_spec_keys` and is reported as unreachable.
-  evidence: Reproduced live 2026-08-08 while retiring the dissolved `pyforge-genesis` loop home. `unreachable_promotions_for_slug(root, "pyforge-genesis")` returns **26** keys — `1.3, 1.4, 2.1, 2.3, 2.7, 3.8, 4.1-4.10, 5.2-5.6, 6.1-6.5` — while the identical call for `"pyforge-marshal"` returns **0**. The 26 are Marshal's own landed stories being looked up under a slug whose tree was archived. Confirmed by inspection of `cli/deploy.py:602-603` (`specs_dir` is built by string-joining `project_slug`) and `:699-705` (`missing_spec_keys` folded into the unreachable set). impact: A safety refusal that cries wolf on 26 provably-safe stories is worse than no refusal — the documented override (`--force --abandon <26 keys>`) trains the operator to abandon a list they cannot practically verify, which is exactly the trust erosion AD-27's "every widening is recorded" discipline exists to prevent. It also makes tearing down any retired project impossible without that override. candidate fix: scope the durable-story scan to the project (or treat "project planning tree absent" as a distinct, non-blocking state — a project with no specs directory has no promotions to lose, which is a different fact from "26 promotions are missing their specs"). Worth deciding alongside the `--abandon` UX: it currently accepts a space-separated list but silently rejects the comma-separated form the refusal message's own rendering suggests.
+  summary: `marshal teardown <slug>` for a project whose planning tree no longer exists refuses with `MRS-TEARDOWN-003` naming **every** story that has ever landed on `main` as an unreachable promotion — none of which is at risk. `cli/deploy.py::_scan_promotions` derives the durable-story set from `main`'s merge subjects (repo-wide, not project-scoped, since the composed policy falls back to the default `merge_subject_template` when the project has no policy file) but resolves each story's spec in the project's folder of story specs. When that directory is absent, every durable key lands in `plan.missing_spec_keys` and is reported as unreachable.
+  evidence: Reproduced live 2026-08-08 while retiring the dissolved `pyforge-genesis` loop home. `unreachable_promotions_for_slug(root, "pyforge-genesis")` returns **26** keys — `1.3, 1.4, 2.1, 2.3, 2.7, 3.8, 4.1-4.10, 5.2-5.6, 6.1-6.5` — while the identical call for `"pyforge-marshal"` returns **0**. Same git history, same merge subjects, same spec files: all 50 of Marshal's story specs are tracked in marshal's folder of story specs and every one resolves. The 26 are Marshal's own landed stories being looked up under a slug whose tree was archived. Confirmed by inspection of `cli/deploy.py:602-603` (`specs_dir` is built by string-joining `project_slug`) and `:699-705` (`missing_spec_keys` folded into the unreachable set).
+  impact: A safety refusal that cries wolf on 26 provably-safe stories is worse than no refusal — the documented override (`--force --abandon <26 keys>`) trains the operator to abandon a list they cannot practically verify, which is exactly the trust erosion AD-27's "every widening is recorded" discipline exists to prevent. It also makes tearing down any retired project impossible without that override.
+  candidate fix: scope the durable-story scan to the project (or treat "project planning tree absent" as a distinct, non-blocking state — a project with no specs directory has no promotions to lose, which is a different fact from "26 promotions are missing their specs"). Worth deciding alongside the `--abandon` UX: it currently accepts a space-separated list but silently rejects the comma-separated form the refusal message's own rendering suggests.
 
   status: resolved
   severity: high
@@ -797,15 +802,18 @@ verified: 2026-09-05 — STANDS — same measurement as DW-FU-1-1: no review art
 
   verified: 2026-08-08 — found and reproduced during the genesis retirement; the teardown was completed with `--force --abandon` only after proving the 0-vs-26 asymmetry above. Supersedes the read recorded in auto-memory `project_genesis_teardown_deferred_2026-08-08.md`, which concluded the 26 keys were "stale artifacts of an already-completed retirement (pre-split planning-phase epics)" — they are not; they are Marshal's current, shipped stories.
 
-  verified: 2026-09-02 — still-open
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec present; cited paths 1/2 present (absent: the project's folder of story specs); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/deploy.py:665` `_scan_promotions` still resolves specs under the given slug and folds `missing_spec_keys` into the unreachable set; no 'planning tree absent' special case exists, so teardown of a retired slug still cries wolf on every landed story.
 
 ## DW-SYNC-2026-08-08-1 — the hand ledger sync silently DOWNGRADES the tracked ledger when …
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-landing-with-a-durable-paper-trail/tickets/story-feed-refresh-with-truth-partitioned-by-domain-plan.md`
-  summary: It does not merge, and it has no downgrade guard — so when the Tier-3 feed is *behind* the tracked twin, running the sync **destroys** the more-accurate tracked state and reports success.
-  evidence: Hit live 2026-08-08. The tracked ledger correctly recorded Epic 6 as `done` with all 9 stories done; the Tier-3 feed still read `epic-6: in-progress` with `6-5`..`6-9` as `backlog`. One the hand ledger sync run rewrote the tracked ledger to the stale values, dropping **6 `done` keys** (`6-5-conformance-smoke-in-an-ephemeral-home`, `6-6-the-conformance-matrix`, `6-7-entry-file-family-drift-check-detect-only`, `6-8-upstream-contribution-register`, `6-9-tool-surface-rendering-and-preflight-probe`, `epic-6`) and printing only `wrote marshal (110)`. Caught by a before/after diff of the `done` key set that happened to be in place for an unrelated reason (CAP-8 story-identity verification); nothing in the tool itself flagged it. impact: This inverts the tracked twin's entire purpose. The ledger's own header explains it exists because Tier-3 "does not survive a clone or a bmad-loop worktree teardown" and because "the dashboard's deploy-time render reads THIS file" — so a silent downgrade regresses the public board to a stale state, and the tracked file is exactly the artifact that was supposed to be immune. It is also the same class as the incident the header cites (Epic 10's merge subjects becoming unreachable after a squash merge): durable state losing to ephemeral state. candidate fix: make the sync monotonic for terminal states, or refuse-and-report on any transition that moves a key backwards (`done` → anything) unless explicitly forced, naming every affected key. A per-key transition check is cheap; a wholesale overwrite of a durability artifact by a non-durable one should not be the default. Relates to auto-memory `feedback_feed_reports_intent_run_reports_fact` — the feed is *already* known to be a statement of intent rather than fact, which is precisely why it must not be allowed to overwrite the record of fact. workaround applied: the Tier-3 feed was corrected to match reality (Epic 6 done) before re-running, and the `done` key set was diffed before and after to prove all 59 survived. That verification was manual and is not part of the tool.
+  summary: The ledger promotion script (the ledger sync) copies the gitignored Tier-3 sprint feed file over the tracked sprint ledger file wholesale. It does not merge, and it has no downgrade guard — so when the Tier-3 feed is *behind* the tracked twin, running the sync **destroys** the more-accurate tracked state and reports success.
+  evidence: Hit live 2026-08-08. The tracked ledger correctly recorded Epic 6 as `done` with all 9 stories done; the Tier-3 feed still read `epic-6: in-progress` with `6-5`..`6-9` as `backlog`. One run of the ledger sync rewrote the tracked ledger to the stale values, dropping **6 `done` keys** (`6-5-conformance-smoke-in-an-ephemeral-home`, `6-6-the-conformance-matrix`, `6-7-entry-file-family-drift-check-detect-only`, `6-8-upstream-contribution-register`, `6-9-tool-surface-rendering-and-preflight-probe`, `epic-6`) and printing only `wrote marshal (110)`. Caught by a before/after diff of the `done` key set that happened to be in place for an unrelated reason (CAP-8 story-identity verification); nothing in the tool itself flagged it.
+  impact: This inverts the tracked twin's entire purpose. The ledger's own header explains it exists because Tier-3 "does not survive a clone or a bmad-loop worktree teardown" and because "the dashboard's deploy-time render reads THIS file" — so a silent downgrade regresses the public board to a stale state, and the tracked file is exactly the artifact that was supposed to be immune. It is also the same class as the incident the header cites (Epic 10's merge subjects becoming unreachable after a squash merge): durable state losing to ephemeral state.
+  candidate fix: make the sync monotonic for terminal states, or refuse-and-report on any transition that moves a key backwards (`done` → anything) unless explicitly forced, naming every affected key. A per-key transition check is cheap; a wholesale overwrite of a durability artifact by a non-durable one should not be the default. Relates to auto-memory `feedback_feed_reports_intent_run_reports_fact` — the feed is *already* known to be a statement of intent rather than fact, which is precisely why it must not be allowed to overwrite the record of fact.
+  workaround applied: the Tier-3 feed was corrected to match reality (Epic 6 done) before re-running, and the `done` key set was diffed before and after to prove all 59 survived. That verification was manual and is not part of the tool.
 
   resolution: RESOLVED 2026-09-05 — the ledger promotion script now refuses any write that moves a key backwards out of `done` (monotonic in terminal states, added 2026-08-08 citing this entry; `--allow-regression` is the explicit override).
   status: resolved
@@ -7418,6 +7426,7 @@ status: open
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — `git grep -i 'bare invocation' -- src/shared/packages/pyforge-doctor/src` prints nothing (exit 1)
+  verified: 2026-10-01 — STANDS — grep across src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ for 'bare invocation'/'bare_invocation'/'bare dispatch'/the bare id of the unattended build skill returns nothing; no existing signal to extend. (2026-09-30 deferral burn-down triage)
 
 
 ### DW-FU-53-1: reclassify_pre_existing_gate_findings can downgrade a genuine S-13.7 guard failure (MRS-GATE-001) to a non-blocking MRS-GATE-014 WARN when this story's own drift is on a non-.py governed file (invisible to extract_failure_paths_from_verify_output's four .py-only patterns) and the guard's combined output also names an unrelated, genuinely pre-existing drift finding on a .py file elsewhere in the repo -- that unrelated .py path is the only one extracted, it falls outside this story's blast radius,... [truncated, 604 chars total]
@@ -7734,10 +7743,11 @@ status: open
 ## DW-marshal-repair-feed-drops-trailing-metadata-2026-09-27 — `repair_feed` rewrites a Tier-3 feed as "everything before `development_status:`" plus the map, so a feed whose top-level metadata follows the map loses it
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (CAP-265 — re-scoped 2026-09-28: Story 54.1 makes the bare hand ledger sync run this repair on every sync whose feed has drifted; before the re-scope it named `dispatch_land_finalize`)
-  summary: By hand this is one lost block per `--repair-feed`; once Story 54.1 wires the repair into `dispatch_land_finalize`, it happens on every landing whose feed has drifted.
+  summary: marshal's Tier-3 feed (the sprint feed file) carries `generated`, `last_updated`, `project`, `project_key`, `tracking_system` and `story_location` AFTER its `development_status:` map. The ledger promotion script's `repair_feed` writes `head + "development_status:\n" + sorted map`, where `head` is only the text before the marker, so all six keys are dropped. By hand this is one lost block per `--repair-feed`; once Story 54.1 wires the repair into `dispatch_land_finalize`, it happens on every landing whose feed has drifted.
   evidence: probe 2026-09-27 on a scratch copy of marshal's feed — `repair_feed(copy, parse_sprint_status(copy), twin)` restored 24 regressed + 15 missing keys and the four keys checked (`generated`, `project`, `project_key`, `story_location`) were all gone from the output; the Story 56.1 mint aligned the live feed with a layout-preserving script instead.
   location: the ledger promotion script
-  severity: medium fix: split the feed at the `development_status:` block's end (the first following line that starts a top-level key), not only at its start, and write `head + block + tail`; add a regression test with trailing metadata. Home: Story 54.1, which names the ledger promotion script's repair path in its Surface — land the fix there, in the same change that makes the bare sync repair by default.
+  severity: medium
+  fix: split the feed at the `development_status:` block's end (the first following line that starts a top-level key), not only at its start, and write `head + block + tail`; add a regression test with trailing metadata. Home: Story 54.1, which names the ledger promotion script's repair path in its Surface — land the fix there, in the same change that makes the bare sync repair by default.
   status: open
   verified: 2026-10-01 — STANDS — the ledger promotion script writes head + 'development_status:' + the sorted map, where head is only the text before the marker, so top-level keys after the map are dropped; callers are --repair-feed (:414) and pyforge-marshal cli/deploy.py:3542 (run_reconcile_completions). (2026-09-30 deferral burn-down triage)
 
@@ -10252,13 +10262,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
   summary: The fleet's missing-spec escalation tells the operator to write a `spec-<epic>-<seq>-*.md` file, where a ticket of the tree has a plan.
-  evidence: `gather_fleet_missing_spec_escalations` reads the backlog from the ticket tree but asks `expected_story_spec_glob` for the file to name, with no test of whether the station's stories are tickets (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` line 4719, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` line 405). A station of the tree that reached it would be told to author a file no reader reads. In practice the escalation is quiet there: a ticket that is not found is never in the not-started backlog. Fix: name the ticket's plan path, or skip a station whose stories are tickets. Steward's review of its Story 165.9 found the same debt.
+  evidence: `gather_fleet_missing_spec_escalations` reads the backlog from the ticket tree but asks `expected_story_spec_glob` for the file to name, with no test of whether the station's stories are tickets (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` line 4719, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` line 405). A station of the tree that reached it would be told to author a file no reader reads. In practice the escalation is quiet there: a ticket that is not found is never in the not-started backlog. Fix: name the ticket's plan path, or skip a station whose stories are tickets. Steward's review of its Story 165.9 found the same debt. The separate review of Story 139.2 found the first form of it on 2026-12-12, when the escalation read the backlog from the earlier store's ledger too; `cli/status.py` calls it. Owner: marshal Story 139.18.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719
   origin: spec-deferred d8d5f1359811 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the escalation still names the glob (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4719)
+  verified: 2026-12-18 — still-open — Story 139.18 moved the backlog read to the ticket tree (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:4801`), but the escalation still resolves and names the earlier store's `spec-<key>-*.md` glob (`cli/dispatch.py:4795-4797`, `core/dispatch.py:195` and `:406`); on the ticket tree MRS-DISP-005 is `tickets.py find` failing (`cli/dispatch.py:5662`, `:5737`), so the ticket is never in the backlog and nothing is named. What the escalation should name on the ticket tree is a requirement change of marshal's CAP-2 (Story 28.19), not a fix (marshal Story 140.3).
 
 ### DW-marshal-139-2-2: Readers beside the launch still resolve a story spec of the earlier store: the per-station in-flight conflict and its surface overlap, the block facts, the cycle plan's spec read, drain --plan's station and prose-park scans, the supervisor's blocked-twin promotion and landing block, and the landing itself; on the ticket tree a ticket in flight declares no surface to them
 
@@ -10300,13 +10311,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
   summary: A `dispatch --stories` campaign skips the `<station>:<ref>` form the queue file accepts, without a word.
-  evidence: `explicit_story_backlog` reads each `--stories` item through `normalize` and drops the ones it refuses (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` lines 535 to 543), so `marshal:139.2` leaves the campaign with no finding, while the queue file takes that form. Fix: strip the station's own prefix, refuse another station's, and report an item that cannot be read.
+  evidence: `explicit_story_backlog` reads each `--stories` item through `normalize` and drops the ones it refuses (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py` lines 535 to 543), so `marshal:139.2` leaves the campaign with no finding, while the queue file takes that form. Fix: strip the station's own prefix, refuse another station's, and report an item that cannot be read. Story 139.2's text names a ticket by its initiative folder and reference, so the form was left. Owner: marshal Story 139.5.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:513
   origin: spec-deferred a43200b7c268 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — `explicit_story_backlog` still skips an item `normalize` refuses (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:538)
+  verified: 2026-12-18 — still-open — `explicit_story_backlog` still reads each `--stories` item through `normalize` alone (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py:579-586), so a `<station>:<ref>` form is skipped; taking it is a new input form of the campaign's grammar with its contract tests, a requirement change (marshal Story 140.3).
 
 
 ### DW-marshal-139-2-6: The declaring-file rule has no test, and the plan fallback it holds cannot be reached from the feed.
@@ -10361,13 +10373,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-dispatch-and-drain-run-one-ticket-on-the-plan.md`
   summary: Ticket mode needs the station's initiative to hold a breakdown, so marshal keeps a second mode, story files in a project folder, that no station uses.
-  evidence: `ticket_initiative` returns `None` for an initiative with no `tickets/tickets.toml` and no epic breakdown (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` lines 224 to 237), and its callers then read story files from `planning_specs_dir`. All nine initiatives hold a breakdown; the integration fixtures that lay out a project folder are what keeps the second mode alive. Fix: restate those fixtures as stores the testing kit builds, then remove the mode.
+  evidence: `ticket_initiative` returns `None` for an initiative with no `tickets/tickets.toml` and no epic breakdown (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py` lines 224 to 237), and its callers then read story files from `planning_specs_dir`. All nine initiatives hold a breakdown; the integration fixtures that lay out a project folder are what keeps the second mode alive. Fix: restate those fixtures as stores the testing kit builds, then remove the mode. 2026-12-12, Story 139.2's build and the lead session's notes: Story 139.10's integration fixture is a plan beside a story spec of the earlier store with no breakdown (commit `ffc6cbaa6d`). Owner: Story 139.21 if its builder takes the fixture, else a new marshal Story.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224
   origin: spec-deferred 45d66ad9c585 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the second mode still stands (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:224)
+  verified: 2026-12-18 — still-open — `ticket_initiative` still needs a breakdown to choose ticket mode (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:223-235), so the integration fixture stays on the earlier store's path; restating it as a kit-built store is a rewrite of a `tests/integration/` fixture, more than an hour (marshal Story 140.3).
 
 
 ### DW-marshal-139-7: `marshal adapters smoke` still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there; it is the one writer of a bmad-loop policy this Story does not park.
@@ -10555,13 +10568,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-fleet-picture-watch-and-status-read-the-ticket-t-plan.md`
   summary: The flag `marshal status --reconcile-ledger` names a ledger, and it reconciles each plan that reads `done` against the merges on main.
-  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` line 531 declares the flag. The lead session kept the name when Story 139.18 moved the read to plans, because renaming a flag changes the contract `contract.md` lists. Fix: a contract Story that renames it, or a decision that the name stays.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` line 531 declares the flag. The lead session kept the name when Story 139.18 moved the read to plans, because renaming a flag changes the contract `contract.md` lists. Fix: a contract Story that renames it, or a decision that the name stays. 2026-12-12, the lead session's decision on the build's hand-back of Story 139.18: the rename belongs to a later contract Story, which no Story names yet.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531
   origin: spec-deferred 00e88bd13a94 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the flag keeps its name (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531)
+  verified: 2026-12-18 — still-open — the flag keeps its earlier name `--reconcile-ledger` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:75 and the parser); renaming a flag changes the contract `contract.md` lists, a contract Story the lead session left unnamed, a requirement change (marshal Story 140.3).
 
 
 ### DW-marshal-139-22: Doctor's live-half durations file keeps six keys for the three marshal modules this Story removed.
@@ -10856,13 +10870,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-table-maps-every-ticket-status-built-among-t-plan.md`
   summary: Marshal's status table reads four words no plan holds, `review`, `drafted`, `contexted` and `ready`, and two of them widen what a landing moves to `done`.
-  evidence: `ALIASES` reads `drafted` as `draft` and `contexted` as `ready-for-dev`, both rows a landing advances (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py` lines 58 to 63). No plan of the store holds any of the four. Fix: drop the four words, or end `drafted` and `contexted` as rows a landing advances.
+  evidence: `ALIASES` reads `drafted` as `draft` and `contexted` as `ready-for-dev`, both rows a landing advances (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py` lines 58 to 63). No plan of the store holds any of the four. Fix: drop the four words, or end `drafted` and `contexted` as rows a landing advances. 2026-12-12, the separate review of Story 139.11, which gave this as low or information only; it is written low. No owner Story is named.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62
   origin: spec-deferred 900e337ff659 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the table still reads the four words (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62)
+  verified: 2026-12-18 — still-open — the table still reads `review`, `drafted`, `contexted` and `ready` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62); dropping a spelling, or ending `drafted` and `contexted` as rows a landing advances, changes what the status table accepts, a requirement change of Story 139.11's table (marshal Story 140.3).
 
 
 ### DW-marshal-139-11-10: The live status-vocabulary test hands the repository root to the ticket-script resolver, which steward's trigger map does not declare.
@@ -11482,13 +11497,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-station-policy-lives-in-the-initiative-folde-plan.md`
   summary: A project slug that names no station keeps a policy path of its own, `_bmad-output/projects/<slug>/marshal-policy.toml`, which only fixture slugs such as `acme` use.
-  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` line 479 holds `PROJECT_POLICY_RELPATH` and line 578 returns it for a slug with no initiative; every station's policy is in its initiative folder. Making every slug go through `initiative_dir` turned 581 tests red against 8 when it was tried, 504 of them on `acme`. Fix: move the drain and policy fixtures to stores the testing kit builds, then drop the path.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py` line 479 holds `PROJECT_POLICY_RELPATH` and line 578 returns it for a slug with no initiative; every station's policy is in its initiative folder. Making every slug go through `initiative_dir` turned 581 tests red against 8 when it was tried, 504 of them on `acme`. Fix: move the drain and policy fixtures to stores the testing kit builds, then drop the path. 2026-12-12, kept by the lead session's answer to this build's question 1. Closes when both lines go, shown red first.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479
   origin: spec-deferred e686a1321ad2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the path still stands (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:479)
+  verified: 2026-12-18 — still-open — `PROJECT_POLICY_RELPATH` still names the `marshal-policy.toml` of the project's planning folder for a slug that names no station (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py:481); the lead session kept it, since every slug through `initiative_dir` turned 581 tests red, so retiring it is a requirement decision with a fixture move (marshal Story 140.3).
 
 
 ### DW-marshal-139-8-2: The glob test counts archived files as matches.
@@ -11530,13 +11546,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-story-feed-and-the-story-key-come-from-the-t-plan.md`
   summary: The ticket feed reads only the primary checkout's working tree, so a checkout that is stale, dirty or on another branch hides a sibling station's landed story from a campaign.
-  evidence: `read_station_ticket_feed` runs the ticket tree's script with the canonical checkout as its root (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` lines 5699 to 5711), and nothing reads `origin/main`'s copy of the plans. The separate review of Story 139.4 found it on 2026-12-12. Fix: refuse or warn when that checkout is not a clean, current main, or read the plans at `origin/main`.
+  evidence: `read_station_ticket_feed` runs the ticket tree's script with the canonical checkout as its root (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` lines 5699 to 5711), and nothing reads `origin/main`'s copy of the plans. The separate review of Story 139.4 found it on 2026-12-12. Fix: refuse or warn when that checkout is not a clean, current main, or read the plans at `origin/main`. The earlier store's feed read `origin/main`'s copy of the ledger when the primary checkout was not a clean, unmoved main (Story 51.9), so a sibling station's promotion showed in such a campaign; the ticket feed has no such read. Owner: Story 139.6.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5699
   origin: spec-deferred 17be53b9afb2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — the feed still reads the canonical checkout's working tree (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5706)
+  verified: 2026-12-18 — still-open — `read_station_ticket_feed` still runs the ticket tree's script on the canonical checkout's working tree (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5778-5793) and nothing reads `origin/main`'s copy of the tree; a fallback needs the script run over a tree read from `origin/main`, a new read with its own design, more than an hour (marshal Story 140.3).
 
 
 ### DW-marshal-139-4-2: `TicketFeed.total` is `len(reader)`, and no test pins that number.
@@ -11951,13 +11968,14 @@ status: open
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-marshal-s-skill-and-persona-read-v7-plan.md`
   summary: `marshal watch --fleet` takes its projects from the folders of `_bmad-output/projects/`, not from the station initiatives.
-  evidence: The help says so and is true to the code: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` line 180 is the help and lines 694 to 698 list the folders. A station with no project folder is left out, and a stray folder is watched. Fix: take the slugs from `pyforge.core.planning_store`, and say so in the help.
+  evidence: The help says so and is true to the code: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` line 180 is the help and lines 694 to 698 list the folders. A station with no project folder is left out, and a stray folder is watched. Fix: take the slugs from `pyforge.core.planning_store`, and say so in the help. 2026-12-18: the code is `cli/watch.py`, outside the compiled skill's scope and outside this Story's surface; the run-watch skill this verb ports names the station initiatives of the ticket tree.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:694
   origin: spec-deferred 84e98124faca — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-26 — still-open — `--fleet` still lists the folders of `_bmad-output/projects/` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:695)
+  verified: 2026-12-18 — still-open — the help is true to the code: `--fleet` still discovers projects under `_bmad-output/projects/` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py:691-695, help at :177); moving the fleet onto the station initiatives, as the run-watch skill names, is a behaviour change of `marshal watch`, not a help fix (marshal Story 140.3).
 
 
 ### DW-marshal-139-20-5: The generated snippet names no gotcha for the park, and the Full API Reference does not mark `run_loop`, `run_resume` and `run_attach` as parked.
