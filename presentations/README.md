@@ -18,9 +18,6 @@ deck is `current` or `drifted`, and each finding names the file and the claim.
 [`infographic-standard.md`](../_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md), a companion of herald's initiative ticket:
 six acts, full depth, inline diagrams, every count a `facts.yaml` row.
 
-Decks outside the kept family live under `archive/presentations/<slug>/`. The deck pipeline, the check,
-the fleet scan and herald's tests read `presentations/` only.
-
 ## Design systems (`_design-systems/`)
 
 Modernist, Broadsheet and Nocturne style the decks; they are not decks, so `herald deck sync-all`, the
@@ -29,6 +26,6 @@ check and `scripts/fleet_scan.py` skip `_design-systems/`. Each `_design-systems
 | Path | What it is |
 |---|---|
 | `<name>/` (tokens, `styles.css`, `components/`, `foundations/`, `templates/`) | the design system's text sources |
-| `<name>/artifact/` | the sources of that design system's Claude Design System artifact |
+| `<name>/artifact/` | the sources of that design system's published artifact |
 | `modernist/fonts/` | the Modernist faces (Archivo, IBM Plex Mono) as `woff2` with their OFL licences; decks inline them, so no deck loads a remote font |
 | `_generator/` | the scripts that regenerate each artifact's generated sources (its own `README.md` says how) |

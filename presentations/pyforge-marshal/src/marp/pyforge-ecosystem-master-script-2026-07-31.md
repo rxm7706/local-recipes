@@ -56,7 +56,7 @@
 
 **On screen:** section 07's three flow cards.
 
-**Voiceover:** Work moves at three altitudes. One story through the measured front door. An epic through a loop home, `marshal factory spin`, one approval and the loop drives the rest. And the fleet: `marshal factory drain`, one story per station in flight, stations in parallel, gates still on. Autonomy changes who approves — never what is checked.
+**Voiceover:** Work moves at three altitudes. One story through the measured front door. A station's queue, `marshal factory dispatch --stories`, each story starting when the one before it lands. And the fleet: `marshal factory drain`, one story per station in flight, stations in parallel, gates still on. Autonomy changes who approves — never what is checked.
 
 ---
 

@@ -121,7 +121,7 @@ Define the term before going further. AiDD is not a new lifecycle — it's the o
 1. **Manual** — humans do everything; no AI in the loop.
 2. **AI-augmented** — humans execute, AI assists (autocomplete, generated tests, review hints). Plans and decisions stay in heads and meetings.
 3. **Agentic** *(this deck)* — specialist agents run each phase; humans direct and gate through specs and reviews.
-4. **Autonomous** — unattended loops (`bmad-build-auto`): intent in, code out; humans set direction and review outcomes.
+4. **Autonomous** — unattended loops (`bmad-agent-dev` in auto mode): intent in, code out; humans set direction and review outcomes.
 
 The jump from 2 to 3 isn't better models — it's **where the context lives**: out of your head and chat history, into documents agents read and write.
 
@@ -252,7 +252,7 @@ Act three. SDD is a category now: the three tool families, method versus machine
 # SDD is a category now — three families of tools
 
 **Agent-team frameworks** — a simulated agile team: role personas, file-based handoffs, full lifecycle.
-- **BMAD-METHOD** — the archetype: 12+ agents, MIT, this deck's framework
+- **BMAD-METHOD** — the archetype: named agents, MIT, this deck's framework
 - **Agent OS** — standards injection for house conventions
 
 **Spec-first scaffolding** — a specify → plan → tasks structure on a coding session.
@@ -314,7 +314,7 @@ Why this framework and not another from the landscape? Four reasons. Structure w
 
 A team of named specialists — spec-driven, document-anchored, phase-gated.
 
-**MIT** · **12+** agents · **34+** workflows · runs in your coding agent
+**MIT** · named agents · installable skills · runs in your coding agent
 
 <!--
 Act four — the bridge into the concrete half of the deck. Of that landscape, we use BMAD-METHOD as the working example: the archetype of the agent-team family, and the most complete open implementation of everything covered so far — spec-driven, doc-anchored, phase-gated. Free and MIT-licensed, 12+ named agents, 34+ workflows, and it runs inside the coding agent you already use. Up next: the agent team, then the four phases end to end.
@@ -408,17 +408,17 @@ p { font-size: 21px; }
 
 | Phase | Owner(s) | Skills |
 |---|---|---|
-| **01 Analysis** | Mary *(Analyst)* | brainstorming · forge-idea · deep-recon · brief · prfaq |
-| **02 Planning** | John *(PM)* · Sally *(UX)* | prd *(create / update / validate)* · ux |
-| **03 Solutioning** | Winston *(Architect)* · Sofia *(PO)* | architecture · slicing · board · replan *(trace gate)* |
-| **04 Implementation** | Amelia *(Developer)* | build · code-review · retrospective · qa-generate-e2e-tests |
+| **01 Analysis** | Mary *(Analyst)* | agent-analyst *(brief · prfaq)* · deep-recon · forge-idea · brainstorming |
+| **02 Planning** | John *(PM)* · Sally *(UX)* | agent-pm *(PRD: create / update / validate)* · agent-ux-designer |
+| **03 Solutioning** | Winston *(Architect)* · Sofia *(PO)* | agent-architect *(architecture)* · agent-po *(epics · stories · board · replan)* |
+| **04 Implementation** | Amelia *(Developer)* | agent-dev *(build · auto)* · code-review · retrospective · tea-automate |
 
-**Cross-cutting** — bmad *(help)* · party-mode · customize · project-context · advanced-elicitation · build · build-auto
+**Cross-cutting** — bmad *(help)* · party-mode · customize · project-context · advanced-elicitation · agent-dev *(one flow)*
 
 *All skills invoked as `bmad-*` — directly, or from an agent's menu.*
 
 <!--
-The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston and Sofia solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — bmad for help, party-mode, customize, project-context — plus the build and build-auto parallel track work across all phases.
+The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston and Sofia solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — bmad for help, party-mode, customize, project-context — plus the dev agent's one-flow parallel track work across all phases.
 -->
 
 ---
@@ -575,7 +575,7 @@ Concrete reason solutioning matters. Without shared architectural decisions, two
 Build it one story at a time — each with complete, focused context so the dev agent never guesses. Sofia's board sequences the ready stories once; then repeat the loop.
 
 - `bmad-agent-po` — sequence the work
-- `bmad-build` — story to working code + tests, with focused context
+- `bmad-agent-dev` — story to working code + tests, with focused context
 - `bmad-code-review` — validate quality
 
 <!--
@@ -588,7 +588,7 @@ Phase 4, Implementation. Build one story at a time. Each story carries complete,
 
 # A tight loop, one story at a time
 
-- **Plan** — `bmad-build` clarifies the story and assembles focused context
+- **Plan** — `bmad-agent-dev` clarifies the story and assembles focused context
 - **Build** — implement: code + tests
 - **Code review** — approve or revise
 - **Retrospective** — at each epic's end
@@ -659,14 +659,14 @@ Act six. Chapter break opening the final act: governance at scale, the module ec
 
 | Track | Best for | Documents created |
 |---|---|---|
-| **Build** | Bug fixes, clear scope · 1–15 stories | One plan (`bmad-build`) |
+| **Build** | Bug fixes, clear scope · 1–15 stories | One plan (`bmad-agent-dev`) |
 | **BMad Method** | Products & platforms · 10–50+ stories | PRD + Architecture + UX |
 | **Enterprise** | Compliance, multi-tenant · 30+ stories | + Security + DevOps |
 
 Story counts are guidance, not rules — `bmad` recommends the next skill if you're unsure.
 
 <!--
-Plan to the depth the work needs: three tracks, and bmad recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one story plan through bmad-build. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
+Plan to the depth the work needs: three tracks, and bmad recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one story plan through bmad-agent-dev. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
 -->
 
 ---
@@ -675,13 +675,13 @@ Plan to the depth the work needs: three tracks, and bmad recommends the next ski
 
 # Small, well-understood work skips the ceremony
 
-- **Build** (`bmad-build`) — one unified flow: clarify intent, plan, implement, review, and present. Skips phases 1–3.
-- **Build Auto** (`bmad-build-auto`) — one unattended development-loop iteration — small intent in, code out.
+- **Build** (`bmad-agent-dev`) — one unified flow: clarify intent, plan, implement, review, and present. Skips phases 1–3.
+- **Unattended build** (`bmad-agent-dev` in auto mode) — one unattended development-loop iteration — small intent in, code out.
 
 *Rule of thumb: if multiple epics could be built by different agents, you need the full method. A single well-scoped change does not.*
 
 <!--
-Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-build clarifies, plans, implements, reviews, and presents in one flow; bmad-build-auto runs a single unattended iteration. Use the full method for the enterprise system, bmad-build for the bug fix.
+Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-agent-dev clarifies, plans, implements, reviews, and presents in one flow; in auto mode it runs a single unattended iteration. Use the full method for the enterprise system, bmad-agent-dev for the bug fix.
 -->
 
 ---
@@ -781,21 +781,21 @@ How the lexicon is actually implemented, using PyForge as the worked example. Re
 
 # One core, a growing family of modules
 
-- **BMad Method** *(core · BMM)* — the 34+ workflow framework this deck walks through. `npx bmad-method install`. Everything else builds on it.
-- **BMad Builder** *(BMB)* — create your own agents & workflows.
-- **Test Architect** *(TEA)* — risk-based test strategy & automation.
-- **Game Dev Studio** *(BMGD)* — Unity, Unreal & Godot workflows.
-- **Creative Intelligence** *(CIS)* — brainstorming, innovation, design thinking.
+- **BMad Method** *(core · method)* — the framework this deck walks through. `npx skills add bmad-code-org/BMAD-METHOD`. Everything else builds on it.
+- **Skill Toolsmith** *(toolsmith)* — build, review and measure your own skills & agents.
+- **Test Architect** *(tea)* — risk-based test strategy & automation.
+- **Game Dev Studio** — Unity, Unreal & Godot workflows.
+- **Creative Director** *(creative)* — talks, stories, voice and visuals.
 
 All MIT, all installed the same way — unsure what's next? Ask `bmad`.
 
 <!--
-BMAD isn't one thing — the core is a module in a wider ecosystem, and the method leans hard into that. The core, BMM, is the 34+ workflow framework this deck walks through. On top of it, official modules extend the same scale-adaptive discipline into new domains, each installable during setup or any time after: BMad Builder to create your own agents and workflows; Test Architect (TEA) for risk-based test strategy; Game Dev Studio for Unity, Unreal, and Godot pipelines; and the Creative Intelligence Suite for brainstorming, innovation, and design-thinking facilitation. All MIT, all installed the same way. And when you're unsure what's next, the bmad skill tells you what to do and what's optional.
+BMAD isn't one thing — the core is a module in a wider ecosystem, and the method leans hard into that. The core tools and the method module are the framework this deck walks through. On top of it, official modules extend the same scale-adaptive discipline into new domains, each installable during setup or any time after: the Toolsmith to build, review and measure your own skills and agents; Test Architect (TEA) for risk-based test strategy; Game Dev Studio for Unity, Unreal, and Godot pipelines; and the Creative Director for talks, stories, voice and visuals. All MIT, all installed the same way. And when you're unsure what's next, the bmad skill tells you what to do and what's optional.
 -->
 
 ---
 
-###### EXTEND IT · BMAD BUILDER
+###### EXTEND IT · THE TOOLSMITH
 
 # When the roster doesn’t cover your domain, build your own agent
 
@@ -808,7 +808,7 @@ Everything is a **skill** — a folder with a `SKILL.md`, following the open Age
 Package skills into **modules** and distribute via GitHub.
 
 <!--
-When the built-in agents don't cover your domain — HIPAA reviews, a house deployment process — BMad Builder creates your own. The packaging model: everything is a skill, a folder with a SKILL.md, following the open Agent Skills standard; agents, workflows, and utilities all ship the same way. Agents come in three types: stateless for single-session experts; memory agents that keep a persistent 'sanctum' of identity and knowledge files and greet you by name next session; and autonomous agents that add a PULSE file and wake on a schedule to work unattended. Builders run as guided conversations, then modules package skills for distribution on GitHub.
+When the built-in agents don't cover your domain — HIPAA reviews, a house deployment process — the Toolsmith builds your own. The packaging model: everything is a skill, a folder with a SKILL.md, following the open Agent Skills standard; agents, workflows, and utilities all ship the same way. Agents come in three types: stateless for single-session experts; memory agents that keep a persistent 'sanctum' of identity and knowledge files and greet you by name next session; and autonomous agents that add a PULSE file and wake on a schedule to work unattended. It runs as a guided conversation, then modules package skills for distribution on GitHub.
 -->
 
 ---
@@ -819,7 +819,7 @@ When the built-in agents don't cover your domain — HIPAA reviews, a house depl
 
 **Web bundles · 6 planning coaches** — install as ChatGPT Custom GPTs, Gemini Gems, or Microsoft Copilot agents. Do the heavy planning on a flat-rate subscription, then bring polished artifacts into the IDE for implementation.
 
-**Modules & community** — Builder, Test Architect, Game Dev Studio, Creative Intelligence Suite; plus community tools: VS Code dashboard, GitHub Projects sync, n8n automation personas, and a growing skill marketplace.
+**Modules & community** — Toolsmith, Test Architect, Game Dev Studio, Creative Director; plus community tools: VS Code dashboard, GitHub Projects sync, n8n automation personas, and a growing skill marketplace.
 
 <!--
 The method isn't locked to one tool. Six planning coaches ship as web bundles you can install as ChatGPT Custom GPTs, Gemini Gems, or Microsoft Copilot agents — do the heavy planning on a flat-rate subscription, then bring the artifacts into your IDE for implementation. And a growing ecosystem of modules and community tools extends the same discipline to testing, game dev, automation, and more.
@@ -831,7 +831,7 @@ The method isn't locked to one tool. Six planning coaches ship as web bundles yo
 
 # From install to artifacts — drop in your own captures
 
-- **Install & kickoff** — `npx bmad-method install`, then your first workflow prompt
+- **Install & kickoff** — `npx skills add bmad-code-org/BMAD-METHOD`, then ask `bmad`
 - **A live agent session** — party mode or a phase workflow running in your IDE
 - **The generated artifacts** — PRD, architecture & stories in `_bmad-output/` or the docs site
 
@@ -850,7 +850,7 @@ Optional show-and-tell slide. Drop in your own screenshots to make the method co
 
 # Three steps to your first run
 
-1. **Install** — `npx bmad-method install`
+1. **Install** — `npx skills add bmad-code-org/BMAD-METHOD`
 2. **Open your AI IDE** — Claude Code, Cursor, or Codex
 3. **Ask** — `bmad, what should I do first?`
 
@@ -872,7 +872,7 @@ How to actually try it. One install command, open your AI IDE, and if you're eve
 - **Structure beats prompting** — A process gets better output than a clever one-liner.
 - **Documents are context** — Each artifact grounds the next agent’s decisions.
 - **Decide hard things once** — Explicit architecture prevents agent conflicts.
-- **Match ceremony to scale** — `bmad-build` for small; full method for complex.
+- **Match ceremony to scale** — one plan for small; the full method for complex.
 - **Keep a human in the loop** — You choose how tight the automation runs.
 - **Fix the doc, not the code** — Wrong output is an upstream spec flaw — correct it and rerun.
 
