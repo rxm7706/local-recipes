@@ -477,9 +477,9 @@ after = [{ epic = 58, needs = "the scaffold" }, { epic = 60, needs = "the check"
 [[epic]]
 id = 70
 slug = "epic-knowledge-packs-release-keep-passes-its-gates"
-title = "Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-7)"
+title = "Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)"
 description = "Release Keep is shown to meet its lines and is published from the folder."
-covers = ["KNWPCK-CAP-1", "KNWPCK-CAP-7"]
+covers = ["KNWPCK-CAP-1"]
 after = [{ epic = 56, needs = "the config and the link folders" }, { epic = 60, needs = "the check" }, { epic = 61, needs = "the refresh page and `refresh`" }, { epic = 62, needs = "the skill and its sightings" }]
 
 

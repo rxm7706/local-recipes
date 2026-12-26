@@ -304,10 +304,10 @@ A tool with no pack reads "none" in its row. There is no line for it: it is a ga
 ### Proof (Prove)
 
 ```text
-$ pyforge-knowledge-packs prove kedro-knowledge --harness claude-code --scratch ~/tmp/proof --ask "Imre asked, 2027-03-02"
+$ pyforge-knowledge-packs prove kedro-knowledge --harness claude-code --scratch ../proof --ask "Imre asked, 2027-03-02"
 kedro-knowledge  claude-code 2.1.0  10 questions: 9 with, 3 without, 0 set aside.
 wrote docs/governance/knowledge-proofs.toml
-results: ~/tmp/proof/kedro-knowledge-results.json (not in the repository)
+results: ../proof/kedro-knowledge-results.json (not in the repository)
 ```
 
 Before the sessions it says which harness it will start, how many sessions, and where. It asks for no confirmation: the
