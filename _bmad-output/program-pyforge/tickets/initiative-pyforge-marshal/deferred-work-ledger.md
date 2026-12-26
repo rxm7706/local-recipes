@@ -2346,7 +2346,7 @@ status: open
   severity: medium
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-10-01 — scan_timing now lives in scripts/fleet_scan.py:3122 (not pyforge.doctor.sources.fleet_scan) and keeps the classes apart: journal minutes -> epicMin, wall-clock -> epicMinWallClock (:3266, :3320), `total` is the primary class only (:3312) with a dual totalLabel when mixed. Story 23.2 (CAP-2) is done (marshal tracked ledger).
+  resolution: 2026-10-01 — scan_timing now lives in scripts/fleet_scan.py (not pyforge.doctor.sources.fleet_scan) and keeps the classes apart: journal minutes -> epicMin, wall-clock -> epicMinWallClock, `total` is the primary class only with a dual totalLabel when mixed. Story 23.2 (CAP-2) is done (marshal tracked ledger).
   verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2384,7 +2384,7 @@ status: open
   severity: medium
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-10-01 — scripts/fleet_scan.py:3050-3090 _velocity_coverage_sub_caption partitions unmeasured stories into true classes (wall-clock-derived, spec-without-revision-fields, no-spec, ...; docstring 'four true classes, never predates'), used at :3241; grep for 'predate loop instrumentation' over src/ and scripts/ is empty. Story 23.3 is done (marshal tracked ledger).
+  resolution: 2026-10-01 — scripts/fleet_scan.py's _velocity_coverage_sub_caption partitions unmeasured stories into true classes (wall-clock-derived, spec-without-revision-fields, no-spec, ...; docstring 'four true classes, never predates'); grep for 'predate loop instrumentation' over src/ and scripts/ is empty. Story 23.3 is done (marshal tracked ledger).
   verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -7083,7 +7083,7 @@ status: open
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/coverage_gate.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/coverage_thresholds.toml, .github/workflows/coverage-gates.yml
   severity: medium
   status: resolved
-  resolution: 2026-10-01 — Doctor Story 24.1 (commit 7addfe5704, 2026-09-20) moved pyforge.marshal.coverage_gate + coverage_thresholds.toml to scripts/coverage_gate.py and docs/governance/coverage-thresholds.toml (scripts/coverage_gate.py:17-23 docstring); neither file exists under src/shared/packages/pyforge-marshal/src/pyforge/marshal/. pyforge-doctor the tracked ledger: 24-1, 24-2 (import-linter contract) and 24-3 (surface reconcile) all done.
+  resolution: 2026-10-01 — Doctor Story 24.1 (2026-09-20) moved pyforge.marshal.coverage_gate + coverage_thresholds.toml to scripts/coverage_gate.py and docs/governance/coverage-thresholds.toml (scripts/coverage_gate.py:17-23 docstring); neither file exists under src/shared/packages/pyforge-marshal/src/pyforge/marshal/. pyforge-doctor's tracked ledger: 24-1, 24-2 (import-linter contract) and 24-3 (surface reconcile) all done.
   verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
   raised: 2026-09-14 — Owner: doctor (holds the verdict on marshal's row), executing against `docs/dreams/coverage-gate-independence.md`. **The remedy is NOT the file move it first appears to be** and was deliberately not attempted inline: `pyforge-core` and `pyforge-testing-kit`, the two obvious homes, are **both governed by marshal's own planning tree**, so relocating there moves the violation one package over rather than ending it — and `pyforge.marshal.coverage_gate` is named in an AD-3/AD-4 import-linter contract, so the move amends a declared layering rule. The Dream carries five open questions including whether splitting the thresholds from the evaluator is sufficient, and whether the import-linter should gain a rule forbidding any `pyforge.<station>` module from evaluating that same station's CI gate — which would catch this class structurally instead of by investigation.
 
@@ -8026,7 +8026,7 @@ status: open
   severity: medium
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-11-29 — already fixed: Story 115.1 (commit f1e2c49267): no `parents[8]` remains in src/pyforge/marshal; cli/chain.py is gone; cli/land.py:1454-1480 and cli/deploy.py:3578-3615 resolve the ledger promotion script through checkout_root() and degrade to None / MRS-LAND-011 WARN under an installed package (checked at 29ed526669; deferral burn-down, Story 134.1)
+  resolution: 2026-11-29 — already fixed: Story 115.1: no `parents[8]` remains in src/pyforge/marshal; cli/chain.py is gone; cli/land.py and cli/deploy.py resolve the ledger promotion script through checkout_root() and degrade to None / MRS-LAND-011 WARN under an installed package (deferral burn-down, Story 134.1)
 
 ### DW-marshal-82-3: Doctor reads `merge_subject_template` itself and still accepts a template marshal now rejects, so landing evidence may be classified against a template marshal no longer uses.
 
