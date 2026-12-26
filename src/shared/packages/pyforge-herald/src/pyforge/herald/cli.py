@@ -928,7 +928,7 @@ def _run_deck_exports(args: argparse.Namespace) -> int:
 
 def _run_deck_sync_all(args: argparse.Namespace) -> int:
     """``herald deck sync-all [--slug SLUG] [--dry-run]`` (Story 23.6,
-    CAP-36 as amended 2026-11-28, CAP-66): refresh -> derive, in order, for
+    CAP-36, CAP-66): refresh -> derive, in order, for
     every deck under ``presentations/`` (or just ``--slug``), deriving only
     where an input hash moved, printing one report line per deck and one
     ``published:`` line per artifact its ``published.json`` records.

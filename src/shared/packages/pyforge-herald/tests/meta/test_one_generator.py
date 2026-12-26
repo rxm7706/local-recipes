@@ -511,10 +511,10 @@ def test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_pla
 ) -> None:
     """Story 51.1 (CAP-46): every figure the dossier shows beyond lines -- each station's stories / epics done and
     the hero's four -- is what the build counted from the fixture tree's planted packages and ledgers
-    (``pages_astro.station_packages``), whatever the copied dossier types. Story 55.1 (CAP-46 amended 2026-11-26):
-    each station band shows stories open over blocked in place of the Python floor (the fixture ledger plants one
-    backlog and one blocked story per station), and the dossier no longer carries the scale table, whose counting
-    ``test_verify_claims_emit.py`` holds on a fixture. Story 74.2 (CAP-46 amended 2026-12-06 and 2026-12-07): each band
+    (``pages_astro.station_packages``), whatever the copied dossier types. Story 55.1 (CAP-46):
+    each station band shows stories open over blocked (the fixture ledger plants one
+    backlog and one blocked story per station), and the dossier carries no scale table, whose counting
+    ``test_verify_claims_emit.py`` holds on a fixture. Story 74.2 (CAP-46): each band
     shows the stories at ``built`` beside them (the fixture plants one per station, and a dropped one in no figure)."""
     root, counts, out = counted
     html = (out / "herald/dossier/index.html").read_text(encoding="utf-8")

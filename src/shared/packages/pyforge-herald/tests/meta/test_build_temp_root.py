@@ -1,4 +1,4 @@
-"""Story 73.1 (amended 2026-12-05): herald's tests make their temporary files where Astro can build.
+"""Story 73.1: herald's tests make their temporary files where Astro can build.
 
 Each process's copy of ``docs-site/`` sits under ``TMPDIR``, beside the tests' temporary directories (Story 117.13), and
 links its ``node_modules/`` entries to the checkout's install, which Vite loads by their real paths. Astro's

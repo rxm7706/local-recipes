@@ -113,7 +113,7 @@ def test_the_run_cache_is_one_directory_for_every_worker(
     basetemp = tmp_path_factory.getbasetemp()
     worker = os.environ.get("PYTEST_XDIST_WORKER")
     if worker:
-        assert basetemp.name == f"popen-{worker}", "xdist no longer gives each worker <controller>/popen-<id>"
+        assert basetemp.name == f"popen-{worker}", "xdist does not give each worker <controller>/popen-<id>"
         assert herald_build_cache_root == basetemp.parent / "herald-build-cache"
     else:
         assert herald_build_cache_root == basetemp / "herald-build-cache"

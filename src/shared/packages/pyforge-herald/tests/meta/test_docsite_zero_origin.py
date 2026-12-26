@@ -225,7 +225,7 @@ _STYLE_ATTRIBUTE = re.compile(
     re.DOTALL | re.IGNORECASE,
 )
 _TRUSTED_INTERPOLATION = re.compile(r"\$\{\s*(?:cssVar|cssTextTone)\([^()`{}]*\)\s*\}")
-#: Story 43.4's second re-review: the presentation attributes that take a colour (SVG and legacy HTML), the legacy
+#: Story 43.4's second re-review: the presentation attributes that take a colour (SVG and presentational HTML), HTML's
 #: ``<font face>``, SVG's ``font-family`` and the ``theme-color`` meta, read inside each tag of a non-CSS source, the
 #: value double- or single-quoted, an Astro expression or unquoted (the third re-review).
 _TAG = re.compile(r"<[a-zA-Z][\w:.-]*\b[^<>]*>")

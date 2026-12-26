@@ -71,8 +71,8 @@ def test_a_read_of_a_store_that_does_not_exist_creates_nothing(tmp_path):
 
 
 def test_a_read_still_migrates_when_legacy_json_is_present(tmp_path):
-    """The side-effect-free read above must NOT suppress the legacy import:
-    a store that does not exist yet but has legacy JSON beside it still has
+    """The side-effect-free read above must NOT suppress the JSON import:
+    a store that does not exist yet but has a JSON store beside it has
     something to migrate, so that read goes through the real database."""
     db_path = tmp_path / "herald.db"
     (tmp_path / "progress.json").write_text(
@@ -193,9 +193,9 @@ def test_a_legacy_filename_used_as_the_database_path_does_not_self_import(tmp_pa
 def test_duplicate_station_date_in_legacy_progress_json_reports_an_import_failure(
     tmp_path,
 ):
-    """`_connect`'s `sqlite3.IntegrityError` branch: a legacy file carrying
+    """`_connect`'s `sqlite3.IntegrityError` branch: a `progress.json` carrying
     two records for the same `(station, date)` key (which the JSON array
-    tolerated and the new schema does not) must be named as an import
+    tolerates and the schema does not) must be named as an import
     failure, not misreported as a corrupt database file."""
     db_path = tmp_path / "herald.db"
     record = {
@@ -315,7 +315,7 @@ def test_legacy_progress_json_is_imported_once(tmp_path):
     db_path = herald_dir / "herald.db"
     records = progress.read_all(db_path)
     assert [r.id for r in records] == ["p1"]
-    # Legacy file left in place, inert, not deleted.
+    # The JSON store is left in place, inert, not deleted.
     assert (herald_dir / "progress.json").exists()
     # ...and left in place is exactly why "once" has to be asserted, not
     # assumed: the file that triggered the import is still sitting there on
@@ -351,7 +351,7 @@ def test_legacy_claims_json_is_imported_once(tmp_path):
     stored = claims.read_all(db_path)
     assert [c.id for c in stored] == ["c1"]
     assert (herald_dir / "claims.json").exists()
-    # Second open with the legacy file still present -- see the "once"
+    # Second open with the JSON store still present -- see the "once"
     # comment in the progress case above.
     assert [c.id for c in claims.read_all(db_path)] == ["c1"]
 
@@ -367,7 +367,7 @@ def test_legacy_notices_index_json_is_imported_once(tmp_path):
                         "type": "deprecation",
                         "component": "auth-api-v1",
                         "what": "deprecated",
-                        "why": "superseded",
+                        "why": "replaced by v2",
                         "migration": "swap it",
                         "deadline": None,
                         "reason_link": None,
@@ -392,7 +392,7 @@ def test_legacy_notices_index_json_is_imported_once(tmp_path):
     resolved = notices.get_notice(herald_dir.parent, "old-name", index_path=db_path)
     assert resolved.component == "auth-api-v1"
     assert (herald_dir / "notices-index.json").exists()
-    # Second open with the legacy file still present -- see the "once"
+    # Second open with the JSON store still present -- see the "once"
     # comment in the progress case above. A re-import would raise here
     # (`component` is a PRIMARY KEY), so this pins the gating, not just the
     # row count.
@@ -456,7 +456,7 @@ def test_legacy_import_is_a_noop_when_no_legacy_files_exist(tmp_path):
 
 
 def test_legacy_corrupt_progress_json_fails_migration_structurally(tmp_path):
-    """A legacy file that fails today's own validation must fail migration
+    """A JSON store that fails validation must fail migration
     the same way (``errors.HeraldError``), never silently dropped."""
     herald_dir = tmp_path / ".herald"
     herald_dir.mkdir(parents=True)
@@ -514,7 +514,7 @@ def test_legacy_claims_json_unknown_field_fails_migration_structurally(tmp_path)
 
 def test_legacy_import_failure_leaves_nothing_partially_imported(tmp_path):
     """The whole migration (schema creation + every file's import) runs in
-    one transaction: a corrupt legacy file rolls the entire attempt back,
+    one transaction: a corrupt JSON store rolls the entire attempt back,
     so a subsequent call retries from scratch rather than seeing a
     half-migrated database."""
     herald_dir = tmp_path / ".herald"
@@ -672,11 +672,12 @@ def test_unreadable_store_raises_instead_of_reading_as_empty(tmp_path):
 
 def test_notices_mutations_import_legacy_index_before_refusing(tmp_path):
     """``publish``/``close``/``archive_rename``'s pre-transaction fail-fast
-    keyed on the database file alone, so on a repo still carrying
-    ``.herald/notices-index.json`` the FIRST command an operator ran decided
-    the outcome: a mutation reported "no notice found" for a notice plainly
-    in the legacy index, while running any read first migrated it and made
-    the identical call succeed. Fails against the bare-stat fast path.
+    must not key on the database file alone: on a repo carrying
+    ``.herald/notices-index.json`` the FIRST command an operator runs would
+    decide the outcome -- a mutation would report "no notice found" for a
+    notice plainly in the JSON index, while running any read first migrates
+    it and makes the identical call succeed. Fails against the bare-stat
+    fast path.
     """
     herald_dir = tmp_path / ".herald"
     herald_dir.mkdir(parents=True)
@@ -688,7 +689,7 @@ def test_notices_mutations_import_legacy_index_before_refusing(tmp_path):
                         "type": "deprecation",
                         "component": "auth-api-v1",
                         "what": "deprecated",
-                        "why": "superseded",
+                        "why": "replaced by v2",
                         "migration": "swap it",
                         "deadline": None,
                         "reason_link": None,
@@ -893,7 +894,7 @@ def test_legacy_import_is_skipped_when_the_tables_already_hold_rows(tmp_path):
     restored.executescript(dump)
     restored.commit()
     restored.close()
-    # The legacy file is deliberately left in place by the first import, so
+    # The JSON store is deliberately left in place by the first import, so
     # it is still sitting there for this second migration to find.
     assert (herald_dir / "claims.json").exists()
 
@@ -920,11 +921,11 @@ def test_read_paths_wrap_non_sqlite_binding_failures(tmp_path):
 
 
 def test_an_unstattable_legacy_store_is_not_read_as_absent(tmp_path):
-    """``_has_legacy_data`` asked ``exists()``, which collapses every stat
-    failure into "absent" -- the hazard ``_is_definitely_absent`` exists to
-    catch, one helper over. A legacy file behind a symlink loop made the
-    read path serve ``[]`` from the empty in-memory database while the write
-    path on the same store correctly reported it could not be read. Fails
+    """``exists()`` collapses every stat failure into "absent" -- the hazard
+    ``_is_definitely_absent`` exists to catch, and the reason
+    ``_has_legacy_data`` asks it. A JSON store behind a symlink loop would
+    make the read path serve ``[]`` from the empty in-memory database while
+    the write path on the same store reports it cannot be read. Fails
     against the ``exists()`` predicate.
     """
     herald_dir = tmp_path / ".herald"
@@ -949,12 +950,13 @@ def test_the_two_migration_sets_carry_the_same_versions():
 
 
 def test_notices_fail_fast_creates_nothing_when_another_legacy_store_exists(tmp_path):
-    """The notices fail-fast bypasses itself when legacy data is waiting to
-    be migrated -- but it asked whether ANY of the three legacy stores
-    exists, so an unrelated ``progress.json`` (a repo that used
-    ``herald progress`` and never ``herald notice``) suppressed it and put
-    back the ``.herald/`` tree the fast path exists to avoid creating on a
-    pure error path. Fails against the unnarrowed predicate.
+    """The notices fail-fast bypasses itself when a JSON store is waiting to
+    be migrated -- and asks about ``notices-index.json`` alone. Asked about
+    ANY of the three JSON stores, an unrelated ``progress.json`` (a repo
+    that runs ``herald progress`` and never ``herald notice``) would
+    suppress it and put back the ``.herald/`` tree the fast path exists to
+    avoid creating on a pure error path. Fails against the unnarrowed
+    predicate.
     """
     herald_dir = tmp_path / ".herald"
     herald_dir.mkdir(parents=True)

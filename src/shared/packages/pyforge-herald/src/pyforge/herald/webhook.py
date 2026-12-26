@@ -358,7 +358,7 @@ def verify_signature(
 
     The timestamp's shape is validated the same defensive way the hex
     signature half already is, before either reaches ``int()``/``hmac``:
-    non-empty, no longer than ``_MAX_TIMESTAMP_HEADER_LEN``, and composed
+    non-empty, at most ``_MAX_TIMESTAMP_HEADER_LEN`` characters, and composed
     only of ASCII decimal digits (so a leading ``+``/``-`` or stray
     whitespace -- both of which bare ``int()`` accepts -- is rejected
     rather than silently parsed)."""

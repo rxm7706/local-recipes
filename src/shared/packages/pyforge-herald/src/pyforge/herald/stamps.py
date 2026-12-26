@@ -1,5 +1,5 @@
-"""Provenance sidecars for every derived deck artifact (Story 23.3; the shape since
-herald Story 67.5, HERALD-CAP-33 as amended 2026-11-28).
+"""Provenance sidecars for every derived deck artifact (Story 23.3; herald Story 67.5,
+HERALD-CAP-33).
 
 Each derived trio and export file carries ``<artifact-path>.stamp.json`` beside it,
 naming what it was made from and with what::
@@ -172,8 +172,8 @@ def read_stamp(artifact_path: Path) -> Stamp | None:
 
 def is_current(artifact_path: Path, *, repo_root: Path, inputs: Iterable[Path], tools: Mapping[str, str]) -> bool:
     """Whether ``artifact_path`` exists and its stamp records ``inputs``' current hashes
-    and exactly ``tools``: a derive of it would change nothing. A legacy stamp, a
-    missing stamp or a missing artifact is never current."""
+    and exactly ``tools``: a derive of it would change nothing. A stamp of the
+    tree/etag shape (``legacy``), a missing stamp or a missing artifact is never current."""
     artifact_path = Path(artifact_path)
     if not artifact_path.is_file():
         return False

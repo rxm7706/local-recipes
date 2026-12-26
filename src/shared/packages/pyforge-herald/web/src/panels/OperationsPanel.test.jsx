@@ -10,7 +10,7 @@ const SAMPLE_NOTICES = [
     type: 'deprecation',
     component: 'auth-api-v1',
     what: 'auth-api-v1 is deprecated',
-    why: 'superseded by v2',
+    why: 'v2 replaces it',
     migration: 'swap the base URL',
     deadline: '2026-09-01',
     reason_link: 'https://example.com/rfc',

@@ -4,9 +4,7 @@ routing on the README's § *PowerPoint template* section, and
 ``_discover_export_files``'s newest-dated-file discovery.
 
 Every subprocess is a monkeypatched ``subprocess.run`` or a hand-written
-``FakeExporter``; no ``pixi`` or ``npm`` runs. The Design round trip these
-tests used to cover (seed, pull, status, push, the windowed read and adopt)
-retired with HERALD-CAP-4 on 2026-11-28 (herald Story 67.3).
+``FakeExporter``; no ``pixi`` or ``npm`` runs.
 """
 
 from __future__ import annotations

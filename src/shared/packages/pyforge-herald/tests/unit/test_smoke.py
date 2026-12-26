@@ -4,12 +4,12 @@
 Only the build-wiring shape is asserted here: version exposure, a clean
 ``deck --help`` exit, and a bare-invocation usage error.
 
-``test_bare_invocation_is_a_usage_error``'s exit code changed under Story
-6.1: the top-level ``command`` subparsers group is deliberately no longer
-``required=True`` (``deck``'s own nested ``deck_command`` group still is,
-unaffected), so a bare ``herald`` now answers ``1`` (Story 6.1's own AC),
-not argparse's usage-error ``2`` -- ``test_cli_dispatch_*.py`` covers the
-full no-args/--help/unknown-command matrix Epic 6 adds.
+``test_bare_invocation_is_a_usage_error``: the top-level ``command``
+subparsers group is deliberately not ``required=True`` (``deck``'s own
+nested ``deck_command`` group is), so a bare ``herald`` answers ``1``
+(Story 6.1's own AC), not argparse's usage-error ``2`` --
+``test_cli_dispatch_*.py`` covers the full no-args/--help/unknown-command
+matrix.
 """
 
 import pyforge.herald

@@ -2,10 +2,10 @@
 
 ``docs-site/scripts/verify_claims.py --emit`` (Story 43.7 moved it beside the generator and retired its typed-value
 compare with the ``site-verify`` advisory) writes what ``measure()`` counts for every ``check:`` key the dossier uses
-(AC6), refusing an unknown key or a missing package by name. Story 51.1 (CAP-46 amended 2026-11-10) adds the closed
+(AC6), refusing an unknown key or a missing package by name. Story 51.1 (CAP-46) adds the closed
 keys that leave no dossier figure typed -- ``stories_epics`` from a station's sprint ledger, the hero's
 ``fleet_test_lines``, ``fleet_stories_epics`` and ``stations``, and ``rows`` for a table carrying ``check:
-src_lines`` -- each refusal naming what it refuses. Story 74.2 (CAP-46 and CAP-60 amended 2026-12-06 and 2026-12-07)
+src_lines`` -- each refusal naming what it refuses. Story 74.2 (CAP-46 and CAP-60)
 counts them from each initiative's plan statuses: ``stories_built`` is a figure of its own, a ``built`` story is neither
 done nor open, a ``dropped`` one is in no figure, a closed epic is one whose own file reads ``done``, and the hero's
 fleet figure is summed over every initiative the program holds. Every case measures a fixture tree with known counts,
@@ -124,10 +124,10 @@ def test_43_5_ac6_an_unknown_key_or_a_missing_package_fails_naming_it(
 def test_43_7_emit_is_the_one_mode_and_a_bare_run_says_so() -> None:
     done = _run()
     assert done.returncode == 2 and "--emit" in done.stderr
-    assert "def check(" not in VERIFY.read_text(encoding="utf-8")  # the typed-value compare retired with site-verify
+    assert "def check(" not in VERIFY.read_text(encoding="utf-8")  # the script holds no typed-value compare
 
 
-# --- Story 51.1 (CAP-46 amended 2026-11-10): no dossier figure is typed --------------------------------------------
+# --- Story 51.1 (CAP-46): no dossier figure is typed --------------------------------------------
 
 # Steward Story 165.11 (STEWRD-CAP-197): a station's counts come from its initiative's ticket tree, built here by the
 # testing kit. Three stories and one epic done, beside what never counts as done: a backlog and a blocked story in an
@@ -230,7 +230,7 @@ def test_51_1_stories_epics_counts_done_stories_over_done_epics_and_nothing_else
 
 
 def test_55_1_stories_open_counts_open_over_blocked_stories_and_nothing_else(tmp_path: Path) -> None:
-    """Story 55.1 (CAP-46 amended 2026-11-26): the fixture ledger holds one backlog and one blocked story beside three
+    """Story 55.1 (CAP-46): the fixture ledger holds one backlog and one blocked story beside three
     done stories, an open epic and two retrospective keys. Only the two stories count, each under its own side."""
     root, content = _counted(tmp_path, hero=[], atlas=["stories_open"])
     assert _emitted(root, content)["stories_open"] == {"atlas": {"value": "1 / 1"}}

@@ -17,7 +17,7 @@ never under ``presentations/``.
   dated output (``<stem>-YYYY-MM-DD.<ext>``) is replaced by a newly dated file more often than it
   is renamed, so every earlier dated file of the same stem, extension and folder joins its
   listing, read from one ``git log`` over the deck folder; that log also lists an output the
-  deck no longer tracks (``tracked: false``). Each version is a commit's short and full sha, its
+  deck's ``HEAD`` does not track (``tracked: false``). Each version is a commit's short and full sha, its
   date (``YYYY-MM-DD``), its subject and the output's path at that commit, newest first; every
   path is in the deck folder. A commit that deleted a file holds no version of it and is not
   listed.
