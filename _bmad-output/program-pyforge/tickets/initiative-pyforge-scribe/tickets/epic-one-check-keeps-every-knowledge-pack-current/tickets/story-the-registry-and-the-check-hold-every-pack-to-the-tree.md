@@ -28,7 +28,7 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 - **SCRIBE-CAP-47 — hand-over, test:** The test under the conda-forge-expert skill shall leave in a `retro(cfe):` commit with its CHANGELOG entry.
 - **SCRIBE-CAP-47 — hand-over, pointers:** Each live pointer to the removed test shall name the check.
 - **SCRIBE-CAP-47 — hand-over, snapshot:** The conda-forge snapshot shall record the hand-over in a dated addendum.
-- **SCRIBE-CAP-47 — gaps of the day:** The Story shall show the operator each version the tree holds apart from a record, and shall write no known gap; the operator writes each gap or has the page brought up to date.
+- **SCRIBE-CAP-47 — gaps of the day:** The Story shall show the operator each version the tree holds apart from a record. The operator writes each gap; no agent does.
 - **SCRIBE-CAP-47 — generated pages:** The Story shall regenerate `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md` and `environment.yaml`.
 
 ## Invariants & Boundaries

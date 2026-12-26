@@ -30,7 +30,7 @@ The estate's runbook keeps its path and shrinks to the estate's own steps and a 
 - **SCRIBE-CAP-47 — refresh sections:** Each snapshot's own refresh section shall point at the runbook and keep what is specific to its tool.
 - **SCRIBE-CAP-47 — Vizro versions:** The Vizro snapshot shall state the plotly, mcp and pydantic versions that the atlas environments hold.
 - **SCRIBE-CAP-47 — Skill Forge:** The BMAD snapshot shall record, in a dated addendum, the Skill Forge version the module set holds.
-- **SCRIBE-CAP-47 — pandas 3:** WHERE a snapshot says its pandas-backed statements are unverified on pandas 3, the Story shall rerun those checks or put one known gap before the operator to write.
+- **SCRIBE-CAP-47 — pandas 3:** WHERE a snapshot says its pandas-backed statements are unverified on pandas 3, the Story shall rerun those checks or ask the operator for one gap.
 - **SCRIBE-CAP-47 — green:** `knowledge-currency-check` shall exit 0 on the tree.
 - **SCRIBE-CAP-47 — questions hold:** WHEN the corrections are made, the installed `check` shall still find each question's heading.
 
