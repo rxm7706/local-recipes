@@ -64,10 +64,10 @@ def findings(client_source: str, hook_source: str) -> list[str]:
     client_never = _strings(_assigned(client, CLIENT_NEVER))
     if hook_tools is None:
         return [
-            f"the hook no longer holds {HOOK_SET} as a literal set of strings; this test must be taught its new form"
+            f"the hook does not hold {HOOK_SET} as a literal set of strings; this test must be taught its form"
         ]
     if client_tools is None or client_never is None:
-        return [f"the client no longer holds {CLIENT_SET} and {CLIENT_NEVER} as literal sets of strings"]
+        return [f"the client does not hold {CLIENT_SET} and {CLIENT_NEVER} as literal sets of strings"]
     found = [f"the hook denies {tool} and the client does not refuse it" for tool in sorted(hook_tools - client_tools)]
     found += [f"the client refuses {tool}, which the hook does not deny" for tool in sorted(client_tools - hook_tools)]
     always = _always_denied(hook)
@@ -133,4 +133,4 @@ def test_a_tool_the_hook_always_denies_and_the_client_lets_through_a_dry_run_is_
 def test_a_hook_that_changes_the_form_of_its_set_is_reported_not_passed() -> None:
     hook = HOOK.read_text(encoding="utf-8").replace(HOOK_SET + " = frozenset(", HOOK_SET + " = tuple(", 1)
 
-    assert findings(CLIENT.read_text(encoding="utf-8"), hook)[0].startswith("the hook no longer holds")
+    assert findings(CLIENT.read_text(encoding="utf-8"), hook)[0].startswith("the hook does not hold")

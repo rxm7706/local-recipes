@@ -31,7 +31,7 @@
 # NOTE: every entry below expires 2027-07-24T00:00:00Z SIMULTANEOUSLY. On
 # that date the dogfood gate (test_dogfood.py's clean-state half + the
 # pyforge-warden-dogfood pixi task) goes red with expired-baseline notices
-# until the entries are re-reviewed and re-stamped via the command above —
+# until the entries are reviewed and stamped again via the command above —
 # a calendar-driven maintenance action, not a code regression.
 version: 1
 baseline:

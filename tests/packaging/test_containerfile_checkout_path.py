@@ -101,7 +101,7 @@ def test_every_workdir_is_the_literal_fixed_path():
 
 def test_no_workdir_is_host_or_build_derived():
     """`$VAR`, `${VAR}`, or `{{ template }}` in a WORKDIR value would mean the
-    path is no longer a hardcoded literal -- exactly the host/build-time
+    path is not a hardcoded literal -- exactly the host/build-time
     derivation the AC forbids, even if it happened to resolve to `/pyforge` at
     build time."""
     workdirs = _workdir_lines()
@@ -156,8 +156,7 @@ def test_guard_logic_actually_fires_on_synthetic_regressions(
 ):
     """The four tests above only ever run against the real, already-correct
     Containerfile, so they never exercise their own failure branches -- a
-    broken assertion (see this file's own history: an earlier revision's
-    illustrative comment miscalculated a byte length) can ship unnoticed.
+    broken assertion can ship unnoticed.
     This test drives the same regex and checks the real tests use, but
     against synthetic WORKDIR lines that are never written to disk, so it can
     assert each failure branch actually fires without corrupting the real

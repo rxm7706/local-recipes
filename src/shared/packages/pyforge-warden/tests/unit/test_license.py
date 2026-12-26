@@ -308,7 +308,7 @@ def test_pypi_installed_unresolvable_metadata_degrades_to_unknown(monkeypatch, t
 
 
 def test_pypi_installed_full_license_text_never_parsed_as_an_expression(monkeypatch, tmp_path, component_factory):
-    """A legacy ``License`` field commonly carries the FULL LICENSE TEXT —
+    """A ``License`` field commonly carries the FULL LICENSE TEXT —
     never attempt to feed that to the SPDX parser as a short expression."""
     long_text = "MIT License\n\n" + ("Permission is hereby granted, " * 20)
     _patch_metadata(monkeypatch, _fake_metadata(license=long_text))

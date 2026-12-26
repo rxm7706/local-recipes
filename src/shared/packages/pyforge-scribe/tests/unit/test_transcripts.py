@@ -154,7 +154,7 @@ def test_curated_dedup_does_not_suppress_unrelated_content(transcript_root: Path
     _write_jsonl(
         transcript_root,
         "session-a.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
 
     proposal = scan_transcripts(transcript_root, memory_root)
@@ -197,7 +197,7 @@ def test_curated_overlap_below_dedup_ratio_threshold_surfaces_candidate(
     transcript_root: Path, memory_root: Path
 ) -> None:
     curated = "We decided to use SQLite for the local cache."
-    transcript_sentence = "We chose to deprecate the legacy webhook retry queue entirely."
+    transcript_sentence = "We chose to deprecate the shared webhook retry queue entirely."
     ratio = difflib.SequenceMatcher(
         None,
         " ".join(curated.lower().split()),
@@ -297,7 +297,7 @@ def test_missing_transcript_root_raises_value_error_naming_source(memory_root: P
 
 def test_candidate_at_or_beyond_truncation_boundary_keeps_full_text(transcript_root: Path, memory_root: Path) -> None:
     long_sentence = (
-        "We decided to migrate the entire ingestion pipeline from the legacy REST "
+        "We decided to migrate the entire ingestion pipeline from the hourly REST "
         "polling architecture to a fully event-driven Kafka-based system after "
         "benchmarking showed a forty percent reduction in end-to-end latency "
         "during peak load testing."
@@ -329,7 +329,7 @@ def test_file_level_read_failure_does_not_abort_other_files(
     _write_jsonl(
         transcript_root,
         "bbb-good.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
 
     real_read_text = Path.read_text
@@ -353,7 +353,7 @@ def test_non_utf8_transcript_file_is_skipped_not_fatal(transcript_root: Path, me
     _write_jsonl(
         transcript_root,
         "bbb-good.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
 
     proposal = scan_transcripts(transcript_root, memory_root)
@@ -404,7 +404,7 @@ def test_multi_file_scan_is_in_sorted_filename_order(transcript_root: Path, memo
     _write_jsonl(
         transcript_root,
         "zzz-second.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
     _write_jsonl(
         transcript_root,
@@ -435,7 +435,7 @@ def test_file_count_cap_prefers_newest_files_and_warns(transcript_root: Path, me
     middle = _write_jsonl(
         transcript_root,
         "bbb-middle.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
     newest = _write_jsonl(
         transcript_root,
@@ -474,7 +474,7 @@ def test_byte_budget_skips_files_beyond_it_newest_first(transcript_root: Path, m
     _set_mtime(older, 1_000)
     _set_mtime(newer, 2_000)
     # A budget exactly covering the newest file: the newer file fits, the
-    # older one no longer does.
+    # older one does not.
     budget = newer.stat().st_size
 
     proposal = scan_transcripts(transcript_root, memory_root, max_total_bytes=budget)
@@ -546,7 +546,7 @@ def test_cache_is_invalidated_when_the_file_changes(transcript_root: Path, memor
     _write_jsonl(
         transcript_root,
         "session-a.jsonl",
-        [_assistant_line(text_blocks=["We chose to deprecate the legacy webhook retry queue entirely."])],
+        [_assistant_line(text_blocks=["We chose to deprecate the shared webhook retry queue entirely."])],
     )
     _set_mtime(path, 2_000)
 

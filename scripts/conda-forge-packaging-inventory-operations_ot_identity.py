@@ -83,7 +83,7 @@ IDENTITY_COMPLETE_EXPORT_RELPATH = Path(
     "derived/identity_complete_export/identity_complete_export.parquet"
 )
 _RETIRED_WORKBOOK_MSG = (
-    "retired by Story 23.9 — use identity_complete_export.parquet under "
+    "not supported (Story 23.9) — use identity_complete_export.parquet under "
     "PYFORGE_ATLAS_DATA_ROOT (and --gist-only to publish)"
 )
 GIST_FILENAME = "mgmt-wf-python-modernization-identity.md"
@@ -868,7 +868,7 @@ def publish_gist_from_tab(
     ops_canvas: Path | None = None,
     workbook_canvas: Path | None = None,
 ) -> int:
-    """Legacy alias — Story 23.9 reads ``identity_complete_export.parquet`` only."""
+    """``publish_gist_from_export`` on ``identity_complete_export.parquet`` (Story 23.9)."""
     return publish_gist_from_export(
         identity_complete_export_parquet_path(),
         gist_id_cli,
@@ -884,12 +884,12 @@ def main() -> int:
         "--xlsx",
         type=Path,
         default=None,
-        help="Retired by Story 23.9 — exits 2 with a pointer to the Atlas export.",
+        help="Not supported (Story 23.9) — exits 2 with a pointer to the Atlas export.",
     )
     p.add_argument(
         "--tab-out",
         default=None,
-        help="Retired by Story 23.9 — exits 2 with a pointer to the Atlas export.",
+        help="Not supported (Story 23.9) — exits 2 with a pointer to the Atlas export.",
     )
     p.add_argument(
         "--output-csv",

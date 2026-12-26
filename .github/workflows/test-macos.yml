@@ -1,7 +1,7 @@
 name: Test macOS Builds
 
-# Only run on manual trigger or when called by another workflow
-# Automatic triggers disabled to preserve GitHub Actions quota
+# Runs on a manual trigger or when another workflow calls it: recipe platform
+# builds are on demand, with no push or pull-request trigger
 on:
   workflow_call:
     inputs:
@@ -90,12 +90,11 @@ on:
 
 env:
   # Deployment targets, NOT SDK versions -- and the authority is
-  # conda-forge-pinning's `c_stdlib_version` (osx);
-  # `MACOSX_DEPLOYMENT_TARGET`/`MACOSX_SDK_VERSION` are not keys
-  # of conda_build_config.yaml. As of conda-forge-pinning
-  # 2026.09.09.05.43.13 that value is a SINGLE `11.0` covering both
-  # architectures: osx-64 and osx-arm64 share one floor. Re-read it, never
-  # hardcode:
+  # conda-forge-pinning's `c_stdlib_version` (osx): conda_build_config.yaml
+  # holds no `MACOSX_DEPLOYMENT_TARGET` or `MACOSX_SDK_VERSION` key. In
+  # conda-forge-pinning 2026.09.25.23.22.04 that value is a SINGLE `11.0`
+  # covering both architectures -- osx-64 is not pinned lower than osx-arm64.
+  # Re-read it, never hardcode:
   #   grep -A6 '^c_stdlib_version:' .pixi/envs/cfe/conda_build_config.yaml
   DEFAULT_OSX_64_DEPLOYMENT_TARGET: '11.0'
   DEFAULT_OSX_ARM64_DEPLOYMENT_TARGET: '11.0'

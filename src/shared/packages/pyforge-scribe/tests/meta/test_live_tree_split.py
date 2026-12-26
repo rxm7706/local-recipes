@@ -549,7 +549,7 @@ def problems(tests: Path, skip_sites: Mapping[tuple[str, str, str], str]) -> lis
             if marks & {"skip", "skipif"}:
                 out.append(f"{rel}:{line}: a postgres param sits under a skip")
     for key in sorted(set(skip_sites) - seen):
-        out.append(f"{key[0]} {key[1]}: listed skip site {key[2]} no longer exists; drop it from the closed list")
+        out.append(f"{key[0]} {key[1]}: listed skip site {key[2]} does not exist; drop it from the closed list")
     return out
 
 
@@ -759,7 +759,7 @@ def test_a_listed_skip_site_that_no_longer_exists_is_named(tmp_path: Path) -> No
     _plant(tmp_path, "unit/test_planted.py", _HEADER + "def test_planted():\n    pass\n")
     found = problems(tmp_path, {("unit/test_planted.py", "test_planted", "mark.skipif"): "stale"})
     assert found == [
-        "unit/test_planted.py test_planted: listed skip site mark.skipif no longer exists; drop it from the closed list"
+        "unit/test_planted.py test_planted: listed skip site mark.skipif does not exist; drop it from the closed list"
     ]
 
 

@@ -298,7 +298,7 @@ def test_expired_waiver_leaves_the_original_finding_status(capsys, tmp_path):
 
 
 def test_expired_waiver_shows_a_waiver_expired_notice_not_a_waiver_notice(capsys, tmp_path):
-    """Story 3.3: an expired match is no longer silently indistinguishable
+    """Story 3.3: an expired match is told apart
     from "no waiver ever existed" -- it gets its own [waiver-expired] line
     (never the [waiver] applied-notice line), and that line must not
     unconditionally claim the finding is currently re-blocked (the actual

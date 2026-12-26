@@ -1,4 +1,4 @@
-# Generated for Story 35.2 (EGM S54) — a repo a complete listing no longer names goes inactive.
+# Generated for Story 35.2 (EGM S54) — a repo a complete listing does not name goes inactive.
 
 from __future__ import annotations
 

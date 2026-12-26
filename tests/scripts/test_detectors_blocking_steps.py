@@ -27,7 +27,7 @@ directly. No ``act``:
 * each exits 0 on this branch. (The last two do so only once every station's rewrite Story has merged: they judge the
   whole planning tree, whose count is not zero while another station's rewrite is unmerged.)
 
-The move to BMAD v7 put each deferred-work ledger in its initiative folder, and both sources read it only there (doctor
+Each deferred-work ledger sits in its initiative folder, and both sources read it only there (doctor
 Story 83.7). So the citation case writes its ledger into a store the testing kit builds, and each hunk-survival case
 builds its own small repository with the ledger at that home.
 
@@ -55,7 +55,7 @@ yaml = pytest.importorskip("yaml")
 _ROOT = Path(__file__).resolve().parents[2]
 _WORKFLOW = _ROOT / ".github" / "workflows" / "detectors.yml"
 _INTERPRETER = "${{ steps.py.outputs.cmd }}"
-#: The warden ledger where the move to BMAD v7 put it; the repositories the cases build keep their ledger there.
+#: The warden ledger's path in its initiative folder; the repositories the cases build keep their ledger there.
 _LEDGER = store.deferred_work_ledger_rel("warden")
 #: The days the built repositories' commits carry: before ``RESOLUTION_EVIDENCE_CUTOFF`` the citation pass counts a line
 #: as grandfathered (the survival cases read nothing else), and on it the citation probes are judged.

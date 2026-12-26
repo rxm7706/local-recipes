@@ -192,7 +192,7 @@ def check_list(root: Path) -> list[str]:
         findings.append(f"{path}: names a Tier-3 path and has no row in {LIST_REL}")
     for path in sorted(rows.keys() - found):
         findings.append(
-            f"{LIST_REL}: {path} no longer names a Tier-3 path (or is not tracked): remove its row"
+            f"{LIST_REL}: {path} names no Tier-3 path (or is not tracked): remove its row"
         )
     return findings
 

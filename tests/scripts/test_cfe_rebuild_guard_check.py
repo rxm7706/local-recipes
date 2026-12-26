@@ -395,7 +395,7 @@ def test_legacy_caller_at_endgame(tmp_path: Path) -> None:
 
 def test_legacy_caller_vacuous_while_endgame_not_declared(tmp_path: Path) -> None:
     """Clause (c) is only evaluated when campaign.endgame_declared is true --
-    while false (true throughout Epic 6), a legacy caller is not a finding."""
+    while false (true throughout Epic 6), a caller that resolves_to 'legacy' is not a finding."""
     _init_repo(tmp_path)
     _write(tmp_path, "README.md", "baseline")
     baseline = _commit_all(tmp_path, "feat: baseline")

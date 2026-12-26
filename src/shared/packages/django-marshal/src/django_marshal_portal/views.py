@@ -25,7 +25,8 @@ def watch_report(request: HttpRequest) -> HttpResponse:
     fleet = request.GET.get("fleet") in {"1", "true", "on", "yes"}
     roles = list(getattr(request, "idp_roles", []) or [])
     # The caller's own subject, read from this request's claims (steward Story 133.4): nothing sets an
-    # ``idp_sub`` attribute, so every caller used to run as ``marshal-portal`` and share its rate-limit bucket.
+    # ``idp_sub`` attribute, and a caller with no subject claim runs as ``marshal-portal`` and shares its
+    # rate-limit bucket.
     sub = (claims_from_request(request) or {}).get(CLAIM_SUB) or "marshal-portal"
     report = PortalClient().call(
         "marshal",

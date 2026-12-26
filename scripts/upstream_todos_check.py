@@ -220,7 +220,7 @@ def check_registry(
                     )
                 elif row.disposition != "upstream":
                     findings.append(
-                        f"{item_id}: source row {row_key!r} is no longer upstream"
+                        f"{item_id}: source row {row_key!r} is not upstream"
                     )
 
         if state in STATES_NEEDING_DRAFT:

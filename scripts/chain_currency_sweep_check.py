@@ -61,11 +61,10 @@ _STALENESS = "chain-audit-checkpoint-staleness"
 
 
 def _load_gatherer():
-    """The in-process gatherer the subprocess used to call (doctor Story 55.2, AD-1:
-    a Doctor source is a library call, never a subprocess reimplementation).
-    Since doctor Story 69.1 it is the batch form, which audits every station over
-    one fleet scan. Returns ``None`` when ``pyforge.doctor`` is not importable
-    here."""
+    """The in-process gatherer (doctor Story 55.2, AD-1: a Doctor source is a
+    library call, never a subprocess reimplementation). It is the batch form
+    (doctor Story 69.1), which audits every station over one fleet scan.
+    Returns ``None`` when ``pyforge.doctor`` is not importable here."""
     try:
         from pyforge.doctor.sources import board
     except Exception:  # noqa: BLE001 -- unimportable == COULD NOT RUN, reported per station

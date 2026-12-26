@@ -935,7 +935,7 @@ def test_25_2_ac5_a_moved_source_or_a_prose_change_re_stamps_the_date(estate_roo
     text = target.read_text(encoding="utf-8")
     assert "> Generated: 2026-11-01. " in text and "| `method` | 7.3.0 |" in text
     assert catalog.check(estate_root) == []
-    # A template-prose change: the committed prose no longer matches what the template renders.
+    # A template-prose change: the committed prose differs from what the template renders.
     target.write_text(text.replace("Every fact below is", "Each fact below is"), encoding="utf-8")
     catalog.write(estate_root, today=date(2026, 11, 2))
     text = target.read_text(encoding="utf-8")

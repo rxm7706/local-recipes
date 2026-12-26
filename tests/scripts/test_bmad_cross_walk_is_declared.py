@@ -51,7 +51,7 @@ def _bmad_subsection() -> str:
     a substring check does not depend on exactly where prose wraps."""
     text = _charter_text()
     assert _BMAD_HEADING in text, (
-        f"{CHARTER.relative_to(REPO)} no longer carries the heading "
+        f"{CHARTER.relative_to(REPO)} does not carry the heading "
         f"{_BMAD_HEADING!r} this test scopes its checks from."
     )
     start = text.index(_BMAD_HEADING)
@@ -70,7 +70,7 @@ def test_the_bmad_vocabulary_subsection_exists():
     removed without updating this test, the cross-walk stops being
     declared anywhere."""
     assert _BMAD_HEADING in _charter_text(), (
-        f"{CHARTER.relative_to(REPO)} no longer carries the BMAD cross-walk "
+        f"{CHARTER.relative_to(REPO)} does not carry the BMAD cross-walk "
         "subsection this test pins."
     )
 
@@ -133,7 +133,7 @@ def test_the_reverse_walk_names_the_untouched_lexicon_nouns():
     assert "Reverse walk — Lexicon nouns with no BMAD counterpart" in section
     for noun in _REVERSE_WALK_NOUNS:
         assert noun in section, (
-            f"Reverse walk no longer names Lexicon noun `{noun}`"
+            f"Reverse walk does not name Lexicon noun `{noun}`"
         )
 
 

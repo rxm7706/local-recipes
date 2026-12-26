@@ -25,9 +25,9 @@ pyforge-mason at pixi 0.80.0 while the workspace resolved 0.81.0.
 
 Findings:
   version-mismatch     a site's pinned version differs from pixi.toml's floor
-  hit-count-drift      a site's expected occurrence count no longer matches
+  hit-count-drift      a site's expected occurrence count does not match
                        (a pin was added, removed, or the registry itself is stale)
-  missing-file         a registered site's file no longer exists
+  missing-file         a registered site's file does not exist
   pixi-upper-bound     a pixi dependency spec carries a ceiling (`<`, `<=`,
                        `==`, `~=`, a bare or wildcard pin, a pinned source)
   manifest-unreadable  a scanned manifest is not valid TOML
@@ -172,7 +172,7 @@ def run() -> tuple[list[dict], dict]:
         if not existed:
             findings.append({
                 "kind": "missing-file", "site": site.name,
-                "detail": f"{site.path} no longer exists",
+                "detail": f"{site.path} does not exist",
             })
             continue
         if len(versions) != site.expected_hits:

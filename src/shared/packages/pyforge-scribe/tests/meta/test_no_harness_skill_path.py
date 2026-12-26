@@ -5,7 +5,7 @@ Story 164.9); the two folders a harness scans for project skills hold only relat
 and nothing below it. A path below one of them matches nothing git lists. This check holds scribe's package: it
 fails, naming the file and the line, when a file under the package's ``src/`` or ``tests/`` writes such a path out
 (``<harness folder>/skills``) or joins it from two string pieces (``"<harness folder>", "skills"``), outside ``PINS``.
-A pin is a file that must name the folder to do its work, with its reason; a pin whose file no longer names one is
+A pin is a file that must name the folder to do its work, with its reason; a pin whose file names none is
 stale and fails too, so the pins only shrink.
 
 This module spells each name in two pieces, so it holds none itself. It reads only scribe's own package.

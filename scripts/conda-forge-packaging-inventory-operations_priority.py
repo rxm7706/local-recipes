@@ -88,7 +88,7 @@ WORK_ORDER = [
     "Already tracked",
 ]
 _RETIRED_WORKBOOK_MSG = (
-    "retired by Story 23.9 — use inventory_priority_assignments.parquet under "
+    "not supported (Story 23.9) — use inventory_priority_assignments.parquet under "
     "PYFORGE_ATLAS_DATA_ROOT (and --ranked-export for Vizro)"
 )
 INVENTORY_IDENTITY_UI_ENV = "INVENTORY_IDENTITY_UI"
@@ -636,12 +636,12 @@ def main() -> int:
         "--xlsx",
         type=Path,
         default=None,
-        help="Retired by Story 23.9 — exits 2 with a pointer to the Atlas export.",
+        help="Not supported (Story 23.9) — exits 2 with a pointer to the Atlas export.",
     )
     parser.add_argument(
         "--tab",
         default=None,
-        help="Retired by Story 23.9 — exits 2 with a pointer to the Atlas export.",
+        help="Not supported (Story 23.9) — exits 2 with a pointer to the Atlas export.",
     )
     parser.add_argument(
         "--priority-assignments",

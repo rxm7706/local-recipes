@@ -1,13 +1,12 @@
 """The pre-push hook runs the full preflight scope for every push (steward Story 165.11, STEWRD-CAP-197; DW-steward-165-9-2).
 
-The BMAD v7 move merged into ``main`` on 2026-12-18 (``abee5b826d``), and with it the hook lost its two cases for the
-execution branch: a push of ``refs/heads/bmad-v7-execution-2026-12-11`` ran the ``touched`` scope (Story 165.11), and a
-push of a branch bound for it (``git config branch.<name>.pyforge-base``, or its open pull request's base) exported
-``PYFORGE_PREFLIGHT_BASE`` (Story 71.15). Now every push runs the ``full`` scope, the local gate ``AGENTS.md`` names
-before any push, and the hook neither sets nor drops ``PYFORGE_PREFLIGHT_BASE``. A scope the pusher sets is kept, and one
-below ``full`` is journaled the way ``PYFORGE_PREFLIGHT_SKIP`` is, in ``.steward/preflight-skips.log``. A fake ``pixi``
-records the scope and the base each run gets, so no preflight runs here; each push is planted in both forms the hook
-reads (git's stdin lines and pre-commit's ``PRE_COMMIT_*`` variables).
+Every push runs the ``full`` scope, the local gate ``AGENTS.md`` names before any push, and the hook neither sets nor
+drops ``PYFORGE_PREFLIGHT_BASE``: a push of ``refs/heads/bmad-v7-execution-2026-12-11`` and a push of a branch bound for
+it (``git config branch.<name>.pyforge-base``, or its open pull request's base) are judged as any other push is. A scope
+the pusher sets is kept, and one below ``full`` is journaled the way ``PYFORGE_PREFLIGHT_SKIP`` is, in
+``.steward/preflight-skips.log``. A fake ``pixi`` records the scope and the base each run gets, so no preflight runs
+here; each push is planted in both forms the hook reads (git's stdin lines and pre-commit's ``PRE_COMMIT_*``
+variables).
 """
 
 from __future__ import annotations

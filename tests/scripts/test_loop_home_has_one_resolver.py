@@ -6,8 +6,8 @@ or that equals ``BMAD_LOOP_HOME_ROOT``; in a ``scripts/*.sh`` file, a line outsi
 ``.bmad-loops``. A Python file is a ``*.py`` file, or a file with no extension whose first line is a ``#!`` naming
 ``python`` (the pinned ``scripts/bmad-loop-worktree`` is one). Nothing under a ``tests/`` directory is scanned.
 
-Three files hold the name where the leaf cannot reach. Each is pinned with its reason, and a pin whose file no longer
-holds the name is stale and reds too, so the pins only shrink (the Story 117.6 pattern). Stdlib only: it runs in
+Three files hold the name where the leaf cannot reach. Each is pinned with its reason, and a pin whose file does not
+hold the name is stale and reds too, so the pins only shrink (the Story 117.6 pattern). Stdlib only: it runs in
 ``-e pyforge-ci``, in the Detectors workflow's scripts-suite step, on every pull request.
 """
 
@@ -112,7 +112,7 @@ def violations(hits: Mapping[str, list[int]], pins: Mapping[str, str] = PINS) ->
         if rel != RESOLVER and rel not in pins
     ]
     found += [
-        f"{rel}: stale pin, the file no longer holds the name; remove it from PINS (pins only shrink)"
+        f"{rel}: stale pin, the file does not hold the name; remove it from PINS (pins only shrink)"
         for rel in sorted(pins)
         if rel not in hits
     ]
@@ -136,7 +136,7 @@ def test_only_the_resolver_and_the_pins_hold_the_loop_home_root():
 
 def test_the_resolver_holds_the_name():
     hits = scan(REPO_ROOT, [RESOLVER])
-    assert RESOLVER in hits, f"{RESOLVER} no longer holds {NAME!r} and {VARIABLE!r}"
+    assert RESOLVER in hits, f"{RESOLVER} does not hold {NAME!r} and {VARIABLE!r}"
 
 
 # --- fires ----------------------------------------------------------------------------------------------------------
@@ -168,7 +168,7 @@ def test_fires_on_the_variable_in_a_script(tmp_path):
 def test_fires_on_a_stale_pin(tmp_path):
     rel = _write(tmp_path, "scripts/old.sh", "#!/bin/sh\necho no loop homes here\n")
     problems = violations(scan(tmp_path, [rel]), pins={rel: "once held the name"})
-    assert problems == [f"{rel}: stale pin, the file no longer holds the name; remove it from PINS (pins only shrink)"]
+    assert problems == [f"{rel}: stale pin, the file does not hold the name; remove it from PINS (pins only shrink)"]
 
 
 def test_fires_on_a_loop_home_line_in_a_shell_script(tmp_path):

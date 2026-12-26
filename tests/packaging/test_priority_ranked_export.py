@@ -206,4 +206,4 @@ def test_retired_workbook_flags_exit_two(monkeypatch, tmp_path, capsys):
     rc = priority.main()
 
     assert rc == 2
-    assert "retired by Story 23.9" in capsys.readouterr().err
+    assert "not supported (Story 23.9)" in capsys.readouterr().err

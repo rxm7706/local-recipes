@@ -471,7 +471,7 @@ def test_the_list_check_names_a_stale_row_and_a_row_without_its_story(tmp_path, 
     assert code == proof.EXIT_FINDING
     assert out.splitlines() == [
         f"{proof.LIST_REL}: requires.py: a repaired row names the Story that repairs it (`story`)",
-        f"{proof.LIST_REL}: gone.py no longer names a Tier-3 path (or is not tracked): remove its row",
+        f"{proof.LIST_REL}: gone.py names no Tier-3 path (or is not tracked): remove its row",
     ]
 
 

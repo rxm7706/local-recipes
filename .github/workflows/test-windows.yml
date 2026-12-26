@@ -1,7 +1,7 @@
 name: Test Windows Builds
 
-# Only run on manual trigger or when called by another workflow
-# Automatic triggers disabled to preserve GitHub Actions quota
+# Runs on a manual trigger or when another workflow calls it: recipe platform
+# builds are on demand, with no push or pull-request trigger
 on:
   workflow_call:
     inputs:

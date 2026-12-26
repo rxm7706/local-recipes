@@ -632,7 +632,7 @@ def test_cfe_path_allowlist_is_exactly_ad3s_two_live_carve_outs():
 
     for relative_path in sorted(_ALLOWLISTED_CFE_PATH_RELATIVE_PATHS):
         path = PKG_ROOT / relative_path
-        assert path.is_file(), f"allowlisted file no longer exists: {path}"
+        assert path.is_file(), f"allowlisted file does not exist: {path}"
         # Liveness is checked through the AST scanner with the allowlist
         # bypassed, NOT by raw text (review pass): a raw-text check sees only
         # a literal spelling, so the moment a carve-out file adopted the
@@ -642,7 +642,7 @@ def test_cfe_path_allowlist_is_exactly_ad3s_two_live_carve_outs():
         # obvious repair to that failure is deleting a live carve-out.
         held_paths = [v for v in _scan_file(path, False, frozenset()) if v.category == CATEGORY_CFE_PATH]
         assert held_paths, (
-            f"stale carve-out: {relative_path} no longer contains a CFE path, so "
+            f"stale carve-out: {relative_path} contains no CFE path, so "
             "its AD-3 exemption is dead and should be deleted rather than left "
             "covering whatever that file grows next"
         )
@@ -1127,7 +1127,7 @@ def test_spawn_call_names_cover_the_required_process_spawning_surface():
     extra = _SUBPROCESS_CALL_NAMES - _REQUIRED_SPAWN_CALL_NAMES
     assert not extra, f"spawn names with no floor fixture: {sorted(extra)}"
     assert not missing, (
-        "the spawn detector no longer recognizes every process-spawning call "
+        "the spawn detector does not recognize every process-spawning call "
         f"name this guard was specified with; missing: {sorted(missing)}. "
         "Widening the set is free; narrowing it must also delete the name from "
         "_REQUIRED_SPAWN_CALL_NAMES, with the rationale in that diff."

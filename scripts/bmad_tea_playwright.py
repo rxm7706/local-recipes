@@ -6,7 +6,7 @@ Produces ``test-architecture.md`` in each station's initiative folder of the pla
 * the initiative's tickets, read through ``pyforge.core.ticket_tree`` (CORE-CAP-17), and the folder
   from ``pyforge.core.planning_store`` (CAP-16): every ticket's reference, title and status
 * each ticket's declared surface: its story file's frontmatter ``surface:``, else its plan's, where the story file
-  declares none (a story finished before the move to BMAD v7; operator ruling 2026-12-07 (ag)); a surface entry that
+  declares none (operator ruling 2026-12-07 (ag)); a surface entry that
   names a test file links the ticket to it, as a test file whose name carries the ticket's reference does
 * the initiative's epic table (``tickets/tickets.toml``), for each epic's title
 * the live test inventory under ``src/shared/packages/pyforge-<slug>/tests/``

@@ -415,7 +415,7 @@ def _build_global_flags_parser() -> argparse.ArgumentParser:
         "--cfe-python",
         default=argparse.SUPPRESS,
         metavar="PATH",
-        help=f"interpreter used to run CFE scripts (flag -> {_ENV_CFE_PYTHON} -> running interpreter)",
+        help=f"interpreter that runs CFE scripts (flag -> {_ENV_CFE_PYTHON} -> running interpreter)",
     )
     parent.add_argument(
         "--cfe-timeout",
@@ -914,7 +914,7 @@ def build_parser() -> argparse.ArgumentParser:
     # Story 4.2: `manifest_path` is `nargs="*"` -- when the caller gives
     # none, `main()`'s own dispatch branch below calls `environment.
     # discover_manifests(Path.cwd())` and uses the result, so omitting
-    # `manifest_path` is no longer a usage error.
+    # `manifest_path` is not a usage error.
     environment_lock_parser = _noun_verbs["environment"].add_parser(
         "lock",
         help=_ENVIRONMENT_LOCK_HELP,

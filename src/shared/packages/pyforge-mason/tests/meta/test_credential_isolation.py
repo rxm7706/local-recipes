@@ -1209,7 +1209,7 @@ def test_no_process_environment_mutation_in_the_real_tree():
 def test_banned_http_imports_covers_the_required_floor():
     missing = _REQUIRED_HTTP_IMPORTS - _BANNED_HTTP_IMPORTS
     assert not missing, (
-        "the HTTP-import guard no longer bans every client library it was "
+        "the HTTP-import guard does not ban every client library it was "
         f"specified with; missing: {sorted(missing)}. Widening the set is "
         "free; narrowing it must also delete the name from "
         "_REQUIRED_HTTP_IMPORTS, with the rationale in that diff."
@@ -1243,7 +1243,7 @@ def test_guard_2_allowlist_has_not_widened_past_its_pinned_ceiling():
 def test_env_override_call_names_covers_the_required_floor():
     missing = _REQUIRED_ENV_OVERRIDE_CALL_NAMES - _ENV_OVERRIDE_CALL_NAMES
     assert not missing, (
-        "the env-override guard no longer recognizes every spawn call name it "
+        "the env-override guard does not recognize every spawn call name it "
         f"was specified with; missing: {sorted(missing)}. Widening the set is "
         "free; narrowing it must also delete the name from "
         "_REQUIRED_ENV_OVERRIDE_CALL_NAMES, with the rationale in that diff."
@@ -1253,7 +1253,7 @@ def test_env_override_call_names_covers_the_required_floor():
 def test_explicit_env_spawn_functions_covers_the_required_floor():
     missing = _REQUIRED_EXPLICIT_ENV_SPAWN_FUNCTIONS - _BANNED_EXPLICIT_ENV_SPAWN_FUNCTIONS
     assert not missing, (
-        "the explicit-environment spawn ban no longer covers every os.exec*e/"
+        "the explicit-environment spawn ban does not cover every os.exec*e/"
         f"spawn*e/posix_spawn name it was specified with; missing: "
         f"{sorted(missing)}."
     )
@@ -1264,7 +1264,7 @@ def test_env_mutating_names_cover_the_required_floor():
         _REQUIRED_ENV_MUTATING_FUNCTIONS - _ENV_MUTATING_FUNCTIONS
     )
     assert not missing, (
-        "the process-environment mutation guard no longer recognizes every "
+        "the process-environment mutation guard does not recognize every "
         f"mutating name it was specified with; missing: {sorted(missing)}."
     )
 
@@ -1292,7 +1292,7 @@ def test_the_real_cfe_py_run_streamed_allowlist_entry_is_still_live():
 
     assert len(allowlisted) == 1, (
         "AD-14's run_streamed allowlist entry is dead: cfe.py's run_streamed "
-        "no longer contains exactly one Popen call whose env= unparses to "
+        "does not contain exactly one Popen call whose env= unparses to "
         f"{_SANCTIONED_PASS_THROUGH_ENV_EXPR!r}. Either the sanctioned "
         "pass-through was rewritten (a real AD-14 change -- justify it) or "
         "the allowlist is now covering nothing and must be deleted."
@@ -1318,7 +1318,7 @@ def test_the_real_cfe_py_invoke_captured_allowlist_entry_is_still_live():
 
     assert len(allowlisted) == 1, (
         "AD-14's _invoke_captured allowlist entry is dead: cfe.py's "
-        "_invoke_captured no longer contains exactly one subprocess.run "
+        "_invoke_captured does not contain exactly one subprocess.run "
         f"call whose env= unparses to exactly "
         f"{_SANCTIONED_PASS_THROUGH_ENV_EXPR!r}. Either the sanctioned "
         "pass-through was rewritten (a real AD-14 change -- justify it) or "
@@ -1345,7 +1345,7 @@ def test_the_real_cfe_py_build_native_allowlist_entry_is_still_live():
 
     assert len(allowlisted) == 1, (
         "AD-14's build_native allowlist entry is dead: cfe.py's build_native "
-        "no longer contains exactly one run_streamed call whose env= "
+        "does not contain exactly one run_streamed call whose env= "
         f"unparses to exactly {_SANCTIONED_PASS_THROUGH_ENV_EXPR!r}. Either "
         "the sanctioned pass-through was rewritten (a real AD-14 change -- "
         "justify it) or the allowlist is now covering nothing and must be "
@@ -1369,7 +1369,7 @@ def test_the_real_cfe_py_build_docker_allowlist_entry_is_still_live():
 
     assert len(allowlisted) == 1, (
         "AD-14's build_docker allowlist entry is dead: cfe.py's build_docker "
-        "no longer contains exactly one run_streamed call whose env= "
+        "does not contain exactly one run_streamed call whose env= "
         f"unparses to exactly {_SANCTIONED_PASS_THROUGH_ENV_EXPR!r}. Either "
         "the sanctioned pass-through was rewritten (a real AD-14 change -- "
         "justify it) or the allowlist is now covering nothing and must be "

@@ -114,7 +114,7 @@ _DOCKER_RUN_TIMEOUT_SECONDS = 120
 # i.e. the 10s budget had become a coin-flip rather than a bound.
 # Measured directly (console script, no `pixi run` or `docker run`
 # overhead, warm page cache): **pyforge-atlas 2.26s vs warden 0.23s** --
-# roughly 10x, and the 0.31-0.74s band above no longer describes atlas at
+# roughly 10x, and the 0.31-0.74s band above does not describe atlas at
 # all. The cause is deliberate and load-bearing, not a regression:
 # atlas delegates its CLI to Kedro's own Click group, so `--help` pays a full
 # Kedro framework bootstrap: `configure_project()` plus `kedro.framework.cli`
@@ -131,7 +131,7 @@ _DOCKER_RUN_TIMEOUT_SECONDS = 120
 # you cannot render Kedro's help without building Kedro's CLI, and the
 # `--version` trick works only because that output is atlas's own. Tracked as
 # `DW-ATLAS-CLI-STARTUP-1`, re-classified accepted-risk -- a sub-second atlas
-# `--help` means atlas no longer delegating its CLI to Kedro, which is an
+# `--help` means atlas not delegating its CLI to Kedro, which is an
 # architecture decision, not a startup micro-optimisation. Do NOT "fix" this
 # by touching the pandas pin: that is ~12% of the cost and a correctness
 # contract (AUD-ATLAS-011).

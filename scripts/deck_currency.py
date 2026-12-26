@@ -812,7 +812,7 @@ class Judge:
                 added, dropped = sorted(tops - have), sorted(have - tops)
                 if added or dropped:
                     parts = ([f"contract.md adds {', '.join(added)}"] if added else []) + (
-                        [f"contract.md no longer lists {', '.join(dropped)}"] if dropped else [])
+                        [f"contract.md does not list {', '.join(dropped)}"] if dropped else [])
                     self.findings.append(finding(slug, rel, at.get(vid, 1), "verbs-drift",
                                                  f"{vid} was recorded at the last refresh; " + "; ".join(parts)))
         dream_logs = sorted(k for k in rows if k.startswith("dream_log_"))

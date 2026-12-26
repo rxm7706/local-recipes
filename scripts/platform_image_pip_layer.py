@@ -2,7 +2,7 @@
 """Retired. Host extras are [feature.python-agent-platform.dependencies].
 
 spec-platform-image-one-pixi-env CAP-2: this emitter must not come back as an
-installer. The Containerfile no longer runs ``pip install --no-deps``.
+installer. The Containerfile does not run ``pip install --no-deps``.
 """
 from __future__ import annotations
 

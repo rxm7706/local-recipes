@@ -1,6 +1,6 @@
 """``scripts/fleet_scan.py`` reads the ticket tree and dates the chain's stages from it (marshal Story 139.14).
 
-MARSHL-CAP-60 (amended 2026-12-06 and 2026-12-07): ``_stage_globs`` finds each stage of a chain in its
+MARSHL-CAP-60: ``_stage_globs`` finds each stage of a chain in its
 station's initiative, through ``pyforge.core.planning_store``; a station's stories and their statuses come from
 ``pyforge.core.ticket_tree`` and are counted through marshal's one status table (Story 139.11), so ``built`` is a
 count of its own and in no ``done`` total (operator ruling 2026-12-07 (aw): 'Its own count, never done

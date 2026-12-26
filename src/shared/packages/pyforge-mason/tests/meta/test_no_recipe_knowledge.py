@@ -695,7 +695,7 @@ def test_deny_list_covers_the_required_v1_field_names():
     extra = present - _REQUIRED_V1_FIELD_NAMES
     assert not extra, f"v1 field names with no floor fixture: {sorted(extra)}"
     assert not missing, (
-        "the deny list no longer covers every v1 field name this guard was "
+        "the deny list does not cover every v1 field name this guard was "
         f"specified with; missing: {sorted(missing)}. Widening the list is free; "
         "narrowing it must also delete the entry from _REQUIRED_V1_FIELD_NAMES, "
         "with the rationale for the removal in that diff."
@@ -708,7 +708,7 @@ def test_deny_list_covers_the_required_check_code_prefixes():
     that edit left the whole suite green)."""
     missing = _REQUIRED_CHECK_CODE_PREFIXES - set(_CHECK_CODE_PREFIXES)
     assert not missing, (
-        "the deny list no longer covers every CFE check-code prefix this guard "
+        "the deny list does not cover every CFE check-code prefix this guard "
         f"was specified with; missing: {sorted(missing)}"
     )
 

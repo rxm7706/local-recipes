@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The Detectors job's last step: a pull request's head carries the full preflight's receipt.
 
-steward Story 156.2 (STEWRD-CAP-159, amended 2026-11-29; operator ruling D3). A full ``pr-preflight``
+steward Story 156.2 (STEWRD-CAP-159; operator ruling D3). A full ``pr-preflight``
 that exits 0 on a clean tree posts the commit status ``pyforge/preflight-full`` (state ``success``) on the exact HEAD it
 ran (``pyforge.steward.preflight_receipt``). The ``pre-push`` hook runs that preflight before the push, so the status
 can land a little after the pull request's checks start: this step polls the statuses of the pull request's head

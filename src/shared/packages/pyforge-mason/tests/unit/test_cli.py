@@ -3716,8 +3716,8 @@ def test_package_ship_combined_with_an_explicit_verb_is_a_usage_error(argv, caps
     ],
 )
 def test_package_ship_repeated_targets_flag_is_a_usage_error(argv, flag, capsys):
-    """MAS-D-C3's twin on an outward verb: `--to`/`--ship` used to be a plain
-    store, so a second occurrence silently dropped every target but the
+    """MAS-D-C3's twin on an outward verb: were `--to`/`--ship` a plain
+    store, a second occurrence would silently drop every target but the
     last. An outward ship takes its targets from ONE flag only -- a repeat is
     an argparse usage error naming the flag, before anything is built,
     checked or shipped."""
@@ -3842,7 +3842,7 @@ def test_environment_lock_passes_platform_flag_through_unparsed(platform_argv, e
 
 
 def test_environment_lock_missing_manifest_path_triggers_discovery(capsys):
-    """Omitting `manifest_path` (`nargs="*"`) is no longer a usage error --
+    """Omitting `manifest_path` (`nargs="*"`) is not a usage error --
     it triggers discovery against `Path.cwd()`, and the discovered tuple
     (not an empty one) is what `environment.lock()` receives."""
     with (
@@ -4165,7 +4165,7 @@ def test_environment_check_renders_populated_platforms(capsys):
 
 
 def test_environment_check_missing_manifest_path_triggers_discovery(capsys):
-    """Omitting `manifest_path` (`nargs="*"`) is no longer a usage error --
+    """Omitting `manifest_path` (`nargs="*"`) is not a usage error --
     it triggers discovery against `Path.cwd()`, and the discovered tuple
     (not an empty one) is what `environment.check()` receives."""
     with (
@@ -4740,7 +4740,7 @@ def test_failed_wrapped_tool_sibling_a_tool_that_passed_exits_ok(patched, wrappe
 
 
 def test_the_old_doctor_name_is_refused(capsys):
-    """Story 46.2: `doctor`, the fleet doctor station's name, is no longer a mason command; `self-check` is."""
+    """Story 46.2: `doctor`, the fleet doctor station's name, is not a mason command; `self-check` is."""
     with pytest.raises(SystemExit) as excinfo:
         build_parser().parse_args(["doctor"])
     assert excinfo.value.code == 2

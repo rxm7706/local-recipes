@@ -6,19 +6,13 @@ name: CFE regression net
 # .github/workflows was platform-ci.yml's unrelated Django suite
 # (campaign-state.yaml GATHERED GAPS #2).
 #
-# CFE-rebuild-campaign closure (mason Story 15.1, 2026-09-10): the campaign's
-# two compiled Skill-Forge mirror packages (`cfe-recipe-generation`,
-# `cfe-recipe-lifecycle`) were retired — zero callers ever
-# flipped to either, and every CFE release paid a recurring byte-re-port tax
-# into both for zero behavioral change (see mason's campaign-state.yaml). The
-# equivalence-harness concern this workflow used to also cover (divergence
-# between the live skill and a parallel compiled replacement) is retired
-# along with the mirrors and their `test_slice{1,2}_equivalence.py` tests.
-# This workflow's REMAINING job — CI coverage for the conda-forge-expert skill's own
-# regression suite — stands on its own and is NOT retired: no other workflow
-# runs it, and `test_cve_manager.py` still carries `@pytest.mark.slow`, so
-# `test-ci`'s `not network` (not `not network and not slow`) marker selection
-# is still the correct one.
+# The CFE rebuild campaign is closed (mason Story 15.1; see mason's
+# campaign-state.yaml): the tree holds no compiled Skill-Forge mirror package
+# and no equivalence test. This workflow's job is CI coverage for the
+# conda-forge-expert skill's own regression suite: no other workflow runs it,
+# and `test_cve_manager.py` carries `@pytest.mark.slow`, so `test-ci`'s
+# `not network` (not `not network and not slow`) marker selection is the
+# correct one.
 #
 # WHAT RUNS: `pixi run --frozen -e cfe test-ci` — the CFE regression
 # suite (unit + integration + meta), EXCLUDING network-marked tests (an

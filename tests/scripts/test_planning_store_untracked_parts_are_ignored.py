@@ -2,7 +2,7 @@
 
 A crashed holder of a deferral ledger's lock leaves its sidecar, ``deferred-work-ledger.md.lock``, beside the ledger in
 the program tree. ``.gitignore`` names it, and this file asks git itself whether it ignores a planted path, so a change
-that drops the line, or turns it into a pattern that no longer matches, fails here.
+that drops the line, or turns it into a pattern that does not match, fails here.
 """
 
 from __future__ import annotations

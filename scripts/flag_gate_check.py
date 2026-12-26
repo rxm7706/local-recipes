@@ -7,7 +7,7 @@ From the rule date every story of ``type: feature``, and every Story of ``type: 
 (``scripts/flag_rule.py`` is the pure reader of that rule, Story 34.1). This check judges the
 stories and keeps the one flag tree (``src/platform/config/flags.json``, canopy:AD-11) honest.
 
-**The subjects** (doctor Story 83.6, after the move to BMAD v7). Each entry of the planning store's ticket tree is
+**The subjects** (doctor Story 83.6). Each entry of the planning store's ticket tree is
 read from its build plan, or from its story file while it has no plan (operator ruling (ag): an unstarted ticket
 declares its surface, its difficulty and its flag block there); an entry with neither is not yet a story to judge.
 The store is listed through Doctor's store adapter (``pyforge.doctor.sources.store``, DOCTOR-CAP-104:
@@ -84,12 +84,12 @@ retirement path, memlog 2026-10-15): a story spec declares ``retires-flag: <key>
 
 - **The owner.** The key's owning station is its ``pyforge.<station>.`` prefix, else the tree's
   ``metadata.owner`` (normalised: ``pyforge-steward`` reads ``steward``) while the tree holds the key; a story's
-  station is its initiative. Only the owner's declaration retires the key: once the tree no longer
-  holds it, a ``done`` spec naming the key is the flag's history (no ``flag-key-not-in-tree``, no two-state test
+  station is its initiative. Only the owner's declaration retires the key: once the tree does not
+  hold it, a ``done`` spec naming the key is the flag's history (no ``flag-key-not-in-tree``, no two-state test
   asked for). A declaration from another station, when the owner is known, is ``flag-retirement-not-owner`` and
   retires nothing; when no owner is known (a key with no station segment, gone from the tree) it retires nothing
   and is not judged.
-- **No reader may stay.** Every declared key the tree no longer holds, whoever declared it, is looked for in
+- **No reader may stay.** Every declared key the tree does not hold, whoever declared it, is looked for in
   every tracked file that can act on a flag: code, configuration, workflows, templates and site content
   (``reader_files``). Every mention counts, comments and docstrings included. Not readers: prose (``*.md``),
   tests (``tests``/``test`` folders, ``test_*.py``, ``*_test.py``, ``conftest.py``, and JS/TS test code
@@ -218,8 +218,8 @@ K_OWNER_MISMATCH = "flag-owner-mismatch"
 
 # A flag's retirement (spec-feature-flag-governance Q4: the owning station files the removal story; FTFLAG-CAP-2's
 # retirement path, doctor Story 34.7) is declared by that story: ``retires-flag: <key>`` (one key or a list) in
-# its frontmatter. It retires the key only from a story spec of the key's owning station. Once the tree no longer
-# holds the key, a `done` spec that declared the key is the flag's history: the key is not judged missing from
+# its frontmatter. It retires the key only from a story spec of the key's owning station. Once the tree does not
+# hold the key, a `done` spec that declared the key is the flag's history: the key is not judged missing from
 # the tree and its two-state test is not asked for. Any reader left behind is a finding whoever declared the
 # retirement. herald Story 42.3 was the first retirement; nothing changes for a key still in the tree.
 RETIRES_FIELD = "retires-flag"
@@ -742,7 +742,7 @@ def retirement_declarations(
 
     ``retired`` holds the keys a story spec of the owning station declares; only these lift
     ``flag-key-not-in-tree`` and the two-state test. ``declared`` holds every declared key, whoever declared
-    it: the retired-read walk judges each one the tree no longer holds, since that check only ever adds a FAIL.
+    it: the retired-read walk judges each one the tree does not hold, since that check only ever adds a FAIL.
     """
     retired: dict[str, str] = {}
     declared: dict[str, str] = {}
@@ -758,7 +758,7 @@ def retirement_declarations(
 def judge_retirements(rel: str, frontmatter: Mapping[str, Any], tree: Mapping[str, Any]) -> list[Finding]:
     """One FAIL per ``retires-flag:`` key whose known owner is not the spec's station, at any status (Story 34.7).
 
-    A key with no known owner (no station segment, and the tree no longer holds it) is not judged here: its
+    A key with no known owner (no station segment, and the tree does not hold it) is not judged here: its
     declaration retires nothing, and the retired-read walk still judges its readers.
     """
     findings: list[Finding] = []
@@ -869,7 +869,7 @@ def judge_spec(
     if frontmatter is not None:
         key = _flag_key(frontmatter)
         # Only a landed story is judged: a story still in backlog has not added its key to the tree yet.
-        # A retired key (``retired_gone``: retired by its owning station and gone from the tree) is the flag's
+        # A retired key (``retired_gone``: its owning station retires it and the tree does not hold it) is the flag's
         # history; its readers are judged in ``judge_retired_reads``.
         if (
             key
@@ -1202,12 +1202,12 @@ class Inputs:
 
     @property
     def retired_gone(self) -> frozenset[str]:
-        """The retired keys the tree no longer holds: a `done` spec naming one is the flag's history."""
+        """The retired keys the tree does not hold: a `done` spec naming one is the flag's history."""
         return frozenset(key for key in self.retired if key not in self.tree)
 
     @property
     def declared_gone(self) -> frozenset[str]:
-        """Every declared key the tree no longer holds: the retired-read walk judges each one."""
+        """Every declared key the tree does not hold: the retired-read walk judges each one."""
         return frozenset(key for key in self.declared if key not in self.tree)
 
 
@@ -1273,7 +1273,7 @@ def judge_one(
 def judge_retired_reads(root: Path, inputs: Inputs, keys: Iterable[str]) -> list[Finding]:
     """One FAIL per (declared-retired key gone from the tree, reader file that still names it) -- Story 34.7.
 
-    Every declared key the tree no longer holds is judged, whoever declared it: the check only ever adds a FAIL,
+    Every declared key the tree does not hold is judged, whoever declared it: the check only ever adds a FAIL,
     so it needs no owner (a key with no station segment has none once it leaves the tree). A key still in the
     tree is judged as any tree key is. The retiring spec named is the owner's when there is one.
     """

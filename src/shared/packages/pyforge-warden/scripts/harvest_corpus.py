@@ -206,13 +206,13 @@ def harvest_recipes(repo_root: Path) -> list[Path]:
 
 
 def prune_upstream_orphans() -> None:
-    """Removes any ON-DISK upstream subdirectory whose name is no longer
-    in ``_UPSTREAM_RECIPE_NAMES`` (review finding: without this, a name
-    removed from that tuple left its old directory orphaned on disk
-    forever, silently reported as still current by ``write_sources_md``'s
-    live directory listing). A directory whose name is STILL in the tuple
-    is never touched -- preserving ``fetch_upstream_adversarial_set``'s
-    documented partial-network-failure guarantee.
+    """Removes any ON-DISK upstream subdirectory whose name is not in
+    ``_UPSTREAM_RECIPE_NAMES`` (without this, a name removed from that
+    tuple leaves its directory orphaned on disk, silently reported as
+    current by ``write_sources_md``'s live directory listing). A directory
+    whose name is STILL in the tuple is never touched -- preserving
+    ``fetch_upstream_adversarial_set``'s documented partial-network-failure
+    guarantee.
 
     Runs UNCONDITIONALLY from ``main()`` (follow-up review finding: when
     this prune lived inside ``fetch_upstream_adversarial_set``,
@@ -272,12 +272,11 @@ def write_handauthored_adversarial_set() -> list[str]:
     """Always written (no network involved) -- the fallback the module
     docstring/Boundaries describe when the upstream fetch is unavailable.
 
-    Prunes any ON-DISK subdirectory no longer in ``_HANDAUTHORED_FIXTURES``
-    (review finding, same class as ``fetch_upstream_adversarial_set``'s own
-    fix -- a fixture removed from that dict would otherwise leave its old
-    directory orphaned forever). No partial-failure concern here (unlike
-    the network half): every entry is always (re)written this same call,
-    so pruning first is unconditionally safe."""
+    Prunes any ON-DISK subdirectory not in ``_HANDAUTHORED_FIXTURES`` (the
+    same rule as ``prune_upstream_orphans`` -- a fixture removed from that
+    dict would otherwise leave its directory orphaned). No partial-failure
+    concern here (unlike the network half): every entry is always
+    (re)written this same call, so pruning first is unconditionally safe."""
     _HANDAUTHORED_OUT.mkdir(parents=True, exist_ok=True)
     for existing in _HANDAUTHORED_OUT.iterdir():
         if existing.is_dir() and existing.name not in _HANDAUTHORED_FIXTURES:

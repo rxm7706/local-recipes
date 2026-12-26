@@ -21,7 +21,7 @@ What is checked, and only what can be checked mechanically:
   a real top-level directory of this repo must exist, or be gitignored; a path written
   with a trailing ``/`` is also tried as a directory, for directory-only ignore rules.
 
-Deliberate historical citations — a name quoted *because* it was removed — are exempted
+Deliberate historical citations — a name quoted *because* it is gone — are exempted
 by an explicit marker, never by a heuristic:
 
     <!-- governance-currency:ignore-start (reason) -->
@@ -301,7 +301,7 @@ def main(argv: list[str] | None = None) -> int:
                   f"(line {f['line']}) -- {f['detail']}")
     print(f"[governance-currency] FINDINGS: {len(findings)} dead reference(s) across "
           f"{len(by_doc)} document(s). Fix the reference, or -- when the name is quoted "
-          f"BECAUSE it was removed -- wrap it in governance-currency:ignore-start/end "
+          f"BECAUSE it is gone -- wrap it in governance-currency:ignore-start/end "
           f"with a reason.")
     return 1
 

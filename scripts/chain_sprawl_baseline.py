@@ -6,7 +6,7 @@ chain-sprawl`). This script owns the two writes the baseline ever takes:
 
     python scripts/chain_sprawl_baseline.py --snapshot   # ONCE, at the ruling SHA
     python scripts/chain_sprawl_baseline.py --prune      # after a fold: remove
-                                                         # entries that no longer exist
+                                                         # entries that are not on disk
 
 `--snapshot` refuses when a baseline already exists (the dated snapshot is
 taken once; re-taking it would launder every folder minted since). `--prune`
@@ -45,7 +45,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="chain-sprawl-baseline", description=__doc__.split("\n\n")[0])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--snapshot", action="store_true", help="take the dated snapshot (once)")
-    g.add_argument("--prune", action="store_true", help="remove entries that no longer exist")
+    g.add_argument("--prune", action="store_true", help="remove entries that are not on disk")
     ap.add_argument("--ruling-sha", default=None, help="SHA to record (default: HEAD)")
     ap.add_argument("--force", action="store_true", help="allow --snapshot over an existing baseline")
     args = ap.parse_args(argv)

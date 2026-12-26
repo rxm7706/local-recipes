@@ -4,7 +4,7 @@
 under `<memory_root>/<type>/` plus one appended index line in a hub,
 `<memory_root>/hubs/<name>.md` — no other path. The hub is the record type's
 own (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`) unless the
-caller names another existing hub (CAP-1 as amended 2026-11-28, Story 37.3).
+caller names another existing hub (CAP-1, Story 37.3).
 `<memory_root>/MEMORY.md`, which every session imports, lists hubs only
 (CAP-36) and is never read or written here; a new hub is a deliberate hand
 edit with its `MEMORY.md` line, never created by a capture. It is append-only / no-clobber:
@@ -94,7 +94,7 @@ def capture(
     belongs to the compile step, which must tolerate a dangling reference
     without crashing an unattended nightly run.
 
-    ``hub`` (CAP-1 as amended 2026-11-28) names the hub under
+    ``hub`` (CAP-1) names the hub under
     ``memory_root/hubs/`` that receives the record's index line; ``None`` means
     the record type's own hub. An unknown or malformed hub name raises
     ``ValueError`` naming the hubs that exist, before any write.

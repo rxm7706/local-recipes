@@ -56,7 +56,7 @@ three things Story 1.8 deliberately left out, per its own docstring above:
 2. Four `SpecifierSet` version-range constants, one per known engine, each a
    byte-for-byte mirror of `pixi.toml`'s `[package.run-dependencies]` entry
    for that engine -- enforced by `tests/meta/test_engine_version_range_
-   sync.py` (ported from `pyforge-warden`'s identical guard). These exist
+   sync.py` (the twin of `pyforge-warden`'s guard). These exist
    for that sync guard alone; `require_engine` below does NOT consult them
    (see its own docstring) -- version-range *gating* is deliberately left to
    whichever future adapter module first needs it, not pre-built here.

@@ -179,7 +179,7 @@ def resolve_cfe_interpreter(
     explicit: str | None,
     environ: Mapping[str, str],
 ) -> ResolvedCfeInterpreter:
-    """Resolve the interpreter used to run CFE scripts: flag -> environment
+    """Resolve the interpreter that runs CFE scripts: flag -> environment
     -> `sys.executable` (FR-3, D-7).
 
     First-match-wins, mirroring `resolve_cfe_root`'s whitespace convention:

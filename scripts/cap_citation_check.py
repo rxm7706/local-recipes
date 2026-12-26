@@ -17,7 +17,7 @@ names, by file and line:
 * ``path:line: `<form>` is not the prefixed id: <why>`` -- one that ``--write`` leaves to a person: a station's
   possessive (``doctor's CAP-93``), which means the station's own capability or another Spec's; a citation whose Spec's
   or station's name ends the line above; and ``steward CAP-1`` in ``steward CAP-1, CAP-9999``, a list held whole;
-* ``list: <key>: <why>`` -- an entry of the list that names a file no longer tracked (a glob may match nothing).
+* ``list: <key>: <why>`` -- an entry of the list that names a file that is not tracked (a glob may match nothing).
 
 A dated record, a file another Story rewrites and a file whose subject is the forms are not read, so the same text
 in a Dream entry, a memlog or a retro is no finding. A bare ``CAP-n`` with no Spec named before it

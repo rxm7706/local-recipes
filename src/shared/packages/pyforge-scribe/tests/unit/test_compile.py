@@ -304,11 +304,10 @@ def test_memory_file_removed_between_the_two_read_passes_is_skipped_not_a_crash(
 ) -> None:
     """Review finding: `.agents/memory/<type>/*.md` is globbed and parsed
     TWICE -- once in `_read_memory_surface`, again in
-    `_apply_supersession`. The second pass's `parse_capture_file` call
-    only caught `ValueError`, so a file that existed during the first scan
-    but was removed before the second (a real race an unattended nightly
-    compile can hit) used to raise an uncaught `FileNotFoundError` and
-    crash the whole compile."""
+    `_apply_supersession`. A file that exists during the first scan and is
+    gone before the second (a real race an unattended nightly compile can
+    hit) is skipped with a warning: its `FileNotFoundError` never crashes
+    the compile."""
     import pyforge.scribe.compile as compile_module
     from pyforge.scribe.models import parse_capture_file as real_parse_capture_file
 
@@ -384,7 +383,7 @@ def test_transcript_surface_happy_path_produces_one_node(tmp_path: Path, memory_
     # byte-identical -- a title/text field swap in `_read_transcript_surface`
     # would otherwise pass unnoticed with a short sentence.
     long_sentence = (
-        "We decided to migrate the entire ingestion pipeline from the legacy REST "
+        "We decided to migrate the entire ingestion pipeline from the hourly REST "
         "polling architecture to a fully event-driven Kafka-based system after "
         "benchmarking showed a forty percent reduction in end-to-end latency "
         "during peak load testing."
@@ -538,7 +537,7 @@ def test_transcript_surface_two_candidates_on_one_line_get_distinct_ids(tmp_path
         [
             _assistant_transcript_line(
                 "We decided to use SQLite for the local cache. "
-                "We chose to deprecate the legacy webhook retry queue entirely."
+                "We chose to deprecate the shared webhook retry queue entirely."
             )
         ],
     )
@@ -707,7 +706,7 @@ def test_transcript_surface_ids_are_keyed_by_file_and_line_not_a_global_index(
     _write_transcript_jsonl(
         transcript_root,
         "session-b.jsonl",
-        [_assistant_transcript_line("We chose to deprecate the legacy webhook retry queue.")],
+        [_assistant_transcript_line("We chose to deprecate the shared webhook retry queue.")],
     )
 
     store = FlatFileGraphStore(tmp_path / "graph.json")
@@ -737,7 +736,7 @@ def test_transcript_same_basename_in_subdirs_get_distinct_ids_and_citations(tmp_
     file_b.parent.mkdir(parents=True)
     for path, text in (
         (file_a, "We decided to adopt SQLite for the edge cache layer."),
-        (file_b, "We decided to retire the legacy webhook retry queue."),
+        (file_b, "We decided to retire the shared webhook retry queue."),
         (file_flat, "We decided to keep flat-directory citations unchanged."),
     ):
         path.write_text(
@@ -759,7 +758,7 @@ def test_transcript_same_basename_in_subdirs_get_distinct_ids_and_citations(tmp_
                 source_file=file_b,
                 line_number=1,
                 timestamp="2026-08-20T12:00:00.000Z",
-                text="We decided to retire the legacy webhook retry queue.",
+                text="We decided to retire the shared webhook retry queue.",
                 snippet="retire webhook",
                 capture_type="project",
             ),
@@ -834,7 +833,7 @@ def test_transcript_surface_citation_carries_the_real_line_number(tmp_path: Path
             _assistant_transcript_line("Here is a summary of the current state."),
             _assistant_transcript_line("Let me look at the failing test first."),
             _assistant_transcript_line("We decided to use SQLite for the local cache."),
-            _assistant_transcript_line("We chose to deprecate the legacy webhook retry queue."),
+            _assistant_transcript_line("We chose to deprecate the shared webhook retry queue."),
         ],
     )
 

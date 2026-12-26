@@ -1,5 +1,5 @@
 """Meta test -- mason's exit codes are the ``mason`` domain of the one exit-code declaration
-(mason Story 43.1, STEWRD-CAP-184 as amended 2026-11-26).
+(mason Story 43.1, STEWRD-CAP-184).
 
 ``pyforge.core.exit_domains`` carries the declaration in process (pyforge-core's own live-tree test
 holds it equal to ``docs/governance/guild-roster.json``), so this test reads no repository file.

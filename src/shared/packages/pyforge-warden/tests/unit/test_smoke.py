@@ -1,9 +1,9 @@
 """Smoke test — the package imports and the REAL CLI surface answers
 (updated for Story 1.2).
 
-The scaffold-era "returns 0 no matter what" contract is retired with the
-stub: an empty-dir scan is honestly ``not-applicable`` (exit 0) and a bare
-invocation is a usage error (exit 2, never 0).
+The CLI does not return 0 no matter what: an empty-dir scan is honestly
+``not-applicable`` (exit 0) and a bare invocation is a usage error (exit 2,
+never 0).
 """
 
 import pyforge.warden

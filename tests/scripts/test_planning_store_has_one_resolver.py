@@ -9,7 +9,7 @@ prefix ``initiative-pyforge-`` or the script's relative path ``method/scripts/ti
 directory is scanned.
 
 One kind of file may hold a name, with its reason: ``PINS``, a file where the leaf cannot reach (a shell-adjacent
-script, a seeded script, the session hook). A pin whose file no longer holds a name is stale and reds too, so the pins
+script, a seeded script, the session hook). A pin whose file does not hold a name is stale and reds too, so the pins
 only shrink (the Story 117.6 pattern). There is none today.
 
 Stdlib only: it runs in ``-e pyforge-ci``, in the Detectors workflow's scripts-suite step, on every pull request.
@@ -103,7 +103,7 @@ def violations(
         if rel not in owners
     ]
     found += [
-        f"{rel}: stale pin, the file no longer holds a name; remove it from PINS (pins only shrink)"
+        f"{rel}: stale pin, the file does not hold a name; remove it from PINS (pins only shrink)"
         for rel in sorted(pins)
         if rel not in hits
     ]
@@ -139,7 +139,7 @@ def test_the_resolver_holds_each_name():
     ]
     for name in NAMES:
         assert any(name in value for value in constants), (
-            f"{RESOLVER} no longer holds {name!r}"
+            f"{RESOLVER} does not hold {name!r}"
         )
 
 
@@ -204,7 +204,7 @@ def test_fires_on_a_stale_pin(tmp_path):
     rel = _write(tmp_path, "scripts/old.py", "print('no store here')\n")
     problems = violations(scan(tmp_path, [rel]), pins={rel: "once held a name"})
     assert problems == [
-        f"{rel}: stale pin, the file no longer holds a name; remove it from PINS (pins only shrink)"
+        f"{rel}: stale pin, the file does not hold a name; remove it from PINS (pins only shrink)"
     ]
 
 

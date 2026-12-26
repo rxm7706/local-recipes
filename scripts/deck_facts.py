@@ -84,7 +84,7 @@ is a usage error (unknown slug, ``--check`` before a ledger exists) -- exit 2.
 This is NOT a detector (no ``DETECTOR`` marker, never in ``detectors``/
 ``detectors-ci``).
 
-Structural rows (HERALD-CAP-15 as amended 2026-11-28, Story 67.6) are
+Structural rows (HERALD-CAP-15, Story 67.6) are
 what CAP-66's currency check (``scripts/deck_currency.py``) judges without running any
 station: ``guild_stations`` (the roster's station names, in roster order) on every
 deck; on a station deck, ``<station>_verbs`` (the verb or duty names the station's own
@@ -483,7 +483,7 @@ def poster_hits(root: Path, slug: str) -> list[Path]:
 
 
 # ------------------------------------------------------------- surface walk
-# Story 21.3 (spec-deck-family-lockstep CAP-2): `--check`/`--refresh` no longer
+# Story 21.3 (spec-deck-family-lockstep CAP-2): `--check`/`--refresh` do not
 # read the poster alone -- they walk every "marked surface" of the deck, where
 # marked means the file exists AND already carries at least one `data-fact`
 # occurrence. The poster is the one mandatory exception (walked whether marked
@@ -698,7 +698,7 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     else:
         omit("poster_last_commit_date", "no poster")
 
-    # --- every deck: the guild roster (structural, CAP-15 as amended 2026-11-28)
+    # --- every deck: the guild roster (structural, CAP-15)
     roster_file = root / "docs/governance/guild-roster.json"
     order = roster(root)
     names = ", ".join(order)

@@ -79,9 +79,8 @@ rewrites the target with the merged result. Pointing `--lockfile` at the
 caller's real file would therefore regenerate it precisely when it is stale
 -- both a mutation nowhere in this command's contract and a self-erasing
 one, since the freshly-rewritten file would report itself current on the
-very next check. (An earlier revision of this docstring claimed the write
-was unconditional, including the "nothing changed" branch; that was wrong.
-The copy is still required, for the stale branch alone.)
+very next check. (The write is not unconditional: the "nothing changed"
+branch writes nothing. The copy is required for the stale branch alone.)
 
 Staleness is decided by `yaml.safe_load`-parsing the copy's `metadata.
 content_hash` before vs. after invoking conda-lock and comparing the two
@@ -305,15 +304,14 @@ def check(
     neither leaks a raw `OSError`.
 
     A non-zero `completed.returncode` is surfaced as DATA on the returned
-    result (AD-4, mirrors `lock()`'s own precedent) -- but review pass,
-    2026-08-15 found that leaving it at that let a genuine `conda-lock`
-    failure (a bad manifest, a solver crash, a network error during a real
-    re-solve the hash mismatch triggered) masquerade as `stale=False`
-    whenever the temp copy happened not to be rewritten before the failure:
-    `cli.py`'s own dispatch now also treats a non-zero `returncode` as
-    `EXIT_FAILED`, so this function itself still never raises for a failed
-    child (AD-4 intact), but a caller relying on the process exit code alone
-    can no longer mistake "the check itself failed" for "current."
+    result (AD-4, mirrors `lock()`'s own precedent). Left at that, a genuine
+    `conda-lock` failure (a bad manifest, a solver crash, a network error
+    during a real re-solve the hash mismatch triggered) would masquerade as
+    `stale=False` whenever the temp copy happened not to be rewritten before
+    the failure, so `cli.py`'s own dispatch also treats a non-zero
+    `returncode` as `EXIT_FAILED`: this function itself never raises for a
+    failed child (AD-4 intact), and a caller relying on the process exit code
+    alone cannot mistake "the check itself failed" for "current."
 
     Argv is `["conda-lock", "lock", "--check-input-hash"]` followed by one
     repeated `-f <path>` per `manifest_paths` entry, one repeated

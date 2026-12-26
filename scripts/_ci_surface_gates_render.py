@@ -490,7 +490,7 @@ def render_workflow_file(
         if n:
             text = new_text
             changed = True
-    # Drop a legacy if: line left beside the rendered fragment (needs/if ordering in some workflows).
+    # Drop a second if: line that sits beside the rendered fragment (needs/if ordering in some workflows).
     deduped, n = re.subn(
         r"(    if: \$\{\{ github\.event_name == 'workflow_dispatch' \|\| \(vars\.PAUSE_ALL_CI[^\n]+\n)"
         r"(    needs:[^\n]+\n)?"

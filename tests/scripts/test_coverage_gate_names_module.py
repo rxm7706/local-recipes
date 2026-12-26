@@ -4,10 +4,9 @@ Fixtures prove a below-threshold run fails naming modules, not only an
 aggregate percentage. Live threshold defaults and touched-station discovery
 are locked here too.
 
-Moved from pyforge-marshal's own test suite 2026-09-20 (doctor Story 24.1,
-GATCOV-CAP-1): the module under test moved to
-scripts/coverage_gate.py, outside every pyforge.<station> package, so this
-suite moved with it rather than importing a package that no longer ships it.
+The module under test is scripts/coverage_gate.py, outside every
+pyforge.<station> package (doctor Story 24.1, GATCOV-CAP-1), so this suite
+sits beside it and imports no station package.
 """
 
 from __future__ import annotations

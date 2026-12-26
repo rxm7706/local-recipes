@@ -19,9 +19,9 @@ DETECTOR_PATH = REPO_ROOT / "scripts" / "ci_surface_gates.py"
 LIB_PATH = REPO_ROOT / "scripts" / "_ci_surface_gates_lib.py"
 REGISTRY_PATH = REPO_ROOT / "docs/governance/ci-surfaces.yaml"
 SCHEMA_PATH = REPO_ROOT / "docs/governance/ci-surfaces.schema.json"
-# Story 103.4: every case below is built under its test's own tmp_path. They used to be written
-# into this tracked directory, so each run, and so each pr-preflight, edited tracked files and the
-# pre-push hook refused the push. The autouse guard fails the test that adds an entry there.
+# Story 103.4: every case below is built under its test's own tmp_path. Written into this tracked
+# directory, each run, and so each pr-preflight, would edit tracked files and the pre-push hook
+# would refuse the push. The autouse guard fails the test that adds an entry there.
 FIXTURE_TREE = "tests/scripts/fixtures/ci_surface_gates"
 # A git hook exports locators to its children (in a linked worktree GIT_DIR names that worktree's
 # gitdir), and a git command that inherits them acts on that repository, not on its cwd.

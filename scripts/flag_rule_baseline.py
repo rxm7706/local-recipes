@@ -5,7 +5,7 @@ The reader is `scripts/flag_rule.py` (`is_post_rule`, `load_v7_baseline`); this 
 writes docs/governance/flag-rule-baseline.json takes:
 
     python scripts/flag_rule_baseline.py --stamp-v7   # ONCE, when the rule reached the v7 Stories
-    python scripts/flag_rule_baseline.py --prune      # remove rows whose story no longer exists
+    python scripts/flag_rule_baseline.py --prune      # remove rows whose story does not exist
 
 The population, `specs`, is every story in the git tree of the ruling SHA -- the merge of PR
 #1654, the commit at which the flag rule's Spec read `status: ready` (doctor Story 34.1) -- by the
@@ -57,7 +57,7 @@ _COMMENT = [
     "file while it has no plan. A story listed here is pre-rule: it warns and never reds (eventual",
     "consistency: a retrofit gives it a block or an exemption). A story absent from this list is",
     "post-rule, whatever its own `created:` says. This file only ever SHRINKS -- `python",
-    "scripts/flag_rule_baseline.py --prune` removes paths that no longer exist. A hand-added path here",
+    "scripts/flag_rule_baseline.py --prune` removes paths that do not exist. A hand-added path here",
     "is a governance act and a finding.",
 ]
 
@@ -107,7 +107,7 @@ def stamp_v7(repo_root: Path, data: dict[str, Any]) -> dict[str, Any]:
 
 
 def prune(repo_root: Path) -> tuple[dict[str, Any], list[str]]:
-    """(the baseline without the paths and the v7 Stories that no longer exist, what was removed)."""
+    """(the baseline without the paths and the v7 Stories that do not exist, what it removes)."""
     data = flag_rule.read_baseline(repo_root)
     kept: list[str] = []
     removed: list[str] = []
@@ -132,7 +132,7 @@ def main(argv: list[str] | None = None, repo_root: Path | None = None) -> int:
     ap = argparse.ArgumentParser(prog="flag-rule-baseline", description=__doc__.split("\n\n")[0])
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--stamp-v7", action="store_true", help="stamp the v7 Stories minted before 2026-12-24 once")
-    g.add_argument("--prune", action="store_true", help="remove rows whose story no longer exists")
+    g.add_argument("--prune", action="store_true", help="remove rows whose story does not exist")
     args = ap.parse_args(argv)
 
     root = repo_root if repo_root is not None else REPO_ROOT

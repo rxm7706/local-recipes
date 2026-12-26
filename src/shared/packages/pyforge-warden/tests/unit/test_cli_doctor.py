@@ -547,7 +547,7 @@ def test_self_check_reads_no_flag_for_a_scanner_that_is_not_enabled(monkeypatch,
 
 
 def test_the_old_spelling_is_refused(tmp_path, capsys):
-    """Warden Story 33.2: ``--doctor``, the fleet doctor station's name, is no longer a spelling of the self-check;
+    """Warden Story 33.2: ``--doctor``, the fleet doctor station's name, is not a spelling of the self-check;
     it is an unrecognized argument, a usage error. ``--self-check`` is the flag."""
     rc = main(["scan", str(tmp_path), "--doctor"])
     captured = capsys.readouterr()

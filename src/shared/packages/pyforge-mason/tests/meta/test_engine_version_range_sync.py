@@ -1,5 +1,5 @@
 """Meta test — the pixi.toml / engines/__init__.py version-range sync guard
-(Story 3.1), ported from `pyforge-warden`'s identical guard
+(Story 3.1), the twin of `pyforge-warden`'s guard
 (`tests/meta/test_engine_version_range_sync.py` there).
 
 `pixi.toml`'s `pixi`/`twine`/`conda-lock`/`python-build`/`gh` run-dependency

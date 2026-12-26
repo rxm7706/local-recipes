@@ -20,7 +20,7 @@ station, the FR/NFR ids whose definition carried no citation when snapshotted
 -- an FR that has an arrow is enforced forever. `findings` lists the
 structural arrow-grammar findings (`<check>:<FR-id>`) present at
 `findings_sha`; the detector reports them as `fr-baselined`, never FAIL, and
-WARNs `fr-baseline-stale` for an entry that no longer applies. A new finding
+WARNs `fr-baseline-stale` for an entry that does not apply. A new finding
 is never laundered in: `--snapshot-findings` prints the keys it would ADD and
 REMOVE and refuses when a `findings` map already exists, unless `--force`.
 `--project` re-baselines ONE station and carries every other station's entry
@@ -101,7 +101,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="write the `findings` map (one-time; refused once it exists unless --force)",
     )
-    g.add_argument("--prune", action="store_true", help="remove entries that no longer apply (never adds)")
+    g.add_argument("--prune", action="store_true", help="remove entries that do not apply (never adds)")
     ap.add_argument("--ruling-sha", default=None)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)

@@ -1,29 +1,27 @@
 #!/usr/bin/env python3
 """Mutation-only residual: stamp the spec-surface drift baseline.
 
-Story 6.9 ("the `scripts/` shims retire") ported this script's own
-read-only VERDICT — coverage (every tracked file governed by a spec
+The read-only VERDICT — coverage (every tracked file governed by a spec
 surface or explicitly allowlisted) and drift (a governed file changed
-without its spec's contract moving) — into
+without its spec's contract moving) — lives in
 `pyforge.doctor.sources.chain::gather_spec_surface`
-(`python -m pyforge.doctor.sources spec-surface`). That port is the one
-place the verdict lives now; this file is NOT a detector any more (no
-`DETECTOR = {...}` marker, and `scripts/detectors.py`'s AST scan correctly
-no longer discovers it).
+(`python -m pyforge.doctor.sources spec-surface`) and nowhere else (Story
+6.9). This file is NOT a detector: it carries no `DETECTOR = {...}` marker,
+so `scripts/detectors.py`'s AST scan does not discover it.
 
-What survives here is the mutation the read-only source deliberately lacks
+What lives here is the mutation the read-only source deliberately lacks
 (Charter §6): merge the live state into the committed
 `scripts/.spec-surface-baseline.json`, scoped to the Specs named, and
 `--prune`.
 
-Doctor Story 83.4 (DOCTOR-CAP-59, DOCTOR-CAP-88): after the move to BMAD v7
-each Spec is folded into its initiative ticket, which keeps `surface` and
-`surface-drift-exclude` as mappings by Spec slug. This script no longer
-restates the source's reader: it imports it (`chain.spec_surface_state`,
-through the store adapter), so the stamp and the verdict cannot read a
-surface two ways. It therefore runs where `pyforge.doctor` imports (`pixi run
--e pyforge-guild python scripts/spec_surface_check.py ...`); the checkout's
-own `pyforge-core` and `pyforge-doctor` sources are put first on `sys.path`.
+Doctor Story 83.4 (DOCTOR-CAP-59, DOCTOR-CAP-88): each Spec is folded into
+its initiative ticket, which keeps `surface` and `surface-drift-exclude` as
+mappings by Spec slug. This script does not restate the source's reader: it
+imports it (`chain.spec_surface_state`, through the store adapter), so the
+stamp and the verdict cannot read a surface two ways. It therefore runs where
+`pyforge.doctor` imports (`pixi run -e pyforge-guild python
+scripts/spec_surface_check.py ...`); the checkout's own `pyforge-core` and
+`pyforge-doctor` sources are put first on `sys.path`.
 A Spec is keyed `<initiative>/<spec slug>` (`doctor/pyforge-doctor`,
 `marshal/pyforge-core`, `guild/pyforge-charter`), and `--spec`, `--accept`
 and `--prune` take that key. Drift is reconciled by a `Surface reconcile`
@@ -531,11 +529,11 @@ def main() -> int:
 
     if not args.write_baseline:
         print(
-            "this script no longer computes the coverage/drift verdict -- run "
+            "this script does not compute the coverage/drift verdict -- run "
             "`python -m pyforge.doctor.sources spec-surface` for that. Pass "
             "--write-baseline [--spec INITIATIVE/SLUG ...] to stamp the baseline after a "
             "spec reconciliation, or --prune to remove the entries of Specs "
-            "that no longer exist.",
+            "that do not exist.",
             file=sys.stderr,
         )
         return 2

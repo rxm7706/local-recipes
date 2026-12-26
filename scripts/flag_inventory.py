@@ -623,7 +623,7 @@ def flag_cell(
             reasons.append(f"key {', '.join(unretired)} not in tree")
         retiring = sorted({story_key(retired[k]) for k in missing if k in retired})
         if retiring:
-            reasons.append(f"retired by {', '.join(retiring)}")
+            reasons.append(f"retiring story {', '.join(retiring)}")
         return f"{NO_FLAG} ({'; '.join(reasons)})"
     return NO_FLAG
 

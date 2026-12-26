@@ -369,10 +369,9 @@ def test_canonical_python_min_pin_degrades_to_a_usable_python_name(tmp_path):
 
 
 def test_range_specifier_withholds_as_range_only_not_no_version(tmp_path):
-    """`classify_conda_specifier`'s computed withhold reason used to be
-    discarded at every conda call site, so a range-declared dep dishonestly
-    reported `no-version` (RANGE_ONLY was unreachable for conda
-    components)."""
+    """A conda call site keeps `classify_conda_specifier`'s computed
+    withhold reason, so a range-declared dep reports RANGE_ONLY and only a
+    bare dep reports NO_VERSION."""
     body = "requirements:\n  run:\n    - numpy >=1.20\n"
     path = write_recipe(tmp_path, body)
     (ranged,) = _extractor().extract(path, MANIFEST)

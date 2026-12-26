@@ -64,7 +64,7 @@ _NET_NEW_STATUSES = frozenset(
 
 _RETIRED_WORKBOOK_FLAG = "--analysis-" "xlsx"
 _RETIRED_WORKBOOK_MSG = (
-    "retired by Story 23.9 — use --live-catalog and the Atlas exports at "
+    "not supported (Story 23.9) — use --live-catalog and the Atlas exports at "
     f"{_VERIFIED_PACKAGES_REL} + {_AOSS_QUEUE_REL} under PYFORGE_ATLAS_DATA_ROOT"
 )
 
@@ -282,7 +282,7 @@ def build_parser() -> argparse.ArgumentParser:
         type=Path,
         default=None,
         dest="analysis_xlsx",
-        help="Retired by Story 23.9 — exits 2 with a pointer to --live-catalog.",
+        help="Not supported (Story 23.9) — exits 2 with a pointer to --live-catalog.",
     )
     parser.add_argument(
         "--live-catalog",

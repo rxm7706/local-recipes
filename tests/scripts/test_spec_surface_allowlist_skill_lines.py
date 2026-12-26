@@ -1,12 +1,11 @@
-"""Steward Story 164.11 (STEWRD-CAP-191): the spec-surface allowlist's skill lines after the move of Story 164.9.
+"""Steward Story 164.11 (STEWRD-CAP-191): the spec-surface allowlist's skill lines.
 
 Every skill is a real folder under ``.agents/skills/``; ``.claude/skills/`` and ``.devin/skills/`` hold one link per
 skill, which skill-lock-check's layout check holds, so the links are allowlisted and never governed. A skill no Spec's
-surface claims is allowlisted under ``.agents/skills/**``, as under ``.claude/**`` before the move, and only while one
-exists: once every skill folder is claimed, the line matches nothing and spec-surface reports it ``stale-allowlist``
-(wave 2 of the BMAD v7 move: the guild's and the stations' initiative tickets now claim every skill folder, so the
-line was dropped, and this file's old rule, that the line is always present, contradicted the detector). No line
-names a path below a harness link, where git tracks nothing.
+surface claims is allowlisted under ``.agents/skills/**``, and only while one exists: once every skill folder is
+claimed, the line matches nothing and spec-surface reports it ``stale-allowlist``. The guild's and the stations'
+initiative tickets claim every skill folder, so the allowlist holds no ``.agents/skills/**`` line. No line names a
+path below a harness link, where git tracks nothing.
 
 The claim half reads the Specs' surfaces through ``pyforge.doctor``'s own reader, which needs PyYAML, so that one test
 skips in ``pyforge-ci`` (stdlib-only) and runs in ``scripts-lib-test`` (``pyforge-guild``), where this file is listed in

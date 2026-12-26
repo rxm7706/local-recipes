@@ -154,8 +154,8 @@ def _known_project_slugs() -> set[str]:
     an EXISTENCE-only scan (no Tier-3 file CONTENT read, unlike
     ``_live_state()``'s ``_anonymous()`` call per project).
 
-    This is the set whose counts can be MEASURED. It is no longer the set
-    that may be NAMED -- see ``_stampable_project_slugs``."""
+    This is the set whose counts can be MEASURED. It is not the set that may
+    be NAMED -- see ``_stampable_project_slugs``."""
     return {store.project_slug(station) for station in _stations() if _tier3(station).is_file()}
 
 
@@ -189,15 +189,15 @@ def _stampable_project_slugs() -> set[str]:
     """The union of the discoverable projects and the committed baseline's
     own keys -- every slug ``--project`` may name (DW-FU-7-2-2).
 
-    Validating against ``_known_project_slugs()`` alone made a stale-high
-    baseline entry UNFIXABLE, which is the one thing a baseline must never
-    be: the entry grandfathers that many anonymous Tier-3 entries, so a
-    count left high after the Tier-3 file shrank or was removed silently
-    exempts new entries from ever being named. Yet the only way to lower it
-    -- stamping the project -- was refused as an "unknown project" precisely
-    BECAUSE the Tier-3 file was gone. A slug in the baseline, or a project
-    directory on disk, is a slug that can be stamped; a missing Tier-3 file
-    means a live count of zero, not an unknown project."""
+    Validating against ``_known_project_slugs()`` alone would make a
+    stale-high baseline entry UNFIXABLE, which is the one thing a baseline
+    must never be: the entry grandfathers that many anonymous Tier-3 entries,
+    so a count left high after the Tier-3 file shrinks or is deleted silently
+    exempts new entries from ever being named, and the only way to lower it
+    -- stamping the project -- would be refused as an "unknown project"
+    precisely BECAUSE the Tier-3 file is gone. A slug in the baseline, or a
+    project directory on disk, is a slug that can be stamped; a missing
+    Tier-3 file means a live count of zero, not an unknown project."""
     return _discovered_project_slugs() | _baseline_slugs_tolerant()
 
 

@@ -160,7 +160,7 @@ env:
 
 concurrency:
   group: platform-ci-${{ github.ref }}
-  # Only cancel superseded PR runs -- never a push:main run, so main always
+  # Only cancel a PR run that a newer push replaces -- never a push:main run, so main always
   # keeps one full, uncancelled CI result per commit to bisect against.
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
@@ -818,12 +818,11 @@ jobs:
       #
       # `/app` ITSELF is asserted non-writable for a different reason. On
       # POSIX, the right to unlink or rename an entry comes from the
-      # DIRECTORY, not the file -- so an image that
-      # sets `$HOME=/app` and makes `/app` group-0-writable lets the runtime user
-      # `rm /app/entrypoint.sh` and `mv /app/config`, i.e. replace the very
-      # script the next start executes. Nothing in this job could see it. That
-      # is why `$HOME` is now the dedicated `/app/.home`, and why this asserts
-      # the containing directory stayed 0755 root:root.
+      # DIRECTORY, not the file -- so a `$HOME=/app` with `/app`
+      # group-0-writable would let the runtime user `rm /app/entrypoint.sh`
+      # and `mv /app/config`, i.e. replace the very script the next start
+      # executes. That is why `$HOME` is the dedicated `/app/.home`, and why
+      # this asserts the containing directory stayed 0755 root:root.
       #
       # Each negative probe requires the target to EXIST first: `touch` on a
       # missing directory fails with ENOENT exactly like it fails with EACCES,

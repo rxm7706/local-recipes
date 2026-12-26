@@ -59,7 +59,7 @@ class FleetRepo(models.Model):
     default_branch = models.CharField(max_length=255, default="main")
     clone_url = models.CharField(max_length=1024)
     archived = models.BooleanField(default=False)
-    # False once a complete inventory listing no longer names the repo (deleted, renamed
+    # False once a complete inventory listing does not name the repo (deleted, renamed
     # or transferred upstream): the row and its scans are kept, the fleet run leaves it
     # out, and a listing that names it again sets it back to True (EGM S54).
     active = models.BooleanField(default=True)

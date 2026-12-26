@@ -10,7 +10,7 @@ default mode, ``claude-md-or-agents-md``, *stays out of any project that has a
 a nested ``AGENTS.md`` (``src/shared/packages/pyforge-atlas/AGENTS.md``) ever
 reach Claude Code. The option lives in the OPERATOR's settings
 (``~/.claude/settings.json`` → ``pluginConfigs."agents-md@builtin".options``,
-legacy key ``projectInstructions``) or in ``--settings`` -- never in the
+or the top-level key ``projectInstructions``) or in ``--settings`` -- never in the
 project's ``.claude/settings.json``, which is why this is a host check and not
 a repo one. Marshal pins it for dispatched sessions (Story 46.11); this script
 tells the operator about their own interactive sessions.
@@ -45,7 +45,7 @@ from pathlib import Path
 MIN_VERSION = (2, 1, 277)
 PINNED_MODE = "claude-md-and-agents-md"
 PLUGIN_KEY = "agents-md@builtin"
-#: The legacy `projectInstructions` spellings the mod still honours.
+#: The `projectInstructions` spellings the mod honours, each with the `instructionFiles` mode it means.
 LEGACY_MODES = {
     "none": "managed-only",
     "claude": "claude-md",

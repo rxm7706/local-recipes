@@ -149,10 +149,10 @@ def test_discover_fails_closed_on_a_pyproject_directory(tmp_path):
 def test_discover_fails_closed_on_a_file_target(tmp_path):
     """<file>/pyproject.toml stats NotADirectoryError. The CLI's gate
     proved a directory at scan start, so ENOTDIR at discovery time means
-    the target was REPLACED by a file mid-scan (TOCTOU) — or a direct API
+    a file REPLACED the target mid-scan (TOCTOU) — or a direct API
     caller passed a file. Either way: FAIL CLOSED, never 'no manifest' →
-    exit 0 (this was previously read as genuine absence, the exact TOCTOU
-    false green the module docstring forbids)."""
+    exit 0 (reading it as genuine absence is the exact TOCTOU false green
+    the module docstring forbids)."""
     file_target = tmp_path / "somefile"
     file_target.write_text("", encoding="utf-8")
     with pytest.raises(OSError, match="not a directory"):

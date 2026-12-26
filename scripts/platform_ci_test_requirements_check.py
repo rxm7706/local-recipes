@@ -71,13 +71,13 @@ def main() -> int:
     parser.add_argument(
         "--fix",
         action="store_true",
-        help="removed in Story 16.1 — requirements no longer drive pixi (always errors)",
+        help="not supported (Story 16.1) — requirements do not drive pixi (always errors)",
     )
     args = parser.parse_args()
 
     if args.fix:
         msg = (
-            "platform-ci-test-requirements-check: --fix was removed in steward Story 16.1; "
+            "platform-ci-test-requirements-check: --fix is not supported (steward Story 16.1); "
             "edit [feature.platform-ci-test.dependencies] in pixi.toml directly, "
             "then run `pixi lock`."
         )

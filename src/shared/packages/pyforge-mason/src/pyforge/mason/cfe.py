@@ -421,7 +421,7 @@ def run_streamed(
     For anti-deadlock reasons, a `stderr_sink` that raises (the common real
     case: `mason ... 2>&1 | head -5`, where the downstream reader exits and
     every later write is a `BrokenPipeError`) does NOT stop the reader -- it
-    keeps consuming the pipe to EOF and discards what it can no longer
+    keeps consuming the pipe to EOF and discards what it cannot
     deliver. Abandoning the pipe on the first sink failure would leave
     nothing draining stderr, so the child would block on its next write once
     the ~64KB pipe buffer filled and then be SIGKILLed when `timeout`

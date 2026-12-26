@@ -8,7 +8,7 @@ Not itself a pixi task or a detector -- no ``DETECTOR`` marker, no
 ``_check.py`` suffix, so ``scripts/detectors.py``'s ``discover()`` never
 scans it (mirrors ``docs_map_render.py``'s own plain-mutator status). The
 pieces genuinely shared across all of them: the ``derived_at``/
-``tree`` stamp (herald ``facts.yaml``'s shape, ported from
+``tree`` stamp (herald ``facts.yaml``'s shape, the same as
 ``scripts/deck_facts.py``'s own ``head_info``), a minimal frontmatter
 reader, and the write+stamp+``--check`` plumbing every generator's
 ``main()`` drives identically.

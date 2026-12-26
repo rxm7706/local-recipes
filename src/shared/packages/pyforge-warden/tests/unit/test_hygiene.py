@@ -496,8 +496,8 @@ def test_frontdoor_excludes_pep440_invalid_lines_that_would_crash_deptry(
     run (exit 1, no output file -- verified live against deptry 0.25.x) on
     the first invalid line. A conda-legal but PEP-440-illegal exact version
     (``1.20rc1x``) and a PEP-508-illegal trailing-hyphen name both pass the
-    charset-only safe-token guard, so they used to be written raw and take
-    the ENTIRE hygiene axis down with them."""
+    charset-only safe-token guard; written raw, they would take the ENTIRE
+    hygiene axis down with them."""
     from pyforge.warden.inventory import PypiIdentity
 
     bad_version = component_factory(

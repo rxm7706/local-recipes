@@ -2777,9 +2777,9 @@ def test_dw_134_2_1_a_foreign_push_is_denied_beside_a_redirection(fake_worktree:
 
 
 def test_a_failed_import_exits_2_naming_the_hook_and_the_module(tmp_path: Path) -> None:
-    """steward Story 155.2 (STEWRD-CAP-165, amended 2026-11-29; ruling D18): an interpreter that cannot
-    import ``tomllib`` (anything before 3.11) stopped every denial silently: the import ran before the guarded entry, so
-    the hook exited 1, which Claude Code reads as non-blocking. It now exits 2 with one line naming itself and the module.
+    """steward Story 155.2 (STEWRD-CAP-165; ruling D18): on an interpreter that cannot import ``tomllib`` (anything
+    before 3.11) the hook exits 2 with one line naming itself and the module. An import outside the guarded entry would
+    exit 1, which Claude Code reads as non-blocking, and stop every denial silently.
     The failed import is forced with a ``tomllib`` that raises, first on ``PYTHONPATH``."""
     shadow = tmp_path / "shadow"
     shadow.mkdir()
@@ -2808,7 +2808,7 @@ def test_155_5_prefixed_gh_pr_merge_admin_denied(fake_repo: Path, prefix_id: str
 
 
 # --------------------------------------------------------------------------
-# steward Story 156.5 (STEWRD-CAP-165, amended 2026-11-29): Cursor's before-tool events and the payload
+# steward Story 156.5 (STEWRD-CAP-165): Cursor's before-tool events and the payload
 # Cursor sends to the hooks it imports from .claude/settings.json, from captured payloads; an unknown payload on a
 # gated tool fails closed.
 # --------------------------------------------------------------------------
@@ -3475,7 +3475,7 @@ def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed
 
 
 # --------------------------------------------------------------------------
-# steward Story 158.1 (STEWRD-CAP-165, amended 2026-11-30): the MCP rule reads a conda_forge_server
+# steward Story 158.1 (STEWRD-CAP-165): the MCP rule reads a conda_forge_server
 # submission tool in every harness spelling and under any server-name prefix, through main(), in every envelope:
 # Claude's PreToolUse, Cursor's preToolUse and Cursor's beforeMCPExecution (findings B7 and M14).
 # --------------------------------------------------------------------------
@@ -3580,7 +3580,7 @@ def test_158_1_cursor_pretooluse_matcher_reaches_every_cursor_spelling() -> None
 
 
 # --------------------------------------------------------------------------
-# steward Story 158.2 (STEWRD-CAP-165, amended 2026-11-30): Antigravity's PreToolUse payload, captured
+# steward Story 158.2 (STEWRD-CAP-165): Antigravity's PreToolUse payload, captured
 # from agy 1.5.22 into tests/scripts/fixtures/antigravity_hooks/ (the tool is `toolCall.name` with `toolCall.args`,
 # beside `hookEventName`, `cwd` and `workspacePaths`), read by the same script; a deny is agy's
 # `{"decision": "deny", "reason": ...}` on stdout. Same node shape as Story 157.3's: the hook through `_hook_child`, no
@@ -3913,7 +3913,7 @@ def test_158_6_final_review_m1_unexpanded_operand_naming_no_root_stays_allowed(
 
 
 # --------------------------------------------------------------------------
-# steward Story 158.7 (STEWRD-CAP-165, as amended 2026-11-30 under rulings D57, D61 and D62): cursor-agent
+# steward Story 158.7 (STEWRD-CAP-165; rulings D57, D61 and D62): cursor-agent
 # 2026.10.22 showed the agent only its own fixed text for an MCP call a hook refused (2026.12.02 shows the hook's reason
 # as well), so the hook's reason for the live submission is read by replaying the payload Cursor actually sent, captured live by a throwaway hook entry, beside the control call
 # (`dry_run: true`) the hook allows. Each payload is matched to its tool call in the kept probe stream.

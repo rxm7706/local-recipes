@@ -29,10 +29,10 @@ Verdicts, in priority order (first match wins):
               live agent lock, a worktree with a live process cwd inside it,
               or an unmerged story that is not ledger-``done``.
   STALE-LOCK  locked worktree whose lock names a dead pid or a pid whose start
-              time no longer matches the lock (merged/unmerged evidence in the
+              time does not match the lock (merged/unmerged evidence in the
               reason). Merged STALE-LOCK worktrees are removable on ``--execute``;
               unmerged ones downgrade to INSPECT until preserve exists (87.8).
-  PRUNE       registered path no longer exists -> ``git worktree prune``.
+  PRUNE       registered path does not exist -> ``git worktree prune``.
   DELETE      clean tree AND HEAD is an ancestor of main; or unmerged commits
               whose story is ledger-``done`` AND the branch is on origin; or
               the only dirt is untracked files / lock+manifest churn on a
@@ -427,7 +427,7 @@ def verdict_for(wt: Worktree, *, lookup: ProcessStartLookup = _default_process_s
     if wt.category in ("primary", "loop-home"):
         return "KEEP", f"{wt.category}: never swept"
     if wt.prunable or not wt.exists:
-        return "PRUNE", "registered path no longer exists"
+        return "PRUNE", "registered path does not exist"
     if wt.locked:
         live = lock_is_live(wt.lock_reason, lookup)
         if live is None or live:
