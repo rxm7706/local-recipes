@@ -2649,6 +2649,7 @@ Epic is held for the v7 execution branch. The decisions the move will change are
 changes each one amends it in its own render:
 
 - **AD-23 and AD-38** (story identity; a resolved feed reports its own completeness): a story is its station and
+  its ticket reference, the old key is the entry's `ledger_key`, and the feed is the ticket tree (Story 139.4).
 - **AD-72** (`tickets.toml` is the single canonical story source per station): the canonical source becomes the
   station's initiative in the ticket tree (Story 139.14).
 - **AD-29 and AD-42** (promotion is durable off the disposable ref; shared writes serialize at the integration

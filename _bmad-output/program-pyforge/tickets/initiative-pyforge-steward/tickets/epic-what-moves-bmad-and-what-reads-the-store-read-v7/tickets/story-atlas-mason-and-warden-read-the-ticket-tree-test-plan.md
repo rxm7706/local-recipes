@@ -234,11 +234,14 @@ checkout. The lead session had the fix made on the same lane by a fix session (`
 test, a dashboard-controls test that fails when `DESIGN.md` is missing instead of skipping its 42 tests, and the warden
 how-to. The narrow re-review passed it, so `review_loop_iteration` is 2.
 
-Measures, as the reviewers took them. First round: the 28 atlas, 21 (22) mason and 90 warden live repairs are
-re-points or derivations, with no test weakened beyond F1; the personas, the design-thinking test (decision 4), the
-`retro(cfe):` commit and the workflow rows are sound; the baseline's 64 entries each carry a reason; about 20 mutants;
-the atlas, mason and warden suites exit 0; steward package half 1 failing id and live half 99, no new id; the ratchets
-and gates the same.
+Measures, as the reviewers took them. First round: the 28 atlas, 21 (22) mason and 90 warden live repairs are re-points
+or derivations, with no test weakened beyond F1; the personas, the design-thinking test (decision 4), the `retro(cfe):`
+commit and the workflow rows are sound; the baseline's 64 entries each carry a reason; about 20 mutants; the atlas, mason
+and warden suites exit 0; steward package half 1 failing id and live half 99, no new id; the ratchets and gates the same.
+Re-review: the F1 mutants A (status line removed) 3 red, B (Story deleted) 4, C (`ledger_key` doubled) 4 and D (a done Story
+reopened) 2; the atlas live half in a depth-2 clone has 0 failures and its second skip is honest; the dashboard-controls
+test fails loudly without `DESIGN.md`; the guard is ok; the fixer was right on the review's count of twelve snippet
+entries (the baseline held eight with that reason, and the three mason `SKILL.md` entries make eleven).
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):

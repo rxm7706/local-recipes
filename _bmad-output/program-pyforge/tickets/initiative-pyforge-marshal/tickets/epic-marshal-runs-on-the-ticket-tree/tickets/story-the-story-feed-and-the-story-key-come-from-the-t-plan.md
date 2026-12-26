@@ -55,11 +55,18 @@ deferred:
 
 ## Intent
 
+After the conversion neither file is where marshal reads it: each station's stories are tickets of its initiative,
+each keeping its old ledger key as `ledger_key`, and a reference such as `1.1` exists in every station's initiative,
+so a reference read without its station is ambiguous.
 
-A story is its station and its reference (`<station>:<epic>.<entry>` where one string carries both). The set a drain
-may start is the script's `ready_to_start`, narrowed to tickets whose every prerequisite is `done`; each startable
-ticket's `surface` and `difficulty` are read from its story file's frontmatter, and one that declares no `surface` is
-named and not started. The pre-launch predicates take their keys and text from the same feed. Tests first, red.
+**Approach:** when a station's initiative folder exists, the drain's feed is `pyforge.core.ticket_tree`: `status`
+gives every ticket's status and `after`, `next_tickets` gives the script's build order and its groups, and
+`read_statuses` with `ledger_keys` gives the reader's rows and the old keys without a process. A story is its station and
+its reference (`<station>:<epic>.<entry>` where one string carries both). The set a drain may start is the script's
+`ready_to_start`, narrowed to tickets whose every prerequisite is `done`; each startable ticket's `surface` and
+`difficulty` are read from its story file's frontmatter, and one that declares no `surface` is named and not started.
+Skip policies and order overrides resolve their keys through `ledger_key` or take the new form. The pre-launch
+predicates take their keys and text from the same feed. Tests first, red.
 
 Ledger key: `139-4-the-story-feed-and-the-story-key-come-from-the-ticket-tree`. Type / Effort / Deps: chore / L /
 S-139.1, S-139.3 (both built and under review; on this lane's provisional base `b04c01cc82`). Flag: none (a chore).
@@ -102,6 +109,8 @@ S-139.1, S-139.3 (both built and under review; on this lane's provisional base `
 
 ### Living CAP citations
 
+- spec-pyforge-marshal:MARSHL-CAP-307 (ready 2026-12-06, re-derived 2026-12-07): the feed, the key, `ledger_key`, the narrowed
+  start set, the declared surface, skip policies and order overrides.
 - spec-pyforge-marshal:MARSHL-CAP-187 and MARSHL-CAP-274 (realized): the drain's queue and `drain --plan`. AD-23 and AD-38 amended
   by this change (text handed back); no other AD moves.
 
@@ -177,6 +186,11 @@ new none, repaired none. 22 package ids and 13 live ids added, all passing; none
 
 **For the lead:**
 
+1. AD-23 (architecture file, `### AD-23`, end of its *Rule* bullet), proposed: "*(Amended 2026-12-12, marshal Story
+   139.4, MARSHL-CAP-307:)* after the move a story is a ticket of its station's initiative and its key is the pair
+   `<station>:<epic>.<entry>` (`identity.TicketKey`); `identity.parse_ticket_key` takes only that form, and a reference
+   is never resolved without its station. An old ledger key resolves only through the initiative's `ledger_key`, never by
+   normalizing its numeric prefix. `<epic>.<entry>` keeps this rule's grammar, its suffix included."
 2. AD-38 (`### AD-38`, end of its *Rule* bullet), proposed: "*(Amended 2026-12-12, marshal Story 139.4:)* on the
    ticket tree `M` is the number of rows the reader (`pyforge.core.ticket_tree.read_statuses`) gives for the
    initiative, counted before any key is parsed; each record the script's rows and the reader's rows do not both

@@ -4028,17 +4028,14 @@ that builds one of them reads `done` in the store, on the execution branch of th
 
 #### FR-257: A story key names its initiative, and the story feed is the ticket tree ← MARSHL-CAP-307
 From the cutover to BMAD v7 marshal reads which stories exist, their order and their status from a station's
-initiative, through the core reader, and never from `tickets.toml`, a sprint feed or the ledger twin. A drain may
-start what `tickets.py next` lists as `ready_to_start`, narrowed to prerequisites that are `done`. **2026-12-07
-(operator rulings (ag): 'Story file frontmatter (Recommended)' and (ai): 'A ninth initiative (Recommended)'; built
-2026-12-12, Story 139.4):** a drain reads a startable ticket's `surface` and `difficulty` from its story file's
-frontmatter, and names and does not start a ticket whose story file declares no surface; the live-tree test covers
-each initiative the core resolver names, nine with the guild initiative, which may hold no entry. A checkout that
-holds no initiative folder for the station (a tree from before the cutover) keeps the ledger read until the Story that
-retires it, which Stories 139.5 and 139.6 did not retire: a marshal Story in Epic 139, to be minted on the execution
-branch at the wave's close, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py` (MARSHL-CAP-307 as
-amended 2026-12-12, a decision of the lead session; not the operator's words; `cli/dispatch.py:3172`); all eight
-stations hold an initiative folder, so the read never fires on the converted tree.
+initiative, through the core reader, and never from `tickets.toml`, a sprint feed or the ledger twin. A story is its
+station and its reference, written `<station>:<epic>.<entry>` where one string carries both; the key used before the
+cutover, the entry's `ledger_key`, still finds its ticket. A drain may start what `tickets.py next` lists as
+`ready_to_start`, narrowed to prerequisites that are `done`. **Consequences (testable):** two initiatives that both
+hold `1.1` resolve to two stories; an unknown `ledger_key` refuses with a registered finding; `marshal factory drain
+--plan` leaves out a ticket whose prerequisite is `built`; an entry the reader's rows lack is a completeness finding
+(Story 139.4).
+**2026-12-07 (operator rulings (ag): 'Story file frontmatter (Recommended)' and (ai): 'A ninth initiative (Recommended)'; built 2026-12-12, Story 139.4):** a drain reads a startable ticket's `surface` and `difficulty` from its story file's frontmatter, and names and does not start a ticket whose story file declares no surface; the live-tree test covers each initiative the core resolver names, nine with the guild initiative, which may hold no entry. A checkout that holds no initiative folder for the station (a tree from before the cutover) keeps the ledger read until the Story that retires it, which Stories 139.5 and 139.6 did not retire: a marshal Story in Epic 139, to be minted on the execution branch at the wave's close, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py` (MARSHL-CAP-307 as amended 2026-12-12, a decision of the lead session; not the operator's words; `cli/dispatch.py:3172`); all eight stations hold an initiative folder, so the read never fires on the converted tree.
 
 #### FR-258: A dependency on another station's story holds a ticket back ← MARSHL-CAP-308
 A dependency on a ticket of another initiative, which v7 cannot write as `after`, is one line `needs:
@@ -4093,16 +4090,16 @@ pins (Story 139.1).
 **2026-12-07 (operator rulings (ah): 'Move into the store now', (ai): 'A ninth initiative (Recommended)' and (ae): 'Stays, add fresh-machine Story (Recommended)'; built 2026-12-12, Story 139.1):** the resolver answers the guild initiative by the name `guild` and lists the nine initiatives, the eight stations and then the guild, while the roster stays at eight; a station's Tier-3 folder stays where it is and may be absent, as on a fresh clone, so the resolver neither creates it nor raises for that, and it raises for `guild`, which has none.
 
 #### FR-264: One reader runs the ticket tree's own script ← spec-pyforge-core:CORE-CAP-17
-One module in the leaf reads the ticket tree in two ways. And it runs `tickets.py` (`status`, `next`, `find`, `trace`,
-`mark`), always with the project root and the folder passed, returns the JSON object it prints and raises a typed
-error on a non-zero exit; what the script judges, and the one write, stay the script's. **Consequences (testable):**
-each command's argv holds `--project-root` and the folder; exit 2 and exit 1 raise their own errors; in the `site`
-environment a script loads the module by path and reads a fixture tree's statuses; on the tracked store `status` exits
-0 for the program and for each of the eight stations, and the two reads give every ticket the same status (Story
-139.1). **2026-12-07 (operator ruling (ai): 'A ninth initiative (Recommended)'; built 2026-12-12, Story 139.1):**
-where a function takes a station it takes any name the resolver answers, the guild initiative among them; on the
-tracked store `status` exits 0 for each of the nine initiatives, and `find` resolves one reference in each initiative
-that holds an entry.
+One module in the leaf reads the ticket tree in two ways. It reads every ticket's status, and each entry's
+`ledger_key`, from the `tickets.toml` files and the plans' frontmatter with the standard library and no process, so a
+script that has neither `uv` nor an installed package (herald's page and deck scripts) loads it from the tree by
+path. And it runs `tickets.py` (`status`, `next`, `find`, `trace`, `mark`), always with the project root and the
+folder passed, returns the JSON object it prints and raises a typed error on a non-zero exit; what the script
+judges, and the one write, stay the script's. **Consequences (testable):** each command's argv holds
+`--project-root` and the folder; exit 2 and exit 1 raise their own errors; in the `site` environment a script loads
+the module by path and reads a fixture tree's statuses; on the tracked store `status` exits 0 for the program and
+for each of the eight stations, and the two reads give every ticket the same status (Story 139.1).
+**2026-12-07 (operator ruling (ai): 'A ninth initiative (Recommended)'; built 2026-12-12, Story 139.1):** where a function takes a station it takes any name the resolver answers, the guild initiative among them; on the tracked store `status` exits 0 for each of the nine initiatives, and `find` resolves one reference in each initiative that holds an entry.
 
 #### FR-265: The kit builds a ticket tree a test can read ← spec-pyforge-testing-charter:TEST-CAP-8
 The testing kit writes a small v7 store under a directory a test gives, with the statuses, prerequisites, notes and

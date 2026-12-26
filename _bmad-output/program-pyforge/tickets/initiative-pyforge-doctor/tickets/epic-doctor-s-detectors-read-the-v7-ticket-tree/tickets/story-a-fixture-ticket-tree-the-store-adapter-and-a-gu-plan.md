@@ -121,9 +121,12 @@ Flag: none, `flag-exempt: detector-or-gate`.
 
 ### Readings this Story makes
 
-1. Nothing else is public. The script's own calls (`tickets.py status` for Story 83.2's order flags, `trace` for Story
-   83.11) and an orphan plan (Story 83.2) are not handed out: the Story does not name them, and each is the later
-   Story's to add.
+1. **The adapter's public names.** The Story states what the adapter hands out, not the names, so the names are
+   this Story's: `StoreUnavailable`, `unevaluable`, `initiatives`, `initiative_folder`, `initiative_ticket` with
+   `InitiativeTicket` (and its `by_spec`) and `Requirement`, `epics` with `EpicTable`, `entries` with `EntryTicket`
+   (and its `ledger_key`), `deferred_work_ledger` and `tier3_folder`. Nothing else is public. The script's own calls
+   (`tickets.py status` for Story 83.2's order flags, `trace` for Story 83.11) and an orphan plan (Story 83.2) are not
+   handed out: the Story does not name them, and each is the later Story's to add.
 2. **Statuses are the core reader's.** An entry's status is the one `pyforge.core.ticket_tree.read_statuses` gives
    its reference. The core reader's row carries no file path, so the adapter joins an entry to its story file (the
    leaf whose frontmatter `id` is the entry's) and its plan (the file whose frontmatter `ticket` names the entry's id

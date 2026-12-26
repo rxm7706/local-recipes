@@ -108,6 +108,19 @@ Ledger key: `139-3-the-testing-kit-builds-a-ticket-tree-a-test-can-read`. Type /
 
 ## Acceptance Criteria
 
+**Given** the kit has five fixture families and none for a planning store, and the layout `tickets.py` accepts is
+written by hand nowhere in the estate's tests
+**When** `pyforge.testing_kit.ticket_store` writes, under a directory the test gives, the program file and its
+`tickets.toml`, one initiative for each name given (a station's or the guild's), epics, entries with a chosen
+`after`, `risk`, `notes` and `ledger_key`, story files with a chosen frontmatter (`surface`, `difficulty` and a flag
+block among its keys), and plans with a chosen `status` and frontmatter
+**Then** package-half unit tests hold the written layout by shape and import nothing but the kit and `pyforge-core`;
+a `live_tree` test runs the installed `tickets.py` on a built store through `pyforge.core.ticket_tree` and holds that
+`status` exits 0 for the program and each initiative, that `find` resolves each reference, and that a story file and
+a plan carrying `surface`, `difficulty` and a flag block do not make `status` fail
+**And** `contract.md` lists the builder and `test_public_contract.py` exits 0;
+`pixi run --frozen -e pyforge-testing-kit pyforge-testing-kit-test` exits 0; both marshal halves hold the one bar and
+`lint-types` exits 0
 
 **Commands (each verdict read from its exit code):**
 

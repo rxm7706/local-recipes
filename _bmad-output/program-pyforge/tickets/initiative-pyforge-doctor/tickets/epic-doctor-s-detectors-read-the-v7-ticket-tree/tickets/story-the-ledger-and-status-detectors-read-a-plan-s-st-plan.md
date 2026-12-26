@@ -104,8 +104,12 @@ holds no plan (every key is `absent-at-base`); they clear when the move merges. 
 tree gave `ledger-regression` 8 FAIL; `ledger-direction`, `marshal-durability` and `story-status` one cannot-evaluate
 WARN each; `status-body-consistency` OK.
 
-Removed, because a plan carries a story's status and never an epic's: the `epic-N` roll-up cases of
-`test_sources_ledger.py` (`test_a_new_story_reopening_its_done_epic_is_not_a_regression`,
+Restated where the record's shape moved: a finding's `project` is `pyforge-<station>` (the test fixtures named a
+folder `doctor`); `base_evidence` is `plans-at-base` (was `ledger-at-base`); a failed or undecodable read of the plans
+is the `ledger-unreadable` WARN (the `ls-tree` inventory before it); the non-ASCII case is a plan's name (the
+initiative folders are fixed); the feed's duplicate line is two entries carrying one `ledger_key`; the remedy restores
+the plans that left `done`. Removed, because a plan carries a story's status and never an epic's: the `epic-N` roll-up
+cases of `test_sources_ledger.py` (`test_a_new_story_reopening_its_done_epic_is_not_a_regression`,
 `test_a_done_epic_leaving_done_with_no_new_story_is_still_a_regression`,
 `test_a_new_story_already_done_does_not_reopen_its_epic`, `test_a_new_story_of_another_epic_does_not_reopen_this_one`,
 `test_a_deleted_epic_key_is_still_a_regression`,

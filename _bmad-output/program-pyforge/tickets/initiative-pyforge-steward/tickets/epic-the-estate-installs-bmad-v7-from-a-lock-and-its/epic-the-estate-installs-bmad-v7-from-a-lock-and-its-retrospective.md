@@ -31,6 +31,7 @@ No line of `AGENTS.md` was judged stale here, and none is proposed for it.
 
 ## Optional code follow-ups
 
+- Two findings of 164.20's review stay with no ledger row: a plan and a result file for one ticket that disagree, and a minted key equal to another entry's `ledger_key`.
 - 164.19's result file says this branch's copy of the Story and its entry "still says two"; both now say one item.
 
 ## Verdict

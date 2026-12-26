@@ -90,9 +90,12 @@ Built on `v7-w2-store`. The conversion was measured on scratch clones and on thi
 conversion commit is the script's output on the tree that holds this text.
 
 - Warden, the rehearsal's station: 38 epics and 103 entries (rehearsal 37 and 101).
-- **Verifier** (`--before` the commit before the conversion): exit 0 for every station, no finding. Superseded:
-  steward 87.2 is `dropped`, listed with its ledger row `blocked`; atlas 10.5 and mason 5.4 are each one `done`
-  ticket whose plan is the successor, both files named.
+- **Verifier** (`--before` the commit before the conversion): exit 0 for every station, no finding. Each ledger
+  key is one `ledger_key`; 93 entries have no story spec (atlas 2, doctor 18, herald 8, marshal 25, mason 2,
+  scribe 13, steward 23, warden 2); 287 `needs:` notes equal the archived Deps (atlas 8, doctor 70, herald 44,
+  marshal 41, mason 8, scribe 52, steward 58, warden 6); 1,025 plans listed with no trustworthy baseline; longest
+  path 200 characters (bound 200). Superseded: steward 87.2 is `dropped`, listed with its ledger row `blocked`;
+  atlas 10.5 and mason 5.4 are each one `done` ticket whose plan is the successor, both files named.
 - **`tickets.py status`** on `_bmad-output/program-pyforge`: exit 0, no problem; the guild initiative is present
   and holds no epic.
 - Every `location:` line of the eight deferral ledgers and of story `deferred:` entries is byte-identical.

@@ -21,6 +21,18 @@ context:
 warnings: []
 deferred:
   - summary: >-
+      `pyforge.core.ticket_tree.TicketRow` carries no `notes`, so marshal reads each entry's notes itself.
+    evidence: |-
+      TicketRow (ticket_tree.py:66) is ref, title, type, ledger_key, status, story, plan; the script's `status` and
+      `next` rows carry no notes either, and `find` costs about 10 s a ticket. `ticket_notes` in cli/dispatch.py
+      reads the breakdown files the script reads. A `notes` field on TicketRow would let both readers share one
+      parse; core is outside this Story's Surface.
+      At the close, 2026-12-12 (the lead session): a core Story that gives `TicketRow` its `notes` is queued for
+      the execution branch, so that marshal's `ticket_notes` can go.
+    location: >-
+      src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:66
+    severity: low
+  - summary: >-
       The strip of a note's surrounding whitespace in `is_needs_line` has no test: no case plants a `needs:` line
       with spaces before it.
     evidence: |-

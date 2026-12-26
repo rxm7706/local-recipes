@@ -67,6 +67,7 @@ AssertionError: the help names ['bmad-method', 'module-template', 'skill-forge']
 frontmatter is not closed:
 
 ```
+AssertionError: ["epic-the-coverage-gate-rule-is-enforced entry 1 (GATCOV-CAP-1): the cited plan's entry carries no ledger_key and no listed epic number to tie it to doctor Story 89.1"]
 AssertionError: []
 ```
 

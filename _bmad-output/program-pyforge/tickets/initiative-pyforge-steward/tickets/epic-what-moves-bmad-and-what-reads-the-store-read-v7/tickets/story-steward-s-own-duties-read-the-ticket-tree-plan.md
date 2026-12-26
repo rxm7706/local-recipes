@@ -20,6 +20,12 @@ context:
 warnings: []
 deferred:
   - summary: >-
+      Core's TicketRow carries no `after` and no description, so the ledger query reads each epic's `[[entry]]` table itself beside `ticket_tree.read_statuses`.
+    evidence: |-
+      2026-12-16, steward Story 165.5 build: `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` `TicketRow` (ref, title, type, ledger_key, status, story, plan); `sprint_ledger_query.py` `_breakdowns` reads the tables with tomllib. A core Story gives TicketRow `after` (marshal 139.5's hand-back asks for `notes` too).
+    location: src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:66
+    severity: low
+  - summary: >-
       Core's ticket tree runs the installed tickets.py at the root it is handed with bytecode on, leaving `_bmad/method/scripts/__pycache__/` in a live tree.
     evidence: |-
       2026-12-16, steward Story 165.5 build: a steward live run left `_bmad/method/scripts/__pycache__/frontmatter.cpython-314.pyc`, which failed `tests/unit/test_bmad_v7_conversion.py::test_two_runs_on_one_input_differ_in_no_byte`. Corrected 2026-12-16, fix lane `v7-w2-steward-g-fix2` (the first text blamed `tests/unit/test_sprint_ledger_query.py`): the writer is not found. `ticket_tree.read_statuses` starts no process, so the ledger query's live test never ran the script and its PYTHONDONTWRITEBYTECODE setenv was inert (the whole file leaves no `__pycache__` in `_bmad` with the line or without it). What was seen: `tests/unit/test_bmad_v7_conversion.py` run alone leaves `_bmad/method/scripts/__pycache__/`, and a bisect of its 64 tests puts the first write at the fifth, `test_a_superseded_story_spec_with_a_done_successor_is_one_done_ticket_whose_plan_is_the_successor`, which leaves it alone too; the process inside it that imports the live `frontmatter.py` is not pinned. Core's `ticket_tree._run` (`uv run` of the script, no `-B`) can write the same file for any caller that reaches it, so the core `-B` fix of the lead's decision (c) stands.

@@ -326,7 +326,7 @@ Doctor's merge-history sources never report a regression that is an artifact of 
 
 ## DOCTOR-CAP-79
 
-A merge subject that names a story by its *pre-rekey* key is attributed to the story's current key before `ledger-direction` judges it, exactly as `gather()` already does (Story 25.3), so a renumbered station never reads its own landed stories as `landed-but-unpromoted`.
+A merge subject that names a story by its *pre-rekey* key is attributed to the story's current key before `ledger-direction` judges it, exactly as `gather()` already does (Story 25.3), so a renumbered station never reads its own landed stories as `landed-but-unpromoted`. Amended 2026-12-06 (Epic 83, the move to BMAD v7): from the cutover a pre-migration key is attributed through the entry's `ledger_key`, beside the rekey maps, which move with the initiative folder (built 2026-12-12; Story 83.5).
 
 ## DOCTOR-CAP-80
 
