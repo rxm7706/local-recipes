@@ -13510,3 +13510,25 @@ So:
 Out of scope: how to remove the waits between products, which needs its own entry and Story; any change to a product's own documents, which its own session makes.
 
 No ticket line yet: the wording of the two levels is the lead session's reading until the operator confirms it, and `bmad-agent-po` adds the line then. Owner `spec-pyforge-steward`.
+
+## 2026-12-25 — The raised bar is written once, and every product follows it
+
+Both products' first releases were compared the same day with the shared page and with each other, and each plan was
+found short of the page and of the other product's plan.
+
+**The operator's words (2026-12-25).** Asked how much to fix before building, for each product in turn: "Everything
+listed". Asked how the session that builds may start Story builds: "Per release go-ahead", whose line read "One yes
+per release; it dispatches that release's Stories itself". Of the wording of the two levels: "Approve and merge". Then: "now that we have added - raised and made an equal bar - this needs to be added to the  shared page on planning a PyForge product - so that its recorded and followed by all products with consistency." And: "that work should be in this session which is for PyForge-Shared-Resuable-Products".
+
+So:
+
+- **The shared page says what every first release carries**, and gains two conditions before building starts: that list,
+  and a comparison by a reader who wrote none of the plan, with the operator choosing what to fix. The wording is the
+  lead session's and awaits the operator's word.
+- **One session holds the page** for all reusable products (the operator's words above).
+- **The ticket gains its line:** every product follows the page, builds no Story of its first release before the page's
+  level 1 holds, and no Story of a later release before that release's plan is revisited.
+
+Out of scope: each product's own documents, which its own session changes; how to remove the waits between products.
+
+Owner `spec-pyforge-steward` (the Constraints of this station's ticket).

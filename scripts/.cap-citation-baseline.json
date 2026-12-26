@@ -102,7 +102,7 @@
    "reason": "dated record cites an id its Spec never defined"
   },
   "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md cites fnr:CAP-6, which docs/foundry/capability-id-map.yaml lacks": {
-   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:660",
+   "at": "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:661",
    "reason": "dated record cites an id its Spec never defined"
   },
   "pyforge-steward: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-story-59-2-s-capability-is-re-homed-and-the-last/tickets/story-story-59-2-s-capability-is-re-homed-and-two-stor-plan.md cites spec-foundry-regenerate-not-fold CAP-7, which docs/foundry/capability-id-map.yaml lacks": {
