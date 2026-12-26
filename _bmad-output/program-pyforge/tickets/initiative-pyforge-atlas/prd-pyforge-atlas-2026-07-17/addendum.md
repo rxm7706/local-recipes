@@ -27,7 +27,7 @@ kill-test; the four 2026-07-16 research artifacts.
   ingest methods over artifacts.
 - Exit ramps: Dagster Components or Kedro's Prefect deployer (orchestration);
   Ibis-over-SQLite severability ramp for the D/G read surface (fallback, not
-  plan — building BSL on the legacy schema would ossify the retired store).
+  plan — building BSL on the `CFA` schema would ossify the retired store).
 - GX version ceiling: conda-forge 1.18.2 imports on py3.14 (live-verified);
   upstream `<3.14` from 1.19.0. Lesson encoded: verify constraints against
   the conda-forge build in the live env, not PyPI declarations.

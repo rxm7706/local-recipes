@@ -50,7 +50,7 @@ questions were resolved to the spec's § 11 recommended defaults (§ 8, § 9).
 factory: 23 cataloged pipeline phases build a database over the channel's
 feedstock population (19,726 at the spec's 2026-07-16 full-population run) —
 versions, downloads, maintainers, vulnerabilities, and readiness signals — read
-today through 28 bespoke CLIs and 23 atlas-relevant MCP tools. The legacy
+today through 28 bespoke CLIs and 23 atlas-relevant MCP tools. The `CFA`
 orchestrator demonstrably ships — but every new phase re-implements
 checkpointing, TTL gating, and backoff by hand; lineage lives in the
 developer's head; execution is observable only via stdout; and ad-hoc questions
@@ -142,7 +142,7 @@ reviews.
 - **conda_forge_atlas** — the conda-forge intelligence data layer under
   `.agents/skills/conda-forge-expert/`; today `conda_forge_atlas.db` (SQLite, schema
   v29) built by 23 cataloged phases.
-- **Phase** — a legacy pipeline stage (B → N conda-side incl. sub-phases,
+- **Phase** — a `CFA` pipeline stage (B → N conda-side incl. sub-phases,
   O–S PyPI intelligence, plus unregistered Phase I). Migrates to one or more
   **nodes**.
 - **Node** — a pure Kedro function with declared input/output **datasets**;
@@ -232,7 +232,7 @@ smoke.)
 
 #### FR-4: `phase_state` removed; resumability via runner + persisted Parquet ← ATLAS-CAP-3, ATLAS-CAP-7
 Checkpointing is Kedro-native; the bespoke `phase_state` table is deleted with
-the legacy orchestrator at B4 parity. (Stories A3, B4.)
+the `CFA` orchestrator at B4 parity. (Stories A3, B4.)
 - Consequence: an interrupted run resumes from persisted intermediates
   without a custom checkpoint table.
 
@@ -242,10 +242,10 @@ the legacy orchestrator at B4 parity. (Stories A3, B4.)
 One engine for analytical compute, graph traversal (recursive CTEs), and
 vector search (`vss`), reading partitioned Parquet natively. Sequencing: the
 Kedro path writes partitioned Parquet from Wave A (spec § 5.1) and B4 retires
-the legacy SQLite write path — Parquet/DuckDB is canonical throughout; F1 is
+the `CFA` SQLite write path — Parquet/DuckDB is canonical throughout; F1 is
 residue cleanup (migrate/delete any surface still reading legacy
 `conda_forge_atlas.db`) plus the benchmark. (Stories F1, F3.)
-- Consequence: no `sqlite3` import outside the retired legacy tree
+- Consequence: no `sqlite3` import outside the retired `CFA` tree
   (grep-gated).
 - Consequence: the attended F1 benchmark records warm-incremental (headline)
   AND cold-full wall-clock vs the 3–4 h network-bound baseline — evidence,
@@ -258,7 +258,7 @@ residue cleanup (migrate/delete any surface still reading legacy
 The Kedro DAG compiles to a Dagster repository; schedules encode the
 `guides/atlas-operations.md` cadence table; the three bootstrap profiles
 become named job configurations (profile defaults lose to explicit config);
-timeouts are **per-node** — the legacy 1800 s `conda_forge_atlas_core` cap that
+timeouts are **per-node** — the `CFA` 1800 s `conda_forge_atlas_core` cap that
 silently dropped Phases F/K/N is structurally impossible. `kedro-viz` gives
 the structural view (`pixi run viz`). `kedro-dagster` is **replaceable glue**
 (bus factor ≈ 1; Dagster under Prefect acquisition watch — Q2 re-verify at
@@ -385,7 +385,7 @@ mode is recorded as future option, not committed. Realizes UJ-4. (Story F4.)
 - Consequence: a policy breach (e.g. `max_critical=0` violated or a
   KEV-affecting-current hit) exits 1, error paths exit 2, Dagster halts, and
   an A2A alert fires — identical failure semantics to an FR-10 violation.
-- Consequence: `INVENTORY_MATCH_LEGACY_EXIT=1` restores the legacy codes for
+- Consequence: `INVENTORY_MATCH_LEGACY_EXIT=1` restores the inverted codes (0 pass, 2 policy violation, 1 error) for
   exactly one release; CI consumers otherwise see the frozen convention.
 
 ### 4.8 Portability (Wave G)
@@ -407,7 +407,7 @@ in-env** — adoption is wiring, not dependency addition; governing gates are
 the Python 3.14 floor, the known pins, and the `llms-full-check` drift gate.
 Air-gapped provisioning covers both routing layers: `.pixi/config.toml
 [pypi-config]` at install, and at run time the catalog-level `env_or` globals in
-`conf/base/globals.yml`, the successor to the legacy `_http.py` convention
+`conf/base/globals.yml`, the successor to conda-forge-expert's `_http.py` convention
 (re-derived 2026-11-05, EGM audit ATL-M-F1). The scaffolded project ships its own lean
 pixi env (worktree economics) and the `kedro-test` verify task. (Story A1.)
 - Consequence: the FR-15 stack resolves at its pins on Python 3.14;
@@ -622,7 +622,7 @@ gate) and AC-3's orchestration substance otherwise maps to no SM.
   FR-1, FR-2, FR-3, FR-10 (the load-bearing justification).
 - **SM-3 (Incremental re-materialization):** warm incremental refresh
   re-runs only affected nodes (affected-node re-run counts recorded) and
-  beats the legacy full-rebuild pattern on wall-clock; the pass threshold is
+  beats the `CFA` full-rebuild pattern on wall-clock; the pass threshold is
   fixed in the F1 story spec before the benchmark runs, and pass is
   adjudicated at the attended F1 boundary event against the recorded
   evidence — operator sign-off is the acceptance. Validates FR-5 (AC-7).
@@ -712,7 +712,7 @@ drains the question before dependent stories run.
   if authoring-time reads prove to need a standalone file. `g10_spelling`
   provenance + no-clobber survive regardless.
 - **Q7 — Basilisk landing point (gates B8).** Adopted default: build once as
-  Kedro nodes in Wave B; pull a legacy Phase U forward only if trendshift's
+  Kedro nodes in Wave B; pull a `CFA` Phase U forward only if trendshift's
   timeline leaves a pre-migration window where interim coverage matters.
 
 ## 9. Decisions & Assumptions (unattended intake)

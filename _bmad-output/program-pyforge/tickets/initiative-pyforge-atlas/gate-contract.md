@@ -31,7 +31,7 @@ them unchanged (`DW-atlas-46-1-4`).
 | `kedro-catalog-check` | `pyforge-atlas` | `tests/unit/catalog` | Wave A (Story A2) | The catalog resolves offline with stub credentials; **no inline IO** survives in package code; the import-direction ban holds; naming, layer, TTL, and path conventions hold; the per-pipeline dataset counts hold; the **27 endpoint override points** (19 legacy, 2 from Story 21.4, 5 from Story 23.1, 1 reserved) and **per-host credential scoping** are asserted |
 | `parity-diff` | `pyforge-atlas` | `tests/unit/parity` | Wave B (Story B1) | Each migrated node's output frame matches its captured legacy snapshot (fixture mode) |
 | `dagster-dryrun` | `pyforge-atlas` | `tests/unit/orchestration` | Wave C (Story C1) | Definitions build; schedules enumerate; jobs resolve; **each op carries its own timeout**; Phase P is admin-only; profile precedence holds |
-| `bsl-metric-check` | `pyforge-atlas` | `tests/unit/semantic` | Wave D (Story D1) | Each core metric, declared once as Ibis→DuckDB, answers as the legacy CLI did |
+| `bsl-metric-check` | `pyforge-atlas` | `tests/unit/semantic` | Wave D (Story D1) | Each core metric, declared once as Ibis→DuckDB, answers as the conda-forge-expert CLI did |
 | `dashboard-dryrun` | `pyforge-atlas` | `tests/integration/dashboard` | Wave D (Story D2) | The Vizro dashboard object builds offline (no server, no `.run()`) with each expected page at a stable id and title, its pages BSL-driven, the factory-status page carrying a build timestamp; the same suite runs a Playwright end-to-end and ARIA navigation check against a real local server, so it is loopback-only rather than server-free |
 | `vizro-ai-dryrun` | `pyforge-atlas` | `tests/unit/nl` | Wave D (Story D3) | The `query_vizro_ai` MCP tool is registered and, with no backend configured, returns the structured not-configured advisory: no network, no crash, no hard-coded public host |
 | `duckdb-singularity` | `pyforge-atlas` | `tests/unit/singularity` | Wave F (Story F1) | **No `sqlite3` read or write path** survives anywhere in the migrated surface, and the `duckdb-server` launch site is one |
@@ -100,7 +100,7 @@ Three things are deliberately attended and credentialed rather than automated:
 
 | Event | Why it stays attended |
 |---|---|
-| The B4 credentialed parity run | Retirement of the legacy orchestrator is earned against evidence a human signed, not asserted |
+| The B4 credentialed parity run | Retirement of the `CFA` orchestrator is earned against evidence a human signed, not asserted |
 | The cold-start benchmark | A performance claim needs a witness; the honest headline is incremental re-materialization, never a cold-start miracle |
 | Live service bring-ups | Each ships a seam that defaults safe; the contract is that the seam exists, not that a service is running |
 
@@ -109,7 +109,7 @@ raise the autonomy share — that trade converts a real guarantee into a number 
 
 > **None of these three has occurred as of 2026-07-27** (`AUD-ATLAS-047`, `AUD-ATLAS-049`).
 > The parity harness is fixture-green but the credentialed run and sign-off have not happened,
-> so the legacy orchestrator is **not** retired (`DW-B4-2`); the cold/warm benchmark has never
+> so the `CFA` orchestrator is **not** retired (`DW-B4-2`); the cold/warm benchmark has never
 > run (`DW-F1-1`); no live service has been brought up (`DW-C1-1`, `DW-G3`, `DW-H4`). The table
 > above lists what the events *are*, not what has been done — read it as outstanding work.
 

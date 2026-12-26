@@ -109,7 +109,7 @@ Re-validated against the live tree on branch `research/pyforge-comprehensive-ref
   AD-5). Three weeks post-ship, the migrated pipeline is **not yet the production data path** —
   legacy retirement is gated on the unrun credentialed parity chain (DW-B4-1/2), so the freshness
   signals operators actually consume today (`staleness-report`, `behind-upstream`) still come from
-  the legacy `conda_forge_atlas.db` TTL machinery. The comparison holds either way (the legacy layer's TTLs
+  `CFA`'s `conda_forge_atlas.db` TTL machinery. The comparison holds either way (the `CFA` layer's TTLs
   are also queryable), but the *migrated* freshness contract is unexercised in production — and one
   piece is contractually incomplete: the AD-13 staleness marker has **zero consumers** in
   `pipelines/` (DW-B5-4), so the migrated path can currently render an air-gapped empty vuln store
@@ -117,7 +117,7 @@ Re-validated against the live tree on branch `research/pyforge-comprehensive-ref
 - **The deps.dev stable-vs-alpha API-tier observation gained a concrete local referent:** Atlas now
   operates **two parallel MCP surfaces** (legacy `conda_forge_server.py` carrying 100% of real
   consumption — Doctor's four watch axes — and the migrated `pyforge.atlas.mcp` carrying 0%). The
-  companion report's recommendation (re-back the legacy tools' data layer rather than re-point
+  companion report's recommendation (re-back the `CFA` tools' data layer rather than re-point
   consumers) is the practical application of exactly the contract-stability discipline this
   section's deps.dev finding pointed at.
 - The open question on the Scorecard-style maintenance axis (data in Atlas, verdict in Warden)

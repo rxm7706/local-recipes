@@ -6,7 +6,7 @@ their failure modes fixture-pinned. This file is the per-signal catalog: which l
 became which node, what it reads and writes, and which behavioral contract binds the port.
 
 A signal is one measured fact about the conda-forge population. The kernel says *how many* and
-*under what rules*; without this table, "the legacy phases survive the port with their
+*under what rules*; without this table, "the `CFA` phases survive the port with their
 contracts intact" names no contract and can be neither reviewed nor refuted.
 
 Legacy citations are `CFA` = `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py`

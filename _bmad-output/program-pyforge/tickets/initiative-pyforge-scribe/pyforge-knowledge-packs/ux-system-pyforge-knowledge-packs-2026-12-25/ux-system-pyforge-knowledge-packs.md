@@ -156,7 +156,7 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `pin-not-in-record` | the registry names this pin and the record does not. | Add it to `verified-against`, or remove the block |
 | `snapshot-missing` | the registry names this snapshot and the pack holds no such file. | Restore the file, or remove the block |
 | `snapshot-not-in-registry` | the pack holds this snapshot and the registry does not name it. | Add a `[[pack.snapshot]]` block |
-| `gap-closed` | the known gap of `<since>` no longer matches any sighting. | Remove the `[[known-gap]]` row |
+| `gap-closed` | the known gap of `<since>` matches no sighting. | Remove the `[[known-gap]]` row |
 | `page-stale` | `<page>` differs from what the packs say (release Show, `pages --check`). | `pages` |
 | `pin-unmapped` | no reader says where this repository holds it. | Fill `reader`, `file` and `lookup`, or set `held = false` |
 
@@ -189,7 +189,7 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `no-pin` | the record names no version. | Name one in `verified-against` |
 | `no-held-pin` | the repository holds no pin of this pack, so nothing of it is judged. | Set at least one pin `held = true` |
 | `question-invalid` | question `<n>` lacks an `Answer:`, `Source:` or `Expect:` line, or its `Source:` names no heading. | Correct `questions.md` |
-| `expect-missing` | question `<n>` expects `<text>`, which the text under its heading no longer holds. | Correct the question or the snapshot |
+| `expect-missing` | question `<n>` expects `<text>`, which the text under its heading does not hold. | Correct the question or the snapshot |
 | `too-few-questions` | `<n>` questions; a pack needs ten. | Add questions, or keep the pack a draft |
 | `too-many-packs` | `<n>` packs, over the limit of `<max>`; join a family pack. | Join two packs |
 | `lone-short-snapshot` | one snapshot of `<n>` lines, under `<min>`; it joins a family pack. | Move it into a family pack |

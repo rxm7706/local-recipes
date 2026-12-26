@@ -477,9 +477,9 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
 - **2026-09-24 — Proposed: the ledger promotion is a human's job, every single landing.** Doctor's
   Epic 24 (24.1-24.3) landed three-for-three today, and 24.2 and 24.3 each needed the identical
   manual repair: `marshal factory dispatch`'s automated finalize left the tracked
-  `sprint-status-ledger.yaml` key at `backlog` after a genuinely-merged, review-passed story (24.2:
+  ledger key at `backlog` after a genuinely-merged, review-passed story (24.2:
   PR #1577 merged, spec `status: done`; 24.3: PR #1579 merged, spec `status: done`).
-  `sprint-ledger-sync --project doctor` refused both times — correctly — because the Tier-3 feed had
+  The hand ledger sync for doctor refused both times — correctly — because the Tier-3 feed had
   drifted stale on 13-14 *unrelated* keys (24.2's promotion: 13 keys; 24.3's, run afterward: 14,
   including `24-2` itself reading `done → backlog` in the feed again despite having just been
   repaired). Both times the fix was the identical three-step manual dance — `--repair-feed` to pull
@@ -489,7 +489,7 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   (silent-success ledger state, `dispatch_land_finalize` not writing what it should) in a new
   manifestation: it is not that finalize crashes or drops work — the dispatch completes cleanly, the
   PR merges, the spec reads `done` — it is that nothing durable records the promotion at the one
-  place (the Tier-3 feed) `sprint-ledger-sync`'s regression guard trusts, so the very next landing on
+  place (the Tier-3 feed) the hand ledger sync's regression guard trusts, so the very next landing on
   the *same station* inherits the drift and refuses too. Confirmed as a repeat, not a one-off, within
   a single session on the same station. **What it looks like when real:** a dispatched story that
   lands (PR merged, spec `status: done`) leaves the tracked ledger `done` with no further human
@@ -497,8 +497,8 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   keeps the Tier-3 feed current as part of landing, the same way it already keeps the tracked spec
   current. **The mechanism, sketched:** the regression guard's refusal is never wrong about the
   *fact* of drift — the tracked twin genuinely is more current than the feed on those 13-14 keys — so
-  the refusal itself should never require a human. The twin is the authoritative record (`sprint-
-  status-ledger.yaml`'s own header calls it exactly that) and `--repair-feed` already does nothing
+  the refusal itself should never require a human. The twin is the authoritative record (its
+  own header calls it exactly that) and `--repair-feed` already does nothing
   but pull the twin's `done` keys forward into the feed — a strictly safe, one-directional operation
   with no judgment call in it. `dispatch_land_finalize`'s own promotion attempt should retry with
   that repair automatically applied whenever the refusal names only keys *other than* the one it is
@@ -514,7 +514,7 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   journaled INTENT names the key) and the push died on the pre-push hook's timeout — CAP-277 / Story
   68.1. The automatic promotion never depended on the feed at all: it advances the landed key in the
   tracked twin directly and only warns about feed drift. Feed drift blocked only the *human*
-  fallback, `sprint-ledger-sync` (`scripts/promote_sprint_status.py`), whose regression guard refuses
+  fallback, the hand ledger sync, whose regression guard refuses
   a whole sync when the Tier-3 feed is stale on keys the operator is not promoting. **What it looks
   like when real now:** that hand sync repairs the unrelated drift itself — the same one-directional
   pull-forward `--repair-feed` does, only toward `done`, never touching a key the feed is promoting —
@@ -9760,10 +9760,9 @@ store and the deployed proof).
 
 A story landing on a loop-home's branch does not, by itself, make the
 dashboard or the tracked ledger show it as done. Two separate manual steps
-have to run afterward: `python3 scripts/promote_sprint_status.py` (copies the
-loop-home's live Tier-3 `tickets.toml` into the tracked
-`sprint-status-ledger.yaml`) and `Lane 1 /console/ (Guildhall generator retired)
---source sprint-status` (regenerates `data.js` from the current state).
+have to run afterward: the promotion script (copies the
+loop-home's live Tier-3 story feed into the tracked
+ledger) and the dashboard generator (regenerates `data.js` from the current state).
 Nothing enforces that either happens, and nothing reminds anyone they
 haven't — the dashboard just quietly keeps showing whatever story was
 in-flight the last time someone happened to run both.
@@ -9787,7 +9786,7 @@ remembering.
 - A story landing (merge commit appears on a loop-home's branch) is never
   more than one check-in cycle away from being reflected in both the tracked
   ledger and the dashboard — today it can silently sit stale indefinitely.
-- The recurring status check-in routine runs `promote_sprint_status.py` +
+- The recurring status check-in routine runs the promotion script +
   the dashboard regen as a standing step every time, not only when someone
   separately remembers to ask "does the dashboard match reality?"
 - Ideally this stops being a remembered step at all: a git hook, a
@@ -9804,8 +9803,8 @@ remembering.
 
 - Three live incidents this session, all the same shape: story lands on the
   loop-home branch, dashboard/tracked-ledger stay stale until a human
-  notices and asks. Fixed each time with `promote_sprint_status.py` +
-  `pyforge.doctor.sources.fleet_scan --source sprint-status` + a small
+  notices and asks. Fixed each time with the promotion script +
+  the dashboard generator + a small
   `maintenance` PR (PRs #236 [closed, superseded by later work before it
   merged], #240, and the inline fix folded into PR #237's own diff for the
   `8-5` case).
@@ -9828,7 +9827,7 @@ remembering.
 
 ### Non-goals
 
-- Not a request to change what `promote_sprint_status.py` or the dashboard
+- Not a request to change what the promotion script or the dashboard
   generator actually compute — both already do the right thing when run;
   the gap is entirely about *when* they run.
 
