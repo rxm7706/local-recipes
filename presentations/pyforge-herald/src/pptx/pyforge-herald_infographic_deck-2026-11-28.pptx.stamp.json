@@ -10,7 +10,7 @@
     "presentations/pyforge-herald/src/marp/pyforge-herald-infographic-2026-11-28.md": "ed49b206051c6193dbb9fa81c75d064ac4643942e4501822d8fe788cd2383ad7"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"
