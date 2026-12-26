@@ -11,4 +11,3 @@ Astro's content store (`node_modules/.astro/`) outlives a build in the same tree
 
 **How to apply:** Test a loader change by deleting a page and rebuilding in the same tree.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (2)

@@ -11,4 +11,3 @@ Every setup-pixi cache key carries pixi.lock's hash, and pull requests write no 
 
 **How to apply:** Measure a cache or environment-size change on the first PR after main has written its cache.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (6), archive/.claude/memory/feedback/traps-met-cutting-the-preflight-and-ci-time-2026-11-26-branc.md item (10)

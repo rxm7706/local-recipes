@@ -11,4 +11,3 @@ Herald's contract test sees an environment read only as `process.env.X`, `proces
 
 **How to apply:** Write the literal name so the test forces the contract row.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (5)

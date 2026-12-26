@@ -11,4 +11,3 @@ The runner's docker stores images in containerd and compresses every layer on ex
 
 **How to apply:** Check the image is neither pushed nor digest-recorded before changing its output.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (7)

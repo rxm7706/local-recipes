@@ -11,4 +11,3 @@ Instrumentation can cost more than the thing measured: hashing each build's fixt
 
 **How to apply:** `cp <file> <scratch>/<file>.orig` before adding probes.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (7)

@@ -11,4 +11,3 @@ An apostrophe inside a single-quoted `title:` in a story spec's frontmatter make
 
 **How to apply:** When flag-gate reports a story spec, parse its frontmatter with a YAML reader before adding a flag block.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-the-preflight-and-ci-time-2026-11-26-branc.md item (8), archive/.claude/memory/feedback/traps-met-renaming-and-then-removing-a-cli-spelling-2026-11.md item (6)

@@ -11,4 +11,3 @@ A detector's time alone is not its time inside detectors-ci: capability-effect t
 
 **How to apply:** Time the change in `pixi run -e pyforge-guild detectors-ci`, and compare finding lines.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-ci-and-preflight-lever.md item (2)

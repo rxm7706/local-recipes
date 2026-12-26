@@ -11,4 +11,3 @@ When a test guards how a mechanism is ordered or wired, run it against the real 
 
 **How to apply:** (1) For a gate over git state, create the commits, refs and fetch with real git in `tmp_path`; do not stub the scan the gate reads. (2) For a guard over a subprocess, exec the production fixture already on `PYTHONPATH` instead of a copy written in the test. (3) Prove the test once by breaking the real mechanism (empty it, reorder it) and watching it go red.
 
-**Source:** archive/.claude/memory/project/2026-10-01-marshal-story-79-1-dispatch-land-finalize-s-scan.md; archive/.claude/memory/project/mason-story-26-1-done-cfe-tests-stub-conda-smithy-maintainer.md

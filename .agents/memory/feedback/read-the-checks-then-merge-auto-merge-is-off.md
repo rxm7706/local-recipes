@@ -11,4 +11,3 @@ GitHub auto-merge is off on this repository, so the app's set_auto_merge cannot 
 
 **How to apply:** Never rely on auto-merge to hold a PR for CI.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (10)

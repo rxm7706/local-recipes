@@ -11,4 +11,3 @@ Any `pixi.toml` edit, a task description included, is shared surface. `pixi run 
 
 **How to apply:** 1. Run estate reconcile. 2. Run `pixi run -e pyforge-guild spec-surface-check`; for each Spec it names, append a 'Surface reconcile <date>: <full path> …' memlog line naming every path the stamp moved, including files the reconcile regenerated. 3. `git add`, then stamp that Spec scoped. 4. Repeat until spec-surface-check exits 0; a loop over its first drift line stamps them one at a time.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (5), archive/.claude/memory/feedback/traps-met-cutting-the-preflight-and-ci-time-2026-11-26-branc.md item (7), archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (6), archive/.claude/memory/feedback/traps-met-holding-the-platform-to-one-pixi-one-python-and-on.md item (11)

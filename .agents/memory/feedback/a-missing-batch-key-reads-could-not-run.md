@@ -11,4 +11,3 @@ When a caller reads a batch result keyed by name, a key the batch left out must 
 
 **How to apply:** Iterate over the expected names, not over the result's keys.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-the-chain-currency-sweep-scan-the-fleet-onc.md item (8)

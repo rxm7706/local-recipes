@@ -11,4 +11,3 @@ Astro empties the whole content store whenever its config changes; it hashes eve
 
 **How to apply:** Hash only the config that varies with build inputs into the cacheDir name.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (3)

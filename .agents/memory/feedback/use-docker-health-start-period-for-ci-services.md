@@ -11,4 +11,3 @@ A service's start wait is Docker's health interval: probed every 10 s, PostgreSQ
 
 **How to apply:** Use the same options on any new service container.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-platform-ci-s-service-wait-2026-11-27-pr-2.md item (2), item (3)

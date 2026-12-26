@@ -11,4 +11,3 @@ A byte-comparison test that names only a path cannot be traced after the fact. H
 
 **How to apply:** Put a bounded diff in the assertion message of every equality test over files.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (10)

@@ -11,4 +11,3 @@ Back-to-back full runs slow down as the machine throttles (the same setting took
 
 **How to apply:** Record setting, run order, wall and CPU for every benchmark run.
 
-**Source:** archive/.claude/memory/feedback/traps-met-benchmarking-the-preflight-s-core-planning-and-ref.md item (2), item (3), archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (6), archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (10), item (3), archive/.claude/memory/feedback/traps-met-sharding-platform-ci-s-test-job-and-building-the-l.md item (6)

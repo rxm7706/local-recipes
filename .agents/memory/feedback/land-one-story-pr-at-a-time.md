@@ -11,4 +11,3 @@ Concurrent landings collide on append-only memlogs, generated docs (`docs/how-to
 
 **How to apply:** Queue landings; start the next only after the previous ledger promotion is on main.
 
-**Source:** archive/.claude/memory/feedback/dispatch-landing-traps-learned-2026-10-07-nine-landings-in-o.md item (2), archive/.claude/memory/feedback/landing-traps-learned-2026-10-11-12-1-land-through-one-seria.md item (1)

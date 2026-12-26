@@ -11,4 +11,3 @@ Concurrent `pyforge-<station>-test` runs, or several agents running `pytest --co
 
 **How to apply:** Export COVERAGE_FILE=<scratch>/.coverage before any parallel coverage run.
 
-**Source:** archive/.claude/memory/feedback/traps-met-closing-eleven-defect-stories-across-eight-station.md item (7), archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (9)

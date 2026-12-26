@@ -23,8 +23,8 @@ rows:
       - prove-landed
     operator_gate: true
   probe:
-    # v7 writes no _bmad/_config/manifest.yaml: the applied core version is the
-    # core-tools skill's record (Story 165.3's reading).
+    # The applied core version is the core-tools skill's record (Story 165.3's
+    # reading).
     expect: locked-version
     path: .agents/skills/bmod-core-tools/bmod.toml
     key: bmod.version

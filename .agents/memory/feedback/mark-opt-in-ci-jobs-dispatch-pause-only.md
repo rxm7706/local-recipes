@@ -11,4 +11,3 @@ In `docs/governance/ci-surfaces.yaml` a job's default dispatch fragment renders 
 
 **How to apply:** After the change, run a bare `gh workflow run <workflow>` and confirm the opt-in jobs skip.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (9)

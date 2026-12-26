@@ -11,4 +11,3 @@ When regenerating `docs/governance/preflight-budgets.toml` from journals, a red 
 
 **How to apply:** Parse the regenerated TOML before committing it.
 
-**Source:** archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (11)

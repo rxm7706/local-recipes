@@ -11,4 +11,3 @@ Runner noise is large: the same files gave steward's third shard 77 s on one run
 
 **How to apply:** Compare medians of several runs per shard.
 
-**Source:** archive/.claude/memory/feedback/traps-met-benchmarking-the-preflight-s-core-planning-and-ref.md item (7), archive/.claude/memory/feedback/traps-met-rebalancing-the-live-halves-ci-shards-and-cutting.md item (5)

@@ -11,4 +11,3 @@ In redaction, mask a PEM-header match to the end of its line before any literal 
 
 **How to apply:** Order redaction passes from structural to literal, with a test for a JSON-escaped key.
 
-**Source:** archive/.claude/memory/feedback/traps-met-guarding-the-gitops-branch-before-any-cloud-run-20.md item (3)

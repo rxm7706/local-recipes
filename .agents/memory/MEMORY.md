@@ -16,7 +16,7 @@ the CLI, never to you)
 - [CI workflows](hubs/ci-workflows.md) — editing a workflow or reading a CI run's timing
 - [CI shards and durations files](hubs/ci-sharding-durations.md) — sharding a CI suite or writing tests/durations/*.json
 - [Local pr-preflight](hubs/preflight-gates.md) — running, reading or changing the local pr-preflight
-- [Landing and the sprint ledger](hubs/landing-ledger.md) — merging a story PR, landing a dispatch, or moving Tier-3 feeds
+- [Landing](hubs/landing-ledger.md) — merging a story PR, landing a dispatch or resolving a merge
 - [Git, worktrees and the session hook](hubs/git-worktree-hooks.md) — committing, merging or deleting branches under the session hook
 - [Station contracts and their meta-tests](hubs/station-contracts.md) — adding or renaming a station command, exit code, flag or output
 - [Writing and debugging tests](hubs/test-design.md) — writing a test, or one that is red in only one environment

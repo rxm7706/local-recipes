@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** Loop `kubectl get application <name>` until it exists, then wait on its operation.
 
-**Source:** archive/.claude/memory/feedback/attended-nkp-pack-install-on-rootless-docker-kind-steward-st.md item (2)

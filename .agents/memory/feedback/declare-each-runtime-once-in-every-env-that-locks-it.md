@@ -11,4 +11,3 @@ Python is declared once in `[feature.interpreter.dependencies]` and target-versi
 
 **How to apply:** Grep the lock for the runtime per environment before declaring it; run the station suites that pin feature lists.
 
-**Source:** archive/.claude/memory/feedback/traps-met-holding-the-platform-to-one-pixi-one-python-and-on.md item (6), item (4), item (9), archive/.claude/memory/feedback/traps-met-declaring-the-estate-s-python-once-and-moving-pixi.md item (3)

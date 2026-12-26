@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** List only branches proven landed for the operator to delete.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cleaning-up-landed-worktrees-and-branches-2026-11.md item (4)

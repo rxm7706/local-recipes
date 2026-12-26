@@ -11,4 +11,3 @@ Stamp with `pixi run --frozen -e pyforge-guild python scripts/spec_surface_check
 
 **How to apply:** Use the pixi form from agent shells; read the stamp's exit code and the baseline diff, never only the next check.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-the-chain-currency-sweep-scan-the-fleet-onc.md item (9)

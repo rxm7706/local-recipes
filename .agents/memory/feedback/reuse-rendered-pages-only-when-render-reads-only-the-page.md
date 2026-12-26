@@ -11,4 +11,3 @@ A per-page digest is safe only if rendering reads nothing but the page. `rehype-
 
 **How to apply:** Before caching a render, list every file the render plugins read; keep the cache off for any build where those change.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (4)

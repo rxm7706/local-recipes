@@ -11,4 +11,3 @@ The guild image scans sources and, after the container ran, `__pycache__/`. The 
 
 **How to apply:** Run `tests/scripts/test_guild_image_package_sources_scan_clean.py` after adding any such string.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-the-guild-image-s-secret-scans-pass-and-run.md item (3), item (4)

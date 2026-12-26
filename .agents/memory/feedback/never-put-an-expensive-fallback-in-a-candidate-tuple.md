@@ -11,4 +11,3 @@ A tuple of candidates evaluates every element eagerly: `for c, b in ((x, root), 
 
 **How to apply:** Write fallbacks as a second branch, not as a later tuple element.
 
-**Source:** archive/.claude/memory/feedback/traps-met-speeding-the-flag-scripts-2026-11-27-pr-2440-docto.md item (3)

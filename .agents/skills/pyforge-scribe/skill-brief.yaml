@@ -48,7 +48,7 @@ scope:
     from the models.py and compile.py docstrings scribe Story 33.2 corrected
     (SCR-R-F3); the Key API table narrowed to the nine CLI verbs and
     metadata.json exports equal to that documented set (SCR-R-F1); index build
-    with no --target walks the named list; index move-list retired with CAP-34;
+    with no --target walks the named list; index move-list is not to be built on (CAP-34);
     the three graph-store owners; what the station MCP runner runs (scribe
     recall only) and does not run.
     Regenerated 2026-11-25 (steward Story 136.10, DW-steward-136-4-1). Carry:
@@ -71,14 +71,11 @@ scope:
     spec-pyforge-scribe CAP-32): 24 exports moved in catalog.py, none of the
     documented ones added or removed. Carry: catalog bmad-estate reads
     skills-lock.json, the module records (bmod.toml) and the git-listed
-    SKILL.md files of .agents/skills/, never the v6 manifest or help table;
-    scribe Story 44.11 rebuilds the signatures and the prose that still
-    describe the earlier reader.
+    SKILL.md files of .agents/skills/, never an install manifest or a help table.
     Updated 2026-12-17 as 0.1.4 (scribe Story 44.11, spec-pyforge-scribe CAP-2,
     CAP-16, CAP-32 and CAP-4, after Stories 44.1 to 44.7 and 44.12). No export
     of the nine CLI verbs was added or removed. Carry: the contract is cited at
-    its place in the initiative's ticket tree (contract.md, doc_urls), never at
-    a v6 planning path; compile reads the planning store as the BMAD v7
+    its place in the initiative's ticket tree (contract.md, doc_urls); compile reads the planning store as the BMAD v7
     ticket tree through pyforge.core.planning_store and joins plans through
     core's ticket rows; a recall --scope admits the station's initiative;
     catalog.py's readers are the v7 ones: read_lock reads the tracked
@@ -87,7 +84,7 @@ scope:
     tree .agents/skills/ (never a harness folder of links), read_records each
     folder's bmod.toml, read_installed(records, lock) the modules, and
     read_help(records, skills) each module skill's phase and sequence from its
-    own record; the catalog never reads a v6 manifest or help table. The
+    own record; the catalog never reads an install manifest or a help table. The
     skill is a real folder under .agents/skills/ and the harness folders hold
     only links to it; the persona bmad-agent-scribe reads its config through
     resolve_config.py. Layout of the body, so that skill-check passes the compiled skill

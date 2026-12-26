@@ -11,4 +11,3 @@ MRS-DISP-034 can deadlock: a fix story that unblocks main cannot dispatch while 
 
 **How to apply:** Identify the deadlock from the refusal code before re-dispatching.
 
-**Source:** archive/.claude/memory/feedback/landing-traps-learned-2026-10-11-12-1-land-through-one-seria.md item (2)

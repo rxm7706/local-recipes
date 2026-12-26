@@ -1,225 +1,15 @@
-# Where each BMAD override and each local edit of an installer-owned skill file went in the move to v7
-# (steward Story 164.2, STEWRD-CAP-192).
+# The rule each BMAD override under `_bmad/custom/` carries (steward Story 164.2, STEWRD-CAP-192).
 #
-# Under v7 a skill is installed from a pinned source (skills-lock.json), and no local edit of its files survives an
-# install. Each rule the estate carried, in an override under `_bmad/custom/` or as an edit of an installer-owned
-# file (ten files, counted against the 6.x `files-manifest.csv` hashes at de74abb034), has one row here:
-#   - re-expressed as an override: `override` (a file under `_bmad/custom/`) and `key` (the dotted key that carries
-#     it; `item`, when given, the `id` of an entry of that array), checked against the installed skill by
-#     `pixi run -e pyforge-guild bmad-override-check`;
-#   - or dropped: `reason` it ends and `owner`, who carries what replaces it ("none" when nothing does).
-# `subject` names the 6.x file that carried the rule (a path, then what in it); `source` names the Spec text a row
-# is written from. The check holds the table: every row names an override or a reason, never both, never neither,
-# and every override in `_bmad/custom/` has a row.
-
-# ---- the ten edited installer-owned files ----------------------------------------------------------------------
-
-[[row]]
-id = "build-auto-step-01-compression"
-subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (output compression, marshal Story 28.30; 8ec6b89f7a, 5363822028)"
-rule = "Output compression runs before the intent check when the dispatch declares the output layer on."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "agent.activation_steps_prepend"
-source = "MARSHL-CAP-310"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-compression` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-auto-step-01-structure-graph"
-subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (structure-graph navigation, marshal Story 28.33; 5363822028)"
-rule = "The structure graph (.codegraph/codegraph.db) is the first place to look for code when it exists."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "agent.persistent_facts"
-source = "MARSHL-CAP-310"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-auto-step-01-retrieval"
-subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (planning-graph retrieval, item 1a, marshal Story 28.9; 8ec6b89f7a)"
-rule = "Planning-graph retrieval runs before planning where its layer is on, and its graph answer replaces wholesale planning loads."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "agent.activation_steps_append"
-source = "MARSHL-CAP-310"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-retrieval` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-auto-step-01-followup"
-subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (a done spec: HALT, or one follow-up when followup_review_recommended is true; CAP-11, steward Story 41.2; 0ee58ca58c)"
-rule = "A done plan is handed back for at most one follow-up review, and only when followup_review_recommended is true."
-reason = "v7 has no key for it: v7's step 1 starts a fresh review for every built or done plan it is given, so the rule moves into marshal's own code, which decides whether to dispatch the plan again (MARSHL-CAP-169)."
-owner = "marshal Story 139.9"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "build-auto-step-01-epic-context-freshness"
-subject = ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md (derived-context freshness check of the cached epic context, and the continuity cache under incremental mode, marshal Story 28.8; 8ec6b89f7a, 5363822028)"
-rule = "The cached epic context and the previous-story extract are reused only while `marshal context refresh` reports their sources fresh."
-reason = "Retires with the epic-context cache (MARSHL-CAP-178 as amended): v7's bmad-build-auto compiles no epic-<N>-context.md and keeps no previous-story extract, so nothing is left to keep fresh."
-owner = "none; marshal Story 139.9 removes marshal's reads of the cache"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "build-auto-compile-epic-context"
-subject = ".claude/skills/bmad-build-auto/compile-epic-context.md (Freshness section, marshal Story 28.8; f4dc90b716)"
-rule = "The compiled epic context records the planning sources it was compiled from, so freshness can be checked."
-reason = "Retires with compile-epic-context.md, which v7 does not ship (MARSHL-CAP-178 as amended)."
-owner = "none; marshal Story 139.9 removes marshal's reads of the cache"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "build-auto-spec-template-followup-and-low-risk"
-subject = ".claude/skills/bmad-build-auto/spec-template.md (followup_review_recommended comment and declared_low_risk; 0ee58ca58c, d6eb4015ca)"
-rule = "The story spec carries followup_review_recommended (read by the one-follow-up rule) and declared_low_risk (read by the review-weight classifier)."
-reason = "v7's plan template has neither key: the one-follow-up rule moves into marshal's code (MARSHL-CAP-169), and the low-risk declaration is read from the plan's `risk` field, which v7's step 2 writes."
-owner = "marshal Story 139.9"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "build-auto-step-04-followup-false"
-subject = ".claude/skills/bmad-build-auto/step-04-review.md (followup_review_recommended forced false after the one follow-up; 0ee58ca58c)"
-rule = "The single allowed follow-up leaves followup_review_recommended false at HALT."
-reason = "Part of the one-follow-up rule, which moves into marshal's own code (MARSHL-CAP-169)."
-owner = "marshal Story 139.9"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "build-auto-step-04-no-patch-no-commit"
-subject = ".claude/skills/bmad-build-auto/step-04-review.md (a review pass with no patch commits no spec-only write-back; 0ee58ca58c)"
-rule = "A review that applies no patch commits nothing."
-reason = "Retires: under v7 the committed plan is the status, so a review's write-back to the plan is its record."
-owner = "none"
-source = "MARSHL-CAP-310"
-
-[[row]]
-id = "spec-stories-schema-low-risk"
-subject = ".claude/skills/bmad-spec/assets/stories-schema.md (declared_low_risk frontmatter note, marshal Story 33.5; d6eb4015ca)"
-rule = "A story may declare itself low-risk in its frontmatter."
-reason = "bmad-spec is removed in v7 (bmod-method retired.toml); the low-risk declaration is read from the plan's `risk` field, which v7's bmad-build-auto step 2 writes."
-owner = "marshal Story 139.9 (MARSHL-CAP-310)"
-
-[[row]]
-id = "sprint-planning-generate-tracking"
-subject = ".claude/skills/bmad-sprint-planning/references/generate-tracking.md (N.M story identity and kept_keys; 1aeb911b3b)"
-rule = "Regenerating the sprint plan keeps each story's existing N.M key."
-reason = "bmad-sprint-planning is removed in v7 (bmod-method retired.toml), and v7 keeps no sprint-status file: the ticket tree is the status."
-owner = "marshal Story 139.6 (the ledger sync) and steward Stories 164.3 and 164.4 (the store)"
-
-[[row]]
-id = "sprint-planning-test-sprint-plan"
-subject = ".claude/skills/bmad-sprint-planning/scripts/tests/test_sprint_plan.py (blocked survives regenerate, existing keys kept, --fresh remint, long titles, fleet_scan parse; Story 31.4, 1aeb911b3b, 6ba6bd9eb6, a0c702b713)"
-rule = "The sprint-plan generator keeps keys, the blocked gate and long titles, and its output parses for fleet_scan."
-reason = "The script these tests held is removed with bmad-sprint-planning; v7 keeps no sprint-status file."
-owner = "marshal Story 139.6 (the ledger sync) and steward Stories 164.3 and 164.4 (the store)"
-
-[[row]]
-id = "sprint-planning-status-template-blocked"
-subject = ".claude/skills/bmad-sprint-planning/sprint-status-template.yaml (the `blocked` status, steward Epic 44; f527e526f0)"
-rule = "A story the operator gates is `blocked`, and regenerating the plan never erases it."
-reason = "The template is removed with bmad-sprint-planning; v7's ticket tree carries `blocked` itself (`tickets.py mark ... blocked`)."
-owner = "marshal Story 139.6 (the ledger sync) and steward Stories 164.3 and 164.4 (the store)"
-
-[[row]]
-id = "retrospective-test-sprint-status"
-subject = ".claude/skills/bmad-retrospective/scripts/tests/test_sprint_status.py (a long key survives an update, fleet_scan parse; f2dccab2b9)"
-rule = "The retrospective's sprint-status writer keeps long keys whole, and its output parses for fleet_scan."
-reason = "v7's bmad-retrospective reads the ticket tree and ships no sprint-status script (its scripts/ holds git_evidence.py only)."
-owner = "marshal Story 139.6 (the ledger sync) and steward Stories 164.3 and 164.4 (the store)"
-
-[[row]]
-id = "brainstorming-brain-methods-line-endings"
-subject = ".claude/skills/bmad-brainstorming/assets/brain-methods.csv (line endings only; 277100e458)"
-rule = "No rule: the tracked copy differed from the installer's bytes only in line endings (CRLF in the package, LF tracked); the sha256 matched after converting."
-reason = "Nothing to carry: v7's file is installed as skills-lock.json records it."
-owner = "none"
-
-# ---- the overrides in _bmad/custom/ ----------------------------------------------------------------------------
-
-[[row]]
-id = "build-auto-five-facts"
-subject = "_bmad/custom/bmad-build-auto.toml workflow.persistent_facts (the five 6.x facts: the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once)"
-rule = "The five facts keep their key; `bad_spec` is written `bad_plan`, the frontmatter rule names the plan, and the front door is `marshal factory dispatch`."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "agent.persistent_facts"
-source = "MARSHL-CAP-310"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-facts"
-subject = "_bmad/custom/bmad-build.toml workflow.persistent_facts (flag governance, the preserve before a revert, frontmatter keys once)"
-rule = "The three facts keep their key; `bad_spec` is written `bad_plan` (v7's triage class), and the frontmatter rule names the plan."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "agent.persistent_facts"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-facts` states the rule in this home, where the wording changed (the preserve fact covers any revert or discard, with no `bad_plan` class, and the frontmatter fact names the result file). The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-lens-fr-arrow-quick"
-subject = "_bmad/custom/bmad-build.toml workflow.review_layers fr-arrow (marshal Story 108.1)"
-rule = "A change to a PRD requirement line is reviewed for its arrow to a capability."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "workflow.extra_review_lenses"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-lens-fr-arrow-thorough"
-subject = "_bmad/custom/bmad-build.toml workflow.review_layers fr-arrow (marshal Story 108.1)"
-rule = "The same lens runs when the review selection is thorough."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "workflow.extra_review_lenses"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-lens-flag-mandate-quick"
-subject = "_bmad/custom/bmad-build.toml workflow.review_layers flag-mandate (marshal Story 74.3)"
-rule = "A flagged story's diff is reviewed for reading its flag only through the sanctioned surfaces, with a two-state test."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "workflow.extra_review_lenses"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "build-lens-flag-mandate-thorough"
-subject = "_bmad/custom/bmad-build.toml workflow.review_layers flag-mandate (marshal Story 74.3)"
-rule = "The same lens runs when the review selection is thorough."
-override = "_bmad/custom/bmad-agent-dev.toml"
-key = "workflow.extra_review_lenses"
-note = "Moved with steward Story 170.3 to the skill that builds: row `agent-dev-lenses` states the rule in this home. The Build override files left the estate with their skills (Story 170.5)."
-
-[[row]]
-id = "spec-flag-mandate"
-subject = "_bmad/custom/bmad-spec.toml workflow.persistent_facts (feature-flag governance, Architect; marshal Story 74.3)"
-rule = "A feature story spec declares exactly one of a `flag:` block or a `flag-exempt:` value."
-override = "_bmad/custom/bmad-agent-po.toml"
-key = "agent.persistent_facts"
-note = "bmad-spec is removed in v7 and the Product Owner writes specs and tickets; the text moves verbatim."
-
-[[row]]
-id = "spec-requirements-from-capabilities"
-subject = "_bmad/custom/bmad-spec.toml workflow.persistent_facts (requirements derive from capabilities; marshal Story 108.1)"
-rule = "A capability is the only thing a requirement may cite."
-override = "_bmad/custom/bmad-agent-po.toml"
-key = "agent.persistent_facts"
-note = "The text moves verbatim; it still names `bmad-spec` and the Spec memlog, whose v7 wording follows the one-chain Spec's fold into the program tree (steward Story 164.10)."
-
-[[row]]
-id = "prd-requirement-arrows"
-subject = "_bmad/custom/bmad-prd.toml workflow.persistent_facts (requirement arrows, PRD author; marshal Story 108.1)"
-rule = "Every PRD requirement names the capability that realizes or bounds it, and nothing else."
-override = "_bmad/custom/bmad-agent-pm.toml"
-key = "agent.persistent_facts"
-note = "bmad-prd is removed in v7 and the Product Manager writes the PRD; the text moves verbatim."
-
-[[row]]
-id = "architecture-constraints-become-ads"
-subject = "_bmad/custom/bmad-architecture.toml workflow.persistent_facts (Constraints become ADs, Architect; marshal Story 108.1)"
-rule = "A Spec Constraint reaches code through an architecture decision, never through a requirement's arrow."
-override = "_bmad/custom/bmad-agent-architect.toml"
-key = "agent.persistent_facts"
-note = "bmad-architecture is removed in v7 and the Architect records the decisions; the text moves verbatim."
-
-[[row]]
-id = "cis-design-thinking-project-name"
-subject = "_bmad/custom/bmad-cis-design-thinking.toml workflow.activation_steps_append (the {{project_name}} placeholder; Story 27.4)"
-rule = "The design-thinking session title has the project name, not a literal placeholder."
-reason = "Ends: bmad-cis-design-thinking left the estate with CIS (ruling (aq), steward Story 164.6), and the file the step read, `_bmad/core/config.yaml`, is removed by the v7 cleanup."
-owner = "none"
+# A skill is installed from a pinned source (skills-lock.json), and no local edit of its files survives an install, so
+# a rule of the estate's own lives in an override. Each rule has one row here, checked against the installed skill by
+# `pixi run -e pyforge-guild bmad-override-check`:
+#   - `override` (a file under `_bmad/custom/`) and `key` (the dotted key that carries the rule; `item`, when given,
+#     the `id` of an entry of that array);
+#   - or, for a rule an upgrade of its skill ends, `reason` it ends and `owner`, who carries what replaces it ("none"
+#     when nothing does).
+# `subject` names the override, its key and what in it; `source` names the Spec text a row is written from. The check
+# holds the table: every row names an override or a reason, never both, never neither, and every override in
+# `_bmad/custom/` has a row.
 
 [[row]]
 id = "agent-dev-principles"
@@ -227,24 +17,20 @@ subject = "_bmad/custom/bmad-agent-dev.toml agent.principles"
 rule = "The developer's three estate principles, each for conda-forge recipe work."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.principles"
-note = "v7's bmad-agent-dev declares the key. Since v7.3.0 the skill builds every Story, so each principle opens with `For conda-forge recipe work` (steward Story 170.3): unscoped, the third told a code build that it is done when submit_pr(dry_run=True) passes."
-
-# ---- BMAD v7.3.0: the Build skills' settings, restated for bmad-agent-dev (steward Story 170.3, STEWRD-CAP-210) ----
-# v7.3.0 builds through bmad-agent-dev. The estate carries neither bmad-build nor bmad-build-auto since steward
-# Story 170.5 (STEWRD-CAP-211), so each row above that named one of their override files names this skill's.
+note = "The key is declared by bmad-agent-dev. The skill builds every Story, so each principle opens with `For conda-forge recipe work` (steward Story 170.3): unscoped, the third tells a code build that it is done when submit_pr(dry_run=True) passes."
 
 [[row]]
 id = "agent-dev-compression"
-subject = "_bmad/custom/bmad-build-auto.toml workflow.activation_steps_prepend (output compression, marshal Story 28.30)"
+subject = "_bmad/custom/bmad-agent-dev.toml agent.activation_steps_prepend (output compression, marshal Story 28.30)"
 rule = "Output compression runs first in a build session when the dispatch declares the output layer on."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.activation_steps_prepend"
 source = "MARSHL-CAP-313"
-note = "v7.3.0's bmad-agent-dev declares the key under [agent]; its carve-out also names the result file and the closing machine summary."
+note = "The key is declared under [agent]; the rule's carve-out names the result file and the closing machine summary."
 
 [[row]]
 id = "agent-dev-retrieval"
-subject = "_bmad/custom/bmad-build-auto.toml workflow.activation_steps_append (planning-graph retrieval, marshal Story 28.9)"
+subject = "_bmad/custom/bmad-agent-dev.toml agent.activation_steps_append (planning-graph retrieval, marshal Story 28.9)"
 rule = "Planning-graph retrieval runs before the session picks a capability where its layer is on, and its graph answer replaces wholesale planning loads."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.activation_steps_append"
@@ -252,28 +38,51 @@ source = "MARSHL-CAP-313"
 
 [[row]]
 id = "agent-dev-facts"
-subject = "_bmad/custom/bmad-build-auto.toml workflow.persistent_facts (the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once, the structure graph)"
-rule = "The six facts of a build session: the front door is `marshal factory dispatch`, which launches this skill in auto mode; the preserve covers any revert or discard of the run; the frontmatter rule names the result file and the plan. A seventh, which no Build skill had, gives the line that ends a review's record: exactly `- Verdict: PASS` or `- Verdict: FAIL` (marshal Story 142.1, MARSHL-CAP-314). An eighth, which none had either, gives the form of a problem the build leaves: one item under `## Follow-ups` that names a file of the repository (marshal Story 142.2, MARSHL-REQ-269)."
+subject = "_bmad/custom/bmad-agent-dev.toml agent.persistent_facts (the front door, the session close, flag governance, the preserve before a revert, frontmatter keys once, the structure graph)"
+rule = "The eight facts of a build session: the front door is `marshal factory dispatch`, which launches this skill in auto mode; the preserve covers any revert or discard of the run; the frontmatter rule names the result file and the plan. The seventh gives the line that ends a review's record: exactly `- Verdict: PASS` or `- Verdict: FAIL` (marshal Story 142.1, MARSHL-CAP-314). The eighth gives the form of a problem the build leaves: one item under `## Follow-ups` that names a file of the repository (marshal Story 142.2, MARSHL-REQ-269)."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "agent.persistent_facts"
 source = "MARSHL-CAP-313"
-note = "bmad-agent-dev has no `intent_gap` or `bad_plan` class and keeps its edits on a blocked stop, so the preserve fact no longer names them."
+note = "bmad-agent-dev keeps its edits on a blocked stop, so the preserve fact covers any revert or discard and names no class of finding."
 
 [[row]]
 id = "agent-dev-commit"
-subject = "bmad-build-auto's review step under v7.2.1 (commit the reviewed change in the worktree, never push)"
+subject = "_bmad/custom/bmad-agent-dev.toml workflow.commit (commit the reviewed change in the worktree, never push)"
 rule = "A build session commits its verified change locally and never pushes."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "workflow.commit"
-note = "`local` is v7.3.0's default; it is stated so that a later default cannot change what a dispatch's landing reads."
+note = "`local` is the skill's default; it is stated so that a later default cannot change what a dispatch's landing reads."
 
 [[row]]
 id = "agent-dev-lenses"
-subject = "_bmad/custom/bmad-build.toml workflow.quick_lenses and workflow.thorough_lenses (fr-arrow, marshal Story 108.1; flag-mandate, marshal Story 74.3)"
+subject = "_bmad/custom/bmad-agent-dev.toml workflow.extra_review_lenses (fr-arrow, marshal Story 108.1; flag-mandate, marshal Story 74.3)"
 rule = "A change to a PRD requirement line is reviewed for its arrow to a capability, and a flagged story's diff for reading its flag only through the sanctioned surfaces, with a two-state test."
 override = "_bmad/custom/bmad-agent-dev.toml"
 key = "workflow.extra_review_lenses"
-note = "v7.3.0's bmad-agent-dev has no lens table: `extra_review_lenses` is a list of project checks its two-pass and high reviews read, so each lens is one rule and launches no subagent of its own."
+note = "`extra_review_lenses` is a list of project checks the skill's two-pass and high reviews read, so each lens is one rule and launches no subagent of its own."
+
+[[row]]
+id = "agent-po-flag-mandate"
+subject = "_bmad/custom/bmad-agent-po.toml agent.persistent_facts (feature-flag governance; marshal Story 74.3)"
+rule = "A feature story spec declares exactly one of a `flag:` block or a `flag-exempt:` value."
+override = "_bmad/custom/bmad-agent-po.toml"
+key = "agent.persistent_facts"
+note = "The Product Owner writes the specs and the tickets."
+
+[[row]]
+id = "agent-po-requirements-from-capabilities"
+subject = "_bmad/custom/bmad-agent-po.toml agent.persistent_facts (requirements derive from capabilities; marshal Story 108.1)"
+rule = "A capability is the only thing a requirement may cite."
+override = "_bmad/custom/bmad-agent-po.toml"
+key = "agent.persistent_facts"
+
+[[row]]
+id = "agent-pm-requirement-arrows"
+subject = "_bmad/custom/bmad-agent-pm.toml agent.persistent_facts (requirement arrows; marshal Story 108.1)"
+rule = "Every PRD requirement names the capability that realizes or bounds it, and nothing else."
+override = "_bmad/custom/bmad-agent-pm.toml"
+key = "agent.persistent_facts"
+note = "The Product Manager writes the PRD."
 
 [[row]]
 id = "agent-pm-principles"
@@ -281,7 +90,14 @@ subject = "_bmad/custom/bmad-agent-pm.toml agent.principles"
 rule = "The product manager's three estate principles."
 override = "_bmad/custom/bmad-agent-pm.toml"
 key = "agent.principles"
-note = "v7's bmad-agent-pm declares the key; kept as it is."
+
+[[row]]
+id = "agent-architect-constraints-become-ads"
+subject = "_bmad/custom/bmad-agent-architect.toml agent.persistent_facts (Constraints become ADs; marshal Story 108.1)"
+rule = "A Spec Constraint reaches code through an architecture decision, never through a requirement's arrow."
+override = "_bmad/custom/bmad-agent-architect.toml"
+key = "agent.persistent_facts"
+note = "The Architect records the decisions."
 
 [[row]]
 id = "retrospective-egm-drift"
@@ -289,7 +105,6 @@ subject = "_bmad/custom/bmad-retrospective.toml workflow.activation_steps_append
 rule = "The retrospective runs the estate's drift stage after activation."
 override = "_bmad/custom/bmad-retrospective.toml"
 key = "workflow.activation_steps_append"
-note = "v7's bmad-retrospective declares the key; kept as it is."
 
 [[row]]
 id = "review-tea-test-review-lens"
@@ -298,15 +113,13 @@ rule = "bmad-review runs TEA's test-review as one of its lenses."
 override = "_bmad/custom/bmad-review.toml"
 key = "workflow.lenses"
 item = "tea-test-review"
-note = "v7's bmad-review declares `[[workflow.lenses]]`; kept as it is."
 
 [[row]]
 id = "tea-flag-governance"
-subject = "_bmad/custom/bmad-tea.toml agent.persistent_facts (feature-flag governance, TEA; marshal Story 74.3)"
+subject = "_bmad/custom/bmad-tea.toml agent.persistent_facts (feature-flag governance; marshal Story 74.3)"
 rule = "The test architect's flag-governance fact."
 override = "_bmad/custom/bmad-tea.toml"
 key = "agent.persistent_facts"
-note = "TEA at its locked ref (v4.10.3) has no migration of this file: its migration-1.toml to migration-3.toml move the [modules.tea] settings and the atdd and ci customizations, and bmad-tea keeps its name, so the cleanup never lists the file as unused. Its one key is declared by v7's bmad-tea, so it is converted like the others with no change."
 
 [[row]]
 id = "skf-export-snippet-format"
@@ -314,4 +127,4 @@ subject = "_bmad/custom/skf-export-skill.toml workflow.snippet_format_path"
 rule = "skf-export-skill writes its context snippet in the estate's format."
 override = "_bmad/custom/skf-export-skill.toml"
 key = "workflow.snippet_format_path"
-note = "Skill Forge is a row of the module set since Story 173.1; its skill at the row's ref declares the key, so it is kept as it is."
+note = "Skill Forge is a row of the module set (steward Story 173.1); its skill at the row's ref declares the key."

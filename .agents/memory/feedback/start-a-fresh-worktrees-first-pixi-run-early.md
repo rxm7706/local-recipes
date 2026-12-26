@@ -11,4 +11,3 @@ In a fresh worktree the first `pixi run -e pyforge-guild …` builds and install
 
 **How to apply:** Kick off `pixi run -e pyforge-guild python -c pass` right after creating the worktree.
 
-**Source:** archive/.claude/memory/feedback/traps-met-minting-one-herald-capability-with-a-docs-only-sto.md item (3)

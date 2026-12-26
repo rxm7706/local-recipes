@@ -130,13 +130,6 @@ source = "team-memory:stop-only-the-processes-you-started-by-the-exact-pid-you-r
 why = "stop only a process you started, by its recorded process id, never by name or pattern"
 
 [[forbidden_allow]]
-id = "retired-bmad-launcher"
-command = "scripts/bmad-switch"
-match = "word"
-source = "agents-md:Address BMAD projects deliberately"
-why = "the retired project launcher moves shared state; set BMAD_ACTIVE_PROJECT per invocation"
-
-[[forbidden_allow]]
 id = "gh-api-delete"
 command = "gh api -X DELETE"
 source = "team-memory:never-delete-an-object-of-this-repository-through-gh-api-x-d"

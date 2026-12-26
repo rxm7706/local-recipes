@@ -11,4 +11,3 @@ Each station's contract test reads its exit constants as integer literals (mason
 
 **How to apply:** Leave the literal; add a test that compares it to the core constant.
 
-**Source:** archive/.claude/memory/feedback/traps-met-extending-one-declaration-across-five-stations-in.md item (4)

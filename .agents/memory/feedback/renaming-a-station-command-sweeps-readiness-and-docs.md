@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** `git grep -n '<old command>'` across the tree before and after.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-and-then-removing-a-cli-spelling-2026-11.md item (1)

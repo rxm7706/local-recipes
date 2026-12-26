@@ -40,7 +40,7 @@ the CLI, never to you)
 - [CI workflows](.agents/memory/hubs/ci-workflows.md) — editing a workflow or reading a CI run's timing
 - [CI shards and durations files](.agents/memory/hubs/ci-sharding-durations.md) — sharding a CI suite or writing tests/durations/*.json
 - [Local pr-preflight](.agents/memory/hubs/preflight-gates.md) — running, reading or changing the local pr-preflight
-- [Landing and the sprint ledger](.agents/memory/hubs/landing-ledger.md) — merging a story PR, landing a dispatch, or moving Tier-3 feeds
+- [Landing](.agents/memory/hubs/landing-ledger.md) — merging a story PR, landing a dispatch or resolving a merge
 - [Git, worktrees and the session hook](.agents/memory/hubs/git-worktree-hooks.md) — committing, merging or deleting branches under the session hook
 - [Station contracts and their meta-tests](.agents/memory/hubs/station-contracts.md) — adding or renaming a station command, exit code, flag or output
 - [Writing and debugging tests](.agents/memory/hubs/test-design.md) — writing a test, or one that is red in only one environment

@@ -54,7 +54,7 @@ station's loop home. Outcomes:
   <slug>` to re-attach supervision (not bare `bmad-loop resume` — see
   [[bmad-loop-escalation-and-landing-traps]] trap 5).
 - `stopped` → engine is dead; prefer `marshal factory dispatch pyforge-<slug>`
-  (bmad-build-auto). Use `marshal factory resume` only when the loop-home run
+  (bmad-agent-dev). Use `marshal factory resume` only when the loop-home run
   directory is still the active one you intend to continue; live ops via
   `marshal watch --project pyforge-<slug>`.
 - `unknown` → do not coerce; treat as unverified.

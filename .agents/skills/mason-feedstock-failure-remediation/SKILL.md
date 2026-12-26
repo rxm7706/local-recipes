@@ -388,7 +388,7 @@ handled the PR push.*
 - **conda-forge-atlas** — `reference/atlas-phases-overview.md` Part A (persona-
   mapped catalog of every actionable signal) and
   `reference/atlas-phases-overview.md`; daily read-side CLIs `behind-upstream`,
-  `whodepends`, `feedstock-health`, `detail-cf-atlas`, `staleness-report` (all
+  `whodepends`, `feedstock-health`, `detail-conda-forge-atlas`, `staleness-report` (all
   offline-safe). The CFE skill's "Atlas Intelligence Layer" section is the
   persona-mapped guide.
 - **Auto-memories** — `feedback_test_locally_before_push`,

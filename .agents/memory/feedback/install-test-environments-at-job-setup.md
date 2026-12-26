@@ -11,4 +11,3 @@ A fixture that installs a pixi environment mid-suite under a file lock holds eve
 
 **How to apply:** Keep the lock fixture as a guard; make it find the environment already installed.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (6)

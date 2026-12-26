@@ -11,4 +11,3 @@ A test that pins a shrinking list (a ratchet) must assert that the live set is a
 
 **How to apply:** Use `<=` on sets for ratchet pins.
 
-**Source:** archive/.claude/memory/feedback/landing-traps-learned-2026-10-11-12-1-land-through-one-seria.md item (4)

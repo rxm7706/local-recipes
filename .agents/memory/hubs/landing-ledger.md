@@ -1,6 +1,6 @@
-# Landing and the sprint ledger
+# Landing
 
-Read when: merging a story PR, landing a dispatch, resolving a merge, or moving Tier-3 sprint feeds.
+Read when: merging a story PR, landing a dispatch or resolving a merge.
 
 ## Entries
 
@@ -12,7 +12,6 @@ Read when: merging a story PR, landing a dispatch, resolving a merge, or moving 
 - [hand-build-a-fix-when-mrs-disp-034-deadlocks](../feedback/hand-build-a-fix-when-mrs-disp-034-deadlocks.md) — When MRS-DISP-034 blocks the fix main needs, hand-build that story outside dispatch and finalize it
 - [read-the-checks-then-merge-auto-merge-is-off](../feedback/read-the-checks-then-merge-auto-merge-is-off.md) — Auto-merge is off; main requires only detectors and lint-types: read every check, then merge with the marshal subject
 - [run-post-merge-steps-even-if-already-merged](../feedback/run-post-merge-steps-even-if-already-merged.md) — If a PR was merged before monitoring was set, read the merge and its checks, then still run the post-merge steps
-- [flip-the-story-to-done-before-asking-to-merge](../feedback/flip-the-story-to-done-before-asking-to-merge.md) — Flip a story to done in the last commit before asking to merge: epics Status, spec, feed, ledger sync, TEA
 - [a-stacked-pr-needs-no-rebase](../feedback/a-stacked-pr-needs-no-rebase.md) — Leave a branch stacked on another PR unrebased; after the base merges with --merge it shows only its own commits
 - [prove-a-rebased-backup-landed-with-git-cherry](../feedback/prove-a-rebased-backup-landed-with-git-cherry.md) — Prove a rebased backup branch landed with git cherry -v main <branch>, then diff its content against the landed tip
 - [pf-a-loop-story-deferred-with-no-commit-may-still-hold-its-work](../feedback/pf-a-loop-story-deferred-with-no-commit-may-still-hold-its-work.md) — A loop story deferred with commit_sha null may still hold its work: check its preserve branch, patch and transcript
@@ -28,13 +27,12 @@ Read when: merging a story PR, landing a dispatch, resolving a merge, or moving 
 - [dispatch-claude-with-the-print-bg-wait-ceiling-off](../feedback/dispatch-claude-with-the-print-bg-wait-ceiling-off.md) — Launch a Claude Code dispatch with CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS=0; the claude harness profile does not set it
 - [dispatch-retry-after-failed-or-env-block](../feedback/dispatch-retry-after-failed-or-env-block.md) — Re-run a failed story with a single-story dispatch, after merging main into its kept worktree and restoring main's spec
 - [fast-forward-primary-main-before-dispatch](../feedback/fast-forward-primary-main-before-dispatch.md) — Fast-forward the primary checkout's main after a chain PR merges and before dispatching its stories, or MRS-DISP-005
-- [feed-reports-intent-run-reports-fact](../feedback/feed-reports-intent-run-reports-fact.md) — Answer 'is it happening now' from the run's state, never the sprint feed: bmad-loop advances the feed before review
+- [feed-reports-intent-run-reports-fact](../feedback/feed-reports-intent-run-reports-fact.md) — Answer 'is it happening now' from the run's state, never a kept status: bmad-loop advances the status before review
 - [gate-011-verify-commands-must-match-spec-strings](../feedback/gate-011-verify-commands-must-match-spec-strings.md) — Keep a station's verify_commands byte-identical to its specs' Verification commands, and never empty the list
 - [hand-landing-skips-scoped-stamp](../feedback/hand-landing-skips-scoped-stamp.md) — Hand-merging a dispatch PR skips its spec-surface reconcile: do it by hand, or later landings refuse with MRS-DISP-048
 - [marshal-drain-preflight-three-blockers](../feedback/marshal-drain-preflight-three-blockers.md) — Run marshal factory drain --plan before launching a drain, and fix each held or refused story on main first
 - [marshal-watch-finished-is-not-landed](../feedback/marshal-watch-finished-is-not-landed.md) — Read marshal watch's finished as run ended, not landed; report each story from its completion and landing verdicts
 - [merge-check-rollup-in-progress](../feedback/merge-check-rollup-in-progress.md) — Before merging, count unfinished checks by .status; a (.conclusion // .state) summary hides an IN_PROGRESS check
-- [promote-a-dispatch-twin-before-removing-its-worktree](../feedback/promote-a-dispatch-twin-before-removing-its-worktree.md) — After a dispatch lands, check the tracked spec has its Auto Run Result; if not, copy in the worktree's Tier-3 twin
 - [prove-an-already-landed-claim-before-re-keying-a-story](../feedback/prove-an-already-landed-claim-before-re-keying-a-story.md) — Before re-minting a story called poisoned or already landed, check its tracked spec and main for its code
 - [resolve-a-deferred-work-ledger-conflict-then-check-statuses](../feedback/resolve-a-deferred-work-ledger-conflict-then-check-statuses.md) — Resolve a deferred-work-ledger.md conflict as a three-way union, then run deferred-work-check for unstatused entries
 - [run-marshal-through-pixi-run](../feedback/run-marshal-through-pixi-run.md) — Launch marshal dispatch, drain and seed kit through pixi run -e pyforge-guild, never the env's bare bin/marshal path
@@ -45,7 +43,6 @@ Read when: merging a story PR, landing a dispatch, resolving a merge, or moving 
 - [operator-ruling-eh-2026-12-18-when-every-lane-of-an-integrat](../feedback/operator-ruling-eh-2026-12-18-when-every-lane-of-an-integrat.md) — Review an integration branch whose lanes were each reviewed with one reviewer reading only the merge glue
 - [a-landing-can-leave-main-red-in-a-way-its-own-checks-did-not](../feedback/a-landing-can-leave-main-red-in-a-way-its-own-checks-did-not.md) — After each landing, run detectors-ci on a fresh origin/main before pushing the next branch; a landing can red main
 - [marshal-factory-dispatch-harness-x-overrides-only-the-harnes](../feedback/marshal-factory-dispatch-harness-x-overrides-only-the-harnes.md) — Never pass --harness claude on a station whose model_tier_map pins Cursor models: the tier model still applies
-- [copy-tier-3-feeds-between-worktree-and-primary-by-exact-key](../feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md) — A steward workspace worktree has no Tier-3 feed: seed it, sync, diff exact keys, copy back, delete the copy, clean
 - [never-begin-a-commit-subject-with-story-and-a-story-number-s](../feedback/never-begin-a-commit-subject-with-story-and-a-story-number-s.md) — Never begin a commit subject with 'Story N.M'; on a station's branch it reads as that Story's landing
 - [chain-gh-pr-merge-and-the-landing-s-finalize-step-with-never](../feedback/chain-gh-pr-merge-and-the-landing-s-finalize-step-with-never.md) — Chain a merge and its finalize with &&, never ;, so a failed merge never promotes the story
 - [a-land-only-marshal-dispatch-blocks-while-it-waits-for-the-p](../feedback/a-land-only-marshal-dispatch-blocks-while-it-waits-for-the-p.md) — A landing dispatch waits for the PR's checks; never wrap it in a short timeout, which kills it mid-landing

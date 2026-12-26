@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** Never attribute a memlog entry to the user from an agent; quote the ruling instead.
 
-**Source:** archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (2)

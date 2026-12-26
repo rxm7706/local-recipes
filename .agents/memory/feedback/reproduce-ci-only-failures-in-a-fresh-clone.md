@@ -11,4 +11,3 @@ A test that needs a tool on PATH (ruff) or a per-checkout symlink passes inside 
 
 **How to apply:** Clone, strip PATH, run the one failing test.
 
-**Source:** archive/.claude/memory/feedback/landing-traps-learned-2026-10-11-12-1-land-through-one-seria.md item (3)

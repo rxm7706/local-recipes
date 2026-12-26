@@ -11,4 +11,3 @@ A blob-less clone (`git clone --filter=blob:none --single-branch -u "git -c uplo
 
 **How to apply:** Prove any history-filter change with the jobs that read history, locally, before pushing it.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (1)

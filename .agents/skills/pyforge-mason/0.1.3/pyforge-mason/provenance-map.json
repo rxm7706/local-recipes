@@ -10,7 +10,7 @@
     "date": "2026-12-16",
     "commit_short": "5baf211279",
     "station": "mason",
-    "spec": "_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-46-3-the-mason-station-skill-documents-mason-self-check.md",
+    "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-self-diagnosis-is-not-called-doctor/tickets/story-the-mason-station-skill-documents-mason-self-che-plan.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
   },
   "entries": [

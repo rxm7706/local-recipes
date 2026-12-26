@@ -11,4 +11,3 @@ A PR that changes only a durations file runs none of the jobs it rebalances (mar
 
 **How to apply:** Note the expected shard times in the PR and check them on the next station PR.
 
-**Source:** archive/.claude/memory/feedback/traps-met-benchmarking-the-preflight-s-core-planning-and-ref.md item (8)

@@ -14,6 +14,6 @@ Settled by rule, each behind a check:
 
 Still the operator's, whatever the pass: raising max_dev_attempts or max_review_cycles, merging with a red gate or judging a known failure acceptable, and the diagnosis of a real test failure. Any conflict outside the two classes stops and goes to the operator.
 
-The day's third pre-settled decision, the board generator's source, retired with the generator. The day's list also kept every spec-surface stamp for the operator; AGENTS.md's Pre-PR checklist item 5 now has each change make its own scoped stamp.
+Each change makes its own scoped spec-surface stamp (AGENTS.md, Pre-PR checklist item 5).
 
 Enforcement: prose — this record

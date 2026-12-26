@@ -11,4 +11,3 @@ Cache a pure parse or analysis by its input text, not its path (a path's mtime c
 
 **How to apply:** Key on content; copy on return; prove equivalence.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (7), archive/.claude/memory/feedback/traps-met-speeding-the-flag-scripts-2026-11-27-pr-2440-docto.md item (4), archive/.claude/memory/feedback/traps-met-in-the-second-pass-on-the-preflight-and-ci-time-20.md item (9)

@@ -11,4 +11,3 @@ Byte-identical output from a run with zero findings proves little. Save the new 
 
 **How to apply:** Keep the comparison script with the change's evidence.
 
-**Source:** archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (3), archive/.claude/memory/feedback/traps-met-making-the-chain-currency-sweep-scan-the-fleet-onc.md item (2), archive/.claude/memory/feedback/traps-met-speeding-the-flag-scripts-2026-11-27-pr-2440-docto.md item (5), archive/.claude/memory/feedback/traps-met-building-the-remaining-test-ci-and-preflight-lever.md item (1)

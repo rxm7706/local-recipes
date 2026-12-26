@@ -11,4 +11,3 @@ The session hook reads the session's cwd, not the worktree: `cd <worktree> && gi
 
 **How to apply:** Pick the form by verb; never route around a refusal.
 
-**Source:** archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (1), archive/.claude/memory/feedback/traps-met-minting-one-herald-capability-with-a-docs-only-sto.md item (2)

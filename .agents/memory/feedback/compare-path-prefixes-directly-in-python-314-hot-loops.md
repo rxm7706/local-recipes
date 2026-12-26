@@ -11,4 +11,3 @@ On Python 3.14, `PurePath.relative_to` and `is_relative_to` test `other in self.
 
 **How to apply:** Profile before replacing; keep a test for the absolute/relative case.
 
-**Source:** archive/.claude/memory/feedback/traps-met-speeding-the-flag-scripts-2026-11-27-pr-2440-docto.md item (2)

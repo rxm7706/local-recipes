@@ -24,4 +24,3 @@ that is not what the test claims to measure. Until such a fix lands, push with `
 `PYFORGE_PREFLIGHT_SKIP_REASON` naming the tests and the proof (journaled to `.steward/preflight-skips.log`), after
 running every lane the red one cancelled.
 
-Seen again: archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (3) (2026-11-25, no PR): pr-preflight hands each lane a --basetemp through PYTEST_ADDOPTS, so a test that starts a child pytest inside tmp_path must drop PYTEST_ADDOPTS from the child's environment or pytest exits 4.

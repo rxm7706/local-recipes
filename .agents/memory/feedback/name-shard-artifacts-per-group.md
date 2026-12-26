@@ -11,4 +11,3 @@ A matrix job uploads one artifact per shard: rename the report to `<half>-<group
 
 **How to apply:** Diff the gate's glob against the artifact names after sharding.
 
-**Source:** archive/.claude/memory/feedback/traps-met-sharding-atlas-s-live-half-2026-11-27-pr-2419-stew.md item (5)

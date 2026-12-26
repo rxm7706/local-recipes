@@ -57,7 +57,7 @@ the plan is the ticket row's, so a plan that joins no ticket is none). In each i
 walks the memlogs, each epic's retrospective, the initiative ticket while its `status` is not
 `done` or `dropped`, each plan whose `status` is `ready-for-dev`, `in-progress`, `in-review`
 or `built`, and one pointer each for the ticket index, each epic ticket and the main file of
-each `brief-`, `prd-` and `architecture-` run folder; its walks skip `archive-v6/`
+each `brief-`, `prd-` and `architecture-` run folder; its walks skip any `archive/` folder
 [SRC:src/pyforge/scribe/compile.py:L440-L470] [SRC:src/pyforge/scribe/compile.py:L648-L662].
 When `SCRIBE_GRAPHIFY_EXTRA` is truthy, also ingests the named
 graphify target list (`src/shared/packages/`, `src/platform/`, `scripts/` — Story
@@ -106,7 +106,7 @@ only), not the bag.
   (node/edge counts, God-node findings via `graphify.god_nodes`) to
   `.claude/data/pyforge-scribe/graph-report.md` (derived, gitignored); the same
   target rule as `build`.
-- `scribe index move-list`: **retired with spec-pyforge-scribe:CAP-34 (2026-11-10)**;
+- `scribe index move-list`: **not to be built on** (spec-pyforge-scribe:CAP-34);
   the verb stays listed until a Story removes it. It scans for the foundry-cutover
   move-list signals and writes `.claude/data/pyforge-scribe/move-list.json` (derived,
   gitignored). Do not build on it.
@@ -134,7 +134,7 @@ catalogs, generated from in-tree sources and never hand-written. `bmad-estate` r
 offline and with no station internals [SRC:src/pyforge/scribe/catalog.py:L1-L46]:
 - the tracked `skills-lock.json`, each locked skill's source, ref, commit and content hash
   [AST:src/pyforge/scribe/catalog.py:L322], and Skill Forge's own record of its install,
-  `_bmad/_config/skf-manifest.yaml`, for the skills it lays outside the lock
+  `skf-manifest.yaml`, for the skills it lays outside the lock, where the tree holds one
   [AST:src/pyforge/scribe/catalog.py:L348];
 - the `SKILL.md` of each skill folder git lists (tracked, or untracked and not ignored; a
   versioned skill's `active/*/SKILL.md`) in the one real tree, `.agents/skills/`, never a
@@ -155,7 +155,7 @@ offline and with no station internals [SRC:src/pyforge/scribe/catalog.py:L1-L46]
   `pixi.toml`, the marshal harness range and the release-cadence steps.
 
 A record that names no version, or a `skills` key that is not a list of names, stops the
-catalog with exit 2: it never guesses a module, and it never reads a v6 manifest or help table.
+catalog with exit 2: it never guesses a module, and it never reads an install manifest or a help table.
 Without a flag it prints the rendered catalog; `--write` renders
 `docs/reference/bmad-estate-llms-full.md` and leaves the file's bytes untouched when a render
 stamped with its own `Generated:` date matches it, so an unchanged estate never moves the

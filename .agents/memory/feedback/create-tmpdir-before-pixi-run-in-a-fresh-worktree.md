@@ -11,4 +11,3 @@ metadata:
 
 **How to apply:** `mkdir -p "$TMPDIR"` before the first pixi run in a new shell or worktree.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-herald-s-test-builds-keep-the-docs-pages-th.md item (8)

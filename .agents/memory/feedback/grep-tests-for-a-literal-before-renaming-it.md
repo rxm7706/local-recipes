@@ -11,4 +11,3 @@ Tests pin literals a name grep misses: station tests read entry-point names from
 
 **How to apply:** `git grep -n '<old literal>' -- '*/tests/*'` before the edit.
 
-**Source:** archive/.claude/memory/feedback/traps-met-extending-one-declaration-across-five-stations-in.md item (6), archive/.claude/memory/feedback/traps-met-renaming-registration-names-across-four-packages-2.md item (2)

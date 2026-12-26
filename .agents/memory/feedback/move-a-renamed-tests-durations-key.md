@@ -11,4 +11,3 @@ A renamed test loses its durations key and counts at the file's average. Run its
 
 **How to apply:** Grep `tests/durations/` and the story specs for the old test id when renaming.
 
-**Source:** archive/.claude/memory/feedback/traps-met-rebalancing-herald-s-live-shards-and-fixing-its-pa.md item (6)

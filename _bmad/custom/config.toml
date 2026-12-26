@@ -6,14 +6,9 @@
 # [agents.bmad-agent-pm]
 # description = "Prefers short, bulleted PRDs over narrative drafts."
 
-# The two 6.x render pins that sat here, `[core] communication_language` and
-# `[modules.bmm] user_skill_level`, were removed by the v7 cleanup (steward Story
-# 164.2, STEWRD-CAP-192): v7 declares neither key, and its renderer
-# no longer HALTs without them.
-
 # Skill Forge's settings, pinned (steward Story 173.1). Skill Forge 14 reads `[modules.skf]` through v7's resolver, and
-# this file wins over `_bmad/config.toml`, where setup keeps what an earlier installer wrote (a sidecar path that reads
-# "{project-root}/{value}") and fills in upstream's defaults. The two folders are setup's two questions, so
+# this file wins over `_bmad/config.toml`, where setup keeps a sidecar path that reads "{project-root}/{value}" and
+# fills in upstream's defaults. The two folders are setup's two questions, so
 # `docs/governance/bmad-setup-answers.toml` holds them too, and a steward test holds the three files equal.
 # skills_output_folder is the one real tree, .agents/skills (steward Story 164.13): .claude/skills and .devin/skills hold
 # only links to it, and the managed section's roots name .claude/skills/, which resolves through the links.

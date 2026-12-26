@@ -11,4 +11,3 @@ Atlas's WASM smoke test skips until `src/shared/packages/pyforge-atlas/wasm/buil
 
 **How to apply:** Read a skip in that test as 'not built', not as passing.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (7)
