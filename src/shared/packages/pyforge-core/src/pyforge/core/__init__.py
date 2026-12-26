@@ -8,7 +8,7 @@ only ``__version__`` (not part of the contract).
 Every module, with the capability that governs it and the public names a
 station may import, is listed in ``contract.md``, the companion of marshal's
 initiative
-(``_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-core/``,
+(its ``pyforge-core/`` folder, where ``planning_store.initiative_dir`` finds it,
 CORE-CAP-12); ``tests/meta/test_public_contract.py`` fails the
 core suite when the source and that contract differ.
 """
