@@ -19,7 +19,7 @@ ${PYFORGE_ATLAS_DATA_ROOT}/derived/identity_complete_export.parquet
 
 **Consumers after Epic 23:**
 
-| Consumer | Reads | No longer merges from |
+| Consumer | Reads | Does not merge from |
 |----------|-------|------------------------|
 | Vizro Epic 22 pages | `identity_complete_export.parquet` | quartet `identity_ranked_export` (22.1 superseded) |
 | Gist publish actuator | same Parquet → BSL markdown | `priority.py` + `--gist-only` overlay |
@@ -318,8 +318,8 @@ On a machine with no `CONDA_FORGE_ATLAS_DB`, no workbook ingest, no quartet merg
 7. `metrics.py --live-catalog` and `--gist-only` are no-ops or thin actuators — no
    ranking/verification logic in scripts.
 
-**Excel workbook: never ingested, and no longer required.** Kedro never reads it
-(unchanged); as of the 2026-08-30 course correction the quartet does not either —
+**Excel workbook: never ingested, and not required.** Kedro never reads it,
+and the quartet does not either —
 item 1 (bootstrap) and item 7 (thin scripts) are both gated on zero `.xlsx` reads,
 delivered by §9's Stories 23.8/23.9.
 

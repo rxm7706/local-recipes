@@ -2,7 +2,7 @@
 title: 'Product Brief: Atlas (pyforge-atlas)'
 status: complete
 created: 2026-07-25
-updated: "2026-11-22"   # RE-STAMPED 2026-11-22 (the static export wears the site's theme): chain-currency cascade; vision, problem, scope and success criteria unchanged. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, atlas Story 48.4, the chain close (CHAIN-STANDARD § 3 step 7): spec-pyforge-atlas:CAP-73 reads shipped and the Spec's memlog names every atlas path the change moved; the product scope does not change; no CAP, FR or AD is minted.) Prior "2026-11-10": RE-STAMPED 2026-11-10 (cutover readiness, atlas Story 46.1): chain-currency cascade (research -> brief) for _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/cutover-readiness-audit-2026-11-10.md; the Unity and Wasm satellites are retired, never built; no CAP, FR or AD is minted. Prior "2026-11-05": RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"
+updated: "2026-11-22"
 inputs:
   - 'docs/dreams/pyforge-atlas.md'
   - 'docs/dreams/pyforge-charter.md § 3 Atlas'
@@ -856,7 +856,7 @@ layer's interfaces clean enough to swap later without a rewrite.
   Wasmtime and `componentize-py` versions deliberately (not "latest"), and treat
   a spec-level breaking change as a known, budgeted-for risk during the
   Architecture and build phases, not a surprise.
-- **wasi-threads was removed from Wasmtime (47.0.0, 2026-07-20), not merely
+- **Wasmtime ships no wasi-threads from 47.0.0 (2026-07-20): absent, not merely
   unsupported.** There is no mature multi-threaded execution model inside a WASI
   component today. **Mitigation:** the validation component must be designed as
   single-threaded, async-if-needed (via the new WASI 0.3 primitives) — this

@@ -34,7 +34,7 @@ Scribe ships in two waves that are each independently valuable: Wave 1 completes
 
 ### 2.2 Non-Users (v1)
 
-- **Cross-repo knowledge workers.** Scribe's memory is per-repo by design (inherited from the legacy spec's NG5); a user wanting one graph spanning many repositories is out of scope for v1.
+- **Cross-repo knowledge workers.** Scribe's memory is per-repo by design; a user wanting one graph spanning many repositories is out of scope for v1.
 - **Non-technical stakeholders wanting a wiki UI.** Scribe's primary surface is a CLI + files in the repo; it is not a browser-based knowledge-base product (distinguishing it from Khoj/Glean's UI-first posture).
 - **Teams wanting fully automated, hookless-free capture.** v1 (both waves) requires a deliberate `scribe capture` invocation — no passive conversation-log mining (this is a design choice, not a gap; see §5 Non-Goals).
 
@@ -50,23 +50,23 @@ Scribe ships in two waves that are each independently valuable: Wave 1 completes
 ## 3. Glossary
 
 - **Capture** — the authored act of recording a decision, ADR, runbook, or rejected tradeoff into the team-shared record at the moment it happens, via `scribe capture`. Distinct from *promotion* (below).
-- **Team memory** — the checked-in `.agents/memory/` directory tree: the repo-scoped, git-tracked layer of team-relevant entries, auto-loaded into every session via `CLAUDE.md`'s `@import`. Inherited 1:1 from the legacy spec.
+- **Team memory** — the checked-in `.agents/memory/` directory tree: the repo-scoped, git-tracked layer of team-relevant entries, auto-loaded into every session via `CLAUDE.md`'s `@import`.
 - **User-local memory** — Claude Code's existing per-machine, per-user auto-memory at `~/.claude/projects/<encoded-path>/memory/`. Not owned by Scribe; Scribe reads from it (promotion source) but does not replace it.
-- **Promotion** — the proposal-then-confirm workflow that moves a team-relevant entry from user-local memory into team memory, rewriting it into team voice and leaving a pointer stub behind. Inherited 1:1 from the legacy spec's Story 4/6/7.
+- **Promotion** — the proposal-then-confirm workflow that moves a team-relevant entry from user-local memory into team memory, rewriting it into team voice and leaving a pointer stub behind.
 - **Pointer stub** — the `promoted: true` frontmatter + short redirect body left in user-local memory after a successful promotion, per the format in §9's inherited decisions.
 - **The graph** — the compiled knowledge structure produced by `scribe graph compile --nightly`: artifacts as nodes, references as edges, built from real repo tools (team memory, memlogs, git history, retros, CHANGELOGs). The Sentinel Dream's "unbuilt core."
 - **Recall** — the answer surface (`scribe recall <query>`) that queries the compiled graph and returns a grounded, cited response.
-- **Team-relevance test** — the day-1-contributor heuristic deciding whether an entry belongs in team memory: "would a brand-new contributor, on their first session, without ever having talked to the current owner, benefit from this rule?" Inherited verbatim from the legacy spec's G6/Story 3.
+- **Team-relevance test** — the day-1-contributor heuristic deciding whether an entry belongs in team memory: "would a brand-new contributor, on their first session, without ever having talked to the current owner, benefit from this rule?"
 - **Air-gap posture** — per the domain research's precise bar: zero required runtime telemetry, zero required package-registry reachability, zero vendor cloud dependency — not merely "can be self-hosted."
 
 ## 4. Features
 
 ### 4.1 Capture & Promotion (Wave 1 — the team memory layer)
 
-**Description:** The checked-in `.agents/memory/` directory, the promotion workflow that moves entries from user-local memory into it, and the wiring that makes team memory auto-load every session. This feature is the legacy `claude-team-memory` spec's full scope (its 10 stories, Waves A/B/C), migrated into Scribe as the foundation the graph compiles from. Realizes UJ-1, UJ-4. FR IDs below map 1:1 to the legacy spec's FR-1 through FR-9 (renumbered for this PRD's global sequence; intent unchanged unless noted).
+**Description:** The checked-in `.agents/memory/` directory, the promotion workflow that moves entries from user-local memory into it, and the wiring that makes team memory auto-load every session. This feature is the foundation the graph compiles from. Realizes UJ-1, UJ-4.
 
 #### FR-1: Frontmatter schema parity ← SCRIBE-CAP-1
-Entries in `.agents/memory/` use the same frontmatter fields as user-local auto-memory (`name`, `description` and a nested `metadata.type` ∈ `{feedback, project, reference}`; a `supersedes` line only when set), so migration in either direction is mechanical. *(= legacy FR-1; amended 2026-11-11, Story 31.3, to follow CAP-1 as re-derived by Story 31.2: the 2026-07-25 text placed `type` at the top level, which no record or writer uses.)*
+Entries in `.agents/memory/` use the same frontmatter fields as user-local auto-memory (`name`, `description` and a nested `metadata.type` ∈ `{feedback, project, reference}`; a `supersedes` line only when set), so migration in either direction is mechanical.
 
 **Consequences (testable):**
 - A `.agents/memory/<type>/*.md` file with a missing or malformed `metadata.type` field fails a schema check (`tests/meta/test_team_memory_index.py`, Story 32.2).
@@ -151,7 +151,7 @@ The compile step runs without interactive input and produces the same graph stat
 **Description:** Scribe ships as `pyforge-scribe` (dist name), `pyforge.scribe` (module), `scribe` (CLI entry point) — a pixi-workspace member package, installable and importable like any other package in this monorepo's dual-ecosystem model.
 
 #### FR-14: CLI is the public contract ← SCRIBE-CAP-4
-`scribe capture`, `scribe recall`, `scribe graph`, `scribe index` and `scribe catalog` are the five command groups (the CLI also answers as `pyforge scribe`); each is independently invocable and independently testable. Sub-flags (`--type`, `--text`, `--promote`, `--nightly`, …) and new verbs extend without breaking the contract. The public contract, every verb path and flag, the MCP tools, the flag key, every environment variable and every exit code, is the Spec's `contract.md` companion (FR-54); other stations integrate only through the CLI, the MCP face or a documented, versioned API, never by importing `pyforge.scribe` internals. *(Amended 2026-11-11, Story 31.3, to follow SCRIBE-CAP-4 as amended 2026-11-10: the 2026-07-25 text named only `capture`, `graph compile` and `recall`; `index` and `catalog` shipped since, with Epics 6 and 24.)*
+`scribe capture`, `scribe recall`, `scribe graph`, `scribe index` and `scribe catalog` are the five command groups (the CLI also answers as `pyforge scribe`); each is independently invocable and independently testable. Sub-flags (`--type`, `--text`, `--promote`, `--nightly`, …) and new verbs extend without breaking the contract. The public contract, every verb path and flag, the MCP tools, the flag key, every environment variable and every exit code, is the Spec's `contract.md` companion (FR-54); other stations integrate only through the CLI, the MCP face or a documented, versioned API, never by importing `pyforge.scribe` internals.
 
 #### FR-15: Pixi workspace membership ← SCRIBE-CAP-4
 Scribe is registered as a pixi workspace member (per this repo's dual-ecosystem, multi-package pattern), with its own `pyproject.toml`/`recipe.yaml` posture consistent with sibling pyforge-* packages (Warden, Herald) once they exist as precedent.
@@ -163,13 +163,11 @@ Scribe is registered as a pixi workspace member (per this repo's dual-ecosystem,
 addenda; team memory is cited as `.agents/memory/` paths that exist and filled with `scribe capture`. A scribe
 meta-test reds a missing pointer, a duplicated section, an oversized per-tool file, a dangling memory path, or the
 2026-09-26 end state regressing: an SKF managed block in `CLAUDE.md`, an SKF `ides` list other than `[other]`, or an
-`AGENTS.md` that no longer says `detectors-ci` and `pr-preflight` run `governance-currency` (amended 2026-11-01 with
-SCRIBE-CAP-27, EGM fleet audit, Story 23.2). Since the operator rulings of 2026-11-29 the contract is also read whole
+`AGENTS.md` that does not say `detectors-ci` and `pr-preflight` run `governance-currency`. Since the operator rulings of 2026-11-29 the contract is also read whole
 where a harness truncates it: `AGENTS.md` opens with Policy, the Dream-first workflow, the behavioural guidelines, the
 merge bar and the pre-PR checklist essentials, so its first 16,384 bytes hold the Policy, the Dream-first workflow and
-the merge bar; and the legacy files that contradicted it are retired (`.windsurfrules`, `.junie/guidelines.md`;
-`.cursorrules` is a pointer); the same meta-test reds either clause regressing (amended 2026-11-29 with SCRIBE-CAP-27,
-Stories 42.3 and 42.4). Since the operator rulings of 2026-11-29 and 2026-11-30 the contract also fits every
+the merge bar; and no tracked file contradicts it (`.windsurfrules` and `.junie/guidelines.md` are absent;
+`.cursorrules` is a pointer); the same meta-test reds either clause regressing. Since the operator rulings of 2026-11-29 and 2026-11-30 the contract also fits every
 first-class harness whole. The root `AGENTS.md` is at most 16,384 bytes and under 200 lines and keeps the SKF index
 (ruling D32: about 10 KiB is a target, not a gate; 16,384 bytes is the gate); what left it is read on trigger from
 `docs/reference/agents-md-on-trigger.md`. Devin's 16 KiB per file, Antigravity's 24,000 bytes per file and Codex's 32
@@ -182,10 +180,7 @@ tracked links one generator wrote, and the same generator linked the eight stati
 2026-12-12, retired that half of the generator, which now renders only the Cursor rule from the invariants card
 (`scripts/harness_projection.py`), and the sentence of 2026-12-07 below states what holds. The parity meta-test reds a
 window passed, a skill a harness cannot reach or reaches through a second file, a live-verified harness without its
-hook registration, or a file that shadows `AGENTS.md` (amended 2026-11-30 with SCRIBE-CAP-27, Stories 43.1 to 43.4,
-and again the same day after the Fable review, rulings D39 and D42; under ruling D46 SCRIBE-CAP-27 stays `shipped` for
-its built part, and each clause added that day was tagged unbuilt until its Story landed; Stories 43.1 to 43.4 landed
-in the Phase 3b PR and the tags dropped, ruling D83). Since the operator's rulings of 2026-12-06 on the move to BMAD
+hook registration, or a file that shadows `AGENTS.md`. Since the operator's rulings of 2026-12-06 on the move to BMAD
 v7 the contract also states the chain the ticket tree holds: the station's initiative ticket under `program-pyforge`
 as the Spec, a ticket-tree entry as the Story, each plan's own `status` as the only status, and the ladder `draft →
 ready-for-dev → in-progress → in-review → built → done`, where a build's last status is `built` and marshal marks
@@ -199,8 +194,7 @@ records the decision in the ticket's `.memlog.md` first; the Policy line and the
 skill links is projected: every skill, the estate's own among them, is a real folder under `.agents/skills/`,
 `.claude/skills/` and `.devin/skills/` hold only links, and the parity meta-test reds a skill that does not reach one
 of the seven harnesses the Skills CLI installs for through the folder that harness scans (rulings (x), "Several
-harnesses", (aa), "All seven", and (bd), "One real tree for everything"; the sentence of 2026-12-06 on curated skills
-is superseded).
+harnesses", (aa), "All seven", and (bd), "One real tree for everything").
 
 #### FR-17: `scribe capture` and `scribe recall` run from the session default environment ← SCRIBE-CAP-28
 The scribe core package is a member of the `pyforge-guild` feature (the default every harness's
@@ -219,17 +213,16 @@ both artifacts, and `--declare` never consults the switch (checked 2026-11-11 ag
 
 #### FR-52: An operator lists every line a package fold would touch ← SCRIBE-CAP-34
 An operator can list every line a package fold would touch, by signal, without the graphify extra
-(`scribe index move-list`). *Retired 2026-11-10 with SCRIBE-CAP-34: the package fold it served was retired by
-operator ruling 2 of 2026-11-10; the verb and its half of `scribe index refresh` stay until a Story removes
+(`scribe index move-list`). *SCRIBE-CAP-34 is retired; the verb and its half of `scribe index refresh` stay until a Story removes
 them (deferred-work row DW-scribe-cutover-2026-11-10-5).*
 
 #### FR-53: The suite fails when an initiative ticket is behind its memlog ← SCRIBE-CAP-35
 A session can trust the seed's currency: the suite fails, naming the Spec folder and the entry, when a
-memlog holds a contract entry its rendered Spec has not followed. After the move to BMAD v7 the same holds for each
-station's container ticket and its own `.memlog.md`: since the operator's ruling (n) of 2026-12-06, a ticket's
+memlog holds a contract entry its rendered Spec has not followed. The same holds for each
+station's container ticket and its own `.memlog.md`: a ticket's
 requirement and invariant lines change only through `bmad-agent-po`, which records the decision in the memlog first,
 and the suite fails, naming the ticket and the entry, when a memlog holds a decision the ticket's lines have not
-followed (amended 2026-12-07 with SCRIBE-CAP-35; built 2026-12-12; Story 44.4).
+followed (SCRIBE-CAP-35; Story 44.4).
 Since the operator's rulings of 2026-12-07 (ah), "Move into the store now", and (ai), "A ninth initiative
 (Recommended)", the guild's initiative ticket, into which the four governance Specs fold, is judged like a station's,
 and the suite reads no Spec folder under `docs/governance/` (amended again 2026-12-07 with SCRIBE-CAP-35; built 2026-12-12;
@@ -252,13 +245,10 @@ string) does. The suite fails, naming the path, when a listed file is missing, a
 carries a home-directory path or an e-mail-like string, or the README names a repatriated file as left at the
 source.
 
-*Registered 2026-12-06 from the station Dream's entry of that date, "scribe's part of the move to BMAD v7", each
-traced from the intent and success of the capability it cites. Each was unbuilt until its Epic 44 Stories landed: since
-2026-12-12 FR-58 (Stories 44.1, 44.2 and 44.12) and FR-59 (Story 44.3) are built, and FR-57 is built in part, its
-test and rule by Story 44.8; its re-pointing and archiving, Story 44.9, has no plan in the ticket tree.*
+*Each is traced from the intent and success of the capability it cites.*
 
 #### FR-57: No live team-memory rule teaches a retired planning artifact ← SCRIBE-CAP-38
-A session sent to a team-memory rule can follow it in the tree as it stands after the move to BMAD v7. The suite
+A session sent to a team-memory rule can follow it in the tree as it stands. The suite
 fails, naming the file and the name, when a hub line, a hub trigger, or a live record's rule or *How to apply* carries
 a retired name and the record is not on a kept list that only shrinks. Stories 44.8 and 44.9.
 
@@ -269,8 +259,7 @@ the initiative ticket, the ticket index and the epic tickets where it cited `tic
 plan's own status where the sprint ledger said so, and each ticket's memlog and each epic's retrospective. Stories
 44.1, 44.2 and 44.12. Since the operator's rulings of 2026-12-07 (ah), "Move into the store now", and (ai), "A ninth
 initiative (Recommended)", the program holds a ninth initiative, the guild's, and the compile reads it as it reads a
-station's; a scope admits it only as the store-path resolver addresses it (amended 2026-12-07 with CAP-2 and CAP-13;
-CAP-16 holds as written).
+station's; a scope admits it only as the store-path resolver addresses it.
 
 #### FR-59: The estate catalog is derived from what the v7 install records ← SCRIBE-CAP-32
 An agent that opens `docs/reference/bmad-estate-llms-full.md` after the move reads the installed modules, their
@@ -333,8 +322,8 @@ One pack covers one tool family, knowledge takes a set number of skill names, an
 
 ## 5. Non-Goals (Explicit)
 
-- **No ambient/automatic capture.** Scribe does not passively mine chat logs, Slack, or session transcripts for decisions — capture is always a deliberate, authored action (`scribe capture`). This is a permanent design stance, not a Wave 1 limitation (distinguishes Scribe from Mem0's conversation-extraction model per the market research). *(Amended 2026-08-22 by `spec-scribe-mines-raw-session-transcripts` / Epic 3: raw session transcripts are now scanned to surface promotion **candidates** into the reviewed `capture --promote` flow — never auto-promoted — and join the compile sources with provenance. The review gate stands; the "never mines session transcripts" absolutism does not. See § Currency reconciliation.)*
-- **No `Stop`/`SessionEnd`/`PreCompact` hook automation** in Wave 1 or Wave 2 — inherited from the legacy spec's D4/NG2. A future wave may revisit this; it is out of scope here.
+- **No passive capture.** Scribe does not passively mine chat logs or Slack for decisions — capture is always a deliberate, authored action (`scribe capture`). This is a permanent design stance, not a Wave 1 limitation (distinguishes Scribe from Mem0's conversation-extraction model per the market research). Raw session transcripts are scanned, on an operator's command, to surface promotion **candidates** into the reviewed `capture --promote` flow — never auto-promoted — and join the compile sources with provenance (`spec-scribe-mines-raw-session-transcripts`, Epic 3).
+- **No `Stop`/`SessionEnd`/`PreCompact` hook automation** in Wave 1 or Wave 2. A future wave may revisit this; it is out of scope here.
 - **No cross-repo synchronization.** Each repo's Scribe instance is self-contained (legacy spec NG5, reaffirmed).
 - **No plugin/marketplace packaging** until a second consumer repo exists (legacy spec NG3/D5, reaffirmed).
 - **No claimed recall-accuracy benchmark parity** with Mem0/Zep/Graphiti — Scribe has not been evaluated against LoCoMo/LongMemEval and does not claim to beat them; its differentiation is git-native/air-gap/capture-as-you-decide, not raw retrieval performance (per market research recommendation #3).
@@ -346,7 +335,7 @@ One pack covers one tool family, knowledge takes a set number of skill names, an
 
 ### 6.1 In Scope: Wave 1 + Wave 2
 
-**Wave 1 — Team Memory (Capture & Promotion), FR-1 through FR-8:** the full migrated `claude-team-memory` scope — `.agents/memory/` scaffold, promotion workflow, `CLAUDE.md` wiring, seed promotion of the two existing BMAD↔CFE feedback rules as the end-to-end proof. This wave can ship largely as markdown + a thin skill/CLI wrapper, reusing the legacy spec's design near-verbatim (see §9 supersession note — the "no new Python scripts" constraint is relaxed only where the CLI package skeleton requires it, not for Wave 1's actual logic).
+**Wave 1 — Team Memory (Capture & Promotion), FR-1 through FR-8:** the full migrated `claude-team-memory` scope — `.agents/memory/` scaffold, promotion workflow, `CLAUDE.md` wiring, seed promotion of the two existing BMAD↔CFE feedback rules as the end-to-end proof. This wave can ship largely as markdown + a thin skill/CLI wrapper (see §9, D-1).
 
 **Wave 2 — Graph Compile & Recall, FR-9 through FR-13:** the previously-unbuilt core. Requires an architecture-phase decision on the graph storage engine (§8) before story-level breakdown can be precise about "how," though the capability contract (FR-9–13) is fixed now.
 
@@ -390,9 +379,9 @@ One pack covers one tool family, knowledge takes a set number of skill names, an
 
 Recorded here because this PRD was produced headless, without interactive confirmation — each should be treated as a default the first human reviewer can override, not a settled fact.
 
-- **D-1 (supersession).** The legacy `claude-team-memory` spec's D7/NG9 ("no new Python scripts; entire feature is markdown") is superseded for Wave 2 and for the CLI package skeleton in Wave 1 — Scribe's charter (`ecosystem-crew.md`, `pyforge-scribe.md`) is explicit that it ships as a real installable package with a CLI, not a markdown-only skill. Wave 1's actual promotion *logic* can still be minimal/markdown-first; the supersession is about the existence of a package/CLI surface, not a mandate to over-engineer Wave 1.
+- **D-1 (package and CLI).** Scribe ships as a real installable package with a CLI, not a markdown-only skill: its charter (`ecosystem-crew.md`, `pyforge-scribe.md`) is explicit. Wave 1's actual promotion *logic* can still be minimal/markdown-first; the decision is about the existence of a package/CLI surface, not a mandate to over-engineer Wave 1.
 - **D-2.** `{project_name}` in this project's file/folder naming resolves to the project slug `pyforge-scribe`, not the host repo's global `local-recipes` project_name — consistent across the brief, this PRD, and (pending) the architecture/epics artifacts.
-- **D-3.** The two existing BMAD↔CFE feedback rules (already named in the legacy spec's Story 6) remain the Wave 1 seed-promotion proof; no new seed content was invented for this PRD.
+- **D-3.** The two existing BMAD↔CFE feedback rules remain the Wave 1 seed-promotion proof; no new seed content was invented for this PRD.
 - **D-4.** Air-gap posture is elevated from an implicit property to an explicit, testable NFR (SM-5) because both research reports independently flagged it as Scribe's primary durable differentiator, not incidental.
 - **[ASSUMPTION 9.1]** Wave 1 and Wave 2 are sequential (Wave 2 depends on Wave 1's `.agents/memory/` layer existing as one of its compile inputs), not parallel tracks — reflected in §6.1's ordering.
 - **[ASSUMPTION 9.2]** `scribe recall`'s output format (plain text vs. structured JSON vs. both) is left unspecified at PRD level; treated as an architecture/API-contract decision, not a product decision, since no user-facing product requirement distinguishes them at this stage.
@@ -424,7 +413,6 @@ Timing is load-bearing on three independent fronts, per the research reports:
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md` — product brief this PRD builds on.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/market-agent-team-memory-research-2026-07-25/market-agent-team-memory-research-2026-07-25.md` — competitor analysis (Mem0, Zep/Graphiti, Khoj, Glean).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/domain-team-knowledge-graph-domain-research-2026-07-25/domain-team-knowledge-graph-domain-research-2026-07-25.md` — ADR practice, local-first architecture, embedded graph storage, air-gap regulatory findings.
-- Will be marked superseded at merge time (not edited by this PRD).
 
 ## Currency reconciliation — 2026-08-26
 

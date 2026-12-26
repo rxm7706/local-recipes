@@ -24,7 +24,7 @@ line of the page's level 1 again. A Story whose wording has moved since its appr
 ## The first Story
 
 Story 69.1 lays the product's folder. Its one act is done: the operator turned on GitHub private vulnerability
-reporting on 2026-12-25 (ruling 36). The Story's `unknown` is cleared and it is no longer `hitl`. The command, from
+reporting on 2026-12-25 (ruling 36). The Story's `unknown` is cleared and it is not `hitl`. The command, from
 `marshal factory dispatch --help`, not yet run:
 
 ```bash
