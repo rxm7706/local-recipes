@@ -5746,8 +5746,8 @@ building two worktree systems.
 
 ## Constraints / Non-goals
 
-Single-repo verbs stay 13.1/13.2's contract; this layers coordination above
-them.
+Single-repo verbs stay 13.1/13.2's contract; this layers coordination above them. Not a monorepo
+migration.
 
 ## Realization log
 
@@ -6011,15 +6011,13 @@ StatefulSet/Deployment as the *only* supported path.
   OCP cluster — a tenant workload, not the cluster's owner/operator.
   Non-structural (no capability or story changes) — folded into the Dream's
   own topology paragraph and the Spec's Why section for accuracy.
-- **2026-09-11 (later, same session)** — Epic 51 drained 3/3. Story 51.1: the
-  `external-postgres` Helm overlay + chart guards + invariant tests, default
-  render proven byte-identical (`local-recipes#1259`). Story 51.2: the
-  `external-redis` overlay, same pattern (`local-recipes#1260`). Story 51.3:
-  the backup CronJob guarded on Story 51.1's toggle, enterprise database team
-  named as backup/PITR owner in `deploy/README.md` (`local-recipes#1261`).
-  All four capabilities in `spec-platform-datastores-consumed-not-self-hosted/
-  the initiative ticket` carry `verified:` lines; the Spec and this Dream both close as
-  `shipped`/`realized`. Status: `specified` → `realized`.
+- **2026-09-11 (later, same session)** — Epic 51 drained 3/3. Story 51.1: the `external-postgres`
+  Helm overlay + chart guards + invariant tests, default render proven byte-identical
+  (`local-recipes#1259`). Story 51.2: the `external-redis` overlay, same pattern
+  (`local-recipes#1260`). Story 51.3: the backup CronJob guarded on Story 51.1's toggle, enterprise
+  database team named as backup/PITR owner in `deploy/README.md` (`local-recipes#1261`). All four
+  capabilities of `spec-platform-datastores-consumed-not-self-hosted` carry `verified:` lines; the
+  Spec and this Dream both close as `shipped`/`realized`. Status: `specified` → `realized`.
 
 ## 2026-09-17 — platform-dev boots the local canopy without a second env (folded from platform-dev-boots-local)
 
@@ -6387,7 +6385,7 @@ statelessness is mandatory, not aspirational.
   **python-agent-platform**.
 - **2026-08-14** — **All three Spec open questions resolved (operator), recorded in spec-python-agent-platform:** (1) first deployment target = Red Hat OCP (strictest-superset image discipline, air-gap exercised where it is real), GKE as the CI portability profile; (2) the platform lives IN this repo at `src/platform/` per the monorepo goal — cookiecutter-django roots there, one new env-scoped pixi feature pins py3.12 until the bcrypt prerequisite clears, and the factory/platform boundary becomes an import rule (published conda packages only, never `pyforge.*`); (3) first render ships on py3.12 with the bcrypt fix running in parallel (upstream passlib-drop ask + runtime-validated langflow-feedstock loosening — upstream main re-verified today still pinning bcrypt==4.0.1) and py3.14 as a release gate. Knock-ons: reusable-cicd-workflows stays parked; pixi-container-image activates when the platform containerizes. The Spec is now decomposition-ready.
 - **2026-08-21** — **DB-GPT deviates to Pattern B (sidecar), per AD-14 — and pattern selection becomes a config switch, not a fork.** Story 11-2 hit a real fastapi-pin conflict between `dbgpt-app` and `langflow-base` in the shared environment — no version satisfies both, confirmed live. Full deviation record: db-gpt-django-plugin Realization log. The "sidecars only on pluggability failure" default (line 29 above) held as designed; Langflow remains on Pattern A. Operator direction: rather than a one-off DB-GPT code path, the platform host gains a per-engine, per-pattern configuration seam (A vs. B) that any future integration reuses and that lets DB-GPT revert to Pattern A later as a config change once upstream resolves the conflict — formalized as an architecture-spine addition via `bmad-agent-po` ahead of Story 11-2's re-scoping.
-- **2026-09-09 (fleet readiness pass)** — Body corrected, history kept (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, Class B row stB / § 2.3 **C7**). § *What is real* still asserted "Nothing of the platform itself exists yet — no `src/platform/` tree" in a Dream whose Spec's `surface:` **is** `src/platform/**`; the line is now struck through and dated rather than deleted. Two further staleness findings recorded here rather than edited, because they are contract-shaped and belong to the merge, not to a doc sweep: (1) § *Constraints* still narrates the py3.12 / `bcrypt ==4.0.1` gate that Story 43.6 closed — `[feature.python-agent-platform.dependencies]` pins `python = "3.14.*"` (`pixi.toml:47`); (2) § *Non-goals* states the `pyforge.*` import ban **absolutely** while live code knowingly violates it at two carve-outs — `src/platform/ingest/github_projects/` imports `pyforge.steward.{keys,sync}` at 8 sites and sits outside the import-linter's `root_packages` (`src/platform/pyproject.toml:288-289`), and `django-atlas`'s portal imports `pyforge.steward.dashboard.*` under a test allow-list (`src/platform/tests/test_station_portal_shells.py:113`). Either narrow the rule to the request path or name the two carve-outs; do not leave an absolute that live code contradicts. **Sequencing:** Story 48.8 supersedes `spec-python-agent-platform` into `spec-pyforge-unifying-strategy`, and 48.8 precedes the regeneration drill — a merge that copies text forward would carry these lines into the surviving contract, so 48.8 must be sequenced after, or explicitly include, this correction. Four sibling Specs point `absorbed-into: spec-python-agent-platform` (`spec-asgi-multiplexer-monolith`, `spec-langflow-django-plugin`, `spec-enterprise-multi-agent-orchestration`, `spec-db-gpt-django-plugin`, each at `the initiative ticket:5`) and must be retargeted in the same story; `pap:` stays a live id prefix (280 citations across 60 files and four other stations, incl. `scripts/ad_citation_check.py:123-124`) — the merge moves the TEXT, never the namespace. Status unchanged.
+- **2026-09-09 (fleet readiness pass)** — Body corrected, history kept (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, Class B row stB / § 2.3 **C7**). § *What is real* still asserted "Nothing of the platform itself exists yet — no `src/platform/` tree" in a Dream whose Spec's `surface:` **is** `src/platform/**`; the line is now struck through and dated rather than deleted. Two further staleness findings recorded here rather than edited, because they are contract-shaped and belong to the merge, not to a doc sweep: (1) § *Constraints* still narrates the py3.12 / `bcrypt ==4.0.1` gate that Story 43.6 closed — `[feature.python-agent-platform.dependencies]` pins `python = "3.14.*"` (`pixi.toml:47`); (2) § *Non-goals* states the `pyforge.*` import ban **absolutely** while live code knowingly violates it at two carve-outs — `src/platform/ingest/github_projects/` imports `pyforge.steward.{keys,sync}` at 8 sites and sits outside the import-linter's `root_packages` (`src/platform/pyproject.toml:288-289`), and `django-atlas`'s portal imports `pyforge.steward.dashboard.*` under a test allow-list (`src/platform/tests/test_station_portal_shells.py:113`). Either narrow the rule to the request path or name the two carve-outs; do not leave an absolute that live code contradicts. **Sequencing:** Story 48.8 supersedes `spec-python-agent-platform` into `spec-pyforge-unifying-strategy`, and 48.8 precedes the regeneration drill — a merge that copies text forward would carry these lines into the surviving contract, so 48.8 must be sequenced after, or explicitly include, this correction. Four sibling Specs point `absorbed-into: spec-python-agent-platform` (`spec-asgi-multiplexer-monolith`, `spec-langflow-django-plugin`, `spec-enterprise-multi-agent-orchestration`, `spec-db-gpt-django-plugin`, each on line 5 of its Spec file) and must be retargeted in the same story; `pap:` stays a live id prefix (280 citations across 60 files and four other stations, incl. `scripts/ad_citation_check.py:123-124`) — the merge moves the TEXT, never the namespace. Status unchanged.
 
 ## 2026-09-17 — A scratch worktree for one story's work is one command, not five (folded from scratch-worktree-lifecycle)
 
@@ -6435,7 +6433,12 @@ human/agent-driven point-in-time work instead.
 ## What is real
 
 Nothing built yet — this is a fresh `dreamt`-stage capture, motivated by directly observed
-repetition rather than speculation.
+repetition rather than speculation. The five-step manual pattern this replaces is the literal
+sequence used throughout the current session's own landing passes (create scratch worktree off
+`origin/loop/pyforge-<slug>`, merge `origin/main`, do the work, mirror the gitignored Tier-3 feed in
+via `rsync` when needed, remove the worktree) — evidence that this gap is live, not hypothetical,
+though no incident (unlike the project-scope guard's DW-1-4-2) has yet resulted from it; it is pure
+toil, not yet a documented bug.
 
 A sibling org's `developer-workspace-management` dream (`wf-dev-cli`'s `commands/workspace.py`,
 1,187 LOC) does a related, much larger thing: MULTI-repo worktree coordination (a "workspace" is
@@ -6509,9 +6512,16 @@ this audit by hand:
 | `workspace clone-repos` | **Omitted** | Mono-repo — nothing to clone. |
 | JSON output | **Included** (2026-08-14 audit) | Missing from the first draft despite matching this repo's own strong `--json`-everywhere convention; now every verb. |
 | `pyforge.toml [projects]` registry | **Omitted** | No config file of this shape exists or is needed for a single mono-repo; see developer-machine-bootstrap's own audit for the adjacent question of whether *any* `pyforge.toml`-equivalent belongs in this repo. |
+| `argcomplete` tab completion | **Omitted, unverified** | No PyForge CLI (checked: `fleet-picture`, the detectors) currently registers tab completion — adding it here would set a repo-wide precedent this one Dream shouldn't decide unilaterally. |
 
 ## Kinships
 
+marshal's project-scope guard (a scratch worktree opened against a specific BMAD project is
+exactly the caller its `verify_scope` primitive was designed for — cross-station kinship,
+Marshal's mechanism called from a Steward-owned verb, not a merge) · [[pyforge-steward]] (the
+estate; this Dream's natural home per steward's own developer-ergonomics identity) ·
+bmad-module-provisioning (the investigative-rigor precedent this Dream's "whose job" section
+follows — ruling a nearby station out on its own documented boundaries rather than by default)
 
 ## Realization log
 
@@ -7185,6 +7195,9 @@ Measured 2026-09-14, not remembered:
   Flow / BMad Method / Enterprise). The Charter named the Cogs/Smith collision and stopped.
   `Guard`/`Gate` were never examined at all, and already carry three senses across Hub, our
   detectors/`gate_mode`, and BMAD's `PASS`/`CONCERNS`/`FAIL`.
+- **The deck teaches four skill names BMAD retired**, plus **Paige**, the Tech Writer persona
+  retired in 6.11. `CLAUDE.md` names the installed skills correctly; the public-facing deck does
+  not.
 - **The Design→repo pull is stale again.** Local copies date to 2026-08-01 and
   `Agentic SDLC.dc.html` is **13.5 KB behind** Design. The Charter's own log (line 826) records
   the 2026-08-01 pull as the *first* one ever, made to fix exactly this drift class. It recurred.
@@ -7223,9 +7236,9 @@ every count is in `technical-identifier-shapes-inventory-2026-09-14.md`.
   `pyforge-scribe` is the env and package but `scribe-pg-up` is its task. **And the four short
   rosters in code disagree with each other** — three member orders, and `DREAM_STATIONS`
   (`marshal/mcp/coverage.py:30`) holds only 6 of 8, omitting doctor and scribe.
-- **Frontmatter key casing is inverted between the two spec tiers, inside the same files.**
-  Numbered story specs run 27 snake_case keys to 1 kebab; named the initiative ticket runs 7 kebab to 4
-  snake. Every the initiative ticket carries `owner-dream:` and `open_questions:` side by side.
+- **Frontmatter key casing is inverted between the two spec tiers, inside the same files.** Numbered
+  story specs run 27 snake_case keys to 1 kebab; a named Spec file runs 7 kebab to 4 snake. Every named
+  Spec file carries `owner-dream:` and `open_questions:` side by side.
 - **Commit subjects split 72/50 and punctuate in opposite directions.** Conventional-commit
   `type(scope):` never ends in a period (0 of 72); the Capitalized-sentence family almost always
   does (46 of 50). Five commits use a *station name* as the conventional-commit type.
@@ -7274,7 +7287,7 @@ every count is in `technical-identifier-shapes-inventory-2026-09-14.md`.
 
 - Adopting Cogs / Ops as PyForge nouns — the Charter already ruled cross-walk, never join.
 - Building a Frame registry, or chasing `frame-spec` v0.3 before PR #28 merges.
-- Renaming `sprint-status-ledger.yaml` to upstream's `tickets.toml` as an end in itself.
+- Renaming `sprint-status-ledger.yaml` to upstream's own file name as an end in itself.
 - Re-litigating the Dream ladder, which is declared, principled, and working.
 - A vocabulary UI, linter-as-product, or anything shipped outside this estate.
 - **Retro-renaming the 1338 existing `DW-` ids**, or the 53 divergent story slugs. A grammar for
@@ -7381,10 +7394,10 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
    live only in `docs/dreams/README.md` while `board.py` / `chain.py` /
    `status_body_consistency.py` each keep a private set.
 
-4. **Yes — recommended, not required, and a reader must preserve an unregistered value.**
-   Frame v0.3 chose that so its own examples stayed valid. A closed enum would red ~163
-   the initiative ticket files on day one. Unknown values: preserve, warn, do not reset (the fail-open
-   BMAD already does is why `STICKY_STATUSES` exists).
+4. **Yes — recommended, not required, and a reader must preserve an unregistered value.** Frame v0.3
+   chose that so its own examples stayed valid. A closed enum would red ~163 Spec files on day one.
+   Unknown values: preserve, warn, do not reset (the fail-open BMAD already does is why
+   `STICKY_STATUSES` exists).
 
 5. **Yes — a BMAD↔Lexicon cross-walk belongs in the Charter, same shape as the Hub walk:
    map, never join.** Epic / Story / Sprint / PRD / Retrospective are the daily nouns and
@@ -7435,9 +7448,9 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
     collide across ledgers; this Dream’s own `DW-VOCAB` sequence split across steward and
     marshal. No retro-rename of the 1338 existing ids.
 
-15. **Both casings stay, as context rules.** Named the initiative ticket is kebab-led (`owner-dream`)
-    with `open_questions` beside it; numbered story specs are snake-led. Do not move
-    either key — detectors read both. A single “winner” is a detector break.
+15. **Both casings stay, as context rules.** A named Spec file is kebab-led (`owner-dream`) with
+    `open_questions` beside it; numbered story specs are snake-led. Do not move either key —
+    detectors read both. A single “winner” is a detector break.
 
 16. **Declare `S-N.N` as a legal short form in prose only.** The heading stays
     `### Story N.N:`. Retiring 2615 uses is a planning-prose migration with no reader
@@ -7481,11 +7494,13 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
 
 ## Realization log
 
-- **2026-09-14** — Seeded. Three corrections to our own records came out of it: the Hub has
-  **six** shared abstractions and our Charter names seven; the Guard categories are right but
-  **Source-Grounding ranks second, not sixth**; and `extension-point` is **not** a category error
-  but a documented parked-Spec state. No adoption decided, no Charter amendment made — `status:
-  dreamt` until a Spec reaches `ready`.
+- **2026-09-14** — Seeded. Three parallel read-only passes (this repo's live vocabulary; BMAD-METHOD
+  6.12.0 pristine; OT whitepaper `v9` + `frame-spec` + the guide) recorded in
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/technical-vocabulary-three-source-reconciliation-2026-09-14.md`.
+  Three corrections to our own records came out of it: the Hub has **six** shared abstractions and
+  our Charter names seven; the Guard categories are right but **Source-Grounding ranks second, not
+  sixth**; and `extension-point` is **not** a category error but a documented parked-Spec state. No
+  adoption decided, no Charter amendment made — `status: dreamt` until a Spec reaches `ready`.
 - **2026-09-14 (later)** — Operator direction: the Design tier belongs in this research too. A
   fourth pass over Design project `f58c0f17` (`Agentic SDLC` deck + the two Lexicon posters) found
   three further things, recorded as § 5b of the research: the deck teaches a practice vocabulary
@@ -7515,12 +7530,11 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
   (raised → fixed → closed, 214 epic keys against 214 headings fleet-wide, no story orphaned),
   and the exposure is durability, not correctness — the whole chain, this Dream included, sits in
   a 46-file changeset **staged on `main` and uncommitted**, none of it reachable from `HEAD`.
-- **2026-09-15** — Operator accepted the full recommended ruling batch (word-side Q1–11,
-  shape-side Q12–20) and directed that the answers and their reasons be appended to **this
-  Dream** before any Spec re-derive. Recorded in § *Operator rulings (accepted 2026-09-15)*.
-  Status stays `dreamt`: a `draft` Spec still has unanswered `open_questions:` in its
-  frontmatter until `bmad-agent-po` re-derives the contract from this file. No epic. No
-  the initiative ticket hand-edit.
+- **2026-09-15** — Operator accepted the full recommended ruling batch (word-side Q1–11, shape-side
+  Q12–20) and directed that the answers and their reasons be appended to **this Dream** before any
+  Spec re-derive. Recorded in § *Operator rulings (accepted 2026-09-15)*. Status stays `dreamt`: a
+  `draft` Spec still has unanswered `open_questions:` in its frontmatter until `bmad-agent-po`
+  re-derives the contract from this file. No epic. No Spec hand-edit.
 - **2026-09-15 (later)** — Operator: decompose all the way to stories ready for
   marshal dispatch. `bmad-agent-po` re-derived `spec-vocabulary-one-name-one-job` to
   `ready` (CAP-1..8; CAP-4 already met; `open_questions: []`). This Dream flips
@@ -7686,7 +7700,7 @@ the vendor private project.
 
 ## 2026-10-26 — Firewalled Factory (folded from enterprise-airgap)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1). The body below is the folded Dream, verbatim, with its headings demoted one level.*
 
 ## Enterprise air-gap — everything works where the internet doesn't
 
@@ -7751,7 +7765,7 @@ afterthought.**
 
 ## 2026-10-26 — One HTAP query plane for every station and every agent (folded from htap-query-plane)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1). The body below is the folded Dream, verbatim, with its headings demoted one level.*
 
 > **Absorbed 2026-08-26** into
 > [`pyforge-unifying-strategy.md`](pyforge-unifying-strategy.md) § *The query
@@ -7772,7 +7786,7 @@ stations rebuild onto it; agents do not get the OLTP DSN.
 
 ## 2026-10-26 — Dream — PyForge Steward: Feedstock Maintenance Automation (folded from pyforge-steward-feedstock-maintenance)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1).
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 115.1). The body below is the folded Dream, verbatim, with its headings demoted one level.*
 
 > **Superseded.** This Dream's full vision — upstream monitoring, autotick orchestration,
 > safe test-bumps, bot-comment routing, bulk maintenance groups, and health tracking across
@@ -8699,7 +8713,9 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   removes records; every Chromium launch still passes; no test, job or lane changes. No flag (chore). Owner
   `spec-pyforge-steward`.
 - **2026-11-27 (no lane lints `_bmad/scripts/`) — Found and ruled:** `lint-types` checks the ten `pyforge-*` and nine
-  `django-*` packages, and nothing checks the six scripts in `_bmad/scripts/`. Under the rules every `pyforge-*`
+  `django-*` packages, and nothing checks the six scripts in `_bmad/scripts/`. Five of them are the BMAD installer's,
+  named with their hashes in its files manifest, and an upgrade rewrites them; the sixth, the TEA generator
+  `bmad_tea_playwright.py`, is the repository's own, and marshal's tests cover it. Under the rules every `pyforge-*`
   package shares (py314, E, F, W and I, E501 ignored), the generator passes `ruff check` and fails `ruff format
   --check` on line wrapping alone. **Ruled** (operator, 2026-11-27: "lint _bmad/scripts next"). **For steward:** this
   entry binds `spec-pyforge-steward` CAP-153 (realized, no text change) and decomposes as Story 93.2 on Epic 93:
@@ -8856,7 +8872,9 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   `PAUSE_PLATFORM_CONTAINER_BUILDS` still stops the promotion's builds; the images, their IDs and the record do not
   change; with `PLATFORM_CI_PUSH_REGISTRY` on (off today), the images are pushed before the smokes end, but nothing
   deploys them without the gated record. No flag (chore). Owner `spec-pyforge-steward`.
-- Steward's `deck-drift` duty (CAP-135) fingerprints the files herald pulls from Design through
+- **2026-11-28 (decks travel as tracked sources) — Ruled:** the repository is the source of every deck (operator
+  rulings of 2026-11-28: "Repo-first"; "Everything in one PR"), and herald's Dream entry of the same date carries
+  herald's part. Steward's `deck-drift` duty (CAP-135) fingerprints the files herald pulls from Design through
   `.herald/bridge-state.json`, which no pull will write again, and `estate reconcile` runs it; the platform's herald
   portal calls `herald deck status`, which retires; and the cutover Spec's answer on how decks travel to B names the
   Design prototype. **For steward:** this entry binds `spec-pyforge-steward` (CAP-135 amended: the vocabulary clauses
