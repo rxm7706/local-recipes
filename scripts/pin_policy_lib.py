@@ -511,6 +511,8 @@ def station_package_ranges(root: Path = REPO_ROOT) -> list[tuple[str, Path, str,
             run_deps = (data.get("package") or {}).get("run-dependencies") or {}
             if isinstance(run_deps, dict):
                 for name, spec in run_deps.items():
+                    if name.startswith("if("):  # a conditional sub-table, not a package
+                        continue
                     spec_str = _spec_to_str(spec) if not isinstance(spec, str) else spec
                     pkg = _normalize_pkg(name)
                     if _fan_out_candidate(pkg, spec_str):

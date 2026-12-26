@@ -85,6 +85,8 @@ def station_run_deps() -> dict[str, set[str]]:
         data = tomllib.loads(manifest_path.read_text())
         run_deps = data.get("package", {}).get("run-dependencies", {})
         for name, spec in run_deps.items():
+            if name.startswith("if("):  # a conditional sub-table (`[package.run-dependencies."if(...)"]`), not a package
+                continue
             if isinstance(spec, dict):  # {path = "..."} path deps
                 spec = str(spec.get("version", "*"))
             deps.setdefault(name, set()).add(str(spec))

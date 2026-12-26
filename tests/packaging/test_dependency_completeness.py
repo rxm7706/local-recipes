@@ -311,6 +311,7 @@ def _run_dependencies(package: str) -> dict[str, frozenset[str]]:
     return {
         CONDA_TO_PYPI.get(_normalize(name), _normalize(name)): _pin_set(_run_dep_spec_str(spec))
         for name, spec in run_deps.items()
+        if not name.startswith("if(")  # a conditional sub-table (`"if(...)"`) holds platform-only conda deps
     }
 
 

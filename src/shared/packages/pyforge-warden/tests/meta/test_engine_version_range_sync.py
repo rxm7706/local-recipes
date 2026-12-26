@@ -46,12 +46,15 @@ PIXI_TOML = PACKAGE_ROOT / "pixi.toml"
 
 
 def _run_dependencies() -> dict[str, object]:
+    """The package's run-dependencies, each conditional `if(...)` sub-table folded in."""
     with PIXI_TOML.open("rb") as stream:
         data = tomllib.load(stream)
-    run_deps = dict(data["package"]["run-dependencies"])
-    linux = data.get("package", {}).get("target", {}).get("linux-64", {}).get("run-dependencies")
-    if isinstance(linux, dict):
-        run_deps.update(linux)
+    run_deps: dict[str, object] = {}
+    for name, spec in data["package"]["run-dependencies"].items():
+        if name.startswith("if(") and isinstance(spec, dict):
+            run_deps.update(spec)
+        else:
+            run_deps[name] = spec
     return run_deps
 
 
