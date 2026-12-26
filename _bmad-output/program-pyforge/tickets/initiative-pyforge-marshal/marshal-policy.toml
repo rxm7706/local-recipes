@@ -206,7 +206,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_findings.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_check.py",
-  "src/shared/packages/pyforge-marshal/tests/unit/test_spin.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py",
   # Story 28.15 (CAP-17): fleet-picture ATTENTION visibility for warn-mode scope
   # advisories — in-scope for this story's AC4, not a cross-station leak.
   "scripts/fleet_picture.py",
@@ -423,7 +423,6 @@ verify_commands = [
   # moves onto pyforge.core.process.PosixProcess.run and its exemption and leaf pin leave this one test.
   "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py",
   # 74.3: the mandate, carried as overrides (never an installer-owned SKILL.md)
-  "_bmad/custom/bmad-spec.toml",
   "_bmad/custom/bmad-agent-dev.toml",
   "_bmad/custom/bmad-tea.toml",
   # co-governor reconciles (spec-pyforge-testing-charter governs the kit)

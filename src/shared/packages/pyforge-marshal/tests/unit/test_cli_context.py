@@ -260,22 +260,13 @@ class TestContextBundle:
         assert envelope["data"]["digest"] is None
         assert envelope["data"]["bundle"] is None
 
-    @staticmethod
-    def _plant_v6_planning(repo, slug):
-        """A v6 planning folder for ``slug``: the bundle reads none of it."""
-        planning = repo / "_bmad-output" / "projects" / slug / "planning-artifacts"
-        planning.mkdir(parents=True)
-        (planning / "epics.md").write_text("## Epic 28: Token economy\n", encoding="utf-8")
-
     def test_a_station_with_no_initiative_folder_is_unevaluable(self, repo, capsys):
-        self._plant_v6_planning(repo, "pyforge-scribe")
         envelope = _run_bundle(repo, capsys, project="pyforge-scribe")
         assert [f["code"] for f in envelope["findings"]] == ["MRS-CTX-001"]
         assert "initiative folder" in envelope["findings"][0]["message"]
         assert envelope["data"]["digest"] is None
 
     def test_a_slug_that_names_no_station_is_unevaluable(self, repo, capsys):
-        self._plant_v6_planning(repo, "pyforge-nowhere")
         envelope = _run_bundle(repo, capsys, project="pyforge-nowhere")
         assert [f["code"] for f in envelope["findings"]] == ["MRS-CTX-001"]
         assert "names no station" in envelope["findings"][0]["message"]

@@ -4,13 +4,13 @@ MARSHL-CAP-312).
 ``core/ticket_status.py`` holds the one table that maps each ticket status to what marshal does with it; a reader
 asks the table (``row``, ``evaluate``, ``tally``, the named spellings) and keeps no set or comparison of its own. An AST
 scan of the installed package counts, in every other module, each string literal that spells a status the table maps
-(its ten rows and its v6 spellings) where it is compared (an operand of ``==``, ``!=``, ``in``, ``not in``, ``is`` or
+(its ten rows and its aliases) where it is compared (an operand of ``==``, ``!=``, ``in``, ``not in``, ``is`` or
 ``is not``, alone or inside a tuple, list or set display or a ``frozenset``/``set``/``tuple``/``list`` call), kept for a
 comparison (an element of such a display, or a key of a dict display, assigned to a name), named as a constant (a bare
 literal assigned to a name) or matched (a ``case`` value).
 
 The spellings ``done``, ``blocked`` and ``backlog`` are also words of other vocabularies (bmad-loop's task phases, the
-dispatch journal's verdicts, the v6 ledger), which a scan cannot tell apart; those modules are pinned. ``PINS`` holds
+dispatch journal's verdicts), which a scan cannot tell apart; those modules are pinned. ``PINS`` holds
 each module that still compares a literal when this test was written, with its count and the Story or the vocabulary
 that keeps it. The list only shrinks: a module not in it reds, a count above its pin reds, and a count below its pin, or
 a pinned module that is gone, reds until the pin is lowered or removed. The scanner is proved on planted modules first,
@@ -29,7 +29,7 @@ _PACKAGE_FILE = pyforge.marshal.__file__
 assert _PACKAGE_FILE is not None
 PACKAGE_DIR = Path(_PACKAGE_FILE).resolve().parent
 TABLE_MODULE = PACKAGE_DIR / "core" / "ticket_status.py"
-VOCABULARY = frozenset(ticket_status.TABLE) | frozenset(ticket_status.V6_SPELLINGS)
+VOCABULARY = frozenset(ticket_status.TABLE) | frozenset(ticket_status.ALIASES)
 _CONTAINER_CALLS = frozenset({"frozenset", "set", "tuple", "list"})
 
 #: module (relative to the package) -> the literals it may still hold; lower a pin when its module drops one. Measured
@@ -47,23 +47,21 @@ PINS: dict[str, int] = {
     "data/bmad_loop_plugins/marshal-recall/marshal_recall_plugin.py": 1,
     "supervisor/durability.py": 1,
     # Another vocabulary: a step's, a report's, a kit item's or a publish's own state (`done`, `blocked`, `planned`).
-    "cli/init.py": 5,  # `:286` is the v6 ledger's (the loop homes' preflight; Stories 139.7 and 139.17)
+    "cli/init.py": 2,
     "cli/refresh.py": 1,
     "core/publish.py": 1,
     "core/refresh.py": 2,
     "seed/verbs/kit.py": 1,
     # Another vocabulary: the dispatch journal's completion verdict (`blocked`).
     "core/dispatch_completion.py": 1,
-    # Story 139.18 moved the views' v6 ledger reads onto the table (`cli/status.py` is out; `cli/watch.py` keeps
-    # bmad-loop's task phases, `_DONE_PHASES`, another vocabulary). `core/status.py` holds bmad-loop's phases
-    # and the completion verdict, another vocabulary (marshal Story 139.25 retired the feed refresh's phase order).
+    # `cli/watch.py` keeps bmad-loop's task phases, `_DONE_PHASES`, another vocabulary. `core/status.py` holds bmad-loop's phases
+    # and the completion verdict, another vocabulary.
     "cli/watch.py": 1,
-    "core/status.py": 5,
+    "core/status.py": 3,
     # The feed and the dispatch's reads of a plan's or spec's status, outside this Story's Surface: the lanes of
     # Stories 139.2, 139.4 and 139.5 hold these files (`cli/dispatch.py:3707` is a plan's `done`, `:2886` and `:3821`
     # its `blocked`; `core/dispatch_fleet.py:1063` the statuses `--stories` may not start; `core/spec_deps.py` the
-    # ledger's `done`); the supervisor's two `blocked` reads are Story 139.2's second deferral. Marshal Story 139.26
-    # lowered `core/dispatch_fleet.py` from 10 to 8: `NON_IMPLEMENT_STATUSES` went with the drain's v6 fallback.
+    # ledger's `done`); the supervisor's two `blocked` reads are Story 139.2's second deferral.
     "cli/dispatch.py": 3,
     "cli/drain_plan.py": 1,
     "core/dispatch_fleet.py": 8,

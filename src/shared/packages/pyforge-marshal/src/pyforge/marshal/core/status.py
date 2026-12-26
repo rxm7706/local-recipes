@@ -14,61 +14,32 @@ does no I/O, subprocess, clock, or environment-variable access, and imports
 nothing from ``pyforge.marshal.adapters`` (AD-4, enforced by the AD-3/AD-4
 import-linter contract).
 
-Three checks, one shared comparison:
+Two checks:
 
-1. **Three-way slug agreement** (a home only): the marker's slug, the
-   ``planning-artifacts`` symlink's slug, and the home's OWN branch-derived
-   slug must all agree. This extends ``cli/init.py``'s own ``MRS-INIT-003``
-   two-way check (marker vs. symlink only) with a third, ALWAYS-KNOWN
-   reference point -- the branch a ``loop/<slug>`` worktree is checked out
-   on is never absent, unlike the marker/symlink pair, which can be
-   legitimately partially written mid-provisioning. Using the branch as a
-   fixed pivot lets the three-way comparison collapse into two simple
-   comparisons (marker-vs-branch, symlink-vs-branch): if a legitimately
-   partial home has only ONE of {marker, symlink} written so far, that one
-   field was written by ``marshal init`` FROM the branch's own slug, so it
-   always already agrees with the pivot -- a real disagreement against the
-   pivot can only arise from genuine external corruption (hand-edited
-   marker/symlink, or a home's directory being repurposed), exactly the
-   condition this check exists to catch (closes the blind spot named in
-   deferred-work.md and this story's own spec Intent). This is a strictly
-   MORE sensitive check than ``MRS-INIT-003``'s (which requires BOTH marker
-   and symlink present before it will compare them to each other) -- by
-   design: ``marshal homes`` is a read-only isolation *report*, so
-   over-flagging a subtle divergence costs nothing but a line of output,
-   unlike ``init``'s own reconcile-then-act check, which must stay
-   conservative to avoid newly blocking an in-progress provision.
-2. **Two-way slug agreement** (the main checkout only): the SAME comparison
-   with no third leg -- the main checkout is never on a ``loop/<slug>``
-   branch, so there is no branch-derived pivot to check against. This is
-   exactly ``MRS-INIT-003``'s own two-way rule, applied to the main
-   checkout's marker/``planning-artifacts`` symlink pair instead of a loop
-   home's (see the spec's Design Notes on why this is "self-consistency,
-   not a diff": there is no stored pre-run snapshot to compare against).
-3. **Tier-3 realpath agreement** (a home only): a home's local Tier-3
+1. **The top-level link** (``_bmad-output/implementation-artifacts``): a home's
+   link must name the home's OWN branch-derived slug. The branch a
+   ``loop/<slug>`` worktree is checked out on is never absent, unlike the link,
+   which a partly provisioned home may not carry yet, so an absent link is no
+   violation and a present one that disagrees is genuine external corruption
+   (a hand-edited link, or a home's directory being repurposed). The main
+   checkout is on no ``loop/<slug>`` branch, so there only the link's shape is
+   checked: a link this package never shaped, or a real directory or file in
+   its place, is itself evidence of hand configuration.
+2. **Tier-3 realpath agreement** (a home only): a home's local Tier-3
    backlink (``_bmad-output/projects/<slug>/implementation-artifacts``) must
    resolve, BY REALPATH, to the same directory as the canonical store at
    ``repo_root/_bmad-output/projects/<slug>/implementation-artifacts`` --
    strengthening ``cli/init.py``'s own ``tier3_backlink`` step, whose
    convergence check compares the RAW (typically relative) symlink target
-   string rather than a resolved realpath (that gap stays open in ``init``
-   itself; out of this story's scope -- see the spec's Boundaries).
+   string rather than a resolved realpath.
 
-The marker/symlink comparison logic (``_slug_from_marker``,
-``_slug_from_symlink_target``, the "unrecognized shape is itself evidence of
-hand configuration" rule) is DUPLICATED from ``cli/init.py``, not imported:
+``_slug_from_symlink_target`` is DUPLICATED from ``cli/init.py``, not imported:
 this module sits in ``core/``, which never imports from ``cli/`` (the
-Structural Seed's dependency direction runs the other way), and the spec's
-own Boundaries forbid touching ``cli/init.py``'s own ``MRS-INIT-003`` check
-to make it importable-from-here. This mirrors how ``cli/init.py`` itself
-PORTS (never imports) logic from the retired switch launcher -- the established
-convention in this package for reusing logic across a module boundary that
-must not become an import edge.
+Structural Seed's dependency direction runs the other way).
 """
 
 from __future__ import annotations
 
-import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -106,18 +77,16 @@ class HomeFacts:
     a MISSING store is a dangling link every write through it would fail on
     (review finding: previously blessed as clean; ``marshal init``'s own
     convergence check has always required ``is_dir(canonical)``).
-    ``link_occupied`` is ``True`` when the ``planning-artifacts`` path
+    ``link_occupied`` is ``True`` when the top-level link's path
     exists but is NOT a symlink (a real directory or file squats there) --
     distinct from absence (``symlink_target`` ``None``, ``link_occupied``
     ``False``) and from a readable symlink (``symlink_target`` set); a real
-    occupant means writes no longer reach the canonical project tree, the
-    violation class ``MRS-HOMES-001`` exists to name (review finding:
-    previously read as benign absence).
+    occupant means writes there never reach the canonical Tier-3 store, the
+    violation class ``MRS-HOMES-001`` exists to name (review finding).
     """
 
     path: Path
     branch: str
-    marker_text: str | None
     symlink_target: Path | None
     tier3_local_realpath: Path | None
     tier3_canonical_realpath: Path
@@ -134,16 +103,12 @@ class HomeFacts:
 @dataclass(frozen=True)
 class MainCheckoutFacts:
     """Already-gathered state for the main checkout itself -- no
-    branch-derived slug (it is not on a ``loop/<slug>`` branch, so there is
-    no third leg to compare) and no Tier-3 check (Story 1.5's backlink is a
-    HOME-side concept only). ``link_occupied`` has the same meaning as
-    ``HomeFacts.link_occupied``: the main checkout's own
-    ``planning-artifacts`` path is occupied by a real (non-symlink)
-    directory or file."""
+    branch-derived slug (it is not on a ``loop/<slug>`` branch) and no Tier-3
+    check (Story 1.5's backlink is a HOME-side concept only).
+    ``link_occupied`` has the same meaning as ``HomeFacts.link_occupied``."""
 
     path: Path
     branch: str | None
-    marker_text: str | None
     symlink_target: Path | None
     link_occupied: bool = False
 
@@ -159,64 +124,36 @@ class HomesEvaluation:
     findings: tuple[Finding, ...]
 
 
-def _slug_from_marker(text: str | None) -> str | None:
-    """Duplicated from ``cli/init.py`` -- see this module's own docstring
-    for why (core/cli layering; ``init``'s own check stays untouched)."""
-    if text is None:
-        return None
-    value = text.strip()
-    return value or None
-
-
 def _slug_from_symlink_target(target: Path | None) -> str | None:
     """Duplicated from ``cli/init.py``'s identically-named function: parses
-    ``projects/<slug>/planning-artifacts`` -- any other shape (missing,
+    ``projects/<slug>/implementation-artifacts`` -- any other shape (missing,
     absolute, wrong depth) is unrecognized, not a slug."""
     if target is None:
         return None
     parts = target.parts
-    if len(parts) == 3 and parts[0] == "projects" and parts[2] == "planning-artifacts":
+    if len(parts) == 3 and parts[0] == "projects" and parts[2] == "implementation-artifacts":
         return parts[1]
     return None
 
 
-def _mismatch_reason(
+def _link_mismatch_reason(
     *,
-    marker_slug: str | None,
     link_slug: str | None,
     raw_link_target: Path | None,
     branch_slug: str | None,
     link_occupied: bool = False,
 ) -> str | None:
-    """The one comparison both checks 1 and 2 (module docstring) share.
-    ``branch_slug=None`` is the main checkout's two-way rule (no third leg);
-    a ``str`` is a home's three-way rule. Returns a human-readable mismatch
-    description naming EVERY disagreeing pair (review finding: naming only
-    the first under-reported the multi-corruption case the AC's "naming ...
-    the disagreeing values" covers), or ``None`` if nothing disagrees.
-
-    Ported from ``cli/init.py``'s own ``MRS-INIT-003`` ordering: an
-    unrecognized (but present) symlink shape -- or, one step further gone, a
-    real non-symlink occupant at the symlink's path (``link_occupied``,
-    review finding) -- is evidence of hand configuration and is reported on
-    its own, before the value-agreement checks below ever run -- mirrors
-    ``init``'s own "refuse before any further write" precedence, translated
-    to "report before any further comparison" for this read-only command.
-    """
+    """Check 1 (module docstring): what is wrong with a top-level link, or
+    ``None``. ``branch_slug=None`` is the main checkout's shape-only rule; a
+    ``str`` is a home's own slug. An unrecognized (but present) link shape, or
+    a real non-symlink occupant at the link's path (``link_occupied``, review
+    finding), is evidence of hand configuration and is reported on its own."""
     if link_occupied:
-        return "planning-artifacts is occupied by a real (non-symlink) directory or file where a symlink belongs"
+        return "implementation-artifacts is occupied by a real (non-symlink) directory or file where a symlink belongs"
     if raw_link_target is not None and link_slug is None:
-        return f"unrecognized planning-artifacts symlink target {str(raw_link_target)!r}"
-    reasons: list[str] = []
-    if marker_slug is not None and link_slug is not None and marker_slug != link_slug:
-        reasons.append(f"marker says {marker_slug!r} but symlink says {link_slug!r}")
-    if branch_slug is not None:
-        if marker_slug is not None and marker_slug != branch_slug:
-            reasons.append(f"marker says {marker_slug!r} but branch says {branch_slug!r}")
-        if link_slug is not None and link_slug != branch_slug:
-            reasons.append(f"symlink says {link_slug!r} but branch says {branch_slug!r}")
-    if reasons:
-        return "; ".join(reasons)
+        return f"unrecognized implementation-artifacts symlink target {str(raw_link_target)!r}"
+    if branch_slug is not None and link_slug is not None and link_slug != branch_slug:
+        return f"symlink says {link_slug!r} but branch says {branch_slug!r}"
     return None
 
 
@@ -226,7 +163,7 @@ def _tier3_mismatch_reason(
     tier3_canonical_realpath: Path,
     tier3_canonical_is_dir: bool = True,
 ) -> str | None:
-    """Check 3 (module docstring). ``None`` local realpath means the home's
+    """Check 2 (module docstring). ``None`` local realpath means the home's
     Tier-3 backlink was never provisioned -- absence is not a violation. A
     backlink that resolves to the RIGHT path is still a violation when the
     canonical store itself is missing (``tier3_canonical_is_dir`` false):
@@ -250,11 +187,9 @@ def _tier3_mismatch_reason(
 
 def _evaluate_home(home: HomeFacts) -> tuple[dict[str, object], tuple[Finding, ...]]:
     slug = home.branch.removeprefix(_LOOP_BRANCH_PREFIX)
-    marker_slug = _slug_from_marker(home.marker_text)
     link_slug = _slug_from_symlink_target(home.symlink_target)
 
-    slug_reason = _mismatch_reason(
-        marker_slug=marker_slug,
+    slug_reason = _link_mismatch_reason(
         link_slug=link_slug,
         raw_link_target=home.symlink_target,
         branch_slug=slug,
@@ -290,7 +225,7 @@ def _evaluate_home(home: HomeFacts) -> tuple[dict[str, object], tuple[Finding, .
         "path": str(home.path),
         "branch": home.branch,
         "slug": slug,
-        "active_project": marker_slug if marker_slug is not None else link_slug,
+        "active_project": link_slug,
         "desynced": slug_reason is not None or tier3_reason is not None,
         **parked_home_fields(),
     }
@@ -300,11 +235,9 @@ def _evaluate_home(home: HomeFacts) -> tuple[dict[str, object], tuple[Finding, .
 def _evaluate_main_checkout(
     main_checkout: MainCheckoutFacts,
 ) -> tuple[dict[str, object], tuple[Finding, ...]]:
-    marker_slug = _slug_from_marker(main_checkout.marker_text)
     link_slug = _slug_from_symlink_target(main_checkout.symlink_target)
 
-    reason = _mismatch_reason(
-        marker_slug=marker_slug,
+    reason = _link_mismatch_reason(
         link_slug=link_slug,
         raw_link_target=main_checkout.symlink_target,
         branch_slug=None,
@@ -326,7 +259,7 @@ def _evaluate_main_checkout(
         "path": str(main_checkout.path),
         "branch": main_checkout.branch,
         "slug": None,
-        "active_project": marker_slug if marker_slug is not None else link_slug,
+        "active_project": link_slug,
         "desynced": reason is not None,
     }
     return row, findings
@@ -334,7 +267,7 @@ def _evaluate_main_checkout(
 
 def evaluate_homes(homes: Sequence[HomeFacts], main_checkout: MainCheckoutFacts) -> HomesEvaluation:
     """Evaluate every discovered home plus the main checkout (module
-    docstring's three checks) and build ``data.homes``/``data.main_checkout``
+    docstring's two checks) and build ``data.homes``/``data.main_checkout``
     rows plus every finding, in ``homes`` order with the main checkout's
     finding (if any) last."""
     home_rows: list[dict[str, object]] = []
@@ -417,44 +350,46 @@ _TERMINAL_TASK_PHASES = frozenset({_DONE_PHASE, _DEFERRED_PHASE, _ESCALATED_PHAS
 #: state value.
 AWAITING_OPERATOR_REMEDY = "run bmad-loop confirm"
 
-#: Story 139.7 (MARSHL-CAP-309): the loop homes are parked. One
+#: Story 139.7 (MARSHL-CAP-309): whether marshal has verified a released
+#: bmad-loop that reads its stories from the ticket tree and drives
+#: ``bmad-agent-dev``. While it is ``False`` the loop homes are parked. One
 #: switch in code, never a flag: the operator cannot un-park without a Story
 #: (operator ruling 2026-12-07 (bf)). Every parked behaviour reads it at call
-#: time through this module (``status.LOOP_HOMES_PARKED``), so the Story that
-#: un-parks changes this one line; a test that holds the launch, render or feed
-#: machinery sets it ``False``.
-LOOP_HOMES_PARKED: bool = True
+#: time through this module (``status.TICKET_MODE_VERIFIED``), so the Story
+#: that verifies such a release changes this one line; a test that holds the
+#: attach, resume or render machinery sets it ``True``.
+TICKET_MODE_VERIFIED: bool = False
 
 #: A loop home's state while parked, the value of a ``home_state`` key beside a
 #: row's run ``state`` (``FLEET_STATES``, unchanged).
 HOME_STATE_PARKED = "parked"
 
 #: The registered code that names the parked state.
-PARKED_CODE = "MRS-SPIN-019"
+PARKED_CODE = "MRS-LOOP-019"
 
-#: The reason and the two conditions that end it.
+#: The reason and the condition that ends it.
 PARKED_REASON = (
-    "the loop homes are parked: the released bmad-loop reads a sprint-status story feed the ticket tree no longer "
-    "writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They "
-    "un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and "
-    "which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory spin` in one home."
+    "the loop homes are parked: the released bmad-loop reads a story feed the ticket tree does not "
+    "write, and its ticket mode is unreleased; it also drives a build skill the estate does not carry. They un-park "
+    "after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives "
+    "`bmad-agent-dev`. Run a story with `marshal factory dispatch`."
 )
 
 
 def parked_finding(path: str | None = None) -> Finding:
-    """The one ``MRS-SPIN-019`` (WARN) finding that names the parked state (Story 139.7)."""
+    """The one ``MRS-LOOP-019`` (WARN) finding that names the parked state (Story 139.7)."""
     return Finding(code=PARKED_CODE, severity=Severity.WARN, message=PARKED_REASON, path=path)
 
 
 def parked_refusal_line(command: str) -> str:
-    """The one standard-error line a parked verb refuses with: ``marshal <command>: MRS-SPIN-019 <reason>``."""
+    """The one standard-error line a parked verb refuses with: ``marshal <command>: MRS-LOOP-019 <reason>``."""
     finding = parked_finding()
     return f"marshal {command}: {finding.code} {finding.message}"
 
 
 def parked_home_fields() -> dict[str, object]:
     """The ``home_state`` and ``home_state_reason`` a home's row carries while the homes are parked, else none."""
-    if not LOOP_HOMES_PARKED:
+    if TICKET_MODE_VERIFIED:
         return {}
     return {"home_state": HOME_STATE_PARKED, "home_state_reason": PARKED_REASON}
 
@@ -533,7 +468,7 @@ def derive_home_state(
     escalation pause outranks the park because it is run-halting by design
     (the park never is); but once nothing is active, the confirm is the
     truthful next action even for a ``finished`` run (the park's commit IS
-    real -- a re-spin is not the remedy, ``bmad-loop confirm`` is) or a
+    real -- a new run is not the remedy, ``bmad-loop confirm`` is) or a
     supervisor-dead one (a parked run's processes naturally wind down while
     the human actions stay owed -- reporting it ``"unsupervised"``/dead is
     exactly the DW's mislabel).
@@ -589,7 +524,7 @@ class FleetHomeFacts:
     before this pure module ever sees them (AD-4).
 
     ``has_run`` is ``False`` when no Marshal run directory exists yet for
-    this project at all (``cli/spin.py``'s own ``_latest_run_dir`` found
+    this project at all (``cli/loop_run.py``'s own ``_latest_run_dir`` found
     nothing) -- the spec's own "a home with no run yet" row: every other
     field is then a placeholder, and neither ``derive_home_state`` nor
     ``journal_unreadable`` is ever engaged.
@@ -707,7 +642,7 @@ class FleetHomeFacts:
     # this field had "no could-not-be-consulted case of its own", which the
     # caller contradicts): `cli/status.py::_gather_failed_patches` degrades
     # an unreadable `.bmad-loop` tree to `()` deliberately, following
-    # `cli/spin.py::_latest_run_dir`'s own precedent, and `Path.glob` itself
+    # `cli/loop_run.py::_latest_run_dir`'s own precedent, and `Path.glob` itself
     # silently yields a PARTIAL result when an intermediate directory is
     # unreadable (verified against CPython 3.14). Both are recorded, known
     # limits of this signal, deferred rather than reported; do not read `()`
@@ -1512,7 +1447,7 @@ _RUN_NOT_FOUND_CODE = "MRS-STATUS-004"
 def _render_story_key_best_effort(raw: str) -> str:
     """Marshal's own canonical dot-form rendering of a harness-native story
     key, falling back to ``raw`` unchanged when it does not parse --
-    DUPLICATED from ``cli/spin.py``'s own identically-named helper (and
+    DUPLICATED from ``cli/loop_run.py``'s own identically-named helper (and
     ``supervisor/__main__.py``'s own ``_feed_key_form``), never imported:
     this module sits in ``core/``, which AD-3/AD-4 forbid from ever
     importing ``cli/``. Used ONLY to look ``TaskPhaseSnapshot.story_key``
@@ -1754,10 +1689,8 @@ MERGED_NOT_DONE_PLAN = "merged-not-done-plan"
 #: `review`) and this direction is CONFIRMED. ``DONE_PLAN_NOT_MERGED``
 #: is an ABSENCE of a match -- and `merged_story_keys` has a real, known
 #: blind spot: a GitHub squash-merge commit's subject is free-form human
-#: prose (this repo's own `sprint-status-ledger.yaml` header comment
-#: explicitly documents this exact failure mode as the reason the ledger
-#: exists at all: "the archaeology that failed when squash-merging PR #132
-#: made Epic 10's bmad-loop merge subjects unreachable from main"). A live
+#: prose (squash-merging PR #132 made Epic 10's bmad-loop merge subjects
+#: unreachable from main). A live
 #: run against this repo's own real ledger produced 5 `DONE_IN_LEDGER_
 #: NOT_MERGED` rows for stories that ARE genuinely merged (1.2, 1.3, 1.6,
 #: 1.10, 5.1) -- zero of them real discrepancies. Reporting this direction
@@ -1818,251 +1751,6 @@ def reconcile_plans_vs_git(
             }
         )
     return tuple(discrepancies)
-
-
-# =============================================================================
-# Story 5.9 ("a story finished by hand is not invisible to the ledger",
-# AD-5/AD-29/AD-33): the two pure cores behind `marshal deploy
-# reconcile-completions` -- Story 5.4's own READ-ONLY sibling above
-# (`reconcile_plans_vs_git`) diagnoses the SAME "ledger vs. git" gap but
-# never writes; this story's `not_loop_native_completions` decides WHICH
-# keys a write-capable command should advance, and `render_ledger_
-# advancements` performs the write as a pure text transform. The reported
-# completion-path label is `"not-loop-native"`, never `"bmad-quick-dev"`
-# (Spec Change Log, 2026-08-12): the detection mechanism only proves "not a
-# templated or bmad-loop-native merge subject", which `marshal land`'s own
-# plain-PR-shaped landings also satisfy -- see `core.promotion.
-# marshal_native_merged_keys`'s own docstring for the full rationale.
-# `cli/deploy.py::run_reconcile_completions` gathers every impure input
-# first -- the spec corroboration Story 4.1/4.2's promotion scan gave (retired
-# in marshal Story 139.25, which reads the plan's join instead), `core.promotion.
-# marshal_native_merged_keys`/`merged_story_keys` (the conjunction the
-# contract's own "a git match alone never triggers a write" bullet
-# requires), and `HarnessPort.ledger_story_statuses`'s raw `(raw_key,
-# raw_status)` pairs, all reduced to ALREADY-normalized dot-form `str` keys
-# via `core.identity.normalize` at the CLI boundary -- and hands the
-# resulting frozensets to `not_loop_native_completions` below. The ledger's
-# own raw TEXT (`HarnessPort.ledger_story_statuses` returns only PARSED
-# pairs, never the source bytes -- AD-3 forbids this module from importing
-# `bmad_loop` directly to get them, so the CLI reads it separately via
-# `FsPort.read_text`) is handed to `render_ledger_advancements`. Both
-# functions stay pure (AD-4): no I/O, no subprocess, no clock, no
-# `..adapters` import.
-# =============================================================================
-
-#: The literal ledger status value `render_ledger_advancements` writes.
-#: Deliberately a SEPARATE, identically-spelled constant from this module's
-#: own `_DONE_PHASE` above (both happen to be the string "done") rather
-#: than a shared reference -- `_DONE_PHASE` names a bmad-loop TASK phase
-#: (`TaskPhaseSnapshot.phase`), a wholly different vocabulary from the
-#: tracked ledger's own `development_status` map value, and this module's
-#: own `render_feed_key`/`render_filename_slug` precedent already
-#: establishes "distinct functions/constants for distinct external forms,
-#: even when today's spelling coincides" as this codebase's convention.
-_LEDGER_DONE_STATUS = "done"
-
-#: The one ledger row status `not_loop_native_completions` ever advances
-#: from. Deliberately narrower than "anything but `done`" (review fix,
-#: 2026-08-12, medium-severity): `blocked`/`in-progress`/`optional` are a
-#: DELIBERATE operator/process signal recorded in the ledger, and a
-#: git-plus-spec-corroborated completion signal must never silently
-#: overwrite one -- only a row nobody has touched yet (the ledger's own
-#: default un-started state) is safe to advance purely from that evidence.
-_LEDGER_BACKLOG_STATUS = "backlog"
-
-#: Splits ``render_ledger_advancements``'s own ``ledger_text`` on each of
-#: its line-ending characters, CAPTURING the separator so it survives in
-#: the result list (odd indices) untouched -- ``\r\n`` tried before the
-#: bare ``\r``/``\n`` alternatives so a Windows-style ending is captured
-#: whole, never split into two separate one-character separators.
-_LEDGER_LINE_SPLIT = re.compile(r"(\r\n|\r|\n)")
-
-
-def not_loop_native_completions(
-    ledger_backlog_keys: frozenset[str],
-    not_loop_native_candidates: frozenset[str],
-) -> frozenset[str]:
-    """Every dot-form story key `marshal deploy reconcile-completions`
-    should advance to `done` in the tracked ledger THIS run (Story 5.9,
-    AD-5/AD-33). Pure set arithmetic over two ALREADY-normalized dot-form
-    `frozenset[str]` arguments -- no `StoryKey`/`core.identity.normalize`
-    call happens here; the CLI boundary performs every raw-string-to-dot-
-    form conversion before calling this function, mirroring `reconcile_
-    ledger_vs_git`'s own identical "arguments are ALREADY-normalized str
-    forms" contract above. Named for the REPORTED label (Spec Change Log,
-    2026-08-12) -- `"not-loop-native"`, not `"bmad-quick-dev"` -- since the
-    caller's own `not_loop_native_candidates` set covers every route Marshal
-    itself did not drive, not only a genuine `bmad-quick-dev` session (see
-    the module comment above).
-
-    `not_loop_native_candidates` is the CALLER's own already-computed
-    `(corroborated_keys & full_merged_keys) - marshal_native_keys`
-    difference (Story 5.9's own CAP-1 corroboration set -- durable per
-    git's FULL three-pattern `core.promotion.merged_story_keys` (`&
-    full_merged_keys`: review fix, 2026-08-12, high-severity -- a tracked
-    spec alone (the retired promotion's tracked copy) is never sufficient; the
-    contract's own "a git match alone never triggers a write" bullet reads
-    both directions, and this conjunction is what keeps a spec with NO
-    merge evidence at all from being treated as corroborated), AND backed
-    by a corroborating spec (the plan's join since marshal Story 139.25) -- MINUS `core.promotion.
-    marshal_native_merged_keys`'s own two-of-three-pattern durability
-    answer, i.e. every story landed via a route Marshal itself did not
-    drive). This function no longer re-derives that difference internally
-    (review fix, 2026-08-12, low-severity: the identical set difference
-    used to be computed independently in two places -- here and again
-    inline in `cli/deploy.py::run_reconcile_completions` for its own
-    `MRS-DEPLOY-026` finding -- not divergent today, but a future edit to
-    either could silently desync them; the caller now computes it exactly
-    once and passes the same value to both consumers).
-
-    A key is eligible when BOTH of the following hold:
-
-    1. It is in `not_loop_native_candidates` -- corroborated, backed by real
-       merge evidence, AND landed via a route Marshal did not drive (a
-       merged key with no valid spec at all is never corroborated -- this
-       story's own Boundaries: "a git match alone never triggers a
-       write"; a key landed via `deploy land-story` or a bmad-loop-native
-       merge is a route Marshal ALREADY knows about -- Story 5.4's own
-       read-only sync already owns that case, this story's own Never
-       bullet: "never fold this into ... Story 5.4's own sync").
-    2. Its CURRENT ledger row status, in `ledger_backlog_keys`, is
-       literally `backlog` -- never `done` (already converged, AD-21's
-       convergence property: a converged re-run produces zero changes and
-       exit 0, never re-reported, never re-committed) and never `blocked`/
-       `in-progress`/`optional` either (review fix, 2026-08-12,
-       medium-severity: see `_LEDGER_BACKLOG_STATUS`'s own comment). A
-       candidate absent from the ledger altogether is neither in
-       `ledger_backlog_keys` nor eligible here -- it is instead the
-       caller's own `MRS-DEPLOY-026` finding, computed by `cli/deploy.py`
-       from the SAME `not_loop_native_candidates` this function takes as an
-       argument, against its own separately-gathered `ledger_all_keys`.
-
-    Pure: no I/O, no `HarnessPort`, no `VcsPort` -- every argument is the
-    caller's own already-gathered, already-normalized fact."""
-    return frozenset(key for key in not_loop_native_candidates if key in ledger_backlog_keys)
-
-
-def render_ledger_advancements(ledger_text: str, raw_keys: frozenset[str]) -> tuple[str, frozenset[str]]:
-    """A targeted LINE REWRITE of the tracked ``sprint-status-ledger.yaml``
-    twin's own text (Story 5.9, this story's own Boundaries: "a targeted
-    line rewrite, not a re-render"). For every ``development_status:`` map
-    entry whose RAW key (the caller's own already-resolved ledger key
-    spelling, e.g. ``"5-9-a-story-finished-by-hand-isnt-invisible-to-the-
-    ledger"`` -- NEVER Marshal's own dot-form ``StoryKey``, which this
-    ledger does not use as a map key at all) matches an entry in
-    ``raw_keys``, replaces ONLY that line's status TOKEN with ``done``,
-    preserving the line's own leading indentation, the key text, the
-    whitespace between the colon and the status, any trailing content
-    after the status (e.g. a ``# comment``), and the line's own original
-    line-ending character(s) (``\\n``/``\\r\\n``/none) verbatim -- review
-    fix, 2026-08-12, medium-severity: the earlier implementation dropped a
-    matched line's own trailing comment entirely and, on a CRLF-checked-out
-    file, silently downgraded exactly the matched line's ending to bare
-    ``\\n`` while every untouched line stayed ``\\r\\n``, producing a
-    file with MIXED endings -- both contradicted this function's own
-    "byte-identical otherwise" contract. Every OTHER line -- the header
-    comment block, every non-matching entry, blank lines, ordering -- is
-    reproduced BYTE-FOR-BYTE: this function never invents a new key, never
-    re-renders the map, never reorders entries, and never touches the
-    header ``scripts/promote_sprint_status.py``/``fleet_scan.py::parse_
-    sprint_status`` both depend on (this story's own Boundaries, verbatim).
-    No YAML library is used at all -- a full re-render is explicitly
-    forbidden by that same Boundaries bullet, so this is plain line-level
-    string manipulation, splitting on (and re-joining with) each line's own
-    ``\\r\\n``/``\\r``/``\\n`` separator via a capturing ``re.split`` so
-    every separator round-trips exactly as found, whether or not the file
-    mixes them.
-
-    Matching is EXACT, not a prefix test: each line is split on its FIRST
-    ``:`` (a raw ledger key is a hyphenated slug and never contains one),
-    and the text before it -- stripped of leading indentation only -- must
-    equal a ``raw_keys`` member exactly. A key that happens to be a
-    TEXTUAL PREFIX of another (e.g. a hypothetical ``"5-9"`` against a real
-    ``"5-9a-..."``) can therefore never cross-match, because the compared
-    text is the WHOLE pre-colon segment, never a truncated prefix of it.
-
-    Returns ``(new_text, matched_raw_keys)`` -- ``matched_raw_keys`` is the
-    SUBSET of ``raw_keys`` that actually had a matching line (review fix,
-    2026-08-12, high-severity: the caller used to publish its own pre-write
-    ELIGIBILITY set as "advanced", over-reporting a per-key match failure
-    and, on a whole-batch match failure, writing nothing, committing
-    nothing and emitting no finding at all -- the caller now derives
-    ``data["advanced"]`` from what this function actually matched, and
-    reports every requested-but-unmatched key via its own finding). A
-    ``raw_keys`` member with no matching line is silently left unmatched in
-    the TEXT -- this function never raises and never fabricates a row; it
-    is the CALLER's job to report an unmatched key, using the returned set,
-    never this function's. The caller's own precondition
-    (`not_loop_native_completions`'s own `ledger_backlog_keys` membership
-    check, satisfied before a raw key ever reaches this function) is what
-    makes an unmatched key the ordinary case of a TOCTOU against the raw
-    text rather than a routine occurrence; this function stays correct
-    even when that precondition is violated, by doing nothing for the
-    unmatched key rather than guessing at a line to rewrite.
-
-    Pure: no I/O, no ``HarnessPort``. ``ledger_text`` is the caller's own
-    already-read file content; the caller is responsible for writing the
-    result back (``FsPort.write_text_atomic``) and committing it
-    (``CommitPort.commit_paths``) -- this function only computes the new
-    text.
-
-    Story 83.21: the line rewrite itself is ``render_ledger_status_rewrites``,
-    called here with ``done`` for every key -- one rewrite, two callers."""
-    return render_ledger_status_rewrites(ledger_text, dict.fromkeys(raw_keys, _LEDGER_DONE_STATUS))
-
-
-def render_ledger_status_rewrites(ledger_text: str, rewrites: Mapping[str, str]) -> tuple[str, frozenset[str]]:
-    """``render_ledger_advancements``'s targeted line rewrite, to any status:
-    every line whose key is in ``rewrites`` takes that key's status token,
-    including a second line that spells the same raw key. Indentation, the
-    key text, the whitespace after the colon, any trailer (a ``# comment``)
-    and every line ending stay byte-for-byte; every other line is untouched.
-    Matching is EXACT on the whole pre-colon segment, as there. Returns
-    ``(new_text, matched_raw_keys)``; a key with no matching line is left
-    unmatched, never invented.
-
-    Story 83.21: ``cli/land.py``'s ledger promotion writes the epic roll-ups
-    ``scripts/promote_sprint_status.py::apply_epic_rollups`` computes through
-    this, so an epic row moves to ``in-progress`` or ``backlog`` as well as to
-    ``done``. Pure, like ``render_ledger_advancements``."""
-    if not rewrites:
-        return ledger_text, frozenset()
-    remaining = dict(rewrites)
-    matched: set[str] = set()
-    # Alternating [content, separator, content, separator, ..., content] --
-    # only the CONTENT elements (even indices) are ever rewritten; every
-    # separator is carried through unmodified, whatever it is and however
-    # it mixes with its neighbors.
-    parts = _LEDGER_LINE_SPLIT.split(ledger_text)
-    in_block = False
-    for i in range(0, len(parts), 2):
-        content = parts[i]
-        stripped = content.strip()
-        if not in_block:
-            if stripped == "development_status:":
-                in_block = True
-            continue
-        if content and not content[0].isspace() and not stripped.startswith("#"):
-            in_block = False
-            continue
-        if stripped == "development_status:" or not stripped or stripped.startswith("#"):
-            continue
-        stripped_key_line = content.lstrip(" ")
-        indent = content[: len(content) - len(stripped_key_line)]
-        colon_index = stripped_key_line.find(":")
-        key_part = stripped_key_line[:colon_index] if colon_index != -1 else None
-        if key_part is None or key_part not in remaining:
-            continue
-        rest = stripped_key_line[colon_index + 1 :]
-        rest_stripped = rest.lstrip(" ")
-        leading_ws = rest[: len(rest) - len(rest_stripped)] or " "
-        status_end = 0
-        while status_end < len(rest_stripped) and not rest_stripped[status_end].isspace():
-            status_end += 1
-        trailer = rest_stripped[status_end:]
-        parts[i] = f"{indent}{key_part}:{leading_ws}{remaining[key_part]}{trailer}"
-        matched.add(key_part)
-    return "".join(parts), frozenset(matched)
 
 
 # =============================================================================

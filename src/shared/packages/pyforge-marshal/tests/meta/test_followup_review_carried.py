@@ -27,7 +27,7 @@ def list_followup_review_orphans(repo_root: Path | None = None) -> list[tuple[st
 
     Steward Story 165.9: the stories live as plans on the ticket tree (``ticket_tree.read_statuses``), and each
     station's ledger sits in its initiative folder. A row carries a plan by the plan's own basename (what a landing
-    since the move writes) or by its v6 spec's, ``spec-<v6 key>.md`` (what the rows written before the move name)."""
+    writes) or by ``spec-<v6_key>.md``, its ledger key's (what the older rows name)."""
     if repo_root is None:
         repo_root = _repo_root()
     orphans: list[tuple[str, str]] = []

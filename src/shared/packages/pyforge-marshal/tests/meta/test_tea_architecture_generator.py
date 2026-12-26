@@ -237,7 +237,7 @@ def test_a_story_file_surface_links_its_test_files_before_the_plan_s(tea, tmp_pa
                         plan=Plan("in-progress", {"surface": [PLANNED]}),
                     ),
                     Entry(2, "Declared in the plan only", story={}, plan=Plan("done", {"surface": [PLANNED]})),
-                    Entry(3, "Finished before the move", plan=Plan("done", {"surface": [SURFACED, "src/x.py"]})),
+                    Entry(3, "Finished with a plan only", plan=Plan("done", {"surface": [SURFACED, "src/x.py"]})),
                     Entry(4, "Declares nothing", story={}),
                 ),
             ),
@@ -424,7 +424,7 @@ capabilities:
 
 
 def _cited_store(tmp_path: Path, *, id_map: str | None = ID_MAP) -> Path:
-    """A kit-built scribe store whose epic and ticket titles cite capabilities in each form a v6 title took, and the
+    """A kit-built scribe store whose epic and ticket titles cite capabilities in each form a title takes, and the
     id map at the repository's path for it when ``id_map`` is given."""
     scribe = Initiative(
         "scribe",
@@ -447,8 +447,8 @@ def _cited_store(tmp_path: Path, *, id_map: str | None = ID_MAP) -> Path:
 
 
 def test_a_title_cites_each_capability_by_its_prefixed_id(tea, tmp_path: Path):
-    """The epic table and the tickets carry the v6 titles, whose ``spec-<slug> CAP-n`` and ``<qualifier>:CAP-n``
-    citations the move wrote as ``<PREFIX>-CAP-n`` (the id map's ``cited_as``); the generator writes the document's
+    """The epic table and the tickets carry titles whose ``spec-<slug> CAP-n`` and ``<qualifier>:CAP-n``
+    citations read as ``<PREFIX>-CAP-n`` (the id map's ``cited_as``); the generator writes the document's
     titles the same way, qualifier kept, a continued id (``and CAP-13``) read through its head, so regenerating a
     matrix does not turn the prefixed ids back to bare ones."""
     text = tea.generate_station(_cited_store(tmp_path), "pyforge-scribe").output_path.read_text(encoding="utf-8")
@@ -486,8 +486,8 @@ def test_an_id_map_that_cannot_be_read_stops_the_run(tea, tmp_path: Path):
 
 
 def test_the_steward_matrix_cites_by_prefixed_id(tea):
-    """Live tree: steward's epic table still carries v6 titles such as ``(STEWRD-CAP-159)``; the document
-    the generator renders names the capability ``STEWRD-CAP-159``, as the matrix the move committed did."""
+    """Live tree: steward's epic table carries titles such as ``(STEWRD-CAP-159)``; the document
+    the generator renders names the capability ``STEWRD-CAP-159``."""
     station = tea.load_station(_repo_root(), "pyforge-steward")
     doc = tea.render_document(station, _repo_root())
     assert "(spec-pyforge-steward STEWRD-CAP-159)" in doc

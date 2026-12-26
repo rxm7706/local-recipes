@@ -281,8 +281,7 @@ def _is_initiative_path(rel: str) -> bool:
 
 def _is_planning_artifact_path(rel: str) -> bool:
     """Story 68.1 (CAP-277), moved by marshal Story 139.6: may a landing's bookkeeping publish write ``rel`` under
-    the preflight opt-out? Only a path under a station's initiative folder (``_is_initiative_path``): the pre-move
-    ``_bmad-output/projects/<slug>/planning-artifacts/`` place retired with the landing's last v6 publish."""
+    the preflight opt-out? Only a path under a station's initiative folder (``_is_initiative_path``)."""
     return _is_initiative_path(rel)
 
 

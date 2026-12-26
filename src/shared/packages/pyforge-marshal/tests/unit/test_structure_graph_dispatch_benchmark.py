@@ -43,7 +43,7 @@ def test_derive_recommendation_prefers_shared_index_when_sync_is_cheap():
     assert "sync" in rationale.lower()
 
 
-def test_derive_recommendation_spin_only_when_navigation_is_trivial():
+def test_derive_recommendation_loop_home_only_when_navigation_is_trivial():
     index = sg.IndexBuildMeasurement(
         wall_clock_seconds=19.0,
         index_bytes=1000,
@@ -59,7 +59,7 @@ def test_derive_recommendation_spin_only_when_navigation_is_trivial():
         files=(),
     )
     rec, _ = sg.derive_recommendation(index_build=index, navigation=nav, sync_from_base=None)
-    assert rec == "spin-only"
+    assert rec == "loop-home-only"
 
 
 def test_build_artifact_round_trip_json():
@@ -93,7 +93,7 @@ def test_build_artifact_round_trip_json():
     assert loaded["recommendation"] in {
         "build-per-worktree",
         "share-repo-level-index",
-        "spin-only",
+        "loop-home-only",
     }
 
 

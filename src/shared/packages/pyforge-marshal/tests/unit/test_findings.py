@@ -27,14 +27,13 @@ def test_registered_codes_contains_the_real_codes():
     add MRS-GATE-001/002/003/004/005. Story 2.4's
     core/gate.py::classify_doc_only_declaration adds MRS-GATE-006. Story
     3.2's core/journal.py::fold adds MRS-JOURNAL-001/002. Story 3.3's
-    cli/spin.py adds MRS-SPIN-001/002/003/004/005/006. Story 3.4's
-    cli/spin.py adds a seventh code to the same caller, MRS-SPIN-007. Story
+    cli/loop_run.py adds MRS-LOOP-001/002/003/006. Story 3.4's
+    cli/loop_run.py adds MRS-LOOP-007. Story
     3.5's supervisor/__main__.py adds a NEW area, MRS-SUPV-001/002/003, and
-    cli/spin.py adds an eighth code, MRS-SPIN-008. Story 3.6's
-    supervisor/__main__.py adds MRS-SUPV-004/005/006 to the same area, and
-    cli/spin.py adds a ninth code, MRS-SPIN-009. Story 3.7's
+    cli/loop_run.py adds MRS-LOOP-008. Story 3.6's
+    supervisor/__main__.py adds MRS-SUPV-004/005/006 to the same area. Story 3.7's
     supervisor/__main__.py adds MRS-SUPV-007 to the same area, and
-    cli/spin.py adds MRS-SPIN-010/011/012. Story 3.8's
+    cli/loop_run.py adds MRS-LOOP-010/011/012. Story 3.8's
     supervisor/__main__.py adds MRS-SUPV-008 to the same area. Story 3.9
     adds MRS-SUPV-009 (a per-story branch retired while its work was NOT
     reachable from the station branch) -- deliberately a new code, since 3.9
@@ -51,7 +50,7 @@ def test_registered_codes_contains_the_real_codes():
     completions adds MRS-DEPLOY-024/026 (on the ticket tree since marshal
     Story 139.6: the tree unreadable, a corroborated not-loop-native key no
     plan joins; 025 and 027 retired with the ledger write). Story 3.12's
-    cli/spin.py::run_resume adds MRS-SPIN-016 (the retry-escalation
+    cli/loop_run.py::run_resume adds MRS-LOOP-016 (the retry-escalation
     floor-raise's own policy.toml write failure, AD-26). Story 3.13's
     core/policy.py::compose adds MRS-POLICY-007 (a composed max_parallel
     above 1 -- bmad_loop 0.9.0's own Phase 5 fan-out scheduler is unbuilt
@@ -90,7 +89,6 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-PREFLIGHT-002",
             "MRS-PREFLIGHT-003",
             "MRS-PREFLIGHT-004",
-            "MRS-PREFLIGHT-005",
             "MRS-PREFLIGHT-006",
             "MRS-PREFLIGHT-007",
             "MRS-PREFLIGHT-008",
@@ -108,15 +106,12 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-GATE-006",
             "MRS-JOURNAL-001",
             "MRS-JOURNAL-002",
-            "MRS-SPIN-001",
-            "MRS-SPIN-002",
-            "MRS-SPIN-003",
-            "MRS-SPIN-004",
-            "MRS-SPIN-005",
-            "MRS-SPIN-006",
-            "MRS-SPIN-007",
-            "MRS-SPIN-008",
-            "MRS-SPIN-009",
+            "MRS-LOOP-001",
+            "MRS-LOOP-002",
+            "MRS-LOOP-003",
+            "MRS-LOOP-006",
+            "MRS-LOOP-007",
+            "MRS-LOOP-008",
             "MRS-SUPV-001",
             "MRS-SUPV-002",
             "MRS-SUPV-003",
@@ -124,9 +119,9 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-SUPV-005",
             "MRS-SUPV-006",
             "MRS-SUPV-007",
-            "MRS-SPIN-010",
-            "MRS-SPIN-011",
-            "MRS-SPIN-012",
+            "MRS-LOOP-010",
+            "MRS-LOOP-011",
+            "MRS-LOOP-012",
             "MRS-SUPV-008",
             "MRS-SUPV-009",
             "MRS-SUPV-010",
@@ -191,9 +186,6 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-CHECK-004",
             "MRS-CHECK-005",
             "MRS-CHECK-006",
-            "MRS-SPIN-013",
-            "MRS-SPIN-014",
-            "MRS-SPIN-015",
             "MRS-ADP-001",
             "MRS-ADP-002",
             "MRS-ADP-003",
@@ -251,7 +243,7 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-DEPLOY-029",
             "MRS-DEPLOY-030",
             "MRS-DEPLOY-031",
-            "MRS-SPIN-016",
+            "MRS-LOOP-016",
             "MRS-REFRESH-001",
             "MRS-REFRESH-002",
             "MRS-REFRESH-003",
@@ -259,7 +251,6 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-REFRESH-005",
             "MRS-REFRESH-006",
             "MRS-REFRESH-007",
-            "MRS-REFRESH-008",
             "MRS-CHAIN-001",
             "MRS-CHAIN-002",
             "MRS-CHAIN-003",
@@ -355,7 +346,7 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-DISP-044",
             # Story 51.4 (MARSHL-CAP-252): the pre-launch
             # guard's worktree spec is `status: blocked` -- refuse to
-            # relaunch bmad-build-auto without an operator decision.
+            # relaunch the build without an operator decision.
             "MRS-DISP-045",
             # Story 51.11 (CAP-258): worktree spec reads status: blocked but
             # its baseline_revision predates this run -- advisory only.
@@ -439,12 +430,12 @@ def test_registered_codes_contains_the_real_codes():
             # SPEC-marshal-token-economy CAP-2): MRS-DISP-033 an enabled
             # `[context]` wire layer that factory dispatch could not apply
             # (no `[wrapper]`, an unresolved wrapper binary, an uncreatable
-            # CCR store); MRS-SPIN-017 the same layer enabled on the
+            # CCR store); MRS-LOOP-017 the same layer enabled on the
             # bmad-loop engine, which launches the coding CLI itself and so
             # has no argv for marshal's harness seam to wrap. Both WARN --
             # a layer disables itself with a named finding, never blocks.
             "MRS-DISP-033",
-            "MRS-SPIN-017",
+            "MRS-LOOP-017",
             # Story 28.3 (Genesis seeds the token-economy kit,
             # SPEC-marshal-token-economy CAP-3/CAP-4): MRS-PREFLIGHT-015 names
             # a kit item preflight could not put in place -- an unavailable
@@ -452,7 +443,6 @@ def test_registered_codes_contains_the_real_codes():
             # unloadable packaged seed manifest. WARN, the same tier and the
             # same reason as the two Story 28.2 codes above.
             "MRS-PREFLIGHT-015",
-            "MRS-PREFLIGHT-016",
             "MRS-PREFLIGHT-017",
             # Story 28.15 (scope-violation enforcement mode, policy-declared,
             # default warn, CAP-17): MRS-GATE-012/013 are the warn-mode
@@ -486,14 +476,14 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-SUPV-011",
             "MRS-SUPV-012",
             "MRS-SUPV-013",
-            "MRS-SPIN-018",
+            "MRS-LOOP-018",
             # Story 139.7 (MARSHL-CAP-309): the loop homes are parked.
-            "MRS-SPIN-019",
+            "MRS-LOOP-019",
             # Story 28.8 (derived context recomputes only on source change,
             # SPEC-marshal-token-economy CAP-5): `marshal context refresh`'s
             # own area. 001 UNEVALUABLE (the derived-context declaration
             # itself could not be resolved -- a malformed slug/epic, or no
-            # planning-artifacts directory to list); 002 WARN (an ENABLED
+            # project folder to list); 002 WARN (an ENABLED
             # layer degraded to today's compile-on-hunch behavior with a
             # named reason -- the same never-blocking tier as MRS-DISP-033
             # and MRS-PREFLIGHT-015).
@@ -623,7 +613,7 @@ def test_unregistered_finding_code_error_is_a_value_error():
 
 
 @pytest.mark.parametrize("code", ["MRS-LAND-011", "MRS-DEPLOY-025", "MRS-DEPLOY-027", "MRS-DISP-051"])
-def test_the_landing_codes_of_the_v6_ledger_are_retired(code: str) -> None:
+def test_the_landing_codes_of_the_ledger_writes_are_retired(code: str) -> None:
     """Marshal Story 139.6: land's ledger promotion (MRS-LAND-011), reconcile-completions' ledger write and feed
     repair (MRS-DEPLOY-025, -027) and finalize's ledger read-back (MRS-DISP-051) are gone, so their codes can no
     longer fire: none is registered, and classifying one is refused as unregistered."""

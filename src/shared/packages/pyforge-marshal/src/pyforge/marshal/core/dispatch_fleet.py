@@ -42,11 +42,7 @@ from .identity import (
 from .model import Finding
 from .promotion import SPEC_STATUS_DONE, SpecStatusReader, corroborated_merged_story_keys
 from .spec_deps import (
-    DEPS_FIELD_RE,
-    STORY_HEADING_RE,
     UNRESOLVED_STATUS,
-    ParsedDeps,
-    parse_deps_field,
     ready_backlog,
     story_transitively_depends_on,
     ticket_needs,
@@ -158,7 +154,7 @@ _MERGED_EVIDENCE_PHRASES: tuple[str, ...] = (
     "already merged",
     "already landed",
     "already_landed",
-    # bmad-build-auto's HALT wording when it finds the spec already done.
+    # The build's HALT wording when it finds the spec already done.
     "follow-up not recommended",
     # What the build session reports in auto mode for a ticket that is already `done` (marshal Story 141.1).
     "ticket is already done",
@@ -460,57 +456,15 @@ def fleet_cycle_lock_path(repo_root: Path) -> Path:
 def queue_config_path(repo_root: Path) -> Path:
     """The optional in-repo order-override / skip-policy file.
 
-    Marshal Story 139.4: in marshal's initiative once the ticket tree holds it
-    (``pyforge.core.planning_store.initiative_dir``); a checkout from before the
-    move keeps the file in marshal's v6 planning folder."""
-    root = canonical_repo_root(repo_root)
-    initiative = planning_store.initiative_dir(root, FLEET_JOURNAL_SLUG)
-    if initiative.is_dir():
-        return initiative / QUEUE_CONFIG_FILENAME
-    return root / "_bmad-output" / "projects" / FLEET_JOURNAL_SLUG / "planning-artifacts" / QUEUE_CONFIG_FILENAME
+    Marshal Story 139.4: in marshal's initiative
+    (``pyforge.core.planning_store.initiative_dir``)."""
+    return planning_store.initiative_dir(canonical_repo_root(repo_root), FLEET_JOURNAL_SLUG) / QUEUE_CONFIG_FILENAME
 
 
 def normalize_station_slug(raw: str) -> str:
     """``steward`` and ``pyforge-steward`` both name the steward station."""
     text = str(raw).strip()
     return text if text.startswith(STATION_SLUG_PREFIX) else f"{STATION_SLUG_PREFIX}{text}"
-
-
-# Story 28.12 (CAP-14): dependency-derived dispatch ordering. The grammar of a ``**Deps:**``
-# field lives in ``spec_deps`` and nowhere else (MARSHL-CAP-152: one shared
-# dependency helper): the gate and this queue order read a field through the same function, so a
-# bare ``159.1`` and a prefixed ``S-159.1`` are one dependency in both.
-ParsedStoryDeps = ParsedDeps
-
-
-def _story_key_from_dep_num(epic: int, num: str) -> StoryKey | None:
-    if num == "*":
-        return None
-    match = re.fullmatch(r"(\d+)([a-z]?)", num, re.I)
-    if match is None:
-        return None
-    suffix = (match.group(2) or "").lower()
-    return StoryKey(epic=epic, seq=int(match.group(1)), suffix=suffix)
-
-
-def parse_epics_dependencies(epics_text: str, *, station: str | None = None) -> dict[StoryKey, ParsedStoryDeps]:
-    """``{declaring_story: parsed_deps}`` from one epics-family document.
-
-    ``station`` is the station that owns the document (``steward`` or ``pyforge-steward``): an id a
-    ``**Deps:**`` field attributes to another station is that station's, not an edge of this queue.
-    """
-    headings = list(STORY_HEADING_RE.finditer(epics_text))
-    out: dict[StoryKey, ParsedStoryDeps] = {}
-    for index, match in enumerate(headings):
-        block_end = headings[index + 1].start() if index + 1 < len(headings) else len(epics_text)
-        block = epics_text[match.end() : block_end]
-        declaring = _story_key_from_dep_num(int(match.group("pe")), match.group("pn"))
-        if declaring is None:
-            continue
-        deps_match = DEPS_FIELD_RE.search(block)
-        deps_text = deps_match.group(1).strip() if deps_match else ""
-        out[declaring] = parse_deps_field(deps_text, station=station)
-    return out
 
 
 def parse_story_sequence(raw: str) -> tuple[str, ...]:
@@ -1055,7 +1009,7 @@ def render_cycle_summary(results: Sequence[StationCycleResult]) -> str:
 
 # --- the ticket feed (marshal Story 139.4, MARSHL-CAP-307) --------------------------------------------
 #
-# After the move a station's stories are the tickets of its initiative. ``cli/dispatch.py`` reads them through
+# A station's stories are the tickets of its initiative. ``cli/dispatch.py`` reads them through
 # ``pyforge.core.ticket_tree`` (``status`` and ``next_tickets`` run the tree's own script; ``read_statuses`` and
 # ``v6_keys`` read without a process) and hands the payloads here; this section only decides. What the script
 # judges stays the script's (which ticket is ready, in which build order); marshal narrows it in one way: a

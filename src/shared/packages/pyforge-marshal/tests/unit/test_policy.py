@@ -165,17 +165,6 @@ def test_worktree_seed_paths_generation_from_slug():
     assert effective.worktree_seed_paths.layer is PolicyLayer.DEFAULT
 
 
-def test_worktree_seed_paths_carry_no_active_project_marker():
-    """Marshal Story 139.17 (MARSHL-CAP-278): after the move to BMAD v7 nothing reads
-    `_bmad/custom/.active-project`, so no composed policy seeds it into a worktree -- with a slug, without one, or
-    with a malformed one -- and the missing-slug finding says the base carries nothing."""
-    for slug in ("acme", "", "../evil"):
-        effective, findings = compose(project_slug=slug, project={}, flags={})
-        assert not any(".active-project" in path for path in effective.worktree_seed_paths.value), slug
-    _, findings = compose(project_slug="", project={}, flags={})
-    assert "marker" not in findings[0].message
-
-
 def test_worktree_seed_paths_appends_project_extras():
     effective, findings = compose(
         project_slug="acme",
@@ -1750,7 +1739,7 @@ def test_budget_ceiling_rejects_an_arbitrary_precision_int_without_raising(key):
     ``idle_threshold_minutes``, a minutes value.
 
     The blast radius is what makes this worth a test rather than a shrug:
-    ``cli/spin.py::run_spin`` calls ``compose()`` only AFTER ``harness.spin()``
+    ``cli/loop_run.py::run_spin`` calls ``compose()`` only AFTER ``harness.spin()``
     has launched the run and journaled its ``run-launch`` outcome, so the
     escaping traceback left a LIVE, UNSUPERVISED harness behind a non-zero
     exit -- inviting a retrying caller to double-dispatch the story the live

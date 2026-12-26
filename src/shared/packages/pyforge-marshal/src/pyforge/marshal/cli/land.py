@@ -573,7 +573,7 @@ def run_land(
 
     def home_run_live() -> bool:
         if not run_live_verdict:
-            from .spin import _latest_run_dir, _resolve_harness_run_id_for_resume
+            from .loop_run import _latest_run_dir, _resolve_harness_run_id_for_resume
             from .status import _gather_home_facts
 
             run_live_verdict.append(

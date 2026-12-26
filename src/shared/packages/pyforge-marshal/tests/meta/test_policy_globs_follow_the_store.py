@@ -52,15 +52,6 @@ SKILL_PATH_LINES_OF_OTHER_STATIONS: dict[tuple[str, str], str] = {
 # A glob that matches no tracked file yet, with its reason. Shrinks only.
 NOT_YET_MATCHING: dict[tuple[str, str], str] = {
     ("atlas", "_bmad-output/projects/pyforge-atlas/implementation-artifacts/**"): _TIER3,
-    ("atlas", "_bmad/custom/bmad-cis-design-thinking.toml"): _GONE,
-    (
-        "atlas",
-        "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md",
-    ): _GONE,
-    (
-        "atlas",
-        "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md",
-    ): _GONE,
     ("atlas", "docs/dashboard/kedro-viz/**"): _GONE,
     ("atlas", "scripts/tests/test_ot_identity_dashboards*.py"): _GONE,
     ("doctor", "_bmad-output/projects/pyforge-doctor/implementation-artifacts/**"): _TIER3,
@@ -79,7 +70,6 @@ NOT_YET_MATCHING: dict[tuple[str, str], str] = {
     ("herald", "src/shared/packages/pyforge-herald/tests/unit/test_cli_pull.py"): _GONE,
     ("marshal", "_bmad-output/projects/*/project-context.md"): _RETIRED,
     ("marshal", "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**"): _TIER3,
-    ("marshal", "_bmad/custom/bmad-spec.toml"): _GONE,
     ("marshal", "src/shared/packages/pyforge-marshal/docs/adoption-guide.md"): _GONE,
     ("marshal", "src/shared/packages/pyforge-marshal/docs/finding-remedy-reference.md"): _GONE,
     ("mason", ".agents/skills/export-skill-result-*.json"): _TRANSIENT,

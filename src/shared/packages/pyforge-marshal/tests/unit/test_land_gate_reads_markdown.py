@@ -561,7 +561,7 @@ def test_a_review_key_yaml_cannot_give_is_read_as_written(written: str) -> None:
     _assert_no_verdict(_rounds("## Review", head=head), "'## Review', holds no line")
 
 
-# -- the blocked reason of a ticket's file and of a v6 story spec ---------------------------------------------------
+# -- the blocked reason of a ticket's file and of a story spec ------------------------------------------------------
 
 _PLAN, _RESULT, _SPEC = Path("story-halt-plan.md"), Path("story-halt-result.md"), Path("spec-7-1-halt-plan.md")
 
@@ -584,7 +584,7 @@ def test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone(
     written: str, of_a_spec: str | None, of_a_ticket: str | None
 ) -> None:
     """A plan reads as a result file does since marshal Story 142.6: a v7.3.0 build writes the key into either. Each
-    value of a v6 story spec is what the reader of ``dab3ff93`` gave for the text."""
+    value of a story spec is what the test's table gives for the text."""
     text = f'---\nstatus: blocked\n{written}\nblocking_condition: "the fallback"\n---\n'
     assert parse_blocking_condition(text) == (of_a_spec or "the fallback")
     assert parse_blocking_condition(text, path=_SPEC) == (of_a_spec or "the fallback")
@@ -604,7 +604,7 @@ def test_a_blocked_reason_reads_as_yaml_gives_it_in_a_ticket_s_file_alone(
     ],
 )
 def test_a_ticket_s_plan_or_result_file_is_known_by_its_name(name: str, is_one: bool) -> None:
-    """A v6 story spec, ``spec-<key>-<title>.md``, is none, though its title may end in either word."""
+    """A story spec, ``spec-<key>-<title>.md``, is none, though its title may end in either word."""
     assert dispatch_harness_done.is_plan_or_result_file(Path("tickets") / name) is is_one
 
 

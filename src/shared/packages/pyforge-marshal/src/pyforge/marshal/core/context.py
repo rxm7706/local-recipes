@@ -12,7 +12,7 @@ every existing command already calls individually -- never a second,
 independent resolution mechanism.
 
 ``cli/check.py`` and ``cli/status.py`` read ``--project`` through this
-context. ``factory spin`` and ``land`` do not.
+context. ``factory resume`` and ``land`` do not.
 
 Story 15.1 adds ``LOOP_BRANCH_PREFIX`` / ``slug_from_loop_branch``: the
 ONE pure vocabulary for "this worktree branch names a fleet loop home,"

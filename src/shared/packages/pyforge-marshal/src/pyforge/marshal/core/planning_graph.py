@@ -66,8 +66,8 @@ NO_GROUNDED_ANSWER = "no grounded answer found"
 SCRIBE_RECALL_ARGV: tuple[str, ...] = ("recall",)
 
 #: Planning documents step-01 must never load wholesale when graph mode
-#: succeeds. Matched case-insensitively against a basename -- v6's two
-#: heaviest planning documents, the two named in CAP-6.
+#: succeeds. Matched case-insensitively against a basename -- the
+#: two CAP-6 names.
 WHOLESALE_PLANNING_DOC_PATTERNS: tuple[str, ...] = ("*epic*", "*prd*")
 
 #: Rough token budget for a successful graph answer vs loading both

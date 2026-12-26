@@ -11,10 +11,9 @@ row, and a status the table lacks is unevaluable: ``evaluate`` answers it with `
 Two rules of the move live in the rows (Epic 139's HARD boundary; operator ruling 2026-12-07 (aw): 'Its own count,
 never done (Recommended)'): a prerequisite is met only by ``done``, since a dispatch worktree is cut from
 ``origin/main``, where a ``built`` ticket is not yet; and ``built`` is a count of its own, shown as awaiting its
-landing and added to no ``done`` figure. The v6 words the estate's records still hold read through the same table
-(``V6_SPELLINGS``): ``superseded``, which v7 does not have, reads as ``dropped`` (operator rulings 2026-12-07 (af):
-'To `dropped` (Recommended)' and 2026-12-10 (bm): 'Successor's status (Recommended)'; the conversion,
-``steward:S-164.3``, writes the converted store), and ``review``, ``drafted``, ``contexted`` and the ledger's ``ready``
+landing and added to no ``done`` figure. The other words a record may hold read through the same table
+(``ALIASES``): ``superseded``, which the script does not have, reads as ``dropped`` (operator rulings 2026-12-07 (af):
+'To `dropped` (Recommended)' and 2026-12-10 (bm): 'Successor's status (Recommended)'), and ``review``, ``drafted``, ``contexted`` and the ledger's ``ready``
 as the lifecycle step each names.
 
 What the ticket tree's script judges stays the script's: which ticket is ready, what an ``after`` holds back, in which
@@ -45,7 +44,7 @@ BUILT = "built"
 DONE = "done"
 BLOCKED = "blocked"
 DROPPED = "dropped"
-#: The v6 words a record written before the move may still hold, each read as the row ``V6_SPELLINGS`` names.
+#: The other words a record may hold, each read as the row ``ALIASES`` names.
 SUPERSEDED = "superseded"
 REVIEW = "review"
 DRAFTED = "drafted"
@@ -56,10 +55,10 @@ READY = "ready"
 PLAN_STATUSES: tuple[str, ...] = (DRAFT, READY_FOR_DEV, IN_PROGRESS, IN_REVIEW, BUILT, DONE, BLOCKED, DROPPED)
 #: The two states of a ticket that has no plan, as ``pyforge.core.ticket_tree.read_statuses`` reports them.
 BOARD_STATES: tuple[str, ...] = (PLANNED, BACKLOG)
-#: The v6 words the estate's records still hold, each read as the row it names (CAP-312): ``superseded`` as
+#: The other words a record may hold, each read as the row it names (CAP-312): ``superseded`` as
 #: ``dropped`` (rulings (af) and (bm)); ``review`` as ``in-review``, ``drafted`` as ``draft``, and ``contexted`` and the
-#: ledger's ``ready`` as ``ready-for-dev`` (this Story's reading of the v6 lifecycle).
-V6_SPELLINGS: Mapping[str, str] = MappingProxyType(
+#: ledger's ``ready`` as ``ready-for-dev``.
+ALIASES: Mapping[str, str] = MappingProxyType(
     {SUPERSEDED: DROPPED, REVIEW: IN_REVIEW, DRAFTED: DRAFT, CONTEXTED: READY_FOR_DEV, READY: READY_FOR_DEV}
 )
 
@@ -116,21 +115,21 @@ _ROWS: tuple[TicketStatus, ...] = (
 
 #: Every status marshal knows, one row each: the two board states, then the plan statuses in the script's order.
 TABLE: Mapping[str, TicketStatus] = MappingProxyType({r.status: r for r in _ROWS})
-#: Every spelling the table reads: its rows', then the v6 words'.
-KNOWN_SPELLINGS: tuple[str, ...] = (*TABLE, *V6_SPELLINGS)
+#: Every spelling the table reads: its rows', then the other words'.
+KNOWN_SPELLINGS: tuple[str, ...] = (*TABLE, *ALIASES)
 
 
 def row(status: str | None) -> TicketStatus | None:
-    """The row of ``status`` (a v6 spelling read as the row it names), or ``None`` when the table lacks it. A status
+    """The row of ``status`` (an alias read as the row it names), or ``None`` when the table lacks it. A status
     is matched as written after surrounding blanks are dropped and letters lowered, as the frontmatter readers do."""
     if not isinstance(status, str):
         return None
     key = status.strip().lower()
-    return TABLE.get(V6_SPELLINGS.get(key, key))
+    return TABLE.get(ALIASES.get(key, key))
 
 
 def spellings_where(predicate: Callable[[TicketStatus], bool]) -> frozenset[str]:
-    """Every spelling the table reads, the v6 words among them, whose row satisfies ``predicate``: the one way a
+    """Every spelling the table reads, the aliases among them, whose row satisfies ``predicate``: the one way a
     reader that must hold a set of spellings (a frontmatter check, a script's filter) derives it from the table."""
     return frozenset(
         spelling for spelling in KNOWN_SPELLINGS if (found := row(spelling)) is not None and predicate(found)
@@ -146,7 +145,7 @@ def unknown_status_finding(status: object, *, where: str | None = None) -> Findi
         severity=Severity.ERROR,
         message=(
             f"{subject}status {status!r} is not a ticket status marshal maps "
-            f"(known: {', '.join(TABLE)}; v6 words: {', '.join(V6_SPELLINGS)})"
+            f"(known: {', '.join(TABLE)}; other words: {', '.join(ALIASES)})"
         ),
     )
 

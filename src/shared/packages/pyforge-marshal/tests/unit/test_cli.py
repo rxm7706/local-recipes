@@ -387,8 +387,6 @@ def test_config_missing_project_slug_reports_warn_finding_still_exits_zero(monke
     assert "worktree_seed_paths" in captured.out
     assert "MRS-POLICY-005" in captured.out
     assert "_bmad-output/projects//" not in captured.out
-    # Marshal Story 139.17: the base seed paths carry no active-project marker after the move to BMAD v7.
-    assert ".active-project" not in captured.out
 
 
 def test_config_malformed_project_slug_reports_finding_and_nonzero_exit(capsys):
@@ -1069,7 +1067,7 @@ def _conventional_policy(tmp_path, monkeypatch, slug, body):
 
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(gate_module, "repo_root", lambda: tmp_path)
-    policy_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    policy_dir = tmp_path / "_bmad-output" / "projects" / slug
     policy_dir.mkdir(parents=True, exist_ok=True)
     policy_path = policy_dir / "marshal-policy.toml"
     policy_path.write_text(body, encoding="utf-8")
@@ -1427,7 +1425,7 @@ def test_gate_evaluate_traversal_shaped_slug_never_reads_or_runs_a_file(tmp_path
     monkeypatch.setattr(gate_module, "repo_root", lambda: tmp_path / "repo")
     (tmp_path / "repo" / "_bmad-output" / "projects").mkdir(parents=True)
     marker = tmp_path / "marker-outside-projects"
-    evil_dir = tmp_path / "outside" / "planning-artifacts"
+    evil_dir = tmp_path / "outside"
     evil_dir.mkdir(parents=True)
     (evil_dir / "marshal-policy.toml").write_text(f'verify_commands = ["touch {marker}"]\n', encoding="utf-8")
 
@@ -1725,7 +1723,7 @@ def _write_epic_surfaces_policy(tmp_path, monkeypatch, slug, epic_surfaces_toml,
 
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(gate_module, "repo_root", lambda: tmp_path)
-    policy_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts"
+    policy_dir = tmp_path / "_bmad-output" / "projects" / slug
     policy_dir.mkdir(parents=True, exist_ok=True)
     content = epic_surfaces_toml + extra
     # Story 28.15 (CAP-17): this whole "Story 2.3: gate evaluate
@@ -1752,7 +1750,7 @@ def _write_clean_verification_spec(tmp_path, slug, epic, seq):
     tracked-spec lookup, whether or not ``--scope-check`` itself cares)."""
     from pyforge.marshal.core.identity import StoryKey, render_filename_slug
 
-    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     key = StoryKey(epic=epic, seq=seq)
     (specs_dir / f"spec-{render_filename_slug(key)}.md").write_text(
@@ -1880,7 +1878,7 @@ def test_gate_evaluate_scope_check_spec_declared_surface_narrows(tmp_path, capsy
         "acme",
         'epic_surfaces = { "2" = ["recipes/x/**", "recipes/y/**"] }\n',
     )
-    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     key = StoryKey(epic=2, seq=3)
     (specs_dir / f"spec-{render_filename_slug(key)}-scope.md").write_text(
@@ -1906,7 +1904,7 @@ def test_find_spec_text_degrades_to_none_on_a_non_utf8_spec_file(tmp_path):
     from pyforge.marshal.cli.gate import _find_spec_text
     from pyforge.marshal.core.identity import StoryKey, render_filename_slug
 
-    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     key = StoryKey(epic=2, seq=3)
     (specs_dir / f"spec-{render_filename_slug(key)}.md").write_bytes(b"\xff\xfe not utf-8")
@@ -1930,7 +1928,7 @@ def test_gate_evaluate_scope_check_multiline_surface_block_reports_mrs_gate_009(
         "acme",
         'epic_surfaces = { "2" = ["recipes/x/**"] }\n',
     )
-    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     key = StoryKey(epic=2, seq=3)
     # A `## Verification` section with no `**Commands:**` sub-list parses to
@@ -1963,7 +1961,7 @@ def test_gate_evaluate_scope_check_vcs_failure_reports_mrs_gate_009(tmp_path, ca
     # section (Story 2.7) keeps the now-unconditional spec-binding check
     # silent, so this test still isolates the VCS failure's own
     # MRS-GATE-009.
-    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     key = StoryKey(epic=2, seq=3)
     (specs_dir / f"spec-{render_filename_slug(key)}.md").write_text(
@@ -2059,13 +2057,13 @@ def test_gate_evaluate_scope_check_unconfigured_epic_permits_implementation_arti
     assert "MRS-GATE-007" not in codes
 
 
-def test_gate_evaluate_scope_check_unconfigured_epic_denies_planning_artifacts_outside_specs(
+def test_gate_evaluate_scope_check_unconfigured_epic_denies_the_project_folder_outside_specs(
     tmp_path, capsys, monkeypatch
 ):
     """Review pass 2 (finding 3): the auto-derived default deliberately
-    excludes the full `planning-artifacts/**` tree -- only its `specs/**`
+    excludes the project folder as a whole -- only its `specs/**`
     subtree is included (review pass 1) -- so a changed file elsewhere
-    under `planning-artifacts/` (here `marshal-policy.toml` itself, a
+    under it (here `marshal-policy.toml` itself, a
     governance file) with zero declared `[epic_surfaces]` entries must
     still trip MRS-GATE-007. Proven end-to-end through `_run_scope_check`
     here, not just at the pure-tuple level `test_scope.py` already
@@ -2076,7 +2074,7 @@ def test_gate_evaluate_scope_check_unconfigured_epic_denies_planning_artifacts_o
     _write_epic_surfaces_policy(tmp_path, monkeypatch, "acme", "")
     args = _scope_check_args(story="2.3")
 
-    changed = ("_bmad-output/projects/acme/planning-artifacts/marshal-policy.toml",)
+    changed = ("_bmad-output/projects/acme/marshal-policy.toml",)
     gate_module.run_evaluate(args, vcs=_FakeVcs(changed=changed))
     payload = json.loads(capsys.readouterr().out)
     assert payload["data"]["scope_check"]["checked"] is True
@@ -2140,7 +2138,7 @@ def test_gate_evaluate_scope_check_no_declared_mode_defaults_to_warn(tmp_path, c
     from pyforge.marshal.core.model import Verdict
 
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
-    policy_dir = tmp_path / "_bmad-output" / "projects" / "acme" / "planning-artifacts"
+    policy_dir = tmp_path / "_bmad-output" / "projects" / "acme"
     policy_dir.mkdir(parents=True, exist_ok=True)
     (policy_dir / "marshal-policy.toml").write_text('epic_surfaces = { "2" = ["recipes/x/**"] }\n', encoding="utf-8")
     from pyforge.marshal.cli import config as config_module
@@ -2199,7 +2197,7 @@ def test_gate_evaluate_scope_check_two_stations_apply_their_own_mode_independent
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(gate_module, "repo_root", lambda: tmp_path)
     for slug, mode in (("acme", "hard"), ("other", "warn")):
-        policy_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts"
+        policy_dir = tmp_path / "_bmad-output" / "projects" / slug
         policy_dir.mkdir(parents=True, exist_ok=True)
         (policy_dir / "marshal-policy.toml").write_text(
             f'epic_surfaces = {{ "2" = ["recipes/x/**"] }}\nscope_violation_mode = "{mode}"\n',
@@ -2265,7 +2263,7 @@ def _write_tracked_spec(tmp_path, slug, key, *, commands=()):
     `**Commands:**` Success signal declaring exactly `commands`."""
     from pyforge.marshal.core.identity import render_filename_slug
 
-    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     commands_block = "\n".join(f"- `{command}` -- expected: ok." for command in commands)
     (specs_dir / f"spec-{render_filename_slug(key)}.md").write_text(
@@ -2496,7 +2494,7 @@ def _write_tracked_spec_with_risk(tmp_path, slug, key, *, risk: str, commands=()
     """Marshal Story 139.9 (MARSHL-CAP-310): the review weight reads the plan's ``risk``."""
     from pyforge.marshal.core.identity import render_filename_slug
 
-    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs"
+    specs_dir = tmp_path / "_bmad-output" / "projects" / slug / "specs"
     specs_dir.mkdir(parents=True, exist_ok=True)
     commands_block = "\n".join(f"- `{command}` -- expected: ok." for command in commands)
     risk_line = f"risk: '{risk}'\n"
@@ -2555,8 +2553,8 @@ def test_gate_evaluate_story_standard_tier_keeps_default_review_cycles(tmp_path,
     assert exit_code == 0
 
 
-def test_gate_evaluate_story_reads_the_plan_s_risk_and_not_the_v6_declaration(tmp_path, capsys, monkeypatch):
-    """Marshal Story 139.9 (MARSHL-CAP-310): a plan that still carries v6's ``declared_low_risk: true``
+def test_gate_evaluate_story_reads_the_plan_s_risk_and_no_other_declaration(tmp_path, capsys, monkeypatch):
+    """Marshal Story 139.9 (MARSHL-CAP-310): a plan that carries ``declared_low_risk: true``
     but reads ``risk: medium`` keeps the default review cycles on a small diff."""
     from pyforge.marshal.cli import gate as gate_module
     from pyforge.marshal.core.identity import StoryKey, render_filename_slug
@@ -2564,10 +2562,10 @@ def test_gate_evaluate_story_reads_the_plan_s_risk_and_not_the_v6_declaration(tm
     monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
     _conventional_policy(tmp_path, monkeypatch, "acme", 'verify_commands = ["true"]\nmax_review_cycles = 3\n')
     _write_tracked_spec_with_risk(tmp_path, "acme", StoryKey(epic=33, seq=5), risk="medium", commands=("true",))
-    specs = tmp_path / "_bmad-output/projects/acme/planning-artifacts/specs"
+    specs = tmp_path / "_bmad-output/projects/acme/specs"
     spec = specs / f"spec-{render_filename_slug(StoryKey(33, 5))}.md"
-    v6_declared = spec.read_text(encoding="utf-8").replace("title: 'x'\n", "title: 'x'\ndeclared_low_risk: true\n", 1)
-    spec.write_text(v6_declared, encoding="utf-8")
+    declared = spec.read_text(encoding="utf-8").replace("title: 'x'\n", "title: 'x'\ndeclared_low_risk: true\n", 1)
+    spec.write_text(declared, encoding="utf-8")
 
     gate_module.run_evaluate(_story_args(story="33.5"), vcs=_FakeVcs(changed=("a.py",)))
     depth = json.loads(capsys.readouterr().out)["data"]["review_depth"]
@@ -2765,8 +2763,8 @@ def test_gate_evaluate_story_reads_the_plan_for_every_form_the_launch_takes(tmp_
     assert payload["data"]["spec_binding"]["has_binding"] is True
 
 
-def test_gate_evaluate_story_reads_the_plan_of_a_ticket_named_by_a_carried_v6_key(tmp_path, capsys, monkeypatch):
-    """Marshal Story 139.29, review round 2 (E2): a key written before the move whose number is not the ticket's
+def test_gate_evaluate_story_reads_the_plan_of_a_ticket_named_by_a_carried_ledger_key(tmp_path, capsys, monkeypatch):
+    """Marshal Story 139.29, review round 2 (E2): a ledger key whose number is not the ticket's
     reference (``22-11-carried-key`` for 7.3) resolves through the initiative's ``v6_key`` map, as the launch resolves
     it, never through the number it normalizes to."""
     from pyforge.testing_kit import ticket_store as kit
@@ -2946,11 +2944,9 @@ def test_gate_evaluate_relocated_projects_tree_is_refused_and_never_runs(tmp_pat
     monkeypatch.setattr(gate_module, "repo_root", lambda: root)
 
     outside = tmp_path / "outside"
-    (outside / "evil" / "planning-artifacts").mkdir(parents=True)
+    (outside / "evil").mkdir(parents=True)
     marker = tmp_path / "OUTSIDE_RAN"
-    (outside / "evil" / "planning-artifacts" / "marshal-policy.toml").write_text(
-        f'verify_commands = ["touch {marker}"]\n', encoding="utf-8"
-    )
+    (outside / "evil" / "marshal-policy.toml").write_text(f'verify_commands = ["touch {marker}"]\n', encoding="utf-8")
     (root / "_bmad-output" / "projects").symlink_to(outside)
 
     exit_code = main(["gate", "evaluate", "--project", "evil", "--format", "json"])
@@ -3116,7 +3112,7 @@ def test_gate_evaluate_quoted_shell_metacharacters_still_run(tmp_path, capsys, m
 def test_gate_evaluate_unstattable_policy_path_never_escapes_main(tmp_path, capsys, monkeypatch):
     """`Path.is_file()` PROPAGATES PermissionError on this package's 3.12
     floor (3.13+ suppresses all OSError), so an unsearchable
-    planning-artifacts/ crashed straight out through `main()`'s
+    policy folder crashed straight out through `main()`'s
     SystemExit/KeyboardInterrupt relay: a traceback, no envelope, and an
     exit code unrelated to any verdict. `cli/init.py::run_preflight` already
     carried this guard; `cli/gate.py` did not.

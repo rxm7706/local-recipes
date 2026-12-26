@@ -168,6 +168,9 @@ class FakeHarness:
         self._harness_version = harness_version
         self.run_smoke_calls: list[dict] = []
 
+    def story_feed_path(self, project: Path, implementation_artifacts: Path) -> Path:
+        return implementation_artifacts / "feed.yaml"
+
     def adapter_skill_trees(self, project: Path) -> dict[str, str]:
         if self._fail:
             raise self._fail
@@ -692,7 +695,7 @@ def test_conform_names_only_the_drifting_tree_beside_a_tracked_one(capsys):
 @pytest.mark.parametrize("recorded_tree", [".claude/skills", ".agents/skills"])
 def test_conform_run_first_does_not_read_a_recorded_tree_the_repository_tracks_whole(capsys, recorded_tree):
     """A record names a tree git tracks whole: `.claude/skills` as a per-skill tree sync completed before git tracked
-    its links, or the canonical tree as a home parked before the move recorded it. Conform run first -- before any
+    its links, or the canonical tree as a parked home recorded it. Conform run first -- before any
     sync dropped the record -- reports both trees `tracked`, reads no link below them and finds no drift."""
     fs, vcs = _tracked_home()
     fs.texts[_MANIFEST] = json.dumps(
@@ -719,8 +722,8 @@ def test_a_tree_missing_one_tracked_link_is_completed_not_reported_tracked(capsy
 
 
 def test_a_parked_record_of_the_canonical_tree_removes_nothing_and_is_dropped(capsys):
-    """A home parked before the move recorded `.agents/skills` as a per-skill tree whose link `b` sync made; after the
-    move `.agents/skills/b` is a real tracked folder. Sync removes nothing, reports the tree tracked and drops the
+    """A parked home recorded `.agents/skills` as a per-skill tree whose link `b` sync made, and
+    `.agents/skills/b` is a real tracked folder. Sync removes nothing, reports the tree tracked and drops the
     record."""
     fs, vcs = _tracked_home()
     fs.texts[_MANIFEST] = json.dumps(
@@ -1372,11 +1375,11 @@ def test_probe_text_format_renders_without_crashing(capsys):
 # --- Story 6.5: `marshal adapters smoke` ------------------------------------
 #
 # `_provision_smoke_home` calls `write_policy_toml` DIRECTLY (the same real,
-# non-FsPort disk I/O `cli/spin.py`'s own `_resolve_model_tiering` already
+# non-FsPort disk I/O `cli/loop_run.py`'s own `_resolve_model_tiering` already
 # uses, mirroring that module's own test convention) -- so `home` here is a
 # genuine directory under pytest's `tmp_path` sandbox, never a purely
 # in-memory fake path. `FakeFs` still stands in for every OTHER write this
-# command makes (the ephemeral marker, the synthetic sprint-status.yaml/spec,
+# command makes (the ephemeral marker, the synthetic story feed/spec,
 # the machine-scoped smoke record).
 
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -1755,8 +1758,8 @@ def test_smoke_writes_synthetic_scaffold_via_fs(capsys, tmp_path):
     _run_smoke(fs, harness, vcs)
     _envelope_from(capsys)
     impl_dir = _smoke_home(tmp_path) / "_bmad-output" / "implementation-artifacts"
-    assert impl_dir / "sprint-status.yaml" in fs.texts
-    assert "ready-for-dev" in fs.texts[impl_dir / "sprint-status.yaml"]
+    assert harness.story_feed_path(_smoke_home(tmp_path), impl_dir) == impl_dir / "feed.yaml"
+    assert "ready-for-dev" in fs.texts[impl_dir / "feed.yaml"]
     assert impl_dir / "spec-1-1-marshal-conformance-smoke.md" in fs.texts
 
 
@@ -1835,7 +1838,7 @@ def test_matrix_is_written_in_the_stations_initiative_folder(
     capsys, monkeypatch, _patch_matrix, tmp_path, slug, folder
 ):
     """Marshal bug 139.31: on a real tree the matrix goes to the station's initiative folder, or to the guild's for
-    ``guild``, and the run leaves no ``projects/<slug>/planning-artifacts`` folder, the v6 store's place."""
+    ``guild``, and the run leaves no ``projects/<slug>`` folder."""
     initiative = planning_store.initiative_dir(tmp_path, slug)
     assert initiative.name == folder
     initiative.mkdir(parents=True)
@@ -1850,15 +1853,15 @@ def test_matrix_is_written_in_the_stations_initiative_folder(
     written = initiative / "conformance" / "matrix" / "host1.md"
     assert envelope["data"]["path"] == str(written)
     assert "host1" in written.read_text(encoding="utf-8")
-    assert not (tmp_path / "_bmad-output" / "projects" / slug / "planning-artifacts").exists()
+    assert not (tmp_path / "_bmad-output" / "projects" / slug).exists()
 
 
 @pytest.mark.parametrize(
     ("command", "written"), [("matrix", "conformance/matrix/<hostname>.md"), ("models", "model-lists/")]
 )
 def test_the_help_of_matrix_and_models_names_where_each_writes(capsys, monkeypatch, command, written):
-    """Marshal bug 139.31: the help names the initiative folder and says that ``guild`` has one, and it names no v6
-    place."""
+    """Marshal bug 139.31: the help names the initiative folder and says that ``guild`` has one, and it names no project
+    slug."""
     monkeypatch.setenv("COLUMNS", "1000")
     monkeypatch.setenv("NO_COLOR", "1")
     parser = argparse.ArgumentParser()
@@ -1871,7 +1874,6 @@ def test_the_help_of_matrix_and_models_names_where_each_writes(capsys, monkeypat
     assert done.value.code == 0
     assert f"{written} in the named station's initiative folder" in text
     assert "The station (short or pyforge- form), or `guild`, whose " in text
-    assert "planning-artifacts" not in text
     assert "project slug" not in text
 
 

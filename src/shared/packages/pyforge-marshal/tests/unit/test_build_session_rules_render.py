@@ -203,7 +203,7 @@ def test_a_fixture_copy_whose_render_halts_could_not_run(tmp_path: Path) -> None
     assert result.stdout.startswith("COULD-NOT-RUN render_skill.py exited 1: HALT:")
 
 
-def test_marshal_s_code_names_no_file_or_key_of_the_v6_build_skill() -> None:
+def test_marshal_s_code_names_no_file_or_key_the_build_skill_lacks() -> None:
     """The Story's And: ``git grep -n -e compile-epic-context -e declared_low_risk -e spec-template`` over marshal's
     ``src`` prints nothing; this reads the package's own source, every ``.py`` file of it."""
     source = Path(__file__).resolve().parents[2] / "src"

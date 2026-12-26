@@ -902,7 +902,7 @@ def test_journal_dispatch_preserve_reports_a_journal_failure(
 
 
 def _ledger_path(repo_root: Path) -> Path:
-    path = repo_root / "_bmad-output" / "projects" / _SLUG / "planning-artifacts" / "sprint-status-ledger.yaml"
+    path = repo_root / "_bmad-output" / "projects" / _SLUG / "sprint-status-ledger.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -918,7 +918,7 @@ def _ledger_path(repo_root: Path) -> Path:
 def test_load_known_story_keys_reads_no_sprint_ledger_and_degrades_closed(
     tmp_path: Path, ledger_text: str | None
 ) -> None:
-    """Marshal Story 139.6: a checkout with no ticket tree corroborates nothing, whatever a pre-move ledger holds."""
+    """Marshal Story 139.6: a checkout with no ticket tree corroborates nothing, whatever a project ledger holds."""
     repo_root = _repo(tmp_path)
     if ledger_text is not None:
         _ledger_path(repo_root).write_text(ledger_text, encoding="utf-8")
@@ -935,8 +935,8 @@ def _known_ticket(repo_root: Path, v6_key: str) -> None:
 
 
 def test_load_known_story_keys_reads_the_ticket_refs_and_their_v6_keys(tmp_path: Path) -> None:
-    """Marshal Story 139.6: the station's tickets (each reference, and the v6 key the conversion kept) are the known
-    keys; an entry whose v6 key does not parse is skipped, never fatal."""
+    """Marshal Story 139.6: the station's tickets (each reference, and the ``v6_key`` of each) are the known
+    keys; an entry whose ``v6_key`` does not parse is skipped, never fatal."""
     repo_root = _repo(tmp_path)
     entries = (
         Entry(1, "First", v6_key="51-11-a-real-story", plan=Plan("in-progress")),

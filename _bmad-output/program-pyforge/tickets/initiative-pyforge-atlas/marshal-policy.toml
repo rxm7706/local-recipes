@@ -220,7 +220,6 @@ harness_preference = ["cursor"]
   # 27.4: steward's adoption-register test, the atlas persona, the CIS override
   "src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py",
   ".agents/skills/bmad-agent-atlas/**",
-  "_bmad/custom/bmad-cis-design-thinking.toml",
   # co-governor reconciles
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -686,8 +685,6 @@ harness_preference = ["cursor"]
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
-  "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md",
-  "archive/_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md",
   "docs/**",
   "docs/dreams/pyforge-atlas.md",
   "docs/dreams/pyforge-steward.md",

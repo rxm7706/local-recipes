@@ -17,20 +17,20 @@ naming no currently-attached loop home reports a clean, empty
 ``data.homes: []``, never a finding (the spec's own I/O matrix: "a typo/
 torn-down project").
 
-**Per-home evidence gathering reuses ``cli/spin.py``'s own established read
+**Per-home evidence gathering reuses ``cli/loop_run.py``'s own established read
 sequence** (``_latest_run_dir``, imported locally to avoid the documented
 ``cli.deploy``/``cli.init`` load-order cycle, mirrored here for the
 identical reason ``cli/retire.py``'s own local import already documents):
 the most recent Marshal run directory for a project supplies its own
 journal, folded via ``core.journal.fold`` (the SAME read mechanism
-``cli/spin.py::_resolve_harness_run_id_for_resume`` already established --
+``cli/loop_run.py::_resolve_harness_run_id_for_resume`` already established --
 never a second, independent journal-reading mechanism) to recover the
-supervisor's own self-journaled pid (``cli/spin.py``'s own spin-launch
-outcome payload, ``{"pid": spin_result.pid, "harness_run_id": ...}``) and,
+supervisor's own self-journaled pid (a ``run-launch``/``run-resume``
+outcome payload, ``{"pid": ..., "harness_run_id": ...}``) and,
 best-effort, the last ``"budget-usage"`` observation's ``cost_estimate``
 (Story 3.6's own supervisor-journaled quantity -- reported, never
 recomputed live, per NFR-14). When that payload's own ``harness_run_id``
-was journaled ``null`` (a launch-time poll timeout, ``MRS-SPIN-004``) and
+was journaled ``null`` (the launch never confirmed it) and
 ``_resolve_harness_run_id_for_resume`` can't recover it either (it re-reads
 the SAME poisoned field), ``_discover_harness_run_id_by_filesystem``
 (2026-08-15) recovers it by listing ``<home>/.bmad-loop/runs/`` directly --
@@ -56,7 +56,7 @@ home's row is unaffected. The SAME code also covers the coarser failure of
 enumerated) -- reported as one WARN over an otherwise-empty report, never a
 crash.
 
-No ``sprint-status.yaml``, ledger, or any other hand-maintained feed of
+No ledger or any other hand-maintained feed of
 STORY STATE is ever read for the fleet summary or ``--run`` detail views
 above (AD-5's own explicit prohibition) -- see ``core/status.py``'s own
 module-level docstring section for the pure derivation core this module
@@ -74,8 +74,7 @@ hit it 1,300 lines before the code that contradicts it.
 
 **Story 5.4's ``--reconcile-ledger`` view is the ONE deliberate exception**
 (FR-39/FR-40): it reads the station's TRACKED plans through the ticket tree
-(marshal Story 139.18; it read the v6 ``sprint-status-ledger.yaml`` twin
-before) -- never the gitignored Tier-3 feed AD-5 forbids everywhere else in
+(marshal Story 139.18) -- never the gitignored Tier-3 feed AD-5 forbids everywhere else in
 this module -- explicitly to compare the plans that read ``done`` against
 git's own durably-merged story keys and report any disagreement by name. It
 writes nothing. See ``_reconcile_ledger``'s own docstring below.
@@ -181,10 +180,10 @@ if TYPE_CHECKING:
     # a runtime dependency this module doesn't otherwise need.
     from ..core.context import MarshalContext
 
-# This module's own local copy of `cli/spin.py`'s journal-shape constants --
+# This module's own local copy of `cli/loop_run.py`'s journal-shape constants --
 # `cli/retire.py` establishes the identical "each module owns its own copy
 # of these small literals" precedent (its own `_DONE_PHASE`/
-# `_RETIRE_JOURNAL_FILENAME`) rather than importing spin.py's PRIVATE
+# `_RETIRE_JOURNAL_FILENAME`) rather than importing that module's PRIVATE
 # `_JOURNAL_FILENAME`/`_LAUNCH_KIND`/`_RESUME_KIND` attributes.
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
 _JOURNAL_FILENAME = "journal.jsonl"
@@ -193,9 +192,8 @@ _RESUME_KIND = "run-resume"
 
 # Code review (2026-08-07, Blind Hunter, the single most severe finding
 # against this story): `run-launch`/`run-resume`'s own journaled `"pid"`
-# field is the DETACHED HARNESS PROCESS's pid (`cli/spin.py`'s own
-# `spin_result.pid`, what that module itself calls `watched_pid` two lines
-# later) -- NOT Marshal's own supervisor sidecar, a SEPARATE process
+# field is the DETACHED HARNESS PROCESS's pid (what `cli/loop_run.py` calls
+# `watched_pid`) -- NOT Marshal's own supervisor sidecar, a SEPARATE process
 # (`python -m pyforge.marshal.supervisor`) that journals ITS OWN pid under
 # `supervisor/__main__.py`'s own `"supervisor-attach"`/`"supervisor-
 # heartbeat"` kinds (payload `{"pid": ..., "watched_pid": ...}`). Probing
@@ -377,14 +375,14 @@ def _format_rollup_by_harness(rollup: Mapping[str, object]) -> str:
 # `--project <slug>` alongside it -- a run id alone does not name which
 # project's Tier-3 store to look under (run directories nest per-project).
 # Checked BEFORE any I/O, the same pre-I/O shape-gate precedent every
-# sibling command's own `MRS-INIT-001`/`MRS-SPIN-001`/`MRS-TEARDOWN-001`
+# sibling command's own `MRS-INIT-001`/`MRS-LOOP-001`/`MRS-TEARDOWN-001`
 # already establishes.
 _MRS_STATUS_003 = "MRS-STATUS-003"
 
 # Story 5.4 (ledger-vs-git reconciliation, FR-39/FR-40): three more codes
-# in this same MRS-STATUS-* area. `_MRS_STATUS_005` names a tracked
-# `sprint-status-ledger.yaml` that could not be read (missing entirely, or
-# a parse failure) -- reported, `data.discrepancies` stays empty, never
+# in this same MRS-STATUS-* area. `_MRS_STATUS_005` names a station's
+# ticket tree that could not be read (no initiative for it, or a table that
+# does not parse) -- reported, `data.discrepancies` stays empty, never
 # fabricated. `_MRS_STATUS_006` is the `--reconcile-ledger` counterpart to
 # `_MRS_STATUS_003`'s `--run` precedent: given without `--project`,
 # refused before any I/O. `_MRS_STATUS_007` names a `main` commit-history
@@ -500,7 +498,7 @@ def add_status_subparser(subparsers: argparse._SubParsersAction) -> None:
             "UNSUPERVISED means no Marshal supervisor sidecar (supervision "
             "state, not engine liveness) -- verify with "
             "`bmad-loop status <run_id> --json` + `bmad-loop list --json` "
-            "in the loop home before re-spinning (see "
+            "in the loop home before acting on it (see "
             ".agents/memory/reference/fleet-landing-pass-liveness.md)."
         ),
     )
@@ -558,7 +556,7 @@ def add_status_subparser(subparsers: argparse._SubParsersAction) -> None:
 class _RunJournalFacts:
     """Already-extracted facts from one run's own ``journal.jsonl`` (a
     single fold, a single file read). ``launch_pid``/``launched_at`` come
-    from the run-launch/run-resume OUTCOME entry ``cli/spin.py`` itself
+    from the run-launch/run-resume OUTCOME entry ``cli/loop_run.py`` itself
     journals (``{"pid": ..., "harness_run_id": ...}``) -- this is the
     DETACHED HARNESS process's own pid, used ONLY for ``launched_at`` (an
     elapsed-time reference point) and as this module's own "journal
@@ -604,7 +602,7 @@ class _RunJournalFacts:
     # against Story 5.2): the SAME launch/resume OUTCOME entry this
     # dataclass already scans for `pid` also carries `harness_run_id` --
     # captured here so callers (`_gather_home_facts`/`_run_detail`) never
-    # need `cli/spin.py::_resolve_harness_run_id_for_resume`'s OWN
+    # need `cli/loop_run.py::_resolve_harness_run_id_for_resume`'s OWN
     # independent read+fold of the identical journal file. The original
     # version of this story called that helper anyway, reintroducing the
     # exact double-fold this dataclass's own docstring already claimed
@@ -626,7 +624,7 @@ class _RunJournalFacts:
 
 
 def _gather_run_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> _RunJournalFacts:
-    """Read+fold ``run_dir``'s own journal ONCE (mirrors ``cli/spin.py::
+    """Read+fold ``run_dir``'s own journal ONCE (mirrors ``cli/loop_run.py::
     _resolve_harness_run_id_for_resume``'s identical read sequence, applied
     to several different payload fields/kinds off the SAME already-folded
     result -- never a second file read). Never raises: any read failure
@@ -783,7 +781,7 @@ def _latest_bmad_loop_run_id(home: Path) -> str | None:
     """The most recent bmad-loop run directory under ``<home>/.bmad-loop/runs/``
     that still carries a ``state.json`` (Story 5.11, FR-196): used ONLY when
     Marshal's own journal read fine but never recorded a launch pid -- a run
-    bmad-loop started directly, without ``marshal factory spin``. Retired
+    bmad-loop started directly. Retired
     entries (``.retired-*``) and plain files are skipped. A plain
     ``Path.iterdir`` read, no ``FsPort`` routing (NFR-14; mirrors
     ``_discover_harness_run_id_by_filesystem``'s own precedent)."""
@@ -816,10 +814,9 @@ _HARNESS_RUN_ID_DISCOVERY_WINDOW_SECONDS = 5 * 60
 
 def _discover_harness_run_id_by_filesystem(home: Path, launched_at: datetime | None) -> str | None:
     """Third fallback for a POISONED ``harness_run_id`` (2026-08-15,
-    ``spec-marshal-status-harness-run-id-poisoning``): when
-    ``cli/spin.py``'s own launch-time poll to confirm bmad-loop's
-    self-minted run id times out (``MRS-SPIN-004``), the launch OUTCOME
-    entry journals ``harness_run_id: null`` PERMANENTLY -- nothing ever
+    ``spec-marshal-status-harness-run-id-poisoning``): when a launch could
+    not confirm bmad-loop's self-minted run id, its OUTCOME
+    entry holds ``harness_run_id: null`` PERMANENTLY -- nothing ever
     corrects it later, and ``_resolve_harness_run_id_for_resume`` (the
     only fallback before this one) re-reads that SAME poisoned field, so
     it can never recover either. Reproduced live: a real, healthy run
@@ -827,7 +824,7 @@ def _discover_harness_run_id_by_filesystem(home: Path, launched_at: datetime | N
     entire ~40-minute life despite ``<home>/.bmad-loop/runs/<id>/
     state.json`` being real, readable, and correctly updating throughout.
 
-    This is NOT ``cli/spin.py::_latest_run_dir`` reused -- that function
+    This is NOT ``cli/loop_run.py::_latest_run_dir`` reused -- that function
     globs a DIFFERENT filesystem location entirely (Marshal's own Tier-3
     run store, ``<tier3>/runs/<slug>-*``), unrelated to where bmad-loop
     itself keeps state. ``HarnessPort.run_status_snapshot`` (see
@@ -1044,7 +1041,7 @@ def _gather_home_facts(
     """Gathers ONE home's ``FleetHomeFacts`` (Story 5.1) -- every read stays
     local file I/O plus one ``ProcessPort.is_alive`` probe (NFR-14: no
     network, no per-home subprocess call). ``latest_run_dir``/
-    ``resolve_harness_run_id`` are ``cli/spin.py``'s own
+    ``resolve_harness_run_id`` are ``cli/loop_run.py``'s own
     ``_latest_run_dir``/``_resolve_harness_run_id_for_resume``, passed in by
     the caller (which imports both locally to avoid the documented
     load-order cycle) -- the SAME read sequence ``cli/retire.py`` already
@@ -1237,7 +1234,7 @@ def _gather_unpushed_work_findings(
     try:
         result = process.run(
             # Code review (2026-08-07, Edge Case Hunter): `sys.executable`,
-            # never a bare `"python3"` -- `cli/spin.py`'s own established
+            # never a bare `"python3"` -- `cli/loop_run.py`'s own established
             # precedent for spawning a Python child (`spawn_detached([sys.
             # executable, "-m", ...])`) exists precisely so the child runs
             # under the SAME interpreter/environment Marshal itself is
@@ -1337,8 +1334,7 @@ def _preserve_debt_findings(slug: str | None, debt: Mapping[str, object]) -> lis
                 message=(
                     f"{where}{len(tags)} preserve tag(s) exist only locally -- `git ls-remote` does not list "
                     f"them on origin: {_name_refs(tags)} -- push with `marshal preserve push` once "
-                    f"`pyforge.marshal.preserve_refs` is on, or "
-                    f"`scripts/legacy_preserve_promote.py --push-reviewed` for a reviewed legacy twin"
+                    f"`pyforge.marshal.preserve_refs` is on"
                 ),
                 path=path,
             )
@@ -1413,7 +1409,7 @@ def _gather_failed_patches(home: Path) -> tuple[tuple[Path, int], ...]:
     preserved diff. A bare ``Path.glob``, never routed through ``FsPort``
     (no directory-listing primitive exists on that port; adding one for
     this single, read-only caller would be disproportionate -- mirrors
-    ``cli/spin.py::_latest_run_dir``'s own documented, identical
+    ``cli/loop_run.py::_latest_run_dir``'s own documented, identical
     precedent). Sorted for a deterministic sweep order; an absent
     ``.bmad-loop`` tree degrades to "none found", the same failure handling
     ``_latest_run_dir`` itself already uses.
@@ -1990,9 +1986,9 @@ def run_status(
     del context
     # Local import -- `cli/init.py` imports `from . import deploy`, and
     # `cli/retire.py`'s own `run_retire` documents the identical `cli.deploy`/
-    # `cli.init` load-order-cycle rationale for why `cli/spin.py` is never imported at
+    # `cli.init` load-order-cycle rationale for why `cli/loop_run.py` is never imported at
     # module level from a sibling module; mirrored here for the same reason.
-    from .spin import _latest_run_dir, _resolve_harness_run_id_for_resume
+    from .loop_run import _latest_run_dir, _resolve_harness_run_id_for_resume
 
     vcs = vcs if vcs is not None else GitVcs()
     fs = fs if fs is not None else LocalFs()
@@ -2361,7 +2357,7 @@ def run_status(
                 # as pass 1's `_merged_keys_for_slug` finding). `cli` may
                 # import `core`; it is only the reverse direction AD-3/AD-4
                 # forbid, which is why that helper's own docstring explains
-                # it cannot import `cli/spin.py`'s twin.
+                # it cannot import `cli/loop_run.py`'s twin.
                 story_key = status_core._render_story_key_best_effort(patch.parent.name)
                 done: bool | None = story_key in merged_keys if keys_available else None
                 # `confidence` is `core/status.py`'s OWN already-established
@@ -2705,11 +2701,11 @@ def _run_detail(
     ``HarnessPort``, mirroring ``run_status``'s own fleet-summary gather."""
     # Local imports -- `cli/init.py` imports `from . import deploy`, and
     # `cli/retire.py`'s own `run_retire` documents the identical `cli.deploy`/
-    # `cli.init` load-order-cycle rationale for why `cli/spin.py`/`cli/deploy.py` are
+    # `cli.init` load-order-cycle rationale for why `cli/loop_run.py`/`cli/deploy.py` are
     # never imported at module level from a sibling module; mirrored here
     # for the same reason `run_status`'s own local import already is.
     from .deploy import _gather_gate_verdicts
-    from .spin import _resolve_harness_run_id_for_resume
+    from .loop_run import _resolve_harness_run_id_for_resume
 
     slug = args.project
     findings: list[Finding] = []
@@ -2852,7 +2848,7 @@ def _reconcile_ledger(
 ) -> int:
     """Compares the story keys of the station's plans that read ``done``
     against git's own durably-merged story keys (Story 5.4; marshal Story
-    139.18 moved it from the v6 ledger twin to the ticket tree): reads the
+    139.18, on the ticket tree): reads the
     plans through ``pyforge.core.ticket_tree.read_statuses`` and each status
     through the status table (``core/ticket_status.py``), gathers git's own
     durable-merge evidence via ``VcsPort.commit_subjects``/``core.promotion.
@@ -2862,7 +2858,7 @@ def _reconcile_ledger(
     reconcile_plans_vs_git`` (AD-4). Neither source is ever rewritten
     (AD-33) -- purely diagnostic; a plan is never marked. ``data_version=3``:
     the plans' report (``schemas/status.json`` v2), with the exit codes of
-    the ledger's (``data_version=2``) unchanged. ``harness`` is no longer
+    the ledger's (``data_version=2``) unchanged. ``harness`` is not
     read; the signature is the one ``run_status`` calls."""
     del harness
     slug = args.project

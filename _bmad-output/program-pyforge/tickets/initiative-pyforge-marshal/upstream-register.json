@@ -11,14 +11,14 @@
   {
    "id": "per-story-model-tiering",
    "gap": "bmad-loop supports only run-level model selection -- one configured adapter model applies uniformly across every story in a sprint; a per-story model key is an upstream request (PRD 7.7).",
-   "workaround": "core/spec_difficulty.py's declared-difficulty parsing plus cli/spin.py's model_tier_map policy composition (Story 6.1, FR-48/FR-51/AD-19): Marshal resolves each story's declared difficulty and writes the tiered model choice into the rendered policy.toml bmad-loop itself reads, batching per-launch rather than per-story where the harness cannot honor a finer grain.",
+   "workaround": "core/spec_difficulty.py's declared-difficulty parsing plus cli/tier_routing.py's model_tier_map policy composition (Story 6.1, FR-48/FR-51/AD-19): Marshal resolves each story's declared difficulty and writes the tiered model choice into the rendered policy.toml bmad-loop itself reads, batching per-launch rather than per-story where the harness cannot honor a finer grain.",
    "compensating_fr": "FR-51",
    "upstream_status": "open"
   },
   {
-   "id": "hardcoded-planning-artifacts-composition",
-   "gap": "_bmad/bmm/config.yaml hard-codes planning_artifacts: \"{project-root}/_bmad-output/planning-artifacts\", and that key does NOT compose with a project's own output_folder override -- every BMAD write-skill resolves through one shared symlink pair per working tree, never a per-project path directly.",
-   "workaround": "cli/init.py's own marker+symlink convergence machinery: each loop home carries its own active-project marker and planning-artifact symlinks, independent of every other home and the main checkout (FR-2), with agreement checked and a desync reported rather than silently tolerated.",
+   "id": "one-artifact-folder-per-checkout",
+   "gap": "bmad-loop reads its implementation-artifacts folder from the project's one BMAD config, which names no folder per station -- a run resolves it through one shared link per working tree, never a per-project path directly.",
+   "workaround": "cli/init.py's own link convergence: each loop home carries its own top-level _bmad-output/implementation-artifacts link, independent of every other home and the main checkout (FR-2), with a desync reported rather than silently tolerated.",
    "compensating_fr": "FR-2",
    "upstream_status": "open"
   },

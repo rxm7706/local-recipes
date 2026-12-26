@@ -68,7 +68,7 @@ def test_ad9_supervisor_no_control_channel_contract_shape():
     # PACKAGE, not the module. Review finding: setting the documented
     # `as_packages = false` would leave `lint-imports` reporting "0 broken"
     # and every assertion above passing while `supervisor/__main__.py`
-    # became free to `import pyforge.marshal.cli.spin`, making this whole
+    # became free to `import pyforge.marshal.cli.loop_run`, making this whole
     # AD-9 guarantee vacuous with a green suite. Pinned explicitly: absent
     # (the default) or explicitly true, never false.
     assert contract.get("as_packages", True) is True, (

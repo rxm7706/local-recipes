@@ -19,9 +19,8 @@ The script lives at the repo root, outside this package; the station's own suite
 ``.agents/skills/conda-forge-expert/tests/meta/test_spec_surface_check.py``, whose own fixtures this file
 deliberately does not touch. The stamp's own v7 behaviour (the line it appends, ``--prune``, ``--reason``) is held
 by doctor's ``tests/unit/test_live_sources_chain_spec_surface.py`` and ``tests/scripts/test_spec_surface_prune.py``;
-two cases of this file's v6 form that doctor's tests hold in full are retired, not restated: an unknown spec key
-exits 2 naming the known ones (``test_a_v6_key_is_unknown_to_a_scoped_stamp``), and a scoped stamp with nothing
-drifted still stamps (the second stamp of ``test_a_first_stamp_names_the_count_and_an_unchanged_stamp_appends_nothing``).
+doctor's tests also hold two cases in full: an unknown spec key exits 2 naming the known ones, and a scoped stamp
+with nothing drifted still stamps (the second stamp of ``test_a_first_stamp_names_the_count_and_an_unchanged_stamp_appends_nothing``).
 """
 
 from __future__ import annotations

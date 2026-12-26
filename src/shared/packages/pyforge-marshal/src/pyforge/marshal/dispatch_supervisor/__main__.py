@@ -471,9 +471,8 @@ def _load_known_story_keys(*, repo_root: Path, project_slug: str) -> frozenset[S
     subject carries no station token of its own.
 
     Marshal Story 139.6: the keys are the station's ticket references and
-    the old ledger keys the conversion kept on them, read from the ticket
-    tree (``pyforge.core.ticket_tree.read_statuses``, no process), never a
-    sprint ledger. Degrades to ``frozenset()`` (no corroboration available
+    the ``v6_key`` of each, read from the ticket tree
+    (``pyforge.core.ticket_tree.read_statuses``, no process). Degrades to ``frozenset()`` (no corroboration available
     -- fails CLOSED, trusting nothing from the templated shape) on a
     checkout with no ticket tree or a tree that will not read, never
     raises: an empty result is the SAFE direction to degrade in."""
@@ -881,7 +880,7 @@ def _journal_dispatch_blocked(
 
 
 def _ticket_file(*, repo_root: Path, slug: str, story_key: str, worktree: Path) -> Path | None:
-    """The ticket's plan or v7.3.0 result file in the worktree, or ``None`` where a v6 story spec stands for it
+    """The ticket's plan or v7.3.0 result file in the worktree, or ``None`` for a project with no ticket breakdown
     (marshal Story 142.5)."""
     if dispatch_core.ticket_initiative(repo_root, slug) is None:
         return None
@@ -2204,7 +2203,7 @@ def _land_or_journal_block(
     hold_landing_cli = _hold_landing_from_launch(folded, run_id) if folded is not None else False
     spec_text: str | None = None
     # Marshal Story 139.6: on the ticket tree the landing reads the ticket's plan in the worktree, where the build
-    # wrote it; a checkout from before the move keeps its v6 story spec.
+    # wrote it; a project with no ticket breakdown has its story file.
     if dispatch_core.ticket_initiative(repo_root, slug) is not None:
         spec_path = dispatch_core.ticket_plan_path(worktree, slug, story_key)
     else:

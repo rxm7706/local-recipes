@@ -60,7 +60,7 @@ def _store(root: Path) -> kit.BuiltStore:
         kit.Entry(4, "After the built one", after=[2], v6_key="7-4-after-the-built-one", story=_SURFACE),
         kit.Entry(5, "A bug to refine", type="bug", v6_key="7-5-a-bug-to-refine", story={}),
         kit.Entry(6, "No surface declared", after=[1], v6_key="7-6-no-surface-declared", story={"difficulty": "low"}),
-        kit.Entry(7, "Parked by a v6 key", after=[1], v6_key="7-7-parked-by-a-v6-key", story=_SURFACE),
+        kit.Entry(7, "Parked by a ledger key", after=[1], v6_key="7-7-parked-by-a-ledger-key", story=_SURFACE),
         kit.Entry(8, "Free to start", v6_key="7-8-free-to-start", story=_SURFACE),
     ]
     built = kit.build_store(
@@ -72,7 +72,7 @@ def _store(root: Path) -> kit.BuiltStore:
     queue = planning_store.initiative_dir(root, "marshal") / dispatch_fleet.QUEUE_CONFIG_FILENAME
     queue.write_text(
         "order_overrides: {}\nskip_policies:\n"
-        f"  - station: {_STEWARD}\n    story: 7-7-parked-by-a-v6-key\n    reason: parked before the move\n",
+        f"  - station: {_STEWARD}\n    story: 7-7-parked-by-a-ledger-key\n    reason: parked by hand\n",
         encoding="utf-8",
     )
     return built
@@ -160,7 +160,7 @@ def test_a_skip_policy_written_with_a_v6_key_still_skips_its_ticket(
 ) -> None:
     _code, envelope = _plan(plan_env, ScriptProcess(), capsys)
     (station,) = envelope["data"]["stations"]
-    assert {"story": "7.7", "reason": "parked before the move", "basis": "declared skip policy"} in station["skipped"]
+    assert {"story": "7.7", "reason": "parked by hand", "basis": "declared skip policy"} in station["skipped"]
     assert station["next_story"] != "7.7"
     assert not [f for f in envelope["findings"] if f["code"] == "MRS-IDENT-001"]
 
@@ -171,7 +171,7 @@ def test_the_feed_s_statuses_match_the_readers_rows(plan_env: Path) -> None:
     assert dict(feed.statuses) == reader
     assert feed.total == len(reader) == 8
     assert feed.findings == ()
-    assert feed.v6_keys["7-7-parked-by-a-v6-key"] == "7.7"
+    assert feed.v6_keys["7-7-parked-by-a-ledger-key"] == "7.7"
 
 
 @pytest.mark.parametrize("initiative", planning_store.initiatives())
@@ -181,7 +181,7 @@ def test_every_v6_key_of_the_tracked_store_maps_to_exactly_one_reference(initiat
     keys = ticket_tree.v6_keys(_REPO, initiative)
     refs = [row.ref for row in ticket_tree.read_statuses(_REPO, initiative)]
     assert len(refs) == len(set(refs)), f"{initiative}: a reference names two tickets"
-    assert len(set(keys.values())) == len(keys), f"{initiative}: two v6 keys name one reference"
+    assert len(set(keys.values())) == len(keys), f"{initiative}: two ledger keys name one reference"
     assert set(keys.values()) <= set(refs)
 
 
@@ -189,7 +189,7 @@ def test_drain_plan_stories_plans_a_ticket_with_no_v6_key_and_refuses_a_referenc
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Marshal Story 139.28 (DW-steward-165-12): the ``--stories`` preflight reads the ticket where the tree keeps
-    it, so a kit-built ticket with no ``v6_key`` (no tracked v6 story spec) is planned, never ``MRS-DISP-004``; a
+    it, so a kit-built ticket with no ``v6_key`` is planned, never ``MRS-DISP-004``; a
     reference no ticket answers still refuses with ``MRS-DISP-032``."""
     _init_git_repo(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -200,7 +200,7 @@ def test_drain_plan_stories_plans_a_ticket_with_no_v6_key_and_refuses_a_referenc
 
     monkeypatch.setattr(dispatch_cli, "dispatch_once", _forbidden)
     monkeypatch.setattr(dispatch_cli, "_journal_dispatch_wave", _forbidden)
-    entry = kit.Entry(1, "No v6 key", story=_SURFACE)
+    entry = kit.Entry(1, "No ledger key", story=_SURFACE)
     kit.build_store(tmp_path, [kit.Initiative(_STEWARD, [kit.Epic(7, "Steward drains", [entry])])])
     kit.install_tickets_script(tmp_path, _REPO)
     (tmp_path / "_bmad-output" / "projects" / _STEWARD).mkdir(parents=True, exist_ok=True)
@@ -330,7 +330,7 @@ def _plan_stories_on_v6_keyed_tickets(
 
 
 @pytest.mark.parametrize(
-    ("v6_form", "ref", "outcome", "codes"),
+    ("ledger_key", "ref", "outcome", "codes"),
     [
         ("7-1-open-one", "7.1", (True, 0), []),
         ("7-2-after", "7.2", (False, 4), ["MRS-DISP-070"]),
@@ -341,17 +341,17 @@ def test_drain_plan_stories_reads_a_ticket_named_by_its_v6_key_as_it_reads_its_r
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
-    v6_form: str,
+    ledger_key: str,
     ref: str,
     outcome: tuple[bool, int],
     codes: list[str],
 ) -> None:
-    """Marshal Story 139.28, review round 2 (E1): ``drain --plan`` resolves a ``--stories`` key written before the
-    move through the initiative's ``v6_key`` before ``tickets.py find``, as the launch does: the v6 form of a ticket
-    plans exactly as its reference does. ``find`` took the key as typed and answered ``MRS-DISP-005`` for all three."""
+    """Marshal Story 139.28, review round 2 (E1): ``drain --plan`` resolves a ``--stories`` ledger key
+    through the initiative's ``v6_key`` before ``tickets.py find``, as the launch does: the ledger key of a ticket
+    plans exactly as its reference does."""
     planned: dict[str, tuple[bool, int, list[str]]] = {}
-    for stories in (v6_form, ref):
+    for stories in (ledger_key, ref):
         code, envelope = _plan_stories_on_v6_keyed_tickets(tmp_path, monkeypatch, capsys, stories)
         (station,) = envelope["data"]["stations"]
         planned[stories] = (station["would_dispatch"], code, sorted(r["code"] for r in station["refusals"]))
-    assert planned[v6_form] == planned[ref] == (*outcome, codes)
+    assert planned[ledger_key] == planned[ref] == (*outcome, codes)

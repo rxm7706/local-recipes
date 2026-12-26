@@ -1,16 +1,13 @@
 """``marshal context`` (Story 28.8, SPEC-marshal-token-economy CAP-5) --
 the ``[context]`` layers' operator- and skill-facing surface.
 
-``refresh`` answered, under v6, whether an epic's derived planning context
-(the ``epic-<N>-context.md`` distill and the previous-story continuity
-distill) was still valid. From the cutover (marshal Story 139.13,
-MARSHL-CAP-178 as amended) v7's build reads the ticket's story
+The build reads the ticket's story
 file, its epic file and the plans of its prerequisites and compiles no
-distill, so ``refresh`` declares no artifact: it reports
+distill (marshal Story 139.13, MARSHL-CAP-178 as amended), so ``refresh`` declares no artifact: it reports
 ``mode=none-declared`` and exits 0, reads no planning document, writes no
 manifest and starts no scribe process. A policy that turns the
 ``derived-context`` layer on is one WARN ``MRS-CTX-002`` saying the layer has
-nothing left to keep -- a finding, never an error.
+nothing to keep -- a finding, never an error.
 
 ``retrieve`` (Story 28.9; CAP-179 as amended) answers for one ticket,
 ``<station>:<epic>.<entry>``, whose sources are the documents of the station's

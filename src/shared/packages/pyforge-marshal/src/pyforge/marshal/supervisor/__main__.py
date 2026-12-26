@@ -5,9 +5,9 @@ pyforge.marshal.supervisor <home> <slug> <run_id> <watched_pid> <log_path>
 <max_wall_clock_minutes_per_story> <max_wall_clock_minutes_per_run>
 [<usage_staleness_window_minutes>]`` (Story 82.5 adds the optional eleventh
 value; when it is omitted the supervisor derives the same floor itself).
-``cli/spin.py`` detach-spawns exactly this invocation (via ``ProcessPort.
-spawn_detached``) as the LAST step of a successful ``marshal factory spin``
--- see that module's own docstring for why "last", after the ``run-launch``
+``cli/loop_run.py`` detach-spawns exactly this invocation (via ``ProcessPort.
+spawn_detached``) as the LAST step of a successful resume
+-- see that module's own docstring for why "last", after its
 outcome entry append is attempted whether or not it itself succeeded.
 
 **Order of operations (``run_supervisor``).** Read the run's own
@@ -21,8 +21,8 @@ immediately, code 0, no journal write at all (AD-25: the journal is the
 single source of run truth, so "was this run really started by Marshal" is
 a journal question, never a lock file -- see this story's own Design
 Notes). Accepting the INTENT phase too is load-bearing, not belt-and-
-braces: ``cli/spin.py`` spawns this sidecar whether or not its own
-outcome-entry append succeeded (``MRS-SPIN-006``), and AD-6's write-before-
+braces: ``cli/loop_run.py`` spawns this sidecar whether or not its own
+outcome-entry append succeeded (``MRS-LOOP-006``), and AD-6's write-before-
 act ordering guarantees the intent entry lands BEFORE any spawn is even
 attempted -- so on the outcome-append-failure branch the intent entry is
 the ONLY proof of Marshal ownership that exists, and an outcome-only check
@@ -66,11 +66,10 @@ recovered ONCE at attach from the run-launch outcome entry's own
 ``harness_run_id`` field (the SAME fold already read for the inert-check,
 never a second read) -- and the log path sampled for mtime is no longer
 this sidecar's OWN redirected log but the run's real ``harness.log``
-(``_HARNESS_LOG_FILENAME``, the SAME literal ``cli/spin.py``'s own
+(``_HARNESS_LOG_FILENAME``, the SAME literal ``cli/loop_run.py``'s own
 ``_LOG_FILENAME`` names). If ``harness_run_id`` cannot be resolved (the
-outcome entry is missing entirely -- ``MRS-SPIN-006``'s own scenario -- or
-its ``harness_run_id`` field is ``None``/blank -- ``MRS-SPIN-004``'s own
-scenario), a ``MRS-SUPV-003`` finding is journaled ONCE at attach (a new
+outcome entry is missing entirely -- ``MRS-LOOP-006``'s own scenario -- or
+its ``harness_run_id`` field is ``None``/blank), a ``MRS-SUPV-003`` finding is journaled ONCE at attach (a new
 ``kind="idle-harness-run-id-unavailable"`` observation) and the ladder is
 never evaluated for this run -- the tick loop continues heartbeat-only, per
 this story's own Always bullet: "if it is unavailable, the ladder cannot
@@ -164,7 +163,7 @@ anywhere outside the session itself. Tracked once ``harness_run_id``
 resolves: ``run_started_monotonic`` (the supervisor's own attach-time
 ``clock.monotonic()`` reading, never the run-launch journal entry's own
 timestamp -- no existing utility parses a journal ``ts`` string back into a
-comparable clock reading, and the gap between ``spin``'s mint and this
+comparable clock reading, and the gap between a run's mint and this
 attach is seconds against an hours-scale ceiling) and, per tick,
 ``current_story_key``/``story_started_monotonic`` (via
 ``HarnessPort.usage_snapshot``, updated on every OBSERVED story-key
@@ -258,7 +257,7 @@ close the gap named in this story's own Intent: durability today scaled
 only with an arbitrary wall-clock interval an operator might forget to
 configure, and no watcher started unless invoked by hand. Both are wired
 into every ``run_supervisor`` invocation automatically -- no new argv, no
-new CLI flag (``cli/spin.py`` needs no changes: the station branch derives
+new CLI flag (``cli/loop_run.py`` needs no changes: the station branch derives
 from ``slug`` alone, and the interval watcher reuses the already-configured
 ``threshold_s``).
 
@@ -299,7 +298,7 @@ from ``slug`` alone, and the interval watcher reuses the already-configured
 Every append here is a ``Phase.OBSERVATION`` entry EXCEPT the ladder/budget
 actions above, which are ``Phase.INTENT`` then ``Phase.OUTCOME`` pairs
 (AD-6's write-before-act: the intent is fsynced BEFORE the action is
-attempted, matching ``cli/spin.py``'s own launch-intent convention) --
+attempted, matching ``cli/loop_run.py``'s own launch-intent convention) --
 every other write here uses ``fsync=False``, since an observation carries
 no invariant a crash between the write and an fsync would silently
 violate. A journal append failure (``FsError``) at ANY point -- the attach
@@ -373,18 +372,11 @@ would contradict the journal being this process's only durable write target.
 optional ``sidecars`` mapping for large, sidecar-referenced payloads, and
 quarantines any line whose ``sidecar_ref`` it cannot resolve
 (``MRS-JOURNAL-002``) -- a quarantined line never reaches ``by_kind``, so
-it is invisible to the inert-check above. This module used to supply no
-mapping at all, on the stated ground that both ``cli/spin.py`` payloads are
-"always small enough to inline". That was FALSE for the intent entry
-(review finding, reproduced live): ``cli/spin.py`` puts its whole echoed
-``preview`` -- one rendered feed key per RESOLVED story, unbounded -- into
-that payload, which crosses ``core.journal.SIDECAR_THRESHOLD_BYTES`` at
-roughly 150 stories and is then written as a ``{"sidecar_ref": ...}``
-placeholder. On the ``MRS-SPIN-006`` branch (the outcome append itself
+it is invisible to the inert-check above. An intent entry whose payload
+crosses ``core.journal.SIDECAR_THRESHOLD_BYTES`` is written as a
+``{"sidecar_ref": ...}`` placeholder (review finding, reproduced live). On the ``MRS-LOOP-006`` branch (the outcome append itself
 failed) that sidecar-referenced intent is the ONLY ownership proof on disk
--- exactly the case the phase-widening above exists to serve -- so a
-large-project run whose outcome could not be journaled went silently
-unsupervised. Each referenced blob is therefore read alongside the journal
+-- exactly the case the phase-widening above exists to serve. Each referenced blob is therefore read alongside the journal
 (``_sidecar_refs`` + ``FsPort.read_text``) and handed to ``fold``.
 
 This does not weaken AD-9's "touches no other externally-writable input for
@@ -397,18 +389,18 @@ segments) so a corrupt or forged ref cannot walk this read out of the run
 directory, and ``fold`` independently re-validates every ref against the
 owning entry's own id before resolving it.
 
-**Why this module duplicates, rather than imports, ``cli/spin.py``'s own
+**Why this module duplicates, rather than imports, ``cli/loop_run.py``'s own
 ``_tier3_path``/``_run_dir``/``_format_entry_ts`` helpers.** This story's
 own new import-linter contract forbids ``pyforge.marshal.supervisor`` from
 importing ``pyforge.marshal.cli`` AT ALL (AD-9: no control channel back
 into the session's own front door, structural) -- so even though these
 three helpers are pure, private, and byte-for-byte reusable, importing them
-from ``cli/spin.py`` would violate the very contract this story exists to
+from ``cli/loop_run.py`` would violate the very contract this story exists to
 add. Each is reproduced here verbatim rather than promoted to a shared
 module neither story's own Code Map asks for (Simplicity First: match what
 each story actually needs, not a speculative third location). The same
 applies to ``_HARNESS_LOG_FILENAME`` (Story 3.5): it duplicates
-``cli/spin.py``'s own ``_LOG_FILENAME`` literal for the identical reason.
+``cli/loop_run.py``'s own ``_LOG_FILENAME`` literal for the identical reason.
 """
 
 from __future__ import annotations
@@ -501,7 +493,7 @@ from .intent_gap_preserve import (
     resolve_spec_path,
 )
 
-# Matches cli/spin.py's own _JOURNAL_FILENAME/_LAUNCH_KIND/_RESUME_KIND/
+# Matches cli/loop_run.py's own _JOURNAL_FILENAME/_LAUNCH_KIND/_RESUME_KIND/
 # _LOG_FILENAME -- duplicated, not imported, per this module's own docstring
 # (the new AD-9 contract forbids importing anything from pyforge.marshal.cli
 # at all).
@@ -509,7 +501,7 @@ from .intent_gap_preserve import (
 _JOURNAL_FILENAME = "journal.jsonl"
 _LAUNCH_KIND = "run-launch"
 # Story 3.7 review finding: a supervisor spawned by `marshal factory resume`
-# journals its own intent/outcome pair under `cli/spin.py::_RESUME_KIND`
+# journals its own intent/outcome pair under `cli/loop_run.py::_RESUME_KIND`
 # ("run-resume"), never `_LAUNCH_KIND` -- a resume is a distinct action from
 # a launch (AD-45's own back-reference fields have no place on an ordinary
 # launch). Both `started_by_marshal` and `_resolve_harness_run_id` below
@@ -650,7 +642,7 @@ def _feed_key_form(raw: str) -> str:
     ``"3-6-budget-ceilings-and-the-heaviest-story-advisory"`` -- while every
     other story identifier Marshal writes to a journal or envelope goes
     through ``render_feed_key`` (the dot form, ``"3.6"``; see
-    ``cli/spin.py``'s own ``data["preview"]``). Journaling the raw form put
+    ``cli/loop_run.py``'s own ``data["preview"]``). Journaling the raw form put
     the SAME story under two identities in one run's evidence, so a
     consumer joining per-story cost back to the launch preview by exact
     match found nothing.
@@ -723,17 +715,17 @@ _NUDGE_TEXT = (
 
 
 def _tier3_path(home: Path, slug: str) -> Path:
-    """Duplicates ``cli/spin.py``'s own helper of the same name verbatim --
+    """Duplicates ``cli/loop_run.py``'s own helper of the same name verbatim --
     see this module's own docstring for why it cannot be imported instead."""
     try:
         return execution_dir(home, slug)
     except PlanningStoreError:
-        # Story 139.7: a slug that names no station (a fixture's) keeps the pre-move place.
+        # Story 139.7: a slug that names no station (a fixture's) has its folder under projects/.
         return home / "_bmad-output" / "projects" / slug / "implementation-artifacts"
 
 
 def _run_dir(home: Path, slug: str, run_id: str) -> Path:
-    """Duplicates ``cli/spin.py``'s own helper of the same name verbatim."""
+    """Duplicates ``cli/loop_run.py``'s own helper of the same name verbatim."""
     return _tier3_path(home, slug) / "runs" / run_id
 
 
@@ -755,7 +747,7 @@ def _bmad_loop_state_json_path(home: Path, harness_run_id: str) -> Path:
 
 
 def _format_entry_ts(moment: datetime) -> str:
-    """Duplicates ``cli/spin.py``'s own helper of the same name verbatim --
+    """Duplicates ``cli/loop_run.py``'s own helper of the same name verbatim --
     ``core.journal.JournalEntry``'s own ``ts`` form:
     ``YYYY-MM-DDTHH:MM:SS.mmmZ``."""
     return moment.strftime("%Y-%m-%dT%H:%M:%S.") + f"{moment.microsecond // 1000:03d}Z"
@@ -804,12 +796,10 @@ def _resolve_harness_run_id(fold_result, run_id: str) -> str | None:
     """The run-launch OUTCOME entry's own ``harness_run_id`` field (Story
     3.5) -- recovered from the SAME fold this module's own inert-check
     already computed, never a second read. ``None`` if no matching outcome
-    entry exists (``MRS-SPIN-006``'s own scenario: the outcome append
+    entry exists (``MRS-LOOP-006``'s own scenario: the outcome append
     itself failed, so only the intent entry -- which carries no
     ``harness_run_id`` field at all -- proves ownership) or its
-    ``harness_run_id`` field is ``None``/blank (``MRS-SPIN-004``'s own
-    scenario: the harness's self-minted id could not be confirmed within
-    ``spin``'s own poll window). Either way the idle ladder has no
+    ``harness_run_id`` field is ``None``/blank. Either way the idle ladder has no
     session/harness target to act against for this run.
 
     Checks both ``_LAUNCH_KIND`` and ``_RESUME_KIND`` (Story 3.7 review
@@ -936,7 +926,7 @@ def _classify_journal_state(state: HeldFileState, expected_size: int) -> str | N
 
 @dataclass(frozen=True)
 class _CompressionLadderConfig:
-    """Story 28.6 sidecar shape -- written by ``cli/spin.py`` at supervisor
+    """Story 28.6 sidecar shape -- written by ``cli/loop_run.py`` at supervisor
     spawn from the composed ``[context]`` block; read once at attach."""
 
     escalation_threshold: float
@@ -1007,7 +997,7 @@ def run_supervisor(
     # module docstring's "Budget ceilings" section). Optional so a direct
     # caller never regains the 25-minute trap: omitted, it is derived here
     # as `max(idle_threshold_minutes, RENDERED_SESSION_TIMEOUT_MIN)`, the
-    # same floor `cli/spin.py` passes as the optional eleventh argv value.
+    # same floor `cli/loop_run.py` passes as the optional eleventh argv value.
     staleness_window_minutes: float | None = None,
     *,
     fs: FsPort | None = None,
@@ -1022,7 +1012,7 @@ def run_supervisor(
 ) -> int:
     """The sidecar's own testable core -- everything ``__main__``'s own
     ``main()`` does after parsing argv. Every collaborator is DI'd with an
-    adapter default (matching ``cli/spin.py``'s own ``fs``/``harness``
+    adapter default (matching ``cli/loop_run.py``'s own ``fs``/``harness``
     convention), including ``sleep`` -- injecting a no-op callable is how
     this story's own tests exercise a multi-tick heartbeat/ladder loop in
     milliseconds rather than minutes (AD-20's own "every supervisor
@@ -1176,8 +1166,8 @@ def run_supervisor(
             sidecars[ref] = None
     fold_result = fold(lines, sidecars=sidecars)
     # Widened to accept EITHER phase (review finding, both reviewers):
-    # checking ONLY the OUTCOME entry meant that when cli/spin.py's own
-    # outcome-journal append itself fails (MRS-SPIN-006 -- a live harness
+    # checking ONLY the OUTCOME entry meant that when cli/loop_run.py's own
+    # outcome-journal append itself fails (MRS-LOOP-006 -- a live harness
     # process already exists, but its outcome never made it to disk), this
     # check found nothing and concluded "not started by Marshal", exiting
     # silently inert on a run Marshal genuinely DID start -- a live,
@@ -1683,7 +1673,7 @@ def run_supervisor(
                     story_key=target.story_key,
                     run_id=harness_run_id,
                     journal_path=bmad_journal,
-                    reason=f"spin stage boundary {boundary}",
+                    reason=f"loop run stage boundary {boundary}",
                     push=True,
                 )
                 if outcome is None:
@@ -2595,7 +2585,7 @@ def run_supervisor(
                     # finding -- and the defect three prior passes each
                     # aimed at and missed). The previous guard demanded that
                     # `pane_content` AND `log_mtime` both be `None`, which
-                    # in a real run can never happen: `cli/spin.py` opens
+                    # in a real run can never happen: `cli/loop_run.py` opens
                     # `harness.log` before it spawns this sidecar at all, so
                     # `mtime()` always returns a float and the guard was
                     # simply dead code. With tmux merely missing from the
@@ -3328,7 +3318,7 @@ def run_supervisor(
                     # (the spec's own Always bullet). Broad on purpose, the
                     # SAME "must never abandon a live, already-decided
                     # outcome over a diagnostic call" reasoning
-                    # `cli/spin.py`'s own lone broad `except Exception` block
+                    # `cli/loop_run.py`'s own lone broad `except Exception` block
                     # already documents for the identical class of call.
                     try:
                         notify.notify_desktop(notify_payload)
@@ -3485,7 +3475,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # process reads AND appends to (`_run_dir`), so an unvalidated value
     # composes a path outside the run directory -- `slug="../.."`, or a
     # `run_id` carrying a separator -- and `FsPort.append_line` opens
-    # O_CREAT. `cli/spin.py` refuses a malformed slug via this same
+    # O_CREAT. `cli/loop_run.py` refuses a malformed slug via this same
     # `core.policy.is_valid_project_slug` before ANY filesystem touch
     # (`core/journal.py` applies it to run-id minting too); this second
     # entry point re-derives the identical paths, so it needs the identical
@@ -3512,7 +3502,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         # `is_alive` would silently probe one of THOSE instead of raising or
         # returning False, so a corrupted/malformed invocation could make
         # this sidecar believe an unintended target is "alive" forever
-        # rather than failing cleanly. `cli/spin.py`'s own caller always
+        # rather than failing cleanly. `cli/loop_run.py`'s own caller always
         # passes a real, positive `Popen.pid`, so this can only trigger via
         # a malformed direct invocation -- guarded here regardless, the same
         # "raise/refuse rather than silently misinterpret" discipline every
