@@ -1,4 +1,4 @@
-"""Steward Story 165.13 (STEWRD-CAP-195): the check that no live file cites a capability in a form of before the move.
+"""Steward Story 165.13 (STEWRD-CAP-195): the check that no live file cites a capability in another form than the prefixed id.
 
 Every fixture is a scratch git repository under ``tmp_path`` built by the rewrite's own tests' helpers; the one live
 test runs the check on this checkout. The planted texts cite capabilities in the earlier forms on purpose, so the list
@@ -49,7 +49,7 @@ def test_exits_0_on_a_tree_that_cites_only_prefixed_ids(
     code, out = _run(root, capsys)
     assert code == 0, out
     assert out == [
-        "[cap-citation-check] ok: no live file cites a capability in a form of before the move"
+        "[cap-citation-check] ok: no live file cites a capability in another form than the prefixed id"
     ]
 
 
@@ -59,9 +59,9 @@ def test_exits_1_naming_file_and_line_on_each_planted_form(
     code, out = _run(_repo(tmp_path, {PAGE: PLANTED}), capsys)
     assert code == 1
     assert out[:3] == [
-        f"[cap-citation-check] {PAGE}:1: `spec-pyforge-steward CAP-195` is a form of before the move: write STEWRD-CAP-195",
-        f"[cap-citation-check] {PAGE}:2: `fnd:CAP-12` is a form of before the move: write CUTOVR-CAP-12",
-        f"[cap-citation-check] {PAGE}:3: `CAP-7` is a form of before the move: write STEWRD-CAP-7",
+        f"[cap-citation-check] {PAGE}:1: `spec-pyforge-steward CAP-195` is not the prefixed id: write STEWRD-CAP-195",
+        f"[cap-citation-check] {PAGE}:2: `fnd:CAP-12` is not the prefixed id: write CUTOVR-CAP-12",
+        f"[cap-citation-check] {PAGE}:3: `CAP-7` is not the prefixed id: write STEWRD-CAP-7",
     ]
     assert out[3].startswith("[cap-citation-check] 3 finding(s)")
 
@@ -77,8 +77,8 @@ def test_exits_1_on_a_new_citation_by_a_stations_bare_name(
     code, out = _run(root, capsys)
     assert code == 1
     assert out[:3] == [
-        f"[cap-citation-check] {PAGE}:1: `steward CAP-195` is a form of before the move: write STEWRD-CAP-195",
-        f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is a form of before the move: write the prefixed id by hand: "
+        f"[cap-citation-check] {PAGE}:1: `steward CAP-195` is not the prefixed id: write STEWRD-CAP-195",
+        f"[cap-citation-check] {PAGE}:2: `doctor's CAP-93` is not the prefixed id: write the prefixed id by hand: "
         + "DOCTOR-CAP-93 is one reading, another Spec's capability the station carries out the other",
         f"[cap-citation-check] {PAGE}:3: `doctor CAP-999` names no capability of the map: the map has no row for "
         + "pyforge-doctor:CAP-999",
@@ -107,9 +107,9 @@ def test_exits_1_on_a_split_citation_and_on_a_list_a_stations_name_begins(
     code, out = _run(root, capsys)
     assert code == 1
     assert out[:2] == [
-        f"[cap-citation-check] {PAGE}:2: `spec-pyforge-marshal CAP-93` is a form of before the move: "
+        f"[cap-citation-check] {PAGE}:2: `spec-pyforge-marshal CAP-93` is not the prefixed id: "
         + "write MARSHL-CAP-93 by hand, without the name: the citation stands on two lines",
-        f"[cap-citation-check] {PAGE}:3: `steward CAP-195` is a form of before the move: "
+        f"[cap-citation-check] {PAGE}:3: `steward CAP-195` is not the prefixed id: "
         + "its list holds `CAP-999`, which the map cannot place, so the list stays as written",
     ]
     assert out[2].startswith("[cap-citation-check] 2 finding(s)")
@@ -121,8 +121,6 @@ def test_exits_1_on_a_split_citation_and_on_a_list_a_stations_name_begins(
         "docs/dreams/pyforge-steward.md",  # a Dream entry
         "docs/x/.memlog.md",  # a memlog
         "docs/retros/epic-1.md",  # a retro
-        "archive/docs/how-to/page.md",  # an archive copy
-        "x/archive-v6/specs/one-spec/archived.md",  # an initiative's archived copy
     ],
 )
 def test_exits_0_on_the_same_text_in_a_dated_record(
@@ -173,7 +171,7 @@ def test_names_a_spec_left_before_a_prefixed_id_and_not_one_a_bracket_separates(
         tmp_path,
         {
             PAGE: "Story 1.1 (spec-python-foundry-cutover CUTOVR-CAP-12): the gate.\n"
-            "The Spec spec-pyforge-steward (STEWRD-CAP-195), as the fold wrote it.\n"
+            "The Spec spec-pyforge-steward (STEWRD-CAP-195), a bracket between.\n"
         },
     )
     code, out = _run(root, capsys)

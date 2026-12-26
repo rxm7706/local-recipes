@@ -85,7 +85,7 @@ def _fixture(
     return tmp_path
 
 
-#: Per fixture root: station -> (epic id, entry id) -> (title, kind, text, story frontmatter, v6 key).
+#: Per fixture root: station -> (epic id, entry id) -> (title, kind, text, story frontmatter, ledger key).
 _STORES: dict[
     Path,
     dict[str, dict[tuple[int, int], tuple[str, str, str | None, dict, str | None]]],
@@ -121,7 +121,7 @@ def _build_store(root: Path):
         )
     built = kit.build_store(root, initiatives)
     for station, entries in stations.items():
-        for (epic, entry), (_title, kind, text, _story, _v6) in entries.items():
+        for (epic, entry), (_title, kind, text, _story, _key) in entries.items():
             ref = f"{station}:{epic}.{entry}"
             path = built.plans[ref] if kind == "plan" else built.story_files[ref]
             if text is not None:
@@ -221,7 +221,7 @@ def _story_file(
     fields: dict | None = None,
 ) -> str:
     """Write the story file of an entry with no plan (doctor Story 83.6), its frontmatter the kit's keys, ``fields``
-    (a converted story file's ``v6_type: feature`` by default) and ``frontmatter`` (a flag block's text) before the
+    (a story file's ``build_type: feature`` by default) and ``frontmatter`` (a flag block's text) before the
     closing fence; return its repo-relative posix path."""
     rel = _add_entry(
         root,
@@ -229,7 +229,7 @@ def _story_file(
         name,
         "story",
         None,
-        dict(fields if fields is not None else {"v6_type": "feature"}),
+        dict(fields if fields is not None else {"build_type": "feature"}),
     )
     path = root / rel
     head, rest = path.read_text(encoding="utf-8")[4:].split("\n---\n", 1)
@@ -501,13 +501,13 @@ def test_a_done_or_superseded_pre_rule_feature_spec_is_not_warned_about(
     }
 
 
-def test_a_memlog_and_a_folder_spec_file_are_not_story_specs(
+def test_a_file_outside_the_ticket_tree_is_no_story(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
     root = _fixture(tmp_path)
-    base = "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs"
+    base = "_bmad-output/projects/pyforge-doctor/implementation-artifacts"
     _write(root, f"{base}/spec-1-1-a-story.memlog.md", "---\ntype: feature\n---\n")
-    _write(root, f"{base}/spec-a-folder/SPEC.md", "---\ntype: feature\n---\n")
+    _write(root, f"{base}/spec-a-folder/a-story.md", "---\ntype: feature\n---\n")
 
     rc, payload = _tree_json(root, capsys)
 
@@ -752,7 +752,7 @@ def test_a_reader_left_on_a_retired_key_is_one_fail_per_reader_file(
         ),
         ("pixi.toml", '[tasks.export]\ncmd = "python -m reader --flag {key}"\n'),
         ("docs-site/src/lib/flags.ts", 'export const FLAG = "{key}";\n'),
-        ("_bmad/custom/bmad-build.toml", 'persistent_facts = ["read {key} first"]\n'),
+        ("_bmad/custom/bmad-agent-dev.toml", 'persistent_facts = ["read {key} first"]\n'),
         ("src/pkg/docs/k.py", 'read_boolean("{key}")\n'),
         ("src/pkg/fixtures/k.py", 'read_boolean("{key}")\n'),
         ("src/pkg/host.py", "# {key} was retired here\n"),
@@ -785,7 +785,6 @@ def test_a_reader_anywhere_that_can_act_on_a_flag_is_found(
     ("rel", "text"),
     [
         ("_bmad-output/brainstorming/notes.yaml", "flag: {key}\n"),
-        ("archive/docsite/tools/k.py", 'read_boolean("{key}")\n'),
         ("docs/dreams/a-dream.md", "`{key}` retired\n"),
         ("presentations/deck/facts.yaml", "flag: {key}\n"),
         (".agents/memory/project/a.md", "{key}\n"),
@@ -2930,7 +2929,7 @@ def test_a_built_flagged_plan_whose_verification_names_no_test_is_one_fail_as_a_
 def test_an_entry_with_no_plan_is_judged_from_its_story_file(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
-    """An unstarted ticket's story file carries its build type (`v6_type`, as the conversion wrote it) and its flag
+    """An unstarted ticket's story file carries its build type (`build_type`) and its flag
     block (ruling (ag)): with neither block nor exemption a feature FAILs, with the block it passes."""
     root = _fixture(tmp_path, tree_keys=["pyforge.test.flagged"])
     _write(root, "src/pkg/reader.py", 'flag("pyforge.test.flagged")\n')
@@ -2938,7 +2937,7 @@ def test_an_entry_with_no_plan_is_judged_from_its_story_file(
     _story_file(
         root, FLAG_BLOCK.format(key="pyforge.test.flagged"), name="spec-1-2-flagged.md"
     )
-    _story_file(root, name="spec-1-3-chore.md", fields={"v6_type": "chore"})
+    _story_file(root, name="spec-1-3-chore.md", fields={"build_type": "chore"})
     _story_file(
         root, name="spec-1-4-native.md", fields={}
     )  # `type: story`, the ticket's kind: no build type
@@ -2974,7 +2973,7 @@ def test_a_plan_or_story_file_no_entry_names_is_judged_on_its_own_as_a_story_of_
 ):
     """`subjects` lists every plan and story file of an epic, not only those an entry joins: a plan whose `ticket`
     names no entry, and a story file whose `id` no entry holds, are each judged as a story of the initiative, with
-    no entry ids and no v6 key, never left out (a file the gate leaves out is a silent green)."""
+    no entry ids and no ledger key, never left out (a file the gate leaves out is a silent green)."""
     root = _fixture(tmp_path)
     entries = (
         kit.Entry(
@@ -2990,7 +2989,7 @@ def test_a_plan_or_story_file_no_entry_names_is_judged_on_its_own_as_a_story_of_
             listed=False,
         ),
         kit.Entry(
-            id=3, title="Unnamed story", story={"v6_type": "feature"}, listed=False
+            id=3, title="Unnamed story", story={"build_type": "feature"}, listed=False
         ),
     )
     built = kit.build_store(
@@ -3222,13 +3221,13 @@ def test_a_spike_a_bug_and_a_story_minted_before_the_rule_reached_v7_stay_out_of
 def test_a_story_file_cannot_take_itself_out_of_scope(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
-    """The entry's ``v6_key`` says a story came from v6, and the baseline says when a v7 one was minted. A date or a
-    `v6_type` the Story file states about itself moves nothing."""
+    """The entry's ledger key says a story is judged by its build type, and the baseline says when a v7 one was
+    minted. A date or a `build_type` the Story file states about itself moves nothing."""
     root = _fixture(tmp_path)
     built = _v7_store(
         root,
         kit.Entry(
-            id=1, title="Dated", story={"v6_type": "chore", "created": "2026-09-01"}
+            id=1, title="Dated", story={"build_type": "chore", "created": "2026-09-01"}
         ),
     )
 
@@ -3424,18 +3423,18 @@ def test_a_baseline_whose_v7_list_is_malformed_is_unknown_exit_2(
     assert "v7_stories" in payload["error"]
 
 
-def test_a_feature_story_of_v6_keeps_its_scope_when_v7_builds_it(
+def test_a_keyed_feature_story_keeps_its_scope_when_a_build_writes_its_result(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ):
-    """A story minted under v6 and built by BMAD v7.3.0 gains a result file, which has no type: read in the story
-    file's place it took a `v6_type: feature` story out of the rule's scope."""
+    """A story whose entry carries a ledger key gains a result file when it is built, which has no type: read in the
+    story file's place it would take a `build_type: feature` story out of the rule's scope."""
     root = _fixture(tmp_path)
     built = _v7_store(
         root,
-        kit.Entry(id=1, title="From v6", v6_key="89-1-from-v6", story={"v6_type": "feature"}),
-        kit.Entry(id=2, title="A chore", v6_key="89-2-a-chore", story={"v6_type": "chore"}),
+        kit.Entry(id=1, title="A feature", v6_key="89-1-a-feature", story={"build_type": "feature"}),
+        kit.Entry(id=2, title="A chore", v6_key="89-2-a-chore", story={"build_type": "chore"}),
         files={
-            "tickets/story-from-v6-result.md": _result(1, "done"),
+            "tickets/story-a-feature-result.md": _result(1, "done"),
             "tickets/story-a-chore-result.md": _result(2, "done"),
         },
     )

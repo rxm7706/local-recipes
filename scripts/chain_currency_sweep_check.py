@@ -4,16 +4,14 @@
 The currency axis of the per-project CAP-3 chain audit, swept across every station in
 one run. `chain-layers-audit-check` audits ONE station across ALL FOUR checkpoints
 (layers, coherence, staleness, orphans); this sweep deliberately narrows to the two
-checkpoints the chain-currency reconciler owns (Dream:
-archive/docs/dreams/chain-currency-sweep.md; runbook: ``RUNBOOK`` below):
+checkpoints the chain-currency reconciler owns (runbook: ``RUNBOOK`` below):
 
 * **staleness** — a feeds edge fired (research newer than brief, spec newer than PRD,
   code newer than retro, …) or a still-building chain's contract fell behind its code.
   A feeds edge is judged only where both of its ends are files of their own (operator
   ruling 2026-12-07 (al)); an edge one of whose ends the ticket tree merges into another
   stage is retired, and the sweep names it (doctor Story 83.10).
-* **coherence** — a spec overtaken by its own downstream (open questions while PRD +
-  arch exist), an unowned chain, a chain with no Dream.
+* **coherence** — an unowned chain, a chain with no Dream.
 
 Layer gaps and orphans are EXCLUDED on purpose: they are policy work owned by the
 chain-completeness detectors (and the pending deck-policy decision), and folding the

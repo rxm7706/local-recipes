@@ -530,11 +530,11 @@ class Story:
     status: str
     flag_key: str
     exempt: str = ""  # the spec's ``flag-exempt:`` value, or ``""``
-    v6_key: str = ""  # the entry's ``v6_key`` (doctor Story 83.6), or ``""``
+    v6_key: str = ""  # the entry's ledger key (doctor Story 83.6), or ``""``
 
 
 def story_key(rel: str) -> str:
-    """The story's key: its entry's ``v6_key`` (the ledger key before the move), else its file's name without
+    """The story's key: its entry's ledger key (``v6_key``), else its file's name without
     ``.md`` and a ``spec-`` prefix (doctor Story 83.6)."""
     subject = flag_gate_check.subject_of(rel)
     if subject is not None and subject.v6_key:

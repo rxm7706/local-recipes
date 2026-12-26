@@ -1,13 +1,10 @@
 #!/usr/bin/env python3
 """Detector: the governance documents' own references still resolve.
 
-The documents that define how this factory works — `_bmad-output/EXEMPLAR-STANDARD.md`,
-`AGENTS.md`, `CLAUDE.md`, `docs/reference/test-charter.md` — name skills, scripts and
-paths. Nothing checked that those names still existed, so EXEMPLAR-STANDARD.md spent two
-BMAD versions telling readers to run `bmad-document-project`, `bmad-create-story`,
-`bmad-check-implementation-readiness` and `bmad-dev-auto`, none of which had existed since
-6.11, plus three research skills 6.12 folded into `bmad-deep-recon`. Seven staleness
-findings, all discovered by hand on 2026-09-07, none by a gate.
+The documents that define how this factory works — `AGENTS.md`, `CLAUDE.md`,
+`docs/reference/test-charter.md` and the rest of the list below — name skills, scripts and
+paths. A name that stops existing sends a reader to run what is not there, and no reader
+reports it, so this check does.
 
 This is INV-4's argument applied to prose: the instruments that enforce the model must
 themselves be inside it. A governance document is an instrument.
@@ -17,7 +14,7 @@ What is checked, and only what can be checked mechanically:
 * **Skill names** — a backticked ``bmad-*`` / ``skf-*`` token must name a skill directory
   under ``.agents/skills/`` (a linked folder counts), a skill ``skills-lock.json`` installs
   wherever the lock places it, a script, a pixi task or dependency, or a detector whose pixi
-  task is ``<token>-check``. This is the class that actually rotted.
+  task is ``<token>-check``.
 * **Script paths** — a backticked path ending ``.py`` under ``scripts/`` or ``_bmad/``
   must exist on disk, or be gitignored.
 * **Repo-relative file paths** — a backticked path with a directory separator that names
@@ -38,8 +35,6 @@ scope=repo: reads tracked documents and the tracked skills/scripts trees only.
 
 Exit 0 every reference resolves / 1 findings / 2 could-not-run.
 Flags: --json, --file <path> (check one document).
-Contract: archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
-spec-fleet-consistency-standard/SPEC.md (CAP-6; absorbed into spec-pyforge-marshal).
 """
 
 from __future__ import annotations
@@ -66,7 +61,6 @@ from pyforge.core import planning_store  # noqa: E402  (sys.path must be set up 
 # The governed documents. A document that does not exist is itself a finding —
 # never a silent skip, which is how a "clean" run could mean "read nothing".
 _DOCUMENTS_STATIC = (
-    "_bmad-output/EXEMPLAR-STANDARD.md",
     "AGENTS.md",
     "CLAUDE.md",
     "GEMINI.md",
@@ -86,7 +80,7 @@ def governed_documents(root: pathlib.Path | None = None) -> tuple[str, ...]:
 
 
 def _sync_runbook(base: pathlib.Path) -> str:
-    """Marshal's sync runbook, where marshal Story 139.15 moved it: its initiative folder (marshal Story 139.19)."""
+    """Marshal's sync runbook, in marshal's initiative folder (marshal Story 139.19)."""
     return (planning_store.initiative_dir(base, "marshal") / "SYNC-RUNBOOK.md").relative_to(base).as_posix()
 
 
@@ -94,7 +88,7 @@ def _sync_runbook(base: pathlib.Path) -> str:
 DOCUMENTS = governed_documents()
 
 #: The one real skill tree (operator ruling 2026-12-07 (bd): 'One real tree for everything'); a skill folder
-#: there may be a link. `.claude/skills/` is no resolution root since the BMAD v7 move (marshal Story 139.19).
+#: there may be a link. `.claude/skills/` is no resolution root (marshal Story 139.19).
 SKILLS_DIR = ROOT / ".agents" / "skills"
 #: The tracked install's lock: each key is a skill it provides, wherever the lock places it.
 SKILLS_LOCK = "skills-lock.json"
@@ -103,7 +97,7 @@ _IGNORE_START = re.compile(r"<!--\s*governance-currency:ignore-start")
 _IGNORE_END = re.compile(r"<!--\s*governance-currency:ignore-end")
 
 # `bmad-foo` / `skf-bar` inside backticks. Trailing punctuation is stripped by the
-# character class rather than a lookbehind, so `bmad-prd.` and `bmad-prd,` both work.
+# character class rather than a lookbehind, so `bmad-review.` and `bmad-review,` both work.
 _SKILL = re.compile(r"`((?:bmad|skf)-[a-z0-9][a-z0-9-]*)`")
 # A backticked path ending in .py. Anchored on a known code root so prose like
 # `foo.py` in an example does not mint a finding.
@@ -166,13 +160,10 @@ def _resolves_as_identifier(name: str) -> bool:
     """A ``bmad-*``/``skf-*`` token names a skill, a script, a pixi task or
     dependency, or a detector whose pixi task is ``<token>-check``.
 
-    All are DERIVED from the tree rather than hand-listed, because the first
-    cut of this detector hand-assumed every such token was a skill and reported
-    `bmad-loop` (the orchestrator package), `bmad-switch` (`scripts/bmad-switch`)
-    and `bmad-groundtruth` (a pixi task) as dead. That is exactly the failure
-    EXEMPLAR-STANDARD's INV-0 lesson names: a detector's own bugs propagate outward
-    as confident, wrong numbers. Validated against a tree already known well before
-    the backlog was trusted.
+    All are DERIVED from the tree rather than hand-listed: not every such token is a
+    skill. `bmad-loop` is the orchestrator package and `bmad-groundtruth` a pixi
+    task, and a detector that called them dead would propagate its own bug outward
+    as confident, wrong numbers.
     """
     global _TASKS
     d = SKILLS_DIR / name

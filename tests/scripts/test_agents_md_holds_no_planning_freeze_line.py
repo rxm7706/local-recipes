@@ -34,7 +34,6 @@ CURSOR_RULES = ".cursor/rules"
 
 #: The documents ``scripts/governance_currency_check.py`` governs that no harness loads as an instruction file.
 GOVERNED_BUT_NOT_INSTRUCTIONS = (
-    "_bmad-output/EXEMPLAR-STANDARD.md",
     "docs/reference/test-charter.md",
 )
 

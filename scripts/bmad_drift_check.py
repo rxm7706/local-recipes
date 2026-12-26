@@ -221,36 +221,32 @@ def _is_kept_tier3_artifact(rel: str) -> bool:
     return _classify_tier3_run_artifact(rel) in _TIER3_KEPT_CLASSES
 
 
-def _row(pattern: str, classification: str, _writer: str) -> tuple[str, str]:
-    """One shape row as factory's tables write it; the writer column lives there only."""
+def _row(pattern: str, classification: str) -> tuple[str, str]:
+    """One shape row of factory's tables; the writer column lives there only."""
     return pattern, classification
 
 
 # Hand-synced with ``factory.KEPT_CLASSES`` (doctor Story 83.8): a plan's saved attempted change is kept too.
 _KEPT_CLASSES = _TIER3_KEPT_CLASSES | frozenset({"tracked:attempted-change"})
 
-# Doctor Story 83.8: the ticket tree's shapes, the program's, the carried v6 rules and the two folder tables,
+# Doctor Story 83.8: the ticket tree's shapes, the program's, the initiative folder's rules and the two folder tables,
 # hand-synced with ``factory.TICKET_TREE_SHAPES``, ``PROGRAM_SHAPES``, ``_CARRIED_INITIATIVE_RULES``,
 # ``_PROJECT_FOLDER_FILES`` and ``_TIER3_RULES``, same rows in the same order.
-_TICKETS_SCRIPT = planning_store.tickets_script(Path()).as_posix()
-_CONVERT = "scripts/bmad_v7_convert.py"
-_FOLD = "scripts/bmad_v7_fold.py"
 _LEAF = r"(?:story|spike|bug)-[a-z0-9-]+"
 TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     # The initiative ticket, named for its folder: requirement lines and frontmatter.
-    _row(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
+    _row(r"^{folder}\.md$", "tracked:ticket"),
     # The initiative's breakdown, one `[[epic]]` table for each epic.
-    _row(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
+    _row(r"^tickets/tickets\.toml$", "tracked:ticket"),
     # An epic folder's ticket, named for its folder.
-    _row(r"^tickets/(epic-[a-z0-9-]+)/\1\.md$", "tracked:ticket", _TICKETS_SCRIPT),
+    _row(r"^tickets/(epic-[a-z0-9-]+)/\1\.md$", "tracked:ticket"),
     # An epic's breakdown, one `[[entry]]` table for each story.
-    _row(r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
+    _row(r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$", "tracked:ticket"),
     # A ticket's plan, `<leaf stem>-plan.md` beside its story file: `bmad-agent-dev` writes its spec to the plan a
     # ticket already has, and `tickets.py mark` writes its status.
     _row(
         rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.md$",
         "tracked:plan",
-        ".agents/skills/bmad-agent-dev/references/factory-contract.md",
     ),
     # The attempted change a review saved beside the plan, named after it with `.patch` for `.md`: the only copy of
     # that change, so it is kept (``KEPT_CLASSES``), never reported `stray-file`. No installed skill writes one since
@@ -258,72 +254,61 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     _row(
         rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.patch$",
         "tracked:attempted-change",
-        "src/shared/packages/pyforge-testing-kit/README.md",
     ),
     # A story leaf: a ticket's story file.
-    _row(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket", _TICKETS_SCRIPT),
+    _row(rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}\.md$", "tracked:ticket"),
     # An epic's retrospective, `<epic folder>-retrospective.md` in the epic folder.
     _row(
         r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$",
         "archive:retros",
-        ".agents/skills/bmad-retrospective/workflow.md",
     ),
-    # The v6 records the conversion archived beside the ticket: read by no source, never pin-gated.
-    _row(r"^archive-v6/.+$", "archive:v6", _CONVERT),
     # The initiative's memlog, which every Spec of the initiative shares.
-    _row(r"^\.memlog\.md$", "tracked:spec", _FOLD),
+    _row(r"^\.memlog\.md$", "tracked:spec"),
     # The tracked deferred-work ledger beside the ticket, and the file v7's build and review steps append to.
-    _row(r"^deferred-work-ledger\.md$", "tracked:deferred", _CONVERT),
-    _row(r"^deferred-work\.md$", "tracked:deferred", ".agents/skills/bmad-agent-dev/references/follow-ups.md"),
+    _row(r"^deferred-work-ledger\.md$", "tracked:deferred"),
+    _row(r"^deferred-work\.md$", "tracked:deferred"),
     # A `bmad-agent-dev` build's result when its input sits outside the initiative folder: `<slug>-result.md` beside
     # the initiative ticket (BMAD v7.3.0; a ticket's own result sits beside the ticket, as its plan does).
     _row(
         r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$",
         "tracked:run-result",
-        ".agents/skills/bmad-agent-dev/references/finalize.md",
     ),
     # An orchestrated epic build's result, `epic-<slug>-result.md` beside the epic's ticket and outside its `tickets/`.
     _row(
         r"^tickets/(epic-[a-z0-9-]+)/\1-result\.md$",
         "tracked:run-result",
-        ".agents/skills/bmad-agent-dev/references/build-orchestrated.md",
     ),
     # The spec of a build that has no ticket, `spec-<slug>.md` beside the initiative ticket.
     _row(
         r"^spec-[a-z0-9][a-z0-9._-]*\.md$",
         "tracked:plan",
-        ".agents/skills/bmad-agent-dev/references/factory-contract.md",
     ),
-    # The companion run folders the conversion lays, each named for its document: `<name>/<name>.md`. A bmad-prd or
-    # bmad-architecture run folder also keeps its memlog and its reviews.
-    _row(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", _CONVERT),
-    _row(r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot", _CONVERT),
-    _row(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research", _CONVERT),
-    _row(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq", _CONVERT),
-    _row(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report", _CONVERT),
+    # The companion run folders, each named for its document: `<name>/<name>.md`. A PRD or an architecture run folder
+    # also keeps its memlog and its reviews.
+    _row(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history"),
+    _row(r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot"),
+    _row(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research"),
+    _row(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq"),
+    _row(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report"),
     _row(
         r"^((?:prd|architecture|brief)-[a-z0-9-]+-\d{4}-\d{2}-\d{2})/(?:\.memlog\.md|reviews/[A-Za-z0-9._-]+\.md)$",
         "tracked:plan",
-        _CONVERT,
     ),
-    _row(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan", _CONVERT),
-    _row(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document", _CONVERT),
+    _row(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan"),
+    _row(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document"),
 )
 
-#: Program-level shapes, relative to the store's own folder (doctor Story 83.8): the program ticket, its breakdown
-#: and the conversion's migration record.
+#: Program-level shapes, relative to the store's own folder (doctor Story 83.8): the program ticket and its breakdown.
 PROGRAM_SHAPES: tuple[tuple[str, str], ...] = (
-    _row(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
-    _row(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
-    _row(r"^migration-v6-v7/.+$", "archive:migration", _CONVERT),
+    _row(r"^{folder}\.md$", "tracked:ticket"),
+    _row(r"^tickets/tickets\.toml$", "tracked:ticket"),
 )
 
-#: The v6 rules of the station's planning folder, carried to the initiative folder the documents moved to (doctor
-#: Story 83.8): the same shapes, without their old parent. Each was added for a file that landed `uncovered`; the
+#: The rules of the initiative folder's own documents (doctor Story 83.8). Each was added for a file that landed `uncovered`; the
 #: dates are the incidents' (2026-07-28 the sharded station shape, 2026-08-08 the eleven standing findings, 2026-08-11
 #: the spike report, 2026-08-21 the readiness assessment, 2026-09-07 tracked retros, 2026-09-12 benchmarks and flat
 #: spec memlogs, 2026-09-16 the re-key map, 2026-10-09 preserve manifests).
-#: The last two rows were not carried (marshal bug 139.31, 2026-12-25): marshal's `adapters matrix` and
+#: The last two rows (marshal bug 139.31, 2026-12-25): marshal's `adapters matrix` and
 #: `adapters models --write` write in the initiative folder, and pyforge-marshal:AD-37 keeps the matrix a tracked file, so
 #: without a rule the file of either was `uncovered`. Marshal names the matrix `<platform.node()>.md`, the host's name
 #: as the system gives it, and a snapshot `model-list-<ISO date>.json`.
@@ -371,7 +356,7 @@ _PROJECT_FOLDER_FILES = {
     "README.md": "tracked:living",
 }
 
-#: Tier-3 shapes that are not run artifacts: the retros, intake specs and deferred-work file the v6 loop left there.
+#: Tier-3 shapes that are not run artifacts: the retros, intake specs and the deferred-work file.
 _TIER3_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"epic-\d+-retro-\d{4}-\d{2}-\d{2}\.md"), "archive:retros"),
     (re.compile(r"retros/.+"), "archive:retros"),
