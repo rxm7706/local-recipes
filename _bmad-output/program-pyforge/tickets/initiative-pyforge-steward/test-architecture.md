@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: f7a0d47c81b2fe56
-story_count: 1044
+source_fingerprint: 4b4b9443725c637f
+story_count: 1051
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1044
+- **Stories parsed:** 1051
 - **Epics parsed:** 210
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f7a0d47c81b2fe56`
+- **Source fingerprint:** `4b4b9443725c637f`
 
 ## Risk Assessment
 
@@ -1195,6 +1195,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 174.28 | What holds when a hostile project runs beside an honest one? | none observed |
 | 174.29 | What does a run of the reference pipeline cost, and are its outputs equal? | none observed |
 | 174.30 | Both trials are read, and each failed row has its replacement | none observed |
+| 174.31 | The test lane scans the code, the lock and the files, and a planted finding f... | none observed |
+| 174.32 | The disposable virtual machine stands, and a session can start its tests there | none observed |
+| 174.33 | A command checks a signed record, and says what the record lacks | none observed |
 | 175.1 | A capability is switched by its flag, and off removes no check | none observed |
 | 175.2 | An install makes its own secrets and answers on its own machine only | none observed |
 | 175.3 | The console opens on a sign-in page in one look, for keyboard and screen reader | none observed |
@@ -1256,6 +1259,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.10 | The estate's pipeline keeps its four reports, and people get from a figure to... | none observed |
 | 178.11 | Every numbered line of the release has a test or a signed review | none observed |
 | 178.12 | At the estate's own load the pages of release Run open within their band | none observed |
+| 178.13 | The guide of release Run says how to install it, use it and what it does not do | none observed |
+| 178.14 | The gates of release Run pass at one commit | none observed |
+| 178.15 | A person installs release Run by hand from its files and uses it | none observed |
+| 178.16 | Release Run is published on GitHub, and the estate installs it | none observed |
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
