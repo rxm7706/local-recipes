@@ -16,17 +16,17 @@ Dreams and `docs/governance/` stay outside the Diátaxis map. These two pages po
 
 ## Minting holds 1:1
 
-Three of the five planning tiers were already one-per-station (PRD, architecture spine, epics and ledger). Dream and Spec sprawled **by rule**: Dream-first with no gap-closure exemption, the spec skill's one-folder-per-slug, and Spec → Story before code composed a new Dream plus Spec pair for every effort. Sixty-one Dreams were folded on 2026-08-08. Five weeks later the fleet was back at 171 Dreams and 172 Specs, with 30 Dreams and 33 Specs minted in the week of 2026-09-07 alone.
+Dream-first has no exemption for a small fix, and every effort needs a Spec and a Story before code. Read without a minting rule, those two rules give each effort its own Dream and its own Spec: sixty-one Dreams folded on 2026-08-08 were 171 again five weeks later.
 
 Consolidation without a minting rule is a treadmill. The 2026-09-17 lock records that fact as policy: 1:1 is kept by Dream-append-first plus `chain-sprawl-check`, every day, on every new effort. A dated section on `docs/dreams/pyforge-<s>.md` **is** a Dream seed under the 2026-09-12 gap-closure ruling, and it stays in that station file.
 
-A second fleet-wide fold campaign would repeat 2026-08-08. The eight station folds (and Mason's living-tier flip) rebase each chain once onto CHAIN-STANDARD. After that, day-to-day is §3: analysis through implementation stays append → memlog → spec → FR ← CAP → story.
+A second fleet-wide fold campaign would repeat 2026-08-08. Day-to-day is §3: analysis through implementation stays append → memlog → spec → FR ← CAP → story.
 
 ## A satellite file is the break
 
 The living station files are `docs/dreams/pyforge-<s>.md` and the station's initiative ticket, `initiative-pyforge-<s>.md`, which holds its Spec's capability lines. An unexempted `docs/dreams/<other>.md`, or a Spec that the station's initiative ticket names but does not own, is a second chain: a second why, a second CAP namespace, and a second place stories can cite. That is the break `chain-sprawl-check` is built to fail.
 
-On a still-open PR the repair is a rewrite. Move the work onto a dated station-Dream section and a capability line on the station's initiative ticket, then drop the extra file. Once that satellite has merged to `main`, rewrite-in-place is no longer enough; the station needs a mop PR so the initiative ticket remains the one open contract.
+On a still-open PR the repair is a rewrite. Move the work onto a dated station-Dream section and a capability line on the station's initiative ticket, then drop the extra file. Once that satellite has merged to `main`, a rewrite in place is not enough; the station needs a mop PR so the initiative ticket remains the one open contract.
 
 Two requirement namespaces (`FR-n` in PRDs, `CAP-n` in Specs) made the same kind of split inside a station that already had one PRD. The rule that closes it is the Charter's reading: the PRD is the Spec's decomposition, so every FR minted after the rule date cites its source CAP. Stories still cite both ids; they no longer invent FRs that have no CAP.
 
@@ -47,13 +47,13 @@ Adding a fifth string is a governance act on the roster. An ad-hoc exemption in 
 
 A fold PR is rebase-shaped cleanup for unexempted satellites that already reached `main`: one station, one PR, branch `fold/<s>`, checklist in CHAIN-STANDARD §7. You run it when minting and `chain-sprawl-check` did not hold. New work still starts as an append. A station that is already 1:1 does not need a "refresh" fold.
 
-Another fleet-wide fold campaign is the 2026-08-08 treadmill again. The lock itself must not become a new `docs/dreams/*.md`, because that file would be a satellite of the Guild Dream that already holds `CHNSTN-CAP-10`. Archived Dreams stay archived; absorbed Specs stay archived under their initiative's `archive-v6/specs/`, with the memlog and the companions beside the initiative ticket; station Dreams stay `specified`; `done` Stories stay `done`. Precedence is evergreen standard over historical numbering. The record (memlogs, git, companions) survives; derived bodies do not have to.
+Another fleet-wide fold campaign is the 2026-08-08 treadmill again. The lock itself must not become a new `docs/dreams/*.md`, because that file would be a satellite of the Guild Dream that already holds `CHNSTN-CAP-10`. A folded satellite leaves the tree and git keeps it, with the memlog and the companions beside the initiative ticket; station Dreams stay `specified`; `done` Stories stay `done`. Precedence is evergreen standard over historical numbering. The record (memlogs, git, companions) survives; derived bodies do not have to.
 
 | Verb | When it applies | What it is not |
 |------|-----------------|----------------|
 | **lock** | Every new effort | A fold campaign |
 | **exemption** | The work cannot live on the station chain | A fifth roster reason invented in the PR |
-| **mop** | Unexempted satellites already on `main` | A reset, an un-archive, or a weekly rhythm |
+| **mop** | Unexempted satellites already on `main` | A reset, or a weekly rhythm |
 
 ## Where the steps live
 
