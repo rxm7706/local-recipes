@@ -670,7 +670,7 @@ CROSS_SURFACE_VERIFY_COMMAND = (
 _BMAD_ESTATE_VERIFY_COMMAND = "pixi run -e pyforge-guild bmad-estate-check"
 _FLAG_GATE_VERIFY_COMMAND = "pixi run -e pyforge-guild flag-gate-check"
 _ENVIRONMENT_YAML_VERIFY_COMMAND = "pixi run -e pyforge-guild steward provision --verify"
-ENVIRONMENT_YAML_FIX_COMMAND = "pixi project export conda-environment -e build 2>/dev/null > environment.yaml"
+ENVIRONMENT_YAML_FIX_COMMAND = "pixi workspace export conda-environment -e build 2>/dev/null > environment.yaml"
 _ENVIRONMENT_YAML_CROSS_SURFACE_PATHS = frozenset({"environment.yaml", "pixi.toml"})
 #: Steward Story 165.9: the flag gate's subjects are the ticket tree's plans and story files (doctor Story 83.6), each
 #: a ``story-``, ``spike-`` or ``bug-`` file in a ``tickets/`` folder of the program store.

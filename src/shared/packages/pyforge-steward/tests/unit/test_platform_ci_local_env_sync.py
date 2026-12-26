@@ -45,7 +45,7 @@ def _run_script(
 ) -> subprocess.CompletedProcess[str]:
     assert _SCRIPT is not None
     run_env = os.environ.copy()
-    run_env["PIXI_PROJECT_ROOT"] = str(root)
+    run_env["PIXI_WORKSPACE_ROOT"] = str(root)
     run_env["PATH"] = f"{bin_dir}:{run_env.get('PATH', '')}"
     run_env["PLATFORM_CI_LOCAL_ENGINE"] = "docker"
     run_env["PLATFORM_CI_STUB_LOG"] = str(stub_log)
@@ -201,7 +201,7 @@ def test_ac2_checked_when_hash_missing_after_install(tmp_path: Path) -> None:
         log="${PLATFORM_CI_STUB_LOG:-/dev/null}"
         echo "pixi $*" >> "$log"
         if [[ " $* " == *" install "* ]] && [[ " $* " == *" platform-ci-test "* ]]; then
-          root="${PIXI_PROJECT_ROOT}"
+          root="${PIXI_WORKSPACE_ROOT}"
           meta="$root/.pixi/envs/platform-ci-test/conda-meta"
           mkdir -p "$meta"
           echo '{}' > "$meta/pixi"

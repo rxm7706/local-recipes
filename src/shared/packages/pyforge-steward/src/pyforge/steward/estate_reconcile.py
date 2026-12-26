@@ -109,7 +109,7 @@ def _build_generators(
     gens: list[tuple[str, list[str], str | None]] = [
         (
             "environment.yaml",
-            ["pixi", "project", "export", "conda-environment", "-e", "build"],
+            ["pixi", "workspace", "export", "conda-environment", "-e", "build"],
             "environment.yaml",
         ),
         ("library-catalog-floors", [py, "scripts/llms_full_check.py", "--fix-floors"], None),

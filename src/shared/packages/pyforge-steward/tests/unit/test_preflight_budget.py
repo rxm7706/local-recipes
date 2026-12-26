@@ -72,7 +72,7 @@ def _median_history(
 
 
 def test_single_station_under_budget_exits_0(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("PIXI_WORKSPACE_ROOT", str(tmp_path))
     _write_budgets(tmp_path, lanes={"pyforge-marshal-test@pyforge-guild": 500})
     journal = tmp_path / preflight.JOURNAL_RELATIVE
     _write_journal(
@@ -217,7 +217,7 @@ def test_unknown_run_id_exits_2(tmp_path: Path) -> None:
 
 
 def test_preflight_main_budget_mode(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("PIXI_WORKSPACE_ROOT", str(tmp_path))
     _write_budgets(tmp_path, lanes={"pyforge-marshal-test@pyforge-guild": 500})
     journal = tmp_path / preflight.JOURNAL_RELATIVE
     _write_journal(

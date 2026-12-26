@@ -527,7 +527,7 @@ def validate_fast_steps(*, root: Path, env: str) -> tuple[ValidateFastStep, ...]
                     name="env-sync",
                     ok=False,
                     detail=str(exc),
-                    remedy=("env-sync: run `pixi project export conda-environment -e build > environment.yaml`"),
+                    remedy=("env-sync: run `pixi workspace export conda-environment -e build > environment.yaml`"),
                 )
             )
             return tuple(steps)
@@ -539,7 +539,7 @@ def validate_fast_steps(*, root: Path, env: str) -> tuple[ValidateFastStep, ...]
                     name="env-sync",
                     ok=False,
                     detail="environment.yaml drift",
-                    remedy=("env-sync: run `pixi project export conda-environment -e build > environment.yaml`"),
+                    remedy=("env-sync: run `pixi workspace export conda-environment -e build > environment.yaml`"),
                 )
             )
             return tuple(steps)

@@ -1,6 +1,6 @@
 """`check_environment_sync` + `provision --verify` CLI dispatch — Story 3.4.
 
-The real `pixi project export conda-environment -e build` invocation is
+The real `pixi workspace export conda-environment -e build` invocation is
 never exercised here — `subprocess.run` is monkeypatched to return a fixed
 export string (the real export is slow and environment-dependent), so both
 matrix rows (clean/drift) are driven deterministically.

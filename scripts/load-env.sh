@@ -1,22 +1,22 @@
 #!/bin/bash
 # Load environment variables from .env file if it exists
-# Additionally: when inside this repository set PIXI_PROJECT_MANIFEST to the
+# Additionally: when inside this repository set PIXI_WORKSPACE_MANIFEST to the
 # local pixi.toml and pick a default PIXI env from the [environments]
 # section (fall back to "pyforge-guild" when present). If PIXI_ENV is not
 # already set, set it to that default so tools that call `pixi` will use the
 # local manifest and a sensible default environment.
 
-# Determine project root. Prefer PIXI_PROJECT_ROOT if set (pixi may set it),
+# Determine project root. Prefer PIXI_WORKSPACE_ROOT if set (pixi may set it),
 # otherwise try git top-level, otherwise use current directory.
-if [ -z "${PIXI_PROJECT_ROOT:-}" ]; then
+if [ -z "${PIXI_WORKSPACE_ROOT:-}" ]; then
     if git_root=$(git rev-parse --show-toplevel 2>/dev/null); then
-        PIXI_PROJECT_ROOT="$git_root"
+        PIXI_WORKSPACE_ROOT="$git_root"
     else
-        PIXI_PROJECT_ROOT="$PWD"
+        PIXI_WORKSPACE_ROOT="$PWD"
     fi
 fi
 
-ENV_FILE="$PIXI_PROJECT_ROOT/.env"
+ENV_FILE="$PIXI_WORKSPACE_ROOT/.env"
 
 if [ -f "$ENV_FILE" ]; then
     set -a
@@ -26,9 +26,9 @@ if [ -f "$ENV_FILE" ]; then
 fi
 
 # Prefer local pixi.toml manifest in the project when present
-MANIFEST_FILE="$PIXI_PROJECT_ROOT/pixi.toml"
+MANIFEST_FILE="$PIXI_WORKSPACE_ROOT/pixi.toml"
 if [ -f "$MANIFEST_FILE" ]; then
-    export PIXI_PROJECT_MANIFEST="$MANIFEST_FILE"
+    export PIXI_WORKSPACE_MANIFEST="$MANIFEST_FILE"
 
     # Try to detect a default environment from the [environments] table.
     # We'll pick the first key defined under [environments]. If that fails,
@@ -83,7 +83,7 @@ fi
 
 # Helpful (non-fatal) debug output when this script is sourced interactively
 if [ -n "${PS1:-}" ]; then
-    echo "[pixi] using manifest: ${PIXI_PROJECT_MANIFEST:-(none)}"
+    echo "[pixi] using manifest: ${PIXI_WORKSPACE_MANIFEST:-(none)}"
     if [ -n "${PIXI_DEFAULT_ENV:-}" ]; then
         echo "[pixi] default env: $PIXI_DEFAULT_ENV (PIXI_ENV=${PIXI_ENV:-})"
     fi

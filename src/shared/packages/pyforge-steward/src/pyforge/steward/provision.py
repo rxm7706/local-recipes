@@ -30,7 +30,7 @@ of `load_pixi_environments`'s own output. Wired as `steward provision
 --list [--json]`.
 
 Story 3.4 slice: `check_environment_sync` — the same sync gate as the former
-staged-recipes linter step (read `environment.yaml`, run `pixi project export
+staged-recipes linter step (read `environment.yaml`, run `pixi workspace export
 conda-environment -e build`, compare both `.rstrip()`'d) rather than
 reimplementing the comparison a second way (AD-1). Wired as `steward provision
 --verify` (Story 99.7 retired the linter workflows; this duty owns the check).
@@ -192,13 +192,13 @@ def _run_list(ns: argparse.Namespace) -> DutyResult:
 
 # ── Sync-gate check (FR-15, Story 3.4) ──────────────────────────────────────
 
-_SYNC_EXPORT_CMD: tuple[str, ...] = ("pixi", "project", "export", "conda-environment", "-e", "build")
+_SYNC_EXPORT_CMD: tuple[str, ...] = ("pixi", "workspace", "export", "conda-environment", "-e", "build")
 
 
 def check_environment_sync(*, cwd: str | Path) -> tuple[bool, str]:
     """Sync-gate check (Story 3.4 / FR-15; linter workflows retired in 99.7).
 
-    Reads `environment.yaml`, runs `pixi project export conda-environment -e
+    Reads `environment.yaml`, runs `pixi workspace export conda-environment -e
     build`, and compares both `.rstrip()`'d — the same recipe the staged-recipes
     linter used before retirement (AD-1: one comparison, never two).
 
@@ -207,7 +207,7 @@ def check_environment_sync(*, cwd: str | Path) -> tuple[bool, str]:
     text).
 
     Raises `FileNotFoundError` if `environment.yaml` doesn't exist at `cwd`,
-    and `subprocess.CalledProcessError` if `pixi project export` itself
+    and `subprocess.CalledProcessError` if `pixi workspace export` itself
     fails — both propagated, not swallowed.
     """
     root = Path(cwd)
@@ -226,7 +226,7 @@ def check_environment_sync(*, cwd: str | Path) -> tuple[bool, str]:
             original.splitlines(keepends=True),
             exported.splitlines(keepends=True),
             fromfile="environment.yaml",
-            tofile="pixi project export conda-environment -e build",
+            tofile="pixi workspace export conda-environment -e build",
         )
     )
     return False, diff
@@ -242,7 +242,7 @@ def _run_verify(ns: argparse.Namespace) -> DutyResult:  # noqa: ARG001 -- no fla
         ok=False,
         summary=(
             "provision --verify: environment.yaml is out of sync with pixi.toml. "
-            "Fix by running `pixi project export conda-environment -e build > "
+            "Fix by running `pixi workspace export conda-environment -e build > "
             f"environment.yaml`.\n{diff}"
         ),
     )

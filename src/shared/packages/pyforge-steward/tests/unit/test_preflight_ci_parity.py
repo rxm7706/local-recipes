@@ -457,7 +457,7 @@ def _commit(clone: Path, rel: str, text: str) -> None:
 
 
 def _fix(clone: Path, monkeypatch: pytest.MonkeyPatch) -> int:
-    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(clone))
+    monkeypatch.setenv("PIXI_WORKSPACE_ROOT", str(clone))
     monkeypatch.delenv("PYFORGE_PREFLIGHT_BASE", raising=False)
     monkeypatch.setenv("PATH", str(Path(shutil.which("git") or "/usr/bin/git").parent))
     monkeypatch.setattr(preflight, "run_preflight", lambda *a, **k: pytest.fail("--fix runs no lane"))

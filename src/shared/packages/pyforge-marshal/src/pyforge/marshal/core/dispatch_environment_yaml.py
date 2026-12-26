@@ -14,8 +14,8 @@ from .refs import ORIGIN_MAIN
 
 ENVIRONMENT_YAML_PATH = "environment.yaml"
 PIXI_TOML_PATH = "pixi.toml"
-ENVIRONMENT_YAML_EXPORT_COMMAND = "pixi project export conda-environment -e build"
-_EXPORT_TOKENS = ("pixi", "project", "export", "conda-environment", "-e", "build")
+ENVIRONMENT_YAML_EXPORT_COMMAND = "pixi workspace export conda-environment -e build"
+_EXPORT_TOKENS = ("pixi", "workspace", "export", "conda-environment", "-e", "build")
 
 
 @dataclass(frozen=True)

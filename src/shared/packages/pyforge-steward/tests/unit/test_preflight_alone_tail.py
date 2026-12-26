@@ -168,7 +168,7 @@ def test_plan_refuses_a_command_with_no_tail_it_can_run_as_argv(cmd: str) -> Non
 
 
 def test_plan_refuses_a_missing_task_and_an_env_that_expands() -> None:
-    data = tomllib.loads(_pixi([TIMED], cmds={TIMED: "a && b"}, env={TIMED: {"PYTHONPATH": "$PIXI_PROJECT_ROOT"}}))
+    data = tomllib.loads(_pixi([TIMED], cmds={TIMED: "a && b"}, env={TIMED: {"PYTHONPATH": "$PIXI_WORKSPACE_ROOT"}}))
     assert preflight.alone_tail_plan(data, "no-such-task") is None
     assert preflight.alone_tail_plan(data, TIMED) is None
 

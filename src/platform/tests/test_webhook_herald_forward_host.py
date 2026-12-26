@@ -657,9 +657,9 @@ def test_mcp_host_serve_task_pythonpath_and_bind() -> None:
     assert "--host 127.0.0.1 --port 8090" in task["cmd"]
     cwd = _REPO_ROOT / task["cwd"]
     raw_path = task["env"]["PYTHONPATH"]
-    project_root = Path(os.environ.get("PIXI_PROJECT_ROOT", str(_REPO_ROOT)))
+    project_root = Path(os.environ.get("PIXI_WORKSPACE_ROOT", str(_REPO_ROOT)))
     entries = [
-        Path(p.replace("$PIXI_PROJECT_ROOT", str(project_root)))
+        Path(p.replace("$PIXI_WORKSPACE_ROOT", str(project_root)))
         for p in raw_path.split(":")
     ]
     for entry in entries:

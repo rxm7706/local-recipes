@@ -1795,7 +1795,7 @@ def test_the_env_sync_seam_reads_each_answer_of_the_comparison(tmp_path: Path, m
     monkeypatch.setattr(provision, "check_environment_sync", raising(FileNotFoundError("environment.yaml")))
     assert machine._env_sync(tmp_path) == (False, "could not compare: environment.yaml")
     monkeypatch.setattr(provision, "check_environment_sync", raising(subprocess.CalledProcessError(3, "pixi")))
-    assert machine._env_sync(tmp_path) == (False, "`pixi project export conda-environment -e build` exited 3")
+    assert machine._env_sync(tmp_path) == (False, "`pixi workspace export conda-environment -e build` exited 3")
 
 
 def test_the_lane_seam_groups_the_preflights_lanes_by_environment(tmp_path: Path) -> None:

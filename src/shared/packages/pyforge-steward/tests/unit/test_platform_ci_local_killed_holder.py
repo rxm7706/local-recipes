@@ -127,7 +127,7 @@ def _kill_and_follow(
     env = os.environ.copy()
     env.update(
         {
-            "PIXI_PROJECT_ROOT": str(root),
+            "PIXI_WORKSPACE_ROOT": str(root),
             "PATH": f"{bin_dir}:{env.get('PATH', '')}",
             "PLATFORM_CI_STUB_SLOW": "1",
             "PLATFORM_CI_LOCAL_ENGINE": "docker",

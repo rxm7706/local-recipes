@@ -607,13 +607,13 @@ A row names no line of the skill, because those lines move; the skill's `CHANGEL
 | G-pixi-11 | S2 | The `pixi.toml` fallback mangles table specs and skips tables. | HOLDS | run | fixed 2026-12-23 |
 | G-pixi-12 | S2 | `default-channels` does not route a workspace install. | HOLDS | run | fixed 2026-12-23 |
 | G-pixi-13 | S2 | The pixi TLS advice names `REQUESTS_CA_BUNDLE`, which pixi does not read. | HOLDS | run | fixed 2026-12-23 |
-| G-pixi-14 | S3 | Ten station tasks call the deprecated `pixi build`. | HOLDS | run | open (ten tasks still call `pixi build`) |
+| G-pixi-14 | S3 | Ten station tasks call the deprecated `pixi build`. | HOLDS | run | fixed 2026-12-26 in the ten tasks (`pixi publish --target-dir`); mason's engine still calls `pixi build` |
 | G-pixi-15 | S3 | The enterprise guidance never mentions `pixi auth`, offline mode or config isolation. | HOLDS | read | fixed 2026-12-23 |
 | G-pixi-16 | S3 | The skill and doc never mention `pixi publish` or `pixi upload`. | HOLDS | run and read | fixed 2026-12-23 |
-| G-pixi-17 | S3 | The floor `requires-pixi >=0.85.0` admits a Windows system-config vulnerability fixed in 0.86.0. | OPERATOR-DECISION | read | operator's |
+| G-pixi-17 | S3 | The floor `requires-pixi >=0.85.0` admits a Windows system-config vulnerability fixed in 0.86.0. | OPERATOR-DECISION | read | settled 2026-12-26: `requires-pixi` is `>=0.87.0` |
 | G-pixi-18 | S4 | "A top-level key is replaced whole" is wrong for tables and for an empty `default-channels`. | HOLDS | run | fixed 2026-12-23 |
 | G-pixi-19 | S4 | One dead link, two archived ones and a short list of build backends. | HOLDS | run | fixed 2026-12-23 |
-| G-pixi-20 | S4 | Legacy `PIXI_PROJECT_*` names are used. | HOLDS | read | open (`PIXI_PROJECT_ROOT` still read) |
+| G-pixi-20 | S4 | Legacy `PIXI_PROJECT_*` names are used. | HOLDS | read | fixed 2026-12-26 outside the skill; `native-build.sh` and `cross-build.sh` still read `PIXI_PROJECT_ROOT` |
 | G-pixi-21 | S4 | Version stamps and the TLS default statement are out of date. | HOLDS | run and read | fixed 2026-12-23 |
 | G-cf-1 | S1 | noarch:python examples in the guides and references test one Python, which fails R1-004. | HOLDS | read | fixed 2026-12-23 |
 | G-cf-2 | S1 | The documented exceptions to the two-version test ("say why in a comment") lint red without a `<` cap or a skip. | HOLDS | read | fixed 2026-12-23 |

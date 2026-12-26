@@ -2789,7 +2789,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         return preflight_budget.main(argv_list)
     args = _parse_args(argv_list)
     if args.fix:
-        return run_fix(Path(os.environ.get("PIXI_PROJECT_ROOT", ".")).resolve())
+        return run_fix(Path(os.environ.get("PIXI_WORKSPACE_ROOT", ".")).resolve())
     try:
         choice = resolve_scope()
     except PreflightScopeError as exc:
@@ -2798,7 +2798,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except FlagConfigError as exc:
         print(f"preflight: cannot read the flag {SCOPE_FLAG_KEY}: {exc}", file=sys.stderr)
         return EXIT_CONFIG
-    repo_root = Path(os.environ.get("PIXI_PROJECT_ROOT", ".")).resolve()
+    repo_root = Path(os.environ.get("PIXI_WORKSPACE_ROOT", ".")).resolve()
     code = run_preflight(
         repo_root,
         jobs=args.jobs,

@@ -87,9 +87,9 @@ platforms = ["osx-arm64-min"]
 description = "build directly on a MacOS host machine"
 cmd = "python build-locally.py --filter 'osx*'"
 [feature.osx.tasks.build-osx.env]
-CONDA_BLD_PATH = "$PIXI_PROJECT_ROOT/build_artifacts"
+CONDA_BLD_PATH = "$PIXI_WORKSPACE_ROOT/build_artifacts"
 MINIFORGE_HOME = "$CONDA_PREFIX"
-OSX_SDK_DIR = "$PIXI_PROJECT_ROOT/.pixi/macOS-SDKs"
+OSX_SDK_DIR = "$PIXI_WORKSPACE_ROOT/.pixi/macOS-SDKs"
 
 [feature.win]
 # The windows env will run directly on the machine.
@@ -98,7 +98,7 @@ platforms = ["win-64"]
 description = "build directly on a Windows host machine"
 cmd = "python build-locally.py --filter 'win*'"
 [feature.win.tasks.build-win.env]
-CONDA_BLD_PATH = "$PIXI_PROJECT_ROOT/build_artifacts"
+CONDA_BLD_PATH = "$PIXI_WORKSPACE_ROOT/build_artifacts"
 MINIFORGE_HOME = "$CONDA_PREFIX"
 
 [feature.grayskull.dependencies]
@@ -385,7 +385,7 @@ django-environ = ">=0.14.0"       # DATABASE_URL -> DATABASES via env.db(), matc
 pyforge-herald = { path = "src/shared/packages/pyforge-herald" }  # Story 87.3: herald webhook ASGI in the sidecar (mcp 2.x)
 
 [feature.mcp-host.tasks]
-mcp-host-serve = { cmd = "uvicorn mcp_host.app:app --host 127.0.0.1 --port 8090", cwd = "src/platform", env = { PYTHONPATH = "$PIXI_PROJECT_ROOT/src/platform:$PIXI_PROJECT_ROOT/src/shared/packages/django-pyforge/src:$PIXI_PROJECT_ROOT/src/shared/packages/django-marshal/src" } }
+mcp-host-serve = { cmd = "uvicorn mcp_host.app:app --host 127.0.0.1 --port 8090", cwd = "src/platform", env = { PYTHONPATH = "$PIXI_WORKSPACE_ROOT/src/platform:$PIXI_WORKSPACE_ROOT/src/shared/packages/django-pyforge/src:$PIXI_WORKSPACE_ROOT/src/shared/packages/django-marshal/src" } }
 
 [feature.platform-ci-test]
 # --- platform-ci-test (Platform CI `test` job, conda-only) ---
@@ -539,9 +539,9 @@ rattler-build = ">=0.81.0"        # Story 16.2: the build engine `native-build.s
 packaging = ">=26.4"              # spec-library-catalog-manifest-sync CAP-1: mirrors this station's own pixi.toml [package.run-dependencies] pin; engines/pep517.py + package.py + engines/__init__.py's own run-dep
 
 [feature.pyforge-mason.tasks.pyforge-mason-build-conda]
-description = "Build the pyforge-mason conda package via pixi-build-python."
-cmd = "pixi build --output-dir dist-conda"
-cwd = "src/shared/packages/pyforge-mason"   # pixi build has NO --manifest-path flag (0.73.0); siblings target the member by cwd
+description = "Build the pyforge-mason conda package via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on."
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
+cwd = "src/shared/packages/pyforge-mason"   # `--path .` names this member; `--path ../pyforge-core` names its one source run-dependency, which `pixi publish` requires in the set
 
 [feature.pyforge-mason.tasks.pyforge-mason-build-dist]
 description = "Build the pyforge-mason wheel + sdist from the same hatchling pyproject."
@@ -626,9 +626,9 @@ bmad-eval-quality = ">=10.3.0"     # DW-OPS-2026-09-20-1: steward WIELDS eval-qu
 nebari-infrastructure-core = ">=0.20.0"  # Story 118.1 (CAP-176): `nic`, the binary `deploy nic` shells. Story 151.1: from conda-forge (nebari-infrastructure-core-feedstock), on every platform this feature solves: the feedstock publishes 0.18.0 for linux-64, linux-aarch64, osx-64, osx-arm64, win-64 and win-arm64 (build 1, 2026-11-28, feedstock PR #1), so no channel pin and no per-platform target table (operator ruling 2026-11-28: "Widen to all platforms"). No upper cap (operator ruling 2026-11-01: no hold, latest-up)
 
 [feature.pyforge-steward.tasks.pyforge-steward-build-conda]
-description = "Build the pyforge-steward conda package via pixi-build-python."
-cmd = "pixi build --output-dir dist-conda"
-cwd = "src/shared/packages/pyforge-steward"   # pixi build has NO --manifest-path flag (0.73.0); siblings target the member by cwd
+description = "Build the pyforge-steward conda package via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on."
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
+cwd = "src/shared/packages/pyforge-steward"   # `--path .` names this member; `--path ../pyforge-core` names its one source run-dependency, which `pixi publish` requires in the set
 
 [feature.pyforge-steward.tasks.pyforge-steward-build-dist]
 description = "Build the pyforge-steward wheel + sdist from the same hatchling pyproject."
@@ -779,11 +779,9 @@ tmux = ">=3.8a_"                  # tmux is a terminal multiplexer. It lets you 
 
 [feature.pyforge-marshal.tasks.pyforge-marshal-build-conda]
 description = "Build the pyforge-marshal conda package via pixi-build-python. Supported build targets: linux-64 and osx-arm64 (Windows is WSL-first, not a native build target)."
-# NOTE: the pyforge-steward block this mirrors uses `--manifest-path`, which
-# the installed pixi (0.73.0) rejects (`pixi build --help` names the flag
-# `--path`); steward's own build-conda task fails identically. Using the
-# correct flag here rather than propagating the same bug into a new task.
-cmd = "pixi build --path src/shared/packages/pyforge-marshal --output-dir dist-conda"
+# Run from the repository root: each `--path` names a package, this member and
+# pyforge-core, its one source run-dependency, which `pixi publish` requires in the set.
+cmd = "pixi publish --path src/shared/packages/pyforge-marshal --path src/shared/packages/pyforge-core --target-dir dist-conda"
 
 [feature.pyforge-marshal.tasks.pyforge-marshal-build-dist]
 description = "Build the pyforge-marshal wheel + sdist from the same hatchling pyproject. Supported build targets: linux-64 and osx-arm64 (Windows is WSL-first, not a native build target)."
@@ -861,7 +859,7 @@ cmd = "marshal config"
 #   wheel + sdist -> python-build (frontend) + hatchling (backend). The build tasks
 #                    pass --no-isolation, so the backend MUST be in the env; without
 #                    it `python -m build` fetches its own into a temp venv (network).
-#   .conda        -> pixi build via pixi-build-python / pixi-build-rattler-build.
+#   .conda        -> pixi publish via pixi-build-python / pixi-build-rattler-build.
 #                    hatchling alone does NOT emit .conda — pixi-build-python wraps
 #                    the hatchling wheel (see the pyforge-mason note above).
 #   PyPI          -> twine.
@@ -2232,8 +2230,8 @@ cyclonedx-python-lib= ">=11.14.0"  # Python library for CycloneDX.
 appthreat-vulnerability-db = "*"  # multi-source CVE DB (NVD + GHSA + OSV + npm + Snyk)
 
 [feature.vuln-db.activation.env]
-VDB_HOME = "$PIXI_PROJECT_ROOT/.claude/data/conda-forge-expert/vdb"
-VDB_CACHE = "$PIXI_PROJECT_ROOT/.claude/data/conda-forge-expert/vdb-cache"
+VDB_HOME = "$PIXI_WORKSPACE_ROOT/.claude/data/conda-forge-expert/vdb"
+VDB_CACHE = "$PIXI_WORKSPACE_ROOT/.claude/data/conda-forge-expert/vdb-cache"
 TRUSTSTORE = "1"
 
 [feature.vuln-db.tasks.vdb-refresh]
@@ -2729,8 +2727,8 @@ cmd = "python scripts/dogfood_scan.py"
 cwd = "src/shared/packages/pyforge-warden"
 
 [feature.pyforge-warden.tasks.pyforge-warden-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-warden"
 
 [feature.pyforge-warden.tasks.pyforge-warden-build-dist]
@@ -2927,8 +2925,8 @@ depends-on = ["viz-build"]
 cmd = "python src/shared/packages/pyforge-atlas/tools/normalize_viz_build.py && rm -rf docs/dashboard/kedro-viz && cp -r src/shared/packages/pyforge-atlas/build docs/dashboard/kedro-viz && python src/shared/packages/pyforge-atlas/tools/viz_publish_finish.py"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-atlas"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-build-dist]
@@ -3196,8 +3194,8 @@ description = "Story 32.7 (TEST-CAP-4): full-package named-module coverage evalu
 cmd = "python scripts/run_station_coverage_gate.py --station doctor"
 
 [feature.pyforge-doctor.tasks.pyforge-doctor-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-doctor"
 
 [feature.pyforge-doctor.tasks.pyforge-doctor-build-dist]
@@ -3240,8 +3238,8 @@ description = "Story 32.7 (TEST-CAP-4): full-package named-module coverage evalu
 cmd = "python scripts/run_station_coverage_gate.py --station scribe"
 
 [feature.pyforge-scribe.tasks.pyforge-scribe-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-scribe"
 
 [feature.pyforge-scribe.tasks.pyforge-scribe-build-dist]
@@ -3303,8 +3301,8 @@ depends-on = [{ task = "docs-site-install", environment = "site" }]
 env = { HERALD_DOCS_SITE_REQUIRED = "1" }
 
 [feature.pyforge-herald.tasks.pyforge-herald-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-herald"
 
 [feature.pyforge-herald.tasks.pyforge-herald-build-dist]
@@ -3350,7 +3348,7 @@ cmd = "pytest src/shared/packages/pyforge-core/tests -q -m live_tree"
 
 [feature.pyforge-core.tasks.pyforge-core-build-conda]
 description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+cmd = "pixi publish --path . --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-core"
 
 [feature.pyforge-core.tasks.pyforge-core-build-dist]
@@ -3399,8 +3397,8 @@ cmd = "pytest src/shared/packages/pyforge-testing-kit/tests -q -m live_tree"
 env = { PYTHONPATH = "src/shared/packages/django-pyforge/src:src/shared/packages/pyforge-core/src" }
 
 [feature.pyforge-testing-kit.tasks.pyforge-testing-kit-build-conda]
-description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/"
-cmd = "pixi build --output-dir dist-conda"
+description = "Build the conda package (.conda) via pixi-build-python -> dist-conda/, beside the pyforge-core package it depends on"
+cmd = "pixi publish --path . --path ../pyforge-core --target-dir dist-conda"
 cwd = "src/shared/packages/pyforge-testing-kit"
 
 [feature.pyforge-testing-kit.tasks.pyforge-testing-kit-build-dist]

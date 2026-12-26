@@ -163,7 +163,7 @@ def test_receipt_main_posts_after_a_full_green_run_and_not_after_a_touched_one(
     seen: list[tuple[str, int]] = []
     monkeypatch.setattr(preflight, "run_preflight", lambda *a, **k: 0)
     monkeypatch.setattr(preflight_receipt, "after_run", lambda root, scope, code: seen.append((scope, code)) or None)
-    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("PIXI_WORKSPACE_ROOT", str(tmp_path))
     for scope in (preflight.SCOPE_FULL, preflight.SCOPE_TOUCHED):
         monkeypatch.setenv(preflight.SCOPE_ENV, scope)
         assert preflight.main([]) == 0

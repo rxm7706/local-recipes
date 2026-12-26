@@ -20,7 +20,7 @@ Steps, in order:
      expected hit count so a site that gained or lost a pin is a hard error,
      not a silent partial rewrite.
   3. Regenerate environment.yaml with the real generator
-     (`pixi project export conda-environment -e build`) rather than
+     (`pixi workspace export conda-environment -e build`) rather than
      regex-patching a DERIVED file.
   4. Re-run the check to confirm convergence.
 
@@ -110,11 +110,11 @@ def bump(version: str) -> int:
 
     env_site = next(s for s in SITES if s.derived)
     print(f"\nregenerating {env_site.path.relative_to(REPO_ROOT)} "
-          f"(pixi project export conda-environment -e build)...")
+          f"(pixi workspace export conda-environment -e build)...")
     # Capture first, write on exit 0 only: opening the file before the export ran left it empty when the
     # export failed or could not start (steward Story 133.2).
     result = subprocess.run(
-        ["pixi", "project", "export", "conda-environment", "-e", "build"],
+        ["pixi", "workspace", "export", "conda-environment", "-e", "build"],
         cwd=REPO_ROOT, capture_output=True, text=True, timeout=60, check=False,
     )
     if result.returncode != 0:

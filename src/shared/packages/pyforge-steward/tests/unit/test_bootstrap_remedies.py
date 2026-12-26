@@ -140,7 +140,7 @@ def test_validate_fast_unmet_prereqs_without_remedy_fall_back_to_steward_init(
     assert step.remedy == "init: run `steward init` and apply remedies"
 
 
-@pytest.mark.parametrize("exc", [FileNotFoundError("pixi"), _called("pixi project export")])
+@pytest.mark.parametrize("exc", [FileNotFoundError("pixi"), _called("pixi workspace export")])
 def test_validate_fast_env_sync_export_failure_names_the_export_command(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exc: BaseException
 ) -> None:
@@ -150,7 +150,7 @@ def test_validate_fast_env_sync_export_failure_names_the_export_command(
     steps = validate_fast_steps(root=tmp_path, env="pyforge-guild")
     assert [s.name for s in steps] == ["prereqs", "env-sync"]
     assert not steps[1].ok
-    assert "pixi project export conda-environment -e build" in (steps[1].remedy or "")
+    assert "pixi workspace export conda-environment -e build" in (steps[1].remedy or "")
 
 
 def test_validate_fast_env_sync_drift_stops_the_sequence(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

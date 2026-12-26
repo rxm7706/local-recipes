@@ -29,7 +29,7 @@ _PIXI_PATH = "pixi.toml"
 _CLEAN_EXPORT = "name: build\ndependencies:\n  - python\n"
 _WARN = (
     "\x1b[33m WARN\x1b[0m Using local manifest /wt/pixi.toml rather than "
-    "/primary/pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n"
+    "/primary/pixi.toml from environment variable `PIXI_WORKSPACE_MANIFEST`\n"
 )
 
 
@@ -90,7 +90,7 @@ def test_apply_repairs_corrupt_environment_yaml_from_stdout_only(tmp_path: Path)
     assert env_file.read_text(encoding="utf-8") == _CLEAN_EXPORT
     assert _WARN not in env_file.read_text(encoding="utf-8")
     assert vcs.commits
-    assert process.calls[0][0][:3] == ["pixi", "project", "export"]
+    assert process.calls[0][0][:3] == ["pixi", "workspace", "export"]
 
 
 def test_apply_regenerates_when_only_pixi_toml_changed(tmp_path: Path) -> None:

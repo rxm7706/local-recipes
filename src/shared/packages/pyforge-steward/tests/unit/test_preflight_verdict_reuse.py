@@ -273,7 +273,7 @@ def test_main_passes_the_opt_out_to_the_run(monkeypatch: pytest.MonkeyPatch, tmp
         return preflight.EXIT_OK
 
     monkeypatch.setattr(preflight, "run_preflight", fake_run)
-    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(tmp_path))
+    monkeypatch.setenv("PIXI_WORKSPACE_ROOT", str(tmp_path))
     monkeypatch.setenv(preflight.SCOPE_ENV, "full")
     assert preflight.main([]) == preflight.EXIT_OK
     assert seen["reuse"] is True

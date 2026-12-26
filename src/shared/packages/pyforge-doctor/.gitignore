@@ -1,6 +1,6 @@
 # build artifacts
 /dist/          # pypi: wheel + sdist (python -m build)
-/dist-conda/    # conda: .conda (pixi build --output-dir dist-conda)
+/dist-conda/    # conda: .conda (pixi publish --target-dir dist-conda)
 /build/
 *.conda
 *.whl

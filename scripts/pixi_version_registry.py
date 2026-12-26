@@ -17,7 +17,7 @@ registry itself: a file that used to contain 3 identical pins and now
 contains 2 (or 4) is a finding, not a quiet mismatch.
 
 `environment.yaml` is deliberately covered by the CHECK but never rewritten
-by the MUTATOR here -- it is DERIVED (`pixi project export conda-environment
+by the MUTATOR here -- it is DERIVED (`pixi workspace export conda-environment
 -e build > environment.yaml`), and hand-patching it would fight the real
 generator the moment pixi's own export format changes anything else in the
 file. `bump_pixi_version.py` shells out to the real command instead.

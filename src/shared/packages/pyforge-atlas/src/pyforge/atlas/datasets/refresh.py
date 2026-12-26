@@ -554,7 +554,7 @@ class VDBStoreDataset(ExternalRefreshDataset):
     @property
     def vdb_home(self) -> Path:
         """The atlas's own vdb, beside its store: never the ``vuln-db`` env's default
-        ``$PIXI_PROJECT_ROOT/.claude/data/...``, which legacy rebuilds on its own schedule
+        ``$PIXI_WORKSPACE_ROOT/.claude/data/...``, which legacy rebuilds on its own schedule
         (legacy Phase G scanned a vdb mid-rebuild on 2026-10-18) and which a worktree lacks."""
         return Path(self._filepath) / "home"
 

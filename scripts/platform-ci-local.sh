@@ -38,7 +38,7 @@
 # Keep in step with the workflow: every step name below is the workflow's own.
 set -uo pipefail
 
-ROOT="${PIXI_PROJECT_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
+ROOT="${PIXI_WORKSPACE_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 cd "$ROOT" || exit 2
 
 python - <<'PY'

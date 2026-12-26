@@ -119,7 +119,7 @@ def test_real_pixi_lock_rejects_an_unsolvable_floor(tmp_path: Path) -> None:
 
 def test_real_pixi_lock_never_falls_back_to_the_host_workspace(tmp_path: Path) -> None:
     """A copy with no pixi manifest is refused, not re-solved as the host's
-    ``PIXI_PROJECT_MANIFEST`` workspace (``--manifest-path`` pins the copy)."""
+    ``PIXI_WORKSPACE_MANIFEST`` workspace (``--manifest-path`` pins the copy)."""
     scan = tmp_path / "scan"
     (scan / "recipe").mkdir(parents=True)
     (scan / "recipe" / "recipe.yaml").write_text("requirements:\n  run:\n    - leftpad >=1.0\n", encoding="utf-8")

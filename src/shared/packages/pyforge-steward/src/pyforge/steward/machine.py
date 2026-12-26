@@ -237,7 +237,7 @@ def _env_sync(root: Path) -> tuple[bool, str]:
     except FileNotFoundError as exc:
         return False, f"could not compare: {exc}"
     except subprocess.CalledProcessError as exc:
-        return False, f"`pixi project export conda-environment -e build` exited {exc.returncode}"
+        return False, f"`pixi workspace export conda-environment -e build` exited {exc.returncode}"
     if in_sync:
         return True, "environment.yaml matches pixi.toml"
     return False, f"environment.yaml differs from pixi.toml ({len(diff.splitlines())} diff lines)"

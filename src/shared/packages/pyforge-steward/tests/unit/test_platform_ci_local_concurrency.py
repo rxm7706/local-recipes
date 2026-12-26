@@ -370,7 +370,7 @@ def _prepare_stub_root(root: Path) -> Path:
             pyforge-warden) exit_code="${PLATFORM_CI_STUB_PIXI_EXIT_WRD:-0}" ;;
           esac
           if [ "$exit_code" != 0 ]; then exit "$exit_code"; fi
-          root="${PIXI_PROJECT_ROOT:-}"
+          root="${PIXI_WORKSPACE_ROOT:-}"
           if [ -n "$root" ] && [ -n "$env_name" ]; then
             meta="$root/.pixi/envs/$env_name/conda-meta"
             mkdir -p "$meta"
@@ -438,7 +438,7 @@ def _run_platform_ci_local(
 ) -> subprocess.CompletedProcess[str]:
     assert _SCRIPT is not None
     run_env = os.environ.copy()
-    run_env["PIXI_PROJECT_ROOT"] = str(root)
+    run_env["PIXI_WORKSPACE_ROOT"] = str(root)
     run_env["PATH"] = f"{bin_dir}:{run_env.get('PATH', '')}"
     run_env["PLATFORM_CI_LOCAL_ENGINE"] = "docker"
     run_env["PLATFORM_CI_STUB_LOG"] = str(stub_log)
@@ -648,7 +648,7 @@ def test_sigkilled_holder_does_not_block_next_run(tmp_path: Path) -> None:
     env = os.environ.copy()
     env.update(
         {
-            "PIXI_PROJECT_ROOT": str(tmp_path),
+            "PIXI_WORKSPACE_ROOT": str(tmp_path),
             "PATH": f"{bin_dir}:{env.get('PATH', '')}",
             "PLATFORM_CI_LOCAL_LOCK": str(lock),
             "PLATFORM_CI_LOCAL_WORK": str(work),

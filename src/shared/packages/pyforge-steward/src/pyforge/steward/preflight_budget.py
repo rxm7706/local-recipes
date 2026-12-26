@@ -55,7 +55,7 @@ class BudgetJudgement:
 
 
 def _repo_root() -> Path:
-    return Path(os.environ.get("PIXI_PROJECT_ROOT", ".")).resolve()
+    return Path(os.environ.get("PIXI_WORKSPACE_ROOT", ".")).resolve()
 
 
 def budgets_toml_path(repo_root: Path) -> Path:

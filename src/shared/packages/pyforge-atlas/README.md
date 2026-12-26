@@ -300,6 +300,6 @@ endpoint.
 | `kedro-test` | Wave A deterministic gate (AD-11): runs both halves of the suite, `pyforge-atlas-test` and `pyforge-atlas-live-test` — `pyforge.atlas` + `pyforge.warden` + `kedro_dagster` import smokes, the Kedro bootstrap/session seam on the dotted package, scaffold-layout invariants (also collects `tests/unit/catalog/`) |
 | `kedro-catalog-check` | Wave A gate 2 (Story A2, AD-11): `pytest src/shared/packages/pyforge-atlas/tests/unit/catalog -q` — offline catalog resolution w/ stub credentials, no-inline-IO + AD-1 meta-tests, naming/layer/TTL/path conventions, the 27 override points (26 live + 1 reserved), per-host credential scoping |
 | `pyforge-atlas-bootstrap` | Story 21.1 (CAP-1): fresh-clone Kedro bootstrap — creates the `stores/{vdb,osv}` dirs + a credentials stub, then runs nine pipelines (Story 38.1: with `semantic_packages`) as one combined `kedro run --pipelines <list>` under `PYFORGE_ATLAS_DATA_ROOT` (see the section above) |
-| `pyforge-atlas-build-conda` | conda package via `pixi build` (pixi-build-python wraps the hatchling wheel) |
+| `pyforge-atlas-build-conda` | conda package via `pixi publish` (pixi-build-python wraps the hatchling wheel) |
 | `pyforge-atlas-build-dist` | wheel + sdist via `python -m build --no-isolation` |
 | `pyforge-atlas-build` | both of the above |

@@ -558,7 +558,7 @@ def run_pixi_lock(*, cwd: Path, timeout: float = PIXI_LOCK_TIMEOUT_SECONDS) -> t
 
     Story 14.4: ``--manifest-path cwd`` pins the solve to the copy. Without it,
     a copy holding no ``pixi.toml``/``pyproject.toml`` falls back to the
-    ``PIXI_PROJECT_MANIFEST`` a ``pixi run`` parent exports, and ``pixi lock``
+    ``PIXI_WORKSPACE_MANIFEST`` a ``pixi run`` parent exports, and ``pixi lock``
     re-solves the host workspace's own lock. ``timeout`` bounds the solve
     (default ``PIXI_LOCK_TIMEOUT_SECONDS``).
 

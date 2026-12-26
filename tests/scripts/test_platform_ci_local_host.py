@@ -71,7 +71,7 @@ def _run(root: Path, *args: str) -> tuple[subprocess.CompletedProcess[str], str]
         "HOME": os.environ.get("HOME", str(root)),
         "TMPDIR": str(root),
         "LC_ALL": "C",
-        "PIXI_PROJECT_ROOT": str(root),
+        "PIXI_WORKSPACE_ROOT": str(root),
         "PLATFORM_CI_LOCAL_ENGINE": ABSENT_ENGINE,
         "PLATFORM_CI_LOCAL_NO_LOCK": "1",
         "PLATFORM_CI_LOCAL_WORK": str(root / "work"),

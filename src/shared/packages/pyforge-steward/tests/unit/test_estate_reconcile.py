@@ -753,7 +753,7 @@ def test_108_1_review_each_generator_runs_in_its_pinned_environment(tmp_path: Pa
     py = sys.executable
     guild = ["pixi", "run", "--as-is", "-x", "-e", "pyforge-guild", "python"]
     assert _all_generators(root) == [
-        ("environment.yaml", ["pixi", "project", "export", "conda-environment", "-e", "build"], "environment.yaml"),
+        ("environment.yaml", ["pixi", "workspace", "export", "conda-environment", "-e", "build"], "environment.yaml"),
         ("library-catalog-floors", [py, _repo_path("scripts", "llms_full_check.py"), "--fix-floors"], None),
         ("bmad-estate-catalog", [*guild, "-m", "pyforge.scribe.cli", "catalog", "bmad-estate", "--write"], None),
         (
