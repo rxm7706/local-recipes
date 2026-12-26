@@ -261,6 +261,26 @@ The words in quotation marks are as it passed them.
     is what must be ready before building starts, and a later release is finished at its revisit. The Stories already
     written for later releases stay.
 
+Rulings 36 to 42 were given on 2026-12-25 in the lead session, which asked the questions and passed the chosen labels
+and their lines to the session that kept this page. No note was typed.
+
+36. **Security reports.** Asked "Knowledge-packs product: where does someone report a security problem in it?", the
+    operator chose "GitHub reports, 14 days (Recommended)", whose line read: "Private reports on this repository,
+    answered within 14 days. You turn the setting on." The setting is off until the operator turns it on.
+37. **Harness evidence.** "Leave in release 3 (Recommended)", whose line read: "Until then, claim outside only what
+    release 1's three watched sessions show."
+38. **Speed.** Asked whether `check` must finish in under 5 seconds on a repository with a 5 MB lock file, "Yes, under
+    5 s (Recommended)", whose line read: "Adds a timed test; slow code fails it."
+39. **The rehearsal.** "Agent runs, I sign (Recommended)", whose line read: "An agent session writes and runs it; you
+    read six comparisons and sign."
+40. **The maintainer.** "Say one person (Recommended)", whose line read: "The product's first page states that one
+    person carries it."
+41. **The five interviews.** "Release 1 counts first (Recommended)", whose line read: "Publishing release 1 is the
+    first of the five asks."
+42. **The other documents.** Asked "No approval of yours names the knowledge-packs Dream, research, press release or
+    naming study. You have not read them in this session. Approve them as they stand?", "Approve as they stand
+    (Recommended)", whose line read: "Recorded as your approval of the four; each had at least one fresh review."
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which

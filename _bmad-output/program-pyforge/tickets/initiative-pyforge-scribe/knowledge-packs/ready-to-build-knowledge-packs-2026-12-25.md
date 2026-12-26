@@ -16,8 +16,7 @@ Release Keep is nine epics and 34 Stories, listed in scribe's `tickets.toml` in 
 hand and 70.3 is the publication. Something new goes to a later release unless the operator says otherwise.
 
 Building starts when the seven lines of the page's level 1 hold. Its line 6 asks the operator to approve every Story
-of the release, and the product's Dream records the commit approved. The questions below are answered first: an answer
-can change a Story's wording, and one of them can add Stories. The approval the plan already has, ruling 30, names no
+of the release, and the product's Dream records the commit approved. The approval the plan already has, ruling 30, names no
 commit.
 
 ## The first Story
@@ -36,25 +35,18 @@ first.
 
 | Story | Act | Who |
 |---|---|---|
+| Before 69.1 | Turn on GitHub private vulnerability reporting for this repository (ruling 36); it was off on 2026-12-25 | The operator |
 | 61.3 | A person who has not seen the product takes the task | The operator asks |
 | 62.3 | One watched session each on Claude Code, Cursor and Antigravity | The operator asks for each |
-| 70.2 | The wheel is run by hand on a copy of this repository and the record signed | Open, below |
+| 70.2 | An agent session runs the rehearsal; the six comparisons are read and the record signed (ruling 39) | The operator signs |
 | 70.3 | The PyPI project and its publisher are registered, the name is searched, the tag is made | The operator |
 
 ## Open questions
 
-| Question | Stops | Who answers |
-|---|---|---|
-| Where does someone report a security problem of the product? The repository tracks no security file and GitHub's private reporting was off on 2026-12-25 | 69.1 | The operator |
-| Is `check` held to under 5 seconds on a lock of 5 MB? A runner without PyYAML's C loader is at risk | 70.1 | The operator |
-| Who writes the config and packs of the rehearsal, compares the six kinds of source and signs? | 70.2 | The operator |
-| Do lines 1 and 3 of `E12`, the harness evidence, move from release Prove into Keep? A yes adds Stories | 70.3, and the scope | The operator |
-| Is there a second maintainer, or does the product's first page say that one person carries it? | 70.3 | The operator |
-| Are five teams asked whether they want a red pull request, or is release Keep the first of them? | 70.3 | The operator |
-| Is the PyPI project registered with its publisher, and the name cleared? | 70.3 | The operator |
-
-No approval names the Dream, the research, the press release or the naming study. Ruling 30 approved the plan's
-documents as they then stood.
+No question of the operator's stops the building of release Keep. Story 70.3, the publication, waits on the name search
+and the PyPI project, listed above among the acts. The one thing still asked is the approval of the Stories' wording, at
+a commit. Rulings 36 to 42 answered the rest on 2026-12-25; ruling 42 approved the Dream, the research,
+the press release and the naming study as they stood.
 
 The product's Dream holds two questions about the estate's own first plan (its questions 7 and 8). Neither blocks a
 Story of release Keep. The second is due before marshal Story 143.1.
@@ -77,6 +69,7 @@ Each item is taken up at the revisit of its release, before that release's first
 | Share | Story 68.4 fails if the first repository's pack is a draft, and names no copy or `init` step | the same, 8 |
 | Show | The design system's refusal for `pages` with no `pages-folder` says the next step and not what happened | [Release Keep review](reviews/review-release-keep-2026-12-25.md) |
 | Prove | The same for `prove` with no `proofs-file` | the same |
+| Show, Prove, Share | The rehearsal records of Stories 64.4, 67.3 and 68.4 name neither `by` nor `result`, so release Keep's gate fails them once they stand | [Release Keep wording review](reviews/review-release-keep-wording-2026-12-25.md) |
 | All later | Design references in Stories name no section | [Ticket reviews](reviews/review-tickets-2026-12-25.md), first review, N4 |
 
 Outside the four releases: where the public source stands after the cutover (the operator, before the cutover); how the
@@ -89,7 +82,8 @@ The page's level 1, line 7, asks each to be named.
 
 - Each capability line of the unit states its outcome in one sentence and names the PRD's epic, in place of the
   words "as the PRD states it". The plan's approval covered them.
-- Stories 61.3, 62.3, 70.2 and 70.3 are a person's acts. They show no failing test first.
+- Stories 61.3, 62.3 and 70.3 are a person's acts, and 70.2 is a rehearsal an agent runs and the operator signs.
+  None shows a failing test first.
 - The gate holds release Keep's invariants alone: INV-3, INV-11 and the second half of INV-2 cannot hold before a
   later release or before a release exists.
 
@@ -116,4 +110,5 @@ For the session that writes it. None is on the page on 2026-12-25.
 - The order of Stories is the order they are written in `tickets.toml`, not their numbers. A rehearsal is written
   before the publication that waits on it.
 - A Story that writes a record a gate reads is ordered before the gate's Story.
+- An approval names the commit it approved.
 - `--hold-landing` for a Story that a workflow run proves, since the dispatched session does not push.

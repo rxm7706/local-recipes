@@ -21,7 +21,7 @@ The first publication from the folder on the product's tag, by the operator.
 
 ## Requirements
 
-Verify: On the tagged commit `pixi run gate` exits 0 and the lanes are green, and the record of Story 70.2 stands in `gates/records/` with its `result` `pass`; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses.
+Verify: On the tagged commit `pixi run gate-release` exits 0 and the lanes are green; the tag's workflow run is green; the package installs from PyPI into a clean environment and `--version` prints the tag's version; the GitHub release is not marked latest; the result file records both addresses. The folder's `README.md` claims a harness only where a record of Story 62.3 shows it.
 
 ## References
 
@@ -33,4 +33,4 @@ Verify: On the tagged commit `pixi run gate` exits 0 and the lanes are green, an
 
 ## Notes
 
-- Unknown: The operator: is the PyPI project registered with its publisher and the name cleared; do `E12` lines 1 and 3 move into release Keep; is there a second maintainer, or does the product's first page say that one person carries it; and do five teams that keep such notes, asked by the analyst, want a red pull request, or does release Keep count as the first of them?
+- Unknown: The operator: is the PyPI project registered with its publisher, and has the name been searched?

@@ -1037,6 +1037,12 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **Which releases get Stories now?** | (a) The first only; later releases get epics. (b) All four | "All four releases" (ruling 26) |
 | **May a person add a known gap after a repository's first adoption?** | (a) Yes, with a reason and a date. (b) Only at adoption | "Yes, with reason (Recommended)" (ruling 27) |
 | **What do stop rules 1 and 2 lead to, now that the offer comes first?** | (a) Accept both rewritten consequences. (b) Note only | "Accept both (Recommended)" (ruling 28) |
+| **Where is a security problem reported?** | (a) GitHub private reports, answered within 14 days. (b) An address the operator gives | "GitHub reports, 14 days (Recommended)" (ruling 36) |
+| **Does the harness evidence move into release Keep?** | (a) It stays in release Prove. (b) `E12` lines 1 and 3 move into Keep | "Leave in release 3 (Recommended)" (ruling 37) |
+| **Is `check` held to under 5 seconds on a lock of 5 MB?** | (a) Yes, with a test. (b) No budget | "Yes, under 5 s (Recommended)" (ruling 38) |
+| **Who runs and signs the rehearsal?** | (a) An agent runs, the operator signs. (b) The operator does all. (c) Someone named | "Agent runs, I sign (Recommended)" (ruling 39) |
+| **Is there a second maintainer?** | (a) The first page says one person carries it. (b) One is named | "Say one person (Recommended)" (ruling 40) |
+| **Are five teams asked first?** | (a) Release Keep counts as the first. (b) Five are asked before publishing | "Release 1 counts first (Recommended)" (ruling 41) |
 
 ### Decisions someone must take
 
@@ -1046,11 +1052,7 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **The import name** | Fixed by the spine (knowledge-packs:AD-2): `pyforge_knowledge_packs`, a top-level package outside the estate's `pyforge` namespace. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | Closed: the estate's checks that count its `pyforge-<station>` packages read `src/shared/packages/` alone, so none reads the product's folder (read in the tree on 2026-12-25) | Nobody | Blocks nothing |
 | **The PyPI project and its publisher** (ruling 17) | Register `pyforge-knowledge-packs`, with a publisher entry and an environment for this product alone (T3) | A name that PyPI refuses, or that someone takes first, changes the package's name | Operator | The first release |
 | **Watched harness sessions** (rulings 18 and 24) | The operator asks for each, on Claude Code, Cursor and Antigravity (Story 62.3) | Without the three records release Keep is not published | Operator | Release Keep |
-| **Harness evidence at release Keep** | Either move `E12` lines 1 and 3 into release Keep, or say outside only what Keep's three records show | `E12` ships in release Prove, while ruling 23 offers the product outside with Keep and the press release names three harnesses | Operator | Release Keep |
-| **A time budget for `check`** | Under 5 seconds on a repository whose lock is 5 MB, on the slowest supported runner (the test design's proposal) | A budget that is not met holds release Keep | Operator | Release Keep |
 | **The test lanes and the estate's local gate** | A workflow of the product's own, with a path filter on the folder, starts them; steward says how the estate's local gate learns of them | Until then the local gate runs none of them | Steward | Blocks no release |
-| **A second maintainer** (press release) | Name one, or say on the product's first page that one person carries it | One person carries six readers and every release | Operator | Release Keep |
-| **Five interviews** (press release) | Ask five teams that keep such notes, or count release Keep as the first of them | The product may answer a problem that few have | Analyst, on the operator's ask | Release Keep |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
 | **A measure for the upstream watch** | None yet. A candidate: days between an upstream release of a pinned tool and the day a record or a known gap accounts for it | Ruling 12 puts the watch in the product, and only OKR-2 moves when it ships | Product manager, with the operator | Release Prove |
 | **Supported Python versions and systems** | Fixed by the spine (knowledge-packs:AD-2), as [Supported](#supported) proposed | Closed: a wide range costs test lanes | Nobody | Blocks nothing |

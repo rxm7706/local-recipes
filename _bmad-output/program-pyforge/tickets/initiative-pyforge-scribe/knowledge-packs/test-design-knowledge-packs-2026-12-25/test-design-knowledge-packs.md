@@ -46,8 +46,8 @@ each in code, and keep it closed: **every way to reach exit 0 without judging a 
 | Harness command lines move | Read on one day (T4) | Keep needs none; the proof's adapter is tested on recorded transcripts |
 | Parse time of a large lock | This repository's `pixi.lock` took 0.4 s with PyYAML's C loader and 2.6 s without (measured 2026-12-25) | A budget test on a generated lock, and the spine asks for the C loader where it exists |
 
-**Gap for the spine or PRD.** Neither states a time budget for `check`. *Proposed:* under 5 seconds on a repository
-whose lock is 5 MB, on the slowest supported runner.
+**The time budget,** ruled (ruling 38): `check` ends in under 5 seconds on a repository whose lock is 5 MB, on the
+slowest supported runner. Story 70.1 tests it.
 
 ## Risk register
 
@@ -134,8 +134,8 @@ All P0. None may exit 0.
 
 ### Green that judges nothing, by design
 
-These runs exit 0 and judge no pin. Each needs a test that compares the last line whole, so that a reader of the run
-is told so.
+These runs exit 0, and a reader could take their green to mean more than it does: no pin was judged, or a
+difference was accepted. Each needs a test that compares the last line whole.
 
 | Run | Expected last line |
 |---|---|

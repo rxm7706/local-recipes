@@ -351,11 +351,11 @@ was rewritten here, and the operator accepted both rewritten sentences (ruling 2
 | Question | Who | By when |
 |---|---|---|
 | Is the name `pyforge-knowledge-packs` clear to use? No trademark register, domain or web page was searched, and a project named `pyforge` stands on PyPI | Operator | Before the first release |
-| Will five teams that keep such notes say they want a red pull request? | Analyst | Before the first release |
+| Will five teams that keep such notes say they want a red pull request? | Analyst | Release Keep counts as the first of the five asks (ruling 41) |
 | Who runs the Copilot and Devin sessions, on whose accounts, and when? | Operator (ruling 18 says the operator, or someone the operator names; ruling 24 sets no day) | Not set; blocks no release |
 | Does the proof hold against a session that reads outside its copy? | Architect | Answered: knowledge-packs:AD-19 |
 | Which readers ship in the first release, and how does a general reader choose one row of a list? | Architect | Answered: knowledge-packs:AD-6 |
-| Who is the second maintainer? | Operator | Before the first release |
+| Who is the second maintainer? | Operator | Answered: none; the product's first page says one person carries it (ruling 40) |
 | Where does the public source stand after the cutover? | Operator | Before the root of record moves |
 
 ## Assumptions

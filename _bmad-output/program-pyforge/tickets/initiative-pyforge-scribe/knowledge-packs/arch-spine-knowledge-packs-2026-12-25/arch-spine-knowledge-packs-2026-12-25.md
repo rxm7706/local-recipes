@@ -593,7 +593,9 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **Binds:** E07.
 - **Rule:** the skill is a folder inside the package, `pyforge-knowledge-packs/SKILL.md`, in the form of the Agent
   Skills specification. The `skill` command lays it into the skills root, with an entry in each link folder. Its
-  `metadata` holds the release that laid it and no `knowledge-pack` key, so no command counts it as a pack. The check
+  `metadata` holds the release that laid it and no `knowledge-pack` key, so no command counts it as a pack. Its
+  entries follow knowledge-packs:AD-9; in `copy` mode the command replaces its own copy, known by that release. A
+  folder of the skill's name with no release, in the skills root or a link folder, is left, and nothing is written. The check
   adds the note `skill-older`, with the command that lays it again, when the laid skill is of an older release than
   the installed product.
 
@@ -679,8 +681,8 @@ Written as far as is known today, so that no release starts unplanned. Each rele
 - **Binds:** E12.
 - **Rule:** the table of knowledge-packs:AD-11 is one TOML file in the package: for each harness its name, folder,
   vendor page and the day it was read, and the evidence files of this release. An **evidence file** is a Markdown file
-  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by`, `level`, `commit` and `result` (`seen` or
-  `measured`). A `measured` file also holds `proofs`: the rows of a run that the release's maintainers made, copied
+  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by`, `level` (`seen` or `measured`), `commit`
+  and `result` (`pass` or `fail`); a file whose `result` is not `pass` raises no level. A `measured` file also holds `proofs`: the rows of a run that the release's maintainers made, copied
   as written; without them the release build fails. A row in an adopter's `proofs-file` changes nothing in this
   table. A harness with no file stands at `documented`. A row's level is computed
   from what it names, never written by hand. A row whose vendor page was read more than 90 days ago, counted on the day

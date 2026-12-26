@@ -117,9 +117,9 @@ check: 2 findings, 1 note. Exit 1.
 check: 1 item could not be judged, so this run is incomplete; 2 findings. Exit 2.
 ```
 
-A run that judges versions and finds no pin to judge takes the third form, with the reason in brackets: drafts, no
-packs, or pins not held.
-A run that exits 0 while a known gap holds takes the second form and never says that all versions agree. It never
+A run that judges versions, exits 0 and finds no pin to judge takes the third form. Its brackets say `no packs`, or
+each reason that applies with its count: the drafts, then the pins not held.
+A run that judges versions, exits 0 and holds a known gap takes the second form and never says that all versions agree. It never
 says "your packs are up to date" or "correct". Agreement of versions is all that green means.
 
 **Colour** on a terminal only, and only on the level word: red for `FINDING`, yellow for `CANNOT`, dim for `note`.
@@ -192,7 +192,7 @@ table says `page refresh` and the config sets `refresh-page`, the line names tha
 | `retired-mark` | the snapshot uses `<mark>`, which this repository retired. | Use a current mark |
 | `pack-toml-invalid` | `pack.toml` cannot be read: `<why>`. | Correct `pack.toml` |
 | `link-missing` | `<link folder>` has no entry for this pack. | `links` |
-| `link-broken` | `<path>` is not a pack's link or copy. | `links`; if it is a folder of your own, move it |
+| `link-broken` | `<path>` is not a pack's link or copy. | `links`; if it is a file or folder of your own, move it |
 | `copy-stale` | the copy in `<folder>` differs from the pack. | `links` |
 
 ### Packs, config and repository
@@ -231,8 +231,8 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | `init` and a config exists | a config exists at `<path>`; nothing was written. Edit it, or remove it and run `init` again. |
 | `new` and the pack exists | a pack named `<name>` exists; nothing was written. Pass `--name`, or edit that pack. |
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
-| `--name` that the specification's name rule refuses | `<name>` cannot name a pack; nothing was written. Pass at most 64 lower-case letters, digits and hyphens. |
-| `--snapshot` that holds a folder or `..` | `<file>` is not a file name; nothing was written. Pass a name without a folder. |
+| `--name` that the specification's name rule refuses | `<name>` cannot name a pack; nothing was written. Pass at most 64 lower-case letters, digits and hyphens, with no hyphen first, last or twice in a row. |
+| `--snapshot` that holds a folder or `..`, or a name `new` lays itself | `<file>` cannot name a snapshot; nothing was written. Pass a file name that `new` does not write itself. |
 | `refresh` and a name that is no pack | `<name>` is no pack under the skills root. Give the name of a pack. |
 | `page` and a name that is no page | `<name>` is no page of this release; pass one of `<names>`. |
 | `skill` and a folder of its name that the product did not lay | `<path>` is not the product's skill; nothing was written. Move it, then run `skill` again. |

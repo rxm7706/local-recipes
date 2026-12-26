@@ -21,7 +21,7 @@ The wheel, installed outside this repository's environment, runs `check` on a co
 
 ## Requirements
 
-Verify: In a copy of this repository a person writes a config and one pack for each of the estate's six kinds of source, each with a held pin, the rule `equal` and a record that names a version the source does not hold: `pixi-lock` on `pixi.lock` for the package `conda-forge-pinning`; `toml-key` on `pixi.toml` at `feature.cfe-tasks.activation.env.CFE_CONDA_SMITHY_SPEC`, a requirement; `json-key` on `skills-lock.json` at `skills.bmad.ref`; `toml-key` on `docs/governance/bmad-module-set.toml` at `source[name=skf].ref`; `json-key` on `.claude/settings.json` at `extraKnownMarketplaces.egm.source.ref`; and `yaml-key` on `conda_build_config.yaml` at `python_min[0]`. Then `check` exits 1 and prints `pin-moved` for each of the six, with the version held and the place it was read. A signed record, a file in the folder's `gates/records/` with `commit`, `date`, `by` and `result` in its frontmatter, holds the commit, the date, the config, the packs, each command and its output and the six comparisons: three against what the estate's one currency test reads, three against the files themselves. The rehearsal passes when all six agree; a difference leaves the Story unfinished and goes to the operator.
+Verify: In a copy of this repository an agent session writes a config and one pack for each of the estate's six kinds of source, each with a held pin, the rule `equal` and a record that names a version the source does not hold: `pixi-lock` on `pixi.lock` for the package `conda-forge-pinning`; `toml-key` on `pixi.toml` at `feature.cfe-tasks.activation.env.CFE_CONDA_SMITHY_SPEC`, a requirement; `json-key` on `skills-lock.json` at `skills.bmad.ref`; `toml-key` on `docs/governance/bmad-module-set.toml` at `source[name=skf].ref`; `json-key` on `.claude/settings.json` at `extraKnownMarketplaces.egm.source.ref`; and `yaml-key` on `conda_build_config.yaml` at `python_min[0]`. Then `check` exits 1 and prints `pin-moved` for each of the six, with the version held and the place it was read. A signed record, the file `gates/records/rehearsal.md` in the folder, with `commit`, `date`, `by` and `result` in its frontmatter, where `by` names the operator, who read the six comparisons and signed, holds the commit, the date, the config, the packs, each command and its output and the six comparisons: three against what the estate's one currency test reads, three against the files themselves. The rehearsal passes when all six agree; a difference leaves the Story unfinished and goes to the operator.
 
 ## References
 
@@ -33,4 +33,4 @@ Verify: In a copy of this repository a person writes a config and one pack for e
 
 ## Notes
 
-- Unknown: The operator: who writes the config and packs, compares the six kinds of source and signs the record?
+- Unknown: The operator reads the six comparisons and signs the record.

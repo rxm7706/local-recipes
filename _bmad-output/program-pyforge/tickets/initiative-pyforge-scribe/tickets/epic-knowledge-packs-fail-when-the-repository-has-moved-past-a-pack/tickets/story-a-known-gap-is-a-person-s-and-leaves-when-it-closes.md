@@ -21,7 +21,7 @@ Gaps with reason and date, excusing only sightings that hold their `tree`, every
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The config's bytes are equal before and after `check` and `links` on a fixture with a gap; a matched gap turns that sighting's finding into a note and another version is still judged; a closed gap is exit 1 with `gap-closed`; a gap of a pin that cannot be judged says so; green and red runs both print every gap.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The config's bytes are equal before and after `check` and `links` on a fixture with a gap; a matched gap turns that sighting's finding into a note and another version is still judged; a closed gap is exit 1 with `gap-closed`; a gap of a pin that cannot be judged says so; green and red runs both print every gap; on a green run with an accepted gap the whole last line is the design system's form for it, and does not say that all versions agree.
 
 ## References
 
