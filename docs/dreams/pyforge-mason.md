@@ -75,7 +75,7 @@ mason environment lock                        # conflicting worlds -> one lockfi
   D-records) → architecture (16 ADs) → epics (5 epics / 38 stories). Spec:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md`.
 - **2026-08-02** — a same-day sibling Dream,
-  [[pyforge-mason-recipe-validator]], proposed a native ~50-rule linting engine
+  pyforge-mason-recipe-validator, proposed a native ~50-rule linting engine
   inside Mason. It was retired the day it was created: D-1 had already decided
   this exact question (wrap, don't fork), and Mason's own Story 2.5/2.8 already
   cover CFE-verbatim validate/optimize/scan. No scope was lost — the seam
@@ -84,7 +84,7 @@ mason environment lock                        # conflicting worlds -> one lockfi
 ## Related but out of scope
 
 Mason is also the station registered to eventually repackage
-[[presenton-pixi-image]] (an air-gapped, conda-native rebuild of the Presenton
+presenton-pixi-image (an air-gapped, conda-native rebuild of the Presenton
 AI deck-generation app for OpenShift) — that Dream stays archived separately
 (blocked on its own unresolved Phase-0 decision gate) and shares no
 architecture, code, or timeline with the `mason` CLI described above. **This
@@ -102,7 +102,7 @@ blocked-status were deliberately left untouched.
   environment lockfile binding, and the seam-holds proof + closing retro.
 - Multi-ecosystem autotick + scaffolders (CRAN/npm/cargo) — explicitly out of
   v1 (PRD non-goals); the factory is still Python-first
-  ([[packaging-factory]]'s standing frontier).
+  (packaging-factory's standing frontier).
 - The smart test extractor; the static dependency-version checker — named in
   the origin Dream, deferred past v1.
 - The standalone question: `mason recipe` is inert without a co-located craft
@@ -112,11 +112,11 @@ blocked-status were deliberately left untouched.
 
 ## Kinships
 
-[[pyforge-charter]] (§5, the station's charter) · [[packaging-factory]] (the
+[[pyforge-charter]] (§5, the station's charter) · packaging-factory (the
 practice he tends) · [[pyforge-atlas]] (maps before he builds; the rebuild
 cautionary tale) · [[pyforge-warden]] (judges what he ships) ·
-[[fleet-stewardship]] (the estate, tended with Doctor) ·
-[[enterprise-airgap]] (every artifact must resolve behind a firewall) ·
+fleet-stewardship (the estate, tended with Doctor) ·
+enterprise-airgap (every artifact must resolve behind a firewall) ·
 **steward Epic 44** (the python-foundry cutover carries two of Mason's own capabilities:
 `fnd:CAP-3` → S-44.6 *"CFE comes home"* and `fnd:CAP-6` → S-44.9 *"Mason submits to
 conda-forge"* — both carry Mason's Rule 1/2 ACs, both read `blocked`, and mason's chain
@@ -130,9 +130,9 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   PRD → architecture → 5 epics / 38 stories) and its D-1 seam decision.
 - **2026-08-02** — first implementation slice shipped: Epic 1 Stories 1.1–1.4
   (workspace scaffold, CLI shell, error taxonomy, output contract) — 4/38
-  stories done. Same day, the [[pyforge-mason-recipe-validator]] sibling Dream
+  stories done. Same day, the pyforge-mason-recipe-validator sibling Dream
   was authored and retired as a direct conflict with D-1, and
-  [[presenton-pixi-image]] was archived separately (blocked, not absorbed —
+  presenton-pixi-image was archived separately (blocked, not absorbed —
   it is genuinely unrelated subject matter to this Dream). Dream refreshed to
   current state.
 - **2026-08-26** — **realized.** The station is complete per the fleet ledger
@@ -1088,7 +1088,7 @@ answered (see Realization log) — the next step was a Spec — now in place; th
 ### Kinships
 
 [[pyforge-mason]] (the D-1 decision this Dream reopens, for CFE only — not for Mason itself) ·
-[[packaging-factory]] (the practice CFE has always served; this Dream rebuilds the tool, not
+packaging-factory (the practice CFE has always served; this Dream rebuilds the tool, not
 the practice) · [[pyforge-atlas]] (the rebuild-with-no-migration cautionary tale this Dream is
 structured specifically to not repeat).
 
@@ -1163,7 +1163,7 @@ next person to notice the directory does not re-litigate a settled rejection.
 
 ### Kinships
 
-[[packaging-factory]] (the practice) · [[enterprise-airgap]] (the class of
+packaging-factory (the practice) · enterprise-airgap (the class of
 license constraint that decides what may be mirrored at all).
 
 ### Realization log
@@ -1198,7 +1198,7 @@ effort was not.
 
 ### Kinships
 
-[[packaging-factory]] (the practice) · [[pyforge-mason]] (the station).
+packaging-factory (the practice) · [[pyforge-mason]] (the station).
 Spec: `docs/specs/db-gpt-conda-forge.md` (TERMINAL — do not re-run BMAD on it).
 
 ### Realization log
@@ -1261,13 +1261,13 @@ engine, no recurring pain from lacking one.
 | Celery + Redis, django-health-check | **Omitted, no target** | No background-job or health-check need identified beyond what Doctor's own fleet-health role already covers differently. |
 | structlog/django-structlog + OpenTelemetry | **Omitted, no target** | This repo has its own structured-logging conventions already, unrelated to Django specifically. |
 | pytest + behave-django, Ruff/MyPy/pre-commit | **Already this repo's own convention** | Not something to port — pytest + Ruff + pre-commit discipline already applies repo-wide, Django-backed or not. |
-| Dockerfile + Helm + Harness CD | **Omitted, no target** | See [[pixi-container-image]] and [[reusable-cicd-workflows]] — no containers, no Harness. |
+| Dockerfile + Helm + Harness CD | **Omitted, no target** | See pixi-container-image and reusable-cicd-workflows — no containers, no Harness. |
 
 ### Kinships
 
 [[pyforge-steward]] (owns the one real Django surface this Dream would draw its actual local
-precedent from, not the source's own FreeMarker sample app) · [[pixi-container-image]] and
-[[reusable-cicd-workflows]] (siblings sharing the same "no current target" disposition) ·
+precedent from, not the source's own FreeMarker sample app) · pixi-container-image and
+reusable-cicd-workflows (siblings sharing the same "no current target" disposition) ·
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed)
 
 ### Realization log
@@ -1277,7 +1277,7 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
   (Steward's dashboard, Story 9.1+), not a recurring scaffolding pain. Kept intentionally thin;
   noted that Steward's own `middleware.py`/`declarations.py` design is the real local reference a
   second Django surface should copy, not this source dream's FreeMarker tooling.
-- **2026-08-14** — **Activation trigger recorded (operator direction):** the Django/Langflow/DB-GPT family is to build on a cookiecutter-django Django service WITH FastAPI integration **based on this dream** — the engines joining as pluggable Django applications ([[langflow-django-plugin]] / [[db-gpt-django-plugin]]), on PostgreSQL + Redis + Kubernetes. This is the concrete second-Django-surface signal this dream's own Constraint was waiting for, affirmed by the operator rather than inferred. Stays `dreamt` only until the family's subject project is named; at that intake this dream is the basis and should be spec'd with (not after) the family.
+- **2026-08-14** — **Activation trigger recorded (operator direction):** the Django/Langflow/DB-GPT family is to build on a cookiecutter-django Django service WITH FastAPI integration **based on this dream** — the engines joining as pluggable Django applications (langflow-django-plugin / db-gpt-django-plugin), on PostgreSQL + Redis + Kubernetes. This is the concrete second-Django-surface signal this dream's own Constraint was waiting for, affirmed by the operator rather than inferred. Stays `dreamt` only until the family's subject project is named; at that intake this dream is the basis and should be spec'd with (not after) the family.
 - **2026-08-14** — **Air-gapped realization requirements (operator, from the source original
   django-accelerator-framework.md):** the source accelerator treats the private network as ground
   truth — Artifactory coordinates are first-class template substitutions stamped into
@@ -1299,7 +1299,7 @@ precedent from, not the source's own FreeMarker sample app) · [[pixi-container-
   django-health-check endpoints wired to K8s liveness/readiness probes, Celery's Redis broker
   in-cluster. Python 3.14 compatibility is orthogonal but constrains which mirrored package
   versions the template may pin.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 - **2026-08-14** — Spec authored (spec-django-accelerator-framework, pyforge-mason) closing the "spec'd with the family" obligation: CAP-1 = the accelerator contract (first realization: python-agent-platform's src/platform render, Story 10.1; second reference: steward's dashboard); CAP-2 = the templating engine, explicitly parked on the dream's own third-surface trigger.
 - **2026-09-09** — **Archived, absorbed** (operator ruling,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
@@ -1368,7 +1368,7 @@ realized as recurring waves, never finished.
 - **2026-06 → 07** — waves B–F shipped; the 12-PR remediation batch (G31–G34)
   became the workflow's worked example.
 - **2026-07-23** — Dream retro-seeded; engines live as timeless workflow specs
-  (legacy tier), powered by [[packaging-factory]] intelligence from [[pyforge-atlas]].
+  (legacy tier), powered by packaging-factory intelligence from [[pyforge-atlas]].
 - **2026-09-09 (realization-gate re-read)** — `realized` **holds**, with a dated dormancy note
   (operator ruling,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`
@@ -1469,22 +1469,22 @@ because a real gap exists.
 Left thin — no scoped feature, because the premise (an org needing to lock its own custom Python
 distributable to a private channel) doesn't hold here:
 
-- IF this repo (or a future enterprise deployment of it, per [[enterprise-airgap]]) ever needs a
+- IF this repo (or a future enterprise deployment of it, per enterprise-airgap) ever needs a
   Python distribution locked to a private/mirrored channel set, the source dream's
   Conda-Constructor-based build shape is a reasonable pattern to reach for — but that's
-  [[enterprise-airgap]]'s own concern to raise if it ever becomes real, not something to
+  enterprise-airgap's own concern to raise if it ever becomes real, not something to
   pre-build here speculatively.
 
 ### What is real
 
 Nothing built or missing. `pixi` itself, installed directly per this repo's own
-[[developer-machine-bootstrap]] (also just captured, also aspirational), already serves the role
+developer-machine-bootstrap (also just captured, also aspirational), already serves the role
 a custom Miniforge distributable would serve here — one consistent way to get a working Python
 environment, for every contributor and every CI runner alike.
 
 ### Constraints
 
-- **Not to be built until a private-channel-locking need is real.** [[enterprise-airgap]] is the
+- **Not to be built until a private-channel-locking need is real.** enterprise-airgap is the
   Dream that would surface that need if it ever materializes; this Dream should not get ahead of it.
 
 ### Non-goals
@@ -1499,15 +1499,15 @@ environment, for every contributor and every CI runner alike.
 | Source feature | Disposition | Why |
 |---|---|---|
 | Custom-branded `Miniforge3_WF` installer | **Omitted, no target** | `pixi` already serves this repo's equivalent role; no private-channel-locking need exists. |
-| `construct.yaml` (Conda Constructor blueprint) | **Pattern noted, no target** | Reasonable IF a private-channel need ever materializes via [[enterprise-airgap]]; not built speculatively. |
+| `construct.yaml` (Conda Constructor blueprint) | **Pattern noted, no target** | Reasonable IF a private-channel need ever materializes via enterprise-airgap; not built speculatively. |
 | CVE-pinned package patching | **Omitted, no target** | Nothing to patch without a distributable to patch. |
 | Multi-platform build matrix (Linux x86_64/aarch64, macOS x86_64/arm64, Windows) | **Omitted, no target** | Same. |
 | Gradle build system + dual CI (Jenkins + GitHub Actions) | **Omitted, WF-infrastructure-specific** | No Jenkins presence in this repo. |
 
 ### Kinships
 
-[[enterprise-airgap]] (the Dream that would actually surface a private-channel-locking need, if
-one ever becomes real) · [[developer-machine-bootstrap]] (the sibling Dream this one's role
+enterprise-airgap (the Dream that would actually surface a private-channel-locking need, if
+one ever becomes real) · developer-machine-bootstrap (the sibling Dream this one's role
 already substantially overlaps with, via plain `pixi`) · [[pyforge-mason]] (nominal owner by the
 source label; genuinely unclaimed)
 
@@ -1517,7 +1517,7 @@ source label; genuinely unclaimed)
   Checked `pixi.toml`'s own channel declaration directly before drafting — confirmed public,
   unlocked conda-forge channels with no Artifactory-only constraint this dream's source solves
   for. Kept intentionally thin; the more honest home for this concern, if it ever becomes real, is
-  [[enterprise-airgap]], not a new standalone Dream.
+  enterprise-airgap, not a new standalone Dream.
 
 ## 2026-10-26 — The Packaging Factory (folded from packaging-factory)
 
@@ -1567,9 +1567,9 @@ This is a **perpetual** dream: realized as a running factory, never "done."
 
 ### Kinships
 
-[[pyforge-mason]] (the station that tends this practice) · [[fleet-stewardship]]
+[[pyforge-mason]] (the station that tends this practice) · fleet-stewardship
 (the estate the factory keeps) · [[pyforge-atlas]] (the intelligence that feeds it) ·
-[[conda-forge-expert-rebuild]] (the campaign over the factory's own machinery — endgame
+conda-forge-expert-rebuild (the campaign over the factory's own machinery — endgame
 declared 2026-09-09 over slices 1–2) ·
 **steward Epic 44** (the python-foundry cutover moves this practice's machinery:
 `fnd:CAP-3` → S-44.6 *"CFE comes home"* relocates the whole CFE cell to
@@ -1584,7 +1584,7 @@ D11).
   history lives in the CFE CHANGELOG, the spec archives, and git.
 - **2026-07-23** — Dream retro-seeded under the Dream-first model; roadmap
   aspirations folded in as the frontier. Chapters: [[pyforge-atlas]],
-  [[pyforge-warden]], [[fleet-stewardship]], [[upstream-discovery]].
+  [[pyforge-warden]], fleet-stewardship, upstream-discovery.
 - **2026-07-23 (gist audit)** — grounding: the SelfExplainML 36-package channel drop (third-party-channel publishing!) + the rattler-build macOS codesign-stub cross-compile trick (`docs/intake/gists/`).
 - **2026-09-09 (currency re-read)** — the practice is the **most actively exercised thing in the
   fleet**, and this Dream's own body had drifted eleven minor versions behind it. Verified live
@@ -1685,7 +1685,7 @@ mistaking the two for overlap.
 ### Kinships
 
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed until a container
-artifact exists) · [[reusable-cicd-workflows]] and [[miniforge-installer]] (siblings in the same
+artifact exists) · reusable-cicd-workflows and miniforge-installer (siblings in the same
 source org's Tier-3 batch, sharing the same "no current PyForge target" disposition)
 
 ### Realization log
@@ -1759,11 +1759,11 @@ as an internal platform service.
 
 - Presenton repackaged with conda-forge primitives (pixi-locked image,
   OpenShift-ready), passing [[pyforge-warden]]-grade dependency gates.
-- Distribution through the [[enterprise-airgap]] machinery (Artifactory
+- Distribution through the enterprise-airgap machinery (Artifactory
   routing, offline bundles).
 - Division of labor with [[pyforge-herald|deckcraft]]: presenton = the repackaged *app*;
   deckcraft = the from-primitives *pipeline*. Complementary, not competing.
-- Stations: [[packaging-factory]] (Mason) repackages; **[[pyforge-steward]]
+- Stations: packaging-factory (Mason) repackages; **[[pyforge-steward]]
   deploys and operates** the OpenShift service.
 
 ### What is real
@@ -1915,14 +1915,14 @@ to solve.
 | Two-tier reusable workflow architecture (step workflows + entry points) | **Pattern noted, no target** | Reasonable pattern IF a multi-repo estate ever exists here; premise doesn't hold today. |
 | Parallel lint/test/build/typecheck in one job | **Noted as a possible future optimization, not scoped** | No specific current CI bottleneck identified to justify building this now. |
 | `PIXI_FROZEN: true` frozen installs | **Already this repo's own convention** | Not something to port — this repo already runs pixi tasks with frozen lockfiles as standard practice. |
-| Kaniko in-cluster container builds | **Omitted, no target** | No containers ship from this repo (see [[pixi-container-image]]). |
+| Kaniko in-cluster container builds | **Omitted, no target** | No containers ship from this repo (see pixi-container-image). |
 | Prisma/Checkmarx/BlackDuck scanning, FCD governance gate, ThreadFix | **Omitted, WF-infrastructure-specific** | No equivalent enterprise scanning/governance infrastructure exists or is planned here. |
 | `vault-action`, HPOS Object Storage, Kafka-triggered Harness CD | **Omitted, WF-infrastructure-specific** | Same. |
 
 ### Kinships
 
 [[pyforge-mason]] (nominal owner by the source label; genuinely unclaimed until a multi-repo
-estate or a real CI bottleneck exists) · [[pixi-container-image]] and [[miniforge-installer]]
+estate or a real CI bottleneck exists) · pixi-container-image and miniforge-installer
 (siblings in the same source batch, same "no current PyForge target" disposition)
 
 ### Realization log
@@ -1943,13 +1943,13 @@ estate or a real CI bottleneck exists) · [[pixi-container-image]] and [[minifor
   secrets inject per-job via `vault-action` (HashiCorp Vault), the CI counterpart of `_http.py`'s
   env-vars-only rule; (3) container builds are in-cluster Kaniko (no Docker daemon) with separate
   `builder_base_image`/`runtime_base_image` inputs, both pulled from the internal registry and
-  published to Artifactory docker-local — composing with [[pixi-container-image]]'s base layer
+  published to Artifactory docker-local — composing with pixi-container-image's base layer
   and today's K8s/OCP deployment decision; (4) artifacts publish to Artifactory
   conda-local/pypi-local with checksum verification, and inter-job data moves through internal
   object storage rather than GitHub-hosted artifact storage; (5) the scanning/governance slots
   (Prisma, Checkmarx/BlackDuck, ThreadFix, FCD gate) all run against internal services — a
   PyForge equivalent would fill them with Warden's registry-perimeter gates on Artifactory
-  ([[enterprise-airgap]]'s frontier), not WF's own scanners.
+  (enterprise-airgap's frontier), not WF's own scanners.
 
 ## 2026-12-07 — Mason's converted history passes v7's rules
 

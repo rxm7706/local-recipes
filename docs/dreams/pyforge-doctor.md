@@ -678,7 +678,7 @@ forward. That dream is archived; this one is the real record.
 
 Doctor rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folded topic Dreams are archived in place with `Consolidated into [[pyforge-doctor]]` banners. Absorbed Spec folders keep pointer + memlog + companions.
 
-Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]], [[capability-effect-check]], [[chain-currency-sweep]], [[deferred-work-audit-completeness]], [[deferred-work-resolution-sweep]], [[deferred-work-visibility]], [[docs-shelf-alignment]], [[fleet-hygiene-verification-exemplar-program]], [[general-docs-consistency]], [[pixi-candidate-currency]], [[pyforge-doctor-dependency-health]], [[sibling-dreams-drift]], [[status-body-consistency]].
+Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capability-effect-check, chain-currency-sweep, deferred-work-audit-completeness, deferred-work-resolution-sweep, deferred-work-visibility, docs-shelf-alignment, fleet-hygiene-verification-exemplar-program, general-docs-consistency, pixi-candidate-currency, pyforge-doctor-dependency-health, sibling-dreams-drift, status-body-consistency.
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-16/17 folds wrote every PRD's `FR-n ← CAP-m` arrows by counting, and `fr-without-cap` (Story 25.2) could not tell — it checked that a cited number existed somewhere in an open Spec, read `FR-1.1` as `FR-1`, could not see `FR33` or `NFR-C2`, and took a wrapped prose line that opens with an id as a definition; doctor's own FR-14 and FR-15 cited the Charter's §6 instead of a capability, FR-16 had no PRD heading, and the fold cut 88 of the Spec's intent and success bullets. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it"): a requirement cites one or more defined capabilities and nothing else (`spec-one-chain-per-station` CAP-5 as amended; CHAIN-STANDARD § 12), enforced by Doctor. **For doctor:** CAP-92 — `fr-without-cap` reads every requirement definition, resolves each cite against a capability definition line in the named Spec, fails a non-CAP arrow, an unhyphenated or duplicate id and a counted run (four or more consecutive ids whose CAP number steps in lockstep while no title shares a word with its CAP), on new findings only against a baseline that only shrinks, with a title-overlap score advisory only; CAP-93 minted from FR-15 so it cites a capability; FR-14 ← CAP-9; FR-16's heading added; the cut bullets restored by script from `4d3ae19674^`. Epic 50 / Story 50.1 (`flag-exempt: detector-or-gate`), the anchor of the one-PR effort; both CAPs route `rebuild` (ruling (e)); the Epic 50 retrospective lands in the same PR.
 - **2026-10-26 (the inventory and the gate measure the retrofit as ruled) — Found:** the flag inventory at `97c8211773` read 30 runtime rows where the checked-in reports read 49, because Doctor's join lets the last citing story win and steward Story 111.1 cites `CAP-1..CAP-168` with a planning Surface; it also admitted a blocked story's Surface, so an unbuilt capability read runtime; and the gate's `flag-pre-rule` warned on 840 specs, 826 of them done, where scope ruling 3 names the warned population as stories already in backlog. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended — R4 an exempt `flag-infrastructure` retrofit story covers the flag platform's capability, R6 the warning covers live pre-rule specs only, R8 the join fix is in scope). **For doctor:** a citations join that keeps every citing story (the caller-reach join unchanged), the inventory joining landed stories only and keeping the best class, the warning narrowed to live specs, and the roster's `flag_retrofit_cover_exemptions` read as a capability's cover. Epic 51 / Story 51.1, a fix built in the one-PR retrofit effort; no doctor CAP minted.
 
@@ -1253,7 +1253,7 @@ follow a future Marshal story and repeat the identical shape.
 Doctor already reports staleness for everything else this fleet depends on — feedstocks
 behind upstream, dependency floors behind CVE fixes, artifacts behind their own baseline.
 An operator finds out only by noticing — the way this Dream's own sibling,
-[[bmad-method-core-upgrade]], got captured: because the user happened to remember to
+bmad-method-core-upgrade, got captured: because the user happened to remember to
 check.
 
 
@@ -1269,18 +1269,18 @@ class of drift visible on its own, the next time it happens.
   block — a `warn`, never a `fail` (matches the PRD's own "an incomplete axis gathers as
   `incomplete`, never overstates confidence" discipline; a version-drift Finding is
   informational, not a build-breaking gate).
-- Feeds [[bmad-method-core-upgrade]] as an input signal an operator can act on, but does not
+- Feeds bmad-method-core-upgrade as an input signal an operator can act on, but does not
   itself trigger anything — Doctor never mutates state (PRD Non-Goals: "No auto-remediation
   actuator in v1... Doctor never opens PRs, patches files, or mutates any state").
 
 ### Constraints
 
 - **Read-only, always.** This Dream reports; it never runs `npx bmad-method install` or
-  touches `_bmad/**` — that is [[bmad-method-core-upgrade]]'s (owner: steward) territory
+  touches `_bmad/**` — that is bmad-method-core-upgrade's (owner: steward) territory
   entirely. Mirrors the detect/fix split Epic 8 already established for doctor's own
   deferred-work backlog (`pyforge.doctor` stays read-only by construction; any actuator is a
   sibling script outside the package).
-- **Do not duplicate [[bmad-method-core-upgrade]]'s own pre-flight diff.** That Dream may
+- **Do not duplicate bmad-method-core-upgrade's own pre-flight diff.** That Dream may
   still perform its own dry-run diff immediately before an apply — this Dream's job is the
   AMBIENT, continuously-refreshed signal an operator sees without running anything, not the
   upgrade tool's own safety check.
@@ -1289,7 +1289,7 @@ class of drift visible on its own, the next time it happens.
 
 - Not applying, merging, or reconciling anything — see Constraints.
 - Not deciding which currently-unexercised BMAD modules to keep or drop
-  ([[one-front-door]]'s own open question).
+  (one-front-door's own open question).
 - Not a general "any dependency is behind" detector — this Dream is specifically about
   BMAD-METHOD's own installed core, because it is a special case (an installed *governance*
   layer with local customizations to protect, not an ordinary pinned dependency) that the
@@ -1297,15 +1297,15 @@ class of drift visible on its own, the next time it happens.
 
 ### Kinships
 
-[[bmad-method-core-upgrade]] (owner: steward, split off the same day — the apply half of
+bmad-method-core-upgrade (owner: steward, split off the same day — the apply half of
 what was originally one unowned Dream; this Dream is its detection half) ·
-[[bmad-module-provisioning]] (realized; the Constraint whose amendment made the split
+bmad-module-provisioning (realized; the Constraint whose amendment made the split
 possible) · [[pyforge-doctor]] (the station; FR-12's `adoption-stage` wiring is this
 Dream's direct precedent for "new read-only Source, same Finding shape").
 
 ### Realization log
 
-- **2026-08-15** — Dream captured, split off [[bmad-method-core-upgrade]]. That Dream was
+- **2026-08-15** — Dream captured, split off bmad-method-core-upgrade. That Dream was
   originally one unowned capability spanning both "detect drift" and "apply an upgrade."
   Investigation into resolving its ownership (prompted by the dashboard's ACCOUNTABILITY
   gate refusing to publish over its `unassigned` owner) found the two halves belong to
@@ -1351,7 +1351,7 @@ key reaches code through the citing story's `Surface:` line in the owning statio
 in the initiative ticket. Nothing new is parsed that the fleet does not already parse.
 
 Naming the key in the Dream is not ceremony. This station shipped
-[[sibling-dreams-drift]] against a join (`title:`) the estate does not share, and the
+sibling-dreams-drift against a join (`title:`) the estate does not share, and the
 detector has been structurally incapable of a finding since the day it merged. The
 lesson is written into this Dream's Constraints: **the join must be proven against live
 data, not a fixture, before the first story closes.**
@@ -1374,7 +1374,7 @@ data, not a fixture, before the first story closes.**
   current `verified:` line produces nothing at all.
 - **It fails open, loudly.** When a station's `tickets.toml` cannot be parsed, or a surface
   path no longer exists, the check says *that* — it never renders "could not look" as
-  "looked and agreed" (the second lesson [[sibling-dreams-drift]] paid for).
+  "looked and agreed" (the second lesson sibling-dreams-drift paid for).
 
 ### Constraints / Non-goals
 
@@ -1401,11 +1401,11 @@ data, not a fixture, before the first story closes.**
 
 [[pyforge-unifying-strategy]] (the criterion's home — steward Story 49.2 mints it there;
 this Dream is the implementation half the 2026-09-09 batch relayed to doctor, § 2.3 C8) ·
-[[intelligence-hub]] (the re-home: Epic 49's gate moves to `hub:CAP-*` Guards once that
+intelligence-hub (the re-home: Epic 49's gate moves to `hub:CAP-*` Guards once that
 Spec is `ready`; a doctor-side Spec makes that a pointer change rather than a migration) ·
-[[sibling-dreams-drift]] (the shape — ambient, warn-only, fail-open, one new Source, one
+sibling-dreams-drift (the shape — ambient, warn-only, fail-open, one new Source, one
 capability — and the cautionary tale about picking a join key nobody shares) ·
-[[marshal-token-economy]] (the motivating pathology in its purest form: 24 of 24 stories
+marshal-token-economy (the motivating pathology in its purest form: 24 of 24 stories
 `done`, every layer off) · [[pyforge-doctor]] (the station; `bmad_method.py:9-20` is
 doctor's own written precedent for a dedicated module over an extension of an existing
 Source).
@@ -2019,7 +2019,7 @@ landing. That is a contract, not a patch.
 
 > **Seed Dream.** Operator asked 2026-09-14 to make the leftover-docs sweep
 > repeatable as Dream → Spec → stories, not a chat cleanup. This is the
-> **residue** of [[general-docs-consistency]] after Epic 22 shipped — not a
+> **residue** of general-docs-consistency after Epic 22 shipped — not a
 > reopen of that realized campaign. Scribe recall the same morning
 > (`scribe recall "general documentation Diátaxis docs alignment shelf fold"
 > --mode planning`) → **no grounded answer** beyond the shipped Spec.
@@ -2027,7 +2027,7 @@ landing. That is a contract, not a patch.
 ### The Dream
 
 The general-facing documentation layer has **one home per fact**, in the
-Diátaxis-adapted tree [[general-docs-consistency]] already designed
+Diátaxis-adapted tree general-docs-consistency already designed
 (`docs/MAP.md`, tutorials / how-to / reference / explanation). Related pages
 fold into that one page. `AGENTS.md`, `CLAUDE.md`, `README.md`, and station
 `SKILL.md`s are **indexes and wielding notes** — they point, they do not
@@ -2041,7 +2041,7 @@ MAP. The routing is a **repeatable capability**, not a one-session canvas.
 
 ### Why this is a sibling, not a reopen
 
-[[general-docs-consistency]] is `realized`. Epic 22 (Stories 22.1–22.6) fixed
+general-docs-consistency is `realized`. Epic 22 (Stories 22.1–22.6) fixed
 identity contradictions, shipped `general_docs_consistency`, designed the
 map, populated tutorials/how-to, and repointed entry files. Its Spec
 `spec-general-docs-consistency` is `shipped`.
@@ -2066,7 +2066,7 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 - Intake dumps have **no** per-file `status:` / `disposition:`.
   `docs/intake/README.md` and `docs/intake/gists/INDEX.md` are the ledgers.
   Open folders named there: `agentic-sdlc/` (feeds pitched
-  [[agentic-sdlc-autonomy]]), `jira-github-projects-sync/` (Dream
+  agentic-sdlc-autonomy), `jira-github-projects-sync/` (Dream
   `specified`), `secure-live-dashboards/` (Dream `specified` — intake is
   leftover).
 - Marshal `development-guide.md` says it is **for humans**; agents should
@@ -2080,7 +2080,7 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
   plus the `docs/reference/enterprise-deployment.md` stub.
 - `docs/dashboard/` is a **publish root**, not a quadrant. The live tree is
   already `docs/dashboard/kedro-viz/` (generated Pages upload). Vizro is a
-  different product ([[secure-live-dashboards]]). Do not rename kedro-viz
+  different product (secure-live-dashboards). Do not rename kedro-viz
   to vizro.
 - Operator pass-2 rule, accepted in the shelf-sweep canvas: **one owner per
   fact, in `docs/`**. Fold clusters, not thirty one-off moves.
@@ -2117,14 +2117,14 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 
 ### Kinships
 
-- [[general-docs-consistency]] — parent; realized; this is the residue.
-- [[bmad-output-hygiene]] — archived; same class of leftover
+- general-docs-consistency — parent; realized; this is the residue.
+- bmad-output-hygiene — archived; same class of leftover
   `_bmad-output/` debris, already campaigned once.
-- [[secure-live-dashboards]] — specified; owns the Vizro pattern, not
+- secure-live-dashboards — specified; owns the Vizro pattern, not
   the kedro-viz publish tree.
-- [[jira-github-projects-sync]] — specified; owns that intake folder
+- jira-github-projects-sync — specified; owns that intake folder
   until the operator decision.
-- [[enterprise-airgap]] — realized; air-gap fold must not invent a
+- enterprise-airgap — realized; air-gap fold must not invent a
   second contract.
 - [[pyforge-marshal]] — brownfield binders live under its planning tree.
 - [[pyforge-doctor]] — owning station; detector half.
@@ -2600,7 +2600,7 @@ Dream already scoped in its first finding.
   marshal brownfield binders that tell humans and agents to read different
   pages, and air-gap / getting-started facts still copied in three places.
   That residue is **not a reopen of CAP-1..6**. It is the next campaign, seeded
-  as [[docs-shelf-alignment]] (`docs/dreams/docs-shelf-alignment.md`, Spec
+  as docs-shelf-alignment (`docs/dreams/docs-shelf-alignment.md`, Spec
   `spec-docs-shelf-alignment`, `draft`). This Dream stays `realized` — the
   first campaign ran. The sibling owns fold, sunset-by-status, dual-audience
   indexes, and the repeatable check that the shelf does not grow back.
@@ -2655,7 +2655,7 @@ boundary — which is why this stays one Dream, not two.
   checked yet — the honest default, not a guess dressed as one).
 - Re-checking a `blocked` disposition is cheap because the trigger condition is named, not
   because someone remembers to look — the same "re-derive, don't decay" discipline
-  [[chain-currency-sweep]] applies to planning-spine artifacts, applied here to a dependency
+  chain-currency-sweep applies to planning-spine artifacts, applied here to a dependency
   ledger instead.
 - A `blocked` disposition that shares a root cause across multiple packages (the
   `conda-recipe-manager` `click==8.2.1` pin blocks `headroom-ai` *and* the entire `dbt-*`
@@ -2669,7 +2669,7 @@ boundary — which is why this stays one Dream, not two.
   version conflict) — the fix path differs (wait vs. an upstream feedstock PR).
 - The canonical upgrade command's exclude list and this Dream's `deliberate` bucket are the same
   list, checked against each other — an exclude with no reason, or a real block missing from the
-  excludes, is the kind of drift [[chain-currency-sweep]] exists to catch elsewhere.
+  excludes, is the kind of drift chain-currency-sweep exists to catch elsewhere.
 
 ### What is real
 
@@ -3094,7 +3094,7 @@ recipe's own `cfe-on-conda-forge-status`:
 |---|---|---|
 | BMAD suite tooling | `bmad-builder`, `bmad-creative-intelligence-suite`, `bmad-dashboard`, `bmad-method-test-architecture-enterprise`, `bmad-module-skill-forge`, `bmad-module-template`, `bmad-utility-skills`, `mybmad-dashboard` (WDS retired 2026-09-05) | `pending-approval-on-conda-forge` |
 | BMAD suite tooling | `bmad-labs-skills`, `bmad-loop`, `bmad-manticore` | `pending-submission-to-conda-forge` |
-| Token-economy instruments (§ see "What is real" above / [[marshal-token-economy]]) | `caveman` | `pending-submission-to-conda-forge` |
+| Token-economy instruments (§ see "What is real" above / marshal-token-economy) | `caveman` | `pending-submission-to-conda-forge` |
 | Token-economy instruments | `codegraph` | `pending-approval-on-conda-forge` |
 | MCP tooling | `fastmcp` | `confirmed-on-conda-forge` — **check needed**: still resolving from SelfExplainML despite the metadata; per `pixi.toml`'s own comment, conda-forge tops out at `3.4.7` (hard-requires `mcp<2.0`) while this env pins `>=4.0.0b5` — the recipe metadata likely describes the OLD `<=3.4.7` package, not the `>=4.0` build actually locked |
 | MCP tooling | `fastmcp-slim` | no status field recorded |
@@ -3219,8 +3219,8 @@ should be is an operator call, not something this Dream decides unilaterally per
 
 ### Kinships
 
-[[chain-currency-sweep]] (the same "re-derive, don't decay" discipline, applied to a dependency
-ledger instead of a planning-spine chain) · [[pyforge-doctor-dependency-health]] (archived, but
+chain-currency-sweep (the same "re-derive, don't decay" discipline, applied to a dependency
+ledger instead of a planning-spine chain) · pyforge-doctor-dependency-health (archived, but
 the closest prior framing of "every dependency gets a tracked health disposition" — this Dream
 is narrower and repo-local rather than factory-wide)
 
@@ -3499,20 +3499,20 @@ silent across the rest of the tier. A signal that cannot demonstrate both is not
   narrative check that cries wolf gets muted, and a muted detector is worse than none.
   Each signal carries its measured precision over the live tier at the time it shipped.
 - **Not a rewriter.** It never edits prose, flips a status, or proposes replacement text.
-  Reconciliation is the [[chain-currency-sweep]] loop's job; this is its detector half.
+  Reconciliation is the chain-currency-sweep loop's job; this is its detector half.
 - **Not a replacement for `bmad-drift-check` or `dreams-hygiene`.** Vocabulary, counts and
   presence stay where they are; this adds only the narrative axis none of them own.
 
 ### Kinships
 
-[[capability-effect-check]] (minted the same day from the same pass — the two halves of
+capability-effect-check (minted the same day from the same pass — the two halves of
 "the artifact says done and the estate disagrees": that one asks whether code reaches a
 capability, this one asks whether prose agrees with a status) ·
-[[sibling-dreams-drift]] (the shape — ambient, warn-only, fail-open, one Source — and the
+sibling-dreams-drift (the shape — ambient, warn-only, fail-open, one Source — and the
 standing lesson that a detector's join must be proven against live documents before its
-story closes) · [[bmad-drift-new-artifact-shape]] (the sibling detector class this
+story closes) · bmad-drift-new-artifact-shape (the sibling detector class this
 extends: it polices frontmatter vocabulary and counts, never narrative) ·
-[[chain-currency-sweep]] (the reconciler loop that clears what this reports; detector and
+chain-currency-sweep (the reconciler loop that clears what this reports; detector and
 reconciler are the same two-layer pattern applied one tier down) ·
 [[pyforge-charter]] (CAP-2 — the Lexicon's own integrity — makes one of the six cases
 constitutional rather than cosmetic) · [[pyforge-doctor]] (the station).

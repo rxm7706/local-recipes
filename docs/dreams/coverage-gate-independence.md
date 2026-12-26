@@ -101,7 +101,7 @@ Measured 2026-09-14, not remembered:
   Dream was minted out of.
 - [[pyforge-marshal]] — the subject station; owns the package the gate ships in.
 - [[pyforge-doctor]] — holds the verdict on Marshal's row, and hosts the exemplar independence.
-- [[vocabulary-one-name-one-job]] — the sibling effort; its CAP-4 ruled `Gate`'s three senses on the
+- vocabulary-one-name-one-job — the sibling effort; its CAP-4 ruled `Gate`'s three senses on the
   same day, and this Dream is the part that a vocabulary ruling explicitly could not fix.
 
 ## Realization log

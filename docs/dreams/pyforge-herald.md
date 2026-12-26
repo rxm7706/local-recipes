@@ -13,7 +13,7 @@ Herald is the factory's **voice and visual surface**. Invisible engineering is
 failed engineering; Herald exists so nothing the factory does stays invisible.
 Not infrastructure — BMAD monorepo/multi-project machinery and cross-agent
 portability belong to [[pyforge-marshal]] (the 2026-07-23 ownership review;
-reaffirmed 2026-08-02 when [[fleet-chain-completeness]]'s orchestrated
+reaffirmed 2026-08-02 when fleet-chain-completeness's orchestrated
 regeneration machinery moved to Marshal for the same reason). Herald keeps
 the communication face only.
 
@@ -40,7 +40,7 @@ it is anyone being **told**.
 - **The deck family (Moment 1 content)** — decks live on one shared engine under `presentations/`, bound to the
   Modernist design system, with the 6-artifact export set proven repeatedly (`deck-export`). This is production-ready.
   Full orchestration detail (design-code-bridge + deckcraft + video-scripts + modernist-identity, the 9-station
-  expansion, artifact tracking, 7 capabilities) lived in `spec-herald-pitch` — [[herald-pitch]] itself is archived
+  expansion, artifact tracking, 7 capabilities) lived in `spec-herald-pitch` — herald-pitch itself is archived
   (dream-level consolidation, 2026-08-02). Their PRD/Architecture decomposition had, in fact, already run — the same
   2026-08-01 commit that produced `spec-herald-pitch` also produced `prd-pyforge-herald-2026-08-01/prd.md` and
   `architecture-herald-pitch-2026-08-01/ARCHITECTURE-SPINE.md` — so the prior wording here ("ready for... that work
@@ -67,7 +67,7 @@ it is anyone being **told**.
   with tests, and a CI lane that runs them
   (`.github/workflows/pyforge-station-tests.yml:160-182`).
 - **The stage** — the program console publishes the factory's state
-  ([[factory-console]], Marshal's ledger; in the persona ideal Herald
+  (factory-console, Marshal's ledger; in the persona ideal Herald
   proclaims from it).
 
 ## Moments 2–4 (Progress, Success, Operations)
@@ -92,7 +92,7 @@ remaining stories."* Epics 8–10 landed 47 stories — `herald progress`,
 `herald success`, `herald notice`, their three web tabs, and the local
 JSON/SQLite stores behind them. What was deliberately scaled down is the
 *triggering*: records are created by an operator running a CLI verb, not by a
-webhook. The live-backend version is [[herald-moments-2-4-live-backend]],
+webhook. The live-backend version is herald-moments-2-4-live-backend,
 whose Epic 13 is code-complete but has never run green in the estate — see
 that Dream's 2026-09-09 entry.
 
@@ -101,7 +101,7 @@ that Dream's 2026-09-09 entry.
 [[pyforge-charter]] (charter section) · [[pyforge-marshal]] (owns the
 re-scoped infrastructure and the fleet-chain regeneration machinery) ·
 [[pyforge-scribe]] (the inward voice to Herald's outward) ·
-[[factory-console]] (the stage Herald proclaims from).
+factory-console (the stage Herald proclaims from).
 
 ## Realization log
 
@@ -548,7 +548,7 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
     statically, so no browser calls the platform cross-origin.
   - A `pptxgenjs-plus` export kind writes a native `.pptx` from the Guild environment.
   **Constraints:**
-  - Git stays the archive of record ([[design-sync-loop]]), and CAP-35's downloads still build
+  - Git stays the archive of record (design-sync-loop), and CAP-35's downloads still build
     from tracked files.
   - `src/platform/` never imports `pyforge.*`.
   - There is no new package path.
@@ -654,18 +654,18 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   same day as Epic 24 (24.1..24.3); Epic 23 flips `done`. DW-FU-23-6's live half
   is an operator-run proof (it needs the credentials only a person has), so 24.3
   is minted to make that proof a one-command, recorded act rather than a memory.
-- **2026-08-02 (second pass)** — Folded [[herald-pitch]] (Moment 1 complete
+- **2026-08-02 (second pass)** — Folded herald-pitch (Moment 1 complete
   orchestration, 7 capabilities) into this Dream's narrative. Dream-level
   consolidation only — `spec-herald-pitch` and its 4 companions stay fully
   live and untouched; that Spec's own PRD/Architecture/Epics decomposition
   has not run yet, unlike Moments 2–4's chain (below), which already has.
-- **2026-08-02** — Consolidated. Folded [[herald-moments-2-4-missing-surface]]'s
+- **2026-08-02** — Consolidated. Folded herald-moments-2-4-missing-surface's
   vision into this Dream (single narrative for Herald's voice-and-visual
   scope); that Dream is now `archived` / `absorbed` — its own downstream
   chain (Spec, PRD, Architecture, Epics under
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`) stays live and
   is the active execution reference for Moments 2–4, unchanged by this
-  consolidation. [[fleet-chain-completeness]] (the orchestrated-regeneration
+  consolidation. fleet-chain-completeness (the orchestrated-regeneration
   workflow that had been filed here) was reassigned to `owner: marshal` the
   same day — it is machinery, not Herald's communication-surface scope.
 - **2026-08-02 (station-level consolidation, later the same day, corrects the two entries
@@ -688,12 +688,12 @@ re-scoped infrastructure and the fleet-chain regeneration machinery) ·
   `epic-18` roll-up row, which reads `backlog` while 18-1/18-2/18-3 are each `done` — a
   ledger roll-up defect, not outstanding work (folded into steward 48.1). **Status held at
   `realized`** for Moment 1 and the bridge. Three satellite Dreams do *not* clear the
-  realization gate and say so in their own logs this date: [[herald-moments-2-4-live-backend]]
-  (never run green), [[deck-visual-qa]] (gate has no caller) and [[pptx-deck-generation]] /
-  [[pptx-custom-shapes]] (no real deck rendered). Herald **Epic 19 — "Herald in effect"** is
+  realization gate and say so in their own logs this date: herald-moments-2-4-live-backend
+  (never run green), deck-visual-qa (gate has no caller) and pptx-deck-generation /
+  pptx-custom-shapes (no real deck rendered). Herald **Epic 19 — "Herald in effect"** is
   minted as their single vessel (fleet-readiness decision batch 2026-09-09, row C6); steward
   Epic 49 carries the index row. One boundary claim is now pending elsewhere: this Dream's
-  and the Spec's "the Guildhall is Marshal's ([[factory-console]])" cites a `superseded` Spec
+  and the Spec's "the Guildhall is Marshal's (factory-console)" cites a `superseded` Spec
   and a retired console — the referent is a Charter amendment (batch row C12), raised on
   `docs/governance/spec-pyforge-charter/.memlog.md` this date.
 - **2026-10-14 (ci surfaces on the dossier, specced) — Ruled: the tile shows the steward's answer as it was
@@ -1339,7 +1339,7 @@ memory.**
 | The Design side holds nothing newer to pull: Unity Data Stack's Infographic head and standalone are the 2026-07-25 six-section stub, body-identical to disk; the Warden project's file set is unchanged since July | DesignSync `list_files` / `get_file`, 2026-09-13, projects `0494e2b0` and `100ca8cc` |
 | `herald deck status` reports **all fifteen decks `linked: false`** — no `.herald/bridge-state.json` exists, and every README `## Design project` section predates the canonical two-line shape (DW-1-5-1) | `pixi run -e pyforge-herald herald deck status --repo-root .` |
 | `pyforge-unifying-strategy` has **no Design project** — authored repo-side 2026-08-26, never seeded | its README carries no project id; no `design/p/` link anywhere in the tree |
-| No fact in any poster cites its source, and nothing detects poster staleness: the chain-currency sweep covers planning spines, and the exemplar program names the deck/infographic family as a *purely manual* exemplar | [[chain-currency-sweep]]; [[fleet-hygiene-verification-exemplar-program]] § "narrower, purely-manual exemplars" |
+| No fact in any poster cites its source, and nothing detects poster staleness: the chain-currency sweep covers planning spines, and the exemplar program names the deck/infographic family as a *purely manual* exemplar | chain-currency-sweep; fleet-hygiene-verification-exemplar-program § "narrower, purely-manual exemplars" |
 
 ### What it looks like when real
 
@@ -1393,13 +1393,13 @@ memory.**
 ### Kinships
 
 [[pyforge-herald]] (the station — the bridge CLI, the deck family, the standard's home) ·
-[[deck-visual-qa]] (the render-to-PNG discipline this extends to the standalone poster) ·
-[[chain-currency-sweep]] (the same detector-plus-reconciler pattern, applied to presentation
-surfaces instead of planning spines) · [[fleet-hygiene-verification-exemplar-program]] (names the
+deck-visual-qa (the render-to-PNG discipline this extends to the standalone poster) ·
+chain-currency-sweep (the same detector-plus-reconciler pattern, applied to presentation
+surfaces instead of planning spines) · fleet-hygiene-verification-exemplar-program (names the
 deck/infographic family as a purely manual exemplar — this is its graduation path) ·
 [[pyforge-unifying-strategy]] (the structure, acts and length reference) · [[pyforge-warden]] (the
 density and visual-form reference) · [[pyforge-charter]] (the Genesis deck this refreshes) ·
-[[pptx-deck-generation]] (the export set the same ledger feeds in a later slice).
+pptx-deck-generation (the export set the same ledger feeds in a later slice).
 
 ### Realization log
 
@@ -1513,11 +1513,11 @@ mirrored — with git still the archive of record.
 
 ### Kinships
 
-[[deck-family-currency]] (the realized parent — the standard, the fact ledger, CAP-6; this Dream
+deck-family-currency (the realized parent — the standard, the fact ledger, CAP-6; this Dream
 finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridge and the deck family)
-· [[deck-visual-qa]] (the render gate every rebuilt surface passes) · [[pptx-deck-generation]] and
-[[pptx-custom-shapes]] (the export half the exec summary and marp sources feed) ·
-[[chain-currency-sweep]] (the same detector-plus-reconciler shape, one tier up).
+· deck-visual-qa (the render gate every rebuilt surface passes) · pptx-deck-generation and
+pptx-custom-shapes (the export half the exec summary and marp sources feed) ·
+chain-currency-sweep (the same detector-plus-reconciler shape, one tier up).
 
 ### Realization log
 
@@ -1567,7 +1567,7 @@ finishes the surfaces it deferred) · [[pyforge-herald]] (the station; the bridg
 ### The Dream
 
 Every deck this repo produces — Herald's existing HTML/React pipeline today, and a possible
-`.pptx` pipeline ([[pptx-deck-generation]]) tomorrow — passes some render check before being
+`.pptx` pipeline (pptx-deck-generation) tomorrow — passes some render check before being
 called done, but "renders without a JS exception" and "looks right" are different claims, and
 today's tooling only proves the first. This is not a hypothetical gap: it is a standing,
 already-recorded piece of feedback in this repo's own memory — "Visual output needs a
@@ -1588,7 +1588,7 @@ Splits cleanly into two pieces with different dependencies:
 - **Structural/format-specific gates** (`check_xml`'s OOXML element-ordering validation,
   `check_typst_safety`'s Typst-PDF-renderer crash-pattern detection, `audit_overflow`'s
   text-capacity estimation) — these are `.pptx`/OOXML-specific and inherit
-  [[pptx-deck-generation]]'s own open question about whether that pipeline is ever built at all.
+  pptx-deck-generation's own open question about whether that pipeline is ever built at all.
 - **`check_placeholders`** (regex scan for unedited "Click to add"/Lorem ipsum) — format-agnostic
   in principle; Herald's HTML pipeline already has its own `<image-slot>` placeholder convention
   (`presentation-deck.md`), so a similar unedited-placeholder scan could apply there too, though
@@ -1603,7 +1603,7 @@ already named in this repo's own accumulated feedback, not speculative.
 
 ### Constraints
 
-- **The visual-QA half does not require [[pptx-deck-generation]] to exist** — it should be scoped
+- **The visual-QA half does not require pptx-deck-generation to exist** — it should be scoped
   and potentially built against Herald's EXISTING HTML pipeline first, independent of that other
   Dream's own open question.
 - **The structural/format-specific gates DO require a `.pptx` pipeline** — OOXML-element-ordering
@@ -1621,16 +1621,16 @@ already named in this repo's own accumulated feedback, not speculative.
 | Source feature | Disposition | Why |
 |---|---|---|
 | `visual_qa` (render every slide to PNG for review) | **Included, independent of `.pptx`** | The one piece with a real, already-documented local gap to close — applies to Herald's existing HTML pipeline today. |
-| `check_xml` (OOXML element-ordering/choice-group validation) | **Contingent on [[pptx-deck-generation]]** | Meaningless without `.pptx`/OOXML artifacts. |
-| `check_typst_safety` (Typst-PDF-renderer crash patterns) | **Contingent on [[pptx-deck-generation]]** | This repo's own pipeline doesn't use Typst for PDF export (see `presentation-deck.md`'s own export chain); relevant only if a future `.pptx`-adjacent pipeline introduces a Typst step. |
-| `audit_overflow` (80%-capacity text estimation, autofit-aware) | **Contingent on [[pptx-custom-shapes]]** | Needs that Dream's own autofit engine to have an "AUTOFIT_OK/UNREADABLE" classification to audit against. |
+| `check_xml` (OOXML element-ordering/choice-group validation) | **Contingent on pptx-deck-generation** | Meaningless without `.pptx`/OOXML artifacts. |
+| `check_typst_safety` (Typst-PDF-renderer crash patterns) | **Contingent on pptx-deck-generation** | This repo's own pipeline doesn't use Typst for PDF export (see `presentation-deck.md`'s own export chain); relevant only if a future `.pptx`-adjacent pipeline introduces a Typst step. |
+| `audit_overflow` (80%-capacity text estimation, autofit-aware) | **Contingent on pptx-custom-shapes** | Needs that Dream's own autofit engine to have an "AUTOFIT_OK/UNREADABLE" classification to audit against. |
 | `check_placeholders` (unedited "Click to add"/Lorem ipsum scan) | **Reframed, format-agnostic in principle** | Herald's HTML pipeline has its own `<image-slot>` placeholder convention already; a similar unedited-content scan could apply there, though the exact regex/shape differs from PowerPoint's. |
 | PowerPoint AppleScript/COM native-app render backends | **Omitted, platform-specific** | Opt-in native rendering is a nice-to-have this Dream doesn't need to commit to; a headless PDF/PNG path (PyMuPDF/`pdftoppm`, already the source's own default) is sufficient. |
 
 ### Kinships
 
 [[pyforge-herald]] (the estate — the visual-QA half applies to Herald's EXISTING deck pipeline
-directly) · [[pptx-deck-generation]] and [[pptx-custom-shapes]] (the two sibling Dreams whose
+directly) · pptx-deck-generation and pptx-custom-shapes (the two sibling Dreams whose
 format-specific gates this one's structural half depends on)
 
 ### Realization log
@@ -1776,12 +1776,12 @@ it twice in a row is a no-op.
 
 ### Kinships
 
-- [[deck-family-currency]] — realized; CAP-1..6 are the refresh, mirror and check the loop calls.
-- [[deck-family-lockstep]] — specified; Epic 21 derives the trio and export set the loop sequences,
+- deck-family-currency — realized; CAP-1..6 are the refresh, mirror and check the loop calls.
+- deck-family-lockstep — specified; Epic 21 derives the trio and export set the loop sequences,
   and 21.10 makes the registry see all fourteen.
-- [[pyforge-pages]] — specified; the one Pages deployment the family page extends.
+- pyforge-pages — specified; the one Pages deployment the family page extends.
 - [[pyforge-herald]] — the station; its kernel Spec owns the bridge verbs.
-- [[vocabulary-one-name-one-job]] — `DW-VOCAB-2026-09-14-3` carries the agentic-sdlc deck's
+- vocabulary-one-name-one-job — `DW-VOCAB-2026-09-14-3` carries the agentic-sdlc deck's
   Design-side edits the loop's pull direction would make routine.
 
 ### Realization log
@@ -1892,7 +1892,7 @@ supersede.
 ### Kinships
 
 [[pyforge-herald]] (the constitutive Dream Epics 8-10 belong to; this Dream is a
-follow-up on top of it, not a replacement) · [[herald-moments-2-4-missing-surface]]
+follow-up on top of it, not a replacement) · herald-moments-2-4-missing-surface
 (archived/superseded predecessor covering the same Moments 2-4 gap at a coarser grain)
 
 ### Realization log
@@ -2548,13 +2548,13 @@ It is the **orchestration of existing capabilities** to expand Moment 1 (Pitch) 
 Cards, metric boxes, tables, and section labels with no template placeholder to fill — plus a
 real text-autofit engine using actual font measurement, not a guess — so an agent never
 hand-writes OOXML fill/font XML for slide content a template didn't anticipate. This capability
-is meaningless without [[pptx-deck-generation]]'s own template-parse-then-fill pipeline existing
+is meaningless without pptx-deck-generation's own template-parse-then-fill pipeline existing
 first: there is no "open canvas layout" to place custom shapes on without a `.pptx` template
 pipeline to place them inside. Strictly downstream of that Dream, not independent of it.
 
 ### What it looks like when real
 
-Not scoped independently — see [[pptx-deck-generation]]'s own "What it looks like when real."
+Not scoped independently — see pptx-deck-generation's own "What it looks like when real."
 IF that Dream is ever built (contingent on Marp's existing `.pptx` export proving genuinely
 inadequate, per its own open question), this capability would be its natural extension for
 content a template placeholder can't express: `add_card`/`add_metric_box`/`add_table`/
@@ -2565,13 +2565,13 @@ repo's own `.pptx` template (if one is ever built) actually uses.
 
 ### What is real
 
-Nothing — this Dream has no independent existence from [[pptx-deck-generation]], which itself has
+Nothing — this Dream has no independent existence from pptx-deck-generation, which itself has
 no independent existence from a verified, named audience need for editable `.pptx` output beyond
 what Herald's existing Marp export already produces.
 
 ### Constraints
 
-- **Does not exist without [[pptx-deck-generation]] existing first.** This is not a standalone
+- **Does not exist without pptx-deck-generation existing first.** This is not a standalone
   capability — building it before the base template-fill pipeline would have nothing to attach to.
 
 ### Non-goals
@@ -2583,22 +2583,22 @@ what Herald's existing Marp export already produces.
 
 | Source feature | Disposition | Why |
 |---|---|---|
-| `add_card`/`add_metric_box`/`add_table`/`add_section_label` shape API | **Pattern retained, contingent** | Sound design; contingent entirely on [[pptx-deck-generation]] existing. |
+| `add_card`/`add_metric_box`/`add_table`/`add_section_label` shape API | **Pattern retained, contingent** | Sound design; contingent entirely on pptx-deck-generation existing. |
 | Text autofit engine (Pillow-based real font measurement) | **Pattern retained, contingent** | Same — genuinely useful IF the base pipeline exists; Pillow itself is not a new dependency class for this repo. |
 | WF brand color-to-scheme-slot mapping | **Omitted, WF-specific** | No PyForge-branded template exists to map colors for. |
 | Theme font refs (`+mj-lt`/`+mn-lt`) | **Implementation detail, deferred** | Not a scoping decision — carried forward as a "when built" concern. |
 
 ### Kinships
 
-[[pptx-deck-generation]] (the base Dream this one is strictly downstream of — not a peer, a
-dependent) · [[deck-visual-qa]] (the sibling Dream that would validate this one's output, same
+pptx-deck-generation (the base Dream this one is strictly downstream of — not a peer, a
+dependent) · deck-visual-qa (the sibling Dream that would validate this one's output, same
 source batch)
 
 ### Realization log
 
 - **2026-08-14** — Dream captured while porting a sibling org's dream catalog for PyForge fit,
   alongside its two sibling deck dreams. Deliberately framed as non-independent from
-  [[pptx-deck-generation]] rather than duplicating that Dream's own "is a `.pptx` pipeline even
+  pptx-deck-generation rather than duplicating that Dream's own "is a `.pptx` pipeline even
   needed" open question here — one open question, named once, inherited by both dependents.
 - **2026-09-09 (fleet readiness pass — built, unexercised)** — § *What is real* ("Nothing —
   this Dream has no independent existence…") is superseded: Story 15.2 shipped
@@ -2608,7 +2608,7 @@ source batch)
   `content_plan.json` exists anywhere in the tree, so the "densest six-act appendix slide"
   signal has never been executed. **Status held at `specified`.** Vessel: herald Epic 19
   Story 19.4 — the same real-deck render that exercises its parent
-  [[pptx-deck-generation]] — per the fleet-readiness decision batch 2026-09-09 row C6.
+  pptx-deck-generation — per the fleet-readiness decision batch 2026-09-09 row C6.
 
 ## 2026-10-26 — A second, PowerPoint-native deck pipeline, if this repo ever needs editable .pptx output (folded from pptx-deck-generation)
 
@@ -2686,8 +2686,8 @@ none exists."
 
 [[pyforge-herald]] (the actual owner — decks are Herald's domain in real PyForge, corrected from
 the source's own `owner: scribe` label; scribe's real current scope is team-memory
-capture/compile/promote/recall, unrelated) · [[pptx-custom-shapes]] and
-[[deck-visual-qa]] (the two sibling dreams from the same source batch, extending and validating
+capture/compile/promote/recall, unrelated) · pptx-custom-shapes and
+deck-visual-qa (the two sibling dreams from the same source batch, extending and validating
 this one respectively — captured together, same ownership correction applies to both)
 
 ### Realization log
@@ -2801,10 +2801,10 @@ Today on `main` (measured 2026-09-13, `origin/main` `08613ac92f`):
 ### Kinships
 
 [[pyforge-herald]] (proclamation — the public dossier is Herald's voice) ·
-[[factory-console]] (the Pages tree this landing page now occupies; generator
+factory-console (the Pages tree this landing page now occupies; generator
 retired, Kedro-Viz kept) · [[pyforge-steward]] (Pages deploy duct;
 `dashboard.yml`) · [[pyforge-atlas]] (Kedro-Viz at `/kedro-viz/`) ·
-[[deck-family-currency]] (infographics the gallery publishes; facts stay on
+deck-family-currency (infographics the gallery publishes; facts stay on
 their own ledger) · [[foundry-regenerate-not-fold]] (B rebuilds this surface
 from the Spec after 54.5; A pins) · [[pyforge-unifying-strategy]] (its
 `spec-python-foundry-cutover`: cargo on the kernel move list, not a 44.4 fold;

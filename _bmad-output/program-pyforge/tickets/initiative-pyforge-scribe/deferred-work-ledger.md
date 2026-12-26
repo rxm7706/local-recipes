@@ -28,7 +28,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-1
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: `.claude/memory/MEMORY.md`'s own header documents a 200-line cap ("Claude Code truncates context past that length") but nothing enforces it in CI.
   evidence: Edge Case Hunter review of Story 1.2's `CLAUDE.md` wiring diff flagged that once the `@.claude/memory/MEMORY.md` import is live, silent truncation past 200 lines would drop later-appended team-memory entries from every session with no automated warning. Out of scope for Story 1.2 (which only wires the import) and Story 1.1 (which scaffolded the file) — no CI check currently exists anywhere in the repo for this file's line count.
   status: resolved
@@ -40,7 +40,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-2
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: In bmad-loop worktree sessions the team-memory index loads twice — once via the loop-home's ancestor `CLAUDE.md` and once via the worktree's — from two physical `.claude/memory/MEMORY.md` files that can diverge (home on `main`, worktree on a story branch).
   evidence: Observed live in the Story 1.2 review-pass-2 session: both the `CLAUDE.md` of the scribe loop home (under `~/.bmad-loops/pyforge-scribe/`) and the run-worktree `CLAUDE.md` were in context simultaneously (Claude Code loads ancestor-directory CLAUDE.md files), each resolving the relative import against its own tree. Once this change is on `main` and pulled by the 8 loop homes, every worktree session pays the index twice. Not fixable inside Story 1.2 (imports cannot be conditional); an inherent cost of the loop-home layout that should be recorded/accepted or mitigated at the bmad-loop level.
   status: open
@@ -51,7 +51,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-3
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: bmad-loop leaves an untracked, un-gitignored `claude_hash.txt` (the story's HEAD commit hash) at the run-worktree root with no identifiable in-repo producer; any later `git add -A` automation would sweep it into a commit.
   evidence: Blind Hunter verified during Story 1.2 review pass 2: the file exists at the worktree root containing exactly `0671914e15e78cc45fdb98867a64ac49f3485f5f`, `git check-ignore` reports NOT IGNORED, and `grep -rn claude_hash` across repo scripts, hooks, `.bmad-loop/`, and settings finds no generator or consumer. Loop-machinery hygiene, not Story 1.2 content — fix belongs in bmad-loop (gitignore it or write it outside the worktree).
   status: resolved
@@ -63,7 +63,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-4
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: Nothing asserts the `@.claude/memory/MEMORY.md` import in root `CLAUDE.md` still exists and resolves — Claude Code silently ignores broken imports, so a rename/move of the memory index (or deletion of the import line) severs team memory with no failure signal anywhere.
   evidence: Story 1.2 review pass 2 confirmed no test, detector, or hook references the import (`scripts/bmad_drift_check.py` `check_coverage` walks only the `_bmad-output` project tree; no meta test greps `CLAUDE.md` for the line). Complements the already-ledgered 200-line-cap entry (different failure mode: severance vs truncation); a one-line check in an existing detector or meta-test would close both.
   status: resolved
@@ -75,7 +75,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-5
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: Team memory is wired for Claude Code only — `AGENTS.md`, `.cursor/rules/`, `GEMINI.md`, and `.github/copilot-instructions.md` carry no pointer to `.claude/memory/MEMORY.md`, while `.claude/memory/README.md` claims the layer is loaded "into every session" for every agent.
   evidence: Verified in Story 1.2 review pass 2: grep across the cross-tool entry files finds no team-memory reference, and no story in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/tickets.toml` (Epics 1–2, Stories 1.1–2.4) covers cross-tool exposure — the gap is real and unplanned, not merely sequenced later. `@import` is Claude-Code-specific syntax, so non-Claude agents never see the index.
   status: resolved
@@ -87,7 +87,7 @@ sibling ledgers and the detector both use.
 
 ### DW-1-2-6
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-claude-md-wiring-team-memory-loads-automatically-plan.md`
   summary: A future `MEMORY.md` entry containing a bare `@`-token (npm scope, GitHub handle) would be treated as a nested import attempt by Claude Code, since imports recurse into imported files — the scribe writer/README needs a backtick-all-`@`-tokens authoring rule.
   evidence: Raised by Edge Case Hunter in Story 1.2 review pass 2. Claude Code evaluates `@path` references recursively in imported files but not inside code spans; team-memory entries about npm packages plausibly contain `@scope/pkg` tokens. Guard belongs in `.claude/memory/README.md`'s entry schema and/or Story 1.3's `scribe capture` writer (backtick or escape `@`-tokens on write), both outside Story 1.2's edit-only-`CLAUDE.md` boundary.
   status: closed
@@ -148,7 +148,7 @@ sibling ledgers and the detector both use.
   summary: The `pyforge-scribe/spec-pyforge-scribe` spec-surface baseline is stale for 12 files, and the spec's .memlog.md carries no provenance entry for Story 3.1 or 3.2, so the governed-surface reconcile for Epic 3 has never been done.
   evidence: `python -m pyforge.doctor.sources spec-surface` reports 12 drift-presumed warnings for pyforge-scribe/spec-pyforge-scribe. Six are this story's own files (compile.py, models.py, recall.py, test_compile.py, test_recall.py, test_supersession.py); two are Story 3.1's, never stamped (transcripts.py, test_transcripts.py); four predate Epic 3 (README.md, pixi.toml, pyproject.toml, graph_store.py). Deliberately NOT reconciled inside this review pass: the remedy the detector names is a spec-scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`, which stamps all twelve at once and would silently absorb six files of drift this story neither caused nor verified -- exactly the failure mode the repo's own "three checks before a scoped stamp, never a bare --write-baseline" convention warns against. Wants its own scoped reconcile (memlog entry naming the paths, then the stamp), the same shape as commit b513e29aee did for marshal Story 11.4 on this branch.
   location: scripts/.spec-surface-baseline.json + _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
-  origin: spec-deferred 8a74d96a6c3c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred b3e49633a441 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: done
@@ -255,7 +255,7 @@ sibling ledgers and the detector both use.
   summary: `AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-agent-po` pass.
   evidence: `wc -l AGENTS.md CLAUDE.md` on the branch; code.claude.com/docs/en/memory 'Size: target under 200 lines per CLAUDE.md file'.
   location: AGENTS.md
-  origin: spec-deferred 2595e7686b45 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  origin: spec-deferred 0db509152f6a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open

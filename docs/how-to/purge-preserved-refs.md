@@ -3,7 +3,6 @@ sources:
   - docs/governance/preserve-purge-list.json
   - docs/governance/rulesets/protected-refs.json
   - src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py
-  - scripts/legacy_preserve_promote.py
 verified: 2026-12-18
 ---
 
@@ -31,4 +30,4 @@ When a preserve tag on `origin` must come down immediately:
 3. File the GitHub cache purge request.
 4. Restore the ruleset and append the incident to team memory via `scribe capture`.
 
-The content gate (`marshal preserve push`, or `scripts/legacy_preserve_promote.py --push-reviewed` for reviewed legacy twins) judges only the objects a push would send — not blobs already reachable on `origin` through `refs/heads/*` or `refs/tags/*`. It refuses tags that descend from purge-listed shas, touch purge-listed paths, fail the secret scan, exceed the per-file size cap (5 MB by default), or when `origin` cannot be read (`unreadable-remote`). A purge list that is missing or cannot be parsed also keeps the tag local (`purge-list-unreadable`). `marshal preserve` sits behind the flag `pyforge.marshal.preserve_refs`, which is off by default.
+The content gate (`marshal preserve push`) judges only the objects a push would send — not blobs already reachable on `origin` through `refs/heads/*` or `refs/tags/*`. It refuses tags that descend from purge-listed shas, touch purge-listed paths, fail the secret scan, exceed the per-file size cap (5 MB by default), or when `origin` cannot be read (`unreadable-remote`). A purge list that is missing or cannot be parsed also keeps the tag local (`purge-list-unreadable`). `marshal preserve` sits behind the flag `pyforge.marshal.preserve_refs`, which is off by default.

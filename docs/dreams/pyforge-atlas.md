@@ -43,7 +43,7 @@ checkpointing, TTL, validation, lineage, and scheduling for free.
   build (G1), Dagster sensors (dry-run proven; live daemon bring-up is an
   attended operational event, not code debt — see § Remaining), and Wave H's
   Karpathy-wiki agno compile/lint/Q&A crews.
-- The intelligence signals that feed [[packaging-factory]]: staleness,
+- The intelligence signals that feed packaging-factory: staleness,
   feedstock-health, CVE watch, conda-native vulnerability advisories
   (Basilisk, via prefix.dev), release cadence, adoption stage, packaging
   velocity, migration readiness.
@@ -61,7 +61,7 @@ checkpointing, TTL, validation, lineage, and scheduling for free.
 
 ## Lineage
 
-Atlas's stack directly descends from [[sentinel]] (§19 Kedro · §20 Dagster ·
+Atlas's stack directly descends from sentinel (§19 Kedro · §20 Dagster ·
 §27 BSL · §24 OTel/OpenLineage · §26 La Suite) — the ancestor dreamed the
 stack, Atlas built it against the conda-forge domain. It also realized two
 2026-04-25 roadmap wishes: the unified DAG orchestrator and the interactive
@@ -74,7 +74,7 @@ separate, substantial initiatives. None is a capability of Atlas's own `cf_atlas
 `spec-pyforge-atlas`'s own CAP-1..CAP-17 (the shipped migration) are untouched by any of the three.
 Upstream-discovery, the third initiative below, remains genuinely untouched.
 
-- **[[unity-data-stack]]** — an enterprise Python-first, air-gap-first
+- **unity-data-stack** — an enterprise Python-first, air-gap-first
   innersource monorepo platform: one workspace lock across native and PyPI
   dependencies, domain-owned data products in a Raw → Curated → Consumption
   layering (one reference domain, `customer`), a named trusted-committer
@@ -84,7 +84,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   2026-07-23 from three stranded gists; planned to Spec → PRD → Architecture
   depth by 2026-07-25, then folded into Atlas's own chain 2026-08-02 (see
   above). No epics/stories and no code yet — planning-complete, unscheduled.
-- **[[wasm-analytics-stack]]** — a WASI Preview 2-sandboxed Excel-upload
+- **wasm-analytics-stack** — a WASI Preview 2-sandboxed Excel-upload
   validation step ahead of a `dlt` → `dbt-duckdb` pipeline, natively traced
   end-to-end (one W3C trace ID, OTel + OpenLineage to Marquez) rather than
   bolted on, for OpenShift Restricted SCC. Its sandbox claim is proven, not
@@ -96,7 +96,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   claim (DuckDB itself has no WASI build). No epics/stories, no code —
   planning-complete, unscheduled. A v2 dashboard onto its Gold tables would
   reuse Atlas's own G1 DuckDB-WASM/Pyodide pattern rather than reinvent it.
-- **[[upstream-discovery]]** — sense GitHub-trending momentum and
+- **upstream-discovery** — sense GitHub-trending momentum and
   high-yield org releases, and carry worthy candidates into conda-forge
   before anyone files an issue. Re-grounded 2026-07-25 in Atlas's shipped
   Kedro dataflow after the legacy phase-based design
@@ -166,7 +166,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
 - **2026-09-09** — Fleet readiness pass, verified against live code at `fe4025ea90`. `realized`
   **re-confirmed under the exercised gate** — the Kedro pipelines, the MCP face, the BSL models
   and the Vizro board all run. One unreached surface was found on a sibling Dream and retired the
-  same day — see [[atlas-query-dashboards]]. Cross-station residue for steward:
+  same day — see atlas-query-dashboards. Cross-station residue for steward:
   `docs/dreams/README.md` still describes this Dream as "waves 0–H shipped, PRs #58–#105",
   accurate for the migration and roughly 99 stories and 14 epics behind the station.
 - **2026-09-28 (night) — Proposed: Atlas keeps each scanned repo's dependency history, so a fix
@@ -913,7 +913,7 @@ banners. Station Spec `spec-pyforge-atlas` is `ready`. Epic 12–25 rekey to
 11–24 to close the missing Epic 11 gap. Done rows keep status; `25-2` stays
 `blocked` as `24-2`.
 
-Folded topic Dreams: [[artifactory-download-intelligence]], [[atlas-kedro-catalog-expansion]], [[atlas-query-dashboards]], [[conda-forge-packaging-inventory-operations]], [[enterprise-data-models-and-apis]], [[kedro-org-tooling-adoption]], [[microsoft-org-sweep]], [[pyforge-atlas-intelligence-platform]], [[unity-data-stack]], [[upstream-discovery]], [[wagtail-corporate-brain]], [[wasm-analytics-stack]].
+Folded topic Dreams: artifactory-download-intelligence, atlas-kedro-catalog-expansion, atlas-query-dashboards, conda-forge-packaging-inventory-operations, enterprise-data-models-and-apis, kedro-org-tooling-adoption, microsoft-org-sweep, pyforge-atlas-intelligence-platform, unity-data-stack, upstream-discovery, wagtail-corporate-brain, wasm-analytics-stack.
 
 ## 2026-10-26 — An enterprise Artifactory mirror's own download telemetry joins the universe picture (folded from artifactory-download-intelligence)
 
@@ -993,7 +993,7 @@ crawls have no way to see a package that was never public in the first place).
 - **Not a web dashboard** — output composes with atlas's existing surfaces; a UI, if ever wanted,
   is a separate decision.
 - **Not deciding which specific Artifactory instance this targets** — like
-  [[package-inventory-eligibility]]'s own deferred Artifactory adapter, this presupposes a real
+  package-inventory-eligibility's own deferred Artifactory adapter, this presupposes a real
   target environment that hasn't been named yet; this Dream captures the CAPABILITY, not a
   commitment to a specific enterprise deployment.
 
@@ -1015,7 +1015,7 @@ Every capability the source dream names, and this Dream's disposition on each:
 ### Kinships
 
 [[pyforge-atlas]] (the estate this extends — Phase C/C.5/D/H/O/P/R are all direct prior art) ·
-[[package-inventory-eligibility]] (the sibling Warden dream with the same deferred
+package-inventory-eligibility (the sibling Warden dream with the same deferred
 "which specific Artifactory instance" open question — captured independently, not because the two
 dreams should merge: one is estate-wide PyPI/conda-forge intelligence, the other is enterprise
 eligibility provenance)
@@ -1056,7 +1056,7 @@ eligibility provenance)
 
 [[pyforge-atlas]] already runs a declarative Kedro catalog — conda-forge backbone,
 PyPI intelligence, vulnerability overlays, VCS health, discovery tracks. The
-[[conda-forge-packaging-inventory-operations]] dream runs a **separate** quartet
+conda-forge-packaging-inventory-operations dream runs a **separate** quartet
 (live-endpoint verification + priority + OT handoff). Both need the **same
 live indexes** for verification (PyPI yes/no, conda-forge yes/no, cross-channel
 presence, Basilisk catalog, AOSS lists, Anaconda defaults). Today those indexes
@@ -1257,7 +1257,7 @@ named in the `--live-catalog` contract:
 |--------|------|
 | `rxm7706/about` maintained feedstocks | Maintainer/co-maintainer universe (`CDO-ENT-CONDA` semantics live) |
 | Curated org repo sweeps | Live org pages: Apache, Django, LF AI & Data, NumFOCUS, Jazzband, FINOS, PSF, PyPA, Trendshift, Google, Microsoft, Kedro, BMAD (+ configurable list in `curated_groups.json` as air-gap seed only) |
-| Artifactory / CDO consumption | [[artifactory-download-intelligence]] live endpoint for JFROG universe names (enterprise fields stay in inventory scripts) |
+| Artifactory / CDO consumption | artifactory-download-intelligence live endpoint for JFROG universe names (enterprise fields stay in inventory scripts) |
 | `conda-forge.org/packages` (optional) | Feedstock/metadata URL enrichment for identity handoff — catalog or documented inventory overlay |
 
 #### Tier 3 — bulk-index stretch (Epic 23.1; deferred from Epic 21 v1)
@@ -1267,7 +1267,7 @@ fan-out pattern as Phase Q. See `complete-export-contract.md` §3.3.
 
 ### Inventory verification matrix (`--live-catalog`)
 
-Maps [[conda-forge-packaging-inventory-operations]] live checks to catalog outputs.
+Maps conda-forge-packaging-inventory-operations live checks to catalog outputs.
 The metrics runner reads Parquet under `PYFORGE_ATLAS_DATA_ROOT`; no duplicate HTTP
 clients for these signals.
 
@@ -1440,9 +1440,9 @@ Epic 22 steady state: Vizro reads **23.5** complete export (22.1 quartet bridge 
 
 ### Kinships
 
-[[pyforge-atlas]] · [[conda-forge-packaging-inventory-operations]] ·
-[[upstream-discovery]] · [[artifactory-download-intelligence]] ·
-[[packaging-factory]] · [[enterprise-airgap]] · [[developer-machine-bootstrap]]
+[[pyforge-atlas]] · conda-forge-packaging-inventory-operations ·
+upstream-discovery · artifactory-download-intelligence ·
+packaging-factory · enterprise-airgap · developer-machine-bootstrap
 
 **Planning bindings:** Story B5 (external-refresh stores), `catalog-contract.md`
 (86 datasets / TTLs), 2026-08-29 bootstrap session (reference combined run).
@@ -1478,9 +1478,9 @@ no verification/ranking merge logic. Excel workbook never required.
   both (`conf/base/catalog.yml:987-989`, `:1301-1303`), which is a contract, not data. Atlas
   Story 25.2 ("Materialize CAP-8's canonical Parquets — one recorded run", ledger `blocked`)
   is the unblock; it needs the attended, credentialed Artifactory path that
-  [[conda-forge-packaging-inventory-operations]] also waits on. This Dream moves to `realized`
+  conda-forge-packaging-inventory-operations also waits on. This Dream moves to `realized`
   in the same commit that records that run. Splitting Spec-status from Dream-status is the shape
-  [[wagtail-corporate-brain]] already uses; moving both together would set the precedent that a
+  wagtail-corporate-brain already uses; moving both together would set the precedent that a
   data Dream is `realized` before any data exists.
 
 ## 2026-10-26 — A query against the atlas DB becomes an interactive dashboard, no SPA framework (folded from atlas-query-dashboards)
@@ -1571,16 +1571,16 @@ Every capability the source dream names, and this Dream's disposition on each:
 | Interactive Panel app → Bokeh WebSocket via Channels, same OIDC session | **Included, host-agnostic** | The WebSocket-driven interactivity is kept; "via Django Channels specifically" is loosened to "via whatever ASGI host is in play," since this repo has no existing Django+Channels deployment this Dream should presuppose (unlike the WF source, which already has one). |
 | JWT-based WebSocket session auth bridged to Django cookies | **Omitted, no target session system** | This repo has no existing web-session auth system a dashboard would bridge into yet — Steward's own dashboard (Story 9.1+) has its own, narrower identity-at-the-boundary model; if this Dream is ever realized against that surface, session bridging is a Spec-time decision, not assumed here. |
 | Custom staticfiles finder for Bokeh/Panel extension assets | **Included, deferred detail** | Real implementation detail, not a scoping decision — carried forward as a "when built" concern, not resolved here. |
-| CDN-URL rewriting for airgapped environments | **Included, high relevance** | This repo already has real air-gap/enterprise-routing concerns (`[[enterprise-airgap]]`, `_http.py`'s truststore chain) — this is one of the more DIRECTLY applicable pieces of the source dream, not a WF-specific artifact. |
+| CDN-URL rewriting for airgapped environments | **Included, high relevance** | This repo already has real air-gap/enterprise-routing concerns (`enterprise-airgap`, `_http.py`'s truststore chain) — this is one of the more DIRECTLY applicable pieces of the source dream, not a WF-specific artifact. |
 | Pluggable widget types | **Included, reframed** | Kept as a design principle, but not scoped to the source's specific widget catalog (Tabulator/Perspective/PGWalker) — which widgets matter here is a Spec-time question against atlas's own query shapes. |
 
 ### Kinships
 
-[[pyforge-atlas]] (the estate; `cf_atlas.db` is the data source) · [[enterprise-airgap]] (the
+[[pyforge-atlas]] (the estate; `cf_atlas.db` is the data source) · enterprise-airgap (the
 CDN-rewriting concern is directly relevant to this repo's own already-real air-gap posture) ·
-[[artifactory-download-intelligence]] (a sibling atlas Dream captured in the same investigation;
+artifactory-download-intelligence (a sibling atlas Dream captured in the same investigation;
 its output could plausibly become one of this Dream's dashboards, not a dependency) ·
-[[wagtail-corporate-brain]] (the dream this one's investigation surfaced — a real, evidence-backed
+wagtail-corporate-brain (the dream this one's investigation surfaced — a real, evidence-backed
 CMS destination this Dream's widgets could embed inside if that Dream's own narrow scope is ever
 realized, not a dependency)
 
@@ -1593,7 +1593,7 @@ realized, not a dependency)
   `cf_atlas.db` is that surface. Investigation surfaced a larger, unrelated finding along the way:
   atlas already has a tested client (`factory/lasuite.py`) for an external Wagtail CMS, with the
   server-side bring-up explicitly deferred as `DW-H3` — real, not speculative, and directly
-  relevant to re-scoping [[wagtail-corporate-brain]] far more favorably than this batch's
+  relevant to re-scoping wagtail-corporate-brain far more favorably than this batch's
   first-pass tiering had it.
 - **2026-08-14** — Spec authored (spec-atlas-query-dashboards, pyforge-atlas) by the 2026-08-14 dream-backlog audit: curated CLI-mirroring view catalog, static-fragment mode first, Bokeh-WebSocket interactivity behind a pluggable widget registry, ASGI-host-agnostic, air-gap CDN rewriting from day one.
 
@@ -2082,7 +2082,7 @@ Count parsed from OT-style portion:
 
 ### Kinships
 
-[[packaging-factory]] · [[upstream-discovery]] · [[pyforge-atlas]] · [[pyforge-mason]]
+packaging-factory · upstream-discovery · [[pyforge-atlas]] · [[pyforge-mason]]
 
 ### Realization log
 
@@ -2121,7 +2121,7 @@ PyForge-native subject has been identified yet that needs it:
 - The closest current PyForge candidate is atlas's own `cf_atlas.db` — already multi-source
   (PyPI, conda-forge, CVE feeds, GitHub), already normalized into one queryable shape — but atlas
   solves this today with DuckDB + Kedro pipelines, not Django + DRF, and nothing currently asks
-  for a REST API surface over it. [[atlas-query-dashboards]] is the nearer, better-evidenced need
+  for a REST API surface over it. atlas-query-dashboards is the nearer, better-evidenced need
   (visualize what's already there) versus this Dream's speculative "expose it over JSON:API."
 
 ### What is real
@@ -2164,7 +2164,7 @@ Every capability the source dream names, and this Dream's disposition on each:
 
 ### Kinships
 
-[[atlas-query-dashboards]] (the better-evidenced near-neighbor — visualizing what atlas already
+atlas-query-dashboards (the better-evidenced near-neighbor — visualizing what atlas already
 has, versus this Dream's speculative "build a new normalized model with no named subject") ·
 [[pyforge-atlas]] (nominal owner, by the source dream's own label; genuinely unclaimed until a
 subject exists)
@@ -2207,7 +2207,7 @@ subject exists)
   Extension contract section."* That reframe is sound and the seam is real — but the socket it
   names is steward's shipped AD-17 pluggable-app registry (`config/engine_patterns.py`), which
   belongs to steward, not to this Dream. Under the realization gate this Dream still has nothing
-  of its own to exercise. Nearest-need note unchanged: [[atlas-query-dashboards]] remains the
+  of its own to exercise. Nearest-need note unchanged: atlas-query-dashboards remains the
   better-evidenced neighbour (itself retired the same day, batch C1).
   Cross-station residue for steward: `docs/dreams/README.md` should name `extension-point` as a
   recognised parked-Spec state that does NOT satisfy `specified`, and carry this row's corrected
@@ -2239,14 +2239,14 @@ Not part of this Dream's scope.
 
 **Owner is `atlas`, not `steward`, deliberately** — investigated directly, not assumed.
 The *mechanism* each of the remaining three needs already belongs to Steward:
-`kedro-skills` needs the exact provisioning duty [[bmad-module-provisioning]] just proposed
+`kedro-skills` needs the exact provisioning duty bmad-module-provisioning just proposed
 (install a third-party AI-skill package non-interactively, reproducibly); `publish-kedro-viz`
 needs exactly the shape `steward deploy dashboard` (Epic 2) already ships — build an
 artifact, commit/push it to a GitHub-Pages-published location. But *which* Kedro skills are
 actually correct against this repo's real pipelines, whether the viz's default output even
 matches what atlas's own DAG looks like, and whether the IDE integration is worth adopting
 given this repo is agent-edited far more than hand-edited — those are judgment calls only
-the station that owns the Kedro pipelines can make. Per [[unity-data-stack]]'s own precedent
+the station that owns the Kedro pipelines can make. Per unity-data-stack's own precedent
 (Atlas owns that Dream without it shipping as `pyforge-atlas`), owning is the accountable
 post, not a claim on the product.
 
@@ -2255,9 +2255,9 @@ post, not a claim on the product.
 - `kedro-skills install <skill-id>` has been run against `pyforge-atlas`'s own Kedro project,
   the generated `.claude/skills/`/`.agents/skills/`/`AGENTS.md` content reviewed for
   accuracy against the real pipeline (not installed blind), and provisioned reproducibly —
-  via [[bmad-module-provisioning]]'s own mechanism once it ships, or by hand if that Dream
+  via bmad-module-provisioning's own mechanism once it ships, or by hand if that Dream
   hasn't landed yet, but never by an undiscoverable one-off driver script (the same anti-
-  pattern [[bmad-module-provisioning]] itself was captured to close).
+  pattern bmad-module-provisioning itself was captured to close).
 - `publish-kedro-viz` runs in CI on every push touching `pyforge-atlas`'s pipeline code,
   publishing a live, always-current DAG view to GitHub Pages — replacing (or standing
   alongside) the existing MANUAL capture tasks (`kedro-viz-proto`, `capture-kedro-viz-proto`
@@ -2271,13 +2271,13 @@ post, not a claim on the product.
 ### What is real
 
 Nothing built yet. This is a `dreamt`-stage placeholder, captured the moment the gap was
-found (alongside the [[bmad-module-provisioning]] gap, same investigation) — the next step
+found (alongside the bmad-module-provisioning gap, same investigation) — the next step
 is a Spec (`bmad-agent-po`), not code. `kedro-mcp`'s own already-resolved status (see above) is
 recorded here so a future pass doesn't re-open a question already answered.
 
 ### Constraints
 
-- **Wait for [[bmad-module-provisioning]] where the mechanism overlaps.** `kedro-skills`
+- **Wait for bmad-module-provisioning where the mechanism overlaps.** `kedro-skills`
   provisioning should not hand-roll a second one-off installer script while that Dream's own
   reproducible-provisioning mechanism is in flight — if it lands first, use it; if this Dream
   moves first, its own provisioning story should be written so `bmad-module-provisioning`
@@ -2296,7 +2296,7 @@ recorded here so a future pass doesn't re-open a question already answered.
 ### Kinships
 
 [[pyforge-atlas]] (the pipeline this tooling serves) · [[pyforge-steward]] (the provisioning/
-deployment mechanisms this Dream's execution leans on) · [[bmad-module-provisioning]] (the
+deployment mechanisms this Dream's execution leans on) · bmad-module-provisioning (the
 sibling gap found in the same investigation; `kedro-skills`' own provisioning is a direct
 instance of that Dream's own problem statement).
 
@@ -2344,7 +2344,7 @@ sweep, tiered by demand, packaged in waves.
 
 **Absorbed, not abandoned.** The sweep was the *manual* instance of a pattern
 that wanted to be an engine: discovery of packaging gaps at upstream scale. It
-folded into [[upstream-discovery]] as **Track B** of the trendshift effort
+folded into upstream-discovery as **Track B** of the trendshift effort
 (`docs/specs/trendshift-conda-forge.md` — the June 2026 org audit, ~10–14
 recipes across 3 waves), where Track A builds the cf_atlas **Phase T** trending
 discovery engine that generalizes it. The scope survives; only the org-specific
@@ -2352,7 +2352,7 @@ framing retired.
 
 ### Kinships
 
-[[upstream-discovery]] (absorbed it) · [[packaging-factory]] (the practice that
+upstream-discovery (absorbed it) · packaging-factory (the practice that
 would have executed it) · [[pyforge-atlas]] (the discovery engine).
 
 ### Realization log
@@ -2469,14 +2469,14 @@ Data Stack is the *platform* an enterprise runs on it.
   Pixi orchestrator root + PDM/pip-tools (PEP 751) compiler +
   `pylock.toml` universal secure lockfile, with an agent role matrix
   (Architect/Developer/DevOps/Security/Compliance) that prefigures the crew.
-- Cameo: the "Unity Knowledge Stack" infographic in the [[sentinel]] Design
+- Cameo: the "Unity Knowledge Stack" infographic in the sentinel Design
   session (2026-04-18).
 
 ### Kinships
 
 [[pyforge-charter|pyforge-genesis]] (the installer would bootstrap Unity instances) ·
 [[pyforge-warden]] (the Security/Compliance agents of the toolchain spec) ·
-[[enterprise-airgap]] (the deployment posture) · [[packaging-factory]]
+enterprise-airgap (the deployment posture) · packaging-factory
 (conda-native package supply).
 
 ### Realization log
@@ -2495,7 +2495,7 @@ Data Stack is the *platform* an enterprise runs on it.
 > Atlas's project tree hosts — **not** a capability of Atlas's own `cf_atlas`
 > pipeline (`spec-pyforge-atlas`'s Capabilities are untouched) and **not** a
 > duplicate of anything Atlas already builds (it is a candidate-sourcing
-> layer that would feed [[packaging-factory]], distinct from Atlas's
+> layer that would feed packaging-factory, distinct from Atlas's
 > intelligence signals). This is a dream-level consolidation only: the
 > project's own contract — 5 capabilities, re-grounded in Atlas's shipped
 > Kedro dataflow after the legacy phase-based design was superseded by the
@@ -2523,7 +2523,7 @@ out, recipes drafted while the hype is still warm.
   a tiered packaging classifier, and the `trending-candidates` CLI/MCP tool.
 - **Org audit track**: systematic sweeps of high-yield orgs (the June 2026
   `github.com/microsoft/*` audit: ~10–14 recipes across 3 waves).
-- Candidates flow straight into [[packaging-factory]] campaign machinery, with
+- Candidates flow straight into packaging-factory campaign machinery, with
   [[pyforge-doctor]]-grade health screens (abandonment, license) up front.
 
 ### What is real
@@ -2572,7 +2572,7 @@ Two genuinely different scopes, deliberately kept separate:
 - **The much larger, genuinely speculative scope**: the source dream's full feature set — four
   custom Wagtail apps (branded reusable tables, interactive charts, brand color picker,
   heading-anchor blocks), OIDC-authenticated multi-author publishing, DRF APIs, embedded
-  Panel/Bokeh dashboards (composing with [[atlas-query-dashboards]] if both existed) — none of
+  Panel/Bokeh dashboards (composing with atlas-query-dashboards if both existed) — none of
   which has a named PyForge audience of non-developer human authors. This repo's own content is
   authored by AI agents editing markdown/code directly; nothing currently needs a WYSIWYG
   publishing workflow.
@@ -2608,17 +2608,17 @@ the line between "close DW-H3" (real, scoped, evidenced) and "build a general en
 | A live Wagtail/Django server satisfying `LaSuiteClient`'s REST contract | **Included, closes DW-H3** | The one piece with real, already-built, already-tested client-side evidence — the genuine gap. |
 | `wagtailsite` app (base models, DSS models, snippets, hooks, endpoints) | **Omitted, scope depends on decision** | Belongs to the broad-scope decision, not the narrow DW-H3-closing one. |
 | `wagtailtables` (branded reusable tables, Handsontable/TipTap editors) | **Omitted, no named author audience** | No non-developer content authors exist to use this. |
-| `wagtailcharts` (10 chart types via Chart.js) | **Omitted, overlaps [[atlas-query-dashboards]]** | If interactive charts are ever needed, that Dream's Panel/Bokeh approach is the better-evidenced path, not a Wagtail-block reimplementation. |
+| `wagtailcharts` (10 chart types via Chart.js) | **Omitted, overlaps atlas-query-dashboards** | If interactive charts are ever needed, that Dream's Panel/Bokeh approach is the better-evidenced path, not a Wagtail-block reimplementation. |
 | `wagtailcolorpicker` (brand color picker for rich text) | **Omitted, no named author audience** | Same reasoning as `wagtailtables`. |
 | OIDC + django-allauth, group RBAC | **Omitted, no target authentication system** | No PyForge-native identity system this would integrate with yet. |
 | DRF APIs alongside the CMS | **Omitted, speculative** | No named consumer. |
-| `BokehPanelPage` (embed Panel dashboards in CMS pages) | **Omitted, contingent on both the broad CMS scope AND [[atlas-query-dashboards]]** | Real idea, but stacks two unproven dependencies. |
+| `BokehPanelPage` (embed Panel dashboards in CMS pages) | **Omitted, contingent on both the broad CMS scope AND atlas-query-dashboards** | Real idea, but stacks two unproven dependencies. |
 
 ### Kinships
 
 [[pyforge-atlas]] (the estate; DW-H3 lives in its own deferred-work ledger, Story H3 built the
-client) · [[atlas-query-dashboards]] (the better-evidenced path to interactive charts/dashboards,
-should the need arise, rather than Wagtail-specific blocks) · [[artifactory-download-intelligence]]
+client) · atlas-query-dashboards (the better-evidenced path to interactive charts/dashboards,
+should the need arise, rather than Wagtail-specific blocks) · artifactory-download-intelligence
 (a sibling atlas Dream from the same investigation, unrelated in subject but same "checked real
 code before drafting" discipline)
 
@@ -2627,7 +2627,7 @@ code before drafting" discipline)
 - **2026-08-14** — Dream substantially re-scoped from the source catalog's original "weakest fit"
   tiering. Initial pass (before this batch's deeper investigation) rated this the lowest-priority
   dream of fifteen, reasoning "no non-developer publishing workflow exists to serve." Investigating
-  [[atlas-query-dashboards]] surfaced `factory/lasuite.py`'s real, tested `LaSuiteClient`/`WikiSyncer`
+  atlas-query-dashboards surfaced `factory/lasuite.py`'s real, tested `LaSuiteClient`/`WikiSyncer`
   and `DW-H3`'s own deferred-work entry — the CLIENT side of exactly this capability already exists
   and is waiting on a server. Re-titled and re-scoped to distinguish that real, narrow,
   evidence-backed piece (closing DW-H3) from the much larger, still-genuinely-speculative full CMS
@@ -2704,12 +2704,12 @@ bridging local dev, Podman "digital twins," and production OCP.
 
 ### Kinships
 
-- [[sentinel]]'s WASM branch (ADR-037/038/039) dreamed the adapters; this stack
+- sentinel's WASM branch (ADR-037/038/039) dreamed the adapters; this stack
   is the analytics-shaped application of them.
 - [[pyforge-atlas]] shipped the sibling proof (G1: the intelligence layer
   compiled to Pyodide/DuckDB-WASM).
-- [[enterprise-airgap]] + [[presenton-pixi-image]] share the OCP-hardened,
-  regulated-enterprise posture; [[unity-data-stack]] is the platform it would
+- enterprise-airgap + presenton-pixi-image share the OCP-hardened,
+  regulated-enterprise posture; unity-data-stack is the platform it would
   live on.
 
 ### What exists

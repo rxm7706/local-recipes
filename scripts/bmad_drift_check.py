@@ -170,9 +170,6 @@ _TIER3_RUN_ARTIFACT_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"^fleet-drain-runs/campaign\.lock$", "local:run-journal"),
     # Tier-3 story context, gitignored.
     (r"^epic-\d+-context\.md", "local:sprint-feed"),
-    # Tier-3 sprint feed (gitignored, local-only) — the program console's
-    # dashboard-gen reads it; no pin gating.
-    (r"^sprint-status(-[a-z0-9-]+)?\.yaml", "local:sprint-feed"),
     # The dated `scripts/worktree_sweep.py --format json` record the operator saves
     # (2026-09-05, the sweep-verdicts shape).
     (r"^worktree-verdicts-\d{4}-\d{2}-\d{2}\.json", "local:sweep-verdicts"),

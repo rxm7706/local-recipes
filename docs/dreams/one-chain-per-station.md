@@ -132,17 +132,17 @@ treadmill.** This Dream is the rule first, the fold second.
   (Dream-append-first) and mints the `fold-exemption` vocabulary.
 - [[coverage-gate-independence]] — the shape precedent: Guild-owned Spec,
   mechanism stories in doctor's `tickets.toml`.
-- [[marshal-token-economy]] — the proof on one chain (2026-09-16: five
+- marshal-token-economy — the proof on one chain (2026-09-16: five
   Dreams and one Spec folded; `spec-marshal-token-economy` CAP-19..24;
   Epic 46).
 - [[foundry-regenerate-not-fold]] · [[foundry-capability-ledger]] — the
   folded station Specs are B's starting contract (never `move`;
   `spec-python-foundry-cutover` is the cutover's own Spec); the ledger
   indexes what each station Spec absorbed.
-- [[fleet-chain-completeness]] — the detector family (`chain-completeness`,
+- fleet-chain-completeness — the detector family (`chain-completeness`,
   `dream-chain`, `dreams-hygiene`) this Dream's `chain-sprawl-check` and
   `fr-without-cap` sit beside.
-- [[vocabulary-one-name-one-job]] — the naming discipline the station
+- vocabulary-one-name-one-job — the naming discipline the station
   namespace inherits.
 - [[pyforge-unifying-strategy]] — the Guild chain's second member; already
   the de-facto fleet Spec (19 CAPs, 999 governed files, five Specs absorbed).

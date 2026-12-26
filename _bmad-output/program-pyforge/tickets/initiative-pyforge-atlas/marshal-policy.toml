@@ -633,7 +633,6 @@ harness_preference = ["cursor"]
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/sprint-status-ledger.yaml",
   "docs/**",
   "docs/dreams/pyforge-atlas.md",
   "docs/dreams/pyforge-steward.md",

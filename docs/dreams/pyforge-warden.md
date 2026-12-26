@@ -31,7 +31,7 @@ the host or the source.
 - FR1–FR40 frozen, schema 1.1.0, honest dashboard live. Built loop-driven by [[pyforge-marshal]].
   Epics 7–11 post-date the original v1 scope: the eligibility union (7), the web face (8), the
   PR-gate hook book + scanner plugins (9), the skill/persona/portal slice (10), and the two advisory
-  lenses (11). Epic 12 was minted 2026-09-09 for [[golden-path-conda-blind-spot]].
+  lenses (11). Epic 12 was minted 2026-09-09 for golden-path-conda-blind-spot.
 - **In effect, not merely merged:** `warden scan` is the estate's sole PR verdict, and
   `scripts/platform-deploy-verify-promotion.py:31` refuses any digest whose recorded
   verdict is not `clean`.
@@ -43,7 +43,7 @@ the host or the source.
 - **2026-07 (through 07-18)** — bmad-loop implementation to 23/31; PAUSED,
   resume at 6.3.
 - **2026-07-23** — Dream retro-seeded; chapter deck `presentations/pyforge-warden/`
-  (the deck-family exemplar). Registry-perimeter ring links to [[enterprise-airgap]].
+  (the deck-family exemplar). Registry-perimeter ring links to enterprise-airgap.
 - **2026-07-23 (gist audit)** — grounding: the Phase-0 deep review (47 KB), the Python Dependency Policy sketch, and the Enterprise Python Manifest (Assured-OSS lists → the vetted-base row) all pre-figure v1 (`docs/intake/gists/`).
 - **2026-09-09** — Fleet readiness pass (operator-approved decision batch,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`).

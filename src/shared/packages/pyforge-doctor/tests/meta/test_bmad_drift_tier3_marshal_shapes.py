@@ -69,7 +69,6 @@ _EXPECTED_MARSHAL_SEGMENTS = frozenset(
         "runs",
         "session-advisories",
         "sessions",
-        "sprint-status.yaml",
         "token-economy-benchmark-{}.json",
         "token-economy-benchmark-per-layer-{}.json",
     }
@@ -178,14 +177,6 @@ _SHAPE_TABLE: tuple[_ShapeRow, ...] = (
         '_SMOKE_SPEC_FILENAME = f"spec-{_SMOKE_STORY_KEY}.md"',
     ),
     _ShapeRow(
-        ("sprint-status.yaml",),
-        "implementation-artifacts/sprint-status.yaml",
-        "local:sprint-feed",
-        # Doctor Story 83.8: the landing no longer writes the feed; the adapter-smoke scaffold does.
-        MARSHAL_SRC / "cli" / "adapters.py",
-        "sprint-status.yaml",
-    ),
-    _ShapeRow(
         ("token-economy-benchmark-{}.json",),
         "implementation-artifacts/token-economy-benchmark-2026-10-12T103206Z.json",
         "local:benchmark",
@@ -266,7 +257,6 @@ _WRITER_TOKENS: dict[str, str | tuple[str, ...]] = {
     r"^fleet-drain-runs/[A-Za-z0-9._-]+/.*": "_FLEET_RUNS_DIRNAME",
     r"^fleet-drain-runs/campaign\.lock$": '/ "campaign"',
     r"^epic-\d+-context\.md": "-context.md",
-    r"^sprint-status(-[a-z0-9-]+)?\.yaml": '"sprint-status.yaml"',
     r"^worktree-verdicts-\d{4}-\d{2}-\d{2}\.json": "implementation-artifacts/worktree-verdicts-",
     r"^recall-feedback__[^/]+__[^/]+\.md": "recall_feedback_artifact_stem",
     r"^recall-feedback__[^/]+__[^/]+\.md\.query-ran": '.query-ran"',

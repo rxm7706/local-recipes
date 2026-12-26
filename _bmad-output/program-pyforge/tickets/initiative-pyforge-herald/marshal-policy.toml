@@ -505,7 +505,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/**",
   "_bmad-output/projects/pyforge-herald/implementation-artifacts/**",
   ".github/workflows/herald-live-demo.yml",
-  "archive/.github/workflows/herald-live-demo.yml",
   ".github/actions-policy.toml",
   "scripts/pixi_version_registry.py",
   "pixi.toml",

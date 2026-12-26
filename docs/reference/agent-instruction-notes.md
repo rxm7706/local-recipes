@@ -265,8 +265,7 @@ Steward Story 165.9 took the planning freeze off `AGENTS.md` § Policy and off t
 How the freeze was held while the branch was open was a section of the procedure page,
 [Build a Story on the BMAD v7 execution branch](../how-to/build-a-story-on-the-bmad-v7-execution-branch.md); that
 section and its check left with deferral row DW-steward-165-9 after the move merged (last present at `7816920b2b`), and
-the page keeps the rulings. The order around the merge is
-[Cut over to BMAD v7, and the way back](../how-to/cut-over-to-bmad-v7.md).
+the page keeps the rulings.
 
 ## Moved from CLAUDE.md
 

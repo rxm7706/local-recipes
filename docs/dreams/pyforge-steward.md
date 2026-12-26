@@ -23,7 +23,7 @@ Drift — orphaned between stations.
 - **Provisioning**: bmad-loop runners, CI images, pixi environments — engines
   present before [[pyforge-doctor]]'s pre-flight ever runs.
 - **Deployment**: services, not just artifacts — the Pages program console,
-  [[presenton-pixi-image]] on OpenShift, [[enterprise-airgap]] bundle installs.
+  presenton-pixi-image on OpenShift, enterprise-airgap bundle installs.
 - **Keys**: credential issuance, scoping, rotation, revocation. First case on
   the desk: the `JFROG_API_KEY` unconditional-injection leak (Doctor finds,
   Steward remediates).
@@ -35,12 +35,12 @@ Drift — orphaned between stations.
 - The Pages dashboard deploys (today: hand-run `dashboard-gen` + push — a
   Steward duty done manually).
 - The pixi environment estate + `environment.yaml` sync discipline.
-- The air-gap routing machinery ([[enterprise-airgap]]) awaiting an operator.
+- The air-gap routing machinery (enterprise-airgap) awaiting an operator.
 
 ## Realization log
 
 - **2026-07-23** — persona adopted into [[pyforge-charter]] (crew 6 → 8);
-  naming disambiguated from the [[fleet-stewardship]] practice Dream. CLI and
+  naming disambiguated from the fleet-stewardship practice Dream. CLI and
   chapter deck await their turns.
 
 - **2026-09-16 — The Guild environment: a minimal default for every agent
@@ -65,13 +65,13 @@ Drift — orphaned between stations.
   feature, so nothing already written breaks; it becomes Mason's environment
   in fact, as it already is in practice. Scribe recall stays `-e pyforge-scribe`
   (cocoindex + graphify are heavy and already per-env). Kinships:
-  [[marshal-token-economy]] (a cold 10 GB install is the largest fixed cost a
+  marshal-token-economy (a cold 10 GB install is the largest fixed cost a
   cloud session pays before its first token), [[foundry-regenerate-not-fold]],
   [[pyforge-unifying-strategy]].
 
 - **2026-09-16 — Frame draft re-grounding at `d7213c1` / `4596579`
   (Dream-append-first; → `spec-pyforge-steward` CAP-6; Frames remain
-  [[intelligence-hub]] CAP-2's subject).** We adopted the frame-spec v0.3
+  intelligence-hub CAP-2's subject).** We adopted the frame-spec v0.3
   working draft on 09-14 from the head of ot-ai/frame-spec#28. Since
   then #28 gained a 09-14 commit — *the draft carries no version number until
   a release assigns one*; its examples now read bare `type: frame` — and #29
@@ -93,7 +93,7 @@ Drift — orphaned between stations.
   beside the content, an untrusted source MUST NOT be loaded, and
   trust-every-source MUST be declared in the profile — these become
   acceptance criteria on the future Frame-into-agent-context work under
-  [[marshal-token-economy]] `[context.wire]`, not an afterthought; (4) #29's
+  marshal-token-economy `[context.wire]`, not an afterthought; (4) #29's
   composition fixtures (dedup keeps first, empty ≠ absent, style-clear) are
   the conformance tests for the day we compose station Frames with the Company
   Frame. Posture unchanged: we operate as if the current heads become v0.3;
@@ -432,7 +432,7 @@ Drift — orphaned between stations.
   **Constraints:**
   - Secrets never go in CLI flags.
   - The scan never holds a token that writes to a fleet repo.
-  - The posture follows [[work-passports-dated-extracts]]: "Security can show no PAT that opens
+  - The posture follows work-passports-dated-extracts: "Security can show no PAT that opens
     their org or writes ours on their behalf".
   - The capability carries a flag block ([[feature-flag-governance]], same day).
   **Kinships:** [[pyforge-warden]] (same day), FR-5, FR-7, canopy:AD-19. Owner: steward.
@@ -2270,7 +2270,7 @@ Steward rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Fold
 
 ## The Dream
 
-The sibling [[langflow-django-plugin]] and [[db-gpt-django-plugin]] Dreams
+The sibling langflow-django-plugin and db-gpt-django-plugin Dreams
 each describe integrating ONE agentic LLM tool into Django, with
 microservice separation as one of their named options. This Dream is the
 more aggressive third path: fold ALL THREE — Django (serving a React UI),
@@ -2303,7 +2303,7 @@ strictly pins the lowest common denominator for every shared core library
 actually agree to run under), verified to solve, not asserted.
 
 **Statelessness — DB-GPT's filesystem habit is fully disabled, not
-partially.** Same rule as the [[db-gpt-django-plugin]] Dream: every local
+partially.** Same rule as the db-gpt-django-plugin Dream: every local
 session-state path DB-GPT would default to must be overridden at runtime,
 before the DB-GPT application factory is ever called, forcing all state
 into PostgreSQL's `dbgpt_schema`.
@@ -2335,7 +2335,7 @@ are, for the first time, genuinely in the same process.
   chosen needs to be justified against real measured inference latency,
   not picked once and forgotten.
 - **Package sourcing inherits DB-GPT's own constraint** from the
-  [[db-gpt-django-plugin]] Dream: its dependency chain is sourced from the
+  db-gpt-django-plugin Dream: its dependency chain is sourced from the
   Conda Enterprise Core repository specifically, for controlled,
   enterprise-compliant pinning — this monolith's dependency-matrix
   resolution has to reconcile against that source, not generic PyPI/
@@ -2353,7 +2353,7 @@ are, for the first time, genuinely in the same process.
 
 - **2026-08-13** — Captured as a seed from an operator-supplied
   architecture brief, immediately after the sibling
-  [[langflow-django-plugin]] and [[db-gpt-django-plugin]] Dreams — this one
+  langflow-django-plugin and db-gpt-django-plugin Dreams — this one
   is their more aggressive "all three, one process" variant rather than a
   fourth independent pattern. Not yet researched against this repo's own
   factory or any specific downstream project — no station claimed, no
@@ -2364,8 +2364,8 @@ are, for the first time, genuinely in the same process.
   before committing engineering time to it.
 - **2026-08-14** — Owner reassigned `guild` → `steward` by operator decision (2026-08-14 dream-backlog audit): Charter §5 reserves `guild` for pyforge-charter and forbids it as a terminal owner; the whole Django/Langflow/DB-GPT family lands under one deployment-owning station. Status stays `dreamt` — the family's preconditions (monolith-vs-microservices decision, dependency-solve spike, a named subject project) are unchanged.
 - **2026-08-14** — **Dependency-solve spike PASSED (conda-native).** Operator-requested feasibility gate run via `micromamba create --dry-run -c conda-forge langflow dbgpt dbgpt-serve "django>=5" python=3.12`: solves cleanly — 373 packages, one environment: langflow 1.11.2 + dbgpt/dbgpt-serve 0.8.1 + django 5.2.15 agreeing on pydantic 2.13.4 / sqlalchemy 2.0.52 / fastapi 0.141.1. Both engines are now conda-forge packages this factory itself shipped (langflow-feedstock pushed 2026-08-13, db-gpt-feedstock 2026-07-22), so the co-install premise is verified-to-solve, not asserted — the monolith is a live option and neither sibling wins by default. The pair choice is now a deliberate decision awaiting the family's last precondition: a named subject project. **Python-3.14 lane (operator constraint, same day: everything must be 3.14-compatible): FAILS today** — `langflow-base` pins `bcrypt ==4.0.1` (langflow-feedstock recipe line 198, upstream's passlib-compat pin) and no py3.14 build of that bcrypt exists, while `dbgpt`+`dbgpt-serve`+`django>=5` alone solve clean on 3.14 (61 pkgs). The family's sole 3.14 blocker is that one exact pin; remedy is upstream langflow dropping the passlib-era pin or a runtime-validated feedstock loosening — tracked as a langflow-feedstock maintenance item. **Infrastructure constraint (operator, same day): core infrastructure is exactly PostgreSQL + Redis + a Kubernetes container platform (Red Hat OCP or Google GCP/GKE, Docker/Podman images) — nothing else.** This fits the family's existing shape (one PostgreSQL with public/langflow_schema/dbgpt_schema; Redis as the Celery broker; hard statelessness now mandatory since pods are ephemeral — pgvector inside the same PostgreSQL if DB-GPT needs a vector store, no separate one), and shifts the deployment mechanism from Compose/Traefik to K8s ingress/OCP routes at Spec time. It tilts the pair choice toward the microservices topology (per-service pods behind one ingress; replicas = capacity; the in-process co-location the monolith trades for is worth less when in-cluster networking is the platform norm) — the monolith stays viable only as a single-container deployment. Final pair choice still deferred to Spec intake with the named subject project.
-- **2026-08-14** — **Operator architecture direction (same day, supersedes the open pair framing):** all components build on and integrate into ONE Django service — cookiecutter-django based, WITH FastAPI integration — grounded in [[django-accelerator-framework]]; the engines integrate **preferably as pluggable Django applications** ([[langflow-django-plugin]] / [[db-gpt-django-plugin]] Pattern-A shapes: ASGI mount + schema isolation), deployed on the PostgreSQL + Redis + Kubernetes platform recorded above. Scaling = replicating the whole service (statelessness mandatory); a per-engine sidecar container remains the fallback ONLY where pluggability fails (dependency or lifecycle isolation). Remaining precondition before Spec intake: naming the subject project.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Operator architecture direction (same day, supersedes the open pair framing):** all components build on and integrate into ONE Django service — cookiecutter-django based, WITH FastAPI integration — grounded in django-accelerator-framework; the engines integrate **preferably as pluggable Django applications** (langflow-django-plugin / db-gpt-django-plugin Pattern-A shapes: ASGI mount + schema isolation), deployed on the PostgreSQL + Redis + Kubernetes platform recorded above. Scaling = replicating the whole service (statelessness mandatory); a per-engine sidecar container remains the fallback ONLY where pluggability fails (dependency or lifecycle isolation). Remaining precondition before Spec intake: naming the subject project.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 - **2026-09-09** — **Fleet readiness pass, realization gate** (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, row stA / § C10). The Pattern-A/B integration, schema split and statelessness criteria are exercised in the running estate (`src/platform/config/engine_patterns.py`, `config/settings/base.py:172-175`, `config/estate_dsn.py`). **One named criterion is not:** "the ASGI server's thread pool is sized deliberately (not left at a framework default)" — there is no `ANYIO_MAX_THREADS` or any thread-pool sizing anywhere in `src/platform/`. The residue is recorded (`spec-local-ocp-hybrid-environment/reconciliation-and-corrections.md:41`, `.memlog.md:15`) but had **no story and no ledger key**; it now lands as an acceptance clause on steward **Story 48.2** (R-18 sizing), whose Surface was chart-only. Status stays `realized`.
 
 ## 2026-09-17 — bmad-eval-quality — prove the reviewer catches the planted bug (folded from bmad-eval-quality)
@@ -2555,7 +2555,7 @@ Investigated directly, not assumed. First pass found this genuinely unowned:
   weight either way — all 36 of its stories are still `backlog`.
 
 A second, deeper investigation (operator-requested, 2026-08-15) found that exclusion was
-broader than its own reasoning supported. [[bmad-module-provisioning]]'s Constraint was
+broader than its own reasoning supported. bmad-module-provisioning's Constraint was
 written to prevent duplicating Marshal's/genesis-installer's turf for **first-installing**
 adjacent modules (Skill Forge, BMB) from nothing — a different job from **reconciling an
 already-installed** bmad-method core against a new upstream release, which this Dream is
@@ -2565,17 +2565,17 @@ lifecycles") and its already-shipped `provision --env`/`--runner` duty (Epic 3) 
 structurally the same shape this needs: wrap an external tool non-interactively, report a
 clear error, never leave partial state unreported.
 
-**Resolution:** [[bmad-module-provisioning]]'s Constraints were amended the same day to
+**Resolution:** bmad-module-provisioning's Constraints were amended the same day to
 narrow the "never absorb" line to first-install only, and carve out this Dream by name as
 the distinct, ALSO-Steward-owned capability for reconciling an already-installed core.
-**Detection is a separate, Doctor-owned Dream** — [[bmad-method-version-drift]] — kept
+**Detection is a separate, Doctor-owned Dream** — bmad-method-version-drift — kept
 apart because it stands on its own value (an operator should see "you're behind" as an
 ambient signal even before anyone runs the upgrade tool) and matches Doctor's own
 report-only shape (PRD Non-Goals: "No auto-remediation actuator... Doctor never opens PRs,
 patches files, or mutates any state") rather than Steward's mutating one. This Dream may
 still perform its OWN pre-flight diff as part of a safe apply (see "What it looks like when
 real" below) — that is a mechanical precondition for applying safely, not a duplicate of
-[[bmad-method-version-drift]]'s ambient reporting.
+bmad-method-version-drift's ambient reporting.
 
 
 ## What it looks like when real
@@ -2610,41 +2610,41 @@ non-repeatable one-off.
 ## Non-goals
 
 - Not deciding which currently-unexercised modules to keep or drop (`bmad-manticore`,
-  `bmad-labs-skills`, etc.) — that's [[one-front-door]]'s own open question, orthogonal to
+  `bmad-labs-skills`, etc.) — that's one-front-door's own open question, orthogonal to
   how the CORE gets upgraded.
-- Not re-scoping [[bmad-module-provisioning]]'s already-shipped adjacent-module
+- Not re-scoping bmad-module-provisioning's already-shipped adjacent-module
   provisioning — that Dream's own Constraints were amended 2026-08-15 to carve THIS
   territory out to this Dream by name, not to hand its own realized scope over.
-- Not the ambient "you're behind" signal — that is [[bmad-method-version-drift]] (owner:
+- Not the ambient "you're behind" signal — that is bmad-method-version-drift (owner:
   doctor), a standing health finding an operator sees without running anything. This Dream
   may do its own pre-flight diff as a precondition for a safe apply, but owning a
   continuously-refreshed fleet-wide staleness report is Doctor's job, not Steward's.
 
 ## Kinships
 
-[[bmad-module-provisioning]] (realized; its Constraints were amended 2026-08-15 to carve out
+bmad-module-provisioning (realized; its Constraints were amended 2026-08-15 to carve out
 this exact territory by name — first-install there, already-installed reconciliation here) ·
-[[bmad-method-version-drift]] (owner: doctor, split off 2026-08-15 — the ambient
-detection half of what was originally one unowned Dream) · [[one-front-door]] (the survey
-whose own "route" vs "own" line this Dream's investigation relies on) · [[genesis-installer]]
+bmad-method-version-drift (owner: doctor, split off 2026-08-15 — the ambient
+detection half of what was originally one unowned Dream) · one-front-door (the survey
+whose own "route" vs "own" line this Dream's investigation relies on) · genesis-installer
 (the boundary this Dream is outside of) · [[pyforge-marshal]] (owns the multi-project symlink
 mechanism an upgrade must not break).
 
 ## Realization log
 
-- **2026-08-15** — Dream captured. Investigation (mirroring [[bmad-module-provisioning]]'s
+- **2026-08-15** — Dream captured. Investigation (mirroring bmad-module-provisioning's
   own ownership reasoning) found the gap is real and, unlike that Dream, genuinely unowned
   — both Marshal and Steward have explicit, on-the-record boundaries excluding it. Captured
   as its own Dream with the ownership question left open rather than defaulted, per the
-  same rigor [[bmad-module-provisioning]] itself modeled.
+  same rigor bmad-module-provisioning itself modeled.
 
 - **2026-08-15 (resolved, same day)** — Owner assigned: **steward**. The dashboard's
   ACCOUNTABILITY gate refused to publish over the `unassigned` owner (Charter §7: "the hall
   does not put a row on the wall it cannot attribute"), which prompted the operator to ask
   directly whether Steward could own the install half after all, with Doctor owning
-  update/refresh detection. Resolved by amending [[bmad-module-provisioning]]'s Constraints
+  update/refresh detection. Resolved by amending bmad-module-provisioning's Constraints
   (narrowed, this Dream carved out by name) and splitting the ambient-detection half into a
-  new sibling Dream, [[bmad-method-version-drift]] (owner: doctor), rather than co-owning one
+  new sibling Dream, bmad-method-version-drift (owner: doctor), rather than co-owning one
   Dream across two stations — no precedent exists for a Dream naming more than one owner,
   checked against all 100 Dreams at the time.
 
@@ -2686,10 +2686,10 @@ fresh clone or a brownfield adoption.
 
 This was investigated directly, not assumed. Two boundaries rule out Marshal:
 
-- Marshal's own gap survey ([[one-front-door]]) marks `bmad-method`, BMB, and Skill Forge as
+- Marshal's own gap survey (one-front-door) marks `bmad-method`, BMB, and Skill Forge as
   **"route"** — explicitly distinct from the things it marks **"own"** (multi-project wiring,
   loop homes, the detector registry) in the same table.
-- [[genesis-installer]] (Marshal's Epics 7-12)'s actual FR/AD coverage — read directly from
+- genesis-installer (Marshal's Epics 7-12)'s actual FR/AD coverage — read directly from
   its epics document — is a Copier-based *file/region templating* engine (extraction
   manifest, managed-region markers, detect/plan/materialize/migrate). It stamps this repo's
   own conventions (Dreams tier, `AGENTS.md` family, multi-project wiring) into a repo; it has
@@ -2720,7 +2720,7 @@ clear error instead of the tool's own raw one, never leave partial state unrepor
 ## What is real
 
 Nothing built yet. This is a `dreamt`-stage placeholder, captured at the moment the gap was
-found while scoping [[conda-forge-expert-rebuild]] (which needs Skill Forge, live today only
+found while scoping conda-forge-expert-rebuild (which needs Skill Forge, live today only
 because of the one-off 2026-07-17 provisioning). Owner assigned to `steward` per the
 investigation above — Marshal was ruled out on its own documented boundaries, not by default.
 
@@ -2730,7 +2730,7 @@ investigation above — Marshal was ruled out on its own documented boundaries, 
   any `bmad-method`-core work by Steward at all, which turned out to be broader than the
   reasoning behind it actually supported. Reconciling an ALREADY-installed bmad-method core
   against a new upstream release — diff, merge, re-apply `_bmad/custom/**` overrides — is a
-  distinct capability, carved out to [[bmad-method-core-upgrade]] (owner: steward), never this
+  distinct capability, carved out to bmad-method-core-upgrade (owner: steward), never this
   Dream. This Dream's own scope stays exactly what it always was: first-install provisioning of
   adjacent modules (Skill Forge, BMB, future TEA/CIS).
 - **Non-interactive by construction.** Every module's own installer tends to assume a TTY
@@ -2741,24 +2741,24 @@ investigation above — Marshal was ruled out on its own documented boundaries, 
 
 - Not deciding which of the currently-unexercised modules (`bmad-manticore`,
   `bmad-labs-skills`, `bmad-utility-skills`, `bmad-method-wds-expansion`,
-  `bmad-module-template`) to keep or drop — that triage is [[one-front-door]]'s own open
+  `bmad-module-template`) to keep or drop — that triage is one-front-door's own open
   question, orthogonal to how a kept module gets provisioned.
 - Not re-provisioning Skill Forge's already-working installation — this targets the *next*
   module and the *next* repo, not a redo of what already runs.
 
 ## Kinships
 
-[[conda-forge-expert-rebuild]] (the effort that surfaced this gap — needs Skill Forge
+conda-forge-expert-rebuild (the effort that surfaced this gap — needs Skill Forge
 provisioned reproducibly) · [[pyforge-steward]] (the estate; Epic 3's provisioning duty is
-this Dream's direct precedent) · [[one-front-door]] (the survey that first drew the
-own/route/triage line this Dream's ownership reasoning relies on) · [[genesis-installer]]
-(the boundary this Dream is deliberately outside of) · [[bmad-method-core-upgrade]] (the
+this Dream's direct precedent) · one-front-door (the survey that first drew the
+own/route/triage line this Dream's ownership reasoning relies on) · genesis-installer
+(the boundary this Dream is deliberately outside of) · bmad-method-core-upgrade (the
 distinct, ALSO-Steward-owned capability this Dream's Constraints were narrowed 2026-08-15 to
 carve out — first-install here, already-installed reconciliation there).
 
 ## Realization log
 
-- **2026-08-07** — Dream captured. Surfaced while scoping [[conda-forge-expert-rebuild]]: that
+- **2026-08-07** — Dream captured. Surfaced while scoping conda-forge-expert-rebuild: that
   effort needs Skill Forge, and investigation showed it was installed via a single 2026-07-17
   ad-hoc commit driving an npm package's TTY-only Installer class by hand, not through any
   repeatable path, and `bmad-builder` was never taken through its own setup skill at all. User
@@ -2770,7 +2770,7 @@ carve out — first-install here, already-installed reconciliation there).
 
 - **2026-08-10** — **Realized.** Steward Epic 6, "Module provisioning", is **3/3 done and
   merged**. The Dream's frontmatter had been left at `dreamt` throughout — same rot as
-  [[unified-container]], found in the same 2026-08-10 sweep. What the Dream asked for is what
+  unified-container, found in the same 2026-08-10 sweep. What the Dream asked for is what
   landed: the hand-installed modules are now provisioned through Steward's own `provision` duty,
   the way it already wraps pixi and the bmad-loop worktree, rather than through a one-off npm
   Installer invocation nobody could reproduce. Evidence: steward's `sprint-status-ledger.yaml`
@@ -2784,7 +2784,7 @@ carve out — first-install here, already-installed reconciliation there).
   installer once, from nothing; reconciling means diffing installed state against upstream AND
   against this repo's own `_bmad/custom/**` overrides, which this Dream's existing scope never
   touches. Narrowed the Constraint to say so explicitly and handed the upgrade-apply capability
-  to [[bmad-method-core-upgrade]] (owner: steward) as its own Dream, keeping this Dream's own
+  to bmad-method-core-upgrade (owner: steward) as its own Dream, keeping this Dream's own
   realized scope (Epic 6, first-install provisioning) unchanged.
 
 ## 2026-09-17 — The PrivateChannel bmad-suite is a governed product — always latest, dual-path installable, modules provisioned (folded from bmad-suite-channel-product)
@@ -2981,13 +2981,13 @@ suite drift mapping 7 of 13 members (commit-pinned members unmapped).
 
 ## Kinships
 
-[[bmad-module-provisioning]] (realized; `_SUPPORTED_MODULES` is this Dream's
-wiring seam) · [[bmad-suite-install-class-wiring]] (companion Dream: how
+bmad-module-provisioning (realized; `_SUPPORTED_MODULES` is this Dream's
+wiring seam) · bmad-suite-install-class-wiring (companion Dream: how
 method/loop/skf/labs/dashboards/template get provisioned by install class —
-not through `--module`) · [[bmad-method-version-drift]] (doctor; DW-14-1-1's
+not through `--module`) · bmad-method-version-drift (doctor; DW-14-1-1's
 GitHub fallback + the new per-stage drift checks extend it) ·
-[[bmad-method-core-upgrade]] (steward Epic 14; its CAP-4 pin fan-out and
-CAP-5 gate consume this pipeline's output) · [[bmad-611-era-alignment]]
+bmad-method-core-upgrade (steward Epic 14; its CAP-4 pin fan-out and
+CAP-5 gate consume this pipeline's output) · bmad-611-era-alignment
 (marshal Epic 25; the era-alignment this pipeline keeps from regressing) ·
 CFE skill (autotick machinery; Rule 1/2 govern the recipe-side stories).
 
@@ -3016,7 +3016,7 @@ clone — not only the five wire-decided BMAD modules — can get there without 
 session-scratchpad ritual and without pretending every package is a
 `steward provision --module` target.
 
-Today the suite Dream ([[bmad-suite-channel-product]]) correctly grows
+Today the suite Dream (bmad-suite-channel-product) correctly grows
 `_SUPPORTED_MODULES` for **bmb / tea / cis / utility-skills / manticore**
 (CAP-3) and correctly **skips** WDS. It also correctly says steward's product
 job is **channel ops + upgrade pipeline**. That left a hole in the operator's
@@ -3048,8 +3048,8 @@ named by class).
 
 ## Whose job this is
 
-**Steward** — same estate as [[bmad-module-provisioning]] and
-[[bmad-suite-channel-product]]: wrap external installers, never absorb them;
+**Steward** — same estate as bmad-module-provisioning and
+bmad-suite-channel-product: wrap external installers, never absorb them;
 keep pins and channel listings honest; make the operator path discoverable.
 
 
@@ -3080,9 +3080,9 @@ build/validate. This Dream does not move those boundaries.
   symmetry is not a reason.
 - **Never absorb bmad-method first-install** into steward; Epic 14 owns
   reconcile/upgrade of an already-installed core
-  ([[bmad-method-core-upgrade]]).
+  (bmad-method-core-upgrade).
 - **Never absorb bmad-loop**; wrap via `--runner` only
-  ([[bmad-module-provisioning]]'s same "wrap, don't absorb" line).
+  (bmad-module-provisioning's same "wrap, don't absorb" line).
 - Native commands come from upstream READMEs and the suite install matrix —
   cited, never invented; npm collision denylist travels with the matrix.
 - Template is scaffold-only; provisioning it "into" this monorepo is out of
@@ -3100,13 +3100,13 @@ build/validate. This Dream does not move those boundaries.
 
 ## Kinships
 
-[[bmad-suite-channel-product]] (parent product Dream; CAP-3 modules + CAP-4
+bmad-suite-channel-product (parent product Dream; CAP-3 modules + CAP-4
 matrix — this Dream is the **non-module wiring** companion) ·
-[[bmad-module-provisioning]] (realized `--module` seam for installer-class
+bmad-module-provisioning (realized `--module` seam for installer-class
 modules; skf optional extension lives there if Spec says yes) ·
-[[bmad-method-core-upgrade]] (method upgrade / prove-landed) ·
-[[bmad-method-version-drift]] (doctor ambient) ·
-[[one-front-door]] (own / route / triage posture that forbids wire-everything)
+bmad-method-core-upgrade (method upgrade / prove-landed) ·
+bmad-method-version-drift (doctor ambient) ·
+one-front-door (own / route / triage posture that forbids wire-everything)
 
 ## Realization log
 
@@ -3564,7 +3564,7 @@ would silently lose.
 
 - **2026-08-13** — Captured as a seed from an operator-supplied
   architecture brief, immediately after the sibling
-  [[langflow-django-plugin]] Dream (same shared-PostgreSQL-schema
+  langflow-django-plugin Dream (same shared-PostgreSQL-schema
   pattern family, applied to a second agentic LLM tool). Not yet
   researched against this repo's own factory or any specific downstream
   project — no station claimed, no Spec derived, no pattern chosen.
@@ -3575,8 +3575,8 @@ would silently lose.
   external PR #33883) — this Dream is about consuming DB-GPT inside a
   Django application, not packaging it.
 - **2026-08-14** — Owner reassigned `guild` → `steward` by operator decision (2026-08-14 dream-backlog audit): Charter §5 reserves `guild` for pyforge-charter and forbids it as a terminal owner; the whole Django/Langflow/DB-GPT family lands under one deployment-owning station. Status stays `dreamt` — the family's preconditions (monolith-vs-microservices decision, dependency-solve spike, a named subject project) are unchanged.
-- **2026-08-14** — **Operator integration direction:** this dream's Pattern A (pluggable Django application: ASGI mount + schema isolation) is the PREFERRED shape — the host is a cookiecutter-django Django service with FastAPI integration based on [[django-accelerator-framework]]; infra is PostgreSQL + Redis + Kubernetes only; the same-day conda solve spike proved py3.12 co-install feasibility (py3.14 blocked solely by langflow-base's bcrypt==4.0.1 pin — everything must become 3.14-compatible). Other patterns remain fallbacks where pluggability fails.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Operator integration direction:** this dream's Pattern A (pluggable Django application: ASGI mount + schema isolation) is the PREFERRED shape — the host is a cookiecutter-django Django service with FastAPI integration based on django-accelerator-framework; infra is PostgreSQL + Redis + Kubernetes only; the same-day conda solve spike proved py3.12 co-install feasibility (py3.14 blocked solely by langflow-base's bcrypt==4.0.1 pin — everything must become 3.14-compatible). Other patterns remain fallbacks where pluggability fails.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 - **2026-08-21** — **DEVIATION: Pattern A → Pattern B for DB-GPT (AD-14 sidecar-fallback trigger, demonstrated).** Story 11-2 (pyforge-steward, spec-python-agent-platform) hit a real, verified pluggability failure: `dbgpt-app` (needed for DB-GPT's FastAPI mount, including the AgenticData text-to-SQL router) pins `fastapi<0.113.0`; `langflow-base` — already resident in the shared `platform-dev` environment since Story 11.1 — requires `fastapi>=0.135.0`. The ranges are disjoint; no `fastapi` version satisfies both, confirmed live by adding `dbgpt-app` to `pixi.toml` and watching `pixi install -e platform-dev` fail to solve with exactly this conflict. Per AD-14 ("sidecar fallback only on demonstrated pluggability failure, Dream first"), DB-GPT moves from Pattern A to this dream's existing **Pattern B** (Celery + microservice, DB-GPT run via `docker-compose.yml` independently of Django) for Stories 11-2/11-3/11-4 — Pattern B was already specified above, not invented for this deviation. Operator decision (2026-08-21): file the fastapi-ceiling conflict upstream with DB-GPT (`eosphoros-ai/DB-GPT`'s `dbgpt-client` extra) — operator-owned, filed by hand, not automated — while proceeding with Pattern B now rather than blocking indefinitely on an upstream timeline with no guarantee; revisit Pattern A if/when upstream relaxes the pin. This is the first time AD-14's fallback clause has actually fired; the operator intends it as a reusable precedent (demonstrated-conflict → Pattern B, dated here first) for future engine integrations on this platform, not a one-off DB-GPT exception. Langflow is unaffected and stays on Pattern A.
 - **2026-08-21** — **Operator direction: pattern selection becomes a per-engine config switch, not a hardcoded fork.** Rather than wiring DB-GPT to Pattern B as a bespoke, one-off code path, Story 11-2 builds the pattern choice (A vs. B, per engine) as a configuration seam every future integration on this platform reuses — so reverting DB-GPT to Pattern A later (once the upstream fastapi conflict resolves) is a config change, not a rewrite, and the next engine that hits a Pattern-A pluggability conflict picks up the same switch instead of re-deriving it. This is a platform-level capability, not an 11-2-local implementation detail — formalized as an architecture-spine addition via `bmad-agent-po` before 11-2's spec is re-scoped (see spec-python-agent-platform's Realization/change log for the resulting AD).
 - **2026-08-21 (later)** — **A second, independent DB-GPT limitation found, on Pattern B this time: its own metadata store cannot use PostgreSQL, permanently.** Building the real Pattern-B integration, Story 11-2 live-verified the whole registry-driven design working — schema migration, no ASGI mount, a real Celery text-to-SQL round trip through the sidecar (Gemini-backed, live SQL result returned) — but found `dbgpt-app` 0.8.1 structurally cannot wire its own `service.web.database` metadata store (chat history, knowledge/RAG, flow/plugin configs — real state, not disposable cache) to Postgres: connector-type rejection, a SQLite-only migration path, and MySQL-only `TEXT(length)` SQLAlchemy columns that fail real PostgreSQL DDL. Operator decision: accept SQLite behind a dedicated Kubernetes `PersistentVolumeClaim` as the *permanent* architecture for this one store — not the "interim" label Story 10.5 gave its own volume-backed fix — recorded as a bounded exception to AD-6 (statelessness) in `spec-python-agent-platform`'s architecture spine, narrowly scoped to `dbgpt-app`'s own metadata store, no other engine or component. The PVC still satisfies AD-6's real guarantee (state survives redeploy, never silently lost); the cost is that this one container stays a singleton, not horizontally replicable. Operator files the Postgres-support gap upstream with `eosphoros-ai/DB-GPT` directly (AD-9) — real dialect-portability work, not bankable as a near-term fix, so not gated on. Same shape of decision as the fastapi/Pattern-B deviation above: name the upstream engine's real limitation, record a dated bounded exception, keep moving rather than block the platform on someone else's codebase.
@@ -3598,7 +3598,7 @@ tooling would make the mechanical parts of onboarding a command instead of a rea
 — shell/PATH setup where relevant, a repo-state self-check, and a scaffold for anything a fresh
 clone or a new sibling repo needs before its own tooling works. Framed as a `practice`, not a
 `dream`: onboarding never reaches a terminal "done" the way a feature does — it degrades every
-time the toolchain changes and has to be re-exercised, the same shape [[packaging-factory]]
+time the toolchain changes and has to be re-exercised, the same shape packaging-factory
 already carries in this repo.
 
 ## What it looks like when real
@@ -3642,7 +3642,7 @@ shape are what transfer.
   scaffolding — this repo is Python/pixi, and generalizing beyond that is speculative until a
   second-language need actually appears.
 - **Not deciding what belongs in a `pyforge.toml`-equivalent config file** — that decision belongs
-  to whichever Dream first needs one ([[scratch-worktree-lifecycle]] does not currently need one,
+  to whichever Dream first needs one (scratch-worktree-lifecycle does not currently need one,
   scoped to a single mono-repo).
 
 See "Full feature audit" below for the per-feature reasoning behind these and every other
@@ -3660,13 +3660,13 @@ Every capability the sibling org's dream names, and this Dream's disposition on 
 | `steward initrepo` (stack detection, scaffold `pyforge.toml`) | **Included, narrowed** | Kept as "a scaffolding step for onboarding a new sibling repo," explicitly stripped of multi-language stack detection (see Non-goals). |
 | Stack-detection heuristics by marker file | **Omitted, overbroad exclusion** (2026-08-14 audit) | The first draft dismissed the whole marker-file-detection *mechanism* along with the multi-language *scope* it served. A narrower version — "is this a pixi project: does `pixi.toml` exist, does the environment resolve" — is still single-language and plausibly in-scope; it was never called out as a distinct, retained capability. Left as an open question rather than folded in outright, since no concrete need for it has been observed yet (unlike `scratch-worktree-lifecycle`'s `start`/`ls`/`clean`, which map onto directly-observed toil). |
 | PowerShell fallback | **Omitted, unverified** | Not mentioned. Defensible on the source's own terms (it treats PowerShell as non-primary too), but this repo has never actually confirmed whether any contributor works on Windows — an assumption, not a checked fact. |
-| `argcomplete` tab completion | **Omitted, unverified** | Same repo-wide gap noted in [[scratch-worktree-lifecycle]]'s audit — no PyForge CLI currently registers tab completion; adding it here would set a precedent this one Dream shouldn't decide alone. |
+| `argcomplete` tab completion | **Omitted, unverified** | Same repo-wide gap noted in scratch-worktree-lifecycle's audit — no PyForge CLI currently registers tab completion; adding it here would set a precedent this one Dream shouldn't decide alone. |
 
 ## Kinships
 
 [[pyforge-steward]] (the estate; this Dream's natural home per the same developer-ergonomics
-identity as [[scratch-worktree-lifecycle]]) · [[packaging-factory]] (the existing `practice`-type
-precedent this Dream's frontmatter follows) · [[scratch-worktree-lifecycle]] (a sibling capability
+identity as scratch-worktree-lifecycle) · packaging-factory (the existing `practice`-type
+precedent this Dream's frontmatter follows) · scratch-worktree-lifecycle (a sibling capability
 captured in the same investigation, not directly dependent on this one)
 
 ## Realization log
@@ -3709,7 +3709,7 @@ afterthought.**
 
 ## The frontier
 
-- **[[presenton-pixi-image]]** and **[[pyforge-herald|deckcraft]]** — the two air-gapped
+- **presenton-pixi-image** and **[[pyforge-herald|deckcraft]]** — the two air-gapped
   application expressions, both unbuilt.
 - **Warden's registry perimeter** ([[pyforge-warden]] ring 2): block/allow lists
   on Artifactory — quarantine before the firewall.
@@ -3723,11 +3723,11 @@ afterthought.**
 - **Deployment & install operations** (bundles, OpenShift, mirrors) are the
   **Steward's** station ([[pyforge-steward]], adopted 2026-07-23).
 - Offline bundle format for the whole operating model ([[pyforge-charter|pyforge-genesis]]
-  behind a firewall) — kinship with [[sentinel]]'s §40 Airgap Bundle & Install.
+  behind a firewall) — kinship with sentinel's §40 Airgap Bundle & Install.
 
 ## Kinships
 
-- **[[miniforge-installer]]** (mason) — **reciprocal, recorded 2026-09-09.** Its activation
+- **miniforge-installer** (mason) — **reciprocal, recorded 2026-09-09.** Its activation
   trigger is *steward-owned and un-watched*: "steward's enterprise-airgap / Story 12.3 work
   surfaces a private-channel-locking need for a Python distributable." The socket already
   exists and is empty by design —
@@ -3751,7 +3751,7 @@ afterthought.**
 
 ## The Dream
 
-The sibling [[asgi-multiplexer-monolith]] Dream folds Django, Langflow, and
+The sibling asgi-multiplexer-monolith Dream folds Django, Langflow, and
 DB-GPT into one process for latency; this Dream is its structural opposite
 — the microservices answer to the same three-framework combination,
 chosen specifically BECAUSE the monolithic path may be structurally
@@ -3776,7 +3776,7 @@ published to the host, declared by `traefik.enable=true` + `PathPrefix` +
 production compose file. The operator's same-day infrastructure ruling
 (PostgreSQL + Redis + Kubernetes only) replaced that mechanism with a
 Kubernetes Ingress / OpenShift Route in front of one Service; realized
-through [[python-agent-platform]], whose live edge is
+through python-agent-platform, whose live edge is
 `src/platform/deploy/charts/platform/templates/ingress.yaml` and
 `src/platform/deploy/overlays/ocp/chart/templates/route.yaml` (pap:AD-11).
 The paragraph is retained as the record of the option that was not taken;
@@ -3792,7 +3792,7 @@ but as the ONLY path here, not one of several.
 **Data layer — the same three-schema PostgreSQL split, now owned by
 independent containers.** `public` (Django), `langflow_schema`,
 `dbgpt_schema` — identical schema-isolation contract to both
-[[langflow-django-plugin]] and [[db-gpt-django-plugin]], but each schema's
+langflow-django-plugin and db-gpt-django-plugin, but each schema's
 owning framework now runs in its own container rather than sharing
 Django's own process.
 
@@ -3807,7 +3807,7 @@ without losing anything.
 
 - **This is a DIFFERENT choice from the monolith Dream, not a fallback
   built the same way twice.** The decision between this and
-  [[asgi-multiplexer-monolith]] is real engineering tradeoff (blast-radius
+  asgi-multiplexer-monolith is real engineering tradeoff (blast-radius
   containment + independent scaling vs. lower latency + one process to
   operate), not a default — whichever is chosen should be chosen on
   purpose, with the dependency-conflict feasibility check from the
@@ -3838,7 +3838,7 @@ without losing anything.
 ## Realization log
 
 - **2026-08-13** — Captured as a seed from an operator-supplied
-  architecture brief, immediately after [[asgi-multiplexer-monolith]] —
+  architecture brief, immediately after asgi-multiplexer-monolith —
   the two are a deliberate pair (monolith vs. microservices) for the same
   three-framework combination, and this one arrived with a concrete
   `docker-compose`/`production.yml` extension (Traefik labels, service
@@ -3849,8 +3849,8 @@ without losing anything.
   left as `guild` (intake, not a terminal owner) pending that decision.
 - **2026-08-14** — Owner reassigned `guild` → `steward` by operator decision (2026-08-14 dream-backlog audit): Charter §5 reserves `guild` for pyforge-charter and forbids it as a terminal owner; the whole Django/Langflow/DB-GPT family lands under one deployment-owning station. Status stays `dreamt` — the family's preconditions (monolith-vs-microservices decision, dependency-solve spike, a named subject project) are unchanged.
 - **2026-08-14** — **Dependency-solve spike PASSED (conda-native).** Operator-requested feasibility gate run via `micromamba create --dry-run -c conda-forge langflow dbgpt dbgpt-serve "django>=5" python=3.12`: solves cleanly — 373 packages, one environment: langflow 1.11.2 + dbgpt/dbgpt-serve 0.8.1 + django 5.2.15 agreeing on pydantic 2.13.4 / sqlalchemy 2.0.52 / fastapi 0.141.1. Both engines are now conda-forge packages this factory itself shipped (langflow-feedstock pushed 2026-08-13, db-gpt-feedstock 2026-07-22), so the co-install premise is verified-to-solve, not asserted — the monolith is a live option and neither sibling wins by default. The pair choice is now a deliberate decision awaiting the family's last precondition: a named subject project. **Python-3.14 lane (operator constraint, same day: everything must be 3.14-compatible): FAILS today** — `langflow-base` pins `bcrypt ==4.0.1` (langflow-feedstock recipe line 198, upstream's passlib-compat pin) and no py3.14 build of that bcrypt exists, while `dbgpt`+`dbgpt-serve`+`django>=5` alone solve clean on 3.14 (61 pkgs). The family's sole 3.14 blocker is that one exact pin; remedy is upstream langflow dropping the passlib-era pin or a runtime-validated feedstock loosening — tracked as a langflow-feedstock maintenance item. **Infrastructure constraint (operator, same day): core infrastructure is exactly PostgreSQL + Redis + a Kubernetes container platform (Red Hat OCP or Google GCP/GKE, Docker/Podman images) — nothing else.** This fits the family's existing shape (one PostgreSQL with public/langflow_schema/dbgpt_schema; Redis as the Celery broker; hard statelessness now mandatory since pods are ephemeral — pgvector inside the same PostgreSQL if DB-GPT needs a vector store, no separate one), and shifts the deployment mechanism from Compose/Traefik to K8s ingress/OCP routes at Spec time. It tilts the pair choice toward the microservices topology (per-service pods behind one ingress; replicas = capacity; the in-process co-location the monolith trades for is worth less when in-cluster networking is the platform norm) — the monolith stays viable only as a single-container deployment. Final pair choice still deferred to Spec intake with the named subject project.
-- **2026-08-14** — **Operator architecture direction (same day, supersedes the open pair framing):** all components build on and integrate into ONE Django service — cookiecutter-django based, WITH FastAPI integration — grounded in [[django-accelerator-framework]]; the engines integrate **preferably as pluggable Django applications** ([[langflow-django-plugin]] / [[db-gpt-django-plugin]] Pattern-A shapes: ASGI mount + schema isolation), deployed on the PostgreSQL + Redis + Kubernetes platform recorded above. Scaling = replicating the whole service (statelessness mandatory); a per-engine sidecar container remains the fallback ONLY where pluggability fails (dependency or lifecycle isolation). Remaining precondition before Spec intake: naming the subject project.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Operator architecture direction (same day, supersedes the open pair framing):** all components build on and integrate into ONE Django service — cookiecutter-django based, WITH FastAPI integration — grounded in django-accelerator-framework; the engines integrate **preferably as pluggable Django applications** (langflow-django-plugin / db-gpt-django-plugin Pattern-A shapes: ASGI mount + schema isolation), deployed on the PostgreSQL + Redis + Kubernetes platform recorded above. Scaling = replicating the whole service (statelessness mandatory); a per-engine sidecar container remains the fallback ONLY where pluggability fails (dependency or lifecycle isolation). Remaining precondition before Spec intake: naming the subject project.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 - **2026-09-09** — **Fleet readiness pass** (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, row stA / § C1). The § *What it looks like when real* routing paragraph and the two Traefik/Compose constraints were still live prose describing a mechanism this Dream's own 2026-08-14 entry retired; all three are now marked superseded with the decision trail kept. Verified against `src/platform/deploy/**`: zero Traefik references anywhere in `src/`, `scripts/` or `pixi.toml`; the shipped edge is the chart's `ingress.yaml` (one `path: /` rule to the web Service) plus the OCP overlay's `route.yaml`. Status stays `realized`; this was the clearest "realized ≠ in effect" text in the steward half of the pass.
 
 ## 2026-09-17 — The Distributed AI Economy — Intelligence Hubs, Frames, Cogs, Ops, and the Accountability Plane (folded from intelligence-hub)
@@ -5219,8 +5219,8 @@ scratch each time.
   chosen. Owner deliberately left as `guild` (intake, not a terminal owner)
   pending a decision on which project or station this belongs to.
 - **2026-08-14** — Owner reassigned `guild` → `steward` by operator decision (2026-08-14 dream-backlog audit): Charter §5 reserves `guild` for pyforge-charter and forbids it as a terminal owner; the whole Django/Langflow/DB-GPT family lands under one deployment-owning station. Status stays `dreamt` — the family's preconditions (monolith-vs-microservices decision, dependency-solve spike, a named subject project) are unchanged.
-- **2026-08-14** — **Operator integration direction:** this dream's Pattern A (pluggable Django application: ASGI mount + schema isolation) is the PREFERRED shape — the host is a cookiecutter-django Django service with FastAPI integration based on [[django-accelerator-framework]]; infra is PostgreSQL + Redis + Kubernetes only; the same-day conda solve spike proved py3.12 co-install feasibility (py3.14 blocked solely by langflow-base's bcrypt==4.0.1 pin — everything must become 3.14-compatible). Other patterns remain fallbacks where pluggability fails.
-- **2026-08-14** — **Subject project NAMED: [[python-agent-platform]]** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
+- **2026-08-14** — **Operator integration direction:** this dream's Pattern A (pluggable Django application: ASGI mount + schema isolation) is the PREFERRED shape — the host is a cookiecutter-django Django service with FastAPI integration based on django-accelerator-framework; infra is PostgreSQL + Redis + Kubernetes only; the same-day conda solve spike proved py3.12 co-install feasibility (py3.14 blocked solely by langflow-base's bcrypt==4.0.1 pin — everything must become 3.14-compatible). Other patterns remain fallbacks where pluggability fails.
+- **2026-08-14** — **Subject project NAMED: python-agent-platform** (operator). The family's last precondition is met — the subject Dream and its family Spec (spec-python-agent-platform, pyforge-steward) consolidate all four same-day operator decisions plus the spike evidence; this dream's remaining role is the decision trail and its named pattern contracts.
 
 ## 2026-09-17 — A local OpenShift hybrid environment runs the agentic SDLC end to end — visual lifecycle, wired BMAD suite, multiplexed apps, synced tracker (folded from local-ocp-hybrid-environment)
 
@@ -5258,7 +5258,7 @@ spec pass must reconcile "scaffold fresh" against "deploy what exists":
   honestly left unverified because *no cluster existed*. This Dream's
   cluster IS the missing verification environment for 12.1 — and 12.2 (GKE
   profile) / 12.3 (air-gap parity) are its siblings in the same epic.
-- **ASGI multiplexing has a prior Dream**: [[asgi-multiplexer-monolith]]
+- **ASGI multiplexing has a prior Dream**: asgi-multiplexer-monolith
   — RESOLVED at spec time (2026-08-22): ABSORBED into python-agent-platform
   per its own 2026-08-14 Realization log; pointer spec authored; the
   intake's Traefik multiplexer is struck (the shipped in-process dispatcher
@@ -5319,14 +5319,14 @@ GitHub Projects V2 board, nothing deployed to OCP.
 - BMAD wiring flows through `provision --module` (Epic 15.3), never ad-hoc
   installer runs that leave no manifest record.
 - The multiplexer decision (in-process ASGI vs Traefik-routed pods) is made
-  once, reconciling [[asgi-multiplexer-monolith]] — not implemented both
+  once, reconciling asgi-multiplexer-monolith — not implemented both
   ways.
 
 ## Non-goals
 
-- Owning suite wiring or channel currency ([[bmad-suite-channel-product]]).
-- The core upgrade ([[bmad-method-core-upgrade]]) and era alignment
-  ([[bmad-611-era-alignment]]).
+- Owning suite wiring or channel currency (bmad-suite-channel-product).
+- The core upgrade (bmad-method-core-upgrade) and era alignment
+  (bmad-611-era-alignment).
 - Production/cloud OCP — this is OpenShift LOCAL; GKE/air-gap stay stories
   12.2/12.3 in the platform epic.
 - Replacing the fleet's sprint-ledger machinery with GitHub Projects V2 —
@@ -5336,8 +5336,8 @@ GitHub Projects V2 board, nothing deployed to OCP.
 ## Kinships
 
 steward Epics 10–13 (`spec-python-agent-platform` — the app layer + 12.1
-chart this deploys and finally live-verifies) · [[asgi-multiplexer-monolith]]
-(absorb-vs-kin at spec time) · [[bmad-suite-channel-product]] (CAP-3 wiring
+chart this deploys and finally live-verifies) · asgi-multiplexer-monolith
+(absorb-vs-kin at spec time) · bmad-suite-channel-product (CAP-3 wiring
 consumed) · `spec-jira-github-projects-sync` (tracker kin) ·
 `docs/specs/langflow-conda-forge.md` (1.10.1 suite; the 1.11.x bump
 question) · DB-GPT G58 consume-not-submit lineage.
@@ -5526,9 +5526,9 @@ and proxies correctly" and "the sidecar actually hosts a station's tools."
 
 ## Kinships
 
-[[mcp-era-isolation]] (the ancestor — slice 1 shipped the proxy and the handshake;
+mcp-era-isolation (the ancestor — slice 1 shipped the proxy and the handshake;
 this Dream is the un-specced gap between "proxies correctly" and "hosts anything
-real") · [[run-state-one-publisher]] (CAP-3's own live-run criterion is blocked on
+real") · run-state-one-publisher (CAP-3's own live-run criterion is blocked on
 this, discovered running its attended CRC exercise 2026-09-12) · [[pyforge-unifying-strategy]]
 (CAP-17 — the criterion this ultimately unblocks) · [[pyforge-steward]] (the station;
 `mcp_http.py`, `mcp_dual_era.py`, `mcp_host/app.py`, the chart's sidecar wiring are
@@ -5686,10 +5686,10 @@ Story 12.1 already owns stays the only OCP-specific surface.
 
 ## Kinships
 
-- [[python-agent-platform]] — AD-11 (OCP-first, GKE as CI profile); CAP-6 portability.
+- python-agent-platform — AD-11 (OCP-first, GKE as CI profile); CAP-6 portability.
 - `spec-12-2-gke-as-a-portability-profile` — structural sibling; copy job shape,
   diverge at cluster + overlay + assertion path.
-- [[local-ocp-hybrid-environment]] — consumes CAP-1 registry/bring-up facts (Story 12.4);
+- local-ocp-hybrid-environment — consumes CAP-1 registry/bring-up facts (Story 12.4);
   does not re-own the full hybrid SDLC.
 - Story 12.7 — overlapping Tier-3 items; 12.9 automates the subset CI can own;
   12.7 remains the attended closeout after chart extensions 12.5–12.6 land.
@@ -5913,7 +5913,7 @@ and PyJWT. It does not have `django-debug-toolbar`.
 
 ## Kinships
 
-[[python-agent-platform]] (pap:AD-16, Story 11.1 — the env this Dream
+python-agent-platform (pap:AD-16, Story 11.1 — the env this Dream
 repairs) · [[pyforge-steward]] (the host and the local leaf).
 
 ## Realization log
@@ -6159,11 +6159,11 @@ statelessness is mandatory, not aspirational.
 
 ## What it looks like when real
 
-- The host service renders from the [[django-accelerator-framework]] shape: cookiecutter-django
+- The host service renders from the django-accelerator-framework shape: cookiecutter-django
   with FastAPI integration, `env()`-split settings, health endpoints wired to K8s probes,
   mirror endpoints parameterized at render time.
-- Langflow and DB-GPT integrate per their plugin dreams' **Pattern A** ([[langflow-django-plugin]],
-  [[db-gpt-django-plugin]]): ASGI mount + schema isolation — one PostgreSQL carrying
+- Langflow and DB-GPT integrate per their plugin dreams' **Pattern A** (langflow-django-plugin,
+  db-gpt-django-plugin): ASGI mount + schema isolation — one PostgreSQL carrying
   `public` / `langflow_schema` / `dbgpt_schema` (pgvector in the same instance if DB-GPT needs a
   vector store); Redis as the Celery broker for anything that must not block Django. A
   per-engine sidecar container is the fallback ONLY where pluggability fails.
@@ -6174,7 +6174,7 @@ statelessness is mandatory, not aspirational.
   langflow-base's `bcrypt ==4.0.1` pin — a named prerequisite, not a surprise.
 - Air-gapped deployment is first-class: internal-registry images, mirrored conda/pypi indexes
   only, zero-CDN static assets, env/secret-mount credentials through the existing config seams,
-  internal-CA trust — the posture [[enterprise-airgap]] established and the five enriched
+  internal-CA trust — the posture enterprise-airgap established and the five enriched
   source-catalog dreams detail.
 
 ## What is real
@@ -6219,11 +6219,11 @@ statelessness is mandatory, not aspirational.
 
 ## Kinships
 
-- [[django-accelerator-framework]] — the host's basis; its activation trigger is this platform.
-- [[langflow-django-plugin]] / [[db-gpt-django-plugin]] — the pluggable-app contracts.
-- [[enterprise-multi-agent-orchestration]] / [[asgi-multiplexer-monolith]] — the decided
+- django-accelerator-framework — the host's basis; its activation trigger is this platform.
+- langflow-django-plugin / db-gpt-django-plugin — the pluggable-app contracts.
+- enterprise-multi-agent-orchestration / asgi-multiplexer-monolith — the decided
   topology pair; their Realization logs carry the spike evidence and constraints.
-- [[enterprise-airgap]] — the air-gap posture this platform inherits.
+- enterprise-airgap — the air-gap posture this platform inherits.
 
 ## Realization log
 
@@ -6231,13 +6231,13 @@ statelessness is mandatory, not aspirational.
   as the named subject project the Django/Langflow/DB-GPT family was waiting for. Consolidates
   the operator's four same-day decisions: (1) core infra = PostgreSQL + Redis + K8s only;
   (2) one cookiecutter-django host with FastAPI integration based on
-  [[django-accelerator-framework]]; (3) engines as pluggable Django applications, sidecars only
+  django-accelerator-framework; (3) engines as pluggable Django applications, sidecars only
   on pluggability failure; (4) air-gap parity per the enriched source-catalog dreams. Feasibility:
   conda-native co-install solves on py3.12 (373 pkgs); py3.14 blocked solely by langflow-base's
   `bcrypt ==4.0.1` (langflow-feedstock maintenance item). Name chosen by the operator:
   **python-agent-platform**.
 - **2026-08-14** — **All three Spec open questions resolved (operator), recorded in spec-python-agent-platform:** (1) first deployment target = Red Hat OCP (strictest-superset image discipline, air-gap exercised where it is real), GKE as the CI portability profile; (2) the platform lives IN this repo at `src/platform/` per the monorepo goal — cookiecutter-django roots there, one new env-scoped pixi feature pins py3.12 until the bcrypt prerequisite clears, and the factory/platform boundary becomes an import rule (published conda packages only, never `pyforge.*`); (3) first render ships on py3.12 with the bcrypt fix running in parallel (upstream passlib-drop ask + runtime-validated langflow-feedstock loosening — upstream main re-verified today still pinning bcrypt==4.0.1) and py3.14 as a release gate. Knock-ons: reusable-cicd-workflows stays parked; pixi-container-image activates when the platform containerizes. The Spec is now decomposition-ready.
-- **2026-08-21** — **DB-GPT deviates to Pattern B (sidecar), per AD-14 — and pattern selection becomes a config switch, not a fork.** Story 11-2 hit a real fastapi-pin conflict between `dbgpt-app` and `langflow-base` in the shared environment — no version satisfies both, confirmed live. Full deviation record: [[db-gpt-django-plugin]] Realization log. The "sidecars only on pluggability failure" default (line 29 above) held as designed; Langflow remains on Pattern A. Operator direction: rather than a one-off DB-GPT code path, the platform host gains a per-engine, per-pattern configuration seam (A vs. B) that any future integration reuses and that lets DB-GPT revert to Pattern A later as a config change once upstream resolves the conflict — formalized as an architecture-spine addition via `bmad-agent-po` ahead of Story 11-2's re-scoping.
+- **2026-08-21** — **DB-GPT deviates to Pattern B (sidecar), per AD-14 — and pattern selection becomes a config switch, not a fork.** Story 11-2 hit a real fastapi-pin conflict between `dbgpt-app` and `langflow-base` in the shared environment — no version satisfies both, confirmed live. Full deviation record: db-gpt-django-plugin Realization log. The "sidecars only on pluggability failure" default (line 29 above) held as designed; Langflow remains on Pattern A. Operator direction: rather than a one-off DB-GPT code path, the platform host gains a per-engine, per-pattern configuration seam (A vs. B) that any future integration reuses and that lets DB-GPT revert to Pattern A later as a config change once upstream resolves the conflict — formalized as an architecture-spine addition via `bmad-agent-po` ahead of Story 11-2's re-scoping.
 - **2026-09-09 (fleet readiness pass)** — Body corrected, history kept (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, Class B row stB / § 2.3 **C7**). § *What is real* still asserted "Nothing of the platform itself exists yet — no `src/platform/` tree" in a Dream whose Spec's `surface:` **is** `src/platform/**`; the line is now struck through and dated rather than deleted. Two further staleness findings recorded here rather than edited, because they are contract-shaped and belong to the merge, not to a doc sweep: (1) § *Constraints* still narrates the py3.12 / `bcrypt ==4.0.1` gate that Story 43.6 closed — `[feature.python-agent-platform.dependencies]` pins `python = "3.14.*"` (`pixi.toml:47`); (2) § *Non-goals* states the `pyforge.*` import ban **absolutely** while live code knowingly violates it at two carve-outs — `src/platform/ingest/github_projects/` imports `pyforge.steward.{keys,sync}` at 8 sites and sits outside the import-linter's `root_packages` (`src/platform/pyproject.toml:288-289`), and `django-atlas`'s portal imports `pyforge.steward.dashboard.*` under a test allow-list (`src/platform/tests/test_station_portal_shells.py:113`). Either narrow the rule to the request path or name the two carve-outs; do not leave an absolute that live code contradicts. **Sequencing:** Story 48.8 supersedes `spec-python-agent-platform` into `spec-pyforge-unifying-strategy`, and 48.8 precedes the regeneration drill — a merge that copies text forward would carry these lines into the surviving contract, so 48.8 must be sequenced after, or explicitly include, this correction. Four sibling Specs point `absorbed-into: spec-python-agent-platform` (`spec-asgi-multiplexer-monolith`, `spec-langflow-django-plugin`, `spec-enterprise-multi-agent-orchestration`, `spec-db-gpt-django-plugin`, each at `the initiative ticket:5`) and must be retargeted in the same story; `pap:` stays a live id prefix (280 citations across 60 files and four other stations, incl. `scripts/ad_citation_check.py:123-124`) — the merge moves the TEXT, never the namespace. Status unchanged.
 
 ## 2026-09-17 — A scratch worktree for one story's work is one command, not five (folded from scratch-worktree-lifecycle)
@@ -6359,7 +6359,7 @@ this audit by hand:
 | `workspace update` (sync/update across repos) | **Omitted, not ruled out** | No PyForge equivalent identified yet. In single-repo form this would mean "fast-forward the scratch branch from its source" — plausible and useful, but unlike `start`/`ls`/`clean`/`status` it doesn't map onto anything directly observed this session, so it's left as a genuine open question rather than silently dropped. |
 | `workspace clone-repos` | **Omitted** | Mono-repo — nothing to clone. |
 | JSON output | **Included** (2026-08-14 audit) | Missing from the first draft despite matching this repo's own strong `--json`-everywhere convention; now every verb. |
-| `pyforge.toml [projects]` registry | **Omitted** | No config file of this shape exists or is needed for a single mono-repo; see [[developer-machine-bootstrap]]'s own audit for the adjacent question of whether *any* `pyforge.toml`-equivalent belongs in this repo. |
+| `pyforge.toml [projects]` registry | **Omitted** | No config file of this shape exists or is needed for a single mono-repo; see developer-machine-bootstrap's own audit for the adjacent question of whether *any* `pyforge.toml`-equivalent belongs in this repo. |
 
 ## Kinships
 
@@ -6586,7 +6586,7 @@ on Hub `later-caps.md` LC-3 until someone hoists it.
   realized; steward Epic 50). A YAML or tarball index may live there. We do
   not become the operator of a fourth infra kind.
 - `bmad-builder` is already wielded (`steward provision --module bmb`).
-- `bmad-module-template` is authoring-only (steward 52.1 / [[suite-scaffold-and-mybmad-sidecar]]).
+- `bmad-module-template` is authoring-only (steward 52.1 / suite-scaffold-and-mybmad-sidecar).
 - MyBMAD is a **sprint GPS sidecar**, never a store (`spec-bmad-suite-lifecycle`
   and 52.1). [bmad-method-ui](https://github.com/bmad-code-org/bmad-method-ui)
   is the same class.
@@ -6795,12 +6795,12 @@ that story. Do not flip Epic 44 `blocked` keys.
 
 ## Kinships
 
-[[intelligence-hub]] (Layer 3 / LC-3; Desktop/Web Application stays a
-non-goal; Frames stay git) · [[bmad-suite-lifecycle]] ("whole labs
-marketplace" non-goal of *that* chain) · [[bmad-suite-channel-product]]
+intelligence-hub (Layer 3 / LC-3; Desktop/Web Application stays a
+non-goal; Frames stay git) · bmad-suite-lifecycle ("whole labs
+marketplace" non-goal of *that* chain) · bmad-suite-channel-product
 (private channel as a marketplace in miniature) ·
-[[suite-scaffold-and-mybmad-sidecar]] (template is publish path; MyBMAD is
-not the store) · [[platform-object-storage-kind]] (air-gap index blob, if
+suite-scaffold-and-mybmad-sidecar (template is publish path; MyBMAD is
+not the store) · platform-object-storage-kind (air-gap index blob, if
 chosen) · [[pyforge-steward]] (owner) · [[pyforge-unifying-strategy]]
 (estate; do not re-decide the platform shape)
 
@@ -6914,7 +6914,7 @@ satellite chains.
   packages (`src/shared/packages/pyforge-*`), wired the way `marshal init`/`genesis` already
   wire a bare-metal install today.
 - A single entrypoint (likely `marshal`, since it's already "one composed surface" per
-  [[one-front-door]]) can reach every station's CLI surface from inside the container.
+  one-front-door) can reach every station's CLI surface from inside the container.
 - Whatever currently assumes a full git checkout + pixi environment (loop homes, the
   detector suite, the dashboard) has a containerized equivalent — or an explicit, named
   reason it doesn't need one.
@@ -7322,11 +7322,11 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
 
 ## Kinships
 
-- [[intelligence-hub]] — the Hub half of the vocabulary; its CAP-1 landed the Charter cross-walk
+- intelligence-hub — the Hub half of the vocabulary; its CAP-1 landed the Charter cross-walk
   this Dream corrects the enumeration of.
 - [[pyforge-charter]] — Tier 0; holds the Lexicon and the cross-walk ruling.
 - [[pyforge-unifying-strategy]] — the estate-wide chain these statuses report into.
-- [[build-league-scorecard]] — parked on the operator's measure set; shares the "what do our
+- build-league-scorecard — parked on the operator's measure set; shares the "what do our
   words assert" question from the measurement side.
 
 ## Realization log
@@ -7382,7 +7382,7 @@ the ledger.** No mass rename, no history rewrite, no Lexicon-noun change.
 # They mail a dated list; we mail a dated list
 
 > **Seed Dream.** Operator 2026-09-14: BMAD stories, GitHub Projects, Jira, and
-> Postgres as one working system — **sibling** to [[jira-github-projects-sync]],
+> Postgres as one working system — **sibling** to jira-github-projects-sync,
 > not a reopen of steward Epic 8. Converged in
 > `_bmad-output/brainstorming/brainstorm-bmad-story-board-unity-2026-09-14/`
 > (`bmad-brainstorming`, then intent). Scribe recall that day
@@ -7435,7 +7435,7 @@ sync into their org.
   application.
 - Extract both ways is operator-confirmed (2026-09-14). The air-gap is **no
   live login**, not no data.
-- [[jira-github-projects-sync]] / steward Epic 8 is **specified** and `done` on
+- jira-github-projects-sync / steward Epic 8 is **specified** and `done` on
   the ledger — bidirectional sync for an **external pair we can both see**.
   `steward sync reconcile` and the 12.8 `github_metrics` dlt load stay
   **adapters**, never this product, and must not be aimed at the vendor private
@@ -7560,7 +7560,7 @@ afterthought.**
 
 ### The frontier
 
-- **[[presenton-pixi-image]]** and **[[pyforge-herald|deckcraft]]** — the two air-gapped
+- **presenton-pixi-image** and **[[pyforge-herald|deckcraft]]** — the two air-gapped
   application expressions, both unbuilt.
 - **Warden's registry perimeter** ([[pyforge-warden]] ring 2): block/allow lists
   on Artifactory — quarantine before the firewall.
@@ -7574,11 +7574,11 @@ afterthought.**
 - **Deployment & install operations** (bundles, OpenShift, mirrors) are the
   **Steward's** station ([[pyforge-steward]], adopted 2026-07-23).
 - Offline bundle format for the whole operating model ([[pyforge-charter|pyforge-genesis]]
-  behind a firewall) — kinship with [[sentinel]]'s §40 Airgap Bundle & Install.
+  behind a firewall) — kinship with sentinel's §40 Airgap Bundle & Install.
 
 ### Kinships
 
-- **[[miniforge-installer]]** (mason) — **reciprocal, recorded 2026-09-09.** Its activation
+- **miniforge-installer** (mason) — **reciprocal, recorded 2026-09-09.** Its activation
   trigger is *steward-owned and un-watched*: "steward's enterprise-airgap / Story 12.3 work
   surfaces a private-channel-locking need for a Python distributable." The socket already
   exists and is empty by design —

@@ -94,7 +94,7 @@ package. Not one open Spec did, so the rule excluded all of them by
 construction. It is now an **ownership** test: a capability decomposes into
 Marshal's chain iff its Dream is `owner: marshal`.
 
-- **The shared floor** ([[pyforge-core]], minted the same day) → **FR-157..163**.
+- **The shared floor** (pyforge-core, minted the same day) → **FR-157..163**.
   Five primitives written between three and twenty times across eight stations —
   atomic write ×20 (6/8 stations), verdict lattice ×5, report envelope ×3
   schemas, station roster ×3+1, no shared exception root. One leaf package, pure
@@ -115,13 +115,13 @@ Marshal's chain iff its Dream is `owner: marshal`.
   after GitHub already moved `origin/main`, so every land left local
   `main` diverged. Isolation belongs in a throwaway worktree on the
   remote tip (same lesson as Story 4.3 `merge_branch`), not on `main`
-  and not on the story dispatch branch. See [[sprint-status-auto-promote]]
+  and not on the story dispatch branch. See sprint-status-auto-promote
   and CAP-5.
 - **Dashboard path derivation** → **FR-140..143**. `generate.py` string-glued
   slugs onto project paths in several places, each with its own patch; a `TODO`
   in the code named the gap. One resolver, one override table, derived
   discovery, and an unresolvable slug fails loud instead of rendering a 404.
-- **Detector self-verification** ([[dream-to-code-model-self-verification]]) →
+- **Detector self-verification** (dream-to-code-model-self-verification) →
   **FR-144..147**. Both detectors gate the tree; nothing gated the detectors.
   Three real incidents — and a fourth the same day this consolidated: a
   measurement taken with an ad-hoc regex instead of the real parser produced a
@@ -137,8 +137,8 @@ Marshal's chain iff its Dream is `owner: marshal`.
   `pyforge/marshal/mcp/coverage.py::tool_surface_coverage_report` is a live
   function, not a stamped number, and it currently returns 3/6 — Story 18.1
   gave Marshal its own 7-tool server, closing the practice-owner's own
-  zero-coverage gap the 2026-07-28 audit named (see [[agent-tool-surface]]).
-- **Retiring the installer's separate name** ([[genesis-installer-name-retirement]])
+  zero-coverage gap the 2026-07-28 audit named (see agent-tool-surface).
+- **Retiring the installer's separate name** (genesis-installer-name-retirement)
   → executed 2026-08-08, this session. One FR space (`FR-1..FR-163`, no gaps),
   one `tickets.toml` (Epics 1-12, 86 stories), one dashboard row, and the two
   contradictions the consolidation had preserved rather than resolved —
@@ -146,7 +146,7 @@ Marshal's chain iff its Dream is `owner: marshal`.
   decided (AD-51, AD-54, AD-70).
 
 **Three Marshal-owned `type: practice` documents are deliberately NOT absorbed**
-— [[agentic-sdlc-autonomy]], [[agent-tool-surface]] and [[regenerable-factory]].
+— agentic-sdlc-autonomy, agent-tool-surface and regenerable-factory.
 A practice sits outside the lifecycle by the Dream tier's own contract
 (`docs/dreams/README.md`): *tended, never finished*, excluded from Backlog and
 from Realized. Archiving one would assert a completion that cannot exist. Their
@@ -263,7 +263,7 @@ Other open frontier items, unchanged: many-lines-one-floor concurrency (a
 floor that survives two writers, not just isolated worktrees); crossing the
 boundary between stations as structured, machine-checkable output; a crash an
 unattended reader can act on; a run that cannot be torn down while still
-alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
+alive; a seam for estates this factory cannot see (enterprise-airgap).
 
 ## Realization log
 
@@ -1809,7 +1809,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   skills as the unit of execution, the harness as the unit of governance,
   deliberately not itself a skill).
 - **2026-07-23 (later)** — concurrent-loop isolation shipped as
-  [[regenerable-factory]] Wave 0.
+  regenerable-factory Wave 0.
 - **2026-07-24** — `spec-pyforge-marshal` backfilled, binding `.bmad-loop/**`
   into governance.
 - **2026-07-31** — five open questions ruled on in one sitting; sequencing
@@ -1858,7 +1858,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   Question 17 (installer verb mapping, still undecided).
 - **2026-09-02** — landing-to-ledger leftover: promote-on-operator-`main`
   after `gh pr merge` (41.3 / 41.4 / 42.1). Bound as CAP-5 on
-  [[sprint-status-auto-promote]]; land must publish the twin from an
+  sprint-status-auto-promote; land must publish the twin from an
   isolated worktree onto `origin/<base>` and never commit on the shared
   checkout.
 - Confirmed live: `marshal seed init` refuses unconditionally on its first
@@ -1892,7 +1892,7 @@ This is Marshal's reach, not Mason's or Atlas's. The *tools* belong to the
 crafts — 21 recipe-authoring, 21 atlas-intelligence, 2 project-scanning, 2
 infrastructure — but **the surface belongs to the operating model**: it is how
 any agent reaches any craft, which is the same concern as
-[[agent-portability]] ("runs on whichever agent") viewed from the other side.
+agent-portability ("runs on whichever agent") viewed from the other side.
 Splitting it by craft would leave the surface itself ownerless, which is exactly
 how it went unnoticed for so long.
 
@@ -1942,8 +1942,8 @@ promise that fails silently.
 
 ## Enforcement — who ensures no drift
 
-These three Marshal practices — this one, [[agent-portability]] and
-[[agentic-sdlc-autonomy]] — are **cross-cutting**: owned by one station, binding on all
+These three Marshal practices — this one, agent-portability and
+agentic-sdlc-autonomy — are **cross-cutting**: owned by one station, binding on all
 eight. Every other gate in the repo is vertical (each station's suite checks its own
 code). Nothing checked horizontally, which is why the coverage table above went
 unmeasured until now.
@@ -1984,21 +1984,21 @@ Marshal owns the detectors.
   question that this Dream now owns.
 - **A fresh clone has zero tools.** Manual `~/.claude.json` registration means
   the surface does not survive a clone — the sharpest gap between "the factory
-  is regenerable" ([[regenerable-factory]]) and what a new machine actually
+  is regenerable" (regenerable-factory) and what a new machine actually
   gets.
 - **Machine-absolute paths** in that registration are the same portability
-  defect [[agent-portability]] exists to kill.
+  defect agent-portability exists to kill.
 - No typed contract test asserts CLI ⇄ tool parity; the thin-wrapper pattern is
   a convention held by review, not by a gate.
 
 ## Kinships
 
-[[agent-portability]] (the same concern from the agent's side — Marshal's other
-half) · [[regenerable-factory]] (a surface that needs hand-registration is not
-yet regenerable) · [[packaging-factory]] (Mason's craft, which this surface
+agent-portability (the same concern from the agent's side — Marshal's other
+half) · regenerable-factory (a surface that needs hand-registration is not
+yet regenerable) · packaging-factory (Mason's craft, which this surface
 exposes — it carried this Dream as a single bullet until 2026-07-25) ·
 [[pyforge-atlas]] (Atlas's craft, and the second server) ·
-[[enterprise-airgap]] (the surface must resolve behind a firewall too).
+enterprise-airgap (the surface must resolve behind a firewall too).
 
 ## Realization log
 
@@ -2014,7 +2014,7 @@ exposes — it carried this Dream as a single bullet until 2026-07-25) ·
 - **2026-07-25** — Dream authored, closing the last unowned part of the factory.
   The FastMCP surface was Part 3 of the `local-recipes` rebuild spec (9
   features) and had **no Dream at all** — it survived only as one bullet inside
-  [[packaging-factory]]. Found while decomposing `local-recipes`, the one BMAD
+  packaging-factory. Found while decomposing `local-recipes`, the one BMAD
   p
 
 *(truncated in fold; original file remains archived)*
@@ -2082,13 +2082,13 @@ synthesizes all four:
 
 # A backlog authored before the code existed is a plan for a different codebase
 
-> The semantic sibling of [[surface-drift-reconciliation]]. That Dream made the
+> The semantic sibling of surface-drift-reconciliation. That Dream made the
 > *file-level* reconciliation claim honest — a memlog speaks only for the paths
 > it names. This one makes the *meaning-level* claim honest: a story's premise,
 > a done-claim's acceptance criteria, a test suite's coverage of an epic. The
 > detectors police hashes and counts; nothing polices whether the plan is still
-> true. Kin: [[regenerable-factory]] (every surface regenerable from its chain),
-> [[fidelity-enforcement]] (every tier boundary gated), [[bmad-output-hygiene]]
+> true. Kin: regenerable-factory (every surface regenerable from its chain),
+> fidelity-enforcement (every tier boundary gated), bmad-output-hygiene
 > (what is real vs. debris, mapped once — this Dream is that audit's
 > forward-looking form).
 
@@ -2253,7 +2253,7 @@ landing gates *that station's* further work, not the fleet's.
   (`feedback_merged_story_with_backlog_ledger_row_respawns_forever`). The first occurrence never
   arrived: this Dream's own 2026-08-10 close records 21+21+4 done-claim samples all cited, zero
   demotions — so the ruling is precedent-setting, not remedial.
-  **OQ-2 — standing practice: STALE.** It is answered by [[chain-currency-sweep]] and that Spec's own
+  **OQ-2 — standing practice: STALE.** It is answered by chain-currency-sweep and that Spec's own
   `DEFERRED_SPECS` entry (`board.py:100-106`), which describes exactly the recurring-runbook form
   this question asked for. The 2026-08-10 one-shot priced itself on 61 Dreams / 335 stories; the
   estate now holds 131 Dream files and atlas alone carries 137 stories — outgrown ~2×.
@@ -2591,7 +2591,7 @@ reviewed work it produced becomes unrecoverable through git.
 ## Constraints
 
 - **Cannot be fixed by editing the installed package in place**, for the same reason as
-  [[bmad-loop-baseline-drift]]: `bmad_loop` ships via a pixi/conda-forge dependency (git-pinned
+  bmad-loop-baseline-drift: `bmad_loop` ships via a pixi/conda-forge dependency (git-pinned
   upstream), not code this repo owns, and two loops may be actively running against it.
 - **Must not weaken the intent-gap halt itself.** The dream is preserving the discarded work, not
   changing when or whether an intent-gap should halt and revert — that protocol (never silently
@@ -2606,7 +2606,7 @@ reviewed work it produced becomes unrecoverable through git.
 
 ## Kinships
 
-[[bmad-loop-baseline-drift]] (the sibling Dream for a different `bmad-loop` work-loss failure mode
+bmad-loop-baseline-drift (the sibling Dream for a different `bmad-loop` work-loss failure mode
 — found the same session, both traced to gaps in how the orchestrator's dev-retry lifecycle
 handles an attempt that doesn't cleanly land; shared upstream report filed 2026-08-23 as
 https://github.com/bmad-code-org/bmad-loop/issues/701, register id `baseline-commit-midflight-drift`) ·
@@ -2634,7 +2634,7 @@ https://github.com/bmad-code-org/bmad-loop/issues/701, register id `baseline-com
   snapshot (not adapter interception of `bmad_loop`'s own revert), and selective — a closed
   intent-gap vocabulary (`intent_gap_preserve.py:28-39`, `looks_like_intent_gap` at `:68`).
   Spec `ready` → `shipped`. **Residual:** the same observation-plane blindness as
-  [[bmad-loop-baseline-drift]] — `missing_preserve_check.py:61` reads `~/.bmad-loops` only and greens
+  bmad-loop-baseline-drift — `missing_preserve_check.py:61` reads `~/.bmad-loops` only and greens
   over an empty set. Re-pointed by marshal **Story 33.7**. Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
@@ -2724,7 +2724,7 @@ built way to ask "is run X alive", and it's the one everyone actually reaches fo
 ## Kinships
 
 [[pyforge-marshal]] (owns `bmad-loop` adoption per `docs/specs/bmad-loop-adoption.md`) ·
-[[bmad-loop-baseline-drift]] (sibling bmad-loop-footgun dream, same "cannot edit the installed
+bmad-loop-baseline-drift (sibling bmad-loop-footgun dream, same "cannot edit the installed
 package" constraint, same containment-over-upstream-fix framing) · `spec-3-7-escalation-deferral-
 and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as a live blocker) ·
 `docs/dreams/artifact-chain-reconciliation.md` (independently rediscovered the same footgun)
@@ -2815,11 +2815,11 @@ Substantial prior art already exists and this Dream does not start from zero:
 
 ## Kinships
 
-[[bmad-module-provisioning]] (the other realized BMAD-infra Dream owned by a non-Marshal station,
+bmad-module-provisioning (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
-deferred-work ledger, found during Story 1.4's adversarial review) · [[genesis-installer]] (the
+deferred-work ledger, found during Story 1.4's adversarial review) · genesis-installer (the
 delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
-[[scratch-worktree-lifecycle]] (a Steward-owned scratch worktree opened against a specific BMAD
+scratch-worktree-lifecycle (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
 
@@ -2950,7 +2950,7 @@ dashboard's velocity chart shows no bars for 8.1–8.4 — verified by reading
 
 ## Kinships
 
-[[factory-console]] (the console this Dream extends — owner: marshal, realized, narrative
+factory-console (the console this Dream extends — owner: marshal, realized, narrative
 absorbed into [[pyforge-marshal]]) · doctor's Epic 8 (2026-08-15, the concrete case that
 surfaced this gap — hand-driven via `bmad-agent-dev`, see the session's own project memory
 `project_session_close_2026-08-15_epic8_doctor` for the full worked example).
@@ -3229,7 +3229,7 @@ mono/panel language).
   from disk. **Cross-station:** steward Cutover **Story 44.1** requires 100 % of tracked files to
   resolve to `stays` / `dies` / a destination, and both of these currently resolve only to a
   superseded Spec whose surface no longer describes them. A destination decision for both is owed to
-  44.1 — and it is the same decision [[dashboard-velocity-captures-hand-driven-work]] needs for
+  44.1 — and it is the same decision dashboard-velocity-captures-hand-driven-work needs for
   `scan_timing`'s orphaned CAP-1..3. Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
@@ -3387,7 +3387,7 @@ this repo's planning corpus at all (grep across `docs/` and `_bmad-output/`
 for "vertical scal"/"horizontal scal" returns zero hits). The closest
 analog — escalating a *single* story's model on a struggling retry — is a
 different mechanism, captured in the sibling Dream
-[[adaptive-model-tiering]], not this one. This Dream is narrowly about
+adaptive-model-tiering, not this one. This Dream is narrowly about
 whether, and how, more than one story could ever run inside one launch.
 
 ## What it looks like when real
@@ -3427,7 +3427,7 @@ whether, and how, more than one story could ever run inside one launch.
 ## Realization log
 
 - **2026-08-11** — Captured during the same cost/speed investigation as
-  [[adaptive-model-tiering]]: why bmad-loop-driven unattended runs are
+  adaptive-model-tiering: why bmad-loop-driven unattended runs are
   slower and more expensive than a single supervised session, and what
   Marshal could build to help. Direct read of the vendored
   `bmad_loop==0.9.0` source confirmed `max_parallel` is an inert stub,
@@ -3511,11 +3511,11 @@ different dialect.
 
 ## Kinships
 
-- [[marshal-land-merge-subject]] — realized; made Marshal's own landings conformant (FR-187).
+- marshal-land-merge-subject — realized; made Marshal's own landings conformant (FR-187).
   This dream is its consuming-side completion.
-- [[quick-dev-reconciliation]] — realized; `not-loop-native` completions reach the ledger
+- quick-dev-reconciliation — realized; `not-loop-native` completions reach the ledger
   (FR-186). This dream sharpens what `not-loop-native` can be *decomposed into*.
-- [[bmad-loop-baseline-drift]] — the producer of the recovery-landing class this grammar must
+- bmad-loop-baseline-drift — the producer of the recovery-landing class this grammar must
   recognize.
 
 ## Realization log
@@ -3639,7 +3639,7 @@ into a standing detector fix instead of another one-off hand-wiring pass.
 
 [[pyforge-unifying-strategy]] (owning Dream — the finding was made and recorded there;
 this satellite carries the fix so the mega-spec doesn't absorb an unrelated tooling CAP)
-· [[regenerable-factory]] (the two-layer detector/reconciler loop pattern this closes a
+· regenerable-factory (the two-layer detector/reconciler loop pattern this closes a
 blind spot in) · [[pyforge-marshal]] (owner; Story 12.1's pixi-wiring precedent) ·
 [[pyforge-atlas]] · [[pyforge-doctor]] · [[pyforge-mason]] · [[pyforge-warden]] (the four
 stations whose undocumented run-deps this Dream closes).
@@ -3970,9 +3970,9 @@ work stays exactly as deferred).
 ## Kinships
 
 [[pyforge-marshal]] (the station; `core/promotion.py` is its own core
-module) · [[marshal-status-harness-run-id-poisoning]] (a sibling "trusted
+module) · marshal-status-harness-run-id-poisoning (a sibling "trusted
 a field that turned out to lie" bug, found the same day) ·
-[[bmad-loop-liveness-footgun]] (same family).
+bmad-loop-liveness-footgun (same family).
 
 ## Realization log
 
@@ -4470,7 +4470,7 @@ in flight, which is most of the time this factory is running.
   new durable ledger. A missing or stale cache degrades to "first observation," never
   to a wrong delta.
 - **Consumes `run-state-one-publisher` if and when it lands, doesn't wait on it.**
-  [[run-state-one-publisher]] (status: specified, not yet realized at this Dream's
+  run-state-one-publisher (status: specified, not yet realized at this Dream's
   seeding) would eventually give `marshal watch` a published run-state plane instead
   of journal-scraping. This Dream does not block on that landing — `marshal watch`
   reads today's ground truth (journals, `bmad-loop status`/`list`, `marshal status`)
@@ -4725,7 +4725,7 @@ real, reproducing bug rather than a flake.
 ## Kinships
 
 [[pyforge-marshal]] (the station; `cli/spin.py`/`cli/status.py` are its own core modules) ·
-[[bmad-loop-liveness-footgun]] (a sibling status-reporting footgun — `engine.pid`'s two-field
+bmad-loop-liveness-footgun (a sibling status-reporting footgun — `engine.pid`'s two-field
 liveness misread — same family of "status reporting trusts a field that can go stale," found
 the same session).
 
@@ -4772,7 +4772,7 @@ history that happens to mint the same epic.seq number, with zero
 cross-project check anywhere in the path.
 
 This is the sibling gap
-[[marshal-land-cross-project-story-key-collision]] scoped itself away
+marshal-land-cross-project-story-key-collision scoped itself away
 from: that Dream (realized 2026-09-09) fixed ONLY the second parser in the
 chain, `parse_github_pr_merge_subject`, via the now-shared
 `_branch_belongs_to_project` helper. Its own Non-goals said "Not auditing
@@ -4865,7 +4865,7 @@ any caller of `merged_story_keys` inherits it.
 ## Non-goals
 
 - Not re-litigating the already-`realized` GitHub PR-merge fix
-  ([[marshal-land-cross-project-story-key-collision]]) — that parser
+  (marshal-land-cross-project-story-key-collision) — that parser
   stays as-is.
 - Not adding a plausibility bound on raw epic/story numbers — a
   `core.identity.normalize` concern, unrelated to this scoping gap.
@@ -4881,10 +4881,10 @@ any caller of `merged_story_keys` inherits it.
 
 ## Kinships
 
-[[marshal-land-cross-project-story-key-collision]] (the sibling gap in
+marshal-land-cross-project-story-key-collision (the sibling gap in
 the same precedence chain, already fixed for a different parser) ·
 [[pyforge-marshal]] (the station; `core/promotion.py` is its own core
-module) · [[marshal-status-harness-run-id-poisoning]] (same family: "a
+module) · marshal-status-harness-run-id-poisoning (same family: "a
 field trusted as proof that turned out not to be").
 
 ## Realization log
@@ -5192,7 +5192,7 @@ use is not finished.
   an unacknowledged advisory finding, no silent force.
 - **A verdict and a paper trail for the last mile.** Which checks were required,
   which passed, what merged, under whose authority — the audit triad applied to
-  landing ([[fidelity-enforcement]]: Marshal builds, Doctor judges, Scribe records).
+  landing (fidelity-enforcement: Marshal builds, Doctor judges, Scribe records).
 - **Unattended is the point.** A run that ends with "somebody should open a PR"
   has not ended.
 
@@ -5209,9 +5209,9 @@ supervisor, exactly as it does for provisioning and teardown.
 ## Kinships
 
 [[pyforge-marshal]] (this resolves an open question its Spec parked —
-see the log below) · [[durable-runs]] (both are about work surviving the gap
+see the log below) · durable-runs (both are about work surviving the gap
 between stages; that one saves it, this one lands it) ·
-[[fidelity-enforcement]] (the required-checks decision is a gate question, and
+fidelity-enforcement (the required-checks decision is a gate question, and
 today's advisory CI is why "merged green" and "actually green" can differ) ·
 [[pyforge-doctor]] (holds the verdict on Marshal's own rows) · [[pyforge-charter]].
 
@@ -5409,15 +5409,15 @@ repo-wide.
   on update instead of hand-patching. Piloted on [[pyforge-herald|design-code-bridge]].
 - **The map** — 24 Dreams, no-straggler policy: every shipped surface already
   traces to a Dream; what's missing is the spec layer beneath the realized
-  ones ([[packaging-factory]], [[enterprise-airgap]], [[pyforge-herald|modernist-identity]],
-  [[fleet-stewardship]], [[factory-console]] have no BMAD spec;
-  [[pyforge-marshal]] and [[fleet-stewardship]] lean on legacy Tier-1 specs).
+  ones (packaging-factory, enterprise-airgap, [[pyforge-herald|modernist-identity]],
+  fleet-stewardship, factory-console have no BMAD spec;
+  [[pyforge-marshal]] and fleet-stewardship lean on legacy Tier-1 specs).
 
 ## The frontier
 
 - **Backfill waves** — brownfield-`bmad-agent-po` each realized Dream, smallest
-  first as the dogfood pilot ([[factory-console]]), PRD-scope only where the
-  surface is a product (the CFE skill under [[packaging-factory]]).
+  first as the dogfood pilot (factory-console), PRD-scope only where the
+  surface is a product (the CFE skill under packaging-factory).
 - **The surface map** — each backfilled spec declares the code paths it
   governs; a repo-wide checker enforces (a) coverage: every tracked source
   file belongs to some spec's surface, (b) drift: a governed file changed
@@ -5427,14 +5427,14 @@ repo-wide.
 - **The drill** — one successful regeneration from spec alone, as the
   program's success signal.
 - Decks stay a communication decision ([[pyforge-herald]]'s backlog —
-  [[packaging-factory]] first); they proclaim the chain, they don't gate it.
+  packaging-factory first); they proclaim the chain, they don't gate it.
 
 ## Kinships
 
 [[pyforge-charter|pyforge-genesis]] (the operating model this completes — brownfield adoption
 implies backfill) · [[pyforge-marshal]] (BMAD executes every change) ·
 [[pyforge-warden]] (drift gate temperament: never false-green) ·
-[[agent-portability]] (the Spec is what makes regeneration
+agent-portability (the Spec is what makes regeneration
 framework-neutral) · [[pyforge-charter]].
 
 ## Realization log
@@ -5666,12 +5666,12 @@ dependency. It is the act.
 ## Kinships
 
 [[pyforge-unifying-strategy]] (CAP-17 — the criterion's home; steward Story 49.8 is its
-in-effect story) · [[marshal-token-economy]] (CAP-18 one publisher + CAP-7 savings telemetry;
-marshal Story 33.4 is the implementation story) · [[intelligence-hub]] (`hub:CAP-3`, the Track
-this publisher also feeds) · [[capability-effect-check]] (the sibling relay from the same
+in-effect story) · marshal-token-economy (CAP-18 one publisher + CAP-7 savings telemetry;
+marshal Story 33.4 is the implementation story) · intelligence-hub (`hub:CAP-3`, the Track
+this publisher also feeds) · capability-effect-check (the sibling relay from the same
 2026-09-09 batch, and the check that will report this capability until it is reached) ·
-[[durable-runs]] (the ancestor: work survives the machine that made it — this is its
-run-state half) · [[fleet-status-supervisor-fallback]] (`derive_home_state` — the reader whose
+durable-runs (the ancestor: work survives the machine that made it — this is its
+run-state half) · fleet-status-supervisor-fallback (`derive_home_state` — the reader whose
 truth moves off the disk) · [[pyforge-marshal]] (the station; both supervisors) ·
 [[pyforge-doctor]] (`sources/marshal.py:544`) · [[pyforge-steward]] (the host's supervisor
 store and the deployed proof).
@@ -5762,8 +5762,8 @@ design, at the time it was written.
 
 ## Kinships
 
-[[regenerable-factory]] (CAP-3 — the shipped capability this Dream extends, not
-replaces) · [[mcp-host-real-station-tools]] (the sibling precedent: a gap found in an
+regenerable-factory (CAP-3 — the shipped capability this Dream extends, not
+replaces) · mcp-host-real-station-tools (the sibling precedent: a gap found in an
 already-shipped spec's own mechanism, closed same-day with a new, narrowly-scoped Dream
 rather than reopening the shipped one) · [[pyforge-marshal]] (owns `spec-regenerable-
 factory`) · [[pyforge-doctor]] (owns `pyforge.doctor.sources.chain`, the actual checker
@@ -5790,7 +5790,7 @@ code).
 
 # A drift gate nobody can clear, and a drift signal anyone can launder
 
-> The enforcement half of [[regenerable-factory]]. That Dream built the surface
+> The enforcement half of regenerable-factory. That Dream built the surface
 > map and the drift checker; this one makes the checker's verdict **clearable**
 > and **trustworthy**, which it is not today.
 
@@ -5851,7 +5851,7 @@ a *visible, non-gating* signal — not silence.
   because the signal is finally trustworthy enough to act on. Note the detector
   already *runs* in CI (`.github/workflows/detectors.yml`, via the `scope=repo`
   registry subset) but is **deliberately advisory, not blocking** — an operator
-  decision of 2026-07-31 that [[fidelity-enforcement]] records as still open.
+  decision of 2026-07-31 that fidelity-enforcement records as still open.
   This Dream does not settle it: a signal worth gating on has to be true first,
   which is what this work is for.
 - **Nothing is silenced to get there.** If a finding cannot be honestly cleared
@@ -5977,9 +5977,9 @@ result in. The memory exists; the propagation into every future session that
 should see it does not.
 
 This is not identity-scoped citation (that's already real —
-[[scribe-marshal-fact-visibility]] lets `recall` cite a project's own
+scribe-marshal-fact-visibility lets `recall` cite a project's own
 `facts.yaml` under its own scope) and it's not token-compression (that's
-[[marshal-token-economy]]'s `derived-context` layer, which recomputes
+marshal-token-economy's `derived-context` layer, which recomputes
 codebase/planning *structure* when its sources change — a different kind of
 staleness than "a human corrected an agent and nobody downstream heard
 about it").
@@ -6011,8 +6011,8 @@ about it").
 
 ### Kinships
 
-[[pyforge-marshal]] · [[pyforge-scribe]] · [[marshal-token-economy]] ·
-[[scribe-marshal-fact-visibility]]
+[[pyforge-marshal]] · [[pyforge-scribe]] · marshal-token-economy ·
+scribe-marshal-fact-visibility
 
 ## 2026-10-12 — REA is one pixi install away — reverse engineering as a local stdio tool
 
@@ -6219,7 +6219,7 @@ first.
   call at all. `marshal factory dispatch` has been the live engine since ~2026-08-22. Both halves are
   marshal **Story 33.6**. Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
-- **2026-09-16** — Folded into [[marshal-token-economy]] (operator-ruled token-savings
+- **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
   consolidation) and archived in place. Prior status: `realized`. The Spec
   (`spec-adaptive-model-tiering`) stays live and remains the contract; the
   narrative continues in the parent's § Fold (2026-09-16).
@@ -6299,7 +6299,7 @@ This is Marshal's reach, not Mason's or Atlas's. The *tools* belong to the
 crafts — 21 recipe-authoring, 21 atlas-intelligence, 2 project-scanning, 2
 infrastructure — but **the surface belongs to the operating model**: it is how
 any agent reaches any craft, which is the same concern as
-[[agent-portability]] ("runs on whichever agent") viewed from the other side.
+agent-portability ("runs on whichever agent") viewed from the other side.
 Splitting it by craft would leave the surface itself ownerless, which is exactly
 how it went unnoticed for so long.
 
@@ -6349,8 +6349,8 @@ promise that fails silently.
 
 ### Enforcement — who ensures no drift
 
-These three Marshal practices — this one, [[agent-portability]] and
-[[agentic-sdlc-autonomy]] — are **cross-cutting**: owned by one station, binding on all
+These three Marshal practices — this one, agent-portability and
+agentic-sdlc-autonomy — are **cross-cutting**: owned by one station, binding on all
 eight. Every other gate in the repo is vertical (each station's suite checks its own
 code). Nothing checked horizontally, which is why the coverage table above went
 unmeasured until now.
@@ -6391,21 +6391,21 @@ Marshal owns the detectors.
   question that this Dream now owns.
 - **A fresh clone has zero tools.** Manual `~/.claude.json` registration means
   the surface does not survive a clone — the sharpest gap between "the factory
-  is regenerable" ([[regenerable-factory]]) and what a new machine actually
+  is regenerable" (regenerable-factory) and what a new machine actually
   gets.
 - **Machine-absolute paths** in that registration are the same portability
-  defect [[agent-portability]] exists to kill.
+  defect agent-portability exists to kill.
 - No typed contract test asserts CLI ⇄ tool parity; the thin-wrapper pattern is
   a convention held by review, not by a gate.
 
 ### Kinships
 
-[[agent-portability]] (the same concern from the agent's side — Marshal's other
-half) · [[regenerable-factory]] (a surface that needs hand-registration is not
-yet regenerable) · [[packaging-factory]] (Mason's craft, which this surface
+agent-portability (the same concern from the agent's side — Marshal's other
+half) · regenerable-factory (a surface that needs hand-registration is not
+yet regenerable) · packaging-factory (Mason's craft, which this surface
 exposes — it carried this Dream as a single bullet until 2026-07-25) ·
 [[pyforge-atlas]] (Atlas's craft, and the second server) ·
-[[enterprise-airgap]] (the surface must resolve behind a firewall too).
+enterprise-airgap (the surface must resolve behind a firewall too).
 
 ### Realization log
 
@@ -6421,7 +6421,7 @@ exposes — it carried this Dream as a single bullet until 2026-07-25) ·
 - **2026-07-25** — Dream authored, closing the last unowned part of the factory.
   The FastMCP surface was Part 3 of the `local-recipes` rebuild spec (9
   features) and had **no Dream at all** — it survived only as one bullet inside
-  [[packaging-factory]]. Found while decomposing `local-recipes`, the one BMAD
+  packaging-factory. Found while decomposing `local-recipes`, the one BMAD
   project no station owned: four of its five parts already traced to Dreams; this
   was the gap. Assigned to Marshal because the surface is operating-model
   infrastructure, not any one craft.
@@ -6454,13 +6454,13 @@ exposes — it carried this Dream as a single bullet until 2026-07-25) ·
 
 ## A backlog authored before the code existed is a plan for a different codebase
 
-> The semantic sibling of [[surface-drift-reconciliation]]. That Dream made the
+> The semantic sibling of surface-drift-reconciliation. That Dream made the
 > *file-level* reconciliation claim honest — a memlog speaks only for the paths
 > it names. This one makes the *meaning-level* claim honest: a story's premise,
 > a done-claim's acceptance criteria, a test suite's coverage of an epic. The
 > detectors police hashes and counts; nothing polices whether the plan is still
-> true. Kin: [[regenerable-factory]] (every surface regenerable from its chain),
-> [[fidelity-enforcement]] (every tier boundary gated), [[bmad-output-hygiene]]
+> true. Kin: regenerable-factory (every surface regenerable from its chain),
+> fidelity-enforcement (every tier boundary gated), bmad-output-hygiene
 > (what is real vs. debris, mapped once — this Dream is that audit's
 > forward-looking form).
 
@@ -6633,7 +6633,7 @@ the verification step is inserted, not the decisions reopened.
   *contradicted*, never for polish.
 - **Not a new detector.** The semantic layer cannot be mechanically gated —
   pretending otherwise would mint a false-green instrument, the exact disease
-  [[surface-drift-reconciliation]] just cured elsewhere. If a recurring cadence
+  surface-drift-reconciliation just cured elsewhere. If a recurring cadence
   is wanted later, that is a separate decision this Dream does not make.
 - **Not a reconstruction of atlas's lost originals.** 30/32 contract-specs is
   the accepted end state of that recovery.
@@ -6697,7 +6697,7 @@ the verification step is inserted, not the decisions reopened.
   (`feedback_merged_story_with_backlog_ledger_row_respawns_forever`). The first occurrence never
   arrived: this Dream's own 2026-08-10 close records 21+21+4 done-claim samples all cited, zero
   demotions — so the ruling is precedent-setting, not remedial.
-  **OQ-2 — standing practice: STALE.** It is answered by [[chain-currency-sweep]] and that Spec's own
+  **OQ-2 — standing practice: STALE.** It is answered by chain-currency-sweep and that Spec's own
   `DEFERRED_SPECS` entry (`board.py:100-106`), which describes exactly the recurring-runbook form
   this question asked for. The 2026-08-10 one-shot priced itself on 61 Dreams / 335 stories; the
   estate now holds 131 Dream files and atlas alone carries 137 stories — outgrown ~2×.
@@ -6723,14 +6723,14 @@ build step, or hosting.
 **Retired, superseded.** The Artifact was ephemeral in exactly the way a source
 of record must not be: it lived outside version control, could not be
 regenerated from repo state, and drifted the moment anyone landed a commit. Its
-successor — [[factory-console]], now the **Guildhall** — is generated from the
+successor — factory-console, now the **Guildhall** — is generated from the
 repo by `pyforge.doctor.sources.fleet_scan`, published to GitHub Pages, and governed by
 a Spec whose surface check reds when the code moves without the contract. Same
 intent, durable substrate.
 
 ### Kinships
 
-[[factory-console]] (its successor, realized) · [[regenerable-factory]] (the
+factory-console (its successor, realized) · regenerable-factory (the
 principle it violated: everything under a spec it can be rebuilt from).
 
 ### Realization log
@@ -6918,13 +6918,13 @@ waits on the operator (steward Epic 14).
 
 ### Kinships
 
-[[bmad-method-core-upgrade]] (steward — the apply half; this Dream begins where
-an applied upgrade ends) · [[bmad-method-version-drift]] (doctor — the ambient
+bmad-method-core-upgrade (steward — the apply half; this Dream begins where
+an applied upgrade ends) · bmad-method-version-drift (doctor — the ambient
 detection half, incl. CAP-4 suite coverage) · marshal DW-BL011-1/-2 (the two
-pre-filed gaps this Dream's chain absorbs) · [[bmad-loop-liveness-footgun]] /
+pre-filed gaps this Dream's chain absorbs) · bmad-loop-liveness-footgun /
 marshal Epic 24 (status-truthfulness kin — the 0.11 vocabulary work sits beside
 it) · `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` (the reconciler
-loop whose 6.11 gaps item 5 closes) · [[bmad-suite-channel-product]] (steward —
+loop whose 6.11 gaps item 5 closes) · bmad-suite-channel-product (steward —
 the suite side of the same era shift; its roster moved 2026-09-05).
 
 ### Realization log
@@ -7084,7 +7084,7 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
   `.claude/memory/MEMORY.md` works; no `@path` inline import. Leaves
   `DEFERRED_SPECS`. Dispatch home: marshal Epic 45. Dream stays `specified` until
   that epic ships.
-- **2026-09-16** — Folded into [[marshal-token-economy]] (operator-ruled token-savings
+- **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
   consolidation) and archived in place. Prior status: `specified`. The Spec
   (`spec-bmad-cursor-interactive-routing`) stays live and remains the contract;
   the narrative continues in the parent's § Fold (2026-09-16). The Dream's own
@@ -7580,7 +7580,7 @@ built way to ask "is run X alive", and it's the one everyone actually reaches fo
 ### Kinships
 
 [[pyforge-marshal]] (owns `bmad-loop` adoption per `docs/specs/bmad-loop-adoption.md`) ·
-[[bmad-loop-baseline-drift]] (sibling bmad-loop-footgun dream, same "cannot edit the installed
+bmad-loop-baseline-drift (sibling bmad-loop-footgun dream, same "cannot edit the installed
 package" constraint, same containment-over-upstream-fix framing) · `spec-3-7-escalation-deferral-
 and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as a live blocker) ·
 `docs/dreams/artifact-chain-reconciliation.md` (independently rediscovered the same footgun)
@@ -7881,11 +7881,11 @@ Substantial prior art already exists and this Dream does not start from zero:
 
 ### Kinships
 
-[[bmad-module-provisioning]] (the other realized BMAD-infra Dream owned by a non-Marshal station,
+bmad-module-provisioning (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
-deferred-work ledger, found during Story 1.4's adversarial review) · [[genesis-installer]] (the
+deferred-work ledger, found during Story 1.4's adversarial review) · genesis-installer (the
 delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
-[[scratch-worktree-lifecycle]] (a Steward-owned scratch worktree opened against a specific BMAD
+scratch-worktree-lifecycle (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
 
@@ -7945,7 +7945,7 @@ Dream.
   remaps all eight `marshal-policy.toml` `model_tier_map` stages to explicit
   `{ harness = "cursor", model = "…" }` tables. Unattended drain stays off
   until 28.29 is separately proven.
-- **2026-09-16** — Folded into [[marshal-token-economy]] (operator-ruled token-savings
+- **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
   consolidation) and archived in place. Prior status: `specified`. The Spec
   (`spec-cursor-native-tier-map`) stays live and remains the contract; the
   narrative continues in the parent's § Fold (2026-09-16).
@@ -8101,7 +8101,7 @@ capability.
 the shipped `spec-28-29-wire-is-dead-for-cursor-specifically-copilot-is-a-real-
 but-uncertain-alternative-documented-either-way.md` (2026-09-10 — the
 permanent, live-verified cursor-is-dead finding this Dream's fix must respect,
-never re-litigate) · [[spec-surface-overlap-tolerance]] (the same-day sibling
+never re-litigate) · spec-surface-overlap-tolerance (the same-day sibling
 precedent: a gap found while chasing an unrelated failure, closed the same day
 with a new, narrowly-scoped Dream rather than reopening a shipped one).
 
@@ -8137,7 +8137,7 @@ with a new, narrowly-scoped Dream rather than reopening a shipped one).
   live-verified harness with a model it was never meant to receive. Both
   dispatch engines now carry the identical guarantee; no known gap
   remains.
-- **2026-09-16** — Folded into [[marshal-token-economy]] (operator-ruled token-savings
+- **2026-09-16** — Folded into marshal-token-economy (operator-ruled token-savings
   consolidation) and archived in place. Prior status: `realized`. The Spec
   (`spec-dispatch-tier-routing-fails-safe`) stays live and remains the contract;
   the narrative continues in the parent's § Fold (2026-09-16).
@@ -8357,7 +8357,7 @@ same defect wearing different signs, and this Dream now owns both.
 
 ### What this is not
 
-[[fidelity-enforcement]] asks *does anything go red when a contract and its
+fidelity-enforcement asks *does anything go red when a contract and its
 artifact disagree* — enforcement. This asks *does the artifact still exist at
 all* — durability. They meet at Scribe's leg of the audit triad (a verdict
 nobody can retrieve is not auditable), and they must not merge: a factory can
@@ -8366,7 +8366,7 @@ enforce every contract perfectly on work it then loses, and has.
 ### Kinships
 
 [[pyforge-marshal]] (owns the loop, the run lifecycle, and the fix) ·
-[[fidelity-enforcement]] (enforcement to this Dream's durability;
+fidelity-enforcement (enforcement to this Dream's durability;
 `unpushed-work-check` is the third detector with nowhere to run, which is that
 Dream's missing observation plane) · [[pyforge-scribe]] (the record that must
 outlive the worktree) · [[pyforge-steward]] (the estate the runs stand on — a
@@ -8546,7 +8546,7 @@ and it is the one the factory would fail today.
 
 ### What this is not
 
-[[regenerable-factory]] asks *does every line of code have a contract it can
+regenerable-factory asks *does every line of code have a contract it can
 be rebuilt from* — coverage, forward. Fidelity enforcement asks *does
 anything go red when a contract and its artifact disagree* — enforcement,
 both ways. They share a detector surface and must not share a scope.
@@ -8600,10 +8600,10 @@ must promote and the detectors) · [[pyforge-doctor]] (judges — holds the
 verdict on Marshal's row) · [[pyforge-scribe]] (records — the record that
 dies on teardown is the disease it was chartered to cure).
 
-Then: [[regenerable-factory]] (coverage, to this Dream's enforcement) ·
-[[team-memory]] (the durable trace Scribe's leg resolves to) ·
+Then: regenerable-factory (coverage, to this Dream's enforcement) ·
+team-memory (the durable trace Scribe's leg resolves to) ·
 [[pyforge-warden]] (never-false-green, applied to our own board) ·
-[[factory-console]] (§7, where this law was first discovered) ·
+factory-console (§7, where this law was first discovered) ·
 [[pyforge-charter]].
 
 ### Realization log
@@ -9021,7 +9021,7 @@ the whole design and this Dream previously blurred it:
 *Corrected 2026-07-31.* The earlier wording listed `skill-forge` and BMM/BMB/TEA
 alongside the copied artifacts, implying Genesis installs them. It does not, and no
 capability or manifest row ever claimed it did — the promise existed only here, in
-prose, which is precisely the Dream↔Spec gap [[fidelity-enforcement]] names.
+prose, which is precisely the Dream↔Spec gap fidelity-enforcement names.
 
 ### Why this is the Marshal's
 
@@ -9784,9 +9784,9 @@ work stays exactly as deferred).
 ### Kinships
 
 [[pyforge-marshal]] (the station; `core/promotion.py` is its own core
-module) · [[marshal-status-harness-run-id-poisoning]] (a sibling "trusted
+module) · marshal-status-harness-run-id-poisoning (a sibling "trusted
 a field that turned out to lie" bug, found the same day) ·
-[[bmad-loop-liveness-footgun]] (same family).
+bmad-loop-liveness-footgun (same family).
 
 ### Realization log
 
@@ -10320,7 +10320,7 @@ in flight, which is most of the time this factory is running.
   new durable ledger. A missing or stale cache degrades to "first observation," never
   to a wrong delta.
 - **Consumes `run-state-one-publisher` if and when it lands, doesn't wait on it.**
-  [[run-state-one-publisher]] (status: specified, not yet realized at this Dream's
+  run-state-one-publisher (status: specified, not yet realized at this Dream's
   seeding) would eventually give `marshal watch` a published run-state plane instead
   of journal-scraping. This Dream does not block on that landing — `marshal watch`
   reads today's ground truth (journals, `bmad-loop status`/`list`, `marshal status`)
@@ -10330,16 +10330,16 @@ in flight, which is most of the time this factory is running.
 ### Kinships
 
 [[pyforge-marshal]] (the station Dream; `marshal watch` joins `status`/`homes`/`check`
-as a CLI verb under the same package) · [[fleet-status-supervisor-fallback]] (realized
+as a CLI verb under the same package) · fleet-status-supervisor-fallback (realized
 — the sibling correctness fix for `marshal status`'s fleet view; `marshal watch`
 reuses that same supervisor/engine liveness distinction rather than re-deriving it) ·
-[[marshal-single-story-dispatch]] (realized — `marshal factory dispatch`, the
-`bmad-agent-dev` pattern this capability watches) · [[run-state-one-publisher]]
+marshal-single-story-dispatch (realized — `marshal factory dispatch`, the
+`bmad-agent-dev` pattern this capability watches) · run-state-one-publisher
 (specified, not realized — the future ground-truth source this capability can migrate
-to without changing its report shape) · [[marshal-token-economy]] (loop-home policy
+to without changing its report shape) · marshal-token-economy (loop-home policy
 and budget fields `marshal watch` surfaces alongside phase/commit detail) ·
-[[bmad-loop-liveness-footgun]] (the `UNSUPERVISED` fleet-picture trap this
-capability's liveness check must not reproduce) · [[django-accelerator-framework]]
+bmad-loop-liveness-footgun (the `UNSUPERVISED` fleet-picture trap this
+capability's liveness check must not reproduce) · django-accelerator-framework
 (host for the `django-marshal` portal-view follow-on CAP, if taken up).
 
 ### Realization log
@@ -10670,7 +10670,7 @@ history that happens to mint the same epic.seq number, with zero
 cross-project check anywhere in the path.
 
 This is the sibling gap
-[[marshal-land-cross-project-story-key-collision]] scoped itself away
+marshal-land-cross-project-story-key-collision scoped itself away
 from: that Dream (realized 2026-09-09) fixed ONLY the second parser in the
 chain, `parse_github_pr_merge_subject`, via the now-shared
 `_branch_belongs_to_project` helper. Its own Non-goals said "Not auditing
@@ -10763,7 +10763,7 @@ any caller of `merged_story_keys` inherits it.
 ### Non-goals
 
 - Not re-litigating the already-`realized` GitHub PR-merge fix
-  ([[marshal-land-cross-project-story-key-collision]]) — that parser
+  (marshal-land-cross-project-story-key-collision) — that parser
   stays as-is.
 - Not adding a plausibility bound on raw epic/story numbers — a
   `core.identity.normalize` concern, unrelated to this scoping gap.
@@ -10779,10 +10779,10 @@ any caller of `merged_story_keys` inherits it.
 
 ### Kinships
 
-[[marshal-land-cross-project-story-key-collision]] (the sibling gap in
+marshal-land-cross-project-story-key-collision (the sibling gap in
 the same precedence chain, already fixed for a different parser) ·
 [[pyforge-marshal]] (the station; `core/promotion.py` is its own core
-module) · [[marshal-status-harness-run-id-poisoning]] (same family: "a
+module) · marshal-status-harness-run-id-poisoning (same family: "a
 field trusted as proof that turned out not to be").
 
 ### Realization log
@@ -11311,24 +11311,24 @@ stopping rule (33.5 would pull in `risk-tiered-review-depth`, 33.8
 and the closure is half the marshal project). These seams are named so
 the boundary never has to be re-litigated:
 
-- [[run-state-one-publisher]] — the publishing seam this Dream's savings
+- run-state-one-publisher — the publishing seam this Dream's savings
   telemetry (CAP-7 / Story 33.4) rides. Same owner, different center:
   it publishes *all* run state, not savings; it is the dream-first
   ruling's exemplar with its own `ready` Spec.
-- [[pixi-candidate-currency]] — the five instruments' pin home.
+- pixi-candidate-currency — the five instruments' pin home.
   doctor-owned, `realized`, a perpetual currency practice — the wrong
   lifecycle to import into a Dream whose realized-guard is a measured
   saving.
-- The Scribe substrate — [[scribe-knowledge-layers]],
-  [[scribe-recall-modes]], [[scribe-planning-pointers]],
-  [[scribe-graphify-nightly-currency]],
-  [[scribe-code-navigation-owner]] — the knowledge layers this Dream's
+- The Scribe substrate — scribe-knowledge-layers,
+  scribe-recall-modes, scribe-planning-pointers,
+  scribe-graphify-nightly-currency,
+  scribe-code-navigation-owner — the knowledge layers this Dream's
   substrate-primary economy *is*. scribe-owned by charter: *Marshal
   consumes it, Scribe owns it* (§ Guardrails' ownership seam).
-- [[pyforge-marshal]] (the station) · [[adaptive-model-tiering]]'s
-  sibling lesson already cited above · [[risk-tiered-review-depth]]
-  (review depth scheduling) · [[durable-runs]] ·
-  [[marshal-parallel-dispatch-fanout]] · [[intelligence-hub]].
+- [[pyforge-marshal]] (the station) · adaptive-model-tiering's
+  sibling lesson already cited above · risk-tiered-review-depth
+  (review depth scheduling) · durable-runs ·
+  marshal-parallel-dispatch-fanout · intelligence-hub.
 
 ### Realization log
 
@@ -11422,7 +11422,7 @@ Derived from the tree 2026-07-31. **This is the list to argue with.**
 | 10 | **Loop homes** — `bmad-loop-worktree`, `marshal init/homes` | Isolated worktrees per station | **own — shipped** |
 | 11 | **10 detectors** + the derived registry | drift · chain · surface · story-status · stall · layout · unpushed · … | own (invoke; Doctor judges Marshal's row) |
 | 12 | **Tier layout** — `docs/dreams/`, `_bmad-output/projects/<station>/` | Dream → Spec → chain → stories | own |
-| 13 | **Repo gates** — linter, `maintenance` label, `environment.yaml` sync, PR lifecycle | What landing requires | own ([[pr-lifecycle]]) |
+| 13 | **Repo gates** — linter, `maintenance` label, `environment.yaml` sync, PR lifecycle | What landing requires | own (pr-lifecycle) |
 | 14 | **`conda-forge-expert` 8.81.0** | The packaging craft (Rule 1: any BMAD agent doing conda work must wield it) | route — **Mason's craft, not Marshal's** |
 
 ### Why now
@@ -11446,7 +11446,7 @@ seams go to be owned.**
 - **`marshal <verb>` as the composed surface.** Candidate verbs, to argue with:
   `run` (drive a story/epic — wraps the engine) · `status` (one answer across
   fleet, board, detectors, unpushed work) · `check` (the detector registry) ·
-  `land` ([[pr-lifecycle]]) · `switch`/`homes` (shipped) · `doctor` (delegate).
+  `land` (pr-lifecycle) · `switch`/`homes` (shipped) · `doctor` (delegate).
 - **Route, do not re-implement.** The moment Marshal *contains* a skill instead of
   invoking it, `wrap, never absorb` has been broken one level up. Unresolved:
   where exactly is that line for the 51 skills?
@@ -11459,7 +11459,7 @@ seams go to be owned.**
 
 ### What this is not
 
-[[genesis-installer]] **installs** this surface — greenfield `init`, brownfield
+genesis-installer **installs** this surface — greenfield `init`, brownfield
 `adopt`, the write guard, managed regions. It is `specified` with a full chain.
 This Dream is the **runtime** half: once installed, who drives it. Install-time
 and run-time are different jobs, and merging them would give one Dream two.
@@ -11469,10 +11469,10 @@ its interface; the front door composes them.
 
 ### Kinships
 
-[[genesis-installer]] (installs what this drives — the two halves of the same
+genesis-installer (installs what this drives — the two halves of the same
 promise) · [[pyforge-marshal]] (the station; this is its CLI cadence made real) ·
-[[pr-lifecycle]] (the last mile, one verb behind this door) · [[durable-runs]]
-(a seam a front door would own) · [[agent-portability]] (the door must not assume
+pr-lifecycle (the last mile, one verb behind this door) · durable-runs
+(a seam a front door would own) · agent-portability (the door must not assume
 one coding CLI) · [[pyforge-charter]] (§ Execution Doctrine — *execution has one
 owner*).
 
@@ -11480,7 +11480,7 @@ owner*).
 
 - **2026-07-31** — Dream seeded (operator call: "Marshal should install and be an
   orchestrator and wrapper around all that's installed around BMAD"). The
-  *install* half was found already owned by [[genesis-installer]] (`specified`,
+  *install* half was found already owned by genesis-installer (`specified`,
   full chain), so this Dream is scoped to the **runtime** half only, and the
   boundary is stated above rather than left to be discovered. Inventory derived
   from the tree at seeding: 11 conda packages, 51 `bmad-*` skills, 16 `skf-*`,
@@ -11591,7 +11591,7 @@ use is not finished.
   an unacknowledged advisory finding, no silent force.
 - **A verdict and a paper trail for the last mile.** Which checks were required,
   which passed, what merged, under whose authority — the audit triad applied to
-  landing ([[fidelity-enforcement]]: Marshal builds, Doctor judges, Scribe records).
+  landing (fidelity-enforcement: Marshal builds, Doctor judges, Scribe records).
 - **Unattended is the point.** A run that ends with "somebody should open a PR"
   has not ended.
 
@@ -11608,9 +11608,9 @@ supervisor, exactly as it does for provisioning and teardown.
 ### Kinships
 
 [[pyforge-marshal]] (this resolves an open question its Spec parked —
-see the log below) · [[durable-runs]] (both are about work surviving the gap
+see the log below) · durable-runs (both are about work surviving the gap
 between stages; that one saves it, this one lands it) ·
-[[fidelity-enforcement]] (the required-checks decision is a gate question, and
+fidelity-enforcement (the required-checks decision is a gate question, and
 today's advisory CI is why "merged green" and "actually green" can differ) ·
 [[pyforge-doctor]] (holds the verdict on Marshal's own rows) · [[pyforge-charter]].
 
@@ -12514,12 +12514,12 @@ dependency. It is the act.
 ### Kinships
 
 [[pyforge-unifying-strategy]] (CAP-17 — the criterion's home; steward Story 49.8 is its
-in-effect story) · [[marshal-token-economy]] (CAP-18 one publisher + CAP-7 savings telemetry;
-marshal Story 33.4 is the implementation story) · [[intelligence-hub]] (`hub:CAP-3`, the Track
-this publisher also feeds) · [[capability-effect-check]] (the sibling relay from the same
+in-effect story) · marshal-token-economy (CAP-18 one publisher + CAP-7 savings telemetry;
+marshal Story 33.4 is the implementation story) · intelligence-hub (`hub:CAP-3`, the Track
+this publisher also feeds) · capability-effect-check (the sibling relay from the same
 2026-09-09 batch, and the check that will report this capability until it is reached) ·
-[[durable-runs]] (the ancestor: work survives the machine that made it — this is its
-run-state half) · [[fleet-status-supervisor-fallback]] (`derive_home_state` — the reader whose
+durable-runs (the ancestor: work survives the machine that made it — this is its
+run-state half) · fleet-status-supervisor-fallback (`derive_home_state` — the reader whose
 truth moves off the disk) · [[pyforge-marshal]] (the station; both supervisors) ·
 [[pyforge-doctor]] (`sources/marshal.py:544`) · [[pyforge-steward]] (the host's supervisor
 store and the deployed proof).
@@ -12677,7 +12677,7 @@ stays untouched.
 
 ## A drift gate nobody can clear, and a drift signal anyone can launder
 
-> The enforcement half of [[regenerable-factory]]. That Dream built the surface
+> The enforcement half of regenerable-factory. That Dream built the surface
 > map and the drift checker; this one makes the checker's verdict **clearable**
 > and **trustworthy**, which it is not today.
 
@@ -12738,7 +12738,7 @@ a *visible, non-gating* signal — not silence.
   because the signal is finally trustworthy enough to act on. Note the detector
   already *runs* in CI (`.github/workflows/detectors.yml`, via the `scope=repo`
   registry subset) but is **deliberately advisory, not blocking** — an operator
-  decision of 2026-07-31 that [[fidelity-enforcement]] records as still open.
+  decision of 2026-07-31 that fidelity-enforcement records as still open.
   This Dream does not settle it: a signal worth gating on has to be true first,
   which is what this work is for.
 - **Nothing is silenced to get there.** If a finding cannot be honestly cleared
@@ -12959,7 +12959,7 @@ from Claude in this repo:
 | Wire wrap is Claude-shaped and Cursor-dead | `data/harness_profiles/claude.toml` `[wrapper]`; `cursor.toml` has none (28.29) |
 | Only marshal declares all five `[context]` layers | Other seven: `output` + `derived-context` + `planning-graph` only |
 | Repo defaults have no `[context]` block | `_bmad-output/policy-defaults.toml` — absent means every layer off (CAP-1) |
-| Parent Dream is still `specified` | [[marshal-token-economy]] is realized only when a benchmark artifact reports a measured saving — that artifact is still the missing proof |
+| Parent Dream is still `specified` | marshal-token-economy is realized only when a benchmark artifact reports a measured saving — that artifact is still the missing proof |
 
 This is not "build headroom." Headroom, caveman, codegraph, cocoindex, and
 graphifyy are already pinned. Epic 28 built the seams; Epic 33 enabled
@@ -13032,7 +13032,7 @@ until per-layer benchmark legs with cache-hit reporting exist.
 
 - **Does not remint Epic 28 or 33.** Those stories shipped the machinery.
   This Dream names the *session that uses it*.
-- **Does not claim [[marshal-token-economy]] realized.** That flip still
+- **Does not claim marshal-token-economy realized.** That flip still
   waits on the compare artifact. This chain produces the Claude-legged
   run that artifact can cite.
 - **Does not wrap Cursor.** 28.29 stays: wire is structurally dead there.
@@ -13061,14 +13061,14 @@ until per-layer benchmark legs with cache-hit reporting exist.
 
 ### Kinships
 
-[[marshal-token-economy]] (the machinery and the realized-guard this
-session path finally feeds) · [[adaptive-model-tiering]] (difficulty →
-model; review floor never drops) · [[cursor-native-tier-map]] (the
+marshal-token-economy (the machinery and the realized-guard this
+session path finally feeds) · adaptive-model-tiering (difficulty →
+model; review floor never drops) · cursor-native-tier-map (the
 Cursor-honest twin — this Dream is the Claude-honest twin) ·
-[[pixi-candidate-currency]] (the five instruments' pin home) ·
-[[run-state-one-publisher]] (CAP-7 savings numbers on a published run) ·
-[[scribe-recall-modes]] / [[scribe-planning-pointers]] (retrieve, not
-wholesale planning bodies) · [[scribe-code-navigation-owner]] (codegraph
+pixi-candidate-currency (the five instruments' pin home) ·
+run-state-one-publisher (CAP-7 savings numbers on a published run) ·
+scribe-recall-modes / scribe-planning-pointers (retrieve, not
+wholesale planning bodies) · scribe-code-navigation-owner (codegraph
 for symbols) · [[pyforge-marshal]] (the station).
 
 ### Realization log
@@ -13098,7 +13098,7 @@ for symbols) · [[pyforge-marshal]] (the station).
   story, the substrate CAP (bootstrap, write-back ritual, canonical
   bundle, freshness SLA), and per-layer benchmark legs with cache-hit
   rates.
-- **2026-09-16 (fold)** — Folded into [[marshal-token-economy]] (operator-ruled
+- **2026-09-16 (fold)** — Folded into marshal-token-economy (operator-ruled
   token-savings consolidation) and archived in place, the same day it was
   seeded. Prior status: `dreamt`.
 - **2026-09-16 (Spec fold)** — The operator ruled no satellite Specs, so the

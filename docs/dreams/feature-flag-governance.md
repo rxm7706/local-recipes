@@ -125,7 +125,7 @@ These parts do not transfer to this estate:
   `pyforge.<station>` package, and its exemption list sits beside `guild-roster.json`.
 - **Frozen exit-code domains hold in both states.** Examples: atlas's `{0,1,2,130}` and each
   station's `verdict.py`.
-- **A flag-OFF check is never a silent green** ([[fidelity-enforcement]]).
+- **A flag-OFF check is never a silent green** (fidelity-enforcement).
 - **The exemption list is closed.** Adding a value is a governance act, not a code change.
 - **Isolation rules stand.** `src/platform/` never imports `pyforge.*`, and station code reads flags
   only through `pyforge.core` or `django_pyforge.flags`.
@@ -166,7 +166,7 @@ These parts do not transfer to this estate:
 - [[pyforge-marshal]]: `gate.check_spec_binding`, `pyforge-testing-kit`,
   `spec-pyforge-testing-charter`, and the `_bmad/custom/` overrides.
 - [[pyforge-doctor]]: the mechanism Smith.
-- [[fidelity-enforcement]]: a skipped check is not a pass.
+- fidelity-enforcement: a skipped check is not a pass.
 - The same-day seeds in [[pyforge-herald]], [[pyforge-steward]], [[pyforge-warden]],
   [[pyforge-atlas]] and [[pyforge-mason]] each carry a flag block from their first story.
 

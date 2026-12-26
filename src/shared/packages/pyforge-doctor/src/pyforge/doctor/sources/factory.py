@@ -320,8 +320,8 @@ _MARSHAL_SRC_REL = "src/shared/packages/pyforge-marshal/src/pyforge/marshal"
 #: the shape. ``classify()`` consults this list, first match wins; the meta-test in
 #: ``tests/meta/`` keeps it aligned with marshal's own path builders (read as text/ast,
 #: never imported). Six rows moved here from ``classify()`` unchanged, comments included
-#: (Story 43.1): ``runs/``, ``dispatch-runs/``, ``fleet-drain-runs/``, epic context,
-#: sprint feed and sweep verdicts. A row for a file inside another row's directory is
+#: (Story 43.1): ``runs/``, ``dispatch-runs/``, ``fleet-drain-runs/``, epic context
+#: and sweep verdicts. A row for a file inside another row's directory is
 #: listed before that row.
 TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
     # bmad-loop run records (journal.jsonl et al) — Tier-3, gitignored, written by
@@ -378,15 +378,6 @@ TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
         r"^epic-\d+-context\.md",
         "local:sprint-feed",
         f"{_MARSHAL_SRC_REL}/core/derived_context.py::epic_context_output_relpath",
-    ),
-    # Tier-3 sprint feed (gitignored, local-only) — the program console's
-    # dashboard-gen reads it; no pin gating.
-    _tier3_run_rule(
-        r"^sprint-status(-[a-z0-9-]+)?\.yaml",
-        "local:sprint-feed",
-        # doctor Story 83.8: the landing no longer promotes a feed row (marshal Epic 139); the
-        # adapter-smoke scaffold still writes the file, and the loop's init still reads it.
-        f"{_MARSHAL_SRC_REL}/cli/adapters.py::_materialize_smoke_scaffold",
     ),
     # The sweep-verdicts shape (2026-09-05): the fifth instance of the spike-report
     # lesson. `scripts/worktree_sweep.py --format json` is the repeatable worktree-

@@ -16,19 +16,19 @@ knows.** Where Herald tells the world, Scribe tells the team — every decision,
 rejected tradeoff, and 3am runbook captured as it happens, curated so it stays
 true, compiled into a knowledge graph, and answerable on demand. Adopted
 2026-07-23 when the ownership audit found the knowledge station unowned — the
-exact disease [[sentinel]] diagnosed in 2026-04: *knowledge is lossy; the
+exact disease sentinel diagnosed in 2026-04: *knowledge is lossy; the
 graph is there; nobody writes it down.*
 
 ## What it owns
 
 - **Team memory** — the shared, version-controlled `.agents/memory/` layer and
   the `scribe capture` / `scribe capture --promote` workflow that fills it.
-  [[team-memory]]'s own Dream (its Spec: MEM-1 committed-not-personal, MEM-2
+  team-memory's own Dream (its Spec: MEM-1 committed-not-personal, MEM-2
   scoped recall, MEM-3 entries-carry-provenance) and the legacy 10-story
   `claude-team-memory` spec it pointed to are both fully folded into this
   Dream and `spec-pyforge-scribe` — there is no separate team-memory scope
   left to track outside this file.
-- **[[sentinel]]'s unbuilt core** — the team knowledge graph, compiled nightly
+- **sentinel's unbuilt core** — the team knowledge graph, compiled nightly
   from the tools the team already uses (git history, memlogs, retros,
   CHANGELOGs, `docs/dreams/`) and queryable via `scribe recall`. This is Wave
   2 and has not started.
@@ -80,7 +80,7 @@ Shipped at `src/shared/packages/pyforge-scribe/` (CLI `scribe`, module
 - **Epic 3 — the transcript surface.** `transcripts.py` (506 lines) mines a
   user's own raw `.jsonl` sessions for un-curated decisions and feeds them to
   the same promote gate; the same scan joins compile as a sixth named surface.
-  See [[scribe-mines-raw-session-transcripts]].
+  See scribe-mines-raw-session-transcripts.
 - **Epic 4 — plugin registration.** `GraphStore` is a `pyforge.core.hooks`
   CAP-18 plugin; three drivers now sit behind the one port (flat-file/`scribe`,
   PostgreSQL+pgvector/`steward`, query-plane/`atlas`).
@@ -910,8 +910,8 @@ symbols. Graphify `code:` stays a derived extra for `index report`,
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[marshal-token-economy]] · `intelligence-before-foundry`
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+marshal-token-economy · `intelligence-before-foundry`
 
 ### Realization log
 
@@ -967,9 +967,9 @@ without a second graph product.
 ### Kinships
 
 [[pyforge-scribe]] (owner; CAP-2 already names the optional seventh graphify
-surface) · [[scribe-mines-raw-session-transcripts]] (the last compile-surface
+surface) · scribe-mines-raw-session-transcripts (the last compile-surface
 currency gap) · [[pyforge-unifying-strategy]] (realization gate: built is not
-in effect) · [[deck-family-currency]] (Herald owns `facts.yaml` derivation;
+in effect) · deck-family-currency (Herald owns `facts.yaml` derivation;
 Scribe compiles those ledgers as `doc` nodes — never the presentations/ export
 tree)
 
@@ -1022,8 +1022,8 @@ host, and `scripts/`. Missing optional dirs are silent. `recipes/` and
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[scribe-graphify-nightly-currency]]
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+scribe-graphify-nightly-currency
 
 ### Realization log
 
@@ -1067,7 +1067,7 @@ The ledger is the filter. Done and backlog stay out.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]]
+[[pyforge-scribe]] · scribe-knowledge-layers
 
 ### Realization log
 
@@ -1118,8 +1118,8 @@ fleet truth.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-graphify-nightly-currency]] ·
-[[deck-family-currency]] · [[marshal-token-economy]] ·
+[[pyforge-scribe]] · scribe-graphify-nightly-currency ·
+deck-family-currency · marshal-token-economy ·
 [[pyforge-unifying-strategy]]
 
 ### Realization log
@@ -1196,8 +1196,8 @@ is a legal citation — not every deck, not the export tree, not a second
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[deck-family-currency]] · [[marshal-token-economy]]
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+deck-family-currency · marshal-token-economy
 
 ### Realization log
 
@@ -1239,7 +1239,7 @@ done once by hand, never generalized.
 ### Whose job this is
 
 Squarely Scribe's, by its own already-written charter — no investigation needed the way
-[[bmad-method-core-upgrade]] needed one. Scribe's Dream states outright: "what the team
+bmad-method-core-upgrade needed one. Scribe's Dream states outright: "what the team
 knows, every agent and every session knows... knowledge is lossy; the graph is there;
 nobody writes it down." A raw session transcript IS exactly the un-written-down knowledge
 that Dream already claims as its territory; this is a depth extension of `scribe capture
@@ -1257,7 +1257,7 @@ the not-yet-built Epic 2 compile step, not a new station or a new charter.
   we discuss about X" even when X was never curated by any agent in the moment.
 - A contributor (human or agent) can ask "did we already talk about this" and get a real
   answer grounded in what was actually said, not just what someone remembered to write down
-  — closing the exact loss mode [[sentinel]] originally diagnosed, at the layer underneath
+  — closing the exact loss mode sentinel originally diagnosed, at the layer underneath
   where Scribe currently stops.
 
 ### What is real
@@ -1300,9 +1300,9 @@ per-file timeout before putting the scan on the unattended nightly path.
 
 ### Kinships
 
-[[pyforge-scribe]] (owner, the charter this Dream extends) · [[pyforge-scribe-team-memory]]
-· [[sentinel]] (the original knowledge-loss diagnosis this closes one more layer of) ·
-[[dashboard-velocity-captures-hand-driven-work]] / [[bmad-method-core-upgrade]] (captured
+[[pyforge-scribe]] (owner, the charter this Dream extends) · pyforge-scribe-team-memory
+· sentinel (the original knowledge-loss diagnosis this closes one more layer of) ·
+dashboard-velocity-captures-hand-driven-work / bmad-method-core-upgrade (captured
 the same session this gap itself was noticed, from the same underlying observation: things
 discussed but not carried forward).
 
@@ -1373,8 +1373,8 @@ file stays SoT on disk.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[scribe-planning-pointers]]
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+scribe-planning-pointers
 
 ### Realization log
 
@@ -1416,8 +1416,8 @@ there. Never the prose.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[scribe-in-flight-story-specs]] · [[marshal-token-economy]]
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+scribe-in-flight-story-specs · marshal-token-economy
 
 ### Realization log
 
@@ -1456,7 +1456,7 @@ rule that points at the AGENTS session path. No portal redesign.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]]
+[[pyforge-scribe]] · scribe-knowledge-layers
 
 ### Realization log
 
@@ -1498,8 +1498,8 @@ invent `--kind`.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-recall-modes]] ·
-[[scribe-portal-recall-defaults]]
+[[pyforge-scribe]] · scribe-recall-modes ·
+scribe-portal-recall-defaults
 
 ### Realization log
 
@@ -1540,8 +1540,8 @@ modes.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]] ·
-[[scribe-portal-recall-defaults]]
+[[pyforge-scribe]] · scribe-knowledge-layers ·
+scribe-portal-recall-defaults
 
 ### Realization log
 
@@ -1582,7 +1582,7 @@ authored after that stamp. The next nightly rewrite resets the stamp.
 
 ### Kinships
 
-[[pyforge-scribe]] · [[scribe-knowledge-layers]]
+[[pyforge-scribe]] · scribe-knowledge-layers
 
 ### Realization log
 
@@ -1624,8 +1624,8 @@ Repatriation via the bridge is the first realization step.
 - §19 Kedro · §20 Dagster · §27 BSL · §24 OTel/OpenLineage · §26 La Suite →
   **[[pyforge-atlas]]**'s shipped stack, to the letter.
 - Audit-as-contract → **[[pyforge-warden]]** + [[pyforge-marshal]]'s gates.
-- §40 Airgap Bundle · license bar · WASM branch → **[[enterprise-airgap]]**.
-- The knowledge problem, first organ → **[[team-memory]]**.
+- §40 Airgap Bundle · license bar · WASM branch → **enterprise-airgap**.
+- The knowledge problem, first organ → **team-memory**.
 - Its design-tokens pipeline (Figma↔JSON↔POTX) → **[[pyforge-herald|modernist-identity]]** /
   **[[pyforge-herald|deckcraft]]**.
 
@@ -1659,7 +1659,7 @@ That remains this Dream's open claim — **owned, as of 2026-07-23, by the Scrib
 > **Superseded.** This Dream carried Scribe's shared, version-controlled
 > memory layer as a standalone contract — MEM-1 (memory is committed, not
 > personal), MEM-2 (recall is scoped, not a dump), MEM-3 (entries carry
-> provenance, so a stale one is visibly stale) — inherited from [[sentinel]]'s
+> provenance, so a stale one is visibly stale) — inherited from sentinel's
 > knowledge-graph core when that Dream was absorbed 2026-07-25.
 > [`docs/dreams/pyforge-scribe.md`](pyforge-scribe.md) (status: specified)
 > now carries this scope directly: MEM-1 is `spec-pyforge-scribe`'s CAP-1
@@ -1695,7 +1695,7 @@ agent, any operator, any session starts already knowing what the team knows.
   truth; Dreams ([[pyforge-charter]]) for aspirations; specs for contracts.
 - The distillation pipeline (retros, CHANGELOG, memories) feeding one shared
   brain instead of per-operator silos — the practical antidote to the
-  "knowledge is lossy" problem [[sentinel]] diagnosed.
+  "knowledge is lossy" problem sentinel diagnosed.
 
 ### What is real
 
@@ -1706,7 +1706,7 @@ agent, any operator, any session starts already knowing what the team knows.
 ### Realization log
 
 - **2026-07** — spec authored (ready).
-- **2026-07-23** — Dream retro-seeded. Kinship: [[sentinel]] dreamed the team
+- **2026-07-23** — Dream retro-seeded. Kinship: sentinel dreamed the team
   knowledge graph at product scale; team-memory is the pragmatic first organ.
 
 ## 2026-12-12 — Scribe mints Story 44.12 from the separate review of Story 44.1, and Epic 44 takes two findings

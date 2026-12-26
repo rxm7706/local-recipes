@@ -120,7 +120,7 @@ turning requirements into validated code without relying on "vibe coding."
 * **Spec Marshalling:** Ingesting markdown or YAML system specifications (**The Spec**, which solidifies **The Dream**) and breaking them down into highly targeted, isolated instruction blocks for sub-agents.
 * **Agent Mobilization:** Spawning and monitoring tactical sub-agents assigned to specialized roles (e.g., generating tests, drafting logic, or writing documentation).
 * **Defect Containment:** Intercepting errors, compiling stdout/stderr logs from failed test runs, and piping them back to sub-agents as explicit instructions for automated self-healing.
-* **Cross-Agent Portability** *(moved from Herald, 2026-07-23)*: BMAD running on whichever agent the team uses — Devin, GitHub Copilot (incl. agents), Claude, Cursor — the method never vendor-locked ([[agent-portability]]); Herald keeps the comms face.
+* **Cross-Agent Portability** *(moved from Herald, 2026-07-23)*: BMAD running on whichever agent the team uses — Devin, GitHub Copilot (incl. agents), Claude, Cursor — the method never vendor-locked (agent-portability); Herald keeps the comms face.
 
 ### CLI Cadence
 ```bash
@@ -264,7 +264,7 @@ prescribing the fix before they become outages.
 * **Pre-flight Diagnostics:** A `doctor` self-check verifies every required engine and toolchain is present and correctly configured before Marshal spins the factory.
 * **Fleet Health Monitoring:** Continuously tracking feedstock health, version staleness, upstream drift, new advisories, and abandonment signals across the shipped estate.
 * **Remediation Guidance:** Translating health findings into prioritized, actionable worklists — what to patch, upgrade, or retire, and in what order.
-* **Verdict on the Marshal's conformance** *(ratified 2026-07-28)*: the cross-cutting practices — [[agent-tool-surface]], [[agent-portability]], [[agentic-sdlc-autonomy]] — are owned by the Marshal but bind all eight stations. Marshal detects, each station remediates its own row, and **the Doctor holds the verdict on Marshal's own row** — the one station that would otherwise grade itself. This is §5's *the hand that builds is never the gate that judges*, applied to process rather than code, and it follows existing precedent: the `JFROG_API_KEY` leak was a Steward remediation **on a Doctor finding**. *Governance is kept separate:* the Marshal may not weaken, re-threshold or disable a check that judges the Marshal — a conformance gate is amendable by its subject only through the Doctor's verdict, exactly as Mason cannot pass its own build by lowering Warden's bar. ***Scope, ruled 2026-09-14:*** *this prohibition reads **broadly**. "A check that judges the Marshal" is any check that can red a Marshal pull request — not only a conformance check on the three practices named at the head of this bullet. The analogy above settles it: Mason's build is not one of those three either, and the rule still reaches it, because the rule is about the **structural position of the threshold**, not about which practice is being measured. Live violation found the same day: `pyforge.marshal.coverage_gate` and its `coverage_thresholds.toml` ship inside the marshal package while `coverage-gates.yml` runs that gate over all eight stations, marshal included, with no `continue-on-error` — so a three-line `[stations.marshal]` edit to a file marshal owns lowers marshal's own blocking floor with no Doctor in the loop. Tracked for remedy; see [[coverage-gate-independence]].*
+* **Verdict on the Marshal's conformance** *(ratified 2026-07-28)*: the cross-cutting practices — agent-tool-surface, agent-portability, agentic-sdlc-autonomy — are owned by the Marshal but bind all eight stations. Marshal detects, each station remediates its own row, and **the Doctor holds the verdict on Marshal's own row** — the one station that would otherwise grade itself. This is §5's *the hand that builds is never the gate that judges*, applied to process rather than code, and it follows existing precedent: the `JFROG_API_KEY` leak was a Steward remediation **on a Doctor finding**. *Governance is kept separate:* the Marshal may not weaken, re-threshold or disable a check that judges the Marshal — a conformance gate is amendable by its subject only through the Doctor's verdict, exactly as Mason cannot pass its own build by lowering Warden's bar. ***Scope, ruled 2026-09-14:*** *this prohibition reads **broadly**. "A check that judges the Marshal" is any check that can red a Marshal pull request — not only a conformance check on the three practices named at the head of this bullet. The analogy above settles it: Mason's build is not one of those three either, and the rule still reaches it, because the rule is about the **structural position of the threshold**, not about which practice is being measured. Live violation found the same day: `pyforge.marshal.coverage_gate` and its `coverage_thresholds.toml` ship inside the marshal package while `coverage-gates.yml` runs that gate over all eight stations, marshal included, with no `continue-on-error` — so a three-line `[stations.marshal]` edit to a file marshal owns lowers marshal's own blocking floor with no Doctor in the loop. Tracked for remedy; see [[coverage-gate-independence]].*
 
 ### CLI Cadence
 ```bash
@@ -459,7 +459,7 @@ died mid-story — the beings were literally killed — and the stations held: v
 stayed valid, committed work was recoverable, the contracts (specs, exit codes,
 frozen schemas) did not blink. Model tiering is the same property (swapping sonnet
 for opus swaps the being at the station; the obligations do not move), and
-[[agent-portability]] is the property at framework scale. Offices outlive
+agent-portability is the property at framework scale. Offices outlive
 officeholders — that is why the system survives its own mortality.
 
 **Every Dream is owned by exactly one station** (`owner:` in its frontmatter) —
@@ -475,7 +475,7 @@ Two clarifications, because both were live gaps until 2026-07-25:
   Realization log. Supersedes "owning is not becoming.")* The station owns the
   **chain**: a Dream's planning artifacts — Spec, PRD, architecture, epics,
   stories — live in the owning Smith's project. Atlas owning
-  [[unity-data-stack]] means that chain lives under `pyforge-atlas/`.
+  unity-data-stack means that chain lives under `pyforge-atlas/`.
   **It does not rename the package.** What ships is declared by the Spec's
   `surface:`, which is independent of which planning tree hosts it:
   `spec-deckcraft` under `pyforge-herald/` still builds `apps/deckcraft/**`, not
@@ -1034,8 +1034,8 @@ herald broadcast slack,email --channel engineering-updates
   clarification of §5's existing accountability separation, applied to collaboration
   rather than to judgment.
 - **2026-07-28 (ratified)** — **§6 the Doctor holds the verdict on the Marshal's
-  conformance.** The three cross-cutting practices ([[agent-tool-surface]],
-  [[agent-portability]], [[agentic-sdlc-autonomy]]) are Marshal-owned but bind all eight
+  conformance.** The three cross-cutting practices (agent-tool-surface,
+  agent-portability, agentic-sdlc-autonomy) are Marshal-owned but bind all eight
   stations, and until now nothing checked horizontally — every gate in the repo was
   vertical, each station's suite testing its own code. That is how the tool surface reached
   **2-station-of-6 coverage, with Marshal itself at zero**, inside a Dream marked
@@ -1140,7 +1140,7 @@ herald broadcast slack,email --channel engineering-updates
   - **Two questions are now open on the Spec's memlog, one closed.** Closed: `owner: guild`
     **stays** — it names the *absence of a station*, the one legal way a Dream has no accountable
     Smith, which is a job no other value does, so CAP-4 is satisfied rather than strained; §5
-    gains that reason on the next re-derive. Open: the **Guildhall referent** — `[[factory-console]]`
+    gains that reason on the next re-derive. Open: the **Guildhall referent** — `factory-console`
     is `superseded`, the Pages console retired-and-guarded, and the three live surfaces (Atlas's
     Vizro board, the Wagtail CMS, eight `django-*` portals) include none of Marshal's, while
     Herald's Spec still cites "the Guildhall is Marshal's"; because §7 is a Lexicon noun the
@@ -1170,7 +1170,7 @@ herald broadcast slack,email --channel engineering-updates
   second instance of the 09-14 shape ("a gate that judges all eight Smiths").
   The structural test holds: its `chain-sprawl-check` grades every Smith's
   Dream/Spec count — steward alone carries 22 open Dreams and cannot judge
-  itself — where the counter-precedent [[vocabulary-one-name-one-job]] stays
+  itself — where the counter-precedent vocabulary-one-name-one-job stays
   steward's because it grades no one's row. The 09-14 entry's "first and only
   instance" is historical from this date. Mechanism stories stay Doctor's;
   per-station fold stories stay each Smith's. **Same entry, a reading:**
