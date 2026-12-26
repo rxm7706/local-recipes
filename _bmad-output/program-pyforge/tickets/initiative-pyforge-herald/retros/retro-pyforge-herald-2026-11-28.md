@@ -115,7 +115,7 @@ next one.
     ruling is the right path.
 11. **Warden's deck now says what warden reads; warden's Spec still does not.** Source: spec-67-19 § Spec Change
     Log, review fixes (the deck no longer claims `requirements.txt` and the PyPI lockfiles are read natively);
-    `spec-pyforge-warden/SPEC.md` line 73 (CAP-2 success: "PyPI inputs delegate to the engines' native parsers");
+    warden's Spec (CAP-2 success: "PyPI inputs delegate to the engines' native parsers");
     `src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py` line 91 (`_DISCOVERED_KINDS` holds none of
     requirements.txt, poetry, pdm, uv, Pipfile or pylock). The nearest warden row,
     `DW-warden-review-2026-11-24-1`, covers the upload path, not CAP-2. *Instance:* defer to warden (action 8).

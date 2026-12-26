@@ -65,7 +65,7 @@ questions (§ *Open questions*). The operator answered both, choosing these opti
 So this story now retires six directories: the five `lfx*` copies into `recipes/langflow`, and `recipes/dbt-core` into
 `recipes/dbt`. Story 25.16 re-mirrors the three adapters, and this story changes none of them. The heading and this
 spec's title change. The ledger key and this file's name keep their mint slug, as Stories 25.2 and 25.7 kept theirs
-through their re-scopes: `sprint-ledger-sync` restores a key the feed drops, and only a fold's re-key map moves one.
+through their re-scopes: only a fold's re-key map moves a key.
 
 **Ownership, verified at mint (2026-10-09, read-only GETs).** Before scoping, the mint checked each directory against
 three sources: conda-forge's `feedstock-outputs` registry, the atlas's `packages.feedstock_name` (atlas built

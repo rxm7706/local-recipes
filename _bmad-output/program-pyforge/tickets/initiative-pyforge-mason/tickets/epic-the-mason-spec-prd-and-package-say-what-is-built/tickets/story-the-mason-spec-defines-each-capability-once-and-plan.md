@@ -61,7 +61,7 @@ Type / Effort / Deps: chore / L / S-38.1, S-38.2, S-38.3, S-39.1.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit (render through the anchored script) an initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit (render through the anchored script) an initiative ticket or a plan's `status`.
 - Never rewrite a dated record; correct it by appending.
 - Never change code.
 - Never append a `Surface reconcile` line to another Spec's memlog and never run `spec_surface_check.py --write-baseline`: Story 37.4 writes mason's reconcile event, each other Spec's closer writes its own, and doctor Story 58.4 runs every scoped stamp once, after the last edit (cutover readiness plan, integration 2026-11-10).

@@ -39,8 +39,8 @@ analysis, submission, all re-implemented as importable library code.
 | **Recipe knowledge** | Forked. 106 gotchas + 10 constraints must be re-earned and then kept in sync |
 | **Rule 1/2 compliance** | **Structurally adversarial.** Rule 1 makes SKILL.md authoritative over any conflicting story; Rule 2 mandates that every conda-forge effort *edits the skill*. A fork is invalidated by the governance loop that owns the domain. |
 | **Distribution** | Genuinely standalone — the one real advantage |
-| **Precedent** | `pyforge-atlas` chose this: 80 files / 14,461 src LOC + 110 files / 14,682 test LOC, 32 stories, PRs #58–#105 all merged. **The legacy `conda_forge_atlas.py` (8,902 LOC) is still the live runtime** — every `build-conda-forge-atlas` / `atlas-phase` / `query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes to `pyforge.atlas`. ~29k LOC of committed work did not displace the original. |
-| **Contrast** | `pyforge-warden` also built — but from nothing (no legacy counterpart), and shipped 31/31, merged. **Warden built because there was nothing to wrap. Atlas built despite there being something to wrap, and now pays dual-maintenance.** Mason is in atlas's position. |
+| **Precedent** | `pyforge-atlas` chose this: 80 files / 14,461 src LOC + 110 files / 14,682 test LOC, 32 stories, PRs #58–#105 all merged. **The CFE script `conda_forge_atlas.py` (8,902 LOC) is still the live runtime** — every `build-conda-forge-atlas` / `atlas-phase` / `query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes to `pyforge.atlas`. ~29k LOC of committed work did not displace the original. |
+| **Contrast** | `pyforge-warden` also built — but from nothing (no counterpart to wrap), and shipped 31/31, merged. **Warden built because there was nothing to wrap. Atlas built despite there being something to wrap, and now pays dual-maintenance.** Mason is in atlas's position. |
 
 ### Option C — seam by capability (**selected**)
 

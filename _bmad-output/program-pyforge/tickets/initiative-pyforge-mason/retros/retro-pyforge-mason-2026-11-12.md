@@ -29,7 +29,7 @@ evidence:
 - **Stories built and reviewed on the branch:** 37.1 (`839fc04c9f`), 37.2 (`22d63ea328`), 37.3, 38.1, 38.3 and 39.1
   (`ffe1438da1`, twins `7c17b13f03`), 38.2 (`e455948f1f`). Each build commit says the story passed an independent
   review and the wave gate.
-- The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 127-135: blocked or backlog). Every built key
+- The tracked ledger reads the same (blocked or backlog). Every built key
   is promoted by the change's CLOSE-LEDGERS job, after this retro; 37.4 is the story writing this document; 39.2 is
   minted `blocked` until the root of record flips (operator ruling 2026-11-10) and never runs in this change.
 - Missing: session logs of the build agents (not kept in the tree), so process lessons come from the review and gate

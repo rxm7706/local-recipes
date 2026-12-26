@@ -214,7 +214,7 @@ legitimately collects zero tests.
     (`--write-baseline --spec pyforge-marshal/spec-pyforge-core --spec
     pyforge-steward/spec-unified-container`). No change to this story's `<intent-contract>` or any
     file its Code Map governs. Blind Hunter, independently verifying against
-    `spec-pyforge-doctor/SPEC.md`'s surface and `pixi.toml`'s task list, found the new
+    `spec-pyforge-doctor`'s surface and `pixi.toml`'s task list, found the new
     `spec-pyforge-core` entry sat next to a pre-existing (already-wrong-when-written) claim that
     `pixi.toml` is "governed by three surfaces at once (also spec-pyforge-doctor and
     spec-unified-container)" -- `spec-pyforge-doctor` has never included `pixi.toml` in its surface

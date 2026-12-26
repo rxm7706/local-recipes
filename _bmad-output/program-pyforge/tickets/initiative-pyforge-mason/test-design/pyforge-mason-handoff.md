@@ -17,8 +17,8 @@ projectName: 'pyforge-mason'
 
 Bridges TEA's system-level test design with BMAD's epic/story tracking for pyforge-mason. Unlike
 a typical greenfield handoff (feeding a not-yet-decomposed PRD into `create-epics-and-stories`),
-pyforge-mason's epics and stories **already exist and are 60/61 `done`** (`tickets.toml`,
-`sprint-status-ledger.yaml`). This handoff instead functions as a **retrospective cross-check**:
+pyforge-mason's epics and stories **already exist and are 60/61 `done`** (`tickets.toml` and
+the Story statuses). This handoff instead functions as a **retrospective cross-check**:
 it maps the 12 newly-identified risks onto the existing epic chain so a future story (or a
 correct-course pass) can pick them up as tracked work, and it flags the one still-open epic
 (Epic 14 / Story `14-1`).

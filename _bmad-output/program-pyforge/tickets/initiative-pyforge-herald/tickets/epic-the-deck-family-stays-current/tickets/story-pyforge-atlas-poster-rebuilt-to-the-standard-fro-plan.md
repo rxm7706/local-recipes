@@ -32,7 +32,7 @@ wrap each as a `data-fact` mark; ground the Atlas-specific substance (the Kedro/
 dataflow, the sealed pipelines and their riders, the Boring Semantic Layer and Vizro read surface,
 the MCP face and the CLI ⇄ tool parity gate, the A2A channel, run admission, the degradation and
 exit contracts, the trending-candidates discovery engine and its Mason handoff, the Unity/Wasm
-satellites) in the Dream, `spec-pyforge-atlas/SPEC.md` and its companions, `tickets.toml`, the SKF
+satellites) in the Dream, atlas's Spec and its companions, `tickets.toml`, the SKF
 content skill and the package's own module docstrings; render headless to a full-page PNG, look
 at it, fix every overlap; record the measured values in the deck README ledger (HERALD-CAP-16). The
 Design mirror push (HERALD-CAP-17) is left to the operator after review, recorded as `PENDING-PUSH`.

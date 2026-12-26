@@ -45,7 +45,7 @@ This story documents a continuous practice; it does not add a new implementation
 - Never push an unproven change to a feedstock or staged-recipes.
 - Never author a new file under `docs/specs/` (legacy Tier 1).
 - Never mint `.claude/skills/pyforge-mason/`.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 - Never add a new story or change Epic 17's existing keys.
 
 ## I/O & Edge-Case Matrix

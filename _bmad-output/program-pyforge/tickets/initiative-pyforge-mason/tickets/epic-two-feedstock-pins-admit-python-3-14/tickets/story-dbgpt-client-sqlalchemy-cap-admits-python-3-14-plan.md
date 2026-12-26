@@ -126,7 +126,7 @@ mirror into `recipes/db-gpt/`, and re-verify with a `pixi lock` probe
 - addressed_findings:
   - `[low]` `[patch]` Added explicit `python_version: 3.12.*` pip_check block on dbgpt-client (AC2 literal; sidecar consumer runs 3.12).
   - `[low]` `[patch]` Clarified docs addendum: sqlalchemy fix removes dbgpt-client blocker; dbgpt-app/onnxruntime remains blocked.
-  - `[low]` `[patch]` Updated sprint-status-ledger.yaml 13-2 entry from backlog to done.
+  - `[low]` `[patch]` Updated the ledger's 13-2 entry from backlog to done.
 
 ## Auto Run Result
 

@@ -28,8 +28,7 @@ declared_low_risk: false
 pyforge-steward/71-2 into main"), is an ancestor of `origin/main` (`git merge-base --is-ancestor cdb88c63fa origin/main`
 exits 0 at `2d90c634f3`), and steward's ledger row
 `71-2-the-preflight-runs-the-lanes-ci-would-run-for-the-diff-read-from-the-workflow-files` reads `done`. The operator ruled
-the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key moved `blocked -> backlog`
-through a worktree-local Tier-3 feed and `sprint-ledger-sync --project herald --allow-regression`; this spec is
+the same day (verbatim): "yes flip the six cleared stories and dispatch them". The ledger key moved `blocked -> backlog`; this spec is
 `ready-for-dev`.
 
 **Read 71.2's landed form (re-read 2026-10-10).** The intent is unchanged. The places below now read differently:
@@ -86,7 +85,7 @@ through a worktree-local Tier-3 feed and `sprint-ledger-sync --project herald --
 Parent Spec capability: `spec-pyforge-herald HERALD-CAP-52` (FR-8.5; decision D8 in the Spec's `.memlog.md`, the operator ruling of 2026-09-27).
 Architecture: AD-21.
 Ledger key: `27-5-pr-preflight-runs-the-pages-build-check-only-when-docsite-check-yml-s-paths-change`.
-Ledger status at mint: `blocked`, until steward Story 71.2 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (71.2 `done`), through the Tier-3 feed and `sprint-ledger-sync --project herald --allow-regression`.
+Ledger status at mint: `blocked`, until steward Story 71.2 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (71.2 `done`).
 Deps: S-27.2 (`pages-check` and `docsite-check.yml`'s docs path filters). Cross-station gate: steward Story 71.2 (`spec-pyforge-steward:STEWRD-CAP-159`).
 Kinship: `spec-pyforge-steward:STEWRD-CAP-159` / Story 71.2 owns the workflow-derived lane filter.
 

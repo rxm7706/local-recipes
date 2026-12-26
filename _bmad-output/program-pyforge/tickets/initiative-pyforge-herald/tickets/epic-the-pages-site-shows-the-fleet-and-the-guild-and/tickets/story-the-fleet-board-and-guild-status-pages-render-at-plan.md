@@ -152,7 +152,7 @@ Type / Effort / Deps: feature / M / steward 102.2 (the Guild step that writes `f
 - Do not render Tier-3 data, Lane 1 data or warden findings on Pages.
 - Do not add a herald CLI verb, a portal page or an MCP tool for this; do not add a second flag file or an
   environment-variable flag provider.
-- Do not hand-edit the snapshot, `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit the snapshot, an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -192,7 +192,7 @@ Type / Effort / Deps: feature / M / steward 102.2 (the Guild step that writes `f
 **Type:** feature • **Effort:** M • **Deps:** steward 102.2 (the Guild step that writes `fleet-status.json` into the build input) • **FR/AD:** spec-pyforge-herald HERALD-CAP-60 (FR-12.1), extending HERALD-CAP-59 (the `ci-status.json` snapshot and its tile) and HERALD-CAP-58 (the shared menu), on AD-21 amended
 **Flag:** `pyforge.herald.status_pages` (new; minted by this story; tree default off, dev on through the overlay)
 
-**Given** eight tracked `sprint-status-ledger.yaml` files (1,433 stories, 1,410 done on 2026-10-14),
+**Given** the eight stations' tracked Story statuses (1,433 stories, 1,410 done on 2026-10-14),
 `sprint-ledger-query --format json` (steward) that reads them, and HERALD-CAP-59's committed `ci-status.json` snapshot
 **When** the site builds with `pyforge.herald.status_pages` on and a `fleet-status.json` input present
 **Then** `status/index.html` shows one row per station (epics, done/total, in progress, backlog, blocked, a bar whose
@@ -390,7 +390,7 @@ So that the holistic view the operator asked for exists where the docs and the d
 **Type:** feature • **Effort:** M • **Deps:** steward 102.2 (the Guild step that writes `fleet-status.json` into the build input) • **FR/AD:** spec-pyforge-herald HERALD-CAP-60 (FR-12.1), extending HERALD-CAP-59 (the `ci-status.json` snapshot and its tile) and HERALD-CAP-58 (the shared menu), on AD-21 amended
 **Flag:** `pyforge.herald.status_pages` (new; minted by this story; tree default off, dev on through the overlay)
 **Surface:** `docs-site/src/lib/status.ts` (amended 2026-10-15 in place: herald Story 43.7 retired `docsite/`; this list names what replaced the mint-time `docsite/build.py`, the two Jinja page templates, the `docsite/content/fleet-status.json` input and `docsite/content/site.yml`'s nav list; the board, the attention note and the guild rows live here), `docs-site/src/pages/status/[...index].astro`, `docs-site/src/pages/status/ci/[...index].astro`, `docs-site/src/content/fleet-status.json` (the build input, gitignored; a fixture under herald's tests), `docs/map.yaml` (the `status` section, so HERALD-CAP-58's menus gain it), `src/shared/packages/pyforge-herald/src/pyforge/herald/status_pages.py` (the flag module), `src/shared/packages/pyforge-herald/src/pyforge/herald/pages_env.py` (the flag's export to the build), tests and fixtures under `src/shared/packages/pyforge-herald/tests/`, `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `docs/governance/flag-inventory/pyforge-herald.md`
-**Given** eight tracked `sprint-status-ledger.yaml` files (1,433 stories, 1,410 done on 2026-10-14), `sprint-ledger-query --format json` (steward) that reads them, and HERALD-CAP-59's committed `ci-status.json` snapshot
+**Given** the eight stations' tracked Story statuses (1,433 stories, 1,410 done on 2026-10-14), `sprint-ledger-query --format json` (steward) that reads them, and HERALD-CAP-59's committed `ci-status.json` snapshot
 **When** the site builds with `pyforge.herald.status_pages` on and a `fleet-status.json` input present
 **Then** `status/index.html` shows one row per station (epics, done/total, in progress, backlog, blocked, a bar whose width is done over total), an attention block listing each `blocked` and `backlog` key, the snapshot time and a link to Lane 1 `/console/`; `status/ci/index.html` lists every row of the snapshot with id, verdict, switch, `paused_since`, `review_by`, owner and detail, ordered as HERALD-CAP-59's tile orders them; both pages carry the shared top menu, which gains Status (amended 2026-11-01 in place: each page carries one live-view link to `lane1.href` only when it is an absolute `http(s)` URL and none otherwise, so with `lane1.href` still `/console/` no page links Lane 1; spec-42-1 AC3 as its 2026-10-15 re-review amended it, spec-pyforge-herald memlog ruling of 2026-10-15, operator row `DW-herald-42-1-1`; EGM audit HER-D-C2)
 **And** `pages-check` exits 1 on an input missing `stations` or a station missing `done` or `total`, naming the file; with the flag off no `/status/` page renders and no other page changes; a fixture with the 2026-10-14 counts renders the bar widths 99, 100, 100, 99, 98, 100, 95, 100 for atlas, doctor, herald, marshal, mason, scribe, steward, warden; an import-boundary test finds no `pyforge.steward` import in herald or docsite code; `pyforge-herald-test` is green with the flag test running both states

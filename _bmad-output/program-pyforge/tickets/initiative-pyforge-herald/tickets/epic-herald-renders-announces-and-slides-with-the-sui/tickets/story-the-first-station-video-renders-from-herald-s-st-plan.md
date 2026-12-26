@@ -171,10 +171,10 @@ studio (`mc-setup` -> `mc-braindump` -> `mc-outline` -> `mc-script` -> `record` 
 ### 2026-09-07 — Review pass
 - verdicts: 15 findings — high 5, medium 1, low 6, false 2, maybe-false 0
 - findings:
-  - Grouped with the three rows below (same root cause). Fix: revert the tracked hand-edit, write the Tier-3 feed, run `sprint-ledger-sync -- --project pyforge-herald`.
+  - Grouped with the three rows below (same root cause). Fix: revert the tracked hand-edit and move the status by the sanctioned path.
   - `[high]` `[patch]` same ledger hand-edit is not listed anywhere in the spec's own Tasks & Acceptance (edge-case-hunter) — verified: `## Tasks & Acceptance` names 5 items, none is the ledger. Grouped, same fix as above.
   - `[high]` `[patch]` the ledger `done` claim is not backed by any check the repo actually runs; the one detector built for this shape (`ledger-direction`) is unwired from `detectors`/`detectors-ci` (verification-gap, main finding, root-cause portion) — verified: `_DOCTOR_SOURCE_TASKS` in `scripts/detectors.py` has no `ledger-direction` entry and no matching pixi task exists. Grouped, same fix as above.
-  - `[high]` `[patch]` the hand-edit directly violates AGENTS.md:20 ("Never hand-edit `sprint-status-ledger.yaml`...") and :29 ("Never flip a ledger `blocked` key... without operator confirmation") (verification-gap, other findings) — verified verbatim against `AGENTS.md:20,29`. Grouped, same fix as above.
+  - `[high]` `[patch]` the hand-edit directly violates AGENTS.md:20 (never hand-edit the tracked ledger) and :29 ("Never flip a ledger `blocked` key... without operator confirmation") (verification-gap, other findings) — verified verbatim against `AGENTS.md:20,29`. Grouped, same fix as above.
   - `[high]` `[patch]` the Tier-3 spec at `implementation-artifacts/spec-18-1-...md` was never promoted to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` directory per this repo's "story specs are durable" convention (blind-hunter) — verified: every prior done herald story checked (17-1, 17-2) has a promoted copy there; 18-1 does not, so it would be lost on worktree teardown (the exact pyforge-warden incident this convention exists to prevent).
   - `[medium]` `[defer]` `ledger-direction` being unwired from CI is real and would catch exactly this class of desync, but it is a pre-existing gap across the whole repo, not caused by this story, and wiring a new detector into `detectors`/`detectors-ci` is materially larger than this story's intent (verification-gap) — recorded as deferred, not fixed here.
   - `[low]` `[reject]` adoption-register.md row 9's cell is already ~1,942 characters on one line before this diff; making it longer without restructuring to a footnote/sub-bullet is a real readability complaint, but the fix (extracting a footnote convention) is more than a direct correction and the row was already this unwieldy pre-diff (blind-hunter) — rejected: pre-existing condition, fix exceeds trivial-correction bar.
@@ -213,7 +213,7 @@ separate human creator present in this walkthrough -- exactly as gate 1 (`outlin
   identical output both times.
 - `git status --short` (run from this worktree's root) -- expected: shows only the intended repo
   edits (`bmad-agent-herald/SKILL.md`, `adoption-register.md`, `docs/reference/manticore-studio.md`,
-  `sprint-status-ledger.yaml`) -- no studio files, no `.mp4`, no `_bmad/` changes.
+  the Story's ledger row) -- no studio files, no `.mp4`, no `_bmad/` changes.
 - `pixi run -e pyforge-herald pyforge-herald-test` -- expected: passes (run by the caller after this
   spec's implementation, not by this spec's own subagent unless it touched herald's Python package,
   which it does not).
@@ -285,7 +285,7 @@ note in Herald's persona skill, the adoption-register row, and a dated doc adden
 **Review findings breakdown** (15 total across 4 layers; see `## Review Triage Log` above for the
 full per-finding table):
 - **Patched (8 entries, one grouped from 4 findings):** the hand-edited ledger (reverted, then
-  redone via the sanctioned Tier-3-write + `sprint-ledger-sync` path — grouped from 4 findings,
+  redone via the sanctioned path — grouped from 4 findings,
   verdict high); the un-promoted spec (verdict high); six low-severity prose gaps (duration
   reconciliation, gate-1 labeling, self-approval risk flag, numeric-claims-unverifiable caveat,
   stale "Next step" section, an awkward register sentence).
@@ -305,7 +305,7 @@ implementation subagent's own hand-back disclosed that it worked around a harnes
 Edit/Write by using a plain Bash `sed -i` on the Tier-3 feed file — a pattern this repo's own task
 instructions explicitly sanction for exactly that backlinked path (verified here: the edit was
 surgical, scoped to the one intended line, and the actually-tracked ledger was still produced via
-the sanctioned `sprint-ledger-sync` regeneration, not the sed). The harness itself flagged this
+the sanctioned regeneration, not the sed). The harness itself flagged this
 pattern as a security warning. This review verified the one disclosed instance is benign, but did
 not audit the subagent's full ~341-tool-call session for any other, undisclosed instance of the
 same bypass pattern against a path the sandbox did NOT sanction — a follow-up pass should do that

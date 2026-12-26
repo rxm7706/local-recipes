@@ -232,7 +232,7 @@ closed, not open-ended.
     `test_paths.py` and `test_recipe_optimizer_python_floor.py`.
   - `[medium]` `[patch]` `CHANGELOG.md`/`SKILL.md` asserted "closes the leak"/"the durable fix
     landed" for the JFrog issue while the findings above show it did not, on three counts (Blind
-    Hunter) — `spec-enterprise-airgap/SPEC.md`'s `open_questions: []` closure was likewise an
+    Hunter) — `spec-enterprise-airgap`'s `open_questions: []` closure was likewise an
     overclaim at the moment it landed. Both docs rewritten to describe the actual, now-verified-
     complete fix scope (all patches in this same pass close every gap named); a follow-up memlog
     note added to `spec-enterprise-airgap/.memlog.md` recording that the closure claim is accurate

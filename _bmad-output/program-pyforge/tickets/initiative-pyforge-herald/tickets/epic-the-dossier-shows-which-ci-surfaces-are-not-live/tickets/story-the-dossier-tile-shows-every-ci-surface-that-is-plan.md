@@ -134,7 +134,7 @@ Type / Effort / Deps: feature / S / — (steward Story 99.3 is `done` on `main`,
 - Do not add a herald CLI verb, a portal page or an MCP tool for this.
 - Do not add a second deploy caller, a second flag file, or a flag read from an environment variable as a provider
   (the Guild step hands the build a resolved value, as HERALD-CAP-56's does).
-- Do not hand-edit the snapshot, `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not hand-edit the snapshot, an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 

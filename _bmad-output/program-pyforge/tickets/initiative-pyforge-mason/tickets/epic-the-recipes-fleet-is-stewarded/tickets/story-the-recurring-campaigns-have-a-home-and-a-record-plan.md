@@ -46,7 +46,7 @@ and no new stories.
 - Never author a new file under `docs/specs/`.
 - Never mint `.claude/skills/pyforge-mason/`.
 - Never edit `recipes/**` as part of this promotion.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 - Never read dormancy as a failed capability — the success criterion is "evidence
   lands when a wave runs."
 

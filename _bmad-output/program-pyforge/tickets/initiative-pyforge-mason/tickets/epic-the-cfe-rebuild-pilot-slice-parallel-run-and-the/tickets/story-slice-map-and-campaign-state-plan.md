@@ -54,7 +54,7 @@ brief or compile a slice in this story.
 - Never flip any caller off the live skill; the live CFE path stays authoritative.
 - Never mint `.claude/skills/pyforge-mason/` — recipe work stays `conda-forge-expert`.
 - Never edit `recipes/**`.
-- Never hand-edit `sprint-status-ledger.yaml`.
+- Never hand-edit a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -132,7 +132,7 @@ Coverage 68 scripts / 57 wrappers / 46 MCP tools, zero unclassified.
 **Files changed (original landing):**
 - `spec-conda-forge-expert-rebuild/campaign-state.yaml` (new)
 - `spec-conda-forge-expert-rebuild/slice-map.md` (new)
-- `sprint-status-ledger.yaml` (6.1 → done; not re-touched by this promotion)
+- the tracked ledger (6.1 → done; not re-touched by this promotion)
 
 ## Criteria (Story 6.1)
 

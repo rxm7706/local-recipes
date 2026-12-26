@@ -122,7 +122,7 @@ Type / Effort / Deps: chore / L / —.
 **Never:**
 - Never hand-edit the initiative ticket with Edit or Write, and never run a bare `--write-baseline`.
 - Never build an unmet clause, never add a kill switch, and never write `(unbuilt)`.
-- Never write `sprint-status-ledger.yaml`, the PRD, the spine, the brief or `tickets.toml` (the mint and Story 50.2 own
+- Never write a plan's `status` by hand, the PRD, the spine, the brief or `tickets.toml` (the mint and Story 50.2 own
   them). Never touch the capability ledger's modes (control-plane, steward Stories 121.3 and 121.7).
 
 ## Acceptance Criteria
@@ -210,7 +210,7 @@ EOF
 - **AC8 — The story touched only its files.**
   `git diff --name-only "$STORY_BASE"..HEAD | sort -u`, where `STORY_BASE` is the commit this story's session
   started from. Expected: exactly four paths: the initiative ticket, `.memlog.md`, `deferred-work-ledger.md` and this story
-  spec. `git diff "$STORY_BASE"..HEAD -- …/SPEC.md` shows no edit inside the HERALD-CAP-46 or HERALD-CAP-62 blocks.
+  spec. `git diff "$STORY_BASE"..HEAD` on the initiative ticket shows no edit inside the HERALD-CAP-46 or HERALD-CAP-62 blocks.
 - **AC9 — The chain detectors hold.**
   `pixi run -e pyforge-guild chain-completeness-check && pixi run -e pyforge-guild status-body-consistency-check`.
   Expected: exit 0.

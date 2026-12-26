@@ -53,7 +53,7 @@ declared_low_risk: false
 ## Code Map
 
 - `scripts/deck_facts.py` — `_PosterText` (HTMLParser: marks + segments, `_norm`, `_LEADING_V`), `check()`, `main()` argparse; `render_yaml`/`derive` unchanged. Add `refresh(root, slug, previous, fresh, poster_text) -> (new_text, lines)` using a regex over the raw text for `<tag … data-fact="id" …>TEXT</tag>` where TEXT has no `<`; reuse `_norm` and the leading-`v` rule for matching.
-- `tests/scripts/test_deck_facts.py` — fixture `root` (synthetic repo, `POSTER`), `_rows`; extend with a refresh fixture that moves a ledger value between runs (edit the synthetic `sprint-status-ledger.yaml`/manifest) and asserts bytes outside spans.
+- `tests/scripts/test_deck_facts.py` — fixture `root` (synthetic repo, `POSTER`), `_rows`; extend with a refresh fixture that moves a ledger value between runs (edit the synthetic ledger/manifest) and asserts bytes outside spans.
 - `docs/how-to/presentation-deck.md:79` — the poster sub-step line naming `deck-facts <slug> [--check]`.
 - `presentations/pyforge-marshal/project/PyForge Marshal Infographic standalone.html` — a live poster with 128 marks incl. `N of M` shapes and `tests_collected`; run `--refresh --with-tests` against it as a manual check (do not commit poster changes in this story — the operator's currency sweep does).
 

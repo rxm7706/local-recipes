@@ -18,7 +18,7 @@ risk: low
 `specified` 2026-09-13). Every `presentations/pyforge-*/project/<Persona> Infographic standalone.html` is
 re-derived to one codified standard from a per-deck fact ledger, pushed byte-exact to its Design project, and
 made checkable for staleness. Measured 2026-09-13: eleven of fourteen posters are the 2026-07-24/25
-six-section stubs; the deep ones quote July's tooling and fleet (marshal: `bmad-method 6.10.0`, "128/333
+six-section stubs; the deep ones quote July's tooling and fleet (marshal: an earlier `bmad-method` build, "128/333
 fleet-wide"). **Standard:** the Spec companion `infographic-standard.md` — Unifying Strategy is the
 structure/acts/length reference, Warden the density/visual-form reference. Wave A = 20.3–20.10; Wave B =
 20.11–20.12; 20.13 closes the bridge view.

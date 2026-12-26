@@ -115,7 +115,7 @@ Type / Effort / Deps: feature / M / S-29.1.
 - Do not let a portal request write `DeckExport` or the store.
 - Do not add a `pyforge.*` import under `src/platform/`, or a `django` import in the base herald package.
 - Do not create a fifth PostgreSQL schema or raise the PostgreSQL pin (fnd:CUTOVR-CAP-12).
-- Do not flip this story's ledger key, or any other `blocked` key; do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
+- Do not flip this story's ledger key, or any other `blocked` key; do not hand-edit an initiative ticket or a plan's `status`.
 
 ## I/O & Edge-Case Matrix
 
@@ -176,7 +176,7 @@ Flag: `pyforge.herald.deck_publish` (`feature-flag-governance:FTFLAG-CAP-1`).
 - verdicts: 28 findings — high 0, medium 4, low 3, false 8, maybe-false 0
 - findings:
   - `[false]` `[reject]` HERALD-CAP-54 D3 publish-time upsert — Story 29.2 contract is refresh-only via management command; no publish hook required.
-  - `[false]` `[defer]` Ledger key still `backlog` — harness must not flip ledger rows (AGENTS.md policy); operator promotes via Tier-3 feed + sprint-ledger-sync at land.
+  - `[false]` `[defer]` Ledger key still `backlog` — harness must not flip ledger rows (AGENTS.md policy); the operator moves the status at land.
   - `[medium]` `[patch]` Portal session cookie auth untested at platform ASGI boundary — added `test_list_returns_projection_with_portal_session` and `test_list_forbidden_with_portal_session_wrong_role` in `src/platform/tests/test_herald_deck_exports.py`.
   - `[low]` `[reject]` CORS probe with `Origin:` header not exercised — AC requires absence of `Access-Control-Allow-Origin` on responses; existing bearer test asserts that on 200.
   - `[medium]` `[patch]` Refresh stale-row deletion untested — added `test_refresh_removes_stale_rows_for_slug` in `src/platform/tests/test_herald_deck_exports.py`.

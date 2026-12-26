@@ -3,13 +3,10 @@ name: Herald Pitch Orchestration Architecture
 slug: herald-pitch
 status: final
 created: 2026-08-01
-updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (chain-currency cascade (PRD -> arch) for FR-18.1 to FR-18.5 / HERALD-CAP-68 (Epic 76, the public face of the pyforge-pipeline-workbench product, a draft and unbuilt): read against AD-1 to AD-4, AD-6 and AD-21 to AD-24; no AD added, amended or removed; see § Currency reconciliation — 2026-12-24). Prior "2026-12-19"   # RE-STAMPED 2026-12-19 (chain-currency cascade (PRD -> arch) after herald Story 75.1: the PRD's section of that date records the rewrite of the requirement lines as EARS clauses; no AD added, amended or removed in meaning; see § Currency reconciliation — 2026-12-19). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date; AD-24 stands as amended by Story 74.4's close on 2026-12-12, checked against the Spec's record and the tree; read again after the closes of Stories 74.2 and 74.5, which move no AD; no AD added or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-12-10: RE-STAMPED 2026-12-10 (operator ruling (bi) of that date): prd->arch cascade for the poster republish the PRD records; no AD added, amended or removed; see § Currency reconciliation — 2026-12-10. Earlier   # RE-STAMPED 2026-12-07 (the operator's answers on the move to BMAD v7, herald's part; Epics 74 and 75): chain-currency cascade (PRD -> arch) for FR-17.1 to FR-17.4 as amended; no AD added, amended or removed; the amendment Story 74.4 owes AD-24 is wider, named in the section of this date. Earlier   # RE-STAMPED 2026-12-06 (herald's part of the move to BMAD v7; Epic 74): chain-currency cascade (PRD -> arch) for FR-17.1 to FR-17.4; no AD added, amended or removed; Story 74.4 owes AD-24 one amendment, named in the section of this date. Earlier   # RE-STAMPED 2026-11-29 (every version of a deck stays reachable): chain-currency cascade (PRD -> arch) for FR-16.7 / CAP-67; no AD added, amended or removed. Earlier   # AMENDED 2026-11-28 (herald's outputs state the present and stay current): chain-currency cascade (PRD -> arch) for FR-16.1..FR-16.6 (CAP-65, CAP-66, CAP-1, CAP-30, CAP-15); AD-1..AD-4 amended to the repository-first form, AD-24 added. Prior 2026-11-26: RE-STAMPED 2026-11-26 (the dossier states the present): chain-currency cascade (PRD -> arch) for FR-12.6 (CAP-64) and FR-12.5 as amended (CAP-46); no AD added, amended or removed. Prior 2026-11-22: AMENDED 2026-11-22 (the Pages site reads as one product): chain-currency cascade (PRD -> arch) for FR-15.1 and FR-15.2 (CAP-63); AD-23 amended, no AD added. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): chain-currency cascade (PRD -> arch) for the PRD's 2026-11-12 re-stamp (spec-pyforge-herald:CAP-46 and spec-pyforge-herald:CAP-62 shipped, the Spec's three sections back); no AD added, amended or removed, because the how did not change. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (PRD -> arch) for the PRD's Feature Group 14 (FR-14.1 <- CAP-62) and FR-12.5 amended with CAP-46; no AD added, amended or removed. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (FR-8.6, FR-11.1, FR-12.1, FR-12.4 and FR-12.5 amended in place with CAP-58..CAP-61; no requirement added or renumbered); no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 47.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 47.1) (the Spec's capability text restored; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 47.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 46.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 46.1) (eleven FR arrows re-pointed at the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 46.1). Prior "2026-10-14"   # RE-STAMPED 2026-10-14 (later): chain-currency cascade (spec -> PRD -> spine) for FR-12.1..FR-12.5 / CAP-60, CAP-61 (Epics 42-43). AD-21 amended (the placement rule; steward owns the deploy caller; one registry); AD-23 added (one generator renders every prefix). See § Currency reconciliation — 2026-10-14 (later). Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD -> spine) for FR-11.1 / CAP-59 (Epic 39, the dossier's CI surfaces tile). No AD added or amended; it lands on AD-21. See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD -> spine) for FR-8.6 / CAP-58 (Epic 40). AD-21 amended (one menu across the prefixes); no AD added. See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-11: prd->arch currency after herald Stories 19.2 (PR #2123) and 36.1 (PR #2128) landed and Story 37.1 was minted (PR #2126); no FR, CAP or AD added, amended or removed. Prior: RE-STAMPED 2026-10-10: prd->arch cascade for the PRD's 2026-10-10 reconciliation (Story 19.2 re-scoped to the local host by the operator ruling of 2026-10-10); lands on AD-14 and AD-13/AD-17 as built; the 2026-09-14 "must not quietly resolve" paragraph answered by the ruling, not by this spine. No AD added, amended or removed. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-08: chain-currency behind-code (code -> spine) and prd->arch cascade for Story 32.1 as built (CAP-57, FR-10.6, flag pyforge.herald.deck_export_native) on dispatch/pyforge-herald/32.1; lands on AD-3, AD-4, AD-22 and canopy:AD-21 as written; the AD-3 amendment line corrected in place (the formats are plugins on the hook, each producer runs from its own verb); no AD added or amended; one PPTX-invariant divergence recorded (the native driver is not token-driven). See § Currency reconciliation — 2026-10-08. Earlier: RE-STAMPED 2026-10-07: prd->arch cascade for the PRD's 2026-10-07 re-stamp (Stories 35.1-35.2, marshal 86.8, Story 27.1, Story 28.1); lands on AD-2, AD-3, AD-4 and AD-21 as written, no AD amended; one FR-8.1 / AD-21 divergence recorded. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 35, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD -> spine) for FR-10.1..FR-10.6 / CAP-54..CAP-57 (Epics 29-32). AD-22 added (a current export's second home in object storage); AD-3, AD-12 and AD-21 amended (AD-21: one artifact, N hosts); AD-4 untouched. Prior 2026-09-28
-# 2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-9.1..FR-9.2 / CAP-53 (Epic 28). AD-4 amended (one dated version per export kind); AD-21 untouched. Prior 2026-09-27
-# 2026-09-27  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-8.1..FR-8.4 / CAP-52 (Epic 27). AD-21 added (one Pages artifact); lands beside AD-4; no existing AD amended. AD-21's mount (/herald/) and redirect rule amended the same day for operator ruling D7. Prior 2026-09-25
-# 2026-09-25  # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
+updated: "2026-12-24"
 altitude: feature
 type: architecture
-title: "2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-9.1..FR-9.2 / CAP-53 (Epic 28). AD-4 amended (one dated version per export kind); AD-21 untouched. Prior 2026-09-27"
+title: "Herald Pitch Orchestration Architecture"
 ---
 
 > **Consolidated 2026-08-02.** This spine is now the single canonical Architecture for the `pyforge-herald` station
@@ -56,11 +53,11 @@ title: "2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) 
 
 **[ADOPTED]** — Proven on 7 existing decks; Design-Code-Bridge framework established.
 
-**Amended 2026-11-28 (CAP-1, CAP-30, CAP-65; FR-16.5) — one tracked source set per deck, in the repository.** Each
+**One tracked source set per deck, in the repository (CAP-1, CAP-30, CAP-65; FR-16.5).** Each
 deck's sources (the React/JSX deck under `src/`, the prototypes and the standalone poster under `project/`, the Marp
 sources under `src/marp/`) are tracked under `presentations/<slug>/` and are the source of truth; every derived file
-derives from them in the repository. There is no Design prototype and no Design twin: the bridge (CAP-4) retired the
-same day. A published Claude Artifact is a view, comment and edit surface, and its edit flows back only by the refresh
+derives from them in the repository. There is no Design prototype and no Design twin: the bridge (CAP-4) is
+retired. A published Claude Artifact is a view, comment and edit surface, and its edit flows back only by the refresh
 run's hand merge (AD-2). This AD realizes the Spec Constraints **The repository is the source of every deck** and
 **An artifact edit reaches the repository only by a hand merge**. [ADOPTED 2026-11-28]
 
@@ -82,7 +79,7 @@ run's hand merge (AD-2). This AD realizes the Spec Constraints **The repository 
 
 **[ADOPTED]** — Proven in Design-Code-Bridge protocol on 7 decks.
 
-**Amended 2026-11-28 (HERALD-CAP-33, HERALD-CAP-36, HERALD-CAP-66; FR-16.4) — input hashes and artifact versions in place of etags.** No
+**Input hashes and artifact versions in place of etags (HERALD-CAP-33, HERALD-CAP-36, HERALD-CAP-66; FR-16.4).** No
 transfer to or from Design remains. A derived file's stamp names the hash of its input bytes and the versions of the
 tools that derived it (HERALD-CAP-33); a refresh step runs only when that hash moved, so a second run on unchanged inputs
 writes nothing (HERALD-CAP-36). Each published artifact's url and last-published version id are recorded in
@@ -112,19 +109,17 @@ is the operator's act (the Spec Constraint **Publishing to claude.ai is the oper
 
 **[ADOPTED]** — Workflow stages defined in spec companions; proven on deckcraft (PPTX) and existing deck engines (HTML).
 
-**Amended 2026-09-28 (night) (HERALD-CAP-57; FR-10.6):** the PPTX format has three producers, and none
+**Three PPTX producers (HERALD-CAP-57; FR-10.6):** the PPTX format has three producers, and none
 retires: `marp --pptx` (image slides, `scripts/deck_export.py`), the python-pptx fill (Story 15.1,
 from a content plan, `herald deck pptx-fill`) and `pptxgenjs-plus` (native text boxes, tables and
 notes, from the deck's current Marp source, `herald deck pptx-native` behind
 `pyforge.herald.deck_export_native`). On `DECK_EXPORT_HOOK_SPEC` the formats are plugins (`marp`,
 `pptx`, `dc.html` and `pptxgenjs`) that record an export and run a backend only when one is
-injected; each producer runs from its own verb or script. *(Corrected 2026-10-08: the amendment read
-"three producers, each an export plugin on `DECK_EXPORT_HOOK_SPEC`"; see § Currency reconciliation —
-2026-10-08.)* The `pptxgenjs-plus` output is its own dated kind,
+injected; each producer runs from its own verb or script. The `pptxgenjs-plus` output is its own dated kind,
 `<slug>-deck-native-<date>.pptx`, so it never supersedes the Marp export under AD-4's one-version
 rule. See § Currency reconciliation — 2026-09-28 (night).
 
-**Amended 2026-11-28 (HERALD-CAP-9, HERALD-CAP-20, HERALD-CAP-22, HERALD-CAP-65; FR-16.4) — the pipeline starts at the repository source.** The
+**The pipeline starts at the repository source (HERALD-CAP-9, HERALD-CAP-20, HERALD-CAP-22, HERALD-CAP-65; FR-16.4).** The
 pipeline is: tracked sources (AD-1) → facts (`deck-facts`, HERALD-CAP-15) → the Infographic Deck from the standalone
 (`deck-trio`, HERALD-CAP-20) → exports (`deck-export`, HERALD-CAP-22: HTML, Marp, and the pptx re-exported only when its input hash
 changes) → publish (the operator: station decks as Slides artifacts, posters as HTML artifacts). Item 1 reads
@@ -150,15 +145,15 @@ CAP-6. The three PPTX producers above stand. [ADOPTED 2026-11-28]
 
 **[ADOPTED]** — Optimization strategy verified in spec appendix; no new infrastructure required.
 
-**Amended 2026-09-28 (HERALD-CAP-53; FR-9.1, FR-9.2):** a tracked dated export keeps **one version
+**One version per kind (HERALD-CAP-53; FR-9.1, FR-9.2):** a tracked dated export keeps **one version
 per kind**. A kind is a directory, the stem before `-YYYY-MM-DD`, and the extension, and the
-newest date is the current version. A superseded version is deleted, never moved to an archive
+newest date is the current version. An older version is deleted, never moved to an archive
 folder, and git history keeps it. A new export retires the version it supersedes. One rule,
 `pyforge.herald.deck_versions`, is checked in the herald suite. See § Currency reconciliation —
 2026-09-28.
 
-**Amended 2026-11-28 (HERALD-CAP-9, HERALD-CAP-23, HERALD-CAP-65; FR-16.4, FR-16.5) — track sources and derived files;
-re-export only on change.** Track each deck's sources, its derived files and one current export per kind (the rule
+**Track sources and derived files; re-export only on change (HERALD-CAP-9, HERALD-CAP-23, HERALD-CAP-65; FR-16.4,
+FR-16.5).** Track each deck's sources, its derived files and one current export per kind (the rule
 above). A pptx is re-exported, and so re-committed, only when its input hash changes, so an unchanged deck adds
 nothing to git; the infographic pptx and Marp pair stay (the Spec Constraint **The infographic pptx and Marp pair
 stay, and a pptx is re-exported only when its inputs change**). [ADOPTED 2026-11-28]
@@ -427,7 +422,7 @@ Herald Moments 2–4 share a single paradigm: one CLI, one web surface, many ind
 
 **[ADOPTED]** — Herald v0.1.0 web surface integrates existing Pitch tab; extend with Progress, Success, Operations tabs.
 
-**Amended 2026-09-28 (night) (HERALD-CAP-55; FR-10.4):** on the Canopy portal, the Pitch tab lists the
+**Decks in the portal (HERALD-CAP-55; FR-10.4):** on the Canopy portal, the Pitch tab lists the
 decks and shows one from its HTML twin inside the portal, instead of only linking out. The twin is
 served from object storage under the portal's own origin (AD-22) to a caller with the herald
 station role. See § Currency reconciliation — 2026-09-28 (night).
@@ -716,17 +711,6 @@ Reviewed after the one-chain herald fold remint. No AD added, changed, or remove
 (an operator-asked seed, 09:55Z: the docs site matches BMAD-METHOD's Astro + Starlight + Pages pattern so upstream's
 skills and workflows apply unchanged) post-dated the PRD (`prd→arch` cascade); no AD added, changed or removed.
 
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
-check ran.*
-
 ## Currency reconciliation — 2026-09-25
 
 `prd→arch` edge after the PRD re-stamp of 2026-09-25 (steward 59.6's roster re-export in
@@ -735,7 +719,7 @@ depends on — no new import boundary, no AD added, changed or removed. `updated
 
 ## Currency reconciliation — 2026-09-27
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-8.1..FR-8.4 / HERALD-CAP-52 (Epic 27,
+*Chain-currency cascade (spec → PRD → spine) for FR-8.1..FR-8.4 / HERALD-CAP-52 (Epic 27,
 the docs site matches BMAD-METHOD's pattern). Until now no AD covered GitHub Pages. The dossier
 site's rules (one deploy caller, `build.py` deleting only the outputs it owns, Kedro-Viz at
 `/kedro-viz/`) lived only in the folded `spec-pyforge-pages` CAPs (HERALD-CAP-43..47) and in
@@ -787,7 +771,7 @@ selected from the workflow's own paths by steward Story 71.2) lands on this AD w
 it. AD-12 (Herald's four-tab web surface) is untouched: that is the station portal on the Canopy
 host, not Pages.
 
-**Amended 2026-09-28 (night) (HERALD-CAP-56; FR-10.5): one artifact, N hosts.** The same artifact may
+**One artifact, N hosts (HERALD-CAP-56; FR-10.5).** The same artifact may
 deploy to more than one Pages host, such as the public github.io site and an internal GitHub
 Enterprise Pages site. It stays one artifact:
 - One build definition, parameterized only by the site URL and base path of the host that runs
@@ -804,7 +788,7 @@ content. A second artifact would bring back everything this AD prevents: a secon
 second copy of the shelf, and a second path owner. Parameterizing the host keeps one owner per
 prefix on every host.
 
-**Amended 2026-10-12 (HERALD-CAP-58; FR-8.6): one menu across the prefixes.** The docs pages (owner: the docs site) and
+**One menu across the prefixes (HERALD-CAP-58; FR-8.6).** The docs pages (owner: the docs site) and
 the herald pages (owner: docsite) carry the same top menu, and the docs left menu gains a Herald group. The menu
 crosses prefixes; ownership does not:
 - One navigation list, herald's `docsite/content/site.yml`. The docs site reads it as data at build time and never
@@ -813,7 +797,7 @@ crosses prefixes; ownership does not:
 - Every link is built from the configured base path (the 2026-09-28 amendment), so the menu resolves on every
   host. `pages-check` fails a menu link that does not resolve inside the artifact.
 
-**Amended 2026-10-14 (HERALD-CAP-60, HERALD-CAP-61; FR-12.1..FR-12.5): the placement rule, the duct's owner, one registry.**
+**The placement rule, the duct's owner, one registry (HERALD-CAP-60, HERALD-CAP-61; FR-12.1..FR-12.5).**
 - **Placement rule.** A surface that is dynamic, authenticated or per-user lives on Lane 1 `/console/`; a surface that
   is static, public and built at deploy time lives on Pages, rendered only from tracked files and public API JSON,
   never from Tier-3, Lane 1 data or warden findings. MyBMAD (`bmad-code-org/bmad-method-ui` `web/`: a Next.js server
@@ -835,7 +819,7 @@ landing page), a Spec-level clause that no AD carried.
 
 ## Currency reconciliation — 2026-09-28
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-9.1..FR-9.2 / HERALD-CAP-53 (Epic 28:
+*Chain-currency cascade (spec → PRD → spine) for FR-9.1..FR-9.2 / HERALD-CAP-53 (Epic 28:
 each deck keeps one current version of each export). The ruling lands on **AD-4** (artifact
 tracking), not on AD-21 (Pages). AD-4 already decides which deck artifacts are tracked. HERALD-CAP-53
 adds how many dated versions of each stay in the tree, and that is a tracking rule.*
@@ -852,12 +836,12 @@ So AD-21 is untouched. AD-3's pipeline order is untouched too: the formats and t
 change. Only the number of dated versions each format keeps in the tree changes.
 
 **AD-4 amendment (in place above).** A tracked dated export keeps one version per kind, the newest
-date; a superseded version is deleted, never moved to an archive folder, and git history keeps it.
+date; an older version is deleted, never moved to an archive folder, and git history keeps it.
 - **Binds:** every writer of a dated export under `presentations/<topic>/src/{pptx,marp}/`. That is
   `deck_pipeline.pull_marp_source`, `pull_standalone_bundle` and `PptxTemplateExporter.export`,
   and `scripts/deck_export.py`. Each one retires the older versions of the kind it just wrote.
 - **Prevents:**
-  - The 54.14 MB of superseded exports measured on 2026-09-28 regrowing after a one-time prune.
+  - The 54.14 MB of older exports measured on 2026-09-28 regrowing after a one-time prune.
   - Moving the files into an archive folder, which shrinks neither the checkout nor `.git`.
   - A second definition of "current" that could disagree with the pickers that publish and push.
 - **Rule:** `pyforge.herald.deck_versions` is the one stdlib-only definition, and the herald
@@ -869,7 +853,7 @@ or removed.
 
 ## Currency reconciliation — 2026-09-28 (night)
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-10.1..FR-10.6 / HERALD-CAP-54..HERALD-CAP-57
+*Chain-currency cascade (spec → PRD → spine) for FR-10.1..FR-10.6 / HERALD-CAP-54..HERALD-CAP-57
 (Epics 29–32: decks inside the airgap). Three of the four CAPs change a decision, so they land as
 one new AD and three amendments. AD-4 is untouched: the operator ruled on 2026-09-28 that decks
 stay tracked, and HERALD-CAP-53's one-version rule still holds.*
@@ -972,7 +956,7 @@ They land as written:
   fails loudly on a conflict. This is a comparison rule, not a merge.
 - **AD-3 (export pipeline).** Story 35.1's `pptx_pipeline._resolve_layout` refuses an ambiguous layout name inside the
   python-pptx fill. The formats and their owners do not change.
-- **AD-4 (one dated version per kind, amended 2026-09-28).** Story 28.1 realizes the amendment: `pyforge.herald.deck_versions`
+- **AD-4 (one dated version per kind).** Story 28.1 realizes it: `pyforge.herald.deck_versions`
   is the one stdlib-only rule, `tests/meta/test_deck_working_set.py` checks the live tree, and herald's CI job runs on
   `presentations/**`. A `.stamp.json` sidecar is not a kind and is reported with its file. `docsite/build.py` changes
   only its `_listed_files` docstring, so the published downloads do not move.
@@ -996,7 +980,7 @@ No port, adapter or package boundary moves, and `src/platform/` still imports no
 the PRD's § Currency reconciliation — 2026-10-08 corrects FR-10.6 in place.* Checked against every AD. The story lands as
 written on these:
 
-- **AD-3 (export pipeline, amended 2026-09-28 (night)).** The third PPTX producer is `pyforge.herald.pptx_native`: a stdlib
+- **AD-3 (export pipeline).** The third PPTX producer is `pyforge.herald.pptx_native`: a stdlib
   parser derives a slide model from the deck's current Marp source, and a Node driver shipped as package data
   (`node/pptx_native.mjs`, force-included in the wheel) renders it with `pptxgenjs-plus` into native text boxes, tables,
   notes and picture shapes. `herald deck pptx-native <slug>` runs it behind `pyforge.herald.deck_export_native`, read
@@ -1068,7 +1052,7 @@ or AD is added, amended or removed. The 2026-10-11 herald retrospective records 
 
 ## Currency reconciliation — 2026-10-12
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-8.6 / HERALD-CAP-58 (Epic 40: the docs site and the herald
+*Chain-currency cascade (spec → PRD → spine) for FR-8.6 / HERALD-CAP-58 (Epic 40: the docs site and the herald
 pages share one menu).*
 
 HERALD-CAP-58 changes how the artifact's two owners link each other, not who owns what, so it lands as an amendment to AD-21
@@ -1078,7 +1062,7 @@ HERALD-CAP-58 changes how the artifact's two owners link each other, not who own
 
 ## Currency reconciliation — 2026-10-14
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-11.1 / HERALD-CAP-59 (Epic 39: the dossier shows which CI
+*Chain-currency cascade (spec → PRD → spine) for FR-11.1 / HERALD-CAP-59 (Epic 39: the dossier shows which CI
 surfaces are not live).*
 
 HERALD-CAP-59 adds one block to the dossier, the producer that owns `/herald/` under AD-21, and changes no owner, mount or
@@ -1095,7 +1079,7 @@ deploy caller, so it lands on AD-21 unamended and no AD is added. Two facts bind
 
 ## Currency reconciliation — 2026-10-14 (later): the Pages deployment, redesigned
 
-*RE-STAMPED: chain-currency cascade (spec → PRD → spine) for FR-12.1..FR-12.5 / HERALD-CAP-60, HERALD-CAP-61 (Epics 42 and 43; Epic 41
+*Chain-currency cascade (spec → PRD → spine) for FR-12.1..FR-12.5 / HERALD-CAP-60, HERALD-CAP-61 (Epics 42 and 43; Epic 41
 is a fix).*
 
 The operator's 2026-10-13 rulings change who owns the deploy caller, where a surface may live, and how many generators
@@ -1157,7 +1141,7 @@ changed:** this section and `updated:`. No AD is added, amended or removed.
 
 ## Currency reconciliation — 2026-11-12 (cutover readiness, landed)
 
-*Chain-currency cascade (PRD -> arch), herald Story 50.2.* 2026-11-12: the PRD is re-stamped because spec-pyforge-herald:HERALD-CAP-46
+*Chain-currency cascade (PRD -> arch), herald Story 50.2.* 2026-11-12: the PRD's `updated:` moved because spec-pyforge-herald:HERALD-CAP-46
 and spec-pyforge-herald:HERALD-CAP-62 read shipped and the Spec's Constraints, Non-goals and Assumptions are back; neither
 changes the how, so no AD is added, amended or removed. pyforge-herald:AD-23's measurer,
 `docs-site/scripts/verify_claims.py`, is the one Story 51.1 widened; it is 153 lines on 2026-11-12, inside its 300-line
@@ -1174,7 +1158,7 @@ layouts render; for a page another station mounts (the Vizro export under `/dash
 `/marketplace/`), the build's `astro:build:done` step writes that header's rendered HTML, the theme script and one link
 to the site's theme sheet into the page, beside the CSP it already adds (`src/lib/artifact.ts`). The mounting station
 ships no copy of the menu and reads the theme variables with fallbacks of its own (`pyforge-atlas:ATLAS-CAP-63`,
-`pyforge-steward:STEWRD-CAP-171`, both amended 2026-11-22). The authored poster and deck twins keep AD-21's rule, one transformation
+`pyforge-steward:STEWRD-CAP-171`). The authored poster and deck twins keep AD-21's rule, one transformation
 (the font links), and the Kedro-Viz mount is not written to. The dark default is one constant in the theme script every
 page already runs. **Content changed:** this section and `updated:`; AD-23 amended by this section, no AD added or
 removed.
@@ -1218,7 +1202,7 @@ herald judging its own work. This AD realizes the Spec Constraints **The currenc
 judges** and **Publishing to claude.ai is the operator's act**. [ADOPTED 2026-11-28]
 
 **Content changed:** this section and `updated:`; AD-1..AD-4 amended, AD-24 added; the Paradigm section marked
-superseded.
+as the 2026-08-01 record.
 
 ## Currency reconciliation — 2026-11-29 (every version of a deck stays reachable)
 
@@ -1227,7 +1211,7 @@ the verb through `pyforge.core.process` (herald's one subprocess route), the sit
 full history in the Pages checkout. The decisions hold as they stand (AD-1's repository-first form; AD-24's check is
 untouched), so no AD is added, removed or amended. **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-06 (herald's part of the move to BMAD v7)
+## Currency reconciliation — 2026-12-06 (herald reads the ticket tree)
 
 *Chain-currency cascade (PRD -> arch), Epic 74.* FR-17.1 to FR-17.4 are registered (the PRD's section of this date).
 No AD is added, removed or amended at this mint. Herald's CLI still reaches nothing of it: no module of
@@ -1244,7 +1228,7 @@ generator, which run in the `site` environment, and that environment gains no py
 AD-24 when it lands, and each of Stories 74.1 to 74.4 stops and asks if the modules need more.
 **Content changed:** this section and `updated:`. No AD added, removed or amended.
 
-## Currency reconciliation — 2026-12-07 (the operator's answers on the move to BMAD v7, herald's part)
+## Currency reconciliation — 2026-12-07 (the operator's answers on the ticket tree, herald's part)
 
 *Chain-currency cascade (PRD -> arch), Epics 74 and 75.* FR-17.1 to FR-17.4 are amended (the PRD's section of this
 date). No AD is added, removed or amended today. Five things in the architecture's reach move with the operator's

@@ -134,7 +134,7 @@ precedent, rather than picking a verdict to avoid halting.
   `next_action` fields reflect the new gate.
 - Given this story's own scope, when the working tree is diffed, then only
   `campaign-state.yaml` (+ this spec file) changed -- no slice-3 brief
-  (`slices[2].brief_path` stays `null`), no `tickets.toml`/`sprint-status-ledger.yaml`/CFE-surface
+  (`slices[2].brief_path` stays `null`), no `tickets.toml`, tracked-ledger or CFE-surface
   edits.
 
 ## Design Notes

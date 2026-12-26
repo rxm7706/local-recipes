@@ -45,7 +45,7 @@ Type / Effort / Deps: fix / L / —.
 
 **Always:** Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. Run the touched `tests/scripts/` suites (`test_deck_trio.py`, `test_deck_facts.py`) beside the station suite. Reconcile every Spec `spec-surface` names for a governed path (a memlog entry naming the path, then a scoped stamp; AGENTS.md pre-PR item 5).
 
-Never change a poster's visible text to make `deck-trio` pass. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+Never change a poster's visible text to make `deck-trio` pass. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or a plan's `status`.
 
 </intent-contract>
 
@@ -104,7 +104,7 @@ The entry below this one is void: the implementing session reviewed its own work
 - Files: `deck_pipeline.py`, `pptx_pipeline.py`, `transport/base.py`, `scripts/deck_trio.py`, `scripts/deck_facts.py`, herald and script tests, `deferred-work-ledger.md`.
 - Review: landing-review patches applied (ledger `verified:` citations, non-vacuous docsite tests, CRLF prove test, duplicate discovery pass removed, stamp skip on unchanged writes, follow-up rows reverted).
 - Follow-up review recommendation: `false` (one medium patch round; no unverified high risk).
-- Verify: `pyforge-herald-test` 1509 passed; script suites 145 passed; `deferred-work-check` exit 0; `python scripts/spec_surface_reconcile.py` OK; `sprint-ledger-sync --project herald` wrote `35-1-…` → `done`.
+- Verify: `pyforge-herald-test` 1509 passed; script suites 145 passed; `deferred-work-check` exit 0; `python scripts/spec_surface_reconcile.py` OK; the key `35-1-…` moved to `done`.
 - Residual: DW-FU-23-6-1 HTML normalisation is CRLF-only in tests (no live re-push per spec Never); DW-21-7-1 high row remains open.
 
 ### 2026-10-03 — Review pass (bmad-agent-dev, iteration 2)

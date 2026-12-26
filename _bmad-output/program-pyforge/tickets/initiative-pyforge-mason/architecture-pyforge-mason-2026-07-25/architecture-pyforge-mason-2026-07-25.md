@@ -7,7 +7,7 @@ paradigm: 'ports-and-adapters (hexagonal) with a knowledge-free core'
 scope: 'The mason CLI: dist pyforge-mason / module pyforge.mason / CLI mason. Governs FR-1 – FR-64, NFR-1 – NFR-16, D-1 – D-13.'
 status: final
 created: '2026-07-25'
-updated: "2026-12-25"   # AMENDED 2026-12-25 (MASON-CAP-38; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (chain-currency cascade (PRD -> arch) after mason Story 52.1: the PRD's section of that date records the rewrite of the requirement lines as EARS clauses; no AD added, amended or removed in meaning; see § Currency reconciliation — 2026-12-18). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: prd->arch cascade for the PRD's section of that date; AD-15's rule and one map row restated to the real skill path; no AD added, amended or removed in meaning; see § Currency reconciliation — 2026-12-17). Prior 2026-11-26: RE-STAMPED 2026-11-26 (chain-currency prd->arch after FR-34 was renamed for mason Story 46.1; no AD moves). Prior "2026-11-26"   # RE-STAMPED 2026-11-26 (chain-currency prd->arch after FR-59 was amended for mason Story 45.1; no AD moves). Prior: AMENDED 2026-11-25 (mason Story 42.1, the exit-code contract change; operator ruling 2026-11-25 "Exit 1 on failure"): AD-4 amended by a dated note: a non-zero return code stays data on the typed result and the driving adapter projects it to exit 1; no AD is added, removed or renumbered; a Currency reconciliation section for the spec -> arch edge of spec-pyforge-mason CAP-2 and CAP-5 as amended the same day. Prior "2026-11-11": REVIEWED 2026-11-11 (mason Story 37.2, the cutover readiness review in feed order): prd -> arch edge for the PRD's § Currency reconciliation — 2026-11-11 (Story 37.2); binds: FR-1..FR-64 and D-1..D-13; the stack row reads 3.14 (decision D6); AD-13 notes the two environment-only factory-island variables; AD-16 amended for the package and live-tree halves (relay of spec-pyforge-steward:CAP-175); AD-27 (the factory-island resolution) and AD-28 (the contract companion and its meta-test) added; capability map rows for FR-51..FR-64. See § Currency reconciliation — 2026-11-11 (Story 37.2). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (CAP-29 and CAP-35 re-derived, FR-51 and FR-57 amended in place; Story 4.5's cli.py flag registration and Story 19.6's skill meta-tests landed); no AD moves. See § Currency reconciliation — 2026-11-01. Prior "2026-10-31"   # RE-STAMPED 2026-10-31: prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-31 (the CFE v8.102.2 retro of the nebari-infrastructure-core recipe refresh; no mason code change); no AD moves. See § Currency reconciliation — 2026-10-31. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 33.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 33.1) (the Spec's capability text restored; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 33.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 32.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 32.1) (three FR arrows re-pointed at the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 32.1). Prior "2026-10-22"   # RE-STAMPED 2026-10-22: chain-currency cascade (spec -> PRD -> arch) for the spec memlog's 2026-10-13..22 entries (Story 26.2, CFE's tests answer conda-smithy's remote lint reads locally; no AD moves). See § Currency reconciliation — 2026-10-22. Prior "2026-10-12"   # RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD -> arch) for the spec memlog's 2026-10-10..12 entries (Story 29.1, a local pwntools mirror with the #2721 backport and the pwndbg python-unicorn fix, under CAP-18 and CAP-23); no AD change. See § Currency reconciliation — 2026-10-12. Prior "2026-10-09"   # RE-STAMPED 2026-10-09: chain-currency cascade (spec -> PRD -> arch) for Story 25.3 (CFE bulk refresh driver and its repair mode, under CAP-35 / FR-57, CAP-20, CAP-23; no new CAP) and Story 25.2's Wave 0; lands on AD-1 and AD-15 as written, no AD amended. See § Currency reconciliation — 2026-10-09 (later). Prior "2026-10-09"   # RE-STAMPED 2026-10-09: chain-currency cascade (spec -> PRD -> arch) for the two Story 22.1 splits and Stories 22.3 and 22.4 (fixes under FR-54 / CAP-32); lands on AD-1 and AD-15 as written, no AD amended. See § Currency reconciliation — 2026-10-09. Prior 2026-10-05   # RE-STAMPED 2026-10-05: chain-currency cascade (spec -> PRD -> arch) for Epic 27 (Story 27.1) and Story 19.1; lands on AD-1, AD-7, AD-8, AD-12 and canopy:AD-17 as written, no AD amended. See § Currency reconciliation — 2026-10-05. Prior 2026-10-02   # RE-STAMPED 2026-10-02: chain-currency cascade (spec -> PRD -> arch) for Story 26.1 (Epic 26), a fix under FR-56 / CAP-34; lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-29 (evening)   # RE-STAMPED 2026-09-29 (evening): chain-currency cascade (spec -> PRD -> arch) for FR-57 / CAP-35 (Epic 25); lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-29 (later)   # RE-STAMPED 2026-09-29 (later): chain-currency cascade (spec -> PRD -> arch) for FR-56 / CAP-34 (Epic 24); lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-29   # RE-STAMPED 2026-09-29: chain-currency cascade (spec -> PRD -> arch) for FR-55 / CAP-33 (Epic 23); lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-28 (night, later)   # RE-STAMPED 2026-09-28 (night, later): chain-currency cascade (spec -> PRD -> arch) for FR-54 / CAP-32 (Epic 22); lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-28 (night)   # RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD -> arch) for FR-53 / CAP-31 (Epic 21); lands on AD-1 and AD-15 as written, no AD amended. Prior 2026-09-28 (later)   # RE-STAMPED 2026-09-28 (later): chain-currency cascade (spec -> PRD -> arch) for FR-52 / CAP-30 (Epic 20); lands on AD-12 as written, no AD amended. Prior 2026-09-28   # RE-STAMPED 2026-09-28: chain-currency cascade (spec -> PRD -> arch) for FR-51 / CAP-29 (Epic 19); lands on AD-1, AD-15 and canopy:AD-17, no AD amended. Prior 2026-09-27   # RE-STAMPED 2026-09-27: chain-currency cascade for CAP-28 (prd -> arch), no AD delta. Prior 2026-09-20   # RE-STAMPED 2026-09-20: fleet consistency pass (story-spec status ↔ ledger, reconstructed run results, epic roll-ups); § Currency reconciliation — 2026-09-20 (fleet consistency pass) appended. Prior 2026-09-20   # chain-currency cascade 2026-09-20 (engine version ranges become floors by operator ruling; pixi.toml run-dependency caps removed; surface reconcile for the pyforge-foundry-full union solve); no requirement/AD/story delta. Prior 2026-09-17   # RE-STAMPED 2026-09-17: chain-currency cascade (spec/PRD -> spine) after the one-chain fold. No AD added, changed or removed; § Currency reconciliation — 2026-09-17 already present.
+updated: "2026-12-25"
 currency_review: "Reviewed 2026-11-11 — mason Story 37.2, against the PRD as reviewed the same day and spec-pyforge-mason as Story 37.1 re-derived it. Every AD was read against the capabilities and requirements it binds. Four had fallen behind the code: AD-13 named three of six knob variables and not the two factory-island variables; AD-16 said every test runs against a fake CFE root while the suite now runs as a package half and a live_tree half; the stack row said 3.12; and no AD decided the factory-island resolution (steward Story 44.7, 2026-09-13) or the contract companion (Story 38.1). AD-13 and AD-16 are amended with dated notes, and AD-27 and AD-28 record the two decisions, numbered from the next free id. Reconciled in § Currency reconciliation — 2026-11-11 (Story 37.2). Prior review 2026-09-17 — one-chain mason fold cascade (Spec and PRD re-dated 2026-09-17). No AD added, changed or removed. Prior review 2026-09-14 — chain-currency sweep cascade (the PRD re-dated 2026-09-14 after recording FR-14's as-built diff-before-apply divergence and folding the realization-gate closure). Appended § Currency reconciliation — 2026-09-14: AD-1's knowledge-free core and AD-14's credential blindness both re-confirmed against the Story 44.7 foundry-island wiring and PR #1354's AD-14 guard fix; the FR-14 divergence is a VERB-LEVEL default, not a structural one, and no port or adapter boundary moves with it. Prior review 2026-08-26 — as-built truth-up against src/shared/packages/pyforge-mason/ after station completion (fleet ledger 2026-08-21): every AD verified holding in code; OQ-A1/OQ-A3/OQ-A4 stamped resolved in place; engine/stack drift and post-completion scope growth named in § Currency reconciliation. Prior review 2026-08-02 (AD-25/AD-26 added for FR-49/FR-50)."
 binds:
   - 'FR-1..FR-64'
@@ -86,7 +86,7 @@ graph TD
 - **Rule:** `pyforge/mason/cfe.py` is the only module that may name a CFE script, hold a CFE path,
   or spawn a CFE process. Every CFE script Mason uses is declared once in a module-level table in
   that file. A use-case calls a named adapter function; it never passes a script name.
-- **Carve-out (amended 2026-08-10, correct-course; operator-approved):** AD-5 deliberately homes
+- **Carve-out (operator-approved):** AD-5 deliberately homes
   root *resolution* in `resolve.py`, so exactly two non-`cfe.py` references are sanctioned:
   `resolve.py`'s root-marker constant (`_CFE_MARKER`, the `.agents/scripts/conda-forge-expert`
   path used to *recognize* a CFE root) and `errors.py`'s user-guidance echo of that path. Nothing
@@ -104,14 +104,12 @@ graph TD
   timeout. No `import`, no `importlib`, no `exec` of CFE code, ever. Every invocation returns
   `CfeResult`; a non-zero return code is data, not an exception. Timeout expiry raises a distinct
   typed error and leaves no orphaned process.
-- **Amended 2026-11-25 (Story 42.1; operator ruling of 2026-11-25, "Exit 1 on failure"):** the rule above decides the
+- **Process exit (Story 42.1; operator ruling of 2026-11-25, "Exit 1 on failure"):** the rule above decides the
   port and stands: a non-zero return code is data on `CfeResult`, never raised. It does not decide the process exit.
   The driving adapter projects it: `recipe build`, `diagnose`, `optimize`, `scan` and `update`, and `package build`,
   exit `1` when the delegated tool's return code is non-zero, and `recipe submit` exits `1` when its ship state is
   `failed` (AD-9's projection, which `package ship` already had). The result is still rendered under an `ok`
-  envelope (AD-8), and `exit_codes.py` stays the one owner with no new code (AD-7). Until this date `cli.py` read
-  this AD as meaning a failed wrapped tool never changes Mason's exit, and exited `0` for those verbs; `contract.md`
-  § Exit codes said so, and Story 41.1 pinned it with a test the same day.
+  envelope (AD-8), and `exit_codes.py` stays the one owner with no new code (AD-7).
 
 ### AD-5 — Resolution is a pure decision over inputs
 
@@ -210,7 +208,7 @@ graph TD
   `--cfe-python`/`MASON_CFE_PYTHON`, `--cfe-timeout`/`MASON_CFE_TIMEOUT`, `--format`, `--verbose`,
   `--quiet` — each with both a flag and an environment-variable form; a meta-test asserts no code
   path reads a Mason-specific key from a file.
-- **Amended 2026-11-11 (Story 37.2):** the three output knobs' variables are `MASON_FORMAT`, `MASON_VERBOSE` and
+- **Variables (Story 37.2):** the three output knobs' variables are `MASON_FORMAT`, `MASON_VERBOSE` and
   `MASON_QUIET`, so the closed set is six flag-and-variable pairs (FR-48 as amended). Two further variables are
   environment-only and are not knobs: `MASON_FOUNDRY_ROOT`, which the factory-island build reads, and
   `MASON_FACTORY_ROOT`, which Mason sets; the resolved values of both go to the CFE build child's environment and
@@ -229,7 +227,7 @@ graph TD
   code path logs an environment-variable *value* at any verbosity. Credential presence is validated
   **before** any artifact is built (FR-20).
 
-### AD-15 — The CFE surface is read-only for the wrap effort; the rebuild replaces it slice-by-slice (amended 2026-08-10)
+### AD-15 — The CFE surface is read-only for the wrap effort; the rebuild replaces it slice-by-slice
 
 - **Binds:** FR-45, FR-47, NFR-16, CLAUDE.md Rules 1 & 2
 - **Prevents:** a Mason story "fixing" CFE — which would break the `spec-packaging-factory`
@@ -261,7 +259,7 @@ graph TD
   requires a real CFE installation, network, or `recipes/` directory. The delegation-fidelity test
   (FR-46) is the single exception and is marked `slow`, mirroring `pyforge-warden`'s marker
   convention.
-- **Amended 2026-11-11 (Story 37.2; relay of spec-pyforge-steward:STEWRD-CAP-175, steward's ruling D4 of 2026-10-27;
+- **Two halves (Story 37.2; relay of spec-pyforge-steward:STEWRD-CAP-175, steward's ruling D4 of 2026-10-27;
   decision D2 of the cutover readiness plan):** the suite runs as two halves, split by the `live_tree` pytest marker
   with steward's text. The **package half** (`-m "not slow and not live_tree"`) is the rule above: it runs against the
   fixture CFE root, needs no real installation, network or `recipes/` directory, and passes from a copy of the package
@@ -374,7 +372,7 @@ Seed — verified against the repository's live manifests at authoring; the code
 
 | Name | Version |
 | --- | --- |
-| Python | `>=3.14` (D-6 as amended 2026-11-11; decision D6 of the cutover readiness plan; was `>=3.12`, matching `pyforge-warden`) |
+| Python | `>=3.14` (D-6; decision D6 of the cutover readiness plan) |
 | Build backend | `hatchling` (both siblings) |
 | Conda build backend | `pixi-build-python` `0.*` |
 | CLI framework | `argparse` (stdlib — D-9) |
@@ -821,17 +819,6 @@ one-chain mason fold 2026-09-17: Spec reminted CAP-1..29; ADs unchanged. No new 
 
 *Chain-currency sweep: `spec-pyforge-mason`'s `.memlog.md` moved 2026-09-20 (engine version ranges become floors by operator ruling; pixi.toml run-dependency caps removed; surface reconcile for the pyforge-foundry-full union solve) while this document sat at 2026-09-17. `prd→arch` cascade — no AD added, changed or removed. `updated:` bumped to record that the check ran.*
 
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and let `sprint-ledger-sync` roll the epic keys up (`spec→prd→arch` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this spine. `updated:` bumped to record that the
-check ran.*
-
 ## Currency reconciliation — 2026-09-27
 
 *Trigger: the PRD's re-stamp for MASON-CAP-28 (`prd→arch`).* The change is one diff base in each of the four recipe build
@@ -1135,8 +1122,8 @@ their `Binds:` lines; AD-27 and AD-28; six map rows.
 
 ## Currency reconciliation — 2026-11-25 (Story 42.1)
 
-*Trigger: the chain-currency `spec→arch` edge for `spec-pyforge-mason` MASON-CAP-2 and MASON-CAP-5 as amended 2026-11-25 on the
-operator ruling of that date, "Exit 1 on failure" (`DW-mason-41-1-1`).* What moved:
+*Trigger: the chain-currency `spec→arch` edge for `spec-pyforge-mason` MASON-CAP-2 and MASON-CAP-5 under the
+operator ruling of 2026-11-25, "Exit 1 on failure" (`DW-mason-41-1-1`).* What moved:
 
 - **AD-4 (subprocess-only, typed, timed invocation)** is amended by a dated note: the return code stays data on the
   typed result, and the driving adapter projects a non-zero one to exit `1` for `recipe build`, `diagnose`, `optimize`, `scan`

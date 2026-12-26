@@ -1,6 +1,6 @@
 # Public contract — Mason
 
-Companion to the initiative ticket (MASON-CAP-5, amended 2026-11-10; FR-60; AD-9, AD-13; decision D1). It records everything Mason
+Companion to the initiative ticket (MASON-CAP-5; FR-60; AD-9, AD-13; decision D1). It records everything Mason
 serves to a caller: every parser path with its positionals and options, every environment variable Mason reads or
 sets, the exit codes, the error identifiers, the MCP tool and portal-job names and the feature-flag keys Mason reads.
 A second root that rebuilds Mason from its Spec rebuilds this surface.

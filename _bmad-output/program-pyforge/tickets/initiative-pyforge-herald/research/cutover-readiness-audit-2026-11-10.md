@@ -22,7 +22,7 @@ scratch and no longer exist.
 
 HERALD A→B CUTOVER READINESS — read-only audit, 2026-11-10
 
-Paths: R=/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes · H=R/src/shared/packages/pyforge-herald · S=R/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/ · SPEC=S/specs/spec-pyforge-herald/SPEC.md · DOS=R/docs-site/src/content/dossier/dossier.yml
+Paths: R=/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes · H=R/src/shared/packages/pyforge-herald · S=R/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/ · SPEC=herald's Spec as it stood on 2026-11-10 · DOS=R/docs-site/src/content/dossier/dossier.yml
 
 VERDICT: Not ready as a rebuild input. The dossier's A→B state claims are still true today, but the Spec's status markers and superseded CAP text do not describe the code, B holds no herald oracle, and the dossier's dates, typed figures, herald section and CI tile are stale.
 
@@ -65,7 +65,7 @@ README "47 stories (12 epics)"; SPEC Why "1764 lines, 26 subparsers" (1,943 / 30
 | Finding | path:line | V/I | How |
 |---|---|---|---|
 | Marker counts | SPEC:141-367 | V | script |
-| Ledger all done | S/sprint-status-ledger.yaml | V | yaml count |
+| Every Story done | herald's Story statuses on 2026-11-10 | V | yaml count |
 | Webhook route | H/src/pyforge/herald/webhook.py:181 vs SPEC:290 | V | grep |
 | No Constraints section | SPEC:112,139,371,375 | V | grep |
 | B has no herald | B origin/main ls-tree, case-list.md | V | git show |

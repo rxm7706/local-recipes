@@ -159,7 +159,7 @@ producer's live artifact" this story's own acceptance criteria require.
   - `[low]` `[patch]` Blind Hunter: no tracked artifact records why this story stops at documentation rather than a live release run, for a future reader — fixed via a shipped-code path instead of editing the spec: added a paragraph to `test_release_comms_routing.py`'s module docstring citing the durable sources (`spec-bmad-suite-lifecycle` CAP-3 Success criteria, AD-2) instead of relying solely on the ephemeral, gitignored `epic-18-context.md` cache.
   - `[low]` `[patch]` Edge Case Hunter: `test_producer_check_would_fail_and_name_a_missing_producer_dir`'s `present_dir, absent_dir = PRODUCER_SKILL_DIRS` 2-tuple unpack would raise `ValueError` (masking the intended AD-10 assertion) if `PRODUCER_SKILL_DIRS` ever grows past two entries — fixed: rewritten as `*present_dirs, absent_dir = PRODUCER_SKILL_DIRS` with an explicit `len(...) >= 2` precondition assertion, so the test degrades gracefully instead of crashing on an arity change.
   - `[low]` `[reject]` Edge Case Hunter: the spec's Acceptance Criteria says "no file outside herald's own surface... is touched," but the diff also touches the new spec file and the ledger flip — true as a reading of that AC bullet, but the fix is to reword spec prose (no shipped-code consequence); rejected per the "fix is to edit this build's spec" rule.
-  - `[false]` `[reject]` Intent Alignment Auditor: reported the diff implements a documentation-only reading (B/C) while the story's recoverable intent language ("one release... has its note produced through them") points to live execution (Reading A), and that the resolution rests on an out-of-diff artifact — refuted on the merits: `spec-bmad-suite-lifecycle/SPEC.md`'s own HERALD-CAP-3 "Success" criterion (routing table + persona citation + meta-test) does not require a live-fire run, and `ARCHITECTURE-SPINE.md` AD-2 defines the routing note's durable home as the persona skill, not a live release execution — both are durable, tracked, independently-checkable sources (not the ephemeral compiled-context cache alone), so Reading B/C is the intended, evidenced scope rather than an under-delivery.
+  - `[false]` `[reject]` Intent Alignment Auditor: reported the diff implements a documentation-only reading (B/C) while the story's recoverable intent language ("one release... has its note produced through them") points to live execution (Reading A), and that the resolution rests on an out-of-diff artifact — refuted on the merits: `spec-bmad-suite-lifecycle`'s own HERALD-CAP-3 "Success" criterion (routing table + persona citation + meta-test) does not require a live-fire run, and `ARCHITECTURE-SPINE.md` AD-2 defines the routing note's durable home as the persona skill, not a live release execution — both are durable, tracked, independently-checkable sources (not the ephemeral compiled-context cache alone), so Reading B/C is the intended, evidenced scope rather than an under-delivery.
 
 ## Design Notes
 
@@ -188,7 +188,7 @@ check → changelog draft → social draft → `herald notice`/`herald success` 
 herald-local meta-test proving that procedure and the AD-10 producer check. Both the register's
 naming of herald as sole wielder and `CLAUDE.md`'s silence on the two skills were verified
 unchanged. Flipped `18-2-release-comms-go-through-bmad-os-changelog-and-social` from `blocked`
-to `done` in `sprint-status-ledger.yaml` (same-commit convention per steward Story 46.2's own
+to `done` (same-commit convention per steward Story 46.2's own
 precedent).
 
 **Files changed:**

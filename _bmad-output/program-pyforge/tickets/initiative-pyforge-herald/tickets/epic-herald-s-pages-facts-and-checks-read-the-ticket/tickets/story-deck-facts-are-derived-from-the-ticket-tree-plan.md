@@ -144,7 +144,7 @@ One review round, so `review_loop_iteration` is 1. The separate review (reviewer
 fix) sent this Story back on one line. No re-review followed: the review allowed the lead session to apply the one
 mechanical fix at the landing.
 
-The finding was one new failing id, `tests/scripts/test_fleet_scan_consumers.py::test_every_name_doctor_and_promote_sprint_status_reach_still_exists`.
+The finding was one new failing test in `tests/scripts/test_fleet_scan_consumers.py`, the test that every name `fleet_scan`'s importers reach still exists.
 Its line 128 asserted that `deck_facts.py` uses `parse_sprint_status`, and it raised `KeyError` once this Story had
 removed the script's `fleet_scan` import, as the Story's Given requires; the smallest fix is to delete that line. The
 lead session applied it at the landing (`e849aae05a`: the file read 1 failed and 4 passed before, and passes after),

@@ -63,8 +63,7 @@ The steward fix is its own story, minted in steward's chain: the steward story t
 
 `steward deploy perimeter --asgi-application MODULE:ATTR` exists on main: the flag is registered at
 `steward/cli.py:936`, and `render_daphne_unit` (`steward/deploy.py:595`) writes it into `ExecStart` (`:650`). Under
-the ruling's pre-authorisation, the ledger key moved `blocked -> backlog` the same day, through a Tier-3 feed and
-`sprint-ledger-sync --allow-regression` (which named that one key and no other). This spec is `ready-for-dev`.
+the ruling's pre-authorisation, the ledger key moved `blocked -> backlog` the same day, and no other key moved. This spec is `ready-for-dev`.
 
 **Re-scoped again 2026-10-10 (later): the host plus the mcp-host sidecar.** The full-stack env cannot run the host: it
 lacks the host's Django packages (`import config` stops at `config/celery_app.py:4`), and steward Story 87.2, which
@@ -90,8 +89,7 @@ The forward's review findings closed with it: Story 87.4 (dark again after a pos
 (the forward survives a client disconnect and proves AC 6 in any order; independent review iteration 2 passed;
 landed as PR #2111), which turned `pyforge.steward.herald_webhook_sidecar` ON in dev. Under the operator's
 standing pre-authorisation for this flip (flip 19.2 `blocked -> backlog` once the steward sidecar fix lands, then
-dispatch 19.2, then 36.1), the one flip ran: the ledger key moved `blocked -> backlog` through a worktree-local Tier-3
-feed and `sprint-ledger-sync --project herald --allow-regression`, which named that one key and no other. This spec is
+dispatch 19.2, then 36.1), the one flip ran: the ledger key moved `blocked -> backlog`, and no other key moved. This spec is
 `ready-for-dev`.
 
 ### What the ruling means here (decided 2026-10-10)
@@ -296,8 +294,8 @@ feed and `sprint-ledger-sync --project herald --allow-regression`, which named t
   The page is registered in `docs/map.yaml` (owner `herald`), rendered into `docs/MAP.md` with `docs-map-render`, and
   linked from `docs/how-to/README.md`. Herald's `docs/cli-runbooks.md` and `docs/automation-troubleshooting.md` point at
   it where they now describe the CI-contained demo. `docs-map-hygiene-check` and `docs-currency-check` exit 0.
-- **AC10 — close.** When this story lands, its ledger key becomes `done` through the Tier-3 feed and
-  `sprint-ledger-sync`, and `epic-19` follows to `done` (all four stories done). Steward's
+- **AC10 — close.** When this story lands, its ledger key becomes `done`, and `epic-19` follows to `done`
+  (all four stories done). Steward's
   `49-11-index-herald-realization-gate-effect-stories` is steward's key: this story names it and never writes it. The
   operator's ruling flips it.
 
@@ -582,8 +580,7 @@ landing.
   - **After:** the host runs from `platform-dev` (the rendered daphne unit stays AC1's host line), herald's webhook
     runs in the mcp-host sidecar (`mcp-host-serve`), and the caller posts to the host, which forwards. AC1, AC2, AC3,
     AC5 and AC9 add the sidecar. The gate is steward 87.3. ACs 4, 6, 7, 8 and 10 are unchanged.
-  - **Status:** the ledger key moved `backlog -> blocked` (worktree-local Tier-3 feed and `sprint-ledger-sync
-    --project herald`; no `--allow-regression` needed), and this spec `ready-for-dev -> blocked`. On main the spec
+  - **Status:** the ledger key moved `backlog -> blocked`, and this spec `ready-for-dev -> blocked`. On main the spec
     read `ready-for-dev`; the `done` on `dispatch/pyforge-herald/19.2` is not the record (§ Known traps).
   - AD-14 as built holds: the host is still the one entry, and the sidecar is steward's process inside steward's trust
     boundary. No CAP, FR or AD moves. Recorded in `../../../.memlog.md` and on the Dream.

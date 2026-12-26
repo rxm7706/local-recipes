@@ -7,10 +7,10 @@ standalone.html`) is the structure, acts and length reference. **Warden**
 (`presentations/pyforge-warden/project/Warden Infographic standalone.html`) is the density and
 visual-form reference. Both are byte-exact on disk; measured 2026-09-13.
 
-> **Standing:** amended 2026-11-28 (spec-pyforge-herald HERALD-CAP-8, HERALD-CAP-14, HERALD-CAP-20, HERALD-CAP-55 and HERALD-CAP-65 as amended or
-> minted that day; Epic 67). A poster states the present: content floors replace the byte floor, Act VI is now /
+> **Standing:** a poster states the present (spec-pyforge-herald HERALD-CAP-8, HERALD-CAP-14, HERALD-CAP-20, HERALD-CAP-55 and
+> HERALD-CAP-65): content floors are the floor, Act VI is now /
 > next / later and the creed, the README ledger is one current row with no Design etag column, and fonts are bundled.
-> The measured references below are a record of 2026-09-13; their byte column is no longer a floor.
+> The measured references below are a record of 2026-09-13; their byte column is not a floor.
 
 ## Measured references
 
@@ -85,8 +85,8 @@ Copy the `<head>` token block (with the bundled fonts in place of any remote fon
 act band and numbered-section markup from the Unifying Strategy poster; keep the section header shape (accent number + `<h2>` on a 2 px ink
 rule) and the act band shape (`ACT n` in accent-400 tracking, band title, phase caption on a
 dark full-bleed `margin:40px -56px 0` band). Page frame `width:1240px; padding:56px 56px 0`.
-Close with the creed band on the accent colour. No `<x-dc>` wrapper and no `support.js`: the
-Design-wrapped head that carried them retired on 2026-11-28 (HERALD-CAP-20).
+Close with the creed band on the accent colour. No `<x-dc>` wrapper and no `support.js`: a poster has no
+Design-wrapped head (HERALD-CAP-20).
 
 ## The README ledger row a poster carries
 

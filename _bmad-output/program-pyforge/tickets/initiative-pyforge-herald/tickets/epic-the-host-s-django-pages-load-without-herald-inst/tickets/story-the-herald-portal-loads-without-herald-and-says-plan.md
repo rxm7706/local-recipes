@@ -191,7 +191,7 @@ Type / Effort / Deps: fix / S / S-19.2.
   - `pixi run --frozen -e pyforge-herald pyforge-herald-test` passes;
   - `pixi run -e pyforge-guild platform-ci-local -- --test` exits 0;
   - the PR carries the `maintenance` label;
-  - on landing, the ledger key becomes `done` through the Tier-3 feed and `sprint-ledger-sync`, and `epic-37` follows.
+  - on landing, the ledger key becomes `done`, and `epic-37` follows.
 
 ## Boundaries & Constraints
 
@@ -219,7 +219,7 @@ Type / Effort / Deps: fix / S / S-19.2.
 - Never catch a bare `ImportError` or `Exception` around the load.
 - Never add `pyforge-herald` to `[feature.platform-dev]` or `[feature.python-agent-platform]`.
 - Never edit `deck_twin_routes.py` or `deck_export_routes.py`, another deferred-work row, the initiative ticket, the PRD, the
-  spine, or `sprint-status-ledger.yaml` by hand.
+  spine, or a plan's `status` by hand.
 
 ## I/O & Edge-Case Matrix
 

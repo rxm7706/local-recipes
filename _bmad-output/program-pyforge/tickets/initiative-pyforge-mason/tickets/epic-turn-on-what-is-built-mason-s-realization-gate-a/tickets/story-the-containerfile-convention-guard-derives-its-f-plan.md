@@ -143,7 +143,7 @@ Status: done
 
 **Files changed:**
 - `tests/packaging/test_containerfile_base_layer_convention.py` — derived file list, discovery tests, mcp-host synthetic regressions, updated floor counts
-- `spec-pixi-container-image/SPEC.md` — resolved DISAGREE paragraph; guard now derives from tracked tree
+- the Spec `spec-pixi-container-image` — resolved DISAGREE paragraph; guard now derives from tracked tree
 - `spec-16-4-…md` — story status and run metadata
 
 **Review:** 1 medium patch applied (untracked exclusion test). No deferrals. No rejected findings.

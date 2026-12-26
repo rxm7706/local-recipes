@@ -336,8 +336,7 @@ original lost commit remains tagged at `rescue/mason-2-4-attempt-snapshot`.
   sources) is a strong candidate based on precedent (Story 2.8's identical, already-resolved
   escalation for `optimize()`/`scan()`) but was deliberately left for human sign-off, not
   pre-applied to `<intent-contract>`, per this workflow's rules.
-- The sprint-status ledger (`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/
-  sprint-status-ledger.yaml`) was not touched this pass; it still correctly reads
+- The tracked ledger was not touched this pass; it still correctly reads
   `2-4-mason-recipe-new: backlog` (unchanged, since no code landed).
 
 ## Status reconcile 2026-09-20

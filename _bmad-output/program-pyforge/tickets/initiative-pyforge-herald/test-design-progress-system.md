@@ -36,8 +36,8 @@ inputDocuments:
   Moment 1 Pitch + the Moments 2–4 satellite) **and** a finalized Architecture
   (`architecture-pyforge-herald-2026-08-01/ARCHITECTURE-SPINE.md`, AD-1..AD-20 plus the
   2026-08-26 Canopy/as-built reconciliation) **and** a complete epic/story breakdown
-  (`tickets.toml`, 18 epics / 50 stories per its own frontmatter, all `done` in
-  `sprint-status-ledger.yaml` except Epic 18's 3 stories, which are cross-station `blocked`).
+  (`tickets.toml`, 18 epics / 50 stories per its own frontmatter, all `done`
+  except Epic 18's 3 stories, which are cross-station `blocked`).
   Per step-01's rule A: "Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."
 - No ambiguity to resolve interactively; `execution_hints.autonomous: true` — proceeded
   without asking.
@@ -86,7 +86,7 @@ JS-specific ones), `playwright-cli.md` (browser-automation `auto`).
 
 **Artifacts loaded:** PRD (both bodies + 2026-08-26 reconciliation), Architecture spine
 (AD-1..AD-20 + satellite + reconciliation), `tickets.toml` (epic list + all `### Story` headings),
-`sprint-status-ledger.yaml` (50-story done/blocked status), the existing generated
+the 50 Stories' done/blocked statuses, the existing generated
 `test-architecture.md` baseline (context only, not authoritative for this workflow's shape),
 the full `src/pyforge/herald/*.py` module list (21 modules) and `tests/*.py` inventory (45
 files, cross-checked docstrings for `test_performance_epic11.py`,
