@@ -1274,16 +1274,16 @@ title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-
 description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
 covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-11", "OKR-13"]
-after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }, { epic = 174, needs = "the first form of the client package, which the runner of the thin path makes; no trial" }]
+after = [{ epic = 175, needs = "the first administrator's sign-in and a registered project: lines 4 to 6 and 8 to 12 of E22, which are built beside the thin path (ruling 30)" }, { epic = 174, needs = "the first form of the client package and of the run's record, and an installed service, which three Stories of the thin path make; no trial" }]
 
 [[epic]]
 id = 176
 slug = "epic-django-kedro-run-a-pipeline-from-a-page"
-title = "Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title = "Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A person picks a pipeline and a commit of a registered project and gets a run in a container of its own, with a stored log, a run record and a true end state."
-covers = ["DJKDRO-CAP-5", "DJKDRO-CAP-6", "DJKDRO-CAP-7", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
-okrs = ["OKR-1", "OKR-5", "OKR-10"]
-after = [{ epic = 174, needs = "a passed containment trial and the first measured time from claim to first node" }, { epic = 175, needs = "the running service, its accounts, the registry of operations, the grants and a registered project" }]
+covers = ["DJKDRO-CAP-5", "DJKDRO-CAP-6", "DJKDRO-CAP-7", "DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
+okrs = ["OKR-1", "OKR-5", "OKR-10", "OKR-13"]
+after = [{ epic = 174, needs = "a passed containment trial and the first measured time from claim to first node" }, { epic = 175, needs = "the running service, its accounts, the registry of operations, the grants and a registered project" }, { epic = 177, needs = "the list of runs and the page of a run in their first form, which the operator has looked at a second time (ruling 47), and the record of a reported run, for line 8 of E16" }]
 
 [[epic]]
 id = 178
@@ -1292,7 +1292,7 @@ title = "Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, 
 description = "The ledger opens with files: a run finds the right version of a kept file at its usual path, and what it writes becomes a new version that names the run that made it."
 covers = ["DJKDRO-CAP-9", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-10", "OKR-13", "OKR-14"]
-after = [{ epic = 176, needs = "a run in the product's own container, its door and its run record" }]
+after = [{ epic = 176, needs = "a run in the product's own container, its door and its run record" }, { epic = 175, needs = "every numbered line of E22 built, for the count at the end of release Run (gate QG-003)" }, { epic = 177, needs = "every numbered line of E16 built, for the same count" }]
 
 [[epic]]
 id = 179

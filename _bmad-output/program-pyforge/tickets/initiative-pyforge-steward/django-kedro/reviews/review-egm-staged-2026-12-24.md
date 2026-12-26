@@ -410,26 +410,164 @@ session did not read every edit word by word before applying it; it checked each
 diff of each round. The design's sketches were not redrawn. The wording of this section and of the Dream's log
 entry was read by a reviewer before the change was pushed.
 
+## Rulings 60 to 64 and the Stories, 2026-12-25
+
+The close-out left two things undone: ruling 60 in the documents, and the Stories of the five Run epics. Both
+waited for the pattern that this product shares with the estate's second product. The operator settled that pattern
+the same day, in rulings 61 to 64. [Steward's record of the
+pattern](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is)
+holds the four answers and what the two planning sessions had agreed before them. This section says what followed,
+and how it was checked. The close-out above stays as it was written.
+
+**What the rulings changed.**
+
+- Ruling 60: one monorepo, and no repository of the product's own. The PRD, the spine and the ticket's Constraints
+  now say so. The question on a public repository of its own has left the ticket. Three texts of herald now have
+  the product's public site built from the product's folder.
+- Ruling 61: the plan stays a Spec unit under steward, and products get no tier. The question on a tier has left
+  the PRD's open decisions and the ticket.
+- Ruling 62: a release carries the tag `<slug>-YYYY.M.D`. No line of the ticket on this product had named a tag, so
+  none changed. The PRD points to the ruling. Where the packages are published is a new question on the ticket.
+- Ruling 63: this repository holds the public source until the cutover. The PRD, the spine and the ticket now say
+  that the operator decides before the cutover where it stands afterwards.
+- Ruling 64: the folder moves to the foundry as it is. The spine says so, and the ticket's non-goal on a package
+  fold and the rules of the ledger's modes name the exception. Which mode and which expiry the unit's ledger rows
+  take at the cutover is still a question to the operator.
+
+**What the estate's own runner waits for is open, and the operator decides it.** Ruling 59 has that runner come
+when the product's folder has a private repository, and ruling 60 gives the product no repository of its own. The
+first draft of the edits concluded that the runner waits until the folder has moved to the foundry. An independent
+review refused that conclusion. The answer that the operator chose for ruling 59 reads "By hand until private
+home"; ruling 60 names no replacement; and ruling 64 says how the folder moves, not when. So the spine, the test
+design and the ticket ask the question and do not answer it. Until it is answered the trials run by hand.
+
+**The documents.** 29 edits were drafted in five files: the PRD, the spine, two files of the test design and the
+Dream. An independent reviewer read them twice. The first reading failed on 4 Major and 9 Minor points. The second
+failed on 1 Major and 2 Minor points, and the Major was the table at the end of this record, which still described
+the state before the change. All of them were taken, the table with this section. The corrections brought in a
+sixth document, the stress test, with its rendered page. The PRD is version 1.10.0, the spine 1.3.0 and the stress
+test 1.3.3. The design stays at 1.2.0.
+
+**How the Stories were made.** The close-out says that nobody had reviewed the second version of the map and of its
+requirement lines. Two reviews then failed it without a Blocker, on 2 Major points each. The corrected third
+version went to five writers, one for each epic, with no further reading first. The product owner merged their 88
+Stories, changed 72 of them and settled the gaps between the epics, which added one Story. Independent reviewers then
+read the whole set in six lanes, and each lane kept its reviewer through all its readings. After the first reading one
+Story was split in two, which makes 90.
+
+The table gives each verdict with its Blocker, Major and Minor points, in this order, as counted in the body of
+each review.
+
+| Lane | First reading | Second reading | Third reading | Fourth reading |
+|---|---|---|---|---|
+| The ticket, the memlogs and herald's texts | Pass: 0, 0, 12 | Fail: 0, 4, 2 | Pass: 0, 0, 6 | Pass: 0, 1, 3 |
+| The requirement lines | Fail: 0, 11, 16 | Pass: 0, 0, 7 | None | None |
+| Epic 174, the trials | Fail: 0, 13, 19 | Fail: 0, 4, 10 | Pass: 0, 0, 7 | None |
+| Epics 175 and 177, `E22` and `E16` | Fail: 2, 10, 13 | Fail: 2, 1, 8 | Pass: 0, 0, 7 | None |
+| Epic 176, `E01` | Fail: 0, 18, 17 | Fail: 0, 2, 10 | Pass: 0, 0, 7 | None |
+| Epic 178, `E19`, and the map | Fail: 1, 10, 8 | Fail: 0, 2, 5 | Fail: 0, 2, 5 | Pass: 0, 0, 3 |
+| Together | 3, 62, 85 | 2, 13, 42 | 0, 2, 32 | 0, 1, 6 |
+
+By the product owner's reports, two of these 248 points were taken in part and the others in full, some merged with
+another or in other words. The reviews are execution output and are not tracked.
+
+**The rule for the third and fourth readings** is the lead session's and not the operator's. A reading failed only
+for one of these reasons: a Blocker or a Major of the reading before had not been taken; or changed text decided an
+open question, held a private detail, weakened a safety clause, stated something false, or left a Story unbuildable
+for want of a wait. A condition of a covered source line that no check names counted as Minor, because the closing
+rule described below still binds the Story to it. The ticket's fourth reading passed with one Major point, because that
+point fell under none of these reasons. The point was that two texts still asked for a row of the containment trial that
+the lead session's instruction on machines, also below, keeps off the workstation. Both texts name that row now.
+
+**Three changes of design came from the readings.**
+
+1. A requirement line of the epics points to its source and says that the epic meets it "as the PRD states it", or
+   as the spine or the test design does. It repeats no figure and no condition. The reason: three reviews had found
+   lines that dropped a condition of the text they stood for. Two lines have no such source and say all of
+   themselves, and so do the copies of the ticket's own lines.
+2. Each Story that adds a test carries one fixed sentence: "Red first: each test that this Story adds is run and
+   shown failing before the change that makes it pass, and a test that passes before that change is no proof of
+   this Story." No Story now names which new tests fail before its change. The reason: the first reading found such
+   predictions wrong, the product owner then changed the clause in 64 Stories that no finding had named, and the second
+   reading found it wrong again. The usual cause was that an earlier Story had already built what the test checks. Two
+   things stay open. Twenty Stories still say which cases of an earlier Story stay green. Stories 175.11, 178.2 and
+   178.9 check a rule that an earlier Story built, so their tests can pass on the first run, which the fixed sentence
+   counts as no proof; each says instead that its tests fail with the rule taken out.
+3. Each epic has a closing rule for a Story that covers a requirement line. Such a Story owes all of what governs for
+   that line, whether or not its checks name each condition. The reason: a line that only points can hide a condition
+   that no check names. The third reading mended the rule. As first written, it made one Story owe cases that cannot be
+   built there; those are now marked as not carried. It also called the count of Story 178.11 the check of the rule.
+   That count finds a line with nothing behind it, not a missed condition. Stories that share a line owe it together,
+   and for conditions the check is the review of the last of them.
+
+**Samples that could harm a machine.** Epic 174's memlog holds an instruction of the lead session, given on
+2026-12-25: "Until the operator says otherwise, every sample, and every row of a trial, that could harm a machine
+runs on the virtual machine alone and never on the workstation: one that fills a disk, floods, starts processes
+without end, kills, ignores a stop, takes a prerequisite away, reads the host or reaches outside." It is no ruling.
+The spine runs the whole table of the containment trial on both hosts. The instruction follows the test design
+instead. That document starts destructive cases, cases that reach out and cases that read the host only on a
+machine marked as disposable, and it assumes that the rows of the trial that fill a disk, flood or fork run on the
+virtual machine only. The ticket asks the operator two questions, both due before the trials, on five of these kinds:
+filling a disk, flooding, forking, reading the host and reaching outside. No question asks about samples that kill,
+ignore a stop or take a prerequisite away.
+
+**After the last reading** the lead session applied the set, and the estate's citation detector then failed on it.
+The epics' new requirement ids had the form that the estate keeps for the ids of its capability map. No reading had
+run the detectors, and neither had the product owner's trial on a copy. The lead session renamed the ids by script
+in 95 files: line 1 of `E22` is now `E22-L01`, a line for a figure is `E01-M1`, and a line of the trials is
+`TRIAL-R04`. The lead session reports that mapping the new ids back gave every file as it was, byte for byte, and that
+the citation detector, the store's status and trace and the linter then exited 0 on its own runs. No reviewer ran them,
+and no file here records those runs.
+
+**What the store holds now.** The five epics have 90 Stories: 30 in Epic 174, 15 in Epic 175, 11 in Epic 177, 23 in
+Epic 176 and 11 in Epic 178. The two trials are spikes among the 30. The epics have 125 requirement lines, of which
+19 are copies of the ticket's own. 87 Stories carry the exemption `standalone-product`. Story 174.30 reads the
+trials, changes documents and tickets alone, and carries `planning-ledger-only`; the two spikes carry none.
+
+- One Story is blocked: 174.1, which writes the first code. The PRD makes the product's name due before that code,
+  and only the operator lifts the block. Every other Story waits for 174.1, directly or through another.
+- All Stories of Epics 176 and 178, and Stories 175.9 to 175.15, wait until the trials are read: each waits, directly
+  or through another, for Story 174.30. Stories 175.1 to 175.8 and Epic 177 do not wait for it. They are `E16` and what
+  `E16` needs, which ruling 30 lets somebody build beside the trials.
+- The ticket's open questions on this unit go from 42 to 59. Eighteen join, most of them raised by the writers and
+  the reviewers, one leaves and three change.
+
+Not checked for this change: no code of the product exists, so no test, trial or build of it ran. The full local gate
+had not run when this section was written. Nobody has estimated whether each Story fits one build. For 39 Stories the
+product owner proposes that a person checks the plan; these are proposals, none is set, and the list is not in this
+tree. Nobody compared every condition of every source line with the Stories' checks once more; by the closing rule that
+is the review of the last covering Story. The searches for samples that could harm a machine read words, so a sample in
+other words would be missed. The reviewers ran none of the store's tools, no detector and no test. The lead session
+reports that the product owner ran the store's status and trace, the linter and the flag gate on a copy, and that the
+lead session ran them on the tree itself. The third and fourth readings judged under the lead session's rule. The
+corrections after a lane's last reading were not read again in that lane. In its fourth reading the reviewer of the map
+read a sample of them. Nobody read in full those that came after that reading; a reviewer of this section later found
+them in the tree by their words. No reviewer read the renamed files: the check was the mapping back and the tools. The
+lead session did not read every Story word by word.
+
 ## What other files owe
 
 The review's edits stayed inside the PRD and the spine. On 2026-12-25 the documents, steward's ticket and its
-epics took over most of what their rows listed, and what of rulings 43 to 59 touches them (the two sections
-above). The row on the reference project is unchanged, and the last three rows are new. What each file still
-owes:
+epics took over most of what their rows listed, and what of rulings 43 to 64 touches them (the three sections
+above). The rows on the design and on the reference project's `orchestration/definitions.py` are those of the
+close-out, the row on atlas now names its Story, and the other rows are rewritten. The Notes of steward's ticket
+and of the epics hold the open questions that came with the Stories, and the rows of the PRD, the spine and the design
+do not repeat them. Nor do they repeat what a document owes for a *Source conflict* of the epics' Notes; the row on the
+epics names those. What each file still owes:
 
 | File | Owner | What is needed |
 |---|---|---|
-| The PRD | Product manager | Version 1.9.0 carries rulings 43 to 59. Still open: ruling 60 (the rows *Road to the public* and *A tier for products*, the rows on the lock and on where the product is built, one line of its terms); `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4, which each need a numbered line before an epic can hold them |
-| The spine | Architect | Version 1.2.0 carries rulings 43 to 59. Still open: ruling 60 (`django-kedro:AD-56`, two rows of its alternatives, its sentences on the trials' runner); where the check of INV-23 runs and where its list is kept; what starts the product's test lanes in this repository; the six seams that the test design asks for; the store trial stands before `E04`, and `E02`, a release earlier, needs its answer (`django-kedro:AD-20`); whether a change of a repository address needs a sign-in of the last 10 minutes (`django-kedro:AD-43`) |
+| The PRD | Product manager | Version 1.10.0 carries rulings 43 to 64. Still open: `uv.lock` (ruling 33) and the pipelines of the reference set of OKR-4, which each need a numbered line before an epic can hold them |
+| The spine | Architect | Version 1.3.0 carries rulings 43 to 64. Still open: what the estate's own runner waits for (a row of its *Open questions*); where the check of INV-23 runs and where its list is kept; what starts the product's test lanes in this repository; the six seams that the test design asks for; the store trial stands before `E04`, and `E02`, a release earlier, needs its answer (`django-kedro:AD-20`); whether a change of a repository address needs a sign-in of the last 10 minutes (`django-kedro:AD-43`) |
 | The design, `EXPERIENCE.md` and `ux-system-django-kedro.md` | Designer | Version 1.2.0 carries rulings 44, 46 and 47, and its one page is rendered from it. Still open: each sketch, when its epic is taken up (ruling 46); the look, a second time, at the first real page of `E16` (ruling 47); the end of a session against WCAG 2.2, rule 2.2.1; whether a silent run that was handed to Dagster (`E23`) reads `lost` too; when `E01` and `E02` are taken up, a place that names the hosts a run could not reach and a state for the supervisor's old heartbeat |
-| The stress test | Product manager | Nothing owed: version 1.3.2 points its rows on the hook and on the stop rules to the PRD, and its page is rendered from it. It is a dated text that stands as written, its sentence on a public repository of the product included |
-| The test design | Test architect | It carries rulings 43 to 59. Still open: ruling 60 (the sentences that make the runner wait for a private repository of the product's folder); how one virtual machine serves as a runner and as the machine with no route to a network, when the runner comes (ruling 59); who runs the second machine; what "the estate's own load" is; who builds the load seeder in release Run; a scenario for a project that was registered before any fetch; an estimate of the effort |
-| Steward's ticket | Product owner | The ticket, its capabilities companion, its memlog and the rules of the ledger's modes carry rulings 43 to 59. Still open: ruling 60 (the Constraints line and the question on how the folder moves; the question on a public repository of the product's own; the question on a tier for products, which is now due; the paragraph in the mode rules); `P1-033` stands in no block of the companion, because no numbered line of the PRD holds the short lane; the companion leaves some older scenarios out of blocks whose PRD lines they cite; the ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
-| The trials epic and the four Run epics | Product owner | They carry rulings 44, 46 to 57 and 59. Still open: ruling 60 (in the trials epic's Notes, the wait on whether the product gets a public repository of its own, and the runner's sentence); their Stories (ruling 55), each with `[NAME]` and the exemption `standalone-product`; the first of them opens the product's folder, sets the ticket's surface for it and adds an exception to `.gitignore`, which ignores every new `pixi.lock`. Each Story of the epics of `E01` and `E19`, and each that holds line 2, 3, 7, 13 or 14 of `E22`, waits on the Story that reads the trials; the thin path does not |
+| The stress test | Product manager | Nothing owed: version 1.3.3 points its rows on the hook and on the stop rules to the PRD, marks its row on standing alone as answered in part, and its page is rendered from it. It is a dated text whose body stands as written, its sentences on a public repository of the product and on code built in a private repository included |
+| The test design | Test architect | It carries rulings 43 to 64. Still open: what the estate's own runner waits for, which the operator decides; how one virtual machine serves as a runner and as the machine with no route to a network, when the runner comes (ruling 59); who runs the second machine; what "the estate's own load" is; who builds the load seeder in release Run; a scenario for a project that was registered before any fetch; an estimate of the effort |
+| Steward's ticket | Product owner | The ticket carries rulings 43 to 64, PRD 1.10.0 and spine 1.3.0, and its memlog and the rules of the ledger's modes record what the new rulings change. The capabilities companion needed no change. Still open before the first code: the product's name; the address for security reports, with the time for an answer; where the check of INV-23 runs and where its list is kept, all three the operator's, the last with the architect; and, from steward, what starts the product's test lanes and whether the product's lock may carry the test environments. Still open before the trials: whether the rows that read the host, reach for other hosts, fill a disk, flood or fork may run on the workstation (the operator). Still open later: what the estate's own runner waits for, where outside changes are taken, where the packages are published, and, before the root of record moves, where the public source stands from then on and which mode the ledger rows take (all the operator's). The Notes hold the rest, each with its person and its moment. In the companion, `P1-033` stands in no block, because no numbered line of the PRD holds the short lane, and some older scenarios are missing from blocks whose PRD lines they cite. The ticket asks the owner of `E23` whether a run handed to an orchestrator also sends its log, and the design asks the architect |
+| The trials epic and the four Run epics | Product owner | They carry their requirement lines and 90 Stories, and the trials epic carries ruling 60. No Story is refined and none has a plan. Still open: Story 174.1, the first code, is blocked until the operator names the product, and it needs the other answers that the row above lists before the first code. With it the ticket's `surface:` gets the product's folder. Before Story 174.2 steward sets up the virtual machine and marks it as disposable. Before Story 178.1 the owner of Epic 178 says which fields of a catalog entry count as its path. The operator looks a second time at the first real page, Story 177.5 (ruling 47), and says whether Epic 177's risk is raised for Story 177.3, where the test design scores the risk of a secret that reaches a reader at 9. In 21 lines, *Source conflict*, the Notes name two documents that say different things: the Stories follow the PRD, or a ruling where one speaks, unless a Note there says otherwise, and whoever keeps the other document brings it into line or says why not. What a line leaves to a later epic is marked in the Notes as parked or not carried here |
 | The reference project, `orchestration/definitions.py` | Keeper of the reference project | Its comments say that a running daemon enforces the time tag of each step. Dagster 1.13.28 reads that tag from the run's tags only, and the project sets it on steps, so nothing enforces it |
-| The reference project's station, atlas | Atlas | A chain of its own for the hook in the reference project (ruling 51): the hook in its lock and settings, its marks and its run counter. A drafted Story of the epic of `E16` waits on it |
-| The Dream, `docs/dreams/django-kedro.md` | Lead session | Ruling 60: its header says that the product is built in the foundry, and the comment on its fold exemption speaks of a repository of the product's own; its open questions 1 and 3; its kinship line that calls a foundry product rebuilt from its seed |
-| The cutover ledger | Steward | The unit's rows read `A-only` until the root of record moves (ruling 57). Before that the operator says how a product's folder reaches the target-state monorepo, since the modes know no move |
+| The reference project's station, atlas | Atlas | A chain of its own for the hook in the reference project (ruling 51): the hook in its lock and settings, its marks and its run counter. Story 177.10 waits on it, and no Story of atlas is minted yet |
+| The Dream, `docs/dreams/django-kedro.md` | Lead session | Nothing owed: it carries rulings 60 to 64 |
+| The cutover ledger | Steward | The unit's rows read `A-only` with the expiry `flip` until the root of record moves (ruling 57). The folder moves as it is (ruling 64), and no mode names a move. The expiry raises the question of the rows' mode at the flip. Steward's ticket asks the operator which mode and which expiry they take, before the root of record moves |
 
 ## What was not checked
 

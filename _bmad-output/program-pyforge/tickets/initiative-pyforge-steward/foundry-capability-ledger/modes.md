@@ -233,9 +233,12 @@ A later ruling decides the rows of one Spec unit by name. Every row of
 ruling 57 of `docs/dreams/django-kedro.md`, given on 2026-12-25, its code is
 built on A in one movable folder, and its rows stay on A until the root of
 record moves. The rules below would give `retire` while no Story carries a
-row, and `B-only` once one does. The same ruling has the folder move to B as
-it is, and no mode here says how: the expiry brings that question back at
-the flip, and steward's ticket holds it. That `A-only` with the expiry
+row, and `B-only` once one does. The folder moves to B as it is (ruling 64),
+as the named exception to the rule against a package fold and a tree copy
+(steward's ticket, Constraints). No mode here names a move. That the rows
+need another mode or expiry then is the product owner's reading: the expiry
+raises the question of their mode at the flip, and steward's ticket holds it.
+That `A-only` with the expiry
 `flip` is the mode for what ruling 57 says of the rows, for a later line
 too, is the product owner's reading. This file records the ruling, and
 `remode-2026-11-10.md` does not.

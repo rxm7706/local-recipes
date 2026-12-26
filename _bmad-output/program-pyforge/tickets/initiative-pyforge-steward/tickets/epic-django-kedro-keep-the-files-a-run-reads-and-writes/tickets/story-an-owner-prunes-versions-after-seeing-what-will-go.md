@@ -1,0 +1,44 @@
+---
+id: 8
+type: story
+title: "An owner prunes versions after seeing what will go"
+parent: epic-django-kedro-keep-the-files-a-run-reads-and-writes
+covers: [DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11, E19-L08, E19-L12]
+invariants: [INV-15, INV-30]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html]
+after: [3]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# An owner prunes versions after seeing what will go
+
+## Description
+
+An owner orders a prune by count, by age or of one version, sees what will go, and then has that data removed while every row of the ledger stays. A version that a waiting or live run has fixed stays.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a prune by count, by age and of one version, of its preview and of a version that a run has fixed pass (this Story's part of `P1-017`); for a prune by count, by age and of one named version the owner first sees what will go, nothing is removed until the owner goes ahead, and then what was shown goes and nothing else; each pruned version keeps its ledger row marked as pruned, and the run that wrote it still opens and shows it as pruned; the pruned version's page says on which day and by which order its data was removed, and that it cannot be loaded; a version that a waiting or live run has fixed is removed by no prune, and the page says which run holds it and what to do next; each prune leaves an audit event; the test lane built the product's packages, installed them into a clean environment and ran from there; where the registry names a flag for a prune, a call of it answers `capability_off` while that flag is off; the scan of each page of this Story, in both themes, finds nothing; the keyboard walk ends; each page works with scripts off, live updates excepted; no request leaves for another origin; the build check on the tokens passes
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-keep-the-files-a-run-reads-and-writes/epic-django-kedro-keep-the-files-a-run-reads-and-writes.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E19: Keep the files a run reads and writes, lines 8 and 12
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-15 and INV-30
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Invariants and decisions, `django-kedro:AD-34`, `django-kedro:AD-35`
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the row E19
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P1-017
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Run: E19
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, the tokens and section Components
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Find the run behind a version
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section State Patterns, A dataset version
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/dataset.html, the state pruned
+
+## Notes
+
+- Unknown: the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47); the operator, with counsel, says how personal data is removed beside a record that lasts (ruling 38)
+- Check beyond the criteria: of two versions that hold the same bytes, pruning one leaves the other whole and able to be read (source: spine, `django-kedro:AD-34`).

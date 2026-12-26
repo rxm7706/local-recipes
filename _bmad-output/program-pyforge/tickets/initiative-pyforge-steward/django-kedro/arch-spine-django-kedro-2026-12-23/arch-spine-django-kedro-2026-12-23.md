@@ -2,7 +2,7 @@
 title: "[NAME]: the spine under E01 to E33"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.0
+version: 1.3.0
 category: delivery
 status: draft
 created: "2026-12-23"
@@ -168,9 +168,10 @@ django-kedro:AD-41).
   own (ruling 54).
 - **Install and home:** root and six accounts at install, or a trial that is labelled weaker (rulings 22 and 34), and
   root again for four things (ruling 52, django-kedro:AD-54). The product is built in this repository, in one folder
-  with a lock of its own, and the folder moves to the foundry later (rulings 49 and 57, django-kedro:AD-56). It stands
-  alone from the estate's platform host (ruling 31). Apache-2.0 (ruling 13). Steward carries the plan (ruling 9), and
-  the estate's own Kedro work, `pyforge-atlas`, is the first customer (rulings 14 and 51).
+  with a lock of its own (rulings 49 and 57). It gets no repository of its own (ruling 60), and the folder moves to the
+  foundry later, as it is (ruling 64, django-kedro:AD-56). The product stands alone from the estate's platform host
+  (ruling 31). Apache-2.0 (ruling 13). Steward carries the plan, with no tier for products (rulings 9 and 61), and the
+  estate's own Kedro work, `pyforge-atlas`, is the first customer (rulings 14 and 51).
 
 | Constraint of the Dream | Lands in |
 |---|---|
@@ -183,7 +184,7 @@ django-kedro:AD-41).
 ### Where this document differs from its neighbours
 
 This table holds the differences that are known. Its one row is on the design, version 1.2.0: this document and the
-design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.9.0, is left
+design count the same parts in different ways, so nobody has to settle it. No row on the PRD, version 1.10.0, is left
 since the operator ruled on the uses of root (ruling 52). A rule that this document has and the PRD does not name is no
 row here; the record of the staged review [lists those that the review
 found](../reviews/review-egm-staged-2026-12-24.md#the-prd-catch-up-2026-12-25).
@@ -1197,12 +1198,16 @@ releases. What each choice beat, and what it costs, is in [Alternatives consider
 - **Prevents:** A product that cannot leave the tree it grows in, and a test that passes only inside that tree.
 - **Rule:** All code lives in one folder of this repository, `src/domains/<name>/`, with its own manifest, lock (ruling
   49), tests, the definitions of its test lanes and Apache-2.0 licence (ruling 13). Nothing in it reads a path outside
-  it, and it imports nothing of the estate (django-kedro:AD-1). The folder later moves to the foundry, the estate's
-  private repository, as it is (ruling 57).
+  it, and it imports nothing of the estate (django-kedro:AD-1). The product gets no repository of its own (ruling 60).
+  The folder later moves as it is to the foundry, the estate's private repository (rulings 57 and 64). What this
+  decision shares with the estate's other products is in [steward's record of the
+  pattern](../../../../../../docs/dreams/pyforge-steward.md#2026-12-25--a-product-is-built-here-stands-alone-and-moves-as-it-is).
 - **Tests run from the installed packages:** Every test lane builds the product's packages, installs them into a clean
   environment and runs from there (ruling 57). What starts the lanes in this repository is open.
-- **Public from the first commit:** This repository is public, so the code is public from its first commit here. A
-  public repository of the product's own stays open, and the operator decides on it later (ruling 53).
+- **Public from the first commit:** This repository is public, so the code is public from its first commit here. It
+  holds the public source until the cutover, the day on which the estate's root of record moves to the foundry (ruling
+  63). Where the public source stands after that day is open, because the foundry is private. The operator decides on it
+  before the cutover.
 - **Open, the check of INV-23:** The check for names, files and credentials of the earlier concept was to run outside
   the folder, before an export, and neither the check nor its list was ever to be exported. That no longer holds as
   written. No export comes before the code is public, and the list cannot be tracked here, because this repository would
@@ -1596,6 +1601,7 @@ product; this one weighs how it is built. A reason marked *general knowledge* is
 | django-kedro:AD-55 | A backup that anyone with the file can read | It would hand over every secret | A key that someone must keep elsewhere |
 | django-kedro:AD-56 | Build in the foundry from the first code | Ruled (57): here first, in a folder that can be moved and installed by itself | The code is public from its first commit, and the check of INV-23 cannot run as it was written |
 | django-kedro:AD-56 | A folder that shares the estate's lock | Ruled (49). The folder could not move to the foundry as it is | A second lock beside the estate's one |
+| django-kedro:AD-56 | A public repository of the product's own, which gets the folder on every merge | Ruled (60): one monorepo | Where the public source stands after the cutover is open (ruling 63) |
 | django-kedro:AD-57 | Kedro's server or its service session | Ruled (32): not while Kedro calls them experimental. They run many runs in one process, and Kedro's serving guide says that it brings no isolation between them | A small runner program of the product's own |
 | django-kedro:AD-57 | A lower floor, such as Kedro 1.6 | Ruled (33). The reference project itself asks for 1.9.0 | A team on an older release waits until it is named |
 | django-kedro:AD-59 | One service account | Processes of one account can read each other's keys, and reach the Podman socket and the database files. Ruled (34): six accounts | Files and sockets with rights between accounts, and a test for them |
@@ -1930,10 +1936,13 @@ trial's result may rewrite a Story (ruling 55). That changes nothing in what may
 
 **Two hosts** (ruling 48): the estate's workstation (Ubuntu 26.04, Podman 5.7.0), and a local virtual machine of 4
 processors and 16 GB with the same system, set up by the root step. Both trials run there by hand, and their results are
-kept as files (ruling 59). The virtual machine becomes a runner of the estate's own, so that the rows of a trial repeat
-on each change, when the product's folder has a private repository. This repository is public, and a runner that a
-public repository can reach runs a stranger's code on the machine. Who runs the second machine that release Run needs at
-its end stays open. The installer and the health page call a host with SELinux untested until the containment trial has
+kept as files (ruling 59). The virtual machine is also to become a runner of the estate's own, so that the rows of a
+trial repeat on each change (ruling 48). Ruling 59 has it come when the product's folder has a private repository.
+Ruling 60 gives the product no repository of its own. The lead session reads that as changing the condition, and no
+ruling says what replaces it. The operator decides that, and until then the trials run by hand. This repository is
+public, and a runner that a public repository can reach runs a stranger's code on the machine. Who runs the second
+machine that release Run needs at its end stays open. The installer and the health page call a host with SELinux
+untested until the containment trial has
 passed on one, and nothing else waits for that. The disk that the reference run uses sets the disk size of the reference
 machine (ruling 35). Bars marked *proposed* are this document's.
 
@@ -2091,6 +2100,7 @@ django-kedro:AD-47, django-kedro:AD-51 and django-kedro:AD-56 to django-kedro:AD
 |---|---|---|---|
 | Does the product get a stronger design against a component that somebody has taken over? Ruling 41 leaves it out of the first release (django-kedro:AD-12) | No: [the list](#what-this-design-does-not-protect-against) says what is not protected | Operator, a second time | The first offer to an outside team |
 | Who runs the second machine that release Run needs at its end? Ruling 48 settles the two hosts of the trials and leaves this open | That there will be one: the load of the [load test](#gates-before-a-release) comes from a second machine. The [test design](../test-design-django-kedro-2026-12-24/test-design-qa.md#qa-infrastructure-setup-pre-implementation) says what else it is for | Steward and the operator | Release Run is done |
+| What does the estate's own runner wait for? Ruling 59 names a private repository of the product's folder, and ruling 60 gives the product no repository of its own | Nothing yet: the trials run by hand | Operator | Before the rows of a trial are to repeat on each change (ruling 48) |
 | Where does the check of INV-23 run, and where is its list kept? The code is public from its first commit here (ruling 57), and the check was to run before an export (django-kedro:AD-56) | Nothing yet | Operator and architect | The first code is committed, for the thin path or `E16` |
 | Does the estate's identity provider give this service offline access? (django-kedro:AD-43) | Yes | Steward | E05 |
 | Which DuckDB does the reference project keep? Its lock pairs Ibis 12.0.0 with DuckDB 2.0.1. Ibis 12 calls methods that DuckDB 2 removed, as read from the code of both and not run ([knowledge base](../../../../../../.claude/docs/kedro-ecosystem-knowledge-base.md)). The project's catalog has no Ibis dataset, and its semantic layer uses Ibis | Its own choice; the store does not depend on it | Keeper of the project | The reference run |

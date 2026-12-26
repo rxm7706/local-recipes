@@ -1,0 +1,44 @@
+---
+id: 10
+type: story
+title: "The estate's pipeline keeps its four reports, and people get from a figure to its run"
+parent: epic-django-kedro-keep-the-files-a-run-reads-and-writes
+covers: [DJKDRO-CAP-9, DJKDRO-CAP-11, E19-M1, E19-M2, E19-M3]
+okrs: [OKR-10, OKR-13, OKR-14]
+invariants: [INV-3, INV-19]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
+after: [4, 5, 6, 7, 9, '176.21']
+refined: false
+hitl: true
+risk: medium
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# The estate's pipeline keeps its four reports, and people get from a figure to its run
+
+## Description
+
+People of the estate look for the run behind five figures and walk the pages of the epic, once `seed_gaps` has read its four uploaded files here and left a version of each of its four reports. What they find is fixed in this Story.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a session or a walk finds a fault, and each fix made here comes with a test (this Story's part of `P1-001` and `P0-003`); `seed_gaps` reads the four uploaded files and leaves a new version of each of its four reports, with no changed line in the project's nodes or catalog; the reference harness counts, at each release, which of the 12 pipelines, nodes unchanged, write the same outputs here as on the host against the same recorded answers, and the count stands on record with the reason for each that does not (OKR-10, band proposed); a signed record of the watched sessions, with commit, date, pages and result, says whether 8 of 10 people, given a figure and a date and with no help from the person who made it, name the run behind it within 3 minutes (OKR-13, band proposed, `EXPERIENCE.md`, *Testing with Outside People*); the same record gives the minutes from five figures to the runs that made them, taken again before each release that adds a way out (OKR-14, band proposed); while the estate is the only user, what the sessions show is a finding and fails no build; in the record of each of these runs, each dataset that the run read or wrote outside the store, the class *Outside* of `django-kedro:AD-21` and an attached folder, is marked as unpinned; people walk every page of the epic by keyboard and by screen reader, on both pairs of the test design, and sign the record; the scan of those pages, in both themes, finds nothing, they work with scripts off, live updates excepted, no request leaves them for another origin and the build check on the tokens passes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-keep-the-files-a-run-reads-and-writes/epic-django-kedro-keep-the-files-a-run-reads-and-writes.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E19: Keep the files a run reads and writes, Done when
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, the rows OKR-10, OKR-13 and OKR-14 and What counts while the estate is the only user
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section Invariants, INV-3 and INV-19
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section The reference project
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, section Capability map, the row E19
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Test Coverage Plan, P0-003 and P1-001
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, section Exit Criteria, `QG-006`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/django-kedro-handoff.md, section Run: E19
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, the tokens and section Components
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Testing with Outside People, the task of the figure and the date
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, section Accessibility Floor
+
+## Notes
+
+- Unknown: the operator, with counsel, says how personal data is removed beside a record that lasts (ruling 38); the operator says who lends a Windows machine and a Mac for the screen-reader walks; steward says which accessibility scanner joins the library catalog; the keeper of the reference project says which DuckDB the project keeps beside its Ibis
