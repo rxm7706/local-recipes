@@ -3172,7 +3172,7 @@
    "src/shared/packages/pyforge-marshal/tests/meta/test_p03_detect_is_pure.py": "93f57024d913261b96bd86ab501bdfb24f89bff9",
    "src/shared/packages/pyforge-marshal/tests/meta/test_p07_no_hash_comparison_in_apply.py": "2afeabe6a06f16b1c487266d68c2c1b1886551ed",
    "src/shared/packages/pyforge-marshal/tests/meta/test_planning_graph_skill_contract.py": "f19f3645d6b6f36a56584a1f50a67988c314c70b",
-   "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py": "932e084f559913a101144c92041075dcde87c36c",
+   "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py": "7fb3cb5b5334fb8861934ba5b6cdcf609385c07b",
    "src/shared/packages/pyforge-marshal/tests/meta/test_probe_json_contract.py": "0e07f26775f1fe01d5ff15d5ddd257e25527f158",
    "src/shared/packages/pyforge-marshal/tests/meta/test_public_contract.py": "2b2d574ceab60ca2b7930fa26241393cc92301b1",
    "src/shared/packages/pyforge-marshal/tests/meta/test_publisher_single_importer.py": "e8a4e1eb86e7918ba4406df37f8391af3b78a2de",
@@ -3462,7 +3462,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/test_worktree_checkpoint.py": "0846aec73260e5d4967eaa8fc073de88a71c6aa5",
    "tests/scripts/test_tea_playwright_check.py": "f9ade4441b625b74b2a8bb53145646184b42ac6f"
   },
-  "memlog": "8ffdac8fd2fe948923afe806e8ac9941eb9b8ea0"
+  "memlog": "4a0bdd2f9fad9f0cf304d88c435ad67c47fb6dee"
  },
  "marshal/pyforge-testing-charter": {
   "files": {

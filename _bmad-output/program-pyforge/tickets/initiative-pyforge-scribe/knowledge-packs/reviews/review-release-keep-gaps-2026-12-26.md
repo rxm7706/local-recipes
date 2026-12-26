@@ -31,8 +31,7 @@ follow as they wrote them, but for one spine citation given its qualified form. 
 | `345de028` | 2 | Fixed: the test design and Story 70.1 name what `gate-release` reads |
 | `345de028` | 3 | Fixed: Stories 69.1 and 56.4 name their workflow files |
 
-No further check read the last three fixes. After them, the full gate reds a policy glob with no tracked file, so
-marshal's test lists the two planned paths until Story 69.1 makes them.
+No further check read the last three fixes.
 
 ## Review of commit f5f489b1 (knowledge packs, release Keep, gaps before building)
 
