@@ -2,7 +2,7 @@
 # Personal overrides go in bmad-agent-architect.user.toml (gitignored).
 #
 # The Architect records the architecture decisions, so the rule on Constraints (marshal
-# Story 108.1, CHNSTN-CAP-5 as amended 2026-10-26) is the agent's persistent fact
+# Story 108.1, CHNSTN-CAP-5) is the agent's persistent fact
 # (STEWRD-CAP-192). Its row is in docs/governance/bmad-override-dispositions.toml.
 
 [agent]

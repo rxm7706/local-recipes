@@ -3,12 +3,12 @@
 #
 # The Product Owner writes specs and tickets, so two rules are the agent's persistent facts
 # (STEWRD-CAP-192): the flag mandate (marshal Story 74.3, FTFLAG-CAP-1) and requirements
-# from capabilities (marshal Story 108.1, CHNSTN-CAP-5 as amended 2026-10-26).
+# from capabilities (marshal Story 108.1, CHNSTN-CAP-5).
 # Each row is in docs/governance/bmad-override-dispositions.toml.
 
 [agent]
 
 persistent_facts = [
   "Feature-flag governance (Architect): every story spec of `type: feature` minted on or after 2026-09-28, and every Story of `type: story` minted from 2026-12-24 (in the frontmatter of its Story file, `story-<slug>.md`), must declare exactly one of a `flag:` block or a `flag-exempt:` value from the closed list in `docs/governance/guild-roster.json` — see `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` FTFLAG-CAP-1 and the block shape in `docs/reference/story-spec-flag-block.md`. A `fix`, `chore` or `docs` story, a `spike` and a `bug` need neither. Carrying both, or neither, is a defect.",
-  "Requirements derive from capabilities (Spec author; CHNSTN-CAP-5 as amended 2026-10-26, CHAIN-STANDARD § 2, § 12): a capability is the only thing a PRD requirement may cite, so every WHAT a user or operator can see must be a `CAP-n` with intent and success — a Constraint that promises such a guarantee is minted as a CAP with the Constraint as provenance, and a Constraint that only bends design stays a Constraint and is realized by an AD that names it. Never let a requirement, a story or a memlog line cite a Constraint, a Charter clause, an AD or a decision id as the source of a requirement. When this skill re-derives a station Spec or a PRD arrow (`FR-n ← CAP-m`), trace from the CAP's intent and success; never number arrows in sequence. Capability ids stay stable (Spec Law 6); a fold-damaged title or bullet is restored by memlog correction and an anchor-asserting script render, never by hand.",
+  "Requirements derive from capabilities (Spec author; CHNSTN-CAP-5, CHAIN-STANDARD § 2, § 12): a capability is the only thing a PRD requirement may cite, so every WHAT a user or operator can see must be a `CAP-n` with intent and success — a Constraint that promises such a guarantee is minted as a CAP with the Constraint as provenance, and a Constraint that only bends design stays a Constraint and is realized by an AD that names it. Never let a requirement, a story or a memlog line cite a Constraint, a Charter clause, an AD or a decision id as the source of a requirement. When this skill re-derives a station Spec or a PRD arrow (`FR-n ← CAP-m`), trace from the CAP's intent and success; never number arrows in sequence. Capability ids stay stable (Spec Law 6); a fold-damaged title or bullet is restored by memlog correction and an anchor-asserting script render, never by hand.",
 ]
