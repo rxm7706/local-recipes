@@ -1252,16 +1252,16 @@ covers = ["STEWRD-CAP-214", "STEWRD-REQ-82", "STEWRD-REQ-83", "STEWRD-REQ-84", "
 
 [[epic]]
 id = 174
-slug = "epic-django-kedro-the-trials-before-the-run-stage"
-title = "The trials before the Run stage (django-kedro; DJKDRO-CAP-1)"
+slug = "epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage"
+title = "The trials before the Run stage (pyforge-pipeline-workbench; DJKDRO-CAP-1)"
 description = "The thin path, the smallest code that does what the design says, goes through the containment trial and the reference run, and each row reads pass or fail."
 covers = ["DJKDRO-CAP-1"]
 okrs = ["OKR-5", "OKR-10"]
 
 [[epic]]
 id = 175
-slug = "epic-django-kedro-bring-the-service-up-and-sign-in"
-title = "Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)"
+slug = "epic-pyforge-pipeline-workbench-bring-the-service-up-and-sign-in"
+title = "Bring the service up and sign in (pyforge-pipeline-workbench E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)"
 description = "An engineer runs one command on one Linux machine, signs in as the first administrator, the only account until E05, and registers a project by its repository address and directory."
 covers = ["DJKDRO-CAP-2", "DJKDRO-CAP-3", "DJKDRO-CAP-4", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-12"]
 okrs = ["OKR-1"]
@@ -1269,8 +1269,8 @@ after = [{ epic = 174, needs = "every row of the containment trial and the refer
 
 [[epic]]
 id = 177
-slug = "epic-django-kedro-record-a-run-started-elsewhere"
-title = "Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-record-a-run-started-elsewhere"
+title = "Record a run started elsewhere (pyforge-pipeline-workbench E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A run started from a terminal, an agent's tool, a scheduled job or an orchestrator reports itself through a hook and stands in the same list as the others, marked as reported."
 covers = ["DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-11", "OKR-13"]
@@ -1278,8 +1278,8 @@ after = [{ epic = 175, needs = "the first administrator's sign-in and a register
 
 [[epic]]
 id = 176
-slug = "epic-django-kedro-run-a-pipeline-from-a-page"
-title = "Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-run-a-pipeline-from-a-page"
+title = "Run a pipeline from a page (pyforge-pipeline-workbench E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A person picks a pipeline and a commit of a registered project and gets a run in a container of its own, with a stored log, a run record and a true end state."
 covers = ["DJKDRO-CAP-5", "DJKDRO-CAP-6", "DJKDRO-CAP-7", "DJKDRO-CAP-8", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-1", "OKR-5", "OKR-10", "OKR-13"]
@@ -1287,8 +1287,8 @@ after = [{ epic = 174, needs = "a passed containment trial and the first measure
 
 [[epic]]
 id = 178
-slug = "epic-django-kedro-keep-the-files-a-run-reads-and-writes"
-title = "Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-keep-the-files-a-run-reads-and-writes"
+title = "Keep the files a run reads and writes (pyforge-pipeline-workbench E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "The ledger opens with files: a run finds the right version of a kept file at its usual path, and what it writes becomes a new version that names the run that made it."
 covers = ["DJKDRO-CAP-9", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 okrs = ["OKR-10", "OKR-13", "OKR-14"]
@@ -1310,239 +1310,239 @@ covers = ["STEWRD-REQ-88", "STEWRD-CAP-167"]
 
 [[epic]]
 id = 181
-slug = "epic-the-estate-knows-the-knowledge-packs"
+slug = "epic-the-estate-knows-the-pyforge-knowledge-packs"
 title = "The estate knows the knowledge packs (STEWRD-CAP-216)"
 description = "Minted 2026-12-25 from the station Dream's entry of that date, \"The estate's skill list, its CI lanes and its refresh procedure know the knowledge packs\"."
 covers = ["STEWRD-CAP-216", "STEWRD-REQ-89"]
 
 [[epic]]
 id = 182
-slug = "epic-django-kedro-watch-a-run-as-it-happens"
-title = "Watch a run as it happens (django-kedro E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)"
+slug = "epic-pyforge-pipeline-workbench-watch-a-run-as-it-happens"
+title = "Watch a run as it happens (pyforge-pipeline-workbench E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)"
 description = "Everyone allowed to see a run watches its nodes change state on the pipeline's graph beside its log, during the run and after it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-13"]
 after = [{ epic = 174, needs = "182.7 waits on 174.9; 182.9 waits on 174.14" }, { epic = 175, needs = "182.12 waits on 175.9" }, { epic = 176, needs = "182.4 waits on 176.4; 182.4 waits on 176.9; 182.4 waits on 176.10; 182.7 waits on 176.11; 182.9 waits on 176.16" }, { epic = 178, needs = "182.1 waits on 178.16" }]
 
 [[epic]]
 id = 183
-slug = "epic-django-kedro-start-a-run-from-a-typed-form"
-title = "Start a run from a typed form (django-kedro E03; DJKDRO-CAP-3, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-14)"
+slug = "epic-pyforge-pipeline-workbench-start-a-run-from-a-typed-form"
+title = "Start a run from a typed form (pyforge-pipeline-workbench E03; DJKDRO-CAP-3, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-14)"
 description = "A person who writes no YAML sees every project they may see, starts a run with changed parameters from a form, and finds past runs."
 covers = ["DJKDRO-CAP-3", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-14"]
 after = [{ epic = 174, needs = "183.3 waits on 174.15" }, { epic = 176, needs = "183.1 waits on 176.3; 183.3 waits on 176.3" }, { epic = 177, needs = "183.2 waits on 177.5; 183.7 waits on 177.3" }, { epic = 178, needs = "183.10 waits on 178.1; 183.10 waits on 178.3" }, { epic = 182, needs = "183.1 waits on 182.2; 183.2 waits on 182.7; 183.7 waits on 182.9; 183.11 waits on 182.12" }]
 
 [[epic]]
 id = 184
-slug = "epic-django-kedro-use-a-project-s-secrets"
-title = "Use a project's secrets (django-kedro E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)"
+slug = "epic-pyforge-pipeline-workbench-use-a-project-s-secrets"
+title = "Use a project's secrets (pyforge-pipeline-workbench E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)"
 description = "A project owner saves the credential that fetches a private repository and those that its pipelines need, a run gets them, and nobody can read one back."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-15"]
 after = [{ epic = 176, needs = "184.1 waits on 176.2; 184.2 waits on 176.1; 184.5 waits on 176.5; 184.6 waits on 176.17; 184.7 waits on 176.21" }, { epic = 182, needs = "184.1 waits on 182.2; 184.3 waits on 182.9; 184.4 waits on 182.7; 184.7 waits on 182.9" }]
 
 [[epic]]
 id = 185
-slug = "epic-django-kedro-start-a-pipeline-on-a-timer"
-title = "Start a pipeline on a timer (django-kedro E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)"
+slug = "epic-pyforge-pipeline-workbench-start-a-pipeline-on-a-timer"
+title = "Start a pipeline on a timer (pyforge-pipeline-workbench E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)"
 description = "A project owner gives a pipeline one schedule in words, and it requests the same run each time with the rights its setter holds at that moment."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-16"]
 after = [{ epic = 176, needs = "185.4 waits on 176.2" }, { epic = 177, needs = "185.7 waits on 177.10" }, { epic = 182, needs = "185.1 waits on 182.2" }, { epic = 183, needs = "185.1 waits on 183.4; 185.1 waits on 183.5; 185.1 waits on 183.6; 185.1 waits on 183.7; 185.4 waits on 183.7" }]
 
 [[epic]]
 id = 186
-slug = "epic-django-kedro-upgrade-back-up-and-restore"
-title = "Upgrade, back up and restore (django-kedro E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)"
+slug = "epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore"
+title = "Upgrade, back up and restore (pyforge-pipeline-workbench E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)"
 description = "An administrator upgrades the service, backs it up and restores it, and sees its health, its disk and its own figures on one page."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-17"]
 after = [{ epic = 174, needs = "186.3 waits on 174.9" }, { epic = 175, needs = "186.1 waits on 175.9; 186.6 waits on 175.9" }, { epic = 176, needs = "186.4 waits on 176.10; 186.8 waits on 176.5" }, { epic = 178, needs = "186.1 waits on 178.1" }, { epic = 182, needs = "186.1 waits on 182.2; 186.6 waits on 182.2; 186.8 waits on 182.12; 186.12 waits on 182.13" }, { epic = 183, needs = "186.12 waits on 183.10; 186.12 waits on 183.11; 186.12 waits on 183.5; 186.12 waits on 183.8; 186.12 waits on 183.9" }, { epic = 184, needs = "186.12 waits on 184.4; 186.12 waits on 184.6" }, { epic = 185, needs = "186.12 waits on 185.4; 186.12 waits on 185.5; 186.12 waits on 185.6" }]
 
 [[epic]]
 id = 187
-slug = "epic-django-kedro-keep-every-dataset-version"
-title = "Keep every dataset version (django-kedro E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)"
+slug = "epic-pyforge-pipeline-workbench-keep-every-dataset-version"
+title = "Keep every dataset version (pyforge-pipeline-workbench E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)"
 description = "A dataset that a project sends to the store gets its rows kept in PostgreSQL, one version for each run, and a project loads any past version it kept."
 covers = ["DJKDRO-CAP-6", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-18"]
 after = [{ epic = 174, needs = "187.2 waits on 174.11; 187.2 waits on 174.18; 187.2 waits on 174.21; 187.10 waits on 174.17" }, { epic = 175, needs = "187.18 waits on 175.13" }, { epic = 176, needs = "187.17 waits on 176.11" }, { epic = 177, needs = "187.18 waits on 177.3" }, { epic = 178, needs = "187.2 waits on 178.1; 187.8 waits on 178.3; 187.10 waits on 178.2; 187.12 waits on 178.4; 187.14 waits on 178.8; 187.19 waits on 178.9" }, { epic = 186, needs = "187.1 waits on 186.12" }]
 
 [[epic]]
 id = 188
-slug = "epic-django-kedro-give-each-person-the-access-they-need"
-title = "Give each person the access they need (django-kedro E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)"
+slug = "epic-pyforge-pipeline-workbench-give-each-person-the-access-they-need"
+title = "Give each person the access they need (pyforge-pipeline-workbench E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)"
 description = "An administrator connects the team's identity provider, a project owner decides who may see, run and manage a project, and a person who leaves a group at the provider loses the access."
 covers = ["DJKDRO-CAP-3", "DJKDRO-CAP-4", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-19", "DJKDRO-CAP-40"]
 after = [{ epic = 175, needs = "188.2 waits on 175.3; 188.2 waits on 175.4; 188.3 waits on 175.8; 188.3 waits on 175.11; 188.4 waits on 175.7; 188.5 waits on 175.3; 188.9 waits on 175.13; 188.11 waits on 175.13" }, { epic = 176, needs = "188.11 waits on 176.7; 188.12 waits on 176.2; 188.12 waits on 176.6; 188.13 waits on 176.17" }, { epic = 177, needs = "188.9 waits on 177.1" }, { epic = 187, needs = "188.1 waits on 187.1; 188.2 waits on 187.4; 188.10 waits on 187.19" }]
 
 [[epic]]
 id = 189
-slug = "epic-django-kedro-replay-a-run-and-see-what-changed"
-title = "Replay a run and see what changed (django-kedro E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)"
+slug = "epic-pyforge-pipeline-workbench-replay-a-run-and-see-what-changed"
+title = "Replay a run and see what changed (pyforge-pipeline-workbench E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)"
 description = "A person starts a finished run again with the same ingredients, where they are still kept, and sees which outputs match; the same comparison works for any two runs."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-20"]
 after = [{ epic = 174, needs = "189.9 waits on 174.27" }, { epic = 176, needs = "189.1 waits on 176.5; 189.2 waits on 176.5; 189.2 waits on 176.16; 189.9 waits on 176.21" }, { epic = 178, needs = "189.1 waits on 178.7; 189.3 waits on 178.8; 189.4 waits on 178.7" }, { epic = 187, needs = "189.1 waits on 187.4; 189.2 waits on 187.10; 189.3 waits on 187.15; 189.5 waits on 187.12; 189.5 waits on 187.14; 189.6 waits on 187.9" }, { epic = 188, needs = "189.2 waits on 188.3; 189.3 waits on 188.13" }]
 
 [[epic]]
 id = 190
-slug = "epic-django-kedro-see-and-switch-the-parts"
-title = "See and switch the parts (django-kedro E17; DJKDRO-CAP-10, DJKDRO-CAP-21)"
+slug = "epic-pyforge-pipeline-workbench-see-and-switch-the-parts"
+title = "See and switch the parts (pyforge-pipeline-workbench E17; DJKDRO-CAP-10, DJKDRO-CAP-21)"
 description = "Each of the six extension points is one clear seam with a flag for each part, and an administrator lists the parts and turns one on or off on the command line."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-21"]
 after = [{ epic = 175, needs = "190.1 waits on 175.1; 190.3 waits on 175.1" }, { epic = 178, needs = "190.7 waits on 178.11" }, { epic = 187, needs = "190.1 waits on 187.1; 190.1 waits on 187.5; 190.2 waits on 187.7; 190.2 waits on 187.9; 190.6 waits on 187.8; 190.7 waits on 187.5; 190.7 waits on 187.6; 190.7 waits on 187.7; 190.7 waits on 187.8; 190.7 waits on 187.9; 190.7 waits on 187.10; 190.7 waits on 187.11; 190.7 waits on 187.12; 190.7 waits on 187.13; 190.7 waits on 187.14; 190.7 waits on 187.15; 190.7 waits on 187.16; 190.7 waits on 187.17; 190.7 waits on 187.18; 190.7 waits on 187.19" }, { epic = 188, needs = "190.6 waits on 188.8; 190.7 waits on 188.2; 190.7 waits on 188.3; 190.7 waits on 188.4; 190.7 waits on 188.5; 190.7 waits on 188.6; 190.7 waits on 188.7; 190.7 waits on 188.8; 190.7 waits on 188.9; 190.7 waits on 188.10; 190.7 waits on 188.11; 190.7 waits on 188.12; 190.7 waits on 188.13" }, { epic = 189, needs = "190.6 waits on 189.7; 190.7 waits on 189.1; 190.7 waits on 189.2; 190.7 waits on 189.3; 190.7 waits on 189.4; 190.7 waits on 189.5; 190.7 waits on 189.6; 190.7 waits on 189.7; 190.7 waits on 189.8" }]
 
 [[epic]]
 id = 191
-slug = "epic-django-kedro-export-a-run-as-evidence"
-title = "Export a run as evidence (django-kedro E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)"
+slug = "epic-pyforge-pipeline-workbench-export-a-run-as-evidence"
+title = "Export a run as evidence (pyforge-pipeline-workbench E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)"
 description = "A reviewer exports one signed file that says who asked, what ran, what it read and wrote and what changed, and another machine checks it."
 covers = ["DJKDRO-CAP-4", "DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-22"]
 after = [{ epic = 190, needs = "191.1 waits on 190.7" }]
 
 [[epic]]
 id = 192
-slug = "epic-django-kedro-install-on-one-machine-with-or-without-the-internet"
-title = "Install on one machine, with or without the internet (django-kedro E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)"
+slug = "epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet"
+title = "Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)"
 description = "A release is one signed archive that a stranger can check, install and run, with its guides, on a machine with or without the internet."
 covers = ["DJKDRO-CAP-7", "DJKDRO-CAP-10", "DJKDRO-CAP-23"]
 after = [{ epic = 174, needs = "192.4 waits on 174.14; 192.6 waits on 174.14" }, { epic = 175, needs = "192.1 waits on 175.9" }, { epic = 176, needs = "192.6 waits on 176.6" }, { epic = 178, needs = "192.11 waits on 178.11" }, { epic = 191, needs = "192.1 waits on 191.1; 192.4 waits on 191.1; 192.6 waits on 191.1; 192.8 waits on 191.7; 192.11 waits on 191.12; 192.11 waits on 191.13" }]
 
 [[epic]]
 id = 193
-slug = "epic-django-kedro-approve-a-run-before-it-starts"
-title = "Approve a run before it starts (django-kedro E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)"
+slug = "epic-pyforge-pipeline-workbench-approve-a-run-before-it-starts"
+title = "Approve a run before it starts (pyforge-pipeline-workbench E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)"
 description = "A project owner decides which runs wait for approval, and an approver sees what will run and what differs before saying yes."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-22", "DJKDRO-CAP-24"]
 after = [{ epic = 191, needs = "193.8 waits on 191.5; 193.8 waits on 191.8" }, { epic = 192, needs = "193.1 waits on 192.11" }]
 
 [[epic]]
 id = 194
-slug = "epic-django-kedro-let-an-agent-work-through-the-same-door"
-title = "Let an agent work through the same door (django-kedro E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)"
+slug = "epic-pyforge-pipeline-workbench-let-an-agent-work-through-the-same-door"
+title = "Let an agent work through the same door (pyforge-pipeline-workbench E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)"
 description = "An agent that acts for a named person lists pipelines, requests a run, waits for a person's approval, comes back to it and compares results, through the agent door."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-21", "DJKDRO-CAP-24", "DJKDRO-CAP-25"]
 after = [{ epic = 193, needs = "194.1 waits on 193.1; 194.1 waits on 193.3; 194.4 waits on 193.3; 194.4 waits on 193.5" }]
 
 [[epic]]
 id = 195
-slug = "epic-django-kedro-take-a-run-away-as-a-workbook-or-a-deck"
-title = "Take a run away as a workbook or a deck (django-kedro E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-take-a-run-away-as-a-workbook-or-a-deck"
+title = "Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A person takes a run, a comparison or a dataset version away as a workbook, a slide deck or a Markdown deck that prints where its figures came from."
 covers = ["DJKDRO-CAP-26", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 after = [{ epic = 193, needs = "195.1 waits on 193.10" }, { epic = 194, needs = "195.1 waits on 194.10; 195.1 waits on 194.12" }]
 
 [[epic]]
 id = 196
-slug = "epic-django-kedro-read-a-project-page-that-nobody-wrote"
-title = "Read a project page that nobody wrote (django-kedro E28; DJKDRO-CAP-27, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-read-a-project-page-that-nobody-wrote"
+title = "Read a project page that nobody wrote (pyforge-pipeline-workbench E28; DJKDRO-CAP-27, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "Every project has a page, read from stored facts when someone opens it, with its pipelines, parameters, datasets and columns and how each has changed."
 covers = ["DJKDRO-CAP-27", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 after = [{ epic = 195, needs = "196.1 waits on 195.1" }]
 
 [[epic]]
 id = 197
-slug = "epic-django-kedro-walk-from-a-figure-back-to-its-sources"
-title = "Walk from a figure back to its sources (django-kedro E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-walk-from-a-figure-back-to-its-sources"
+title = "Walk from a figure back to its sources (pyforge-pipeline-workbench E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "From a dataset version a person walks back to the first inputs and forward to what used it, across projects, and the same path goes to a metadata catalogue as OpenLineage events."
 covers = ["DJKDRO-CAP-28", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 after = [{ epic = 195, needs = "197.1 waits on 195.1" }]
 
 [[epic]]
 id = 198
-slug = "epic-django-kedro-open-a-dashboard-as-a-signed-in-person"
-title = "Open a dashboard as a signed-in person (django-kedro E25; DJKDRO-CAP-29, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+slug = "epic-pyforge-pipeline-workbench-open-a-dashboard-as-a-signed-in-person"
+title = "Open a dashboard as a signed-in person (pyforge-pipeline-workbench E25; DJKDRO-CAP-29, DJKDRO-CAP-10, DJKDRO-CAP-11)"
 description = "A person opens a project's Vizro dashboard from a run or a version, already signed in, reads which versions it shows and follows a link back; the core never depends on Vizro."
 covers = ["DJKDRO-CAP-29", "DJKDRO-CAP-10", "DJKDRO-CAP-11"]
 after = [{ epic = 195, needs = "198.1 waits on 195.1; 198.2 waits on 195.1" }]
 
 [[epic]]
 id = 199
-slug = "epic-django-kedro-let-one-agent-write-run-and-show"
-title = "Let one agent write, run and show (django-kedro E26; DJKDRO-CAP-30, DJKDRO-CAP-10)"
+slug = "epic-pyforge-pipeline-workbench-let-one-agent-write-run-and-show"
+title = "Let one agent write, run and show (pyforge-pipeline-workbench E26; DJKDRO-CAP-30, DJKDRO-CAP-10)"
 description = "A project carries the settings that put Kedro's and Vizro's agent tools beside the agent door, so that one agent writes a pipeline, asks for a run, waits for a person and shows the result."
 covers = ["DJKDRO-CAP-30", "DJKDRO-CAP-10"]
 after = [{ epic = 195, needs = "199.1 waits on 195.1" }, { epic = 198, needs = "199.3 waits on 198.7; 199.4 waits on 198.8" }]
 
 [[epic]]
 id = 200
-slug = "epic-django-kedro-learn-the-product-from-a-public-site"
-title = "Learn the product from a public site (django-kedro E33; DJKDRO-CAP-39)"
+slug = "epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site"
+title = "Learn the product from a public site (pyforge-pipeline-workbench E33; DJKDRO-CAP-39)"
 description = "A person or an agent who has never seen PyForge Pipeline Workbench reads at one public address what it does and does not do, how to install and operate it, and what isolation does not protect against."
 covers = ["DJKDRO-CAP-39"]
 after = [{ epic = 195, needs = "200.1 waits on 195.1" }]
 
 [[epic]]
 id = 201
-slug = "epic-django-kedro-run-a-pipeline-that-keeps-no-data"
-title = "Run a pipeline that keeps no data (django-kedro E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)"
+slug = "epic-pyforge-pipeline-workbench-run-a-pipeline-that-keeps-no-data"
+title = "Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)"
 description = "A pipeline marked as one that keeps no data reads its sources, works in a lake that lives only as long as its session, ends in a dashboard or a file, and leaves code, settings and a receipt."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-31"]
 after = [{ epic = 192, needs = "201.1 waits on 192.11" }, { epic = 195, needs = "201.4 waits on 195.2; 201.10 waits on 195.2; 201.11 waits on 195.2" }, { epic = 198, needs = "201.4 waits on 198.1; 201.10 waits on 198.4" }]
 
 [[epic]]
 id = 202
-slug = "epic-django-kedro-run-a-pipeline-in-dagster"
-title = "Run a pipeline in Dagster (django-kedro E23; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
+slug = "epic-pyforge-pipeline-workbench-run-a-pipeline-in-dagster"
+title = "Run a pipeline in Dagster (pyforge-pipeline-workbench E23; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
 description = "A project owner picks Dagster as the place where the project's runs execute: the product checks and fixes each request, Dagster executes the whole run, the hook reports it, and the record names what Dagster does not give."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-32"]
 after = [{ epic = 192, needs = "202.1 waits on 192.11" }, { epic = 193, needs = "202.4 waits on 193.3" }, { epic = 194, needs = "202.2 waits on 194.8" }, { epic = 201, needs = "202.4 waits on 201.3" }]
 
 [[epic]]
 id = 203
-slug = "epic-django-kedro-run-a-pipeline-in-airflow"
-title = "Run a pipeline in Airflow (django-kedro E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
+slug = "epic-pyforge-pipeline-workbench-run-a-pipeline-in-airflow"
+title = "Run a pipeline in Airflow (pyforge-pipeline-workbench E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
 description = "A team on Airflow 3 picks Airflow as the place where a project's runs execute, with the same hand-over, record and timers as on Dagster."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-32"]
 after = [{ epic = 202, needs = "203.1 waits on 202.4; 203.2 waits on 202.5; 203.3 waits on 202.6; 203.3 waits on 202.8" }]
 
 [[epic]]
 id = 204
-slug = "epic-django-kedro-keep-large-datasets-in-ducklake"
-title = "Keep large datasets in DuckLake (django-kedro E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)"
+slug = "epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake"
+title = "Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)"
 description = "A project owner moves a dataset that is too large for JSONB to DuckLake, with the data in Parquet files and the catalog in PostgreSQL, under the same ledger and grants."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-33"]
 after = [{ epic = 192, needs = "204.1 waits on 192.11" }, { epic = 201, needs = "204.2 waits on 201.2" }]
 
 [[epic]]
 id = 205
-slug = "epic-django-kedro-read-the-ledger-from-reporting-tools"
-title = "Read the ledger from reporting tools (django-kedro E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)"
+slug = "epic-pyforge-pipeline-workbench-read-the-ledger-from-reporting-tools"
+title = "Read the ledger from reporting tools (pyforge-pipeline-workbench E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)"
 description = "An analyst's reporting tool reads a published dataset as an ordinary typed view, through a database role that sees published views and nothing else."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-34"]
 after = [{ epic = 204, needs = "205.1 waits on 204.1" }]
 
 [[epic]]
 id = 206
-slug = "epic-django-kedro-say-what-the-data-means"
-title = "Say what the data means (django-kedro E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)"
+slug = "epic-pyforge-pipeline-workbench-say-what-the-data-means"
+title = "Say what the data means (pyforge-pipeline-workbench E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)"
 description = "A dataset and its columns get an owner, a description and a classification, the team gets a glossary, and what an agent proposes stays a proposal until a person accepts it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-35"]
 after = [{ epic = 194, needs = "206.3 waits on 194.3; 206.6 waits on 194.10" }, { epic = 195, needs = "206.2 waits on 195.6; 206.2 waits on 195.7" }, { epic = 196, needs = "206.1 waits on 196.3" }, { epic = 204, needs = "206.1 waits on 204.1" }]
 
 [[epic]]
 id = 207
-slug = "epic-django-kedro-install-on-a-cluster"
-title = "Install on a cluster (django-kedro E11; DJKDRO-CAP-10, DJKDRO-CAP-36)"
+slug = "epic-pyforge-pipeline-workbench-install-on-a-cluster"
+title = "Install on a cluster (pyforge-pipeline-workbench E11; DJKDRO-CAP-10, DJKDRO-CAP-36)"
 description = "A platform engineer installs the service on Kubernetes from one chart, with an existing database and identity provider, and runs spread over the cluster's machines."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-36"]
 after = [{ epic = 204, needs = "207.1 waits on 204.1" }]
 
 [[epic]]
 id = 208
-slug = "epic-django-kedro-add-a-part-that-someone-else-wrote"
-title = "Add a part that someone else wrote (django-kedro E32; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-37)"
+slug = "epic-pyforge-pipeline-workbench-add-a-part-that-someone-else-wrote"
+title = "Add a part that someone else wrote (pyforge-pipeline-workbench E32; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-37)"
 description = "A developer outside the product writes a part as an installable package, tests it with the product's own suite, and an administrator lists it."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-37"]
 after = [{ epic = 194, needs = "208.2 waits on 194.8" }, { epic = 204, needs = "208.1 waits on 204.1" }]
 
 [[epic]]
 id = 209
-slug = "epic-django-kedro-start-a-project-from-a-template"
-title = "Start a project from a template (django-kedro E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)"
+slug = "epic-pyforge-pipeline-workbench-start-a-project-from-a-template"
+title = "Start a project from a template (pyforge-pipeline-workbench E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)"
 description = "A person picks a template, answers a few questions and gets a pull request with a project that runs."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-11", "DJKDRO-CAP-38"]
 after = [{ epic = 192, needs = "209.1 waits on 192.11" }]
 
 [[epic]]
 id = 210
-slug = "epic-django-kedro-keep-projects-current-with-their-template"
-title = "Keep projects current with their template (django-kedro E14; DJKDRO-CAP-10, DJKDRO-CAP-38)"
+slug = "epic-pyforge-pipeline-workbench-keep-projects-current-with-their-template"
+title = "Keep projects current with their template (pyforge-pipeline-workbench E14; DJKDRO-CAP-10, DJKDRO-CAP-38)"
 description = "When a template changes, each project made from it gets a pull request with the difference, which keeps the project's own edits."
 covers = ["DJKDRO-CAP-10", "DJKDRO-CAP-38"]
 after = [{ epic = 209, needs = "210.1 waits on 209.3; 210.2 waits on 209.4" }]

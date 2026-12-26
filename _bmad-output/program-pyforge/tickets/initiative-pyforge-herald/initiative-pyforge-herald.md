@@ -93,11 +93,11 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-REQ-62 (FR-17.2): The dossier measurer and the fleet board shall count statuses from the ticket tree, never counting `built` or `dropped` stories as done ← HERALD-CAP-46, HERALD-CAP-60
 - HERALD-REQ-63 (FR-17.3): The `deck-facts` and `deck-currency` scripts shall read each station's story, epic and capability counts from the ticket tree ← HERALD-CAP-15, HERALD-CAP-66
 - HERALD-REQ-64 (FR-17.4): Herald's contract test shall find `contract.md` in herald's initiative folder through the one store-path resolver, and fail naming the path when it is absent ← HERALD-CAP-62
-- HERALD-REQ-65 (FR-18.1): The `deck-facts` script shall write the `django-kedro` ledger from tracked files: the Dream's status, the unit's capability lines by marker and its own epics ← HERALD-CAP-68
-- HERALD-REQ-66 (FR-18.2): The `django-kedro` deck shall tell a reader what the product is for and what of it exists today, every figure a marked fact ← HERALD-CAP-68
-- HERALD-REQ-67 (FR-18.3): The `django-kedro` poster shall meet each floor of `infographic-standard.md`, with the Infographic Deck derived from it ← HERALD-CAP-68
-- HERALD-REQ-68 (FR-18.4): The `deck-export` script shall write the product's ledger rows into the `django-kedro` summary and Marp sources, and derive the export set from those sources ← HERALD-CAP-68
-- HERALD-REQ-69 (FR-18.5): Two docs pages and one dossier entry shall explain the `django-kedro` product, how to read its plan and how far it has come ← HERALD-CAP-68
+- HERALD-REQ-65 (FR-18.1): The `deck-facts` script shall write the `pyforge-pipeline-workbench` ledger from tracked files: the Dream's status, the unit's capability lines by marker and its own epics ← HERALD-CAP-68
+- HERALD-REQ-66 (FR-18.2): The `pyforge-pipeline-workbench` deck shall tell a reader what the product is for and what of it exists today, every figure a marked fact ← HERALD-CAP-68
+- HERALD-REQ-67 (FR-18.3): The `pyforge-pipeline-workbench` poster shall meet each floor of `infographic-standard.md`, with the Infographic Deck derived from it ← HERALD-CAP-68
+- HERALD-REQ-68 (FR-18.4): The `deck-export` script shall write the product's ledger rows into the `pyforge-pipeline-workbench` summary and Marp sources, and derive the export set from those sources ← HERALD-CAP-68
+- HERALD-REQ-69 (FR-18.5): Two docs pages and one dossier entry shall explain the `pyforge-pipeline-workbench` product, how to read its plan and how far it has come ← HERALD-CAP-68
 - HERALD-CAP-1: An operator shall turn a Dream into a designed deck in the repository, every deck source tracked under `presentations/<slug>/`.
 - HERALD-CAP-2: Herald shall announce what shipped from the ticket tree and the run journals, never hand-written, so every release notable traces to its story.
 - HERALD-CAP-3: Herald shall draw every surface it produces, decks, infographics and the Guildhall, on one design vocabulary, so a reader recognizes the factory's work across formats.
@@ -165,7 +165,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-65: Every output herald keeps current shall say what the tree is on the day it was last refreshed, and nothing about earlier states of it.
 - HERALD-CAP-66: Herald shall keep its outputs current through two acts: the structural currency check `scripts/deck_currency.py` and the refresh run.
 - HERALD-CAP-67: A reader shall see and download any version of a deck's outputs that the repository ever held, with git as the history.
-- HERALD-CAP-68: A reader shall learn what the `django-kedro` product is, and how far it has come, from its deck, poster, summary and docs pages.
+- HERALD-CAP-68: A reader shall learn what the `pyforge-pipeline-workbench` product is, and how far it has come, from its deck, poster, summary and docs pages.
 
 ## Constraints
 

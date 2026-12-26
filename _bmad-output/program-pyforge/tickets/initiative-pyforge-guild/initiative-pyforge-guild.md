@@ -82,7 +82,7 @@ Each station reads its shared rules from one initiative of the program.
 - No station's floor drops as a side effect. The 80/70 defaults are `spec-pyforge-testing-charter` TEST-CAP-4's, not this effort's to renegotiate.
 - The AD-3/AD-4 import-linter contract is amended deliberately, with reasoning, or not at all.
 - Marshal's verdict lattice is out of scope — the investigation cleared it.
-- **One tree, one provider, no egress** (canopy:AD-11). No flagd daemon, no hosted service, no second format. A product that stands alone is outside the one tree: it is switched by flags of its own, and each Story that builds it says so with the exemption `standalone-product` (operator ruling 58 of `docs/dreams/django-kedro.md`, 2026-12-25).
+- **One tree, one provider, no egress** (canopy:AD-11). No flagd daemon, no hosted service, no second format. A product that stands alone is outside the one tree: it is switched by flags of its own, and each Story that builds it says so with the exemption `standalone-product` (operator ruling 58 of `docs/dreams/pyforge-pipeline-workbench.md`, 2026-12-25).
 - **The hand that builds is never the gate that judges** (Charter §6). The evaluator ships outside every `pyforge.<station>` package, and the exemption list sits beside `guild-roster.json`.
 - **Frozen exit-code domains hold in both flag states.** Examples: atlas's `{0,1,2,130}` and each station's `verdict.py`. An OFF verb refuses with the station's existing usage code; it mints no new code.
 - **A flag-OFF check is never a silent green** (fidelity-enforcement). A gated detector reports `skipped (flag off)`, and gates themselves are exempt (`detector-or-gate`).

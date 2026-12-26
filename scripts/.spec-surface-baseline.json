@@ -4072,7 +4072,7 @@
   },
   "memlog": "67efc3bc48439448607b8a3ee798df0012dea4ed"
  },
- "scribe/knowledge-packs": {
+ "scribe/pyforge-knowledge-packs": {
   "files": {},
   "memlog": "b0a2e5e6399f8889d4af79666dfaf57a6fd542b1"
  },
@@ -6313,7 +6313,7 @@
   },
   "memlog": "7f14fbf0822627cb3e2444d81291007c005fc3bf"
  },
- "steward/django-kedro": {
+ "steward/pyforge-pipeline-workbench": {
   "files": {},
   "memlog": "6d695519abe57b8cb7910f885d3c2e67cb73e9a3"
  },

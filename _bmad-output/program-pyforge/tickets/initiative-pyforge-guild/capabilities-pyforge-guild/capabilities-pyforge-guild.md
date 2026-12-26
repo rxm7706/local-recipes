@@ -68,7 +68,7 @@ Until 2026-12-24 the line read: "Every story spec of `type: feature` minted on o
 
 On 2026-12-24 the operator added a sixth value to the closed list ("Add the value"): `no-new-user-surface`, for a Story that adds nothing a user runs. Doctor Story 89.2 writes it to the roster; its meaning is in `docs/dreams/feature-flag-governance.md`, entry of that date. So the Success above reads six exemptions, not five.
 
-On 2026-12-25 the operator added a seventh value ("New value 'standalone-product'", ruling 58 of `docs/dreams/django-kedro.md`): `standalone-product`, for a Story that builds a product that stands alone and is switched by a flag of its own. Doctor Story 89.8 writes it to the roster; its meaning is in `docs/dreams/feature-flag-governance.md`, entry of that date. So the Success above reads seven exemptions.
+On 2026-12-25 the operator added a seventh value ("New value 'standalone-product'", ruling 58 of `docs/dreams/pyforge-pipeline-workbench.md`): `standalone-product`, for a Story that builds a product that stands alone and is switched by a flag of its own. Doctor Story 89.8 writes it to the roster; its meaning is in `docs/dreams/feature-flag-governance.md`, entry of that date. So the Success above reads seven exemptions.
 
 ## FTFLAG-CAP-2
 

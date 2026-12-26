@@ -13331,7 +13331,7 @@ Owner `spec-pyforge-steward` (Epic 179, Story 179.1; STEWRD-CAP-215, STEWRD-REQ-
 
 ## 2026-12-24 — The atlas-family environments lock the newest Kedro and Vizro, and dagster waits for typer
 
-The operator ruled on 2026-12-24, while reviewing the planning set of the django-kedro product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". This entry is the estate's half of that effort. Atlas's code half is the entry of the same date on `docs/dreams/pyforge-atlas.md`.
+The operator ruled on 2026-12-24, while reviewing the planning set of the pyforge-pipeline-workbench product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". This entry is the estate's half of that effort. Atlas's code half is the entry of the same date on `docs/dreams/pyforge-atlas.md`.
 
 **Found on 2026-12-24.**
 
@@ -13424,7 +13424,7 @@ Owner `spec-pyforge-steward`.
 
 ## 2026-12-25 — A product is built here, stands alone and moves as it is
 
-The estate has two products now: `django-kedro`, seeded on 2026-12-23, and `knowledge-packs`, seeded on this date. On 2026-12-25 the operator ruled for both, in the words each product's Dream records: one repository, built here, with `python-foundry` as the monorepo of the target state, and no repository of a product's own. The sessions that plan the two products then agreed one pattern, and put what they could not settle to the operator as one card of four questions.
+The estate has two products now: `pyforge-pipeline-workbench`, seeded on 2026-12-23, and `pyforge-knowledge-packs`, seeded on this date. On 2026-12-25 the operator ruled for both, in the words each product's Dream records: one repository, built here, with `python-foundry` as the monorepo of the target state, and no repository of a product's own. The sessions that plan the two products then agreed one pattern, and put what they could not settle to the operator as one card of four questions.
 
 **Agreed by the two sessions and put to the operator, who raised no objection:**
 
@@ -13434,7 +13434,7 @@ The estate has two products now: `django-kedro`, seeded on 2026-12-23, and `know
 
 **Ruled.** Each answer is the operator's choice among the options offered on 2026-12-25.
 
-1. **Where a product's plan lives.** "Spec unit under a station (Recommended)". As `django-kedro` has under steward. The first product's Dream, and this station's ticket, kept one question for the day a second product arrived: a tier for products. It is answered: no tier.
+1. **Where a product's plan lives.** "Spec unit under a station (Recommended)". As `pyforge-pipeline-workbench` has under steward. The first product's Dream, and this station's ticket, kept one question for the day a second product arrived: a tier for products. It is answered: no tier.
 2. **The tag of a release.** "<slug>-YYYY.M.D (Recommended)". Each product has its own version and its own tag, and the estate's own tag stays the bare version. Where a product's packages are published stays open until the first release.
 3. **Public source.** Asked where an open-source product's public source stands once the root of record has moved to a foundry that is private, permanently: "Here until cutover, decide then (Recommended)". This repository is public and holds the code. The question is due again before the cutover flips.
 4. **How a product reaches the foundry.** Shown that a folder which moves as it is conflicts with this station's rule "No package fold and no tree copy": "Moves as it is (Recommended)". A product's folder is the named exception to that rule.
@@ -13443,8 +13443,8 @@ So:
 
 - **One pattern binds every product.** Each product's Dream cites this entry and copies none of it.
 - **The rule against a package fold gains one exception**, for a product's folder.
-- **A Story that builds a product** carries `flag-exempt: standalone-product`, by the operator's ruling 58 of the `django-kedro` Dream.
-- **A product's rows in the capability ledger** get their paragraph in the mode rules when they are minted, as the `django-kedro` rows have.
+- **A Story that builds a product** carries `flag-exempt: standalone-product`, by the operator's ruling 58 of the `pyforge-pipeline-workbench` Dream.
+- **A product's rows in the capability ledger** get their paragraph in the mode rules when they are minted, as the `pyforge-pipeline-workbench` rows have.
 
 Out of scope: where a product's packages are published; the line of `AGENTS.md` on tags, which waits for a product's first release; any change to a product's own plan, which its own session makes.
 
@@ -13452,7 +13452,7 @@ Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 
 ## 2026-12-25 — Every product's package, folder and release tag carry the brand's prefix
 
-The entry above says where a product's code sits and how its releases are tagged, and says nothing of a product's name. Later on 2026-12-25 the operator named the first product, and gave a rule for the names of all of them. The rulings are 65 to 68 of `docs/dreams/django-kedro.md`. This entry records what binds every product.
+The entry above says where a product's code sits and how its releases are tagged, and says nothing of a product's name. Later on 2026-12-25 the operator named the first product, and gave a rule for the names of all of them. The rulings are 65 to 68 of `docs/dreams/pyforge-pipeline-workbench.md`. This entry records what binds every product.
 
 **Ruled.** The first is in the operator's own words. The second is the operator's choice among the options offered.
 
@@ -13471,7 +13471,7 @@ So:
 - **The word `pyforge` alone is taken on PyPI.** The lead session of the first product found on 2026-12-25 that `pyforge` on PyPI is another author's package.
 - **Each product's Dream cites this entry** for the rule, and records its own name.
 
-Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `django-kedro` and `knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
+Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 
@@ -13536,7 +13536,7 @@ Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 ## 2026-12-26 — Two rules a Story needs before it can be dispatched
 
 No knowledge-pack Story declared a `surface`, in the product's first release or in the estate's own pack plan, so
-marshal would have refused to dispatch any of them. The workbench session found it and the knowledge-packs session then
+marshal would have refused to dispatch any of them. The workbench session found it and the pyforge-knowledge-packs session then
 found that a Story which adds a workflow must also name the files that registration changes.
 
 **The operator's words (2026-12-26).** Asked for their word on the shared page's new wording: "merge pr 54". Asked whether

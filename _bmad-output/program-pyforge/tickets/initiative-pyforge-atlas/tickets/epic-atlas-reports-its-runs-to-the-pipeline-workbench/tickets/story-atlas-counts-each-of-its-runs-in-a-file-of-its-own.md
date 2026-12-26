@@ -26,12 +26,12 @@ Verify: a test runs a small atlas pipeline from the command line, through `Kedro
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-reports-its-runs-to-the-pipeline-workbench/epic-atlas-reports-its-runs-to-the-pipeline-workbench.md
 - dream — docs/dreams/pyforge-atlas.md, the entry of 2026-12-26, "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself"
-- dream — docs/dreams/django-kedro.md, rulings 105 and 106
-- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E16, and OKR-11
+- dream — docs/dreams/pyforge-pipeline-workbench.md, rulings 105 and 106
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E16, and OKR-11
 
 ## Notes
 
-- What a line holds is ruling 105 of `docs/dreams/django-kedro.md`: the time, the pipeline and how the run was started.
+- What a line holds is ruling 105 of `docs/dreams/pyforge-pipeline-workbench.md`: the time, the pipeline and how the run was started.
 - A count by the product's own hook would read 100% whatever that hook missed, which is why this one shares nothing with it.
 - Under a Dagster translation Kedro's pipeline hooks do not fire for the jobs atlas defines (`DW-atlas-6-3`), so such a run gets no line. The Story says so in the hook's own docstring, and the week's record of the product names it beside the count.
 - It waits for 60.1 only so that the two do not change `settings.py` at the same time.

@@ -2966,7 +2966,7 @@ Owner `spec-pyforge-atlas` (Epic 54; ATLAS-CAP-8, ATLAS-CAP-69).
 
 ## 2026-12-24 — Atlas runs on Vizro 1.0.1 and Kedro 1.9.0
 
-The operator ruled on 2026-12-24, while reviewing the planning set of the django-kedro product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". Steward owns the floors and the lock (the entry of the same date on `docs/dreams/pyforge-steward.md`, Epic 180). This entry is what the newer libraries ask of atlas's own code.
+The operator ruled on 2026-12-24, while reviewing the planning set of the pyforge-pipeline-workbench product: "we want to make sure we are always using the most current version of libraries ... we need to make sure we start with the latest versions we can get from conda-forge -- for all libraries". Of the environments that carry atlas the operator then wrote: "yes, move atlas environments to newest as a separate effort". Steward owns the floors and the lock (the entry of the same date on `docs/dreams/pyforge-steward.md`, Epic 180). This entry is what the newer libraries ask of atlas's own code.
 
 **Found on 2026-12-24**, on a trial lock outside the repository that holds `kedro` 1.9.0, `vizro` 1.0.1, `kedro-telemetry` 0.9.0, `flask-caching` 2.4.1 and `pandas` 3.0.6 on Python 3.14, with atlas's package tests run against a copy of the tree:
 
@@ -3179,7 +3179,7 @@ Owner `spec-pyforge-atlas` (Epic 10, Story 10.11; no requirement changes).
 
 ## 2026-12-26 — Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself
 
-The operator ruled this on 2026-12-25 while planning the product `pyforge-pipeline-workbench`, whose reference project atlas is (rulings 105 and 106 of `docs/dreams/django-kedro.md`).
+The operator ruled this on 2026-12-25 while planning the product `pyforge-pipeline-workbench`, whose reference project atlas is (rulings 105 and 106 of `docs/dreams/pyforge-pipeline-workbench.md`).
 
 - **The reporting hook.** Atlas's lock names the product's client package and atlas's settings add its hook. It sends nothing until somebody has set an address and a token. A service that is off or silent does not fail a run, and holds up its end by 5 seconds at most.
 - **The counter.** A hook of atlas's own adds one line to a file at the start of each run: the time, the pipeline and how the run was started. It uses nothing of the product, because the product's record is measured against it.

@@ -21,7 +21,7 @@ review: none
 
 ## Notes
 
-- The four knowledge bases under `.claude/docs/` are not on `main` at this commit, so the Story's last check, which holds once `main` has them, does not bind here. Agreed on 2026-12-24 with the session that owns those pages (the django-kedro planning change, pull request 21) and with the BMAD waves session: whichever of the two changes merges second corrects the pages' lines on atlas's versions (`kedro` 1.9.0, `vizro` 1.0.1, `kedro-telemetry` 0.9.0, `flask-caching` 2.4.1 and `dagster` 1.13.28 in the four environments). If this change merges second, it does so before it merges.
+- The four knowledge bases under `.claude/docs/` are not on `main` at this commit, so the Story's last check, which holds once `main` has them, does not bind here. Agreed on 2026-12-24 with the session that owns those pages (the pyforge-pipeline-workbench planning change, pull request 21) and with the BMAD waves session: whichever of the two changes merges second corrects the pages' lines on atlas's versions (`kedro` 1.9.0, `vizro` 1.0.1, `kedro-telemetry` 0.9.0, `flask-caching` 2.4.1 and `dagster` 1.13.28 in the four environments). If this change merges second, it does so before it merges.
 
 ## Review
 

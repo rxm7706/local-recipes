@@ -2182,7 +2182,7 @@ Owner `spec-pyforge-scribe`.
 
 The operator asked (2026-12-25): "why do we still have or need a claude.md -- shouldnt it all be in agents.md and just a pointer  = isnt that the only way to keep claude vs other agents and harnesses in sync - we need to rereview whats still claude specific here - claude.md folders / files in .claude and see if thats the correct patter, still needed . or do we need to change", and then: "there must be a way to have nested agent.md as a part of standard agents.md at root  - do more research on claude behaviour".
 
-**Found** (the tree on branch `knowledge-packs`, and Claude Code's own pages fetched 2026-12-25; the installed version is 2.1.353; no session was run to prove it):
+**Found** (the tree on branch `pyforge-knowledge-packs`, and Claude Code's own pages fetched 2026-12-25; the installed version is 2.1.353; no session was run to prove it):
 
 - The root `CLAUDE.md` is already a pointer: 53 lines, two imports (`AGENTS.md` and the team-memory index), twelve lines on how a Claude Code session is started, and stubs for old links. No rule is written there.
 - While a `CLAUDE.md` stands at the root, Claude Code's default is to read "Your `CLAUDE.md` files only": the root `AGENTS.md` reaches it through the import, and a nested one, `src/shared/packages/pyforge-atlas/AGENTS.md`, does not.

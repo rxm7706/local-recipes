@@ -5,7 +5,7 @@ status: done
 ---
 ## Verification & AC Proof
 
-The commands ran in the worktree of branch `django-kedro-closeout`, base `a844e402`, on 2026-12-25, with the change not
+The commands ran in the worktree of branch `pyforge-pipeline-workbench-closeout`, base `a844e402`, on 2026-12-25, with the change not
 committed. "The test command" below is
 `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_flag_rule.py tests/scripts/test_flag_gate_check.py -q -p no:cacheprovider`.
 "Old roster" is the roster of the base commit. A "scratch tree" is a copy of the two test files, `scripts/*.py` and one

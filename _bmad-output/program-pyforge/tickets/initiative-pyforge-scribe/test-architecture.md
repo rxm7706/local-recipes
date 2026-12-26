@@ -31,7 +31,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 ### High-risk epics
 
-- Epic 67: Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)
+- Epic 67: Say on which harnesses a pack was seen to load (pyforge-knowledge-packs E12; KNWPCK-CAP-12)
 
 ### Medium-risk epics
 
@@ -80,18 +80,18 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
 - Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
-- Epic 69: Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
-- Epic 56: Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)
-- Epic 57: Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)
-- Epic 58: Lay a new pack from one command (knowledge-packs E03; KNWPCK-CAP-3)
-- Epic 59: Say where the repository holds each version (knowledge-packs E04; KNWPCK-CAP-4)
-- Epic 60: Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)
-- Epic 61: Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
-- Epic 62: Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)
-- Epic 63: Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)
-- Epic 64: Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
-- Epic 66: Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
-- Epic 68: Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)
+- Epic 69: Prove the thin path (pyforge-knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
+- Epic 56: Install the product and prepare a repository (pyforge-knowledge-packs E01; KNWPCK-CAP-1)
+- Epic 57: Hold every pack to one standard (pyforge-knowledge-packs E02; KNWPCK-CAP-2)
+- Epic 58: Lay a new pack from one command (pyforge-knowledge-packs E03; KNWPCK-CAP-3)
+- Epic 59: Say where the repository holds each version (pyforge-knowledge-packs E04; KNWPCK-CAP-4)
+- Epic 60: Fail when the repository has moved past a pack (pyforge-knowledge-packs E05; KNWPCK-CAP-5)
+- Epic 61: Refresh a pack by one procedure (pyforge-knowledge-packs E06; KNWPCK-CAP-6)
+- Epic 62: Teach a harness to use the product (pyforge-knowledge-packs E07; KNWPCK-CAP-7)
+- Epic 63: Publish the catalog, each card and each snapshot as pages (pyforge-knowledge-packs E08; KNWPCK-CAP-8)
+- Epic 64: Say which tools have no pack (pyforge-knowledge-packs E09; KNWPCK-CAP-9)
+- Epic 66: Name each upstream release no pack has read (pyforge-knowledge-packs E11; KNWPCK-CAP-11)
+- Epic 68: Take a pack from another repository (pyforge-knowledge-packs E13; KNWPCK-CAP-13)
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
 
@@ -102,8 +102,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 19: The session contract reaches every harness
 - Epic 33: Scribe's suite is an oracle a second root can run (spec-pyforge-scribe SCRIBE-CAP-28, SCRIBE-CAP-31; relay of spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe SCRIBE-CAP-36, SCRIBE-CAP-1)
-- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1)
-- Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
+- Epic 70: Release Keep passes its gates and is published (pyforge-knowledge-packs Keep; KNWPCK-CAP-1)
+- Epic 65: Show that a pack helps, or that it does not (pyforge-knowledge-packs E10; KNWPCK-CAP-10)
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
 - Epic 55: A pack is shown to help, or not (SCRIBE-CAP-50)

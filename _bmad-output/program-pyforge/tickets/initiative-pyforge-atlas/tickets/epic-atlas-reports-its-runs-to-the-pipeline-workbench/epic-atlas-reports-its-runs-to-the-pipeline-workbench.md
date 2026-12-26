@@ -3,7 +3,7 @@ type: epic
 title: "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself (ATLAS-REQ-81, ATLAS-REQ-82)"
 parent: initiative-pyforge-atlas
 covers: [ATLAS-REQ-81, ATLAS-REQ-82]
-sources: [docs/dreams/pyforge-atlas.md, docs/dreams/django-kedro.md]
+sources: [docs/dreams/pyforge-atlas.md, docs/dreams/pyforge-pipeline-workbench.md]
 companions: []
 after: []
 risk: medium
@@ -14,7 +14,7 @@ refined: false
 
 ## Description
 
-Minted from the station Dream's entry of 2026-12-26, "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself", on the operator's rulings 105 and 106 of `docs/dreams/django-kedro.md`: "One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of ruling 105." Atlas is the reference project of `pyforge-pipeline-workbench`. For one week the product compares the runs that it has on record with the runs that atlas counted without it. That week is Story 177.10 of the product's release Run.
+Minted from the station Dream's entry of 2026-12-26, "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself", on the operator's rulings 105 and 106 of `docs/dreams/pyforge-pipeline-workbench.md`: "One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of ruling 105." Atlas is the reference project of `pyforge-pipeline-workbench`. For one week the product compares the runs that it has on record with the runs that atlas counted without it. That week is Story 177.10 of the product's release Run.
 
 ## Outcome
 
@@ -42,10 +42,10 @@ A person who has set an address and a token sees each Kedro run of atlas in PyFo
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
 - dream — docs/dreams/pyforge-atlas.md, the entry of 2026-12-26, "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself"
-- dream — docs/dreams/django-kedro.md, rulings 51, 105, 106 and 110
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-27` and `django-kedro:AD-28`
+- dream — docs/dreams/pyforge-pipeline-workbench.md, rulings 51, 105, 106 and 110
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-27` and `pyforge-pipeline-workbench:AD-28`
 
 ## Notes
 
 - Decision: 2026-12-26, two Stories, as ruling 106 has them. The second waits for the first, because both change `settings.py`.
-- Open question: atlas's architect: does the path entry to the client's folder stand until release Run of the product is out, as an exception to ATLAS-CAP-72 (`django-kedro:AD-28`)? Story 60.1 can build it as proposed.
+- Open question: atlas's architect: does the path entry to the client's folder stand until release Run of the product is out, as an exception to ATLAS-CAP-72 (`pyforge-pipeline-workbench:AD-28`)? Story 60.1 can build it as proposed.

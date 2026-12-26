@@ -9,14 +9,14 @@ status: in-progress
 risk: low
 surface:
   pyforge-scribe: [src/shared/packages/pyforge-scribe/**, scripts/scribe_pg.py, scripts/scribe_nightly_trigger.py, scripts/scribe_install_nightly_trigger.py, scripts/scribe_graph_freshness_check.py, scripts/bmad_estate_check.py, scripts/claude_instruction_mode_check.py, AGENTS.md, CLAUDE.md, GEMINI.md, .gemini/settings.json, .github/copilot-instructions.md, src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py, src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/graphify.py, src/shared/packages/pyforge-scribe/tests/unit/test_navigation_owner.py, .cursor/rules/scribe-recall.mdc, .cursorrules, .cursor/rules/specs.mdc, .cursor/rules/trunk-worktree-pr.mdc, src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py, src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py, src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py, src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py, src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py, .claude/settings.json, .vscode/settings.json, docs/reference/agent-instruction-notes.md, .agents/memory/README.md, archive/docs/intake/sentinel/**, docs/reference/agents-md-on-trigger.md, scripts/harness_projection.py, .agents/skills/**, .agents/rules/**, .cursor/rules/invariants-card.mdc, .claude/skills/pyforge-*/SKILL.md]
-  knowledge-packs: []
+  pyforge-knowledge-packs: []
 owner-dream:
   pyforge-scribe: docs/dreams/pyforge-scribe.md
-  knowledge-packs: docs/dreams/knowledge-packs.md
+  pyforge-knowledge-packs: docs/dreams/pyforge-knowledge-packs.md
 covers-dreams:
   pyforge-scribe: [docs/dreams/pyforge-scribe.md, archive/docs/dreams/pyforge-scribe-team-memory.md, archive/docs/dreams/scribe-code-navigation-owner.md, archive/docs/dreams/scribe-graphify-nightly-currency.md, archive/docs/dreams/scribe-graphify-target-list.md, archive/docs/dreams/scribe-in-flight-story-specs.md, archive/docs/dreams/scribe-knowledge-layers.md, archive/docs/dreams/scribe-marshal-fact-visibility.md, archive/docs/dreams/scribe-mines-raw-session-transcripts.md, archive/docs/dreams/scribe-named-docs.md, archive/docs/dreams/scribe-planning-pointers.md, archive/docs/dreams/scribe-portal-recall-defaults.md, archive/docs/dreams/scribe-recall-mode-wiring.md, archive/docs/dreams/scribe-recall-modes.md, archive/docs/dreams/scribe-recall-stale-between-nightlies.md, archive/docs/dreams/sentinel.md, archive/docs/dreams/team-memory.md]
 fold-exemption:
-  knowledge-packs: different-lifecycle
+  pyforge-knowledge-packs: different-lifecycle
 ---
 
 # pyforge-scribe
@@ -151,8 +151,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - **The catalog derives, never decides (SCRIBE-CAP-32):** a wiring verdict, a provisioning path or a hazard appears only as read from `adoption-register.md`; a version that disagrees between the register (`_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md`), the `pixi.toml` `bmad-*` pins and the member's `recipes/<member>/recipe.yaml` (`find_disagreements` in `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py`) is rendered as a disagreement with its sources and relayed to steward as a deferred-work row, never resolved by the generator. The 2026-09-12 cases that motivated the rule (TEA 1.24.0 / 1.25.0 / 1.26.0, eval-quality's retired commit pin, `bmad-suite` 2026.9.5 vs 2026.9.11) stay its dated motivation. The 2026-09-29 text named "a Spec header" as a source; no code reads one (amended 2026-11-01, EGM fleet audit).
 - **No station internals for a constant (SCRIBE-CAP-32):** the marshal harness range and steward's roster are read as text (regex over `HARNESS_VERSION_RANGE_TEXT`, YAML over `suite-members.yaml`); the generator is a scribe CLI verb, the detector a thin `scripts/*_check.py` wrapper with `DETECTOR = {"scope": "repo"}` so `detectors-ci` discovers it — `scripts/bmad_estate_check.py` joins this Spec's surface, the same shape as `scripts/scribe_graph_freshness_check.py` (INV-4).
 - **`AGENTS.md` under SCRIBE-CAP-27's rules (SCRIBE-CAP-32):** the `bmad:context` block is refreshed only through `bmad-project-context`; the Read-on-trigger row is prose outside the markers; every edit reconciles this Spec's surface (memlog entry, `git add`, scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`).
-- `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `knowledge-packs:AD-n`.
-- The PRD's invariants, INV-1 to INV-18, bind every epic of the `knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
+- `pyforge-knowledge-packs` (Dream `docs/dreams/pyforge-knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `pyforge-knowledge-packs:AD-n`.
+- The PRD's invariants, INV-1 to INV-18, bind every epic of the `pyforge-knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `pyforge-knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
 
 ## Boundaries
 
@@ -177,7 +177,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - companion — glossary.md
 - companion — contract.md
 - companion — capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, each capability's former line text, intent and Success
-- dream — docs/dreams/knowledge-packs.md, the Dream of the unit `knowledge-packs`: its operator rulings, its constraints and its open questions
+- dream — docs/dreams/pyforge-knowledge-packs.md, the Dream of the unit `pyforge-knowledge-packs`: its operator rulings, its constraints and its open questions
 
 ## Notes
 
@@ -188,8 +188,8 @@ pyforge-scribe, converted from its v6 planning folder.
 - Assumption: If Anthropic ships native team-shared memory (`anthropics/claude-code#38536`) during Scribe's build, `.agents/memory/`'s file layer may be absorbed into that native surface, leaving Scribe's differentiated value in graph-compile + recall — a watch-item, not currently a blocker or a scope change.
 - Assumption: The estate catalog mirrors `docs/reference/library-llms-full.md`'s shape (generation date, regeneration command and detector name in the header, then sections), so the docs map, the reference README and the llms-full convention need no new category; it is repo-scope reference, not a governance kernel (SCRIBE-CAP-32).
 - Assumption: The oracle's prerequisites: scribe's suite, run as a rebuild's check, needs PostgreSQL 17 with pgvector 0.8.1 on 127.0.0.1:5433 or at `SCRIBE_GRAPH_DSN` (pgvector has no win-64 build, so the server lives in `-e pyforge-scribe-pg`), which the postgres-marked tests provision from the four changesets `src/platform/db/changelog/changes/pyforge-scribe-1..4*.sql` (the grants changeset skipped where `platform_app` does not exist); psycopg capped below 3.2.11 with libpq 17; a `git` binary; and a trigger backend (python-crontab, apscheduler or a systemd user unit). graphifyy and cocoindex are optional; duckdb and `pyforge.atlas` are needed only for the plane driver's round trip.
-- Open question (`knowledge-packs`): Is the name `pyforge-knowledge-packs` clear to use, and who owns the PyPI project and its publisher? The operator; blocks release Keep's publication (Story 70.3).
-- Open question (`knowledge-packs`): How does the estate's local gate learn of the product's test lanes, which a workflow of the product's own starts? Steward; blocks no Story, and until then the local gate runs none of them.
-- Open question (`knowledge-packs`): Is a third rule for a pin needed? The architect, after three months of the estate's use; blocks release Show.
-- Open question (`knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
-- Open question (`knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.
+- Open question (`pyforge-knowledge-packs`): Is the name `pyforge-knowledge-packs` clear to use, and who owns the PyPI project and its publisher? The operator; blocks release Keep's publication (Story 70.3).
+- Open question (`pyforge-knowledge-packs`): How does the estate's local gate learn of the product's test lanes, which a workflow of the product's own starts? Steward; blocks no Story, and until then the local gate runs none of them.
+- Open question (`pyforge-knowledge-packs`): Is a third rule for a pin needed? The architect, after three months of the estate's use; blocks release Show.
+- Open question (`pyforge-knowledge-packs`): Is there a measure for the upstream watch? The product manager, with the operator; blocks release Prove.
+- Open question (`pyforge-knowledge-packs`): Where does the public source stand after the cutover? The operator; blocks no release, and is due before the cutover.

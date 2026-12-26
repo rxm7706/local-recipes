@@ -9,7 +9,7 @@ refined: true
 hitl: false
 risk: low
 flag-exempt: no-new-user-surface   # rows in two tracked files and more lines of a generated page
-surface: ["scripts/knowledge_tools*.py", "tests/scripts/test_knowledge_tools*.py", "tests/scripts/scripts-lib-test.txt", "docs/governance/knowledge-tools*", "docs/governance/knowledge-packs.toml", ".agents/skills/*-knowledge/pack.toml", "docs/reference/knowledge/**", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: ["scripts/knowledge_tools*.py", "tests/scripts/test_knowledge_tools*.py", "tests/scripts/scripts-lib-test.txt", "docs/governance/knowledge-tools*", "docs/governance/pyforge-knowledge-packs.toml", ".agents/skills/*-knowledge/pack.toml", "docs/reference/knowledge/**", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the catalog says which tools have no pack
@@ -35,7 +35,7 @@ Estate code writes the product's list file of tools from the library catalog, wi
 - A tool no environment holds, as the EGM plugin or a skill, goes under `tools`.
 - The order of the wanted rows is the operator's.
 - The product matches names and writes the catalog. A package that a pack names and the list lacks is listed, and is no finding.
-- Each covered package is named with its ecosystem (knowledge-packs:AD-5).
+- Each covered package is named with its ecosystem (pyforge-knowledge-packs:AD-5).
 
 ## Verification
 
@@ -54,8 +54,8 @@ Verify: the list file holds every name the library catalog's parser returns, und
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-REQ-36
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
-- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/prd-pyforge-knowledge-packs-2026-12-25/prd-pyforge-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/arch-spine-pyforge-knowledge-packs-2026-12-25/arch-spine-pyforge-knowledge-packs-2026-12-25.md, pyforge-knowledge-packs:AD-4 and pyforge-knowledge-packs:AD-5
 
 ## Notes
 

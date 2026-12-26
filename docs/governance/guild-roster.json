@@ -126,7 +126,7 @@
     "changes a tool the repository runs on itself, and adds no command, option, route, screen",
     "or setting that a user can reach at run time; a story that adds one carries a `flag:`",
     "block), standalone-product (added by the operator's ruling of 2026-12-25, number 58 of",
-    "docs/dreams/django-kedro.md, which chose the lead's recommendation: the story builds a",
+    "docs/dreams/pyforge-pipeline-workbench.md, which chose the lead's recommendation: the story builds a",
     "product that stands alone and is switched",
     "by a flag of its own; the lead's addition: a story that changes something of the estate",
     "carries another value or a `flag:` block). The block's shape and both spellings are",

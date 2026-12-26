@@ -12,7 +12,7 @@ Classes: `runtime` -- a resolved code fragment is an entry point of the station'
 
 ## Capabilities
 
-### django-kedro (in-progress)
+### pyforge-pipeline-workbench (in-progress)
 
 | CAP | Class | Reach | Flag |
 |---|---|---|---|

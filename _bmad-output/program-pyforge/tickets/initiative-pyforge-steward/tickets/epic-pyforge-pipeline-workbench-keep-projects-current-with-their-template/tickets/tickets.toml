@@ -1,0 +1,61 @@
+[[entry]]
+id = 1
+type = "story"
+title = "The product knows which projects a template made and sees when the template changes"
+description = "The product keeps which projects each template made, and at which version. When a template has a newer version, it names each project that is behind."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of projects made from a template pass. After several projects are made, the service names each with the template version that the project records (E14-R01); when the template gets a newer version, the service sees it in the way that the answer to the open question gives, and names each project that is behind; a project that no template made is not named; a person is shown only projects that they hold a grant on (INV-7); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "E14-R01"]
+invariants = ["INV-7"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md"]
+after = ["209.3"]
+hitl = false
+risk = "medium"
+unknown = "the product manager, with the architect, says who or what starts an update when a template changes, and how the product learns of the change"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E14: Keep projects current with their template, Delivers", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E12: Start a project from a template, line 4"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "A template change reaches each project as a pull request that keeps its own edits"
+description = "When a template changes, each project made from it gets a pull request with the difference. What the project changed for itself stays."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of an update pass, against a git host that the test lane provides. A change of a template gives each project made from it one pull request with the difference, rendered in a job sealed as a run is (E14-R01, INV-4); an edit that a project made where the change does not touch is kept; no shared branch is pushed to; a project that cannot be reached, because its repository is gone or the host refuses, is named with the reason and one next act, and the other projects still get theirs (INV-30); each pull request leaves an audit event; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "DJKDRO-CAP-10", "E14-R01"]
+invariants = ["INV-1", "INV-4", "INV-30"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md"]
+after = [1, "209.4"]
+hitl = false
+risk = "high"
+unknown = "the product manager, with the architect, says whose rights open the pull request of an update, since no person asks for it and PRD `E12` line 2 has a pull request opened with the requesting person's rights; and what happens when the update before it is still open"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E14: Keep projects current with their template", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-46`", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-6`"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Where a template change meets a project's own edit, the pull request shows both"
+description = "A project has edited a place that the template now changes. Its pull request shows the template's change and the project's own edit, and drops neither."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a change that meets an edit pass. One project among ten has an edit of its own in a place that the change also changes, and its pull request shows both the template's change and the project's edit (E14-L01); neither is dropped, and the request says where the two meet; the other nine get their pull requests with no such mark; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "E14-L01"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md"]
+after = [2]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E14: Keep projects current with their template, line 1"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "A template fix reaches ten projects as ten pull requests that keep their edits"
+description = "A fix to one template reaches the ten projects that were made from it. Each gets its own pull request, and each keeps what it changed for itself."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test of ten projects passes. Ten projects are made from one template and each is given an edit of its own; one fix to the template gives ten pull requests, one for each project, and each keeps its project's edits (E14-R01); once merged, each project still runs its first pipeline; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-38", "E14-R01"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md"]
+after = [3]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E14: Keep projects current with their template, Done when", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Scope and non-goals, the Releases table of the later releases"]
+refine = true

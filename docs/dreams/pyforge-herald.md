@@ -3086,17 +3086,17 @@ that the version pointers agree, the body limits tied to skill-check's own, and 
 No harness session and no `blocked` key was touched.
 Owner `spec-pyforge-herald` (Epic 74; HERALD-CAP-62).
 
-## 2026-12-24 — The django-kedro product gets a public face: a deck, a poster and docs pages
+## 2026-12-24 — The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages
 
-The operator, reviewing the planning set of the `django-kedro` product (Dream `docs/dreams/django-kedro.md`; Spec unit
-`django-kedro` in steward's initiative), asked: "have we included all the herald related work for this effort -
+The operator, reviewing the planning set of the `pyforge-pipeline-workbench` product (Dream `docs/dreams/pyforge-pipeline-workbench.md`; Spec unit
+`pyforge-pipeline-workbench` in steward's initiative), asked: "have we included all the herald related work for this effort -
 including the infographic, decks / documentation (github pages) work - in the planning for this - if not lets include
 it". It had not been. The set planned the product and nothing that shows it: the only mention of herald was one
 kinship line in that Dream.
 
 What this asks of herald:
 
-1. **A deck** for the product under `presentations/django-kedro/`, in the six-act arc, with its slide prototype, its
+1. **A deck** for the product under `presentations/pyforge-pipeline-workbench/`, in the six-act arc, with its slide prototype, its
    React deck and its three Marp sources. It stands outside the station family, as `presentations/agentic-sdlc/` does.
 2. **A poster** (the infographic), and the infographic deck derived from it.
 3. **An executive summary** and the Standard export set.

@@ -47,7 +47,6 @@ _bmad-output/projects/*/.bmad-config.user.toml
 # `.marshal/` directory: `.marshal/seed-state.yml` is git-tracked (AD-52).
 .marshal/plan.json
 # marshal-seed:end region=model-ignores
-django-kedro-src/
 pypi_source_distribution/
 pypi_built_distribution/
 output/

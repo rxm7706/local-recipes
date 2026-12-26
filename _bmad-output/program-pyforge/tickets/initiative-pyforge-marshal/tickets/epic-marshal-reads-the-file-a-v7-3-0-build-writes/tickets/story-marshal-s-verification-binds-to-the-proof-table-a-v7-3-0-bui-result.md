@@ -142,11 +142,11 @@ passes, 9 rows, 0 warnings initiative-pyforge-doctor/tickets/epic-doctor-reads-a
 not counted, status None initiative-pyforge-doctor/tickets/epic-doctor-reads-a-story-s-status-from-its-result-file/tickets/story-the-ledger-checks-see-a-story-whose-status-sits-in-a-result.md
 passes, 6 rows, 0 warnings initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md
 passes, 5 rows, 0 warnings initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md
-not counted, status draft initiative-pyforge-herald/tickets/epic-the-django-kedro-product-gets-a-public-face/tickets/story-a-deck-tells-what-the-product-is-and-that-nothing-of-it-is-b-result.md
-not counted, status draft initiative-pyforge-herald/tickets/epic-the-django-kedro-product-gets-a-public-face/tickets/story-a-poster-carries-the-product-s-whole-subject-and-a-slide-dec-result.md
-not counted, status draft initiative-pyforge-herald/tickets/epic-the-django-kedro-product-gets-a-public-face/tickets/story-an-executive-summary-and-the-export-set-carry-the-product-s-result.md
-not counted, status draft initiative-pyforge-herald/tickets/epic-the-django-kedro-product-gets-a-public-face/tickets/story-the-facts-ledger-counts-the-django-kedro-unit-s-own-lines-an-result.md
-not counted, status draft initiative-pyforge-herald/tickets/epic-the-django-kedro-product-gets-a-public-face/tickets/story-two-docs-pages-and-a-dossier-entry-explain-the-product-and-i-result.md
+not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-a-deck-tells-what-the-product-is-and-that-nothing-of-it-is-b-result.md
+not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-a-poster-carries-the-product-s-whole-subject-and-a-slide-dec-result.md
+not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-an-executive-summary-and-the-export-set-carry-the-product-s-result.md
+not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-the-facts-ledger-counts-the-pyforge-pipeline-workbench-unit-s-own-lines-an-result.md
+not counted, status draft initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-two-docs-pages-and-a-dossier-entry-explain-the-product-and-i-result.md
 passes, 18 rows, 0 warnings initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-blocked-build-and-a-failed-review-are-read-from-the-v7-3-0-result.md
 passes, 13 rows, 0 warnings initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-a-result-file-with-no-risk-is-reviewed-in-full-and-its-defer-result.md
 not counted, status in-review initiative-pyforge-marshal/tickets/epic-marshal-reads-the-file-a-v7-3-0-build-writes/tickets/story-marshal-s-verification-binds-to-the-proof-table-a-v7-3-0-bui-result.md

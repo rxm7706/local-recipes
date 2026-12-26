@@ -1,0 +1,140 @@
+[[entry]]
+id = 1
+type = "story"
+title = "The site is built from the product's folder as pages that load nothing from elsewhere"
+description = "One command builds the whole public site from files in the product's folder. The pages open from a plain file server and ask no other host for anything."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the build, of every page from a plain file server and of a network that blocks and logs every other host pass; the build makes the whole site from files in the product's folder, as static pages that need no service behind them (E33-L01); the built pages are served from a plain file server and every page opens; on a network that blocks and logs every other host, every page is opened and no request leaves for another host, no cookie is set and no tracking script runs (E33-L08); the build reads no path outside the folder (`pyforge-pipeline-workbench:AD-56`); every sample of this Story that opens pages on a network that blocks and logs every other host runs on the virtual machine alone, marked disposable, and never on the workstation, its first, failing run included; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L01", "E33-L08"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = ["195.1"]
+hitl = false
+risk = "low"
+unknown = "the architect says which program builds the site from the product's folder; the designer draws the pages of the site (the Notes of Epic 200)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, lines 1 and 8", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-56`"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "The site has the pages that a newcomer needs, and a reference that leaves nothing out"
+description = "A reader finds how to install the product, how to make a first run, what its main words mean, how to operate it and what isolation does not protect against."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the pages that must exist and of the reference pass; the site has a page for installation, the first run, the concepts (run, receipt, replay, the store, roles), the operations reference (commands, settings, limits, backup, upgrade) and what isolation does not protect against (E33-L02); the build finds every command and setting of the release in the reference, and fails when one is left out; the guides that ship in the release archive and the pages of the site are the same text (PRD `E06`, line 8); the list of what isolation does not protect against says no less than the spine's; the site holds nothing of any project; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L02"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "the designer draws the pages of the site (the Notes of Epic 200)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, line 2", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E06: Install on one machine, with or without the internet, line 8", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section What this design does not protect against"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "The landing page promises no more than the product does, and every page says what the mark is"
+description = "A new reader learns on the first page what the product does and does not do, and on every page that the product is not affiliated with the Kedro project."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the sentence on every page and of the words that the site may not promise pass; the landing page says in plain words what the product does and what it does not do, and promises no more than the three words do (E33-L03); every page says that Kedro is a mark of LF Projects and that the product is not affiliated with or endorsed by LF Projects or the Kedro project, as the stress test words it, and the build fails when a page lacks it (E33-L04); the check of INV-18 reads the site too: no licence key, account or paid tier appears; the product's name stands as the PRD writes it, and no address or name of the site holds the Kedro mark (INV-21); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L03", "E33-L04"]
+invariants = ["INV-18", "INV-21"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [1]
+hitl = false
+risk = "low"
+unknown = "the operator says whether a trademark search has cleared the product's name; the designer draws the pages of the site (the Notes of Epic 200)"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, lines 3 and 4", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Problem and users, *What the three words do not promise*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Invariants, INV-18 and INV-21", "stress test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings (2026-12-23), rulings 13 and 65 to 68"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "An agent reads the whole site from its llms.txt index"
+description = "The build writes an index for agents and one file with the full text, from the same pages that people read."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test that every page of the site stands in both passes; the build writes an `llms.txt` index and one file with the full text from the same pages (E33-L06); every page of the site stands in both, and a page that is added without standing there fails the build; neither file holds anything that the pages do not; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L06"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [2]
+hitl = false
+risk = "low"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, line 6"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "A link that leads nowhere refuses the change"
+description = "A change that would leave a broken link on the site does not land."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of one broken link to a page and one to a heading pass; continuous integration refuses a change that leaves a link on the site leading nowhere, whether to a page or to a heading (E33-L07); the refusal names the page, the link and the target; whether a link to another site is checked too is as the answer to the open question on it says, and the test lane reaches no other host; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L07"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [1]
+hitl = false
+risk = "low"
+unknown = "the product manager says whether a link to another site is a link that PRD `E33` line 7 binds"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, line 7", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-56`"]
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "A release publishes its notes, and without them it stops"
+description = "Each release says on the site what is new, what an administrator must do and which faults are known, and cannot be made without saying it."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a release with its notes and of one without them pass; the notes of a release stand on the site and say what is new, what an administrator must do and which faults are known (E33-L05); with the notes left out, the release stops and says why; with one of the three parts left empty and unexplained, the release stops too; the notes are built from files in the product's folder, with the release they belong to; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L05"]
+invariants = []
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [1]
+hitl = false
+risk = "low"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, line 5", "dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings (2026-12-23), ruling 62", "dream — docs/dreams/pyforge-steward.md, the entry 'A product is built here, stands alone and moves as it is'"]
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "Every page of the site passes the scan in each build"
+description = "Each build checks every page of the site against the accessibility level that the console has to meet."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The test that a page with a planted fault fails the build passes; every page is scanned in each build against level AA of the Web Content Accessibility Guidelines 2.2 (INV-19, E33-L09); the scan covers every page that the build made, and a page that it skips fails the build; a planted fault of each kind that the scanner finds fails the build; every page works with scripts off; the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L09"]
+invariants = ["INV-19"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [2, 3]
+hitl = false
+risk = "low"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, line 9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Invariants, INV-19"]
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "A person who did not build the product finishes a sample run with the site alone"
+description = "People who are new to the product use the site as their only help, walk it by keyboard and screen reader, and give an agent nothing but the address of its index."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test of its own unless a walk or a trial finds a fault, and each fault is fixed here and gets a test; a person who did not build the product starts at the landing page and finishes a sample run with the site alone, and the record says where they stopped or asked; a reader who is new to the product names two things that it does not do; an agent that gets only the address of `llms.txt` says what isolation does not protect against and names the page that says so, after the operator has asked for that agent session; a keyboard walk and a signed screen-reader walk from the landing page to the end of the first run finish every step, at each release (E33-L09); the test lane built the product's packages, installed them into a clean environment and ran from there"
+covers = ["DJKDRO-CAP-39", "E33-L03", "E33-L09"]
+invariants = ["INV-19"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [2, 3, 4, 7]
+hitl = true
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, *Done when* and lines 3 and 9", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Invariants, INV-19", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, section Accessibility Floor"]
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "The site stands at one public address"
+description = "The operator publishes the site at its one address, after the decisions that the PRD puts before the product is shown to the public."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. This Story adds no test: publishing is a person's act on a public host, and it changes no code; the record says, with its date, what the operator decided for each of these: the name after its trademark search, the host and the address, the address for security reports and the response time, which of the other open points of the road to the public must be settled before the site is published, and whether publishing the site is the first offer outside; where the operator says that it is, each thing that the PRD puts before the first offer outside stands on the record as met; the scan of INV-23, whose list is kept outside the public repository, has read the built site and found nothing; the operator publishes the site from the build of one release, and no agent publishes it; the record says how the site is published again with each later release, so that its notes stand there (E33-L05); from a machine that is not the estate's, the landing page, the first run, the page of what isolation does not protect against, the notes of the release and `llms.txt` open at the address; where something that must be settled first, as the operator has said, is still open, the site is not published and the record says so"
+covers = ["DJKDRO-CAP-39", "E33-L05"]
+invariants = ["INV-21", "INV-23"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md", "docs/dreams/pyforge-pipeline-workbench.md"]
+after = [5, 6, 8]
+hitl = true
+risk = "high"
+unknown = "the operator says on which host and at which one public address the site stands; the operator says what is settled of the road to the public; the operator says whether publishing the site is the first offer outside; the operator says whether a trademark search has cleared the product's name"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site, *Delivers*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Deferred decisions and risks, *Decisions someone must take*", "prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Invariants, INV-21 and INV-23", "dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings (2026-12-23), rulings 57, 60, 63 and 65 to 68", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, `pyforge-pipeline-workbench:AD-56`"]
+refine = true
+done_checkpoint = true

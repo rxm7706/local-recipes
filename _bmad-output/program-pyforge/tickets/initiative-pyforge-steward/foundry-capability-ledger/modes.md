@@ -229,8 +229,8 @@ ruling 4), and `remode-2026-11-10.md` records each with it:
 `pyforge-warden:WARDEN-CAP-29` `A-only`, expiry `"steward:121.5"` (its portal half).
 
 A later ruling decides the rows of one Spec unit by name. Every row of
-`django-kedro` (`DJKDRO-CAP-n`) is `A-only`, expiry `"flip"`: by operator
-ruling 57 of `docs/dreams/django-kedro.md`, given on 2026-12-25, its code is
+`pyforge-pipeline-workbench` (`DJKDRO-CAP-n`) is `A-only`, expiry `"flip"`: by operator
+ruling 57 of `docs/dreams/pyforge-pipeline-workbench.md`, given on 2026-12-25, its code is
 built on A in one movable folder, and its rows stay on A until the root of
 record moves. The rules below would give `retire` while no Story carries a
 row, and `B-only` once one does. The folder moves to B as it is (ruling 64),
@@ -243,7 +243,7 @@ That `A-only` with the expiry
 too, is the product owner's reading. This file records the ruling, and
 `remode-2026-11-10.md` does not.
 
-Every row of `knowledge-packs` (`KNWPCK-CAP-n`) is `A-only`, expiry `"flip"`,
+Every row of `pyforge-knowledge-packs` (`KNWPCK-CAP-n`) is `A-only`, expiry `"flip"`,
 for the same reason: it is the second product of the pattern for products
 (`docs/dreams/pyforge-steward.md`, entry of 2026-12-25), its code is built on
 A in one movable folder, and its rows stay on A until the root of record moves.

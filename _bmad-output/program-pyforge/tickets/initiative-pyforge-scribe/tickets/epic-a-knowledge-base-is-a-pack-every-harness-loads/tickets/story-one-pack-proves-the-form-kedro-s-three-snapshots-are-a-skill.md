@@ -9,7 +9,7 @@ refined: false
 hitl: true
 risk: medium
 flag-exempt: docs-only   # a skill folder of documentation and one config file; no command and no runtime path changes
-surface: [".agents/skills/kedro-knowledge/**", ".claude/docs/kedro-knowledge-base.md", ".claude/docs/kedro-viz-knowledge-base.md", ".claude/docs/kedro-ecosystem-knowledge-base.md", "docs/governance/knowledge-packs.toml", "docs/governance/estate-skills.toml", "docs/reference/skills-catalog.md", "docs/reference/bmad-estate-llms-full.md", ".agents/memory/reference/what-kedro-its-datasets-and-plugins-kedro-viz-and-vizro-do-w.md", ".agents/memory/hubs/skills-tooling.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md", "pixi.toml", "pixi.lock", "environment.yaml", "docs/reference/library-llms-full.md", ".github/workflows/detectors.yml", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "scripts/pixi_version_registry.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: [".agents/skills/kedro-knowledge/**", ".claude/docs/kedro-knowledge-base.md", ".claude/docs/kedro-viz-knowledge-base.md", ".claude/docs/kedro-ecosystem-knowledge-base.md", "docs/governance/pyforge-knowledge-packs.toml", "docs/governance/estate-skills.toml", "docs/reference/skills-catalog.md", "docs/reference/bmad-estate-llms-full.md", ".agents/memory/reference/what-kedro-its-datasets-and-plugins-kedro-viz-and-vizro-do-w.md", ".agents/memory/hubs/skills-tooling.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md", "pixi.toml", "pixi.lock", "environment.yaml", "docs/reference/library-llms-full.md", ".github/workflows/detectors.yml", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "scripts/pixi_version_registry.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # one pack proves the form: Kedro's three snapshots are a skill
@@ -29,10 +29,10 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 - **SCRIBE-CAP-46 — questions:** The questions file shall hold at least ten questions, each with the snapshot file and the heading that answers it.
 - **SCRIBE-CAP-46 — expect:** Each question shall carry an `Expect:` line whose strings are in the text under its source heading.
 - **SCRIBE-CAP-46 — tool facts:** The pack's `pack.toml` shall name the upstream sources of the pack's tools.
-- **SCRIBE-CAP-46 — config:** The Story shall add the estate's config, `docs/governance/knowledge-packs.toml`, with the pack's row and pins.
+- **SCRIBE-CAP-46 — config:** The Story shall add the estate's config, `docs/governance/pyforge-knowledge-packs.toml`, with the pack's row and pins.
 - **SCRIBE-CAP-46 — places:** Each `pixi.lock` pin of the config shall name the environments and platforms it speaks for.
 - **SCRIBE-CAP-46 — laid by the product:** The Story shall lay the config with `pyforge-knowledge-packs init` and the pack with `pyforge-knowledge-packs new`.
-- **SCRIBE-CAP-46 — the estate's file:** Each call of the product in the estate shall pass `--config docs/governance/knowledge-packs.toml`.
+- **SCRIBE-CAP-46 — the estate's file:** Each call of the product in the estate shall pass `--config docs/governance/pyforge-knowledge-packs.toml`.
 - **SCRIBE-CAP-46 — dependency:** The Story shall add the released product from PyPI to the `pyforge-guild` environment.
 - **SCRIBE-CAP-46 — generated environment:** A `pixi.toml` change shall regenerate `environment.yaml` in the same change.
 - **SCRIBE-CAP-46 — gate:** The estate's gate shall run the installed product's `check` on the pack, in place of a meta-test.
@@ -42,14 +42,14 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 - **SCRIBE-CAP-46 — file names:** Each snapshot shall keep under `references/` the file name it had in `.claude/docs/`.
 - **SCRIBE-CAP-46 — estate list:** The Story shall add the pack's name to the knowledge group of `docs/governance/estate-skills.toml`.
 - **SCRIBE-CAP-46 — catalogs:** The Story shall regenerate `docs/reference/skills-catalog.md` and `docs/reference/bmad-estate-llms-full.md`.
-- **SCRIBE-CAP-46 — draft spine:** The django-kedro draft spine's lines that name the three Kedro files shall name the pack's files.
+- **SCRIBE-CAP-46 — draft spine:** The pyforge-pipeline-workbench draft spine's lines that name the three Kedro files shall name the pack's files.
 
 ## Invariants & Boundaries
 
 - Must not change: a snapshot's body below its record; the BMAD, conda-forge, Vizro and EGM files, which Story 50.2 moves.
 - The three files leave `.claude/docs/` in this Story. Dated history keeps their old names.
 - Builds after steward Story 181.1; this Story adds the pack's name to the group that Story makes.
-- Of the django-kedro draft spine only the lines that name these three files change: three in its frontmatter and three links.
+- Of the pyforge-pipeline-workbench draft spine only the lines that name these three files change: three in its frontmatter and three links.
 - The installed product holds the pack standard. This repository writes no test and no script of its own for it.
 - No version moves. A version the tree holds apart from a record is shown to the operator, who has the page brought up to date or writes a known gap in the config with its reason and date. No agent writes a gap.
 
@@ -63,7 +63,7 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 | pointers | a search of live files for the three old paths | no hit outside dated history | a search in the Story's proof |
 | generated pages | the tree as landed | `docs-currency-check` reports nothing on the two regenerated pages | the detector, read from its exit code |
 
-Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI; the `detectors` and `cfe` environments import the product, and the detectors workflow's pip fallback installs it.
+Verify: `pyforge-knowledge-packs check --config docs/governance/pyforge-knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI; the `detectors` and `cfe` environments import the product, and the detectors workflow's pip fallback installs it.
 
 ## References
 
@@ -71,8 +71,8 @@ Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-46
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
-- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/prd-pyforge-knowledge-packs-2026-12-25/prd-pyforge-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/arch-spine-pyforge-knowledge-packs-2026-12-25/arch-spine-pyforge-knowledge-packs-2026-12-25.md, pyforge-knowledge-packs:AD-4 and pyforge-knowledge-packs:AD-5
 
 ## Notes
 

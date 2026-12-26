@@ -706,7 +706,7 @@ that limit in the report.
 
 On 2026-12-24 a lead session in this repository ran EGM's reviewers over a planning set and did not follow the
 protocol. The result was seven opinions, not an EGM review. That day's record says so itself (`R:` steward
-`django-kedro/reviews/review-egm-lenses-2026-12-24.md`). It holds every fact of the first column but the last, which
+`pyforge-pipeline-workbench/reviews/review-egm-lenses-2026-12-24.md`). It holds every fact of the first column but the last, which
 comes from the lead. The run used the older plugin copy; each point is judged here against the installed text.
 
 | What the lead did | What the installed text requires | Verdict |
@@ -726,7 +726,7 @@ What it cost: no finding can be traced to a stage, a standard or a range, so non
 questions make it impossible to say whether a reviewer found something or agreed with something. With no checkpoint, the
 operator decided nothing between stages. The findings were not worthless: the record's check confirmed 45 of 76 in full
 and 30 in part. They are leads to follow. The staged reviews of the PRD and the spine ran later the same day (`R:` steward
-`django-kedro/reviews/review-egm-staged-2026-12-24.md`).
+`pyforge-pipeline-workbench/reviews/review-egm-staged-2026-12-24.md`).
 
 The guard [reading]: the reviewer types are listed in every session, so starting them looks like using EGM. It is not.
 The protocol is in `SKILL.md`, which the `Skill` tool will not load. If you have not read

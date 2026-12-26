@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -4118,9 +4118,9 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 
 **Content changed:** FR-90 added; this section; `updated:`.
 
-## Currency reconciliation — 2026-12-25 (the knowledge-packs Spec unit)
+## Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `knowledge-packs` joins this initiative, from the Dream `docs/dreams/knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository, independent and reusable, installed and used by another repository, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, would hold its requirements, as the `django-kedro` unit's does; which planning documents it gets is the Dream's open question 11.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that a Spec unit `pyforge-knowledge-packs` joins this initiative, from the Dream `docs/dreams/pyforge-knowledge-packs.md` seeded on that date, and the ticket gains one constraint line: the product is built in this repository, independent and reusable, installed and used by another repository, and no repository is made for it. The unit holds no capability line yet, so this PRD registers no FR for it. Its own PRD, in the unit's folder, would hold its requirements, as the `pyforge-pipeline-workbench` unit's does; which planning documents it gets is the Dream's open question 11.
 
 **FR space:** unchanged. FR-91 is the next free id.
 
@@ -4128,15 +4128,15 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 
 ## Currency reconciliation — 2026-12-25 (the pattern for products)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records one pattern for products, from the station Dream's entry of that date, "A product is built here, stands alone and moves as it is", and the ticket gains five Constraints lines beside "No package fold and no tree copy": a product's folder is the named exception to it; where a product's code sits and how it is released; where its plan lives; the tag of its release; and where its public source stands until the cutover. They bind the units `django-kedro` and `knowledge-packs`. No capability is minted, so this PRD registers no FR.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records one pattern for products, from the station Dream's entry of that date, "A product is built here, stands alone and moves as it is", and the ticket gains five Constraints lines beside "No package fold and no tree copy": a product's folder is the named exception to it; where a product's code sits and how it is released; where its plan lives; the tag of its release; and where its public source stands until the cutover. They bind the units `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`. No capability is minted, so this PRD registers no FR.
 
 **FR space:** unchanged. FR-91 is the next free id.
 
 **Content changed:** this section and `updated:`.
 
-## Currency reconciliation — 2026-12-25 (the knowledge-packs unit moves to scribe)
+## Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)
 
-*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that the Spec unit `knowledge-packs` leaves this initiative for scribe's, on the operator's word "Scribe", and the ticket loses the unit's Constraints line. The five lines of the pattern for products stay. The unit held no capability, so no FR moves.
+*Chain-currency cascade (spec -> PRD).* 2026-12-25: the initiative memlog records that the Spec unit `pyforge-knowledge-packs` leaves this initiative for scribe's, on the operator's word "Scribe", and the ticket loses the unit's Constraints line. The five lines of the pattern for products stay. The unit held no capability, so no FR moves.
 
 **FR space:** unchanged. FR-91 is the next free id.
 

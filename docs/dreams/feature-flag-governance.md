@@ -251,7 +251,7 @@ The name and the meaning are the lead's: `no-new-user-surface`, for a Story that
 
 ## 2026-12-25 — A product that stands alone is switched by flags of its own
 
-The `django-kedro` product, a Spec unit of steward's initiative, is to be built in this repository, in one folder that can be moved and installed by itself (operator ruling 57 of `docs/dreams/django-kedro.md`). It imports nothing of the estate (ruling 31) and tests every capability with its flag on and off by a fixture of its own (ruling 54), so its flags stand in a definitions file of the product and not in the estate's one tree. The flag rule asks each of its Stories for a key of that tree, which would never stand there, or for one of six exemptions, and none of the six is true of a Story that adds what a person runs.
+The `pyforge-pipeline-workbench` product, a Spec unit of steward's initiative, is to be built in this repository, in one folder that can be moved and installed by itself (operator ruling 57 of `docs/dreams/pyforge-pipeline-workbench.md`). It imports nothing of the estate (ruling 31) and tests every capability with its flag on and off by a fixture of its own (ruling 54), so its flags stand in a definitions file of the product and not in the estate's one tree. The flag rule asks each of its Stories for a key of that tree, which would never stand there, or for one of six exemptions, and none of the six is true of a Story that adds what a person runs.
 
 The operator was asked on 2026-12-25 what such a Story carries, and of three choices answered "New value 'standalone-product'" (ruling 58 there). The closed list gains a seventh value, `standalone-product`: the Story builds a product that stands alone and is switched by a flag of its own.
 

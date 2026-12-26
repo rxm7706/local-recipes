@@ -14,7 +14,7 @@ flag-exempt: flag-infrastructure   # the flag rule's closed list of exemptions, 
 
 ## Description
 
-The roster's `flag_exemptions` gains a seventh value, `standalone-product`: the Story builds a product that stands alone and is switched by a flag of its own (operator ruling 58 of `docs/dreams/django-kedro.md`; FTFLAG-CAP-1). The roster's comment gives its meaning beside the list, as it does for the sixth, and says seven where it says six. No script changes: the rule, the gate and marshal's dispatch refusal read the list and hold no copy of it. The page on the block, `docs/reference/story-spec-flag-block.md`, says that a value is for a Story that adds nothing a flag could switch; it then says nothing that a flag of the estate's tree could switch.
+The roster's `flag_exemptions` gains a seventh value, `standalone-product`: the Story builds a product that stands alone and is switched by a flag of its own (operator ruling 58 of `docs/dreams/pyforge-pipeline-workbench.md`; FTFLAG-CAP-1). The roster's comment gives its meaning beside the list, as it does for the sixth, and says seven where it says six. No script changes: the rule, the gate and marshal's dispatch refusal read the list and hold no copy of it. The page on the block, `docs/reference/story-spec-flag-block.md`, says that a value is for a Story that adds nothing a flag could switch; it then says nothing that a flag of the estate's tree could switch.
 
 ## Requirements
 
