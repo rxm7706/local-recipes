@@ -8,7 +8,7 @@ invariants: [INV-3, INV-10, INV-13, INV-14, INV-15, INV-19, INV-30, INV-31]
 sources: [docs/dreams/django-kedro.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md]
 after: []
-refined: false
+refined: true
 risk: high
 ---
 
@@ -45,6 +45,32 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-30 — Every refusal explains itself: This epic shall keep the rule as the PRD states it.
 - INV-31 — One look: This epic shall keep the rule as the PRD states it.
 
+## Requirements
+
+Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+
+A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
+
+- DJKDRO-CAP-9: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
+- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E19-L01 (PRD `E19` line 1): This epic shall meet the line on an upload in the console as the PRD states it. ← DJKDRO-CAP-9
+- E19-L02 (PRD `E19` line 2): This epic shall meet the line on the placing of fixed versions as the PRD states it. ← DJKDRO-CAP-9
+- E19-L03 (PRD `E19` line 3): This epic shall meet the line on a dataset that adds to its own past as the PRD states it. ← DJKDRO-CAP-9
+- E19-L04 (PRD `E19` line 4): This epic shall meet the line on a node that has not finished as the PRD states it. ← DJKDRO-CAP-9
+- E19-L05 (PRD `E19` line 5): This epic shall meet the line on a dataset outside the store as the PRD states it. ← DJKDRO-CAP-9
+- E19-L06 (PRD `E19` line 6): This epic shall meet the line on the latest version on a day as the PRD states it. ← DJKDRO-CAP-9
+- E19-L07 (PRD `E19` line 7): This epic shall meet the line on a picture as the PRD states it. ← DJKDRO-CAP-9
+- E19-L08 (PRD `E19` line 8): This epic shall meet the line on a version that a run has fixed as the PRD states it. ← DJKDRO-CAP-9
+- E19-L09 (PRD `E19` line 9): This epic shall meet the line on an input file of the commit as the PRD states it. ← DJKDRO-CAP-9
+- E19-L10 (PRD `E19` line 10): This epic shall meet the line on a cache that a pipeline fills as the PRD states it. ← DJKDRO-CAP-9
+- E19-L11 (PRD `E19` line 11): This epic shall meet the line on a run that succeeds as the PRD states it. ← DJKDRO-CAP-9
+- E19-L12 (PRD `E19` line 12): This epic shall meet the line on a prune as the PRD states it. ← DJKDRO-CAP-9
+- E19-M1 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← DJKDRO-CAP-9
+- E19-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a figure as the PRD and the design state it. ← DJKDRO-CAP-9
+- E19-M3 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-9
+- RUN-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-9
+
 ## Done when
 
 - `seed_gaps` reads four uploaded files and leaves four new versions, with no changed line in the reference project's nodes or catalog (OKR-10).
@@ -72,6 +98,12 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - Decision: 2026-12-25 — the import of a file by command is part of the thin path (Epic 174), and this epic adds its page. The prune, with its preview, is `E19` line 12 and belongs here.
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
 - Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-django-kedro.md` lists what differs under *Sketches that are behind*.
+- Parked: OKR-3 — named only in the measure of OKR-13.
 - Waits on the product's name (ruling 5) because: the PRD's decision *Name* makes it due before the first code, and it stands in the product's folder, packages, commands and tables. The Stories of this epic are cut without it, with `[NAME]` in its place (ruling 56).
+- Source conflict: INV-30 asks each refusal for one next act, and `django-kedro:AD-21` has the refusal of an input without a version offer two answers, to import a file or to mark a cache.
+- Source conflict: PRD `E19` line 12 has an owner order each prune, while `django-kedro:AD-34`, the design's sketch of a pruned version and the test design's handoff (`P1-017`) speak of a standing rule that removes versions by itself.
+- Source conflict: INV-14 and `P0-026` ask the refusals against each backend, with a project that writes another's name into its own catalog; release Run has the `file` backend alone and no class that names a dataset (`django-kedro:AD-35`, `E04`). Files are tried here, and `E04` runs them again on rows.
+- Decision: 2026-12-25 — in each conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
+- Open question: `django-kedro`, this epic's owner, when the reference run ends and before Story 178.1: which fields of a catalog entry count as its path, and what happens with two entries that share one path (spine, *Explicitly deferred decisions*; `django-kedro:AD-21`)?
 - Waits on the decision on personal data, before it ships, because: ruling 38 sets that date before release Run ships kept files, and the date stays if this epic moves to Watch.
-- Assumption: the risk is a first guess from the test design's risks for this epic, to be set again when it is sliced.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories. The import by command stands in Epic 174 as `TRIAL-R14`, and `E19-L01` here is its page. The first form of the classes of a dataset comes with the thin path; the Stories here finish each class and give it its page. Story 178.11 counts the numbered lines of all four epics (gate `QG-003`), so it comes after every Story that builds one, `tickets.toml` lets this epic wait on Epics 175 and 177 too, and if `E19` moves to Watch the Story and `RUN-R01` move to Epic 176. The risk stays high, as that of its Stories.

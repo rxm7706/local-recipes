@@ -1,0 +1,35 @@
+---
+id: 16
+type: story
+title: "An owner imports a file by command, and it becomes a version"
+parent: epic-django-kedro-the-trials-before-the-run-stage
+covers: [DJKDRO-CAP-1, TRIAL-R14]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, docs/dreams/django-kedro.md]
+after: [6, 11]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# An owner imports a file by command, and it becomes a version
+
+## Description
+
+An owner imports a file for a dataset from the command, and the store records it as a version made by that person. It is the first row of the ledger, and the input files of the reference run come in this way.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of an import by command, of the version that it makes and of each import that is refused pass (this Story's part of `P1-016`); after the command the ledger holds one row for that version, which is held, names the person and carries the digest `file-v1` of the bytes; the stored bytes have that digest, and no process of the service opened the file to read what is in it; an import with a sign-in that was confirmed more than 10 minutes ago is refused; an import that brings a token in place of a sign-in is refused; a person who is not an owner of the project, made by the test suite, is refused; each refused import leaves no row in the ledger; one audit event names the person, the dataset, the digest and the reason; the version is marked as an import (`django-kedro:AD-64`); the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-the-trials-before-the-run-stage/epic-django-kedro-the-trials-before-the-run-stage.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E19: Keep the files a run reads and writes, line 1
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-30`, `django-kedro:AD-31`, `django-kedro:AD-33`, `django-kedro:AD-35`, `django-kedro:AD-43`, `django-kedro:AD-64`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, scenario `P1-016`
+- dream — docs/dreams/django-kedro.md, section Operator rulings (2026-12-23), rulings 12 and 19
+
+## Notes
+
+- Check beyond the criteria: an import that breaks off after the bytes and before the ledger row leaves no row, and the bytes are swept (source: `django-kedro:AD-35`).

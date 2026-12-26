@@ -1,0 +1,43 @@
+---
+id: 5
+type: story
+title: "The console lists reported runs and shows what each one reported"
+parent: epic-django-kedro-record-a-run-started-elsewhere
+covers: [DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11, E16-L07]
+invariants: [INV-19, INV-24, INV-31]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/receipt.html, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html]
+after: [3, '175.6']
+refined: false
+hitl: true
+risk: medium
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# The console lists reported runs and shows what each one reported
+
+## Description
+
+A person sees the runs that reported themselves in one list, and reads on the page of a run what it reported, what the service checked and what it cannot offer. The operator then looks at this first real page of `E16` a second time, before more pages follow.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of the list of runs and of the page of a reported run, its marks among them, pass (this Story's part of `P0-004`, `P1-002` and `P1-023`); each reported run stands once in the list of runs, marked as reported; the page of a run shows what was reported of its commit, package lock, parameters, inputs, nodes, datasets and end, each fact marked, with `Checked` for observed and `Reported` for the rest, and of a failed run the node and the type of its error (INV-24); a result that a hook sends falsely reads as reported on the page and in the API's answer, and no page says that a run is going without the time it was last heard; the page of a reported run says that it offers no cancel, no log and no isolation, and while the run goes on that it is cancelled where it was started; a person is shown no run of a project that they may not see (`django-kedro:AD-44`); where the registry names a flag for reading the list of runs or one run, a call of it answers `capability_off` while that flag is off; the scan of each page, in both themes, finds nothing and the keyboard walk ends (INV-19); each page works with scripts off, live updates excepted, and no request leaves for another origin; the build check on the tokens passes (INV-31); the operator looks at the first real page of `E16` a second time before more pages follow (ruling 47); one reported run, opened by readers in two zones, shows each of its times as the reader's own clock time with its day, and the page names the zone (PRD `E22` line 11); the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-record-a-run-started-elsewhere/epic-django-kedro-record-a-run-started-elsewhere.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E16: Record a run started elsewhere, line 7, and section OKRs, The bar for the interface
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-18`, `django-kedro:AD-44` and `django-kedro:AD-51`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, scenarios P0-004, P1-002 and P1-023
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/EXPERIENCE.md, sections State Patterns and Information Architecture
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/DESIGN.md, section Components
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/receipt.html, its state reported
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/mockups/watch.html, its state reported
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, the table Sketches that are behind
+- dream — docs/dreams/django-kedro.md, section Operator rulings, rulings 46 and 47
+
+## Notes
+
+- Unknown: steward says which accessibility scanner joins the library catalog
+- Operator, ruling 47: "Yes for now, look again".
+- The first real page of `E16`. The designer redraws the sketches that the epic names when the epic is taken up (ruling 46), and until then the text of EXPERIENCE.md wins. The list of runs comes without the filters of `E03`.

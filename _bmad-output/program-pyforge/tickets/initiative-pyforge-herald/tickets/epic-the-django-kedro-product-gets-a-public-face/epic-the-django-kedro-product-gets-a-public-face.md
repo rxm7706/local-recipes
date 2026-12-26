@@ -40,7 +40,7 @@ A reader who has never opened the planning set learns what the product is, why i
 
 ## Boundaries
 
-- Non-goal: the product's own public site, in its own repository. It is DJKDRO-CAP-39 on steward's ticket and `E33` in the product's PRD.
+- Non-goal: the product's own public site, built from the product's folder. It is DJKDRO-CAP-39 on steward's ticket and `E33` in the product's PRD.
 - Non-goal: publishing. The operator publishes the deck and the poster as artifacts, and `herald deck record-publish` records each publish afterwards (HERALD-CAP-66).
 - Non-goal: the refresh after the product's Run stage lands. It is a refresh run of HERALD-CAP-66 with a Story of its own, minted when steward's Epics 174 to 178 are done.
 - Non-goal: a new section on the dossier. HERALD-CAP-64 closes the list of sections, so the entry stands inside one the dossier has.

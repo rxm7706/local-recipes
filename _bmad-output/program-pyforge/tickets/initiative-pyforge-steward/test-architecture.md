@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 7dd36d572085dd22
-story_count: 695
+source_fingerprint: 6d0d664d8898ab91
+story_count: 785
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 695
+- **Stories parsed:** 785
 - **Epics parsed:** 181
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7dd36d572085dd22`
+- **Source fingerprint:** `6d0d664d8898ab91`
 
 ## Risk Assessment
 
@@ -199,7 +199,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 174: The trials before the Run stage (django-kedro; DJKDRO-CAP-1)
 - Epic 175: Bring the service up and sign in (django-kedro E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
 - Epic 177: Record a run started elsewhere (django-kedro E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
-- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-11)
+- Epic 176: Run a pipeline from a page (django-kedro E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 178: Keep the files a run reads and writes (django-kedro E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
 - Epic 179: A capability's marker moves to shipped through a tool (STEWRD-CAP-215)
 - Epic 180: Atlas's environments lock the newest Kedro and Vizro (STEWRD-REQ-88)
@@ -1136,6 +1136,96 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 173.2 | the bmad packages only SelfExplainML holds leave the lock | none observed |
 | 173.3 | the adoption register and the install texts say what the tree does | none observed |
 | 173.4 | a `.devin/skills` link starts the lanes its `.claude/skills` twin starts | none observed |
+| 174.1 | The product's folder builds, installs and tests its own packages | none observed |
+| 174.2 | The root step makes six accounts, and each opens only what its row allows | none observed |
+| 174.3 | Each job's disk quota is held by the kernel, with the supervisor down too | none observed |
+| 174.4 | Every act is a registered operation that leaves an audit event | none observed |
+| 174.5 | The first administrator signs in from a command with a second factor | none observed |
+| 174.6 | An administrator registers a project and its marks by command | none observed |
+| 174.7 | A run moves from state to state through one function of the database | none observed |
+| 174.8 | A job runs in a sealed container and is stopped at its limits | none observed |
+| 174.9 | What a container prints is stored as numbered lines, with each cut marked | none observed |
+| 174.10 | A helper tells the supervisor how much disk a job uses, for the trial to judge | none observed |
+| 174.11 | A job speaks to the service through one door, under checked names | none observed |
+| 174.12 | A job reaches a listed host through its door, and no other | none observed |
+| 174.13 | A commit of a listed branch is fetched in a job and kept for one project | none observed |
+| 174.14 | A package lock becomes an environment that belongs to one project | none observed |
+| 174.15 | A check job says what a project holds, and the service loads none of it | none observed |
+| 174.16 | An owner imports a file by command, and it becomes a version | none observed |
+| 174.17 | A requested run is fixed first, and then claimed by memory | none observed |
+| 174.18 | An unchanged Kedro pipeline runs in its container and says when it has ended | none observed |
+| 174.19 | A run finds each input where its class puts it | none observed |
+| 174.20 | A run's end comes from its container, and a killed run gets an end state | none observed |
+| 174.21 | What a run writes is sent, and kept or dropped by its class | none observed |
+| 174.22 | A door and a log hold a run to its quotas and name the one it met | none observed |
+| 174.23 | The root step starts each part of the service under an account of its own | none observed |
+| 174.24 | A hostile project tries to read the host and its neighbour, beside a control run | none observed |
+| 174.25 | A hostile project tries to reach other hosts and to forge what it sends | none observed |
+| 174.26 | Hostile projects fill, flood and outlive on a machine marked disposable | none observed |
+| 174.27 | The reference project answers from a recording, on the host and here | none observed |
+| 174.28 | What holds when a hostile project runs beside an honest one? | none observed |
+| 174.29 | What does a run of the reference pipeline cost, and are its outputs equal? | none observed |
+| 174.30 | Both trials are read, and each failed row has its replacement | none observed |
+| 175.1 | A capability is switched by its flag, and off removes no check | none observed |
+| 175.2 | An install makes its own secrets and answers on its own machine only | none observed |
+| 175.3 | The console opens on a sign-in page in one look, for keyboard and screen reader | none observed |
+| 175.4 | The set-up link makes the one account, and nobody can sign up | none observed |
+| 175.5 | Each sign-in is on record, and an address that keeps failing is refused | none observed |
+| 175.6 | Each person reads times in their own time zone | none observed |
+| 175.7 | An administrator registers a project on a page, and nobody else can | none observed |
+| 175.8 | Every operation refuses a caller without a grant, by every way in | none observed |
+| 175.9 | One command installs the service, or names what the machine lacks | none observed |
+| 175.10 | An install without root says on every page that it is a trial | none observed |
+| 175.11 | An administrator cannot open a project that somebody else registered | none observed |
+| 175.12 | An administrator who lost the second factor gets back in from the machine | none observed |
+| 175.13 | A person makes, lists and ends API tokens that reach no further than their ow... | none observed |
+| 175.14 | A build fails on a licence key, a paid tier or another party's mark | none observed |
+| 175.15 | People finish the pages of the install by keyboard and by screen reader | none observed |
+| 176.1 | A registration counts only when the service has fetched the project | none observed |
+| 176.2 | An owner says on which branches a commit may run | none observed |
+| 176.3 | A person starts a pipeline at a commit from its page | none observed |
+| 176.4 | A run's page gives its state, the step that goes on and its stored log | none observed |
+| 176.5 | A finished run reads as a receipt of all that it was given | none observed |
+| 176.6 | A run that lacks something fixed is refused, with the way to fix it | none observed |
+| 176.7 | The same acts work through the API, and every change of it shows | none observed |
+| 176.8 | An administrator sets a project's limits, and a run past one is stopped by it... | none observed |
+| 176.9 | A cancelled run is gone within 30 seconds | none observed |
+| 176.10 | A run whose process is gone reaches its true end, whatever was killed | none observed |
+| 176.11 | A run that floods the service is stopped, and the others go on | none observed |
+| 176.12 | No run starts when a disk has no room for it | none observed |
+| 176.13 | A waiting run says what it waits for | none observed |
+| 176.14 | A run names each host that it could not reach, and Kedro reports nothing | none observed |
+| 176.15 | A project gets a folder of the host that its runs can only read | none observed |
+| 176.16 | A run's code and environment stay until an administrator removes the environment | none observed |
+| 176.17 | An owner moves a project to a new repository address, and nobody else can | none observed |
+| 176.18 | A reported commit that the repository holds is marked as observed | none observed |
+| 176.19 | A hostile project is contained while the service goes on answering | none observed |
+| 176.20 | The sample project finishes on a clean machine, and the minutes are on record | none observed |
+| 176.21 | The reference project's pipelines run here, and the equal ones are counted | none observed |
+| 176.22 | People finish the pages of a run by keyboard and by screen reader | none observed |
+| 176.23 | People say what the service did not check of a reported run | none observed |
+| 177.1 | A project's reporting token can report on that project and do nothing else | none observed |
+| 177.2 | The service takes a run's reports and marks each fact as reported | none observed |
+| 177.3 | A run in a terminal reports itself once its project has set an address and a ... | none observed |
+| 177.4 | A pipeline goes on when the service is silent, and its hook keeps reporting | none observed |
+| 177.5 | The console lists reported runs and shows what each one reported | none observed |
+| 177.6 | A silent run reads lost, and what it reports later stands beside that | none observed |
+| 177.7 | Several processes under one key show as one run | none observed |
+| 177.8 | Reports from the release before are accepted | none observed |
+| 177.9 | An owner handles a project's reporting tokens on its access page | none observed |
+| 177.10 | A week of the reference project's runs stands beside the project's own count | none observed |
+| 177.11 | People read the pages of reported runs by keyboard and by screen reader | none observed |
+| 178.1 | A run leaves one version of each dataset it finished, and none of the rest | none observed |
+| 178.2 | A run finds the fixed version of each input at its usual path | none observed |
+| 178.3 | A dataset's page lists its versions and the run that made each | none observed |
+| 178.4 | A person asks which version was the latest on a day | none observed |
+| 178.5 | An owner uploads a file on the dataset's page | none observed |
+| 178.6 | Two runs that add to one dataset keep both additions | none observed |
+| 178.7 | A dataset outside the store is recorded by its place, without a secret | none observed |
+| 178.8 | An owner prunes versions after seeing what will go | none observed |
+| 178.9 | A project cannot read, overwrite or prune what belongs to another | none observed |
+| 178.10 | The estate's pipeline keeps its four reports, and people get from a figure to... | none observed |
+| 178.11 | Every numbered line of the release has a test or a signed review | none observed |
 | 179.1 | a capability's marker moves to `shipped` through the fold tool, and the cutov... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |

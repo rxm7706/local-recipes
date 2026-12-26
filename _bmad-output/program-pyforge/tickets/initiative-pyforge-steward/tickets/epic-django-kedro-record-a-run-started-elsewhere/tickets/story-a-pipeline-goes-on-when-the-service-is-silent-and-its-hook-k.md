@@ -1,0 +1,36 @@
+---
+id: 4
+type: story
+title: "A pipeline goes on when the service is silent, and its hook keeps reporting"
+parent: epic-django-kedro-record-a-run-started-elsewhere
+covers: [DJKDRO-CAP-8, E16-L03, E16-L11]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md]
+after: [3]
+refined: false
+hitl: false
+risk: high
+flag-exempt: standalone-product   # its capability is switched by a flag of the product's own
+---
+
+# A pipeline goes on when the service is silent, and its hook keeps reporting
+
+## Description
+
+A pipeline goes on to its own end when the service does not answer, and its hook holds up that end by a few seconds at most. While a run that reports itself goes on, the hook sends a sign of life, whatever the nodes do.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The tests of a pipeline whose service is silent and of the sign of life pass (this Story's part of `P1-002` and `P1-030`); with the service stopped in the middle of a run, or taking the connection and never answering, the pipeline ends with the same exit code as without the hook, at most 5 seconds (proposed) later; no node of that run waits for the service (`django-kedro:AD-27`); what the hook could not send by the end of its run is missing from the record, and a run that began and ended while the service was down leaves no record; when the service answers again before the run has ended, the reports that follow arrive; a sign of life arrives every 30 seconds (proposed) while the run goes on, and goes on arriving while a node sleeps for 10 minutes; the test lane built the product's packages, installed them into a clean environment and ran from there
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-django-kedro-record-a-run-started-elsewhere/epic-django-kedro-record-a-run-started-elsewhere.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section E16: Record a run started elsewhere, lines 3 and 11
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, section OKRs, Counter-metrics, the row of OKR-11
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, `django-kedro:AD-27`, and the section When a component is down
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/test-design-django-kedro-2026-12-24/test-design-qa.md, scenarios P1-002 and P1-030
+
+## Notes
+
+- Unknown: the architect says whether the spine takes the six testability seams
+- Check beyond the criteria: with the database down, where the service answers 503, the run ends the same way (source: the spine, *When a component is down*).
