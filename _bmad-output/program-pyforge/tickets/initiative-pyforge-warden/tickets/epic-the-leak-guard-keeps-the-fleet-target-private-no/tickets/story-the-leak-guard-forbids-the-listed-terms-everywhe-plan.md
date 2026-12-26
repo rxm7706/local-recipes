@@ -16,7 +16,7 @@ context:
   - docs/dreams/pyforge-warden.md
   - src/platform/tests/test_warden_fleet_inventory.py
   - src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py
-  - .claude/memory/README.md
+  - .agents/memory/README.md
 deferred: []
 declared_low_risk: false
 ---

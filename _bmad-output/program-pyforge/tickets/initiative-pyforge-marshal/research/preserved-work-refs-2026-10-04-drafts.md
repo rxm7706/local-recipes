@@ -417,7 +417,7 @@ Everything else in 87.1 stands.
 - **Given** the flag off
   **Then** the verb is listed disabled and refuses with the usage exit code (flag governance Q3).
 
-### Story 87.4 — Spin parks every attempt as a preserve tag before bmad-loop can prune it
+### Story 87.4 — The loop parks every attempt as a preserve tag before bmad-loop can prune it
 
 **Type:** feature (MARSHL-CAP-287, flag) • **Effort:** M • **Deps:** 87.3 • **FR/AD:** FR-234, FR-189, AD-81, AD-74
 

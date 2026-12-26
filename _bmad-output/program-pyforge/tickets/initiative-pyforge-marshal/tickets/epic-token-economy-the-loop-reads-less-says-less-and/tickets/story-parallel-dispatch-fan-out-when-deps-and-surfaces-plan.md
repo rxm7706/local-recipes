@@ -9,7 +9,6 @@ followup_review_recommended: false
 difficulty: medium
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-dependency-derived-dispatch-ordering-plan.md
-  - docs/dreams/marshal-parallel-dispatch-fanout.md
 warnings: []
 ---
 

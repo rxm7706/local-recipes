@@ -22,7 +22,6 @@ context:
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - .github/workflows/pages.yml
-  - .github/workflows/docsite-check.yml
   - docs/governance/ci-surfaces.yaml
   - docs/governance/ci-surfaces.schema.json
   - scripts/ci_surface_gates.py
@@ -32,8 +31,6 @@ context:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py
   - src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py
-  - docsite/tools/export_ci_surfaces_tile_env.py
-  - docsite/tools/assemble_pages.py
   - src/platform/config/flags.json
   - src/platform/config/flag-overlays.json
   - docs/governance/flag-inventory/pyforge-steward.md

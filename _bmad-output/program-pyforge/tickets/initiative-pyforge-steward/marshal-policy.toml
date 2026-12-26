@@ -187,7 +187,7 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
 ]
-"14" = [  # 2026-09-06: + the surfaces the core apply writes (14.9 --no-shims deletes 21 skill dirs, rewrites _bmad/_config/*) — AD-11 of the lifecycle spine: surface ownership follows the writer class
+"14" = [  # 2026-09-06: + the surfaces the core apply writes (14.9 --no-shims deletes 21 skill dirs, rewrites the install manifests) — AD-11 of the lifecycle spine: surface ownership follows the writer class
   "src/shared/packages/pyforge-steward/**",
   ".claude/skills/**",
   ".agents/skills/**",

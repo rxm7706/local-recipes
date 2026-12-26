@@ -1,5 +1,5 @@
 ---
-title: "`AGENTS.md` names the result file beside the plan, and says `loop` is parked"
+title: "`AGENTS.md` names the result file beside the plan, and says `marshal factory loop` is parked"
 ticket: 1
 status: done
 baseline_revision: "dab3ff93975bf8163a434dfd9dc1c9b4dbb47136"

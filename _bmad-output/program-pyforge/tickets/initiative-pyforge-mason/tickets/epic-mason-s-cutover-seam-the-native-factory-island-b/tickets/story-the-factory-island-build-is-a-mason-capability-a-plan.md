@@ -174,3 +174,6 @@ So that the error never sends me to a `--foundry-root` flag that does not exist,
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-58` (FR-58).

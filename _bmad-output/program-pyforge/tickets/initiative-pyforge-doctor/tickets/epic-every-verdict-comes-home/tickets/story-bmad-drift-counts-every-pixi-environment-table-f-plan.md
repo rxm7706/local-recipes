@@ -11,7 +11,7 @@ context:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py
   - scripts/bmad_drift_check.py
   - _bmad-output/projects/pyforge-marshal/.sync-baseline.json
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
 deferred: []
 declared_low_risk: false
 ---

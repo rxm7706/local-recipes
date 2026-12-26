@@ -25,7 +25,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/integration-layers.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/glossary.md
   - .claude/skills/marshal-run-watch/SKILL.md
-  - scripts/promote_sprint_status.py
   - src/shared/packages/pyforge-marshal/pyproject.toml
 warnings: []
 deferred: []

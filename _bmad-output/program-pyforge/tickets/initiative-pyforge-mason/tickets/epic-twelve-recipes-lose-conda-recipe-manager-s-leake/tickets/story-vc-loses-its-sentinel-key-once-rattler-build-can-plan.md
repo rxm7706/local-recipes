@@ -191,3 +191,6 @@ comparison converts with `| int`; and the `vc`, `vs<year>_<platform>` and `vs_<p
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-54` (FR-54).

@@ -14,7 +14,6 @@ surface: [".github/workflows/cfe-regression-net.yml", ".github/workflows/pyforge
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-every-skill-is-a-real-folder-under-agents-skills-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-a-guard-names-every-reference-to-a-v6-planning-p-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-steward-s-own-duties-read-the-ticket-tree-plan.md
   - scripts/canonical_names_check.py
 warnings: []

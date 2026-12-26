@@ -112,7 +112,7 @@ Done work keeps its status, not its number. The record survives; derived bodies 
 
 ## CHNSTN-CAP-4
 
-The station Spec's memlog is a per-CAP-range shard set (or a compiled summary the derive reads first); `memlog.py append` routes by CAP. Mandatory before the marshal pilot's fold lands. Success: A marshal re-derive reads less than the whole log; entry count is preserved across the shard.
+Retired 2026-12-26: never built. `memlog.py` has `init`, `append` and `set`, and each initiative holds one memlog.
 
 ## CHNSTN-CAP-5
 
@@ -148,4 +148,4 @@ Any agent keeps one chain per station by three verbs: **lock** (Dream-append-fir
 
 ## CHNSTN-CAP-11
 
-A folded Dream leaves `docs/dreams/` only when its whole body sits, verbatim, in a dated section of its station Dream, with its headings demoted one level. It then moves with `git mv`, and every path reference is repointed. No `Consolidated into` banner: a Dream is live in `docs/dreams/` or archived under `archive/`. The order is: archived Dreams first; then the absorbed and archived Spec folders, each moving with its memlog and every companion; then `docs/intake/`, which keeps only its README, and `docs/specs/`, whose legacy intake-spec tier retires once its last files are carried into a station chain or archived. `docs/dreams/archive/` and atlas's `spec-archive/` fold in. A doctor check proves a fold complete before its file moves. Supersedes CHAIN-STANDARD §7 item 4 and §10 lesson 44. (Operator ruling 2026-09-29.). Success: CHAIN-STANDARD §7 item 4 requires the verbatim fold and the move, and §11 states the one archive home. After the station fold PRs, no file in `docs/dreams/` reads `status: archived`, and the doctor check finds each archived Dream's paragraphs in its station Dream. `docs/dreams/archive/` and atlas's `spec-archive/` are gone. `docs/intake/` holds only its README. `docs/specs/` is gone, with `CLAUDE.md`'s legacy index, `AGENTS.md`'s Tier 1 row and doctor's `check_spec_indexed` retired in the same PR. The console's Archived column still counts archived Dreams. Every move is a `git mv`.
+Retired 2026-12-26: the folds are complete and no archive is kept. CHAIN-STANDARD § 11 is the rule: the tree holds the present, and git holds the past.

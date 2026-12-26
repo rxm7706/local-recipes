@@ -15,7 +15,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-upgrade-duty-moves-bmad-by-pinned-refs-its-p-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-factory-spin-refuses-by-name-and-the-loop-homes-plan.md
   - scripts/skill_lock_check.py
   - scripts/bmad_override_check.py
   - docs/governance/bmad-module-set.toml

@@ -8,8 +8,6 @@ baseline_revision: '585d1799199bb7e29c9a3134bc373f13ce5632db'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-pptx-deck-generation/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-pptx-custom-shapes/SPEC.md'
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md'
 warnings: ['oversized']
 deferred: []

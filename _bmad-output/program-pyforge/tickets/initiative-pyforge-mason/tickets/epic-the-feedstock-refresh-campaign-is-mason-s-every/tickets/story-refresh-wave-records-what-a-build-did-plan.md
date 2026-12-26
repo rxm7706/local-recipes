@@ -89,3 +89,6 @@ So that a recipe's `cfe-local-build-*` record says what its build did.
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

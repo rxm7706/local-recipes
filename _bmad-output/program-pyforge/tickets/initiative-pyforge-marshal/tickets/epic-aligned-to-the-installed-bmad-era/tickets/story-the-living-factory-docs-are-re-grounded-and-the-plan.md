@@ -30,7 +30,7 @@ surface:
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py

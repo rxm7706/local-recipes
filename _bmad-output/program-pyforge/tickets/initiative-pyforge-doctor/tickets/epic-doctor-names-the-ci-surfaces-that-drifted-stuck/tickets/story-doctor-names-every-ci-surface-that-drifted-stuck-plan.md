@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/dreams/pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-ci-surface-the-operator-can-pause-is-decla/tickets/story-the-operator-sees-the-pause-state-of-every-ci-su-plan.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json

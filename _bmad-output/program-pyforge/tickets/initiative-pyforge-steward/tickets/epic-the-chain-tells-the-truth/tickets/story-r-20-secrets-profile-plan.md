@@ -8,8 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - docs/reference/enterprise-deployment.md
-  - src/platform/deploy/README.md
   - src/platform/deploy/charts/platform/values.yaml
   - src/platform/deploy/charts/platform/templates/_helpers.tpl
   - src/platform/config/settings/base.py

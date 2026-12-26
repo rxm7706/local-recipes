@@ -500,3 +500,6 @@ CFE `CHANGELOG.md` semver entry, and `pixi run --frozen -e pyforge-mason pyforge
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

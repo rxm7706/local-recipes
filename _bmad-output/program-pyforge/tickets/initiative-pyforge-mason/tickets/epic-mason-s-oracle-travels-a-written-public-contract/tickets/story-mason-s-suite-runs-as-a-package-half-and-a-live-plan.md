@@ -331,3 +331,6 @@ So that the package half travels with the package and nothing silently depends o
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-61` (FR-61).

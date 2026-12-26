@@ -16,7 +16,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 ## local-recipes (PyForge)
 
-A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, Specs and ledgers, the host at `src/platform/` and eight `pyforge-<station>` packages, on Python 3.14 via pixi. B (`rxm7706/python-foundry`, private) is rebuilt from the seed: Dream plus memlog, archived memlogs (`archive/**/.memlog.md`) included; a Frame is a pointer to that seed.
+A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, Specs and ledgers, the host at `src/platform/` and eight `pyforge-<station>` packages, on Python 3.14 via pixi. B (`rxm7706/python-foundry`, private) is rebuilt from the seed: Dream plus memlog, archived memlogs included; a Frame is a pointer to that seed.
 
 ## Policy
 
@@ -101,7 +101,7 @@ The Dream and the neutral Spec stay framework-agnostic; a Spec's acceptance crit
 ## The tiers (do not cross them)
 
 - Tier 0, `docs/dreams/*.md`: the Dream; tracked.
-- Tier 2, `_bmad-output/projects/<slug>/planning-artifacts/`: Specs, plans, epics and story specs; tracked.
+- Tier 2, `_bmad-output/program-pyforge/`: an initiative for each station, each with its ticket, its memlog and a ticket tree; tracked.
 - Tier 3, `_bmad-output/projects/<slug>/implementation-artifacts/`: execution output; gitignored, never tracked.
 
 ## Pre-PR Pre-flight Checklist & Station Invariants
@@ -139,7 +139,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | Scoping or planning a conda-forge story (`bmad-agent-pm`, `bmad-agent-po`, persona planning) | `docs/reference/agent-instruction-notes.md` § *BMAD ↔ conda-forge-expert integration* (Rule 3, planner constraints) |
 | Choosing a skill for a request | `docs/reference/agent-instruction-notes.md` § *Skill Reference* |
 | Archived legacy intake specs (pre–Tier 2) | `docs/reference/agent-instruction-notes.md` § *Intake specs* |
-| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; no Claude Design round trip remains, and publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
+| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`, and publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
 | BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 | A section above that names no other target: its detail before the one-line summary | `docs/reference/agents-md-on-trigger.md`, whose index lists each trigger |
@@ -150,7 +150,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 |When using a listed library, read its SKILL.md before writing code.
 |
 |[pyforge-atlas v0.1.1]|root: .claude/skills/pyforge-atlas/
-|IMPORTANT: pyforge-atlas v0.1.1 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert. This is not cf-atlas-legacy.
+|IMPORTANT: pyforge-atlas v0.1.1 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert.
 |gotchas: run from repo root under -e pyforge-atlas; --version is first-token only
 |
 |[pyforge-doctor v0.1.8]|root: .claude/skills/pyforge-doctor/

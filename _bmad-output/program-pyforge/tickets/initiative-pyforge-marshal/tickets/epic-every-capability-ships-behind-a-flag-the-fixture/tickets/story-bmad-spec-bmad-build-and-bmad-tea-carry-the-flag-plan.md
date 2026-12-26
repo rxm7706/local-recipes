@@ -16,7 +16,7 @@ context:
   - .claude/skills/bmad-agent-po/customize.toml
   - .claude/skills/bmad-agent-dev/customize.toml
   - .claude/skills/bmad-tea/customize.toml
-  - .claude/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md
+  - .agents/memory/reference/bmad-skill-customization-mechanics-verified-live-2026-09-10.md
 deferred: []
 declared_low_risk: false
 ---

@@ -6,8 +6,7 @@ created: '2026-08-23'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - '{project-root}/docs/dreams/ocp-as-a-portability-profile.md'
+context: []
 warnings: []
 baseline_revision: 11069e182e
 shipped_ref: 'fa1436585c06e6750f1cdeffba78cb41b2c5a6e4'

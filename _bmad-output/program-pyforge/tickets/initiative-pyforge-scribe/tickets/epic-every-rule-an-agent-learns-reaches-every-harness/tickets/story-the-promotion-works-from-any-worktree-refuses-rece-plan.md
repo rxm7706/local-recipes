@@ -15,7 +15,7 @@ context:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
-  - .claude/memory/README.md
+  - .agents/memory/README.md
   - scripts/pre_push_preflight.sh
   - scripts/nic_config_secret_scan.py
 warnings: []
@@ -62,7 +62,7 @@ Ledger key: `46-2-the-promotion-works-from-any-worktree-refuses-receipts`. Type 
 6. The lag check lists a fixture's unpromoted notes with their ages in days and exits 0; `scripts/pre_push_preflight.sh` calls it after a green `pr-preflight`, and a test shows its failure leaves the script's exit code unchanged.
 7. `.claude/memory/README.md` and `docs/reference/agent-memory-lifecycle.md` describe the new behaviour; `docs-currency-check` exits 0.
 8. Scribe's two suites and `test_exit_codes_match_the_exit_declaration.py` exit 0.
-9. SCRIBE-CAP-40's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-40.
+9. SCRIBE-CAP-40's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-40.
 
 </intent-contract>
 

@@ -12,7 +12,7 @@ surface: [".claude/memory/**", ".agents/memory/**", ".gitignore", "CLAUDE.md", "
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md
-  - .claude/memory/README.md
+  - .agents/memory/README.md
   - CLAUDE.md
   - AGENTS.md
   - .gitignore
@@ -65,7 +65,7 @@ Ledger key: `46-5-team-memory-moves-to-a-neutral-home`. Type / Effort / Deps: ch
 4. `CLAUDE.md` holds the bare import `@.agents/memory/MEMORY.md`; `python scripts/harness_projection.py` exits 0.
 5. `test_team_memory_index.py`, `test_team_memory_retired_names.py`, `test_team_memory_currency.py` and `test_instruction_surface_parity.py` pass; AGENTS.md stays within 16,384 bytes.
 6. Scribe's two suites, `governance-currency`, `docs-currency-check` and `detectors-ci` exit 0.
-7. SCRIBE-CAP-43's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-43.
+7. SCRIBE-CAP-43's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-43.
 
 </intent-contract>
 

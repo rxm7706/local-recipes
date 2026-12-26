@@ -7,13 +7,9 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - 'presentations/unity-data-stack/README.md'
   - 'docs/how-to/presentation-deck.md'
   - 'presentations/pyforge-warden/README.md'
-  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py'
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/registry.py'
-  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/state.py'
-  - 'docs/dreams/unity-data-stack.md'
 warnings: []
 deferred: []
 declared_low_risk: false

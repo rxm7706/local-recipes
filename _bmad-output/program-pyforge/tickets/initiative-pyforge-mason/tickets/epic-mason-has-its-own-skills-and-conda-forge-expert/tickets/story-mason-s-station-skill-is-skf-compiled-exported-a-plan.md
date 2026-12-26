@@ -167,3 +167,6 @@ says Mason has no SKF skill is replaced; `pixi run --frozen -e pyforge-mason pyf
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

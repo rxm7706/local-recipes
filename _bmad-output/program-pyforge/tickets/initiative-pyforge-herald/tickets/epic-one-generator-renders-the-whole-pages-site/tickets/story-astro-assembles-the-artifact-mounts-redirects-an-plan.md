@@ -20,8 +20,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-matches-bmad-method-s-pattern/tickets/story-one-pages-artifact-carries-the-docs-site-the-dos-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-shows-the-fleet-and-the-guild-and/tickets/story-the-kedro-viz-mount-is-an-artifact-handoff-that-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-one-generator-renders-the-whole-pages-site/tickets/story-the-overview-gallery-and-deck-family-pages-are-a-plan.md
-  - docsite/tools/assemble_pages.py
-  - docsite/tools/pages_site_url.py
   - docs-site/astro.config.mjs
   - docs-site/README.md
   - docs-site/package.json

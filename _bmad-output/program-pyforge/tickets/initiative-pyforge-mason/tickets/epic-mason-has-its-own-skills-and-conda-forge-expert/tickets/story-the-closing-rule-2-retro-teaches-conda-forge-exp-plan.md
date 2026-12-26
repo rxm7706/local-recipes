@@ -152,3 +152,6 @@ CFE suite stay green; `pixi run --frozen -e pyforge-mason pyforge-mason-test` gr
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

@@ -161,3 +161,6 @@ So that a renamed script or a dropped option in conda-forge-expert reds Mason's 
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-62` (FR-62).

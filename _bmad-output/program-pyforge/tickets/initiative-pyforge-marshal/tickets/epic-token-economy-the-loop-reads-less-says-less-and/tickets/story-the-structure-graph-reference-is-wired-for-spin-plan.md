@@ -1,13 +1,12 @@
 ---
-title: 'The structure-graph reference is wired for spin, unblocking the already-built loop-home index'
+title: 'The structure-graph reference is wired for the loop, unblocking the already-built loop-home index'
 type: feature
 ticket: 33
 created: '2026-09-10'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context:
-  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
+context: []
 warnings: []
 deferred: []
 declared_low_risk: true

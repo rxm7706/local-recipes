@@ -196,3 +196,6 @@ recipe passes `validate_recipe`, `optimize_recipe` and the CI-parity lint; the s
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

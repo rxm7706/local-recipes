@@ -14,7 +14,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md
-  - .claude/memory/project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl.md
+  - .agents/memory/project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl.md
 warnings: []
 deferred: []
 declared_low_risk: false

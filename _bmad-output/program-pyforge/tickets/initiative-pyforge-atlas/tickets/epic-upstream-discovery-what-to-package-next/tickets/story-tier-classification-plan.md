@@ -10,8 +10,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context: [
   '{project-root}/_bmad-output/implementation-artifacts/epic-13-context.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/SPEC.md',
-  '{project-root}/_bmad-output/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md',
 ]
 warnings: [oversized]
 ---

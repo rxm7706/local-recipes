@@ -1993,8 +1993,8 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-197"
     cited_as: ["spec-pyforge-steward CAP-197", "spec-pyforge-steward:CAP-197", "pyforge-steward:CAP-197"]
-    handle: "nothing tracked names a v6 planning path outside dated records"
-    marker: "(ready 2026-12-06; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator rulings (a) and (f) of 2026-12-06: 'Full ticket tree' and 'Upstream migration', whose guide lists a reference outside the store and never edits it; in the kind of CAP-152 and CAP-187; works with CAP-146, CAP-194 and spec-pyforge-marshal; amended 2026-12-07 for operator rulings (ak), (aw) and (bd) of that day: 'Line on the initiative memlog (Recommended)', 'Its own count, never done (Recommended)' and 'One real tree for everything'; not met: 583 files may name a path of the v6 store, each with its reason in scripts/v6_planning_path_baseline.toml; those that wait mostly wait on marshal Story 139.24)"
+    handle: "no tracked file holds a term the canonical names rule out"
+    marker: "(shipped 2026-12-26)"
     provenance: "spec-pyforge-steward CAP-197"
   - id: "STEWRD-CAP-198"
     spec: "pyforge-steward"
@@ -2029,7 +2029,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-201"
     cited_as: ["spec-pyforge-steward CAP-201", "spec-pyforge-steward:CAP-201", "pyforge-steward:CAP-201"]
-    handle: "A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line."
+    handle: "A newly minted capability shall have an id that resolves, `scripts/capability_id_map.py --append-row` writing its id-map row from its initiative's capability line."
     marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "STEWRD-CAP-202"
@@ -2119,7 +2119,7 @@ capabilities:
     initiative: "initiative-pyforge-steward"
     ledger: "pyforge-steward:CAP-211"
     cited_as: ["spec-pyforge-steward CAP-211", "spec-pyforge-steward:CAP-211", "pyforge-steward:CAP-211"]
-    handle: "Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships."
+    handle: "Steward's estate shall carry one build skill, `bmad-agent-dev`, and none of the deprecated build skills that v7.3.0 still ships."
     marker: "(shipped 2026-12-24)"
     provenance: ""
   - id: "STEWRD-CAP-212"
@@ -4108,7 +4108,7 @@ capabilities:
     initiative: "initiative-pyforge-doctor"
     ledger: "pyforge-doctor:CAP-52"
     cited_as: ["spec-pyforge-doctor CAP-52", "spec-pyforge-doctor:CAP-52", "pyforge-doctor:CAP-52", "spec-docs-shelf-alignment CAP-5"]
-    handle: "Inbound links to the five files now under `archive/_bmad-output/` resolve"
+    handle: "Inbound links to the five planning files that moved resolve"
     marker: "(retired 2026-11-10: closed one-time campaign)"
     provenance: "spec-docs-shelf-alignment CAP-5"
   - id: "DOCTOR-CAP-53"
@@ -4621,8 +4621,8 @@ capabilities:
     initiative: "initiative-pyforge-doctor"
     ledger: "pyforge-doctor:CAP-109"
     cited_as: ["spec-pyforge-doctor CAP-109", "spec-pyforge-doctor:CAP-109", "pyforge-doctor:CAP-109"]
-    handle: "WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it."
-    marker: "(shipped 2026-12-24)"
+    handle: "Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim."
+    marker: "(retired 2026-12-26: no folded Dream's copy is kept, so there is nothing to compare a paragraph with)"
     provenance: ""
   - id: "DOCTOR-CAP-110"
     spec: "pyforge-doctor"
@@ -4721,7 +4721,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-4"
     cited_as: ["spec-pyforge-herald CAP-4", "spec-pyforge-herald:CAP-4", "pyforge-herald:CAP-4"]
     handle: "Design-Code-Bridge Framework."
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-pyforge-herald HER-4"
   - id: "HERALD-CAP-5"
     spec: "pyforge-herald"
@@ -4838,7 +4838,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-17"
     cited_as: ["spec-pyforge-herald CAP-17", "spec-pyforge-herald:CAP-17", "pyforge-herald:CAP-17", "spec-deck-family-currency CAP-4"]
     handle: "the Design mirror matches git byte-for-byte, and the bridge knows"
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-deck-family-currency CAP-4"
   - id: "HERALD-CAP-18"
     spec: "pyforge-herald"
@@ -4901,7 +4901,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-24"
     cited_as: ["spec-pyforge-herald CAP-24", "spec-pyforge-herald:CAP-24", "pyforge-herald:CAP-24", "spec-deck-family-lockstep CAP-5"]
     handle: "the Design side is used as a design surface"
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-deck-family-lockstep CAP-5"
   - id: "HERALD-CAP-25"
     spec: "pyforge-herald"
@@ -4910,7 +4910,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-25"
     cited_as: ["spec-pyforge-herald CAP-25", "spec-pyforge-herald:CAP-25", "pyforge-herald:CAP-25", "spec-deck-family-lockstep CAP-6"]
     handle: "the transport speaks the mcp SDK it actually has pinned"
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-deck-family-lockstep CAP-6"
   - id: "HERALD-CAP-26"
     spec: "pyforge-herald"
@@ -4946,7 +4946,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-29"
     cited_as: ["spec-pyforge-herald CAP-29", "spec-pyforge-herald:CAP-29", "pyforge-herald:CAP-29", "spec-design-sync-loop CAP-1"]
     handle: "The account is enumerated and reconciled."
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-design-sync-loop CAP-1"
   - id: "HERALD-CAP-30"
     spec: "pyforge-herald"
@@ -4964,7 +4964,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-31"
     cited_as: ["spec-pyforge-herald CAP-31", "spec-pyforge-herald:CAP-31", "pyforge-herald:CAP-31", "spec-design-sync-loop CAP-3"]
     handle: "The sweep pulls every twin Design changed."
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-design-sync-loop CAP-3"
   - id: "HERALD-CAP-32"
     spec: "pyforge-herald"
@@ -4991,7 +4991,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-34"
     cited_as: ["spec-pyforge-herald CAP-34", "spec-pyforge-herald:CAP-34", "pyforge-herald:CAP-34", "spec-design-sync-loop CAP-6"]
     handle: "PowerPoints push back, and every push proves itself."
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-design-sync-loop CAP-6"
   - id: "HERALD-CAP-35"
     spec: "pyforge-herald"
@@ -5117,7 +5117,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-48"
     cited_as: ["spec-pyforge-herald CAP-48", "spec-pyforge-herald:CAP-48", "pyforge-herald:CAP-48"]
     handle: "the windowed Design read never loops on a stalled window"
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-pyforge-herald CAP-48"
   - id: "HERALD-CAP-49"
     spec: "pyforge-herald"
@@ -5135,7 +5135,7 @@ capabilities:
     ledger: "pyforge-herald:CAP-50"
     cited_as: ["spec-pyforge-herald CAP-50", "spec-pyforge-herald:CAP-50", "pyforge-herald:CAP-50"]
     handle: "the second `sync-all` run is proven unchanged on a real deck"
-    marker: "(retired 2026-11-28: standalone Claude Design closes 2026-12-14)"
+    marker: "(retired 2026-11-28: the hosted design service closed on 2026-12-14)"
     provenance: "spec-pyforge-herald CAP-50"
   - id: "HERALD-CAP-51"
     spec: "pyforge-herald"
@@ -5612,7 +5612,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-35"
     cited_as: ["spec-pyforge-marshal CAP-35", "spec-pyforge-marshal:CAP-35", "pyforge-marshal:CAP-35", "spec-bmad-611-era-alignment CAP-3"]
     handle: "Memlog-format migration"
-    marker: "(shipped 2026-08-22)"
+    marker: "(retired 2026-12-26: Spec folders are gone, and each initiative holds one memlog)"
     provenance: "spec-bmad-611-era-alignment CAP-3"
   - id: "MARSHL-CAP-36"
     spec: "pyforge-marshal"
@@ -5656,8 +5656,8 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-40"
     cited_as: ["spec-pyforge-marshal CAP-40", "spec-pyforge-marshal:CAP-40", "pyforge-marshal:CAP-40", "spec-bmad-611-era-alignment CAP-8"]
-    handle: "6.12 retired-ID roster"
-    marker: "(shipped 2026-09-06)"
+    handle: "The skill-name guard follows the installed era"
+    marker: "(retired 2026-12-26: the guard test is gone; `canonical-names-check`, STEWRD-CAP-197, holds the skill names)"
     provenance: "spec-bmad-611-era-alignment CAP-8"
   - id: "MARSHL-CAP-41"
     spec: "pyforge-marshal"
@@ -5899,8 +5899,8 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-67"
     cited_as: ["spec-pyforge-marshal CAP-67", "spec-pyforge-marshal:CAP-67", "pyforge-marshal:CAP-67", "spec-bmad-output-hygiene CAP-1"]
-    handle: "dead test-scaffolding archival"
-    marker: "(shipped 2026-09-16)"
+    handle: "no dead test scaffolding in a planning root"
+    marker: "(retired 2026-12-26: the planning roots it cleaned are gone)"
     provenance: "spec-bmad-output-hygiene CAP-1"
   - id: "MARSHL-CAP-68"
     spec: "pyforge-marshal"
@@ -5908,8 +5908,8 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-68"
     cited_as: ["spec-pyforge-marshal CAP-68", "spec-pyforge-marshal:CAP-68", "pyforge-marshal:CAP-68", "spec-bmad-output-hygiene CAP-2"]
-    handle: "hollow `tickets.toml` archival"
-    marker: "(shipped 2026-09-16)"
+    handle: "no hollow status file"
+    marker: "(retired 2026-12-26: the status files are gone, and a plan holds its Story's status)"
     provenance: "spec-bmad-output-hygiene CAP-2"
   - id: "MARSHL-CAP-69"
     spec: "pyforge-marshal"
@@ -5935,8 +5935,8 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-71"
     cited_as: ["spec-pyforge-marshal CAP-71", "spec-pyforge-marshal:CAP-71", "pyforge-marshal:CAP-71", "spec-bmad-output-hygiene CAP-5"]
-    handle: "orphaned single-file archival"
-    marker: "(shipped 2026-09-16)"
+    handle: "no orphaned single file in a planning root"
+    marker: "(retired 2026-12-26: the planning roots it cleaned are gone)"
     provenance: "spec-bmad-output-hygiene CAP-5"
   - id: "MARSHL-CAP-72"
     spec: "pyforge-marshal"
@@ -5970,28 +5970,28 @@ capabilities:
     n: "75"
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-75"
-    cited_as: ["spec-pyforge-marshal CAP-75", "spec-pyforge-marshal:CAP-75", "pyforge-marshal:CAP-75", "spec-bmad-switch-scope-enforcement CAP-1"]
+    cited_as: ["spec-pyforge-marshal CAP-75", "spec-pyforge-marshal:CAP-75", "pyforge-marshal:CAP-75"]
     handle: "one `verify_scope` primitive checks the whole scope triangle"
-    marker: "(shipped 2026-10-08)"
-    provenance: "spec-bmad-switch-scope-enforcement CAP-1"
+    marker: "(retired 2026-12-26: the project marker, the planning link and the primitive that judged them are gone)"
+    provenance: ""
   - id: "MARSHL-CAP-76"
     spec: "pyforge-marshal"
     n: "76"
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-76"
-    cited_as: ["spec-pyforge-marshal CAP-76", "spec-pyforge-marshal:CAP-76", "pyforge-marshal:CAP-76", "spec-bmad-switch-scope-enforcement CAP-2"]
+    cited_as: ["spec-pyforge-marshal CAP-76", "spec-pyforge-marshal:CAP-76", "pyforge-marshal:CAP-76"]
     handle: "both scope guards consume the one primitive, never two copies"
-    marker: "(shipped 2026-10-08)"
-    provenance: "spec-bmad-switch-scope-enforcement CAP-2"
+    marker: "(retired 2026-12-26: the project switch script and the shared primitive are gone)"
+    provenance: ""
   - id: "MARSHL-CAP-77"
     spec: "pyforge-marshal"
     n: "77"
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-77"
-    cited_as: ["spec-pyforge-marshal CAP-77", "spec-pyforge-marshal:CAP-77", "pyforge-marshal:CAP-77", "spec-bmad-switch-scope-enforcement CAP-3"]
+    cited_as: ["spec-pyforge-marshal CAP-77", "spec-pyforge-marshal:CAP-77", "pyforge-marshal:CAP-77"]
     handle: "drift is a hard failure everywhere, never an advisory"
     marker: "(shipped 2026-10-08)"
-    provenance: "spec-bmad-switch-scope-enforcement CAP-3"
+    provenance: ""
   - id: "MARSHL-CAP-78"
     spec: "pyforge-marshal"
     n: "78"
@@ -6259,7 +6259,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-107"
     cited_as: ["spec-pyforge-marshal CAP-107", "spec-pyforge-marshal:CAP-107", "pyforge-marshal:CAP-107", "spec-fleet-consistency-standard CAP-1"]
-    handle: "The operating-model standard is 6.12-accurate, and derives what it can"
+    handle: "The chain standard names only what resolves, and derives what it can"
     marker: "(shipped 2026-09-09)"
     provenance: "spec-fleet-consistency-standard CAP-1"
   - id: "MARSHL-CAP-108"
@@ -6331,7 +6331,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-115"
     cited_as: ["spec-pyforge-marshal CAP-115", "spec-pyforge-marshal:CAP-115", "pyforge-marshal:CAP-115", "spec-genesis-installer-name-retirement CAP-1"]
-    handle: "One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md"
+    handle: "One breakdown, tickets.toml, lists every epic"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-genesis-installer-name-retirement CAP-1"
   - id: "MARSHL-CAP-116"
@@ -6592,7 +6592,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-144"
     cited_as: ["spec-pyforge-marshal CAP-144", "spec-pyforge-marshal:CAP-144", "pyforge-marshal:CAP-144", "spec-marshal-launch-environment-integrity CAP-1"]
-    handle: "`factory spin` refuses a second launch on a live slug"
+    handle: "`factory loop` refuses a second launch on a live slug"
     marker: "(shipped 2026-09-11)"
     provenance: "spec-marshal-launch-environment-integrity CAP-1"
   - id: "MARSHL-CAP-145"
@@ -7105,7 +7105,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-201"
     cited_as: ["spec-pyforge-marshal CAP-201", "spec-pyforge-marshal:CAP-201", "pyforge-marshal:CAP-201", "spec-multi-loop-isolation CAP-1"]
-    handle: "worktree-aware `bmad-switch`"
+    handle: "a linked worktree gets its Tier-3 backlink"
     marker: "(shipped 2026-09-16; amended 2026-12-06, Epic 139; amended 2026-12-07, Epic 139)"
     provenance: "spec-multi-loop-isolation CAP-1"
   - id: "MARSHL-CAP-202"
@@ -7682,7 +7682,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-265"
     cited_as: ["spec-pyforge-marshal CAP-265", "spec-pyforge-marshal:CAP-265", "pyforge-marshal:CAP-265"]
     handle: "the hand ledger sync repairs unrelated feed drift itself and names every key it repaired"
-    marker: "(shipped 2026-10-25; re-scoped 2026-09-28)"
+    marker: "(retired 2026-12-26: the sync, the Tier-3 feed and the ledger twin are gone)"
     provenance: "spec-pyforge-marshal CAP-265"
   - id: "MARSHL-CAP-266"
     spec: "pyforge-marshal"
@@ -7753,7 +7753,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-273"
     cited_as: ["spec-pyforge-marshal CAP-273", "spec-pyforge-marshal:CAP-273", "pyforge-marshal:CAP-273"]
-    handle: "a dispatch carries its own scope, never the shared marker"
+    handle: "a dispatch carries its own scope"
     marker: "(shipped 2026-09-28)"
     provenance: "spec-pyforge-marshal CAP-273"
   - id: "MARSHL-CAP-274"
@@ -7789,7 +7789,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-277"
     cited_as: ["spec-pyforge-marshal CAP-277", "spec-pyforge-marshal:CAP-277", "pyforge-marshal:CAP-277"]
-    handle: "a landing's ledger promotion reaches origin/main, and a failed one is never silent"
+    handle: "a landing's `done` mark reaches origin/main, and a failed one is never silent"
     marker: "(shipped 2026-10-26)"
     provenance: "spec-pyforge-marshal CAP-277"
   - id: "MARSHL-CAP-278"
@@ -7798,8 +7798,8 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-278"
     cited_as: ["spec-pyforge-marshal CAP-278", "spec-pyforge-marshal:CAP-278", "pyforge-marshal:CAP-278"]
-    handle: "the switch script runs where it is documented to run, or says in one line why it cannot"
-    marker: "(shipped 2026-10-26; amended 2026-12-07, Epic 139)"
+    handle: "the project switch script runs under the Guild interpreter"
+    marker: "(retired 2026-12-26: the project switch script is gone)"
     provenance: "spec-pyforge-marshal CAP-278"
   - id: "MARSHL-CAP-279"
     spec: "pyforge-marshal"
@@ -8077,7 +8077,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-309"
     cited_as: ["spec-pyforge-marshal CAP-309", "spec-pyforge-marshal:CAP-309", "pyforge-marshal:CAP-309"]
-    handle: "`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked"
+    handle: "`factory loop` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked"
     marker: "(ready 2026-12-06)"
     provenance: "Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling (b) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with CAP-1, CAP-8, CAP-144 and CAP-204; Epic 139, Story 139.7"
   - id: "MARSHL-CAP-310"
@@ -8806,8 +8806,8 @@ capabilities:
     initiative: "initiative-pyforge-scribe"
     ledger: "pyforge-scribe:CAP-12"
     cited_as: ["spec-pyforge-scribe CAP-12", "spec-pyforge-scribe:CAP-12", "pyforge-scribe:CAP-12", "spec-scribe-knowledge-layers CAP-2"]
-    handle: "Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/` directories"
-    marker: "(shipped 2026-09-13; amended 2026-12-06 for the move to BMAD v7: the walks also exclude the v6 archive the conversion leaves, a clause met when Story 44.1 lands)"
+    handle: "Compile walks exclude `archive`, `implementation-artifacts` and `tests` folders"
+    marker: "(shipped 2026-09-13; amended 2026-12-06, Story 44.1)"
     provenance: "spec-scribe-knowledge-layers CAP-2"
   - id: "SCRIBE-CAP-13"
     spec: "pyforge-scribe"
@@ -8942,7 +8942,7 @@ capabilities:
     ledger: "pyforge-scribe:CAP-27"
     cited_as: ["spec-pyforge-scribe CAP-27", "spec-pyforge-scribe:CAP-27", "pyforge-scribe:CAP-27"]
     handle: "The session contract reaches every harness from one file"
-    marker: "(shipped 2026-11-11; minted 2026-09-19 from the Dream entry \"Scribe serves every harness\"; research: `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md`; amended 2026-11-01 by the EGM fleet audit and Story 23.2: the Dream § 2026-09-26 end state is guarded, and the success names its test and exit code; amended 2026-11-10 at the cutover-readiness mint: the ruled writer lock and seed, Story 32.1; amended 2026-11-29: the first 16 KiB holds the non-negotiable rules and the legacy instruction files retire, Epic 42; amended 2026-11-30: the root fits every harness's window, an invariants card is re-injected after compaction, the curated skills reach `.agents/skills`, and the parity meta-test checks each harness's window, skills, hooks and shadow files, Epic 43; amended again 2026-11-30 by the Fable review of the Phase 3 chain, rulings D39 and D42: the station skills reach `.claude/skills` at depth 1, one source file reached by every harness, and the card's re-injection is claimed only where documented or observed; amended a third time 2026-11-30 by the re-review of the fix commit `ee376d331d`, rulings D46 and D47: `shipped` holds for the built part, each clause the 2026-11-30 amendments added reads `(unbuilt; Story 43.n)` until that Story lands, and the card is mapped to `AGENTS.md` clause by clause; amended 2026-12-06 for the move to BMAD v7, the operator's rulings (a), (b), (d) and (e) of that day: the contract states the ticket-tree chain and the status ladder with `built`, the on-trigger and notes pages and each harness's rule files follow the root, and the curated skills name skills the v7 install holds, clauses met when Stories 44.5, 44.6 and 44.7 land; amended 2026-12-07 on the operator's rulings (s) to (bf) of that day: no curated set of skill links is projected, since every skill is a real folder under `.agents/skills/` and each harness folder holds only links (rulings (x), (aa) and (bd)), a clause met when Story 44.7 lands, and the instruction files cite capabilities by prefixed ids, name no skill by a `.claude/skills/` path and no removed script, and state the reconcile line, the seed and Tier 3 as ruled (rulings (ae), (aj), (ak), (ao), (as), (bd) and (be)), clauses met when Stories 44.5 and 44.6 land)"
+    marker: "(shipped 2026-11-11; minted 2026-09-19 from the Dream entry \"Scribe serves every harness\"; research: `multi-harness-instruction-surface-2026-09-19.md`; amended 2026-11-01 by the EGM fleet audit and Story 23.2: the Dream § 2026-09-26 end state is guarded, and the success names its test and exit code; amended 2026-11-10 at the cutover-readiness mint: the ruled writer lock and seed, Story 32.1; amended 2026-11-29: the first 16 KiB holds the non-negotiable rules and the legacy instruction files retire, Epic 42; amended 2026-11-30: the root fits every harness's window, an invariants card is re-injected after compaction, the curated skills reach `.agents/skills`, and the parity meta-test checks each harness's window, skills, hooks and shadow files, Epic 43; amended again 2026-11-30 by the Fable review of the Phase 3 chain, rulings D39 and D42: the station skills reach `.claude/skills` at depth 1, one source file reached by every harness, and the card's re-injection is claimed only where documented or observed; amended a third time 2026-11-30 by the re-review of the fix commit `ee376d331d`, rulings D46 and D47: `shipped` holds for the built part, each clause the 2026-11-30 amendments added reads `(unbuilt; Story 43.n)` until that Story lands, and the card is mapped to `AGENTS.md` clause by clause; amended 2026-12-06 for the move to BMAD v7, the operator's rulings (a), (b), (d) and (e) of that day: the contract states the ticket-tree chain and the status ladder with `built`, the on-trigger and notes pages and each harness's rule files follow the root, and the curated skills name skills the v7 install holds, clauses met when Stories 44.5, 44.6 and 44.7 land; amended 2026-12-07 on the operator's rulings (s) to (bf) of that day: no curated set of skill links is projected, since every skill is a real folder under `.agents/skills/` and each harness folder holds only links (rulings (x), (aa) and (bd)), a clause met when Story 44.7 lands, and the instruction files cite capabilities by prefixed ids, name no skill by a `.claude/skills/` path and no removed script, and state the reconcile line, the seed and Tier 3 as ruled (rulings (ae), (aj), (ak), (ao), (as), (bd) and (be)), clauses met when Stories 44.5 and 44.6 land)"
     provenance: ""
   - id: "SCRIBE-CAP-28"
     spec: "pyforge-scribe"
@@ -9031,8 +9031,8 @@ capabilities:
     initiative: "initiative-pyforge-scribe"
     ledger: "pyforge-scribe:CAP-37"
     cited_as: ["spec-pyforge-scribe CAP-37", "spec-pyforge-scribe:CAP-37", "pyforge-scribe:CAP-37"]
-    handle: "The Sentinel evidence is repatriated"
-    marker: "(shipped 2026-11-28; minted 2026-11-28; Dream § Realization log, the 2026-11-28 entry *The Sentinel text comes home before Claude Design closes*; Story 40.1)"
+    handle: "The repository holds the Sentinel evidence"
+    marker: "(retired 2026-12-26: the intake folder that held the Sentinel text is gone)"
     provenance: ""
   - id: "SCRIBE-CAP-38"
     spec: "pyforge-scribe"
@@ -9734,7 +9734,7 @@ capabilities:
     ledger: "one-chain-per-station:CAP-4"
     cited_as: ["spec-one-chain-per-station CAP-4", "spec-one-chain-per-station:CAP-4", "one-chain-per-station:CAP-4"]
     handle: "Memlog sharding."
-    marker: ""
+    marker: "(retired 2026-12-26: never built; `memlog.py` has `init`, `append` and `set` only)"
     provenance: ""
   - id: "CHNSTN-CAP-5"
     spec: "one-chain-per-station"
@@ -9796,6 +9796,6 @@ capabilities:
     initiative: "initiative-pyforge-guild"
     ledger: "one-chain-per-station:CAP-11"
     cited_as: ["spec-one-chain-per-station CAP-11", "spec-one-chain-per-station:CAP-11", "one-chain-per-station:CAP-11"]
-    handle: "One archive home, and a fold that is complete."
-    marker: ""
+    handle: "A fold that is complete."
+    marker: "(retired 2026-12-26: the folds are complete, and no archive is kept)"
     provenance: ""

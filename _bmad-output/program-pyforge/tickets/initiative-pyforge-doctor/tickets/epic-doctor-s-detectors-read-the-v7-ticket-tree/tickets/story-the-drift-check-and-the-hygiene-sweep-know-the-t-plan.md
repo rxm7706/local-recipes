@@ -17,7 +17,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
-  - .agents/skills/bmad-agent-dev/step-04-review.md
   - .agents/skills/bmad-retrospective/workflow.md
 warnings:
   - >-

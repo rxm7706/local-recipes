@@ -424,3 +424,6 @@ outside `rxm7706/local-recipes`, no `mason recipe submit` or `mason package ship
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

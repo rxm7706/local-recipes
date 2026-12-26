@@ -1,7 +1,7 @@
 ---
 id: 1
 type: story
-title: "a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one"
+title: "a capability's marker moves to `shipped` through the id-map tool, and the cutover check fails on a stale one"
 parent: epic-a-capability-s-marker-moves-to-shipped-through-a-tool
 covers: [STEWRD-CAP-215, STEWRD-REQ-86, STEWRD-REQ-87]
 after: []
@@ -11,7 +11,7 @@ risk: medium
 flag-exempt: no-new-user-surface
 ---
 
-# a capability's marker moves to `shipped` through the fold tool, and the cutover check fails on a stale one
+# a capability's marker moves to `shipped` through the id-map tool, and the cutover check fails on a stale one
 
 ## Description
 
@@ -19,7 +19,7 @@ Since the move to BMAD v7 a capability's dated marker is the `marker` field of `
 
 ## Requirements
 
-Verify: a test with a `ready` marker whose covering Stories all read `done` fails while the cutover check passes it and passes after; the fold tool's option writes `(shipped <date>)` for such a capability and refuses one with a covering Story that does not read `done`, each by a test that is red first; `steward cutover plan --check` exits 0 on the tree once the tool has moved every marker the finding reports; `AGENTS.md` stays within its byte limit and scribe's instruction-surface tests pass
+Verify: a test with a `ready` marker whose covering Stories all read `done` fails while the cutover check passes it and passes after; the id-map tool's option writes `(shipped <date>)` for such a capability and refuses one with a covering Story that does not read `done`, each by a test that is red first; `steward cutover plan --check` exits 0 on the tree once the tool has moved every marker the finding reports; `AGENTS.md` stays within its byte limit and scribe's instruction-surface tests pass
 
 ## References
 

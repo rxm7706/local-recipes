@@ -151,3 +151,6 @@ and carries no CFE gotcha heading (`### G<n>.`), with a planted heading proving 
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

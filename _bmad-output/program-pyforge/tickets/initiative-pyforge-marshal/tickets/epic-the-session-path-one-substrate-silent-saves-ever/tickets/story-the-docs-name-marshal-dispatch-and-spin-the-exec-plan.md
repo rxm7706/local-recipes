@@ -1,5 +1,5 @@
 ---
-title: '46.7: The docs name marshal dispatch and spin the execution front door'
+title: '46.7: The docs name `marshal factory dispatch` and `marshal factory loop` the execution front door'
 type: chore
 ticket: 7
 created: '2026-09-18'

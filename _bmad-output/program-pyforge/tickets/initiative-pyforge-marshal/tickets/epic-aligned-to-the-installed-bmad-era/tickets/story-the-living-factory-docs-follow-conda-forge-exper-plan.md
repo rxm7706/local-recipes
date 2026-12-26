@@ -23,7 +23,7 @@ surface:
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-aligned-to-the-installed-bmad-era/tickets/story-the-living-factory-docs-are-re-grounded-and-the-plan.md
 warnings: []

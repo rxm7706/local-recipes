@@ -8,10 +8,7 @@ updated: "2026-09-02"
 review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: small
-context:
-  - "docs/dreams/marshal-single-story-dispatch.md"
-  - ".claude/skills/bmad-agent-dev/step-01-clarify-and-route.md"
-  - ".claude/skills/bmad-agent-dev/step-04-review.md"
+context: []
 warnings: []
 deferred: []
 ---

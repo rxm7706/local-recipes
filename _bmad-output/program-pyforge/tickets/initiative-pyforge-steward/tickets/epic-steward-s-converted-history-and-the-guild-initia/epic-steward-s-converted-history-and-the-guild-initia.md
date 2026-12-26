@@ -34,7 +34,7 @@ Minted 2026-12-07 from the station Dream's entry of that day ("Steward's part of
 ## Requirements
 
 - STEWRD-CAP-194: The estate's planning store shall be one tracked program tree, `_bmad-output/program-pyforge/`, with nine initiatives, converted by a tracked script.
-- STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
+- STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves to a requirement line of its initiative ticket.
 - STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - STEWRD-REQ-73 (FR-74): Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline. ← STEWRD-CAP-200
 

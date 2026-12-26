@@ -55,6 +55,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 - HERALD-CAP-21: Herald shall refresh every marked surface of a deck together with `deck-facts <slug> --refresh`, so one ledger move updates all of them.
 - HERALD-CAP-22: Herald shall keep the Standard export set current in every format, regenerating both PPTX only when an input hash changed.
 - HERALD-CAP-23: Herald shall count the deck family from what `presentations/` holds, where it is shown, and never type it.
+- HERALD-CAP-24: Herald shall put at least one deck through a visual pass in the hosted design service and return it through a byte-exact pull (retired 2026-11-28).
 - HERALD-CAP-25: The `mcp_transport` module shall import the streamable-HTTP client symbol that the pinned `mcp` SDK exports, with herald's `mcp` floor matching the pin (retired 2026-11-28).
 - HERALD-CAP-26: Herald shall provide a headless-render-to-PNG step, callable after any deck build, that screenshots every slide at its native 1920×1080 frame.
 - HERALD-CAP-27: Herald shall flag slides that ship with unfilled image slots, catching both the `<image-slot>` source and the dashed `.image-slot` spellings.

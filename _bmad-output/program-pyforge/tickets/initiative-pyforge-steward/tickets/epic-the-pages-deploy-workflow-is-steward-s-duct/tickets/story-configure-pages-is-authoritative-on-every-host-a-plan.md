@@ -21,9 +21,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - .github/workflows/pages.yml
-  - docsite/tools/export_pages_host_env.py
-  - docsite/tools/pages_second_host.py
-  - docsite/tools/export_ci_surfaces_tile_env.py
   - docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md
   - docs/how-to/air-gapped-mirror-setup.md
   - docs/governance/rulesets/protected-refs.json

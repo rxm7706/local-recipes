@@ -6,10 +6,7 @@ wave: I
 title: Wave I — Post-Audit Truth-Up (Round-3 Findings)
 stories: 6
 date: 2026-08-02
-basis: reconstructed from tracked evidence (tickets.toml, deferred-work-ledger.md
-  DW-I4-1/DW-I5-1/DW-AD23-1..3, squash-merge PR #132 `55ce2f4bae`, source-branch
-  commits on `fix/atlas-post-audit-epic-10`, abandoned PR #131, CFE Rule-2 retro
-  `e8d5cc40e1`)
+basis: reconstructed from tracked evidence (tickets.toml, deferred-work-ledger.md DW-I4-1/DW-I5-1/DW-AD23-1..3, squash-merge PR #132 `55ce2f4bae`, source-branch commits on `fix/atlas-post-audit-epic-10`, abandoned PR #131, CFE Rule-2 retro `e8d5cc40e1`)
 ---
 
 # Epic 10 · Wave I — Post-Audit Truth-Up (Round-3 Findings)

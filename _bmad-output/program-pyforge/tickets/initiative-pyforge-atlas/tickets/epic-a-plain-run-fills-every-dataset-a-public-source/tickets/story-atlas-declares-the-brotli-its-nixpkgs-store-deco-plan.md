@@ -15,7 +15,7 @@ context:
   - src/shared/packages/pyforge-atlas/pyproject.toml
   - src/shared/packages/pyforge-atlas/pixi.toml
   - tests/packaging/test_dependency_completeness.py
-  - .claude/memory/feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md
+  - .agents/memory/feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md
 deferred: []
 ---
 

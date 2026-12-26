@@ -9,7 +9,6 @@ followup_review_recommended: false
 context:
   - docs/dreams/pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - .claude/skills/skf-export-skill/assets/managed-section-format.md
 deferred: []
 declared_low_risk: false
 ---

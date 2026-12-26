@@ -78,7 +78,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "scribe's par
 
 - SCRIBE-CAP-2: `scribe graph compile --nightly` reads named tool surfaces
 - SCRIBE-CAP-10: Compile each in-flight story spec as one `kind=doc` node
-- SCRIBE-CAP-12: Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/` directories
+- SCRIBE-CAP-12: Compile walks exclude `archive`, `implementation-artifacts` and `tests` folders
 - SCRIBE-CAP-13: Named contract surfaces join the compile as `kind=doc`
 - SCRIBE-CAP-16: A scoped recall for project slug `S` can retrieve the Herald fact ledger at `presentations/S/facts.yaml`
 - SCRIBE-CAP-20: Compile each named planning artifact as one `kind=doc` pointer node

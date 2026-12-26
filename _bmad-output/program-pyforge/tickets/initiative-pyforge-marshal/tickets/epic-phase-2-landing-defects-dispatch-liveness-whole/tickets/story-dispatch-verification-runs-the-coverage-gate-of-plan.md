@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - scripts/coverage_gates_ci.py
-  - .github/workflows/coverage-gates.yml
 deferred:
   - summary: >-
       Optional parity test that dispatch coverage-gate station slugs match scripts/coverage_gate.py STATIONS.

@@ -29,8 +29,8 @@ surface:
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - .claude/memory/README.md
-  - .claude/memory/MEMORY.md
+  - .agents/memory/README.md
+  - .agents/memory/MEMORY.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-test-holds-the-team-memory-index-plan.md
   - docs/dreams/pyforge-scribe.md

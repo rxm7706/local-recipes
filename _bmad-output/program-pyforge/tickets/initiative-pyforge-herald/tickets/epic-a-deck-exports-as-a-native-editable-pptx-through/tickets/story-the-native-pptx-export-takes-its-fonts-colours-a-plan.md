@@ -15,7 +15,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
   - src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_native.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/node/pptx_native.mjs
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/transport/base.py
   - presentations/_design-systems/modernist/theme.json
   - presentations/_design-systems/modernist/styles.css
   - presentations/_design-systems/modernist/templates/deck/index.html

@@ -21,7 +21,6 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/steward_cli.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py
-  - docsite/tools/ci_surfaces_tile.py
   - docs/governance/ci-surfaces.yaml
   - docs/how-to/pause-ci.md
 declared_low_risk: false

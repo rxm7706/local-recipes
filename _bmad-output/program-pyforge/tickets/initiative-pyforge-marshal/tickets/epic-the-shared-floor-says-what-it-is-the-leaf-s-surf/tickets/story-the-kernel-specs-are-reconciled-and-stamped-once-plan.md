@@ -24,7 +24,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
   - scripts/spec_surface_check.py
   - src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py
-  - .claude/memory/feedback/a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat.md
+  - .agents/memory/feedback/a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat.md
 warnings: []
 deferred: []
 ---

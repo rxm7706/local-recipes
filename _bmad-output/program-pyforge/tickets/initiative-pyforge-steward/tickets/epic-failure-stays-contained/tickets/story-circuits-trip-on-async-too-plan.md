@@ -10,7 +10,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prds/prd-pyforge-unifying-strategy-2026-08-24/addendum.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md
 warnings: []
 ---

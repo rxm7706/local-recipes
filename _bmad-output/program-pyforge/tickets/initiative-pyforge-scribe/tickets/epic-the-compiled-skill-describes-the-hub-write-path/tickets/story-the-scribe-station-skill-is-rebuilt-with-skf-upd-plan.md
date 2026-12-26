@@ -20,7 +20,7 @@ surface:
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - .claude/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
+  - .agents/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py

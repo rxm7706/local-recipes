@@ -10,7 +10,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py
-  - scripts/promote_sprint_status.py
 deferred: []
 declared_low_risk: false
 ---

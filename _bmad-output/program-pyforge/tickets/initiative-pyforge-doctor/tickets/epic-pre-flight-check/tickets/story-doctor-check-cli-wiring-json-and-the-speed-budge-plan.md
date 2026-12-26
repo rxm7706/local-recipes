@@ -17,7 +17,7 @@ context: [
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py',
   '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json',
   '{project-root}/src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py',
-  '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md',
+  '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md',
   '{project-root}/_bmad-output/implementation-artifacts/deferred-work.md',
 ]
 warnings: ['oversized']

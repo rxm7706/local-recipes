@@ -148,3 +148,6 @@ So that the contract a second repository rebuilds is the one the code has, and t
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-60` (FR-60).

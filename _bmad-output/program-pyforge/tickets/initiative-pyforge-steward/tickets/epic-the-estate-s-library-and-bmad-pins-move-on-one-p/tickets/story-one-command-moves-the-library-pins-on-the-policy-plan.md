@@ -17,14 +17,13 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-pin-policy-is-declared-once-and-an-upgrade-i-plan.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py
   - docs/governance/guild-roster.json
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - src/platform/config/flags.json
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
 declared_low_risk: false

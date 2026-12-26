@@ -401,3 +401,6 @@ comments block rather than overridden; the live count and the per-bucket results
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

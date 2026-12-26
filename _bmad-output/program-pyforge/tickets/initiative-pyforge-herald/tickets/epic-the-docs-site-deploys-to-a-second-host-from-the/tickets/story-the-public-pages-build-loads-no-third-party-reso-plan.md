@@ -13,14 +13,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-the-pages-artifact-builds-for-the-host-that-depl-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-a-deck-s-html-twins-are-self-contained-and-publi-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
-  - docsite/build.py
-  - docsite/README.md
-  - docsite/content/site.yml
-  - docsite/templates/shell_page.html.j2
-  - docsite/templates/shell_artifact.html.j2
-  - docsite/assets/_site-chrome.css
   - src/shared/packages/pyforge-herald/src/pyforge/herald/twins.py
-  - src/shared/packages/pyforge-herald/tests/unit/test_docsite_build.py
   - src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py
 deferred: []
 declared_low_risk: false

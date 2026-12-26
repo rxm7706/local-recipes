@@ -7,8 +7,7 @@ status: done
 baseline_revision: 27c4cc64b118f300b4fe0d7bea71cef780d3d693
 updated: '2026-08-26'
 baseline_commit: 27c4cc64b118f300b4fe0d7bea71cef780d3d693
-context:
-  - docs/dreams/mcp-era-isolation.md
+context: []
 warnings: []
 deferred:
   - slice 3 ImportError skip (retire-skip.md)

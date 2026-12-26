@@ -23,8 +23,6 @@ context:
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
   - .github/workflows/pages.yml
   - .github/workflows/kedro-viz-publish.yml
-  - docsite/tools/assemble_pages.py
-  - docsite/content/site.yml
   - docs/dashboard/README.md
   - .gitignore
 declared_low_risk: false

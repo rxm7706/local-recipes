@@ -114,3 +114,6 @@ So that the ledger's conda-forge-expert rows can name it as their expiry.
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-CAP-25`.

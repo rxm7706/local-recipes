@@ -9,7 +9,6 @@ owner-dream: docs/dreams/pyforge-doctor.md
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md'
   - '{project-root}/scripts/bmad_drift_check.py'
-  - '{project-root}/pyforge.doctor.sources.fleet_scan'
 ---
 
 ## Intent

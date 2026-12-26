@@ -36,7 +36,7 @@ Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 a
 ## Requirements
 
 - MARSHL-CAP-265: the hand ledger sync repairs unrelated feed drift itself and names every key it repaired
-- MARSHL-REQ-211 (FR-211): The hand ledger sync shall repair unrelated feed drift itself ← MARSHL-CAP-265
+- MARSHL-REQ-211 (FR-211): The hand ledger sync shall repair unrelated feed drift itself (retired 2026-12-26) ← MARSHL-CAP-265
 
 ## Done when
 

@@ -27,7 +27,6 @@ context:
   - docs/how-to/upgrade-bmad-core.md
   - docs/how-to/refresh-the-estate.md
   - docs/governance/realization-register.yaml
-  - src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.2.yaml
 warnings: []
 deferred:
   - summary: >-

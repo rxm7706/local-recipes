@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/how-to/refresh-the-estate.md
   - docs/governance/pin-policy.yaml
   - docs/governance/realization-register.yaml

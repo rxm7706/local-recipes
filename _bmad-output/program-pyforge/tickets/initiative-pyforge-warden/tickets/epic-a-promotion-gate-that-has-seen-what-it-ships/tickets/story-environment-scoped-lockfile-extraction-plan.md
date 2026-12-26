@@ -7,9 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '200eca0d0722b714e30076c5322eb11cee0af184'
-context:
-  - spec-golden-path-conda-blind-spot/SPEC.md
-  - spec-2-6-lockfile-extraction-the-locked-closure-vuln-hero-path.md
+context: []
 warnings: []
 ---
 

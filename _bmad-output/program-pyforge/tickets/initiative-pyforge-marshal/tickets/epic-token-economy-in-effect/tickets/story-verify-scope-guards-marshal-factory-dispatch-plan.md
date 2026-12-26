@@ -7,8 +7,7 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: 'e15c12a98a4fd3e76466b39e48ba2dd0cdbc56fc'
-context:
-  - spec-20-7-both-guards-hard-fail-on-drift.md
+context: []
 warnings: []
 deferred: []
 declared_low_risk: false

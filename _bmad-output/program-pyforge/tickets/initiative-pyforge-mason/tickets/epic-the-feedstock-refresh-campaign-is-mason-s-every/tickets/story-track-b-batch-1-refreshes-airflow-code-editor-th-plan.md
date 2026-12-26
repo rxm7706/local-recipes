@@ -368,3 +368,6 @@ CFE `submit_pr` or `prepare_submission_branch`. The `retro(cfe):` commit lands a
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

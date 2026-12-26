@@ -9,7 +9,6 @@ owner-dream: docs/dreams/pyforge-doctor.md
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md'
   - '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py'
-  - '{project-root}/src/shared/packages/pyforge-doctor/tests/unit/test_sources_deps_independence.py'
 ---
 
 ## Intent

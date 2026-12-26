@@ -1,5 +1,5 @@
 ---
-title: '82.7: Factory loop refuses a second live run and reports a child that dies before it starts'
+title: '82.7: `marshal factory loop` refuses a second live run and reports a child that dies before it starts'
 type: bugfix
 ticket: 7
 created: '2026-10-02'

@@ -7,7 +7,7 @@ status: done
 baseline_revision: e4eec92bd9
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['spec-deck-family-currency/SPEC.md', 'spec-deck-family-currency/infographic-standard.md']
+context: []
 warnings: []
 deferred: []
 declared_low_risk: true

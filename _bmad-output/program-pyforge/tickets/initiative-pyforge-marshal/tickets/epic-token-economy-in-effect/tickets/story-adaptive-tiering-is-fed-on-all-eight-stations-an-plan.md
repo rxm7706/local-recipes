@@ -8,8 +8,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 final_revision: '7c4d3823d73acb21e1474e74d54021d584d01e53'
 context:
-  - ../../../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - ../../../../../../_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
 warnings: []
 deferred: []
 baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'

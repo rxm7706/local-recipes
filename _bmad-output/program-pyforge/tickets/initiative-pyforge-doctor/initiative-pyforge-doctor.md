@@ -2,8 +2,8 @@
 type: initiative
 title: "pyforge-doctor"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md, ../../../../../../docs/dreams/pyforge-doctor.md, ../../briefs/brief-pyforge-doctor-2026-07-25/brief.md, ../../prds/prd-pyforge-doctor-2026-07-25/prd.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md, ../../architecture/architecture-pyforge-doctor-2026-07-25/ARCHITECTURE-SPINE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md, docs/dreams/pyforge-doctor.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/brief-pyforge-doctor-2026-07-25/brief-pyforge-doctor-2026-07-25.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md]
 after: []
 status: in-progress
 risk: low
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-doctor: docs/dreams/pyforge-doctor.md
 covers-dreams:
-  pyforge-doctor: [archive/docs/dreams/bmad-drift-new-artifact-shape.md, archive/docs/dreams/bmad-method-version-drift.md, archive/docs/dreams/capability-effect-check.md, archive/docs/dreams/chain-currency-sweep.md, archive/docs/dreams/deferred-work-audit-completeness.md, archive/docs/dreams/deferred-work-resolution-sweep.md, archive/docs/dreams/deferred-work-visibility.md, archive/docs/dreams/docs-shelf-alignment.md, archive/docs/dreams/fleet-hygiene-verification-exemplar-program.md, archive/docs/dreams/general-docs-consistency.md, archive/docs/dreams/pixi-candidate-currency.md, archive/docs/dreams/pyforge-doctor-dependency-health.md, docs/dreams/pyforge-doctor.md, archive/docs/dreams/sibling-dreams-drift.md, archive/docs/dreams/status-body-consistency.md]
+  pyforge-doctor: [docs/dreams/pyforge-doctor.md]
 ---
 
 # pyforge-doctor
@@ -43,6 +43,7 @@ covers-dreams:
 - DOCTOR-REQ-13 (FR-13): WHEN `diagnose --prescribe` runs, Doctor shall name one next-safe-version target for a package, single-hop and without a dependency-graph resolver. ← DOCTOR-CAP-8
 - DOCTOR-REQ-14 (FR-14): Doctor shall report the Marshal's durability: whether each tracked plan that read `done` at HEAD still reads `done`. ← DOCTOR-CAP-9
 - DOCTOR-REQ-15 (FR-15): Doctor shall hold the verdict for every conformance detector whose subject is another station's artifact. ← DOCTOR-CAP-93
+- DOCTOR-REQ-16 (FR-16): Doctor's `classify()` shall recognize a design spike's PASS/FAIL report in an initiative's folder, so `detectors-ci` does not fail it. ← DOCTOR-CAP-11, DOCTOR-CAP-12
 - DOCTOR-REQ-17 (FR-17): Doctor shall judge whether the documentation is right and make its refresh repeatable. (spec-pyforge-doctor DOCTOR-CAP-83, DOCTOR-CAP-84)
 - DOCTOR-REQ-18 (FR-18): Doctor shall name each git ref it judges by its full refname. (spec-pyforge-doctor DOCTOR-CAP-85)
 - DOCTOR-REQ-19 (FR-19): Doctor shall check on every PR that each done story's recommended follow-up review is carried in the deferred-work ledger. (spec-pyforge-doctor DOCTOR-CAP-86)
@@ -67,7 +68,7 @@ covers-dreams:
 - DOCTOR-REQ-38 (FR-38): Doctor shall name each coverage gap of a ticket tree per station, as failures. ← DOCTOR-CAP-105
 - DOCTOR-REQ-39 (FR-39): Doctor shall relay the specification linter's findings per station, as failures. ← DOCTOR-CAP-106
 - DOCTOR-REQ-40 (FR-40): Doctor's coverage-trace and specification-linter sources shall each fail a pull request once their own count is zero. ← DOCTOR-CAP-107
-- DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a paragraph under a dated `(folded from X)` heading that X's archive copy carries verbatim. ← DOCTOR-CAP-109
+- DOCTOR-REQ-41 (FR-41): Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26). ← DOCTOR-CAP-109
 - DOCTOR-REQ-42 (FR-42): Doctor's docs-currency source shall read a source touched only by a root commit as current. ← DOCTOR-CAP-113
 - DOCTOR-REQ-43 (FR-43): Doctor's spec-lint source shall read its linter from Doctor's package, never from the BMAD install. ← DOCTOR-CAP-114
 - DOCTOR-REQ-44 (FR-44): Doctor's ledger sources shall read a Story's status at a revision from its result file as from its plan. ← DOCTOR-CAP-115
@@ -82,6 +83,7 @@ covers-dreams:
 - DOCTOR-CAP-8: Doctor shall name a specific next-safe-version target in a prescription from `diagnose --prescribe`.
 - DOCTOR-CAP-9: Doctor shall judge independently whether the Marshal's durability guarantee holds, so the station that owns the ledger does not grade itself.
 - DOCTOR-CAP-10: WHEN a story or spec is drafted for an epic, Doctor shall surface tracked deferred-work entries that name that epic as candidate acceptance criteria.
+- DOCTOR-CAP-11: Doctor's `classify()` shall recognize a design-spike report in an initiative's folder, so `check_coverage` does not fail it as `uncovered`.
 - DOCTOR-CAP-12: Doctor shall ship the spike-report fix as one classification rule and leave `check_coverage`'s fail-closed default for other files unchanged.
 - DOCTOR-CAP-13: Doctor shall report when `pixi.toml`'s declared `bmad-method` floor and the installed BMAD version disagree.
 - DOCTOR-CAP-14: Doctor shall report, from one live npm registry query, when the installed `bmad-method` core is behind the latest published upstream release.
@@ -120,8 +122,9 @@ covers-dreams:
 - DOCTOR-CAP-47: Doctor's promotion pipeline shall cover entries that carry a `DW-*` id in Tier-3 but have no tracked twin, using that id verbatim.
 - DOCTOR-CAP-48: The repository's documentation shall state each fact useful to an operator once under `docs/`, with `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md` pointing at it.
 - DOCTOR-CAP-49: The docs consolidation shall move each unique operational step of the marshal and package guides into existing tutorial, how-to or explanation files (closed campaign).
-- DOCTOR-CAP-50: Doctor shall keep no legacy intake-spec tier, retired 2026-10-10 once its last files moved to `archive/` or to their owning Spec.
+- DOCTOR-CAP-50: Doctor shall keep no intake-spec tier beside the ticket tree.
 - DOCTOR-CAP-51: Intake shall route by `docs/intake/README.md` and mint no Dream YAML onto gist dumps (closed campaign).
+- DOCTOR-CAP-52: Each inbound link to the five planning files that moved shall resolve (retired, campaign closed).
 - DOCTOR-CAP-53: The repository shall track no `docs/dashboard/kedro-viz/`, the board being published as the workflow artifact `kedro-viz-export` (retired 2026-10-15).
 - DOCTOR-CAP-54: A new Doctor source shall flag a leftover-shelf file that is neither on the MAP, nor intake-routed, nor archived, nor a named exception, warn-only.
 - DOCTOR-CAP-55: Doctor's catalog shall answer, for one document, catalogued and specced, catalogued but unbuilt, or new (closed campaign).
@@ -141,7 +144,7 @@ covers-dreams:
 - DOCTOR-CAP-69: Doctor's advisory `pixi_currency.py` check shall warn when a pixi-currency ledger section trails `pixi.toml` by over 30 commits (retired 2026-12-06).
 - DOCTOR-CAP-70: Every active dependency without a `[Conda-Forge Packaging] <name>` tracking item on the project board shall carry a visibility-gap disposition (closed campaign).
 - DOCTOR-CAP-71: Doctor shall periodically diff shared Dream titles against the OT mgmt-wf repo and name Dreams whose status, owner or content hash diverge, warn-only.
-- DOCTOR-CAP-72: Doctor shall report a body that states `N of M` stories or capabilities with N below M under `status: realized`, `shipped` or `done`, except a paragraph DOCTOR-CAP-109 skips.
+- DOCTOR-CAP-72: Doctor shall report a body that states `N of M` stories or capabilities with N below M under `status: realized`, `shipped` or `done`.
 - DOCTOR-CAP-73: Doctor shall report a Spec that declares no open questions while its memlog's last `(question)` or `(open)` entry has no later `(decision)`.
 - DOCTOR-CAP-74: Doctor shall report a body under `realized` or `shipped` whose section headings or lead sentences are still forward-looking.
 - DOCTOR-CAP-75: Doctor shall report a frontmatter `status:` comment that names an epic or story whose live status disagrees.
@@ -178,7 +181,7 @@ covers-dreams:
 - DOCTOR-CAP-106: Doctor's `spec-lint` source shall run Doctor's packaged linter over each initiative's ticket files and relay its findings per station, as failures.
 - DOCTOR-CAP-107: Doctor's `ticket-trace` and `spec-lint` sources shall each fail a pull request once their own count is zero.
 - DOCTOR-CAP-108: Doctor's chain-completeness source shall not report a capability line that its initiative's Notes name on a Parked: or Dropped: line.
-- DOCTOR-CAP-109: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it.
+- DOCTOR-CAP-109: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim (retired 2026-12-26).
 - DOCTOR-CAP-110: Doctor shall fail a branch that adds a capability, requirement, Epic or Story id another branch holds with different text.
 - DOCTOR-CAP-111: Doctor shall fail a tracked document, skill or ticket that cites a file in a home directory or an agent's private memory.
 - DOCTOR-CAP-112: Doctor shall fail an AGENTS.md Policy line that its enforcer map gives no hook row, detector, test or prose-only reason.

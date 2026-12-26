@@ -15,7 +15,6 @@ context:
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - scripts/claude_instruction_mode_check.py
   - .claude/settings.json
-  - _bmad/skf/config.yaml
 deferred: []
 declared_low_risk: false
 ---

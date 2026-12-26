@@ -21,7 +21,6 @@ context:
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py
-  - .claude/skills/conda-forge-expert/tests/meta/test_dashboard_resolve_project.py
 warnings: []
 deferred: []
 declared_low_risk: false

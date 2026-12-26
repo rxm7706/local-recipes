@@ -289,7 +289,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 
 Landed on the wave's branch by cherry-pick: lane `v7-w2-doctor-e`, 9 picks, `fbc9dcf55b` (the plan, ready for dev) to
 `67f41d483f` (the plan's record of the fix). At landing the lead session read: the doctor tests 32 passed, the scripts
-tests 33 passed, scribe's memlog test 26 passed, and the fold script's repair changed nothing.
+tests 33 passed, scribe's memlog test 26 passed, and the id-map script's repair changed nothing.
 
 Stays open: five low deferrals (marshal's, above); the runbook's per-station Verify step, which reads red until Story 83.3
 lands; marshal's reconcile line (decision 6). No operator-run proof is owed.

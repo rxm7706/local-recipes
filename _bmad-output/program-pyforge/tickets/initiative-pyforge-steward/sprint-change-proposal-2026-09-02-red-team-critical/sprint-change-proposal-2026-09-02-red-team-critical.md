@@ -3,7 +3,7 @@ title: Sprint Change Proposal — red-team CRITICALs (verified mint, durable bro
 date: 2026-09-02
 project: pyforge-steward
 chain: spec-pyforge-unifying-strategy
-status: approved — operator 2026-09-02: "approve steward Epics 40 through 43 and Mason Epic 13"
+status: "approved — operator 2026-09-02: \"approve steward Epics 40 through 43 and Mason Epic 13\""
 trigger: Red-team architecture review (../research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md) — X-1 / R-1 and S-1 / R-2
 mode: batch
 scope: minor

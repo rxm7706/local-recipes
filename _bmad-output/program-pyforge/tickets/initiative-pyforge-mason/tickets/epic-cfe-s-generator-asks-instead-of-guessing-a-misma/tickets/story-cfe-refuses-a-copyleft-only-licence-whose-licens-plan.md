@@ -197,3 +197,6 @@ makes the mismatch fixture's test fail; the story's `retro(cfe):` commit lands a
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-55` (FR-55).

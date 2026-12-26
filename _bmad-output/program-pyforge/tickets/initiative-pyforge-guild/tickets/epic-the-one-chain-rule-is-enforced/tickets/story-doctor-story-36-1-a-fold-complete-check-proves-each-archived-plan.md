@@ -21,7 +21,7 @@ created: '2026-12-19'
 
 ## Covers
 
-- CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
+- CHNSTN-CAP-11: Each fold shall prove that a folded Dream's whole body is in its station Dream before the Dream leaves `docs/dreams/` (retired 2026-12-26).
 
 ## Result
 

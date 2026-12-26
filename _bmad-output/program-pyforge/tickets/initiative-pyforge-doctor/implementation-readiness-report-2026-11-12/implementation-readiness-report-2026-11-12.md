@@ -21,7 +21,7 @@ recorded with owners and block nothing.
 
 ## Inventory (what planning exists)
 
-| Artifact | Path (under `planning-artifacts/` unless noted) | Date |
+| Artifact | Path (under the initiative's folder unless noted) | Date |
 |---|---|---|
 | Dream | `docs/dreams/pyforge-doctor.md` (`status: specified`; the landed line of 2026-11-12) | Realization log through 2026-11-12 |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's nine research files) | 2026-11-10 |

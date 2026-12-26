@@ -193,3 +193,6 @@ So that MASON-CAP-35's `grep` over `cfe-local-build-status: failed` matches noth
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

@@ -7,10 +7,7 @@ status: done
 review_loop_iteration: 1
 followup_review_recommended: false
 final_revision: 'd421b19cf592418703746528f8aadb0099c3120'
-context:
-  - spec-bmad-loop-baseline-drift/SPEC.md
-  - spec-bmad-loop-intent-gap-work-preservation/SPEC.md
-  - spec-marshal-token-economy/SPEC.md
+context: []
 warnings: []
 deferred: []
 baseline_revision: '9109bb0f8e381c9db6de3f051d4c02fbe51e604c'

@@ -36,8 +36,8 @@ Minted 2026-09-28 (later) from marshal 64.1's landing, operator direction.
 
 ## Requirements
 
-- MARSHL-CAP-277: a landing's ledger promotion reaches origin/main, and a failed one is never silent
-- MARSHL-REQ-223 (FR-223): The landing shall publish its ledger promotion to `origin/main` and never fail silently ← MARSHL-CAP-277
+- MARSHL-CAP-277: a landing's `done` mark reaches origin/main, and a failed one is never silent
+- MARSHL-REQ-223 (FR-223): The landing shall publish the plan's `done` mark to `origin/main` and never fail silently ← MARSHL-CAP-277
 
 ## Done when
 

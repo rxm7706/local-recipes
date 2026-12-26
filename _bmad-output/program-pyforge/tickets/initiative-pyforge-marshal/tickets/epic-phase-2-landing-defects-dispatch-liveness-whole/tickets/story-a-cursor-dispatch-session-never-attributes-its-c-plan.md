@@ -10,7 +10,6 @@ review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
 deferred: []
 declared_low_risk: false

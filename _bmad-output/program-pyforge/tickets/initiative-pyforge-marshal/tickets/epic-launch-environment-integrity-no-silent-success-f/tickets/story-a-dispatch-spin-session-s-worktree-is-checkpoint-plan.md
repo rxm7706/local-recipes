@@ -1,5 +1,5 @@
 ---
-title: "A dispatch/loop session's worktree is checkpointed before it can be lost to a crash"
+title: "A dispatch or loop session's worktree is checkpointed before it can be lost to a crash"
 type: feature
 ticket: 2
 created: '2026-09-10'

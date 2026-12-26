@@ -19,7 +19,7 @@ any of them.
 
 ## Inventory (what planning exists)
 
-| Artifact | Path (under `planning-artifacts/` unless rooted) | Date |
+| Artifact | Path (under the initiative's folder unless rooted) | Date |
 |---|---|---|
 | Dream | `docs/dreams/pyforge-atlas.md` (`status: specified`) | Realization log through 2026-11-12 (cutover readiness, closed) |
 | Research | `../research/cutover-readiness-audit-2026-11-10.md` (newest of the station's research) | 2026-11-10 |

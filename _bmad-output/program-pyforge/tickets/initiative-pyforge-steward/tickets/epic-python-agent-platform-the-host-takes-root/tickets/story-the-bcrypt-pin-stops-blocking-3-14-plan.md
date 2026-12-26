@@ -8,7 +8,7 @@ baseline_revision: '4397583a7687c989086673c1ac82cea94a531238'
 final_revision: 'c27f201f549233cc85e2c6207e6ec8f840e7d50b'
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/docs/specs/langflow-conda-forge.md']
+context: []
 warnings: ['oversized']
 ---
 

@@ -10,7 +10,6 @@ followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-follow-up-review-a-landing-recommends-is-carri/tickets/story-finalize-carries-a-recommended-follow-up-review-plan.md
-  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
 warnings:
   - oversized
 deferred:

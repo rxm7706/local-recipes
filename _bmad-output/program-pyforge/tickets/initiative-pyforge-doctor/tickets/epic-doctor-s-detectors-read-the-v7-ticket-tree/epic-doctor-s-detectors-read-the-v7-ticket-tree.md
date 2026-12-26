@@ -44,6 +44,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Doctor's det
 ## Requirements
 
 - DOCTOR-CAP-9: Doctor shall judge independently whether the Marshal's durability guarantee holds, so the station that owns the ledger does not grade itself.
+- DOCTOR-CAP-11: Doctor's `classify()` shall recognize a design-spike report in an initiative's folder, so `check_coverage` does not fail it as `uncovered`.
 - DOCTOR-CAP-13: Doctor shall report when `pixi.toml`'s declared `bmad-method` floor and the installed BMAD version disagree.
 - DOCTOR-CAP-14: Doctor shall report, from one live npm registry query, when the installed `bmad-method` core is behind the latest published upstream release.
 - DOCTOR-CAP-17: WHEN a declared capability's citing story names Python surfaces, Doctor shall report whether a symbol they define is referenced outside that module and outside tests.

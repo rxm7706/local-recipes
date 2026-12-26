@@ -58,7 +58,7 @@ After a full rebuild, a node is stale only when its source file's latest git com
 
 ## SCRIBE-CAP-12
 
-Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/` directories.
+Success: a file under an `archive`, `implementation-artifacts` or `tests` folder becomes no node, and a retro node is an epic's `-retrospective.md` file of the ticket tree.
 
 ## SCRIBE-CAP-13
 
@@ -160,7 +160,7 @@ Every session imports `.agents/memory/MEMORY.md`, so its size is a cost every se
 
 ## SCRIBE-CAP-37
 
-The intake `README.md` names each of those files as repatriated and no row as left at the source. No image lands. The repository is public: no landed file carries a credential, a local user name or an e-mail-like string. [constraints] An operator exception to CHAIN-STANDARD § 11 admits these files, which never had a tracked path, and no others; nothing is deleted. Nothing lands before the staged-diff `steward keys audit --secrets` is clean and every home-directory path and e-mail-like string is removed; a public repository owner inside a repository URL (`rxm7706/unity-data-stack` in the two archived build specs) is not a local user name. The 26 PNG images of `screenshots/` and `uploads/` stay out of the repository.
+Retired 2026-12-26: the intake folder that held the Sentinel text is gone. Scribe's Dream holds what the effort settled.
 
 ## SCRIBE-CAP-38
 

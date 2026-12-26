@@ -14,7 +14,6 @@ surface: ["src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticke
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-testing-charter/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-testing-kit-builds-a-ticket-tree-a-test-can.md
   - _bmad/method/scripts/tickets.py
 warnings: []
 deferred:

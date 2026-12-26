@@ -6,7 +6,7 @@ criteria: declared
 headless: true
 ---
 
-# Retrospective: steward Epic 167, the fold script writes a new capability's id-map row
+# Retrospective: steward Epic 167, the id-map script writes a new capability's id-map row
 
 ## Epic summary
 

@@ -19,7 +19,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-core/src/pyforge/core/preserve_refs.py
-  - .claude/memory/feedback/delete-an-unmerged-branch-only-after-an-archive-tag-holds-it.md
+  - .agents/memory/feedback/delete-an-unmerged-branch-only-after-an-archive-tag-holds-it.md
   - AGENTS.md
 warnings: []
 ---

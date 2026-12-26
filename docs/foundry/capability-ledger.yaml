@@ -853,7 +853,7 @@ capabilities:
   - id: DOCTOR-CAP-52
     spec: pyforge-doctor
     station: pyforge-doctor
-    heading: Inbound links to the five files now under `archive/_bmad-output/` resolve
+    heading: Inbound links to the five planning files that moved resolve
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: retire
   - id: DOCTOR-CAP-53
@@ -1242,15 +1242,14 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    note: built 2026-12-19 by doctor Story 84.7 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-109
     spec: pyforge-doctor
     station: pyforge-doctor
-    heading: WHEN a paragraph under a dated fold heading is verbatim in its archive, Doctor's status-body-consistency source shall skip it
+    heading: Doctor's status-body-consistency source shall skip a folded paragraph that its source's kept copy carries verbatim
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-    mode: rebuild
-    state: planned
-    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the fold script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
+    mode: retire
+    note: built 2026-12-19 by doctor Story 21.18 (done); its id-map row was appended by the id-map script's --append-row (steward Story 167.1, operator ruling (ej)); modes.md rule 10
   - id: DOCTOR-CAP-110
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1332,8 +1331,7 @@ capabilities:
     station: governance
     heading: Memlog sharding
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: CHNSTN-CAP-5
     spec: one-chain-per-station
     station: governance
@@ -1380,10 +1378,9 @@ capabilities:
   - id: CHNSTN-CAP-11
     spec: one-chain-per-station
     station: governance
-    heading: One archive home, and a fold that is complete
+    heading: A fold that is complete
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: FTFLAG-CAP-1
     spec: feature-flag-governance
     station: governance
@@ -2349,8 +2346,7 @@ capabilities:
     station: pyforge-marshal
     heading: Memlog-format migration
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-36
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2382,10 +2378,9 @@ capabilities:
   - id: MARSHL-CAP-40
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: 6.12 retired-ID roster
+    heading: The skill-name guard follows the installed era
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-41
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2434,7 +2429,7 @@ capabilities:
     heading: '`.mdc` routing layer'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: retire
-    note: retired 2026-12-23 (marshal Story 141.2); its pilot subjects bmad-build and bmad-build-auto left the estate in steward Story 170.5, so the .cursor .mdc generator-detector is removed
+    note: retired 2026-12-23 (marshal Story 141.2); its two pilot skills left the estate in steward Story 170.5, so the .cursor .mdc generator-detector is removed
   - id: MARSHL-CAP-48
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2571,17 +2566,15 @@ capabilities:
   - id: MARSHL-CAP-67
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: dead test-scaffolding archival
+    heading: no dead test scaffolding in a planning root
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-68
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: hollow `tickets.toml` archival
+    heading: no hollow status file
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-69
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2599,10 +2592,9 @@ capabilities:
   - id: MARSHL-CAP-71
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: orphaned single-file archival
+    heading: no orphaned single file in a planning root
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-72
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2629,15 +2621,13 @@ capabilities:
     station: pyforge-marshal
     heading: one `verify_scope` primitive checks the whole scope triangle
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-76
     spec: pyforge-marshal
     station: pyforge-marshal
     heading: both scope guards consume the one primitive, never two copies
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-77
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -2846,7 +2836,7 @@ capabilities:
   - id: MARSHL-CAP-107
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: The operating-model standard is 6.12-accurate, and derives what it can
+    heading: The chain standard names only what resolves, and derives what it can
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -2902,7 +2892,7 @@ capabilities:
   - id: MARSHL-CAP-115
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md
+    heading: One breakdown, tickets.toml, lists every epic
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3108,7 +3098,7 @@ capabilities:
   - id: MARSHL-CAP-144
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses a second launch on a live slug'
+    heading: '`factory loop` refuses a second launch on a live slug'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3512,7 +3502,7 @@ capabilities:
   - id: MARSHL-CAP-201
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: worktree-aware `bmad-switch`
+    heading: a linked worktree gets its Tier-3 backlink
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -3964,9 +3954,7 @@ capabilities:
     station: pyforge-marshal
     heading: the hand ledger sync repairs unrelated feed drift itself and names every key it repaired
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
-    launch: true
+    mode: retire
   - id: MARSHL-CAP-266
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4019,7 +4007,7 @@ capabilities:
   - id: MARSHL-CAP-273
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: a dispatch carries its own scope, never the shared marker
+    heading: a dispatch carries its own scope
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -4047,17 +4035,16 @@ capabilities:
   - id: MARSHL-CAP-277
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: a landing's ledger promotion reaches origin/main, and a failed one is never silent
+    heading: a landing's `done` mark reaches origin/main, and a failed one is never silent
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
   - id: MARSHL-CAP-278
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: the switch script runs where it is documented to run, or says in one line why it cannot
+    heading: the project switch script runs under the Guild interpreter
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: MARSHL-CAP-279
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4261,7 +4248,7 @@ capabilities:
     heading: a story key names its initiative, and the story feed is the ticket tree
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
-    note: built 2026-12-12 by Story 139.4 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; the v6 ledger fallback for a checkout with no initiative folder stays; Story 139.6 (done on the execution branch) named Story 139.5 for it and Story 139.5 (done on the execution branch) left the fallback whole, a low deferral in its plan; Story 139.26 (done on the execution branch) retired it, so the drain reads the ticket tree alone
+    note: built 2026-12-12 by Story 139.4 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; the drain reads the ticket tree alone
   - id: MARSHL-CAP-308
     spec: pyforge-marshal
     station: pyforge-marshal
@@ -4272,7 +4259,7 @@ capabilities:
   - id: MARSHL-CAP-309
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
+    heading: '`factory loop` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Story 139.7 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; `marshal adapters smoke` stays unparked, a deferral in the plan of Story 139.7
@@ -4714,7 +4701,7 @@ capabilities:
   - id: SCRIBE-CAP-12
     spec: pyforge-scribe
     station: pyforge-scribe
-    heading: Compile walks exclude archive trees, `implementation-artifacts/`, and `tests/` directories
+    heading: Compile walks exclude `archive`, `implementation-artifacts` and `tests` folders
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
     mode: rebuild
     state: planned
@@ -4891,11 +4878,9 @@ capabilities:
   - id: SCRIBE-CAP-37
     spec: pyforge-scribe
     station: pyforge-scribe
-    heading: The Sentinel evidence is repatriated
+    heading: The repository holds the Sentinel evidence
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-    mode: rebuild
-    state: planned
-    defaulted: "2026-11-28"
+    mode: retire
   - id: SCRIBE-CAP-38
     spec: pyforge-scribe
     station: pyforge-scribe
@@ -7035,10 +7020,10 @@ capabilities:
   - id: STEWRD-CAP-197
     spec: pyforge-steward
     station: pyforge-steward
-    heading: nothing tracked names a v6 planning path outside dated records
+    heading: no tracked file holds a term the canonical names rule out
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
-    note: built 2026-12-12 by Stories 165.4, 165.5, 165.6, 165.10 and 165.11 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change
+    note: built 2026-12-26 as `scripts/canonical_names_check.py`, so modes.md rule 10 replaces rule 7
   - id: STEWRD-CAP-198
     spec: pyforge-steward
     station: pyforge-steward
@@ -7063,11 +7048,11 @@ capabilities:
   - id: STEWRD-CAP-201
     spec: pyforge-steward
     station: pyforge-steward
-    heading: A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line
+    heading: A newly minted capability shall have an id that resolves, `scripts/capability_id_map.py --append-row` writing its id-map row from its initiative's capability line
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned
-    note: built 2026-12-19 by steward Story 167.1 (done), the fold script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
+    note: built 2026-12-19 by steward Story 167.1 (done), the id-map script's --append-row on operator ruling (ej), which wrote this capability's own id-map row; modes.md rule 10
   - id: STEWRD-CAP-202
     spec: pyforge-steward
     station: pyforge-steward
@@ -7142,7 +7127,7 @@ capabilities:
   - id: STEWRD-CAP-211
     spec: pyforge-steward
     station: pyforge-steward
-    heading: Steward's estate shall carry neither `bmad-build` nor `bmad-build-auto`, the deprecated build skills that v7.3.0 still ships
+    heading: Steward's estate shall carry one build skill, `bmad-agent-dev`, and none of the deprecated build skills that v7.3.0 still ships
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: rebuild
     state: planned

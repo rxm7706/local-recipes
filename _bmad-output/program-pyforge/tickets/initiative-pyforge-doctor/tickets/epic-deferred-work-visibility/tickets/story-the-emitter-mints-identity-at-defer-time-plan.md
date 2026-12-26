@@ -9,7 +9,6 @@ followup_review_recommended: true
 baseline_revision: '184aec727e0939ece618d47f691c1ef4c6493a8e'
 final_revision: '633d95d259'
 context:
-  - '{project-root}/.claude/skills/bmad-agent-dev/step-04-review.md'
   - '{project-root}/src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py'
   - '{project-root}/_bmad-output/implementation-artifacts/deferred-work.md'
   - '{project-root}/_bmad/scripts/resolve_config.py'

@@ -3,8 +3,6 @@ epic: epic-machine-contract-cyclonedx-sbom
 date: '2026-07-25'
 ---
 
-<!-- from v6 retros/epic-4-retro-2026-07-25.md -->
-
 # pyforge-warden — Epic 4 Retrospective
 
 **Epic:** 4 — Machine contract + CycloneDX SBOM · story 4.1 (1/1 done)

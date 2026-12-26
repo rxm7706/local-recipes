@@ -14,7 +14,7 @@ surface:
   - '.claude/hooks/pre-shell.py'
   - 'tests/scripts/test_pre_shell_hook.py'
 context:
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - docs/governance/guild-roster.json
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-review-s-open-rows-close/tickets/story-the-session-hook-reads-every-form-of-a-command-i-plan.md
 warnings: []

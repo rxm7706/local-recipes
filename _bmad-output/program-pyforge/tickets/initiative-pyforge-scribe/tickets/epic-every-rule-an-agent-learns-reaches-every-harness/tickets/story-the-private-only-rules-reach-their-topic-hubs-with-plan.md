@@ -12,11 +12,10 @@ surface: [".claude/memory/**", "_bmad-output/program-pyforge/tickets/initiative-
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md
-  - .claude/memory/README.md
-  - .claude/memory/MEMORY.md
-  - .claude/memory/hubs/project.md
+  - .agents/memory/README.md
+  - .agents/memory/MEMORY.md
+  - .agents/memory/hubs/project.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py
-  - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
 warnings: []
 ---
 
@@ -63,7 +62,7 @@ Ledger key: `46-1-the-private-only-rules-reach-their-topic-hubs-with-their`. Typ
 7. Each stale record the audit named is corrected or archived, listed in the Result; `test_team_memory_retired_names.py` passes.
 8. No added or changed file names a home-directory path or a file of an agent's private memory.
 9. Scribe's two suites and `test_instruction_surface_parity.py` exit 0.
-10. SCRIBE-CAP-39's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the fold script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-39.
+10. SCRIBE-CAP-39's capability-ledger row is written by `pyforge steward cutover plan --append`, and its id-map row by the id-map script's `--append-row` once that writer is on the integration branch; `capability-ledger-check` exits 0 with no warning for SCRIBE-CAP-39.
 
 </intent-contract>
 

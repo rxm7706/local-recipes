@@ -8,7 +8,6 @@ scope: everything landed in src/shared/packages/pyforge-atlas since the last ret
   (retro-pyforge-atlas-2026-08-26) — Epics 20-24 closing out, Epic 25 opening, and
   the fleet-consistency work that crossed this station
 basis: "git log --since=2026-08-26 -- src/shared/packages/pyforge-atlas;
-  planning-artifacts/sprint-status-ledger.yaml (tracked twin, read-only);
   _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml (Epics 20-25);
   _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md{the initiative ticket,.memlog.md};
   live source reads: src/pyforge/atlas/mcp/parity.py, tools/live_artifactory_transport.py,

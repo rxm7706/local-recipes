@@ -25,7 +25,7 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-macos-is-a-first-class-development-host/tickets/story-the-four-compiled-station-skills-match-their-cli-plan.md
-  - .claude/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
+  - .agents/memory/feedback/running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []

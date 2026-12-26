@@ -427,3 +427,6 @@ entry.
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-54` (FR-54).

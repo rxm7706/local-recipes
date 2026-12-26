@@ -17,16 +17,8 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - docs/dreams/pyforge-herald.md
-  - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
-  - docsite/README.md
-  - docsite/build.py
-  - docsite/content/dossier.yml
-  - docsite/templates/blocks.html.j2
-  - docsite/tools/pages_second_host.py
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/pages_host.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/data/ci-status-schema.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
-  - .github/workflows/dashboard.yml
   - src/platform/config/flags.json
 declared_low_risk: false
 ---

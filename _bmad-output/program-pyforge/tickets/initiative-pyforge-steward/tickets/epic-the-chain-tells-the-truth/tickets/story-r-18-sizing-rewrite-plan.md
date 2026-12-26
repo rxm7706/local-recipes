@@ -18,7 +18,6 @@ context:
   - src/platform/deploy/charts/platform/templates/hpa.yaml
   - src/platform/deploy/charts/platform/templates/pdb.yaml
   - src/platform/tests/test_chart_invariants.py
-  - src/platform/deploy/README.md
 warnings: []
 deferred: []
 declared_low_risk: false

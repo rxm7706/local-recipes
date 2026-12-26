@@ -13,12 +13,6 @@ context:
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-the-pages-artifact-builds-for-the-host-that-depl-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-how-to-deploy-the-docs-site-to-github-enterprise-plan.md
-  - docsite/tools/pages_second_host.py
-  - docsite/tools/export_pages_host_env.py
-  - docsite/tools/assemble_pages.py
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/pages_host.py
-  - src/shared/packages/pyforge-herald/tests/unit/test_pages_host.py
-  - src/shared/packages/pyforge-herald/tests/meta/test_pages_second_host.py
   - src/shared/packages/pyforge-herald/tests/meta/test_pages_artifact.py
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
   - src/platform/tests/test_openfeature_file_flags.py
@@ -27,7 +21,6 @@ context:
   - docs/governance/flag-inventory/pyforge-herald.md
   - docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-  - .github/workflows/dashboard.yml
 deferred: []
 declared_low_risk: false
 ---

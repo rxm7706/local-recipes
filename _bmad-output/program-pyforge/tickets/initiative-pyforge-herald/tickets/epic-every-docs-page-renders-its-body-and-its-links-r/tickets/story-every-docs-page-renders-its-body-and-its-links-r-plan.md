@@ -13,7 +13,6 @@ context:
   - docs-site/src/loaders/shelf-docs-loader.ts
   - docs-site/astro.config.mjs
   - docs-site/README.md
-  - docsite/tools/assemble_pages.py
   - docs/index.md
   - docs/reference/developer-guide.md
   - src/shared/packages/pyforge-herald/tests/meta/test_pages_artifact.py

@@ -9,7 +9,7 @@ followup_review_recommended: false
 baseline_revision: '3ec837c431a989d926417ed04fe7edda3c659a24'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - .claude/hooks/pre-shell.py
+  - .agents/hooks/pre-shell.py
   - docs/governance/guild-roster.json
   - tests/scripts/test_pre_shell_hook.py
   - AGENTS.md

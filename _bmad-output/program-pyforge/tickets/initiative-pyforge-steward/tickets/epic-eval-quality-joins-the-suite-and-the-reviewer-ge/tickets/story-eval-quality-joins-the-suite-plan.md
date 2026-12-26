@@ -74,3 +74,6 @@ As a fleet operator,
 I want `bmad-eval-quality` packaged, enrolled and pinned like every other suite member,
 So that every consumer of the suite gets the 0.2.0-line binary that has `score`, and the fourteenth member costs one manifest line, not a parallel list.
 
+## Covers
+
+The entry covers `STEWRD-CAP-7`.

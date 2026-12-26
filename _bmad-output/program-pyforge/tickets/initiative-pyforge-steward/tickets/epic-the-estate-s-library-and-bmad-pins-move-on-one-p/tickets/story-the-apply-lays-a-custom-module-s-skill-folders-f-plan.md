@@ -24,7 +24,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-skill-forge-moves-to-12-0-0-with-the-core-throug-plan.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/upgrade-bmad-core.md
-  - _skf-learn/troubleshooting.md
 warnings: []
 deferred: []
 ---

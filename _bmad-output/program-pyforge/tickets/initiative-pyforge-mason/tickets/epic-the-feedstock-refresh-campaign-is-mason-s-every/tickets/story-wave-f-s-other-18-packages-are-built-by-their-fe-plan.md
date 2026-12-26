@@ -409,3 +409,6 @@ semver entry, and `pixi run --frozen -e pyforge-mason pyforge-mason-test` is gre
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).
