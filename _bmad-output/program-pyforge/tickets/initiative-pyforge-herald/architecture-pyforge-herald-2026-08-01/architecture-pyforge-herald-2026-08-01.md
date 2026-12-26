@@ -156,7 +156,8 @@ folder, and git history keeps it. A new export retires the version it supersedes
 FR-16.5).** Track each deck's sources, its derived files and one current export per kind (the rule
 above). A pptx is re-exported, and so re-committed, only when its input hash changes, so an unchanged deck adds
 nothing to git; the infographic pptx and Marp pair stay (the Spec Constraint **The infographic pptx and Marp pair
-stay, and a pptx is re-exported only when its inputs change**). [ADOPTED 2026-11-28]
+stay, and a pptx is re-exported only when its inputs change**). The five decks no station carries are not held
+(HERALD-CAP-23). [ADOPTED 2026-11-28]
 
 ---
 
@@ -276,6 +277,7 @@ stay, and a pptx is re-exported only when its inputs change**). [ADOPTED 2026-11
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
+│ Design cloud                                                │
 │ - 9 interactive prototypes (.dc.html)                       │
 │ - Speaker notes (narration source)                          │
 │ - Visual iteration (Modernist tokens applied)               │
@@ -368,6 +370,7 @@ Build Layer (Vite):
 - ✅ 9 Design projects seeded with Modernist tokens applied uniformly.
 - ✅ 9 prototypes authored per six-act framework, etagged, tracked.
 - ✅ 54 artifacts exported (9 stations × 6 formats) and tracked.
+- ✅ All 9 HTML decks render; `retired-console-check` passes.
 - ✅ All 9 PPTX files open in PowerPoint; fonts, colors, layouts preserved.
 - ✅ All 9 narration scripts extracted and available for video pipeline.
 - ✅ Zero manual file transfers; design-code-bridge automation end-to-end.
@@ -567,7 +570,8 @@ Claim/Notice { ID, Date, Content, Evidence: [{type, url, label}, ...] }
 
 ---
 
-Decisions logged in .memlog.md.*
+*AD-1..AD-10 distilled from initiative-pyforge-herald.md + prd-pyforge-herald-2026-08-01.md. AD-11..AD-20 folded in
+2026-08-02 from the Moments 2–4 architecture (`architecture-herald-moments-2-4-2026-08-02`). Decisions logged in .memlog.md.*
 
 ---
 
@@ -1179,7 +1183,9 @@ changed is the page's content and the tests that hold it, which is not a how. **
 *Chain-currency cascade (PRD -> arch), HERALD-CAP-65 and HERALD-CAP-66 mint, CAP-4 and the bridge capabilities retired, Epic 67.*
 
 The PRD registered Feature Group 16 (FR-16.1, FR-16.2 ← HERALD-CAP-65; FR-16.3, FR-16.4 ← HERALD-CAP-66; FR-16.5 ←
-HERALD-CAP-1, HERALD-CAP-30; FR-16.6 ← HERALD-CAP-15, HERALD-CAP-66). **AD-1..AD-4 are amended** in place, each
+HERALD-CAP-1, HERALD-CAP-30; FR-16.6 ← HERALD-CAP-15, HERALD-CAP-66). The *how* moved: the hosted design
+service closes on 2026-12-14 and the operator ruled the repository the only source ("Repo-first", 2026-11-28).
+**AD-1..AD-4 are amended** in place, each
 keeping its id and its 2026-08-01 text as the record: AD-1, one tracked source set per deck in the repository; AD-2,
 input hashes and artifact versions in place of etags; AD-3, the pipeline starts at the repository source and the
 Design-wrapped head retires; AD-4, a pptx is re-exported only on an input change and five decks move to the archive.
@@ -1214,7 +1220,9 @@ untouched), so no AD is added, removed or amended. **Content changed:** this sec
 ## Currency reconciliation — 2026-12-06 (herald reads the ticket tree)
 
 *Chain-currency cascade (PRD -> arch), Epic 74.* FR-17.1 to FR-17.4 are registered (the PRD's section of this date).
-No AD is added, removed or amended at this mint. Herald's CLI still reaches nothing of it: no module of
+No AD is added, removed or amended at this mint. The four scripts that read the planning store read it from the v7
+ticket tree, through the one store-path resolver and ticket-tree reader of `pyforge-core` (marshal Story 139.1).
+Herald's CLI still reaches nothing of it: no module of
 `pyforge.herald` reads the planning store. AD-23 holds: the fleet board still takes another station's contribution
 as data read at build, `fleet-status.json`, and imports no code of steward's. AD-21 and AD-22 are not touched.
 
@@ -1307,7 +1315,10 @@ under the operator's standing word; not the operator's words.
   and never as done; the measurer `docs-site/scripts/verify_claims.py` counts each station's stories through
   `pyforge.core.planning_store` and `pyforge.core.ticket_tree`, loaded from the checkout by path (lines 42-44), and
   `[feature.site.dependencies]` (`pixi.toml:1049-1051`) still lists `jinja2` and `pyyaml` only, so the `site`
-  environment gains no pyforge dependency. The one `.claude/skills/pyforge-herald/` path of this file (line 655) is
+  environment gains no pyforge dependency. The skill tree paragraph of 2026-12-07 holds as built: the persona
+  (`.agents/skills/bmad-agent-herald`) and the compiled skill (`.agents/skills/pyforge-herald`) are real folders with a
+  link to each under `.claude/skills/`, and herald's `marshal-policy.toml` names the persona under
+  `.agents/skills/`. The one `.claude/skills/pyforge-herald/` path of this file (line 655) is
   still in the section of 2026-08-26, which stays as written.
 
 **Content changed:** this section and `updated:`. No AD is added or removed; AD-24 reads as amended on 2026-12-12 by Story

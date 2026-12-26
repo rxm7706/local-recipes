@@ -86,6 +86,7 @@ Held up: every path, anchor, task and env AGENTS.md names resolves; session deni
 | id | path:line | V/I | how |
 |---|---|---|---|
 | M1 | SPEC:80,181; `PKG/src/pyforge/scribe/models.py:72-76`; `.claude/memory/README.md` § Schema | V | read; frontmatter script over 119 files |
+| M2 | SPEC:126-131; the archived folder of `spec-scribe-mines-raw-session-transcripts` | V | read |
 | M3 | SPEC:90-175; scribe's tracked ledger; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4 | V | script, 32 CAPs to stories |
 | M4 | SPEC:88; `scribe --help` tree; `src/shared/packages/django-scribe/src/django_scribe_portal/mcp_asgi.py:11-13`; `src/platform/db/changelog/changes/pyforge-scribe-{1..4}*.sql` | V | help; grep counts in SPEC and glossary |
 | M5 | `PKG/.../capture.py:61`; `cli.py` (0 hits) | V | grep |

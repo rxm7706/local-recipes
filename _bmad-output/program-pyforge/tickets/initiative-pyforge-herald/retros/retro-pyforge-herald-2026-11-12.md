@@ -31,9 +31,13 @@ evidence:
   52.2 (`9c2eb215fe`, BUILD-4; gate fix `0a47b5a7c4`), 50.4 (`2bde9641e9`, BUILD-5), 51.2 (`a55b810efd`, BUILD-7b).
   Each build commit says the story passed an independent review and the wave gate. Story 50.2 is the story writing
   this document (BUILD-10).
-- The tracked ledger reads the same (3 `backlog`, 5 `blocked`; 152 of 160 stories done). Every key is promoted by
+- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
+  the Tier-3 feed, 2026-11-12): Epic 50: 50-1, 50-2, 50-3, 50-4; Epic 51: 51-1, 51-2;
+  Epic 52: 52-1, 52-2. The tracked ledger reads the same (3 `backlog`, 5 `blocked`; 152 of 160 stories done). Every key is promoted by
   the change's CLOSE-LEDGERS job, after this retro.
-- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
+- **Evidence inventory.** Available: the epics and story specs (the epic list file § Epic 50 to § Epic 52; the story specs of Epics 50 to 52), the per-story commits, the story specs' review and gate
+  records (52.1 § Review findings rounds 1 and 2; 52.2 § Gate findings; 50.1, 50.3 and 50.4 § Spec Change Log), the
+  Spec memlog, the oracle tests and both suite halves run today. Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
   records the story specs carry, nothing else.
 
 ## Findings
@@ -54,7 +58,13 @@ next one.
    five more 2026-08-02 items of its Constraints and Non-goals (the constraints "Multi-surface readiness" and "No
    silent shipping", the non-goals "Replacing Moment 1", "Implementing automation yet" and "Marketing proclamation");
    and `§ Residual dependencies (2026-09-09)`, the Guildhall dependency a memlog decision of 2026-09-09 orders
-   rendered in Assumptions. Beyond the Spec text, the archived memlogs of the Specs folded into herald hold 60
+   rendered in Assumptions. From the Specs it absorbed: `spec-design-sync-loop`'s assumption naming the design-system home
+   (`presentations/_design-systems/<name>/`), which spec-pyforge-herald:HERALD-CAP-30's success cites ("see Assumptions") and
+   which that Spec's archived memlog holds
+   (line 25 of the archived memlog of `spec-design-sync-loop`) but
+   herald's never did; and the SPEC text of all nine: the fold stubbed their Spec files, whose Constraints, Non-goals
+   and Assumptions at `4251c42229^` held 89 bullets, 54 of them carried by no typed entry of their own memlogs, and 6
+   prose paragraphs in the two pptx Specs. Beyond the Spec text, the archived memlogs of the Specs folded into herald hold 60
    constraint, non-goal and assumption entries besides those of the two Specs the 2026-08-02 consolidation replayed:
    26 in the nine Specs the 2026-09-17 fold absorbed (21 constraints, 5 assumptions) and 34 in spec-deckcraft and
    spec-design-code-bridge (19 constraints, 9 non-goals, 6 assumptions). Two of them are in herald's memlog today
@@ -182,7 +192,8 @@ next one.
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-herald-2026-10-11.md`, left three candidate fix stories as prose (§ *Candidate fix
+The Tier-3 feed carries no `action_items` key (read 2026-11-12), so there was nothing
+to follow through on by id. The prior retro, `retro-pyforge-herald-2026-10-11.md`, left three candidate fix stories as prose (§ *Candidate fix
 stories (not minted here)*: dispatch refusals and a mint-time binding check, all marshal's) and no tracked items; none
 is re-checked here.
 

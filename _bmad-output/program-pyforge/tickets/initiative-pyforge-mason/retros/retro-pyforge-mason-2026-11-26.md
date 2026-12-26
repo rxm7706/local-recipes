@@ -34,7 +34,8 @@ evidence:
     (*Merge pyforge-steward/144-1 into main*).
   - Epic 45 / Story 45.1, minted and built in `5ae0f4334f` on this branch; `git merge-base --is-ancestor 5ae0f4334f
     origin/main` is false, so it has not landed.
-- The tracked ledger agrees (the story keys `done`, `epic-4x: done`, every
+- **Completeness.** `sprint_status.py detect-epic --epic <n>` on the Tier-3 feed returns
+  `story_count` 1 and an empty `pending_stories` for each of 40 to 45. The tracked ledger agrees (the story keys `done`, `epic-4x: done`, every
   `epic-4x-retrospective: optional`). Epic 45 reads `done` before it has landed. That is this repository's in-PR
   promotion rule (`AGENTS.md` § Pre-PR checklist item 7), not a gap.
 - **Mason surface moved.** `cli.py` (+50 −31), `package.py` (+52 −15), `pypi_index.py` (+27 −6), `recipe.py`,
@@ -143,7 +144,8 @@ All run 2026-11-26 from the worktree root. Each verdict is read from the exit co
 
 ## Previous-retro follow-through
 
-The 2026-11-12 retro's five proposed items, checked by hand:
+The Tier-3 feed carries no `action_items` (0 matches today), so nothing can be followed
+through by id. The 2026-11-12 retro's five proposed items, checked by hand:
 
 | # (2026-11-12) | Item | Landed? | Evidence |
 |---|---|---|---|

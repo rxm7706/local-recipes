@@ -55,6 +55,7 @@ decisions behind every CAP are in this folder's `.memlog.md`. Below, "the parity
 - **Skill family** — the `FAMILY_*` constants and `_family_for()` in `catalog.py`.
 - **Verdict, wielder, provisioning path, hazards** — columns of § 1 of `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md`.
 - **Disagreement** — `find_disagreements()` in `catalog.py` (Constraint *The catalog derives, never decides*).
+- **`skf-manifest.yaml`** — Skill Forge's install record, read as `SKF_RECORD_RELPATH` in `catalog.py`.
 - **`HARNESS_VERSION_RANGE_TEXT`** — marshal's constant in `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, read by `read_harness_range()` in `catalog.py`.
 - **Release-cadence step headings** — `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md`, read by `read_cadence_steps()` in `catalog.py`.
 - **pipeline-truth** — the output of `steward suite pipeline-truth --json`, read by `read_pipeline_truth()` in `catalog.py`.

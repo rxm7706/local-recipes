@@ -75,6 +75,7 @@ README "47 stories (12 epics)"; SPEC Why "1764 lines, 26 subparsers" (1,943 / 30
 | MCP face | R/src/shared/packages/django-herald/src/django_herald_portal/mcp_asgi.py:10-13 | V | read |
 | Typed vs measured | DOS:1257-1340 | V | measurer run |
 | Skill age | R/.claude/skills/pyforge-herald/0.1.0/pyforge-herald/metadata.json | V | git log |
+| Story 29.5 backlog | steward's sprint ledger file, line 185 | V | grep |
 | No live_tree split | R/pixi.toml:3270 vs 641,3185 | V | grep |
 | Cost not derived | H/src/pyforge/herald/progress.py | V | grep 0 |
 | sync-all unproven | S/specs/spec-pyforge-herald/sync-proof-2026-09-19.md | V | read |

@@ -13,7 +13,9 @@ scaffold/spike commits that predate the PR-per-epic pattern: #111 for 1.1, #114/
 
 ## 1. Summary
 
-Herald shipped two genuinely different products under one name. **Epics 6–12** (30 stories) are
+Herald shipped two genuinely different products under one name. **Epics 1–5** (17 stories) are
+the `herald deck` bridge CLI — seed/pull/status/watch/push against the hosted design service's MCP surface,
+the actual "Moment 1: Pitch" mechanism the constitutive Dream named. **Epics 6–12** (30 stories) are
 the CLI + web dashboard for the three still-missing proclamation moments (Progress, Success,
 Operations) — but built to a radically scaled-down architecture after a same-day scope
 correction (§4) that never made it into the epics doc that still describes them. The whole-suite

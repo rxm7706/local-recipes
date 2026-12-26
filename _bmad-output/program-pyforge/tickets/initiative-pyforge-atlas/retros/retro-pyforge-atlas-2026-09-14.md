@@ -55,6 +55,10 @@ that needs a human with credentials.
   Story 25.4 landed `tools/live_artifactory_transport.py` (`52ebe88a18`) —
   deliberately outside `src/pyforge/atlas/`, where `test_no_inline_io.py`'s
   `IO_DENYLIST` bans the HTTP imports it needs.
+- **Fleet-consistency work that crossed this station.** One test-suite
+  vocabulary across all eight stations (`aec4c74f6e`, `9080195184`), the 23
+  whole-branch diff-guard bodies consolidated onto `branch_diff_guard`
+  (`c9bcbaf516`), the project-context surface following that day's BMAD release (`c0e4931e0c`
   + its follow-up review fix `cc5a85981f`), and `IdentityGistError` gaining the
   `PyforgeError` base under `pyforge-core`'s sole-ownership rule
   (`58ba8011f4`).

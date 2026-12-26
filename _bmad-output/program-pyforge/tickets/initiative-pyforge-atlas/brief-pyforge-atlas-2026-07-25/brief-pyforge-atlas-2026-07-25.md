@@ -333,8 +333,8 @@ The operator accepted 23, rejected 6 and deferred 1. What moved upstream:
 
 ## Satellite: Unity Data Stack
 
-> Content below is unmodified from the standalone document; only this note and the heading level were added. See
-> that archived path for the original file, including its own frontmatter.
+> Content below is unmodified from the standalone document; only this note and the heading level were added. Git
+> history holds the original file, including its own frontmatter.
 
 ### Product Brief: Unity Data Stack
 
@@ -614,8 +614,8 @@ Consolidated from both research reports; ordered by decision urgency.
 
 ## Satellite: Wasm Analytics Stack
 
-> Content below is unmodified from the standalone document; only this note and the heading level were added. See that
-> archived path for the original file, including its own frontmatter.
+> Content below is unmodified from the standalone document; only this note and the heading level were added. Git history
+> holds the original file, including its own frontmatter.
 
 ### Product Brief: Wasm Analytics Stack
 

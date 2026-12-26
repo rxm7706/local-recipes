@@ -26,8 +26,11 @@ regenerated per wave — never committed).
 
 ## 2. Persona Roster
 
-Team-level persona overrides live in `_bmad/custom/bmad-agent-*.toml` (present
-for pm and dev).
+**Where persona definitions live in this install.** Each persona is installed as
+a skill under `.claude/skills/bmad-agent-*/` (a `SKILL.md` activation protocol +
+a `customize.toml` carrying the persona's role/identity/communication-style/
+principles/menu). Team-level persona overrides live in
+`_bmad/custom/bmad-agent-*.toml` (present for pm and dev).
 
 The install ships six personas: Mary (analyst), Paige (tech-writer), John (PM),
 Sally (UX designer), Winston (architect), Amelia (dev). **There is no dedicated
@@ -36,6 +39,8 @@ skills (see the roster row and § 3).
 
 | Persona | BMAD agent name | Definition source (operative) | Function in this phase |
 |---|---|---|---|
+| Product Manager (PM/PO) | **John** (`bmad-agent-pm`) | `.claude/skills/bmad-agent-pm/SKILL.md` + `customize.toml`; team override `_bmad/custom/bmad-agent-pm.toml` | Owns the PRD (create + validate). His menu also carries epics and stories (CE), implementation readiness (IR) and course correction (CC). |
+| System Architect | **Winston** (`bmad-agent-architect`) | `.claude/skills/bmad-agent-architect/SKILL.md` + `customize.toml` | Owns the architecture spine (menu code CA). Also carries IR — the readiness gate is a PM+Architect joint validation in this install. |
 | Scrum Master | **none — no dedicated agent definition in this install** | n/a (no `bmad-agent-po` skill exists) | SM functions are delivered by workflow skills directly: `bmad-agent-po` (epic/story breakdown), `bmad-agent-po` (sprint feed), `bmad-agent-po` (mid-sprint change), `bmad-agent-po` (tracking). In unattended mode these are invoked as skills, not through a persona. |
 | (Tier-3 reference) Senior Software Engineer | **Amelia** (`bmad-agent-dev`) | `.claude/skills/bmad-agent-dev/customize.toml`; team override `_bmad/custom/bmad-agent-dev.toml` | Not part of Tier-2 planning; named here because epics/stories and the sprint feed are authored *for* her (execution runs via bmad-loop / `bmad-agent-dev` / `bmad-agent-dev` per spec § 2.5). |
 
@@ -50,11 +55,19 @@ validation rather than a single-persona gate.
 
 All artifact paths below are relative to
 `_bmad-output/projects/pyforge-atlas/` unless noted.
+Commit+push after each stage completes (the initiative folder is tracked;
+implementation-artifacts are never committed).
 
 | Stage | Persona | Skill invoked | Artifact produced | Notes |
 |---|---|---|---|---|
+| **0 — Scaffold / groundtruth** | none (scripts) | none — groundtruth verification per spec § 1 Groundtruth rule | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/intake-groundtruth-2026-07-17.md` (done: § 3.3 snapshot at `58a6dcc` re-verified valid at intake HEAD `4cf1b74`; 23 phases / 28 read CLIs / schema v29 carry forward) | Runs before any write-skill. |
+| **1a — PRD create + validate** | John (PM) | `bmad-agent-pm` (create intent, then validate intent) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/` + PRD validation report | Input: the intake spec + intake-groundtruth. Unattended: Fast path, no elicitation pauses; assumptions recorded in the PRD itself. |
 | **1b — Lineup doc** | none (documentation step) | none | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/agents-and-skills.md` (this file) | Runs parallel-safe alongside 1a (no data dependency on PRD content). |
+| **2 — Architecture** | Winston (Architect) | `bmad-agent-architect` ("lean spine of invariants") | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/` | Depends on prd.md. Grounds against spec §§ 4–7 (Kedro/Dagster/DuckDB target, seven pipelines, MCP/A2A, BSL). |
 | **3 — Epics & stories** | John's CE menu item / SM-function skill | `bmad-agent-po` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml` | Depends on prd.md + architecture.md. Must preserve the spec's wave structure (0, A–H) and § 9 story decomposition. |
+| **4a — Readiness gate** | John + Winston jointly (IR on both menus) | `bmad-agent-po` | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/implementation-readiness-report-2026-07-17/` | Validates PRD ⇄ Architecture ⇄ Epics alignment before Phase-4 implementation. Gate must pass before any sprint feed is generated. |
+| **4b — Sprint planning** | SM-function skill (no SM persona) | `bmad-agent-po` | the sprint feed in `implementation-artifacts/` — **Tier-3, gitignored** | Regenerated **per wave** at wave start per spec § 14's per-wave operating loop (step 1: drain Q-gates → sprint planning for the wave). Never a one-shot whole-project feed; never committed. |
+| **5 — Closeout** | none (documentation step) | none | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/planning-phase-closeout-2026-07-17.md` | Records what was produced, deviations from spec defaults, and the handoff state for Phase-2 execution (bmad-loop, spec § 2.5). |
 
 Skill frontmatter (verbatim `description` fields, from `.claude/skills/<name>/SKILL.md`):
 
@@ -159,7 +172,8 @@ persona block (for the record, from `.claude/skills/bmad-agent-dev/customize.tom
 3. **Assumptions are recorded in each artifact** — every generated document
    carries its own assumptions/deviations section rather than relying on chat
    history, since no human is present to confirm choices in-session.
-4. Tier-3 outputs (`tickets.toml`) stay local per the repo's
+4. **Commit+push between stages** (the initiative folder only). Tier-3 outputs
+   (the sprint feed) stay local per the repo's
    tracked-impl-artifact HARD rule; drift is checked with `pixi run -e
    local-recipes bmad-drift-check`.
 5. **Skill-over-story authority and Rule 1/Rule 2 obligations** (CLAUDE.md)

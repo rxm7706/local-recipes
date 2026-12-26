@@ -68,7 +68,9 @@ Python across 17 modules plus the `web/` Vite app), cross-checked against the
 `cli.py`'s single `_route` dispatcher, `TOP_LEVEL_COMMANDS = ("deck", "progress",
 "success", "notice")`) contains two architecturally distinct products:
 
-1. Core: `deck_pipeline.py` (1,388 lines), `bridge.py` + a transport abstraction
+1. **The deck bridge (Epics 1–5, "Moment 1")** — a *network-facing* CLI:
+   `herald deck seed/pull/status/watch/push` against the hosted design service's MCP surface.
+   Core: `deck_pipeline.py` (1,388 lines), `bridge.py` + a transport abstraction
    (`transport/base.py` port, `mcp_transport.py` primary, `agent_sdk_transport.py`
    fallback), etag-based conflict discipline, `state.py`
    (`.herald/bridge-state.json`) + `registry.py` for local link records.

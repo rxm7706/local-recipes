@@ -189,7 +189,8 @@ the session scratch folder.
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-herald-2026-11-28.md`, listed nine prose actions:
+The Tier-3 feed carries no `action_items` key (read 2026-11-29), so nothing is
+addressable by id. The prior retro, `retro-pyforge-herald-2026-11-28.md`, listed nine prose actions:
 
 | Prior # | Action | Landed? | Evidence | Status it argues for |
 |---|---|---|---|---|
@@ -253,6 +254,10 @@ items being actions 3 to 10. This run records no such decision.
 ## Assumptions
 
 - The epics were taken from the invocation (68 and 69), not auto-detected.
+The Tier-3 feed
+  (backlinked to the primary checkout) carries no `epic-68` or
+  `epic-69` key: the branch's keys stay out of the shared feed until merge (operator inbox (19)). `detect-epic` ran on
+  the tracked ledger instead: `story_count` 1 and 2, `pending_stories` [] for both.
 - The machine verdict is **rejected** on one unevidenced declared criterion; no human decision was available.
 - `bmad-review` was not invoked: the branch had an independent adversarial review whose findings and fixes the three
   Spec Change Logs record, and this run separates review from implementation by reading the code and its tests

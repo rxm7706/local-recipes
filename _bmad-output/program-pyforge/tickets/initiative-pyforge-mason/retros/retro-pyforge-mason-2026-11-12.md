@@ -29,10 +29,14 @@ evidence:
 - **Stories built and reviewed on the branch:** 37.1 (`839fc04c9f`), 37.2 (`22d63ea328`), 37.3, 38.1, 38.3 and 39.1
   (`ffe1438da1`, twins `7c17b13f03`), 38.2 (`e455948f1f`). Each build commit says the story passed an independent
   review and the wave gate.
-- The tracked ledger reads the same (blocked or backlog). Every built key
+- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
+  the Tier-3 feed, 2026-11-12): Epic 37: 37-1, 37-2, 37-3, 37-4; Epic 38: 38-1, 38-2,
+  38-3; Epic 39: 39-1, 39-2. The tracked ledger reads the same (blocked or backlog). Every built key
   is promoted by the change's CLOSE-LEDGERS job, after this retro; 37.4 is the story writing this document; 39.2 is
   minted `blocked` until the root of record flips (operator ruling 2026-11-10) and never runs in this change.
-- Missing: session logs of the build agents (not kept in the tree), so process lessons come from the review and gate
+- **Evidence inventory.** Available: the epics and story specs (the epic list file, lines 3993-4183; the story specs of Epics 37 to 39), the per-story commits, the story specs' review and gate
+  records (38.2 § Review findings rounds 1-2 and § Build round 3; 38.3 and 39.1 § Gate findings), the Spec memlog,
+  both test halves run today. Missing: session logs of the build agents (not kept in the tree), so process lessons come from the review and gate
   records the story specs carry, nothing else.
 
 ## Findings
@@ -140,7 +144,8 @@ next one.
 
 ## Previous-retro follow-through
 
-The prior retro, `retro-pyforge-mason-2026-09-20.md`, left two carry-forward notes and no tracked items: run
+The Tier-3 feed carries no `action_items` (read 2026-11-12: zero entries), so there was
+nothing to follow through on by id. The prior retro, `retro-pyforge-mason-2026-09-20.md`, left two carry-forward notes and no tracked items: run
 `lint-types` before pushing (the wave gates run it; 38.2 § Build round 3, AC9), and drop an `unused-ignore` when seen
 (no instance in this range's diff).
 

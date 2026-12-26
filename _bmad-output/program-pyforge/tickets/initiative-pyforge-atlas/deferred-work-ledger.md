@@ -21,10 +21,14 @@ The live ledger, `implementation-artifacts/deferred-work.md`, is **truncated to 
 entries** — it stops dead after `DW-B2-5`, collateral of the 2026-07-19 copy
 failure — and that directory is **gitignored**, so it carries no durable copy.
 
-It was briefly believed the other 45 were lost.
+It was briefly believed the other 45 were lost. **They were not.** They survive
+with full bodies in ATLAS-BMAD-SPECS-CONSOLIDATED.md, in the station's archived spec folder, which is
+git-tracked. This file consolidates both sources into one durable ledger in
+Tier 2, where it cannot be lost to a Tier-3 accident again.
 
 ## Provenance
 
+- 43 entries recovered from ATLAS-BMAD-SPECS-CONSOLIDATED.md, in the station's archived spec folder
 - 9 entries from the surviving `implementation-artifacts/deferred-work.md`
   (where both had an entry, the longer body won)
 - **0 lost.** `DW-A2-P4` and `DW-D2` were previously recorded here as "the only
@@ -1009,12 +1013,12 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 
 ## DW-I4-1 — 10.5 finalized on a spent review budget, not on convergence (LOW) — DEFERRED
 
-- source_spec: `spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md`
+- source_spec: `spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md` (Epic 10 / Story I4, AUD-ATLAS-043/044)
   origin: review-budget-followup (bmad-loop run `20260728-201438-15bd`)
   summary: The story finalized `done` with the verify gate GREEN (kedro-test 803 passed, kedro-catalog-check 47) — but the review pass was still RECOMMENDING an independent follow-up when `limits.max_followup_reviews = 1` was spent. The story therefore closed on a BUDGET CAP, not because its reviewer was satisfied. That distinction matters here more than usual: this same story's FIRST drive produced a faithful implementation of a wrong contract and had to be reverted, so "the reviewer still wanted another look" is not a formality. C1-C6 were independently verified in the shipped code afterwards (per-kind resolution, `provenance_kind` vocabulary, oldest/newest range, null+reason, `SCHEMA_VERSION`, dashboard stamps), which is why this is LOW rather than open risk — but the recommended pass itself never ran.
   resolution: run one independent review of `provenance.py` + the `read_dataset` envelope against C1-C6, ideally fresh-context (the pyforge-atlas retro A1 finding: in-loop reviewers inherit the implementation's assumptions; the INDEPENDENT pass is what caught B1/B2/B5/B7/G2). Not a blocker for I5.
   status: review PERFORMED 2026-07-29 — CLOSED with no findings. The owed independent pass ran as adversarial MUTATION testing of `provenance.py`. Three mutants injected, each CAUGHT by tests/mcp + tests/dashboard: (1) `file-mtime` made to report the READ time — i.e. AUD-ATLAS-043 itself, reintroduced — 2 tests failed; (2) the same substitution on the `row-fetched-at` path, 4 failed; (3) C3 violated by reporting the NEWEST `fetched_at` as the oldest, 3 failed. The gate therefore pins the actual property ("a persisted dataset reports its own recorded time, not the read time") and not merely "a stamp is present", which is what the reverted first implementation passed. Caveat on record: the reviewer was not context-free — mutation evidence stands in for a fresh reading.
-  promoted: 2026-07-29 from the gitignored Tier-3 `implementation-artifacts/deferred-work.md`, where it was recorded as the generic id `DW-1`.
+  promoted: 2026-07-29 from the gitignored Tier-3 `implementation-artifacts/deferred-work.md`, where it was recorded as the generic id `DW-1`. It took the name `DW-I4-1` to match this ledger's `DW-<story>-<n>` convention and to stop a bare `DW-1` colliding with the next run that emits one.
 
   verified: 2026-07-30 — CLOSURE HOLDS. The subject of the mutation testing exists and is covered: `src/pyforge/atlas/provenance.py` is present, and `provenance` is referenced across four test modules in the two suites the closure names — `tests/mcp/test_read_surface.py`, `tests/mcp/test_no_business_logic_in_tool_bodies.py`, `tests/mcp/test_kedro_mcp_absent.py` and `tests/dashboard/test_dashboard_dryrun.py`. The recorded caveat (the reviewer was not context-free) stands as written and is not re-litigated here.
 
@@ -1141,11 +1145,13 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 
 ## DW-I5-1 — 10.6 also finalized on a spent review budget (LOW) — DEFERRED
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-make-run-admission-real-or-stop-claiming-it-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-post-audit-remediation-round-3-findings/tickets/story-make-run-admission-real-or-stop-claiming-it-plan.md` (Epic 10 / Story I5, AUD-ATLAS-046 / DW-AD23-1)
   origin: review-budget-followup (bmad-loop run `20260729-112237-3139`)
   summary: Identical shape to `DW-I4-1`, and that repetition is the finding. The story finalized `done` with gates green (kedro-test 901 passed, kedro-catalog-check 47) while the review pass was STILL recommending an independent follow-up and `limits.max_followup_reviews = 1` was spent. Two consecutive stories have now closed on a BUDGET CAP rather than on reviewer convergence — so the cap, not the reviewer, is deciding when atlas stories are done. D1-D6 were independently verified in the shipped code afterwards (filelock per output dataset in sorted order; `tryfirst` hook in settings.HOOKS releasing on both after_pipeline_run and on_pipeline_error; `RunAdmissionRejected` carrying holder_run_id + held_since; PID-based stale reclamation; AD-23 re-promoted WITH four stated boundaries), which is why this is LOW.
   resolution: (a) one independent fresh-context review of `admission.py` + `test_admission.py` against D1-D6; and (b) treat the repeat as a POLICY question for the retro — per the loop policy's own A4 rule, a deferral appearing a second time in a different story stops being story-level and becomes contract-level. Either raise `max_followup_reviews` or record that finalizing on a spent cap is accepted, deliberately.
   status: review PERFORMED 2026-07-29 — part (a) done, part (b) still open. The owed independent pass ran as adversarial MUTATION testing rather than a re-read: cross-process exclusion removed, stale-PID reclamation disabled, and the true acquisition order reversed were each injected into `admission.py` and each was CAUGHT by the suite (the two-process gate is NOT vacuous). One finding: `DW-AD23-3`. Caveat on record — the reviewer was not context-free, which is the whole point of an independent pass, so mutation evidence was used in place of a fresh reading. Part (b), the max_followup_reviews POLICY question, is untouched and belongs to the retro.
+  promoted: 2026-07-29 from the gitignored Tier-3 `deferred-work.md` (recorded there as the
+    generic `DW-2`); under a new name to match this ledger's `DW-<story>-<n>` convention.
 
   verified: 2026-07-30 — PART (b) IS NOW RESOLVED, in another project's code. The `max_followup_reviews` policy question was settled by seeding the value in Marshal's `DEFAULT_POLICY`: `pyforge-marshal/src/pyforge/marshal/core/policy.py:150` now declares `"max_followup_reviews": 2`, and the ten comment lines at `:141-150` name this exact incident as the reason — "A cap of 1 damped five still-recommended follow-up reviews across three projects (atlas 10.5/10.6, marshal 1.1, warden 6.3/5.1) into a GITIGNORED ledger". Those five damped stories are `DW-I4-1` + this entry + marshal's `DW-FU-1-1` + warden's `DW-FU-6-3`/`DW-FU-5-1`. The placement is also the one the review demanded (a repo-wide home, not a project layer): marshal's station layers restate it ZERO times. Part (a) stands as recorded — closed by mutation testing, with the not-context-free caveat on record.
 
@@ -1211,6 +1217,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 
 ## 24. Sprint status
 
+> **Tier:** Tier 3 · **Source:** `the Tier-3 sprint status feed of pyforge-atlas`
 
 ```yaml
 # generated: 2026-07-17T02:37:36Z
@@ -1225,6 +1232,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 #   the primary story keys — the Epic.Story alias is informational only.)
 # Binding spec: docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.6 — §§ 2.5, 9, 11, 14)
 # Regenerate: re-run the bmad-agent-po skill for project pyforge-atlas
+#   (after the project switch script pyforge-atlas).
 #
 # UNATTENDED-RUN ASSUMPTIONS (recorded inline, 2026-07-17):
 #   A-1: No pre-existing tickets.toml and no story files in implementation-artifacts,
@@ -1292,6 +1300,7 @@ story_location: _bmad-output/implementation-artifacts
 development_status:
   # ---- Epic 1 / Wave 0 — Legacy Translation via Skill Forge ----
   epic-1: done  # story 0.1 signed off 2026-07-17 (attended) — Wave 0 complete
+  0-1-generate-legacy-contextual-skill: done  # attended sign-off 2026-07-17; artifact: the conda_forge_atlas contextual skill 8.78.0 (commit 6658049)
   epic-1-retrospective: optional
 
   # ---- Epic 2 / Wave A — nebi Scaffold & Catalog ----
@@ -1752,7 +1761,9 @@ evidence rather than specs. Listed here with paths; read them in place.
 | review-rubric-walker.md | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/reviews/review-rubric-walker.md` | 19,720 |
 | review-version-verification.md | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/reviews/review-version-verification.md` | 14,668 |
 | .memlog.md | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/.memlog.md` | 10,262 |
+Also excluded: `forge-data/` (Skill-Forge outputs for the `conda_forge_atlas` contextual skill) under the implementation-artifacts dir.
 
+  verified: 2026-09-02 — closed — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 9/11 present (absent: the Tier-3 sprint status feed of pyforge-atlas, tests/test_admission.py); ledger status mapped to closed; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ## DW-FU-13-3 — 13.3 finalized on a spent follow-up-review budget (LOW) — DEFERRED
 
@@ -1839,7 +1850,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-A1-7: `.bmad-loop/policy.toml [scm] worktree_seed` still lists only pyforge-warden's implementation-artifacts path — an atlas 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-scaffold-the-kedro-pixi-project-via-nebi-plan.md`
   summary: `.bmad-loop/policy.toml [scm] worktree_seed` still lists only pyforge-warden's implementation-artifacts path — an atlas loop story's worktree (first: A3) would reproduce the documented missing-artifacts-dir crash until the seed adds `_bmad-output/projects/pyforge-atlas/implementation-artifacts`.
-  evidence: A1's scope note: "the worktree bootstrap is A3's to validate, not A1's" (AD-18).
+  evidence: policy.toml's `worktree_seed`, which lists warden's implementation-artifacts folder and the active-project marker, with the adjacent comment citing crash run 20260712-164312; A3 is the designated first loop story (sprint story_meta). A1's scope note: "the worktree bootstrap is A3's to validate, not A1's" (AD-18).
 
   status: closed
   resolution: 2026-11-29 — obsolete: .bmad-loop/policy.toml is gone. (deferral burn-down, Story 56.1)
@@ -1881,6 +1892,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-A2-1: Dynamic per-host JFrog credential attachment does NOT exist — credential references are static per-entry catalog config,
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-define-the-data-catalog-for-all-sources-outputs-plan.md`
   summary: Dynamic per-host JFrog credential attachment does NOT exist — credential references are static per-entry catalog config, and overriding a `*_BASE_URL` to an Artifactory mirror yields UNauthenticated requests until `credentials: jfrog` is hand-added to each mirrored entry. The dynamic attachment mechanism (attach the jfrog key iff the entry's resolved hostname suffix-matches an Artifactory host) is assigned to **Story B5** (external-refresh assets / enterprise store routing). Owner rationale per spine AD-2: credentials are catalog/dataset-level per-host config, not a global hook — so the mechanism belongs with the first story that lands a JFrog-routable dataset surface (B5), not a generic A3 hook. The member README was rewritten in the review pass to describe the static reality and name this OPEN item.
+  evidence: member README § 3 claimed, until then, that jfrog attaches to "datasets whose endpoint-base actually resolves to an Artifactory host" — no code implements that; `tests/catalog/test_credential_scoping.py` enforces the static allowlist + suffix-matched hostnames (the guard the future mechanism must satisfy).
 
   status: resolved
   resolution: 2026-11-29 — duplicate of DW-B5-3: the JFrog attachment still has no live surface on DW-B5-3 (deferral burn-down, Story 56.1)
@@ -1922,7 +1934,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-A3-3: One-tick TTL boundary parity is UNVERIFIED against the legacy gate. Legacy `atlas_phase` treated a row as stale when `ag
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-implement-incrementalparquetdataset-for-ttl-gati-plan.md`
   summary: One-tick TTL boundary parity is UNVERIFIED against the legacy gate. Legacy `atlas_phase` treated a row as stale when `age >= ttl` (stale at EXACTLY ttl); the new `stale_mask` uses `fetched_at < now - ttl_seconds`, i.e. a row stamped exactly `now - ttl` is FRESH (the current unit test pins boundary=fresh). Whether the off-by-one-tick difference matters is a B1 verification item — B1 (first phase-port that writes these datasets) should confirm the intended edge against legacy parity evidence and adjust the comparison (`<=` vs `<`) if parity requires it.
-  evidence: Non-blocking for A3 (the dataset owns a self-consistent, tested boundary); flagged so B1 makes the parity call deliberately.
+  evidence: `test_stale_mask_gates_old_stale_recent_fresh` asserts `now - ttl` → fresh; `_TTL_GATED` semantics in conda-forge-expert's pipeline (its `write-paths-and-checkpoints.md`) gate on `>= ttl`. Non-blocking for A3 (the dataset owns a self-consistent, tested boundary); flagged so B1 makes the parity call deliberately.
 
   status: resolved
   resolution: 2026-11-29 — already fixed: stale_mask keeps the strict less-than from the legacy SQL (deferral burn-down, Story 56.1)
@@ -2155,7 +2167,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-12-1-3: The live `tickets.toml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for E
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-org-tooling-audit-publish-decide/tickets/story-kedro-skills-audit-then-adopt-plan.md`
   summary: The live `tickets.toml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for Epic 5's stories (lines ~381, ~394, ~471), even though PR #322 (2026-08-08) renamed the corresponding `development_status` keys to the current `5-1-`/`5-2-` Epic.Story convention — so any future code resolving `depends_on` entries against `development_status` keys would silently fail to match.
-  evidence: No shipped code currently reads `depends_on` from this file (`grep -rn depends_on src/shared/packages/pyforge-atlas/src/` is empty) so nothing is broken today — inert but drift-prone. Surfaced by the Blind Hunter review pass repairing story 12-1's `kedro-test` verification failure (2026-08-09); out of that repair's scope since `tickets.toml` is a generated, gitignored artifact PR #322 didn't fully sweep.
+  evidence: `grep -n "depends_on:.*d[12]-"` over the Tier-3 sprint status feed of pyforge-atlas hits 3 lines still spelling `d1-define-the-boring-semantic-layer-bsl-models` / `d2-build-the-vizro-dashboard-port-the-28-clis-to-pages`, while `development_status` itself now keys the same two stories `5-1-...`/`5-2-...` (confirmed identical between this worktree and the canonical repo checkout). No shipped code currently reads `depends_on` from this file (`grep -rn depends_on src/shared/packages/pyforge-atlas/src/` is empty) so nothing is broken today — inert but drift-prone. Surfaced by the Blind Hunter review pass repairing story 12-1's `kedro-test` verification failure (2026-08-09); out of that repair's scope since `tickets.toml` is a generated, gitignored artifact PR #322 didn't fully sweep.
 
   status: resolved
   resolution: 2026-11-29 — already fixed: the retired d1/d2 spellings are gone from the sprint feed (deferral burn-down, Story 56.1)
@@ -2253,7 +2265,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-12-2-7: The live `tickets.toml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for E
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-org-tooling-audit-publish-decide/tickets/story-publish-the-real-dag-continuously-plan.md`
   summary: The live `tickets.toml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for Epic 5's stories, even though PR #322 (2026-08-08) renamed the corresponding `development_status` keys to the current `5-1-`/`5-2-` Epic.Story convention — so any future code resolving `depends_on` entries against `development_status` keys would silently fail to match.
-  evidence: Same underlying issue already deferred on story 12-1's behalf (2026-08-09); re-flagged here because story 12-2 independently hit and repaired the same `kedro-test` failure this drift was surfaced during, and `tickets.toml` is a generated, gitignored artifact outside both stories' Code Maps — PR #322's sweep is what missed it, not either repair pass. Flagged by the Blind Hunter review pass repairing story 12-2's `kedro-test` verification failure (2026-08-09, review pass 4).
+  evidence: Re-confirmed live in this worktree (`grep -n "depends_on:.*d[12]-"` over that Tier-3 feed still hits 3 lines); no shipped code currently reads `depends_on` (`grep -rn depends_on src/shared/packages/pyforge-atlas/src/` is empty), so nothing is broken today — inert but drift-prone. Same underlying issue already deferred on story 12-1's behalf (2026-08-09); re-flagged here because story 12-2 independently hit and repaired the same `kedro-test` failure this drift was surfaced during, and `tickets.toml` is a generated, gitignored artifact outside both stories' Code Maps — PR #322's sweep is what missed it, not either repair pass. Flagged by the Blind Hunter review pass repairing story 12-2's `kedro-test` verification failure (2026-08-09, review pass 4).
 
   status: resolved
   resolution: 2026-11-29 — already fixed: the retired spellings are gone from the sprint feed (deferral burn-down, Story 56.1)
@@ -2609,7 +2621,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 ### DW-13-5-3: `scripts/spec_surface_check.py --write-baseline` does an unlocked read-modify-write of `scripts/.spec-surface-baseline.j
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-upstream-discovery-what-to-package-next/tickets/story-downstream-handoff-to-mason-plan.md`
   summary: `scripts/spec_surface_check.py --write-baseline` does an unlocked read-modify-write of `scripts/.spec-surface-baseline.json` — two concurrent invocations for different `--spec` targets (plausible under this repo's own documented parallel-BMAD-agent pattern) can race, and the second writer's read (based on the pre-first-writer file) silently drops the first writer's just-stamped entry.
-  evidence: `main()`'s `--write-baseline` path (`scripts/spec_surface_check.py` merge block) reads `BASELINE.read_text()` into `merged`, mutates only `args.spec`'s key(s), then does one `BASELINE.write_text(...)` with no file lock or compare-and-swap — a classic last-writer-wins race. Flagged by the Edge Case Hunter reviewing this repair pass's diff (2026-08-10).
+  evidence: `main()`'s `--write-baseline` path (`scripts/spec_surface_check.py` merge block) reads `BASELINE.read_text()` into `merged`, mutates only `args.spec`'s key(s), then does one `BASELINE.write_text(...)` with no file lock or compare-and-swap — a classic last-writer-wins race. Flagged by the Edge Case Hunter reviewing this repair pass's diff (2026-08-10). Not exercised by this repair (single sequential invocation) but plausible given `CLAUDE.md`'s own documented incidents of concurrent BMAD/loop agents mutating shared per-worktree state (e.g. the symlink race of the project switch script on 2026-07-25).
 
   status: resolved
   resolution: 2026-11-29 — already fixed: the same flock closes the concurrent-stamp race. (deferral burn-down, Story 56.1)
@@ -3260,6 +3272,32 @@ evidence rather than specs. Listed here with paths; read them in place.
 
   verified: 2026-10-04 — closed — Story 27.3 turned the docstring claim into a gate. Verified: src/shared/packages/pyforge-atlas/tests/unit/semantic/test_composite_scores.py:87 (20 passed); pass-throughs at src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/models.py:290,392,424,457,458,461.
 
+### DW-FU-20-5-6: test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status fails in THIS worktree, verified pre-existing (identical failure on baseline main HEAD via `git stash`) and unrelated to this story's diff: it reads the real, gitignored Tier-3 sprint status feed of pyforge-atlas, which is absent in a fresh worktree/checkout (only the main checkout's local runtime state has it, from a prior session's bmad-loop/marshal run). Not a PR-CI gate: g
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-query-plane-meets-the-query-surfaces/tickets/story-port-the-remaining-nineteen-vizro-pages-plan.md`
+  summary: test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status fails in THIS worktree, verified pre-existing (identical failure on baseline main HEAD via `git stash`) and unrelated to this story's diff: it reads the real, gitignored Tier-3 sprint status feed of pyforge-atlas, which is absent in a fresh worktree/checkout (only the main checkout's local runtime state has it, from a prior session's bmad-loop/marshal run). Not a PR-CI gate: g
+  evidence: `git stash` + re-running the single test reproduces the identical AssertionError on unmodified main HEAD; `ls _bmad-output/projects/pyforge-atlas/implementation-artifacts/` in this worktree shows only `epic-20-context.md`, no sprint status feed, while the sibling main checkout has one (dated 2026-08-26, from prior session state never synced to this worktree, by design -- gitignored Tier-3).
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/factory_status.py (_default_paths); tests/dashboard/test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status
+  origin: spec-deferred 865b12049f93 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: closed
+  closed: 2026-10-04
+  closed_by: Story 27.3 (spec-27-3-the-read-surfaces-render-what-design-specifies-on-real-data)
+  resolution: Story 27.3 removed the dependence on the gitignored Tier-3 file.
+    `test_factory_status_reads_the_real_sprint_status` is now
+    `test_factory_status_reads_the_sprint_status_it_is_pointed_at`: it drives
+    `build_factory_status_frame` through its already-injectable `sprint_status_path` /
+    `epics_path` / `specs_dir` parameters against the `bmad_fixture` file and asserts the WHOLE
+    key->status map, so it runs (and can fail) in a fresh worktree and in CI where it previously
+    skipped itself. Two companions keep that from being a loophole: one pins the parameters'
+    defaults to the real repo artifact paths, and one proves an absent feed renders no sprint
+    rows rather than a guess.
+
+  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: the Tier-3 sprint status feed of pyforge-atlas); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+
+  verified: 2026-10-04 — closed — Story 27.3 removed the dependence on the gitignored Tier-3 file. Verified: src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py:277 (plus the defaults pin and the absent-feed case immediately below); 8 passed.
+
 ### DW-FU-20-5-7: No test verifies that a given page's `_provenance.resolve_for_file(...)` call in `build_dashboard()` is paired to THAT SAME page's own Parquet path constant -- only the generic "backing file not found" substring is checked (by `test_shell_pages_state_unavailable_provenance_honestly`), never that e.g. `cve_watcher_provenance` is actually built from `VULN_HISTORY_PARQUET` and not some other page's constant. A future edit swapping two of the 18 near-identical per-page provenance declarations would
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-query-plane-meets-the-query-surfaces/tickets/story-port-the-remaining-nineteen-vizro-pages-plan.md`
@@ -3775,11 +3813,13 @@ evidence rather than specs. Listed here with paths; read them in place.
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-tier-2-sources-plan.md`
   summary: catalog-sources.md's Tier 2 table (the planning doc the Problem statement cites as establishing this story's requirement) names a different catalog entry/pipeline ("artifactory_downloads_raw" under artifactory_downloads) for the Artifactory/CDO-names row than what was actually built (enterprise_jfrog_names, bucketed under upstream_discovery in PREFIX_TO_PIPELINE) — the intent-contract's own Approach section directed the as-built naming, but the companion planning doc was never reconciled to matc
   evidence: Confirmed by direct comparison of catalog-sources.md's Tier 2 table against this story's own intent-contract Approach/Code Map text and the actual catalog.yml/conftest.py changes. Not a code defect — the diff correctly implements the intent-contract's explicit direction — but the companion doc is now stale relative to what shipped.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md
   origin: spec-deferred 13d230071bb9 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  closed: 2026-10-04 closed_by: Story 27.4
+  closed: 2026-10-04
+  closed_by: Story 27.4
   resolution: Story 27.4
 
   verified: 2026-10-04 — closed — Story 27.4; verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md:39
@@ -4198,11 +4238,13 @@ evidence rather than specs. Listed here with paths; read them in place.
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-builds-its-mcp-face-with-mcp-builder/tickets/story-mcp-builder-is-atlas-wielded-for-the-mcp-face-plan.md`
   summary: The eventual integration PR for this branch needs the `maintenance` label (none of this diff's three changed files are under recipes/).
   evidence: CLAUDE.md's always-on PR-gate rule: any change outside recipes/ requires `gh pr edit <n> --repo rxm7706/local-recipes --add-label maintenance` at PR open/update time. This task run does not open a PR -- the orchestrating session merges this branch -- so the labeling step belongs to whichever later PR wraps it.
+  location: .claude/skills/bmad-agent-atlas/SKILL.md, src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py, the sprint ledger file
   origin: spec-deferred 2dd4de723657 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  closed: 2026-10-04 closed_by: Story 27.4
+  closed: 2026-10-04
+  closed_by: Story 27.4
   resolution: Story 27.4
 
   verified: 2026-10-04 — closed — Story 27.4; verified: .github/workflows/pyforge-station-tests.yml:1
@@ -4398,6 +4440,33 @@ evidence rather than specs. Listed here with paths; read them in place.
 
   verified: 2026-10-04 — closed — Story 27.3 turned the docstring claim into a gate. Verified: src/shared/packages/pyforge-atlas/tests/unit/semantic/test_composite_scores.py:87 (20 passed); pass-throughs at src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/models.py:290,392,424,457,458,461.
 
+### DW-FU-20-5-13: test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status fails in THIS worktree, verified pre-existing (identical failure on baseline main HEAD via `git stash`) and unrelated to this story's diff: it reads the real, gitignored Tier-3 sprint status feed of pyforge-atlas, which is absent in a fresh worktree/checkout (only the main checkout's local runtime state has it, from a prior session's bmad-loop/marshal run). Not a PR-CI gate: g... [truncated, 579 chars total]
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-query-plane-meets-the-query-surfaces/tickets/story-port-the-remaining-nineteen-vizro-pages-plan.md`
+  summary: test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status fails in THIS worktree, verified pre-existing (identical failure on baseline main HEAD via `git stash`) and unrelated to this story's diff: it reads the real, gitignored Tier-3 sprint status feed of pyforge-atlas, which is absent in a fresh worktree/checkout (only the main checkout's local runtime state has it, from a prior session's bmad-loop/marshal run). Not a PR-CI gate: g... [truncated, 579 chars total]
+  evidence: `git stash` + re-running the single test reproduces the identical AssertionError on unmodified main HEAD; `ls _bmad-output/projects/pyforge-atlas/implementation-artifacts/` in this worktree shows only `epic-20-context.md`, no sprint status feed, while the sibling main checkout has one (dated 2026-08-26, from prior session state never synced to this worktree, by design -- gitignored Tier-3).
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/factory_status.py (_default_paths); tests/dashboard/test_dashboard_dryrun.py::test_factory_status_reads_the_real_sprint_status
+  origin: spec-deferred 9c87e8586e2e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: closed
+  closed: 2026-10-04
+  closed_by: Story 27.3 (spec-27-3-the-read-surfaces-render-what-design-specifies-on-real-data)
+  resolution: Story 27.3 removed the dependence on the gitignored Tier-3 file.
+    `test_factory_status_reads_the_real_sprint_status` is now
+    `test_factory_status_reads_the_sprint_status_it_is_pointed_at`: it drives
+    `build_factory_status_frame` through its already-injectable `sprint_status_path` /
+    `epics_path` / `specs_dir` parameters against the `bmad_fixture` file and asserts the WHOLE
+    key->status map, so it runs (and can fail) in a fresh worktree and in CI where it previously
+    skipped itself. Two companions keep that from being a loophole: one pins the parameters'
+    defaults to the real repo artifact paths, and one proves an absent feed renders no sprint
+    rows rather than a guess. (DW-FU-20-5-13 is the same finding as DW-FU-20-5-6, ingested
+    twice.)
+
+  verified: 2026-09-08 — still-open — CONFIRMED structurally, and the mechanism verified rather than the symptom. `git check-ignore -v` resolves the path of that feed to `.gitignore:775` (`_bmad-output/projects/*/implementation-artifacts`), so the Tier-3 file this test reads is absent from every fresh clone and worktree by design -- the failure is reproducible anywhere the local runtime state does not exist. It passes in a long-lived checkout only because a prior run left the file behind. PATH UPDATE: the test moved to `tests/integration/dashboard/test_dashboard_dryrun.py` in marshal Story 32.5 (dashboard is integration weight -- it needs a provisioned Chromium).
+
+  verified: 2026-10-04 — closed — Story 27.3 removed the dependence on the gitignored Tier-3 file. Verified: src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py:277 (plus the defaults pin and the absent-feed case immediately below); 8 passed.
+
 ### DW-FU-20-5-14: No test verifies that a given page's `_provenance.resolve_for_file(...)` call in `build_dashboard()` is paired to THAT SAME page's own Parquet path constant -- only the generic "backing file not found" substring is checked (by `test_shell_pages_state_unavailable_provenance_honestly`), never that e.g. `cve_watcher_provenance` is actually built from `VULN_HISTORY_PARQUET` and not some other page's constant. A future edit swapping two of the 18 near-identical per-page provenance declarations would... [truncated, 724 chars total]
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-query-plane-meets-the-query-surfaces/tickets/story-port-the-remaining-nineteen-vizro-pages-plan.md`
@@ -4446,11 +4515,13 @@ evidence rather than specs. Listed here with paths; read them in place.
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-tier-2-sources-plan.md`
   summary: catalog-sources.md's Tier 2 table (the planning doc the Problem statement cites as establishing this story's requirement) names a different catalog entry/pipeline ("artifactory_downloads_raw" under artifactory_downloads) for the Artifactory/CDO-names row than what was actually built (enterprise_jfrog_names, bucketed under upstream_discovery in PREFIX_TO_PIPELINE) — the intent-contract's own Approach section directed the as-built naming, but the companion planning doc was never reconciled to matc... [truncated, 502 chars total]
   evidence: Confirmed by direct comparison of catalog-sources.md's Tier 2 table against this story's own intent-contract Approach/Code Map text and the actual catalog.yml/conftest.py changes. Not a code defect — the diff correctly implements the intent-contract's explicit direction — but the companion doc is now stale relative to what shipped.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md
   origin: spec-deferred 12c8434756b5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  closed: 2026-10-04 closed_by: Story 27.4
+  closed: 2026-10-04
+  closed_by: Story 27.4
   resolution: Story 27.4
 
   verified: 2026-10-04 — closed — Story 27.4; verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md:39
@@ -5200,7 +5271,7 @@ evidence rather than specs. Listed here with paths; read them in place.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-prd-s-fr-arrows-name-the-capabilities/tickets/story-every-atlas-prd-fr-arrow-names-the-spec-capabili-plan.md`
   summary: Atlas PRD FR-15, FR-61 and FR-63 have no realizing capability: they keep the 2026-09-17 fold's counted arrows CAP-15, CAP-1 and CAP-3 until the operator picks their source.
-  evidence: Story 39.1 (2026-10-25) re-mapped the fold's counted FR arrows from evidence, and the operator ruled ("Approve as proposed") to leave these three unchanged pending a source-capability decision. FR-61 (kedro-skills audit-then-adopt) and FR-63 (a recorded verdict on vscode-kedro) come from spec-kedro-org-tooling-adoption, which numbered its capabilities as a plain list ("Capability 1..3"), not CAP-n. The fold (86d1cdf3ee) minted spec-pyforge-atlas CAPs only from CAP-n lines, so Capabilities 1 and 3 never became capabilities, while their stories (atlas 11.1, 11.3) stayed done; Capability 2's published DAG view is extended by CAP-41 and re-specified by CAP-62. FR-15 (Pixi-first, nebi-scaffolded, conda-forge-only) derives from the Spec's Constraints bullet "Conda-forge-only, pixi-managed, py3.14-floored provisioning", not from a CAP; its arrow names CAP-15, the derived layer.
+  evidence: Story 39.1 (2026-10-25) re-mapped the fold's counted FR arrows from evidence, and the operator ruled ("Approve as proposed") to leave these three unchanged pending a source-capability decision. FR-61 (kedro-skills audit-then-adopt) and FR-63 (a recorded verdict on vscode-kedro) come from spec-kedro-org-tooling-adoption, which numbered its capabilities as a plain list ("Capability 1..3"), not CAP-n. The fold (86d1cdf3ee) minted spec-pyforge-atlas CAPs only from CAP-n lines, so Capabilities 1 and 3 never became capabilities, while their stories (atlas 11.1, 11.3) stayed done; Capability 2's published DAG view is extended by CAP-41 and re-specified by CAP-62. FR-15 (Pixi-first, nebi-scaffolded, conda-forge-only) derives from the Spec's Constraints bullet "Conda-forge-only, pixi-managed, py3.14-floored provisioning", not from a CAP; its arrow names CAP-15, the derived layer. Options: restore kedro-org Capabilities 1 and 3 as spec-pyforge-atlas CAPs through the Spec skill of that release and point FR-61 and FR-63 at them, or retire those FRs; for FR-15, mint a toolchain CAP from the constraint, or let the FR cite the constraint instead of a CAP.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md (FR-15, FR-61, FR-63)
   origin: spec-deferred 9588d5cf96f1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -5324,7 +5395,9 @@ evidence rather than specs. Listed here with paths; read them in place.
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/cutover-readiness-audit-2026-11-10.md`
   summary: Story 45.1 archived the absorbed Spec folders with every companion. CAP-43 reads complete-export-contract.md and CAP-54 and CAP-55 read tier-taxonomy.md, so both are live; CHAIN-STANDARD § 11 item 2 says a live companion is carried into the station Spec folder. Story 46.2 cites all five companions by their archive path as the interim. org-audit-precedent.md, kedro-skills-audit-report.md and vscode-kedro-decision.md are records and may stay.
   evidence: `git ls-files | grep -E 'tier-taxonomy|complete-export-contract'` lists archive/ paths only; the initiative ticket CAP-43, CAP-54, CAP-55
-  origin: cutover readiness audit 2026-11-10 (atlas Story 46.1) fix: `git mv` the two files into specs/spec-pyforge-atlas/, add them to `companions:`, re-point the three cites through the memlog.
+  location: the archived folders of spec-atlas-kedro-catalog-expansion and spec-upstream-discovery
+  origin: cutover readiness audit 2026-11-10 (atlas Story 46.1)
+  fix: `git mv` the two files into specs/spec-pyforge-atlas/, add them to `companions:`, re-point the three cites through the memlog.
   owner: atlas
   severity: medium
   promoted: 2026-11-10 — cutover readiness landing (atlas Story 46.1)

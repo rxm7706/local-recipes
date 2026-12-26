@@ -39,6 +39,8 @@ exhausted search budget and known primary URLs only).
 taxonomy, output contract — 495 LOC in `src/shared/packages/pyforge-mason/src/pyforge/mason/`). Every
 competitive finding below therefore still has room to shape implementation, not just describe it.
 
+Findings are keyed to the story IDs of Mason's epics they should inform.
+
 ---
 
 ## 1. Executive summary — what changed since 2026-07-25

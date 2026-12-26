@@ -233,7 +233,7 @@ An operator or agent can query the tiered candidate list read-side, offline-safe
 
 ## ATLAS-CAP-56
 
-The same discover→triage→tier→wave-package shape generalizes from the moving trending feed to a fixed candidate source (a named org, a curated list), reusing ATLAS-CAP-2's classifier instead of a one-off manual audit. Success: A fixed-source batch produces the same tiered/reasoned candidate shape as ATLAS-CAP-1/ATLAS-CAP-2's output, re-verified against live atlas data rather than a precedent's dated package list.
+The same discover→triage→tier→wave-package shape generalizes from the moving trending feed to a fixed candidate source (a named org, a curated list), reusing ATLAS-CAP-2's classifier instead of a one-off manual audit. The worked example is the June 2026 Microsoft org audit. Success: A fixed-source batch produces the same tiered/reasoned candidate shape as ATLAS-CAP-1/ATLAS-CAP-2's output, re-verified against live atlas data rather than a precedent's dated package list.
 
 ## ATLAS-CAP-57
 
@@ -289,11 +289,11 @@ a named atlas node writes `query_plane_estate_source` (declared by steward Story
 
 ## ATLAS-CAP-70
 
-`kedro-skills`, pinned at the version evaluated, runs against the real `pyforge-atlas` project, and every piece of generated guidance is audited against Atlas's AD-invariants (AD-1's no-inline-IO scan, the injected-fetcher seams, the `kedro-catalog-check` invariant, the credential-scoping allowlist) before any of it lands in `.agents/skills/`. Realized by atlas Story 11.1.
+`kedro-skills`, pinned at the version evaluated, runs against the real `pyforge-atlas` project, and every piece of generated guidance is audited against Atlas's AD-invariants (AD-1's no-inline-IO scan, the injected-fetcher seams, the `kedro-catalog-check` invariant, the credential-scoping allowlist) before any of it lands in `.agents/skills/`. Success: the written audit exists (`kedro-skills-audit-report.md` of the absorbed `spec-kedro-org-tooling-adoption`, kept in git history); passing content is committed reproducibly and version-pinned, contradicting content is excluded with the contradiction recorded, a version bump re-triggers the audit, and a "not yet" verdict is a valid final outcome. Realized by atlas Story 11.1.
 
 ## ATLAS-CAP-71
 
-an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, is committed where the next reader finds it. Realized by atlas Story 11.3.
+an explicit adopt-or-defer decision on `vscode-kedro`, with its reason, is committed where the next reader finds it. Success: the decision record exists (`vscode-kedro-decision.md` of the absorbed `spec-kedro-org-tooling-adoption`, kept in git history), with an optional one-line `.vscode/extensions.json` recommendation if deferred; either outcome closes the capability, and silence does not. Realized by atlas Story 11.3.
 
 ## ATLAS-CAP-72
 

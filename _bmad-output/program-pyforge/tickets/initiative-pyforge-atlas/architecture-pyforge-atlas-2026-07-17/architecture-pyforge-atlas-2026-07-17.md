@@ -231,6 +231,7 @@ graph TD
 | State & errors | Nodes are pure — no retries, backoff, or checkpointing inside node bodies (dataset/orchestrator concerns per AD-5/AD-6). Failures raise native exceptions; per-row soft errors land in `last_error`-style columns, per legacy convention. Exit codes per AD-12 everywhere a CLI/gate exits. |
 | Config & profiles | Kedro `conf/base` (tracked) vs `conf/local` (gitignored, credentials); profile values are defaults, explicit env/run-config always wins (`os.environ.setdefault` semantics). |
 | Tests & fixtures | Fixtures in the tracked test tree; contract fixtures named for the invariant they guard (e.g. `test_no_thirty_gb_lie` carries over); sampled-data fixtures are generated attended, once, from operator runtime data — gates never read `.claude/data/`. |
+| BMAD artifacts | Tier 2 tracked in the initiative folder, `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/`; Tier 3 gitignored (AD-18). |
 
 ## Stack
 
@@ -491,7 +492,9 @@ Specs, rekey 2026-09-17`, `rekey-2026-09-17.md`) and code motion through
 > cross-reference below (Invariants & Rules, Consistency Conventions, Stack, Structural Seed, Capability →
 > Architecture Map, Deferred, Open Questions, and Assumptions) has been updated to match. `AQ-`/`AA-` question and
 > assumption IDs are left as originally numbered (local to this satellite section, not part of the primary spine's
-> numbering). See that archived path for the original, independently-numbered document (`AD-1`..`AD-23` there).
+> numbering). This satellite's own `binds:`/`sources:` (PRD §5.1–§5.9, FR-1…FR-60) cite the Unity Data Stack PRD's
+> own numbering, independent of the primary spine's `binds:` above. Git history holds the original,
+> independently-numbered document (`AD-1`..`AD-23` there).
 
 ### Architecture Spine — Unity Data Stack
 
@@ -1064,8 +1067,10 @@ Not invented, not silently resolved. Each blocks something specific.
 ## Satellite: Wasm Analytics Stack
 
 > Its `AD-1`..`AD-10` are renumbered here to `AD-47`..`AD-56` to continue this document's sequence (after Unity Data
-> Stack's `AD-24`..`AD-46` above) — every cross-reference below has been updated to match. See that archived path for
-> the original, independently-numbered document (`AD-1`..`AD-10` there).
+> Stack's `AD-24`..`AD-46` above) — every cross-reference below has been updated to match. This
+> satellite's own `binds:`/`sources:` (FR-1…FR-17) cite the Wasm Analytics Stack PRD's own numbering, independent of the
+> primary spine's `binds:` above. Git history holds the original, independently-numbered document (`AD-1`..`AD-10`
+> there).
 
 ### Architecture Spine — Wasm Analytics Stack
 
@@ -1589,7 +1594,8 @@ amended. Two divergences are recorded here and left unrepaired.
 
 - **AD-16 (pixi-first, conda-forge-only; binds every dependency).** Reads as written. numpy comes from conda-forge, is
   declared at the floor the env resolves (`pyproject.toml:37`, `pixi.toml:57`), and is already in the library catalog.
-  It does not run in:
+  The gap is in the gate that found the missing declaration. `tests/packaging/test_dependency_completeness.py` runs
+  only among marshal's verify commands (marshal's `marshal-policy.toml`). It does not run in:
   - `pr-preflight-lanes` (`pixi.toml:1680`);
   - `pyforge-atlas-test`, which runs another file from that directory (`pixi.toml:2842`);
   - atlas's `verify_commands` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml:51`–`:54`);

@@ -129,7 +129,7 @@ at `71c7fe93a2`.
 **What this means for Devin specifically.** Devin is served by this PR in exactly one way: it reads
 `AGENTS.md` natively and its Knowledge ingests `AGENTS.md`, `CLAUDE.md`, the `.mdc` rules and the
 `.claude/skills/**/SKILL.md` tree — which is *why* the no-duplication rule matters more for Devin than
-for anyone (duplicated sections become duplicated, possibly conflicting Knowledge entries). None of
+for anyone (duplicated sections become duplicated, possibly conflicting Knowledge entries). Everything else Devin needs is **app-side and not in this repo**: a Repo Setup snapshot that runs `pixi install -e pyforge-guild` (the same lean env `copilot-setup-steps.yml` and Cursor's `environment.json` install), Knowledge pinned to this repo, and a Playbook per repeatable task (the natural one: "land one story" — the marshal dispatch prompt's Procedure / Specifications / Forbidden Actions, e.g. never switch the active project, never commit on the shared checkout, `--merge` only). None of
 that was done or claimed here; it is Dream item (10) and needs an operator with a Devin seat.
 
 ## 6. Sources (live, 2026-09-19)

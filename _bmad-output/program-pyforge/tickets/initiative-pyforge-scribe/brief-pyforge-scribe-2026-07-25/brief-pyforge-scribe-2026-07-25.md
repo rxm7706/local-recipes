@@ -244,6 +244,8 @@ still holds: the session knows which hub to open, and `scribe recall --mode memo
 BMAD v7", on the operator's rulings (a) to (k) of that day (`docs/dreams/pyforge-steward.md`). No research file was
 added.*
 
+**What moved upstream.** The estate moves to BMAD v7. The v7 ticket tree becomes the planning store, and the earlier
+release's Spec skill, the epic list file, the sprint ledger and the shared memlog script retire.
 Scribe's part is planned and none of it is built: the compile and a scoped recall read the ticket tree, the estate
 catalog reads what the v7 install records, the instruction files and team memory state the chain the estate runs on,
 and the BMAD v7 snapshot says what is installed.

@@ -237,7 +237,12 @@ graph TD
   `.agents/scripts/conda-forge-expert/**`, or `.agents/mcp/conda_forge_server.py`. Behaviour
   needed from CFE that CFE does not have is an **open question routed to a CFE retrospective**,
   never a local patch or a vendored copy. `spec_surface_check` stays green throughout.
-- The **sanctioned writer** of the CFE surface is the `spec-conda-forge-expert-rebuild` effort, under its
+- **Amendment (2026-08-10, correct-course; operator directive: "the current conda-forge-expert skill is
+  unsustainable — we rebuild and shift to the mason rebuilt version"):** the wrap-phase rule above binds **the mason-CLI
+  effort** (Epics 1–5): none of ITS implementation commits write the CFE surface, and S-5.2's governance check scopes to
+  commits touching `src/shared/packages/pyforge-mason/**` (code paths only — deliberately NOT mason's planning folder,
+  where the rebuild effort's own slice map and campaign state live per its CAP-1), resolving OQ-E5.
+  The **sanctioned writer** of the CFE surface is the `spec-conda-forge-expert-rebuild` effort, under its
   own Spec's gates: slices built and validated IN PARALLEL with the live original (operator's
   cutover-shape decision, same date, concern raised and overridden): the live skill stays authoritative
   at every commit; the equivalence harness, the dual-landing rule for Rule-2 knowledge, and a

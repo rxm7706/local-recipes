@@ -163,7 +163,12 @@ Scribe is registered as a pixi workspace member (per this repo's dual-ecosystem,
 addenda; team memory is cited as `.agents/memory/` paths that exist and filled with `scribe capture`. A scribe
 meta-test reds a missing pointer, a duplicated section, an oversized per-tool file, a dangling memory path, or the
 2026-09-26 end state regressing: an SKF managed block in `CLAUDE.md`, an SKF `ides` list other than `[other]`, or an
-`AGENTS.md` that does not say `detectors-ci` and `pr-preflight` run `governance-currency`. Since the operator rulings of 2026-11-29 the contract is also read whole
+`AGENTS.md` that does not say `detectors-ci` and `pr-preflight` run `governance-currency`. Since the operator rulings
+of 2026-11-10 the contract also holds the cutover end state: the `bmad:context` block of `AGENTS.md` says A writes
+every Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips, B reads A at a pinned SHA, the
+seed is the Dream, the initiative ticket and its memlog, a Frame is a pointer, and the mode table is
+`docs/foundry/capability-ledger.yaml`; a scribe meta-test (`test_cutover_wording.py`) reds a required clause going
+missing or a superseded one returning. Since the operator rulings of 2026-11-29 the contract is also read whole
 where a harness truncates it: `AGENTS.md` opens with Policy, the Dream-first workflow, the behavioural guidelines, the
 merge bar and the pre-PR checklist essentials, so its first 16,384 bytes hold the Policy, the Dream-first workflow and
 the merge bar; and no tracked file contradicts it (`.windsurfrules` and `.junie/guidelines.md` are absent;
@@ -194,7 +199,12 @@ records the decision in the ticket's `.memlog.md` first; the Policy line and the
 skill links is projected: every skill, the estate's own among them, is a real folder under `.agents/skills/`,
 `.claude/skills/` and `.devin/skills/` hold only links, and the parity meta-test reds a skill that does not reach one
 of the seven harnesses the Skills CLI installs for through the folder that harness scans (rulings (x), "Several
-harnesses", (aa), "All seven", and (bd), "One real tree for everything").
+harnesses", (aa), "All seven", and (bd), "One real tree for everything"). The instruction files cite a capability by
+its prefixed id (rulings (aj), "v7.2 ids everywhere (Recommended)", and (be), "Prefix every Spec"), name no skill by a
+`.claude/skills/` path, state the spec-surface reconcile as a line on the initiative's memlog (ruling (ak), "Line on
+the initiative memlog (Recommended)"), name the seed as the Dream, the initiative ticket and its memlog (ruling (as),
+"Dream, ticket and its memlog (Recommended)"), and keep Tier 3's path (ruling (ae), "Stays, add fresh-machine Story
+(Recommended)").
 
 #### FR-17: `scribe capture` and `scribe recall` run from the session default environment ← SCRIBE-CAP-28
 The scribe core package is a member of the `pyforge-guild` feature (the default every harness's
@@ -240,24 +250,34 @@ is refused. The suite fails, naming the file, when the index links anything but 
 or a record is orphaned, doubly linked or a landing receipt.
 
 #### FR-56: The Sentinel evidence is in the repository, not in a service that closes ← SCRIBE-CAP-37
-No image lands, and nothing a public repository must not carry (a credential, a local user name, an e-mail-like
-string) does. The suite fails, naming the path, when a listed file is missing, an image appears, a landed file
-carries a home-directory path or an e-mail-like string, or the README names a repatriated file as left at the
-source.
+Retired 2026-12-26: the intake folder that held the Sentinel text is gone, and Scribe's Dream holds what the effort
+settled. The requirement asked that a reader of the Sentinel Dream can open the ancestor effort's build spec, decks,
+superseded drafts and design-token tools in the repository, beside the commit message and PR body that were never
+committed, and that no row of the intake README says a file is left at a service; that no image lands, and nothing a
+public repository must not carry (a credential, a local user name, an e-mail-like string) does; and that the suite
+names the path of a listed file that is missing, an image, a home-directory path or an e-mail-like string.
 
 *Each is traced from the intent and success of the capability it cites.*
 
 #### FR-57: No live team-memory rule teaches a retired planning artifact ← SCRIBE-CAP-38
-A session sent to a team-memory rule can follow it in the tree as it stands. The suite
+A session sent to a team-memory rule can follow it in the tree as it stands. A rule that
+named the earlier store's Spec file, epic list or sprint ledger, a planning-folder path or the Spec skill is re-pointed
+to the ticket tree, or archived when the artifact it governed is gone; a dated ruling stays as written. The suite
 fails, naming the file and the name, when a hub line, a hub trigger, or a live record's rule or *How to apply* carries
-a retired name and the record is not on a kept list that only shrinks. Stories 44.8 and 44.9.
+a retired name and the record is not on a kept list that only shrinks. Stories 44.8 and 44.9. By
+the operator's rulings of 2026-12-07 the retired names also hold the project switch script (ruling (ao), "Remove it
+(Recommended)"), the two 6.x reference files beside the BMAD v7 snapshot (ruling (ax), "Retire both (Recommended)") and
+a skill named by a `.claude/skills/` path, which is a path below a link (ruling (bd), "One real tree for everything");
+`implementation-artifacts/` is not one, since Tier 3 stays (ruling (ae), "Stays, add fresh-machine Story
+(Recommended)").
 
 #### FR-58: A planning recall answers from the ticket tree ← SCRIBE-CAP-2, SCRIBE-CAP-10, SCRIBE-CAP-12, SCRIBE-CAP-13, SCRIBE-CAP-16, SCRIBE-CAP-20
 After the move a developer or agent who runs `scribe recall <query> --mode planning`, with or without `--scope
 pyforge-<station>`, gets an answer cited to the ticket tree: a station's initiative ticket where the answer cited a
 the initiative ticket, the ticket index and the epic tickets where it cited `tickets.toml`, a story in flight by its
-plan's own status where the sprint ledger said so, and each ticket's memlog and each epic's retrospective. Stories
-44.1, 44.2 and 44.12. Since the operator's rulings of 2026-12-07 (ah), "Move into the store now", and (ai), "A ninth
+plan's own status where the sprint ledger said so, and each ticket's memlog and each epic's retrospective. The
+compile reads them through the one store-path resolver and builds no planning path of its own; a scope admits its own
+station's initiative and no other. Stories 44.1, 44.2 and 44.12. Since the operator's rulings of 2026-12-07 (ah), "Move into the store now", and (ai), "A ninth
 initiative (Recommended)", the program holds a ninth initiative, the guild's, and the compile reads it as it reads a
 station's; a scope admits it only as the store-path resolver addresses it.
 
@@ -413,6 +433,7 @@ Timing is load-bearing on three independent fronts, per the research reports:
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md` — product brief this PRD builds on.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/market-agent-team-memory-research-2026-07-25/market-agent-team-memory-research-2026-07-25.md` — competitor analysis (Mem0, Zep/Graphiti, Khoj, Glean).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/domain-team-knowledge-graph-domain-research-2026-07-25/domain-team-knowledge-graph-domain-research-2026-07-25.md` — ADR practice, local-first architecture, embedded graph storage, air-gap regulatory findings.
+- `docs/dreams/pyforge-scribe.md` (the team-memory and Sentinel Dreams are folded into it), `docs/dreams/pyforge-charter.md` § 7 — founding Dream documents.
 
 ## Currency reconciliation — 2026-08-26
 
@@ -714,13 +735,18 @@ description and is refused past 120 characters. FR-1 (← SCRIBE-CAP-1) still re
 
 ## Currency reconciliation — 2026-11-28 (the Sentinel text)
 
+*`spec→prd` edge: the Spec was amended on 2026-11-28 from the Dream's entry on the Sentinel text (operator rulings of
+2026-11-28: "repatriate the sentinel material into the repo", then "Land the text").*
 
-SCRIBE-CAP-27 is realized, with no text change, for the two `AGENTS.md` lines that name herald's retired Design verbs.
+**What moved upstream.** SCRIBE-CAP-37 is minted: the 23 text files of the ancestor Sentinel effort that lived only in
+the Design project "LLM Knowledge Bases" land in the archived Sentinel intake folder, the images stay out, and the
+intake README moves their rows from "left at the source" to "repatriated". SCRIBE-CAP-27 is realized, with no text change, for the two `AGENTS.md` lines that name herald's retired Design verbs.
 
 **FR delta.** FR-56 (← SCRIBE-CAP-37) is registered in § 4.4, traced from SCRIBE-CAP-37's intent (the evidence no
 longer depends on a service that closes on 2026-12-14) and success (`test_sentinel_intake.py` and the staged-diff
 secrets audit). FR-16 (← SCRIBE-CAP-27) still reads true: it states the contract's content and the way it reaches
-every harness, and neither moves. The PRD now traces requirements to 11 of the Spec's 37 capabilities.
+every harness, and neither moves. No other FR, NFR, success metric or arrow moves, and no AD moves. The PRD now traces
+requirements to 11 of the Spec's 37 capabilities.
 
 ## Currency reconciliation — 2026-11-29 (the rulings and the lessons reach every harness)
 
@@ -874,7 +900,10 @@ plans at `status: done`, Stories 44.1 to 44.8, 44.10 and 44.12; Stories 44.9 and
   freeze (`grep -c -i freeze` reads 0, exit 1). That section's "nothing is built, and both Stories stay held" described
   its day: Story 44.5 is since done, with its five `bmad:context` lines approved by the operator (ruling (cf), 'Approve all
   five (Recommended)'), and Story 44.9 has no plan.
-- FR-58 now names Story 44.12 beside 44.1 and 44.2, since the Story's capabilities, CAP-10 and CAP-20, are FR-58's
+- **Stories 44.1 and 44.2 built and their tags rendered built; Story 44.12 minted and built; Stories 44.9 and 44.11
+  amended (the events and decisions of 2026-12-12).** FR-58's text holds as written: the compile reads the ticket tree
+  through `pyforge.core.planning_store` and `ticket_tree`, excludes the archive folder of the earlier store, and a scope
+  admits the folder the resolver names for it. FR-58 now names Story 44.12 beside 44.1 and 44.2, since the Story's capabilities, CAP-10 and CAP-20, are FR-58's
   (`tickets.toml`, entry 12). The Spec text that Story 44.12 proposes for CAP-10 and CAP-20 (the ticket index as
   numbered parts of one pointer, a warning that names a file the compile cannot read) is held for the lead session's
   spec-text pass and is not rendered, so no FR sentence rests on it. The readings the entries keep open (the index
@@ -883,7 +912,9 @@ plans at `status: done`, Stories 44.1 to 44.8, 44.10 and 44.12; Stories 44.9 and
   the lead session's and need no sentence in an FR. FR-57 is unchanged: its text names no record, so the one Story
   44.9 now adds (the record that gives the 6.x upgrade command, false since steward Story 165.1) needs no change here.
   The section of 2026-12-06 above, "eleven Stories, each `blocked`", describes that day: the tree holds twelve.
-- FR-59 now says the generator's own lines, with a register cell quoted as it reads, and takes the amended success's
+- **CAP-32 amended and Story 44.3 built (decision of 2026-12-12).** FR-59's clause "no line that names a file the move
+  deleted" is not true as written: the catalog quotes a cell of steward's adoption register that names the installer's
+  manifest file. FR-59 now says the generator's own lines, with a register cell quoted as it reads, and takes the amended success's
   other words: each skill once, no `bmod-*` folder as a skill, exit 2 when the lock is missing or unreadable.
 - **Story 44.4 built; its tags and one sentence of SCRIBE-REQ-20 rendered (decision of 2026-12-12).** FR-53's title now
   reads as REQ-20 does ("an initiative ticket"), and its two tags read built. FR-53's first sentence keeps the Spec folder

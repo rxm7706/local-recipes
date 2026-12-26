@@ -11,7 +11,8 @@ basis: reconstructed from tracked evidence (run log, tickets.toml, main commits)
 
 # Epic 1 · Wave 0 — Legacy Translation via Skill Forge
 
-**Scope:** one story (0.1). Commits `b18cbb5`, `6658049`.
+**Scope:** one story (0.1). Provision `bmad-module-skill-forge@2.0.1`; forge the
+`conda_forge_atlas` contextual skill. Commits `b18cbb5`, `6658049`.
 
 ## What worked
 
@@ -26,7 +27,9 @@ basis: reconstructed from tracked evidence (run log, tickets.toml, main commits)
 
 ## What did not
 
-- The 100/100 gate scores the skill's *form*, not its *usefulness*. A single
+- **The skill's value is asserted, not measured.** Nothing recorded how often
+  later waves actually consulted that contextual skill, or what a B-wave story would
+  have cost without it. The 100/100 gate scores the skill's *form*, not its *usefulness*. A single
   "sources consulted" line in each B-story's Dev Notes would have closed this
   for near-zero cost.
 - **Single-story epics distort the wave summary.** Epic 1 counts equally with
