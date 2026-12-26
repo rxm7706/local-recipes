@@ -73,7 +73,7 @@ no `supersedes:` edge naming it — a git-timestamp comparison only, no LLM call
 recall` never serves a stale node, and at recall time it also withholds a current node
 whose source gained a commit after the store's `compiled_at`, so a commit landed
 between nightlies is never served before the next compile flags it
-[SRC:src/pyforge/scribe/recall.py:L295-L302]. Every shipped store keeps the compile
+[SRC:src/pyforge/scribe/recall.py:L296-L303]. Every shipped store keeps the compile
 time: the flat file as the `compiled_at` key of its JSON document, the PostgreSQL and
 plane stores as one reserved row of the node relation they already have (id
 `COMPILED_AT_ROW_ID`, `scribe:compiled_at`; never a column, never a node: a store
@@ -183,10 +183,10 @@ frontmatter `description` moves reds it until the catalog is re-rendered.
 - `recall_cmd` opens `open_graph_store(default_store_path(repo_root))` and calls
   `answer(query, store, repo_root=..., mode=..., scope=..., kinds=..., surface=...)`
   [SRC:src/pyforge/scribe/cli.py:L488-L497]. `answer` takes its kind bag from
-  `resolve_recall_selection(kinds=..., surface=...)` [SRC:src/pyforge/scribe/recall.py:L235],
+  `resolve_recall_selection(kinds=..., surface=...)` [SRC:src/pyforge/scribe/recall.py:L236],
   which falls back to `resolve_recall_kinds(kinds)` [SRC:src/pyforge/scribe/recall.py:L196],
   and withholds a node whose source `source_committed_after(repo_root, node, compiled_at)`
-  reports changed [SRC:src/pyforge/scribe/recall.py:L295-L302].
+  reports changed [SRC:src/pyforge/scribe/recall.py:L296-L303].
 - `index_build` reports the nodes it wrote to `default_store_path(repo_root)`
   [SRC:src/pyforge/scribe/cli.py:L551]; `index_report` writes the graph report
   [AST:src/pyforge/scribe/cli.py:L555-L566]; `index_move_list` and `index_refresh` both run
