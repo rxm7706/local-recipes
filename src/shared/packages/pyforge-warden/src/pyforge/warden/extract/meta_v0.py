@@ -240,9 +240,9 @@ def _quote_yaml_single(value: str) -> str:
 # A trailing YAML comment (whitespace + `#` + rest-of-line) AFTER the last
 # `}}` of a brace expression about to be defensively quoted. Quoting to
 # end-of-line would otherwise bake the comment INTO the string content
-# (YAML can no longer strip what is now inside quotes), so a selector
-# comment on a templated dep line (`- {{ nv }}  # [linux]`) used to end up
-# as a component "version" of `# [linux]` (fixed 2026-07-16). Comments on
+# (YAML cannot strip what is inside quotes), so a selector comment on a
+# templated dep line (`- {{ nv }}  # [linux]`) would end up as a component
+# "version" of `# [linux]`. Comments on
 # UN-quoted lines are untouched — YAML's own comment handling strips those.
 _TRAILING_COMMENT_RE = re.compile(r"\s#.*$")
 

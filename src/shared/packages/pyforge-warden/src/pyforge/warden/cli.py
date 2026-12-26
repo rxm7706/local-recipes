@@ -171,11 +171,11 @@ Ownership decisions recorded:
 * ``--sbom-output`` (Story 4.1): an independent sibling artifact, written
   right after ``report = assemble_report(...)`` — the report is ALREADY
   fully assembled by this point, so NO failure here (rendering OR writing)
-  may suppress its emission below or alter ``report.exit_code`` (review
-  finding, 2026-07-18: an earlier revision let a non-``(OSError, ValueError)``
-  rendering defect — e.g. ``sbom.SbomValidationError`` — escape uncaught to
-  ``main``'s last-resort net, which discarded the already-valid report
-  entirely and overrode the exit code; live-reproduced, now closed).
+  may suppress its emission below or alter ``report.exit_code``: a
+  rendering defect outside ``(OSError, ValueError)`` — e.g.
+  ``sbom.SbomValidationError`` — that escaped uncaught to ``main``'s
+  last-resort net would discard the already-valid report entirely and
+  override the exit code.
   Rendering and writing are two separate ``try`` blocks so the stderr
   diagnostic correctly names which phase failed; BOTH catch broadly
   (``Exception``, not just ``OSError``/``ValueError``) — an unrelated

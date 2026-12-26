@@ -3,7 +3,7 @@
 ``contract.md``, beside warden's initiative ticket, lists every surface a caller of warden reaches. Sections 1 to 7 are
 this test's (sections 8 to 12 are ``test_contract_surface.py``'s, Story 26.3). Each inventory is derived
 from the code, never from a hand list, and compared both ways with its ``contract.md`` table: a code item
-with no row is ``unlisted``, a row naming something the code no longer has is a ``stale row``.
+with no row is ``unlisted``, a row naming something the code does not have is a ``stale row``.
 
 Derivation rules, stated so the guard is not blind:
 

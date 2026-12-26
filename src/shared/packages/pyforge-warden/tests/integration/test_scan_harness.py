@@ -214,13 +214,13 @@ def test_sentinel_driver_references_an_emitted_finding(capsys):
 
 def test_sentinel_fixture_hygiene_axis_is_not_applicable(capsys):
     """Story 2.4 (AC3), review finding, 2026-07-17: SENTINEL has zero
-    adjacent .py files, so DeptryEngine no longer runs against it at all --
-    the pre-2.4 shape (deps_total=2, deps_assessed=2, resolution_depth=
-    direct-only, driven only by the fixture's own [tool.deptry] ignore
-    silencing DEP002) must not silently regress back. Pinned separately
-    from test_sentinel_fixture_never_false_greens (which already proves NO
-    hygiene-axis finding leaks in) so a future change to the not-applicable
-    coverage shape itself is caught here specifically."""
+    adjacent .py files, so DeptryEngine does not run against it at all --
+    the shape a deptry run gives (deps_total=2, deps_assessed=2,
+    resolution_depth=direct-only, driven only by the fixture's own
+    [tool.deptry] ignore silencing DEP002) must not silently come back.
+    Pinned separately from test_sentinel_fixture_never_false_greens (which
+    already proves NO hygiene-axis finding leaks in) so a future change to
+    the not-applicable coverage shape itself is caught here specifically."""
     _, out, _ = run_scan(capsys, SENTINEL)
     document = parse_report(out)
     by_axis = {block["axis"]: block for block in document["coverage"]}
@@ -594,7 +594,7 @@ def test_crashing_engine_still_emits_the_report(capsys, monkeypatch):
 
 
 def test_two_engines_failing_on_different_axes_both_surface(capsys, monkeypatch):
-    """Review finding (2026-07-17): axis is no longer a single hardcoded
+    """Review finding (2026-07-17): axis is not a single hardcoded
     constant across every error rung (Story 1.7) — a hygiene-axis crash
     (``CrashingFactory``, instantiation) and a vulnerability-axis crash
     (``CrashingEngine``, mid-run) in the SAME scan must BOTH reach the

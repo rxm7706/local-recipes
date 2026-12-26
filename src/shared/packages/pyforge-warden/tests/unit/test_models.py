@@ -299,7 +299,7 @@ def test_epss_object_out_of_range_raises(bad):
 
 
 def test_finding_epss_must_be_epss_object():
-    """A bare float (the pre-6.1 shape) is no longer a valid epss value —
+    """A bare float is not a valid epss value —
     Finding requires the Epss object, failing loud at construction."""
     with pytest.raises(ValueError, match="epss"):
         Finding(
@@ -458,9 +458,8 @@ def test_indeterminate_exit_zero_is_coherent():
     """Story 1.9: Status.INDETERMINATE widened its legal-exit set to
     {0, 1, 130} (mirroring Status.WARN's existing two-legal-exit shape) —
     the ONE sanctioned --allow-empty exception. Construction must accept
-    the pairing (not merely reject it, per the OLD, now-superseded
-    incoherence the parametrized test above used to pin at (INDETERMINATE,
-    0) — moved to (INDETERMINATE, 2), still genuinely incoherent)."""
+    the pairing; the parametrized test above pins (INDETERMINATE, 2) as the
+    genuinely incoherent one."""
     driver = StatusDriver(axis=AXIS_VULNERABILITY, finding_id="indeterminate:empty-extraction:scan")
     report = dataclasses.replace(
         _sample_report(),

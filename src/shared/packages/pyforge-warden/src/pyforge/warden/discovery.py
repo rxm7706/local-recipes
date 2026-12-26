@@ -126,9 +126,9 @@ def _discover_one(target: Path, kind: str) -> ScannedManifest | None:
     except NotADirectoryError as exc:
         # ``target`` (or a path component under it) is not a directory. The
         # CLI's gate proved a directory at scan start, so ENOTDIR here means
-        # the target was REPLACED mid-scan (TOCTOU) — or a direct API caller
-        # passed a file. Manifest state undeterminable: FAIL CLOSED, never
-        # "no manifest" → exit 0.
+        # something REPLACED the target mid-scan (TOCTOU) — or a direct API
+        # caller passed a file. Manifest state undeterminable: FAIL CLOSED,
+        # never "no manifest" → exit 0.
         raise OSError(
             f"scan target {target} is not a directory (replaced mid-scan, "
             "or a non-directory was passed); manifest state undeterminable"
@@ -148,7 +148,10 @@ def _discover_one(target: Path, kind: str) -> ScannedManifest | None:
                 f"scan target {target} vanished mid-scan or never existed; manifest state undeterminable"
             ) from exc
         if not stat.S_ISDIR(target_result.st_mode):
-            raise OSError(f"scan target {target} is no longer a directory; manifest state undeterminable") from exc
+            raise OSError(
+                f"scan target {target} is not a directory (replaced mid-scan, "
+                "or a non-directory was passed); manifest state undeterminable"
+            ) from exc
         return None
     if not stat.S_ISREG(result.st_mode):
         raise OSError(

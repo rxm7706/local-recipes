@@ -3,7 +3,7 @@
 ``contract.md`` sections 8 to 11 and *Where each capability lives* are this test's (sections 1 to 7 are
 ``test_public_contract.py``'s, Story 26.1). Each inventory is derived from the code, never from a hand list,
 and compared both ways with its ``contract.md`` table: a code item with no row is ``unlisted``, a row naming
-something the code no longer has is a ``stale row``.
+something the code does not have is a ``stale row``.
 
 Derivation rules, stated so the guard is not blind:
 
@@ -26,7 +26,7 @@ Derivation rules, stated so the guard is not blind:
   file under ``src/`` and ``scripts/`` outside this package (``git ls-files`` from the repo root), the
   regexes ``FROM_IMPORT`` (a parenthesised list read to its closing bracket, a plain list to the end of its
   line, trailing comments dropped) and ``PLAIN_IMPORT``. ``IMPORT_FIXTURE_FILES`` names the files that only
-  quote import lines as fixtures or comments, each with a reason; an entry whose file no longer matches, or
+  quote import lines as fixtures or comments, each with a reason; an entry whose file does not match, or
   which really imports ``pyforge.warden`` (an AST import statement), fails.
 * Where each capability lives: the ``WARDEN-CAP-n`` ids of warden's initiative ticket (where the Spec's
   capability lines live since the fold of steward Story 164.4); every path a row names exists; each path's
@@ -116,7 +116,7 @@ PLAIN_IMPORT = re.compile(r"import\s+(pyforge\.warden(?:\.\w+)*)")
 _PLAIN_NAMES = re.compile(r"""[^;"')#\n\\]*""")  # a plain list ends at its line, a comment or an escape
 
 # The tracked files outside the package that only QUOTE an import line (a negative fixture or a comment);
-# each is left out of the import surface. An entry whose file no longer matches the regexes, or that really
+# each is left out of the import surface. An entry whose file does not match the regexes, or that really
 # imports pyforge.warden, fails (test_import_allowlist_is_live).
 IMPORT_FIXTURE_FILES: dict[str, str] = {
     "src/shared/packages/pyforge-doctor/tests/meta/test_no_warden_import.py": (
@@ -586,7 +586,7 @@ def _allowlist_problems(texts: Mapping[str, str], allowlist: Mapping[str, str]) 
             problems.append(f"stale allowlist entry {rel!r}: not a tracked text file that names pyforge.warden")
             continue
         if not (FROM_IMPORT.search(text) or PLAIN_IMPORT.search(text)):
-            problems.append(f"stale allowlist entry {rel!r}: it no longer quotes a pyforge.warden import line")
+            problems.append(f"stale allowlist entry {rel!r}: it quotes no pyforge.warden import line")
         real = _real_warden_imports(text)
         if real:
             problems.append(f"allowlist entry {rel!r} really imports pyforge.warden (lines {real}); give it a row")

@@ -320,7 +320,7 @@ def test_indeterminate_status_with_exit_zero_accepted():
     --allow-empty exception), mirroring warn's existing multi-exit shape.
     Status stays 'indeterminate', never 'clean'. Uses the real
     empty-extraction-shaped driver (review finding, 2026-07-17 pass 2) —
-    a differently-shaped driver no longer qualifies, see
+    a differently-shaped driver does not qualify, see
     test_indeterminate_status_with_exit_zero_rejected_for_unrelated_driver."""
     document = make_report(
         status=Status.INDETERMINATE,
@@ -383,7 +383,7 @@ def test_epss_object_score_above_one_rejected():
 
 
 def test_epss_bare_float_rejected():
-    """The pre-6.1 bare-float epss no longer validates — it must be the
+    """A bare-float epss does not validate — it must be the
     {score, percentile} object (or null)."""
     document = make_report().to_json_dict()
     document["findings"] = [
@@ -446,10 +446,10 @@ def test_vuln_family_finding_with_hygiene_axis_rejected():
 
 def test_near_equal_findings_serialize_identically_across_feed_orders():
     """Findings equal on (axis, message) but with distinct ids order
-    deterministically — byte-identical across both feed orders. (The original
-    same-id tie case is superseded: duplicate finding ids are now a
-    construction-time ValueError — follow-up review 2026-07-13 — so id is
-    always a total discriminator; see test_duplicate_finding_ids_rejected.)"""
+    deterministically — byte-identical across both feed orders. (There is no
+    same-id tie case: duplicate finding ids are a construction-time
+    ValueError, so id is always a total discriminator; see
+    test_duplicate_finding_ids_rejected.)"""
     finding_a = Finding(
         id="hygiene:DEP002:leftpad",
         axis=AXIS_HYGIENE,
@@ -698,10 +698,10 @@ def test_unknown_suppression_origin_rejected():
 
 
 def test_currency_eol_finding_without_currency_key_rejected():
-    """P5: the currency-provenance-completeness clause is now self-standing --
+    """P5: the currency-provenance-completeness clause is self-standing --
     a currency:eol: finding that OMITS the currency key entirely fails
-    (required:['currency'] added to its `then`, so it is no longer vacuously
-    satisfied by an absent key)."""
+    (its `then` carries required:['currency'], so an absent key does not
+    vacuously satisfy it)."""
     document = make_report().to_json_dict()
     document["findings"] = [{"id": "currency:eol:django@1.11", "axis": "currency", "message": "m"}]
     with pytest.raises(jsonschema.ValidationError):

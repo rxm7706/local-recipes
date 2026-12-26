@@ -35,7 +35,7 @@ source-level/ScanCode-class license scanning):
 * **pypi** — ``importlib.metadata`` (fully offline: a local package-database
   read, never a subprocess, never a socket) WHEN the package happens to be
   installed in the running interpreter. PEP 639 ``License-Expression`` is
-  tried first, then the legacy ``License`` short-string field, then trove
+  tried first, then the ``License`` short-string field, then trove
   classifiers (``License :: OSI Approved :: ...``) via a small curated
   local table — in that fallback order, mirroring the story's I/O matrix.
   An uninstalled package (``importlib.metadata.PackageNotFoundError``)
@@ -141,7 +141,7 @@ from .models import (
 _LICENSING = license_expression.get_spdx_licensing()
 
 # A resolved/configured license candidate longer than this can never
-# plausibly BE a short SPDX expression (a legacy PyPI `License` field
+# plausibly BE a short SPDX expression (a PyPI `License` field
 # commonly carries the FULL LICENSE TEXT, never a short expression) --
 # never attempt to feed that to the parser as one. 1000, not the original
 # 200 (review finding, 2026-07-18 follow-up pass): a VALID many-clause
@@ -297,7 +297,7 @@ def _parse_spdx(candidate: str | None) -> tuple[str, str | None] | None:
     """Normalize ``candidate`` through ``license-expression``'s SPDX
     licensing (``validate=True, strict=False``) — ``None`` for anything
     unparsable, unrecognized, empty, or implausibly long to be a short SPDX
-    expression (a legacy PyPI ``License`` field commonly carries the FULL
+    expression (a PyPI ``License`` field commonly carries the FULL
     LICENSE TEXT, never a short expression — never attempt to parse that as
     one). Returns ``(canonical-normalized-expression, family)`` on success;
     ``family`` is only ever set for a single (non-compound) recognized

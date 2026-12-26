@@ -348,11 +348,10 @@ class EffectiveConfig:
         cli_min_epss: float | None = None,
     ) -> EffectiveConfig:
         """The built-in default, with any CLI-supplied overrides still
-        applied (review finding: ``cli.py``'s config-load-failure fallback
-        used to call ``.default()`` unconditionally, silently discarding an
+        applied: ``cli.py``'s config-load-failure fallback calls this, so an
         already-argparse-validated ``--fail-on``/``--fail-under-coverage``
-        flag the user explicitly passed whenever the TOTALLY UNRELATED
-        ``[tool.pyforge-warden]`` TOML failed to load). ``cli_fail_on``
+        flag the user explicitly passed survives a load failure of the
+        TOTALLY UNRELATED ``[tool.pyforge-warden]`` TOML. ``cli_fail_on``
         still goes through ``_coerce_fail_on`` (not a bare
         ``SeverityTier(...)`` call) so an invalid direct-caller value raises
         the module's own ``ConfigValidationError``, matching ``ConfigLoader.

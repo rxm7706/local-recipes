@@ -295,15 +295,14 @@ def test_a_singly_set_name_still_resolves(tmp_path):
 def test_selector_comment_on_a_templated_dep_line_never_becomes_a_version(
     tmp_path,
 ):
-    """`- {{ nv }}  # [linux]` -- the defensive quoting used to swallow the
-    selector comment INTO the quoted string (YAML can no longer strip what
-    is inside quotes), so the component came back with the corrupted EXACT
-    version `'# [linux]'` (verified live before the fix). Since Story 2.3,
-    the trailing `# [linux]` is ALSO a real selector-comment capture (the
-    line is still a `- <content>  # [<cond>]` list-item line even though
-    its content is templated) -- correctly tagged `[sel:linux]` and
-    escalated to UNION_MARKED (superseding 2.2's assumption that a
-    selector comment has zero semantic effect on the component)."""
+    """`- {{ nv }}  # [linux]` -- defensive quoting to end-of-line would
+    swallow the selector comment INTO the quoted string (YAML cannot strip
+    what is inside quotes) and give the component the corrupted EXACT
+    version `'# [linux]'`. The trailing `# [linux]` is ALSO a real
+    selector-comment capture (Story 2.3: the line is still a
+    `- <content>  # [<cond>]` list-item line even though its content is
+    templated) -- correctly tagged `[sel:linux]` and escalated to
+    UNION_MARKED."""
     body = '{% set nv = "numpy" %}\nrequirements:\n  run:\n    - {{ nv }}  # [linux]\n'
     path = write_meta(tmp_path, body)
     (component,) = _extractor().extract(path, MANIFEST)
@@ -499,8 +498,8 @@ def test_duplicate_pre_comment_text_different_conditions_both_attributed(
 ):
     """Two DISTINCT source lines sharing identical dep text, each with its
     OWN `# [cond]` comment -- both correctly attributed by line number (no
-    collision, no "last-wins" needed at all, unlike the superseded
-    content-keyed mechanisms)."""
+    collision, no "last-wins" needed at all, unlike a content-keyed
+    mechanism)."""
     body = "requirements:\n  run:\n    - helper  # [win]\n    - helper  # [osx]\n"
     path = write_meta(tmp_path, body)
     components = _extractor().extract(path, MANIFEST)
