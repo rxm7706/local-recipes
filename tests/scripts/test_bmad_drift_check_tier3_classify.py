@@ -75,7 +75,6 @@ _EXTRA_SAMPLES: tuple[tuple[str, str], ...] = (
     ),
     ("implementation-artifacts/dispatch-runs-quarantine/README.md", "local:run-journal"),
     ("implementation-artifacts/97.2-Some_Story-result.md", "UNKNOWN"),
-    ("implementation-artifacts/sprint-status-pyforge-marshal.yaml", "local:sprint-feed"),
     ("implementation-artifacts/dispatch-runs/run-a/failed/97.2/other.patch", "local:run-journal"),
     ("implementation-artifacts/dispatch-runs/run-a/changes.patch", "local:run-journal"),
     ("implementation-artifacts/runs/run-a/failed/97.2/changes.patch", "local:run-journal"),

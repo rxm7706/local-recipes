@@ -2091,7 +2091,7 @@ def _spec_current_state(
                             # whole spec dark. The original skipped exactly
                             # these paths -- `(REPO_ROOT / f).is_file()` --
                             # and this repo tracks one today
-                            # (`.agents/skills/cf-atlas-legacy/active`).
+                            # (`.agents/skills/pyforge-doctor/active`).
                             _unhashable(target / f)
                     except OSError as exc:
                         skip.add(f)
