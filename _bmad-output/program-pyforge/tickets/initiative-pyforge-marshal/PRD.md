@@ -68,6 +68,8 @@ owns **the ability to rebuild the whole**, not the crafts that fill it.
 Two consequences that bind the rest of this document:
 
 - **Part 5 delegates.** Its features are stated here; its stories are **not**.
+  Each of the five products has a complete BMAD chain of its own, in its station's
+  initiative under `_bmad-output/program-pyforge/tickets/initiative-pyforge-<station>/`.
   Duplicating ~100 product stories into this doc would create two sources of truth for
   the same work.
 - **Part 3 got its Dream on 2026-07-25.** The FastMCP surface — 9 features, 46 tools —
@@ -104,6 +106,7 @@ This PRD does not assume a destruction event. The rebuild target supports:
 | conda-forge-expert skill (Part 1, 66 Tier-1 scripts / 57 Tier-2 wrappers + docs) | Recipe-specific upstream patches |
 | conda_forge_atlas data pipeline (Part 2, 22 executable phases, schema v29 — 21 tables + 5 views) | Historical CHANGELOG entries (only TL;DR + structure) |
 | FastMCP server (Part 3, 46 tools) | Auxiliary `gemini_server.py` (optional) |
+| BMAD infrastructure (Part 4: the installed skills, the custom layer, one initiative per station) | Personal `.envrc` files, IDE-specific config |
 | **pyforge-packages (Part 5, 5 hatchling dists, one PEP 420 `pyforge` namespace)** | Per-product planning (each has its own BMAD chain) |
 | Enterprise/air-gap layer (`_http.py`, JFrog) | Production JFrog mirror setup (operator's problem) |
 | Tests (41 files + meta-tests for invariants) | Recipe corpus tests (covered by conda-forge CI) |
@@ -183,11 +186,13 @@ JTBD-5.1: Add a new MCP tool / pipeline phase / skill reference without breaking
 
 | ID | Goal | Measurable outcome |
 |---|---|---|
+| G1 | **Faithful rebuild of Parts 1-5** | All 46 MCP tools functional; all 22 executable atlas phases run; the active project resolves + 6-layer merge works; every installed skill loads; all five `pyforge` distributions build and import-coexist under the shared PEP 420 namespace |
 | G2 | **First-pass recipe authoring success rate ≥90%** | First-pass conda-forge PR acceptance (no review-comment revisions on lint/policy issues) ≥9 of 10 recent recipes |
 | G3 | **Atlas refresh resilient to interrupts** | Mid-run kill of `bootstrap-data --fresh` resumes cleanly via `phase_state` cursor + TTL gates; ≤5% rework |
 | G4 | **Air-gap operation parity** | Full atlas build + recipe authoring + PR submission run with all `*_BASE_URL` set to JFrog endpoints + `JFROG_API_KEY` correctly scoped; zero cross-host leak |
 | G5 | **MCP server availability ≥99% during a Claude Code session** | Server auto-starts at session boot; tool calls fail gracefully on script error without crashing the server |
 | G6 | **Drift-detection contract enforces re-sync discipline** | When skill CHANGELOG ships a new MINOR, `last_synced_skill_version` pin signals re-sync; project-context.md and PRD/architecture re-verified within 1 week |
+| G7 | **BMAD multi-project hygiene** | `BMAD_ACTIVE_PROJECT` names the project of each invocation; per-project `.bmad-config.toml` overlays apply; no cross-project artifact pollution |
 
 ### Non-goals
 
@@ -275,9 +280,13 @@ Features are organized by Part. Each feature has an ID, priority (P0 = must-ship
 
 | ID | Feature | Priority | Acceptance |
 |---|---|---|---|
+| F4.1 | BMAD modules, pinned by `skills-lock.json` | P0 | `_bmad/` directory with `config.toml` + `custom/` + `method/scripts/` + `scripts/` |
 | F4.2 | 6-layer config merge | P0 | `resolve_config.py` merges layers 1-6 in priority order; verified by per-layer override tests |
+| F4.3 | Active-project resolution (3 priorities) | P0 | `--project <slug>` > `BMAD_ACTIVE_PROJECT` env > none |
+| F4.5 | Installed skills | P0 | The BMAD modules' skills + the engineering-practice skills + **1 repo-specific** (`conda-forge-expert`), each a folder of `.agents/skills/` with a SKILL.md. The rebuild holds no stray `.claude/skills/data/` directory (no SKILL.md inside). All loadable via `Skill` tool. |
 | F4.6 | `conda-forge-expert` repo-specific skill | P0 | Lives at `.claude/skills/conda-forge-expert/`; Parts 1-3 reference it |
 | F4.7 | Per-skill customization layer | P1 | `_bmad/custom/<skill>.toml` files merge with skill's `customize.toml` via `resolve_customization.py` |
+| F4.8 | Multi-project directory layout | P0 | One initiative folder per station under `_bmad-output/program-pyforge/tickets/` + `_bmad-output/projects/<slug>/implementation-artifacts/` per project |
 | F4.9 | CLAUDE.md BMAD↔CFE integration rules | P0 | Rule 1 (mandate skill invocation) + Rule 2 (mandate retro closeout) codified verbatim |
 | F4.10 | `project-context.md` with drift-detection contract | P0 | Foundational rules + `last_synced_skill_version` MINOR pin + `(Sync: ...)` tags per section |
 
@@ -297,8 +306,10 @@ Features are organized by Part. Each feature has an ID, priority (P0 = must-ship
 ### Part 5: pyforge-packages (5 features)
 
 > **Owning Dreams:** the five product Dreams — `pyforge-{warden,atlas,herald,scribe,doctor}.md`.
-> Rebuild scope is the *shape* — the namespace, the workspace wiring, the envs — not the
-> products' internals.
+> **This section states features, not stories.** Each product carries its own complete
+> BMAD chain in its station's initiative; duplicating them here would create two sources
+> of truth. Rebuild scope is the *shape* — the namespace, the workspace wiring, the envs —
+> not the products' internals.
 
 | ID | Feature | Priority | Acceptance |
 |---|---|---|---|
@@ -368,6 +379,7 @@ Quantitative measures that determine rebuild success. Measured post-deploy on a 
 | C4 | **v1 `recipe.yaml`, not v0 `meta.yaml`** | All new recipes; v0 is migration source only |
 | C5 | **SQLite (WAL mode)** for conda_forge_atlas.db | Single-file portability; concurrent reads; no DB server |
 | C6 | **FastMCP** for MCP server | Python-native; auto-discovery by Claude Code |
+| C7 | **BMAD-METHOD v7+** | The multi-project layout is the ticket store: one program, one initiative per station |
 | C8 | **No public-host hard dependencies** (atlas pipeline) | Air-gap support via S3 parquet + cf-graph backends |
 | C9 | **All HTTP through `_http.py`** | Single auth chain; consistent JFROG/GitHub/.netrc handling |
 
@@ -478,7 +490,7 @@ History: tentatively resolved 2026-05-12 → operator-confirmed 2026-05-12 (same
 
 **✅ CONFIRMED DECISION (2026-05-12, operator-approved): ACCEPTED — empty sibling stubs + .bmad-config.toml.**
 - **Story confirmed**: E2.S7 (Create deckcraft + presenton-pixi-image stubs) stands as written.
-- No content.
+- **Scope**: each sibling gets `_bmad-output/projects/<slug>/` with empty planning and implementation folders + a single `.bmad-config.toml` declaring the project name + empty overrides. No content.
 - **Operator override**: drop E2.S7 to skip; only `local-recipes` would exist. (Not recommended — defeats the multi-project testbed value.)
 
 ### Q-PRD-06 (cross-cutting, P1) → TENTATIVE: include CI templates with `.template.yml` suffix
@@ -568,6 +580,7 @@ Captured here so they aren't forgotten. All have detailed treatment in source do
 
 | ID | Risk | Probability | Impact | Mitigation |
 |---|---|---|---|---|
+| R1 | Skill version drift between rebuild start and finish | High | Medium | Pin the skill version at PRD re-validation time (`source_pin` in this file's frontmatter) |
 | R2 | Operator misconfigures `_http.py` and creates a worse cross-host leak | Medium | High | Comprehensive doc in 3+ places; subshell pattern is the simplest mitigation; consider DW2 promotion if any incidents |
 | R3 | rattler-build introduces breaking change during rebuild | Low | High | Pin `rattler-build-conda-compat >=1.2.0,<2.0.0a0` (already in pixi.toml); track upstream releases |
 | R4 | BMAD-METHOD ships v7.0 with breaking changes to skill format | Medium | Medium | Pin BMAD installer version; defer upgrade to a post-rebuild dedicated effort |
@@ -728,6 +741,7 @@ stories to the five product projects and adds no appendix rows of its own.)*
 
 | Feature | Primary JTBD | Secondary | Why this serves the JTBD |
 |---|---|---|---|
+| F4.1 (BMAD modules) | JTBD-1.4 | — | Planning framework substrate |
 | F4.2 (6-layer config merge) | JTBD-1.4 | JTBD-5.1 | Multi-project / multi-operator config without conflict |
 | F4.3 (Active-project resolution) | JTBD-1.4 | — | Right project context per command |
 | F4.5 (65 installed skills) | JTBD-1.4 | JTBD-3.1 | Planning + dev + review surfaces |

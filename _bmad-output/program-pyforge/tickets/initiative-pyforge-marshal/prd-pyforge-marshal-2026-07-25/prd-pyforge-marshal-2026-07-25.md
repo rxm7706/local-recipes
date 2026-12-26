@@ -117,9 +117,9 @@ Three windows are open simultaneously, and none of them stays open indefinitely.
 
 ### 5.1 The question
 
-Two shapes were on the table:
+Marshal's capability rests on `bmad-loop` (an external, MIT-licensed, git-upstream orchestrator) plus `scripts/bmad-loop-worktree` (repo-local). Two shapes were on the table:
 
-- The harness stays external; Marshal owns composition, supervision, and the paper trail.
+- **Option A — Wrap.** `marshal` is thin porcelain that orchestrates `bmad-loop` and worktree provisioning as they are. The harness stays external; Marshal owns composition, supervision, and the paper trail.
 - **Option B — Absorb.** `pyforge-marshal` absorbs or forks the loop, becoming a self-contained distributable that owns the whole DEV → VERIFY → REVIEW → COMMIT engine.
 
 ### 5.2 Evidence that decides it
@@ -153,6 +153,8 @@ Five findings, in descending weight.
 **The one genuine argument for absorbing** — single-vendor dependency risk, the failure mode that killed Roo Code and stalled aider — is real, and it is addressed by design rather than by forking: see §5.4.
 
 ### 5.3 Decision
+
+**Option A — Wrap.** Specifically, **"wrap and supervise":** `marshal` is thin porcelain over `bmad-loop` and worktree provisioning, **plus a supervisory layer that owns everything the loop's core does not** — provisioning, policy composition, out-of-band run supervision, gate evaluation as a standalone object, landing, paper-trail promotion, fleet visibility, and adapter conformance.
 
 
 The distinction matters for scoping: "thin porcelain" alone would be a shell alias and would not be a product. The supervisor *is* the product. `bmad-loop` remains the engine; Marshal is the factory floor around it — the thing that provisions the line, watches it run, judges the output, and files the paperwork.
@@ -507,6 +509,16 @@ When `bmad_loop`'s intent-gap protocol reverts an attempt, Marshal-side compensa
 - A post-hoc detector makes any residual gap loud: an intent-gap halt whose preserve artifact is missing is a finding, never a silent pass.
 - *Motivating evidence: Story 10.1 (2026-08-14) — full implementation, 3646 tests green, two adversarial reviews, then a correct halt whose revert left nothing; recovered byte-identical (PR #486) only via a transcript accident. Queued as Stories 20.4–20.5; the upstream evidence rides FR-188's gated filing.*
 
+#### FR-190: A write resolves to the slug the caller asked for *(added 2026-08-14)* ← MARSHL-CAP-77
+Marshal resolves each write to the slug the caller asked for, and refuses a link or a variable that names another project.
+**Consequences:**
+- `marshal init` creates a home's `_bmad-output/implementation-artifacts` link and never repoints it: a link that names another project is scope drift, a target of a shape the command does not write reports "unrecognized" rather than inferred agreement, and both refuse with `MRS-INIT-003` (`cli/init.py::_plan_top_level_link`). A real file or directory in the link's place is refused with `MRS-INIT-005` and never replaced.
+- A home internally consistent on the WRONG project is a drift, not a pass: `marshal homes` compares the home's link with the slug of its `loop/<slug>` branch and reports a disagreement as `MRS-HOMES-001`.
+- `marshal factory dispatch` refuses with `MRS-DISP-041`, before any launch work, when `BMAD_ACTIVE_PROJECT` names another project than the dispatch's (`cli/dispatch.py::_dispatch_scope_refusal`).
+- Hard-fail everywhere: each of these findings is an ERROR, and `marshal init` refuses a repurposed home instead of silently reconciling it onto the new target.
+- Cheap by contract — a link read, an environment read and string compares, no subprocess.
+- *Motivating evidence: the 2026-07-25 five-agent fan-out incident (symlinks observed moving mid-run; one memlog under the wrong project), caught only by voluntary `readlink -f`. DW-1-4-2 closes against this. Queued as Stories 20.6–20.7.*
+
 #### FR-191: A legitimate landing is recognizable on every path *(added 2026-08-14 — `docs/dreams/landing-evidence-grammar.md`; spec-landing-evidence-grammar)* ← MARSHL-CAP-126, MARSHL-CAP-127, MARSHL-CAP-128, MARSHL-CAP-129
 ONE shared grammar of landing-evidence shapes — merge-subject templates, branch-name grammars, and a documented recovery-commit convention — is defined once and consumed by doctor's `story-status` evidence routes, Marshal's promotion classifiers, MRS-STATUS-010, and `marshal retire`'s patch-id matching.
 **Consequences:**
@@ -630,6 +642,7 @@ Before opening or updating a PR, mechanical repository gates are checked.
 Every merged story's spec is promoted from run scratch into tracked planning artifacts.
 *(Retired 2026-12-18 by marshal Story 139.25: a story's plan is tracked in the ticket tree from its first write, so nothing is promoted, recovered or refreshed after a landing; `deploy promote`, `deploy recover-spec` and `deploy refresh-feed` are gone. MARSHL-CAP-4 was rendered to say so on 2026-12-17. Kept as the record of what the requirement was.)*
 **Consequences:**
+- After a story merges, its spec is copied from the run's Tier-3 scratch into the project's tracked folder of story specs — the **real** project path, never the gitignored per-checkout link — and **committed** by Marshal in a dedicated commit containing only promotion paths.
 - Promotion is complete only when those bytes are reachable from a ref that survives the loop home; that ref may be **local**, so promotion never requires the network (architecture AD-29, NFR-2).
 - Promotion happens **before** any worktree teardown for that story.
 - A story that merges without a promotable spec is reported as a paper-trail gap, never passed over silently.
@@ -920,7 +933,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 - **No HTTP proxy against any vendor's inference endpoint.** §6.
 - **No sandbox or container implementation.** Worktree isolation is in scope; process and network isolation is Steward's provisioning territory. *A worktree isolates the filesystem and branch, not the process or network — this boundary is stated, not hidden.*
 - **No PR-lifecycle automation beyond opening and updating a batch PR** — no CI watching, no auto-merge. (Q-3.) *(Q-3 is resolved: Marshal owns the PR lifecycle and merges a verified story's PR when CI is green.)*
-- **No fleet-level resource budgeting across concurrent runs.** Per-run ceilings only. (Q-4.)
+- **No fleet-level resource budgeting across concurrent runs.** Per-run ceilings only. (Q-4.) This is a **decided** Non-Goal for v1, not a deferral awaiting evidence: a cross-run budget would be the first thing to need shared mutable state across loop homes and therefore the first to break C-3's loop-home write boundary.
 - **Marshal does not claim to be "the orchestrator."** It is the station around one. *(Q-14 resolved 2026-07-31: this Non-Goal stands with its scope clarified — it targets the engine claim. Marshal may sequence on verdicts it never authors; the route-verb surface belongs to the `spec-one-front-door` derivation.)*
 
 ---
@@ -1141,6 +1154,7 @@ inputs:
   - "{project-root}/AGENTS.md"
   - "{project-root}/CLAUDE.md"
   - "{project-root}/_bmad-output/PROJECTS.md"
+  - "{project-root}/scripts/bmad-loop-worktree, scripts/bmad_drift_check.py"
 distribution:
   dist: "pyforge-genesis"
   module: "pyforge.genesis"
@@ -1194,6 +1208,7 @@ edits** — `marshal seed check` green before and after.
 | SC-05 | `marshal seed adopt --apply` on a dirty git worktree refuses | integration test |
 | SC-06 | `marshal seed init` + `marshal seed check` green **offline, zero network calls** | egress-counter test (warden's established pattern) |
 | SC-07 | A simulated breaking model change (model v1 → v2) is absorbed by a migration in an installed repo with no manual edits | migration integration test |
+| SC-08 | `marshal seed update` **cannot** write to `docs/dreams/**` or the planning store (`_bmad-output/program-*/**`, `_bmad-output/initiative-*/**`, `_bmad-output/backlog/**`) | write-scope guard test |
 | SC-09 | `marshal seed init` to a working Dream-first repo in **< 5 minutes** wall-clock (vs. the 10-phase manual setup plan) | timed smoke test |
 | SC-10 | 100% of model artifacts in the manifest are classified; no artifact is unclassified | manifest-coverage test (mirrors `bmad_drift_check.py`'s `uncovered` HARD finding) |
 
@@ -1211,6 +1226,9 @@ Genesis pauses or rescopes if, at V1 completion:
 
 - **K-01** — the managed-region merge proves unreliable on real files (corruption or
   unresolvable conflicts in either of the first two adopters);
+- **K-02** — SC-02 (the empty-plan oracle against `local-recipes`) cannot be reached without
+  special-casing the model into incoherence — meaning the model is not actually extractable
+  and the Dream's stabilization gate was called too early;
 - **K-03** — CM-03 shows migrations cost more than hand-editing each installed repo would.
 
 ---
@@ -1220,8 +1238,12 @@ Genesis pauses or rescopes if, at V1 completion:
 #### J1 — "Start a new pyforge sibling, Dream-first from day zero"
 
 A maintainer is spinning `pyforge-scribe` out of the monorepo into its own repository. He runs
-`marshal seed init ../pyforge-scribe --slug pyforge-scribe --agents claude,cursor`. He writes
-the Dream, runs `bmad-agent-po`, and the loop starts. Total elapsed before the first Dream:
+`marshal seed init ../pyforge-scribe --slug pyforge-scribe --agents claude,cursor`. Genesis
+materializes `docs/dreams/` (README, frontmatter contract, one seed Dream stub named for
+the slug), the tier layout with its gitignore rules, `AGENTS.md` carrying the portability
+contract, `CLAUDE.md` and `.cursor/rules/specs.mdc` generated from that contract, the BMAD
+multi-project subtree with `PROJECTS.md`, `scripts/bmad-loop-worktree`, and the drift
+detector wired into CI. He writes the Dream, runs `bmad-agent-po`, and the loop starts. Total elapsed before the first Dream:
 under five minutes, versus reading ten phases of a 562-line plan.
 
 #### J2 — "Adopt the model into a repo that already ships"
@@ -1236,9 +1258,11 @@ build still works because Genesis never touched a file it did not name.
 
 #### J3 — "Take a model upgrade six weeks later"
 
-An installed repo runs `marshal seed check` in CI, which fails with `model-behind: repo at 1.2.0, available 1.3.0`.
+The model ships v1.3.0: a convention adds a rule to the tier table, and `scripts/bmad-loop-worktree` gains an atomicity
+fix. An installed repo runs `marshal seed check` in CI, which fails with `model-behind: repo at 1.2.0, available 1.3.0`.
 The maintainer runs `marshal seed update` — a plan is written naming two migrations and three files. He reviews it,
-runs `marshal seed update --run`. His Dreams, PRDs, and epics are untouched — structurally unreachable from the update
+runs `marshal seed update --run`. The tiers managed region in `AGENTS.md` is replaced; `scripts/bmad-loop-worktree` is
+regenerated wholesale; the derived adapters are recomputed. His Dreams, PRDs, and epics are untouched — structurally unreachable from the update
 path. `marshal seed check` is green.
 
 #### J4 — "The model and the repo disagree"
@@ -1327,10 +1351,12 @@ Derived from a live inventory of the model surface in `local-recipes` (2026-07-2
 
 | Artifact | Pin | Rationale |
 |---|---|---|
+| `bmad-method` | `>=7.3.0,<8` (conda-forge) | upstream product; never vendored |
 | `bmad-loop` | `>=0.8.1` (conda-forge) | Marshal's orchestrator; Genesis declares the floor, Marshal operates it |
 | `copier` | `>=9.17,<10` (conda-forge) | Genesis's own engine |
 | `pixi` | `>=0.72.2` | `preview = ["pixi-build"]` requires it |
 | `tmux` | `>=3.7b` | loop spawns agent sessions in it; Linux/macOS only |
+| Installed BMAD skills (`_bmad/method/**`) | installer-owned | regenerated by `bmad-method install`; Genesis must never write here |
 
 Genesis **verifies presence and floor** for these (FR-95) and never installs them.
 
@@ -1340,6 +1366,7 @@ Genesis **verifies presence and floor** for these (FR-95) and never installs the
 |---|---|
 | `scripts/bmad-loop-worktree` | concurrent loop homes; same reasoning |
 | The model's own rule text (tier tables, portability contract) | delivered *into* hybrid files, not as standalone files — see HYBRID |
+| `.gitignore` model block | the tier rules made executable (`_bmad-output/projects/*/implementation-artifacts/`, the top-level link `marshal init` writes, `.bmad-loop/runs/`) — delivered as a managed region in a repo-owned `.gitignore` |
 
 ##### COPIED · SEEDED
 
@@ -1385,8 +1412,10 @@ they drift; generating them from one contract is how they cannot.
 | Path | Why |
 |---|---|
 | `docs/dreams/*.md` (except the one seed at `init`) | Tier 0 is the team's aspiration |
+| the planning store: `_bmad-output/program-*/**`, `_bmad-output/initiative-*/**`, `_bmad-output/backlog/**` | Tier 2 is the team's spec and planning work |
 | `**/implementation-artifacts/**` | Tier 3, gitignored, runtime scratch |
 | `docs/specs/*.md` | legacy tier — preserve and mark, never edit |
+| `_bmad/method/**` | installer-owned; regenerated by BMAD |
 | `_bmad/skf/**` | installer-owned Skill Forge tree |
 
 Enforced by code and proven by test (FR-100, SC-08), not by convention. This is the
@@ -1414,11 +1443,14 @@ SC-10's coverage test treats that as an explicit, enumerated state rather than a
 | Owns | the tier layout, AGENTS.md family, BMAD multi-project wiring, the deck-family skeleton, the conformance detector | bmad-loop runs, gates, escalation, graduated autonomy, worktree lifecycle, project switching **at run time** |
 | Lifecycle | install-time and upgrade-time | run-time |
 | `init` semantics | `marshal seed init` creates **the repository** the specs will live in | `marshal init --spec …` initializes **a build** from a spec |
+| `scripts/bmad-loop-worktree` | **delivers** it (MANAGED class) and keeps it current | **runs** it; owns its behavior and evolution |
 | `.bmad-loop/policy.toml` | **renders** it (`generated-derived`) | **owns and rewrites** it per project |
 
-The overlap point is real and named: the two scripts are Marshal's per the 2026-07-23
-ownership review, but they must be *installed* to exist in a new repo at all. Genesis
-never forks them.
+The overlap point is real and named: the script is Marshal's per the 2026-07-23
+ownership review, but it must be *installed* to exist in a new repo at all. Resolution:
+**Marshal owns the source; Genesis owns the delivery.** A change to `scripts/bmad-loop-worktree`
+lands in Marshal's tree and is picked up by Genesis's manifest at the next model version.
+Genesis never forks it.
 
 #### Genesis ↔ Doctor
 
@@ -1499,6 +1531,15 @@ versioned artifact.
   directory name) and `--agents` (comma-separated adapter selection).
 - **FR-74** ← MARSHL-CAP-14 — `init` seeds exactly one Dream stub at `docs/dreams/<slug>.md` conforming to
   the Tier-0 frontmatter contract (`title`, `type: dream`, `owner`, `status: seeded`).
+- **FR-75** ← MARSHL-CAP-14 — `init` creates the BMAD multi-project subtree:
+  `_bmad-output/projects/<slug>/` with its `.bmad-config.toml`, and `_bmad-output/PROJECTS.md`
+  with its *Projects* table, computed from the initiatives of the planning store. It writes
+  nothing into the planning store itself, which the never-write set names.
+- **FR-76** ← MARSHL-CAP-14 — `init` writes the `.gitignore` model region (`model-ignores`) covering
+  the tier rules: the gitignored `_bmad-output/projects/*/implementation-artifacts` (a directory or a
+  link), the top-level `_bmad-output/implementation-artifacts` link `marshal init` writes,
+  `_bmad-output/projects/*/.bmad-config.user.toml`, `.bmad-loop/runs/`, `cache/`, `policy.toml` and
+  `profiles/`, `.mcp.json`, and `.marshal/plan.json`.
 - **FR-77** ← MARSHL-CAP-14, MARSHL-CAP-17 — `init` writes the state file recording `mode: init`, model version, CLI
   version, selected agents, and the per-artifact hashes.
 - **FR-78** ← MARSHL-CAP-14 — `init` refuses to run into a non-empty directory unless `--force`; the
@@ -1704,6 +1745,8 @@ versioned artifact.
    the manifest.
 7. **[ASSUMPTION]** First two adopters are `local-recipes` (oracle) and one greenfield
    pyforge sibling; external adoption is post-V1.
+8. **[ASSUMPTION]** Marshal accepts ownership of the `scripts/bmad-loop-worktree` *source* while
+   Genesis owns its *delivery*.
 
 ### Open Questions (carried to architecture)
 
@@ -2809,14 +2852,21 @@ and the supervisor's blocked-twin publish all pass the story key. A failure is n
 INTENT with an OUTCOME `ok: false`; finalize journals every finding it collected and, when the landed key does not
 read `done` on `origin/main` after its promotion, adds `MRS-DISP-051` (ERROR) and exits non-zero; `dispatch land`
 turns a non-zero finalize exit into `MRS-DISP-020`, REFUSED; and a failed blocked-twin publish is journaled. Story
-68.1.
+68.1. The opt-out is set only when a caller passes that reason and the commit it built names no path outside the
+written set; any other diff is refused before the push.
+**2026-12-12 (Story 139.6):** a landing publishes no ledger and no story spec: its one write is the plan's mark on
+`origin/main` (FR-136), a failed mark is never silent (`MRS-DISP-071`, ERROR, leaving `origin/main` as it was), and the
+push fence admits only a station's initiative folder. `MRS-DISP-051`, `MRS-LAND-011`, `MRS-DEPLOY-025` and
+`MRS-DEPLOY-027` are retired codes that nothing emits.
 
 ### 31.4 The FR space: FR-224 registered
 
 Every document names the bare form. FR-224 decomposes into **Epic 69** (Story 69.1).
 
 #### FR-224: The switch script runs where it is documented to run ← MARSHL-CAP-278
-The switch and `--clear` are unchanged; `scope.py` stays the sole primitive. Story 69.1.
+The tree holds no project switch script and no scope primitive for it to load (operator ruling (ao): 'Remove it
+(Recommended)'; Story 139.17), so this requirement has no object: an invocation names its project with `--project` or
+`BMAD_ACTIVE_PROJECT`, which any interpreter passes on. Story 69.1.
 
 ### 31.5 The FR space: FR-225 registered
 
@@ -3561,6 +3611,18 @@ citation is checked at review, § 53); `spec-surface` and `bmad-drift` are uncha
 `pyforge.marshal.egm_retro_drift`, default off.
 
 #### FR-244: One audit sweep reports where the fleet stands ← MARSHL-CAP-302
+`marshal factory challenge --audit` runs `rules` over `AGENTS.md`, `CHAIN-STANDARD.md` and every station's compiled
+skill (SKF-compiled from `skill-brief.yaml`, never hand-edited), and `mint` and `decompose` over each station's newest
+CAP slice and the epic range that decomposes it (the highest CAP of the station's own ticket and the run below it citing
+the same newest Dream entry; never a whole ticket, breakdown or Dream, never a story plan, which the `readiness` stage
+reads; the Dream context's choosing rule journaled as `dream_choice`, and a station skill's `rules` run takes that same
+Dream slice; a station it cannot slice or read is a gap that makes the sweep exit 1) (§ 50), writes one fleet report and
+one per station under Tier 3, each naming every run's `dream_choice` and counting the runs on `newest` (Story 113.19),
+and exits 0 when every station reported (whatever the findings) and 1 when any station's session errored (§ 48); a sweep
+resumes in its `implementation-artifacts/egm/audit-<date>/` folder, re-running only a target with no complete kept report
+unless `--force`, so "one-time" is how the operator uses the audit (§ 53); the durable residue is one
+`research/egm-audit-<date>.md` per station, written by the story that lands the audit (Story 113.7 for 2026-11-01) and
+landed in the PR that acts on it, which is checked at review (§ 53).
 Behind `pyforge.marshal.egm_audit`, default off. **2026-12-12 (operator ruling (bd): 'One real tree for everything';
 built 2026-12-12, Story 139.12):** the audit reads a station's skill under `.agents/skills/pyforge-<station>/`
 (`active/pyforge-<station>/SKILL.md`, else `SKILL.md`; `cli/challenge.py:474`), and the standards of the other stages
