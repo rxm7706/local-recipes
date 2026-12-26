@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.1
+version: 1.3.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -30,7 +30,7 @@ agents load as skills, holds each pack to one standard, and fails a pull request
 the versions a pack was verified against. Nothing of it is built. This document fixes what several epics share, so
 that each epic can be built by itself. It fixes little else.
 
-The **PRD** is [version 1.4.2](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
+The **PRD** is [version 1.5.0](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md); its invariants
 are cited as INV-1 to INV-18, its epics as `E01` to `E13` and its releases as Keep, Show, Prove and Share. "Ruling
 19" means number 19 of the [Dream's](../../../../../../docs/dreams/knowledge-packs.md) operator rulings. T2 to T5 are
 the research digests, as the PRD cites them. A decision of this document is headed and cited `knowledge-packs:AD-n`,
@@ -421,10 +421,14 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 - **Prevents:** a `floor` that means one thing in the registry and another in the check, and a pin whose places two
   builders match two ways.
 - **Places.** A pin speaks for a sighting when, for each of the five place keys the pin gives, the sighting's part is
-  one of the listed strings, compared exactly. A pin that gives none speaks for every sighting.
+  one of the listed strings, compared exactly. A pin that gives none speaks for every sighting. **Every listed value
+  must match:** a string in a place list that no sighting of that name has, makes the pin cannot-judge
+  (`pin-not-found`), so one misspelt environment among several does not pass in silence.
 - **One version or several** (PRD `E04`, line 2). Where a pin gives no place and the sightings it speaks for hold more
   than one version, the pin cannot be judged: the check lists the versions with their places (code `pin-ambiguous`).
   Where a pin gives places, every sighting it speaks for is judged by itself.
+- **A sighting with nothing to compare.** Where any sighting a pin speaks for has neither a version nor a
+  specifier, the pin cannot be judged (`version-missing`), however many others have one.
 - **The rules:**
   - `equal` judges a `held` sighting's version, and is a finding when it differs from the record. It judges a
     `declared` sighting only where the specifier is one `==<version>` clause with no wildcard, and then compares that
@@ -463,24 +467,26 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
      `pin-unmapped`;
   6. every other pin goes to its reader, its sightings through the places and the rule of knowledge-packs:AD-7.
 - **A finding** has a **code**, a **level**, the pack, snapshot and pin it is about, the recorded and the held
-  version, where the held one was read, and the next step. The levels are `finding`, `cannot-judge` and `note`.
+  version, where the held one was read, the next step, and `detail`: a map of the named values that its code's
+  message uses, which the design system lists code by code. The levels are `finding`, `cannot-judge` and `note`.
 - **The codes of the first release** are a closed list in `model`, begun by the thin path, which builds the first
   join, and completed by `E02`. A code is never renamed after a release, and its level never changes; a new code
   may be added. Each code belongs to the standard, to the currency join, or to both.
 
   | Half | Level | Codes |
   |---|---|---|
-  | standard | `finding` | `card-invalid`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale` |
+  | standard | `finding` | `card-invalid`, `card-over-limit`, `field-not-allowed`, `scripts-folder`, `link-leaves-pack`, `no-pin`, `question-invalid`, `expect-missing`, `too-few-questions`, `too-many-packs`, `lone-short-snapshot`, `retired-mark`, `pack-toml-invalid`, `link-missing`, `link-broken`, `copy-stale` |
   | standard | `note` | `draft-lacks`, `skill-older`, `limits-in-force` |
-  | currency | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `pin-unmapped` |
+  | currency | `finding` | `pin-moved`, `floor-passed`, `pin-not-in-registry`, `pin-not-in-record`, `snapshot-missing`, `snapshot-not-in-registry`, `gap-closed`, `pin-unmapped`, `no-held-pin` |
   | currency | `cannot-judge` | `pin-not-found`, `pin-ambiguous`, `version-missing`, `value-not-text`, `value-not-read`, `rule-not-for-kind`, `no-lower-bound`, `version-not-compared`, `path-not-found`, `lines-skipped`, `format-unknown`, `file-too-large` |
   | currency | `note` | `known-gap`, `pin-not-held` |
   | both | `finding` | `pack-not-in-registry`, `pack-folder-missing`, `pack-not-marked` |
   | both | `cannot-judge` | `config-missing`, `config-invalid`, `skills-root-missing`, `contract-unknown`, `file-unreadable`, `record-invalid`, `path-leaves-root` |
   | both | `note` | `draft`, `no-packs` |
 
-  A config with no `[[pack]]` block and no skills root is the note `no-packs`; with a block, a missing skills root
-  is `skills-root-missing`.
+  A missing skills root is the note `no-packs` only where the config has no `[[pack]]` block and does not set
+  `skills-root`; otherwise it is `skills-root-missing`. A pack that is no draft, and of which the repository holds
+  no pin, is `no-held-pin` (PRD `E02`, line 4).
 - **A known gap** has the seven fields of knowledge-packs:AD-4, its reason and its date among them. A gap for a pin
   excuses every sighting the pin speaks for that holds the gap's `tree`, while the record holds its `recorded`. For a
   `declared` sighting, `tree` is the version the rule compares: the exact version under `equal`, the lower bound under
@@ -489,6 +495,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   (INV-14). A gap never makes an ambiguous pin unambiguous, and the gaps of a pin that cannot be judged are neither
   matched nor closed. A gap that names a statement
   and no pin is a note and is never judged (scribe's AD-10).
+  Every gap row is printed by every run of `check` (ruling 27): as the note `known-gap` where it excuses, where it
+  names a statement, or where its pin cannot be judged, the last saying so; else as the finding `gap-closed`.
 - **The exit** is computed in `cli` alone: 2 when any item is `cannot-judge`, else 1 when any is a `finding`, else 0.
   Every item is printed whatever the exit. A `note` never changes it.
 - **An error is never a judgment.** `cli` catches every error that no function turned into an item, prints it, and
@@ -496,6 +504,7 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   file that is not UTF-8, and one that makes a function raise, each exit 2.*
 - **The limits in force** are printed by every run of `check`, with whether each is the product's default or the
   repository's own (ruling 21), and the JSON holds them.
+- **`links` judges nothing:** it exits 0, or 2 when it left an entry broken, which it could not repair.
 - **Two forms of output:** text for a person, and with `--format json` one document with `schema: 1` that holds the
   same items, so that a tool of the repository can show them without importing the product (PRD `E05`, line 4).
 - **One command checks both.** `check` runs the standard and then the join; `--only standard` reports the codes of
@@ -622,7 +631,8 @@ Each fixes only what release Keep must not block. The epic that builds it may ad
   folder, from the config, the packs, the list of tools and, from `E10` on, the proof rows, and from nothing else. It skips a draft
   (INV-15). Where the settings say `publish-snapshots = false` it writes no snapshot page (PRD `E08`, line 4). Packs
   and rows are written in the order of their names. No page holds a date of generation, or anything that changes when
-  only a version in a version file moves. `--check` compares and writes nothing.
+  only a version in a version file moves. `--check` compares and writes nothing; each page that differs is the finding `page-stale`, and
+  `pages` without a `pages-folder` refuses.
 
 ### knowledge-packs:AD-17 — Coverage reads declared names through the same readers (Show)
 
@@ -840,7 +850,6 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 | Does steward's record of the pattern land with the prefix rule as reported, for the folder and the tag? | The first product's session writes it, and reports that the operator ruled it there | Before the first code |
 | Is the folder's lock a pixi lock, as the first product's is, though the product itself is published to PyPI? | Operator, on this document's proposal | Before the first code |
 | May the product depend on PyYAML and `packaging`, and on nothing else? | Operator, on this document's proposal | Before the first code |
-| May a person add a known gap after a repository's first adoption? | Operator (the PRD's decision table) | Before `E05` |
 | Is the name clear to use, and who owns the PyPI project? | Operator (the PRD's decision table) | Before the first release |
 | Does the estate keep its config at `docs/governance/knowledge-packs.toml` and pass `--config`, or move it to the root? | Scribe's architect, in the rewrite of scribe 50.1 | The estate's adoption |
 

@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.4.2
+version: 1.5.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -58,10 +58,10 @@ planning folder. The verbs after the command, such as `check`, are placeholders 
 **For** the people who will design this, slice it into tickets and build it. It builds on four things:
 
 - the Dream, [Any repository gives its agents current knowledge of the tools it uses](../../../../../../docs/dreams/knowledge-packs.md).
-  Its twenty-five [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
+  Its twenty-eight [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
   are settled, and "ruling 9" here means number 9 there. Rulings 17 to 21 answer the five questions that version
-  1.2.0 of this document carried to the operator, and rulings 22 to 25 came after the naming study and the press
-  release;
+  1.2.0 of this document carried to the operator, rulings 22 to 25 came after the naming study and the press
+  release, and rulings 26 to 28 while the design system and the test design were written;
 - the pattern for products, in [steward's Dream](../../../../../../docs/dreams/pyforge-steward.md), entry of 2026-12-25,
   *A product is built here, stands alone and moves as it is*. It binds this product, and
   [What the pattern fixes](#what-the-pattern-fixes) lists what it settles;
@@ -254,6 +254,9 @@ The pattern is steward's to state and this document's to keep. For this product 
 - a Story that builds the product carries `flag-exempt: standalone-product`, and the unit's rows in the capability
   ledger get their paragraph in the mode rules when they are minted.
 
+**Stories are cut for all four releases** (ruling 26, "All four releases"). Later releases' Stories may be rewritten
+after the first teaches us.
+
 **Four releases.** What release Keep holds is ruled (ruling 19, "Keep: E01 to E07 (Recommended)"). The names, what
 the three later releases hold, and their order are *proposed*.
 
@@ -390,11 +393,10 @@ each title is where the rule comes from; "proposed" means this document.
   Agent Skills specification. *Check: the specification's reference validator accepts every fixture pack that the
   product's standard accepts.*
 - **INV-14 — A gap is a person's, and a closed gap leaves** (this document's reading of the Dream's "only shrinks"):
-  No command shall add or widen a known gap: a person writes one, with its reason and its date. The check shall fail
+  No command shall add or widen a known gap: a person writes one, at any time, with its reason and its date (ruling 27). The check shall fail
   on a gap for a pin when the record or the repository no longer holds the version the gap names. A gap that names a
   statement is listed and never judged (AD-10). *Check: no code path writes a gap row; a fixture whose gap has closed
-  exits 1. Whether a person may add a gap after a repository's first adoption is in the
-  [decision table](#decisions-someone-must-take).*
+  exits 1. A person may add a gap after first adoption too (ruling 27).*
 - **INV-15 — A draft is called a draft** (AD-10; the last sentence proposed): The check shall list a pack marked as a
   draft, as a draft, and shall judge none of its pins. The page generator shall skip it. It shall count as no
   coverage and no proof. *Check: a draft fixture through every command.*
@@ -1019,6 +1021,14 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **What holds for Copilot and Devin at that first offer?** | (a) Seen later: they stand as documented until someone runs them. (b) Run before the first release | "Seen later (Recommended)" (ruling 24) |
 | **Are the three stop rules of the press release accepted?** | (a) Accept all three. (b) Rules yes, numbers later. (c) No stop rules | "Accept all three (Recommended)" (ruling 25) |
 
+**Answered while the design and test plans were written** (rulings 26 to 28).
+
+| Question | Options offered | The operator's answer |
+|---|---|---|
+| **Which releases get Stories now?** | (a) The first only; later releases get epics. (b) All four | "All four releases" (ruling 26) |
+| **May a person add a known gap after a repository's first adoption?** | (a) Yes, with a reason and a date. (b) Only at adoption | "Yes, with reason (Recommended)" (ruling 27) |
+| **What do stop rules 1 and 2 lead to, now that the offer comes first?** | (a) Accept both rewritten consequences. (b) Note only | "Accept both (Recommended)" (ruling 28) |
+
 ### Decisions someone must take
 
 | Decision | Recommendation | What it costs | Who decides | Needed before |
@@ -1027,9 +1037,7 @@ so the first product's stays its own to ask. Copilot and Devin each need an acco
 | **The folder and the tag** | They carry the prefix, as [What the pattern fixes](#what-the-pattern-fixes) reports. The Spec unit keeps its slug, `knowledge-packs` | If steward's record lands with other words, the spine's decisions on the folder and on the release change with it | Steward's record of the pattern; the operator has ruled it in the first product's session | The first code |
 | **The import name** | Fixed by the spine (knowledge-packs:AD-2): `pyforge_knowledge_packs`, a top-level package outside the estate's `pyforge` namespace. The estate's own command is `pyforge`, with a station after it; the product's command is the one word `pyforge-knowledge-packs` | The estate's checks that count its `pyforge-<station>` packages must tell a product from a station | Architect; steward for the estate's checks | The first code |
 | **The PyPI project and its publisher** (ruling 17) | Register `pyforge-knowledge-packs`, with a publisher entry and an environment for this product alone (T3) | A name that PyPI refuses, or that someone takes first, changes the package's name | Operator | The first release |
-| **What stop rules 1 and 2 lead to** (ruling 25) | As the [press release](../prfaq-knowledge-packs-2026-12-25/prfaq-knowledge-packs.md) rewords them: its triggers are ruled, and what follows each was written for an offer after the third release, which ruling 23 moved to the first | A rule with no agreed consequence is only a count | Operator | The first measurement |
 | **The id prefix** | Six capitals, registered in the capability id map and in steward's test of the prefix table before the first capability line | None, if it comes first | Product owner | The first capability line |
-| **May a person add a known gap after a repository's first adoption?** | Yes, with a reason and a date, as INV-14 has it. The first plan's own Story 51.2 names a gap where a page is behind | The Dream says the list "only shrinks". A list that people may lengthen needs the counter-metric of OKR-1 to stay honest | Operator | `E05` |
 | **Where the public source stands after the cutover** (question 14) | Nothing now; it is due before `pyforge.cutover_root` flips | An open-source product whose root of record is private needs a public home | Operator | The cutover |
 | **A measure for the upstream watch** | None yet. A candidate: days between an upstream release of a pinned tool and the day a record or a known gap accounts for it | Ruling 12 puts the watch in the product, and only OKR-2 moves when it ships | Product manager, with the operator | Release Prove |
 | **Supported Python versions and systems** | As [Supported](#supported) proposes | A wide range costs test lanes | Architect | The spine |

@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the command line and the pages"
 template: ux-system
 label: "System UX Design"
-version: 1.0.0
+version: 1.1.0
 category: ux-product
 status: draft
 created: "2026-12-25"
@@ -70,16 +70,18 @@ because the package and the command are the same word, and a repository that wan
 | `adopt PACK` | Takes a pack that is already in the skills root | Share | Yes | 0, 2 |
 
 **Flags every command takes:** `--root DIR`, `--config FILE`, `--format text` or `json`, `--no-color`, `--help`.
-`--version` stands alone. A command that judges nothing never exits 1.
+`--version` stands alone and prints one line, `pyforge-knowledge-packs <release> (contract 1, config schema 1)`.
+A command that judges nothing never exits 1; `links` exits 2 when it leaves an entry it could not repair.
 
 **Flags of one command:**
 
 | Command | Flag | Meaning |
 |---|---|---|
-| `init` | `--harness NAME`, repeatable | Propose a link folder for this harness, from the product's dated table |
+| `init` | `--harness NAME`, repeatable; with a tool, also the flags of `new` | Propose a link folder for this harness, from the product's dated table |
 | `new` | `--name`, `--owner`, `--refresh addendum` or `rewrite`, `--snapshot FILE` | What the pack and its first snapshot are called |
 | `check` | `--only standard` or `currency` | Run one half |
-| `watch`, `prove` | `--ask TEXT` | The person's ask, required, non-empty, never read from a file or the environment |
+| `watch`, `prove` with a pack | `--ask TEXT` | The person's ask, required, non-empty, never read from a file or the environment. `prove --grade` needs none |
+| `adopt` | `--origin TEXT` | Where the pack came from, as the person gives it |
 | `pages` | `--check` | Write nothing; say whether the pages match |
 
 **`--help`** lists the commands of the releases that are installed and no others, in the order of the table, each
@@ -91,16 +93,24 @@ with its line, and ends with the three exit codes and what each means.
 
 ```text
 <LEVEL>  <code>  <pack>[/<snapshot>][/<pin>]: <sentence> Next: <command or page>
+<LEVEL>  <code>: <sentence> Next: <command or page>
 ```
+
+The second form is for an item about the repository, such as `config-missing` or `too-many-packs`. A note has a
+`Next:` only where its table gives one. A line break inside a value, such as a parser's reason, is printed as a
+space, so an item is always one line. The bracket of places is left out where a reader has none.
 
 `<LEVEL>` is `CANNOT` (could not judge), `FINDING` or `note`, padded to seven columns. Items are sorted: every
 `CANNOT`, then every `FINDING`, then every `note`, each by pack, snapshot and pin. A pin that stands at two moved
-versions makes one item for each version, and lists every place that holds it, three by name and the rest as a count.
+versions makes one item for each version, ordered by version and then place, and lists the places that hold it, three by name
+and the rest as a count. The JSON lists them all.
 
-**The last line** says what the run means, in one of three forms:
+**The last line** says what the run means, in one of five forms:
 
 ```text
-check: the versions judged agree. 3 notes. Exit 0.
+check: 5 pins judged, all versions agree. 3 notes. Exit 0.
+check: no pin was judged (2 drafts). 3 notes. Exit 0.
+check: form only, no version judged. Exit 0.
 check: 2 findings, 1 note. Exit 1.
 check: 1 item could not be judged, so this run is incomplete; 2 findings. Exit 2.
 ```
@@ -123,8 +133,9 @@ check: 1 finding, 1 note. Exit 1.
 
 ## Messages
 
-The code list and each code's level are the spine's (knowledge-packs:AD-8). `<...>` is filled in. "Next" is the
-command or page the line names.
+The code list and each code's level are the spine's (knowledge-packs:AD-8). `<...>` is filled in from the finding:
+its own fields, or a value of the same name in its `detail`. "Next" is the command or page the line names. Where a
+table says `page refresh` and the config sets `refresh-page`, the line names that path instead (INV-8).
 
 ### Version findings
 
@@ -137,6 +148,8 @@ command or page the line names.
 | `snapshot-missing` | the registry names this snapshot and the pack holds no such file. | Restore the file, or remove the block |
 | `snapshot-not-in-registry` | the pack holds this snapshot and the registry does not name it. | Add a `[[pack.snapshot]]` block |
 | `gap-closed` | the known gap of `<since>` no longer matches any sighting. | Remove the `[[known-gap]]` row |
+| `no-held-pin` | the repository holds no pin of this pack, so nothing of it is judged. | Set at least one pin `held = true` |
+| `page-stale` | `<page>` differs from what the packs say (release Show, `pages --check`). | `pages` |
 | `pin-unmapped` | no reader says where this repository holds it. | Fill `reader`, `file` and `lookup`, or set `held = false` |
 
 ### Version items that could not be judged
@@ -161,6 +174,7 @@ command or page the line names.
 | Code | Sentence | Next |
 |---|---|---|
 | `card-invalid` | the card breaks the Agent Skills specification: `<rule>`. | Correct `SKILL.md` |
+| `card-over-limit` | the card is over this product's limit: `<rule>` (400 characters of description, 150 lines). | Shorten it |
 | `field-not-allowed` | the card holds `<field>`, which a pack may not. | Remove the field |
 | `scripts-folder` | a pack holds no `scripts` folder. | Remove it |
 | `link-leaves-pack` | the link `<target>` leaves the pack's folder. | Link inside the pack, or write the path as prose |
@@ -197,7 +211,7 @@ command or page the line names.
 |---|---|
 | `draft` | a draft: listed, and no pin of it is judged. |
 | `draft-lacks` | the draft still lacks `<part>`. |
-| `known-gap` | accepted since `<date>`: verified `<recorded>`, held `<tree>`. Reason: `<reason>`. |
+| `known-gap` | accepted since `<since>`: `<recorded and tree, or the statement>`. Reason: `<reason>`. Where its pin could not be judged, the line ends: not judged. |
 | `pin-not-held` | the registry says this repository does not hold it. |
 | `skill-older` | the laid skill is from `<release>`; the product is `<release>`. Next: `skill` |
 | `limits-in-force` | `<max>` packs (`default` or `repository`), `<min>` lines (`default` or `repository`). |
@@ -213,11 +227,24 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | `new` and the pack exists | a pack named `<name>` exists; nothing was written. |
 | The name cannot be formed or is too long | `<tool>` gives no usable name; pass `--name`. |
 | `prove` or `watch` without `--ask` | this step needs a person's ask; pass `--ask "..."`. |
-| A link cannot be made | cannot link `<path>`; set `links = "copy"` in the config, then run `links`. |
+| `pages` and no `pages-folder` | set `pages-folder` in the config. |
+
+A link that cannot be made is no refusal, because `new` has by then written the pack: it prints
+`cannot link <path>; set links = "copy" in the config, then run links.` and exits 2.
+
+### Lines of commands that judge nothing
+
+`refresh PACK` prints one line for each pin that moved, and the upstream's page of changes where `pack.toml` names one:
+
+```text
+moved  kedro-knowledge/kedro-knowledge-base.md/kedro: verified 1.9.0, pixi.lock holds 2.0.0. Changes: <address or none named>.
+```
 
 ## JSON
 
-`--format json` prints one document on standard output, and nothing else there. Keys that do not apply are absent.
+`--format json` prints one document on standard output, and nothing else there, for every command that prints items.
+Keys that do not apply are absent. A level is `cannot-judge`, `finding` or `note`; `detail` holds the named values of
+the code.
 There is no clock, host name or user name in it.
 
 ```json
@@ -249,15 +276,20 @@ From release Show. Plain Markdown, no front matter the repository did not ask fo
 
 - Each page starts: `<!-- Generated by pyforge-knowledge-packs pages. Do not edit. -->`
 - **`index.md`, the catalog:** one table of packs (pack, tools, snapshots with their verified versions, known gaps,
-  and from release Prove the last proof), then one table of tools (tool, the pack that covers it or "none", wanted
-  and why). A draft has no row and no page. A pack with a proof that found no gain reads "no gain" in its row.
-- **`<pack>.md`:** the card, as written.
+  and from release Prove the last proof), then tables of tools, one for each group of the tools list: tool, the pack
+  that covers it or "none", and "not used here" for a package a pack names that the repository does not use; then the
+  wanted tools and why. A draft has no row and no page. A pack with a proof that found no gain reads "no gain".
+- **`<pack>.md`:** the card's frontmatter as a table, then its body, with links into `references/` rewritten to the
+  snapshot pages.
 - **`<pack>--<snapshot>.md`:** a short table of the record (captured, refresh, verified against), then the snapshot's
-  body unchanged.
+  body unchanged. Where `publish-snapshots = false`, there is none.
+
+"No date" means no date of generation: a record's `captured` is printed.
 
 ## Voice
 
-Plain, short, present tense. A message names the thing, says what is true, and says the next step. It does not
+Plain, short, present tense. A message names the thing, says what is true, says why when it refuses, and says the next
+step. It claims nothing that the run did not check. It does not
 apologise, joke or guess at a cause. The product says "versions agree", never "current" or "correct"; "could not
 judge", never "error"; "a person's ask", never "permission". It uses the PRD's nouns: pack, card, snapshot, record,
 pin, registry, known gap, draft.
@@ -265,7 +297,7 @@ pin, registry, known gap, draft.
 ## Accessibility floor
 
 - Every meaning is in words. Nothing depends on colour, position or a symbol.
-- Each item is one line, so a screen reader reads it whole and a search finds it whole.
+- Each item is one line, so a screen reader reads it whole and a search finds it whole. A number carries its unit.
 - No animation and no output that rewrites a line.
 - Commands run without a prompt; no command waits for a key.
 - Generated pages have one heading of each level in order and a header row in every table.
@@ -284,19 +316,22 @@ the steps. The product's skill says the same steps.
 
 ## Testing with outside people
 
-Five tasks, each on a fixture repository, without help. *Proposed; the targets are not ruled.*
+Five tasks, each on a fixture repository, without help. Each works alone and thinks aloud. *Proposed; no share is
+ruled, and one round finds problems rather than proves a share.*
 
-1. Lay a first pack from an empty repository.
-2. From a red log line alone, say which pack is behind and what to run next.
-3. Say in their own words what a green run does and does not mean.
-4. Make a `pin-ambiguous` run green.
-5. Accept a difference as a known gap, and say when it will be flagged again.
+| Task | It passes when | It fails when |
+|---|---|---|
+| Lay a first pack from an empty repository | A draft exists and `check` exits 0 | They ask where to start, or write the folder by hand |
+| From a red log line alone, say which pack is behind and what to run next | Pack, pin and command named | They read the code of the product, or guess |
+| Say what a green run does and does not mean | "the versions judged agree", not "the pack is right" | They say the pack is correct or up to date |
+| Make a `pin-ambiguous` run green | They name the places in the pin | They loosen the rule, or write a gap |
+| Accept a difference as a known gap, and say when it is flagged again | A dated row with a reason; flagged when either version moves | They think the gap silences the pin for good |
 
 ## What a requirement should hold the build to
 
 - Every code of the spine has a fixture that prints exactly one line of the form in [Output](#output), and the test
   compares the whole line.
-- The last line takes one of the three forms, and matches the exit code.
+- The last line takes one of the five forms, and matches the exit code.
 - No output of any command holds a byte outside ASCII that did not come from the repository's own files.
 - With `NO_COLOR` set, or with output to a file, no escape sequence appears.
 - The JSON of a run holds the same items, in the same order, as its text.
@@ -313,4 +348,4 @@ Five tasks, each on a fixture repository, without help. *Proposed; the targets a
 ## Assumptions
 
 Nobody has confirmed these: every command and flag name, every sentence, the line format, the order of items, the
-three forms of the last line, the colours, the JSON keys, the page layout, and the five tasks.
+five forms of the last line, the colours, the JSON keys, the page layout, and the five tasks.

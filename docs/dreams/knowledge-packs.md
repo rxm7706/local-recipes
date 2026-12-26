@@ -192,6 +192,20 @@ reviewed. The PRD holds the options of each, in its section *Questions the opera
     comes (no outside repository six months after the first offer). Its line read: the three rules stand with their
     numbers; each can still be changed once its figure has been measured.
 
+Rulings 26 to 28 were given on 2026-12-25, while the product's design system and test design were being written.
+
+26. **Story scope.** Asked which releases get full Stories now, of two offered: "All four releases". Its line read:
+    Stories for all thirteen epics now. Planning is fully complete, but later Stories will likely be rewritten after
+    the first release teaches us. The thirteen epics are those of the product's PRD.
+27. **Known gaps after adoption.** Asked whether a person may add a new known gap after a repository's first
+    adoption, of two offered: "Yes, with reason (Recommended)". Its line read: any time, with a reason and a date; the
+    list is printed on every run, and gaps older than 30 days are counted against the estate. The session that wrote
+    the PRD reads this as changing "the list of them only shrinks" under *Keeping it true*.
+28. **What stop rules 1 and 2 lead to.** Shown that the consequences of two accepted rules were written for a later
+    public offer, and rewritten: if the check is mostly noise, fix the pin rules before the next release; if packs do
+    not help in the proof, stop presenting packs as helpful knowledge (offer the check alone, or withdraw). Of two
+    offered: "Accept both (Recommended)".
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -319,3 +333,8 @@ installed product. It keeps no private copy of the tooling.
 - **2026-12-25, the name and the first offer.** A naming study and a press release with its hard questions were
   written and read by an independent session. The operator named the package and the command, put the first offer
   outside the estate with the first release, and accepted three stop rules (rulings 22 to 25).
+- **2026-12-25, completing the plan.** The operator asked: "what remains to complete all planning for knowledge packs -
+  I want to be a point when the reusable pattern is defined, and all the planning is complete for knowledge banks
+  product", and then: "we should try to learn, share, extend design, test systems from pyforge-pipeline-workbench ;
+  after all pyforge-knowledge-packs and pyforge-pipeline-workbench though independent reusable product all launch and
+  start in this one mono repo - within pyforge ecosystem ; and local-recipes". Rulings 26 to 28 followed.

@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: working backwards from its first release"
 template: prfaq
 label: "PRFAQ (Working Backwards)"
-version: 1.2.1
+version: 1.3.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -38,7 +38,7 @@ sources:
 > are later releases, and each answer below that touches one says so.
 >
 > The first product's test came before its PRD. This one comes after: the
-> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.4.2, and the operator has
+> [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md) is at version 1.5.0, and the operator has
 > ruled the channel (17), the harnesses (18 and 24), the first release (19), search (20), the two numbers (21), the
 > name (22), the first offer (23) and three stop rules (25). So this
 > document does not ask what to build. It asks whether the PRD's promise survives being said aloud to a stranger, and
@@ -130,11 +130,10 @@ those, every time. And it never tells you that what a pack says is right.
 
 That depends on the pins you choose. A pin held with the rule `equal` goes red every time your repository takes a new
 release of the library, patch releases too. A pin with the rule `floor` looks at the lowest version that your manifest
-allows, and goes red only when that rises above the version the pack was verified against; so it stays silent when
-your lock takes a newer version that breaks what the pack says. A difference that you accept for a
-reason can be written down as a known gap, with its date; whether new gaps may still be added once a repository is
-set up is not settled. If a check is red too often people stop reading it, so the project counts how many red
-results did lead to a change of text, and holds a third rule ready if that number is low.
+allows, and goes red only when that rises above the version the pack was verified against; so it stays silent when your
+lock takes a newer version that breaks what the pack says. A difference that you accept for a reason can be written
+down as a known gap, with its date, at any time (ruling 27). If a check is red too often people stop reading it, so the
+project counts how many red results did lead to a change of text, and holds a third rule ready if that number is low.
 
 **Which lock files does it read?**
 
@@ -334,7 +333,7 @@ operator has ruled the channel, the first release and the limits, so the first r
 
 *Ruled: the operator accepted all three, with their numbers (ruling 25). What each rule leads to was written for an
 offer after the third release. Ruling 23 moved the offer to the first release, so the last sentence of rules 1 and 2
-is reworded here, and that rewording is this document's and is not ruled.*
+was rewritten here, and the operator accepted both rewritten sentences (ruling 28).*
 
 1. **The check is noise.** Of the first ten red results on the estate's pull requests, or of all red results in the
    first three months if that is more, fewer than half led to a change of a snapshot's text. Then the pin rules are
@@ -353,12 +352,10 @@ is reworded here, and that rewording is this document's and is not ruled.*
 | Question | Who | By when |
 |---|---|---|
 | Is the name `pyforge-knowledge-packs` clear to use? No trademark register, domain or web page was searched, and a project named `pyforge` stands on PyPI | Operator | Before the first release |
-| Do the reworded last sentences of stop rules 1 and 2 stand? | Operator | Before the first measurement |
 | Will five teams that keep such notes say they want a red pull request? | Analyst | Before the first release |
 | Who runs the Copilot and Devin sessions, on whose accounts, and when? | Operator (ruling 18 says the operator, or someone the operator names; ruling 24 sets no day) | Not set |
 | Does the proof hold against a session that reads outside its copy? | Architect | The spine |
 | Which readers ship in the first release, and how does a general reader choose one row of a list? | Architect | The spine |
-| May a person add a known gap after a repository's first adoption? | Operator | Before the check is built |
 | Who is the second maintainer? | Operator | Before the first release |
 | Where does the public source stand after the cutover? | Operator | Before the root of record moves |
 
@@ -375,10 +372,7 @@ No person was present. These are the product manager's, and none is confirmed.
   and the customer FAQ state these as settled, and the PRD marks each as proposed.]
 - [ASSUMPTION: there is no paid edition. The Dream rules the licence, Apache-2.0, and says nothing of editions.]
   Press release.
-- [ASSUMPTION: a known gap may be written down at any time. The PRD carries that question to the operator.] Customer
-  FAQ.
-- [ASSUMPTION: five conversations is a proposed figure. The numbers of the stop rules are ruled (ruling 25); the
-  reworded last sentences of rules 1 and 2 are not.] Internal FAQ, verdict.
+- [ASSUMPTION: five conversations is a proposed figure.] Internal FAQ.
 - [ASSUMPTION: a second maintainer is needed. The PRD lists one maintainer as a risk and sets no such condition.]
   Verdict.
 - [ASSUMPTION: if a vendor's tool does the estate's job, the estate should use it.] Internal FAQ.
