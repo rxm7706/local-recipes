@@ -5,10 +5,10 @@ identity-only — README vs skill-brief, AGENTS.md vs Dream — pinned by frozen
 22.3 fixtures. This module is a different detector-family member: it compares
 live directory *occupancy* at two leftover-shelf-prone locations against the
 allow-list ``docs/MAP.md``'s own "Outside this map" table and Story 23.2's
-air-gap fold already established, so a shelf that was already cleared once
-(the five files now archived under ``archive/_bmad-output/`` — Story 23.5;
-the single air-gap how-to/explanation pair — Story 23.2) is caught if it
-regrows. Warn-only, fail-open — never a second PR gate.
+air-gap fold already established, so a shelf that was cleared once (the
+dated campaign notes at the ``_bmad-output/`` root — Story 23.5; the single
+air-gap how-to/explanation pair — Story 23.2) is caught if it regrows.
+Warn-only, fail-open — never a second PR gate.
 """
 
 from __future__ import annotations
@@ -23,56 +23,32 @@ __all__ = (
     "gather",
     "find_bmad_output_root_leftovers",
     "find_extra_airgap_docs",
-    "find_stale_archive_root_citations",
 )
 
 _CHECK_BMAD_OUTPUT_ROOT = "docs-shelf-bmad-output-root"
 _CHECK_AIRGAP_CLUSTER = "docs-shelf-airgap-cluster"
-_CHECK_STALE_ARCHIVE_CITATION = "docs-shelf-stale-archive-citation"
 _CHECK_CLEAN = "docs-shelf-occupancy"
 #: spec-pyforge-doctor:AD-15's ``<source>-unevaluable`` check (Story 56.4).
 _CHECK_UNEVALUABLE = f"{_CHECK_CLEAN}-unevaluable"
 _MAP_REL = "docs/MAP.md"
 
-# Story 23.5 archived these from `_bmad-output/` root; live docs must cite
-# `archive/_bmad-output/…`, never the pre-archive root path.
-_ARCHIVED_ROOT_FILENAMES = (
-    "CHARTER-ALIGNMENT-PLAN.md",
-    "DREAM-TRIAGE-2026-08-08.md",
-    "FLEET-READINESS-2026-08-08.md",
-    "FLEET-RUN-2026-07-30.md",
-    "POLICY_COMPOSITION_README.md",
-)
-_STALE_ARCHIVE_CITATION_RE = re.compile(
-    r"(?<!archive/)_bmad-output/(?:" + "|".join(re.escape(name) for name in _ARCHIVED_ROOT_FILENAMES) + r")"
-)
-
-# `_bmad-output/` root allow-list. docs/MAP.md's "Outside this map" table
-# names `_bmad-output/projects/*/{planning,implementation}-artifacts/` as the
-# only in-scope Tier 2/3 homes at this root; every other tracked entry
-# living directly at `_bmad-output/` root is one of these fixed artifacts.
-# The five dated campaign notes this root used to also carry
-# (CHARTER-ALIGNMENT-PLAN.md, DREAM-TRIAGE-2026-08-08.md,
-# FLEET-READINESS-2026-08-08.md, FLEET-RUN-2026-07-30.md,
-# POLICY_COMPOSITION_README.md) already moved to `archive/_bmad-output/`
-# (Story 23.5) — a NEW name appearing here is that shelf regrowing exactly
-# where it was already cleared.
+# `_bmad-output/` root allow-list: the planning store (Tier 2), each
+# station's project folder (Tier 3's home) and the fixed artifacts beside
+# them. A name that is not one of these — a dated campaign note above all —
+# is the shelf Story 23.5 cleared regrowing.
 _BMAD_OUTPUT_ROOT_ALLOWED_NAMES = frozenset(
     {
-        # Each station's project folder, Tier 3's home since the move to BMAD
-        # v7 (operator ruling 2026-12-07 (ae)).
+        # Each station's project folder, Tier 3's home (operator ruling
+        # 2026-12-07 (ae)).
         "projects",
         "PROJECTS.md",
         "brainstorming",
         "harness-profiles",
         "policy-defaults.toml",
-        "EXEMPLAR-STANDARD.md",
         # Doctor Story 83.8: the planning store, named by the store adapter
         # (never spelled here), and v7's backlog folder, which
         # `_bmad/method/scripts/tickets.py` reads beside the store as
-        # `{output_folder}/backlog`. The v6 per-worktree switch links
-        # (`planning-artifacts`, `implementation-artifacts`) retired with
-        # the move: one of them at the root is now a stray.
+        # `{output_folder}/backlog`.
         PurePosixPath(store.store_rel()).name,
         "backlog",
     }
@@ -153,37 +129,10 @@ def find_extra_airgap_docs(target: Path) -> tuple[Finding, ...]:
     return tuple(findings)
 
 
-def find_stale_archive_root_citations(target: Path) -> tuple[Finding, ...]:
-    """WARN on live docs that still cite the pre-archive `_bmad-output/` root."""
-    findings: list[Finding] = []
-    docs_root = target / "docs"
-    if not docs_root.is_dir():
-        return ()
-    for path in sorted(docs_root.rglob("*.md")):
-        try:
-            text = path.read_text(encoding="utf-8")
-        except OSError:
-            continue
-        if not _STALE_ARCHIVE_CITATION_RE.search(text):
-            continue
-        rel = path.relative_to(target).as_posix()
-        findings.append(
-            Finding(
-                source=Source.DOCS_SHELF_OCCUPANCY,
-                check=_CHECK_STALE_ARCHIVE_CITATION,
-                status=DoctorStatus.WARN,
-                message=(f"{rel} cites a pre-archive `_bmad-output/` root path — use archive/_bmad-output/…"),
-                evidence={"path": rel},
-            )
-        )
-    return tuple(findings)
-
-
 def _gather_all(target: Path) -> tuple[Finding, ...]:
     findings: list[Finding] = []
     findings.extend(find_bmad_output_root_leftovers(target))
     findings.extend(find_extra_airgap_docs(target))
-    findings.extend(find_stale_archive_root_citations(target))
     if findings:
         return tuple(findings)
     if not (target / _MAP_REL).is_file():

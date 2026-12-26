@@ -72,11 +72,9 @@ __all__ = (
 
 # === gather_chain_completeness ==============================================
 #
-# Ported from scripts/chain_completeness_check.py (Story 6.5) and moved to the
-# BMAD v7 ticket tree by doctor Story 83.2 (DOCTOR-CAP-57, DOCTOR-CAP-93). The
+# Over the ticket tree (doctor Story 83.2, DOCTOR-CAP-57, DOCTOR-CAP-93). The
 # nine initiatives are read together through the store adapter
-# (``sources/store.py``, doctor Story 83.1); nothing of the v6 store is read.
-# Each invariant keeps its check codes:
+# (``sources/store.py``, doctor Story 83.1). Each invariant and its check codes:
 #
 # * INV-A (``spec-not-decomposed``): every capability line of the nine
 #   initiative tickets (``- <PREFIX>-CAP-<n>: ...``) is covered. A cover names
@@ -87,10 +85,7 @@ __all__ = (
 #   requirement line is not judged on its own, and nothing is resolved through
 #   the capability id map (rulings 2026-12-07 (aj) and (be); the lead's
 #   decision (b) of 2026-12-12). The store keeps no per-Spec status, so every
-#   capability line is judged: the v6 exemptions by a Spec's ``status`` and
-#   ``DEFERRED_SPECS`` retire, and with them the three codes that read a
-#   Spec's status (``spec-status-missing``, ``delivered-spec-not-decomposed``,
-#   ``spec-status-roster-degraded``).
+#   capability line is judged.
 # * INV-B: every entry against its plan. An entry with no plan reads
 #   ``planned`` or ``backlog``; one that reads anything else has lost its plan
 #   (``story-without-ledger-key``). A plan core's reader joins to no entry is
@@ -303,7 +298,7 @@ def _check_chain_completeness(target: Path, board: dict[str, tuple[int, int]] | 
     of what it names). ``store.StoreUnavailable`` from the adapter's list of initiatives propagates.
 
     One initiative that cannot be read is one ``chain-completeness-unevaluable`` WARN and hides no other
-    initiative's findings (the v6 port's per-project isolation, kept). Its covers are then unread, so an INV-A
+    initiative's findings. Its covers are then unread, so an INV-A
     finding elsewhere says so: a capability only it covers reads as uncovered.
     """
     names = store.initiatives(target)
@@ -939,10 +934,8 @@ def _gather_chain_completeness(target: Path) -> tuple[Finding, ...]:
 
 # === gather_dashboard_drift (scope="repo", FR-7 reintroduction gate) ========
 #
-# Ported from scripts/dashboard_drift_check.py -- see that script's own module
-# docstring for the full three-way rationale (stale-done, missing-story,
-# twin-stale/twin-missing/twin-ahead) and why this check is LOCAL-ONLY: it
-# reads each project's gitignored Tier-3 `sprint-status.yaml`, invisible to CI.
+# The Guildhall generator, its data.js and the four dashboard pixi tasks stay
+# gone: a path or task that returns is a FAIL.
 
 _DRIFT_STORY_HEADING = re.compile(r"^###\s+Story\s+([0-9]+\.[0-9]+[a-z]?)\s*[:—-]")
 _DRIFT_DONE = frozenset({"done"})
@@ -1028,10 +1021,9 @@ def _load_foreign_module(path: Path, mod_name: str):
 # from it let any caller that handed ``gather(target)`` another tree run that
 # tree's Python with Doctor's privileges (DW-FU-6-5-9, Story 40.1). ``target``
 # still supplies every byte of DATA the audit reads -- the loader re-points the
-# script's ``REPO_ROOT`` / ``DREAMS_DIR`` / ``ARCHIVE_DREAMS_DIR`` /
-# ``_PIXI_TASKS`` at it (the script fixes the first three at import from the
-# checkout's own root, so a name missing from that list would silently read the
-# checkout's files) -- and with no checkout above Doctor the load raises
+# script's ``REPO_ROOT`` / ``DREAMS_DIR`` / ``_PIXI_TASKS`` at it (the script
+# fixes the first two at import from the checkout's own root, so a name missing
+# from that list would silently read the checkout's files) -- and with no checkout above Doctor the load raises
 # ``FileNotFoundError``, which ``_gather_chain_layers_audit`` reports as
 # ``chain-layers-audit-unevaluable``.
 
@@ -1050,8 +1042,6 @@ def _load_dashboard_generate(target: Path):
     gen.REPO_ROOT = root
     if hasattr(gen, "DREAMS_DIR"):
         gen.DREAMS_DIR = root / "docs" / "dreams"
-    if hasattr(gen, "ARCHIVE_DREAMS_DIR"):
-        gen.ARCHIVE_DREAMS_DIR = root / "archive" / "docs" / "dreams"
     if hasattr(gen, "_PIXI_TASKS"):
         gen._PIXI_TASKS = None
     return gen
@@ -1182,7 +1172,7 @@ def _gather_dashboard_drift(target: Path) -> tuple[Finding, ...]:
 # orchestration island beneath it (`_run_check_layout`, `_serve_layout_dir`,
 # `_check_layout_geometry`, `_layout_chip_rows`, `_suppress_close` and the ten
 # `_LAYOUT_*` probe constants) had NO live caller at all: `_run_check_layout`
-# was called by nothing, and everything else only by it. The same pass found a
+# had no caller, and everything else only by it. The same pass found a
 # second orphan island on the dashboard-drift side (`_check_dashboard_drift` ->
 # `_check_project_dashboard_drift` -> `_drift_epics_md_ids`, plus `_load_data_js`
 # and `_board_projects`), deleted with it -- 494 lines, zero behaviour change,

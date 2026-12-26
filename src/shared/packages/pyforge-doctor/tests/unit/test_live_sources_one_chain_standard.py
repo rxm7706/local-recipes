@@ -21,17 +21,6 @@ pytestmark = pytest.mark.live_tree
 
 _STANDARD = "one-chain-per-station/CHAIN-STANDARD.md"
 
-#: Names the page mentions as history, each with the section that mentions it. The first test below fails when the
-#: page names a path, skill or script that does not resolve and is not a row here, and when a row here resolves or
-#: has left the page.
-_HISTORY: dict[str, str] = {
-    "docs/specs/": "§§ 0 and 11: the legacy intake tier, retired",
-    "docs/dreams/archive/": "§ 11: folded into the one archive home",
-    "spec-archive/": "§ 11: folded into the one archive home",
-    "docs/dreams/foo.md": "§ 11: an example name of the structure-preserving move",
-    "archive/docs/dreams/foo.md": "§ 11: the same example's archived name",
-}
-
 _FENCE_RE = re.compile(r"^```[^\n]*\n(.*?)^```", re.M | re.S)
 _SPAN_RE = re.compile(r"`([^`]+)`")
 _PLACEHOLDER_RE = re.compile(r"<[^<>]*>")
@@ -75,8 +64,7 @@ def _ignored_by_git(root: Path, pattern: str) -> bool:
 
 def _path_exists(root: Path, word: str) -> bool:
     """A word that starts at a top-level entry is read from the root; any other name is one the planning store, the
-    docs, the scripts or the BMAD install holds. A name that ends in ``/`` is a folder. A file inside an
-    ``archive-v6/`` copy counts when the name says ``archive-v6``, and is skipped otherwise."""
+    docs, the scripts or the BMAD install holds. A name that ends in ``/`` is a folder."""
     pattern = word.rstrip("/")
     if pattern.startswith("/"):
         return False  # an absolute file name is no file of this checkout
@@ -92,7 +80,7 @@ def _path_exists(root: Path, word: str) -> bool:
         return False
     store = planning_store.store_root(root)
     return any(
-        _is_it(hit) and ("archive-v6" in word or "archive-v6" not in hit.relative_to(base).parts[:-1])
+        _is_it(hit)
         for base in (store, root / "docs", root / "scripts", root / "_bmad")
         for hit in base.glob(f"**/{pattern}")
     )
@@ -120,9 +108,7 @@ def _gone(root: Path, words: set[str]) -> set[str]:
 
 
 def test_each_path_skill_and_script_the_standard_names_exists() -> None:
-    gone = _gone(_live_root(), _words(_page()))
-    assert sorted(gone - set(_HISTORY)) == [], "the chain standard names what the tree does not hold"
-    assert sorted(set(_HISTORY) - gone) == [], "a history row the page no longer needs: remove it"
+    assert sorted(_gone(_live_root(), _words(_page()))) == [], "the chain standard names what the tree does not hold"
 
 
 @pytest.mark.parametrize(
@@ -131,11 +117,6 @@ def test_each_path_skill_and_script_the_standard_names_exists() -> None:
 )
 def test_a_planted_name_that_resolves_to_nothing_is_reported(name: str) -> None:
     assert _gone(_live_root(), _words(f"Probe: `{name}`")) == {name}
-
-
-def test_the_standard_names_no_v6_spec_skill_switch_script_or_prd_override() -> None:
-    page = _page()
-    assert [name for name in ("bmad-spec", "bmad-switch", "bmad-prd") if name in page] == []
 
 
 def test_the_drawn_planning_tree_is_the_tree_the_repository_holds() -> None:

@@ -28,7 +28,7 @@ Section index pages -- a ``README.md`` directly inside a quadrant directory
 -- are exempt from ``unmapped``; deeper ``README.md`` files (e.g.
 ``docs/reference/sync-jira-github-workflow-templates/README.md``) still
 count. Links whose ``../`` escapes ``docs/`` are ignored: the map may point
-at ``README.md`` / ``AGENTS.md`` / archive paths, which are not its
+at ``README.md`` or ``AGENTS.md``, which are not its
 responsibility to keep alive. When every class is quiet one ``OK`` finding
 carries ``mapped_count``, ``sections_count``, and ``unnamed_top_level``.
 """
@@ -64,7 +64,6 @@ _INFRASTRUCTURE_DIRS = frozenset(
         "_bmad",
         "_bmad-output",
         "_skf-learn",
-        "archive",
         "conf",
         "evals",
         "helm",

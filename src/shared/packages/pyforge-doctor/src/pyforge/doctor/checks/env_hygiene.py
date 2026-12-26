@@ -184,8 +184,7 @@ _PRUNED_DIR_NAMES = frozenset(
         "build",
         "dist",
         ".eggs",
-        # Historical / vendored corpora (spec-surface allowlist: discarded material)
-        "archive",
+        # Vendored corpora (spec-surface allowlist: discarded material)
         "_skf-learn",
         # Tool caches and env matrices -- no source of any kind
         ".tox",
