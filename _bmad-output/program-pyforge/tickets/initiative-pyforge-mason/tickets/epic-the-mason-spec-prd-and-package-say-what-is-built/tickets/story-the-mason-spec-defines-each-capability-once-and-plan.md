@@ -362,3 +362,6 @@ So that a reader and a detector see the same 37 capabilities, and none reads shi
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-59` (FR-59), `MASON-CAP-9`, `MASON-CAP-10`, `MASON-CAP-11`, `MASON-CAP-12`.

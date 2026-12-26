@@ -27,7 +27,7 @@ A dispatch launches `bmad-agent-dev` in auto mode and lands a Story as it does t
 - MARSHL-CAP-47: Marshal shall provide a `.cursor/rules/*.mdc` file per BMAD skill, or one generated router, derived mechanically from each skill's `SKILL.md` (retired 2026-12-23)
 - MARSHL-CAP-44: Every live caller shall lead with the live skill id, `bmad-agent-dev`, with history glossed and never rewritten
 - MARSHL-CAP-159: Marshal shall let an operator launch exactly one story on a station as a fresh, worktree-isolated `bmad-agent-dev` session under marshal governance
-- MARSHL-CAP-309: From the cutover to BMAD v7, marshal shall launch no bmad-loop run
+- MARSHL-CAP-309: Marshal shall launch no bmad-loop run
 - MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
 - MARSHL-REQ-260 (FR-260): Marshal shall give each behaviour it added by editing the build skill's files one named home, an override or a gate ← MARSHL-CAP-310
 - MARSHL-REQ-266 (FR-266): The build harness shall launch `bmad-agent-dev` in auto mode and read the Story's status from its plan or result file ← MARSHL-CAP-313

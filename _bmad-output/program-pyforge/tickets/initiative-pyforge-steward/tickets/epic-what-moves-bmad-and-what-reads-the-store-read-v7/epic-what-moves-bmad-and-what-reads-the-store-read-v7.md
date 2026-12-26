@@ -2,7 +2,7 @@
 type: epic
 title: "What moves BMAD and what reads the store read v7, and the way back is proved (spec-pyforge-steward CAP-191, CAP-194, CAP-195, CAP-196, CAP-197, CAP-198 and CAP-199)"
 parent: initiative-pyforge-steward
-covers: [STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-13, STEWRD-CAP-14, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-18, STEWRD-CAP-146, STEWRD-CAP-152, STEWRD-CAP-159, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-187, STEWRD-CAP-191, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-REQ-67, STEWRD-REQ-14, STEWRD-REQ-15, STEWRD-REQ-69, STEWRD-REQ-64, STEWRD-REQ-68, STEWRD-REQ-70, STEWRD-REQ-71, STEWRD-REQ-72]
+covers: [STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-13, STEWRD-CAP-14, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-18, STEWRD-CAP-146, STEWRD-CAP-159, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-191, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-REQ-67, STEWRD-REQ-14, STEWRD-REQ-15, STEWRD-REQ-69, STEWRD-REQ-64, STEWRD-REQ-68, STEWRD-REQ-70, STEWRD-REQ-71, STEWRD-REQ-72]
 sources: []
 companions: []
 after: []
@@ -47,16 +47,15 @@ Minted 2026-12-06 with Epic 164, from the same Dream entry and the same Spec pas
 - STEWRD-CAP-17: Deliberate shim retirement (`--no-shims`)
 - STEWRD-CAP-18: one-command module provisioning
 - STEWRD-CAP-146: one query engine over every station's tracked ledger
-- STEWRD-CAP-152: no station code assumes the `local-recipes` environment at runtime
 - STEWRD-CAP-159: the preflight answers in under a minute
 - STEWRD-CAP-165: the protected refs are declared once, the live rulesets are proven to match, and no session deletes what would orphan commits
 - STEWRD-CAP-167: the estate's library and BMAD pins move on one policy-driven, measured, repeatable path
-- STEWRD-CAP-187: nothing the estate runs invokes the `local-recipes` environment
 - STEWRD-CAP-191: the installed BMAD skills are what a tracked lock says
 - STEWRD-CAP-193: Skill Forge runs beside v7, and a station skill still validates
 - STEWRD-CAP-194: the planning store is one tracked program tree, converted by a tracked script
 - STEWRD-CAP-195: every capability keeps an id that resolves, through the fold
 - STEWRD-CAP-196: a BMAD move on v7 is a change of pinned refs, judged before and after
+- STEWRD-CAP-197: The pixi task `canonical-names-check` shall fail on each tracked file that holds a term `docs/governance/canonical-names.toml` rules out.
 - STEWRD-CAP-198: the Frames, the foundry seed and the capability ledger name what the v7 store holds
 - STEWRD-CAP-199: the cutover has an order, and the way back is run before it is needed
 - STEWRD-REQ-67 (FR-68): Steward shall keep every station's plan and status in one tracked program tree, `_bmad-output/program-pyforge/`, converted by a tracked script. ← STEWRD-CAP-194
@@ -65,12 +64,13 @@ Minted 2026-12-06 with Epic 164, from the same Dream entry and the same Spec pas
 - STEWRD-REQ-69 (FR-70): A BMAD move on v7 shall be one reviewed change of the module set's pinned refs, judged before and after it lands. ← STEWRD-CAP-196
 - STEWRD-REQ-64 (FR-65): A tracked lock shall name every installed BMAD skill, its source and its ref, the Skills CLI installing exactly that set. ← STEWRD-CAP-191
 - STEWRD-REQ-68 (FR-69): Every capability shall keep an id, its Spec's prefix and number, that resolves in every form the estate cited it by before the move. ← STEWRD-CAP-195
+- STEWRD-REQ-70 (FR-71): No tracked file shall hold a term that `docs/governance/canonical-names.toml` rules out, outside that term's exempt paths. ← STEWRD-CAP-197
 - STEWRD-REQ-71 (FR-72): The Frames, the foundry seed and the capability ledger shall name what the v7 store holds, every pointer resolving after the move. ← STEWRD-CAP-198
 - STEWRD-REQ-72 (FR-73): Steward shall give the cutover one tracked runbook that orders the merge and runs the way back before it is needed. ← STEWRD-CAP-199
 
 ## Done when
 
-- Every story of this epic is done and requirements STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-13, STEWRD-CAP-14, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-18, STEWRD-CAP-146, STEWRD-CAP-152, STEWRD-CAP-159, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-187, STEWRD-CAP-191, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199 hold.
+- Every story of this epic is done and requirements STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-13, STEWRD-CAP-14, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-18, STEWRD-CAP-146, STEWRD-CAP-159, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-191, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199 hold.
 
 ## References
 

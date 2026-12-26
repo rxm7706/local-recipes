@@ -214,3 +214,6 @@ lands a CFE `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyf
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

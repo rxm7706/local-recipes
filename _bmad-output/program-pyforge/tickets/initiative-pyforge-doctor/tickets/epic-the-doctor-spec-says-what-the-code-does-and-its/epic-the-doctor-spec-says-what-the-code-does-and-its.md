@@ -51,8 +51,9 @@ Minted 2026-11-10 from the station Dream's entry of the same date and the operat
 - DOCTOR-CAP-47: Doctor's promotion pipeline shall cover entries that carry a `DW-*` id in Tier-3 but have no tracked twin, using that id verbatim.
 - DOCTOR-CAP-48: The repository's documentation shall state each fact useful to an operator once under `docs/`, with `AGENTS.md`, `CLAUDE.md`, `README.md` and `SKILL.md` pointing at it.
 - DOCTOR-CAP-49: The docs consolidation shall move each unique operational step of the marshal and package guides into existing tutorial, how-to or explanation files (closed campaign).
-- DOCTOR-CAP-50: Doctor shall keep no legacy intake-spec tier, retired 2026-10-10 once its last files moved to `archive/` or to their owning Spec.
+- DOCTOR-CAP-50: Doctor shall keep no intake-spec tier beside the ticket tree.
 - DOCTOR-CAP-51: Intake shall route by `docs/intake/README.md` and mint no Dream YAML onto gist dumps (closed campaign).
+- DOCTOR-CAP-52: Each inbound link to the five planning files that moved shall resolve (retired, campaign closed).
 - DOCTOR-CAP-53: The repository shall track no `docs/dashboard/kedro-viz/`, the board being published as the workflow artifact `kedro-viz-export` (retired 2026-10-15).
 - DOCTOR-CAP-54: A new Doctor source shall flag a leftover-shelf file that is neither on the MAP, nor intake-routed, nor archived, nor a named exception, warn-only.
 - DOCTOR-CAP-55: Doctor's catalog shall answer, for one document, catalogued and specced, catalogued but unbuilt, or new (closed campaign).

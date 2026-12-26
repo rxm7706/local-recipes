@@ -16,3 +16,7 @@ The build session left this file with its frontmatter only. These rows were read
 ## Review
 
 Reviewed on 2026-12-23 by an independent session: two major findings (the snapshot's first line sent agents to section 12, whose rows named the two Build skills; `agents-md-on-trigger.md` never named section 17) and they are fixed above. This build did not mark `done`. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).
+
+## Covers
+
+The entry covers `SCRIBE-CAP-44`.

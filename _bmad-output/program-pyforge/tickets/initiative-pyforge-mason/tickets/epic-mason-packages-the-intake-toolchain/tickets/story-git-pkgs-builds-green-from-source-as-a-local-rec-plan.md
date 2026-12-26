@@ -227,3 +227,6 @@ build; the story's `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry;
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

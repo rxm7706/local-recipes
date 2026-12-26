@@ -2,8 +2,8 @@
 type: initiative
 title: "pyforge-mason"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, ../../briefs/brief-pyforge-mason-2026-07-25/brief.md, ../../briefs/brief-pyforge-mason-2026-07-25/addendum.md, ../../prds/prd-pyforge-mason-2026-07-25/review-adversarial.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, ../../prds/prd-pyforge-mason-2026-07-25/prd.md, ../../architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/brief-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-pyforge-mason-2026-07-25/addendum.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/review-adversarial.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/campaign-state.yaml, _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/capabilities-pyforge-mason/capabilities-pyforge-mason.md]
 after: []
 status: in-progress
 risk: low
@@ -12,7 +12,7 @@ surface:
 owner-dream:
   pyforge-mason: docs/dreams/pyforge-mason.md
 covers-dreams:
-  pyforge-mason: [docs/dreams/pyforge-mason.md, archive/docs/dreams/packaging-factory.md, archive/docs/dreams/conda-forge-expert-rebuild.md, archive/docs/dreams/copilot-cli-packaging.md, archive/docs/dreams/db-gpt-packaging.md, archive/docs/dreams/django-accelerator-framework.md, archive/docs/dreams/fleet-stewardship.md, archive/docs/dreams/machine-checked-recipe-knowledge.md, archive/docs/dreams/miniforge-installer.md, archive/docs/dreams/pixi-container-image.md, archive/docs/dreams/presenton-pixi-image.md, archive/docs/dreams/pyforge-mason-recipe-validator.md, archive/docs/dreams/reusable-cicd-workflows.md]
+  pyforge-mason: [docs/dreams/pyforge-mason.md]
 ---
 
 # pyforge-mason

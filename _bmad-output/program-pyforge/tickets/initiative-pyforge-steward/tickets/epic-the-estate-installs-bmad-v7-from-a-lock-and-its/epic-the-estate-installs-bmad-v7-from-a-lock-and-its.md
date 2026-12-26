@@ -2,7 +2,7 @@
 type: epic
 title: "The estate installs BMAD v7 from a lock, and its planning store is one program tree (spec-pyforge-steward CAP-191, CAP-192, CAP-193, CAP-194, CAP-195, CAP-196 and CAP-199)"
 parent: initiative-pyforge-steward
-covers: [STEWRD-CAP-11, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-153, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-CAP-200, STEWRD-REQ-64, STEWRD-REQ-65, STEWRD-REQ-66, STEWRD-REQ-67, STEWRD-REQ-68, STEWRD-REQ-69, STEWRD-REQ-72]
+covers: [STEWRD-CAP-15, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199, STEWRD-CAP-200, STEWRD-REQ-64, STEWRD-REQ-65, STEWRD-REQ-66, STEWRD-REQ-67, STEWRD-REQ-68, STEWRD-REQ-69, STEWRD-REQ-72]
 sources: []
 companions: []
 after: []
@@ -39,9 +39,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 
 ## Requirements
 
-- STEWRD-CAP-11: After apply, the BMAD upgrade shall detect clobbered repo-custom surfaces, and on v7 fail by name instead of re-applying.
 - STEWRD-CAP-15: The BMAD apply shall lay Skill Forge's skill folders under `.agents/skills/` from its module-set row, as it lays every other module's.
-- STEWRD-CAP-16: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts (retired 2026-12-12).
 - STEWRD-CAP-26: One `bmad-suite` conda metapackage and canonical manifest shall install every active channel product at upstream-aligned pins.
 - STEWRD-CAP-40: `recipes/bmad-suite/suite-members.yaml` shall list every channel product by conda name, marking `deprecated: true` the packages removed from SelfExplainML.
 - STEWRD-CAP-41: `recipes/bmad-suite/recipe.yaml` shall be a `noarch: generic` metapackage whose `requirements.run` pins each active manifest member at `>=` the resolved upstream version.
@@ -50,7 +48,6 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 - STEWRD-CAP-124: `bmad-module-template` shall be an authoring tool, never an installed skill.
 - STEWRD-CAP-146: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the tracked ledgers of all eight stations.
 - STEWRD-CAP-151: `pixi.toml` shall declare `pyforge-foundry-full` as the union of every PyForge feature, so the fleet's whole dependency closure is one locked artifact.
-- STEWRD-CAP-153: Lint and types shall gate the ten `pyforge-*` packages, locally and on the runners alike, through `[tool.ruff]` and `[tool.mypy]` on py314 targets.
 - STEWRD-CAP-165: Steward shall declare the protected refs once in `guild-roster.json`, prove the live rulesets match them, and let no session delete what would orphan commits.
 - STEWRD-CAP-167: `docs/governance/pin-policy.yaml` shall declare every held package once, so the estate's library and BMAD pins move on one policy-driven, measured, repeatable path.
 - STEWRD-CAP-175: Every pytest lane the preflight and CI run shall go under `pytest-xdist` where its tests allow, the serial remainder running alone after it.
@@ -60,14 +57,14 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 - STEWRD-CAP-192: `_bmad/config.toml` shall be what v7 setup writes from one tracked answers file, `docs/governance/bmad-setup-answers.toml`, holding the five answers of ruling (i).
 - STEWRD-CAP-193: Skill Forge shall keep working on a v7 tree as a row of the module set, each station skill still validating.
 - STEWRD-CAP-194: The estate's planning store shall be one tracked program tree, `_bmad-output/program-pyforge/`, with nine initiatives, converted by a tracked script.
-- STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
+- STEWRD-CAP-195: Every capability shall keep an id, its Spec's prefix and number, that resolves to a requirement line of its initiative ticket.
 - STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and `bmad-method` >=7.3.0,<8 in one reviewed change, never by an installer choosing versions.
+- STEWRD-CAP-197: The pixi task `canonical-names-check` shall fail on each tracked file that holds a term `docs/governance/canonical-names.toml` rules out.
 - STEWRD-CAP-198: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9).
 - STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - DOCTOR-CAP-18: Doctor shall render a capability's `verified:` line beside the capability and report a `shipped` or `realized` capability that carries none.
 - DOCTOR-CAP-88: Doctor's `spec-surface` source shall report each Spec `surface:` glob that matches nothing as a `stale-surface` warning naming the Spec and the glob.
-- MARSHL-CAP-310: Marshal shall give each behaviour it added by editing the build skill's files one named home, because no local edit survives a v7 install
 - STEWRD-REQ-64 (FR-65): A tracked lock shall name every installed BMAD skill, its source and its ref, the Skills CLI installing exactly that set. ← STEWRD-CAP-191
 - STEWRD-REQ-65 (FR-66): Steward shall take v7 setup's five answers, the cleaned `_bmad/` and every override from tracked files, so running setup again yields the same `_bmad/`. ← STEWRD-CAP-192
 - STEWRD-REQ-66 (FR-67): Skill Forge's skills shall equal what its module-set row pins beside v7, so each station skill still validates. ← STEWRD-CAP-193
@@ -78,7 +75,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 
 ## Done when
 
-- Every story of this epic is done and requirements STEWRD-CAP-11, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-153, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199 hold.
+- Every story of this epic is done and requirements STEWRD-CAP-15, STEWRD-CAP-26, STEWRD-CAP-40, STEWRD-CAP-41, STEWRD-CAP-104, STEWRD-CAP-117, STEWRD-CAP-124, STEWRD-CAP-146, STEWRD-CAP-151, STEWRD-CAP-165, STEWRD-CAP-167, STEWRD-CAP-175, STEWRD-CAP-181, STEWRD-CAP-189, STEWRD-CAP-191, STEWRD-CAP-192, STEWRD-CAP-193, STEWRD-CAP-194, STEWRD-CAP-195, STEWRD-CAP-196, STEWRD-CAP-197, STEWRD-CAP-198, STEWRD-CAP-199 hold.
 
 ## References
 
@@ -86,3 +83,4 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Steward's pa
 
 ## Notes
 
+- Parked: STEWRD-CAP-192, STEWRD-REQ-65 — both are built, in `docs/governance/bmad-setup-answers.toml` and the committed `_bmad/`; no Story of this epic holds them.

@@ -135,3 +135,6 @@ discovery, `--platform` repeatable, the engine's name and version in the output)
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-51` (FR-51).

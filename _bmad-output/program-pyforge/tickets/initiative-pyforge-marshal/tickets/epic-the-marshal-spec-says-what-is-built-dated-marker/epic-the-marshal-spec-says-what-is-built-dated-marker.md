@@ -42,7 +42,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date, *The Spec say
 - MARSHL-CAP-227: No read of run state from a home directory shall remain in the fleet outside the publisher
 - MARSHL-CAP-23: Marshal shall enforce the thin-wrapper property mechanically
 - MARSHL-REQ-148 (FR-126): Marshal shall give seed failures distinct, documented non-zero exit codes per failure mode: conformance, precondition and internal error ← MARSHL-CAP-13
-- MARSHL-REQ-158 (FR-136): Marshal shall trigger ledger promotion mechanically at landing ← MARSHL-CAP-229
+- MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
 - MARSHL-REQ-177 (FR-155): A check shall fail when a capability is present in one of the CLI and the tool surface and absent from the other ← MARSHL-CAP-23
 - MARSHL-REQ-246 (FR-246): Marshal's Spec folder shall carry a `contract.md` that lists every CLI verb path and every `marshal-mcp` tool, kept complete by the suite ← MARSHL-CAP-304
 - MARSHL-REQ-247 (FR-247): Marshal's suite shall have a package half that reads nothing in the repository outside the package, and a live-tree half ← MARSHL-CAP-305

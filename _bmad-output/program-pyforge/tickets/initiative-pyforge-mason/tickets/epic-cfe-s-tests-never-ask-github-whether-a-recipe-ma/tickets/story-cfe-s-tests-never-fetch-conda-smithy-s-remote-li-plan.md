@@ -217,3 +217,6 @@ vendored copy of `cf_tick_schema.json`, in the pytest process and in the conda-s
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-56` (FR-56).

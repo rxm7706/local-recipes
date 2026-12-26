@@ -211,3 +211,6 @@ Added the `tea-test-review` pixi task. Re-derived the pixi.toml-governing blanke
 
 ## Criteria (Story 46.3)
 
+## Covers
+
+The entry covers `STEWRD-CAP-31`, `STEWRD-CAP-33`.

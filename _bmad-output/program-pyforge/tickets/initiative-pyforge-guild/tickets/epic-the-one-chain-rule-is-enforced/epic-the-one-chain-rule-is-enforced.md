@@ -32,7 +32,7 @@ Each station keeps one chain: a new folder needs an exemption, a requirement cit
 - CHNSTN-CAP-8: The marshal fold shall execute CHNSTN-CAP-3 on `pyforge-marshal`: 58 Spec folders to 1, 55 Dreams to 1, PRD re-derived.
 - CHNSTN-CAP-9: `CHAIN-STANDARD.md` shall hold the fleet's terms, each defined once, with their hierarchy, relations, sequence and the fold-PR checklist.
 - CHNSTN-CAP-10: Any agent shall keep one chain per station by three verbs: lock, exemption and mop.
-- CHNSTN-CAP-11: Each fold shall move what the fleet retires to `archive/<original path>`, preserving structure and deleting nothing.
+- CHNSTN-CAP-11: Each fold shall prove that a folded Dream's whole body is in its station Dream before the Dream leaves `docs/dreams/` (retired 2026-12-26).
 
 ## Done when
 

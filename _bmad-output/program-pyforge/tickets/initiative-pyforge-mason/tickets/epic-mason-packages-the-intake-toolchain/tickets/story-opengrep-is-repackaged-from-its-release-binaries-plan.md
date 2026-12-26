@@ -242,3 +242,6 @@ the recipe stays local; the story's `retro(cfe):` commit lands a CFE `CHANGELOG.
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

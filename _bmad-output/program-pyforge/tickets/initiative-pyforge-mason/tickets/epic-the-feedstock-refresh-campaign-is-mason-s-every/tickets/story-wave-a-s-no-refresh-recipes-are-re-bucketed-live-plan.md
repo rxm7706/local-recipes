@@ -718,3 +718,6 @@ the `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry (shared with St
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-57` (FR-57).

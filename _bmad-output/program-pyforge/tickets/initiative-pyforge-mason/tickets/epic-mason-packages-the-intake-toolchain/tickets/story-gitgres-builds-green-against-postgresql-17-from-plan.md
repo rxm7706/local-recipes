@@ -231,3 +231,6 @@ sees `gitgres-backend` print its usage
 
 ## Covers
 
+## Covers
+
+The entry covers `MASON-REQ-53` (FR-53).

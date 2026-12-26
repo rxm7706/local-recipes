@@ -27,8 +27,8 @@ retired Design verbs (herald Epic 67, the same PR). **HARD boundaries:**
 ## Requirements
 
 - SCRIBE-CAP-27: The session contract reaches every harness from one file
-- SCRIBE-CAP-37: The Sentinel evidence is repatriated
-- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes ← SCRIBE-CAP-37
+- SCRIBE-CAP-37: The repository holds the Sentinel evidence
+- SCRIBE-REQ-23 (FR-56): The repository shall hold the Sentinel evidence, not a service that closes (retired 2026-12-26) ← SCRIBE-CAP-37
 
 ## Done when
 

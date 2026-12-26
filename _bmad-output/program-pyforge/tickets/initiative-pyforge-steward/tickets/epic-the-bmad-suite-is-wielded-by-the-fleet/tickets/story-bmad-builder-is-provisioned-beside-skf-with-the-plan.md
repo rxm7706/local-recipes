@@ -216,3 +216,6 @@ Status: done
 
 ## Criteria (Story 46.4)
 
+## Covers
+
+The entry covers `STEWRD-CAP-31`.

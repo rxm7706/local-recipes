@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-herald"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md, ../../../../../../docs/dreams/pyforge-herald.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md, docs/dreams/pyforge-herald.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/artifact-tracking-matrix.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/workflow-stages.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/six-act-framework.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/station-roster.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/bridge-protocol.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epic-structure.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/infographic-standard.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/capabilities-pyforge-herald/capabilities-pyforge-herald.md]
 after: []
 status: in-progress
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-herald: docs/dreams/pyforge-herald.md
 covers-dreams:
-  pyforge-herald: [archive/docs/dreams/deck-family-currency.md, archive/docs/dreams/deck-family-lockstep.md, archive/docs/dreams/deck-visual-qa.md, archive/docs/dreams/design-sync-loop.md, archive/docs/dreams/herald-moments-2-4-live-backend.md, archive/docs/dreams/herald-moments-2-4-missing-surface.md, archive/docs/dreams/herald-pitch.md, archive/docs/dreams/pptx-custom-shapes.md, archive/docs/dreams/pptx-deck-generation.md, docs/dreams/pyforge-herald.md, archive/docs/dreams/pyforge-pages.md]
+  pyforge-herald: [docs/dreams/pyforge-herald.md]
 ---
 
 # pyforge-herald
@@ -101,6 +101,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-1: An operator shall turn a Dream into a designed deck in the repository, every deck source tracked under `presentations/<slug>/`.
 - HERALD-CAP-2: Herald shall announce what shipped from the ticket tree and the run journals, never hand-written, so every release notable traces to its story.
 - HERALD-CAP-3: Herald shall draw every surface it produces, decks, infographics and the Guildhall, on one design vocabulary, so a reader recognizes the factory's work across formats.
+- HERALD-CAP-4: Herald shall carry deck edits between a hosted design service and the repository with `deck seed`, `pull`, `push`, `watch` and `status` (retired 2026-11-28).
 - HERALD-CAP-5: Herald shall generate editable PowerPoint from Markdown sources without sacrificing manual refinement.
 - HERALD-CAP-6: Herald shall extract narration scripts from decks and feed them into a video production pipeline (retired 2026-11-10).
 - HERALD-CAP-7: Herald shall apply one visual language, the Modernist design system, across all PyForge surfaces: decks, dashboards, docs, exports and videos.
@@ -120,6 +121,7 @@ Herald's Four Moments of Proclamation framework guides all factory communication
 - HERALD-CAP-21: Herald shall refresh every marked surface of a deck together with `deck-facts <slug> --refresh`, so one ledger move updates all of them.
 - HERALD-CAP-22: Herald shall keep the Standard export set current in every format, regenerating both PPTX only when an input hash changed.
 - HERALD-CAP-23: Herald shall count the deck family from what `presentations/` holds, where it is shown, and never type it.
+- HERALD-CAP-24: Herald shall put at least one deck through a visual pass in the hosted design service and return it through a byte-exact pull (retired 2026-11-28).
 - HERALD-CAP-25: The `mcp_transport` module shall import the streamable-HTTP client symbol that the pinned `mcp` SDK exports, with herald's `mcp` floor matching the pin (retired 2026-11-28).
 - HERALD-CAP-26: Herald shall provide a headless-render-to-PNG step, callable after any deck build, that screenshots every slide at its native 1920×1080 frame.
 - HERALD-CAP-27: Herald shall flag slides that ship with unfilled image slots, catching both the `<image-slot>` source and the dashed `.image-slot` spellings.

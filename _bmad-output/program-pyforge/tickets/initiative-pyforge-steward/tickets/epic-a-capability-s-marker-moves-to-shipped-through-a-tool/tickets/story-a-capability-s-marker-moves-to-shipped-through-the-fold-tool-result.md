@@ -141,3 +141,7 @@ Two rounds by one independent reviewer, who did not build the Story. The reports
 ## Follow-ups
 
 - `steward cutover plan --check` judges a `ready` marker against the covering Stories and says nothing of a `shipped` one with a covering Story that is not done. On 2026-12-24 fifteen capabilities read so, each marked before that day, STEWRD-CAP-1 and MARSHL-CAP-306 among them (`src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py:603`). Whether a Story minted later than the marker reopens its capability has to be decided first. Severity: low.
+
+## Covers
+
+The entry covers `STEWRD-REQ-86` (FR-87).

@@ -28,7 +28,7 @@ A capability minted after the fold gets its id-map row from the fold script, so 
 
 ## Requirements
 
-- STEWRD-CAP-201: A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line.
+- STEWRD-CAP-201: A newly minted capability shall have an id that resolves, `scripts/capability_id_map.py --append-row` writing its id-map row from its initiative's capability line.
 
 ## Done when
 

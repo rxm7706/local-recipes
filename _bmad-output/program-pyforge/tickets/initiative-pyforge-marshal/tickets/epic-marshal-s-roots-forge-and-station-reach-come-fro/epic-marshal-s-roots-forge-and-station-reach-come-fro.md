@@ -33,7 +33,7 @@ Minted 2026-11-10 from the station Dream's entry of the same date and ruling 2 o
 ## Requirements
 
 - CUTOVR-CAP-8: The root-of-record flag is the writer lock.
-- MARSHL-REQ-158 (FR-136): Marshal shall trigger ledger promotion mechanically at landing ← MARSHL-CAP-229
+- MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
 - MARSHL-REQ-249 (FR-249): A read of the loop home or of a run-state file outside the publisher shall fail marshal's suite unless the line is tagged ← MARSHL-CAP-227
 - MARSHL-REQ-248 (FR-248): The dispatch landing shall read Doctor's spec-surface verdict from Doctor's own command output, never by import ← MARSHL-CAP-261
 - MARSHL-REQ-148 (FR-126): Marshal shall give seed failures distinct, documented non-zero exit codes per failure mode: conformance, precondition and internal error ← MARSHL-CAP-13

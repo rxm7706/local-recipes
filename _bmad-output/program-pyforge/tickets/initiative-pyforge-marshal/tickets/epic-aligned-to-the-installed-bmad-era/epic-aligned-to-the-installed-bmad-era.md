@@ -2,7 +2,7 @@
 type: epic
 title: "Aligned to the installed BMAD era"
 parent: initiative-pyforge-marshal
-covers: [MARSHL-CAP-39, MARSHL-CAP-33, MARSHL-CAP-34, MARSHL-CAP-35, MARSHL-CAP-36, MARSHL-CAP-38]
+covers: [MARSHL-CAP-39, MARSHL-CAP-33, MARSHL-CAP-34, MARSHL-CAP-36, MARSHL-CAP-38, MARSHL-CAP-43]
 sources: []
 companions: []
 after: []
@@ -31,10 +31,11 @@ Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 
 - MARSHL-CAP-34: `.claude/skills/bmad-loop-{setup,resolve,sweep}` shall match the installed package's canon in `bmad_loop/data/skills/`
 - MARSHL-CAP-36: Marshal shall make the five bmad-loop 0.10 and 0.11 knobs governable through the AD-16 defaults-to-flags chain
 - MARSHL-CAP-38: Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay
+- MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
 
 ## Done when
 
-- Every story of this epic is done and requirements MARSHL-CAP-39 hold.
+- Every story of this epic is done and requirements MARSHL-CAP-39, MARSHL-CAP-43 hold.
 
 ## References
 

@@ -2,7 +2,7 @@
 type: initiative
 title: "pyforge-atlas"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, ../../../../../../docs/dreams/pyforge-atlas.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md, docs/dreams/pyforge-atlas.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/signals.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/constitution-provenance.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-sources.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tier-taxonomy.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/complete-export-contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/capabilities-pyforge-atlas/capabilities-pyforge-atlas.md]
 after: []
 status: in-progress
@@ -14,7 +14,7 @@ surface-drift-exclude:
 owner-dream:
   pyforge-atlas: docs/dreams/pyforge-atlas.md
 covers-dreams:
-  pyforge-atlas: [docs/dreams/pyforge-atlas.md, archive/docs/dreams/artifactory-download-intelligence.md, archive/docs/dreams/atlas-kedro-catalog-expansion.md, archive/docs/dreams/atlas-query-dashboards.md, archive/docs/dreams/conda-forge-packaging-inventory-operations.md, archive/docs/dreams/enterprise-data-models-and-apis.md, archive/docs/dreams/kedro-org-tooling-adoption.md, archive/docs/dreams/microsoft-org-sweep.md, archive/docs/dreams/pyforge-atlas-intelligence-platform.md, archive/docs/dreams/unity-data-stack.md, archive/docs/dreams/upstream-discovery.md, archive/docs/dreams/wagtail-corporate-brain.md, archive/docs/dreams/wasm-analytics-stack.md]
+  pyforge-atlas: [docs/dreams/pyforge-atlas.md]
 ---
 
 # pyforge-atlas
