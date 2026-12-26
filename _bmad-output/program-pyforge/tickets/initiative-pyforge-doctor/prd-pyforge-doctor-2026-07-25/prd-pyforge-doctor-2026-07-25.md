@@ -91,7 +91,9 @@ starts, `doctor monitor` for the weekly pulse, `doctor diagnose --prescribe` whe
 something specific needs triage. Doctor adds almost no new detection capability in v1
 — one new check category (credential/environment hygiene) — its value is integration
 completeness and ranking quality: turning scattered, unranked signal into one
-trusted, explainable worklist.
+trusted, explainable worklist. If it succeeds, "run `doctor check` first" becomes as
+automatic here as `brew doctor` is for a broken Homebrew install, and Marshal (the
+bmad-loop orchestrator) runs it unprompted before every factory run.
 
 ## 2. Target User
 

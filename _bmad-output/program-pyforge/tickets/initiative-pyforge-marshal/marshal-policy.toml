@@ -1314,6 +1314,7 @@ args = []
 #                                       # an [adapter] or [adapter.review] baseline a tier can still fall to (Story
 #                                       # 113.16), and a dispatch's launch model. So claude-fable-5-1 refuses on marshal
 #                                       # (its frontier tier) and renders on the seven others.
+#                                       # model a marshal factory loop session can run on (Story 113.17), so this
 #   reviewers.readiness = ["implementation-readiness"]   # optional; defaults per stage
 #   standards.mint = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md"]  # optional
 #   artifact_dir = "implementation-artifacts/egm"        # optional

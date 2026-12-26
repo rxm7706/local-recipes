@@ -3790,13 +3790,18 @@ word.
 
 An operator can move BMAD by one reviewed change to the module set's refs and the `bmad-method` pin, and have it
 judged before and after it lands. The pin, its policy row, the lock, `environment.yaml` and the skills lock name one
-release line. **Consequences (testable):** a test fails when the major version of the conda pin and of the module
-set's BMAD-METHOD ref differ; `pixi.toml` reads `bmad-method >=7.2.0,<8` at both sites with a `cap` policy row
-(operator ruling 2026-12-07 (ac): 'Yes, cap below 8 (Recommended)'); with fixtures the pre-flight names a planted
-renamed skill, removed skill, undeclared override key and question without an answer, and the apply refuses a ref that
-is a branch name; after an update the lock check fails when a lock entry's ref is not the one the module set names;
-`steward upgrade prove-landed` exits 0 on the v7 tree with each loop home parked and non-zero on a planted lock
-mismatch.
+release line. The upgrade duty's pre-flight and apply read a v7 target, and the apply installs, restores from the lock
+or updates by the forms the session hook allows (operator ruling 2026-12-07 (ab): 'Allow both'); its verification gate
+judges a v7 tree and counts a parked loop home as parked (the homes stay parked until bmad-loop releases a ticket mode
+and one Story proves `factory loop` in one home: operator ruling 2026-12-07 (ay): 'Un-park, after a proof
+(Recommended)', provisional); `steward estate realize` takes its target from the lock and the module set; and module
+provisioning, the suite's pipeline-truth and the session check read the v7 install record. **Consequences
+(testable):** a test fails when the major version of the conda pin and of the module set's BMAD-METHOD ref differ;
+`pixi.toml` reads `bmad-method >=7.2.0,<8` at both sites with a `cap` policy row (operator ruling 2026-12-07 (ac):
+'Yes, cap below 8 (Recommended)'); with fixtures the pre-flight names a planted renamed skill, removed skill,
+undeclared override key and question without an answer, and the apply refuses a ref that is a branch name; after an
+update the lock check fails when a lock entry's ref is not the one the module set names; `steward upgrade
+prove-landed` exits 0 on the v7 tree with each loop home parked and non-zero on a planted lock mismatch.
 
 #### FR-72: The Frames, the foundry seed and the capability ledger name what the v7 store holds ← STEWRD-CAP-198
 

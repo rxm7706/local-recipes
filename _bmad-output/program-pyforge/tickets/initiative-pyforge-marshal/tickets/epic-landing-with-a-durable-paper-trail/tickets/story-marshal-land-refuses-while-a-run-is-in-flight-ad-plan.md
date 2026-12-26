@@ -48,7 +48,7 @@ help text states exactly what it overrides.
   and the second case is exactly the live-between-stories case this story must still catch — the
   raw `FleetHomeFacts` fields are read directly instead.
 - `cli/land.py::run_land` gathers facts via a LOCAL import of `cli/status.py::_gather_home_facts`
-  and `cli/spin.py::_latest_run_dir`/`_resolve_harness_run_id_for_resume` (the identical
+  and `cli/loop_run.py::_latest_run_dir`/`_resolve_harness_run_id_for_resume` (the identical
   already-established read sequence `_run_resync_if_enabled` and `cli/retire.py` both already use;
   local import for the same documented load-order-cycle reason every other cross-module `land.py`
   import already uses), passing `home`/`slug`/`head_branch` it already has in scope.

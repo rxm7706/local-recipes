@@ -270,7 +270,7 @@ the repo's own context — the `AGENTS.md` verified block, the station personas 
 
 ## STEWRD-CAP-54
 
-Success: one run yields one structured Track record with enumerated fields and a stated retention; the Guards and Gates it ran are readable from the record, not inferred from policy TOML.
+a bmad-loop run or `marshal factory loop` declares its Guards by stage, its Gates as threshold rules, and its Track contents + retention, so the several evidence files converge on one structured Track (landing-evidence grammar and durable-runs are the precedents it extends). Success: one run yields one structured Track record with enumerated fields and a stated retention; the Guards and Gates it ran are readable from the record, not inferred from policy TOML.
 
 ## STEWRD-CAP-55
 
@@ -856,7 +856,7 @@ each station's Specs are folded into its initiative ticket by upstream's own fol
 
 ## STEWRD-CAP-196
 
-the estate moves BMAD by changing the refs in the module set and the `bmad-method` pin in one reviewed change, never by an installer run that chooses its own versions. No release catalog is written for a v7 target, and the three-way re-apply of edited installer-owned files has nothing left to merge.
+the estate moves BMAD by changing the refs in the module set and the `bmad-method` pin in one reviewed change, never by an installer run that chooses its own versions. The conda pin, its row in `docs/governance/pin-policy.yaml`, `pixi.lock`, `environment.yaml` and `skills-lock.json` name one release line, and the change that lifts the cap below 7 is the change that installs v7. `steward upgrade bmad-core` reads a v7 target: its pre-flight reports the skills a `retired.toml` renames or removes, the overrides that would stop rendering, the setup questions with no tracked answer and the migrations the target offers; its apply installs at the pinned refs, restores from the lock or updates, by the forms the session hook allows (operator ruling 2026-12-07 (ab): 'Allow both': a frozen restore and an update beside the add; the hook's row is STEWRD-CAP-165's), runs setup with the tracked answers and stops on a render that halts. `steward upgrade prove-landed` judges a v7 tree: the lock equals the folders (STEWRD-CAP-191), every override renders (STEWRD-CAP-192), the program's status reads clean (STEWRD-CAP-194), and each loop home is asked of marshal, a home marshal reports parked being counted as parked, neither passed nor failed (the homes stay parked until bmad-loop releases a ticket mode and one Story proves `factory loop` in one home: operator ruling 2026-12-07 (ay): 'Un-park, after a proof (Recommended)', provisional, and marshal's to build). `steward estate realize` takes its BMAD target from the lock and the module set. No release catalog is written for a v7 target, and the three-way re-apply of edited installer-owned files has nothing left to merge.
 
 Read on 2026-12-24: `pixi.toml` reads `bmad-method >=7.3.0,<8` since steward Epic 170, in place of the range the success names; the cap below 8 stands.
 
@@ -1127,7 +1127,7 @@ In-flight execution state — which runs are live, how long they have been going
   - **verified:** front-door `/runs/` from `RunState` + no home-dir literals live in
     `src/platform/tests/test_front_door_queries_supervisor.py:57-243`; marshal's own publisher +
     held-run lifecycle landed (Story 33.4, 33.12 — `pyforge-marshal/tests/meta/test_publisher_single_importer.py`,
-    `pyforge-marshal/tests/meta/test_no_loop_home_run_state_read.py`) and doctor/`cli/init.py`/`cli/spin.py`
+    `pyforge-marshal/tests/meta/test_no_loop_home_run_state_read.py`) and doctor/`cli/init.py`/`cli/loop_run.py`
     read the published plane first, filesystem only as fallback when it's unreachable; the
     mechanism-tier proof (`platform-ci-local --test` publish→exit→timing-survives + egress guard +
     no-hostPath invariant) is landed and passing (Story 33.13). **The deployed, egress-blocked CRC

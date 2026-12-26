@@ -34,6 +34,17 @@ deferred:
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py:301
     severity: low
   - summary: >-
+      The slow integration test of `marshal preflight` fails on the parked finding `MRS-LOOP-019`, which Story 139.7
+      added; it is outside both suites (marked slow).
+    evidence: |-
+      2026-12-16: `test_preflight_end_to_end_converges_seeds_and_acknowledges` in
+      `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py` asserts `findings:` is absent from
+      preflight's text; the only finding is `MRS-LOOP-019 [warn] the loop homes are parked`. This Story changed only
+      its canonical-tree line (`.agents/skills`). Closes when the test expects the parked finding while
+      `LOOP_HOMES_PARKED` holds, or when the homes un-park.
+    location: src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253
+    severity: low
+  - summary: >-
       The literal meta-test reads a token or a line for the harness folder's spelling, so a prefix built from segments
       that never holds the whole spelling passes it
     evidence: >-
@@ -217,7 +228,7 @@ in `/home/rxm7706/.cache/pyforge-wave2-work/lane-marshal-r/`). All three are in
 
 The plan's `deferred:` lists only the review's fifth and sixth deferrals, which stay; the first, second and fourth were
 never entered there, so none is removed. The compiled skill cites no line of `cli/adapters.py` (its provenance map
-names `challenge`, `check`, `context`, `dispatch`, `errors`, `init`, `main`, `seed`, `server`, `spin`, `status`,
+names `challenge`, `check`, `context`, `dispatch`, `errors`, `init`, `main`, `seed`, `server`, `loop`, `status`,
 `tools` and `verdict`), so no anchor moved. The bar against the wave tip, id for id: unit and meta half 0 failing ids
 at start and end (14140 passed, then 14145: the five new tests); second half 0 and 0; live half the same 48 ids at
 start and end, no new id, and `test_skf_domain_skill.py` holds only `test_does_not_add_loop_supervisor_ingest`; core's

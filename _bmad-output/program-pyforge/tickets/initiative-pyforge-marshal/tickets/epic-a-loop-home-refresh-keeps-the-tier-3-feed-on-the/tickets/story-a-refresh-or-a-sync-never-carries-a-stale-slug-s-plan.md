@@ -42,8 +42,11 @@ numbers are at `48445a6b8d`.
   10-25-2026 04:22`, the date `_sync_status_step` passes (`:177`). They held 550 such keys: marshal 213, steward 122,
   doctor 83, mason 36, herald 33, warden 30, atlas 27, scribe 6 (548 at `backlog`, 2 at `done`). Replaying `generate`
   on the cleaned herald feed re-adds 34. The 14 steward duplicates found on 2026-09-25 had the same shape.
-- PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics back to `in-progress`
-  (reverted; nothing committed).
+- **What a duplicate does.** `marshal factory loop` and `bmad-loop` read the feed for actionable stories, so a
+  `backlog` duplicate of a `done` story is work to them. `scripts/promote_sprint_status.py::main` (`:341`) promotes
+  every feed key the twin lacks: MARSHL-CAP-265's repair (`repair_feed`, `:278`) adds twin keys the feed lacks but never drops
+  a feed key the twin lacks. PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics
+  back to `in-progress` (reverted; nothing committed).
 - **A second wart in the same output.** `_print_repaired_keys` (`:323`) prints a `done` key the feed lacks twice: it
   sits in both `lost` (`regressions` reports it `<absent>`) and `missing`.
 

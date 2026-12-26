@@ -288,7 +288,14 @@ the check but it only ever produces visible output when there is something to ch
 - **Why `MRS-CONFORM-001` classifies `Verdict.ERROR`, not `Verdict.GATE_FAILED` or
   `Verdict.WARN`.** `Verdict.GATE_FAILED` is reserved (per `core/verdict.py`'s own docstring)
   for "a configured verify command ran and failed" -- a PROJECT's own declared check, not
-  Marshal's own infrastructure.
+  Marshal's own infrastructure. Drift in a projected skill tree is closer to `MRS-ADP-003`'s
+  own "a real operation this run needed was blocked" and `MRS-CHECK-002`'s own "a detector
+  reported real findings" -- both `Verdict.ERROR`. `Verdict.WARN` is this codebase's own
+  reserved tier for "a safe refusal" (`MRS-ADP-007`) or "a paper-trail gap that never blocks an
+  otherwise-viable operation" (`MRS-ADP-009/010`, `MRS-LOOP-015`) -- drift is neither: it is a
+  positive, confirmed statement that an adapter's own projected tree no longer matches
+  canonical, exactly the "real gap found" shape every `MRS-PREFLIGHT-*` code already uses
+  `Verdict.ERROR` for.
 - **Why the passing status is named `"link-target-confirmed"`, not `"clean"`.** `Verdict.CLEAN`
   is the lattice's own reserved vocabulary (`core/verdict.py`, AD-7/AD-31), computed by
   `compute_verdict` over emitted findings -- never assigned directly by any other module.

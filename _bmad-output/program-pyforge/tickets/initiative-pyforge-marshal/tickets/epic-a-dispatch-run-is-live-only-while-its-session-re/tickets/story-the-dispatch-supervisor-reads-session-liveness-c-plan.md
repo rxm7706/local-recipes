@@ -574,7 +574,9 @@ Paths are under `src/shared/packages/pyforge-marshal/` unless they start with `s
   (`adapters/session_group_psutil.py::process_cmdline`), which also works on a host without `/proc`.
   `gather_dispatch_journal_facts` reads `session_liveness_error` off the latest heartbeat or the completion
   INTENT, and `marshal status` shows it as `dispatch_session_liveness_error` (JSON) and `LIVENESS_ERROR=…` (text).
-- Tests:
+- **M3** (MRS-DISP-064 was never shown). `dispatch_once` passes `preflight_advisories=findings`.
+  `spin_loop_home_in_flight_conflict` gains the same parameter, and `marshal factory loop` passes its findings.
+  `live_dispatch_conflict` has no production caller and is unchanged. Tests:
   - `tests/unit/test_dispatch_station_guard.py::test_a_stale_run_on_the_station_warns_mrs_disp_064_and_dispatch_proceeds`
     drives `run_dispatch` end to end;
   - `tests/unit/test_dispatch_stale_worktree.py` was rewritten on the real `GitVcs` over a `tmp_path` repository

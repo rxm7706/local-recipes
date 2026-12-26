@@ -258,7 +258,7 @@ Implemented 2026-09-29 by dispatch `pyforge-marshal/77.1`. Everything below was 
   - `[low]` `[reject]` BH11a: `mode` is a bare `str` with three module constants. Not worth fixing: exact-payload tests fail on a typo, and a `StrEnum` adds a new public type.
   - `[false]` `[reject]` BH11b: the layer-off default `mode: "skipped"` is not distinguishable from a real skip. Refuted: the intent's `mode` vocabulary is `sync|init|skipped` and the layer-off criterion asks only for `applied: false`; `reason: null` with `seconds: 0.0` is the documented off shape, as `WireWrap`'s is.
   - `[false]` `[reject]` BH11c: nothing consumes `structure_graph`. Refuted: the story asks for a recorded fact on the journal entry, not a consumer; no criterion or constraint names one.
-  - Refuted: the Approach names `dispatch_once` only, the drain hands stories to `dispatch_once`, and a spin run's index comes from the loop-home kit (`seed/verbs/kit.py::_apply_codegraph_index`, Story 28.3).
+  - `[false]` `[reject]` BH11d: `marshal factory loop` worktrees get no seeding. Refuted: the Approach names `dispatch_once` only, the drain hands stories to `dispatch_once`, and a loop run's index comes from the loop-home kit (`seed/verbs/kit.py::_apply_codegraph_index`, Story 28.3).
   - `[low]` `[reject]` BH12a: `_seed_dispatch_structure_graph` is long and `stale` doubles as verb and final mode. No named harm: the verb last run is exactly what the mode and the "exited 0 but ... does not exist" message report, and 30 unit plus 4 real-binary tests pin the ladder; a restructure is churn.
   - `[low]` `[reject]` BH12b: worst case is 300 s of sync plus 900 s of init. Not worth fixing: the ceilings are the kit's constants the intent names, a sync timeout never falls back to init (tested), and a stacked worst case needs a sync that runs to just under its ceiling and then fails.
   - `[low]` `[patch]` BH12c: `_timeout(verb, ceiling)` never uses `verb`. Fix applied: the parameter is dropped and the three call sites updated.
@@ -284,7 +284,7 @@ Implemented 2026-09-29 by dispatch `pyforge-marshal/77.1`. Everything below was 
   - `[false]` `[reject]` IA2: the root-bound row has no runtime probe. Refuted: the Design Notes fixed the decision rule before the measurement, the measurement showed the row unreachable, and the real-binary test pins it (4 of 4 pass in the Guild environment).
   - `[medium]` `[defer]` IA3: the real-binary criterion is skipped under the mandated station command. Same defect as VG1 and BH5; deferred with them.
   - `[false]` `[reject]` IA4: "returns a path inside the worktree" is read as a relative path. Refuted: `codegraph context` reports project-root-relative paths; the test joins the path to the worktree, asserts the file exists there, and asserts the worktree-only symbol is absent from the primary's file.
-  - `[false]` `[reject]` IA5: `spin` is unchanged. Same as BH11d.
+  - `[false]` `[reject]` IA5: `loop` is unchanged. Same as BH11d.
   - `[low]` `[reject]` IA6: timeout detection is a string match. Same as BH2.
   - `[low]` `[patch]` IA7: lock churn beyond codegraph (nodejs 24, re-hashed builds). Same as BH9; the comment now names it.
   - `[false]` `[reject]` IA8: the review diff omitted the spec and the memlog. Refuted: both were left out on purpose — the spec is the claims file and the memlog is the reconcile record — and I read both.

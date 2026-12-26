@@ -184,6 +184,7 @@ fold-exemption:
 - STEWRD-CAP-51: Bulk data acquisition shall use artifacts a mirror can serve verbatim, such as `current_repodata.json` over the sharded protocol.
 - STEWRD-CAP-52: The Charter's Lexicon and the station roster shall map once to the paper's six shared abstractions, plus Organizational Memory.
 - STEWRD-CAP-53: Steward shall publish the repo's own context as Frame-shaped artifacts with named accountable owners: one Company Frame and eight station Frames that inherit it.
+- STEWRD-CAP-54: A bmad-loop run or `marshal factory loop` shall declare its Guards by stage, its Gates as threshold rules and its Track contents and retention.
 - STEWRD-CAP-55: Steward shall expose detectors, Warden axes and review lenses as reusable Guards, each with a category declared from the paper's seven.
 - STEWRD-CAP-56: A Mason `conda-forge-expert` lane shall build local recipes for `nebari-infrastructure-core` and, if the registry is adopted, the `frames` client.
 - STEWRD-CAP-57: The board bridge shall carry status, assignee and identity link between a GitHub Projects V2 item and its linked Jira issue in each direction.
@@ -604,6 +605,7 @@ fold-exemption:
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the detectors that read `tickets.toml`, an initiative ticket, a memlog, a story spec or the sprint ledger (doctor's).
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the instruction files and the team-memory rules (scribe's).
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the generated pages (herald's).
+- Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): bmad-loop's ticket mode and the loop homes' own setup (marshal's, while `factory loop` is off by operator ruling 2026-12-06: 'Dispatch only (Recommended)').
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-200 (2026-12-07): a change to a rule of the four governance Specs. They move into the store (operator ruling 2026-12-07 (ah): 'Move into the store now'), folded word for word; a rule changes through its owner Dream and `bmad-agent-po`.
 - Non-goal: Not in STEWRD-CAP-200 (2026-12-07): the rewrite of the other seven stations' history (each station's own Epic), and the Stories in which `ticket-trace` and `spec-lint` start failing a pull request (doctor's).
 - Non-goal: Not in STEWRD-CAP-191 (2026-12-07): marshal's skill projection and seed kit, scribe's harness projection and catalog, and doctor's walkers of the skill tree (their lanes').

@@ -65,7 +65,7 @@ launch failures / declared limits, not scraped).
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py` (FR-51 launch resolution: pool preference, fallthrough, review floor)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (`_valid_stage_entry` + `_valid_model_tier_map` vocabulary)
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (`_resolve_model_tiering`) + `core/dispatch.py`/`cli/dispatch.py` (`resolve_dispatch_model`, `resolve_tier_harness`)
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (`_resolve_model_tiering`) + `core/dispatch.py`/`cli/dispatch.py` (`resolve_dispatch_model`, `resolve_tier_harness`)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py` + `data/harness_profiles/*.toml` (the harness half of the pair)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`render_policy_toml` + `tier_resolution` parameter)
 - `src/shared/packages/pyforge-marshal/tests/unit/test_tier_routing.py` (AC coverage)
@@ -114,14 +114,14 @@ Status: done
 - `core/tier_routing.py` — new launch routing module (MARSHL-CAP-185)
 - `core/policy.py` — extended stage-entry validation
 - `core/dispatch.py` — `resolve_dispatch_model` / `resolve_tier_harness` delegate to tier routing
-- `cli/spin.py`, `cli/dispatch.py` — launch integration + journaling
+- `cli/loop_run.py`, `cli/dispatch.py` — launch integration + journaling
 - `adapters/harness_bmadloop.py` — tier-aware policy render
 - `schemas/policy.json` — updated `model_tier_map` description
 - `tests/unit/test_tier_routing.py`, `tests/unit/test_policy.py` — AC tests
 
 **Verification:** Implementation agent reported `pyforge-marshal-test` 7333 passed and `pyforge-deps-test` 118 passed. Re-run locally to confirm in this environment.
 
-**Residual risks:** Transient pool exclusion keys off `harness_preference[0]`, not the tier-resolved harness.
+**Residual risks:** Transient pool exclusion keys off `harness_preference[0]`, not the tier-resolved harness. Cursor/devin tier entries have no bmad-loop adapter on the spin engine (existing MRS-LOOP-014 behavior).
 
 ## Spec Change Log
 

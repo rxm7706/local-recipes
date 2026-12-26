@@ -114,6 +114,9 @@ in the envelope's `data.projections` (AD-36).
 - No drift/content-diff detection of what's INSIDE a projected tree -- that is FR-42's
   entirely separate concern (Story 6.3, explicitly deferred: "Epics S-6.2 must drop
   `not-applicable` with it" is 6.3's own text, not this story's).
+- No automatic invocation from `marshal init`/`marshal factory loop` -- this story ships
+  the standalone `marshal adapters sync <slug>` verb only; wiring it into another verb's
+  own flow is a later story's scope (not named by this story's AC).
 - Do not touch `core/policy.py` -- no new policy field is added; the adapter set comes
   entirely from the harness's own profile registry (see Design Notes).
 
@@ -133,6 +136,8 @@ in the envelope's `data.projections` (AD-36).
 | The manifest file is malformed JSON | Corrupt bookkeeping | Treated as "nothing previously projected" (`previously_projected = {}`); sync still proceeds and overwrites the manifest with fresh, valid content | Registered finding (WARN) |
 | A `repoint_symlink_atomic`/`remove_symlink` call fails for one specific tree (permissions, etc.) | Per-tree I/O failure | That tree's action reports `"failed"`; every OTHER tree's projection/removal still proceeds (isolated per tree, never abort-all) | Registered finding (ERROR) |
 | The manifest write itself fails after all filesystem projection succeeded | Bookkeeping-only failure | The live symlinks are already correct; only the NEXT run's manifest-diff bookkeeping degrades (re-derives `previously_projected` from an empty/stale manifest, at worst redoing already-idempotent work) | Registered finding (WARN), never blocks |
+| An unresolvable/malformed project slug | Precondition | No filesystem/harness touch at all | Registered finding (ERROR), mirrors `MRS-LOOP-001`/`MRS-INIT-001` |
+| The named loop home is not provisioned | Precondition | No filesystem/harness touch at all | Registered finding (ERROR), mirrors `MRS-LOOP-002` |
 
 </intent-contract>
 
@@ -164,7 +169,7 @@ in the envelope's `data.projections` (AD-36).
   `FsError` if `path` exists and is NOT a symlink (refuse to destroy real content, mirrors
   `repoint_symlink_atomic`'s identical refusal) or on an `OSError` unlink failure.
 - `src/pyforge/marshal/cli/adapters.py` -- NEW. `add_adapters_subparser` (new top-level
-  `adapters` command, nested `sync` action -- mirrors `cli/spin.py::add_factory_subparser`'s
+  `adapters` command, nested `sync` action -- mirrors `cli/loop_run.py::add_factory_subparser`'s
   nested-action shape; `probe`/`conform`/`matrix`/`check` are later stories' own additions
   to the SAME nested parser). `run_adapters_sync(args, *, fs=None, harness=None,
   context=None)`: slug validation -> `_home_path` resolution (imported from `cli/init.py`,
@@ -256,6 +261,19 @@ in the envelope's `data.projections` (AD-36).
   stale bookkeeping entry destroy content Marshal never actually owns at delete time; the
   live on-disk check is the same "verify before you destroy" discipline
   `repoint_symlink_atomic` already applies to `create`/`update`, extended to `remove`.
+- **Finding-code tiers.** `MRS-ADP-001`/`002` (slug shape / home resolution) are ERROR,
+  mirroring `MRS-LOOP-001`/`002` exactly -- a real precondition, never attempted.
+  `MRS-ADP-003` (canonical tree missing) is ERROR: a real operation this run needed was
+  blocked. `MRS-ADP-004` (adapter enumeration failed) and `MRS-ADP-005` (unsupported
+  platform) are UNEVALUABLE, mirroring `MRS-LOOP-014`'s "Marshal cannot determine" tier --
+  neither is a confirmed failure of an attempted write. `MRS-ADP-006`/`008` (a specific
+  tree's create/remove I/O failed) are ERROR: a real, attempted operation failed.
+  `MRS-ADP-007` (structural conflict, create or remove path) is WARN: a SAFE refusal, not
+  a failure -- mirrors `remove_empty_dir`'s own "declined, not raised" shape for a
+  structurally analogous case. `MRS-ADP-009`/`010` (malformed manifest / manifest write
+  failure) are WARN, mirroring `MRS-LOOP-015`'s "degrades, never blocks an otherwise-viable
+  operation" precedent -- the manifest is bookkeeping for staleness detection, never the
+  authority for whether a symlink is correct right now.
 
 ## Verification
 

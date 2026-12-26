@@ -59,7 +59,7 @@ An operator running many projects with agent labour hits four failures that no a
 `marshal` is thin porcelain over the proven machinery plus the supervisory layer that machinery lacks. Four verbs, matching the Crew charter:
 
 - **`marshal init`** — provision an isolated loop home: a git worktree on `loop/<slug>`, per-worktree BMAD project switching, a single-sourced Tier-3 backlink, composed run policy, adapter skill-tree projection, and a preflight that fails loudly instead of hanging on a first-run trust dialog.
-- Backgrounded by default (the foreground-timeout footgun becomes structurally impossible), with a **supervisor** attached: idle-strand detection, hard token and wall-clock ceilings, and escalation surfacing.
+- **`marshal factory loop`** — launch or resume a gated run against an approved spec. Backgrounded by default (the foreground-timeout footgun becomes structurally impossible), with a **supervisor** attached: idle-strand detection, hard token and wall-clock ceilings, and escalation surfacing.
 - **`marshal gate evaluate`** — run the deterministic verify gates and scope checks standalone, callable by a human, by CI, or by the loop. The gate is a first-class, independently invocable object rather than a config line.
 - **`marshal deploy`** — land merged work: batch pull request, **automatic promotion of each merged story's spec into tracked planning artifacts**, sprint and console feed refresh, and merge-subject conformance.
 
@@ -660,7 +660,8 @@ brief's inputs. What marshal is for does not change. Five facts of its scope do:
 - This plan reads the text under that ruling as: an interactive session selects its initiative the upstream
   way, and marshal's automation keeps `BMAD_ACTIVE_PROJECT`.
 - **The loop homes stay parked until a proof.** bmad-loop's three skills stay installed and locked at the released
-  tag.
+  tag. Provisionally, the homes un-park only after one Story proves `factory loop` in one home, once bmad-loop
+  releases a ticket mode; the operator is asked again then.
 - **Converted history is rewritten after the merge.** The operator ruled that converted plans and requirement
   lines are judged by v7's rules and rewritten until clean. Marshal's share is its own Epic, run on `main` through
   the v7 dispatch once the execution pull request has merged; it is not part of the move's branch.

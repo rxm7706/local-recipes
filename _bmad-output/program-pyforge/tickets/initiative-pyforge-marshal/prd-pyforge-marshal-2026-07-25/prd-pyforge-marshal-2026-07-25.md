@@ -75,7 +75,7 @@ Today the capability runs as a hand-assembled stack of an external orchestrator 
 
 ### 2.3 Key User Journeys
 
-- **UJ-1. The overnight wave.** The operator has an approved epic of eight stories. The supervisor watches each session; one dev session's API connection drops mid-response and is detected idle at 25 minutes, stopped, and retried rather than burning to a 4M-token cap. One story hits a genuine spec contradiction and escalates — the run pauses and notifies rather than guessing. By morning six stories are merged with green verifies, one is waiting on a human decision, one is deferred with a named reason. *Realizes FR-9, FR-13, FR-15, FR-17.*
+- **UJ-1. The overnight wave.** The operator has an approved epic of eight stories. They run `marshal factory loop --epic 6` and go to bed. The supervisor watches each session; one dev session's API connection drops mid-response and is detected idle at 25 minutes, stopped, and retried rather than burning to a 4M-token cap. One story hits a genuine spec contradiction and escalates — the run pauses and notifies rather than guessing. By morning six stories are merged with green verifies, one is waiting on a human decision, one is deferred with a named reason. *Realizes FR-9, FR-13, FR-15, FR-17.*
 
 - **UJ-2. The contract freeze.** Story 6.1 amended a schema and froze three files. The operator sets the gate mode to per-story spec approval; every subsequent producer story pauses after drafting its spec. The operator reads the spec, and `marshal gate evaluate --scope-check` confirms the story's declared surface does not touch the frozen trio. Approval releases the story. *Realizes FR-20, FR-22, FR-24.*
 
@@ -284,6 +284,251 @@ Gitignored adapter configuration a fresh worktree lacks is seeded into the home.
 The operator can list all loop homes with their resolved active project.
 **Consequences:**
 - One row per home: path, branch, active project, and whether it is desynced.
+
+---
+
+### 7.2 Run supervision — `marshal factory loop`
+
+**Description.** The launch verb, and the home of Marshal's differentiator. `marshal factory loop` starts or resumes a gated run against an approved spec — **always detached**, so the foreground-timeout failure that killed a run mid-review is structurally impossible — with a supervisor attached that watches from outside the agent session. The supervisor detects idle strands, enforces budget ceilings, surfaces escalations, and writes the run journal. Realizes UJ-1, UJ-3.
+
+**Functional Requirements:**
+
+#### FR-9: Detached launch by default ← MARSHL-CAP-2
+Runs and resumes execute detached from the invoking shell.
+**Consequences:**
+- The command returns promptly with a run identifier; the run survives the caller exiting.
+- Foreground execution is available only behind an explicit flag, documented as unsafe for resumes.
+- Attaching to a live run's session is a separate, non-destructive command.
+
+#### FR-10: Scoped launch ← MARSHL-CAP-2
+The operator can scope a run to one story, an epic, a count, or the whole feed.
+**Consequences:**
+- Story, epic, and max-count selectors are supported and composable.
+- The resolved story list is echoed before launch and recorded in the journal.
+
+#### FR-11: Supervisor attaches to every run ← MARSHL-CAP-2
+Every run started by Marshal has a supervisor process attached for its lifetime.
+**Consequences:**
+- The supervisor runs outside the agent session and cannot be disabled from within it.
+- Supervisor death is itself detected and journaled; it does not silently stop watching.
+- The supervisor is inert on a run it did not start.
+
+#### FR-12: Idle-strand detection ← MARSHL-CAP-2
+A session that has stopped producing output but has not exited is detected and acted on well before any token or time cap.
+**Consequences:**
+- Idleness is measured from observable session output (pane content and log modification time), not from the agent's self-report.
+- The threshold is configurable with a default materially below the session budget. `[ASSUMPTION: default 25 minutes, matching the hand-written stopgap that worked in production.]`
+- Fresh output re-arms the window.
+- On expiry the supervisor takes a configured action — nudge, then stop-and-retry, then defer — with each step journaled and counted.
+- *Motivating evidence: this class of failure cost three story attempts and one 4M-token review cycle in a single wave.*
+
+#### FR-13: Budget ceilings ← MARSHL-CAP-2
+A run cannot exceed configured token and wall-clock ceilings without a named stop.
+**Consequences:**
+- Per-story and per-run ceilings are enforced; a breach stops the unit with a named reason rather than a silent defer.
+- Consumption is journaled per story with a cost estimate where the adapter reports one.
+- Approaching a ceiling emits a warning before the stop.
+- *(Re-scoped 2026-08-01:)* upstream `bmad-loop` v0.9.0 ships **in-session** budget guards — credited, and not duplicated. Marshal's requirement is the half upstream cannot provide: ceilings enforced **from outside the session** by the supervisor (NFR-4), reachable from externally-observed quantities alone, so a wedged or compromised session cannot outlive its budget by being its own witness.
+
+#### FR-14: Heaviest-story budget advisory ← MARSHL-CAP-2
+Before launch, the operator is warned when a selected story is likely to exceed the configured session budget.
+**Consequences:**
+- Preflight compares the session budget against a per-story hint (spec size, declared difficulty, prior attempt history) and warns.
+- *Motivating evidence: a 90-minute cap killed the keystone story mid-work and burned 25.8M unrecoverable tokens.*
+
+#### FR-15: Escalation surfacing ← MARSHL-CAP-2
+An escalation pauses the run and reaches the operator through configured channels.
+**Consequences:**
+- The run pauses; no story proceeds past an unresolved escalation.
+- The escalation is journaled with story key, reason, and the artifact needing a decision.
+- Notification fires on at least a durable file marker; desktop notification is best-effort.
+
+#### FR-16: Deferral capture ← MARSHL-CAP-2
+A story the loop could not land is recorded rather than lost.
+**Consequences:**
+- Every deferral carries story key, reason class, attempt count, and where any preserved work lives.
+- The run continues to the next story unless configured otherwise.
+
+#### FR-17: Resume ← MARSHL-CAP-2
+A paused run can be resumed after a human resolves the blocking condition.
+**Consequences:**
+- Resume is detached, on the same terms as launch (FR-9).
+- Resume re-attaches a supervisor.
+- Resuming a run whose escalation is unresolved is refused with a named finding.
+
+#### FR-18: Run journal ← MARSHL-CAP-2
+Every run produces a durable, append-only journal owned by Marshal.
+**Consequences:**
+- Records story transitions, gate outcomes, escalations, deferrals, budget consumption, and supervisor actions, each timestamped.
+- The journal is machine-readable and survives worktree teardown.
+- It is written incrementally, so a killed run still has a journal up to the kill.
+- *Rationale: vendor retention is 48 hours to 180 days and agent transcript formats are documented as changing between versions. The record must be self-owned.*
+
+#### FR-61: Bounded-loss durability *(added 2026-08-01 — `docs/dreams/durable-runs.md`)* ← MARSHL-CAP-90
+The supervisor pushes a run's work at its own stage boundaries, and durability is on by default for every fleet launch — no separate step a human has to remember to start.
+**Consequences:**
+- After the dev commit, after the review verdict, and after the merge, the supervisor pushes the affected station and per-story branches — loss is bounded by a stage, not by an interval timer.
+- An interval-push watcher remains as the floor for whatever the stage hooks miss, and starts automatically as part of a fleet launch rather than requiring a separate manual invocation.
+- Push is read-only against working trees and remotes — never a force-push, never a rewrite — so it cannot disturb a live session.
+- *Motivating evidence: measured 2026-07-31 — 6 station loop branches on no remote, ~5,150 lines on `recover/*`, one story's 734-line transport branch (spec included) unpushed six days, 156 dangling commits one `git gc` from unrecoverable, and 1,748 lines sitting 40 minutes as a local-only commit. Nine detectors ran green throughout because none asked the durability question — the window reopens roughly every 60–90 minutes, once per station's dev phase.*
+
+#### FR-170: A retired story branch is not a push failure *(added 2026-08-09 — `docs/dreams/durable-runs.md`)* ← MARSHL-CAP-90
+The supervisor distinguishes a branch that **cannot** be pushed from one that no longer **needs** to be, and proves the difference rather than assuming it.
+**Consequences:**
+- bmad-loop deletes a story's branch when the story merges into the station branch; the supervisor polls, so it routinely acts on a `dev-commit-landed`/`story-merged` boundary *after* the branch is gone. That is the ordinary success path, not a fault.
+- When the per-story branch is absent, the supervisor checks whether the story's `commit_sha` (already carried on `TaskPhaseSnapshot`) is reachable from the station branch. Reachable → journal a benign `retired-merged` outcome and **no finding**. Not reachable → a **distinct, louder** finding: a branch vanished with work that never landed is real loss, and must not inherit the silence the benign case earns.
+- `GitVcs.push` is unchanged: raising on "no such branch" is correct — falling back would push to a target the caller never named. The fix belongs to the caller, which should not ask for a push it does not need.
+- *Motivating evidence: measured 2026-08-09 on the doctor Epic 6 run — 6 of 22 `stage-push` records reported `push-failed`/`MRS-SUPV-008` on branches whose work was already safe on `origin/loop/pyforge-doctor`. The false alarm cost an operator an hour and produced the wrong diagnosis "durability is broken."*
+
+#### FR-171: Unpushed work is measured by tip, never by name *(added 2026-08-09 — `docs/dreams/durable-runs.md`)* ← MARSHL-CAP-89
+`unpushed-work-check` reports a branch whose remote copy is **behind**, not merely one with no remote copy at all.
+**Consequences:**
+- `find_unpushed`'s `if br in remote: continue` is replaced by a tip comparison: a local branch whose remote sha differs and which carries commits the remote lacks is unpushed work, however long its name has existed on origin.
+- Station branches (`loop/*`) are in scope: they are precisely the long-lived branches whose name always exists remotely and whose tip silently falls behind between runs — the case the name check structurally cannot see.
+- *Motivating evidence: measured 2026-08-09 — `loop/pyforge-doctor` on origin at `3f43f486c9` while the local branch stood 8 PRs ahead at `cbd965110b`, reported clean. The Dream's own founding observation ("nine detectors ran green because none asked the durability question") reproduced inside the detector written to ask it.*
+
+#### FR-172: `marshal land` refuses while a run is in flight *(added 2026-08-09 — `docs/dreams/pr-lifecycle.md`)* ← MARSHL-CAP-9, MARSHL-CAP-210
+The last mile knows whether the road is still in use.
+**Consequences:**
+- `land` resolves its head branch to the loop-home **station branch** and retires it by default; invoked during a live run it would merge and then **delete the branch bmad-loop is actively merging stories into**. It now refuses, by name, when a supervisor/engine is live for that slug — the same liveness reading `marshal status` already produces, not a new mechanism.
+- The refusal is overridable **explicitly** (a flag that says what it accepts), because landing mid-run is legitimate when the operator knows the run is between stories — it must simply never be the silent default.
+- Landing a wave while a run continues stays supported; what is refused is the **branch retirement**, not the merge.
+- *Motivating evidence: measured 2026-08-09 — avoided only because a human read `cli/land.py` before invoking it. A safety property that depends on someone reading the source is not one.*
+
+#### FR-173: A landing leaves the loop home current with `main` *(added 2026-08-09 — `docs/dreams/pr-lifecycle.md`)* ← MARSHL-CAP-9, MARSHL-CAP-209
+"Resync" means the station branch is current, not merely that the feed is.
+**Consequences:**
+- `landing_resync` today resyncs the **feed**; `landing_resync_commands` is empty by default, so nothing returns the loop home to `main` after its own work merges. The station branch begins drifting the moment the first PR lands.
+- Landing brings the station branch back to `main` (fast-forward where possible), or reports precisely why it cannot — never silently leaves it behind.
+- Between-runs staleness is in scope: a home with no live run is exactly where drift accumulates unobserved.
+- *Motivating evidence: `loop/pyforge-doctor` measured 5 commits behind `main` minutes after its own stories landed, and 8 PRs behind on origin between runs — reported clean by every detector at the time.*
+
+#### FR-174: The producer reconciles the surface it drifts *(added 2026-08-09 — `docs/dreams/surface-drift-reconciliation.md`)* ← MARSHL-CAP-239
+bmad-loop names the governed paths it changed, in the owning Spec's memlog, as part of the story.
+**Consequences:**
+- A loop-produced story that touches governed files leaves that Spec's `.memlog.md` naming each changed path **before the story is complete**, so `spec-surface-check` is green on the station branch without a human editing a memlog at landing.
+- A story that changes no governed file writes nothing — silence is not a finding, and a memlog entry per story would be noise.
+- Reconciliation is **per-file naming** under FR-165's rule. The loop is never handed `--write-baseline`: a producer that can stamp its own baseline is the laundering FR-165 exists to end.
+- *Motivating evidence: measured 2026-08-09 — the first three loop-produced stories landed drifted 14 governed paths across `spec-pyforge-doctor` plus `pixi.toml` against two further surfaces, every one named by hand at landing. The gate is correct; the machine writing most of the repo's code does not know it exists.*
+
+#### FR-175: The loop's deferred work reaches the tracked ledger *(added 2026-08-09 — the Marshal↔loop seam review)* ← MARSHL-CAP-4
+A follow-up the loop defers is a decision of record, not a local note.
+**Consequences:**
+- When bmad-loop spends its damping cap it files "follow-up review still recommended" into `implementation-artifacts/deferred-work.md` — **gitignored Tier-3**, invisible to CI and absent from every clone — under a **generic `DW-<n>` id** that the next damped story collides with.
+- Measured 2026-08-09: `DW-1`/`DW-2` were promoted by hand as `DW-FU-1-1`/`DW-FU-1-3`; **`DW-3`…`DW-7` never were**, and stand today as five `tier3-only-deferral` findings on marshal.
+- Promotion carries the ledger's `DW-<story>-<n>` convention so ids cannot collide, and happens as part of the story or its landing — not as archaeology someone performs later.
+- Scope note: this is about the **transport** of a deferral into the tracked tier. Whether each follow-up review is then *done* stays the operator's call.
+
+#### FR-176: The failed-story safety net is reported, not merely written *(added 2026-08-09 — the Marshal↔loop seam review)* ← MARSHL-CAP-4, MARSHL-CAP-91
+A `changes.patch` left by a killed story is surfaced, so a patch holding unlanded work cannot sit unnoticed.
+**Consequences:**
+- A session-timeout kill defers a story and preserves its work at `<run>/failed/<story>/changes.patch`. **Nothing in the repo reads that path** — measured 2026-08-09: **7 patches on disk, 26 KB to 205 KB**, across doctor/herald/marshal/mason/warden.
+- All seven belong to stories that later reached `done`, so **nothing is lost today** — which is precisely why it has gone unnoticed. The gap is the absence of a signal, not a present loss.
+- Reported alongside the other durability signals (`unpushed-work-check`'s family), keyed on whether the owning story has since landed: a patch whose story is `done` is spent and can be said so; one whose story is not is real pending work on one disk.
+
+#### FR-177: One pusher, not two *(added 2026-08-09 — the Marshal↔loop seam review)* ← MARSHL-CAP-90
+`loop_push_watch.py`'s role is reconciled with the supervisor that now subsumes it.
+**Consequences:**
+- FR-61 gave the supervisor its own `boundary: "interval"` push (`_INTERVAL_PUSH_BOUNDARY`), so during a run the standalone watcher duplicates it — two processes pushing the same branches on overlapping timers.
+- The script's own pixi description still calls itself "a STOPGAP — the durable fix is for the loop to push at its own stage boundaries", a statement **Marshal made false when FR-61 shipped**. Documentation that describes a world that no longer exists is how an operator (2026-08-09) concluded nothing was pushing at all.
+- Either retired, or re-scoped to the one case the supervisor structurally cannot cover — a home with **no live run** — with its description corrected either way. It must not keep claiming to be the fallback for something already built.
+
+#### FR-178: A loop agent cannot mutate repo-wide git state *(added 2026-08-09 — the Marshal↔loop seam review)* ← MARSHL-CAP-1
+Isolation covers the shared git directory, not just the working tree.
+**Consequences:**
+- Every loop home **and every per-story worktree** resolves `--git-common-dir` to the **same** `local-recipes/.git`. `.git/info/exclude`, `.git/config` and the rest of that directory are therefore **repo-wide shared state** that any dev session can write — Marshal's isolation contract (FR-8) covers worktrees and branches, not this.
+- Observed three times, most recently **while a run was live**: a dev session re-added `/.claude/skills` to `.git/info/exclude`, which hides only NEW files, from `git status` and `git add -A`, in **every** worktree at once. It cannot be spotted with the tool you would use to spot it, and it nearly cost this session's own new test file.
+- `marshal preflight`/`homes` reports a loop home whose shared git state has been mutated — at minimum `info/exclude` — so the condition is visible rather than discovered by a missing file weeks later.
+- The existing filesystem-walking guard (`test_skill_files_tracked.py`) stays: it is the only signal that survives the rule, and it is what caught the third recurrence.
+
+#### FR-179: The board answers "how much is left" *(added 2026-08-09 — `docs/dreams/factory-console.md`)* ← MARSHL-CAP-5, MARSHL-CAP-96
+A fleet roll-up renders on both boards; live-only fields stay local.
+**Consequences:**
+- Per-station `done / total`, `epics done / total` and a **PyForge roll-up** row, counted from each project's **tracked** `sprint-status-ledger.yaml` via the same `parse_sprint_status` the deploy already uses — never a second parser, and never the gitignored Tier-3 feed CI cannot read.
+- **`blocked` is counted separately**, because the board's own story states are `done`/`active`/`pending` and structurally cannot distinguish a blocked story from an unstarted one. Measured 2026-08-09: 6 blocked looked identical to 119 pending.
+- **No live fields on Pages.** Run state, projection and the ATTENTION block derive from `marshal status`, which reads tmux and `~/.bmad-loops`; CI has neither, so publishing them would publish what the deploy cannot measure. `pixi run -e local-recipes fleet-picture` is the local view that adds them.
+- An epic counts as done only when every story in it is done — the same rule the report uses, so the two can never disagree.
+
+#### FR-180: A stale loop home cannot be spun *(added 2026-08-09 — `docs/dreams/pr-lifecycle.md`)* ← MARSHL-CAP-1
+Preflight refuses a loop home that is behind `main`, and reports one that has diverged from origin.
+**Consequences:**
+- **Preflight, not the landing path.** FR-173 makes a landing leave the home current, but a landing done by hand (`gh pr merge`) never runs it. Preflight is the chokepoint every `factory loop` must pass, so the check cannot be skipped.
+- **ERROR, not WARN**, because the failure is silent: a home on an old baseline sees its drift as non-gating `[drift-presumed]`, `spec_surface_check` exits 0, and the S-13.7 guard never bites. Measured 2026-08-09 — a current home self-reconciled 4/4, a stale one 0/3, with nothing failed and nothing logged. It is clearable by one `git merge --ff-only`, so it gates without being an unclearable red.
+- **AHEAD is not BEHIND.** A home carrying unlanded story merges is the ordinary mid-run state and must not be refused.
+- **FR-173 is amended to include the push.** Returning the station branch to `main` locally is not enough: provisioning reads **origin**, so a re-provisioned home would clone a stale branch. Measured the same day — seven homes sat 33–74 commits behind on origin after their work had already landed.
+- Any probe failure yields no finding: a diagnostic must never become a refusal.
+
+#### FR-181: A dead supervisor sidecar doesn't hide a live engine *(added 2026-08-11 — `docs/dreams/fleet-status-supervisor-fallback.md`)* ← MARSHL-CAP-113, MARSHL-CAP-114
+When the supervisor sidecar is dead, `derive_home_state` consults a second, independent liveness signal for the run's engine before reporting `"unsupervised"`, so a dead sidecar behind a demonstrably live engine reads differently from a run that actually needs a re-spin.
+**Consequences:**
+- `derive_home_state`'s first branch (`if not finished and supervisor_alive is False: return "unsupervised"`) returns before ever checking whether the harness itself has an in-flight task; `supervisor_alive` probes only the sidecar Marshal spawns, never the underlying `bmad-loop` engine process it watches.
+- **Narrows a false positive, never softens a real one.** A run whose engine is also gone still reports `"unsupervised"` — the existing rule that a dead supervisor is never reported as healthy stays intact.
+- The fallback signal is itself derived from journals/process state (AD-5), never a hand-maintained flag or an operator override.
+- The two failure shapes (sidecar-dead-engine-alive vs. sidecar-dead-engine-dead) are distinguishable from `marshal status`/`fleet-picture`'s own output, so an operator never again needs the `ps`/`tmux ls`/`state.json` cross-check by hand.
+- *Motivating evidence: measured 2026-08-11 — 5 stations resumed via bare `bmad-loop resume` (which never spawns a fresh sidecar) reported `unsupervised — needs re-spin` for the rest of their run's life, although each was independently verified alive via `ps`/`tmux ls`/`state.json`. Story 5.8 (Epic 5) queues the implementation; the concrete fallback signal is a story-level design decision, not resolved here.*
+
+#### FR-182: A story's declared difficulty actually picks its model *(added 2026-08-14 backfill — `docs/dreams/adaptive-model-tiering.md`; shipped via Story 3.11)* ← MARSHL-CAP-19
+A project's declared `model_tier_map` and a story's declared `difficulty:` change which model runs each stage: the rendered `policy.toml` differs from the undeclared baseline in exactly the mapped stages, and the resolution is journaled at launch.
+**Consequences:**
+- Reuses FR-51's already-shipped chain (`core/spec_difficulty.py`, `cli/loop_run.py` resolution, `render_policy_toml` tier-batching) — no second mechanism; this FR is the *feeding* of that chain, which grep proved fully built and permanently unused (zero real map entries, zero declared difficulties across all 8 loop homes).
+- Difficulty is **authored**, not derived: a Tier-3 story-spec frontmatter `difficulty:` key against the vocabulary `marshal-policy.toml` maps.
+- A mismatched or undeclared story still reports via the existing `batching_report` path, unchanged.
+
+#### FR-183: A struggling retry runs under a stronger model *(added 2026-08-14 backfill — `docs/dreams/adaptive-model-tiering.md`; shipped via Story 3.12)* ← MARSHL-CAP-20
+A story whose attempt or review-cycle count crosses a configured threshold — derived from the journal fold (AD-26), never a hand-maintained flag — is next dispatched under a model at least as strong as its resolved tier: a floor-raise only, never a downgrade.
+**Consequences:**
+- The escalation applies on the deferral-then-resume path (`run_resume`'s existing re-render), is journaled with intent/outcome discipline (AD-28) naming trigger and resulting model, and is bounded — it does not re-fire without a new trigger (C-6).
+- A story with no declared difficulty still has a baseline model to escalate from — not a no-op for undeclared stories.
+
+#### FR-184: The parallel-fan-out clamp is surfaced, not silent *(added 2026-08-14 backfill — `docs/dreams/horizontal-run-concurrency.md`; shipped via Story 3.13)* ← MARSHL-CAP-123, MARSHL-CAP-124, MARSHL-CAP-125
+`bmad_loop==0.9.0`'s server-side clamp of `max_parallel` to 1 (an unbuilt Phase-5 stub) is surfaced as a loud advisory (`MRS-POLICY-007` WARN), registered in Story 6.8's `upstream-register.json`, and assessed for Marshal-side readiness (`parallel-fan-out-readiness-assessment.md`).
+**Consequences:**
+- Marshal must **not** build concurrent dispatch while upstream clamps (AD-2/AD-3 wrap-never-fork); the capability itself stays parked until upstream Phase 5 ships, at which point adoption starts from the readiness assessment, not a fresh investigation.
+
+#### FR-185: A low-risk story's review runs lighter, never absent *(added 2026-08-14 backfill — `docs/dreams/risk-tiered-review-depth.md`; shipped via Story 2.8)* ← MARSHL-CAP-220, MARSHL-CAP-221, MARSHL-CAP-222, MARSHL-CAP-223
+A story mechanically classified low-risk (`classify_review_tier`, the Story-2.4 pure-function idiom) runs review at reduced cycle count (`resolve_review_cycles`) while the independent reviewer still runs on every story with no exception.
+**Consequences:**
+- Only cycle count varies by tier; review **occurrence** never does (`gate_mode = "none"` stays human-approval-only).
+- Any tightened cap is checked against `DW-AD23-3` by name: a too-low cap once silently damped five reviewer-recommended follow-ups; the low-risk tier must not reproduce that loss (CAP-3 regression guarantee on `deferred-work-check`'s full capture).
+
+#### FR-186: A story finished by hand isn't invisible to the ledger *(added 2026-08-14 backfill — `docs/dreams/quick-dev-reconciliation.md`; shipped via Story 5.9)* ← MARSHL-CAP-212, MARSHL-CAP-213, MARSHL-CAP-214, MARSHL-CAP-215
+A backlog story merged with no `bmad-loop` run record is detected as completed from git plus story-identity artifacts alone (AD-5/AD-33), advanced out of `backlog` with its completion path recorded, and its spec promoted under Story 4.1's durability guarantee — via `deploy reconcile-completions` with advisory-locked ledger writes.
+**Consequences:**
+- Only `backlog` rows are eligible for advancement; `blocked`/`in-progress` are never force-advanced.
+- Documented label deviation (Spec change log 2026-08-12): the completion path is `not-loop-native`, never `bmad-agent-dev` — git alone could not distinguish quick-dev from `marshal land` until FR-187; the label narrows automatically as FR-187 subjects accumulate.
+- Reconciliation around a live run neither reads nor writes that run's journal (CAP-4, proven by test).
+
+#### FR-187: `marshal land` renders a detectable merge subject *(added 2026-08-14 backfill — `docs/dreams/marshal-land-merge-subject.md`; shipped via Story 5.10)* ← MARSHL-CAP-143
+`marshal land` merges render the same templated subject (`identity.render_merge_subject`, AD-24) that `deploy land-story` already renders — threaded as a port-level `subject` parameter through `ForgePort.merge_pr` — so `marshal_native_merged_keys` classifies every Marshal-driven landing correctly.
+**Consequences:**
+- Purely additive and forward-only: no strategy/gate changes, no retroactive relabelling of pre-fix `not-loop-native` rows (explicit non-goal); FR-186's classification precision sharpens with zero change to FR-186 itself.
+
+#### FR-188: A baseline-drift defer can never pass silently *(added 2026-08-14 — `docs/dreams/bmad-loop-baseline-drift.md`; spec-bmad-loop-baseline-drift)* ← MARSHL-CAP-50, MARSHL-CAP-51, MARSHL-CAP-52
+A Marshal-side detector at the adapter seam recognizes `bmad_loop`'s baseline-drift defer signature from the feeds the package itself writes, surfaces it loudly with the recovery inputs named, and the drafted upstream issue is filed behind its two gates.
+**Consequences:**
+- Reads only feeds `bmad_loop` writes (`journal.jsonl`, `state.json`, `attempt-preserve/*` refs, `failed/*/changes.patch`) — never imports or edits the git-pinned package (HARD constraint: it ships via pixi, is imported by live loops, and is wiped on `pixi install`); scope=runtime like `loop-stall-check`, excluded from `detectors-ci`.
+- Replaying run `20260813-094919-bfcb`'s journal (story 9-6) fires the detector naming the story, both baselines (`523e938c7978` real vs `26102ea12c6d` drifted), and the preserve ref; a clean run's feeds yield no finding.
+- Loud-defer containment only: the finding lands in the operator's existing ATTENTION plane with story, run, preserved ref/patch, and drifted-vs-real baselines named — a run carrying such a defer cannot read healthy, and there is never a quiet auto-land.
+- The upstream filing against `bmad-code-org/bmad-loop` is strictly gated — repo-access check and duplicate search recorded, then either filed (URL in the Dream's Realization log) or a duplicate linked — and carries FR-189's Story 10.1 evidence too: the two loss modes share one coordinated report.
+- *Motivating evidence: five occurrences in one session (2026-08-14) — marshal 8.1–9.5, 9.6, 10.1, mason 3.6–3.9 — each recovered only by manual git archaeology (PRs #482–#484). Queued as Stories 20.1–20.3.*
+
+#### FR-189: An intent-gap revert leaves a recoverable artifact *(added 2026-08-14 — `docs/dreams/bmad-loop-intent-gap-work-preservation.md`; spec-bmad-loop-intent-gap-work-preservation)* ← MARSHL-CAP-61, MARSHL-CAP-62, MARSHL-CAP-63
+When `bmad_loop`'s intent-gap protocol reverts an attempt, Marshal-side compensation at the adapter seam preserves the discarded work the way the deferred-story path already does — branch or patch — the escalation text names the artifact, and a detector flags any halt missing one.
+**Consequences:**
+- Preservation symmetry with `scm.keep_failed`: an `attempt-preserve/*` branch for real commits, a `failed/<story>/changes.patch` otherwise; the worktree stays reverted clean per protocol; no edits to the installed package.
+- `bmad-loop resolve --restore-patch` (or a human following the named ref) restores the attempt from the escalation text alone — zero session-transcript access.
+- The intent-gap halt itself stays exactly as strict: the never-patch-around protocol is unchanged, and no preserved attempt auto-relands without the contract fix.
+- A post-hoc detector makes any residual gap loud: an intent-gap halt whose preserve artifact is missing is a finding, never a silent pass.
+- *Motivating evidence: Story 10.1 (2026-08-14) — full implementation, 3646 tests green, two adversarial reviews, then a correct halt whose revert left nothing; recovered byte-identical (PR #486) only via a transcript accident. Queued as Stories 20.4–20.5; the upstream evidence rides FR-188's gated filing.*
+
+#### FR-191: A legitimate landing is recognizable on every path *(added 2026-08-14 — `docs/dreams/landing-evidence-grammar.md`; spec-landing-evidence-grammar)* ← MARSHL-CAP-126, MARSHL-CAP-127, MARSHL-CAP-128, MARSHL-CAP-129
+ONE shared grammar of landing-evidence shapes — merge-subject templates, branch-name grammars, and a documented recovery-commit convention — is defined once and consumed by doctor's `story-status` evidence routes, Marshal's promotion classifiers, MRS-STATUS-010, and `marshal retire`'s patch-id matching.
+**Consequences:**
+- HARD: doctor never imports `pyforge.marshal`, so the grammar is a contract with a cross-package conformance test, a shared data artifact both read, or a `pyforge-core` module (the Story 14.2 shared-spine precedent) — the home is a story-level design decision inside that boundary.
+- Measured deltas the day it ships: the three standing `story-status` false positives (marshal 8-2, 10-1, mason 3-7 — all verified landed, PRs #482/#486/#483) go green with no per-story whitelist; MRS-STATUS-010's 26-warn UNCONFIRMED pile shrinks to genuinely-unlanded patches; `marshal retire` proposes real retirements again.
+- Absence of evidence stays hedged: the grammar widens what is *recognizable*, it never converts "no match" into a confident "never landed" anywhere.
+- Forward-compatible with FR-187 (the templated subject is one shape in the grammar, not the grammar itself) and never retroactive: existing recovery landings are recognized as written, or via a one-time reviewed allowlist — history is not rewritten.
+- *Queued as Stories 20.8–20.10; the Spec was authored 2026-08-14 from the Dream, which carries the full 2026-08-14 broken-windows-audit evidence trail.*
 
 ---
 
@@ -518,6 +763,7 @@ Status output has a versioned schema downstream consumers can depend on.
 **Consequences:**
 - `marshal check` invokes `scripts/detectors.py`'s derived registry and returns the same findings as the standalone pixi task — a route, not a reimplementation (wrap-never-absorb applies to detector tooling exactly as it does to the engine).
 - `marshal status`'s fleet view (FR-36) may surface a summarized detector-registry state per row; the detailed findings remain `check`'s own output, not duplicated into `status`.
+- Context (active project, loop home, composed policy, in-scope story) resolves once per `marshal` invocation and threads to whichever verb is routed to — `run` (`factory loop`), `status`, `check`, and `land` alike — rather than each accepting it as a separately-supplied argument.
 - *Non-goal carried from the source Dream: this FR does not decide the final verb names for `run`/`status`/`land` (Q-15), and does not resolve which of the 51 `bmad-*` skills Marshal may route to versus must never contain (Q-16) — both stay open, named rather than invented.*
 
 ---
@@ -661,6 +907,7 @@ Marshal is installable as a conda package and as a wheel.
 - Wheel and sdist build from the same source tree.
 - Installing the conda package yields a working `marshal --help` and `marshal --version` with the harness resolvable.
 - *This is the operative half of the §5 wrap decision: one install command yields the whole stack.*
+- *(2026-12-06, the move to BMAD v7; built 2026-12-12, Story 139.7)* From the cutover no run is launched on the harness, bar the one verb named at the end of this line: `marshal factory loop`, `attach` and `resume` refuse by name (`MRS-LOOP-019`) and the loop homes are parked (FR-259); the pinned range does not move. `marshal adapters smoke` stays unparked: it still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there (a decision of the lead session of 2026-12-12; not the operator's words).
 
 #### FR-57: Version and capability reporting ← MARSHL-CAP-8
 `marshal --version` reports Marshal's version and the resolved harness version.
@@ -696,6 +943,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 
 ### 9.1 In Scope
 
+- All four charter verbs (`init`, `factory loop`, `gate evaluate`, `deploy`) plus `status` and `adapters`.
 - Loop-home provisioning, per-worktree project state, Tier-3 backlink, isolation verification, teardown.
 - The supervisor: idle-strand detection, budget ceilings, escalation surfacing, run journal.
 - Gate evaluation as a standalone object, with frozen-surface scope checks, doc-only classification, the autonomy-labelled gate-mode ladder, and **binding to the tracked spec's Success signal (FR-64, per the `docs/dreams/fidelity-enforcement.md` ruling)**.
@@ -802,7 +1050,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 
 **Q-15/Q-16 added 2026-08-01, carried from `spec-one-front-door`'s own two live open questions rather than resolved by invention.**
 
-15. **Q-15 — Exact verb surface beyond `check`.** `spec-one-front-door` names `run`/`status`/`check`/`land`/`switch`(shipped)/`homes`(shipped) as candidates it explicitly says to argue with, not a decided list.
+15. **Q-15 — Exact verb surface beyond `check`.** `spec-one-front-door` names `run`/`status`/`check`/`land`/`switch`(shipped)/`homes`(shipped) as candidates it explicitly says to argue with, not a decided list. FR-65 below builds `check` (net-new); `run`/`status`/`land` already exist as `factory loop`/`status`/`land` (FR-9..11, FR-36, FR-59/60) and this PRD does not rename them pending an operator call on whether the shorter forms are worth the churn.
 16. **Q-16 — Route-versus-contain boundary, per `bmad-*` skill.** Context supplied once (the front door's stated value) does not by itself say where "supplying context" ends and "containing a skill's logic" begins, across the 51 `bmad-*` skills Marshal routes to. Precedent sets per skill as routing is implemented; FR-65's `marshal check` is the first concrete site this will be tested against.
 
 ---
@@ -3318,7 +3566,13 @@ challenger model refused, the hook spawns nothing, records an `MRS-DISP-067` WAR
 Behind `pyforge.marshal.egm_dispatch_readiness`, default off; off, dispatch proceeds as if no hook existed.
 
 #### FR-243: The drift stage reads an epic's code against its Spec at retro time ← MARSHL-CAP-301
-Behind `pyforge.marshal.egm_retro_drift`, default off.
+`marshal factory challenge --project <station> --stage drift --epic <n>` (§ 51) runs `codebase-details` and
+`zoom-out` over the epic's story specs and the `src/` paths they name and writes the report under Tier 3, refusing a
+`model` a `marshal factory loop` session can author with (§ Currency reconciliation — 2026-11-04 (Story 113.17));
+`bmad-retrospective`'s team override `_bmad/custom/bmad-retrospective.toml` names the verb and the
+`pyforge.marshal.egm_retro_drift` switch as an activation step, so a retro on a marshal epic cites the report (that
+citation is checked at review, § 53); `spec-surface` and `bmad-drift` are unchanged and the report is advisory. Behind
+`pyforge.marshal.egm_retro_drift`, default off.
 
 #### FR-244: One audit sweep reports where the fleet stands ← MARSHL-CAP-302
 Behind `pyforge.marshal.egm_audit`, default off. **2026-12-12 (operator ruling (bd): 'One real tree for everything';
@@ -3558,7 +3812,8 @@ unchanged, and the FR space stays FR-1..FR-245.
 
 `spec-pyforge-marshal`'s memlog (2026-11-04) carries the operator's ruling closing the spin gap, and MARSHL-CAP-301 is re-derived:
 
-- The body above follows.
+- **FR-243 ← MARSHL-CAP-301:** `drift` is the one stage that reads what a dev session wrote, so it refuses a `model` a
+  `marshal factory loop` session can author with, read from the policy spin renders. The body above follows.
 
 **Content changed:** this section, the FR-243 body above, and `updated:`. No FR is added or renumbered. Every arrow is
 unchanged, and the FR space stays FR-1..FR-245.
@@ -3792,6 +4047,14 @@ target is not `done` in its own initiative. **Consequences (testable):** a held 
 the target's status in `marshal factory drain --plan`; it starts once the target is `done`; a line that names no
 ticket is a registered finding (Story 139.5).
 **2026-12-07 (operator ruling (ai): 'A ninth initiative (Recommended)'; built 2026-12-12, Story 139.5):** the live-tree test holds that every `needs:` line in every initiative of the program resolves, nine with the guild initiative.
+
+#### FR-259: `factory loop` refuses by name, and the loop homes are parked ← MARSHL-CAP-309
+From the cutover marshal launches no bmad-loop run. `marshal factory loop`, `attach` and `resume` stay listed and
+refuse with one registered finding that names the reason and the condition that ends it; each loop home shows as
+`parked`, is still fast-forwarded by `marshal refresh`, and gets no bmad-loop policy. **Consequences (testable):** the
+three verbs refuse with the registered code and the usage exit code; `marshal homes --format json` gives each home
+`parked`; `marshal preflight` on a parked home that is otherwise sound exits 0 (Story 139.7).
+**2026-12-07 (operator rulings (z): 'Lock at released tag (Recommended)', (ay): 'Un-park, after a proof (Recommended)', provisional, and (bf): 'Confirm all seven (Recommended)'; built 2026-12-12, Story 139.7):** bmad-loop's three skills stay installed and locked at the released tag while the verbs are parked; the refusal names two conditions, a released ticket mode marshal has verified and, after it, the proof of `factory loop` in one home; the Story of that proof is not minted, and the operator is asked again at the release. One verb is outside the refusal, so the body's "launches no bmad-loop run" and "gets no bmad-loop policy" do not hold for it: `marshal adapters smoke` stays unparked, writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there, since the un-park condition is a released bmad-loop whose ticket mode marshal has verified against its harness range and the smoke is the tool that verifies it (a decision of the lead session of 2026-12-12 under the operator's standing word 'Pre-approve, keep final gate (Recommended)'; not the operator's words; `cli/adapters.py:1902`).
 
 #### FR-260: Marshal's rules for a build session are overrides and gates ← MARSHL-CAP-310
 Each behaviour marshal added to `bmad-agent-dev` by editing its files has one named home: an override in

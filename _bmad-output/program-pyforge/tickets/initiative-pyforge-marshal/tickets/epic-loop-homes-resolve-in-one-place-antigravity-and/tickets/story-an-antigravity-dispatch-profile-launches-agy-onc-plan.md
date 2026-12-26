@@ -121,7 +121,7 @@ CLI, `agy`. Facts read on 2026-11-30:
 for three reasons:
 
 - a hook record proves one hook surface, and the two CLIs read different files;
-- `gemini` maps to bmad-loop's `gemini` adapter, so a repoint would make dispatch launch `agy` and spin launch
+- `gemini` maps to bmad-loop's `gemini` adapter, so a repoint would make dispatch launch `agy` and loop launch
   `gemini` under one name;
 - bmad-loop already names this harness `antigravity`.
 

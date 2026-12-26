@@ -314,8 +314,15 @@ under the physical `pyforge-marshal` path).
 
 ### Is UX implied?
 
-The brief's "explicit non-user" section names IDE-chat users out of scope for
-exactly this reason.
+**No.** Marshal is a deterministic CLI, stated explicitly and repeatedly in its
+own contract: NFR-1 (no model call anywhere in Marshal's own code), NFR-12
+(machine-readable everything — every human-facing output is CLI text plus a
+versioned schema, not a rendered UI), and the §8 Non-Goals list "no IDE
+extension, no chat participant, no marketplace artifact" and "no HTTP proxy."
+Every feature (§7.1–7.8) is an operator-invoked command; the SPEC's own UJ
+journeys (`marshal init`, `factory loop`, `gate evaluate`, `land`) are terminal
+sessions, not screens. The brief's "explicit non-user" section names IDE-chat
+users out of scope for exactly this reason.
 
 ### Alignment Issues
 

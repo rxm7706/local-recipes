@@ -49,11 +49,13 @@ Epic 28 shipped 24 of 24 stories `done`. Verified against `main` `fe4025ea90`:
    to read. Scribe's side of the Layer-4 seam is real (`extras/graphify.py` writes through the
    `GraphStore` port; `compile.py:736-764` flags stale nodes) — the read side is five `None`s.
 4. **Spin folds only two of five layers.** `resolve_wire_wrap` is imported in exactly one place,
-   `adapters/harness_bmadbuild.py:50` (used at `:235`). The honest matrix is output+structure-graph
-   on both engines, wire+derived-context+planning-graph on dispatch/build-auto only. Separately
-   `cli/dispatch.py:318` folds `read_repo_policy_defaults()` and `cli/spin.py` does not
-   (`DW-FU-28-2-3`), so a repo-wide `[context]` block would act on one engine and vanish silently on
-   the other.
+   `adapters/harness_bmadbuild.py:50` (used at `:235`). On `factory loop` marshal launches
+   `bmad-loop run` and bmad-loop launches the coding CLI, so there is no argv to prefix
+   (`DW-FU-28-2`); layers 3 and 4 are epic-context compile, which is `bmad-agent-dev`'s step 01. The
+   honest matrix is output+structure-graph on both engines, wire+derived-context+planning-graph on
+   dispatch/build-auto only. Separately `cli/dispatch.py:318` folds `read_repo_policy_defaults()` and
+   `cli/loop_run.py` does not (`DW-FU-28-2-3`), so a repo-wide `[context]` block would act on one engine
+   and vanish silently on the other.
 5. **Unifying CAP-17 (run state as a service) is the same inert shape at the same seam.** Marshal has
    **zero** imports of `django_pyforge` (grep over `src/shared/packages/pyforge-marshal/src/` returns
    0), `cli/init.py:331` still resolves `Path.home() / ".bmad-loops"`, and doctor's
@@ -64,7 +66,7 @@ Epic 28 shipped 24 of 24 stories `done`. Verified against `main` `fe4025ea90`:
 6. **Three more marshal capabilities are the same pathology, with no vessel.** `risk-tiered-review-depth`
    (`classify_review_tier`/`resolve_review_cycles` at `core/gate.py:724,768` — zero callers outside
    `tests/unit/test_gate.py`; `DW-FU-2-8-4` `verified: 2026-09-05 — STANDS`); `adaptive-model-tiering`
-   (fed on 2 of 8 stations; Story 3.12's retry floor-raise fires only in `cli/spin.py:2268-2277
+   (fed on 2 of 8 stations; Story 3.12's retry floor-raise fires only in `cli/loop_run.py:2268-2277
    _apply_retry_escalation`, unreachable from `factory dispatch`, the live engine since ~2026-08-22);
    `marshal-parallel-dispatch-fanout` (`max_parallel = 1` on all eight loop homes, no live wave ever).
    And the two Epic-20 watchdogs (`scripts/bmad_loop_baseline_drift_check.py:72,142`,
@@ -79,7 +81,7 @@ verdict says it plainly: *the fleet is built; it is not switched on.*
 
 | # | Item | Status | Finding |
 |---|---|---|---|
-| 1.1 | Triggering story | Done | None — the trigger is the Dream's own 2026-09-09 addendum plus batch rows C5/C6. Root causes span shipped Epics 20, 23, 24 and 28, `cli/spin.py` vs `cli/dispatch.py` asymmetry, and five stub getters in one adapter. |
+| 1.1 | Triggering story | Done | None — the trigger is the Dream's own 2026-09-09 addendum plus batch rows C5/C6. Root causes span shipped Epics 20, 23, 24 and 28, `cli/loop_run.py` vs `cli/dispatch.py` asymmetry, and five stub getters in one adapter. |
 | 1.2 | Problem type | Done | Mixed: *misunderstanding of done* (mechanism ≠ effect — the dominant one), *technical limitation* (spin has no argv to prefix; the dispatch supervisor has no provider meter), *documentation drift* (a Spec's CAP axis colliding with another spine's). Not a newly discovered requirement: every capability here is already contracted. |
 | 1.3 | Evidence | Done | Dream § *Addendum (2026-09-09)* with file:line for every claim; the fleet-readiness batch § 2.3 C5/C6 and § 2.4 D6/D9; both marshal readiness reports (Tables A/B, Sections C–E), each claim re-verified by the reviewing session (batch § 6). |
 | 2.1 | Current epics completable | Done | Epics 1–32 unchanged; nothing reopened. Epic 30 (`backlog` rows 30.1–30.5 are all `done`) and Epic 31 (31.4/31.5 `backlog`, 31.6 `blocked`) are untouched except 31.4's AC text (§ 4.4). |
@@ -229,7 +231,7 @@ Record: `sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
 ### 4.7 Deferred-work ledger
 
 Three entries stop being incidental debt and become story-bound:
-`DW-FU-28-2` (spin is never wrapped) → **33.3**; `DW-FU-28-2-3` (`cli/spin.py` does not fold repo
+`DW-FU-28-2` (spin is never wrapped) → **33.3**; `DW-FU-28-2-3` (`cli/loop_run.py` does not fold repo
 defaults) → **33.3**; `DW-FU-28-2-2` (`headroom wrap` attaches to a running proxy on port 8787, so
 two concurrent wrapped dispatches share the first launcher's CCR store — the fleet-parallel case) →
 **33.8**. `DW-FU-2-8-2` / `DW-FU-2-8-4` (risk-tiered review has no producer and no caller) → **33.5**;
@@ -265,7 +267,7 @@ on it — one publisher, landed once, by whichever of the two dispatches first w
 **33.1 as a unit:** a committed benchmark artifact naming the pinned story, the off-leg verdict, the
 on-leg verdict, and per-layer rows with **non-null** numbers; `marshal benchmark compare` either
 reports a measured saving or **voids** the comparison — a void is the answer, not a failed test.
-**Epic 33 as a unit:** a `[context]` block is declared and acting on both engines (or spin's
+**Epic 33 as a unit:** a `[context]` block is declared and acting on both engines (or loop's
 two-layer ceiling is recorded as a decision); `marshal status` renders real savings mid-run;
 `grep -r django_pyforge src/shared/packages/pyforge-marshal/src/` returns exactly one publisher
 module and steward 49.8 is `done`; `classify_review_tier` has a caller outside its own test file;

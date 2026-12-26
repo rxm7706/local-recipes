@@ -50,7 +50,7 @@ sole-ownership meta-test.
   (preserves AD-4's `core/**` purity; the existing import-linter contract is unchanged).
 - Marshal's 5 real ungated callers (`adapters/vcs_git.py`, `adapters/forge_gh.py`,
   `adapters/notify_file_desktop.py`, `adapters/observer_mux.py` [4 call sites],
-  `adapters/harness_bmadloop.py`'s `_run`/`spin`/`stop` only) swap their own `subprocess.run`/`Popen`
+  `adapters/harness_bmadloop.py`'s `_run`/`loop`/`stop` only) swap their own `subprocess.run`/`Popen`
   call for `PosixProcess().run(...)`/`.spawn_detached(...)`. None of these five use `check=True`
   today, so none currently raise `CalledProcessError` -- confirmed drop-in; each adapter's own
   existing exception translation (`VcsCommandError`, `ForgeCommandError`, `HarnessError`, etc.)
@@ -124,7 +124,7 @@ assumed.
 - `src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py` -- NEW: MARSHL-CAP-7 guard, generalizing Doctor's `_subprocess_violations` detector; excludes doctor/warden/steward (station-level) + marshal's `harness_bmadloop.py` (file-level).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/process.py` -- DELETE (content moved).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/process_posix.py` -- DELETE (content moved).
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/{core/status.py,core/gate.py,cli/gate.py,cli/land.py,cli/check.py,cli/spin.py,cli/status.py,cli/deploy.py,supervisor/__main__.py}` -- re-point imports to `pyforge.core.process`.
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/{core/status.py,core/gate.py,cli/gate.py,cli/land.py,cli/check.py,cli/loop_run.py,cli/status.py,cli/deploy.py,supervisor/__main__.py}` -- re-point imports to `pyforge.core.process`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` -- `_run()` calls `PosixProcess().run(...)`; downstream `__cause__` check preserved.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py` -- `_run()` calls `PosixProcess().run(...)`.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/notify_file_desktop.py` -- its one call site calls `PosixProcess().run(...)`.
@@ -140,7 +140,7 @@ assumed.
 - [x] `pyforge-core/tests/meta/test_process_sole_ownership.py` -- MARSHL-CAP-7 guard, station+file exclusions, synthetic non-vacuous proof
 - [x] Marshal: delete `ports/process.py` + `adapters/process_posix.py`; repoint the 9 already-gated production consumers + all listed test files; `pyforge-marshal-test` green
 - [x] Marshal: migrate `vcs_git.py`/`forge_gh.py`/`notify_file_desktop.py`/`observer_mux.py` (5 files, all drop-in) to `PosixProcess().run(...)`; each station's own existing exception translation preserved; relevant unit tests green
-- [x] Marshal: migrate `harness_bmadloop.py`'s `_run`/`spin`/`stop` to `pyforge.core.process`; document `attach`/`run_foreground`/`resume`/`run_smoke` as sanctioned exceptions with inline comments; `pyforge-marshal-test` green
+- [x] Marshal: migrate `harness_bmadloop.py`'s `_run`/`loop`/`stop` to `pyforge.core.process`; document `attach`/`run_foreground`/`resume`/`run_smoke` as sanctioned exceptions with inline comments; `pyforge-marshal-test` green
 - [x] `grep -rn "subprocess" src/shared/packages/pyforge-marshal/src` -- manually confirm remaining hits are only the 4 documented `harness_bmadloop.py` exceptions
 - [x] `environment.yaml` -- re-run export and diff; commit only if it reports a change
 
@@ -149,7 +149,7 @@ assumed.
   `ports/process.py`/`adapters/process_posix.py` no longer exist and every former consumer imports
   from `pyforge.core.process` instead, with identical class names/shapes.
 - Given Marshal's 5 previously-ungated real callers (vcs_git/forge_gh/notify_file_desktop/
-  observer_mux/harness_bmadloop's `_run`+`spin`+`stop`), when they run, then each invokes
+  observer_mux/harness_bmadloop's `_run`+`loop`+`stop`), when they run, then each invokes
   `PosixProcess`, and a grep for `subprocess.run(...capture_output=True...)`/`Popen(...
   start_new_session=True...)` outside pyforge-core and the documented exceptions returns nothing.
 - Given the new sole-ownership meta-test, when it scans the fleet, then it fires on a synthetic
@@ -248,7 +248,7 @@ assumed.
     review pass already added to `vcs_git.py::_run` and `forge_gh.py::_run` for the identical
     empty-argv-guard gap (`cause` is `None` when `PosixProcess`'s own empty-argv guard raises with
     no `from` clause) -- the prior pass fixed the two adapters it happened to check but missed
-    `spin`'s own use of the same pattern. Fixed both of `spin`'s `raise` branches to match; reconciled
+    `loop`'s own use of the same pattern. Fixed both of `loop`'s `raise` branches to match; reconciled
     into `spec-pyforge-marshal`/`spec-adaptive-model-tiering`/`spec-horizontal-run-concurrency`'s own
     memlogs (all three govern `harness_bmadloop.py`) and their baselines re-stamped.
   - `[low]` `[patch]` Blind Hunter: this pass's own new `spec-pyforge-core` memlog entry (written to
@@ -347,7 +347,7 @@ fixed in this same pass (see the new Review Triage Log entry above).
   `spin()`'s two `except ProcessError` branches gained the `cause or exc` fallback
   `vcs_git.py::_run`/`forge_gh.py::_run` already carry for the identical empty-argv-guard gap
   (`__cause__` is `None` when `PosixProcess`'s own guard raises with no `from` clause); the prior
-  review pass fixed the two adapters it checked but missed `spin`'s own use of the same pattern.
+  review pass fixed the two adapters it checked but missed `loop`'s own use of the same pattern.
 - `src/shared/packages/pyforge-core/tests/unit/test_process.py` -- `ruff check --fix` applied
   (import-order only, no assertion change).
 

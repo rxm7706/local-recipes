@@ -23,11 +23,15 @@ deferred:
 
 ## Intent
 
-So `launch_pid` is `None`, `cli/status.py`'s `journal_unreadable` branch fires, and the row
-degrades to `unknown` forever, even when the journal and `state.json` both plainly record the
-run as finished (`finished: true`, `stopped: true`, `crashed: false`). A station stuck at
-`unknown` is a station `fleet-picture` cannot assert liveness for — the precondition for the
-duplicate-dispatch class recorded 2026-08-27.
+**Problem:** A run bmad-loop started directly (without `marshal factory loop`) writes journal
+events in bmad-loop's own vocabulary (`run-start`, `story-start`, `session-start`/`session-end`,
+`story-done`, `run-stop`) with no `run-launch`/`run-resume` entry — the only shape
+`_gather_run_journal_facts` folds for a launch pid. So `launch_pid` is `None`,
+`cli/status.py`'s `journal_unreadable` branch fires, and the row degrades to `unknown` forever,
+even when the journal and `state.json` both plainly record the run as finished
+(`finished: true`, `stopped: true`, `crashed: false`). A station stuck at `unknown` is a station
+`fleet-picture` cannot assert liveness for — the precondition for the duplicate-dispatch class
+recorded 2026-08-27.
 
 **Approach:** Add a `HarnessPort` capability that answers whether a launch-pid-less run is
 terminal, implemented in `adapters/harness_bmadloop.py` so no bmad-loop-specific journal
@@ -128,6 +132,11 @@ positive and must never weaken a destructive guard.
 
 ## Criteria (Story 5.11)
 
+As the operator,
+I want a run that bmad-loop started directly — without `marshal factory loop` — to report its
+real state once it has finished,
+So that a station is not stuck at `unknown` forever merely because Marshal did not launch it
+itself, and `fleet-picture` can assert that station's liveness again.
 
 **Type:** feature • **Effort:** M • **Deps:** S-5.1, S-5.8 • **FR/AD:** FR-196; AD-5
 **Surface:** `core/status.py`, `cli/status.py`, `ports/harness.py`, `adapters/harness_bmadloop.py`
@@ -136,7 +145,7 @@ positive and must never weaken a destructive guard.
 `DW-STATUS-2026-09-08-1` traced it end to end. Its newest loop-home run
 (`.bmad-loop/runs/20260820-140536-988f`) carries 32 journal events in bmad-loop's OWN vocabulary
 — `run-start`, `story-start`, `session-start`/`session-end`, `story-done`, and a graceful
-terminal `run-stop` — and not one `run-launch`/`run-resume`, which is the shape `cli/spin.py`
+terminal `run-stop` — and not one `run-launch`/`run-resume`, which is the shape `cli/loop_run.py`
 writes and the only shape `_gather_run_journal_facts` folds for a launch pid. So
 `journal_facts.launch_pid is None`, `cli/status.py`'s FIRST `journal_unreadable` branch fires,
 and the whole row degrades — even though the same journal plainly records the run as over, and

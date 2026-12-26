@@ -85,7 +85,7 @@ S-139.4 (done), steward:S-164.3 (built; the conversion wrote the lines). Flag: n
 
 **Never:**
 - Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
-- Never run the script's `mark`, or a real `marshal factory dispatch`, `drain`, `land`, `spin`, `refresh` or `preflight`.
+- Never run the script's `mark`, or a real `marshal factory dispatch`, `drain`, `land`, `loop`, `refresh` or `preflight`.
 - Never touch Story 139.18's files (`cli/status.py`, `cli/watch.py`, `scripts/fleet_picture.py`,
   `scripts/worktree_sweep.py`, `core/layer_savings_sources.py`).
 

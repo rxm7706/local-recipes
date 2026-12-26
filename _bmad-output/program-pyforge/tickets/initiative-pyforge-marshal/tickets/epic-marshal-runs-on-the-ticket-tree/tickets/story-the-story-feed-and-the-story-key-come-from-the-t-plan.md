@@ -116,7 +116,8 @@ S-139.1, S-139.3 (both built and under review; on this lane's provisional base `
 
 **Never:**
 - Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
-- Never touch the other marshal lane's files (`cli/spin.py`, `cli/init.py` beyond Story 139.10's preflight hunk,
+- Never run the script's `mark`, `marshal factory loop`, `dispatch`, `drain`, `attach` or `resume` for real.
+- Never touch the other marshal lane's files (`cli/loop_run.py`, `cli/init.py` beyond Story 139.10's preflight hunk,
   `cli/refresh.py`, `core/refresh.py`, `cli/status.py`, `core/status.py`, `cli/main.py`, `cli/config.py`,
   `core/policy.py`, `cli/gate.py`, `core/gate.py`, `adapters/vcs_git.py`).
 

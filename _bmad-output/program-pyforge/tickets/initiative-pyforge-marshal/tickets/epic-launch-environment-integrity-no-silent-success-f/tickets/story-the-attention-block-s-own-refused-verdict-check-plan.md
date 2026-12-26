@@ -19,7 +19,9 @@ declared_low_risk: false
 
 **Problem:** `fleet_picture.py`'s live 2026-09-10 fix (`fix/fleet-picture-stale-dispatch-verdict`)
 closed a real bug at TWO call sites: `station_state()`'s STUCK cell and `main()`'s ATTENTION-block
-`needs.append` line. Only the first call site got direct unit coverage
+`needs.append` line. Both checked a `refused` dispatch verdict without confirming it belonged to
+the currently-live engine, so a station running a healthy `factory loop` session got mislabeled
+off a 10-day-stale `factory dispatch` verdict. Only the first call site got direct unit coverage
 (`test_not_stuck_when_refused_verdict_is_stale_and_a_different_engine_is_running`); the second is
 an inline branch inside `main()` verified only by hand against the live fleet at fix time.
 

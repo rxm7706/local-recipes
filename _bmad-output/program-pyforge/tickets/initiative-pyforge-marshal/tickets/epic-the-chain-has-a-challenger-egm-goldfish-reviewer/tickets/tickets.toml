@@ -195,8 +195,8 @@ ledger_key = "113-16-a-sonnet-can-challenge-every-station"
 [[entry]]
 id = 17
 type = "story"
-title = "drift refuses a model a spin session can run on"
-description = "the one stage that reads a dev session's work to compare what `marshal factory spin` really runs on"
+title = "drift refuses a model a loop session can run on"
+description = "the one stage that reads a dev session's work to compare what `marshal factory loop` really runs on"
 verify = "`spin_models` reads the `dev` and `review` models of the policy spin renders for each tier and for no declared difficulty, and `--stage drift` refuses, before any spawn, a `model` that, aliases normalised, is one of them"
 covers = ["MARSHL-CAP-301", "MARSHL-REQ-241", "MARSHL-REQ-243"]
 after = ["113.16"]
