@@ -15,7 +15,12 @@ risk: low
 ## Description
 
 Minted 2026-09-18 from `spec-pyforge-doctor` DOCTOR-CAP-77, seeded the same day in `docs/dreams/pyforge-doctor.md`'s
-Realization log (Dream-append-first; no new Dream file, doctor's canonical chain).
+Realization log (Dream-append-first; no new Dream file, doctor's canonical chain). Motivating incident:
+herald's mcp SDK transport broke across two silent 2.x renames (`streamablehttp_client` →
+`streamable_http_client` with a different call signature; `CallToolResult.isError` → `.is_error`), caught
+by neither review nor the test suite nor a dev pass's own self-report — only a real live
+push-then-read-back surfaced it. `live-proof-surfaces.md` (the DOCTOR-CAP-77 companion) catalogs six
+known surfaces fleet-wide; this epic wires that catalog into a real, advisory Doctor Finding.
 
 ## Outcome
 

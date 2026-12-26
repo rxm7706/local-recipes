@@ -65,6 +65,7 @@ Parent Spec capability: `fnd:CUTOVR-CAP-9`.
 Surface: named on the story in tickets.toml
 Ledger key: `44-14-rebuild-harness-and-oracle-gate`.
 Ledger status at mint (unchanged): `blocked`.
+Minted 2026-09-18 from the station's epics file so `marshal factory dispatch` can resolve this Story.
 
 ## Epic excerpt
 

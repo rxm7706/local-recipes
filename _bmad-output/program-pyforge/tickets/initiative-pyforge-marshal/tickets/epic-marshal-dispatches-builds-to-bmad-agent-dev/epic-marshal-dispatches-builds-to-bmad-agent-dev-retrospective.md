@@ -30,7 +30,7 @@ No line of `AGENTS.md` was found stale by this epic's work, and none is proposed
 
 ## Optional code follow-ups
 
-- Epic 142's Boundaries give them to the product owner.
+- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 (initiative ticket lines 356, 365 and 463) still name the unattended build skill; plan 141.3 records that they were left. Epic 142's Boundaries give them to the product owner.
 - `marshal adapters smoke` stays unparked and, by plan 141.3, can no longer pass against bmad-loop 0.13.2.
 
 ## Verdict

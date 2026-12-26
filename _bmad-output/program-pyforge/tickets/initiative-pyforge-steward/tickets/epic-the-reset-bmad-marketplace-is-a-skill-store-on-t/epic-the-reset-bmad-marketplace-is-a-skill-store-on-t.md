@@ -14,7 +14,8 @@ risk: low
 
 ## Description
 
-Minted 2026-10-21 from the station Dream's realization-log entry of the same date. That seed stays archived
+Minted 2026-10-21 from the station Dream's realization-log entry of the same date. The 2026-10-20
+design-thinking session re-decided the product the archived seed of the self-hosted BMAD marketplace started. That seed stays archived
 (`folded-into-station-dream`). Steward remains the owner because `CatalogEngine`, `registry/estate.yaml`, Epic 60, and
 the conda/Artifactory backend already live here. `bmp` is a face on that engine, not a new station. Mason and warden
 own the commands the seed skills describe. Scribe owns memory. The verbatim session is

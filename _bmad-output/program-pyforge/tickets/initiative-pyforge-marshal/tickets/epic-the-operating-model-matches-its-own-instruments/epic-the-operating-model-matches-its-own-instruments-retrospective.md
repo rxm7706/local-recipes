@@ -51,6 +51,9 @@ than from `__file__`) had to be left alone entirely. **Lesson: a depth shift is 
 constant; it applies to references that cross the moved boundary, not to those inside it.**
 The suite found all three in one run, which is the argument for the green-suite gate.
 
+**The new detector's first cut was wrong in exactly the way the standard warns about.** It
+assumed every backticked `bmad-*` token was a skill and reported `bmad-loop` (the orchestrator
+package), the project switch script and `bmad-groundtruth` (a pixi task) as dead references.
 INV-0 records this precise failure — *"a detector's own bugs propagate outward as confident,
 wrong numbers"* — and the fix was to derive resolution from the tree (skill, script, task, or
 dependency) rather than hand-list exceptions.

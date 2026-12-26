@@ -18,7 +18,12 @@ risk: low
 FR-132, PRD § 18.1): decomposes `spec-marshal-single-story-dispatch`'s CAP-1..8 (Spec landed 2026-08-21 from
 `docs/dreams/marshal-single-story-dispatch.md`; the 2026-08-21 pass covered MARSHL-CAP-159..6 — MARSHL-CAP-166
 decomposed 2026-08-27 as Story 22.7, MARSHL-CAP-165 added and decomposed 2026-08-27 as Story 22.8 after the live
-cursor-auth dispatch failure). This epic makes it a governed marshal launch mode. Composition, not reimplementation:
+cursor-auth dispatch failure). The fastest story-landing pattern the factory had run — one story per fresh
+worktree-isolated session of the unattended build skill, real-completion await, independent verification, PR landing;
+validated at N=22 on 2026-08-21 — existed only as an interactive session's hand ritual.
+This epic makes it a governed marshal launch mode. **HARD boundary carried from the Spec:** PRD Q-1 (§5.3
+wrap-and-supervise) is not revised — dispatch is a sibling mode beside `factory loop`/`resume`, never a bmad-loop
+replacement, and the dispatched engine (the build skill) stays external and unmodified. Composition, not reimplementation:
 Epic 1 provisioning, Epic 2 gates, Epic 4 landing + FR-187 subject, Story 4.1/Epic 15 promotion are reused as shipped.
 Verb naming stays provisional (`marshal factory dispatch`) pending PRD Q-15 — the Spec binds behavior, not the name.
 

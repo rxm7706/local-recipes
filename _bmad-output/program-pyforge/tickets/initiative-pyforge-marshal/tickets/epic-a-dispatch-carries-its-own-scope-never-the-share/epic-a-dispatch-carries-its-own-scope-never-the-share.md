@@ -14,12 +14,17 @@ risk: low
 
 ## Description
 
+Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed: `marshal factory dispatch pyforge-marshal
+46.9` was refused `MRS-DISP-041` while pyforge-steward held the primary checkout's shared marker and both links, and
+on 2026-09-27 the marker still named pyforge-steward, so only one station was dispatchable at a time.
 Nothing a dispatch launches reads that marker: the session runs in its own fresh worktree with `BMAD_ACTIVE_PROJECT`
 pinned, and every launcher path is physical. A new epic because Epic 63 is `done` (Story 33.9, which put
-`verify_scope` at the dispatch boundary, closed with Epic 33).
+`verify_scope` at the dispatch boundary, closed with Epic 33). **HARD boundaries:** no write can land in the
+wrong project, and a contradiction still refuses `MRS-DISP-041`.
 
 ## Outcome
 
+Minted 2026-09-27 (late night) from the station Dream's 2026-09-25 seed: `marshal factory dispatch pyforge-marshal 46.9` was refused `MRS-DISP-041` while pyforge-steward held the primary checkout's shared marker and both links, and on 2026-09-27 the marker still named pyforge-steward, so only one station was dispatchable at a time.
 
 ## Requirements
 

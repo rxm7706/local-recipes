@@ -40,7 +40,7 @@ What a closure check has to weigh:
 - The epic's requirement line (`:46`) differs from the line of the same id in its owner, steward's initiative (`initiative-pyforge-steward.md:329`): it narrows the scope to mason and drops "clearing no finding by baseline". Mason's initiative holds no `STEWRD-CAP-200` line.
 - The review's verdict is not recorded (item 2).
 - No test holds that a rewritten line kept its meaning; a sample read against the PRD's `FR-n` text and the companion is the evidence available.
-- I did not re-read each cited line.
+- 52.2's covers rest on the archived `FR/AD` lines of the earlier store and on operator ruling (ds) for `MASON-CAP-9` to `MASON-CAP-13` (its plan `:82-86`). I did not re-read each cited line.
 - Not re-run here: both mason suites (52.1's plan records exit 0), and `tickets.py status` counts against the Story's start.
 
 Open deferred rows that name the epic: none found in any initiative's ledger.

@@ -47,6 +47,7 @@ Parent Spec capability: `Spec Constraints`.
 Surface: named on the story in tickets.toml
 Ledger key: `44-2-the-red-team-document-fixes`.
 Ledger status at mint (unchanged): `blocked`.
+Minted 2026-09-18 from the station's epics file so `marshal factory dispatch` can resolve this Story.
 
 ## Epic excerpt
 

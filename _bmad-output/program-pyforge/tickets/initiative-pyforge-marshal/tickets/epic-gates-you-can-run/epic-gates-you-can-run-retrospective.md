@@ -16,7 +16,7 @@ The operator can run `marshal gate evaluate` and trust the verdict: commands are
 ## What went well
 
 - **Zero `intent_gap`/`bad_spec` findings across the epic's own review rounds** — every review finding stayed at `patch`/`defer`, matching Epic 3's own record. The specs were consistently implementable as written.
-- Two epics now show the same pattern.
+- **2.3 and 2.7 — the two stories done by hand with the quick build skill of that release, not `bmad-loop` — were the only ones in the epic with zero `oversized` warnings.** Direct replication of Epic 3's own finding (3.8 was the one `bmad-loop`-free story there, also unflagged). Two epics now show the same pattern.
 - **The epic's last story doubled as a live systems test.** Story 2.7 depended on Story 4.1 (Epic 4) actually having promoted specs to bind against — running `marshal deploy promote` for real to close out the epic immediately surfaced two genuine bugs (a filename regression, and a real cross-project key collision affecting every other BMAD project sharing this repo's git history) that the unit-test suite alone hadn't caught. Both fixed and verified live before landing.
 
 ## What was rough

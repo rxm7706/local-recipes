@@ -18,7 +18,10 @@ risk: low
 from `docs/dreams/dashboard-velocity-captures-hand-driven-work.md`; `signal-inventory.md` is part of the contract).
 The console's velocity chart derives active agent-compute exclusively from bmad-loop run journals, so a hand-driven
 story — doctor 8.1–8.4, the 22-story dispatch session — shows nothing and the caption's "predates loop
-instrumentation" is false for part of that bucket. Constraint carriers from the Spec bind every story: never fabricate
+instrumentation" is false for part of that bucket. The honest signal census: retroactive
+active-compute is unobtainable; the implementable basis is wall-clock from the promoted spec's
+`baseline_revision`/`final_revision` frontmatter (written by the unattended build skill, preserved verbatim through
+promotion, reachable on main because landings use `--merge`). Constraint carriers from the Spec bind every story: never fabricate
 (no-signal stories stay absent), curated values byte-identical, per-story precedence (journal floor wins), the
 all-or-nothing renderer contract, offline derivation, honest bound captions.
 
