@@ -53,7 +53,6 @@ A bug fix gets three commands; an enterprise system adds security and compliance
 | --- | --- |
 | Phases · narrative acts | **4 · 6** |
 | Named specialist agents | **6** |
-| Installable `bmad-*` workflows | **34+** |
 | License · cost | **MIT · $0** |
 
 ---

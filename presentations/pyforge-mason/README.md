@@ -48,4 +48,4 @@ pixi run -e pyforge-herald deck-qa pyforge-mason                  # visual QA ov
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Mason Infographic standalone.html` | 22 numbered sections · 6 acts · 4 SVG · 9 tables · facts 164/164 | as of 2026-11-28; page 21069 px at 1240 px wide; Infographic Deck derived from it (33 slides, none overflowing) |
+| `PyForge Mason Infographic standalone.html` | 22 numbered sections · 6 acts · 4 SVG · 9 tables · facts 164/164 | as of the tree `facts.yaml` records; page 21128 px at 1240 px wide; Infographic Deck derived from it (33 slides, none overflowing) |

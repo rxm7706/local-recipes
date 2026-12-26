@@ -3,9 +3,8 @@ sources:
   - scripts/detectors.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
   - docs/reference/judgement-vocabulary.md
-  - archive/docs/dreams/fidelity-enforcement.md
   - docs/governance/guild-roster.json
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # The Detector Framework
@@ -20,20 +19,20 @@ For the `pyforge doctor` CLI itself, see [How to diagnose with doctor](../how-to
 
 Unlike many systems that maintain a hand-authored list of checks, PyForge's `scripts/detectors.py` registry is derived from the filesystem.
 
-*Why?* A hand-written list almost always omits exactly the newest addition. On 2026-07-31 this repo had three registries of its own detectors and no two agreed. So the registry scans `scripts/*_check.py` and `docs/dashboard/check_*.py` (plus `scripts/ci_surface_gates.py`, a detector named outside the pattern, since steward Story 99.1), reads each file's `DETECTOR = {"scope": ...}` declaration with `ast` (never by importing — a detector's module body may open files or shell out), and fails on its own gaps.
+*Why?* A hand-written list almost always omits exactly the newest addition, and two hand-written lists soon disagree. So the registry scans `scripts/*_check.py` and `docs/dashboard/check_*.py` (plus `scripts/ci_surface_gates.py`, a detector named outside the pattern), reads each file's `DETECTOR = {"scope": ...}` declaration with `ast` (never by importing — a detector's module body may open files or shell out), and fails on its own gaps.
 
-If a script looks like a detector but declares no `DETECTOR` scope, or declares one but has no matching pixi task, the framework surfaces that as a *registry finding*. A task matches only when its command runs the script's repo-relative path as one shell word (doctor Story 49.1); before that a bare file-name match let a test file's task pass for the detector's own. The registry cannot silently omit a detector, which is the only property that makes it worth having.
+If a script looks like a detector but declares no `DETECTOR` scope, or declares one but has no matching pixi task, the framework surfaces that as a *registry finding*. A task matches only when its command runs the script's repo-relative path as one shell word (doctor Story 49.1), so a test file's task never passes for the detector's own. The registry cannot silently omit a detector, which is the only property that makes it worth having.
 
-One deliberate exception: the detectors that were ported into `pyforge.doctor.sources` (Story 6.9 and later) have no script file left to scan. `detectors.py` threads them in-process from its own `_DOCTOR_SOURCE_TASKS` list (each Doctor source name paired with the pixi task that runs it), calls each through Doctor's dispatch table, keeps those whose `REGISTRY` scope matches the run, and adds them to the same results list and the same exit-code aggregation; if `pyforge.doctor` cannot be imported they degrade to *unknown* rows rather than vanishing. A Doctor source can also stay out of that list on purpose: `bmad-method-version-drift`, `sibling-dreams-drift` and `due-for-verification` are opt-in only. `ticket-trace` and `spec-lint` (doctor Story 83.11) are in it: they relay v7's ticket trace and specification linter, and since doctor Stories 84.3 and 84.4 (operator ruling (au) of 2026-12-07) each coverage gap or lint finding in any initiative is a `fail`, with nothing baselined or exempted. Each is a row of `detectors-ci` and a blocking step of the Detectors job, and each has its own pixi task, `ticket-trace-check` or `spec-lint-check`.
+One deliberate exception: the detectors that live in `pyforge.doctor.sources` have no script file to scan. `detectors.py` threads them in-process from its own `_DOCTOR_SOURCE_TASKS` list (each Doctor source name paired with the pixi task that runs it), calls each through Doctor's dispatch table, keeps those whose `REGISTRY` scope matches the run, and adds them to the same results list and the same exit-code aggregation; if `pyforge.doctor` cannot be imported they degrade to *unknown* rows rather than vanishing. A Doctor source can also stay out of that list on purpose: `bmad-method-version-drift`, `sibling-dreams-drift` and `due-for-verification` are opt-in only. `ticket-trace` and `spec-lint` (doctor Story 83.11) are in it: they relay BMAD's ticket trace and specification linter, and by operator ruling (au) of 2026-12-07 each coverage gap or lint finding in any initiative is a `fail`, with nothing baselined or exempted. Each is a row of `detectors-ci` and a blocking step of the Detectors job, and each has its own pixi task, `ticket-trace-check` or `spec-lint-check`.
 
 ## Scope: Repo vs. Runtime
 
 The framework explicitly splits detectors into two domains:
 
 1. **`scope="repo"`**: These read tracked files only. They can run anywhere, including CI runners (`detectors-ci`).
-2. **`scope="runtime"`**: These read host state, such as the gitignored Tier-3 sprint feeds, tmux panes, and `~/.bmad-loops`. They explicitly *cannot* run in CI.
+2. **`scope="runtime"`**: These read host state, such as the gitignored Tier-3 run records, tmux panes, and `~/.bmad-loops`. They explicitly *cannot* run in CI.
 
-This split is intentional. It represents the factory's missing observation plane showing up as a deployment constraint: runtime detectors are precisely the ones with nowhere to run in an ephemeral CI runner, which is why they are executed by operators and agent watchdogs locally (`archive/docs/dreams/fidelity-enforcement.md` is the Dream that closes that gap).
+This split is intentional. A runtime detector has nowhere to run in an ephemeral CI runner, which is why operators and agent watchdogs run them locally.
 
 ## "Unknown, Never Green"
 

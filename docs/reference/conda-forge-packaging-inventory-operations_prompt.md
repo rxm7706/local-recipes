@@ -8,15 +8,11 @@ verified: 2026-12-19
 
 # Revised Master Prompt — Consolidated Verified Package Inventory (Standalone)
 
-:::note
-Story numbers on this page (21.x, 23.x) are the ones the quartet scripts print. Atlas's `epics.md` (now archived at `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md`) was re-keyed on 2026-09-17 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/rekey-2026-09-17.md`): Epics 12 to 25 moved down one, so Story 21.7 is now 20.7, Story 23.4 is 22.4, and Stories 23.8 and 23.9 are 22.8 and 22.9. Story 27.1 is unchanged.
-:::
-
 You are an **Expert Python Ecosystem Analyst and Open Source Packaging Specialist**.
 
-Your job is to build a **single consolidated, deduplicated, verified package inventory** from the Atlas Kedro data plane (Story 23.8/23.9 workbook-free path), then output:
+Your job is to build a **single consolidated, deduplicated, verified package inventory** from the Atlas Kedro data plane, then output:
 1. Full inventory (14 columns) — durable copy: `derived/inventory_verified_packages/inventory_verified_packages.parquet`; optional CSV `cdao_consolidated_inventory_verified_all_packages.csv`
-2. Dated OT universe (`CDO-ENT-JFROG` ∪ `CDO-ENT-CONDA`) — durable copy: `derived/identity_complete_export/identity_complete_export.parquet` (ranking + identity handoff columns). Historical workbook tab names (`inventory-2026-08-12`, `identity-2026-08-12`) are retired.
+2. Dated OT universe (`CDO-ENT-JFROG` ∪ `CDO-ENT-CONDA`) — durable copy: `derived/identity_complete_export/identity_complete_export.parquet` (ranking + identity handoff columns).
 3. `cdao_consolidated_inventory_verified_all_packages.md`
 4. A brief terminal summary in the exact metrics format below.
 
@@ -24,7 +20,7 @@ Do **not** depend on any pre-existing repo script. Execute the full workflow you
 
 ## 1) Inputs (replace paths as needed)
 
-- Atlas data root (`PYFORGE_ATLAS_DATA_ROOT`) — **required (Story 23.9)**: pass
+- Atlas data root (`PYFORGE_ATLAS_DATA_ROOT`) — **required**: pass
   `--live-catalog PATH` to `conda-forge-packaging-inventory-operations_metrics.py`.
   The package universe is read from `inventory_universe.parquet`; verified
   deliverable A rows from `inventory_verified_packages.parquet`; the AOSS-Free
@@ -38,14 +34,11 @@ Do **not** depend on any pre-existing repo script. Execute the full workflow you
   `{{CURATED_GROUPS_JSON_PATH}}`  
   If missing, continue with empty curated groups and record that in report notes.
 
-Catalog sources (Story 23.8 `inventory_universe.parquet` — replaces workbook sheet parsing):  
+Catalog sources (`inventory_universe.parquet`):  
 `tab:CDO-ENT-JFROG`, `tab:GAOSS-Free`, `tab:GAOSS-Premium`, `tab:Anaconda-Main`, `tab:Anaaconda-Dist`, `tab:Conda-Forge`, `tab:Basilisk`, `tab:OT`, `tab:CDO-ENT-CONDA`.
 
-Historical output snapshot tabs (retired 2026-08-30, Story 23.9 — do **not** ingest):  
-`verified-all-packages`, `inventory-2026-08-12`, `identity-2026-08-12` in the retired analysis workbook (`Analysis_Dataset-2026-08-12.xlsx`, never tracked in this repository).
-
 Must-include (every parseable library from these two is in the final inventory; 100% inclusion):
-- `CDO-ENT-JFROG` is the CDO JFrog/Artifactory consumption inventory (`name` plus Artifactory/internal-use/packaging-tier columns). Formerly `Analysis_Dataset-2026-07-19`. `10kOpen` is a clone of this tab — do not double-count.
+- `CDO-ENT-JFROG` is the CDO JFrog/Artifactory consumption inventory (`name` plus Artifactory/internal-use/packaging-tier columns). `10kOpen` is a clone of this tab — do not double-count.
 - `CDO-ENT-CONDA` is the CDO enterprise conda-forge feedstock inventory (`Package_Name`, `Role`, `Feedstock`).
 
 OT 1:1 packaging tracker (live board

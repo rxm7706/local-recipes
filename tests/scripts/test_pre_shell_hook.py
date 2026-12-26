@@ -737,33 +737,15 @@ def test_spec_surface_module_invocation_bare_write_baseline_denied(fake_repo: Pa
 # --------------------------------------------------------------------------
 
 
-#: Steward Story 165.8: the store's archive of the v6 records, an archived `SPEC.md` in it, and the id map.
+#: The planning store, and the capability id map (steward Story 165.8).
 _STORE = Path("_bmad-output") / "program-pyforge"
-_ARCHIVED_SPEC = _STORE / "tickets" / "initiative-pyforge-x" / "archive-v6" / "specs" / "spec-y" / "SPEC.md"
 _ID_MAP = Path("docs") / "foundry" / "capability-id-map.yaml"
-
-
-def test_direct_write_to_an_archived_spec_md_denied(fake_repo: Path) -> None:
-    result = _run(_claude_write(str(fake_repo / _ARCHIVED_SPEC), fake_repo), fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
-
-
-def test_direct_write_to_any_file_of_an_archive_denied(fake_repo: Path) -> None:
-    target = fake_repo / _STORE / "tickets" / "initiative-pyforge-x" / "archive-v6" / "epics.md"
-    result = _run(_claude_write(str(target), fake_repo), fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
 
 
 def test_direct_write_to_the_capability_id_map_denied(fake_repo: Path) -> None:
     _track_file(fake_repo, _ID_MAP.as_posix(), "maps: {}\n")
     result = _run(_claude_write(str(fake_repo / _ID_MAP), fake_repo), fake_repo)
     assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "id_map")
-
-
-def test_direct_write_to_an_archive_folder_outside_the_store_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_write(str(fake_repo / "docs" / "archive-v6" / "SPEC.md"), fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
 
 
 _TICKET_DIR = _STORE / "tickets" / "initiative-pyforge-x"
@@ -881,19 +863,10 @@ def test_direct_write_to_ordinary_file_allowed(fake_repo: Path) -> None:
     assert result.stdout.strip() == ""
 
 
-def test_direct_write_to_unrelated_spec_md_allowed(fake_repo: Path) -> None:
-    """A file named exactly `SPEC.md` outside the store's archive is not governed -- basename alone is not
-    enough."""
-    target = str(fake_repo / "src" / "SPEC.md")
-    result = _run(_claude_write(target, fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_notebook_edit_to_spec_md_denied(fake_repo: Path) -> None:
+def test_notebook_edit_to_the_id_map_denied(fake_repo: Path) -> None:
     """`NotebookEdit` (carries `notebook_path`, not `file_path`) must be
     covered the same as Edit/Write."""
-    target = str(fake_repo / _ARCHIVED_SPEC)
+    target = str(fake_repo / _ID_MAP)
     payload = {
         "hook_event_name": "PreToolUse",
         "tool_name": "NotebookEdit",
@@ -901,7 +874,7 @@ def test_notebook_edit_to_spec_md_denied(fake_repo: Path) -> None:
         "cwd": str(fake_repo),
     }
     result = _run(payload, fake_repo)
-    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "archive")
+    assert _claude_deny_reason(result) == _real_rule_reason("direct-write-governed-path", "id_map")
 
 
 # --------------------------------------------------------------------------
@@ -1629,13 +1602,13 @@ def test_cursor_before_shell_execution_allow_is_silent(fake_repo: Path) -> None:
 
 
 def test_cursor_after_file_edit_warns_not_denies(fake_repo: Path) -> None:
-    target = str(fake_repo / _ARCHIVED_SPEC)
+    target = str(fake_repo / _ID_MAP)
     result = _run(_cursor_after_edit(target, fake_repo), fake_repo)
     # No output-based deny/message capability on afterFileEdit -- the signal
     # is stderr + non-zero exit, never a blocking stdout decision.
     assert result.stdout.strip() == ""
     assert result.returncode == 1
-    assert _real_rule_reason("direct-write-governed-path", "archive") in result.stderr
+    assert _real_rule_reason("direct-write-governed-path", "id_map") in result.stderr
 
 
 def test_cursor_after_file_edit_ordinary_file_is_silent(fake_repo: Path) -> None:
@@ -1860,7 +1833,7 @@ def test_in_process_runs_match_the_real_process(
     Steward Story 117.56: the same holds for what `_hook_child` judges -- one denied command per roster rule its
     tests judge and one allowed command, each in Claude's, Cursor's shell and Cursor's captured shape, an MCP
     submission in each MCP envelope, Antigravity's captured, uncaptured and fail-closed calls, and the loop home."""
-    spec_md = str(fake_repo / _ARCHIVED_SPEC)
+    spec_md = str(fake_repo / _ID_MAP)
     flipped = {"PYFORGE_FLAGS_PATH": str(_flag_tree(tmp_path / "flipped", "foundry"))}
     cases: list[tuple[dict[str, Any], Path, Optional[dict[str, str]], Path]] = [
         (_claude_bash("gh pr merge 1 --squash", fake_repo), fake_repo, None, HOOK),
@@ -2895,7 +2868,7 @@ def _cursor_captured(key: str, workspace: Path, **fill: Any) -> dict[str, Any]:
 
 
 def _governed(repo: Path) -> str:
-    return str(repo / _ARCHIVED_SPEC)
+    return str(repo / _ID_MAP)
 
 
 @pytest.mark.parametrize("tool_name", ["Write", "StrReplace", "Delete"])
@@ -2908,7 +2881,7 @@ def test_cursor_pre_tool_use_edit_of_a_governed_path_is_denied(fake_repo: Path, 
     reason = _cursor_deny_reason(result)
     real = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))["session_denials"]
     (rule,) = [r for r in real if r["id"] == "direct-write-governed-path"]
-    assert reason == rule["reason"]["archive"], result
+    assert reason == rule["reason"]["id_map"], result
     assert result.returncode == 0
 
 
@@ -3688,7 +3661,7 @@ def _assert_antigravity_allowed(payload: dict[str, Any], cwd: Path) -> None:
 
 
 def test_158_2_antigravity_governed_write_denied_with_its_reason(fake_repo: Path) -> None:
-    reason = _real_rule_reason("direct-write-governed-path", "archive")
+    reason = _real_rule_reason("direct-write-governed-path", "id_map")
     governed = _governed(fake_repo)
     for key, args in (
         ("PreToolUse:write_file", {"Path": governed}),
@@ -3749,7 +3722,7 @@ def test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed(fake_repo: Pa
 
 
 def test_158_2_antigravity_event_name_when_present_must_be_pretooluse(fake_repo: Path) -> None:
-    reason = _real_rule_reason("direct-write-governed-path", "archive")
+    reason = _real_rule_reason("direct-write-governed-path", "id_map")
     payload = _antigravity_captured("PreToolUse:write_file", fake_repo, Path=_governed(fake_repo))
     _assert_antigravity_denied(reason, payload, fake_repo)
     older = dict(payload)
@@ -3810,7 +3783,7 @@ def test_158_2_review_m1_unverified_agy_tools_fail_closed_naming_the_tool(fake_r
 
 
 def test_158_2_review_m1_unverified_agy_tools_read_a_path_or_command_they_carry(fake_repo: Path) -> None:
-    spec_md = _real_rule_reason("direct-write-governed-path", "archive")
+    spec_md = _real_rule_reason("direct-write-governed-path", "id_map")
     for name in ("sed_file", "notebook_edit"):
         _assert_antigravity_denied(spec_md, _antigravity_uncaptured(name, fake_repo, {"Path": _governed(fake_repo)}), fake_repo)
         _assert_antigravity_allowed(

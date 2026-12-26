@@ -971,8 +971,8 @@ It is a global command: it works outside a Kedro project too, and then uses the 
 - **A refusal is not an error.** If a managed file was edited, `install` and `update` print
   `… refused — the following files have been modified` and **exit 0** (`kedro_skills/cli.py:_print_result`). Check the
   text or `git status`.
-- An unknown id fails with `Unknown skill '<id>'. Available skills: …` and a non-zero exit. An old id fails with
-  `Skill 'catalog-config' has been renamed to 'kedro-catalog-config'`.
+- An unknown id fails with `Unknown skill '<id>'. Available skills: …` and a non-zero exit. An id without its
+  `kedro-` prefix fails with `Skill 'catalog-config' has been renamed …`, and the message names the id to use.
 - `update` can install files for agents you did not choose, when a skill was installed for none of the three
   (`update_skills` turns an empty list into "all"). Fixed on **[main]**.
 
@@ -1392,7 +1392,7 @@ single quotes. Framework errors are in the framework file.
 |---|---|---|
 | `ModuleNotFoundError: No module named 'fastmcp.prompts.prompt'` | `kedro-mcp` with a newer `fastmcp` | Section 4.1 |
 | `KeyError: 'pipeline_name'` on every `kedro run` | `kedro-mlflow` 1.0.2 is installed | Remove it (section 5.2) |
-| `Skill 'catalog-config' has been renamed to 'kedro-catalog-config'` | Old skill id | The new id |
+| `Skill 'catalog-config' has been renamed …` | A skill id without its `kedro-` prefix | The id the message names, `kedro-catalog-config` |
 | `… refused — the following files have been modified` | Edited skill files; exit code is still 0 | Merge by hand, or `--force` |
 | `Cannot use the --starter flag with the --example and/or --tools flag.` | As it says | Section 7.3 |
 | `Failed to generate project when running cookiecutter.` | Often a target folder that exists; read the traceback with `--verbose` | Another name, or remove the folder |
@@ -1501,7 +1501,7 @@ Only for a project or a memory that is older than section 0.1. Everything else o
 | `kedro` below 1.2 | `session.run(pipeline_name=…)` is deprecated for `pipeline_names`; hooks read `run_params["pipeline_names"]` |
 | `kedro` 1.6 to 1.9 | Python 3.11 is the minimum. `validate_deployment_grouping` and snapshot `groups` exist (1.8). Custom classes in `logging.yml` need `KEDRO_LOGGING_MODULE_ALLOWLIST` (1.7). `run_params["runner"]` is the class name (1.8). New projects have no `requirements.txt` (1.9) |
 | `kedro-telemetry` 0.8 to 0.9 | Plugins can send events, so `kedro skills` now does. Validator counts are sent |
-| `kedro-datasets` to 7.0 | `tracking.*` removed. `MatplotlibWriter` renamed to `MatplotlibDataset` |
+| `kedro-datasets` to 7.0 | `tracking.*` removed. `MatplotlibDataset` takes the place of `MatplotlibWriter` |
 | … to 8.0 | Needs Kedro 1.x. `PartitionedDataset.load()` always rescans |
 | … to 9.0 | `MatplotlibWriter` removed. LangChain model datasets are core, so the short type works. `ibis.TableDataset` takes `mode`; `overwrite` is deprecated |
 | … to 9.4 | Langfuse, Opik and LangChain prompt classes lose their prefix (`LangfusePromptDataset` is `langfuse.PromptDataset`). The `IncrementalDataset` checkpoint must stay inside the folder |

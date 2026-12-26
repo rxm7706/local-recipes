@@ -48,4 +48,4 @@ pixi run -e pyforge-herald deck-qa pyforge-scribe                  # visual QA o
 
 | Artifact | Measured | Notes |
 |---|---|---|
-| `PyForge Scribe Infographic standalone.html` | 21 numbered sections · 6 acts · 4 SVG · 7 tables · facts 165/165 | as of 2026-11-28; page 20397 px at 1240 px wide; Infographic Deck derived from it (32 slides) |
+| `PyForge Scribe Infographic standalone.html` | 21 numbered sections · 6 acts · 4 SVG · 7 tables · facts 165/165 | as of the tree `facts.yaml` records; page 20373 px at 1240 px wide; Infographic Deck derived from it (32 slides) |
