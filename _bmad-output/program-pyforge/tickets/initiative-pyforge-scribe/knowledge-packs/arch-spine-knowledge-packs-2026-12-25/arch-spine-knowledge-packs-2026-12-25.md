@@ -343,8 +343,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
   names that no check judges. *The PRD left this place to this document. It is in the pack so that a pack taken by
   another repository arrives whole (`E13`).* The scaffold lays the file and the standard judges its form.
 - **An upstream source.** `[[upstream]]` holds `kind`, `github-tags` or `pypi`; `repo` (`owner/name`) for
-  `github-tags`, or `name` for `pypi`; `pin`, the pin a release is compared with; `pattern`, a regular expression
-  with one group that finds the version in a tag; `compare`, `version` where absent, or `commit` for a pin whose
+  `github-tags`, or `name` for `pypi`; `pin`, the pin a release is compared with; for `github-tags`, `pattern`, a
+  regular expression with one group that finds the version in a tag; `compare`, `version` where absent, or `commit` for a pin whose
   record holds a commit; and `docs` and `changes`, addresses, where upstream has them. An unknown `kind` or
   `compare`, a missing field, or a `pattern` without exactly one group is `pack-toml-invalid`.
 - **A snapshot's record.** YAML frontmatter: `captured`, a quoted date; `refresh`, `addendum` or `rewrite`; and
@@ -700,10 +700,13 @@ Written as far as is known today, so that no release starts unplanned. Each rele
   questions file. The second holds no file of the pack: not its folder, its entries in the link folders or its pages
   (PRD `E10`, line 2). A question on which a transcript shows a read outside the session's copy counts for neither side
   (PRD `E10`, line 8).
-- **A transcript for grading** is one JSON file for each question and arm: `pack`, `question`, `arm` (`with` or
-  `without`), `answer`, and `opened` where the capture can tell. A person who captures by hand writes these files.
+- **A transcript for grading** is one JSON file for each question and arm, `DIR/transcripts/<question>-<arm>.json`,
+  where `<question>` is the question's number in `questions.md`: `pack`, `question`, `arm` (`with` or `without`),
+  `answer`, and `opened` where the capture can tell. A person who captures by hand writes these files. `--grade` reads
+  no other file of `DIR` than these and `run.toml`.
 - **The run file.** `prove` writes `run.toml` into the scratch folder before any session: `pack`, `date`, `harness`,
   `version`, `model` (empty where not named), `how` (`adapter` or `hand`) and `limited` (whether the tools were). For a
+  harness with an adapter, `model` is written into the run file after the sessions and before the row. For a
   harness with no adapter it lays both copies and the run file, with `how = "hand"` and `limited = false`, says how to
   go on by hand, starts no session and exits 2; the person fills `version` and writes the transcripts.
 - **The row** holds `pack`, `date`, `harness`, `version`, `model`, `questions`, `with`, `without`, `set_aside`, `how`
@@ -713,7 +716,7 @@ Written as far as is known today, so that no release starts unplanned. Each rele
   `with` is not above `without` is noted `proof-no-gain`; a set-aside question is noted `read-outside`.
 - **Refusals,** each with nothing written and no session: no `proofs-file` in the config; a harness that the table
   does not list; and, for `--grade`, a run file that is missing or whose `pack`, `date`, `harness` or `version` is
-  empty.
+  empty, or a question with no transcript for either arm.
 - **Exit:** 0 when the row was made or already stands, 2 otherwise; never 1. `prove --grade` needs no ask.
 - **Not fixed here:** the flags of any harness. T4 read them on one day, and the epic reads them again.
 

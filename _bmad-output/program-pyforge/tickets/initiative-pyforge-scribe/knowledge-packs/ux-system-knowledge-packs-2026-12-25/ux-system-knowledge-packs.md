@@ -234,6 +234,7 @@ A refusal writes nothing, prints one sentence on standard error and exits 2.
 | `prove` and a harness the table does not list | `<name>` is not a harness of this release. |
 | `prove` and a scratch folder inside the repository | `<dir>` is inside the repository; pass a folder outside it. |
 | `prove --grade` and a run file that is missing or lacks a field | `<dir>/run.toml` lacks `<field>`; nothing was written. |
+| `prove --grade` and a transcript that is missing | `<dir>/transcripts` lacks `<question>-<arm>.json`; nothing was written. |
 | `adopt` and no config | no config; run `init` first. |
 | `adopt` without `--origin` | `adopt` needs `--origin TEXT`, where the pack came from; nothing was written. |
 | `adopt` and no folder, or a folder with no pack mark | `<name>` is no pack under the skills root; nothing was written. |
@@ -329,7 +330,8 @@ For a harness with no adapter, `prove` lays both copies and `run.toml`, starts n
 
 ```text
 no adapter for cursor. The copies are in ../proof/with and ../proof/without.
-Ask each question of kedro-knowledge/references/questions.md in both copies, write one transcript file for each,
+Ask each question of kedro-knowledge/references/questions.md in both copies, and write each answer to
+../proof/transcripts/<question>-<arm>.json,
 fill version in ../proof/run.toml, then run: pyforge-knowledge-packs prove --grade ../proof
 ```
 

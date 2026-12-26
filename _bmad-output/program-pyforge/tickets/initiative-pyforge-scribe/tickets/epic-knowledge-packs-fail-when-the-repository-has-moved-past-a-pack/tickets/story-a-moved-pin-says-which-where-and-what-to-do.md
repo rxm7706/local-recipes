@@ -21,7 +21,7 @@ The finding of a moved pin: its seven parts, its next step, the repository's own
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. One fixture for each reader kind goes red with all seven parts; the message names `refresh-page` where it is set and `page refresh` where it is not; the last line is the design system's.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. One fixture for each reader kind goes red with all seven parts; the message names `refresh-page` where it is set and `page refresh` where it is not; each of the design system's five forms of the last line is compared as a whole line with its exit code.
 
 ## References
 

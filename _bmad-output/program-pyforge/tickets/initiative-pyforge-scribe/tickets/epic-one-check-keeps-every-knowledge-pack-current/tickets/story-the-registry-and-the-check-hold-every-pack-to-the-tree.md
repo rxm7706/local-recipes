@@ -24,9 +24,9 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 - **SCRIBE-CAP-47 — caller:** `scripts/knowledge_currency_check.py` shall run the installed product's `check` and exit with its exit code.
 - **SCRIBE-CAP-47 — detector:** `scripts/detectors.py` shall list that script's check at repo scope.
 - **SCRIBE-CAP-47 — next step:** The config's `refresh-page` setting shall name `docs/how-to/refresh-a-knowledge-pack.md`.
-- **SCRIBE-CAP-47 — hand-over, pins:** The installed `check` shall judge the conda-forge snapshot's five pins before the old test leaves.
-- **SCRIBE-CAP-47 — hand-over, test:** The test under the conda-forge-expert skill shall leave in a `retro(cfe):` commit with its CHANGELOG entry.
-- **SCRIBE-CAP-47 — hand-over, pointers:** Each live pointer to the removed test shall name the check.
+- **SCRIBE-CAP-47 — hand-over, pins:** The installed `check` shall judge the conda-forge snapshot's five pins before the old test is replaced.
+- **SCRIBE-CAP-47 — hand-over, test:** In a `retro(cfe):` commit with its CHANGELOG entry, a test that runs the check shall replace the old one.
+- **SCRIBE-CAP-47 — hand-over, pointers:** Each live pointer to the replaced test shall name the check.
 - **SCRIBE-CAP-47 — hand-over, snapshot:** The conda-forge snapshot shall record the hand-over in a dated addendum.
 - **SCRIBE-CAP-47 — gaps of the day:** The Story shall show the operator each version the tree holds apart from a record. The operator writes each gap; no agent does.
 - **SCRIBE-CAP-47 — generated pages:** The Story shall regenerate `docs/reference/detectors.md`, `docs/how-to/pixi-tasks.md` and `environment.yaml`.
@@ -35,7 +35,7 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 
 - Must not change: a pin, the lock, a snapshot's body.
 - The config and each pack's rows arrive with Stories 50.1 and 50.2. The join, the readers, the exit codes and the list of known gaps are the product's; this Story builds none of them.
-- The requirement line and companion of SCRIBE-CAP-45 name the test that leaves; they change through `bmad-agent-po` in this Story.
+- The requirement line and companion of SCRIBE-CAP-45 name the test that is replaced; they change through `bmad-agent-po` in this Story.
 - The conda-forge pins name the environments that build recipes, so the check reads what the removed test read.
 - The runbook that the setting names arrives with Story 51.2; this Story names its path.
 - The paths of the removed test are named on the memlog of each initiative that governs them.
@@ -48,7 +48,7 @@ The estate's config already holds every pack's rows, so this Story adds what is 
 | record behind | a scratch copy whose record is one version behind, for each kind of pin the estate holds | exit 1; the message names the pack, the pin, both versions and the runbook | the task on each copy |
 | unreadable | a scratch copy whose config is not valid TOML | exit 2 | the task on the copy |
 | detector | `scripts/detectors.py --list` | the check is listed at repo scope | the command's output |
-| hand-over | the tree as landed | the old test is gone, its CHANGELOG entry is there and the five pins are judged | a search and the task's output in the Story's proof |
+| hand-over | the tree as landed | the old comparison is gone, the test that runs the check is there with its CHANGELOG entry and the five pins are judged | a search and the task's output in the Story's proof |
 | red first | each new test with the wiring it guards removed | fail | shown in the Story's proof before the fix |
 
 Verify: `knowledge-currency-check` exits 0 on the tree, 1 on a copy whose record is behind for each kind of pin, naming the pack, the pin and both versions, and 2 on an unreadable config; `scripts/detectors.py` lists it at repo scope; in a `retro(cfe):` commit the conda-forge test is replaced by one that runs the check, shown failing on a moved pin in every environment that runs it, and the check judges the five pins

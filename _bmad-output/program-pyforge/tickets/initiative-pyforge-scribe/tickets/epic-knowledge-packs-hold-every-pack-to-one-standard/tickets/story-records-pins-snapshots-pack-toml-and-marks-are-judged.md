@@ -21,7 +21,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures with an empty record, an unquoted version and every pin marked `held = false` fail; a lone snapshot of 299 lines fails and one of 300 passes; a bracket that is no mark by AD-10's rule is not counted as one; a retired mark fails in a rewrite and passes in an addendum. A file in `references/` with no record is `record-invalid`; a `pack.toml` with each `[[upstream]]` kind and its fields passes, and an unknown kind, an unknown `compare`, a missing field and a pattern without exactly one group are each `pack-toml-invalid`.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Fixtures with an empty record, an unquoted version and every pin marked `held = false` fail; a lone snapshot of 299 lines fails and one of 300 passes; a bracket that is no mark by AD-10's rule is not counted as one; a retired mark fails in a rewrite and passes in an addendum. A file in `references/` other than `questions.md` with no record is `record-invalid`; a `pack.toml` with each `[[upstream]]` kind and its fields passes, and an unknown kind, an unknown `compare`, a missing field and a pattern without exactly one group are each `pack-toml-invalid`.
 
 ## References
 

@@ -21,7 +21,7 @@ One run on one harness, on the operator's ask.
 
 ## Requirements
 
-Verify: A row in this repository's `proofs-file` holds its fields, and the catalog shows it.
+Verify: In a scratch repository outside this one, holding the pack the operator names and a config that sets `proofs-file` and `pages-folder`, the row holds its fields and the catalog generated there shows it; the row stands in the Story's result file as written.
 
 ## References
 

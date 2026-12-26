@@ -15,7 +15,7 @@ flag-exempt: docs-only   # a skill folder of documentation and one config file; 
 
 ## Description
 
-Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, laid and checked with the installed product `pyforge-knowledge-packs`, which this Story adds from PyPI to the estate's `pyforge-guild` environment: a card, `pack.toml`, the snapshots under `references/` with a record at each head, and the pack's questions. The estate's config arrives with this pack and holds Kedro's rows. No meta-test of the pack standard is written. Builds after steward Story 181.1, which lets the estate's list name a pack. The product is also added to the `detectors` feature of `pixi.toml` and to the pip fallback of the detectors workflow, and to every other environment that will run the estate's check. Where the check finds a version that the tree holds apart from a record, the operator is shown it and either has the page brought up to date or writes a known gap with its reason and date; no agent writes a gap (the product's PRD, INV-14).
+Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, laid and checked with the installed product `pyforge-knowledge-packs`, which this Story adds from PyPI to the estate's `pyforge-guild` environment: a card, `pack.toml`, the snapshots under `references/` with a record at each head, and the pack's questions. The estate's config arrives with this pack and holds Kedro's rows. No meta-test of the pack standard is written. Builds after steward Story 181.1, which lets the estate's list name a pack. The product is also added to the `detectors` feature of `pixi.toml` and to the pip fallback of the detectors workflow, and to every other environment that will run the estate's check, the conda-forge skill's `cfe` among them. Where the check finds a version that the tree holds apart from a record, the operator is shown it and either has the page brought up to date or writes a known gap with its reason and date; no agent writes a gap (the product's PRD, INV-14).
 
 ## Requirements
 
@@ -62,7 +62,7 @@ Kedro's three snapshots leave `.claude/docs/` as the `kedro-knowledge` pack, lai
 | pointers | a search of live files for the three old paths | no hit outside dated history | a search in the Story's proof |
 | generated pages | the tree as landed | `docs-currency-check` reports nothing on the two regenerated pages | the detector, read from its exit code |
 
-Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI
+Verify: `pyforge-knowledge-packs check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and does not exit 0 on a scratch copy of the pack with no card, no record or no questions file; `skill-lock-check` exits 0 with the pack; every live pointer to the three files names the pack; the lock of `pyforge-guild` holds a released `pyforge-knowledge-packs` from PyPI The `detectors` and `cfe` environments import the product, and the detectors workflow's pip fallback installs it.
 
 ## References
 

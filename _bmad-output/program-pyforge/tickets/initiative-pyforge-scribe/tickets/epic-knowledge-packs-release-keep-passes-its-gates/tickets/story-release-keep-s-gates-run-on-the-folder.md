@@ -21,7 +21,7 @@ The gates of the test design run as lanes of the folder: the gate over lines and
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The line gate fails when a numbered line of `E01` to `E07` or an invariant in scope has no passing test and no signed record, shown with one test removed; a code of the closed list with no fixture fails, shown with one fixture removed; branch coverage of `check`, `readers` and `versions` is 95 percent or more and the lane fails below it; the lanes run on Linux, macOS and Windows on the oldest and newest Python and are green on the Story's pull request; the sandbox gate runs every command of Keep and fails on any attempt to reach the network or to start a process; a skipped test with no written reason fails.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The line gate fails when a numbered line of `E01` to `E07` or an invariant in scope has no passing test and no signed record, shown with one test removed; a code of the closed list with no fixture fails, shown with one fixture removed; branch coverage of `check`, `readers` and `versions` is 95 percent or more and the lane fails below it; the lanes run on Linux, macOS and Windows on the oldest and newest Python and are green on the Story's pull request; the sandbox gate runs every command of Keep and fails on any attempt to reach the network or to start a process; a skipped test with no written reason fails. Each command of Keep, given `--version`, prints the one line.
 
 ## References
 
