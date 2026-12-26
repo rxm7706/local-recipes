@@ -13,10 +13,13 @@ the remote, and which the source's full-ref default now reads past.
 
 from __future__ import annotations
 
+import shutil
 import subprocess
 from pathlib import Path
 
 import pytest
+from pyforge.core import planning_store
+from pyforge.testing_kit import ticket_store as kit
 
 from pyforge.doctor.models import DoctorStatus, Source
 from pyforge.doctor.sources import ledger
@@ -955,6 +958,517 @@ def test_an_identity_line_in_a_fold_map_is_not_dangling(tmp_path: Path) -> None:
     findings = ledger.gather(repo, base="origin/main", head="HEAD")
 
     assert [(f.check, f.status) for f in findings] == [("ledger-regression", DoctorStatus.OK)]
+
+
+# --- The retirement map -------------------------------------------------------
+#
+# A pull request that removes a `done` Story whose result is gone from the tree ships
+# retired-<date>.md beside the initiative's ticket and lists the Story's key in it. A key a
+# map new in the range lists is a retirement, reported as a warning. A line that retires
+# nothing is dangling and fails: the rule excuses a removal, never a Story that is still there.
+
+_STORIES = {"9-1-first": "done", "9-2-second": "done", "9-3-third": "backlog"}
+
+
+def _write_retired(repo: Path, project: str, text: str, name: str = "retired-2026-12-26.md") -> str:
+    """Write a retirement map beside ``project``'s ticket and return its path as git names it."""
+    return ROWS.write_file(repo, project, name, text).relative_to(repo).as_posix()
+
+
+def _loose_plan(repo: Path, project: str, stem: str, frontmatter: str, epic: str = "epic-loose") -> str:
+    """A plan in an epic folder no breakdown lists, so it is judged under its path. ``ROWS`` rebuilds the store on
+    every write: call this after the last of them. Returns the plan's path as git names it."""
+    path = ROWS.folder(repo, project) / "tickets" / epic / "tickets" / f"{stem}-plan.md"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(f"---\n{frontmatter}---\n\n# {stem}\n\n" + "A line of the build record.\n" * 12, encoding="utf-8")
+    return path.relative_to(repo).as_posix()
+
+
+def _seeded(tmp_path: Path, rows: dict[str, str] = _STORIES) -> Path:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write_ledger(repo, "doctor", rows)
+    _origin_main_at(repo, _commit_all(repo, "seed the Stories"))
+    return repo
+
+
+def _without(rows: dict[str, str], *keys: str) -> dict[str, str]:
+    return {key: status for key, status in rows.items() if key not in keys}
+
+
+def test_a_retired_done_key_passes_with_a_warning_that_names_it_and_its_map(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    retired = _write_retired(repo, "doctor", "# the guard this Story built is gone\n9-2-second\n")
+    _commit_all(repo, "remove a done Story and retire its key")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-retired", DoctorStatus.WARN)]
+    assert findings[0].source is Source.LEDGER_REGRESSION
+    assert findings[0].evidence["project"] == "pyforge-doctor"
+    assert findings[0].evidence["count"] == 1
+    assert findings[0].evidence["keys"] == ["9-2-second"]
+    assert findings[0].evidence["maps"] == [retired]
+    assert "9-2-second" in findings[0].message and retired in findings[0].message
+    assert "remedy" not in findings[0].evidence
+
+
+def test_only_a_listed_key_is_retired_and_the_other_removed_key_still_regresses(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path, {**_STORIES, "9-4-fourth": "done"})
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    _write_retired(repo, "doctor", "9-2-second\n")
+    _commit_all(repo, "remove two done Stories, retire one")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "done-key-retired"]
+    assert by_check["done-key-retired"].evidence["keys"] == ["9-2-second"]
+    assert by_check["done-key-regressed"].status is DoctorStatus.FAIL
+    assert by_check["done-key-regressed"].evidence["transitions"] == [
+        {"key": "9-4-fourth", "from": "done", "to": "<absent>"}
+    ]
+
+
+def test_a_retired_plan_keyed_by_its_path_passes_with_the_warning(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write_ledger(repo, "doctor", _STORIES)
+    loose = _loose_plan(repo, "doctor", "story-with-no-key", "status: done\n")
+    _origin_main_at(repo, _commit_all(repo, "seed the Stories and a plan keyed by its path"))
+    _write_ledger(repo, "doctor", _STORIES)  # the rebuild takes the loose plan out
+    retired = _write_retired(repo, "doctor", f"{loose}\n")
+    _commit_all(repo, "remove the plan and retire its path")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-retired", DoctorStatus.WARN)]
+    assert findings[0].evidence["keys"] == [loose]
+    assert findings[0].evidence["maps"] == [retired]
+
+
+def test_a_retirement_line_whose_key_is_still_present_at_head_is_dangling(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    retired = _write_retired(repo, "doctor", "9-2-second\n")
+    _commit_all(repo, "a map that lists a Story that is still there")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["keys"] == ["9-2-second"]
+    assert findings[0].evidence["transitions"] == [
+        {"line": "9-2-second", "why": "9-2-second still in HEAD", "map": retired}
+    ]
+    assert "remedy" not in findings[0].evidence
+
+
+def test_a_retirement_line_never_excuses_a_key_that_left_done_and_is_still_there(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", {**_STORIES, "9-2-second": "in-progress"})
+    _write_retired(repo, "doctor", "9-2-second\n")
+    _commit_all(repo, "reopen a done Story behind a retirement line")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-dangling"]
+    assert by_check["done-key-regressed"].evidence["transitions"] == [
+        {"key": "9-2-second", "from": "done", "to": "in-progress"}
+    ]
+
+
+def test_a_retirement_line_never_excuses_a_key_that_left_done_in_a_file_at_another_path(tmp_path: Path) -> None:
+    """The plan's file at the base is gone, and its key is still at the head, in another file and not ``done``."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write_ledger(repo, "doctor", _STORIES)
+    _loose_plan(repo, "doctor", "story-that-moves", 'status: done\nstory: "9-9-moves"\n')
+    _origin_main_at(repo, _commit_all(repo, "seed the Stories"))
+    _write_ledger(repo, "doctor", _STORIES)
+    retired = _write_retired(repo, "doctor", "9-9-moves\n")
+    _loose_plan(repo, "doctor", "story-that-moves", 'status: in-progress\nstory: "9-9-moves"\n', epic="epic-other")
+    _commit_all(repo, "reopen a done Story in another folder behind a retirement line")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-dangling"]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": "9-9-moves", "why": "9-9-moves still in HEAD", "map": retired}
+    ]
+    assert by_check["done-key-regressed"].evidence["transitions"] == [
+        {"key": "9-9-moves", "from": "done", "to": "in-progress"}
+    ]
+
+
+def test_a_retirement_line_whose_key_was_not_done_at_base_is_dangling(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-3-third"))
+    retired = _write_retired(repo, "doctor", "9-3-third\n99-9-never-there\n")
+    _commit_all(repo, "retire a Story that was never done, and one that never was")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["count"] == 2
+    assert findings[0].evidence["transitions"] == [
+        {"line": "9-3-third", "why": "9-3-third reads `backlog` in origin/main, not `done`", "map": retired},
+        {"line": "99-9-never-there", "why": "99-9-never-there not in origin/main", "map": retired},
+    ]
+
+
+def test_a_retirement_line_whose_plan_file_is_still_at_head_is_dangling(tmp_path: Path) -> None:
+    """A plan whose ``status`` line is deleted has no key at the head, and its file is still there: nothing was
+    removed, so the line retires nothing and the Story still reads as one that left ``done``."""
+    repo = _seeded(tmp_path)
+    retired = _write_retired(repo, "doctor", "9-2-second\n")
+    plan = ROWS.plan(repo, "doctor", "9-2-second")
+    plan.write_text(
+        "".join(line for line in plan.read_text(encoding="utf-8").splitlines(keepends=True) if "status:" not in line),
+        encoding="utf-8",
+    )
+    _commit_all(repo, "strip a done plan's status behind a retirement line")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-dangling"]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": "9-2-second", "why": f"plan {plan.relative_to(repo).as_posix()} still in HEAD", "map": retired}
+    ]
+    assert by_check["done-key-regressed"].evidence["keys"] == ["9-2-second"]
+
+
+def test_a_retirement_map_that_lists_no_key_is_dangling(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    retired = _write_retired(repo, "doctor", "# nothing retired yet\n")
+    _commit_all(repo, "a map with no key")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["keys"] == []
+    assert findings[0].evidence["transitions"] == [{"line": "", "why": "the map lists no key", "map": retired}]
+
+
+def test_a_malformed_retirement_map_fails_and_its_clean_lines_still_retire(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    retired = _write_retired(repo, "doctor", "9-2-second\n9-1-first -> 10-1-first\n- 9-3-third\n9-2-second\n")
+    _commit_all(repo, "a map with two lines that are no key and one key twice")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-retired", "retire-map-malformed"]
+    malformed = by_check["retire-map-malformed"]
+    assert malformed.status is DoctorStatus.FAIL
+    assert malformed.evidence["path"] == retired
+    assert malformed.evidence["count"] == 3
+    assert malformed.evidence["keys"] == [
+        "line 2: '9-1-first -> 10-1-first'",
+        "line 3: '- 9-3-third'",
+        "line 4: duplicate key '9-2-second'",
+    ]
+    assert "remedy" not in malformed.evidence
+    assert by_check["done-key-retired"].evidence["keys"] == ["9-2-second"]
+
+
+def test_a_key_listed_by_two_new_maps_of_one_initiative_is_reported(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    first = _write_retired(repo, "doctor", "9-2-second\n")
+    second = _write_retired(repo, "doctor", "9-2-second\n", name="retired-2026-12-27.md")
+    _commit_all(repo, "two maps list one key")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-retired", "retire-map-malformed"]
+    assert by_check["retire-map-malformed"].evidence["path"] == second
+    assert by_check["retire-map-malformed"].evidence["keys"] == [f"duplicate key '9-2-second', also in {first}"]
+    assert by_check["done-key-retired"].evidence["maps"] == [first]
+
+
+def test_a_retirement_map_git_cannot_read_warns_and_retires_nothing(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    retired = _write_retired(repo, "doctor", "")
+    (repo / retired).write_bytes(b"9-2-second\n# caf\xe9\n")
+    _commit_all(repo, "a map that is not UTF-8")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-unreadable"]
+    assert by_check["retire-map-unreadable"].status is DoctorStatus.WARN
+    assert by_check["retire-map-unreadable"].evidence["path"] == retired
+    assert by_check["done-key-regressed"].evidence["keys"] == ["9-2-second"]
+
+
+def test_a_retirement_map_already_tracked_at_base_retires_nothing(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write_ledger(repo, "doctor", _STORIES)
+    _write_retired(repo, "doctor", "9-2-second\n")
+    _origin_main_at(repo, _commit_all(repo, "the map is on the base"))
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    _commit_all(repo, "remove a done Story the base's map lists")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-regressed", DoctorStatus.FAIL)]
+    assert findings[0].evidence["keys"] == ["9-2-second"]
+
+
+def test_a_merged_retirement_map_is_inert(tmp_path: Path) -> None:
+    """Once merged, the map is in both revisions; the keys it lists are in neither, and that never reads as dangling."""
+    repo = _seeded(tmp_path)
+    _write_ledger(repo, "doctor", _without(_STORIES, "9-2-second"))
+    _write_retired(repo, "doctor", "9-2-second\n")
+    _origin_main_at(repo, _commit_all(repo, "the retirement merged"))
+    (repo / "later.txt").write_text("x\n", encoding="utf-8")
+    _commit_all(repo, "a later pull request")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-regression", DoctorStatus.OK)]
+
+
+def test_a_key_a_re_key_map_moves_is_never_retired_in_the_same_range(tmp_path: Path) -> None:
+    """A Story cannot be both moved and gone. The retirement line is the one that holds nothing, so it is the
+    failure, as ``retire-map-dangling``; the re-key line is judged by its own rule and stands."""
+    repo = _seeded(tmp_path, {"46-1-old-slug": "done", "46-2-keep": "done"})
+    _write_ledger(repo, "doctor", {"1-1-new-slug": "done", "46-2-keep": "done"})
+    _write_rekey(repo, "doctor", "46-1-old-slug -> 1-1-new-slug\n")
+    retired = _write_retired(repo, "doctor", "46-1-old-slug\n1-1-new-slug\n")
+    _commit_all(repo, "move a Story and list both its keys as retired")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [
+        {"line": "46-1-old-slug", "why": "a re-key map of this range moves 46-1-old-slug", "map": retired},
+        {"line": "1-1-new-slug", "why": "a re-key map of this range moves 1-1-new-slug", "map": retired},
+    ]
+
+
+def test_the_new_key_of_a_re_key_line_that_moved_nothing_is_not_retired(tmp_path: Path) -> None:
+    """The re-key line names a new key the head does not hold, so it is dangling. Listing that new key as retired
+    excuses nothing: the Story still reads as one that left ``done``."""
+    repo = _seeded(tmp_path, {"46-1-old-slug": "done", "46-2-keep": "done"})
+    _write_ledger(repo, "doctor", {"46-2-keep": "done"})
+    _write_rekey(repo, "doctor", "46-1-old-slug -> 1-1-new-slug\n")
+    retired = _write_retired(repo, "doctor", "1-1-new-slug\n")
+    _commit_all(repo, "remove a Story behind a re-key line and a retirement line")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "rekey-map-dangling", "retire-map-dangling"]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": "1-1-new-slug", "why": "a re-key map of this range moves 1-1-new-slug", "map": retired}
+    ]
+    assert by_check["done-key-regressed"].evidence["transitions"] == [
+        {"key": "1-1-new-slug", "from": "done", "to": "<absent>"}
+    ]
+
+
+def test_one_range_moves_a_story_by_a_re_key_map_and_retires_another(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path, {"46-1-old-slug": "done", "46-2-gone": "done"})
+    _write_ledger(repo, "doctor", {"1-1-new-slug": "done"})
+    _write_rekey(repo, "doctor", "46-1-old-slug -> 1-1-new-slug\n")
+    _write_retired(repo, "doctor", "46-2-gone\n")
+    _commit_all(repo, "move one Story and retire another")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-retired", DoctorStatus.WARN)]
+    assert findings[0].evidence["keys"] == ["46-2-gone"]
+
+
+def test_a_retirement_line_for_a_story_that_lives_on_under_another_key_is_dangling(tmp_path: Path) -> None:
+    """``1-1-scaffold`` at the base is ``a1-scaffold`` at the head, still ``done``: the Story lives, so the line
+    retires nothing."""
+    repo = _seeded(tmp_path, {"1-1-scaffold-the-kedro": "done"})
+    _write_ledger(repo, "doctor", {"a1-scaffold-the-kedro": "done"})
+    retired = _write_retired(repo, "doctor", "1-1-scaffold-the-kedro\n")
+    _commit_all(repo, "a Story takes another id and its first key is listed as retired")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [
+        {
+            "line": "1-1-scaffold-the-kedro",
+            "why": "1-1-scaffold-the-kedro is still `done` in HEAD under another key or path",
+            "map": retired,
+        }
+    ]
+
+
+def test_a_retirement_map_of_an_initiative_with_no_plan_at_either_revision_is_dangling(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _write_ledger(repo, "pyforge-marshal", {"1-1-foo": "done"})
+    _origin_main_at(repo, _commit_all(repo, "seed marshal's Stories"))
+    retired = _write_retired(repo, "doctor", "9-1-first\n")
+    _commit_all(repo, "a map in an initiative that holds no plan")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("retire-map-dangling", DoctorStatus.FAIL)]
+    assert findings[0].evidence["project"] == "pyforge-doctor"
+    assert findings[0].evidence["transitions"] == [
+        {"line": "9-1-first", "why": "9-1-first not in origin/main", "map": retired}
+    ]
+
+
+def test_an_initiative_whose_every_plan_is_retired_is_not_read_as_deleted(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path, {"9-1-first": "done", "9-2-second": "done"})
+    _write_ledger(repo, "doctor", {})
+    retired = _write_retired(repo, "doctor", "9-1-first\n9-2-second\n")
+    _commit_all(repo, "retire every Story of an initiative")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-retired", DoctorStatus.WARN)]
+    assert findings[0].evidence["keys"] == ["9-1-first", "9-2-second"]
+    assert findings[0].evidence["maps"] == [retired]
+
+
+def test_an_initiative_with_every_plan_deleted_and_one_key_not_retired_is_still_deleted(tmp_path: Path) -> None:
+    repo = _seeded(tmp_path, {"9-1-first": "done", "9-2-second": "done"})
+    _write_ledger(repo, "doctor", {})
+    _write_retired(repo, "doctor", "9-1-first\n")
+    _commit_all(repo, "delete every plan and retire one key")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-retired", "ledger-deleted"]
+    assert by_check["ledger-deleted"].status is DoctorStatus.FAIL
+    assert by_check["ledger-deleted"].evidence["keys"] == ["9-2-second"]
+    assert by_check["done-key-retired"].evidence["keys"] == ["9-1-first"]
+
+
+# --- A plan keyed by its path that git records under a new path ----------------
+#
+# A plan with no `story` key, in an epic folder the working tree's breakdown does not list, is
+# judged under its path. When its epic's folder takes a new name the path changes and the
+# plan is the same one: git records the file under its new path, and that record is the
+# continuity. Its status is then read at the new path, so a plan that left `done` on the way
+# is still a regression.
+
+_RECORD = "A line of the build record, kept as the Story left it.\n" * 12
+
+
+def _one_epic(repo: Path, slug: str, titles: tuple[str, ...], status: str = "done", record: str = _RECORD) -> list[str]:
+    """Doctor's initiative rebuilt with one epic, in the folder ``slug``, holding one Story for each title; no plan
+    carries a ``story`` key. Returns each plan's path as git names it, in the titles' order."""
+    shutil.rmtree(planning_store.store_root(repo), ignore_errors=True)
+    entries = tuple(
+        kit.Entry(id=number, title=title, plan=kit.Plan(status=status, body=record))
+        for number, title in enumerate(titles, start=1)
+    )
+    epic = kit.Epic(id=7, title="An epic", slug=slug, entries=entries)
+    built = kit.build_store(repo, (kit.Initiative(name="doctor", epics=(epic,)),))
+    return [built.plans[f"doctor:7.{number}"].relative_to(repo).as_posix() for number in range(1, len(titles) + 1)]
+
+
+def test_a_done_plan_keyed_by_its_path_that_git_records_under_a_new_path_is_the_same_plan(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",))
+    _commit_all(repo, "the epic and its Story take new names")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-key-moved", DoctorStatus.OK)]
+    assert findings[0].evidence["project"] == "pyforge-doctor"
+    assert findings[0].evidence["keys"] == [old]
+    assert new in findings[0].message
+
+
+def test_the_record_of_a_new_path_is_read_whatever_the_repository_s_diff_settings_say(tmp_path: Path) -> None:
+    """Two plans move at once in a repository that turns rename detection off and caps it at one file: the verdict
+    is the one every machine gives."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    _git(repo, "config", "diff.renames", "false")
+    _git(repo, "config", "diff.renameLimit", "1")
+    old = _one_epic(repo, "epic-says-the-first-name", ("Says the first name", "Keeps the first name"))
+    _origin_main_at(repo, _commit_all(repo, "seed two done Stories"))
+    _one_epic(repo, "epic-says-the-second-name", ("Says the second name", "Keeps the second name"))
+    _commit_all(repo, "the epic and its Stories take new names")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("ledger-key-moved", DoctorStatus.OK)] * 2
+    assert sorted(key for f in findings for key in f.evidence["keys"]) == sorted(old)
+
+
+def test_a_plan_keyed_by_its_path_that_is_not_done_under_its_new_path_is_a_regression(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    _one_epic(repo, "epic-says-the-second-name", ("Says the second name",), status="in-review")
+    _commit_all(repo, "the Story takes a new name and leaves done")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-regressed", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [{"key": old, "from": "done", "to": "in-review"}]
+    assert findings[0].evidence["plans"] == [old]
+
+
+def test_a_plan_keyed_by_its_path_that_git_pairs_with_no_file_is_still_a_regression(tmp_path: Path) -> None:
+    """The plan is deleted and another, of other text, is added: git records no new path for it."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    other = "".join(f"Step {number} of another Story's build, unlike any line before it.\n" for number in range(40))
+    _one_epic(repo, "epic-holds-another-story", ("Another Story altogether",), record=other)
+    _commit_all(repo, "one Story is deleted and another is written")
+
+    findings = ledger.gather(repo, base="origin/main", head="HEAD")
+
+    assert [(f.check, f.status) for f in findings] == [("done-key-regressed", DoctorStatus.FAIL)]
+    assert findings[0].evidence["transitions"] == [{"key": old, "from": "done", "to": "<absent>"}]
+
+
+def test_a_retirement_line_for_a_plan_git_records_under_a_new_path_is_dangling(tmp_path: Path) -> None:
+    """The plan lives on under its new path, so the line retires nothing and the plan is reported as moved."""
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",))
+    retired = ROWS.folder(repo, "doctor") / "retired-2026-12-26.md"
+    retired.write_text(f"{old}\n", encoding="utf-8")
+    _commit_all(repo, "the Story takes a new name and its first path is listed as retired")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["ledger-key-moved", "retire-map-dangling"]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": old, "why": f"plan {old} is {new} in HEAD", "map": retired.relative_to(repo).as_posix()}
+    ]
+
+
+def test_a_retirement_line_never_excuses_a_plan_that_left_done_under_its_new_path(tmp_path: Path) -> None:
+    repo = tmp_path / "repo"
+    _init_repo(repo)
+    (old,) = _one_epic(repo, "epic-says-the-first-name", ("Says the first name",))
+    _origin_main_at(repo, _commit_all(repo, "seed a done Story"))
+    (new,) = _one_epic(repo, "epic-says-the-second-name", ("Says the second name",), status="in-review")
+    retired = ROWS.folder(repo, "doctor") / "retired-2026-12-26.md"
+    retired.write_text(f"{old}\n", encoding="utf-8")
+    _commit_all(repo, "the Story takes a new name, leaves done, and its first path is listed as retired")
+
+    by_check = {f.check: f for f in ledger.gather(repo, base="origin/main", head="HEAD")}
+
+    assert sorted(by_check) == ["done-key-regressed", "retire-map-dangling"]
+    assert by_check["done-key-regressed"].evidence["transitions"] == [{"key": old, "from": "done", "to": "in-review"}]
+    assert by_check["retire-map-dangling"].evidence["transitions"] == [
+        {"line": old, "why": f"plan {old} is {new} in HEAD", "map": retired.relative_to(repo).as_posix()}
+    ]
 
 
 def _durability_after(tmp_path: Path, working: dict[str, str]) -> tuple:

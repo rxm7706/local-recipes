@@ -1,6 +1,7 @@
 ---
 sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/retirement.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/deck_facts.py
 verified: 2026-12-26
@@ -70,7 +71,11 @@ git checkout <merge-base ref> -- <the plans the finding names>
 pixi run -e pyforge-guild ledger-regression-check
 ```
 
-If you meant to reopen the story, do it as its own commit and mark it through `_bmad/method/scripts/tickets.py`, never by writing a status on the plan by hand. A finding that names no plan, such as a bad re-key map, hands out no remedy. A key that only changed its name needs a re-key map, `rekey-<date>.md` beside the initiative's ticket in the same range, not a drop and an add.
+If you meant to reopen the story, do it as its own commit and mark it through `_bmad/method/scripts/tickets.py`, never by writing a status on the plan by hand. A finding that names no plan, such as a bad re-key map or a bad retirement map, hands out no remedy. A key that only changed its name needs a re-key map, `rekey-<date>.md` beside the initiative's ticket in the same range, not a drop and an add.
+
+A `done` Story leaves the tree in one way only: by a retirement map. When what the Story built is gone and the pull request removes the Story, add `retired-<YYYY-MM-DD>.md` beside the initiative's ticket in the same range and list the Story's key in it, one key a line, as the failing finding names it (a ledger key such as `67-2-five-decks` or `36-2`, or the plan's path where the finding names a path). Blank lines and lines that start with `#` are skipped; anything else on a line fails as `retire-map-malformed`, and a map git cannot read retires nothing and warns as `retire-map-unreadable`. The check then passes and names each retired key and its map in a `done-key-retired` warning. Only a map that is new in the range counts, so a merged map does nothing more. A line that retires nothing fails as `retire-map-dangling`: its key did not read `done` at the merge-base, or is still at the head, or its plan's file is, or the Story lives on under another key, or a re-key map of the same range names the key. A Story that lives on is moved by a re-key map, never retired.
+
+A plan with no key of its own is judged under its path. When its epic's folder takes a new name, git records the plan's file under the new path, and the check reads that record: where the file still reads `done` it reports `ledger-key-moved` and passes, and where it does not, the plan is a regression to the status it reads.
 
 ## How do I land several PRs that touch the same planning files?
 

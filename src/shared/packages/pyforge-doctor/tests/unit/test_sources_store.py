@@ -412,6 +412,44 @@ def test_the_files_beside_an_initiative_ticket_are_handed(tmp_path: Path) -> Non
     assert store.tracked_rekey_maps(tmp_path, [*listing, "docs/rekey-2026-09-17.md"]) == {"doctor": (listing[0],)}
 
 
+def test_the_retirement_maps_of_a_tree_listing_are_handed_by_initiative(tmp_path: Path) -> None:
+    """A ``retired-<date>.md`` beside an initiative's ticket is a retirement map. A file of another name, one with no
+    date, one below the initiative's folder and one outside the store are not, and a re-key map is no retirement map."""
+    doctor = kit.build_store(tmp_path, (kit.Initiative(name="doctor"),)).initiatives["doctor"].relative_to(tmp_path)
+    names = (
+        "retired-2026-12-27.md",
+        "retired-2026-12-26.md",
+        "retired-notes.md",
+        "retired-2026-12-26.txt",
+        "tickets/retired-2026-12-26.md",
+        "rekey-2026-12-26.md",
+    )
+    listing = [(doctor / name).as_posix() for name in names]
+
+    found = store.tracked_retirement_maps(tmp_path, [*listing, "docs/retired-2026-12-26.md"])
+
+    assert found == {"doctor": (listing[1], listing[0])}
+    assert store.tracked_rekey_maps(tmp_path, listing) == {"doctor": (listing[5],)}
+
+
+def test_the_plans_git_records_under_a_new_path_are_read_from_one_diff(tmp_path: Path) -> None:
+    """The one ``git diff`` lists plans and result files only, with rename detection on and unlimited whatever the
+    repository's settings say, and its NUL-separated output reads as ``{path at base: path at head}``."""
+    kit.build_store(tmp_path, (kit.Initiative(name="doctor"),))
+    argv = store.plan_rename_argv(tmp_path, "base-rev", "head-rev")
+
+    assert argv[:8] == ["diff", "-M", "-l0", "-z", "--name-status", "--diff-filter=R", "base-rev", "head-rev"]
+    assert argv[8] == "--"
+    assert argv[9:] == store.plan_grep_argv(tmp_path, "head-rev")[-2:]
+    assert [spec.rsplit("*", 1)[1] for spec in argv[9:]] == list(store.PLAN_SUFFIXES)
+    output = "R092\0a/story-x-result.md\0b/story-y-result.md\0R100\0c/story-z-plan.md\0d/story-z-plan.md\0"
+    assert store.renamed_plans(output) == {
+        "a/story-x-result.md": "b/story-y-result.md",
+        "c/story-z-plan.md": "d/story-z-plan.md",
+    }
+    assert store.renamed_plans("") == {}
+
+
 def test_an_epic_status_is_its_ticket_s_else_read_from_its_entries(tmp_path: Path) -> None:
     def epic(number: int, *statuses: str | None, declared: str | None = None) -> kit.Epic:
         return kit.Epic(
