@@ -52,7 +52,7 @@ Schema-validated reports, a CycloneDX SBOM and expiring, committed waivers — o
 | Metric | Value |
 | --- | --- |
 | Capabilities shipped in the Spec | **<span data-fact="caps_shipped">29</span>** |
-| Stories done in the ticket tree | **<span data-fact="stories_done_total">105/105</span>** |
+| Stories done in the ticket tree | **<span data-fact="stories_done_total">102/102</span>** |
 | Recipe manifests its extractor is held against | **<span data-fact="recipes_count">8075</span>** |
 | Writes to your host or source | **never** |
 
@@ -74,4 +74,4 @@ Warden · module `pyforge.warden` · dist `pyforge-warden`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">633/718</span> · <span data-fact="fleet_stories_done_total">2341/2816</span>
