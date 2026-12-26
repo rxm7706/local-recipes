@@ -106,6 +106,9 @@ created: '2026-07-14'
 > internal-subpackage-exclude; `# [sel]`/`if-then-else` → union both branches + mark; expression logic → degrade to
 > name-only+marked. *(D1/FR9 does **not** change — the waiver stays `.yaml` via `yaml.safe_dump`; the earlier
 > TOML-reversal is withdrawn.)*
+>
+> **nebi workspaces are pixi workspaces** (the 2026-07-12 ecosystem survey): they are scannable with zero new code, and
+> nebi-versioned envs with decision-determinism give diffable reports.
 
 
 ## Executive Summary
