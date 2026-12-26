@@ -520,6 +520,14 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   pull-forward `--repair-feed` does, only toward `done`, never touching a key the feed is promoting —
   and names every key it repaired, instead of refusing. `--allow-regression` stays the one way to
   move a key out of `done`. → CAP-265 (amended) / Epic 54 / Story 54.1, same key.
+- **2026-09-25, specced 2026-09-27 — a dispatch carries its own scope in its own worktree.** A
+  `marshal factory dispatch pyforge-marshal 46.9` was refused (`MRS-DISP-041`) while
+  `pyforge-steward`'s chained campaign (59.4→59.5→59.6) was live, so there was no sanctioned way to
+  launch a single story on station B while station A's chain ran. Read against the code, nothing the
+  launch starts reads the primary checkout's scope: the session runs in its own fresh dispatch
+  worktree with `BMAD_ACTIVE_PROJECT` pinned, and every launcher read and write is a physical path.
+  So the scope moves into the worktree, and a `BMAD_ACTIVE_PROJECT` that names another project still
+  refuses `MRS-DISP-041`. Owner `spec-pyforge-marshal`. → CAP-273 / Epic 64 / Story 64.1.
 - **2026-09-27 — Proposed: a landing refusal outlives the landing.** The 2026-09-25, -26 and
   -27 fleet pictures each opened ATTENTION with `doctor: landing refused (1 finding(s)) --
   MRS-DISP-020` and the same line for marshal. Both refusals were real when written: doctor
@@ -648,46 +656,44 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   Owner `spec-pyforge-core` (hosted on marshal; its Dream is folded into this file). Kinships:
   `spec-coverage-gate-independence` CAP-4, `spec-pyforge-mason` CAP-28 (the recipe workflows the same
   test covers).
-- **2026-09-27 (late night) — Proposed: a drain can be asked what it would dispatch before it
-  launches anything.** Reading steward's drain queue by hand today found a story parked only in
-  prose. Steward 44.4–44.6 carry "Parked 2026-09-13 … do not dispatch" in `tickets.toml`, their ledger
-  rows stay `backlog`, and nothing in code reads that line. 44.4's Deps (44.3, 44.12) are `done`
-  and its spec has no `## Verification`, so a steward drain would have dispatched it first.
-  `MRS-GATE-010` would have refused it only after a whole session, and the drain classes that gate
-  transient (`core/dispatch_retry.py`), so it would have re-dispatched it every cycle. It was
-  parked in code the same day with a `skip_policies` entry in `fleet-drain-queue.yaml` (a separate
-  PR); the declared skip stays the one park mechanism. The same read found two more things nobody
-  can see without launching. A non-empty `order_overrides` list switches the Story 28.12 Deps sort
-  off even when every key in it is done (`dispatch_fleet.station_backlog`). And in serial mode (the
-  default, `max_parallel = 1`) Deps only order the queue and never gate it; only the parallel
-  wave gates, through `spec_deps.ready_backlog`. There is no dry run: `dispatch_once`'s first write
-  is `git worktree add`, and neither `dispatch` nor `drain` has a plan or check flag. Marshal
-  registers 49 `MRS-DISP`, 15 `MRS-GATE` and 17 `MRS-DRAIN` codes. Many of the refusals among them
-  can be decided before anything launches but fire only after a session: `MRS-GATE-010`/`011`
-  against the primary checkout's tracked spec, which the session cannot change; `MRS-GATE-003`
-  against a verify command's shape; `MRS-DISP-019` against the rendered merge subject.
-  **What it looks like when real:** `marshal factory drain --plan` computes each station's queue
-  the way a drain cycle does, through the same functions but with no worktree, session, journal or
-  lock. For the next story (and for every queued story, on request) it names each refusal it can
-  decide without launching. It also names prose parks that no `skip_policies` entry mirrors, and
-  override lists that change nothing but the sort. It exits non-zero when any station's next story
-  would be refused. Separately, `dispatch_once` refuses a story whose tracked spec cannot bind
-  before it provisions anything, so a story that can never pass the gate never costs a session and
-  never enters the transient re-dispatch loop.
-  **The pieces already exist, read-only:** `_dispatch_scope_refusal`,
-  `dispatch_core.resolve_story_spec_path` and `resolve_dispatch_branch`, `_compose_policy`,
-  `_read_fleet_queue_config`, `_station_ledger_statuses`, `dispatch_fleet.station_backlog`,
-  `plan_station_queue` and `build_wave_batch`, `_station_blocked_map`,
-  `station_finalize_pending_story`, `parse_spec_status` with `blocks_harness_relaunch`,
-  `spec_binding.parse_success_signal` with `gate.check_spec_binding` (against the guard-appended
-  verify commands, `dispatch_verify.py`), `promotion.corroborated_merged_story_keys`,
-  `merge_subject_is_marshal_native` and `dispatch_verify._bare_shell_metacharacters`. The plan
-  composes them and adds no second evaluator.
+- **2026-09-27 (late night) — Proposed: a drain can be asked what it would dispatch before it launches
+  anything.** Reading steward's drain queue by hand today found a story parked only in prose. Steward
+  44.4–44.6 carry "Parked 2026-09-13 … do not dispatch" in `tickets.toml`, their ledger rows stay
+  `backlog`, and nothing in code reads that line. 44.4's Deps (44.3, 44.12) are `done` and its spec
+  has no `## Verification`, so a steward drain would have dispatched it first. `MRS-GATE-010` would
+  have refused it only after a whole session, and the drain classes that gate transient
+  (`core/dispatch_retry.py`), so it would have re-dispatched it every cycle. It was parked in code the
+  same day with a `skip_policies` entry in `fleet-drain-queue.yaml` (a separate PR); the declared skip
+  stays the one park mechanism. The same read found two more things nobody can see without launching.
+  A non-empty `order_overrides` list switches the Story 28.12 Deps sort off even when every key in it
+  is done (`dispatch_fleet.station_backlog`). And in serial mode (the default, `max_parallel = 1`)
+  Deps only order the queue and never gate it; only the parallel wave gates, through
+  `spec_deps.ready_backlog`. There is no dry run: `dispatch_once`'s first write is `git worktree add`,
+  and neither `dispatch` nor `drain` has a plan or check flag. Marshal registers 49 `MRS-DISP`, 15
+  `MRS-GATE` and 17 `MRS-DRAIN` codes. Many of the refusals among them can be decided before anything
+  launches but fire only after a session: `MRS-GATE-010`/`011` against the primary checkout's tracked
+  spec, which the session cannot change; `MRS-GATE-003` against a verify command's shape;
+  `MRS-DISP-019` against the rendered merge subject. **What it looks like when real:** `marshal
+  factory drain --plan` computes each station's queue the way a drain cycle does, through the same
+  functions but with no worktree, session, journal or lock. For the next story (and for every queued
+  story, on request) it names each refusal it can decide without launching. It also names prose parks
+  that no `skip_policies` entry mirrors, and override lists that change nothing but the sort. It exits
+  non-zero when any station's next story would be refused. Separately, `dispatch_once` refuses a story
+  whose tracked spec cannot bind before it provisions anything, so a story that can never pass the
+  gate never costs a session and never enters the transient re-dispatch loop. **The pieces already
+  exist, read-only:** `_dispatch_scope_refusal`, `dispatch_core.resolve_story_spec_path` and
+  `resolve_dispatch_branch`, `_compose_policy`, `_read_fleet_queue_config`,
+  `_station_ledger_statuses`, `dispatch_fleet.station_backlog`, `plan_station_queue` and
+  `build_wave_batch`, `_station_blocked_map`, `station_finalize_pending_story`, `parse_spec_status`
+  with `blocks_harness_relaunch`, `spec_binding.parse_success_signal` with `gate.check_spec_binding`
+  (against the guard-appended verify commands, `dispatch_verify.py`),
+  `promotion.corroborated_merged_story_keys`, `merge_subject_is_marshal_native` and
+  `dispatch_verify._bare_shell_metacharacters`. The plan composes them and adds no second evaluator.
   **Constraints:** the plan never writes. Environment probes (harness binary, authcheck) run only
-  behind an explicit flag. The plan reports a prose park but never honours one, so the declared
-  skip stays the one park mechanism. Kinships: Story 22.7 (the drain), Story 28.12 (the Deps sort),
-  Story 28.18 (re-preflight), the 2026-09-25 scope seed (CAP-273); owner `spec-pyforge-marshal`.
-  → CAP-274 / Epic 65 / Stories 65.1, 65.2
+  behind an explicit flag. The plan reports a prose park but never honours one, so the declared skip
+  stays the one park mechanism. Kinships: Story 22.7 (the drain), Story 28.12 (the Deps sort), Story
+  28.18 (re-preflight), the 2026-09-25 entry on a dispatch's own scope (CAP-273); owner
+  `spec-pyforge-marshal`. → CAP-274 / Epic 65 / Stories 65.1, 65.2
 - **2026-09-28 — Proposed: `marshal seed check` judges the paths the manifest means.** On this
   repository `marshal seed check --json` exits 1 with `failing: true`, and five of its HARD findings
   are the manifest's own placeholders read as literal paths: `docs/dreams/{{ slug }}.md`,
@@ -1902,7 +1908,7 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
 
 ## 2026-09-16 — One-chain fold (CAP-8 pilot)
 
-Every standalone marshal Dream is a dated section of this file (the folds of 2026-08-02, 2026-08-08, 2026-09-16 and 2026-10-26). The station Dream stays `specified`.
+Marshal's folded Dreams are dated sections of this file (the folds of 2026-08-02, 2026-08-08, 2026-09-16 and 2026-10-26). The station Dream stays `specified`.
 
 ## 2026-09-16 — The Agentic SDLC — four views of autonomy, one governed factory (folded from agentic-sdlc-autonomy)
 
@@ -4950,150 +4956,6 @@ record, not clutter — none were flagged.
   PRD `currency_review`; architecture.md and tickets.toml (both already state "nothing here" —
   constitutive, ships no product) re-stamped. Currency findings 4 → 3; doctor/mason/warden's 3
   genuine findings unchanged.
-
-## 2026-10-26 — A BMAD write can never land in the wrong project's artifacts, mechanically
-
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).*
-
-## A BMAD write can never land in the wrong project's artifacts, mechanically
-
-### The Dream
-
-Every BMAD skill that writes planning artifacts must resolve to the project the caller actually
-intended. Today that agreement is checked two different ways in two different places, and both
-checks stop short of the one guarantee that actually matters: that a write lands in the project the
-caller meant to write to.
-
-Marshal's own ported copy (`cli/init.py`'s `MRS-INIT-003` check, provisioning a loop home) is stricter —
-it hard-fails a home's `marshal init` when the marker and symlinks disagree — but Story 1.4's own
-adversarial review found it checks the wrong pair: marker-vs-symlink internal agreement, never
-marker-vs-*the slug the caller actually asked for*. The dream is a single verification primitive, shared
-by the repo-root script and Marshal's ported copy, that checks the ONE thing that actually matters —
-"does this resolve to the slug I asked for, right now" — hard-fails loud when it doesn't, and gets
-called automatically at every write boundary instead of only when someone remembers to run `--current`
-by hand.
-
-### What it looks like when real
-
-- One shared verification function — `verify_scope(root, expected_slug) -> None | ScopeDrift` —
-  replaces today's two divergent, partial checks with one. It compares the marker, both symlink
-  targets, AND the caller's `expected_slug` in one pass, closing DW-1-4-2's blind spot (2): a home
-  whose marker and symlinks agree with EACH OTHER but not with the requested slug is now a drift,
-  not a silent pass.
-- The check is cheap enough (three file reads, no subprocess) to run before every write-skill
-  invocation without meaningfully slowing anything down — closing the actual gap the 2026-07-25
-  incident exposed: the switch is a mutex nobody holds, and today's mitigation is "the agents
-  checked," which is discipline, not enforcement.
-
-### What is real
-
-Substantial prior art already exists and this Dream does not start from zero:
-
-- **Story 1.4** (`pyforge-marshal`, already shipped) ported this into `cli/init.py` as the
-  `MRS-INIT-003` guard for loop-home provisioning — stricter than the repo-root script (hard
-  exit, not just a warning), but scoped only to init-time, and only to internal marker/symlink
-  agreement.
-- **DW-1-4-2** (`pyforge-marshal`'s own deferred-work ledger, found during Story 1.4's
-  adversarial review) already names both blind spots this Dream closes, and already says the
-  fix "needs a product decision" — this Dream is that decision.
-- **CLAUDE.md**'s standing rule ("PARALLEL AGENTS: never touch the switch — address projects by
-  physical path... pass `BMAD_ACTIVE_PROJECT` per invocation") is today's operational workaround:
-  agents are told to avoid the shared mutex rather than the mutex being made safe to share.
-- Distant prior art: a sibling org's `bmad-workspace-integration` dream (`wf-dev-cli`'s
-  `extensions/bmad.py`, 650 LOC) does a related but broader thing — automatic switch-on-workspace-open
-  plus checkpoint stash/restore plus scope.yml path-boundary enforcement. That dream's automatic-switch
-  trigger depends on a workspace-management capability (`developer-workspace-management`-shaped)
-  this repo doesn't have yet; its `checkpoint` verb has no documented local pain point. This Dream
-  deliberately scopes down to only the piece with a real, already-bitten, already-triaged local gap.
-
-### Constraints
-
-- **Hard-fail, never a warning that can be ignored.** The whole point is replacing discipline
-  ("the agents checked") with enforcement; a check that only prints to stderr at exit 0 does not
-  close this gap, it just documents it more visibly.
-- **Cheap enough to call on every write, not just at init/switch time.** Three file reads and a
-  string compare — no subprocess, no network — so wiring it into a write-skill's preflight is
-  free, not a tax anyone will disable under load.
-
-### Non-goals
-
-- **Not automatic switch-on-workspace-open.** That trigger needs a workspace-management capability
-  this repo doesn't have; wiring it in without that capability existing would be speculative.
-- **Not a `checkpoint`-style stash/restore of AI session work.** No documented local pain point
-  motivates it; bmad-loop's own `keep_failed` patch-preservation already covers the adjacent
-  "don't lose work on failure" concern for loop-driven stories.
-- **Not a general `scope.yml` path-boundary enforcer** for arbitrary file writes outside BMAD
-  artifacts — this Dream is scoped to the marker/symlink/expected-slug triangle specifically.
-
-### Kinships
-
-bmad-module-provisioning (the other realized BMAD-infra Dream owned by a non-Marshal station,
-useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
-deferred-work ledger, found during Story 1.4's adversarial review) · genesis-installer (the
-delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own initiative ticket) ·
-scratch-worktree-lifecycle (a Steward-owned scratch worktree opened against a specific BMAD
-project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
-kinship, not a merge)
-
-### Realization log
-
-- **2026-08-14** — Dream captured. Surfaced while evaluating a sibling org's `bmad-workspace-integration`
-  dream as a PyForge candidate; investigation found the broader dream's automatic-switch and checkpoint
-  pieces lack local justification, but its core "verify before write" concern maps directly onto an
-  already-open, already-triaged gap in `pyforge-marshal`'s own deferred-work ledger (DW-1-4-2, found
-  during Story 1.4's adversarial review, explicitly awaiting "a product decision"). Scoped down to just
-  that gap. Owner assigned to `marshal` per the one-front-door Dream's own multi-project-wiring ownership
-  survey — not Steward, despite most other BMAD-infra Dreams in this repo defaulting there.
-- **2026-08-14** — Spec authored by the 2026-08-14 dream-backlog audit: one shared `verify_scope` primitive, closing DW-1-4-2's product-decision hook.
-
-- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.** Stories 20.6/20.7
-  shipped one shared stdlib-only primitive consumed by exactly two hard-failing call sites. `DW-1-4-2` closed.
-  **The open question is answered by the operator:** no further BMAD write-skill gets the preflight in
-  local-recipes — `verify_scope` is wired at **`marshal factory dispatch`** instead (marshal **Story 33.9**), and
-  the skill-injection mechanism is deferred to the foundry cutover's 44.5 layout. Rationale: the remaining exposure
-  is the parallel-agent case `CLAUDE.md` documents as a HARD rule, and every parallel BMAD write enters through
-  `factory dispatch`, which already stamps `BMAD_ACTIVE_PROJECT` per invocation; the two gitignored compatibility
-  symlinks this Dream guards may not survive the cutover at all. Spec `ready` → `in-progress` (CAP-1/2 in effect,
-  the third call site unbuilt). Batch:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
-- **2026-09-25 (seed)** — **`verify_scope` is doing exactly its designed job, but this Dream's
-  own scope never covered the launch-time gap it creates.** Live incident: a `marshal factory
-  dispatch pyforge-marshal 46.9` attempt was correctly refused (`MRS-DISP-041`) while
-  `pyforge-steward`'s own chained campaign (59.4→59.5→59.6, continuously live since ~06:24) held
-  the shared marker + both symlinks on itself — no silent wrong-project write occurred, which is
-  the guarantee this Dream shipped. `BMAD_ACTIVE_PROJECT=pyforge-marshal` was tried as a
-  workaround and had **zero effect**: read `_dispatch_scope_refusal` (`cli/dispatch.py:278-302`)
-  directly — the env var only catches the *opposite* contradiction (env disagreeing with the
-  dispatch target), and when it agrees with the target the code falls straight through to the
-  same `verify_scope(repo_root, slug)` physical read regardless. The gap this exposes: **there is
-  no sanctioned way to launch a single-story dispatch on station B while station A's chain is
-  continuously live**, other than waiting for a gap — even though the dispatch's own detached
-  worker doesn't need the shared marker at all once running (per its own `--help` text: "launches
-  ... with `BMAD_ACTIVE_PROJECT` per-invocation and physical artifact paths"). Re-checked this
-  session's own earlier apparent successes (marshal 46.6 launching while steward 59.4 was live,
-  ~06:42): those worked only because the marker happened to already sit on the right project at
-  that instant, most plausibly a residual left by that same station's own immediately-preceding
-  launch — a timing coincidence surviving because nobody's chain had claimed the marker back yet,
-  not a guaranteed capability this Dream (or Story 22.5's cross-station allowance) actually
-  promises. **Proposed direction, not yet specced:** since only the *launch* step (not the
-  detached worker) ever touches the shared marker, and only briefly, `_dispatch_scope_refusal`'s
-  call site could atomically flip-check-launch-restore instead of refusing on mismatch — hold a
-  short-lived advisory lock, flip marker + both symlinks to the target slug, launch the detached
-  worker (which is already self-sufficient via `BMAD_ACTIVE_PROJECT` + physical paths per the
-  existing design), then restore the prior marker state immediately after handoff succeeds. This
-  still never lets a *write* land in the wrong project — the property this Dream actually
-  guarantees — it just stops requiring the marker to already, coincidentally, agree before a
-  launch is even attempted. No CAP minted, no story touched. **Specced 2026-09-27 — no flip
-  needed.** Read against the code, nothing the launch starts ever reads the primary's marker: the
-  session runs in its own fresh dispatch worktree (the marker and both links are gitignored, so
-  it has none) with `BMAD_ACTIVE_PROJECT` pinned, which BMAD's resolver ranks above any marker,
-  and every launcher read and write is a physical `_bmad-output/projects/<slug>/` path. So the
-  scope moves into the worktree — its own marker and links, checked by the same `verify_scope`,
-  as `marshal init` already does for a loop home — and the shared marker is neither consulted nor
-  flipped. A flip under a lock would repoint every primary-checkout writer that does not take the
-  lock (an interactive session) for the length of the launch: the wrong-project window this Dream
-  exists to close. A contradicting `BMAD_ACTIVE_PROJECT`, or a worktree whose own triangle names
-  another project, still refuses `MRS-DISP-041`. → CAP-273 / Epic 64 / Story 64.1
 
 ## 2026-10-26 — The tier map names Cursor models Cursor can serve (folded from cursor-native-tier-map)
 
@@ -8657,7 +8519,7 @@ the boundary never has to be re-litigated:
   Track is **`hub:CAP-3`**; steward Story 49.8 is ledger `blocked` on 33.4); **33.5** risk-tiered review wiring;
   **33.6** adaptive tiering fed on all eight stations plus the floor-raise on dispatch; **33.7** the two Epic-20
   watchdogs re-pointed off `~/.bmad-loops`; **33.8** the first live fan-out wave with a real `dispatch.max_parallel`
-  key; **33.9** `verify_scope` at `factory dispatch`; **33.10** the derived CFE pin. 33.2 and everything after it
+  key; **33.9** the scope check at `factory dispatch`; **33.10** the derived CFE pin. 33.2 and everything after it
   depend on 33.1 — the measurement-first gate this Dream's § Gates named and Epic 28 bypassed. Batch:
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 - **2026-09-09 (Story 33.3 shipped)** — Ruling: the loop-home launcher shim **succeeds** through
