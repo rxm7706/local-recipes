@@ -10,7 +10,7 @@ Marshal Story 139.15: every test here runs on a store the testing kit builds, an
 takes the Tier-3 folder from ``pyforge.core.planning_store.execution_dir`` (operator ruling
 2026-12-07 (ae): Tier 3 stays where it is), which is the folder factory reads too; the
 runbook, the baseline and the files of the station's project folder keep their classes at
-their homes after the move.
+their homes.
 """
 
 from __future__ import annotations
@@ -60,8 +60,8 @@ _SHAPE_SAMPLES: tuple[tuple[str, str], ...] = tuple(
     (row.sample_rel, row.expected_class) for row in _load("bmad_drift_tier3_meta_table", META_TEST)._SHAPE_TABLE
 )
 
-#: Beyond the table: the real recall-feedback pair name, the quarantine README, a dotted /
-#: mixed-case ``bmad-build-auto-result`` slug (R9), a moved-rule control, patches inside run
+#: Beyond the table: the real recall-feedback pair name, the quarantine README, a build's result
+#: at the Tier-3 root (it sits beside its ticket, so it is no Tier-3 shape), patches inside run
 #: records that are not a failed attempt's ``changes.patch`` (``local:run-journal``, so
 #: still ``stray-file``), and the AC2 look-alikes and stray-suffix files (all ``UNKNOWN``).
 _EXTRA_SAMPLES: tuple[tuple[str, str], ...] = (
@@ -74,9 +74,7 @@ _EXTRA_SAMPLES: tuple[tuple[str, str], ...] = (
         "local:recall-feedback",
     ),
     ("implementation-artifacts/dispatch-runs-quarantine/README.md", "local:run-journal"),
-    # Doctor Story 83.8: v7's bmad-build-auto writes its result beside the initiative ticket, so the
-    # Tier-3 copy is no shape any more.
-    ("implementation-artifacts/bmad-build-auto-result-97.2-Some_Story.md", "UNKNOWN"),
+    ("implementation-artifacts/97.2-Some_Story-result.md", "UNKNOWN"),
     ("implementation-artifacts/sprint-status-pyforge-marshal.yaml", "local:sprint-feed"),
     ("implementation-artifacts/dispatch-runs/run-a/failed/97.2/other.patch", "local:run-journal"),
     ("implementation-artifacts/dispatch-runs/run-a/changes.patch", "local:run-journal"),
@@ -94,7 +92,6 @@ _EXTRA_SAMPLES: tuple[tuple[str, str], ...] = (
     ("implementation-artifacts/dispatch-runs-quarantine/stray.txt", "UNKNOWN"),
     ("implementation-artifacts/dispatch-runs-quarantine/run-1/journal.jsonl", "local:run-journal"),
     ("implementation-artifacts/epic-x-continuity.md", "UNKNOWN"),
-    ("implementation-artifacts/bmad-build-auto-result.md", "UNKNOWN"),
     ("implementation-artifacts/randomfile.txt", "UNKNOWN"),
     ("implementation-artifacts/review-diff.patch", "UNKNOWN"),
     ("implementation-artifacts/scratch.bak", "UNKNOWN"),
@@ -193,7 +190,7 @@ def test_do_fix_never_reaches_a_failed_attempt_patch(drift_repo) -> None:
 
 def test_the_runbook_and_the_baseline_keep_their_classes_at_their_homes(tmp_path: Path) -> None:
     """The runbook sits in marshal's initiative folder (CAP-39, amended 2026-12-06); the baseline,
-    the v6 config and the README stay in the station's project folder beside Tier 3. Each keeps
+    the config and the README sit in the station's project folder beside Tier 3. Each keeps
     the class the reference rows give it, read through the resolver's folders."""
     built = kit.build_store(tmp_path, [kit.Initiative("marshal", files={"SYNC-RUNBOOK.md": "# runbook\n"})])
     project = planning_store.execution_dir(tmp_path, "marshal").parent
@@ -208,8 +205,8 @@ def test_the_runbook_and_the_baseline_keep_their_classes_at_their_homes(tmp_path
 
 
 def test_reference_ticket_tree_rows_equal_factorys(drift_repo) -> None:
-    """Doctor Story 83.8: the ticket tree's, the program's and the carried rows join the reference copy, the same
-    rows in the same order, and the same kept classes."""
+    """Doctor Story 83.8: the ticket tree's, the program's and the initiative folder's rows are the reference copy's,
+    the same rows in the same order, and the same kept classes."""
     _repo_root, mod = drift_repo
     for name in ("TICKET_TREE_SHAPES", "PROGRAM_SHAPES"):
         rows = [
@@ -217,7 +214,7 @@ def test_reference_ticket_tree_rows_equal_factorys(drift_repo) -> None:
             for rule in getattr(factory, name)
         ]
         assert list(getattr(mod, name)) == rows, name
-    for name in ("_CARRIED_INITIATIVE_RULES", "_TIER3_RULES"):
+    for name in ("_INITIATIVE_RULES", "_TIER3_RULES"):
         rows = [(pattern.pattern, cls) for pattern, cls in getattr(factory, name)]
         assert [
             (pattern.pattern, cls) for pattern, cls in getattr(mod, name)
@@ -242,11 +239,9 @@ def test_reference_classify_matches_factory_over_a_ticket_tree(tmp_path: Path) -
                 "marshal",
                 epics=(epic,),
                 memlog="- memlog\n",
-                files={"archive-v6/epics.md": "# v6\n"},
             ),
             kit.Initiative("guild", memlog="- memlog\n"),
         ],
-        files={"migration-v6-v7/migration-v6-v7.md": "# migration\n"},
     )
     mod = _load_script_mod(tmp_path)
     files = [path for path in built.store.rglob("*") if path.is_file()]

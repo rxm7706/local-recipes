@@ -745,41 +745,43 @@ def test_every_tier3_rule_names_a_real_writer() -> None:
             assert token in source, (pattern, rule.writer, token)
 
 
+#: What the document engine's skill says of the document a run folder holds.
+_RUN_DOCUMENT = "`{doc}` is `{run}/{id}-{slug}.md`"
+
 #: For each row of ``TICKET_TREE_SHAPES`` and ``PROGRAM_SHAPES`` (doctor Story 83.8), keyed by its pattern: the
 #: literal its cited writer must carry, so every new row names a real writer that still writes or names the shape.
 _TREE_WRITER_TOKENS: dict[str, str] = {
-    r"^{folder}\.md$": 'plan["writes"][f"{init_name}.md"]',
+    r"^{folder}\.md$": "Each container keeps its own file (`<type>-<slug>.md`)",
     r"^tickets/tickets\.toml$": 'BREAKDOWN = "tickets.toml"',
     r"^tickets/(epic-[a-z0-9-]+)/\1\.md$": 'path = folder / f"{folder.name}.md"',
     r"^tickets/epic-[a-z0-9-]+/tickets/tickets\.toml$": "(tickets_dir(d) / BREAKDOWN)",
-    # Steward Story 170.5: the two Build skills left the estate, so each row of theirs names the file of
-    # `bmad-agent-dev` that writes the shape, or, for the patch no skill writes now, the fixture that names it.
+    # Each build shape names the file of `bmad-agent-dev` that writes it, or, for the patch no skill writes, the
+    # fixture that names it.
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.md$": (
         "to the existing `plan` path from `tickets.py find`"
     ),
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+-plan\.patch$": "tickets/story-read-plan.patch",
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",
-    r"^archive-v6/.+$": 'moves[f] = f"{ARCHIVE}/{f}"',
-    r"^\.memlog\.md$": "its memlog is the initiative's",
-    r"^deferred-work-ledger\.md$": "if path.name == DEFERRED and target is not None",
+    r"^\.memlog\.md$": "one log per container ticket, written by SPEC",
+    r"^deferred-work-ledger\.md$": "findings into each initiative's tracked ``deferred-work-ledger.md``",
     r"^deferred-work\.md$": "{{ initiative_folder }}/deferred-work.md",
     r"^[A-Za-z0-9][A-Za-z0-9._-]*-result\.md$": (
         "or a remote URL/issue, write `{{ initiative_folder }}/<slug>-result.md`"
     ),
     r"^tickets/(epic-[a-z0-9-]+)/\1-result\.md$": "as `epic-<slug>-result.md`",
     r"^spec-[a-z0-9][a-z0-9._-]*\.md$": "`{{ initiative_folder }}/spec-<slug>.md` when unticketed",
-    r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": 'kind, stem = "sprint-change-proposal"',
-    r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": 'kind, stem = "implementation-readiness"',
-    r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": '"kind": "research"',
-    r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$": 'kind, stem = "prfaq"',
-    r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$": 'kind, stem = "document"',
+    # A document's run folder, `<name>/<name>.md`, and what the run keeps beside it.
+    r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$": _RUN_DOCUMENT,
+    r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$": _RUN_DOCUMENT,
+    r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$": _RUN_DOCUMENT,
+    r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$": _RUN_DOCUMENT,
+    r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$": _RUN_DOCUMENT,
     r"^((?:prd|architecture|brief)-[a-z0-9-]+-\d{4}-\d{2}-\d{2})/(?:\.memlog\.md|reviews/[A-Za-z0-9._-]+\.md)$": (
-        'DOC_GROUPS = {"prds": ("prd", "prd.md")'
+        "is the run folder holding `{doc}`, its declared companions"
     ),
-    r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$": 'kind, stem = "prd", (f"prd-{project}"',
-    r"^([a-z][a-z0-9.-]*)/\1\.md$": 'kind, stem = "document"',
-    r"^migration-v6-v7/.+$": '(out / "migration-v6-v7.md")',
+    r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$": _RUN_DOCUMENT,
+    r"^([a-z][a-z0-9.-]*)/\1\.md$": _RUN_DOCUMENT,
 }
 
 
