@@ -52,7 +52,7 @@ class Entry:
     ``story`` is ``None`` for an entry with no story file yet (the script reads it as ``planned``), else the extra
     frontmatter keys of its story file, written after the keys ``pull`` writes (``id``, ``type``, ``title``,
     ``parent``, ``after``, ``hitl``); a key that is also one of those replaces it. ``body`` follows the story file's
-    title heading. ``v6_key`` is written to the entry table, where the conversion keeps a story's old ledger key."""
+    title heading. ``v6_key`` is written to the entry table: the Story's ``<epic>-<seq>-<slug>`` key."""
 
     id: int
     title: str

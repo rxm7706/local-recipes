@@ -7,9 +7,9 @@ by its shape, read back with ``tomllib`` and the text of each file. The fields a
 an epic and an entry, an entry table's other keys, a plan's body, frontmatter values that are lists of mappings (a
 plan's ``deferred:`` list), the initiative's ``.memlog.md`` and ``deferred-work-ledger.md``; then an epic file's
 frontmatter and body, an entry no ``[[entry]]`` table lists (a plan no entry names), and files by a path relative to
-the program's folder, an initiative or an epic's folder (a retrospective, a plan's patch, companion and run folders,
-``archive-v6/``, ``migration-v6-v7/``), a path that leaves its folder refused. The module imports nothing but the
-standard library, ``pytest``, the kit and ``pyforge-core``.
+the program's folder, an initiative or an epic's folder (a retrospective, a plan's patch, companion and run folders),
+a path that leaves its folder refused. The module imports nothing but the standard library, ``pytest``, the kit and
+``pyforge-core``.
 """
 
 from __future__ import annotations
@@ -351,12 +351,12 @@ def with_files(tmp_path, no_process) -> BuiltStore:
         "doctor",
         epics=(_epic_with_files(),),
         files={
-            "archive-v6/epics.md": "# v6 epics\n",
+            "research/notes.md": "# Notes\n",
             "spec-pyforge-doctor/contract.md": "# Contract\n",
             "research-one/research-one.md": "---\ntype: research\n---\n",
         },
     )
-    return build_store(tmp_path, [doctor], files={"migration-v6-v7/migration-v6-v7.md": "# Migration\n"})
+    return build_store(tmp_path, [doctor], files={"roadmap/roadmap.md": "# Roadmap\n"})
 
 
 def test_an_epic_file_carries_its_frontmatter_after_its_covers_and_its_body_after_its_heading(with_files):
@@ -410,8 +410,8 @@ def test_files_are_written_with_their_text_beside_the_program_an_initiative_and_
     folder = planning_store.initiative_dir(tmp_path, "doctor")
     epic = folder / "tickets" / "epic-one"
     written = {
-        store / "migration-v6-v7" / "migration-v6-v7.md": "# Migration\n",
-        folder / "archive-v6" / "epics.md": "# v6 epics\n",
+        store / "roadmap" / "roadmap.md": "# Roadmap\n",
+        folder / "research" / "notes.md": "# Notes\n",
         folder / "spec-pyforge-doctor" / "contract.md": "# Contract\n",
         folder / "research-one" / "research-one.md": "---\ntype: research\n---\n",
         epic / "epic-one-retrospective.md": RETRO,
