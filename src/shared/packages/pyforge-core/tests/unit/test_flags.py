@@ -332,7 +332,7 @@ def test_the_only_running_cleanup_clocks_are_the_kill_switches():
         _RETROFIT_KILL_SWITCHES, "2027-01-24"
     )
     assert {k: v for k, v in running.items() if k in _LATER_KILL_SWITCHES} == _LATER_KILL_SWITCHES
-    assert len(_RETROFIT_KILL_SWITCHES) == 48
+    assert len(_RETROFIT_KILL_SWITCHES) == 47
 
 
 def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_the_metadata(monkeypatch):
