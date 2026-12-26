@@ -23,7 +23,8 @@ mostly already answered inside this repo; the second is where the gap is.
 reviewing session: a repo inventory (install layer, the six bmad-suite specs, dreams, station
 code for steward/doctor/marshal, pixi pins and tasks, detectors, root instruction files) and a
 live upstream fetch (bmadcode.com, docs.bmad-method.org, the BMAD-METHOD repo/CHANGELOG/npm
-registry, bmad-loop, the bmad-code-org org listing).
+registry, bmad-loop, the bmad-code-org org listing). Nothing was edited; the project switch script
+was not run; this file was written to its physical path.
 
 **Not reachable.** `OT-FT-CDO/bmad-suite-package` returns 404 to
 an unauthenticated fetch, the org page shows no public repositories, the GitHub API is blocked
@@ -34,6 +35,13 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
 
 ## Verdict
 
+1. **The repo already knows almost everything the operator asked for.** The 13 suite members,
+   their install classes, wielding stations, provisioning paths, hazards, the nine-step
+   release cadence, the sixteen upgrade traps, the customization inventory, and the
+   marshal↔bmad-loop harness contract are all written down — in Tier-2 steward specs
+   (`spec-bmad-suite-lifecycle`, `-channel-product`, `-metapackage`,
+   `-install-class-wiring`, `spec-bmad-method-core-upgrade`, `spec-bmad-module-provisioning`),
+   seventeen `docs/dreams/bmad-*.md` files, station code, and the installer's help catalogue.
 2. **Almost none of it reaches a session.** `CLAUDE.md` does not import `AGENTS.md`, so a
    Claude Code session never loads the verified `bmad:context` block (policy, gates,
    pitfalls). `CLAUDE.md` itself names no installed BMAD version, none of the suite
@@ -52,7 +60,10 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
 
 ### 1.1 BMAD-METHOD
 
-- **No 6.13.x, no 7.x.** Prior: 6.11.0 (2026-08-09/10), 6.10.0 (2026-07-03).
+- Latest release **6.12.0** (GitHub release 2026-09-04 02:31 UTC; CHANGELOG dated
+  2026-09-03; npm 6.12.0 published 2026-09-04). npm dist-tags: `latest` 6.12.0, `next`
+  6.12.1-next.0 (2026-09-05), `rollback` 4.39.0. **No 6.13.x, no 7.x.** Prior: 6.11.0
+  (2026-08-09/10), 6.10.0 (2026-07-03).
 - Install: `npx bmad-method install` (prerelease `npx bmad-method@next install`; headless
   `npx bmad-method install --yes --modules bmm --tools claude-code`). Prereqs: Node 20.12+,
   `uv` (required by `bmad-agent-dev` / `bmad-agent-dev`), Git only for custom modules. Upgrade =
@@ -63,7 +74,11 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
   `bmad-game-dev-studio`), `tea` (npm `bmad-method-test-architecture-enterprise`), plus
   `--custom-source`. **Skill Forge (skf) is third-party** (armelhbobdad), not bmad-code-org;
   utility-skills and labs are not modules on that page.
-- Old IDs forward.
+- Skill catalog 6.12: 8 core (help, `-advanced-elicitation`, `-review`, `-customize`,
+  `-brainstorming`, `-deep-recon`, `-forge-idea`, `-party-mode`); 16 BMM workflow skills
+  (product brief, PRFAQ, PRD, Spec, UX, architecture, epics and stories, sprint planning, correct
+  course, `-project-context`, build, unattended build, `-code-review`, `-walkthrough`, `-qa-generate-e2e-tests`,
+  `-retrospective`); 5 personas (Mary/John/Winston/Amelia/Sally). Old IDs forward.
 - Three planning paths (`/plan/choose-a-planning-path/`): **Quick Flow** (obvious low-risk
   edit → `bmad-agent-dev`, no planning), **Spec-First** (`bmad-agent-po` → `stories.yaml` →
   `bmad-agent-dev` per story → `bmad-retrospective`), **Full Chain** (brief/PRD/UX/architecture →
@@ -75,15 +90,32 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
   Scripts: `_bmad/scripts/render_skill.py`, `resolve_customization.py`. There is **no
   sanctioned way to patch a skill's step-file prose** (this repo's
   `.claude/docs/bmad-skill-customization-mechanics.md`, 2026-09-10).
-- Its Adoption flow explicitly proposes "a `CLAUDE.md` reduced to `@AGENTS.md`".
+- `bmad-project-context` (replaces the skills that documented a project and generated its project context)
+  writes a small verified block between XML markers in `AGENTS.md`; intents Setup / Adopt /
+  Refresh / Record / Audit; never commits; 6.12 adopts a handwritten `AGENTS.md` instead of
+  rewriting it. Its Adoption flow explicitly proposes "a `CLAUDE.md` reduced to `@AGENTS.md`".
 - **`llms.txt` / `llms-full.txt` are not published** (6.12.0 CHANGELOG;
   `docs.bmad-method.org/llms.txt` → 404).
+- 6.12 integrator notes: the checkpoint-preview skill → `bmad-walkthrough`; shims opt-in on
+  fresh installs (`--shims`); `persistent_facts` ships empty; `{diff_output}` → `{diff_file}`;
+  Build no longer auto-triggers on interactive edits / git bookkeeping / formatting.
+- 6.11 integrator notes: the quick-development skill → the build skill, the unattended development skill → the unattended build skill;
+  the two skills that created and developed a story → the shims folder ("removal rides the v7 cut"); three
+  research skills → `bmad-deep-recon`; six review skills → `bmad-review` lenses;
+  sprint status → sprint planning; the readiness check
+  removed; Paige (tech-writer) retired; layered TOML config introduced ("the migration, not
+  the cutover" — the BMM module's `config.yaml` still ships); renderers halt on missing keys; every
+  script runs via `uv run`.
+- Not found upstream: any sentence about the removal of the skill that indexed documents (asserted in `CLAUDE.md`);
+  a standalone v7 roadmap page.
 
 ### 1.2 bmad-loop
 
 - bmad-code-org, MIT, Python 3.11+, "early open beta". Latest **v0.11.1** (2026-08-24);
   v0.11.0 (08-19); v0.10.0 (08-14). **Not on PyPI or npm**: `uv tool install
   "bmad-loop[tui] @ git+https://github.com/bmad-code-org/bmad-loop.git@v<tag>"`.
+- Drives the unattended build skill plus review lenses; bundles `bmad-loop-setup` / `-resolve` /
+  `-sweep`. v0.8.0 gave `bmad-auto` the name `bmad-loop`; BMAD release 6.10 made it a selectable module.
 - Profiles `claude` (default), `codex`, `gemini`, `copilot`, `antigravity`, `opencode-http`
   via custom; per-stage `[adapter.dev|review|triage]`; out-of-tree adapter classes since
   0.10.0. Policy in `.bmad-loop/policy.toml`. Subcommands: `init validate run sweep resume
@@ -96,6 +128,13 @@ PrivateChannel conda channel) and marked as such. See § 6, question 1.
   soon"); no courses; links to the repo, docs, Discord, YouTube, blog.bmadcode.com. Blog
   2026-07-04 "BMad Method Has Three Flows Now" (Full / Quick Dev / Loop; the
   create/dev/review-story split "folded into this single dev-agent shape for v7").
+- bmad-code-org repos (18): BMAD-METHOD, bmad-loop, bmad-builder, bmad-method-test-architecture-
+  enterprise, bmad-module-creative-intelligence-suite, bmad-module-game-dev-studio,
+  bmad-eval-quality (Apache-2.0; `compile/seal/preflight/score`), bmad-utility-skills (not on
+  npm; `/plugin marketplace add`), bmad-plugins, bmad-plugins-marketplace, bmad-manticore
+  (v3.0.0), bmad-method-ui, bmad-method-wds-expansion (deprecated → the UX skill),
+  bmad-module-template, bmad-method-sample-data, cis-skills (test mirror), bmad-automator
+  (archived), `.github`.
 - npm: `bmad-builder` 1.1.0 and `bmad-creative-intelligence-suite` 0.1.9 are **stale on npm**
   vs GitHub tags 2.2.2 / 0.3.2 — GitHub is the channel of record for both (matches this
   repo's `install-matrix.md` hazards). TEA npm latest 1.26.0.
@@ -124,9 +163,13 @@ is an inference, not a verified fact — § 6 Q1.
 
 ### 2.1 Install layer
 
+- The installer's manifest: core 6.12.0, bmm 6.12.0, skf `main`/custom
+  (armelhbobdad, channel `next`), `installShims: false`, `ides: [claude-code]`;
+  `skf-manifest.yaml` 2.1.0 (2026-09-07).
 - `.claude/skills/`: **127** skill dirs — `bmad-agent-*` 14, `skf-*` 16, `bmad-cis-*` 10,
   `bmad-os-*` 10, `bmad-testarch-*` 8, `bmad-loop-*` 3, `bmad-toolsmith`, the 8 core + 16
-  BMM skills, the four labs consent skills, the seven `pyforge-*` station skills.
+  BMM skills, the four labs consent skills, the seven `pyforge-*` station skills. Both shims
+  folders hold only a README; every retired shim dir is absent.
 - Config: installer `_bmad/config.toml` (read-only), `_bmad/custom/config.toml` (team pins:
   `[core] communication_language`, `[modules.bmm] user_skill_level`, `[modules.skf]`,
   steward-written `[modules.utility-skills|tea|labs]`), `_bmad/config.yaml` (steward's
@@ -200,6 +243,7 @@ live proof (2026-09-10).
 |---|---|---|
 | `CLAUDE.md` (46 KB) + `@.claude/memory/MEMORY.md` | **yes** (Claude Code) | hand-maintained; stale in places (§ 3) |
 | `AGENTS.md` verified block (26 KB file) | **no** for Claude Code; yes for Codex/Devin; Copilot/Gemini/Cursor point at it | verified 2026-09-06 |
+| The installer's help catalogue (45 rows) | on demand via the help skill | installer-generated, current |
 | Steward specs + companions | on demand | current, detailed |
 | `docs/dreams/bmad-*.md` (17) | on demand | current |
 | `.claude/docs/bmad-method-llms-full.txt` (257 KB) | on demand | **6.11-era, discontinued** |
@@ -249,7 +293,15 @@ session; the whole 6.12 skill catalog is discoverable under `.claude/skills/` an
 `bmad.csv`); hand-maintaining a member/version table in `CLAUDE.md` (it would be the
 fourth place the same numbers drift, see § 3.6).
 
-**A. One detector (`bmad-estate-check`, mirroring `llms-full-check`) exits non-zero when any
+**A. A derived "BMAD estate" catalog with a drift detector — recommended.**
+`docs/reference/bmad-estate-llms-full.md`, generated (not hand-written) from live sources:
+the installer's manifest + `skf-manifest.yaml` (installed core/modules), the frontmatter
+`description:` of every `.claude/skills/*/SKILL.md` (the 127-dir catalog by family),
+the installer's help catalogue (phase/sequence), `recipes/bmad-suite/suite-members.yaml` +
+`steward suite pipeline-truth --json` (13 members, six stages), `adoption-register.md` § 1–2
+(verdict, wielder, provisioning path, hazards), the marshal harness constants
+(`HARNESS_VERSION_RANGE_TEXT`, policy keys), and the release-cadence step list. One
+detector (`bmad-estate-check`, mirroring `llms-full-check`) exits non-zero when any
 of those sources moves. Referenced by **one line** each in `CLAUDE.md` and `AGENTS.md`
 (`governance-currency` then guarantees the path resolves). This is the "llms-full for this
 repo's BMAD" that upstream stopped shipping, scoped to what is actually installed and wired
@@ -354,6 +406,19 @@ https://registry.npmjs.org/bmad-method · https://github.com/bmad-code-org/bmad-
 https://github.com/orgs/bmad-code-org/repositories · https://raw.githubusercontent.com/bmad-code-org/bmad-utility-skills/main/README.md ·
 https://blog.bmadcode.com/bmad-method-has-three-flows-now-heres-what-actually-changes-between-them/
 
+Repo (at `b978aa9b2a`): the installer's manifest and help catalogue, `_bmad/custom/config.toml`,
+`_bmad/config.yaml`, `recipes/bmad-suite/{recipe.yaml,suite-members.yaml}`,
+`pixi.toml` (bmad pins :41, :1677–1691, :1922, :2000; tasks :919–1117, :1337–1342),
+the Spec file, adoption register, release cadence, open-items register and cutover readiness list of `spec-bmad-suite-lifecycle`,
+the Spec file and install matrix of `spec-bmad-suite-channel-product`, the Spec file, failure modes and customization inventory of `spec-bmad-method-core-upgrade`,
+the Spec file of `spec-bmad-suite-install-class-wiring`, `docs/dreams/bmad-*.md`,
+`src/shared/packages/pyforge-steward/src/pyforge/steward/{cli,suite,suite_advance,provision,upgrade}.py`,
+`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/{bmad_method,factory}.py`,
+`src/shared/packages/pyforge-marshal/src/pyforge/marshal/{adapters/harness_bmadloop.py,core/policy.py,schemas/policy.json}`,
+`.claude/skills/{pyforge-steward,pyforge-marshal,bmad-agent-steward,bmad-agent-marshal,bmad-project-context}/**/SKILL.md` and the help skill's,
+`.claude/docs/bmad-skill-customization-mechanics.md`, `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`,
+`.cursor/rules/specs.mdc`, `.github/copilot-instructions.md`, `_bmad-output/PROJECTS.md`,
+`_bmad-output/EXEMPLAR-STANDARD.md`, `docs/reference/library-llms-full.md`, `docs/MAP.md`.
 
 ## Addendum 2026-09-29 — what landed since, and the chain minted
 

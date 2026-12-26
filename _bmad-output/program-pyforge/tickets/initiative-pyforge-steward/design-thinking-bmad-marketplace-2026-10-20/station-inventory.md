@@ -31,6 +31,8 @@ internals (station servers, `_bmad-output`, `.bmad-loops`, conda-forge infra, rx
 | scribe | `pyforge-scribe/…` | Capture team decisions and recall cited answers ("why did we pin X") | Medium-Low (writes `.claude/memory`; Postgres is an optional extra; graph features need graphifyy) | No |
 | scribe | `bmad-agent-scribe` | Persona | Low | No |
 | doctor | `pyforge-doctor/…` | Pre-flight checks and fleet-watch diagnostics, advisory findings | Low (checks are estate-shaped) | No |
+| atlas | `pyforge-atlas/…` and the atlas store's reference skill | conda-forge ecosystem data pipelines (Kedro/Dagster/DuckDB) | Low (conda-forge-specific data) | No |
+| herald | `pyforge-herald/…` | Seed/pull the hosted design tool's decks; reports | Low (bridge to that tool, playwright, boto3) | No |
 | marshal | `pyforge-marshal/…`, `marshal-run-watch` | Supervise BMAD-loop runs, fleet status | Low (`.bmad-loops`, rxm7706 refs) | No |
 | steward | `pyforge-steward/…` | Provision keys, deploy, suite install, the v1 catalog | Low (estate provisioner) | No |
 | all 8 | `bmad-agent-<station>` | Address the station as a persona | **Low** (MCP server + `_bmad`) | No |

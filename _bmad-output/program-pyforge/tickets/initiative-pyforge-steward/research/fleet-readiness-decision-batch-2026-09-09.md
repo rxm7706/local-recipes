@@ -24,7 +24,8 @@ Cadence: parallel read-only analysis → **this one decision batch** → apply p
 **Method.** Eight read-only agents on one shared rubric, split atlas+warden / doctor /
 herald+scribe+guild / marshal A (15 Dreams) / marshal B (14) / mason / steward A (14) / steward B (13).
 Each produced Table A (per Dream), Table B (operator decisions), Section C (old→new edits, not
-applied), D (ranked findings), E (cross-station hits). The reviewing session then re-verified every
+applied), D (ranked findings), E (cross-station hits). Nothing was edited by any agent; no agent ran the
+project switch script or any sync of the sprint ledger. The reviewing session then re-verified every
 headline claim carried into § 2 directly against code (list in § 6). The per-station reports are
 session-scoped scratch; **this file is the record.**
 
@@ -297,7 +298,9 @@ residual; config story only together with the missing CLI front door (warden-B8)
 **C10 — marshal cursor routing + budgets + retries (mars-A-B1/B4/B5/B6..B9, mars-B-B4/B7/B11).**
 `agent-tool-surface`: **federate** — HTTP station face (`mcp_http.py:137`) is the governed front door,
 stdio servers are local adapters; 46 CFE tools + atlas tools have no CLI⇄tool parity gate (mars-A-E6 →
-mason/atlas). Cursor: **run the probe, plan for NO**; fallback **CAP-3b** (allowlist, not a shelled-out
+mason/atlas). Liveness `unknown` at resume: **warn-and-proceed**, printed reason (refusing would block routine
+resumes daily — `project_steward_unknown_landing_journal`). The switch script's scope enforcement: wire
+`verify_scope` at `marshal factory dispatch`, defer skill-injection to foundry 44.5. Cursor: **run the probe, plan for NO**; fallback **CAP-3b** (allowlist, not a shelled-out
 "subagent" — the estate was burned at that seam twice); `.mdc` generation as a **maintained pixi task +
 drift detector**; assume **no inline-import analog**, verify in the same probe session. Fan-out: **mint
 `dispatch.max_parallel`** (one knob currently governs two engines and fires a false-context clamp warn).
@@ -388,7 +391,9 @@ and `spec-pyforge-atlas`. Do not re-open the Never (re-affirmed 2026-09-05).
 
 ## 4. Apply order (after approval — sequential, one station at a time)
 
-No status sync on steward until 48.1 lands; new steward keys are minted with `sprint_plan.py
+Every BMAD write-skill resolves through the per-tree symlink of the planning folder, so the apply is **never
+parallel**: the project switch script between stations, memlog append → a Spec update through the Spec skill for
+every Spec except `spec-pyforge-unifying-strategy` (the standing hand-edit exception). No status sync on steward until 48.1 lands; new steward keys are minted with `sprint_plan.py
 generate --set`.
 
 1. **steward** (currently switched): Class A/B steward rows; Epic 48 additions (C7); Epic 49 index
@@ -437,7 +442,8 @@ dropped anywhere (checked key-by-key against `main`).
 Ledger shape: the generator had rewritten six twins into its grouped form with six metadata keys (none
 existed at `main`); the lead re-rendered all eight through the syncer's own renderer (canonical
 header + sorted keys) — parity vs `main`: **+90 keys, 0 removed, 0 changed**; `ledger-regression` and
-`story-status` green. Spec-surface: scoped baselines stamped for doctor's `spec-sibling-dreams-drift`
+`story-status` green. Marshal's proposal moved to `change-history/` and its readiness report took the date-only
+name the drift-check classifies. Spec-surface: scoped baselines stamped for doctor's `spec-sibling-dreams-drift`
 (surface gained its test file) and the two new doctor Specs, and for mason's
 `spec-machine-checked-recipe-knowledge` (its Spec now governs `scripts/failure_catalog_check.py`, so
 the allowlist line for that path — matching nothing — was removed by the lead; Story 15.1's clause

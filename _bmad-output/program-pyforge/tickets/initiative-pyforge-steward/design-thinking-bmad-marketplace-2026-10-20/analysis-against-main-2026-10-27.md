@@ -10,7 +10,7 @@ Main now knows this draft exists and numbered around it. Steward Epic 111 says E
 
 Beside that numbering:
 
-- Its 2026-10-21 revisit is in that file. `docs/dreams/README.md` no longer lists archived Dreams, so the marketplace row was not put back. The adoption register now lives in `spec-pyforge-steward`.
+- **One chain (spec-one-chain-per-station CHNSTN-CAP-11).** Archived Dreams left `docs/dreams/` for the Dream archive folder, and the seed, `self-hosted-bmad-marketplace.md`, with them. Its 2026-10-21 revisit is in that file. `docs/dreams/README.md` no longer lists archived Dreams, so the marketplace row was not put back. The adoption register now lives in `spec-pyforge-steward`. Absorbed Spec folders moved to the archive folder.
 - **Steward STEWRD-CAP-175 / Epic 117.** A PR's CI answers inside a measured budget. `coverage-gates.yml` is retired. A station suite is package-local and live-tree halves, and the station jobs are sharded. Image builds and the conda-forge-expert regression net leave the pull-request path. `pyforge.steward.preflight_critical_path` is a kill switch on in every environment. A later skill pull request hits this shape. It is not an install path.
 - **Steward STEWRD-CAP-174 / Epic 112.** The Platform CI test job installs the browser only when the image lacks it, and its budget covers a slow mirror. Same idea on the herald job. Not a listing.
 - **Steward Stories 110.1 and 111.1.** FR-1–FR-31 name the capabilities that realize them, and the Spec's capability text was restored from the pre-fold source. The marketplace FRs were already `FR-n ← CAP-m`.
@@ -93,6 +93,7 @@ The rest, recommended and unchanged:
 | List atlas CVE boards, `marshal-mcp`, the new flags, or the conda-forge graph split as marketplace skills? | No. Add a listing only if Round 1 asks to install one of them as a skill. |
 | Run `bmad-agent-analyst` again? | No. Amend the 2026-10-21 brief only when Round 1 notes contradict it. |
 | Renumber, or fill FR-47? | No. Main reserved STEWRD-CAP-169–173, FR-42–FR-47, and Epic 109, and took the next ids. This PR keeps FR-42–FR-46. FR-47 stays unused. |
+| Put the archived seed back in `docs/dreams/README.md`? | No. One-chain moved archived Dreams to the archive folder. The living entry is the steward Dream. |
 
 ## Gaps and risks
 

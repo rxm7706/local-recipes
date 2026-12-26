@@ -68,6 +68,9 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
    evidence: commit `4fa185be56` ("upgrade BMAD Method 6.11.0 -> 6.12.0 core+bmm via steward
    upgrade bmad-core").
 
+   **Verified pass (--no-shims retirement, 6.12.0, 2026-09-07):** owner **steward** |
+   same command with `--no-shims` appended (Story 14.9 / STEWRD-CAP-9) | exit **0** |
+   evidence: commit `e7b5d6d05e`; the installer's manifest reads `installShims: false`.
 
 5. **Steward — prove-landed.**
    `pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init` gives one verdict
@@ -94,6 +97,10 @@ Epic 14/15 relays). Both are ambient, warn-only; nothing acts on them without an
    `source_pin`), bmad-loop skill copies re-diffed (meta-test 30.4), policy knobs re-checked.
    Decompose as a new marshal epic; every apply passes `--no-shims` from 2026-09-06 on.
 
+   **Verified pass (6.12 era tail, 2026-09-06/07):** owner **marshal** |
+   Stories 30.1–30.5 (`pixi run -e pyforge-marshal pyforge-marshal-test` green per story) | exit
+   **0** per story verification | evidence: marshal ledger keys 30-1 through 30-5 `done`; the harness
+   template emits the live id of the unattended build skill; guard tuple widened for 21 shim ids.
 
 7. **Mason — suite refresh.** For each moved member: `steward suite advance` (tag or HEAD mode)
    through the CFE factory flow → local green build → operator `anaconda upload` →

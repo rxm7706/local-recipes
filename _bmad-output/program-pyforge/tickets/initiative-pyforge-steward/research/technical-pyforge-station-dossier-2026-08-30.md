@@ -111,6 +111,8 @@ well past that.
 
 ## 3. Herald — the Dream-to-deck bridge, and the fleet's comms desk
 
+Its CLI describes itself as a Dream-to-deck bridge: it seeds, pulls and syncs the hosted design tool's decks
+through the `herald deck` subcommands.
 
 **13,271 lines, 24 files.** 47 stories / 12 epics shipped. Five top-level commands: `deck`
 (seed/pull/status/watch/push/qa/pptx-spec/pptx-fill) and "the Four Moments" — `progress`,

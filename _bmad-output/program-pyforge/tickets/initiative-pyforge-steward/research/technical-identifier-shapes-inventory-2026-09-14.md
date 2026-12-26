@@ -32,6 +32,7 @@ any count here as a baseline.
 ## 1. The one shape that never varies
 
 ```
+grep -hoE '^#{2,5} Story [0-9]+\.[0-9]+' <the epics file of every station>
   → 952, ALL at '###'
 grep -hoE '^### Story [0-9]+\.[0-9]+.' … | grep -oE '.$' | sort | uniq -c
   → 952 ':'      (zero em-dashes, zero hyphens)
@@ -97,6 +98,8 @@ A fourth spelling lives in branch names (§ 6) and a fifth in prose (§ 3).
 ## 3. Prose reference — `Story N.N` 11941 ⟷ `S-N.N` 2615
 
 ```
+grep -rhoE '\bStory [0-9]+\.[0-9]+\b' <every station's planning folder> docs/ | wc -l  → 11941
+grep -rhoE '\bS-[0-9]+\.[0-9]+\b'     <every station's planning folder> docs/ | wc -l  →  2615
 ```
 
 Both forms occur in the same files. marshal 1303 `S-` against 3178 `Story`; mason 505 / 1304;
@@ -107,6 +110,7 @@ warden barely uses it, 34 / 710. Neither form is declared anywhere.
 ## 4. Deferred-work ids — 11 shapes over 1338 ids
 
 ```
+grep -hoE 'DW-[A-Za-z0-9._-]+' <every station's deferral ledger>
   → 2155 mentions, 1338 distinct
 grep -hE '^#+ +DW-' … → 1437 entry headings (1238 at '###', 199 at '##')
 ```
@@ -299,6 +303,9 @@ them, and the record that the work was ever done. That is the only reason this s
    `build-win.env` (`pixi.toml:92`) — the only names containing `.`, which is also pixi's own
    table separator. Three names are defined under more than one feature (`atlas-phase`,
    `build-conda-forge-atlas`, `detail-conda-forge-atlas`).
+10. **Four SCREAMING-CASE filenames** among ~130 kebab under the planning folders: `PRD.md`,
+    `DESIGN.md`, `EXPERIENCE.md` and the Spec file — and `PRD.md` sits beside a lowercase `prds/`
+    directory holding dated `prd-pyforge-<station>-<date>/` variants.
 11. **Skill dir layout: 117 flat `SKILL.md` ⟷ 8 versioned `<ver>/` + `active` symlink** (all 7
     `pyforge-*` plus one). Three stray `.json` files sit in `.claude/skills/` as if they were
     skills.

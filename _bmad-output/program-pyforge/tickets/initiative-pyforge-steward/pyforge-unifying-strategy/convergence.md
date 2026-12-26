@@ -93,7 +93,10 @@ Two **shipped, `done`** stories do exactly what it prohibits:
 RFC-5 was accepted **as written** on 2026-08-24 and then **revised the same day**, once Phase-2
 research established the literal directive is not implementable: `post_migrate` is the only
 supported mechanism populating `django_content_type`, `auth_permission` and `django_site`, and
-`create_test_db` builds every test database by running `migrate`.
+`create_test_db` builds every test database by running `migrate`. Either reopens both stories
+regardless. A correct-course decides the ledger shape (new superseding epic vs. reopening Epic 11).
+`resilience-invariants.md` carries the binding form; the two questions below are settled there rather
+than left to inherit:
 
 - **Django's own built-in apps** (`auth`, `sessions`, `contenttypes`, `admin`, `allauth`) generate
   DDL through `django_migrations`. The revision resolves this by moving enforcement off the
@@ -173,4 +176,5 @@ RFC-5 leftover. Recorded on the 12.7 verification addendum and
 ## Drain bind (2026-08-25)
 
 Peer stations drained on **one UNIFY-CAP-18 process-hook story** each after steward 32-1. They do not
-clone Epics 18–30. Host never imports `pyforge.*`.
+clone Epics 18–30. The campaign engine was a worktree build session under a singleton coordinator;
+marshal Epic 22 verbs exist as product. Host never imports `pyforge.*`.

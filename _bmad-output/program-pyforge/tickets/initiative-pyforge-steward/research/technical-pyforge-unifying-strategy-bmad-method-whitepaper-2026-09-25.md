@@ -32,7 +32,9 @@ ecosystem), the other is Hub-centric.
 
 Checked against `.claude/skills/bmad-*/`, `_bmad/`, `recipes/bmad-*/`, the adoption register
 (`specs/spec-bmad-suite-lifecycle/adoption-register.md`), the installed `bmad_loop` package and
-`.claude/docs/bmad-method-llms-full.txt`.
+`.claude/docs/bmad-method-llms-full.txt`. Installed versions: BMAD core and bmm **6.12.0**
+(the installer's manifest, `installShims: false`); `bmad_loop` **0.11.1** in `bmad-suite-full`;
+the `local-recipes` env also carries a stale `bmad_loop-0.8.1.dist-info` beside 0.11.1.
 
 | # | Claim | Verdict | Evidence | What is actually true |
 |---|---|---|---|---|
@@ -49,6 +51,7 @@ Checked against `.claude/skills/bmad-*/`, `_bmad/`, `recipes/bmad-*/`, the adopt
 | 11 | `bmad-builder` validation = "19 structural rules across 6 categories" | unverifiable here | `bmad-toolsmith/references/scan-orchestration.md:3,11-28` | Analyze runs 4 checking scripts then 5 LLM lenses; no 19/6 count found. |
 | 12 | TEA: 36-row criteria registry, write-time file hook, `tea-test-review` headless gate, nine workflows | partly true | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml:32,60-63`; adoption register `:40` | `tea-test-review` CLI and nine workflows confirmed (a pixi task since steward Story 46.3). The 36-row registry and write-time hook were not found. |
 | 13 | Three config layers (shipped / `_bmad/custom/` / `_bmad/config.user.toml`) with an "anti-subtraction" invariant | partly contradicted | `bmad-customize/SKILL.md:66-79,94`; `_bmad/config.toml:1-10` | Per-skill layers are `customize.toml` → `_bmad/custom/{skill}.toml` → `_bmad/custom/{skill}.user.toml`; `_bmad/config.user.toml` is installer-owned central config. "Anti-subtraction" is not a term in the skills: merges have no delete step, but an override can empty a lens's `instruction` and so drop it silently. |
+| 14 | The quick-development skill → the build skill, the unattended development skill → the unattended build skill, with forwarding shims; the first one's override file migrates | partly true | the README of the installer's shims folder, lines 9-10; `bmad_loop/policy.py:273-274` | Renames and shims are real; this install runs with shims off. No text prescribes the `.toml` migration. The `[dev] skill` value, the id of the unattended development skill, survives as a permanent adapter discriminator (`AGENTS.md` pitfalls). |
 | 15 | bmad-suite = 13 active members; parked list | verified | `recipes/bmad-suite/recipe.yaml:31-45`; `suite-members.yaml:6-13,82-93` | The table is **this repo's own** register (it cites doctor Story 19.1) — so it is downstream of us, not independent evidence. `bmad-story-automator` is "retired without a local recipe", not a parked member. |
 | 16 | Readiness gate yields PASS / CONCERNS / FAIL | verified | `bmad-agent-po/SKILL.md:52,57` | — |
 | 17 | `bmad-agent-pm` modes in `steps-c/`, `steps-e/`, `steps-v/`; trade-offs in `.memlog.md` | partly contradicted | `bmad-agent-pm/SKILL.md:14,24,30-36` | Create/Update/Validate are modes inside `SKILL.md` + `references/validate.md`; the `steps-c/e/v` layout is TEA's. Rejected alternatives go to `addendum.md`. |
@@ -329,7 +332,7 @@ The open-source org at [GitHub bmad-code-org](https://github.com/bmad-code-org):
 `bmad-module-creative-intelligence-suite` (lateral thinking, adversarial red-teaming), `bmad-module-game-dev-studio` (GDD/mechanics/level design), `bmad-method-wds-expansion` (Whiteport Design System tokens).
 
 ##### Deprecated Predecessors and Migration Pathways
-`bmad-automator` — archived, superseded by `bmad-loop`.
+`bmad-automator` — archived, superseded by `bmad-loop`. Older identifiers unified: the quick-development skill → the build skill, the unattended development skill → the unattended build skill, with non-destructive compatibility forwarding shims.
 
 ---
 
@@ -381,7 +384,7 @@ Four multi-disciplinary engineers + shared PM/EM leadership. At least one member
 
 #### The bmad-agent-dev Pathway: Lineage, Architectural Role, and Evolution
 
-The "Quick Dev Path" is an accelerated trajectory: direct intent/issue → single-session spec → tri-lens verified implementation, optimized for changes under 500 LOC (vs. the full PRD → UX → Architecture → Epics → Stories path).
+In BMAD v5 and early release 6, the quick-development skill (Developer Amelia's menu trigger `QD`) was the primary implementation workflow. After release 6.2.0 it was refactored and unified into the build skill (`BD`) and its headless counterpart. The "Quick Dev Path" is an accelerated trajectory: direct intent/issue → single-session spec → tri-lens verified implementation, optimized for changes under 500 LOC (vs. the full PRD → UX → Architecture → Epics → Stories path). Older configs migrate the quick-development skill's override file to the build skill's.
 
 #### The Canonical bmad-suite Ecosystem: Package Topology and Governance
 
@@ -403,7 +406,7 @@ The `bmad-suite` metapackage is the single source of truth for ecosystem populat
 | `bmad-dashboard` | VS Code extension for live project telemetry |
 | `mybmad-dashboard` | Self-hosted web dashboard for BMad Method V6 projects |
 
-Packaging via Pixi + conda-forge for pinning and release auditing.
+**Deprecated/Parked** (never in `recipe.yaml` deps): `bmad-method-wds-expansion` (retired 2026-09-05, folded into the UX skill), `bmad-autopilot`/`bmalph` (superseded by `bmad-loop`), `bmad-dashboard-extension` (superseded by `bmad-dashboard`), `bmad-story-automator` (recipe deleted 2026-08-21). Packaging via Pixi + conda-forge for pinning and release auditing.
 
 ---
 
@@ -475,3 +478,4 @@ BMad is a fundamental architectural departure from both naive AI code completion
 10. [BMad Builder Repository](https://github.com/bmad-code-org/bmad-builder)
 11. [Test Architecture Enterprise](https://github.com/bmad-code-org/bmad-method-test-architecture-enterprise)
 12. [BMad Method UI Repository](https://github.com/bmad-code-org/bmad-method-ui)
+13. [BMad Method 6.2.1 Changelog and Announcements](https://www.bmadcode.com/bmad-method-v6-2-1-rebuilt-code-review-smarter-quick-dev-and-a-growing-global-community/)

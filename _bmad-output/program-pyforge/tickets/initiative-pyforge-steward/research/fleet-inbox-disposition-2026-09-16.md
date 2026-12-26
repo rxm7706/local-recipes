@@ -41,6 +41,7 @@ dispositions **decompose vs dispatch vs park**.
 | Steward 59–62 | 19 stories | Repo-only. Start this campaign first (fleet-wide drain lock). | Stories + specs on `main` (#1379). |
 | Doctor 23–24 | 10 stories | After steward, or after that campaign ends. **23.4** is how leftover intake leaves the tree. | Same. |
 | Herald 22.1 + 23.1 / 23.2 / 23.5–23.8 | Repo | Specs exist (22.1 pre-existed; 23.x on #1379). | Same. |
+| Herald 21.6–21.9 | Specs already on `main` | The push to the hosted design tool is the AC. | Spec gap is closed; ACs are Design. |
 | Herald 21.10 | Spec on #1379 | After those Design pushes. | Registry story waits on decks that exist in Design. |
 | Herald 21.4 | Still no story spec | Design-gated. Mint a spec only if marshal must see the key. | Do not treat missing spec as a new epic. |
 

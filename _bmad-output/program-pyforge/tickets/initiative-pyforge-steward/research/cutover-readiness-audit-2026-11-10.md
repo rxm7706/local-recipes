@@ -110,6 +110,7 @@ Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-rec
 | Cross-station imports | `S/session.py:98-99`; `S/upgrade.py:3569-3570` | V | grep |
 | A-tree literals | `S/corridor.py:53`, `measures.py:24`, `catalog.py:68`, `preflight_ci.py:1698`, `upgrade.py:141` | V | AST string scan |
 | Case-list count | `P/specs/spec-foundry-regenerate-not-fold/case-list.md` | V | script |
+| Epic 44 stale text | the epics file, lines 2740 and 2749; `P/specs/spec-python-foundry-cutover/cutover.md:19` | V | read |
 
 ### NOT CHECKED
 
@@ -123,6 +124,8 @@ Path prefixes: `R/` = `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-rec
 
 ## Cross-cutting findings (main session, 2026-11-10)
 
+The nine station reports live beside each station's chain, as `research/cutover-readiness-audit-2026-11-10.md` in
+each initiative (core, the testing kit and the host: marshal's `cutover-readiness-audit-core-host-2026-11-10.md`).
 Measured by the session that ran the nine audits, at A `82a2b18828` and B `origin/main` `a762a14`.
 
 ### The two roots

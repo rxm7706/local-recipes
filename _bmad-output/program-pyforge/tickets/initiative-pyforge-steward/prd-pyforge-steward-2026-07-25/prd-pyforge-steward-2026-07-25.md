@@ -747,7 +747,8 @@ under two conventions** — station CLI/library packages (`pyforge-warden` → `
 point `warden = "pyforge.warden.cli:main"`) and Django reusable apps (`django-*` → `django_*`).
 `django-pyforge` is correct as it stands; it is a reusable app, not a CLI package.
 
-It is now uniformly the **event backbone**, which was already the dominant term.
+CAP-8's backbone is uniformly the **event backbone**, the dominant term, and never the "event fabric", which would
+read confusingly beside `warden_fabric` in the same architecture diagram.
 
 ##### canopy:FR-10: A portal holds no station logic
 
@@ -868,6 +869,16 @@ forge. This is the seam that decides whether the estate's internal traffic is au
 lands before the portals that will use it.
 
 **Functional Requirements:**
+
+##### canopy:FR-14: A service can verify on whose behalf it was called
+
+A station service independently verifies the end-user identity behind a portal call. **CAP-6.**
+
+**Consequences (testable):**
+- A service rejects a call whose assertion fails signature or audience validation.
+- A service rejects an assertion minted for a different audience.
+- An expired assertion is refused.
+- No portal-to-service path exists that does not carry one.
 
 ##### canopy:FR-15: The trusted-header path does not exist
 
@@ -1911,8 +1922,9 @@ floor row; Epic 44 depends on 14.9 / 30.x; loop-home readiness is defined; the r
 ##### suite:FR-10: The shims are retired *(CAP-10)*
 The harness policy names `bmad-agent-dev`; the eight loop homes re-render and validate clean;
 callers are glossed; the retired-ID guard is widened to the harness file; one `--no-shims` apply
-lands `installShims: false` with 21 fewer skill dirs. Relays: marshal 30.5 (era-alignment
-STEWRD-CAP-12), steward 14.9 (core-upgrade CAP-9).
+lands `installShims: false` with 21 fewer skill dirs. Acceptance: `bmad-loop validate` 8/8; the
+guard stays green. Relays: marshal 30.5 (era-alignment STEWRD-CAP-12), steward 14.9 (core-upgrade
+CAP-9).
 
 ### 4a. Non-Functional Requirements
 
@@ -1955,6 +1967,7 @@ suite:FR-9 readiness stories.
 - One station `.mp4` rendered from Herald's studio; this repo's `_bmad/` unchanged.
 - The next bmad-method release processed against the runbook with zero improvised steps.
 - `cutover-readiness.md` green on every P line; Story 44.3 unblocked on the BMAD side.
+- `bmad-loop validate` 8/8.
 - Counter-metric: Warden's PR verdict distribution unchanged by the new advisory lenses.
 
 ### 8. Open Questions
@@ -1988,7 +2001,10 @@ extended to 8.1–8.7). `initiative-pyforge-steward.md` was stamped `status: shi
 2026-08-15 fleet-wide decomposition audit; nothing in the 08-22 spec-folder motion
 contradicts an FR here.
 
-See the architecture spine's Consistency Conventions table.
+**§9's three open questions are closed** — resolved at the architecture step exactly as this PRD asked: the credential
+inventory carries a `provenance: issued|observed` field (OQ1), the host allowlist reads `_http.py`'s existing
+`resolve_*_urls`/`*_BASE_URL` table directly (OQ2), and Steward config lives in the repo-root tracked `.steward/`
+dotdir, whatever BMAD project is active (OQ3). See the architecture spine's Consistency Conventions table.
 
 **D6's deploy target is gone, on purpose.** Nothing runs the manual `dashboard-gen` + push
 loop this PRD formalized (FR-8..11), and the generator itself
@@ -2063,7 +2079,9 @@ verification, MCP transport auth, rate limits / run bounds, station API contract
 deferred-work / spec-surface reconcile commit. Code-level hardening of already-decomposed,
 already-`done` stories — zero new capability against FR-1..31.
 
-The install-class taxonomy is `spec-bmad-suite-install-class-wiring`'s contract and the
+**bmad-suite 2026.9.5 refresh (Story 45.1).** `suite.py`'s roster swapped `bmad-method-wds-expansion` (upstream
+`deprecated: true`, folded into BMM as its UX skill) for `bmad-eval-quality`, seated under a new install class `cli` (a
+bare CLI with nothing to wire into `_bmad`; PATH-presence predicate). The install-class taxonomy is `spec-bmad-suite-install-class-wiring`'s contract and the
 metapackage roster is `spec-bmad-suite-metapackage`'s; this PRD's FR list is untouched.
 
 **Epic 45 — a new Spec decomposed the day it was written.** `spec-bmad-eval-quality`
@@ -2084,7 +2102,9 @@ epics edit that landed with it, checked against FR-1..31 — neither adds nor ch
 **`_persona_mentions` precision + scan breadth (`tests/meta/test_adoption_register.py`).** One
 shared test helper was indicted independently by two projects' deferred-work ledgers that never
 referenced each other — `steward/DW-FU-46-1-2` (scans only `SKILL.md` and `customize.toml`) and
-`atlas/DW-FU-24-1` (bare substring match, never the routing line's constraint text). This
+`atlas/DW-FU-24-1` (bare substring match, never the routing line's constraint text). The helper
+anchors both ends of the match on a non-word boundary, so a skill's name does not match inside a longer name that
+starts with it, and reads `README.md` plus every `reference/*.md` the persona skill carries. This
 tightens how an existing, already-decomposed obligation is *verified*; it states no new
 obligation. `atlas/DW-FU-24-1` deliberately stays open, since its own claim — that the check
 never asserts the routing line's stated grammar-constraint text — remains true.
@@ -3426,7 +3446,9 @@ renumbered or removed.
 
 ## Currency reconciliation — 2026-11-28 (STEWRD-CAP-135 amended)
 
-The cutover Spec's `deck-carriage` answer was amended the same day.*
+*`spec→prd` edge: STEWRD-CAP-135 was amended on 2026-11-28 (Epic 152, Story 152.1) when the Design tier left the estate
+(the standalone hosted design tool closes on 2026-12-14): it keeps its vocabulary clauses, loses the Design-tier drift
+clause and the `deck-drift` duty that clause shipped, and is titled "practice vocabulary is teaching-only". The cutover Spec's `deck-carriage` answer was amended the same day.*
 
 **FR delta.** None. No FR arrow names STEWRD-CAP-135, and no FR names the `deck-drift` duty, `deck_integrity`,
 `.herald/bridge-state.json` or the Design tier (checked by grep of this file on 2026-11-28), so no requirement cites the
@@ -3724,7 +3746,11 @@ another station's story is kept as one `needs:` note on its entry, and a story t
 as it was. The four governance Specs are folded into the guild initiative one at a time, nothing the fold drops is
 lost, and their folders leave `docs/governance/`. Tier 3 stays each station's untracked `implementation-artifacts/`
 folder ((ae): 'Stays, add fresh-machine Story (Recommended)'), and a fresh clone with an empty Tier 3 passes the gates
-and can dispatch, land and mark a ticket (the text (bf) confirmed).
+and can dispatch, land and mark a ticket (the text (bf) confirmed). **Consequences (testable):** `tickets.py status`
+on the program exits 0 and reports no problem, with nine initiatives; the guild initiative's ticket holds one
+requirement line for each of the 30 capabilities the four Specs held, and no folder `docs/governance/spec-*` remains;
+in a disposable clone with no Tier-3 folder the gates report no finding that names a missing Tier-3 path, and a
+fixture ticket is dispatched, landed and marked `done` there.
 
 #### FR-69: Every capability keeps an id that resolves, through the fold ← STEWRD-CAP-195
 
@@ -3785,6 +3811,25 @@ provisioning, the suite's pipeline-truth and the session check read the v7 insta
 undeclared override key and question without an answer, and the apply refuses a ref that is a branch name; after an
 update the lock check fails when a lock entry's ref is not the one the module set names; `steward upgrade
 prove-landed` exits 0 on the v7 tree with each loop home parked and non-zero on a planted lock mismatch.
+
+#### FR-71: No tracked file holds a term the names file rules out ← STEWRD-CAP-197
+
+A maintainer can trust that no workflow, task, script, config, test, skill, persona file or record still spells a term
+the operator ruled out, a path of another planning store among them, and that nothing reads, writes, walks or filters
+on a harness folder as the real skill tree (operator ruling 2026-12-07 (bd): 'One real tree for everything').
+`docs/governance/canonical-names.toml` is the one source of the estate's names: each `[[term]]` gives the pattern no
+tracked file holds, what a writer uses in its place, and the path prefixes it may stand under; a term marked
+`state_only` is not judged in a dated record, which `[check] records` names; and each `[[check.skip]]` row gives a path
+the check never reads, with its reason. `scripts/canonical_names_check.py` (pixi task `canonical-names-check`, a
+repository-scope detector) reads that file and the path and text of every other tracked file, and keeps no baseline and
+no exception of its own. Code reaches the store through the one resolver and reader in `pyforge-core`; steward's own
+duties read the ticket tree, and the ledger query counts `built` apart from done and never as done ((aw): 'Its own
+count, never done (Recommended)'); and each change that steward's Stories make to the tests, skills and persona files
+of atlas, mason and warden is recorded as a `Surface reconcile` line on that station's initiative memlog ((ak): 'Line
+on the initiative memlog (Recommended)'). **Consequences (testable):** the check exits 0 on the tree, exits 1, naming
+file, line and term, on a planted match, and exits 2 when it cannot judge; a test fails on a path filter that names a
+path below a harness skill link; `steward ledger-query` answers from the ticket tree and counts a `built` ticket apart
+from done; the atlas, mason and warden suites pass, both halves.
 
 #### FR-72: The Frames, the foundry seed and the capability ledger name what the v7 store holds ← STEWRD-CAP-198
 

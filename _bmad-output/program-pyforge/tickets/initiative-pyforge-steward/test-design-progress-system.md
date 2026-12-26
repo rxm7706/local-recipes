@@ -15,8 +15,8 @@ lastSaved: '2026-09-07'
 
 **Mode detection (Priority Order per step-01-detect-mode.md):**
 
-- Per the rule's own text: *"Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."*
-- Per the rule, absence of the exact expected file → **System-Level Mode**.
+- **A) User intent**: no explicit user scope statement was given for this run beyond "target station pyforge-steward, choose Create mode" — so intent is not the deciding rule on its own, but pyforge-steward's planning folder carries **both** a PRD/architecture set **and** an epics/stories set. Per the rule's own text: *"Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."*
+- **B) File-based detection** (secondary confirmation): the status file the rule names does not exist for pyforge-steward under `{implementation_artifacts}` — its sprint tracking file is the tracked sprint ledger file (a differently-named, differently-located file; `implementation-artifacts/` for pyforge-steward has no matching file at all). Per the rule, absence of the exact expected file → **System-Level Mode**.
 
 Both signals converge: **System-Level Mode.**
 

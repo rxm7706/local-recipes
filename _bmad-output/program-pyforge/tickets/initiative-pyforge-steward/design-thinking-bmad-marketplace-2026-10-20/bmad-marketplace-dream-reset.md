@@ -6,6 +6,8 @@ someone can *discover, install, and use* a listed skill or agent end to end.
 
 Sources cited below (all repo-relative):
 - Dream: `docs/dreams/self-hosted-bmad-marketplace.md` ("Dream")
+- Spec folder: `spec-self-hosted-bmad-marketplace/` (its Spec file, `backends-and-sources.md`, its memlog)
+- Epic 60: the epics file, §Epic 60
 - Ledger: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
 - Code: `src/shared/packages/pyforge-steward/catalog/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py`, `recipes/pyforge-estate-catalog/`, `docs/foundry/frames/browse.yaml`
 

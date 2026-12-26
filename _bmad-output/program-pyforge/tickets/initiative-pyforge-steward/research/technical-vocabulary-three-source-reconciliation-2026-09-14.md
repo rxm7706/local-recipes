@@ -16,6 +16,11 @@ terms we began adopting 2026-09-13 (steward Epic 53). Nobody has ever compared a
 pass. This document records what each actually says — measured, not remembered — so a Dream can
 decide what to standardize. **It takes no decision itself.**
 
+**Method.** Three parallel read-only passes on 2026-09-14 against `main` `445976e5be`:
+(1) a live inventory of this repo's own vocabulary, measured with the real parsers, not regex;
+(2) upstream BMAD-METHOD at the tag of release **6.12.0**, shallow-cloned and grepped exhaustively;
+(3) OT' `inthub-whitepaper` (tag `v9`), `frame-spec`, and `ownyourintelligence.ai`.
+
 Every claim below cites where it was read. Where our own records turned out to be **wrong**,
 that is called out explicitly — those corrections are the most load-bearing findings here.
 
@@ -123,7 +128,9 @@ says `review`, the story spec says `in-review` — same concept, two spellings.
   test_illegal_existing_status_warns_and_resets` asserts a `shipped` value is warned on and
   **reset to `backlog`**. It is our single most-used Spec status (67 of 163).
 - **`blocked` is not upstream** in sprint-status; our copy added it (`f527e526f0`).
-- Dream is entirely ours.
+- **"Dream" does not exist in BMAD-METHOD.** Grepped all of `src/`, `docs/`, `README.md` at
+  release 6.12.0 — only the brainstorming technique "Dream Fusion Laboratory" and incidental prose.
+  Dream is entirely ours.
 - **There is no extension point for status vocabulary.** `customize-bmad` exposes activation
   steps, persistent facts, lenses, review layers — never statuses. `sprint_plan.py` hard-codes
   the ranks and **silently resets** unrecognized values to the computed one. That fail-open
@@ -250,6 +257,12 @@ Spec's 2026-07-25 addition. The drift is in everything *around* the Lexicon.
 
 ### 5b.2 The deck teaches four names BMAD retired
 
+Measured against upstream release 6.12.0 (§3): the deck still names the quick-development skill, the
+unattended development skill and the two skills that created and developed a story — all four
+replaced or deprecated in 6.11 (the first two by the build skill and its unattended twin; the story
+pair to shims) — and **Paige**, the Tech Writer persona, three times; Paige went on hiatus in 6.11
+and the agent roster is now five. `CLAUDE.md` already records these changes correctly, so the repo
+knows; the *public-facing deck* does not.
 
 ### 5b.3 The Design→repo pull is stale again
 
@@ -313,7 +326,9 @@ Frame v0.3's recommended-not-required + must-preserve pattern. **No decision is 
 - Design project `f58c0f17-087b-417e-9cfa-c410de6169dc` — `Lexicon Poster.dc.html`,
   `Lexicon to PyForge.dc.html`
 - `docs/dreams/README.md`, `docs/dreams/pyforge-charter.md`, `docs/governance/guild-roster.json`
-  (the initiative ticket, `vocabulary-map.md`)
+- `spec-intelligence-hub/` (its Spec file, `vocabulary-map.md`)
+- BMAD-METHOD release 6.12.0 — `sprint_plan.py`, `spec-template.md`, `stories-schema.md`,
+  `epics-template.md`, `removals.txt`, CHANGELOG; https://docs.bmad-method.org/
 - `ot-ai/inthub-whitepaper` tag `v9` (README, `GLOSSARY.md`, §5.3/§5.5/§5.6);
   `ot-ai/frame-spec` (`spec/v0.2.md`, `tools/validate_frames.py`, PRs #20/#25/#28/#29);
   https://ownyourintelligence.ai/guide/ (§13, glossary, field map)
