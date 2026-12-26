@@ -65,6 +65,7 @@ This report applies the 13 BMAD PRD validation dimensions to `_bmad-output/progr
 
 ## D1. Discovery ✅ PASS
 
+PRD found: `PRD.md` in the planning folder of `local-recipes` (472 lines, 30K).
 
 Frontmatter properly populated: `doc_type: prd`, `version: 1.1.0` (was 1.0.0), `status: approved` (was draft), `source_pin: 'conda-forge-expert v7.8.1'` (re-pinned 2026-05-12 from v7.7), `input_docs` listed.
 
@@ -200,6 +201,7 @@ A PRD should specify **WHAT** the system does, not **HOW** it's implemented. The
 | F1.1 "3-tier directory architecture" | "Tier 1 / Tier 2 / Tier 3" is an architectural pattern | "Canonical scripts have a single source of truth, exposed via CLI wrappers and a runtime data layer" |
 | F2.1 "SQLite schema v19 with 11 tables" | "SQLite" and "11 tables" are HOW | "Single-file embedded database with schema versioning; ~10 logical entities" |
 | F3.1 "`conda_forge_server.py` with `FastMCP('conda-forge-expert')`" | "FastMCP" is HOW | "MCP server exposing the recipe + atlas + project-scanning surface" |
+| F4.1 "BMAD-METHOD 6.6.0 installer" | "BMAD-METHOD 6.6.0" is HOW (could be any planning framework conceptually) | "AI-driven planning framework with multi-project support" |
 | FX.1 "`_http.py` auth chain" | "_http.py" is a file path | "Single cross-cutting HTTP authentication chain" |
 
 #### Counterargument: this is a *rebuild* PRD
@@ -400,6 +402,7 @@ The next validation report (`implementation-readiness-report.md`) covers PRD↔a
 
 **Verdict:** PASS — no structural change since the 2026-05-24 / 2026-05-26 runs.
 
+**Driver:** the sprint change proposal of the course-correction skill at `sprint-change-proposal-2026-06-07-v8.11.1.md` (v8.10.0 → v8.11.1 frontmatter sync covering v8.10.1 PATCH + v8.11.0 MINOR + v8.11.1 PATCH npm-generator releases).
 
 **Scope of re-validation:** PRD §5 (Features), §9 (Deferred Work), §3 (JTBDs), §10 (Risks), §11 (Dependencies), Appendix C (JTBD ↔ Feature traceability).
 
@@ -452,7 +455,7 @@ Frontmatter-only. PRD body content holds.
 
 **Driver:** the first DEEP re-sync since the 2026-06-07 v8.11.1 frontmatter touch. The PRD had been carrying a v8.6-era pin (v8.11.1) while the skill advanced ~28 MINOR/PATCH releases. The PRD was re-synced in two edits this cycle:
 
-1. Re-derived every drifted count against live code and added 3 net-new feature-level FRs for capabilities that shipped after the old pin (F2.13, F2.14, F3.9).
+1. **v1.5.1 → v1.6.0** (the PRD skill, 2026-06-20) — STRUCTURAL re-sync v8.11.1 → v8.39.0. Re-derived every drifted count against live code and added 3 net-new feature-level FRs for capabilities that shipped after the old pin (F2.13, F2.14, F3.9).
 2. **source_pin v8.39.0 → v8.41.0** (this cycle) — a skill-INTERNAL MINOR (SKILL.md gotchas G46–G53 + `guides/feedstock-platform-expansion.md` refinements; CHANGELOG v8.41.0 explicit: "no code/test/CLI/build change").
 
 **Convention applied:** v8.39.0 → v8.41.0 is a MINOR bump but has **no new public surface** (no new CLI / MCP tool / pixi task / schema migration / atlas phase). Per the pinned-resync convention established across the 2026-05-26 / 2026-06-07 runs, a skill-internal release gets a documented **4-dimension spot-check (D2 / D5+D12 / D7 / D9+D10)**, not a full 13-dimension re-score. The 2026-05-12 run remains the authoritative deep validation; the v1.6.0 structural re-sync that preceded this pin-bump is the more substantive change and is covered in the same spot-check because the FRs it added are still live at v8.41.0.
