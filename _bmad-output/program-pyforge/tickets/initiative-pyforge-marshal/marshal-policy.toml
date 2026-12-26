@@ -71,7 +71,7 @@ harness_preference = ["cursor"]
 #
 # TWO commands since 2026-07-30, because this home now runs TWO products. Marshal
 # absorbed the genesis installer's 36 stories (epics 7-12, `epics-genesis-installer.md`)
-# when `pyforge-genesis` was retired to constitutive. Marshal's own suite cannot gate a
+# as `pyforge-genesis` is constitutive. Marshal's own suite cannot gate a
 # story that builds `pyforge-genesis` -- it would pass regardless, which is exactly the
 # false green the 2026-07-30 audit found on six homes running warden's suite.
 #
@@ -153,7 +153,7 @@ verify_commands = [
   # Story 28.3: the spec's own `deferred:` entries need their tracked twins
   # (`deferred-work` detector -> `scripts/deferred_work_intake.py --fix
   # --project marshal`), and the owning spec's memlog is where a
-  # spec-surface change is reconciled before its baseline is re-stamped.
+  # spec-surface change is reconciled before its baseline is stamped.
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
   # Self-referential: widening this file's own epic_surfaces entry is itself
   # a changed path under the OLD surface that didn't yet cover it.
@@ -1376,7 +1376,7 @@ input_per_million = 3.00
 output_per_million = 15.00
 cache_read_per_million = 0.50
 
-# 2026-10-02: Cursor no longer lists `grok-4.6`; the 2026-08-30 snapshot moves to `cursor-grok-4.6-high`, the
+# 2026-10-02: Cursor does not list `grok-4.6`; the 2026-08-30 snapshot moves to `cursor-grok-4.6-high`, the
 # id `cursor-agent models` names "Grok 4.6". Ids with no price snapshot (e.g. `grok-4.7-high`) cannot be
 # declared here until the validator accepts a price-less entry.
 [model_cost_catalog.providers.cursor.models."cursor-grok-4.6-high"]

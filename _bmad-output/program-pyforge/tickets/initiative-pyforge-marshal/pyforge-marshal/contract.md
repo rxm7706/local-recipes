@@ -10,7 +10,7 @@ The guard is `src/shared/packages/pyforge-marshal/tests/meta/test_public_contrac
 marshal's suite (this file sits outside the package). It never types an inventory: `tests/_support/contract_inventory.py`
 derives each family from the code that defines it, and the test compares the result with this file's tables both
 ways. An item the code has and this file lacks fails as missing from the contract; a row this file keeps and the code
-no longer has fails as stale in the contract; a checked cell that disagrees with the code fails as differing. Each
+does not have fails as stale in the contract; a checked cell that disagrees with the code fails as differing. Each
 message names the item. A change that adds, removes or renames a verb path, a flag, a tool, a flag key, an
 environment variable, a diagnostic code or an exit code changes this file in the same change. No script writes it.
 
@@ -104,7 +104,7 @@ Marshal has two MCP surfaces. Persona tool names are taken from this section (st
 ### `marshal-mcp` (stdio)
 
 `pyforge.marshal.mcp.server.build_server()` registers exactly the tools `pyforge.marshal.mcp.tools.TOOL_SPECS` lists
-(spec-pyforge-marshal:MARSHL-CAP-23 amended 2026-11-10, Story 115.3); the guard reads both, so a registration with no spec is
+(spec-pyforge-marshal:MARSHL-CAP-23); the guard reads both, so a registration with no spec is
 listed too. Each tool but `list_marshal_tools` runs the `marshal` CLI in-process with the argv its spec names (a
 `{name}` token is a required argument; a tool's optional arguments add their flags), and returns the CLI's JSON
 report. Marshal policy registers the server as `[mcp_servers.marshal]` with the PATH-relative command `marshal-mcp`.
@@ -588,7 +588,7 @@ registered code has a member (Story 126.1).
 | `MRS-WATCH-003` | `warn` |
 | `MRS-WATCH-004` | `warn` |
 
-What a landing leaves on `origin/main` (marshal Story 139.6, 2026-12-12). A landing leaves two facts on `origin/main` for a reader that compares what landed with what is done: the merge commit, whose subject is in the grammar `pyforge.core.landing_evidence` parses, and after it one commit by marshal, subject `marshal: mark ticket <ref> of <station> done after its landing`, that changes only that ticket's plan under the station's initiative folder to `status: done`. Marshal writes no sprint ledger and no feed. Doctor's `ledger-direction` source (`pyforge.doctor.sources.ledger.gather_direction`) takes the landed key from the first fact; until `doctor:S-83.5` it takes the status from a tracked sprint ledger that marshal no longer writes and reports the check unevaluable when none exists. The status it must read is the second fact. A landed key whose plan does not read `done` is a mark that failed (`MRS-DISP-071`) or has not yet run (an open plan-mark intent, `MRS-DEPLOY-021`), never a ledger left to sync.
+What a landing leaves on `origin/main` (marshal Story 139.6, 2026-12-12). A landing leaves two facts on `origin/main` for a reader that compares what landed with what is done: the merge commit, whose subject is in the grammar `pyforge.core.landing_evidence` parses, and after it one commit by marshal, subject `marshal: mark ticket <ref> of <station> done after its landing`, that changes only that ticket's plan under the station's initiative folder to `status: done`. Marshal writes no sprint ledger and no feed. Doctor's `ledger-direction` source (`pyforge.doctor.sources.ledger.gather_direction`) takes the landed key from the first fact; until `doctor:S-83.5` it takes the status from a tracked sprint ledger that marshal does not write and reports the check unevaluable when none exists. The status it must read is the second fact. A landed key whose plan does not read `done` is a mark that failed (`MRS-DISP-071`) or has not yet run (an open plan-mark intent, `MRS-DEPLOY-021`), never a ledger left to sync.
 
 ### Seed finding types
 
@@ -618,7 +618,7 @@ severity a type carries is decided where it is emitted; each type's remedy is `R
 
 ## Exit codes
 
-Two domains (spec-pyforge-marshal:MARSHL-CAP-13 amended 2026-11-10, Story 115.3). `marshal` returns a code from the first for
+Two domains (spec-pyforge-marshal:MARSHL-CAP-13). `marshal` returns a code from the first for
 every verb, and a `seed` verb may also return a code from the second; any other value a handler returns is clamped to
 the usage code.
 
