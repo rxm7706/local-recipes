@@ -9,15 +9,15 @@ description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory di
 
 Compiles `src/shared/packages/pyforge-marshal/` (PyPI `pyforge-marshal` 0.1.0) as an
 agentskills.io content skill for the **marshal** station. Source: local path
-`src/shared/packages/pyforge-marshal` @ commit `a8bf2a23` (`source_ref: local`).
+`src/shared/packages/pyforge-marshal` @ commit `0e410607` (`source_ref: local`).
 Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; 167 exports, all T1).
 The extract documents 167 exports (145 functions, 22 classes) in 13 modules; `main` is the console script
 (`marshal = pyforge.marshal.cli.main:main`) [AST:src/pyforge/marshal/cli/main.py:L363]
-[SRC:pyproject.toml:L54]. The package `__init__.py` is empty — other
+[SRC:pyproject.toml:L55]. The package `__init__.py` is empty — other
 components integrate via the CLI, never by importing internal modules
 [SRC:src/pyforge/marshal/__init__.py].
 Built as 0.1.5 on 2026-12-17 (marshal Story 139.20) with `skf-update-skill` at Forge tier; corrected in place
-since, the last time on 2026-12-26, when every citation followed the source at `a8bf2a23`.
+since, the last time on 2026-12-26, when every citation followed the source at `0e410607`.
 
 ## Description
 
@@ -126,7 +126,7 @@ assertion it accepts and send a request: `docs/how-to/reach-a-station-mcp-endpoi
 Marshal has two MCP surfaces, as the code stands (`contract.md` § *MCP tools*).
 
 **`marshal-mcp` (stdio)** — the console script `marshal-mcp`
-[SRC:pyproject.toml:L58], `build_server()` [AST:src/pyforge/marshal/mcp/server.py:L30],
+[SRC:pyproject.toml:L59], `build_server()` [AST:src/pyforge/marshal/mcp/server.py:L30],
 registers exactly the tools `TOOL_SPECS` lists [SRC:src/pyforge/marshal/mcp/tools.py:L22-L82].
 Each tool but `list_marshal_tools` runs the `marshal` CLI in-process and returns its
 JSON report: `list_marshal_tools` (runs no CLI), `marshal_check`, `marshal_homes`,
@@ -206,8 +206,8 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 Public SKF extract (Forge tier, ast-grep): 167 exports in 13 modules, listed under
 Full API Reference and Full Type Definitions below; `main`
 [AST:src/pyforge/marshal/cli/main.py:L363]. Console scripts:
-`marshal = pyforge.marshal.cli.main:main` [SRC:pyproject.toml:L54] and
-`marshal-mcp = pyforge.marshal.mcp.server:main` [SRC:pyproject.toml:L58].
+`marshal = pyforge.marshal.cli.main:main` [SRC:pyproject.toml:L55] and
+`marshal-mcp = pyforge.marshal.mcp.server:main` [SRC:pyproject.toml:L59].
 Handlers used by the CLI tasks come from the same extract
 (`run_status`, `run_homes`, `run_check`, `run_dispatch`, `run_fleet_drain`, `run_loop`,
 `run_challenge`, `run_resolve`, `run_context_advisory`, `run_context_retrieve`,
