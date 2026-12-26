@@ -52,7 +52,7 @@ def seeded_db(tmp_path, atlas_mod):
     pandas: 60% conda-forge, 25% defaults (migration target), both_same_name
             (already on conda-forge — EC-9b "rerender + outreach" branch).
     """
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     for conda, feedstock, maintainer, relationship in (

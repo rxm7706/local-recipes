@@ -1437,7 +1437,7 @@ def migrate_to_v1(recipe_path: str) -> str:
     }, indent=2)
 
 
-# ── cf_atlas tool surface (v6.9 / v6.10 phases) ──────────────────────────────
+# ── conda_forge_atlas tool surface (v6.9 / v6.10 phases) ─────────────────────
 # Each MCP tool below thin-wraps the corresponding canonical CLI in
 # .agents/skills/conda-forge-expert/scripts/. The CLIs all accept --json.
 
@@ -1450,7 +1450,7 @@ ATLAS_VERSION_DOWNLOADS    = SCRIPTS_DIR / "version_downloads.py"
 ATLAS_RELEASE_CADENCE      = SCRIPTS_DIR / "release_cadence.py"
 ATLAS_FIND_ALTERNATIVE     = SCRIPTS_DIR / "find_alternative.py"
 ATLAS_ADOPTION_STAGE       = SCRIPTS_DIR / "adoption_stage.py"
-ATLAS_DETAIL_CF_ATLAS      = SCRIPTS_DIR / "detail_cf_atlas.py"
+ATLAS_DETAIL_CONDA_FORGE_ATLAS      = SCRIPTS_DIR / "detail_conda_forge_atlas.py"
 ATLAS_PYPI_ONLY_CANDIDATES = SCRIPTS_DIR / "pypi_only_candidates.py"
 ATLAS_PYPI_INTELLIGENCE = SCRIPTS_DIR / "pypi_intelligence.py"
 # cyclonedx-universe-inventory Wave A/S1 — purl + mapping exporter.
@@ -1508,7 +1508,7 @@ def platform_breakdown(
     feedstock_roundup: bool = False,
     maintainer: str | None = None,
 ) -> str:
-    """Per-platform conda-forge download breakdown from cf_atlas Phase F+ Wave 2.
+    """Per-platform conda-forge download breakdown from conda_forge_atlas Phase F+ Wave 2.
 
     Three modes (one per call):
       - Single package: pass `package` only.
@@ -1518,7 +1518,7 @@ def platform_breakdown(
         a maintainer's per-feedstock platform shares.
 
     Returns JSON list. Read-only — reads `package_platform_downloads` (schema
-    v27+) from cf_atlas.db; offline.
+    v27+) from conda_forge_atlas.db; offline.
     """
     args = ["--format", "json"]
     if feedstock_roundup:
@@ -1571,7 +1571,7 @@ def channel_split(
     migration_checklist: bool = False,
     maintainer: str | None = None,
 ) -> str:
-    """Per-channel conda-forge download breakdown from cf_atlas Phase F+ Wave 3.
+    """Per-channel conda-forge download breakdown from conda_forge_atlas Phase F+ Wave 3.
 
     Single package: pass `package` to see how downloads split across
     `conda-forge` / `defaults` / `bioconda` / `pytorch` / etc. Defaults-share
@@ -1679,7 +1679,7 @@ def whodepends(
     req_type: str | None = None,
     limit: int = 50,
 ) -> str:
-    """cf_atlas Phase J dependency graph query.
+    """conda_forge_atlas Phase J dependency graph query.
 
     Forward (default): packages that <name> depends on. With reverse=True:
     packages that depend on <name> (blast-radius / bus-factor analysis).
@@ -1715,7 +1715,7 @@ def cve_watcher(
     only_increases: bool = False,
     limit: int = 25,
 ) -> str:
-    """Diff cf_atlas vuln_history snapshots — surface CVE count changes
+    """Diff conda_forge_atlas vuln_history snapshots — surface CVE count changes
     between today and N days ago. severity ∈ {'C' (Critical), 'H' (High),
     'K' (KEV-listed), 'T' (Total)}. only_increases=True to filter to
     packages where the count went up."""
@@ -1736,7 +1736,7 @@ def version_downloads(
     limit: int = 30,
     by_downloads: bool = False,
 ) -> str:
-    """Per-version download breakdown for one package (cf_atlas Phase I).
+    """Per-version download breakdown for one package (conda_forge_atlas Phase I).
     Default sort: newest version first. by_downloads=True sorts by total
     downloads instead — surfaces which versions the user base actually
     runs."""
@@ -1818,7 +1818,7 @@ def pypi_only_candidates(limit: int = 100, min_serial: int = 0) -> str:
 
 @mcp.tool()
 def export_purls(out_dir: str | None = None) -> str:
-    """Export the six purl + mapping artifacts from cf_atlas.db + recipes/.
+    """Export the six purl + mapping artifacts from conda_forge_atlas.db + recipes/.
 
     cyclonedx-universe-inventory Wave A/S1. Read-only; writes into the
     skill data dir's `purl-export/` unless `out_dir` overrides it:
@@ -1855,7 +1855,7 @@ def universe_sbom(
 ) -> str:
     """Emit the full conda-forge + PyPI universe inventory as an SBOM.
 
-    cyclonedx-universe-inventory Wave B/S3. Offline; reads cf_atlas.db.
+    cyclonedx-universe-inventory Wave B/S3. Offline; reads conda_forge_atlas.db.
     A mapped conda↔pypi pair is ONE conda component (cfe:pypi_purl /
     cfe:match_* properties); standalone pkg:pypi components appear only
     for unmapped names, enriched via v_pypi_intelligence_valid (v29).
@@ -1900,7 +1900,7 @@ def inventory_match(
 ) -> str:
     """Match a user inventory against the conda-forge atlas.
 
-    cyclonedx-universe-inventory Wave C/S5. Offline; reads cf_atlas.db.
+    cyclonedx-universe-inventory Wave C/S5. Offline; reads conda_forge_atlas.db.
     `inputs` are manifest/lock/SBOM/text files or project directories
     (pip list / conda list text needs `format` — 'pip' / 'conda-list').
     Every dep resolves to a conda package (mapping → inverse-G10 bare),
@@ -1952,7 +1952,7 @@ def recommend_2027(
 ) -> str:
     """The 2027–2030 window scorecard for a user inventory.
 
-    cyclonedx-universe-inventory Wave D/S8. Offline; reads cf_atlas.db.
+    cyclonedx-universe-inventory Wave D/S8. Offline; reads conda_forge_atlas.db.
     Runs inventory-match (S5) then library-futures (S7) and returns ONE
     scorecard: futures_score (0-100) + futures_tier (keep / watch /
     plan-migration / replace) per matched conda-forge package in ANY
@@ -2064,7 +2064,7 @@ def package_health(name: str) -> str:
     CI/issues/PRs status, archived-feedstock detection, and channel
     storefront links. JSON output emits the raw record."""
     args = ["--json", name]
-    return json.dumps(_run_script(ATLAS_DETAIL_CF_ATLAS, args), indent=2)
+    return json.dumps(_run_script(ATLAS_DETAIL_CONDA_FORGE_ATLAS, args), indent=2)
 
 
 # --- AUD-CFE-005: query_atlas SQL-fragment validation ------------------------
@@ -2153,12 +2153,12 @@ def query_atlas(
     order_by: str = "total_downloads DESC",
     limit: int = 25,
 ) -> str:
-    """Generic cf_atlas SQLite query against the `packages` table.
+    """Generic conda_forge_atlas SQLite query against the `packages` table.
 
     Defensive: only SELECT statements allowed; LIMIT is enforced. Use this
     when none of the higher-level tools (staleness_report, feedstock_health,
     behind_upstream, cve_watcher, etc.) match the question. The schema is
-    documented in `cf_atlas.db` PRAGMA table_info(packages); side tables
+    documented in `conda_forge_atlas.db` PRAGMA table_info(packages); side tables
     `dependencies`, `upstream_versions`, `vuln_history`, `vuln_history`,
     `package_version_downloads`, `package_version_vulns`,
     `upstream_versions_history` are also queryable via JOIN.
@@ -2171,9 +2171,9 @@ def query_atlas(
     import sqlite3 as _sql
     from urllib.parse import quote as _quote
 
-    db_path = data_dir_or_cwd() / "cf_atlas.db"
+    db_path = data_dir_or_cwd() / "conda_forge_atlas.db"
     if not db_path.exists():
-        return json.dumps({"error": f"cf_atlas.db missing at {db_path}"})
+        return json.dumps({"error": f"conda_forge_atlas.db missing at {db_path}"})
 
     # A negative LIMIT means "no limit" in SQLite, so `min(limit, 1000)` alone
     # let `limit=-1` dump the whole table. Clamp both ends.
@@ -2248,7 +2248,7 @@ def env_inspect(
       - audit       : classify manifest explicits as pure-intent /
                       transitively-covered / drifted
       - freshness   : env vs conda-forge vs PyPI lag (live PyPI fetch unless
-                      no_live=True); uses cf_atlas for bot/PR state
+                      no_live=True); uses conda_forge_atlas for bot/PR state
       - security    : CVE counts (Phase G) affecting installed versions
       - bus_factor  : maintainer counts per package; flags bus_factor=1
       - licenses    : SPDX rollup; flags non-permissive / unknown licenses
@@ -2323,7 +2323,7 @@ def scan_project(
 
     Output mode is JSON. license_check + target_license: produce a
     license-compatibility table instead of vuln scan. enrich_vulns_from_
-    atlas: include cf_atlas Phase G counts as CycloneDX properties when
+    atlas: include conda_forge_atlas Phase G counts as CycloneDX properties when
     emitting an SBOM (offline-safe; no vuln-db env required).
     """
     args: list[str] = ["--json"]

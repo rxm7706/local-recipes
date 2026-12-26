@@ -171,7 +171,7 @@ class TestPhaseEPythonMinWrite:
         monkeypatch.setattr(atlas_mod, "DATA_DIR", tmp_path)
         self._build_tarball(tmp_path, node_attrs)
 
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
         # Two feedstocks with matching conda_name == feedstock_name.

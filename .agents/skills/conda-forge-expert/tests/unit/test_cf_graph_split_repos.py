@@ -104,7 +104,7 @@ def offline(atlas_mod, monkeypatch):
 @pytest.fixture
 def atlas_db(tmp_path, atlas_mod, monkeypatch):
     monkeypatch.setattr(atlas_mod, "DATA_DIR", tmp_path)
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     for conda, fs in (("numpy", "numpy"), ("scipy", "scipy"), ("libmetaio", "metaio"),
                       ("metaio", "metaio")):

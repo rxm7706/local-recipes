@@ -84,10 +84,10 @@ pixi_tasks:
     - migrate
     - submit-pr
     # Atlas
-    - build-cf-atlas
-    - query-cf-atlas
-    - stats-cf-atlas
-    - detail-cf-atlas
+    - build-conda-forge-atlas
+    - query-conda-forge-atlas
+    - stats-conda-forge-atlas
+    - detail-conda-forge-atlas
     - staleness-report
     - feedstock-health
     - whodepends
@@ -102,13 +102,13 @@ pixi_tasks:
     - vdb-refresh
     - scan-project
     - inventory-channel
-    - detail-cf-atlas
-    - detail-cf-atlas-vdb
+    - detail-conda-forge-atlas
+    - detail-conda-forge-atlas-vdb
 
 # Data files written at runtime. NEVER commit these.
 runtime_data:
-  - cf_atlas.db                    # ~200 MB after full build
-  - cf_atlas_meta.json             # tiny build provenance
+  - conda_forge_atlas.db                    # ~200 MB after full build
+  - conda_forge_atlas_meta.json             # tiny build provenance
   - cf-graph-countyfair.tar.gz     # ~150 MB cached cf-graph (Phase E)
   - vdb/                           # 2.5 GB AppThreat vulnerability DB
   - vdb-cache/                     # vdb working dir

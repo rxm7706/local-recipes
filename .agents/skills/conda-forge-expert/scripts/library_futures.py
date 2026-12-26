@@ -34,7 +34,7 @@ Horizon signals (decision 5, both hard bounds on the tier):
     heuristic. The live fetch is the LOCAL wave; this module uses an
     injectable EolClient (fake fetcher in tests, cached JSON offline).
 
-Read-only + offline (reads cf_atlas.db, the git-tracked lts-registry.yaml,
+Read-only + offline (reads conda_forge_atlas.db, the git-tracked lts-registry.yaml,
 and a TTL'd eol_cache.json). NOT an MCP tool — consumed by recommend-2027
 (S8) and available as a standalone CLI. The spec's annotated-BOM properties
 (`cfe:py314_readiness` / `cfe:lts_status`) are S8's `--sbom-out` job — S7
@@ -69,7 +69,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd, get_skill_root  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 EOL_CACHE_PATH = data_dir_or_cwd() / "eol_cache.json"           # runtime, gitignored
 REGISTRY_PATH = get_skill_root() / "data" / "lts-registry.yaml"
 
@@ -1041,7 +1041,7 @@ def main() -> int:
     if not args.package and not args.inputs:
         parser.error("give --package NAME and/or inventory inputs")
     if not DB_PATH.exists():
-        sys.stderr.write(f"cf_atlas.db not found at {DB_PATH}.\n")
+        sys.stderr.write(f"conda_forge_atlas.db not found at {DB_PATH}.\n")
         return 1
 
     conn = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True)

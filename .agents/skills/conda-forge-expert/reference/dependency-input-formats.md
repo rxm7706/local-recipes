@@ -1,7 +1,7 @@
 # Dependency Input Formats — Support Matrix
 
 This document is the canonical reference for which dependency / SBOM /
-manifest formats `scan_project.py` (and the broader cf_atlas tooling)
+manifest formats `scan_project.py` (and the broader conda_forge_atlas tooling)
 accepts as input, what fields are extracted, and what variants are
 known-supported vs known-skipped vs not-yet-implemented.
 
@@ -90,7 +90,7 @@ every row and the report flags `policy: future` rows explicitly.
 
 ## IV. SBOM formats
 
-The standard SBOM formats are CycloneDX and SPDX. cf_atlas accepts both as
+The standard SBOM formats are CycloneDX and SPDX. conda_forge_atlas accepts both as
 input via `--sbom-in <file>` (auto-detected from JSON content) and emits
 both via `--sbom cyclonedx` / `--sbom spdx`.
 
@@ -150,20 +150,20 @@ PATH="$SYFT_BIN:$PATH" pixi run -e vuln-db scan-project -- \
 
 **Authentication**: image references that require registry auth use the
 local Docker / Podman / `~/.docker/config.json` credentials picked up by
-syft/trivy. cf_atlas does not handle registry login — set up the
+syft/trivy. conda_forge_atlas does not handle registry login — set up the
 underlying tool first.
 
 ---
 
 ## VI. Vulnerability scanner outputs (third-party)
 
-These are tools that produce their own report formats. cf_atlas does NOT
+These are tools that produce their own report formats. conda_forge_atlas does NOT
 re-parse their native formats (each is non-trivial and proprietary), but
 accepts their CycloneDX/SPDX exports.
 
 | Tool | Native format | Their export options | Recommended path |
 |---|---|---|---|
-| **Anchore Grype** | `grype.json` (custom) | CycloneDX, SARIF | `grype <img> -o cyclonedx-json > sbom.json && cf_atlas --sbom-in sbom.json` |
+| **Anchore Grype** | `grype.json` (custom) | CycloneDX, SARIF | `grype <img> -o cyclonedx-json > sbom.json && conda_forge_atlas --sbom-in sbom.json` |
 | **Anchore Syft** | `syft.json` (custom) | CycloneDX, SPDX | Same — use `syft <img> -o cyclonedx-json` |
 | **Aqua Trivy** | `trivy.json` (custom) | CycloneDX, SPDX, SARIF | Same — use `trivy image --format cyclonedx` |
 | **Snyk** | `snyk-test.json` | CycloneDX (paid tier) | If you have CycloneDX export, use `--sbom-in`. Native Snyk JSON: ❌ out of scope. |
@@ -177,14 +177,14 @@ accepts their CycloneDX/SPDX exports.
 | **JFrog Xray** | Xray API | CycloneDX, SPDX | Same. |
 
 **General rule**: any tool that supports CycloneDX or SPDX export is
-covered by `--sbom-in`. cf_atlas will not gain native parsers for
+covered by `--sbom-in`. conda_forge_atlas will not gain native parsers for
 proprietary formats — the SBOM standards are the bridge.
 
 ---
 
-## VII. cf_atlas-only enrichment (joined to your SBOM/manifest input)
+## VII. conda_forge_atlas-only enrichment (joined to your SBOM/manifest input)
 
-Beyond CVEs, cf_atlas adds these signals (all from `cf_atlas.db`) to any
+Beyond CVEs, conda_forge_atlas adds these signals (all from `conda_forge_atlas.db`) to any
 deps it recognizes as `conda` or `pypi` ecosystem:
 
 | Signal | Joined column | Source | When useful |
@@ -287,7 +287,7 @@ pixi run -e vuln-db scan-project --sbom-in /tmp/project.cdx.json --json | jq .vu
 syft alpine:latest -o cyclonedx-json | tee /tmp/alpine.sbom.json
 pixi run -e vuln-db scan-project --sbom-in /tmp/alpine.sbom.json --brief
 
-# OWASP DependencyTrack export → cf_atlas
+# OWASP DependencyTrack export → conda_forge_atlas
 curl -s -H "X-Api-Key: ..." \
   https://depTrack.example/api/v1/bom/cyclonedx/project/<uuid> > /tmp/dt.cdx.json
 pixi run -e vuln-db scan-project --sbom-in /tmp/dt.cdx.json

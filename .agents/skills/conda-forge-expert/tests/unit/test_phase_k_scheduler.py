@@ -234,7 +234,7 @@ def _setup_db_with_one_row(atlas_mod, tmp_path, *, host: str,
     observable: TTL-gated SELECT would skip the row; the backfill SELECT
     pulls it back in.
     """
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     repo_url = (
@@ -278,7 +278,7 @@ class TestPhaseKDispatch:
         # Seed 3 eligible GitLab rows so the inter-call spacing is
         # observable (one row only exercises the scheduler class via the
         # initial token grab; 3 rows force a paced sequence).
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
         for repo in ("widget", "gadget", "gizmo"):

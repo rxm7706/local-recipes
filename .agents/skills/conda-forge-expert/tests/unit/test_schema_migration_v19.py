@@ -31,7 +31,7 @@ def atlas_mod():
 
 @pytest.fixture
 def fresh_db(tmp_path, atlas_mod):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     yield conn
     conn.close()

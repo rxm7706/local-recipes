@@ -103,7 +103,7 @@ def _add_row(name: str, **kw) -> dict:
 
 @pytest.fixture
 def db(tmp_path, atlas_mod):
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     for name in ("goodpkg", "nonosipkg", "ghostpkg", "flakypkg", "yankedpkg",
                  "prescored"):

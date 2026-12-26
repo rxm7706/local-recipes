@@ -1947,11 +1947,11 @@ description = "Download and update the local CVE vulnerability database"
 cmd = "python .agents/scripts/conda-forge-expert/cve_manager.py"
 
 [feature.cfe-tasks.tasks.fetch-cisa-kev]
-description = "Refresh the CISA Known Exploited Vulnerabilities table in cf_atlas.db (DW13 / Path C). Pulls ~2 MB JSON directly from cisa.gov and upserts into the `cisa_kev` table. Phase G / G' overlay this on vdb's per-CVE output so `vuln_kev_affecting_current` reflects the live CISA catalogue (vdb's aqua source ignores `kevc/` by default). Runs in seconds. Pass --dry-run to skip the DB write; --json for machine-readable output."
+description = "Refresh the CISA Known Exploited Vulnerabilities table in conda_forge_atlas.db (DW13 / Path C). Pulls ~2 MB JSON directly from cisa.gov and upserts into the `cisa_kev` table. Phase G / G' overlay this on vdb's per-CVE output so `vuln_kev_affecting_current` reflects the live CISA catalogue (vdb's aqua source ignores `kevc/` by default). Runs in seconds. Pass --dry-run to skip the DB write; --json for machine-readable output."
 cmd = "python .agents/scripts/conda-forge-expert/cisa_kev_fetcher.py"
 
 [feature.cfe-tasks.tasks.fetch-epss]
-description = "Refresh the FIRST.org EPSS scores table in cf_atlas.db (v8.6.0 Wave A — AppThreat Deep Signals). Pulls ~3 MB gzipped CSV from https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia rebranded to Empirical Security; the older epss.cyentia.com host redirects). Columns: cve, epss, percentile (both 0.0-1.0 at source). Stored percentile is normalized to 0.0-100.0 to match CISA's published convention. Phase G / G' overlay this in Wave B alongside the CWE rollup. ~30 s end-to-end; ~334k CVEs. Pass --dry-run / --json / --db / --timeout."
+description = "Refresh the FIRST.org EPSS scores table in conda_forge_atlas.db (v8.6.0 Wave A — AppThreat Deep Signals). Pulls ~3 MB gzipped CSV from https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia rebranded to Empirical Security; the older epss.cyentia.com host redirects). Columns: cve, epss, percentile (both 0.0-1.0 at source). Stored percentile is normalized to 0.0-100.0 to match CISA's published convention. Phase G / G' overlay this in Wave B alongside the CWE rollup. ~30 s end-to-end; ~334k CVEs. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .agents/scripts/conda-forge-expert/epss_fetcher.py"
 
 [feature.cfe-tasks.tasks.lts-registry-gap]
@@ -1959,7 +1959,7 @@ description = "Propose lts-registry.yaml entries by diffing the endoflife.date p
 cmd = "python .agents/scripts/conda-forge-expert/lts_registry_gap.py"
 
 [feature.cfe-tasks.tasks.fetch-cwe-catalog]
-description = "Refresh the MITRE CWE Research Concepts table in cf_atlas.db (v8.6.0 Wave B — AppThreat Deep Signals). Pulls ~640 KB zip from https://cwe.mitre.org/data/csv/1000.csv.zip (Research Concepts view — note: parent v8.6.0 spec incorrectly cited 2000.csv.zip which is the Architectural Concepts view). 944 CWEs. Applies a committed seed-mapping JSON at .agents/skills/conda-forge-expert/data/cwe_categories_seed.json (top-N well-known CWEs → 7 cf_atlas categories: RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection). Anything not in the seed → 'Other'. Runs in seconds. Pass --dry-run / --json / --db / --timeout."
+description = "Refresh the MITRE CWE Research Concepts table in conda_forge_atlas.db (v8.6.0 Wave B — AppThreat Deep Signals). Pulls ~640 KB zip from https://cwe.mitre.org/data/csv/1000.csv.zip (Research Concepts view — note: parent v8.6.0 spec incorrectly cited 2000.csv.zip which is the Architectural Concepts view). 944 CWEs. Applies a committed seed-mapping JSON at .agents/skills/conda-forge-expert/data/cwe_categories_seed.json (top-N well-known CWEs → 7 conda_forge_atlas categories: RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection). Anything not in the seed → 'Other'. Runs in seconds. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .agents/scripts/conda-forge-expert/cwe_catalog_fetcher.py"
 
 [feature.cfe-tasks.tasks.cwe-seed-gap]
@@ -2135,32 +2135,32 @@ cmd = "python .agents/scripts/conda-forge-expert/recipe-generator.py luarocks"
 description = "Scaffold a v1 recipe for an npm package (registry.npmjs.org)"
 cmd = "python .agents/scripts/conda-forge-expert/recipe-generator.py npm"
 
-[feature.cfe-tasks.tasks.build-cf-atlas]
+[feature.cfe-tasks.tasks.build-conda-forge-atlas]
 description = "Build the conda-forge atlas — cross-channel package map (conda-forge ↔ PyPI ↔ npm/CRAN/CPAN/LuaRocks, SQLite)"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
-[feature.cfe-tasks.tasks.query-cf-atlas]
+[feature.cfe-tasks.tasks.query-conda-forge-atlas]
 description = "Look up a package in the conda-forge atlas by name"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py query"
 
-[feature.cfe-tasks.tasks.stats-cf-atlas]
+[feature.cfe-tasks.tasks.stats-conda-forge-atlas]
 description = "Show summary statistics from the conda-forge atlas"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py stats"
 
-[feature.cfe-tasks.tasks.detail-cf-atlas]
+[feature.cfe-tasks.tasks.detail-conda-forge-atlas]
 description = "Show detailed package card from atlas + anaconda.org (use --deep for per-build artifact metadata, --files to list paths, --version VER to override the version used for vuln scans)"
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py"
 
 [feature.cfe-tasks.tasks.test-skill]
 description = "Run the conda-forge-expert test suite (unit + integration + meta). Use --unit / --integration / --meta to scope; --keyword X to filter; --coverage for coverage report."
 cmd = "python .agents/skills/conda-forge-expert/tests/run_skill_suite.py"
 
 [feature.cfe-tasks.tasks.bootstrap-data]
-description = "Single-command full data refresh for conda-forge-expert: mapping cache + CVE DB + vdb + cf_atlas (B/B.5/B.6/C/D/E/E.5/F/G/H/J/K/L/M) + optional Phase N. Use --fresh for hard reset; --no-vdb / --no-cf-atlas to skip heavy steps; --gh + --maintainer for live GitHub data."
+description = "Single-command full data refresh for conda-forge-expert: mapping cache + CVE DB + vdb + conda_forge_atlas (B/B.5/B.6/C/D/E/E.5/F/G/H/J/K/L/M) + optional Phase N. Use --fresh for hard reset; --no-vdb / --no-conda-forge-atlas to skip heavy steps; --gh + --maintainer for live GitHub data."
 cmd = "python .agents/scripts/conda-forge-expert/bootstrap_data.py"
 
 [feature.cfe-tasks.tasks.atlas-phase]
-description = "Run a single cf_atlas phase against the existing DB (avoid the full ~30-45 min rebuild). Usage: atlas-phase <ID> (B/B.5/B.6/C/C.5/D/E/E.5/F/G/G'/H/J/K/L/M/N). Use --reset-ttl to force re-processing of every row for TTL-gated phases (F/G/H/K). --list to enumerate."
+description = "Run a single conda_forge_atlas phase against the existing DB (avoid the full ~30-45 min rebuild). Usage: atlas-phase <ID> (B/B.5/B.6/C/C.5/D/E/E.5/F/G/G'/H/J/K/L/M/N). Use --reset-ttl to force re-processing of every row for TTL-gated phases (F/G/H/K). --list to enumerate."
 cmd = "python .agents/scripts/conda-forge-expert/atlas_phase.py"
 
 [feature.cfe-tasks.tasks.staleness-report]
@@ -2168,7 +2168,7 @@ description = "List conda-forge feedstocks ordered by oldest latest_conda_upload
 cmd = "python .agents/scripts/conda-forge-expert/staleness_report.py"
 
 [feature.cfe-tasks.tasks.whodepends]
-description = "Dependency graph queries from cf_atlas Phase J. Default: forward (what does X depend on). --reverse: who depends on X. --type build|host|run|test, --limit N, --json"
+description = "Dependency graph queries from conda_forge_atlas Phase J. Default: forward (what does X depend on). --reverse: who depends on X. --type build|host|run|test, --limit N, --json"
 cmd = "python .agents/scripts/conda-forge-expert/whodepends.py"
 
 [feature.cfe-tasks.tasks.behind-upstream]
@@ -2204,7 +2204,7 @@ description = "List PyPI projects with no conda-forge equivalent. Reads the pypi
 cmd = "python .agents/scripts/conda-forge-expert/pypi_only_candidates.py"
 
 [feature.cfe-tasks.tasks.export-purls]
-description = "Export the six purl + mapping artifacts (conda purls, versioned, pypi universe, conda↔pypi TSV, recipe exceptions, non-pypi upstream TSV) from cf_atlas.db + recipes/. --out-dir DIR, --json. cyclonedx-universe-inventory Wave A/S1."
+description = "Export the six purl + mapping artifacts (conda purls, versioned, pypi universe, conda↔pypi TSV, recipe exceptions, non-pypi upstream TSV) from conda_forge_atlas.db + recipes/. --out-dir DIR, --json. cyclonedx-universe-inventory Wave A/S1."
 cmd = "python .agents/scripts/conda-forge-expert/export_purls.py"
 
 [feature.cfe-tasks.tasks.mapping-gap]
@@ -2212,11 +2212,11 @@ description = "Classify + recover conda↔PyPI mapping gaps offline (inverse-G10
 cmd = "python .agents/scripts/conda-forge-expert/mapping_gap.py"
 
 [feature.cfe-tasks.tasks.universe-sbom]
-description = "Emit the full conda-forge + PyPI universe inventory as a CycloneDX 1.6 (or SPDX 2.3) SBOM from cf_atlas.db. Slices: --actionable-only, --mapped-only, --conda-only, --pypi-only; --with-vulns, --allow-stale, --format, --out, --json. Refuses on a >14d-stale atlas (decision 6). cyclonedx-universe-inventory Wave B/S3."
+description = "Emit the full conda-forge + PyPI universe inventory as a CycloneDX 1.6 (or SPDX 2.3) SBOM from conda_forge_atlas.db. Slices: --actionable-only, --mapped-only, --conda-only, --pypi-only; --with-vulns, --allow-stale, --format, --out, --json. Refuses on a >14d-stale atlas (decision 6). cyclonedx-universe-inventory Wave B/S3."
 cmd = "python .agents/scripts/conda-forge-expert/universe_sbom.py"
 
 [feature.cfe-tasks.tasks.inventory-match]
-description = "Match a user inventory (manifests / locks / SBOMs / pip+conda list text) against cf_atlas.db: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via three-way version comparison, freshness percentile, optional --policy CI gate (exit 2 on violations) + --weights sidecar; --sbom-in/--sbom-out annotates the BOM with cfe:gap_status. cyclonedx-universe-inventory Wave C/S5."
+description = "Match a user inventory (manifests / locks / SBOMs / pip+conda list text) against conda_forge_atlas.db: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via three-way version comparison, freshness percentile, optional --policy CI gate (exit 2 on violations) + --weights sidecar; --sbom-in/--sbom-out annotates the BOM with cfe:gap_status. cyclonedx-universe-inventory Wave C/S5."
 cmd = "python .agents/scripts/conda-forge-expert/inventory_match.py"
 
 [feature.cfe-tasks.tasks.library-futures]
@@ -2258,7 +2258,7 @@ platforms = ["linux-64", "osx-arm64-min", "win-64"]
 
 [feature.vuln-db.dependencies]
 conda-forge-metadata = ">=2026.12.4"  # so --deep also works in this env
-pyarrow = ">=26.0.1"              # Phase F S3 parquet reads when build-cf-atlas runs from vuln-db
+pyarrow = ">=26.0.1"              # Phase F S3 parquet reads when build-conda-forge-atlas runs from vuln-db
 apsw = ">=3.54.1.0"               # SQLite bindings for Python (vdb backend)
 appthreat-vulnerability-db = ">=7.0.9"  # AppThreat Deep Signals vulnerability database (CVE, CISA KEV, EPSS, CWE, SPDX)
 cyclonedx-bom = ">=9.0.2"         # CycloneDX Software Bill of Materials (SBOM) generation utility.
@@ -2280,13 +2280,13 @@ TRUSTSTORE = "1"
 description = "Build/refresh the AppThreat multi-source vulnerability DB (~5-10 min first time, ~600MB at .claude/data/conda-forge-expert/vdb/). Sources: OSV + GHSA. NOTE on KEV: --cache-os was evaluated for DW13 to add AquaSource (which carries NVD + distro CVEs), but appthreat-vulnerability-db's aqua.py hardcodes `kevc` (CISA KEV) into DEFAULT_IGNORE_SOURCE_PATTERNS with no env-var override, so --cache-os would download ~33 GB and still leave vuln_kev_affecting_current=0. KEV is therefore pulled out-of-band via `fetch-cisa-kev` (Path C; <1 MB direct from cisa.gov) and Phase G / G' overlay the result onto vdb's per-CVE output."
 cmd = 'python -c "import truststore; truststore.inject_into_ssl(); from vdb.cli import main; main()" --cache'
 
-[feature.vuln-db.tasks.detail-cf-atlas]
+[feature.vuln-db.tasks.detail-conda-forge-atlas]
 description = "Detail card with --vdb on by default (multi-source vulnerability summary: NVD + GHSA + OSV + Snyk + npm + …); add --version VER to scope the affecting-set to an arbitrary release. Pass --no-vdb to skip the vuln pass for a faster card."
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py --vdb"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py --vdb"
 
-[feature.vuln-db.tasks.detail-cf-atlas-vdb]
-description = "Detail card with --vdb --vdb-all preset; pass <name> [--version VER] to list every CVE affecting a specific release (verbose variant of detail-cf-atlas)"
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py --vdb --vdb-all"
+[feature.vuln-db.tasks.detail-conda-forge-atlas-vdb]
+description = "Detail card with --vdb --vdb-all preset; pass <name> [--version VER] to list every CVE affecting a specific release (verbose variant of detail-conda-forge-atlas)"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py --vdb --vdb-all"
 
 [feature.vuln-db.tasks.scan-project]
 description = "Scan a project's manifests (pixi.lock, pixi.toml, Cargo.lock/toml, requirements.txt, pyproject.toml, environment.yml, Containerfile/Dockerfile) for CVEs. Use --github URL or local path. Add --os for OS-package lookups, --brief for summary, --sbom {cyclonedx,spdx} for SBOM output."
@@ -2296,12 +2296,12 @@ cmd = "python .agents/scripts/conda-forge-expert/scan_project.py"
 description = "Inventory a channel/mirror (conda repodata.json | PyPI Simple v1 | npm registry | crates.io). Auto-detects format. --with-vulns ON by default for conda, OFF for others. JFrog auth via env vars. --diff for upstream comparison, --health for mirror signals, --sbom for SBOM."
 cmd = "python .agents/scripts/conda-forge-expert/inventory_channel.py"
 
-[feature.vuln-db.tasks.build-cf-atlas]
+[feature.vuln-db.tasks.build-conda-forge-atlas]
 description = "Build the conda-forge atlas FROM THE VULN-DB ENV — runs Phase G (vdb summary) which needs the AppThreat vdb library importable. Set PHASE_GP_ENABLED=1 to also run Phase G' (per-version vuln scoring). All other phases run too; TTL gates keep them cheap."
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
 [feature.vuln-db.tasks.atlas-phase]
-description = "Run a single cf_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the `cfe` version."
+description = "Run a single conda_forge_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the `cfe` version."
 cmd = "python .agents/scripts/conda-forge-expert/atlas_phase.py"
 
 [feature.local-recipes.dependencies]
@@ -2535,7 +2535,7 @@ tesseract = ">=5.5.4"             # Google's OCR engine (binary; pairs with pyte
 transformers = ">=5.17.0"         # Hugging Face transformers (model hub + pipelines)
 xlrd = ">=2.0.2"                  # Excel .xls reader (used in markitdown's Excel loader)
 ## Data processing & conversion (ibis + adjacent ecosystem)
-google-cloud-bigquery = ">=3.46.1" # BigQuery client — cf_atlas Phase P (opt-in via PHASE_P_ENABLED=1; needs ADC creds via the `gcloud` env)
+google-cloud-bigquery = ">=3.46.1" # BigQuery client — conda_forge_atlas Phase P (opt-in via PHASE_P_ENABLED=1; needs ADC creds via the `gcloud` env)
 ibis-duckdb = ">=12.0.0"          # Ibis backend for DuckDB
 ibis-polars = ">=12.0.0"          # Ibis backend for Polars
 ibis-sqlite = ">=12.0.0"          # Ibis backend for SQLite
@@ -2918,7 +2918,7 @@ description = "Wave A gate 2 (Story A2, AD-11): catalog resolves offline w/ stub
 cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/catalog -q"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-bootstrap]
-description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no legacy bootstrap-data / CF_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
+description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no legacy bootstrap-data / CONDA_FORGE_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
 cmd = "python tools/bootstrap.py && kedro run --pipelines core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,derived_artifacts,seed_gaps,artifactory_downloads,semantic_packages"
 cwd = "src/shared/packages/pyforge-atlas"
 
@@ -2951,7 +2951,7 @@ description = "Story 20.1 (CAP-5, `query-plane-face` ruling 2026-08-26): the ONE
 cmd = "python -m pyforge.atlas.query_plane_boot"
 
 [feature.pyforge-atlas.tasks.query-plane-parity]
-description = "Story 20.2 (CAP-5, `query-plane-face` ruling 2026-08-26): the face-parity gate — runs an IDENTICAL fixture query set against the library face (duckdb_writer.connect_reader) and the HTTP/Arrow face raised by query_plane_boot.boot_query_plane, and asserts row-for-row agreement; a seeded-divergence negative test proves the gate is not vacuous, and the stack-down degrade path is explicitly marked not-applicable (never a silent pass). Distinct from `parity-diff` (legacy-cf_atlas.db-vs-migrated-pipeline-output, an unrelated concept). Offline, --frozen; the real-duckdb-server cases skip cleanly when the binary isn't provisioned."
+description = "Story 20.2 (CAP-5, `query-plane-face` ruling 2026-08-26): the face-parity gate — runs an IDENTICAL fixture query set against the library face (duckdb_writer.connect_reader) and the HTTP/Arrow face raised by query_plane_boot.boot_query_plane, and asserts row-for-row agreement; a seeded-divergence negative test proves the gate is not vacuous, and the stack-down degrade path is explicitly marked not-applicable (never a silent pass). Distinct from `parity-diff` (legacy-conda_forge_atlas.db-vs-migrated-pipeline-output, an unrelated concept). Offline, --frozen; the real-duckdb-server cases skip cleanly when the binary isn't provisioned."
 cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/query_plane -q"
 
 [feature.pyforge-atlas.tasks.viz]
