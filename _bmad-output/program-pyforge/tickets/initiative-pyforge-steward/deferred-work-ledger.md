@@ -8839,12 +8839,12 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-installed-bmad-skills-come-from-one-module-s-plan.md`
   summary: Four documents that name a retired skill are on no Story of the move: the exemplar standard and three docs pages.
   evidence: 2026-12-11, found by the lead session's mapping of the lanes Story 164.1 leaves red. `_bmad-output/EXEMPLAR-STANDARD.md` lines 170, 171 and 390 name `bmad-agent-pm` and `bmad-agent-architect` (three of the 25 references `governance-currency` reports); `docs/how-to/one-chain-station-ops.md:47`, `docs/explanation/one-chain-lock-and-mop.md:17` and `docs/explanation/the-tier-model-and-data-flow.md:26` name `bmad-agent-po` (`docs-currency`). A grep of the steward, marshal, doctor, scribe and herald epics finds no Story of Epics 44, 74, 83, 139, 164 or 165 that lists any of the four. Candidates: marshal's Story 139.19 for the exemplar standard (it holds `governance-currency`, which goes green only when all four of its documents are repaired), doctor's Story 83.14 for the two pages doctor owns in `docs/map.yaml`, and steward's Story 165.11 for the third. Closes when each file is on a Story's Surface, or repaired.
-  location: _bmad-output/EXEMPLAR-STANDARD.md:170
+  location: docs/how-to/one-chain-station-ops.md
   origin: spec-deferred acc7c7a4ad8a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-12-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete: (_bmad-output/EXEMPLAR-STANDARD.md:172)
+  resolution: 2026-12-18 — obsolete: the exemplar standard is not in the tree, and the three docs pages name the installed skills in the retired one's place (docs/how-to/one-chain-station-ops.md:51)
 
 ### DW-steward-164-1-4: The skill-lock check does not report a link under `.agents/skills/` whose target is missing when the entry is one of the estate's own.
 
@@ -9443,7 +9443,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open
+  verified: 2026-12-26 — still-open — the converter ran once and is gone; what is left is its output. The review counted 33 entries whose Deps opened with a dash and that carry no `needs:` note, and the breakdowns do not hold the field in that form today (`git grep -n -F '**Deps:** —' -- '_bmad-output/program-pyforge/tickets/*.toml'` exit 1), so the entries are to be found from the waits their plans name
 
 ### DW-steward-164-3-3: the rewriter rewrites a store path whose old target did not exist and whose new one does not either
 
@@ -9554,7 +9554,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete
+  resolution: 2026-12-18 — obsolete: the fold read a declared table Spec's own prefix before it ran (judgment F20), and it ran once, for the move that merged into main (pull request #2560). The capability id map it wrote carries the prefixed ids (`docs/foundry/capability-id-map.yaml:1`).
 
 ### DW-steward-164-4-5: the Canopy satellite of steward's PRD cites unifying's numbers, which read as steward's
 
@@ -9599,7 +9599,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-19 — obsolete: no initiative reads a foreign-covered capability uncovered at its home any more.
+  resolution: 2026-12-19 — obsolete: no initiative reads a foreign-covered capability uncovered at its home any more: each station's trace lane restored the covers its records prove and sent the rest to the operator, who ruled each batch, and `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources ticket-trace --fail-unevaluable` exits 0 on 2026-12-19 with no uncovered id and no covers drift on all nine initiatives. Steward Story 166.4, the row's owner, is `done` (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-converted-history-and-the-guild-initia/tickets/story-the-guild-initiative-passes-v7-s-ticket-trace-plan.md:5)
 
 ### DW-steward-164-4-9: seven readers match a bare `CAP-(\d+)` and so do not see a prefixed id: `scripts/ad_citation_check.py:146`, `scripts/deck_currency.py:148`, doctor `sources/one_chain.py:373`, `sources/board.py:262` and `sources/capability_effect.py:72`, steward `tests/meta/test_cap_citations.py:160`, marshal `core/challenge.py:753`
 
@@ -9830,7 +9830,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-19 — fixed: Tests `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py::test_the_module_tree_check_reads_a_files_mode_not_only_its_content`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py::test_the_module_tree_check_cannot_judge_two_commits_that_hold_none_of_the_tree` and `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py::test_a_folder_that_lost_an_executable_bit_is_mismatched_and_is_laid_again`, each red first without the fix (the last: 1 failed, exit 1) (src/shared/packages/pyforge-steward/src/pyforge/steward/skill_forge.py::skf_tree, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py::_fingerprint_skill_dir)
+  resolution: 2026-12-19 — obsolete: both readings this row is about left the code in 87642a66dc7c, which retired the conda lay step of Skill Forge: `skf-tree` compares no two commits any more, and no function of `upgrade.py` fingerprints a laid skill folder. They had been made to read a file's mode first, with a test for each.
 
 ### DW-steward-164-7-10: The lookup falls back to the skill's bundled `customize.toml`, so a missing v7 resolver does not fail 15 of the 16 lookups.
 
@@ -10026,7 +10026,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open — `factory loop` still refuses with `MRS-LOOP-002` (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py read 2026-12-18); marshal's code, not this lane's
+  verified: 2026-12-18 — still-open — `factory loop` still refuses with `MRS-LOOP-002` when the backlink is missing (src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py::run_loop); marshal's code, not this lane's
 
 
 ### DW-steward-165-4-2: `REMOVED_BMAD` omits `_bmad/render/.gitignore` and fourteen `_bmad/skf/*` files that the cleanup of Story 164.2 also deleted, so a path that comes back there would not be named
@@ -10072,8 +10072,9 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred ef26699951f8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-18 — still-open
+  status: resolved
+  resolution: 2026-12-26 — obsolete: the guard that read this baseline is deleted (a2a95ba8bd2b), so no entry of it needs a reason that names herald's Story.
+  verified: 2026-12-26 — obsolete — `git grep -n planning_path_baseline -- scripts src tests pixi.toml` prints nothing (exit 1)
 
 ### DW-steward-165-6-2: Atlas's own `AGENTS.md` names the atlas Spec at a path that does not exist, inside its `bmad:context` block.
 
@@ -11118,7 +11119,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open
+  verified: 2026-12-18 — still-open — running B's own checks against B's pin is the operator's act in B (`rxm7706/python-foundry`), which no agent of this repository runs; B reads A at a pinned commit (AGENTS.md:23), and the trial's record says only that the pin predates the tag's commit
 
 ### DW-steward-165-9-19: The team-memory record that states the planning freeze as live outlives the freeze line, and no Story retires it
 
@@ -11130,7 +11131,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — retired
+  resolution: 2026-12-18 — retired: the freeze line left `AGENTS.md` when the move merged, and no team record states a freeze (`grep -rl -i 'planning freeze' .agents/memory` exit 1).
 
 ### DW-steward-165-9-20: Herald's forty baseline entries for its ten compiled skill version folders share one reason, which words what a context snippet and its citations name, though the entries are of four file kinds (`SKILL.md`, `context-snippet.md`, `metadata.json`, `provenance-map.json`)
 
@@ -11140,8 +11141,9 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred d175d9ff34db — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-18 — still-open
+  status: resolved
+  resolution: 2026-12-26 — obsolete: the guard that read this baseline is deleted (a2a95ba8bd2b), so the wording of herald's forty entries has no reader.
+  verified: 2026-12-26 — obsolete — `git grep -n planning_path_baseline -- scripts src tests pixi.toml` prints nothing (exit 1)
 
 ### DW-steward-165-9-21: The trigger-map test's floor for the reads that cross a tracked link is 50, against 90 measured on the real tree
 

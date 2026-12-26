@@ -849,7 +849,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-11-11 — done — every close_when condition holds.
+  verified: 2026-11-11 — done — every close_when condition holds. Steward's Story 32.1 is done, and warden's 9.1 to 9.3 are done (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-warden-publishes-the-pr-gate-hook-book-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-current-scanners-become-optional-plugins-plan.md:6, _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:6) and on main.
 
 ### DW-FU-11-2: Whether the suite:AD-9 roster lacking a `tea` entry entirely (never provisioned via `steward provision --module tea`) should make the advisory scanner loudly refuse, distinct from today's silent fail-open when only the binary is absent from PATH.
 
@@ -999,7 +999,7 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
   status: done 2026-11-11
-  verified: 2026-11-11 — done
+  verified: 2026-11-11 — done — the follow-up review ran on 2026-10-08 (0 patches, `pyforge-warden-test` 2266 passed), the plan reads `followup_review_recommended: false` (_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-pr-gate-hook-specs-scanners-are-plugins/tickets/story-default-warden-stays-green-without-checkmarx-plan.md:9), and its merge is on main.
 
 ### DW-warden-14-1: Default pixi-lock solver seam is not exercised end-to-end in CI; unit tests inject the seam only.
 

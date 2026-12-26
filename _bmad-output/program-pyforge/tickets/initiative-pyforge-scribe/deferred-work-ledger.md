@@ -660,7 +660,7 @@ sibling ledgers and the detector both use.
   fix: Restore the original origin: text, or record why in the story spec.
   severity: low
   status: resolved
-  resolution: 2026-11-30 — already fixed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:419` — Line 419 reads the original 'origin: spec-deferred e884592a0536 -- ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)'; git diff against the pre-PR main has no origin: line change.
+  resolution: 2026-11-30 — already fixed: the row's `origin:` line reads as the intake wrote it, the `spec-deferred` marker with its fingerprint and "ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)" (_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:420), and `git diff` against the main of before that pull request shows no change of an `origin:` line.
 
 ### DW-scribe-audit-2026-11-29-2: The origin line was edited and 89 rows had blank-line churn, including a lost separator
 
@@ -1206,7 +1206,7 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-19 — still-open
+  verified: 2026-12-19 — still-open — a watch with nothing seen: no classifier refusal of a write to a ticket's requirement lines has shown up in this lane's Stories, and the team memory holds no record of the rule (`ls .agents/memory/feedback/spec-md-renders-need-operator-approval-in-session.md` exit 2). The row closes when a refusal is observed and recaptured, or the operator drops the watch.
 
 ### DW-scribe-44-9-4: No test holds that each hub line of the team memory equals its record's description; scribe's index test passed with a hub line edited to differ.
 
