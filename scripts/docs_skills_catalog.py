@@ -7,11 +7,11 @@ assumed -- a skill directory is data, not code):
 
 * a plain skill (`bmad-*`, most curated skills, `skf-forger`): frontmatter
   lives in the directory's own top-level ``SKILL.md``.
-* an SKF-exported skill (`pyforge-*`, `cf-atlas-legacy`): no top-level
+* an SKF-exported skill (`pyforge-*`): no top-level
   ``SKILL.md`` at all -- an ``active`` symlink names a versioned
   subdirectory, and the real ``SKILL.md`` sits one level deeper, at
   ``active/<dir-name>/SKILL.md`` (verified live 2026-09-24 against
-  ``pyforge-doctor`` and ``cf-atlas-legacy``). ``skill-brief.yaml`` at the
+  ``pyforge-doctor``). ``skill-brief.yaml`` at the
   top level is the fallback when that nested file is somehow absent.
 * not a skill at all (a folder with neither): neither shape resolves --
   skipped, not a finding.
