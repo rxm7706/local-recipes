@@ -5,7 +5,7 @@ sources:
   - docs/dreams/django-kedro.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t3-publishing-channels.md
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # How to plan and build a pyforge product
