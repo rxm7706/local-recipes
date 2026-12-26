@@ -470,7 +470,7 @@
  },
  "doctor/pyforge-doctor": {
   "files": {
-   "docs/MAP.md": "f206aedc65d3dec38ddaeedb743396e85a7ce0f2",
+   "docs/MAP.md": "338a29177b6cd4a3133c5c6fe88d0f1d619e4dab",
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "315441e0400a626fbaeca85bedb948de91d355f8",
@@ -484,7 +484,7 @@
    "docs/explanation/pyforge-estate-overview.md": "9beef81ff6b1781605f8ba6d43b1b2c3f3d65c0c",
    "docs/explanation/the-detector-framework.md": "938115e147bcba8e78eedaa1817cc56b08d3cc87",
    "docs/explanation/the-tier-model-and-data-flow.md": "a19c80092c389a897469f673e9d849d63c807c8e",
-   "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
+   "docs/how-to/README.md": "73f1684ccba4d921215fa8ee7070cffeea0069c2",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "0ae9458e976b60a011f4a611df66cd684d82983c",
    "docs/how-to/air-gapped-mirror-setup.md": "223e358224c343d3daee8afe7aad734301cc821a",
@@ -511,6 +511,7 @@
    "docs/how-to/one-chain-station-ops.md": "9195e38bc21cbff59b5d2f7526b4fd371af60b97",
    "docs/how-to/pause-ci.md": "1e52c266e57e12f0cec2889b98037572317f3dbe",
    "docs/how-to/pixi-tasks.md": "72dafa9cfc1e7cc7387052a5dad4c976f753e4b1",
+   "docs/how-to/plan-and-build-a-pyforge-product.md": "836cae3bb8e5bb94c03bd732aabc7d761f537516",
    "docs/how-to/presentation-deck.md": "b06fdd01aa880079f23f86d8ff3af5a896022309",
    "docs/how-to/purge-preserved-refs.md": "660defef4b1fed00863a0f8a5c1db36699692aad",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
@@ -537,7 +538,7 @@
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "f3a3570e7a19e30217ec7a15804660195a36764b",
    "docs/how-to/work-from-a-fresh-clone.md": "b811428f23df4145bb64ffa91aad6103455a6a1b",
-   "docs/map.yaml": "86f4434d8c0a6e8856d3460c22fd8ab465c04b53",
+   "docs/map.yaml": "f381634c7f22108dcc08f370b737aa10d0d49c84",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "83e5faaa1cf067eddadacc86086b2d943282a4b9",
    "docs/tutorials/local-platform-development.md": "33f3105b447528b50c8da80e4ffc84d99a367023",
@@ -850,7 +851,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "b7083d0ef659b180d7088e7ee6a73bc4eb8bc97d"
+  "memlog": "2f679a1615ac78ea8c07b4df9d87f5b5f255f926"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6690,7 +6691,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py": "f62cd52cb1229f333bfc29d9ac5e909eca2e8be6",
    "src/shared/packages/pyforge-steward/tests/unit/marketplace_testkit.py": "c5401dc97c4b89d9854825b64e385d54f5304929",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py": "756010e9d5742c0759e950a41141e1ae8b1f58e4",
-   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "1b48170097bdec7e17b709f39b1eff5b57162ec7",
+   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "f435f25b74a89e097d1917d6c13e62028569d331",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py": "5a4c4b713eb7e24112a6a4a6a30e6b16cf142f73",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": "2f481188970bbc2f6d60c63600de6e71668a7896",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py": "86c95e9a81ab97c0046449a40322e1f079f7dd78",
@@ -6860,7 +6861,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "955d87c011b01513da5714093a7092ea724bf382"
   },
-  "memlog": "3d99cd753f9fcbc87374bcd7d90540f00e2ed512"
+  "memlog": "9593b1dc0dbfc68d22914fbf051ba91fe389fd7c"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {

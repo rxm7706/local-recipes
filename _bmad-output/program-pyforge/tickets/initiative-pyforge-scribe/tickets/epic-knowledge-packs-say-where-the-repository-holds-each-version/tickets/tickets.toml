@@ -1,0 +1,30 @@
+# The entries of Epic 59, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "A pin speaks for the places it names"
+description = "The five place keys and their exact match, every listed value having a sighting, one version or several for a pin with no place, what a declared and a held sighting are, and a sighting with no version."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A pin with one misspelt place among several cannot be judged; a pin with no place on a package at two versions is `pin-ambiguous` and lists them; a sighting with no version beside one with a version cannot be judged; `equal` on a declared range cannot be judged and `floor` on the same range is judged."
+covers = ["KNWPCK-CAP-4", "E04-L02", "E04-L05"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
+after = ["69.5", "56.1"]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E04`, lines 2, 5", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-6`, `knowledge-packs:AD-7`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "The Python manifest and lock readers of the first release"
+description = "`pylock`, `poetry-lock` and `requirements`: lines joined, hashes and comments dropped, markers as places, other files not followed, and a lookup that could hide in a skipped line."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. Golden answers per reader and format version; a `--hash` continuation line is read; a skipped line that holds the name is `lines-skipped`; names compare as PEP 503 has them; a `pylock.toml` and a `poetry.lock` one format version ahead are `format-unknown`; each reader runs in the sandbox with no network and no process."
+covers = ["KNWPCK-CAP-4", "E04-L06", "E04-L07"]
+invariants = ["INV-9"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/research/t2-version-files.md"]
+after = [1]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E04`, lines 6, 7", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-6`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md"]
+refine = true

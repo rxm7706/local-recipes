@@ -119,6 +119,19 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-48: Scribe shall answer recall from the knowledge packs and publish them to the docs site: catalog, cards and snapshots.
 - SCRIBE-CAP-49: WHEN a person names a new pack, Scribe shall lay it from one command: card, snapshot record, questions file and registry row.
 - SCRIBE-CAP-50: WHEN the operator asks, Scribe shall ask a pack's questions with and without the pack and record the difference.
+- KNWPCK-CAP-1: WHEN a repository runs the product's first command, the product shall write a config and, for a named tool, a draft pack. (E01)
+- KNWPCK-CAP-2: The product shall hold every pack to one standard and name each rule that a pack breaks. (E02)
+- KNWPCK-CAP-3: WHEN a person names a tool, the product shall lay a draft pack that the standard accepts. (E03)
+- KNWPCK-CAP-4: The product shall read where a repository holds each version, from lock files, manifests and keyed files. (E04)
+- KNWPCK-CAP-5: IF a repository has moved past a pack's recorded version, THEN the product shall fail its check and name the next step. (E05)
+- KNWPCK-CAP-6: The product shall give a procedure that brings a pack up to date and a command that shows what moved. (E06)
+- KNWPCK-CAP-7: The product shall ship a skill that teaches an agent to lay, check and refresh packs. (E07)
+- KNWPCK-CAP-8: WHEN a person asks for pages, the product shall write a catalog, a page for each card and a page for each snapshot. (E08)
+- KNWPCK-CAP-9: The product shall list each tool that a repository uses beside the pack that covers it, or none. (E09)
+- KNWPCK-CAP-10: WHEN a person asks, the product shall measure a pack's own questions with the pack and without it. (E10)
+- KNWPCK-CAP-11: WHEN a person asks, the product shall name each upstream release that no pack has read. (E11)
+- KNWPCK-CAP-12: The product shall state for each harness the evidence that a pack was seen or measured there. (E12)
+- KNWPCK-CAP-13: WHEN a person takes a pack from another repository, the product shall hold it to this repository's versions. (E13)
 
 ## Constraints
 
@@ -139,6 +152,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - **No station internals for a constant (SCRIBE-CAP-32):** the marshal harness range and steward's roster are read as text (regex over `HARNESS_VERSION_RANGE_TEXT`, YAML over `suite-members.yaml`); the generator is a scribe CLI verb, the detector a thin `scripts/*_check.py` wrapper with `DETECTOR = {"scope": "repo"}` so `detectors-ci` discovers it — `scripts/bmad_estate_check.py` joins this Spec's surface, the same shape as `scripts/scribe_graph_freshness_check.py` (INV-4).
 - **`AGENTS.md` under SCRIBE-CAP-27's rules (SCRIBE-CAP-32):** the `bmad:context` block is refreshed only through `bmad-project-context`; the Read-on-trigger row is prose outside the markers; every edit reconciles this Spec's surface (memlog entry, `git add`, scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`).
 - `knowledge-packs` (Dream `docs/dreams/knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `knowledge-packs:AD-n`.
+- The PRD's invariants, INV-1 to INV-18, bind every epic of the `knowledge-packs` unit as the PRD writes them; its spine's decisions are cited `knowledge-packs:AD-n`. The station's Boundaries speak of Scribe; this unit's non-goals are the PRD's *Never*.
 
 ## Boundaries
 
@@ -163,7 +177,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - companion — glossary.md
 - companion — contract.md
 - companion — capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, each capability's former line text, intent and Success
-- dream — docs/dreams/knowledge-packs.md, the Dream of the unit `knowledge-packs`: its operator rulings 1 to 16, its constraints and its open questions
+- dream — docs/dreams/knowledge-packs.md, the Dream of the unit `knowledge-packs`: its operator rulings, its constraints and its open questions
 
 ## Notes
 

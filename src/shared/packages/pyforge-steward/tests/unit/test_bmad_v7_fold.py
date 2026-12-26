@@ -757,6 +757,7 @@ def test_the_tracked_prefix_table_names_each_spec_once_within_v7s_six_characters
         ("foundry-regenerate-not-fold", "CAP"): "REGEN",
         ("foundry-capability-ledger", "CAP"): "CAPBLT",
         ("django-kedro", "CAP"): "DJKDRO",
+        ("knowledge-packs", "CAP"): "KNWPCK",
         ("pyforge-warden", "CAP"): "WARDEN",
         ("one-chain-per-station", "CAP"): "CHNSTN",
         ("feature-flag-governance", "CAP"): "FTFLAG",

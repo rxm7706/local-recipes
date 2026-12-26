@@ -1,0 +1,36 @@
+---
+id: 3
+type: story
+title: "Release Show passes its gates and is published"
+parent: epic-knowledge-packs-say-which-tools-have-no-pack
+covers: [KNWPCK-CAP-9]
+invariants: [INV-2, INV-6]
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: [2, "63.2"]
+refined: true
+hitl: true
+risk: medium
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# Release Show passes its gates and is published
+
+## Description
+
+The gates of the test design run over release Show's lines, and the operator publishes it from the folder.
+
+## Requirements
+
+Verify: The gate over lines and invariants passes with the lines of `E08` and `E09` in scope; the lanes of Epic 70 are green on the release's commit; the tag's workflow run is green; the package installs from PyPI into a clean environment and answers `--version` with the new release; the result file records the address.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-say-which-tools-have-no-pack/epic-knowledge-packs-say-which-tools-have-no-pack.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section Invariants
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-14`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md
+
+## Notes
+
+- Unknown: The operator publishes the release.

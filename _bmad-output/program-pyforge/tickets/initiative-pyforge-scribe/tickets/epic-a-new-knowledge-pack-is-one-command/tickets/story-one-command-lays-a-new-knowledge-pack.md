@@ -8,46 +8,46 @@ after: ['51.1', '51.2']
 refined: true
 hitl: false
 risk: medium
-flag-exempt: no-new-user-surface   # a script the repository runs on itself, and its pixi task; no station command changes
+flag-exempt: no-new-user-surface   # a pixi task the repository runs on itself; no station command changes
 ---
 
 # one command lays a new knowledge pack
 
 ## Description
 
-`pixi run -e pyforge-guild knowledge-pack-new <pack>` lays a pack as the standard has it: the card, a snapshot with its record, the questions file, the links, the estate list's name and the registry row. The pack is a draft the checks name until it is filled.
+`pixi run -e pyforge-guild knowledge-pack-new <pack>` calls the installed product's `new` with `<pack>` as the tool and as `--name`, which lays the pack as a draft with its config row and links, and then writes the pack's name into the estate's skill list. This repository writes no scaffold script and no template folder. This Story also lays the product's own skill with `pyforge-knowledge-packs skill` and names it in the estate's skill list, so that agents here use the product (ruling 33).
 
 ## Requirements
 
-- **SCRIBE-CAP-49 — lays:** WHEN a person runs `knowledge-pack-new` with a pack name, the script shall lay the card, one snapshot with its record, and the questions file.
-- **SCRIBE-CAP-49 — template:** The script shall lay what `scripts/knowledge_pack_template/` holds, with the pack's name filled in.
-- **SCRIBE-CAP-49 — registers:** The script shall add the pack's registry row, its link in each link folder and its name in the estate list's knowledge group.
-- **SCRIBE-CAP-49 — draft:** The card the script lays shall read `draft: true` under `metadata`.
-- **SCRIBE-CAP-49 — record:** The record the script lays shall hold `captured`, `refresh` and an empty `verified-against`.
-- **SCRIBE-CAP-49 — options:** The script shall take the pack's owner, its refresh mode and its snapshot's file name, each with a default.
-- **SCRIBE-CAP-49 — refuses:** IF the name exists or does not end in `-knowledge`, THEN the script shall exit 2 and write nothing.
-- **SCRIBE-CAP-49 — runbook:** The runbook shall name the script as the first step of adding a pack, and the removal of `draft` as the last.
-- **SCRIBE-CAP-49 — task:** `pixi run -e pyforge-guild knowledge-pack-new` shall run the script.
+- **SCRIBE-CAP-49 — lays:** WHEN a person runs `knowledge-pack-new` with a pack name, the task shall call the installed product's scaffold for that name.
+- **SCRIBE-CAP-49 — config:** The task shall pass the estate's config to the scaffold.
+- **SCRIBE-CAP-49 — estate list:** WHEN the scaffold exits 0, the task shall add the pack's name to the estate list's knowledge group.
+- **SCRIBE-CAP-49 — failed scaffold:** IF the scaffold exits with another code, THEN the task shall leave the estate list unchanged and exit with that code.
+- **SCRIBE-CAP-49 — options:** The task shall take the owner, refresh mode and snapshot file name, with `scribe` and `rewrite` as defaults.
+- **SCRIBE-CAP-49 — ending:** IF the name does not end in `-knowledge`, THEN the task shall exit 2 and write nothing.
+- **SCRIBE-CAP-49 — runbook:** The runbook shall name the task as the first step of adding a pack, and the removal of `draft` as the last.
+- **SCRIBE-CAP-49 — task:** `pixi.toml` shall hold the task `knowledge-pack-new` in the `pyforge-guild` environment.
 - **SCRIBE-CAP-49 — generated pages:** The Story shall regenerate `docs/how-to/pixi-tasks.md` and `environment.yaml`.
 
 ## Invariants & Boundaries
 
-- The script is `scripts/knowledge_pack_new.py`. It is a script and no station command: scribe's package may name no harness folder (`test_no_harness_skill_path.py`), and an adopted repository can take a script as it takes the check.
-- The template folder is the one source of a new pack's shape; marshal Story 143.1 holds the seed's template pack equal to it.
-- The script lays a shape and writes no knowledge of a tool.
+- The task is the estate's wiring. The scaffold, its template, the draft it lays and the refusal of a name that exists are the product's.
+- The task adds one thing the product does not: the name in `docs/governance/estate-skills.toml`. This rewrite chooses that over teaching `skill-lock-check` to read the product's config, the other way the PRD leaves open.
+- The refusal of a name without the ending is the estate's own rule.
 - Must not change: scribe's commands; what `skill-lock-check` judges.
 
 ## Verification
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| lays a pack | a scratch copy, `knowledge-pack-new demo-knowledge` | the files, the links, the list name and the registry row; the pack-standard test passes; `skill-lock-check` and `knowledge-currency-check` exit 0, and the check lists the draft | `tests/scripts/test_knowledge_pack_new.py` (new) |
-| refuses | the same name again; a name without the ending | exit 2; nothing written | the same file |
-| options | an owner, a refresh mode and a file name given | the row and the record hold them | the same file |
-| runbook | the runbook as landed | its first step of adding a pack names the script, and its last removes `draft` | a search in the Story's proof |
-| red first | the tests before the script exists | fail | shown in the Story's proof |
+| lays a pack | a scratch copy, `knowledge-pack-new demo-knowledge` | the files, the links, the list name and the config row; `skill-lock-check` and `knowledge-currency-check` exit 0, and the check lists the draft | a test under `tests/scripts/` (new) |
+| refuses | the same name again; a name without the ending | exit 2; nothing written | the same test |
+| scaffold fails | a scaffold that exits 2 | the estate list is unchanged; exit 2 | the same test |
+| options | an owner, a refresh mode and a file name given | the row and the record hold them | the same test |
+| runbook | the runbook as landed | its first step of adding a pack names the task, and its last removes `draft` | a search in the Story's proof |
+| red first | the tests before the task exists | fail | shown in the Story's proof |
 
-Verify: in a scratch copy `knowledge-pack-new` lays a pack on which the pack-standard test passes and `skill-lock-check` and `knowledge-currency-check` exit 0; a second run with the same name exits 2 and writes nothing; the runbook names the script as the first step of adding a pack
+Verify: in a scratch copy `knowledge-pack-new` lays a pack on which `knowledge-currency-check` and `skill-lock-check` exit 0, and the check lists the draft; a second run with the same name exits 2 and writes nothing; the runbook names the task as the first step of adding a pack The product's skill stands in the skills root, the estate's skill list names it, `skill-lock-check` exits 0 with it, and the check reports no `skill-older`.
 
 ## References
 
@@ -55,8 +55,13 @@ Verify: in a scratch copy `knowledge-pack-new` lays a pack on which the pack-sta
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-49
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, section "Commands"
 
 ## Notes
 
-- Assumption: the script's name, the task's name and the template's folder are the lead's design (AD-10).
-- Unknown: does the knowledge-packs product's Spec keep this Story as written? It describes tooling that product would hold, and the operator ruled on 2026-12-25: 'Hold until product Spec (Recommended)'. The lead removes this line, and the question on the entry, when that Spec says what this Story becomes.
+- Assumption: the task's name is the lead's design (scribe:AD-10). How the task writes the name is the Story's to design.
+- Unknown: is release Keep of pyforge-knowledge-packs published and locked in the estate's environment (scribe Epic 70 publishes it)? The task calls the product's scaffold. The lead removes this line, and the question on the entry, once it has.
+- scribe:AD-10 still describes this repository's own tooling, which is not built. Where it differs from the PRD's section, the section is the later text. Shrinking AD-10 is scribe's architect's.
+- The PRD's section calls this rewrite proposed. The operator has not approved it, so this Story reads `refined: false`.

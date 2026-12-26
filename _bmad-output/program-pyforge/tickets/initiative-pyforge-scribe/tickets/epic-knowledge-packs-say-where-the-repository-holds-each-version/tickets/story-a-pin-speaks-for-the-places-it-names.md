@@ -1,0 +1,32 @@
+---
+id: 1
+type: story
+title: "A pin speaks for the places it names"
+parent: epic-knowledge-packs-say-where-the-repository-holds-each-version
+covers: [KNWPCK-CAP-4, E04-L02, E04-L05]
+invariants: []
+context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
+after: ["69.5", "56.1"]
+refined: true
+hitl: false
+risk: high
+flag-exempt: standalone-product   # this Story builds a product that stands alone
+---
+
+# A pin speaks for the places it names
+
+## Description
+
+The five place keys and their exact match, every listed value having a sighting, one version or several for a pin with no place, what a declared and a held sighting are, and a sighting with no version.
+
+## Requirements
+
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. A pin with one misspelt place among several cannot be judged; a pin with no place on a package at two versions is `pin-ambiguous` and lists them; a sighting with no version beside one with a version cannot be judged; `equal` on a declared range cannot be judged and `floor` on the same range is judged.
+
+## References
+
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-knowledge-packs-say-where-the-repository-holds-each-version/epic-knowledge-packs-say-where-the-repository-holds-each-version.md
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section `E04`, lines 2, 5
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, section Decisions of the first release, `knowledge-packs:AD-6`, `knowledge-packs:AD-7`
+- test — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, section Coverage plan
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md

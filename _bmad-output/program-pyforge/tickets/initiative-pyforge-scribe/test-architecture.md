@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: scribe
-source_fingerprint: 8f6a4b6fed966dcc
-story_count: 130
+source_fingerprint: f84e1c2ea37b7910
+story_count: 179
 test_file_count: 44
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,18 +20,18 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-scribe`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 130
-- **Epics parsed:** 55
+- **Stories parsed:** 179
+- **Epics parsed:** 70
 - **Test files inventoried:** 44 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `8f6a4b6fed966dcc`
+- **Source fingerprint:** `f84e1c2ea37b7910`
 
 ## Risk Assessment
 
 ### High-risk epics
 
-- none observed
+- Epic 67: Say on which harnesses a pack was seen to load (knowledge-packs E12; KNWPCK-CAP-12)
 
 ### Medium-risk epics
 
@@ -82,6 +82,19 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 51: One check keeps every knowledge pack current (SCRIBE-CAP-47)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
 - Epic 54: A new knowledge pack is one command (SCRIBE-CAP-49)
+- Epic 69: Prove the thin path (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
+- Epic 56: Install the product and prepare a repository (knowledge-packs E01; KNWPCK-CAP-1)
+- Epic 57: Hold every pack to one standard (knowledge-packs E02; KNWPCK-CAP-2)
+- Epic 58: Lay a new pack from one command (knowledge-packs E03; KNWPCK-CAP-3)
+- Epic 59: Say where the repository holds each version (knowledge-packs E04; KNWPCK-CAP-4)
+- Epic 60: Fail when the repository has moved past a pack (knowledge-packs E05; KNWPCK-CAP-5)
+- Epic 61: Refresh a pack by one procedure (knowledge-packs E06; KNWPCK-CAP-6)
+- Epic 62: Teach a harness to use the product (knowledge-packs E07; KNWPCK-CAP-7)
+- Epic 70: Release Keep passes its gates and is published (knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-7)
+- Epic 63: Publish the catalog, each card and each snapshot as pages (knowledge-packs E08; KNWPCK-CAP-8)
+- Epic 64: Say which tools have no pack (knowledge-packs E09; KNWPCK-CAP-9)
+- Epic 66: Name each upstream release no pack has read (knowledge-packs E11; KNWPCK-CAP-11)
+- Epic 68: Take a pack from another repository (knowledge-packs E13; KNWPCK-CAP-13)
 
 ### Low-risk epics
 
@@ -93,6 +106,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 50: A knowledge base is a pack every harness loads (SCRIBE-CAP-46)
 - Epic 52: The packs answer recall and are published (SCRIBE-CAP-48)
 - Epic 55: A pack is shown to help, or not (SCRIBE-CAP-50)
+- Epic 65: Show that a pack helps, or that it does not (knowledge-packs E10; KNWPCK-CAP-10)
 
 ## Test Inventory
 
@@ -277,6 +291,55 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 54.1 | one command lays a new knowledge pack | none observed |
 | 54.2 | the standard says how knowledge packs grow | none observed |
 | 55.1 | a proof run asks a pack's questions with and without the pack | none observed |
+| 56.1 | The config is the registry, and it refuses what it cannot read | none observed |
+| 56.2 | `init` writes the config and nothing else, and refuses a second time | none observed |
+| 56.3 | A harness's link folder is proposed from a dated table, and a link is made or... | none observed |
+| 56.4 | The release workflow builds and publishes from the folder | none observed |
+| 57.1 | `page` prints a shipped page, and the page on how to move ships | none observed |
+| 57.2 | A card is refused for what the specification refuses and for what a pack may ... | none observed |
+| 57.3 | Records, pins, snapshots, pack.toml and marks are judged | none observed |
+| 57.4 | Questions are judged against the text under their headings | none observed |
+| 57.5 | Limits of growth, drafts and the contract number | none observed |
+| 58.1 | `new` lays a draft from the packaged template | none observed |
+| 58.2 | `new` refuses before it writes, and takes what the person gives | none observed |
+| 58.3 | `init` with a tool lays that tool's pack by the same code | none observed |
+| 59.1 | A pin speaks for the places it names | none observed |
+| 59.2 | The Python manifest and lock readers of the first release | none observed |
+| 60.1 | `check` runs the standard and the currency join over the repository | none observed |
+| 60.2 | A moved pin says which, where and what to do | none observed |
+| 60.3 | A pin that cannot be judged says why | none observed |
+| 60.4 | A known gap is a person's, and leaves when it closes | none observed |
+| 60.5 | No way to green without judging | none observed |
+| 60.6 | The check runs on a pull request and its findings feed a program | none observed |
+| 61.1 | The refresh page ships in the package | none observed |
+| 61.2 | `refresh` prints what moved and writes nothing | none observed |
+| 61.3 | A person refreshes a pack with the page alone | none observed |
+| 62.1 | The product's skill ships in the package and `skill` lays it | none observed |
+| 62.2 | An old laid skill is named | none observed |
+| 62.3 | A pack is seen on Claude Code, Cursor and Antigravity | none observed |
+| 63.1 | The catalog and the card pages are written the same twice | none observed |
+| 63.2 | Snapshot pages, and a repository may leave them out | none observed |
+| 64.1 | Declared names are read from manifests or from a list file | none observed |
+| 64.2 | The catalog lists each tool with its pack or none | none observed |
+| 64.3 | Release Show passes its gates and is published | none observed |
+| 65.1 | Recorded transcripts are graded into one row | none observed |
+| 65.2 | `prove` asks each question in both copies and writes a row | none observed |
+| 65.3 | The Claude Code adapter | none observed |
+| 65.4 | One real proof run writes a row | none observed |
+| 66.1 | The watch reads public release lists on a person's ask | none observed |
+| 67.1 | The harness table grows levels and evidence | none observed |
+| 67.2 | Release Prove passes its gates and is published | none observed |
+| 68.1 | `adopt` adds a block whose pins a person maps | none observed |
+| 68.2 | A pack travels from a pixi repository to a uv one | none observed |
+| 68.3 | Release Share passes its gates and is published | none observed |
+| 69.1 | The product's folder builds by itself and its tests run from the installed pa... | none observed |
+| 69.2 | One model of a finding, one way to an exit code, in text and in JSON | none observed |
+| 69.3 | Thin path: the lock readers give the right sightings on real locks | none observed |
+| 69.4 | Thin path: key readers read the estate's five sources that are no package lock | none observed |
+| 69.5 | Thin path: the join gives the estate's answer on its five pins | none observed |
+| 70.1 | Release Keep's gates run on the folder | none observed |
+| 70.2 | The wheel is rehearsed by hand on a copy of this repository | none observed |
+| 70.3 | Release Keep is published | none observed |
 
 ## Quality Gates
 
