@@ -27,7 +27,7 @@ It sees only module-level `def`s named `*_findings` / `*_staleness` /
 through a helper, `functools.partial` or an attribute, or bound with `lambda`,
 escapes it.
 
-`ticket_trace_attention` (doctor Story 83.11, DOCTOR-CAP-105, BMAD v7 move) is
+`ticket_trace_attention` (doctor Story 83.11, DOCTOR-CAP-105) is
 the probe that proved the point: it returns one watch line, or `None`, instead
 of a list of findings, so it is named `*_attention`, and the check above did
 not see it until that suffix joined the list. Unstubbed it ran the faked
@@ -110,7 +110,7 @@ def test_probes_tuple_names_every_probe_main_calls():
     extra = sorted(set(_PROBES) - set(found))
     assert not missing and not extra, (
         "_PROBES is out of step with fleet_picture.main(): "
-        f"missing {missing} (stub them here), extra {extra} (main() no longer calls them)"
+        f"missing {missing} (stub them here), extra {extra} (main() does not call them)"
     )
     repeated = sorted({name for name in _PROBES if _PROBES.count(name) > 1})
     assert not repeated, f"_PROBES lists {repeated} more than once"

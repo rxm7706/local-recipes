@@ -1,10 +1,10 @@
-# meta.yaml Reference (Legacy Format)
+# meta.yaml Reference (v0 Format)
 
 Complete reference for the conda-build recipe format.
 
 ## Overview
 
-The `meta.yaml` format is the legacy recipe format using:
+The `meta.yaml` format is the v0 recipe format, conda-build's, using:
 - Jinja2 templating with `{{ }}` syntax
 - Comment-based selectors `# [platform]`
 - Section-based structure

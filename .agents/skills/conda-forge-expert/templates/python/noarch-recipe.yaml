@@ -11,7 +11,7 @@ context:
 package:
   # Write the distribution name literally (already lowercase, hyphens). This
   # is the 2026 grayskull / conda-forge convention — `context.name` and
-  # `${{ name | lower }}` substitution are no longer used.
+  # `${{ name | lower }}` substitution are not used.
   name: REPLACE_NAME
   version: ${{ version }}
 

@@ -126,9 +126,9 @@ def _check_name_matches(row_name: str, repo: str, override: str | None) -> bool:
       4. Unknown repo shape → returns False; caller must pass `--check-name`.
 
     Comparisons are case-insensitive because Azure / GitHub display names
-    occasionally drift in capitalisation. The unknown-repo permissive
-    substring fallback was removed in v8.14.0-patch (post-review) because
-    it risked false-positive matches across unrelated check rows.
+    occasionally drift in capitalisation. An unknown repo gets no permissive
+    substring fallback, because
+    it risks false-positive matches across unrelated check rows.
     """
     if override is not None:
         return row_name.lower() == override.lower()

@@ -421,7 +421,7 @@ class TestPhaseKDispatch:
         )
 
         # Run Phase K and confirm (1) the 403 row was visited despite TTL,
-        # (2) the sentinel was DELETEd from `meta`.
+        # (2) the sentinel is gone from `meta`.
         monkeypatch.setenv("GITHUB_TOKEN", "fake-token-for-eligibility")
         monkeypatch.setenv("PHASE_K_REQUESTS_PER_SECOND", "50.0")
         monkeypatch.delenv("PHASE_K_AGGRESSIVE", raising=False)

@@ -83,7 +83,7 @@ def _nonempty_file(path: Path) -> bool:
 
 
 def source_path(data_dir: Path, kind: str) -> Path | None:
-    """The cache a reader of ``kind`` uses: the split cache, else the legacy one."""
+    """The cache a reader of ``kind`` uses: the split cache, else the combined one."""
     split = split_cache_path(data_dir, kind)
     if _nonempty_file(split):
         return split
@@ -104,7 +104,7 @@ def record_key(member_name: str, kind: str) -> str | None:
 
     Split layout: the top directory is ``conda-forge-bot-data-<kind>-<ref>``
     and the five one-character shard directories come right before the file.
-    Legacy layout: the second path segment is ``<kind>`` and the shard depth
+    Combined layout: the second path segment is ``<kind>`` and the shard depth
     varies (3 in old fixtures, 5 in the real graph), so every trailing
     one-character directory is dropped.
     """

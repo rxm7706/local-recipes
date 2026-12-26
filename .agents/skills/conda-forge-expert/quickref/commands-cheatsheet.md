@@ -106,7 +106,7 @@ rattler-build build -r recipes/<name>/recipe.yaml \
 rattler-build build -r recipe.yaml --target-platform linux-64
 rattler-build build -r recipe.yaml --target-platform osx-arm64
 
-# Debug — note: --debug flag was removed in v0.61 (Mar 2026); use the dedicated subcommand
+# Debug — v0.61+ has no --debug flag; use the dedicated subcommand
 rattler-build build -r recipe.yaml --render-only   # Render only
 rattler-build build -r recipe.yaml --keep-build    # Keep build dir
 rattler-build debug setup --recipe recipe.yaml     # Prepare the build env, run nothing

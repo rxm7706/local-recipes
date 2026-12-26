@@ -78,7 +78,7 @@ starts with (no fsmonitor hook, no signature lines, every path literal)
 - `deck_history(repo_root: Path, slug: str, *, kind: str = ALL) -> DeckHistory` — every
   version git holds of the deck's outputs of `kind`: each output `HEAD` tracks, read with
   `git log --follow`, then every other version one `git log` over the deck folder names
-  (earlier dated files, outputs no longer tracked), newest first; outputs with no version
+  (earlier dated files, outputs `HEAD` does not track), newest first; outputs with no version
   are left out. `DeckUsageError` for an unknown slug or a deck outside a git checkout.
   [AST:src/pyforge/herald/history.py:L259]
 - `resolve_commit(top: Path, commit: str) -> str` — `commit`'s full sha, or

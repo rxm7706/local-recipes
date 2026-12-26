@@ -6,7 +6,7 @@ Ready-to-use templates for conda-forge recipes across all supported languages.
 
 Each language folder contains:
 - `recipe.yaml` - Modern v1 format (rattler-build)
-- `meta.yaml` - Legacy format (conda-build)
+- `meta.yaml` - v0 format (conda-build)
 - Language-specific build scripts when needed
 
 ## Available Templates

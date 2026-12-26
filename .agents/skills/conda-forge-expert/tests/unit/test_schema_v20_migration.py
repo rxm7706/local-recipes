@@ -77,7 +77,7 @@ class TestSchemaV20Migration:
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
 
-        # packages no longer has pypi_only rows
+        # packages has no pypi_only rows
         leftover = conn.execute(
             "SELECT COUNT(*) FROM packages WHERE relationship = 'pypi_only'"
         ).fetchone()[0]

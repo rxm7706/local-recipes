@@ -13,7 +13,7 @@ skipped for a deck with no `facts.yaml` [AST:src/pyforge/herald/sync_all.py:L200
 **derive** runs `deck-trio <slug> --deck` when the deck has a poster under
 `project/`, then the deck's exporter [AST:src/pyforge/herald/sync_all.py:L240]. With
 `pyforge.herald.deck_refresh` on (spec-pyforge-herald:CAP-66), derive runs only the
-stale steps -- a derived file whose `<file>.stamp.json` no longer records its inputs'
+stale steps -- a derived file whose `<file>.stamp.json` does not record its inputs'
 hashes and the tool versions -- so a second run on unchanged inputs writes nothing and
 re-exports no pptx; off, every step runs on every run (`--force`)
 [SRC:src/pyforge/herald/sync_all.py:L18-L29]. It prints one line per deck,
@@ -67,7 +67,7 @@ deck's named prototypes), `marp` (`src/marp/*.md` and the standalone `src/marp/*
 and `pptx` (`src/pptx/*.pptx`); stamps (`*.stamp.json`) are not outputs
 [SRC:src/pyforge/herald/history.py:L8-L13]. The listing follows a rename while the file
 stays the same output, gathers every earlier dated file (`<stem>-YYYY-MM-DD.<ext>`) of one
-folder, stem and extension into one output, and lists an output the deck no longer tracks
+folder, stem and extension into one output, and lists an output the deck does not track
 with `tracked: false`; each version is a commit's short and full sha, its date
 (`YYYY-MM-DD`), its subject and the output's path at that commit, and a commit that
 deleted the file is not a version [SRC:src/pyforge/herald/history.py:L14-L23]

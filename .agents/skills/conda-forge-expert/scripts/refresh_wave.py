@@ -1327,7 +1327,7 @@ def _render_check(
     if rc == 0:
         rec["render"] = {"status": "ok"}
         if log_dir is not None:
-            (log_dir / log_name).unlink(missing_ok=True)  # an older failure no longer holds
+            (log_dir / log_name).unlink(missing_ok=True)  # drop the log of an older failure
         return True
     output = out + "\n" + err
     rec["render"] = {"status": "failed", "returncode": rc, "log": _write_log(log_dir, log_name, output, rec)}

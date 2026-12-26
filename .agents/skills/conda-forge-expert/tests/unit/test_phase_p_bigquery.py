@@ -128,7 +128,7 @@ class TestPhaseP_CostGuardrails:
         )
         # The v8.1.0 SQL form had `TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL ... DAY)`.
         # Reject only the specific SQL fragment so docstrings can mention the
-        # legacy form as historical context.
+        # v8.1.0 form as historical context.
         assert "TIMESTAMP_SUB(CURRENT_TIMESTAMP()" not in src, (
             "v8.1.0's TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL ...) SQL must not survive"
         )

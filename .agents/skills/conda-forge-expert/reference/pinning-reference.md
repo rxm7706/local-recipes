@@ -488,8 +488,8 @@ MACOSX_SDK_VERSION:
 ```
 
 **CUDA.** The active variants are the pinning's `cuda_compiler_version` list; do
-not copy it into a recipe. CUDA 11.8 was removed Jun 2025, and the old opt-back
-through `.ci_support/migrations/cuda118.yaml` no longer works.
+not copy it into a recipe. CUDA 11.8 left the matrix in Jun 2025, and the opt-back
+through `.ci_support/migrations/cuda118.yaml` does not work.
 
 **Minimum GPU architecture** (optional): add `cuda_arch_version` to
 `recipe/conda_build_config.yaml` and `cuda-arch ${{ cuda_arch_version }}.*` to the
@@ -514,7 +514,7 @@ This repository's `.ci_support/` holds these variant configs:
 | `win64.yaml` | win-64 | Windows x86_64 |
 | `local_testing_overrides.yaml` | linux, osx | `c_stdlib_version` values for local builds, not for CI |
 
-`linux64.yaml` and `linux_aarch64.yaml` no longer pin a Python or a `python_min` (May 2026 upstream change). A recipe at the default floor declares no `python_min`: conda-forge-pinning supplies it (SKILL.md § Python Version Policy rule 6).
+`linux64.yaml` and `linux_aarch64.yaml` pin no Python and no `python_min`. A recipe at the default floor declares no `python_min`: conda-forge-pinning supplies it (SKILL.md § Python Version Policy rule 6).
 
 ### NVIDIA Tegra (ARM aarch64 SOC)
 

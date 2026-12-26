@@ -56,7 +56,7 @@ scope:
     machine.py are the modules cli.py resolves for init, initrepo and
     validate-fast; init reads docs/governance/machine-readiness.yaml
     (profiles desktop, container, pod, ocp, nkp; --profile, --class, --deep,
-    --list, --repo; exits 0/1/2/3), and validate-fast and initrepo no longer
+    --list, --repo; exits 0/1/2/3), and validate-fast and initrepo do not
     require podman.
     Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
     the description says "Do not use to author station personas; the persona

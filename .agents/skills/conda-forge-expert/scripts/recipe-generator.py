@@ -79,8 +79,7 @@ def _pypi_to_conda_name(pypi_name: str) -> str:
     return pypi_name
 
 
-# Provenance: Decided/Ambiguous contract ported from OT-FT-CDO/auto-recipe@8b53eda
-# src/auto_recipe/decisions/base.py (operator-owned org). Stdlib only.
+# The Decided/Ambiguous contract. Stdlib only.
 @dataclass(frozen=True)
 class Decided:
     value: str
@@ -294,9 +293,9 @@ def _decide_build_backend(
 # python_requires.
 #
 # READ, don't hardcode: the floor MOVES (3.9 dropped Aug 2025, 3.10 dropped
-# 2026-09-02). This module used to hardcode "3.10" here AND in five literal
-# comparisons below, so when the floor moved the generator kept emitting recipes
-# pinned to a Python conda-forge no longer builds. The literal below is now only
+# 2026-09-02). A floor hardcoded here or in a literal comparison below keeps
+# the generator emitting recipes, after the floor moves,
+# pinned to a Python conda-forge does not build. The literal below is only
 # the offline fallback, mirroring recipe_optimizer.py's SEL-004 reader.
 _DEFAULT_CONDA_FORGE_PYTHON_FLOOR = "3.11"
 _PINNING_PYTHON_MIN_RE = re.compile(
@@ -1162,7 +1161,7 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
     # /packages/86/8c/3d6c.../foo-1.0.tar.gz). That hash path changes on
     # re-upload and bypasses a JFrog Artifactory PyPI remote proxy.
     # Store the predictable files.pythonhosted.org/packages/source/ URL
-    # instead (pypi.org/packages/source/ is the legacy host). See
+    # instead (never pypi.org/packages/source/). See
     # docs/explanation/enterprise-deployment.md §3 for the proxy rationale.
     pkg_name = info["name"]
     first_letter = pkg_name[0].lower()
@@ -1260,7 +1259,7 @@ def fetch_pypi_info(package_name: str, version: Optional[str] = None) -> Package
         if build_system_requires:
             build_backend = determine_build_backend(build_system_requires)
     if build_backend == "setuptools":
-        # Fallback: check classifiers + requires_dist heuristic (legacy path).
+        # Fallback: check classifiers + requires_dist heuristic.
         build_backend = determine_build_backend(requires_dist)
     # Maturin override via classifier (G1 disambiguation): if Rust classifier
     # is present but build_backend didn't match maturin from requires, force it.
@@ -2506,7 +2505,7 @@ def generate_npm_recipe_yaml(
 
     Why the per-platform inline pattern:
 
-    - The legacy "noarch:generic + standalone build.sh + tee Windows shim"
+    - The "noarch:generic + standalone build.sh + tee Windows shim"
       pattern fails on current staged-recipes CI: rattler-build's symlink
       portability check rejects the ``bin/<cmd>`` symlink that npm install
       --global creates on Unix; and the Windows leg of CI runs no build

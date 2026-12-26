@@ -130,6 +130,6 @@ def test_allowlist_subset_of_drifted() -> None:
     drifted_names = {name for name, _ in _scan_recipes_for_redundant_python_min(floor)}
     stale = sorted(_WAVE_C_ALLOWLIST - drifted_names)
     assert not stale, (
-        f"Wave C allowlist has stale entries (no longer drifted): {stale}. "
+        f"Wave C allowlist has stale entries (not drifted): {stale}. "
         f"Remove them from `_WAVE_C_ALLOWLIST` in {__file__}."
     )

@@ -1704,7 +1704,7 @@ def phase_b6_yanked_detection(conn: sqlite3.Connection) -> dict:
         # current_repodata. This handles all three transitions in one pass:
         #   - first-time activation (Phase B insert, no prior status)
         #   - re-activation (Phase B.5 row that reappeared in repodata)
-        #   - demotion (was 'active', no longer in repodata)
+        #   - demotion (was 'active', absent from repodata)
         # Phase B populates the temp table; if it didn't run we fall back to
         # the lite "has-version → active" rule for partial-pipeline runs.
         have_temp = conn.execute(
@@ -1976,8 +1976,8 @@ def phase_d_pypi_enumeration(conn: sqlite3.Connection) -> dict:
         catalog. Read by the `pypi-only-candidates` CLI via LEFT JOIN to
         `packages.pypi_name`.
 
-    The legacy v19 `INSERT INTO packages ... 'pypi_only'` branch was
-    removed in v20; pypi-only projects live in `pypi_universe`, never in
+    No branch inserts a `'pypi_only'` row into `packages` (schema v20):
+    pypi-only projects live in `pypi_universe`, never in
     `packages`. The v20 schema migration moves any pre-existing
     `relationship='pypi_only'` rows over and DELETEs them from `packages`
     so existing atlases self-heal on next `init_schema`.
@@ -2333,7 +2333,7 @@ def phase_e_enrichment(conn: sqlite3.Connection) -> dict:
         _cfgs.split_cache_path(DATA_DIR, kind).is_file() for kind in _cfgs.KINDS
     ):
         legacy.unlink()
-        print(f"  removed the superseded {legacy.name}")
+        print(f"  removed the pre-split {legacy.name}")
 
     node_source = _cfgs.source_path(DATA_DIR, "node_attrs")
     if node_source is None:
@@ -2717,7 +2717,7 @@ def _anaconda_api_base() -> str:
 
     Priority:
       1. ANACONDA_API_BASE_URL env var (project convention)
-      2. ANACONDA_API_BASE        env var (legacy, used by detail_conda_forge_atlas.py)
+      2. ANACONDA_API_BASE        env var (the one detail_conda_forge_atlas.py reads)
       3. https://api.anaconda.org
 
     Air-gapped enterprise users can point this at a JFrog Artifactory or
@@ -3492,7 +3492,7 @@ def _phase_f_via_s3(
     # from a later sweep (INSERT OR REPLACE alone only refreshes keys
     # observed in the current run; DELETE FROM ... WHERE conda_name IN
     # the eligible set wipes any prior (platform/python) entries that
-    # no longer appear, so the breakdown table reflects the latest sweep).
+    # this sweep lacks, so the breakdown table reflects the latest sweep).
     eligible_list = list(eligible_names)
     # Chunk by SQLite's 999-host-parameter limit (use 500 for headroom).
     chunk_size = 500
@@ -3655,7 +3655,7 @@ def phase_f_downloads(conn: sqlite3.Connection) -> dict:
       - S3_PARQUET_BASE_URL    : enterprise mirror for the parquet bucket
       - ANACONDA_API_BASE_URL  : enterprise mirror for api.anaconda.org
                                  (e.g. a JFrog generic-HTTP remote). Falls
-                                 back to ANACONDA_API_BASE (legacy) then
+                                 back to ANACONDA_API_BASE then
                                  the public host.
 
     Every populated row carries a non-NULL `downloads_source` discriminator
@@ -5137,7 +5137,7 @@ def phase_k_vcs_versions(conn: sqlite3.Connection) -> dict:
     Auto-skip when no GitHub auth: unauth API is 60 req/hr (too few).
 
     Writes to BOTH the unified `upstream_versions` side table (source =
-    'github'|'gitlab'|'codeberg') and the legacy `github_current_version`
+    'github'|'gitlab'|'codeberg') and the `github_current_version`
     column on packages (for github only; its readers name that column).
 
     Tunables:
@@ -5883,7 +5883,7 @@ _PHASE_L_RESOLVERS = {
 #     scrapers; 2 workers each is plenty.
 #   - npm and nuget are CDN-backed and tolerate moderate concurrency.
 # Override per-registry via PHASE_L_CONCURRENCY_<SOURCE> (uppercase).
-# PHASE_L_CONCURRENCY remains as a legacy global override that caps every
+# PHASE_L_CONCURRENCY is a global override that caps every
 # source uniformly (e.g. PHASE_L_CONCURRENCY=1 forces fully serial).
 _PHASE_L_DEFAULT_CONCURRENCY: dict[str, int] = {
     "npm":      4,
@@ -5902,7 +5902,7 @@ def _phase_l_concurrency_for(source: str) -> int:
 
     Priority:
       1. PHASE_L_CONCURRENCY_<SOURCE>  (per-source override, takes precedence)
-      2. PHASE_L_CONCURRENCY           (legacy global; applied uniformly)
+      2. PHASE_L_CONCURRENCY           (global; applied uniformly)
       3. _PHASE_L_DEFAULT_CONCURRENCY[source]
     """
     per_source = os.environ.get(f"PHASE_L_CONCURRENCY_{source.upper()}")
@@ -5942,7 +5942,7 @@ def phase_l_extra_registries(conn: sqlite3.Connection) -> dict:
     Tunables:
       - PHASE_L_DISABLED              : "1" to skip
       - PHASE_L_TTL_DAYS              : default 7
-      - PHASE_L_CONCURRENCY           : legacy global; caps every registry
+      - PHASE_L_CONCURRENCY           : global; caps every registry
                                         uniformly when set (e.g. =1 forces
                                         fully serial). Defaults to per-source
                                         values when unset.
@@ -6069,7 +6069,7 @@ def phase_l_extra_registries(conn: sqlite3.Connection) -> dict:
         return (conda_name, source, version, err, public_url)
 
     # One ThreadPoolExecutor per registry, processed sequentially. Each pool
-    # uses the per-registry concurrency cap. When the legacy
+    # uses the per-registry concurrency cap. When the global
     # PHASE_L_CONCURRENCY=1 is set everything degrades to fully serial.
     for source, source_work in work_by_source.items():
         if not source_work:

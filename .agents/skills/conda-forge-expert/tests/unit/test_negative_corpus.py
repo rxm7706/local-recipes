@@ -104,7 +104,7 @@ class TestNegativeCorpusDefects:
         optimizer = _load_optimizer(load_module)
         lc = _load_license_checker()
         assert _corpus_is_rejected(fixture_path, optimizer, lc), (
-            f"{fixture_path.name} is no longer rejected — a check may have regressed"
+            f"{fixture_path.name} is not rejected — a check may have regressed"
         )
 
     def test_mutation_analyze_noarch_python_test_matrix_disables_test_002(

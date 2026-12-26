@@ -7,7 +7,7 @@ full chain in dependency order, surfaces progress, and accepts a
 
 What it does (in order):
   1. mapping cache       — PyPI ↔ conda name mapping (parselmouth → pypi_conda_map.json)
-  2. CVE DB              — OSV.dev legacy DB (used by scan_for_vulnerabilities)
+  2. CVE DB              — OSV.dev DB (used by scan_for_vulnerabilities)
   3. vdb (multi-source)  — AppThreat vdb (~2.5 GB; used by Phase G + scan-project --vdb)
   4. conda_forge_atlas    — conda repodata + feedstock-outputs + parselmouth + PyPI Simple
   5. conda_forge_atlas Phase E — the bot's graph: conda-forge-bot-data-* (four tarballs, ~50 MB)
@@ -165,8 +165,8 @@ _DEFAULT_TIMEOUTS: dict[str, int] = {
                                # + N~14 + H~12 + others. v8.22.0 SPLIT this step
                                # into 4 sub-steps (core / F / K / N) so each gets
                                # its own ✓/✗ + per-step timeout. Setting
-                               # BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT explicitly RESTORES
-                               # the legacy single-subprocess behavior — that's
+                               # BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT explicitly SELECTS
+                               # the single-subprocess behavior — that's
                                # the operator escape hatch when the split
                                # surfaces unexpected behavior.
     "conda_forge_atlas_core": 1800,  # v8.22.0 — all phases EXCEPT F/K/N (B/B.5/B.6/C/
@@ -657,7 +657,7 @@ def _run_conda_forge_atlas_subprocess(
 
     v8.22.0 helper for the 4-sub-step orchestrator. Builds the command
     list and forwards to `_run` so banner output + timing + ✓/✗
-    rendering stay identical to the legacy single-step path.
+    rendering stay identical to the single-step path.
     """
     cmd = ["pixi", "run", "-e", "cfe", "build-conda-forge-atlas"]
     if only_phases and skip_phases:
@@ -803,7 +803,7 @@ def main() -> int:
     parser.add_argument("--no-conda-forge-atlas", action="store_true", dest="no_conda_forge_atlas",
                         help="Skip the conda_forge_atlas rebuild")
     parser.add_argument("--no-cve-db", action="store_true", dest="no_cve_db",
-                        help="Skip the legacy OSV.dev CVE DB refresh")
+                        help="Skip the OSV.dev CVE DB refresh")
     parser.add_argument("--no-mapping", action="store_true", dest="no_mapping",
                         help="Skip the parselmouth name-mapping refresh")
     parser.add_argument("--gh", action="store_true",
@@ -901,9 +901,9 @@ def main() -> int:
                   dry_run=args.dry_run, timeout=_timeout_for("mapping_cache"))
         results.append(("mapping-cache", ok))
 
-    # Step 2 — legacy OSV CVE DB
+    # Step 2 — OSV CVE DB
     if not args.no_cve_db:
-        ok = _run("Refresh OSV.dev CVE DB (legacy, used by scan_for_vulnerabilities)",
+        ok = _run("Refresh OSV.dev CVE DB (used by scan_for_vulnerabilities)",
                   ["pixi", "run", "-e", "cfe", "update-cve-db"],
                   dry_run=args.dry_run, timeout=_timeout_for("cve_db"))
         results.append(("cve-db", ok))
@@ -972,7 +972,7 @@ def main() -> int:
             phase_h = args.phase_h_source
 
         # Phase N runs only when --gh is set OR a profile already enabled
-        # PHASE_N_ENABLED in env. The legacy Step 6 below skips its own
+        # PHASE_N_ENABLED in env. Step 6 below skips its own
         # invocation when Phase N already ran inside Step 4 — under the
         # split, Phase N is sub-step 4 here, so Step 6 will always see
         # `phase_n_ran_in_step4=True` and short-circuit.

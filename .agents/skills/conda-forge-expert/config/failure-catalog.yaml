@@ -4,7 +4,7 @@
 # "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —
 # regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.
 schema_version: 1
-source_sha256: "1cbb3c9146093e3314acd812c658572a67d976a15caaab7b38ce1fd2776a1ecc"
+source_sha256: "96620d7430c7e35b1dfa2fd3d027416277b12388b470d68db636a4fbbb6f0c81"
 rows:
   - id: G1
     title: "Don't rely on env vars carrying across `script:` list entries — older rattler-build ran each entry in its own shell"
@@ -617,7 +617,7 @@ rows:
       - "is there a newer **version** of the dep?"
     enforced_by: null
   - id: G81
-    title: "conda-forge ships pnpm 11, which no longer reads `package.json`'s `pnpm` field — a lockfile made under pnpm <11 fails `--frozen-lockfile` with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`; pin `pnpm <11`"
+    title: "conda-forge ships pnpm 11, which does not read `package.json`'s `pnpm` field — a lockfile made under pnpm <11 fails `--frozen-lockfile` with `ERR_PNPM_LOCKFILE_CONFIG_MISMATCH`; pin `pnpm <11`"
     symptom_signature:
       - "pnpm install --frozen-lockfile"
       - "pnpm"

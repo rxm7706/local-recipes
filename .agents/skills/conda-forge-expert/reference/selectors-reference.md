@@ -86,7 +86,7 @@ build:
 
 > ⚠ **`py < N` is a meta.yaml v0 selector and is silently ignored in v1 recipe.yaml.** rattler-build does not auto-inject the integer `py` variable from the `python` variant string in conda-forge staged-recipes / local builds; the condition evaluates against an undefined symbol and never fires. Use `match(python, "<3.X")` instead. Verified empirically in cocoindex PR #33231 (May 2026). The conda-forge build matrix already starts at the pinning's `python_min`, so a skip below it is a no-op anyway.
 
-## meta.yaml Selectors (Legacy Format)
+## meta.yaml Selectors (v0 Format)
 
 ### Basic Syntax
 
@@ -183,7 +183,7 @@ requirements:
         - cross-python_${{ host_platform }}
 ```
 
-Legacy format:
+v0 format:
 ```yaml
 requirements:
   build:

@@ -50,7 +50,7 @@ Documented limits worth memorizing:
 | `luarocks.org` | HTML scraper; small-volume | 2 workers |
 
 Every phase concurrency knob is overridable via env vars. The convention
-is `PHASE_<ID>_CONCURRENCY` for the legacy global, plus per-host
+is `PHASE_<ID>_CONCURRENCY` for the global cap, plus per-host
 overrides where relevant (e.g. `PHASE_L_CONCURRENCY_<SOURCE>`).
 
 **v8.20.0 — sustained-rate scheduler as the canonical pattern when the
@@ -194,7 +194,7 @@ which immediately tripped crates.io's 1 req/sec limit and rubygems.org's
 
 **Rule:** any phase that fans out to multiple hosts must process them
 sequentially across hosts, with a per-host concurrency cap reflecting
-that host's documented limit. The legacy global env var should still
+that host's documented limit. The global env var should still
 cap *all* hosts uniformly (so `PHASE_L_CONCURRENCY=1` forces fully
 serial), and per-host overrides take precedence.
 
@@ -422,7 +422,7 @@ Hosts with resolvers as of v7.8.0:
 - `RUBYGEMS_BASE_URL`
 - `MAVEN_BASE_URL`
 - `NUGET_BASE_URL`
-- `ANACONDA_API_BASE_URL` (legacy alias `ANACONDA_API_BASE`)
+- `ANACONDA_API_BASE_URL` (`ANACONDA_API_BASE` is read when it is unset)
 - `S3_PARQUET_BASE_URL`
 
 **Rule:** if you're adding a new resolver, add it to `_http.py`, give
@@ -784,7 +784,7 @@ around N phases produces a single boolean exit code while
 individual phase durations vary by 100×, the wrapper's "did it
 succeed" semantics are degenerate. Raise the timeout once to stop
 the symptom (v8.16.6-class mitigation buys time), then split the
-wrapper (v8.22.0-class structural fix). **Always keep a legacy
+wrapper (v8.22.0-class structural fix). **Always keep an
 escape hatch** (`BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT=14400` restores the
 v8.16.6 single-subprocess behavior) for operators with log-scrapers
 or monitors keyed on the old single-row summary shape. The escape

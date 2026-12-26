@@ -728,7 +728,7 @@ class TestFetchToFileResumable:
                 raise urllib.error.HTTPError(
                     req.full_url, 416, "Range Not Satisfiable", req.headers, None
                 )
-            # Second call: no Range header (stale .part was deleted)
+            # Second call: no Range header (the stale .part is gone)
             assert req.headers.get("Range") is None
             return _FakeResponse(200, full_body)
 

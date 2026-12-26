@@ -259,7 +259,7 @@ names what holds this page.
 - F-recipe-25. `files: []` packages nothing (RF:773-793). `post_process`, `prefix_detection`, `always_include_files`, `always_copy_files`, `merge_build_and_host_envs`, `variant.{use_keys,ignore_keys,down_prioritize_variant}` are build keys.
 - F-recipe-26. `overlinking_behavior` and `overdepending_behavior` default to `ignore` in source (stage1/build.rs:677-682) and docs (build_options.md:290-293). SCHEMA:1471 says `error`. The source wins. `ignore` and `error` are the only values; `warn` fails the parse **[run]**.
 - F-recipe-27. `python.version_independent` makes the output `noarch: python` per subdir and drops run exports from `python`; `cpython >=X` comes from the run export of `python-abi3` in host, so an abi3 recipe with no `python-abi3` gets no Python floor (resolved_dependencies.rs:853-865). `python-abi3 ${{ python_min }}.*` belongs in host (snippets/recipes/py-rattler.yaml:28).
-- F-recipe-28. `build.flags` no longer needs `--v3` (v0.78.0; v3.md:46). RF:485-488 still says it does and is stale. `requirements.extras` is accepted without `--v3` **[run]**; consuming `pkg[extras=[x]]`, `flags=[..]` or `when=".."` needs `--v3`, which is beta and not for shared channels (v3.md:3-23).
+- F-recipe-28. `build.flags` needs no `--v3` (v0.78.0; v3.md:46). RF:485-488 still says it does and is stale. `requirements.extras` is accepted without `--v3` **[run]**; consuming `pkg[extras=[x]]`, `flags=[..]` or `when=".."` needs `--v3`, which is beta and not for shared channels (v3.md:3-23).
 - F-recipe-29. SCHEMA:395-411 allows only literal `generic`/`python` for `noarch`; the parser also accepts `${{ "python" if x }}` (PARSER/build.rs:156-160). Editors may red a valid recipe.
 - F-recipe-30. `$schema` is an accepted top-level key in single-output recipes (PARSER/mod.rs:258-270). The multi-output key list (output_parser.rs:124-139) does not include it, though SCHEMA ComplexRecipe does.
 
@@ -299,7 +299,7 @@ names what holds this page.
 #### Command line
 
 - **F-cli-1.** The subcommands are `build`, `publish`, `test`, `rebuild`, `upload`, `completion`, `generate-recipe`, `auth`, `debug`, `package`, `bump-recipe`, `migrate-recipe`. There is no `lint`, `render` or `convert` (`U/src/opt.rs:58-116`). **[run]**
-- **F-cli-2.** `debug` requires a subcommand: `setup`, `shell`, `host-add`, `build-add`, `workdir`, `run`, `create-patch` (`U/src/opt.rs:125`). The old `--debug` flag was removed in 0.61.0, and `debug -r <file>` is an error: `debug setup --recipe <file>` prepares the build, `debug run` runs it. `create-patch` works on url and git sources, not on `path:` ones. **[run]**
+- **F-cli-2.** `debug` requires a subcommand: `setup`, `shell`, `host-add`, `build-add`, `workdir`, `run`, `create-patch` (`U/src/opt.rs:125`). There is no `--debug` flag from 0.61.0 on, and `debug -r <file>` is an error: `debug setup --recipe <file>` prepares the build, `debug run` runs it. `create-patch` works on url and git sources, not on `path:` ones. **[run]**
 - **F-cli-3.** `migrate-recipe` converts the deprecated top-level `cache:` key to `staging` outputs. It does not convert `meta.yaml`; `conda-recipe-manager convert` does **[run]**. A recipe that still has `cache:` now stops the build with an error that names this command (`U/src/lib.rs:293-300`).
 - **F-cli-4.** `--no-test` is hidden and deprecated in favour of `--test skip|native|native-and-emulated`; the default is `native-and-emulated`. 0.81.0 still accepts `--no-test` and prints no warning **[run]** (`U/src/opt.rs:747-749`, `U/crates/rattler_build_core/src/tool_configuration.rs:55-63`).
 - **F-cli-5.** `generate-recipe pypi|cran|cpan` print to stdout unless `-w` is given (`pypi.rs:1104`, `cran.rs:1191`, `cpan.rs:678`). `luarocks` prints when `--write-to` equals `.`; any other value writes `<name>/recipe.yaml` in the current directory, and the value is not used as a path (`luarocks/mod.rs:225`). A PyPI version is `--version`, never `name==x`, which ends in a 404; `cran` takes no version **[run]**.
@@ -337,13 +337,13 @@ names what holds this page.
 |---|---|---|
 | `--debug` flag removed | 0.61.0 | release notes |
 | `--env-isolation`, default `strict` | 0.62.0 | release notes |
-| Multi-output no longer picks up `build.sh`/`build.bat`; `staging` outputs stable | 0.63.0 | release notes |
+| Multi-output does not pick up `build.sh`/`build.bat`; `staging` outputs stable | 0.63.0 | release notes |
 | V3 packages behind `--v3` | 0.64.0 | release notes |
 | Default config discovery | 0.69.0 | release notes |
-| pixi config files no longer read; shared rattler config | 0.74.0 | release notes, `config.rs:71` |
+| pixi config files not read; shared rattler config | 0.74.0 | release notes, `config.rs:71` |
 | `files: []` packages nothing; malformed `skip` errors; `PATHS_JSON`/`INDEX_JSON` at test time | 0.76.0 (breaking) | release notes |
 | `--parallel-builds`, `--continue-on-failure=skip-dependents`, `cran --tree` behaviour change | 0.77.0 (behaviour change) | release notes |
-| `build.flags` no longer needs `--v3` | 0.78.0 | `U/CHANGELOG.md:230` |
+| `build.flags` needs no `--v3` | 0.78.0 | `U/CHANGELOG.md:230` |
 | `cran --staged-recipes`; generators emit `schema_version: 1` | 0.79.0 | release notes |
 | `--render-only` honours `--skip-existing`; `package attest` | 0.80.2 | release notes |
 | Source key `attestation` renamed `attestations`; no `--experimental` needed | 0.81.0 (breaking for experimental users) | release notes, `parser/source.rs:547` |
@@ -750,7 +750,7 @@ Still open, the operator's to decide:
    for `python_min`. While they stand, a wrapper that passed a recipe's `variants.yaml` last would pin the Linux
    sysroot on win-64 and osx-arm64 too.
 3. Whether this estate keeps "we submit no non-OSI package" as its own rule. conda-forge's docs do not ask for OSI
-   approval (F-cf-40), and the skill no longer says they do.
+   approval (F-cf-40), and the skill does not say they do.
 
 Still open, facts nobody has established:
 

@@ -908,7 +908,7 @@ A dependency of `kedro`, on by default (`kedro_telemetry/plugin.py`).
 ### 4.1 kedro-mcp
 
 **conda-forge's `kedro-mcp` 0.1.2 does not start.** `kedro_mcp/server.py` imports `fastmcp.prompts.prompt`, a module
-that `fastmcp` 3.2 and newer no longer have. The package asks only for `fastmcp >=0.3`, so a fresh solve brings 4.2.11,
+that `fastmcp` 3.2 and newer do not have. The package asks only for `fastmcp >=0.3`, so a fresh solve brings 4.2.11,
 and both `import kedro_mcp.server` and the `kedro-mcp` command stop with
 `ModuleNotFoundError: No module named 'fastmcp.prompts.prompt'` [obs]. `uvx kedro-mcp@latest`, the command upstream
 documents, resolves the same way and should fail too [inferred]. No upstream issue was found, and the repository's last
@@ -1511,7 +1511,7 @@ Only for a project or a memory that is older than section 0.1. Everything else o
 | `kedro-docker` to 0.7 | New multi-stage Dockerfile with `uv`; delete the old file to get it |
 | `duckdb` 1.x to 2.x | `fetch_arrow_table` and `fetch_record_batch` left the connection object (section 6.1). Opening a 2.x file with 1.x is unverified |
 
-Old names that no longer exist: `CSVDataSet` and every other `…DataSet` spelling, `kedro.extras.datasets.*`,
+Old names that do not exist: `CSVDataSet` and every other `…DataSet` spelling, `kedro.extras.datasets.*`,
 `geopandas.GeoJSONDataset` (now `geopandas.GenericDataset`), and file handling in `ibis.TableDataset` (now
 `ibis.FileDataset`). Extras use a hyphen, not a dot: `pandas-parquetdataset`.
 

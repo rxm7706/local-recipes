@@ -141,8 +141,8 @@ class TestDownloadArtifact:
 
     def test_size_none_still_verifies_zip(self, tmp_path, monkeypatch):
         """When Azure didn't declare a size, we still verify ZIP
-        integrity (the gate is no longer size-based, so size: None is
-        no longer a verification bypass).
+        integrity (the gate is not size-based, so size: None is
+        not a verification bypass).
         """
         body = _valid_zip_bytes()
         monkeypatch.setattr(pra, "fetch_to_file_resumable", _fake_fetch_factory(body))
