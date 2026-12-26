@@ -344,6 +344,10 @@ to confirm no duplicate is being created.
 
 #### Assumptions
 
+1. This review treats the marshal-specific PRD/architecture (`prd-pyforge-marshal-2026-07-25/`,
+   `architecture-pyforge-marshal-2026-07-25/`) as the system-level source of truth for
+   pyforge-marshal, not the umbrella `PRD.md`/`architecture.md` at the planning folder root
+   (which cover the whole 5-part `local-recipes` rebuild and predate the per-project split).
 2. NFR-14's numeric targets (`<10s`, `≤60s`) are carried as stated assumptions, not independently
    re-measured in this pass.
 3. `test_stack_type` was auto-detected as `backend`; no manual override was supplied.

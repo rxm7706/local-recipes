@@ -2,7 +2,7 @@
 
 Companion to the initiative ticket (spec: marshal-token-economy). One row per layer; each attacks a
 different sink and they compose because they operate at different points of the pipeline.
-
+Per-harness availability and binding currency: see spec-pyforge-marshal:MARSHL-CAP-197 (Story 46.10).
 
 ## Layer matrix
 

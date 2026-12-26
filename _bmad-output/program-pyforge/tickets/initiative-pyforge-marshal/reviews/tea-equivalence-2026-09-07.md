@@ -1,7 +1,9 @@
 # TEA Equivalence Report — Story 31.1 (2026-09-07)
 
 **Contract:** `spec-bmad-suite-lifecycle` CAP-4 / AD-5, AD-9, AD-10; `spec-bmad-611-era-alignment`
-CAP-13.
+CAP-13. Verifies whether TEA's test-design workflow (system-level) can replace
+`_bmad/scripts/bmad_tea_playwright.py`'s mechanically-generated `test-architecture.md` for each of
+the 8 PyForge stations, per Story 31.1's own Given/When/Then.
 
 ## Procedure
 
@@ -89,8 +91,13 @@ own convention requires (not a silent skip).
 
 ## Disposition of TEA's new documents
 
-They are informational additions alongside `test-architecture.md`, not a replacement for it — Story 31.2 (generator
-retirement) is refused for all 8 stations per this report (see that story's own spec).
+TEA's outputs are real, grounded, and useful in their own right (a risk register + QA coverage
+plan is complementary content the mechanical generator never produced) — they are **kept**, not
+discarded, at their own default paths in the planning folder:
+`{test-design-architecture,test-design-qa}.md`, `test-design/<slug>-handoff.md`, and the
+workflow's own `test-design-progress-system.md` checkpoint. They are informational additions
+alongside `test-architecture.md`, not a replacement for it — Story 31.2 (generator retirement)
+is refused for all 8 stations per this report (see that story's own spec).
 
 ## Observations (disclosed, not fixed in this story)
 

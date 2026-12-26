@@ -13,6 +13,7 @@ binds:
   - FR-1..FR-191  # extended 2026-08-26 from FR-1..FR-65; Part II binds FR-66..FR-127, Part III FR-128..FR-163, Part IV the FR-164..FR-195 record
   - NFR-1..NFR-14
 sources:
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/brief-pyforge-marshal-2026-07-25/brief-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/market-agent-orchestration-research-2026-07-25/market-agent-orchestration-research-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/domain-agent-portability-and-governance-research-2026-07-25/domain-agent-portability-and-governance-research-2026-07-25.md
@@ -148,8 +149,9 @@ graph TD
 
 - **Binds:** FR-1, FR-2, FR-3, FR-4, FR-6, FR-7, FR-255 (target (e)), C-3, C-4
 - **Prevents:** cross-project state bleed, and Marshal mutating shared files that other projects or the operator own.
+- **Rule:** Marshal writes only to (a) the loop home, (b) the canonical Tier-3 store reached through the home's backlink, (c) explicitly-named targets among the active project's tracked planning artifacts — **the real path, the station's initiative folder `_bmad-output/program-pyforge/tickets/initiative-<slug>/…`, never a gitignored symlink that leads to it** — and (d) the single declared machine-scoped path for host-and-adapter facts (AD-37).
 
-  Writing through the symlink and then running `git add` on that path fails (`pathspec … is beyond a symbolic link`) or no-ops on the ignore rule — **promotion silently produces nothing, and AD-29's reachability predicate then correctly reports the spec unpromoted forever.** This repository has a documented near-miss on exactly this pair. Marshal resolves the real path itself and never writes a promotion through the symlink. It never writes outside those four, never checks out `main` in a second tree, and never edits another project's artifacts or any shared repo-level file. Active-project marker and planning symlinks are per-home and must always agree; disagreement is a blocking finding.
+  **The promotion target is the real path, named (F-26).** A loop home can hold two paths that both look like "the tracked specs archive": a gitignored **symlink** under `_bmad-output/` and the real folder it leads to. Writing through the symlink and then running `git add` on that path fails (`pathspec … is beyond a symbolic link`) or no-ops on the ignore rule — **promotion silently produces nothing, and AD-29's reachability predicate then correctly reports the spec unpromoted forever.** This repository has a documented near-miss on exactly this pair. Marshal resolves the real path itself and never writes a promotion through the symlink. It never writes outside those four, never checks out `main` in a second tree, and never edits another project's artifacts or any shared repo-level file. Active-project marker and planning symlinks are per-home and must always agree; disagreement is a blocking finding.
 
   **Preserved-work refs are a declared write target.** Beside the four targets above, Marshal writes annotated tags under `refs/tags/preserve/` and `refs/tags/archive/` in the shared repository, and pushes them to `origin` one refspec per tag through AD-81's content gate. It writes no other ref outside the loop home's own branches.
 
@@ -336,7 +338,7 @@ graph TD
 
 - **Binds:** FR-19, FR-26, FR-43, FR-44, FR-45, SM-6, AD-7, AD-8
 - **Prevents:** the same machine state — an absent adapter binary — reading as `warn`/exit 0 in one command and `unevaluable`/non-zero in another, which makes a "portability proven" matrix row true and false at once and makes SM-6 gameable.
-- **Rule:** `core/verdict.py` owns not only the projection but a total classification `classify(finding_code) -> lattice_member`; no module assigns a verdict directly. A command's verdict is the maximum over its emitted findings plus a command-declared floor. The lattice gains no members. **The context lives in the code, never in a second argument.** "Adapter not installed on this host" is **two distinct registered codes**, not one code classified two ways: `MRS-ADP-nnn-probe` classifies `warn` and is emitted only by read-only reporting surfaces declared in the registry (`adapters probe`, `adapters matrix`); `MRS-ADP-nnn-required` classifies `unevaluable` and is emitted everywhere a run depends on the adapter. The conformance matrix distinguishes `not-attempted` (no claim made) from `unavailable` (attempted, host lacks it) from `fail`; **SM-6 counts only `pass`.**
+- **Rule:** `core/verdict.py` owns not only the projection but a total classification `classify(finding_code) -> lattice_member`; no module assigns a verdict directly. A command's verdict is the maximum over its emitted findings plus a command-declared floor. The lattice gains no members. **The context lives in the code, never in a second argument.** "Adapter not installed on this host" is **two distinct registered codes**, not one code classified two ways: `MRS-ADP-nnn-probe` classifies `warn` and is emitted only by read-only reporting surfaces declared in the registry (`adapters probe`, `adapters matrix`); `MRS-ADP-nnn-required` classifies `unevaluable` and is emitted everywhere a run depends on the adapter. Splitting the code keeps `classify` total and keeps the emitting site — which is what actually knows the context — responsible for saying which condition it observed. The conformance matrix distinguishes `not-attempted` (no claim made) from `unavailable` (attempted, host lacks it) from `fail`; **SM-6 counts only `pass`.**
 
 ### AD-32 — Session-authored data is evidence, never a control input
 
@@ -358,7 +360,7 @@ graph TD
 
 - **Binds:** NFR-11, FR-15, FR-28, FR-43, AD-4, AD-18
 - **Prevents:** AD-18's three-point enumeration being falsified by the topology it sits next to. Notifications carry escalation reasons derived from pane content; PR bodies and commit messages are named in NFR-11 as places no credential may appear. Neither is one of AD-18's three points, and AD-18 forbids call-site redaction — so a literal-compliance builder ships the leak.
-- **Rule:** every port whose implementation emits bytes to a **durable or third-party sink** — notification, forge, VCS commit and PR text, and any persisted-record write — is a declared **egress port**. **Process spawn is explicitly carved out**: `HarnessPort` and `ProcessPort` pass argv and an environment to a child process and are **not** egress ports. All egress routes through one serializer that applies the single redactor; egress ports accept only pre-serialized redacted payloads (a `Redacted` wrapper type), and a meta-test asserts no egress adapter accepts a bare string. The egress-port set lives in one code registry; adding a port without classifying it fails the build. **Pane-derived content is redacted at capture**, before it enters `core`, because `core` cannot redact (AD-4). AD-18 is subsumed by this rule.
+- **Rule:** every port whose implementation emits bytes to a **durable or third-party sink** — notification, forge, VCS commit and PR text, and any persisted-record write — is a declared **egress port**. **Process spawn is explicitly carved out**: `HarnessPort` and `ProcessPort` pass argv and an environment to a child process and are **not** egress ports. An agent session **requires** its credentials in that environment: classified egress, the two ports would accept only `Redacted` payloads, so every run would fail to authenticate; classified out without this carve-out, the criterion would be false, the registry's build-failing completeness check meaningless, and NFR-11 would hold an undocumented exemption. The carve-out is justified: a child process is inside Marshal's trust boundary (AD-27) and its argv/environment are not durable — what the child then **writes** is governed by that child's own egress. Credentials still never reach a durable or third-party sink. All egress routes through one serializer that applies the single redactor; egress ports accept only pre-serialized redacted payloads (a `Redacted` wrapper type), and a meta-test asserts no egress adapter accepts a bare string. The egress-port set lives in one code registry; adding a port without classifying it fails the build. **Pane-derived content is redacted at capture**, before it enters `core`, because `core` cannot redact (AD-4). AD-18 is subsumed by this rule.
 
 ### AD-35 — Materialized policy is content-addressed and write-once per run
 
@@ -680,7 +682,10 @@ The supervisor's **inputs** are observation-only — it never asks the session h
 
 **Integrated 2026-08-08.** This was a satellite — *"Satellite: Genesis Installer Architecture"* — from its 2026-08-02
 consolidation until now. It is not a separate sub-product: its decisions are Marshal's own, its requirements
-cite Marshal's own FR sequence, and the name `genesis` is retired.
+cite Marshal's own FR sequence, and the name `genesis` is retired. *(Every BINDING name is the marshal-seed form —
+package `pyforge.marshal.seed` inside the existing `pyforge-marshal` member, CLI `marshal seed <verb>`, state
+`.marshal/seed-state.yml`, templates as package data. Narrative prose in this Part may still call the capability
+"Genesis", its satellite-era name; that word binds nothing.)*
 
 **Namespaces, after integration.** `AD-01`..`AD-15` were already renumbered `AD-51`..`AD-65`
 in the 2026-08-02 pass, continuing this document's own sequence past `AD-50` — unchanged
@@ -724,6 +729,7 @@ updated: "2026-07-25"
 project_slug: "pyforge-genesis"
 altitude: "product / initiative"
 inputs:
+  - "the marshal PRD (FR-66–FR-127, NFR-R/A/P/C/S/M/O, Q-17..Q-25)"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/domain-research-scaffolder-landscape.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/technical-research-installer-implementation.md"
   - "{project-root}/src/shared/packages/pyforge-warden/{pyproject,pixi}.toml (packaging exemplar)"
@@ -760,6 +766,7 @@ argparse tree (AD-70); no separate package, no second binary.
 | L-07 | **Never-write path set** enforced at the lowest write primitive | FR-71, FR-100, NFR-R4 |
 | L-08 | pixi workspace member cloning `pyforge-warden`'s shape; lean env, `no-default-feature = true` | brief § Technical Approach; NFR-C4 |
 | L-09 | Python `>=3.12` | NFR-C1 |
+| L-10 | Genesis **installs** the multi-project machinery; **Marshal operates it**. Marshal owns the source of `scripts/bmad-loop-worktree`; Genesis owns delivery and never forks it | PRD § Boundaries |
 
 #### Environment state (what already exists in this repo)
 
@@ -811,7 +818,9 @@ separate implementation. That is why FR-88 (check never writes) is cheap to guar
 #### A-02 — Manifest as data, engine as mechanism
 
 The model is a declarative manifest; the engine knows only the five classes. Adding a
-model artifact must never require editing engine code (NFR-M1).
+model artifact must never require editing engine code (NFR-M1). The engine has no
+knowledge of `AGENTS.md`, `bmad-loop-worktree`, or tiers — only of classes, paths, regions,
+and anchors.
 
 #### A-03 — Layered, with a hard write boundary at the bottom
 
@@ -866,6 +875,7 @@ These bind independently-built stories. Violations are bugs, and each has a test
 | **P-05** | Every `Action` in a `Plan` names its artifact id, class, current state, target state, and rationale. | opaque plans |
 | **P-06** | Managed-region substitution never parses markdown semantically — it is byte-span replacement between markers. | merge corruption (NFR-R3) |
 | **P-07** | Hash guards are checked in **detect**, never in apply. Apply trusts the plan. | TOCTOU; double-checking drift |
+| **P-08** | State is written **last**, after all file writes succeed, in one atomic replace. | state/repo desync (the lesson of the 10-hour marker/symlink desync, applied) |
 | **P-09** | No network I/O anywhere in the package except behind an explicit `--template <url>`. | air-gap violation (NFR-A1) |
 | **P-10** | Every finding type is a member of one enum with a documented remedy string — implements the Spec Constraint of that name for CAP-13 (typed, stable findings, documented exits); since 2026-10-26 FR-126 cites CAP-13 and this pattern carries the Constraint. | ad-hoc error strings; undocumented failures |
 | **P-11** | Manifest entries are addressed by stable **artifact id**, never by path (paths are per-repo). | manifest churn breaking state |
@@ -1083,11 +1093,14 @@ orchestrator construction, then frozen). Every write resolves its path to an abs
 symlink-resolved form and matches it against the set **before** opening anything. A match
 raises `NeverWriteViolation` (a hard error, distinct exit code). A meta-test enumerates the
 package's AST for write calls outside `fs` (P-01) so the guard cannot be routed around.
+Symlink resolution matters concretely here: a path that reaches the planning store or Tier 3
+through a link (`_bmad-output/implementation-artifacts` leads into `projects/<slug>/implementation-artifacts`)
+would be missed by an unresolved match.
 
 **Corrected 2026-08-21 (real defect, found live by Story 10.7's own implementation work):**
 the extraction manifest's own `never_write` rationale (`extraction-manifest.md`) always named
 specific per-artifact exceptions — `docs/dreams/*.md` *except the one seed at `init`*
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md` at `init`* (`specs-readme`) — but this rule as originally written carried no
+(`starter-dream`/`dreams-readme`) — but this rule as originally written carried no
 mechanism to express them, so the guard's own set construction must additionally SUBTRACT the
 resolved path of every manifest entry whose `class` is `copied-managed`/`copied-seeded` and
 whose `applies_to` matches the running verb, before freezing the set — the paths AD-59 names
@@ -1251,6 +1264,8 @@ bespoke materializer, so this gates rather than accompanies the build.
 | AR-3 | Manifest and reality diverge | AD-60 + SC-02 oracle in Genesis's own CI (NFR-M2) — drift in `local-recipes` fails Genesis's build |
 | AR-4 | A write escapes the guard | AD-61 symlink-resolved matching + P-01 AST meta-test |
 | AR-5 | Stale plan applied to a changed repo | AD-57 `repo_fingerprint` refusal |
+| AR-6 | State/repo desync | P-08 state written last, atomically — the marker/symlink desync lesson encoded |
+| AR-7 | Genesis and Marshal both claim `scripts/bmad-loop-worktree` | L-10: Marshal owns source, Genesis owns delivery; Genesis never forks (PRD assumption 8) |
 | AR-8 | In-package templates couple model releases to package releases | accepted; `--template` (FR-119) is the escape valve and the V2 seam |
 
 ---
@@ -1423,11 +1438,12 @@ the invariant.
   when upstream is wrong). Shipped shape (Epic 20): a baseline-drift defer is detected at the
   seam and can never pass silently (20.1/20.2, `baseline-drift-check`); an intent-gap halt
   parks an `attempt-preserve/*` ref or `changes.patch` **before** any revert, a missing
-  preserve is its own watchdog finding (20.4/20.5), and the verify-scope primitive plus both
-  guards hard-fail on drift (20.6/20.7); a cross-project write resolves to the slug the
+  preserve is its own watchdog finding (20.4/20.5), and the scope guards
+  hard-fail on drift (20.6/20.7); a cross-project write resolves to the slug the
+  caller asked for (FR-190); the upstream filing is
   gated and recorded on the FR-58 register (20.3). Work an upstream defect touched is
   recoverable by construction, and the recovery is visible, not archaeological.
- since AD-81 the preserve step means a `refs/tags/preserve/` tag; the
+  Since AD-81 the preserve step means a `refs/tags/preserve/` tag; the
   patch file and the engine's `attempt-preserve/*` scratch ref are conveniences, not the record.
 
 ### AD-75 — Dispatch is a governed verb, not a session's discipline
@@ -1967,6 +1983,7 @@ built, as Story 57.1's refresh push does, so the port's contract widens without 
 or decision boundary.*
 
 *Extended in the evening for FR-224 / MARSHL-CAP-278 (Epic 69, the switch script runs where it is documented
+to run). The project switch script is a repo-root script whose source Marshal owns, outside the
 hexagon, so no port or adapter moves. It lands on AD-8 as written: a primitive that cannot load is a
 non-zero exit naming why, never a traceback and never a pass. The re-execution runs the same
 `verify_scope` (MARSHL-CAP-75..77), so the one primitive stays one.*

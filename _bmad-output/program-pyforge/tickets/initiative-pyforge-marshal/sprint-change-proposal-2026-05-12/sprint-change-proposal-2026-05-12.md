@@ -10,6 +10,11 @@ classification: Minor
 mode: Batch
 status: pending-approval
 input_docs:
+  - PRD.md
+  - architecture.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - deployment-guide.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
 ground_truth:
   - .claude/skills/conda-forge-expert/CHANGELOG.md

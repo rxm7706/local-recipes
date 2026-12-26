@@ -12,6 +12,13 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-23
 input_docs:
+  - PRD.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture.md
+  - the epic list
+  - index.md
+  - project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-phase-k-hang-fix.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-phase-k-hang-fix-2026-05-23.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -212,6 +219,7 @@ Pin bump only.
 
 **Success criteria:**
 
+- [x] Sprint Change Proposal written to `sprint-change-proposal-2026-05-23-v8.5.2.md` (this document)
 - [ ] PRD `source_pin` flipped to v8.5.2; edit_history entry appended; version v1.4.0 → v1.4.1
 - [ ] `architecture-conda-forge-atlas.md` pin bumped; Phase K/N/Q callouts added; Operational patterns subsection added (or extended) with watchdog + checkpoint primitives
 - [ ] `architecture-conda-forge-expert.md` pin bumped; pixi env count 8 → 9; new `gcloud` env documented

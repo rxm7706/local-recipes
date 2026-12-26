@@ -17,9 +17,16 @@ created: '2026-09-09'
 
 # Sprint Change Proposal — token economy in effect (Epic 33)
 
-> The lead re-derives every affected Spec with `bmad-agent-po` afterwards; the memlog entries this
-> apply wrote are the input to that re-derive. Ledger keys were minted with `sprint_plan.py
-> generate`, never the hand ledger sync.
+> **Authored by hand at the physical path under the parallel-agents HARD rule; skill not invoked.**
+> This is one of seven concurrent station applies of the operator-approved fleet-readiness decision
+> batch. The project switch script was not run, the per-checkout planning link under `_bmad-output/`
+> was not written through, and no BMAD write-skill (the course-correction skill, the epics skill,
+> the sprint-planning skill) was invoked — the two shared symlinks are per-working-tree global state
+> and a parallel write-skill would silently re-point another agent's target mid-write (`CLAUDE.md` §
+> *PARALLEL AGENTS: never touch the switch*; live incident 2026-07-25). The lead re-derives every
+> affected Spec with `bmad-agent-po` afterwards; the memlog entries this apply wrote are the input
+> to that re-derive. Ledger keys were minted with `sprint_plan.py generate`, never the hand ledger
+> sync.
 
 ## 1. Issue summary
 
@@ -107,6 +114,7 @@ first.**
 
 | Epic | Stories | Binds | Depends on |
 |---|---|---|---|
+| **33 Token economy in effect** | 33.1 measurement first · 33.2 layers on dispatch · 33.3 layers on the loop · 33.4 **CAP-18 one publisher** · 33.5 risk-tiered review wiring · 33.6 adaptive tiering fed + floor-raise on dispatch · 33.7 the Epic-20 watchdogs re-pointed · 33.8 first live fan-out wave · 33.9 `verify_scope` at `factory dispatch` · 33.10 the derived CFE pin | `spec-marshal-token-economy` CAP-1..CAP-18 (CAP-18 new), `spec-risk-tiered-review-depth`, `spec-adaptive-model-tiering` CAP-2, `spec-marshal-parallel-dispatch-fanout` CAP-6 (new), `spec-bmad-loop-baseline-drift`, `spec-bmad-loop-intent-gap-work-preservation`, the Spec of the switch script's scope enforcement, batch rows C5 / C6 / C10 / D6 / D9 | 33.1 gates 33.2+; nothing waits on foundry |
 
 **Why one epic and not two.** Steward split 48 (bookkeeping) from 49 (a policy change) because those
 are different kinds of work. Here every story is the *same* kind — a capability whose mechanism is

@@ -177,6 +177,7 @@ Added 2026-11-01 from EGM audit MAR-M-C6 (cluster MAR-CL11) for MARSHL-CAP-298..
 
 ## Artifact tiers
 
+- **Tier-2** — tracked planning artifacts (`_bmad-output/program-pyforge/`), durable, in every clone.
 - **Tier-3** — gitignored execution output (`implementation-artifacts/`), local-only and
   destroyed with the worktree. A story spec written only into Tier-3 does not survive;
   that is the failure MARSHL-CAP-4's promotion capability exists to make impossible.

@@ -529,6 +529,9 @@ decisions:
 4. **Optional, low-cost:** add one sentence to the architecture doc's §5
    formalizing the Story 2.3 epic-boundary exception (see Critical Issues,
    path 1) so the rationale survives independent of one story's inline note.
+5. **Housekeeping, non-blocking:** relocate or delete the 8 stray `local-recipes`-scoped
+   files found in Step 1, sitting inside `pyforge-marshal`'s planning folder from a
+   historical symlink desync.
 
 ### Final Note
 
@@ -557,8 +560,12 @@ Implementation Readiness complete.
 
 ## Addendum — same-day second pass (FR-61..65 / AD-46..50 decomposition)
 
-PRD now FR-1..65, architecture now AD-1..50, epics now 6 epics / 50
-stories.
+**Scope.** Later the same day, three Dreams that sat at INV-1 (dreamt, no Spec) since
+2026-07-31 got their Specs (the Spec skill) and were then decomposed into this chain:
+`durable-runs` (FR-61/62/63, AD-46/47/48), `fidelity-enforcement`'s Marshal-only slice
+(FR-64, AD-49 — Doctor's and Scribe's capabilities from the same Spec explicitly not
+decomposed here, per operator scoping), and `one-front-door` (FR-65, AD-50). PRD now
+FR-1..65, architecture now AD-1..50, epics now 6 epics / 50 stories.
 
 **Traceability re-verified for the 5 new FRs** (mechanical check, not
 re-run from scratch): every one of FR-61..65 appears in exactly one story's

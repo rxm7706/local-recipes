@@ -62,7 +62,7 @@ source_pin: 'conda-forge-expert v8.109.0'
 1. **conda-forge-expert** — a Claude Code skill that encodes the full conda-forge packaging lifecycle (generate → validate → build → submit). Its spine is 9 numbered steps plus 3 lettered sub-steps (1b, 7a/7b, 8b) = **12 gated stages**; CLAUDE.md refers to this as "the 10-step loop". One human-gated checkpoint at step 8b. Versions, schemas, and policies are pinned in code so the skill produces conda-forge-acceptable recipes on first authoring.
 2. **conda_forge_atlas** — a **22-executable-phase** offline package-intelligence pipeline (`bootstrap-data`, `atlas-phase`) that builds and maintains a SQLite database (`conda_forge_atlas.db`, schema v29) inventorying conda-actionable packages plus the PyPI directory with metadata, version skew, vulnerability surface, dependency graphs, staleness signals, per-PyPI-project enrichment scores, and CISA-KEV / EPSS / CWE overlays on the vulnerability columns. Air-gap-tolerant via S3-parquet (Phase F) and cf-graph (Phase H) offline backends. Three side tables: `packages` (working set), `pypi_universe` (reference data), `pypi_intelligence` (enrichment, joined on `pypi_name`), plus the KEV/EPSS/CWE overlay tables and 5 SQL views.
 3. **FastMCP server** — `.agents/mcp/conda_forge_server.py` (2,266 LOC) exposing **46 MCP tools** that surface the skill's lifecycle, the atlas's intelligence, project scanning, and infra checks to Claude Code's MCP runtime. Transport is **stdio**; registered in `~/.claude.json`, **not** in-repo (there is no `.mcp.json`). Auto-started at session boot.
-4. Drives planning + dev + review + retro for **14** projects hosted in this repo.
+4. **BMAD infrastructure** — the BMAD installation (`_bmad/`, the versions in `docs/reference/bmad-estate-llms-full.md`), the planning store (`_bmad-output/program-pyforge/`) and a multi-project layout (`_bmad-output/projects/<slug>/`) with a six-layer config merge, the installed skills, the `bmad-loop` orchestrator, and the governance detectors in `scripts/`. Drives planning + dev + review + retro for **14** projects hosted in this repo.
 5. **PyForge namespace packages** — `src/shared/packages/`: five hatchling-built distributions sharing a PEP 420 **implicit** `pyforge` namespace. These are real shipped software (warden and atlas are production-grade with ~2,350 test functions between them), not scaffolding, and they are versioned, tested, and conda-packaged in-tree.
 
 These five parts share a single pixi monorepo, a single skill data directory (`.claude/data/conda-forge-expert/`), and a single enterprise-deployment layer (`_http.py` + `*_BASE_URL` env-var resolution + JFrog integration).
@@ -142,6 +142,7 @@ local-recipes/                                  # pixi monorepo root  (NOTE: no 
 │   └── scripts/                                # resolve_config.py, resolve_customization.py
 ├── _bmad-output/                               # BMAD output root
 │   ├── PROJECTS.md                             # multi-project index
+│   ├── program-pyforge/                        # planning: one initiative per station, tracked
 │   ├── implementation-artifacts -> projects/<slug>/implementation-artifacts  # gitignored symlink
 │   └── projects/                               # 14 projects: deckcraft, local-recipes,
 │                                               #   presenton-pixi-image, pyforge-atlas, pyforge-doctor,
@@ -272,15 +273,19 @@ See: `architecture-mcp-server.md`
 ### Part 4: BMAD infrastructure
 
 **Project type:** infra
-**Root:** `_bmad/` (installer) + `_bmad-output/` (artifacts) + `scripts/` (switcher, orchestration helpers, governance detectors) + `.bmad-loop/`
+**Root:** `_bmad/` (installer) + `_bmad-output/` (artifacts) + `scripts/` (orchestration helpers, governance detectors) + `.bmad-loop/`
 **Pixi envs used:** any (BMAD skills run via Claude Code, not pixi); `bmad-ui` for the dashboards
 **Purpose:** Provide BMAD-METHOD's planning + dev + review + retro workflows for the **14** projects hosted in this repo, so the repo's primary use (conda-forge packaging) coexists with sibling efforts.
 
 Core mechanisms:
 
+- **BMAD-METHOD and its modules**, the Skill Forge module (`skf`) among them; `docs/reference/bmad-estate-llms-full.md` holds the installed versions.
 - **89 real skills across 93 directories** in `.claude/skills/`: 51 `bmad-*`, 16 `skf-*`, 21 engineering-practice, 1 repo-specific (`conda-forge-expert`).
 - **Six-layer config merge** (highest priority last): installer team → installer user → custom team → custom user → project team → project user. Resolved by `_bmad/scripts/resolve_config.py`.
-- Marker and symlinks must always agree.
+- **Active-project resolution**, in priority order: `--project <slug>` flag → `BMAD_ACTIVE_PROJECT` env var → fallback to global config only.
+- **One gitignored symlink**, `_bmad-output/implementation-artifacts`, points into `projects/<slug>/`: a skill that writes through it writes to the project the link names, whatever project the call names.
+- **HARD rule (2026-07-25): parallel agents address projects by physical path and never change a checkout's project** — it is per-working-tree global state that no agent holds a lock on.
+- **Governance detectors and helpers** in `scripts/`: `bmad_drift_check.py` (this sync loop), `spec_surface_check.py` (every tracked file must be governed by a spec `surface:` glob or explicitly allowlisted; specs are keyed `<project>/<spec>` — a bare-name key once silently dropped a surface), `llms_full_check.py`, plus `bmad-loop-worktree`, `deck_export.py`.
 - **`bmad-loop`** — an external deterministic orchestrator (`bmad-loop >=0.9.0`) configured by `.bmad-loop/policy.toml` + `bmad_loop_hook.py`. Loop homes moved on 2026-07-25 to a short root, `~/.bmad-loops/<slug>` (override `BMAD_LOOP_HOME_ROOT`), because long paths panic pixi-build-python 0.8.3. Branches: `loop/<slug>`, `bmad-loop/<run-id>/<X-Y>-<slug>`, `attempt-preserve/*`.
 - **BMAD ↔ conda-forge-expert integration rules** (codified in CLAUDE.md): every BMAD agent touching conda-forge work must invoke the `conda-forge-expert` skill; every closeout runs a retro that updates the skill files.
 
@@ -333,6 +338,7 @@ Test splits: warden — unit 1,283 / conformance 244 / meta 45 / root 3. atlas �
 |---|---|---|---|
 | **0 — Dream** | `docs/dreams/*.md` (26 Dreams + README) | The raw human aspiration; BMAD turns it into the Spec | tracked, permanent |
 | **1 — Intake spec (LEGACY)** | `docs/specs/*.md` (19 files) | Former hand-authored spec tier; **author no new files here** | tracked, phasing out |
+| **2 — Spec & planning (BMAD)** | `_bmad-output/program-pyforge/` | **The active contract.** The initiative ticket `bmad-agent-po` writes + PRD, architecture, epics + stories, gate reports | tracked, permanent |
 | **3 — Execution output** | `_bmad-output/projects/<slug>/implementation-artifacts/` | story files, sprint YAMLs, test outputs, retros | **gitignored — nothing there may be git-tracked** |
 
 **The Spec is a five-field contract**, headings exactly: `## Why`, `## Capabilities`, `## Constraints`, `## Non-goals`, `## Success signal` (plus optional `## Assumptions`, `## Open Questions`). It is **derived from an append-only `.memlog.md`, never hand-patched.** Live: **22 Specs** across the 14 projects, of which `local-recipes` owns **8** — `spec-enterprise-airgap`, `spec-factory-console`, `spec-fleet-stewardship`, `spec-modernist-identity`, `spec-multi-loop-isolation`, `spec-packaging-factory`, `spec-pyforge-marshal`, `spec-regenerable-factory` — plus **63 tracked per-story specs** (pyforge-atlas 32, pyforge-warden 31).
@@ -421,6 +427,7 @@ This document set synthesizes the following existing sources. To rebuild faithfu
 - `_bmad-output/projects/local-recipes/project-context.md` — foundational rules every BMAD agent reads on spawn
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md` — the reconciliation procedure this document is produced by
 - `_bmad-output/PROJECTS.md` — multi-project index
+- `_bmad-output/program-pyforge/tickets/initiative-*/initiative-*.md` — the live Specs
 - `.claude/skills/conda-forge-expert/SKILL.md` — primary skill spine
 - `.claude/skills/conda-forge-expert/INDEX.md` — task→tool navigator
 - `.claude/skills/conda-forge-expert/CHANGELOG.md` — release history with TL;DR
@@ -447,6 +454,6 @@ If you are an AI agent or human tasked with rebuilding the **architecture and fe
 3. **Read `integration-architecture.md`** to understand cross-part contracts.
 4. **Read `development-guide.md`** for local setup, then `deployment-guide.md` for enterprise / air-gap requirements.
 5. **Cross-check against `project-context.md`** — that file holds the foundational invariants; this doc set is the structural map.
-6. **Plan the Dream-first way.** Work does **not** start at epics any more. Keep the Spec's status current (`draft → ready → shipped`; a station Spec stays `ready` and its CAPs carry `(ready <date>)`, then `(shipped <date>)` — `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4) regardless of who did the work.
+6. **Plan the Dream-first way.** Work does **not** start at epics any more. Write a Dream in `docs/dreams/<slug>.md`, then run **`bmad-agent-po`** to produce the Spec into the station's initiative (small scope), or the full planning chain — `bmad-agent-pm` → `bmad-agent-architect` → `bmad-agent-po` — for a large one. **Address projects by physical path**; never change a checkout's project from a parallel agent — it is per-working-tree global state with no lock. Keep the Spec's status current (`draft → ready → shipped`; a station Spec stays `ready` and its CAPs carry `(ready <date>)`, then `(shipped <date>)` — `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 4) regardless of who did the work.
 
 The 1,664 recipe directories in `recipes/` are out of scope for the rebuild — they are authored *using* the rebuilt factory, not part of it.

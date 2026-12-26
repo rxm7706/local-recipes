@@ -68,4 +68,5 @@ stale on the day it lands.
   is none):
 
   ```bash
+  grep -c TBD _bmad-output/program-pyforge/tickets/initiative-pyforge-<s>/test-architecture.md
   ```

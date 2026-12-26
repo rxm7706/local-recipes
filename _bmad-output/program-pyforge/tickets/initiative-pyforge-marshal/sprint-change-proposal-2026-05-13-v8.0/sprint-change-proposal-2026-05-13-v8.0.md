@@ -12,6 +12,14 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-13
 input_docs:
+  - PRD.md
+  - architecture.md
+  - architecture-conda-forge-atlas.md
+  - architecture-conda-forge-expert.md
+  - architecture-mcp-server.md
+  - the epic list
+  - source-tree-analysis.md
+  - project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-conda-forge-expert-v8.0.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-conda-forge-expert-v8.0-2026-05-13.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-universe-split-2026-05-13.md
@@ -34,7 +42,7 @@ created: '2026-05-13'
 
 ## 1. Issue Summary
 
-Wave C (drop `vuln_total`) was deferred mid-implementation after consumer audit found 4 actual consumers; the original v7.9.0 retro has been corrected.
+The `conda-forge-expert` skill shipped **v8.0.0** on 2026-05-13, closing 3 of the 4 deferred v7.9.0 follow-ups via `docs/specs/conda-forge-expert-v8.0.md` (driven by the interactive build skill of that release). Wave C (drop `vuln_total`) was deferred mid-implementation after consumer audit found 4 actual consumers; the original v7.9.0 retro has been corrected.
 
 **MAJOR bump trigger**: `bootstrap-data --profile maintainer` is the new documented default. No invocations break (legacy no-flag runs print an end-of-run advisory recommending the profile flag; suppress via `BUILD_CONDA_FORGE_ATLAS_QUIET=1`).
 

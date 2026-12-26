@@ -41,7 +41,9 @@ it is Tier 3, in the gitignored `implementation-artifacts/` of `_bmad-output/pro
   `project-parts.json` and one folder for each part, `architecture-bmad-infra/`, `architecture-conda-forge-atlas/`,
   `architecture-conda-forge-expert/`, `architecture-mcp-server/` and `architecture-pyforge-marshal/`. `PRD.md` is the
   factory's and not marshal's station PRD, which is `prd-pyforge-marshal-2026-07-25/`. Chain standard § 1 names this set;
-  the `bmad-drift` detector judges it, and `SYNC-RUNBOOK.md` is how it is kept current.
+  the operator ruled it is kept and declared (2026-10-26). `PRD.md` says `project_name: local-recipes` in its
+  frontmatter, holds no `FR-n` and is no chain PRD, so it is not a leftover to move into a dated PRD folder. The
+  `bmad-drift` detector judges the set, classifying every one of its files, and `SYNC-RUNBOOK.md` is how it is kept current.
 - **Seams.** `pyforge-core/` and `pyforge-testing-charter/` hold the companions of the two cross-station Specs this
   initiative carries, and `pyforge-marshal/` holds marshal's own companions, its contract and glossary among them.
 - **Operating records.** `preserve-manifests/` ([README](preserve-manifests/README.md)), `benchmarks/`,

@@ -160,7 +160,7 @@ Every session imports `.agents/memory/MEMORY.md`, so its size is a cost every se
 
 ## SCRIBE-CAP-37
 
-Retired 2026-12-26: the intake folder that held the Sentinel text is gone. Scribe's Dream holds what the effort settled.
+Retired 2026-12-26: the intake folder that held the Sentinel text is gone. Scribe's Dream holds what the effort settled. Each part of the effort has a living home: the graph in scribe, the data stack and the in-browser branch in atlas, the design system in herald, the gates in warden and marshal, the air-gapped install in steward. Success: not measured since 2026-12-26: the 23 text files and the test that judged them are gone.
 
 ## SCRIBE-CAP-38
 

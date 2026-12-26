@@ -2,6 +2,8 @@
 stepsCompleted: [1, 2, 3, 4, 5]
 inputDocuments:
   - 'docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.5)'
+  - 'domain-conda-forge-atlas-domain-triad-research-2026-07-16.md (supply-side/competitive baseline — not re-plowed)'
+  - 'prfaq-cfe-atlas-kedro-migration.md (premise kill-test; customers + null alternative)'
 workflowType: 'research'
 lastStep: 5
 research_type: 'market'

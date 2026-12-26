@@ -181,6 +181,7 @@ All read against `conda_forge_atlas.db` (Part 2). **All 21 are sync** — the tw
 | `query_atlas(...)` | `detail_conda_forge_atlas.py` / direct DB | packages (generic) |
 | `my_feedstocks(maintainer, triage=False, limit=25, include_archived=False)` | `my_feedstocks.py` (v8.5.0; was direct SQL → `feedstock_lookup.py`) | `package_maintainers` join + composite urgency score (Phase G CVE / Phase N CI-red / Phase M stuck-bot / Phase H upstream lag / open PRs+issues). `triage=True` ranks by score and emits severity-banded punch list |
 | `scan_project(...)` | `scan_project.py` | packages + inventory_cache/ + ~28 input formats |
+| `env_inspect(mode, environment, prefix, scope, sbom_format, diff_to, no_live, include, exclude)` | `env_inspect.py` (v8.5.0) | 8-mode dispatcher: `default` (roots) / `audit` / `freshness` / `security` / `bus_factor` / `licenses` / `sbom` / `diff`. All modes share `--scope {roots,explicits,all}`. Atlas-stale warning + live PyPI fetch (default-on, 6h disk cache) |
 | `update_cve_database(force=False, ctx=Context) [async]` | `cve_manager.py` | cve/ feed cache |
 | `update_mapping_cache(force=False)` | `mapping_manager.py` | pypi_conda_map.json |
 | `get_conda_name(pypi_name)` | `name_resolver.py` | pypi_conda_mappings/* |
