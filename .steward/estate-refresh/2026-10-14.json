@@ -2744,7 +2744,7 @@
       "memlogs": [
         {
           "spec": "pyforge-doctor/spec-pyforge-doctor",
-          "path": "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md",
+          "path": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
           "exit": 0
         }
       ],

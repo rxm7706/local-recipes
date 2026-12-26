@@ -22,7 +22,7 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
-import canonical_names_check as m  # noqa: E402  (sys.path must be set up first)
+import canonical_names_check as m
 
 NAMES = """
 [check]
@@ -125,6 +125,27 @@ def test_each_match_is_named_by_path_line_term_and_text(
         "old-store: 2",
         "old-verb: 1",
         "canonical-names-check: 3 match(es) in 2 file(s)",
+    ]
+
+
+def test_a_path_that_holds_a_term_is_named_at_line_0(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A file or folder name is read as content is: a path that holds a term is one match, at line 0, and a binary
+    file's name is read though its bytes are not."""
+    files: dict[str, str | bytes] = {
+        "docs/old-store/page.md": "clean\n",
+        "docs/old_store.bin": b"\0\1",
+        "recipes/widget spin/meta.txt": "clean\n",
+    }
+    code, out, _ = _run(_repo(tmp_path, files), capsys)
+    assert code == 1
+    assert out == [
+        "docs/old-store/page.md:0: old-store: old-store",
+        "docs/old_store.bin:0: old-store: old_store",
+        "old-store: 2",
+        "old-verb: 0",
+        "canonical-names-check: 2 match(es) in 2 file(s)",
     ]
 
 

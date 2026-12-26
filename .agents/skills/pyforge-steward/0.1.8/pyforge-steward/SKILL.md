@@ -35,8 +35,8 @@ Story 150.1, EGM sample S59), from the source at `1064901bfe`: 21 exports moved 
 `cli.py`, `machine.py` and `preflight_verify.py`, none added or removed, and every
 citation into those files follows them.
 Updated to 0.1.4 on 2026-11-28 by skf-update-skill at the same tier (steward
-Story 152.1), from the source at `fc2c3a45a6`: the Design-deck duty retired with
-the Claude Design bridge, so the parser registers 30 duties; six exports moved in
+Story 152.1), from the source at `fc2c3a45a6`: the Design-deck duty and its
+bridge are out of the code, so the parser registers 30 duties; six exports moved in
 `cli.py`, none added or removed, and every citation into that file follows them.
 86 exports documented from 9 modules (`build_parser`, `resolve_duty` and `main`
 among them); each is listed in Full API Reference.

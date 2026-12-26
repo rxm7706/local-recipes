@@ -8,8 +8,9 @@ under it), or a ``lock``, which stands for every skill folder that lock pins by 
 publisher's and an edit breaks the hash. This check holds no name, pattern, path or exception of its own, and there is
 no list of files that may keep a term: a match is removed, or the names file says why it stays.
 
-It reads the content of every other tracked text file (``git ls-files``), line by line. A file with a NUL byte is
-binary, and a link is read where the file it leads to is tracked. A file's own name is not judged.
+It reads the path of every other tracked file, and the content of each that is text (``git ls-files``), line by line; a
+match in a path is reported at line 0. A file with a NUL byte is
+binary, and a link is read where the file it leads to is tracked.
 
     python scripts/canonical_names_check.py                 # each match, then the count of each term
     python scripts/canonical_names_check.py --summary       # the counts alone
@@ -34,8 +35,8 @@ from dataclasses import dataclass
 from functools import partial
 from pathlib import Path
 
-# Not in the detector registry (``scripts/detectors.py`` reads ``DETECTOR``): run by its task, `canonical-names-check`.
-DETECTOR = None
+# Read by ``scripts/detectors.py``: a repo-scope detector, run by ``detectors-ci``.
+DETECTOR = {"scope": "repo"}
 
 ROOT = Path(__file__).resolve().parents[1]
 NAMES_REL = "docs/governance/canonical-names.toml"
@@ -147,18 +148,25 @@ def text_of(path: Path) -> str | None:
 
 
 def matches(root: Path, terms: tuple[Term, ...], rel: str) -> list[Match]:
-    """Every match of ``terms`` in the file at ``rel``, in the order of its lines."""
+    """Every match of ``terms`` in the path ``rel`` (line 0) and then in the file's text, in the order of its lines.
+    A path is read whatever the file holds: a binary file and a link have a name too."""
+    judged = [
+        term for term in terms if not (term.exempt and rel.startswith(term.exempt))
+    ]
+    in_path = [
+        Match(rel, 0, term.id, hit.group(0))
+        for term in judged
+        for hit in term.pattern.finditer(rel)
+    ]
     text = text_of(root / rel)
     if not text:
-        return []
+        return in_path
     found: list[tuple[int, Match]] = []
-    for term in terms:
-        if term.exempt and rel.startswith(term.exempt):
-            continue
+    for term in judged:
         for hit in term.pattern.finditer(text):
             line = text.count("\n", 0, hit.start()) + 1
             found.append((hit.start(), Match(rel, line, term.id, hit.group(0))))
-    return [match for _, match in sorted(found, key=lambda pair: pair[0])]
+    return in_path + [match for _, match in sorted(found, key=lambda pair: pair[0])]
 
 
 def scan(root: Path, rules: Rules, workers: int | None = None) -> list[Match]:

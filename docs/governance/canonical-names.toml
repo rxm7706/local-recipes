@@ -146,6 +146,9 @@ use = "marshal factory loop (parked: it refuses with MRS-LOOP-019; its codes are
 id = "deck-round-trip"
 pattern = 'Claude Design'
 use = "presentations/<slug>/ in this repository (docs/how-to/presentation-deck.md)"
+# The skills catalog quotes each skill's own description, and a pinned upstream skill names that product among the
+# tools it can bridge to.
+exempt = ["docs/reference/skills-catalog.md"]
 
 [[term]]
 id = "history-phrase"
