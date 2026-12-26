@@ -282,7 +282,7 @@ Every workflow file, with its triggers, its gating and its jobs, is on the gener
 - **Recipe builds do not start on push or pull request.** A person dispatches `test-all.yml`, which calls the three
   platform workflows. With `recipes: all` it takes the first 20 recipes.
 - **Runners.** `test-linux.yml` builds linux-aarch64 on `ubuntu-latest` under QEMU emulation. `test-macos.yml` runs
-  osx-64 on `macos-15-intel` and osx-arm64 on `macos-15`. `test-windows.yml` builds win-64 on `windows-2025`.
+  osx-64 on `macos-15-intel` and osx-arm64 on `macos-latest`. `test-windows.yml` builds win-64 on `windows-latest`.
 - **Recipe format picks the builder.** `recipe.yaml` builds with rattler-build and `meta.yaml` with conda-build.
 - **What leaves CI besides Pages.** A test workflow uploads to an anaconda.org channel when a dispatch sets
   `upload_channel`, which needs the `ANACONDA_API_TOKEN` secret. `platform-ci.yml` pushes images when the repository
