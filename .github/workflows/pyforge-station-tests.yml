@@ -691,7 +691,6 @@ jobs:
           core_paths=(
             _bmad-output/program-pyforge
             _bmad/method/scripts
-            'docs/governance/*/SPEC.md'
             docs/governance/guild-roster.json
             scripts
             src
@@ -1684,7 +1683,7 @@ jobs:
       # (does not silently skip) when it can't reach one. Port/user/password/
       # db match tests/unit/conftest.py's _DEFAULT_PG_DSN verbatim, so
       # SCRIBE_GRAPH_DSN does not need to be set. Steward Story 117.31: probed every second while it starts, as
-      # Platform CI's services are, so the job no longer waits 13 s for its first health check.
+      # Platform CI's services are, so the job does not wait 13 s for its first health check.
       postgres:
         image: pgvector/pgvector:pg17  # PostgreSQL 17, like every pin in the estate (steward Story 67.1)
         env:

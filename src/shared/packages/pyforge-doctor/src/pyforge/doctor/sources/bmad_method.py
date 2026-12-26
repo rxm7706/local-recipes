@@ -118,8 +118,8 @@ CAP-1/CAP-2/CAP-4/Story 15.1 all compare the INSTALLED tool against
 upstream -- none of them ever checks whether the SelfExplainML anaconda.org
 channel this repo actually publishes to serves what
 ``recipes/<name>/recipe.yaml`` declares, or whether that recipe itself has
-caught up to upstream. The channel served a stale ``bmad-method 6.3.0`` for
-four months with no ambient signal. Two new fail-open, warn-only checks
+caught up to upstream. A channel can serve a stale build for months with
+no ambient signal. Two fail-open, warn-only checks
 ride the SAME Source for every package this module already watches (CORE
 plus every ``_suite_packages``-derived pin): ``bmad-channel-drift`` (the
 anaconda.org channel's ``latest_version`` is behind the recipe's own

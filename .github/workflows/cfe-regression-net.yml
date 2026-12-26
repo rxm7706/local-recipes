@@ -14,7 +14,7 @@ name: CFE regression net
 # equivalence-harness concern this workflow used to also cover (divergence
 # between the live skill and a parallel compiled replacement) is retired
 # along with the mirrors and their `test_slice{1,2}_equivalence.py` tests.
-# This workflow's REMAINING job — CI coverage for the legacy CFE skill's own
+# This workflow's REMAINING job — CI coverage for the conda-forge-expert skill's own
 # regression suite — stands on its own and is NOT retired: no other workflow
 # runs it, and `test_cve_manager.py` still carries `@pytest.mark.slow`, so
 # `test-ci`'s `not network` (not `not network and not slow`) marker selection

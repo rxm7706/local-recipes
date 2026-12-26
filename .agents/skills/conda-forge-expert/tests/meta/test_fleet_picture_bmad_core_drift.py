@@ -71,8 +71,8 @@ def test_a_real_warn_finding_is_returned(monkeypatch):
         _fake_run([
             {"source": "bmad-method-version-drift", "check": "bmad-method-version-drift",
              "status": "warn",
-             "message": "installed bmad-method 6.9.0 is behind pixi.toml's "
-                        "declared floor >=6.11.0",
+             "message": "installed bmad-method 7.1.0 is behind pixi.toml's "
+                        "declared floor >=7.3.0",
              "evidence": {}},
         ]),
     )
@@ -94,13 +94,13 @@ def test_both_cap1_and_cap2_warn_simultaneously(monkeypatch):
         _fake_run([
             {"source": "bmad-method-version-drift", "check": "bmad-method-version-drift",
              "status": "warn",
-             "message": "installed bmad-method 6.10.0 is behind pixi.toml's "
-                        "declared floor >=6.11.0",
+             "message": "installed bmad-method 7.2.0 is behind pixi.toml's "
+                        "declared floor >=7.3.0",
              "evidence": {}},
             {"source": "bmad-method-version-drift", "check": "bmad-method-upstream-drift",
              "status": "warn",
-             "message": "installed bmad-method 6.10.0 is behind the latest "
-                        "upstream release 6.11.0",
+             "message": "installed bmad-method 7.2.0 is behind the latest "
+                        "upstream release 7.3.0",
              "evidence": {}},
         ]),
     )

@@ -104,6 +104,11 @@ reason = "the skill's changelog, kept at the end of its body"
 
 # One line of one file that holds a tool's own words. A `state_only` term is not judged on it.
 [[check.quote]]
+path = "src/platform/compose/dbgpt/Containerfile"
+text = "falls back to the legacy behavior of splitting"
+reason = "a line of DB-GPT's own alembic.ini, written out as its publisher ships it"
+
+[[check.quote]]
 path = ".agents/skills/conda-forge-expert/SKILL.md"
 text = "is no longer read by pnpm"
 reason = "pnpm's own warning, quoted so a reader can find it by its text"
@@ -163,6 +168,18 @@ reason = "written by the BMAD installer; each file equals its copy in a pinned s
 [[check.skip]]
 path = "_bmad/method"
 reason = "written by the BMAD installer; each file equals its copy in a pinned skill folder"
+
+[[check.skip]]
+path = ".bmad-loop/bmad_loop_hook.py"
+reason = "written by bmad-loop's installer; the words are its publisher's"
+
+[[check.skip]]
+path = "src/platform/db/changelog/changes"
+reason = "Liquibase changesets; a changeset that has run is not edited"
+
+[[check.skip]]
+path = "src/shared/packages/pyforge-doctor/tests/fixtures/chain/resolution-lines-7782858300.txt"
+reason = "resolution lines recorded from a past tree, the input of a regression test"
 
 [[check.skip]]
 path = "docs/governance/flag-rule-baseline.json"
@@ -226,7 +243,7 @@ use = "the program tree: _bmad-output/program-pyforge/tickets/initiative-pyforge
 
 [[term]]
 id = "bmad-major-6"
-pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|BMad 6(?![0-9])|BMAD-METHOD 6(?![0-9])|bmad-method 6\.[0-9]|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
+pattern = '(?<![A-Za-z0-9.@-])v6(\.[0-9]+)*(?![A-Za-z0-9])|BMAD 6(?![0-9])|BMad 6(?![0-9])|bmad_v7_fold|bmad_v7_convert|bmad_v7_verify|v6_planning_path|migration-v6-v7|cut-over-to-bmad-v7|legacy_preserve|bmad-v7-conversion-judgments|archive-v6'
 use = ""
 
 [[term]]
@@ -258,9 +275,15 @@ use = "presentations/<slug>/ in this repository (docs/how-to/presentation-deck.m
 exempt = ["docs/reference/skills-catalog.md"]
 
 [[term]]
+id = "bmad-6-release"
+state_only = true
+pattern = 'BMAD-METHOD 6(?![0-9])|bmad-method 6\.[0-9]'
+use = "a state document names the release the estate runs; a release number in a dated record is a fact of its day"
+
+[[term]]
 id = "transition-wording"
 state_only = true
-pattern = '(?i)\bno longer\b|\bused to (be|live|hold|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|RE-STAMPED|\bamended [0-9]{4}\b'
+pattern = '(?i)\bno longer\b|\bused to (be|live|hold|sit|point)\b|\b(since|after|before|during|until) the move to BMAD\b|\bthe move to BMAD v7\b|\bv7 move\b|\ban earlier (revision|version|name|form)\b|\bearlier name\b|\bwas (renamed|moved|retired|deleted|removed|replaced)\b|\bported from\b|RE-STAMPED|(?<!; )\bamended [0-9]{4}\b'
 use = "say what is true now; a dated record, a file the records list names, may tell what happened"
 
 [[term]]

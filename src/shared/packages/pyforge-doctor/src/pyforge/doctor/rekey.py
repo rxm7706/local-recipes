@@ -4,9 +4,9 @@ CHNSTN-CAP-3(g): a station fold is a *rebase* -- every
 epic, story and ledger key renumbers sequentially -- and the fold PR ships
 ``rekey-<date>.md`` so a ``done`` row moves as ``done``,
 never as drop-plus-add. This module is the single reader of that file, shared
-by ``sources/ledger.py`` (regression verdict), ``sources/marshal.py`` (landing
-evidence for a renumbered story) and ``scripts/promote_sprint_status.py``
-(``--rekey``). Three readers, one grammar, so the grammar cannot fork.
+by ``sources/ledger.py`` (regression verdict) and ``sources/marshal.py`` (landing
+evidence for a renumbered story). Two readers, one grammar, so the grammar cannot
+fork.
 
 The grammar is deliberately tiny (CHAIN-STANDARD § 7 item 1):
 

@@ -7,7 +7,7 @@
 # lint-types`, the same task `pr-preflight` runs as its first leg, so what the runner measures is
 # exactly what a contributor measured before pushing. The task fans out to `ruff`, `ruff-format`,
 # `mypy`, `target-version-check` and `precommit-config-check`; each package's own [tool.ruff] /
-# [tool.mypy] is what the tools read. Story 153.1 (CAP-153 amended 2026-11-29): the ruff and ruff-format legs also
+# [tool.mypy] is what the tools read. Story 153.1 (CAP-153): the ruff and ruff-format legs also
 # run Platform CI's own `ruff check .` and `ruff format --check .` inside src/platform, read with its own [tool.ruff],
 # so this job fires on src/platform/**; src/platform's mypy, system checks and policy suite stay with platform-ci.
 #
