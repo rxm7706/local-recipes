@@ -1,6 +1,6 @@
 """The supervisor sidecar (Story 3.4, architecture spine AD-9/AD-20/AD-25):
 a separate OS process, launched detached by ``cli/loop_run.py`` as the last
-step of a successful resume, that observes a run from
+step of a successful ``marshal factory loop``, that observes a run from
 outside and never trusts session self-report. See
 ``supervisor/__main__.py`` for the sidecar's actual entry point and its own
 attach/heartbeat/detach journaling loop.

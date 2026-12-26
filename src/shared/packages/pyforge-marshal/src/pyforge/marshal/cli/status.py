@@ -25,12 +25,12 @@ the most recent Marshal run directory for a project supplies its own
 journal, folded via ``core.journal.fold`` (the SAME read mechanism
 ``cli/loop_run.py::_resolve_harness_run_id_for_resume`` already established --
 never a second, independent journal-reading mechanism) to recover the
-supervisor's own self-journaled pid (a ``run-launch``/``run-resume``
-outcome payload, ``{"pid": ..., "harness_run_id": ...}``) and,
+supervisor's own self-journaled pid (``cli/loop_run.py``'s own loop-launch
+outcome payload, ``{"pid": launch_result.pid, "harness_run_id": ...}``) and,
 best-effort, the last ``"budget-usage"`` observation's ``cost_estimate``
 (Story 3.6's own supervisor-journaled quantity -- reported, never
 recomputed live, per NFR-14). When that payload's own ``harness_run_id``
-was journaled ``null`` (the launch never confirmed it) and
+was journaled ``null`` (a launch-time poll timeout, ``MRS-LOOP-004``) and
 ``_resolve_harness_run_id_for_resume`` can't recover it either (it re-reads
 the SAME poisoned field), ``_discover_harness_run_id_by_filesystem``
 (2026-08-15) recovers it by listing ``<home>/.bmad-loop/runs/`` directly --
@@ -183,7 +183,7 @@ if TYPE_CHECKING:
 # This module's own local copy of `cli/loop_run.py`'s journal-shape constants --
 # `cli/retire.py` establishes the identical "each module owns its own copy
 # of these small literals" precedent (its own `_DONE_PHASE`/
-# `_RETIRE_JOURNAL_FILENAME`) rather than importing that module's PRIVATE
+# `_RETIRE_JOURNAL_FILENAME`) rather than importing loop_run.py's PRIVATE
 # `_JOURNAL_FILENAME`/`_LAUNCH_KIND`/`_RESUME_KIND` attributes.
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
 _JOURNAL_FILENAME = "journal.jsonl"
@@ -192,8 +192,9 @@ _RESUME_KIND = "run-resume"
 
 # Code review (2026-08-07, Blind Hunter, the single most severe finding
 # against this story): `run-launch`/`run-resume`'s own journaled `"pid"`
-# field is the DETACHED HARNESS PROCESS's pid (what `cli/loop_run.py` calls
-# `watched_pid`) -- NOT Marshal's own supervisor sidecar, a SEPARATE process
+# field is the DETACHED HARNESS PROCESS's pid (`cli/loop_run.py`'s own
+# `launch_result.pid`, what that module itself calls `watched_pid` two lines
+# later) -- NOT Marshal's own supervisor sidecar, a SEPARATE process
 # (`python -m pyforge.marshal.supervisor`) that journals ITS OWN pid under
 # `supervisor/__main__.py`'s own `"supervisor-attach"`/`"supervisor-
 # heartbeat"` kinds (payload `{"pid": ..., "watched_pid": ...}`). Probing
@@ -498,7 +499,7 @@ def add_status_subparser(subparsers: argparse._SubParsersAction) -> None:
             "UNSUPERVISED means no Marshal supervisor sidecar (supervision "
             "state, not engine liveness) -- verify with "
             "`bmad-loop status <run_id> --json` + `bmad-loop list --json` "
-            "in the loop home before acting on it (see "
+            "in the loop home before relaunching (see "
             ".agents/memory/reference/fleet-landing-pass-liveness.md)."
         ),
     )
@@ -781,7 +782,7 @@ def _latest_bmad_loop_run_id(home: Path) -> str | None:
     """The most recent bmad-loop run directory under ``<home>/.bmad-loop/runs/``
     that still carries a ``state.json`` (Story 5.11, FR-196): used ONLY when
     Marshal's own journal read fine but never recorded a launch pid -- a run
-    bmad-loop started directly. Retired
+    bmad-loop started directly, without ``marshal factory loop``. Retired
     entries (``.retired-*``) and plain files are skipped. A plain
     ``Path.iterdir`` read, no ``FsPort`` routing (NFR-14; mirrors
     ``_discover_harness_run_id_by_filesystem``'s own precedent)."""
@@ -814,9 +815,10 @@ _HARNESS_RUN_ID_DISCOVERY_WINDOW_SECONDS = 5 * 60
 
 def _discover_harness_run_id_by_filesystem(home: Path, launched_at: datetime | None) -> str | None:
     """Third fallback for a POISONED ``harness_run_id`` (2026-08-15,
-    ``spec-marshal-status-harness-run-id-poisoning``): when a launch could
-    not confirm bmad-loop's self-minted run id, its OUTCOME
-    entry holds ``harness_run_id: null`` PERMANENTLY -- nothing ever
+    ``spec-marshal-status-harness-run-id-poisoning``): when
+    ``cli/loop_run.py``'s own launch-time poll to confirm bmad-loop's
+    self-minted run id times out (``MRS-LOOP-004``), the launch OUTCOME
+    entry journals ``harness_run_id: null`` PERMANENTLY -- nothing ever
     corrects it later, and ``_resolve_harness_run_id_for_resume`` (the
     only fallback before this one) re-reads that SAME poisoned field, so
     it can never recover either. Reproduced live: a real, healthy run

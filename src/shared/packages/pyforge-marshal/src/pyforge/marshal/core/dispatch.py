@@ -446,7 +446,7 @@ def resolve_dispatch_model_with_retry_escalation(
     Story 33.6 (spec-adaptive-model-tiering CAP-2 on factory dispatch):
     when ``prior_failed_attempts`` reaches ``max_dev_attempts``, the dev-stage
     model is floor-raised to the review-tier model from the tier map — never
-    a downgrade, never an on-disk policy.toml write.
+    a downgrade, never a loop-home-style on-disk policy.toml write.
     """
     from .dispatch_retry import (
         apply_dispatch_retry_floor_raise,

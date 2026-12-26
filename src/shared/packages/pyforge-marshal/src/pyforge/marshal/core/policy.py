@@ -1677,9 +1677,9 @@ def _valid_positive_number(value: object) -> int | float | None:
     # digits of, while the four new keys are TOKEN COUNTS -- exactly the kind
     # of knob an operator sets to "effectively unlimited" by mashing digits.
     #
-    # The consequence is worst in `cli/loop_run.py::run_resume`, which calls
-    # `compose()` only AFTER the harness has already launched the run
-    # and journaled its outcome: the traceback leaves a LIVE,
+    # The consequence is worst in `cli/loop_run.py::run_loop`, which calls
+    # `compose()` only AFTER `harness.launch_loop()` has already launched the run
+    # and journaled its `run-launch` outcome: the traceback leaves a LIVE,
     # UNSUPERVISED harness and exits non-zero, which invites the caller to
     # retry and double-dispatch the very story the live run is already
     # working -- the exact hazard that module's own comments say the
@@ -1697,7 +1697,7 @@ def _valid_positive_number(value: object) -> int | float | None:
     # `inf` -- a value that is finite here, composes cleanly, renders as the
     # effective policy, and is then rejected by the supervisor's own
     # `threshold_s` guard one process later. The sidecar exits 1 immediately
-    # and silently (its stderr goes only to `supervisor.log`), while the caller
+    # and silently (its stderr goes only to `supervisor.log`), while `loop`
     # has already printed a `supervisor_pid` and exited 0 -- so the operator
     # is told the run is supervised when nothing is watching it. Rejecting
     # it HERE turns that into the ordinary malformed-value finding the

@@ -81,7 +81,7 @@ def _run_factory_checkpoint(
             Finding(
                 code="MRS-CHK-003",
                 severity=Severity.ERROR,
-                message=(f"no in-flight dispatch or loop-home worktree to checkpoint for station {slug!r}"),
+                message=(f"no in-flight dispatch worktree or loop home to checkpoint for station {slug!r}"),
             )
         )
         return exit_code_for(compute_verdict(tuple(findings)))

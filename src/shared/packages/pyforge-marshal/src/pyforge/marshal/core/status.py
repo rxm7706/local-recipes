@@ -350,15 +350,13 @@ _TERMINAL_TASK_PHASES = frozenset({_DONE_PHASE, _DEFERRED_PHASE, _ESCALATED_PHAS
 #: state value.
 AWAITING_OPERATOR_REMEDY = "run bmad-loop confirm"
 
-#: Story 139.7 (MARSHL-CAP-309): whether marshal has verified a released
-#: bmad-loop that reads its stories from the ticket tree and drives
-#: ``bmad-agent-dev``. While it is ``False`` the loop homes are parked. One
+#: Story 139.7 (MARSHL-CAP-309): the loop homes are parked. One
 #: switch in code, never a flag: the operator cannot un-park without a Story
 #: (operator ruling 2026-12-07 (bf)). Every parked behaviour reads it at call
-#: time through this module (``status.TICKET_MODE_VERIFIED``), so the Story
-#: that verifies such a release changes this one line; a test that holds the
-#: attach, resume or render machinery sets it ``True``.
-TICKET_MODE_VERIFIED: bool = False
+#: time through this module (``status.LOOP_HOMES_PARKED``), so the Story that
+#: un-parks changes this one line; a test that holds the launch, render or feed
+#: machinery sets it ``False``.
+LOOP_HOMES_PARKED: bool = True
 
 #: A loop home's state while parked, the value of a ``home_state`` key beside a
 #: row's run ``state`` (``FLEET_STATES``, unchanged).
@@ -367,12 +365,12 @@ HOME_STATE_PARKED = "parked"
 #: The registered code that names the parked state.
 PARKED_CODE = "MRS-LOOP-019"
 
-#: The reason and the condition that ends it.
+#: The reason and the two conditions that end it.
 PARKED_REASON = (
-    "the loop homes are parked: the released bmad-loop reads a story feed the ticket tree does not "
-    "write, and its ticket mode is unreleased; it also drives a build skill the estate does not carry. They un-park "
-    "after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives "
-    "`bmad-agent-dev`. Run a story with `marshal factory dispatch`."
+    "the loop homes are parked: the released bmad-loop reads a sprint-status story feed the ticket tree no longer "
+    "writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They "
+    "un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and "
+    "which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory loop` in one home."
 )
 
 
@@ -389,7 +387,7 @@ def parked_refusal_line(command: str) -> str:
 
 def parked_home_fields() -> dict[str, object]:
     """The ``home_state`` and ``home_state_reason`` a home's row carries while the homes are parked, else none."""
-    if TICKET_MODE_VERIFIED:
+    if not LOOP_HOMES_PARKED:
         return {}
     return {"home_state": HOME_STATE_PARKED, "home_state_reason": PARKED_REASON}
 

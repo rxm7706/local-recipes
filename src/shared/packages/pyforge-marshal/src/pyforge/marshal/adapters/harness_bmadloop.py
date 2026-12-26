@@ -51,20 +51,24 @@ which ``bmad_loop`` hardcodes unconditionally). Both stay Marshal-internal,
 consumed by ``core/gate``/``core/identity`` in later stories, not by the
 harness.
 
-Story 1.7 (AD-3/AD-19, FR-7/FR-52): ``BmadLoopHarness`` (``ports.HarnessPort``'s
-sole implementation) resolves and invokes the ``bmad-loop`` binary
-(``--version`` only -- never the adapter's own CLI, which could itself trigger
-the first-run dialog ``marshal preflight`` exists to gate ahead of time) and
-lazily imports ``bmad_loop.adapters.multiplexer``/``bmad_loop.adapters.profile``
--- one import per method, inside the method body, never at module top level, so
-``marshal config``/``marshal init``/``marshal homes`` keep working even if the
-installed ``bmad_loop`` is broken or absent, and so ``ImportError``/the
-harness's own typed errors (``ProfileError``, ``MultiplexerError``) never escape
-this module raw -- every one is caught and re-raised as ``HarnessError``, except
-in the methods documented to never raise, which degrade instead:
-``binary_present`` (a pure ``shutil.which`` check, no failure mode) and
-``harness_version`` (``None``).
-``bmad-loop`` is a declared runtime dependency (``pyproject.toml``,
+Story 1.7 (AD-3/AD-19, FR-7/FR-52) closes the "reserved for a later story"
+gap above: ``BmadLoopHarness`` (``ports.HarnessPort``'s sole implementation)
+resolves and invokes the ``bmad-loop`` binary (``--version`` only -- never
+the adapter's own CLI, which could itself trigger the first-run dialog
+``marshal preflight`` exists to gate ahead of time) and lazily imports
+``bmad_loop.adapters.multiplexer``/``bmad_loop.adapters.profile``/
+``bmad_loop.bmadconfig``/``bmad_loop.sprintstatus`` -- one import per method,
+inside the method body, never at module top level, so ``marshal config``/
+``marshal init``/``marshal homes`` keep working even if the installed
+``bmad_loop`` is broken or absent, and so ``ImportError``/the harness's own
+typed errors (``ProfileError``, ``MultiplexerError``, ``BmadConfigError``,
+``SprintStatusError``) never escape this module raw -- every one is caught
+and re-raised as ``HarnessError``, except in the three methods documented to
+never raise, which degrade instead: ``binary_present`` (a pure
+``shutil.which`` check, no failure mode), ``harness_version`` (``None``),
+and ``story_feed_error`` (the error TEXT is the return value; ``None`` means
+success).
+``bmad-loop`` is now a declared runtime dependency (``pyproject.toml``,
 ``pixi.toml``); the supported range is ``HARNESS_VERSION_RANGE_TEXT`` below
 (``>=0.11.0,<0.14`` since Story 1.13), which ``tests/meta/test_manifest_sync.py``
 holds equal to both pins.
@@ -87,25 +91,42 @@ call site's own docstring for how it uses the split. ``--version`` has no
 blocking tier at all -- it only ever prints warning lines, since it never
 blocks (informational, not a gate).
 
-Story 3.3 (AD-3/AD-22) gives this module ``attach``: it execs ``bmad-loop
-attach``, inheriting this process's own stdio, and blocks until it exits.
-``attach`` raises ``HarnessError`` only for a plain launch failure (mirrors
-``ports/process.py::ProcessPort.run``'s "a non-zero exit is the ordinary shape,
-a launch failure is the exceptional one" split), a categorically different
-condition from the "unimportable/unresolvable" the profile methods raise for.
+Story 3.3 (``marshal factory loop``/``attach``, FR-9/FR-17, AD-3/AD-22/
+AD-25/AD-38) LAUNCHES a real ``bmad-loop`` process rather than only
+probing or configuring one:
+``story_feed_keys`` (the raw, pre-parse population of story references --
+``sprintstatus.SprintStatus.stories[*].key`` UNION ``unknown_keys``, file
+order), ``launch_loop`` (the ONE detached-launch primitive -- ``subprocess.Popen``
+with ``start_new_session=True``, closed stdin, both streams redirected to a
+caller-given log path, never waited on), ``attach`` (execs ``bmad-loop
+attach``, inheriting this process's own stdio, blocking until it exits),
+and ``run_foreground`` (the ``--foreground`` counterpart to ``launch_loop`` --
+``bmad-loop run`` inheriting stdio synchronously, beyond the spec's own
+literal three-method Code Map enumeration for the reason ``ports/harness.py``'s
+own docstring gives). ``launch_loop``/``attach``/``run_foreground`` are the ONLY
+methods on this class that raise ``HarnessError`` for a plain launch
+failure (mirrors ``ports/process.py::ProcessPort.run``'s "a non-zero exit is
+the ordinary shape, a launch failure is the exceptional one" split) rather
+than degrading or raising for a wider failure class -- every prior method
+on this class either never raises (``binary_present``, ``harness_version``,
+``story_feed_error``) or raises for "unimportable/unresolvable", a
+categorically different condition from "the OS could not start this
+process".
 
 Story 3.5 (idle-strand detection, AD-9/AD-20) adds ``stop``/``resume`` --
 the supervisor's own ``stop-and-retry`` ladder rung, confirmed live as the
 one intended pairing for recovering an unresponsive engine (never a bare
 re-``bmad-loop run``, which mints an unrelated run id with no in-flight
 lock and would double-dispatch): ``stop`` runs ``["bmad-loop", "stop",
-run_id]`` SYNCHRONOUSLY (a hard stop is a quick, bounded operation, never
+run_id]`` SYNCHRONOUSLY (mirrors ``attach``'s captured-output shape, not
+``launch_loop``'s detached one -- a hard stop is a quick, bounded operation, never
 a long-running engine loop) and returns whether it actually stopped a live
-run; ``resume`` detach-launches ``["bmad-loop", "resume", run_id]`` (a new
-session, closed stdin, both streams redirected to a caller-given log path,
-never waited on -- a resumed engine run is synchronous and unbounded in the
-child) and returns the new pid. Both join ``attach`` as the only methods on
-this class raising ``HarnessError`` for a plain launch failure.
+run; ``resume`` detach-launches ``["bmad-loop", "resume", run_id]``
+(mirrors ``launch_loop``'s own recipe exactly -- a resumed engine run is
+synchronous and unbounded in the child, exactly like a fresh ``bmad-loop
+run``) and returns the new pid. Both join ``launch_loop``/``attach``/
+``run_foreground`` as the only methods on this class raising
+``HarnessError`` for a plain launch failure.
 
 Story 3.6 (budget ceilings, AD-9/AD-32, FR-13) adds ``usage_snapshot`` -- the
 first method on this class that reads ``bmad_loop``'s own PER-RUN state
@@ -121,7 +142,7 @@ cost-proportional metric, already computed by the installed harness for its
 own in-session budget guard (the ``[limits]`` block this module's
 ``_POLICY_TEMPLATE`` above renders, deliberately never widened or
 duplicated by this story -- see the spec's own Never clause). Joins
-``harness_version``/``binary_present`` as a method that
+``story_feed_error``/``harness_version``/``binary_present`` as a method that
 NEVER raises: ``(OSError, ValueError, KeyError, TypeError)`` covers every
 plausible read/parse failure (a missing file, malformed JSON, a missing or
 wrong-typed field), and all of them degrade to ``None`` rather than
@@ -144,8 +165,12 @@ established for this same purpose -- a per-field, narrowly-guarded helper
 degrades only that field to ``None``, never the whole snapshot.
 ``resolution_reference`` lazily imports ``bmad_loop.resolve.
 resolution_path`` -- AD-3 confines every ``bmad_loop`` import to this one
-module, so this is the seam ``cli/loop_run.py``'s ``run_resume`` calls
-through rather than importing ``bmad_loop.resolve`` itself.
+module, so this is the seam ``cli/loop_run.py``'s ``marshal factory resume``
+must call through rather than importing ``bmad_loop.resolve`` itself (the
+spec's own intent-contract literally names a direct import site in
+``cli/loop_run.py`` -- a genuine inaccuracy about this package's own AD-3
+import-linter contract, recorded in the spec's Spec Change Log and
+corrected here).
 
 Story 3.8 (stage-bound durability, AD-46/FR-61) widens
 ``run_status_snapshot`` rather than adding a new method: the SAME per-task
@@ -175,8 +200,10 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
+import time
 from collections.abc import Mapping, MutableMapping
 from pathlib import Path
 from typing import Any
@@ -219,6 +246,7 @@ from ..ports.harness import (
     HarnessPort,
     HarnessRunTerminalVerdict,
     LayerSavings,
+    LoopLaunchResult,
     RunStatusSnapshot,
     SmokeRunResult,
     TaskPhaseSnapshot,
@@ -901,13 +929,13 @@ def _render_bmadloop_wire_profile_overlay(
         env_table[key] = value
     doc["env"] = env_table
     header = (
-        "# marshal Story 33.3 wire-compression overlay — written by marshal\n"
-        "# Do not hand-edit; the next run overwrites this file when the wire layer is on.\n"
+        "# marshal Story 33.3 wire-compression overlay — written by factory loop\n"
+        "# Do not hand-edit; the next loop run overwrites this file when the wire layer is on.\n"
     )
     return header + tomlkit.dumps(doc)
 
 
-def write_wire_profile_overlay(loop_home: Path, adapter_name: str, text: str) -> Path:
+def write_loop_wire_profile_overlay(loop_home: Path, adapter_name: str, text: str) -> Path:
     """Atomically write ``<loop_home>/.bmad-loop/profiles/<adapter>.toml``."""
     profiles_dir = Path(loop_home) / ".bmad-loop" / "profiles"
     target = profiles_dir / f"{adapter_name}.toml"
@@ -918,14 +946,14 @@ def write_wire_profile_overlay(loop_home: Path, adapter_name: str, text: str) ->
     return target
 
 
-def attempt_wire_layer(
+def attempt_loop_wire_layer(
     *,
     loop_home: Path,
     adapter_name: str,
     wire_layer: Mapping[str, object] | None,
     repo_root: Path | None,
 ) -> WireWrap:
-    """Story 33.3: try to enable wire compression for a bmad-loop run in a loop home.
+    """Story 33.3: try to enable wire compression on ``factory loop``.
 
     When the declared ``wire`` layer is enabled and the configured bmad-loop
     adapter has a marshal harness profile with a reversible ``[wrapper]``,
@@ -1001,7 +1029,7 @@ def attempt_wire_layer(
             wrapper_argv=resolved_wrapper_argv,
             wire_env=wire.env,
         )
-        write_wire_profile_overlay(loop_home, adapter_name, overlay)
+        write_loop_wire_profile_overlay(loop_home, adapter_name, overlay)
     except (HarnessPolicyWriteError, OSError, KeyError, ValueError) as exc:
         return WireWrap(
             applied=False,
@@ -1178,6 +1206,61 @@ def harness_version_is_major_mismatch(text: str | None) -> bool:
 # a hung binary alone exhausted it before the other checks even started).
 # A healthy argparse `action="version"` responds in milliseconds.
 _VERSION_TIMEOUT_S = 5.0
+
+# Story 3.3's `launch_loop` -- a BOUNDED, best-effort poll for the harness's own
+# self-minted run id, never an indefinite wait (the spec's own Never
+# clause: "do not block indefinitely waiting for harness_run_id"). "A few
+# seconds" per the spec's Always bullet; short enough that a caller's own
+# CLI invocation still "returns promptly" (AD-22) even in the degrading
+# case where the window elapses with no match.
+_LOOP_LOG_POLL_INTERVAL_S = 0.2
+_LOOP_LOG_POLL_TIMEOUT_S = 5.0
+
+# `bmad-loop run`'s own `cmd_run` prints exactly this line to stdout the
+# instant a run starts (verified live against the installed 0.9.0 `cli.py`:
+# `print(f"run {run_id} starting (attach: bmad-loop attach)")`) -- the ONE
+# text this module is permitted to parse (AD-3), matched with `.match()`
+# (anchors at line start) against each line of `launch_loop`'s own redirected log.
+_RUN_STARTING_RE = re.compile(r"^run (\S+) starting\b")
+
+# Story 82.7 (DW-FU-3-3-4): how much of ``harness.log`` an early-exit launch
+# error quotes -- the last few non-blank lines, joined onto ONE line (the
+# message is interpolated verbatim into a finding and a journal ``error``
+# field, so an embedded newline or an ANSI escape would forge extra report
+# lines or drive the operator's terminal), then cut to the trailing
+# characters. The caller redacts the WHOLE log text first, so a token the cut
+# would split is never left half-matched.
+_LOOP_LOG_TAIL_LINES = 5
+_LOOP_LOG_TAIL_CHARS = 500
+_LOOP_LOG_WITHHELD = "(withheld: redaction failed)"
+_CONTROL_RUN_RE = re.compile(r"[\x00-\x1f\x7f]+")
+
+
+def _child_exited(pid: int) -> bool:
+    """Whether the child ``launch_loop`` spawned has exited (Story 82.7). ``spawn_detached``
+    drops its ``Popen``, so an exited child stays an unreaped zombie and
+    ``PosixProcess.is_alive`` (``os.kill(pid, 0)``) reports it ALIVE; this
+    process is the parent, so ``waitpid(WNOHANG)`` is the one party that can
+    tell -- and reaps it, so a zombie counts as exited. ``ChildProcessError``
+    (the pid is not our child, or was already reaped) falls back to
+    ``PosixProcess.is_alive`` -- the one liveness model this package has."""
+    try:
+        reaped, _status = os.waitpid(pid, os.WNOHANG)
+    except ChildProcessError:
+        return not PosixProcess().is_alive(pid)
+    return reaped == pid
+
+
+def _log_tail(text: str) -> str:
+    """The bounded, single-line tail of ``text`` for an early-exit launch error
+    (empty log -> a stated absence, never an empty quote). Each run of control
+    characters (ANSI escapes, NUL, DEL, ...) collapses to one space."""
+    lines = [line.strip() for line in text.splitlines() if line.strip()]
+    tail = _CONTROL_RUN_RE.sub(" ", " | ".join(lines[-_LOOP_LOG_TAIL_LINES:])).strip()
+    if len(tail) > _LOOP_LOG_TAIL_CHARS:
+        tail = "..." + tail[-_LOOP_LOG_TAIL_CHARS:]
+    return tail or "(empty)"
+
 
 # Story 3.5's `stop` -- a synchronous SIGTERM-then-force-kill against a
 # possibly-wedged engine plus its tmux session teardown, confirmed live
@@ -1600,18 +1683,73 @@ class BmadLoopHarness:
             raise HarnessError(f"cannot read adapter profile overlay: {exc}") from exc
         return {name: profile.skill_tree for name, profile in profiles.items()}
 
-    @staticmethod
-    def _normalize_returncode(returncode: int) -> int:
-        """``subprocess.CompletedProcess.returncode`` is NEGATIVE when the
-        child was killed by a signal (``-N`` for signal ``N``, POSIX
-        convention) -- review finding (Edge Case Hunter, verified live): a
-        raw negative value handed to ``sys.exit``/``SystemExit`` gets
-        OS-truncated (``exit()`` takes a byte), silently producing a
-        different, misleading process exit status for a caller checking
-        ``$?`` than the negative Python value itself claims. Mirrors the
-        128+signal POSIX shell convention (the same one every plain shell
-        reports for a signal-killed job) rather than inventing a new one."""
-        return 128 - returncode if returncode < 0 else returncode
+    def story_feed_error(self, project: Path) -> str | None:
+        try:
+            from bmad_loop import bmadconfig, sprintstatus
+        except ImportError as exc:
+            return f"bmad_loop is not importable: {exc}"
+        # Both bmadconfig.load_paths and sprintstatus.load read a config/feed
+        # file via plain Path.read_text(encoding="utf-8") before their own
+        # typed error handling begins, so an unreadable or non-UTF-8 file
+        # raises OSError/UnicodeDecodeError RAW past BmadConfigError/
+        # SprintStatusError (review finding: this method's own docstring
+        # promises "never raises" -- the message text IS the return value).
+        try:
+            paths = bmadconfig.load_paths(project)
+        except bmadconfig.BmadConfigError as exc:
+            return str(exc)
+        except (OSError, UnicodeDecodeError) as exc:
+            return f"cannot read bmad-config: {exc}"
+        # load_paths calls `doc.get(...)` on whatever yaml.safe_load returned
+        # without an isinstance check, so a config.yaml whose top level is a
+        # list or scalar raises AttributeError RAW past BmadConfigError
+        # (review finding -- sprintstatus.load is shape-safe, it isinstance-
+        # checks its own doc, so only this call needs the extra catch).
+        except (AttributeError, TypeError) as exc:
+            return f"invalid bmad-config shape: {exc}"
+        try:
+            sprintstatus.load(paths.sprint_status)
+        except sprintstatus.SprintStatusError as exc:
+            return str(exc)
+        except (OSError, UnicodeDecodeError) as exc:
+            return f"cannot read story feed: {exc}"
+        return None
+
+    def story_feed_keys(self, project: Path) -> tuple[str, ...]:
+        """AD-38's ``M``: the raw, pre-parse population of story references
+        in ``project``'s configured feed. Callers are expected to have
+        already checked ``story_feed_error`` (this method's own
+        preconditions ARE that method's own reads, repeated); the same
+        defensive catches that method's docstring explains apply here too,
+        but raise ``HarnessError`` rather than returning error text -- this
+        method's return type has no "error" slot, and silently degrading to
+        ``()`` would misreport a real read failure as "zero non-empty
+        records", exactly the false-green AD-8 exists to forbid."""
+        try:
+            from bmad_loop import bmadconfig, sprintstatus
+        except ImportError as exc:
+            raise HarnessError(f"bmad_loop is not importable: {exc}") from exc
+        try:
+            paths = bmadconfig.load_paths(project)
+        except bmadconfig.BmadConfigError as exc:
+            raise HarnessError(str(exc)) from exc
+        except (OSError, UnicodeDecodeError) as exc:
+            raise HarnessError(f"cannot read bmad-config: {exc}") from exc
+        except (AttributeError, TypeError) as exc:
+            raise HarnessError(f"invalid bmad-config shape: {exc}") from exc
+        try:
+            feed = sprintstatus.load(paths.sprint_status)
+        except sprintstatus.SprintStatusError as exc:
+            raise HarnessError(str(exc)) from exc
+        except (OSError, UnicodeDecodeError) as exc:
+            raise HarnessError(f"cannot read story feed: {exc}") from exc
+        # `stories` then `unknown_keys`, each already in the feed's own file
+        # order (sprintstatus.load's single ordered-dict iteration keeps
+        # both -- see that module's own `load`) -- the union this port's
+        # docstring promises, not a re-derived interleaving (which would
+        # need re-parsing the raw YAML ourselves, exactly the second
+        # independent notion of feed shape FR-52 forbids).
+        return tuple(story.key for story in feed.stories) + feed.unknown_keys
 
     def story_feed_path(self, project: Path, implementation_artifacts: Path) -> Path:
         try:
@@ -1625,6 +1763,148 @@ class BmadLoopHarness:
         )
         return paths.sprint_status
 
+    def feed_story_statuses(self, path: Path) -> tuple[tuple[str, str], ...]:
+        """Reads the story feed at ``path`` DIRECTLY via ``bmad_loop.
+        sprintstatus.load`` -- the SAME parser ``story_feed_keys``/
+        ``story_feed_error`` use -- never a hand-rolled second YAML reader.
+        Unlike those two methods it never consults ``bmad_loop.bmadconfig.
+        load_paths``: the caller passes an explicit path."""
+        try:
+            from bmad_loop import sprintstatus
+        except ImportError as exc:
+            raise HarnessError(f"bmad_loop is not importable: {exc}") from exc
+        # sprintstatus.load calls Path.read_text(encoding="utf-8") before its
+        # own SprintStatusError handling begins, so an unreadable/non-UTF-8
+        # file raises OSError/UnicodeDecodeError raw past that type -- the
+        # same gap `story_feed_error`'s own docstring already documents for
+        # the identical call.
+        try:
+            feed = sprintstatus.load(path)
+        except sprintstatus.SprintStatusError as exc:
+            raise HarnessError(str(exc)) from exc
+        except (OSError, UnicodeDecodeError) as exc:
+            raise HarnessError(f"cannot read story feed: {exc}") from exc
+        return tuple((story.key, story.status) for story in feed.stories)
+
+    @staticmethod
+    def _run_argv(*, epic: int | None, story: str | None, max_count: int | None) -> list[str]:
+        """The one argv builder shared by ``launch_loop``/``run_foreground`` --
+        ``["bmad-loop", "run"]`` plus ``--epic``/``--story``/``--max-stories``
+        when given, EXACTLY the flag names the installed 0.9.0 ``cli.py``
+        registers (verified live) -- never Marshal's own ``--max-count``
+        spelling (``cli/loop_run.py``'s CLI-facing name), which only this
+        function translates. ``--project`` is deliberately never appended:
+        both callers set ``cwd=project`` on the subprocess instead, and
+        ``bmad-loop run --project`` defaults to ``"."`` (the installed
+        ``cli.py``'s own ``add()`` helper), so the two are equivalent and
+        the caller-supplied ``project`` never needs to round-trip through a
+        second, string-rendered form."""
+        argv = ["bmad-loop", "run"]
+        if epic is not None:
+            argv += ["--epic", str(epic)]
+        if story is not None:
+            argv += ["--story", story]
+        if max_count is not None:
+            argv += ["--max-stories", str(max_count)]
+        return argv
+
+    def _poll_for_harness_run_id(self, log_path: Path, pid: int) -> str | None:
+        """A bounded poll (``_LOOP_LOG_POLL_INTERVAL_S`` steps, never past
+        ``_LOOP_LOG_POLL_TIMEOUT_S``) of ``log_path`` for ``_RUN_STARTING_RE``
+        -- never indefinite (the spec's own Never clause). Re-reads the whole
+        file each step (the file is at most a handful of KiB by the time this
+        line appears -- `bmad-loop run` prints it before any per-story
+        adapter output); a missing/unreadable file at any step is treated
+        the same as "not there yet", not a fatal error -- the file may not
+        exist for the first instant after ``Popen`` returns.
+
+        Story 82.7 (DW-FU-3-3-4): each step asks whether the spawned child
+        ``pid`` has exited BEFORE it reads the log, so output the child wrote
+        before exiting is always seen -- a match returns the run id; an exit
+        with no match raises ``HarnessError`` (the child is gone and can never
+        print the line; `cmd_run`'s own ``worktree_clean`` refusal is the usual
+        cause) quoting the log's tail. A child still alive at the deadline
+        keeps the old degrade: ``None``."""
+        deadline = time.monotonic() + _LOOP_LOG_POLL_TIMEOUT_S
+        while True:
+            exited = _child_exited(pid)
+            try:
+                text = log_path.read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                text = ""
+            for line in text.splitlines():
+                match = _RUN_STARTING_RE.match(line)
+                if match:
+                    return match.group(1)
+            if exited:
+                # The tail lands in a finding, stdout and the durable journal:
+                # redact the WHOLE text first (AD-34's redaction-at-capture),
+                # so a token cut by the tail's truncation cannot slip the
+                # regex; a failed redaction quotes nothing.
+                redacted = self._redact_text(text)
+                tail = _LOOP_LOG_WITHHELD if redacted is None else _log_tail(redacted)
+                raise HarnessError(
+                    f"the process (pid {pid}) exited before printing its starting line; {log_path} tail: {tail}"
+                )
+            if time.monotonic() >= deadline:
+                return None
+            time.sleep(_LOOP_LOG_POLL_INTERVAL_S)
+
+    def launch_loop(
+        self,
+        project: Path,
+        *,
+        epic: int | None,
+        story: str | None,
+        max_count: int | None,
+        log_path: Path,
+    ) -> LoopLaunchResult:
+        argv = self._run_argv(epic=epic, story=story, max_count=max_count)
+        # Story 14.4, SPEC-pyforge-core CAP-6: delegates the log-open +
+        # detached-``Popen`` recipe to ``pyforge.core.process.PosixProcess.
+        # spawn_detached`` -- the generic primitive that recipe was itself
+        # modeled on (that primitive's own docstring names this method as
+        # its mirror). ``spawn_detached`` forces the identical
+        # ``PYTHONUNBUFFERED=1`` env fix this method always has (see the
+        # review finding below, still true) PLUS ``PYTHONSAFEPATH=1`` -- a
+        # no-op for this call (``bmad-loop`` is an installed console-script
+        # entry point, not a ``python -m`` invocation, so ``project`` never
+        # lands on its ``sys.path[0]`` either way), harmless to inherit from
+        # the now-shared recipe. ``spawn_detached`` raises ONE
+        # ``ProcessError`` for either of the two distinct failures the
+        # original two-step open-then-Popen code raised separately (a log
+        # that could not be opened, or a launch failure) -- distinguished
+        # here by its own message prefix so both original ``HarnessError``
+        # messages survive unchanged.
+        try:
+            pid = PosixProcess().spawn_detached(argv, cwd=project, log_path=log_path)
+        except ProcessError as exc:
+            cause = exc.__cause__
+            # `cause` is `None` for `PosixProcess`'s own empty-argv guard (it
+            # raises with no `from` clause) -- `exc` itself already carries
+            # that message, so fall back to it rather than stringifying/
+            # chaining from a bare `None` (Story 14.4 review finding, mirrors
+            # vcs_git.py/forge_gh.py's own `_run`).
+            if str(exc).startswith("cannot open log"):
+                raise HarnessError(f"cannot open loop run log {log_path}: {cause or exc}") from (cause or exc)
+            raise HarnessError(f"cannot launch bmad-loop run: {cause or exc}") from (cause or exc)
+
+        harness_run_id = self._poll_for_harness_run_id(log_path, pid)
+        return LoopLaunchResult(pid=pid, harness_run_id=harness_run_id)
+
+    @staticmethod
+    def _normalize_returncode(returncode: int) -> int:
+        """``subprocess.CompletedProcess.returncode`` is NEGATIVE when the
+        child was killed by a signal (``-N`` for signal ``N``, POSIX
+        convention) -- review finding (Edge Case Hunter, verified live): a
+        raw negative value handed to ``sys.exit``/``SystemExit`` gets
+        OS-truncated (``exit()`` takes a byte), silently producing a
+        different, misleading process exit status for a caller checking
+        ``$?`` than the negative Python value itself claims. Mirrors the
+        128+signal POSIX shell convention (the same one every plain shell
+        reports for a signal-killed job) rather than inventing a new one."""
+        return 128 - returncode if returncode < 0 else returncode
+
     def attach(self, project: Path) -> int:
         # Story 14.4, SPEC-pyforge-core CAP-6: a SANCTIONED exception, left
         # unmigrated -- `pyforge.core.process.PosixProcess.run` always
@@ -1636,6 +1916,26 @@ class BmadLoopHarness:
             result = subprocess.run(["bmad-loop", "attach"], cwd=project)
         except OSError as exc:
             raise HarnessError(f"cannot launch bmad-loop attach: {exc}") from exc
+        return self._normalize_returncode(result.returncode)
+
+    def run_foreground(
+        self,
+        project: Path,
+        *,
+        epic: int | None,
+        story: str | None,
+        max_count: int | None,
+    ) -> int:
+        argv = self._run_argv(epic=epic, story=story, max_count=max_count)
+        # Story 14.4, SPEC-pyforge-core CAP-6: a SANCTIONED exception, left
+        # unmigrated -- the ``--foreground`` counterpart to ``launch_loop``, same
+        # interactive-stdio-passthrough reason as ``attach`` above (an
+        # operator watches/interrupts the run live); the shared
+        # ``PosixProcess.run`` always captures.
+        try:
+            result = subprocess.run(argv, cwd=project)
+        except OSError as exc:
+            raise HarnessError(f"cannot launch bmad-loop run: {exc}") from exc
         return self._normalize_returncode(result.returncode)
 
     def run_smoke(
@@ -1655,9 +1955,9 @@ class BmadLoopHarness:
         already have). An absent binary short-circuits to NO subprocess call
         at all (mirrors ``adapter_probe``'s identical short-circuit); a
         present binary gets exactly one bounded, log-redirected
-        ``subprocess.run`` call (synchronous and bounded rather than
-        detached -- there is no supervisor watching an unattended ephemeral
-        smoke run).
+        ``subprocess.run`` call (mirrors ``launch_loop``'s own log-redirection
+        recipe, but synchronous and bounded rather than detached -- there is
+        no supervisor watching an unattended ephemeral smoke run).
 
         Story 14.4, SPEC-pyforge-core CAP-6: a SANCTIONED exception, left
         unmigrated -- this call's bounded ``timeout_s`` PLUS its
@@ -1679,8 +1979,7 @@ class BmadLoopHarness:
                 returncode=None,
                 timed_out=False,
             )
-        # The flag names `bmad-loop run`'s own `cli.py` registers; `cwd` is the project, so `--project` is not needed.
-        argv = ["bmad-loop", "run", "--story", story, "--max-stories", "1"]
+        argv = self._run_argv(epic=None, story=story, max_count=1)
         try:
             log_file = open(log_path, "wb")
         except OSError:
@@ -1764,18 +2063,21 @@ class BmadLoopHarness:
         # most valuable. The shared primitive offers no append-mode
         # parameter (CAP-6's own "no primitive earns a place on one caller").
         #
-        # Detached: `bmad-loop resume` drives a resumed engine run
-        # synchronously and unboundedly in the child (confirmed live against the installed
+        # Mirrors `launch_loop`'s own detached-launch recipe exactly: `bmad-loop
+        # resume` drives a resumed engine run synchronously and
+        # unboundedly in the child (confirmed live against the installed
         # 0.9.0 `_resume_paused_run`, which calls `engine.run()` directly),
         # so it must never be waited on here either.
         #
         # APPEND, never "wb" (review finding): on the supervisor's own
         # stop-and-retry path `log_path` is the WEDGED run's own
-        # `harness.log` -- the file the original engine attempt has been
-        # writing to for however long it ran. Truncating it destroys the only record of what the run was
+        # `harness.log` -- the same file `cli/loop_run.py` created and the
+        # original engine attempt has been writing to for however long it
+        # ran. Truncating it destroys the only record of what the run was
         # doing when it stopped producing output, which is the single most
         # valuable artifact at exactly the moment `stop-and-retry` fires.
-        # Appending is also correct for `cli/loop_run.py::run_resume`'s own
+        # `launch_loop`'s own `"wb"` is correct there because that file is brand
+        # new. Appending is also correct for `marshal factory resume`'s own
         # brand-new run-directory log (Story 3.7's second caller), where
         # "ab" simply creates it.
         try:
@@ -1789,8 +2091,8 @@ class BmadLoopHarness:
             # onto it, so the operator reading this file after a
             # stop-and-retry cannot tell where the record they came for ends.
             # Deliberately NOT labelled "stop-and-retry" (follow-up review
-            # finding): this method has two callers, and
-            # `cli/loop_run.py::run_resume` is an operator-driven resume, never
+            # finding): this method has two callers, and `cli/loop_run.py`'s own
+            # `marshal factory resume` is an operator-driven resume, never
             # the supervisor's automatic idle recovery -- attributing one to
             # the other in the log is a false diagnostic. Which caller it
             # was stays recoverable from the journal (`idle-stop-and-retry`
@@ -1811,8 +2113,13 @@ class BmadLoopHarness:
                     stdin=subprocess.DEVNULL,
                     stdout=log_file,
                     stderr=log_file,
-                    # stdout block-buffers once redirected to a regular
-                    # file.
+                    # Same env hardening `launch_loop` applies, for the same
+                    # reasons (stdout block-buffers once redirected to a
+                    # regular file; `cwd` must never influence which code a
+                    # detached `python`-less `bmad-loop` child resolves --
+                    # this one execs the installed `bmad-loop` binary
+                    # directly, not `python -m`, but the env is inherited
+                    # unconditionally regardless).
                     env={**os.environ, "PYTHONUNBUFFERED": "1"},
                 )
             except (FileNotFoundError, ValueError, OSError) as exc:
@@ -2118,8 +2425,8 @@ class BmadLoopHarness:
         try:
             state = load_state(run_dir)
             # `RunState.finished` -- bmad-loop's own `_resume_paused_run`
-            # refuses on it before doing anything else, so
-            # `cli/loop_run.py::run_resume` must be able to see it too (a
+            # refuses on it before doing anything else, so `cli/loop_run.py`'s
+            # `marshal factory resume` must be able to see it too (a
             # detached launch never surfaces the child's exit code).
             finished = bool(state.finished)
             paused_stage = state.paused_stage
@@ -2218,7 +2525,7 @@ class BmadLoopHarness:
 
     def resolution_reference(self, project: Path, run_id: str, story_key: str) -> str | None:
         # Lazy import, this method's own instance -- the seam AD-3 reserves
-        # for the one call `cli/loop_run.py::run_resume` could
+        # for the one call `cli/loop_run.py`'s `marshal factory resume` could
         # not otherwise make (see the module docstring's Story 3.7
         # paragraph).
         try:
