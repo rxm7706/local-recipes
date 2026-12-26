@@ -10,7 +10,7 @@
     "presentations/pyforge-warden/src/marp/pyforge-warden-deck-2026-09-15.md": "3a0db844fc3d508d2812134a613fe73a56a355ad8b64485f0222db0e14c3eeb6"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9"

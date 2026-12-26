@@ -10,7 +10,7 @@
     "presentations/pyforge-warden/src/marp/pyforge-warden-infographic-2026-09-15.md": "ef0a47de30c370fa7de050dff644752507aa89cc49aee146f30fce0e20e59d5c"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9",
