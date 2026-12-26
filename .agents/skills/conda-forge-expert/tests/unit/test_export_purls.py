@@ -50,7 +50,7 @@ def db(tmp_path, atlas_mod):
     row, and an unmapped row with a github + an unparseable upstream.
     pypi_universe: dotted names for G98/D1.
     """
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     pkg_rows = [
         # (conda, pypi, status, archived, version, match_source, match_conf)
@@ -258,7 +258,7 @@ class TestEmptyUniverseGuard:
     def test_refuses_export_rc_1(self, cli_mod, atlas_mod, tmp_path, monkeypatch):
         """Empty pypi_universe (lean daily Phase D only): refuse to
         overwrite good artifacts with degraded output."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
         conn.commit()

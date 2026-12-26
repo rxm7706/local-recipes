@@ -1,4 +1,4 @@
-"""Unit tests for scan_project's cf_atlas readers — AUD-CFE-007.
+"""Unit tests for scan_project's conda_forge_atlas readers — AUD-CFE-007.
 
 `enrich_with_atlas` issued one SELECT per dependency and never closed its
 connection; `fetch_atlas_vuln_summary` batched but also leaked the connection
@@ -38,8 +38,8 @@ def scan(load_module):
 
 @pytest.fixture
 def atlas(scan, monkeypatch, tmp_path):
-    """A synthetic cf_atlas.db wired into the module + a statement counter."""
-    db = tmp_path / "cf_atlas.db"
+    """A synthetic conda_forge_atlas.db wired into the module + a statement counter."""
+    db = tmp_path / "conda_forge_atlas.db"
     conn = sqlite3.connect(db)
     conn.execute(f"CREATE TABLE packages ({COLUMNS})")
     conn.executemany(
@@ -141,7 +141,7 @@ class TestEnrichWithAtlas:
     def test_corrupt_db_degrades_instead_of_crashing_the_scan(
         self, scan, monkeypatch, tmp_path
     ):
-        bad = tmp_path / "cf_atlas.db"
+        bad = tmp_path / "conda_forge_atlas.db"
         bad.write_bytes(b"not a database")
         monkeypatch.setattr(scan, "ATLAS_DB", bad)
         assert scan.enrich_with_atlas([dep(scan, "numpy")]) == {}

@@ -34,7 +34,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def _classify(r30: int, r90: int, r365: int) -> str:
@@ -59,7 +59,7 @@ def _classify(r30: int, r90: int, r365: int) -> str:
 
 def query(*, package: str | None, maintainer: str | None, limit: int) -> list[dict[str, Any]]:
     if not DB_PATH.exists():
-        print(f"cf_atlas.db not found at {DB_PATH}.", file=sys.stderr)
+        print(f"conda_forge_atlas.db not found at {DB_PATH}.", file=sys.stderr)
         sys.exit(1)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -109,7 +109,7 @@ def query(*, package: str | None, maintainer: str | None, limit: int) -> list[di
 def render_table(rows: list[dict[str, Any]], maintainer: str | None) -> str:
     if not rows:
         return ("No per-version data found. Run a Phase F refresh "
-                "(`build-cf-atlas` after TTL expires) to populate.\n")
+                "(`build-conda-forge-atlas` after TTL expires) to populate.\n")
     out: list[str] = []
     title = "Release cadence"
     if maintainer:

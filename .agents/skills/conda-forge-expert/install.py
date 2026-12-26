@@ -125,7 +125,7 @@ def copy_mcp_server(repo_root: Path, dry_run: bool = False) -> bool:
 
 
 def maybe_inject_pixi_tasks(repo_root: Path, dry_run: bool = False) -> bool:
-    """Append cf-atlas pixi tasks to host pixi.toml if not already present.
+    """Append conda-forge-atlas pixi tasks to host pixi.toml if not already present.
 
     Idempotent — checks for the marker comment first.
     """
@@ -140,13 +140,13 @@ def maybe_inject_pixi_tasks(repo_root: Path, dry_run: bool = False) -> bool:
     block = f"""
 
 {marker}
-[feature.cfe-tasks.tasks.build-cf-atlas]
-description = "Build cf_atlas — cross-channel package map (offline-safe)"
+[feature.cfe-tasks.tasks.build-conda-forge-atlas]
+description = "Build conda_forge_atlas — cross-channel package map (offline-safe)"
 cmd = "python .agents/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
-[feature.cfe-tasks.tasks.detail-cf-atlas]
+[feature.cfe-tasks.tasks.detail-conda-forge-atlas]
 description = "Per-package detail card with full v7.0 enrichment"
-cmd = "python .agents/scripts/conda-forge-expert/detail_cf_atlas.py"
+cmd = "python .agents/scripts/conda-forge-expert/detail_conda_forge_atlas.py"
 
 [feature.cfe-tasks.tasks.staleness-report]
 description = "Stalest active feedstocks with --by-risk / --has-vulns / --bot-stuck filters"

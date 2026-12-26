@@ -643,7 +643,7 @@ removed from the Wave 2 spec) or code patches (the column-DDL comment
 becomes misleading and needs an erratum).
 
 **(i) Step-04 adversarial review is load-bearing for Phase-F-class
-changes.** The bmad-quick-dev step-04 three-reviewer protocol (blind
+changes.** The bmad-agent-dev step-04 three-reviewer protocol (blind
 hunter + edge case hunter + acceptance auditor) surfaced 13 patches in
 v8.18.0 — 3 HIGH (stale zombie rows, NULL-overwrite of valid prior
 data, doc/code divergence on `'merged'`), 5 MED (non-atomic migration,
@@ -767,10 +767,10 @@ empirically grounded (cite the source, do the math), or ship-first-
 measure-then-write-the-claim.
 
 **(n) Wrapper-timeout false-negatives are a structural defect, not
-a tuning problem.** v8.16.6 raised the `bootstrap-data` cf-atlas
+a tuning problem.** v8.16.6 raised the `bootstrap-data` conda-forge-atlas
 wrapper timeout from 7,200 s → 14,400 s to mitigate a wrapper-level
 false-negative: `bootstrap-data --profile admin` printed
-`✗ cf-atlas-build` while the Python subprocess kept running and
+`✗ conda-forge-atlas-build` while the Python subprocess kept running and
 finished cleanly. Raising the timeout only widens the slack window
 before the false-negative recurs — it doesn't fix the underlying
 defect that **one operator-facing ✓/✗ aggregates ~21 phases under
@@ -785,7 +785,7 @@ individual phase durations vary by 100×, the wrapper's "did it
 succeed" semantics are degenerate. Raise the timeout once to stop
 the symptom (v8.16.6-class mitigation buys time), then split the
 wrapper (v8.22.0-class structural fix). **Always keep a legacy
-escape hatch** (`BOOTSTRAP_CF_ATLAS_TIMEOUT=14400` restores the
+escape hatch** (`BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT=14400` restores the
 v8.16.6 single-subprocess behavior) for operators with log-scrapers
 or monitors keyed on the old single-row summary shape. The escape
 hatch is cheap to maintain (one env-var check + one fallback
@@ -1563,7 +1563,7 @@ spot-checking the SQL aggregation against Phase P's bulk result.
 - 95-day retention (`PHASE_P_RETAIN_DAYS` default) gives 5-day slack
   beyond the 90d window for boundary safety.
 
-DB size delta is significant relative to a typical `cf_atlas.db`
+DB size delta is significant relative to a typical `conda_forge_atlas.db`
 (~200–500 MB pre-v8.15.0). Tradeoff: ~225 MB of storage in exchange
 for ~$200/year saved on BQ queries.
 
@@ -1624,7 +1624,7 @@ the safety net.
 
 ## 14. Injected IO + offline-first: testable phases without a network (pyforge-atlas migration)
 
-The 2026-07 Kedro/Dagster/DuckDB migration of the cf_atlas orchestrator (BMAD project
+The 2026-07 Kedro/Dagster/DuckDB migration of the conda_forge_atlas orchestrator (BMAD project
 `pyforge-atlas`, `docs/specs/cfe-atlas-datapipeline-kedro-migration.md`) validated two
 phase-construction patterns end-to-end across every ported phase. Both apply to the **current
 hand-rolled phases**, not only the migrated ones — reach for them the next time you write or
@@ -1663,7 +1663,7 @@ source's staleness marker FORWARD into the derived output — machine-readable
 reads "fresh" while its source was a skipped/last-good refresh is a silent correctness bug. The
 migration formalized this as a `StalenessMarker` sidecar threaded through every derived dataset,
 plus a lint that FAILS a derived page whose body dropped its stale banner. The live atlas already
-degrades an unavailable axis to `indeterminate` (Phase G KEV, the `detail-cf-atlas` cards); this
+degrades an unavailable axis to `indeterminate` (Phase G KEV, the `detail-conda-forge-atlas` cards); this
 states the same discipline as a rule — **degrade toward stale/indeterminate, never toward a false
 fresh** — and says to thread the marker through every derivation hop, not just the first.
 

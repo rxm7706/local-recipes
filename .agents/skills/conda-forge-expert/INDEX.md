@@ -35,15 +35,15 @@ The 9-step authoring workflow is documented in
 
 ---
 
-## I want to: query the cf_atlas (intelligence layer)
+## I want to: query the conda_forge_atlas (intelligence layer)
 
-The atlas is at `.claude/data/conda-forge-expert/cf_atlas.db` (SQLite).
+The atlas is at `.claude/data/conda-forge-expert/conda_forge_atlas.db` (SQLite).
 All queries below are **offline-safe**. Phase G's *fresh* vuln data
 needs the `vuln-db` env; cached counts work everywhere.
 
 | Question | Tool / CLI |
 |---|---|
-| Show me one package's full health card | MCP `package_health` · CLI `detail-cf-atlas <pkg>` |
+| Show me one package's full health card | MCP `package_health` · CLI `detail-conda-forge-atlas <pkg>` |
 | List all my feedstocks | MCP `my_feedstocks` · CLI `staleness-report --maintainer X` (also surfaces stalest) |
 | What should I work on this week? (triage) | MCP `staleness_report --by_risk` · CLI `staleness-report --maintainer X --by-risk` |
 | Which feedstocks have stuck bots? | MCP `feedstock_health filter_kind="stuck"` · CLI `feedstock-health --filter stuck` |
@@ -88,7 +88,7 @@ modes for non-path sources.
 
 Output options: `--brief` (summary card) · `--json` (machine-readable)
 · `--sbom cyclonedx` / `--sbom spdx` (emit SBOM) · `--sbom-out <file>` ·
-`--enrich-vulns-from-atlas` (cf_atlas Phase G annotations on emitted
+`--enrich-vulns-from-atlas` (conda_forge_atlas Phase G annotations on emitted
 SBOM, no vuln-db env required) · `--license-check --target-license <X>`
 (license compatibility table).
 
@@ -100,21 +100,21 @@ SBOM, no vuln-db env required) · `--license-check --target-license <X>`
 
 ---
 
-## I want to: build / refresh the cf_atlas database
+## I want to: build / refresh the conda_forge_atlas database
 
 ```bash
 # Default phases (B/B.5/B.6/C/C.5/D/F/G/J/L/M)
-pixi run -e cfe build-cf-atlas
+pixi run -e cfe build-conda-forge-atlas
 
 # Add cf-graph enrichment (Phase E ~150 MB tarball)
-PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-conda-forge-atlas
 
 # Add per-version vuln scoring (Phase G' — needs vuln-db env)
-PHASE_GP_ENABLED=1 pixi run -e vuln-db build-cf-atlas
+PHASE_GP_ENABLED=1 pixi run -e vuln-db build-conda-forge-atlas
 
 # Add live GitHub data (Phase N — needs gh auth)
 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=<handle> \
-    pixi run -e cfe build-cf-atlas
+    pixi run -e cfe build-conda-forge-atlas
 
 # Refresh just the vdb (vulnerability database) for fresh vdb scans
 pixi run -e vuln-db vdb-refresh

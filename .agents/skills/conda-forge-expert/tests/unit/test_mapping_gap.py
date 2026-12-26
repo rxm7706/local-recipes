@@ -71,7 +71,7 @@ def _universe(conn, *names):
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """Working-set fixture covering every D2 branch."""
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # verified: grayskull reverse corroborates foo-py → foo
     _insert_pkg(conn, "foo-py");        _python_dep(conn, "foo-py")

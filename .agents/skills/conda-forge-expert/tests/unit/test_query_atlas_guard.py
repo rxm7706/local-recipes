@@ -6,7 +6,7 @@ that `order_by` was unvalidated entirely and the other two were guarded only by 
 substring keyword scan.
 
 These tests exercise `_validate_atlas_fragments` directly rather than
-`query_atlas`, so they do not need a built `cf_atlas.db`.
+`query_atlas`, so they do not need a built `conda_forge_atlas.db`.
 """
 from __future__ import annotations
 
@@ -171,5 +171,5 @@ def test_query_atlas_reads_the_one_data_directory(server):
     answer = json.loads(server.query_atlas(limit=1))
 
     if "error" in answer:  # a checkout with no built atlas: the error names the path the server looked at
-        assert answer["error"].endswith("/.claude/data/conda-forge-expert/cf_atlas.db"), answer["error"]
+        assert answer["error"].endswith("/.claude/data/conda-forge-expert/conda_forge_atlas.db"), answer["error"]
         assert "/.agents/data/" not in answer["error"], answer["error"]

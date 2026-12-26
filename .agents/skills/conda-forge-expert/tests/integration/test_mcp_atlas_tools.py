@@ -15,7 +15,7 @@ from pathlib import Path
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent.parent
-ATLAS_DB = REPO_ROOT / ".claude" / "data" / "conda-forge-expert" / "cf_atlas.db"
+ATLAS_DB = REPO_ROOT / ".claude" / "data" / "conda-forge-expert" / "conda_forge_atlas.db"
 TOOLS_DIR = REPO_ROOT / ".agents" / "mcp"
 
 
@@ -32,7 +32,7 @@ def _db_has_packages() -> bool:
 
 needs_atlas = pytest.mark.skipif(
     not _db_has_packages(),
-    reason="cf_atlas.db missing or empty",
+    reason="conda_forge_atlas.db missing or empty",
 )
 
 
@@ -137,7 +137,7 @@ def test_adoption_stage_tool(srv):
 
 @needs_atlas
 def test_package_health_tool(srv):
-    """package_health calls detail-cf-atlas which may hit network; tolerate."""
+    """package_health calls detail-conda-forge-atlas which may hit network; tolerate."""
     out = srv.package_health("python")
     # Either a real card or a `_run_script` error wrapper — both are valid JSON
     payload = json.loads(out)

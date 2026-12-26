@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-detail-cf-atlas — Render a comprehensive package detail card.
+detail-conda-forge-atlas — Render a comprehensive package detail card.
 
 Pulls together four sources, gracefully degrading when any source fails:
 
-  1. Local cf_atlas.db (offline-safe, primary)               -- always tried
+  1. Local conda_forge_atlas.db (offline-safe, primary)               -- always tried
   2a. anaconda.org files API (per-build artifact info)       -- network, primary
   2b. conda-forge channel current_repodata.json (fallback)   -- network, kicks in
                                                                 when 2a fails
@@ -20,12 +20,12 @@ Outputs a sectioned terminal card with Source Summary at the bottom listing
 which sources contributed data and which failed.
 
 CLI:
-  detail-cf-atlas <package_name> [--deep] [--files] [--subdir SUBDIR] [--json]
+  detail-conda-forge-atlas <package_name> [--deep] [--files] [--subdir SUBDIR] [--json]
 
 Pixi:
-  pixi run -e cfe detail-cf-atlas -- bmad-method
-  pixi run -e cfe detail-cf-atlas -- bmad-method --deep
-  pixi run -e cfe detail-cf-atlas -- bmad-method --deep --files
+  pixi run -e cfe detail-conda-forge-atlas -- bmad-method
+  pixi run -e cfe detail-conda-forge-atlas -- bmad-method --deep
+  pixi run -e cfe detail-conda-forge-atlas -- bmad-method --deep --files
 """
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ from _paths import data_dir_or_cwd  # noqa: E402
 
 
 DATA_DIR = data_dir_or_cwd()
-DB_PATH = DATA_DIR / "cf_atlas.db"
+DB_PATH = DATA_DIR / "conda_forge_atlas.db"
 ANACONDA_BASE = os.environ.get("ANACONDA_API_BASE", "https://api.anaconda.org")
 NETWORK_TIMEOUT = 10  # seconds
 
@@ -100,9 +100,9 @@ def _humanize_size(n: int | float | None) -> str:
 
 
 def fetch_atlas(name: str) -> tuple[dict[str, Any] | None, list[str], str | None]:
-    """Source #1: local cf_atlas.db. Returns (record, maintainers, error_msg)."""
+    """Source #1: local conda_forge_atlas.db. Returns (record, maintainers, error_msg)."""
     if not DB_PATH.exists():
-        return (None, [], f"atlas DB missing at {DB_PATH} — run `build-cf-atlas` first")
+        return (None, [], f"atlas DB missing at {DB_PATH} — run `build-conda-forge-atlas` first")
     try:
         conn = sqlite3.connect(DB_PATH)
         conn.row_factory = sqlite3.Row
@@ -133,9 +133,9 @@ def fetch_anaconda_files(name: str, subdir_filter: str | None = None) -> tuple[l
     url = f"{ANACONDA_BASE}/package/conda-forge/{name}/files"
     try:
         if _http_make_request is not None:
-            req = _http_make_request(url, user_agent="detail-cf-atlas/1.0")
+            req = _http_make_request(url, user_agent="detail-conda-forge-atlas/1.0")
         else:
-            req = urllib.request.Request(url, headers={"User-Agent": "detail-cf-atlas/1.0"})
+            req = urllib.request.Request(url, headers={"User-Agent": "detail-conda-forge-atlas/1.0"})
         with urllib.request.urlopen(req, timeout=NETWORK_TIMEOUT) as resp:
             files = json.load(resp)
     except urllib.error.HTTPError as e:
@@ -214,7 +214,7 @@ def fetch_repodata_build_matrix(
         for base in candidates:
             url = f"{base.rstrip('/')}/{sd}/current_repodata.json"
             try:
-                req = _http_make_request(url, user_agent="detail-cf-atlas/1.0")
+                req = _http_make_request(url, user_agent="detail-conda-forge-atlas/1.0")
                 with urllib.request.urlopen(req, timeout=NETWORK_TIMEOUT) as resp:
                     data = json.load(resp)
             except (urllib.error.HTTPError, urllib.error.URLError,
@@ -565,7 +565,7 @@ def fetch_vdb_data(record: dict[str, Any],
                 affecting_ids.add(vid)
     affecting_latest: list[dict[str, Any]] = [all_seen[vid] for vid in affecting_ids if vid in all_seen]
 
-    # Align KEV with the authoritative CISA catalog (cf_atlas `cisa_kev`) —
+    # Align KEV with the authoritative CISA catalog (conda_forge_atlas `cisa_kev`) —
     # the same overlay Phase G applies. vdb's own kev flags are ~always False
     # (aqua ignores `kevc/`), so OR the catalog onto each vuln's flag. Never
     # clears a vdb-set flag. affecting_latest shares these dict objects, so the
@@ -874,7 +874,7 @@ def render(record: dict[str, Any] | None,
             p(RULE)
             p(f"  ⚠  {source_status.get('artifact_msg', 'unavailable')}")
 
-    # ── Cached VDB risk (atlas v6+) ────────────────────────────────────────
+    # ── Cached VDB risk (Phase G) ────────────────────────────────────────
     # Renders only when live vdb data is NOT shown (no --vdb, or --no-vdb,
     # or vdb library unavailable) AND the atlas has a cached scan. Lets
     # cfe-env callers see the risk signal without spinning up
@@ -888,7 +888,7 @@ def render(record: dict[str, Any] | None,
     if show_cached_vdb and record is not None:
         p("")
         p(RULE)
-        p("  VDB Risk (cached, from cf_atlas Phase G)")
+        p("  VDB Risk (cached, from conda_forge_atlas Phase G)")
         p(RULE)
         c_total = record.get("vuln_total")
         c_crit = record.get("vuln_critical_affecting_current") or 0
@@ -929,7 +929,7 @@ def render(record: dict[str, Any] | None,
         p(f"  Scanned: {_humanize_timestamp(cached_scan_ts)}")
         if c_err:
             p(f"  Last scan error: {c_err}")
-        p("  (For full CVE list, run: pixi run -e vuln-db detail-cf-atlas-vdb <name>)")
+        p("  (For full CVE list, run: pixi run -e vuln-db detail-conda-forge-atlas-vdb <name>)")
 
     # ── --vdb section ──────────────────────────────────────────────────────
     if "vdb" in source_status and vdb_data:
@@ -1026,7 +1026,7 @@ def render(record: dict[str, Any] | None,
         p(f"  {sym.get(status, '?')} {src:<35} {msg}")
     p("")
     p("  Hints:")
-    p("  • Most fields above came from your local cf_atlas.db (offline-safe).")
+    p("  • Most fields above came from your local conda_forge_atlas.db (offline-safe).")
     if any(s == "fail" for k, s in source_status.items() if not k.endswith("_msg")):
         p("  • Re-run when network is available to populate per-build details.")
         p("  • For air-gapped / JFrog mirrors, set CONDA_FORGE_BASE_URL and")
@@ -1047,7 +1047,7 @@ def main() -> int:
     parser.add_argument("--vdb", action=argparse.BooleanOptionalAction, default=False,
                         help="Query AppThreat multi-source vulnerability DB (requires `vuln-db` env). "
                              "Pass --no-vdb to skip the vuln pass when invoked from a task that "
-                             "enables it by default (e.g., the vuln-db env's detail-cf-atlas).")
+                             "enables it by default (e.g., the vuln-db env's detail-conda-forge-atlas).")
     parser.add_argument("--vdb-deep", dest="vdb_deep", action="store_true",
                         help="With --vdb, also show purl coverage and source attribution")
     parser.add_argument("--vdb-all", dest="vdb_all", action="store_true",

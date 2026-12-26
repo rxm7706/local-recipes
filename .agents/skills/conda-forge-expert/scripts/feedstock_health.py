@@ -36,12 +36,12 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def query(*, maintainer: str | None, filter_kind: str, limit: int) -> list[dict[str, Any]]:
     if not DB_PATH.exists():
-        print(f"cf_atlas.db not found at {DB_PATH}.", file=sys.stderr)
+        print(f"conda_forge_atlas.db not found at {DB_PATH}.", file=sys.stderr)
         sys.exit(1)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -156,7 +156,7 @@ def render_table(rows: list[dict[str, Any]], maintainer: str | None,
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Surface feedstocks with bot/build/PR issues from cf_atlas Phase M."
+        description="Surface feedstocks with bot/build/PR issues from conda_forge_atlas Phase M."
     )
     parser.add_argument("--maintainer", default=None,
                         help="Restrict to packages where HANDLE is a maintainer")

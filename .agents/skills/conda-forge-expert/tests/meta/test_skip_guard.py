@@ -48,7 +48,7 @@ import pytest
 
 
 def test_atlas():
-    pytest.skip("cf_atlas.db missing or empty")
+    pytest.skip("conda_forge_atlas.db missing or empty")
 
 
 def test_passes():
@@ -83,7 +83,7 @@ def test_xpassed():
     pass
 
 
-@pytest.mark.skipif(True, reason="cf_atlas.db missing or empty")
+@pytest.mark.skipif(True, reason="conda_forge_atlas.db missing or empty")
 def test_expected_skipif():
     pass
 
