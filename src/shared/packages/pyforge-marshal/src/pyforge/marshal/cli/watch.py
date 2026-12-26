@@ -4,7 +4,7 @@ ritual into a real CLI verb.
 Read-only: gathers the SAME ground truth ``bmad-loop status``/``list`` and
 ``marshal status`` already expose, diffs it against a local cache under
 ``.claude/data/marshal-run-watch/``, and recommends a next-check delay.
-Never writes a sprint ledger, never calls resolve/resume/dispatch.
+Never writes a plan's status, never calls resolve/resume/dispatch.
 
 Tests inject every I/O port -- no live ``bmad-loop`` process or network.
 """

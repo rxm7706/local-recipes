@@ -6,17 +6,13 @@ Charter §6, ratified 2026-07-28: *"the Doctor holds the verdict on the Marshal'
 conformance — the one station that would otherwise grade itself,"* and *"the Marshal
 may not weaken, re-threshold or disable a check that judges the Marshal."*
 
-On 2026-08-08 that clause stopped being abstract. A single ``sprint-ledger-sync`` run
-destroyed **96 ``done`` markers across four stations** (herald 55, steward 19, doctor
-14, scribe 8) by letting each station's stale, gitignored Tier-3 feed overwrite its
-durable tracked twin. It printed success. Three guards were then built — a pre-write
-refusal, ``--project`` blast-radius scoping, and a CI regression detector — and **all
-three live in Marshal's own surface**. Marshal grading Marshal is precisely what §6
-forbids.
+The clause is concrete: a write through Marshal's own path can un-finish a station's
+``done`` stories while printing success, and a guard that lives in Marshal's own surface
+is Marshal grading Marshal, which is precisely what §6 forbids.
 
 **The independence rule, which is the entire point of this module:**
 
-    This module reads the DURABLE ARTIFACTS — tracked ledgers and git history —
+    This module reads the DURABLE ARTIFACTS — tracked plans and git history —
     and never imports ``pyforge.marshal``.
 
 Contrast ``sources/warden.py``, which deliberately DOES import warden and wraps
@@ -33,15 +29,8 @@ cannot re-threshold it. ``tests/unit/test_sources_marshal_independence.py`` pins
 mirroring ``test_no_warden_import.py`` in the opposite direction.
 
 **Degrades, never crashes** — the house rule for every Doctor source. A repo with no
-ledgers, no git, or an unreadable tree yields a WARN Finding, never a traceback:
+plans, no git, or an unreadable tree yields a WARN Finding, never a traceback:
 Doctor's whole purpose is to survive and report on a broken environment.
-
-One known exception, recorded rather than quietly implied: ``gather``'s
-WORKING-TREE read (``ledger.read_text``) catches ``OSError`` only, so a ledger
-holding a non-UTF-8 byte on disk still raises ``UnicodeDecodeError``. Every git-side
-read in this module is guarded (see ``_git``); this one line pre-dates Story 6.4 and
-sits inside the shipped ``MARSHAL_DURABILITY`` check that 6.4's spec puts off-limits,
-so the fix is recorded in ``deferred-work.md`` rather than taken here.
 """
 
 from __future__ import annotations
@@ -84,13 +73,11 @@ _BUILT = "built"
 
 # --- gather_story_status (Story 6.4, FR-15) -------------------------------
 #
-# Ported from scripts/story_status_check.py -- see that script's own module
-# docstring for the full false-green defect and the three-route evidence
-# rationale ("git is the sole authority for repository facts; the journal
-# owns process facts"). Independence: `_harness_tasks` reads ONLY host
-# filesystem state under `loop_root` (plain pathlib/json, never Marshal's
-# code) and the two git calls below route through this module's own `_git`
-# wrapper -- no second subprocess pathway.
+# Three evidence routes against a false green ("git is the sole authority for
+# repository facts; the journal owns process facts"). Independence:
+# `_harness_tasks` reads ONLY host filesystem state under `loop_root` (plain
+# pathlib/json, never Marshal's code) and the two git calls below route through
+# this module's own `_git` wrapper -- no second subprocess pathway.
 
 NOT_LANDED = frozenset({"deferred", "escalated", "abandoned"})
 # Same story-id prefix rule as ``sources/ledger.py`` (Story 41.2 / DW-FU-6-4-9).
@@ -269,8 +256,8 @@ def _keys_from_merge_subjects(
     Story 27.5 (CAP-80 amended): once every scoped shape above misses, the
     pyforge-marshal:AD-24 bare legacy form (``Merge {key} into main``) is tried once more --
     attributed to ``project_slug`` only when ``sha``'s first-parent diff
-    touches this station's own paths AND this station's own tracked ledger
-    already knows the extracted key (``bare_merge.attribute_bare_merge``,
+    touches this station's own paths AND this station's own tickets
+    already carry the extracted key (``bare_merge.attribute_bare_merge``,
     shared verbatim with ``sources/ledger.py::_merged_ids_for_project``).
     Replaces Story 27.3's reverted ledger-membership-alone gate, which
     reopened the cross-station collision whenever two stations share a
@@ -383,8 +370,7 @@ def _git(target: Path, *args: str, timeout: float | None = None) -> str | None:
     ``timeout=None`` means "whatever ``run_git``'s own default is" -- the kwarg is
     genuinely not forwarded in that case, rather than restating the default as a
     literal here (which would silently pin the old value if ``run_git``'s default
-    ever moved). ``gather_story_status``'s ``git log`` calls pass ``timeout=60.0``
-    to match ``scripts/story_status_check.py``'s own ``sh()`` helper exactly;
+    ever moved). ``gather_story_status``'s ``git log`` calls pass ``timeout=60.0``;
     every other call site in this module is unaffected.
 
     Never raises: a missing binary, a non-repo target and a failed command are all
@@ -605,11 +591,10 @@ def _harness_tasks(
     (see ``gather_story_status``) and yields no records rather than raising.
 
     'Most advanced' = prefer a record carrying a ``commit_sha``, since a
-    later run can re-drive a story an earlier run deferred. Port of
-    ``scripts/story_status_check.py``'s own ``harness_tasks`` -- reads ONLY
+    later run can re-drive a story an earlier run deferred. Reads ONLY
     host filesystem state (``pathlib``/``json``, no git, no subprocess), and
     a missing or corrupt ``state.json`` is silently skipped rather than
-    raising, mirroring the script's own broad try/except-and-continue.
+    raising.
     """
     published = _published_story_tasks(slug)
     if published is not None:
@@ -660,9 +645,7 @@ def _harness_tasks(
 
 
 def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple[Finding, ...]:
-    """Judge whether every story whose plan reads ``done`` is backed by real landing evidence -- the library form of
-    ``scripts/story_status_check.py``'s own ``main()``, minus the print/exit
-    CLI surface.
+    """Judge whether every story whose plan reads ``done`` is backed by real landing evidence.
 
     A ``done`` story is confirmed landed if any of three routes holds: the
     harness recorded a ``commit_sha`` for it; a merge commit on any ref matches
@@ -681,7 +664,7 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     (the ordinary rootless-container shape), which would escape this gather
     before any Finding could be built, so it degrades to "no harness records
     visible" instead. Doctor Story 83.5: the stories audited are the entries
-    whose plan reads ``done`` (the Tier-3 feeds before it); a tree with no
+    whose plan reads ``done``; a tree with no
     planning store returns one cannot-evaluate WARN
     (``story-status-unevaluable``, evidence ``{"audited": 0, "unevaluable":
     True}``) rather than crashing -- never an OK over nothing

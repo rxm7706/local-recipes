@@ -7,8 +7,8 @@
 Rules, each finding one line ``FINDING <file>: <key, row or -> : <what is wrong>``:
 
 - ``check``: for every ``_bmad/custom/<skill>.toml`` and ``<skill>.user.toml`` (not ``config`` or ``rules``), the
-  skill is installed, found by name in ``.agents/skills/``, ``.claude/skills/`` or ``.devin/skills/`` (a link is
-  followed), and the ``bmad`` skill's own ``scripts/resolve_customization.py --check`` (v7's validator of an
+  skill is installed under ``.agents/skills/``, the one real skill tree (a harness folder holds only links to it and
+  is not read), and the ``bmad`` skill's own ``scripts/resolve_customization.py --check`` (v7's validator of an
   override against the skill's ``customize.toml``) reports no error; each error names its file and key.
 - ``render``: a skill that passes ``check`` and has a ``workflow.md`` renders with the ``bmad`` skill's
   ``scripts/render_skill.py``; a ``HALT`` is a finding naming the workflow file. The snapshot lands under
@@ -43,7 +43,7 @@ DETECTOR = None
 
 EXIT_PASS, EXIT_FINDINGS, EXIT_COULD_NOT_RUN = 0, 1, 2
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_ROOTS = (".agents/skills", ".claude/skills", ".devin/skills")
+SKILL_ROOT = ".agents/skills"
 TABLE = "docs/governance/bmad-override-dispositions.toml"
 CUSTOM = "_bmad/custom"
 NOT_SKILL_LAYERS = frozenset({"config", "rules"})
@@ -55,12 +55,9 @@ class CouldNotRun(Exception):
 
 
 def find_skill(root: Path, name: str) -> Path | None:
-    """The skill's folder by name in the skill roots; ``is_file`` follows a link."""
-    for skill_root in SKILL_ROOTS:
-        candidate = root / skill_root / name
-        if (candidate / "SKILL.md").is_file():
-            return candidate
-    return None
+    """The skill's folder under the real skill tree, or None where that holds no such skill."""
+    candidate = root / SKILL_ROOT / name
+    return candidate if (candidate / "SKILL.md").is_file() else None
 
 
 def overrides(root: Path) -> dict[str, list[Path]]:
@@ -198,7 +195,7 @@ def disposition_findings(root: Path, rows: list[dict[str, Any]], tracked: list[P
 def run(root: Path) -> tuple[list[str], str]:
     bmad = find_skill(root, "bmad")
     if bmad is None:
-        raise CouldNotRun(f"no `bmad` skill under {', '.join(SKILL_ROOTS)}")
+        raise CouldNotRun(f"no `bmad` skill under {SKILL_ROOT}")
     try:
         rows = tomllib.loads((root / TABLE).read_text(encoding="utf-8")).get("row", [])
     except (OSError, ValueError) as exc:

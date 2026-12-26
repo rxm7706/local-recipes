@@ -67,11 +67,10 @@ class Source(StrEnum):
     MARSHAL_DURABILITY = "marshal-durability"
     ADOPTION = "adoption"
     # Story 6.4 (FR-15): the closed taxonomy EXTENDED again -- Doctor's
-    # verdict on the plans' statuses: none un-finishes a story (ported
-    # from scripts/ledger_regression_check.py), and none reads done with no
-    # landing evidence (ported from scripts/story_status_check.py).
-    # Both judge a Marshal-produced artifact; see sources/ledger.py and
-    # sources/marshal.py's gather_story_status for the independence rationale.
+    # verdict on the plans' statuses: none un-finishes a story, and none reads
+    # done with no landing evidence. Both judge a Marshal-produced artifact; see
+    # sources/ledger.py and sources/marshal.py's gather_story_status for the
+    # independence rationale.
     LEDGER_REGRESSION = "ledger-regression"
     STORY_STATUS = "story-status"
     # Story 15.2 (marshal FR-137/FR-138): standalone ledger-vs-git drift with
@@ -80,27 +79,20 @@ class Source(StrEnum):
     # only; never a Tier-3 file. See sources/ledger.py::gather_direction.
     LEDGER_DIRECTION = "ledger-direction"
     # Story 6.5 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
-    # verdict on the fleet-status board's own truthfulness: every open Spec a
-    # station owns is decomposed and its epics/ledger/board agree (ported from
-    # scripts/chain_completeness_check.py), the committed data.js and tracked
-    # ledger twins have not drifted from their feeds (ported from
-    # scripts/dashboard_drift_check.py), and the console bar's status chips
-    # actually render without overlapping or clipping (ported from
-    # docs/dashboard/check_layout.py). All three judge a Marshal-produced
-    # artifact (the Guildhall console + its data feeds); see sources/board.py
-    # for the independence rationale.
+    # verdict on chain completeness and on the Guildhall console: every
+    # capability a station owns is decomposed and its entries and plans agree,
+    # and no part of the console is back in the tree (dashboard-drift and
+    # check-layout). See sources/board.py for the independence rationale.
     CHAIN_COMPLETENESS = "chain-completeness"
     DASHBOARD_DRIFT = "dashboard-drift"
     CHECK_LAYOUT = "check-layout"
     # Story 6.6 (FR-15): the closed taxonomy EXTENDED a further time -- Doctor's
     # verdict on the Dream-to-Code chain itself: every Spec links a Dream and
     # every Dream has a Spec in its owner's project, using the sharded
-    # planning tree (ported from scripts/dream_chain_check.py); every tracked
-    # file is governed by a spec surface or an allowlist entry, and a governed
-    # file's content has not drifted out from under its spec's contract
-    # (ported from scripts/spec_surface_check.py); no deferred-work entry lives
-    # only in gitignored Tier-3 scratch (ported from
-    # scripts/deferred_work_check.py). All three judge Marshal-governed factory
+    # planning tree; every tracked file is governed by a spec surface or an
+    # allowlist entry, and a governed file's content has not drifted out from
+    # under its spec's contract; no deferred-work entry lives only in
+    # gitignored Tier-3 scratch. All three judge Marshal-governed factory
     # apparatus; see sources/chain.py for the independence rationale.
     DREAM_CHAIN = "dream-chain"
     SPEC_SURFACE = "spec-surface"
@@ -108,10 +100,9 @@ class Source(StrEnum):
     # Story 6.7 (FR-15): the closed taxonomy EXTENDED once more -- Doctor's
     # verdict on the one defect bmad-loop's own picker is blind to: a story
     # whose ``after`` names a story in a LATER epic, which the
-    # engine's strict within-epic file-order scan cannot see (ported from
-    # scripts/forward_dependency_check.py). Judges a Marshal-produced artifact
-    # (each station's ticket tree); see sources/deps.py for the
-    # independence rationale and AD-13 for why it restates the harness's
+    # engine's strict within-epic file-order scan cannot see. Judges a
+    # Marshal-produced artifact (each station's ticket tree); see
+    # sources/deps.py for the independence rationale and AD-13 for why it restates the harness's
     # ACTIONABLE_STATUSES rather than importing it.
     FORWARD_DEPENDENCY = "forward-dependency"
     # Story 6.8 (FR-15): the closed taxonomy EXTENDED a final time -- Doctor's

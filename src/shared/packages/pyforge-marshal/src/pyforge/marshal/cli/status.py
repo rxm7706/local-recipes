@@ -1912,9 +1912,9 @@ def _landing_superseded(
     on ``main``?
 
     A git fact only. It does not say the landing's post-merge finalize ran
-    -- a finalize (promote + ledger) failure journals the same
+    -- a finalize (promote + plan mark) failure journals the same
     ``MRS-DISP-020`` after the merge -- so whether anything is still owed
-    needs the tracked ledger too, which this summary must not read (AD-5)
+    needs the plan's status too, which this summary must not read (AD-5)
     and ``fleet-picture`` does.
 
     Reads the landing history (``origin/main`` plus ``main``) only for a row
@@ -2427,7 +2427,7 @@ def run_status(
                                 "exit code -- `marshal status --project "
                                 f"{slug} --reconcile-ledger` surfaces the "
                                 "finding itself, once that project has a "
-                                "readable tracked ledger), so its failed-story "
+                                "readable ticket tree), so its failed-story "
                                 "patches cannot be "
                                 "classified against a trusted template: "
                                 f"{_name_patches([(slug, e) for e in failed_patches])} "
@@ -2823,9 +2823,8 @@ def _run_detail(
 # ledger --project <slug>``, FR-39/FR-40) -- a THIRD switch on this SAME
 # command, alongside the fleet summary and ``--run`` detail above.
 # ``run_status`` has already confirmed ``args.project`` is present before
-# ever calling this. Opt-in only: this REPORT (and its tracked-ledger YAML
-# read, which AD-5 forbids the default views from performing at all) is
-# never folded into the default view -- a YAML parse plus a `git log`-scale
+# ever calling this. Opt-in only: this REPORT (and its tracked-plan read)
+# is never folded into the default view -- a ticket-tree read plus a `git log`-scale
 # walk over `main`'s full history is a genuinely heavier read than either
 # sibling switch, per the spec's own Design Notes.
 #
@@ -2859,8 +2858,7 @@ def _reconcile_ledger(
     establish), and delegates the actual comparison to ``core.status.
     reconcile_plans_vs_git`` (AD-4). Neither source is ever rewritten
     (AD-33) -- purely diagnostic; a plan is never marked. ``data_version=3``:
-    the plans' report (``schemas/status.json`` v2), with the exit codes of
-    the ledger's (``data_version=2``) unchanged. ``harness`` is not
+    the plans' report (``schemas/status.json`` v2). ``harness`` is not
     read; the signature is the one ``run_status`` calls."""
     del harness
     slug = args.project

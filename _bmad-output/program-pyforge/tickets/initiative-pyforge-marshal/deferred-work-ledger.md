@@ -10430,7 +10430,7 @@ status: open
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — already fixed by marshal Story 139.26 (done): `stage_index_paths` and its two tests are gone, as the Story's plan records (_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-drain-drops-its-v6-sprint-ledger-fallback-an-plan.md:107); `git grep -n stage_index_paths -- src/shared/packages/pyforge-marshal` exits 1.
+  resolution: 2026-12-18 — already fixed by marshal Story 139.26 (done): `stage_index_paths` and its two tests are gone, as the Story's plan records (_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-drain-reads-the-ticket-tree-only-and-a-stati-plan.md:44); `git grep -n stage_index_paths -- src/shared/packages/pyforge-marshal` exits 1.
 
 ### DW-marshal-139-9: Mint's default standard is the chain standard alone: v7 retires the five-field Spec template and installs an initiative template that the mint stage is not yet given.
 
@@ -11035,7 +11035,7 @@ status: open
 
 ### DW-marshal-139-17: Docs pages still tell a reader to run the retired switch launcher, and two list it under sources:; after the operator's removal docs-currency reads each as a dead reference
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: Docs pages still tell a reader to run the retired switch launcher, and two list it under sources:; after the operator's removal docs-currency reads each as a dead reference
   evidence: `docs/how-to/manage-worktrees-with-bmad.md` lists the launcher under sources: and instructs on it; so do `docs/reference/agent-instruction-notes.md`, `docs/reference/agents-md-on-trigger.md`, `docs/how-to/driving-a-pyforge-station-backlog.md`, `docs/how-to/one-chain-station-ops.md` and `docs/how-to/upgrade-bmad-core.md`
   location: docs/how-to/manage-worktrees-with-bmad.md:6
@@ -11047,7 +11047,7 @@ status: open
 
 ### DW-marshal-139-17-2: Two instruction files and atlas's package guide still name the launcher; instruction files are bmad-project-context's and scribe's (CAP-27), not marshal's
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: Two instruction files and atlas's package guide still name the launcher; instruction files are bmad-project-context's and scribe's (CAP-27), not marshal's
   evidence: `GEMINI.md` line 13, `.cursor/rules/trunk-worktree-pr.mdc` line 18, `src/shared/packages/pyforge-atlas/AGENTS.md` line 96
   location: GEMINI.md:13
@@ -11059,7 +11059,7 @@ status: open
 
 ### DW-marshal-139-17-3: The compiled marshal skill says a seed verb's slug falls back to the active-project marker, which this Story stops reading; the skill needs a recompile (skf-update-skill), not a re-anchor
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: The compiled marshal skill says a seed verb's slug falls back to the active-project marker, which this Story stops reading; the skill needs a recompile (skf-update-skill), not a re-anchor
   evidence: `.agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md` line 150
   location: .agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md:150
@@ -11071,7 +11071,7 @@ status: open
 
 ### DW-marshal-139-17-4: seed update and adopt never prune a managed record whose manifest entry retired, and rung 6 still checks its hash, so an edit to a retired file makes every update refuse (the launcher's edit in 3ce74e3899 did, until this Story dropped its record through the state store)
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: seed update and adopt never prune a managed record whose manifest entry retired, and rung 6 still checks its hash, so an edit to a retired file makes every update refuse (the launcher's edit in 3ce74e3899 did, until this Story dropped its record through the state store)
   evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/plan/build.py` says an orphan record is one nothing prunes; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/update.py` hands it to rung 6
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/update.py:1467
@@ -11083,7 +11083,7 @@ status: open
 
 ### DW-marshal-139-17-6: The Projects table reads this estate's program only (planning_store.store_root names program-pyforge), so a repository seeded with another program gets a header-only table
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: The Projects table reads this estate's program only (planning_store.store_root names program-pyforge), so a repository seeded with another program gets a header-only table
   evidence: `src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py` store_root; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/derive/projects_index.py` calls it
   location: src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py:52
@@ -11095,7 +11095,7 @@ status: open
 
 ### DW-marshal-139-17-7: Comments, docstrings and one hint string outside marshal still name the launcher (steward, core, scripts, CI, Containerfile)
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: Comments, docstrings and one hint string outside marshal still name the launcher (steward, core, scripts, CI, Containerfile)
   evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` lines 14 and 2150, `src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py` line 151, `scripts/governance_currency_check.py` line 152, `scripts/memlog_fidelity_check.py` line 178, `.github/workflows/detectors.yml` line 89, `Containerfile` line 194
   location: scripts/memlog_fidelity_check.py:178
@@ -11107,7 +11107,7 @@ status: open
 
 ### DW-marshal-139-17-8: Governance and Frame pages still name the launcher; the flag inventory's CAP-278 row names it as CAP-278's module
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: Governance and Frame pages still name the launcher; the flag inventory's CAP-278 row names it as CAP-278's module
   evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` lines 200 and 298, `docs/foundry/frames/pyforge.frame.md` line 24, `docs/foundry/frames/stations/marshal.frame.md` line 24, `docs/governance/flag-inventory/pyforge-marshal.md` lines 112-114, 238 and 315
   location: docs/governance/flag-inventory/pyforge-marshal.md:315
@@ -11119,7 +11119,7 @@ status: open
 
 ### DW-marshal-139-17-9: Durations keys of tests this Story renamed or removed stay in the durations file; the runner rewrites them on its next timing pass
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: Durations keys of tests this Story renamed or removed stay in the durations file; the runner rewrites them on its next timing pass
   evidence: `tests/durations/pyforge-marshal.json` (the two renamed parameter keys moved; the keys of removed symlink and marker tests remain)
   location: tests/durations/pyforge-marshal.json:1
@@ -11131,7 +11131,7 @@ status: open
 
 ### DW-marshal-139-17-11: The findings of `cmd_verify` in `scripts/bmad-loop-worktree` have no test.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: The findings of `cmd_verify` in `scripts/bmad-loop-worktree` have no test.
   evidence: 2026-12-12, the separate review of Story 139.17, DEFER 2, low: a home off `loop/<slug>`, a Tier-3 link that does not resolve to the canonical folder and a changed branch of the main checkout are each reported at `scripts/bmad-loop-worktree:196-205`, and the mutant m21 survives. Owner: marshal (the review's word; no Story is named).
   location: scripts/bmad-loop-worktree:196
@@ -11143,7 +11143,7 @@ status: open
 
 ### DW-marshal-139-17-12: `_declared_policy_paths` has no test for a folder of the initiative tree that is not a station.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: `_declared_policy_paths` has no test for a folder of the initiative tree that is not a station.
   evidence: 2026-12-12, the separate review of Story 139.17, DEFER 3, low: the branch at `cli/adapters.py:2199-2208` is untouched by any test, and the mutant m28 survives. Owner: marshal (the review's word; no Story is named).
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2199
@@ -11155,7 +11155,7 @@ status: open
 
 ### DW-marshal-139-17-13: `resolve_loop_home_station_slug` still reads the active-project marker, which a loop home that `scripts/bmad-loop-worktree` provisions does not hold, so the recall of that home is skipped.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: `resolve_loop_home_station_slug` still reads the active-project marker, which a loop home that `scripts/bmad-loop-worktree` provisions does not hold, so the recall of that home is skipped.
   evidence: 2026-12-12, the separate review of Story 139.17, DEFER 4, low: the review reads the skip at `adapters/harness_bmadloop.py:1489` and asks for the slug to come from `BMAD_ACTIVE_PROJECT`. Owner: the wave 2 integration change (the lead session's decision of 2026-12-12, fix-now: a recall that stops silently).
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:1369
@@ -11167,7 +11167,7 @@ status: open
 
 ### DW-marshal-139-17-14: The architecture text states AD-11's rule at line 165 and restates it in a dated note at line 1952.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: The architecture text states AD-11's rule at line 165 and restates it in a dated note at line 1952.
   evidence: 2026-12-12, the separate review of Story 139.17, DEFER 5, low: the lead session's AD-11 amendment (handed back for line 165) reaches the first statement alone, so the dated note keeps the old rule that the marker and the planning symlinks are per-home and must always agree. Owner: the lead session's spec-text pass.
   location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md:1952
@@ -11178,7 +11178,7 @@ status: open
 
 ### DW-marshal-139-17-15: The `marshal_live_paths` list of the station-tests workflow still names the switch launcher.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-follows-the-v7-store-and-the-mark-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-seed-model-names-the-program-store-and-a-dis-plan.md`
   summary: The `marshal_live_paths` list of the station-tests workflow still names the switch launcher.
   evidence: 2026-12-12, the separate review of Story 139.17 and the build's hand-back, decision 4: the lane restored this file to its start content, so the launcher's entry goes in the wave 2 integration change; the notes name line 417 and the line reads 418 in this tree. Owner: the wave 2 integration change.
   location: .github/workflows/pyforge-station-tests.yml:418
@@ -11537,7 +11537,7 @@ status: open
 
 ### DW-marshal-139-26: On the ticket tree a follow-up review never joins a parallel wave and is not dispatchable: the feed declares ready tickets only, so a done ticket's surface is unknown to the wave, and the launch refuses a ticket that is not startable. A follow-up Story should let the feed declare the surface of a closed ticket the campaign selected for a follow-up review, and let the launch take a follow-up review of a done ticket.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-drain-drops-its-v6-sprint-ledger-fallback-an-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-drain-reads-the-ticket-tree-only-and-a-stati-plan.md`
   summary: On the ticket tree a follow-up review never joins a parallel wave and is not dispatchable: the feed declares ready tickets only, so a done ticket's surface is unknown to the wave, and the launch refuses a ticket that is not startable. A follow-up Story should let the feed declare the surface of a closed ticket the campaign selected for a follow-up review, and let the launch take a follow-up review of a done ticket.
   evidence: 2026-12-17, the build of Story 139.26. `read_station_ticket_feed` builds `declarations` from the `ready_to_start` rows alone (`cli/dispatch.py:5809`), and the wave loop of `plan_station_cycle` reads a member's surface from `feed.declarations`, so a follow-up (a `done` ticket) has none and the wave admits it nowhere; `resolve_dispatch_ticket` refuses a ticket not in `feed.startable` with `MRS-DISP-070` (`cli/dispatch.py:5771`), which a `done` ticket never is. The follow-up tests of `test_dispatch_fleet.py` pass through the test double `ticket_feed_from`, which declares a closed row's surface, and through `dispatch_once`'s route for a checkout with no initiative (`cli/dispatch.py:3173`).
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:5809
@@ -11867,7 +11867,7 @@ status: open
 
 ### DW-marshal-139-31-2: `marshal adapters matrix` puts the host's name into the file name as `platform.node()` gives it, and doctor's drift check accepts letters, digits, `.`, `_` and `-` after a first letter or digit: on a host whose name is empty, starts with another character or holds a space, the command reports `clean` and `bmad-drift` then fails on the file as `uncovered` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327`).
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/bug-two-commands-leave-the-v6-folder-and-write-in-the-station-s-result.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/bug-adapters-matrix-and-adapters-models-write-in-the-initiative-result.md`
   summary: `marshal adapters matrix` puts the host's name into the file name as `platform.node()` gives it, and doctor's drift check accepts letters, digits, `.`, `_` and `-` after a first letter or digit: on a host whose name is empty, starts with another character or holds a space, the command reports `clean` and `bmad-drift` then fails on the file as `uncovered` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327`).
   evidence: `marshal adapters matrix` puts the host's name into the file name as `platform.node()` gives it, and doctor's drift check accepts letters, digits, `.`, `_` and `-` after a first letter or digit: on a host whose name is empty, starts with another character or holds a space, the command reports `clean` and `bmad-drift` then fails on the file as `uncovered` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327`). Severity: low.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:2327

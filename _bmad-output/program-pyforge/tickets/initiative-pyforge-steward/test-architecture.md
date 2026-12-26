@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 63ac2f28a66ef559
-story_count: 1046
+source_fingerprint: 9174f56a910e95ed
+story_count: 1047
 test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1046
+- **Stories parsed:** 1047
 - **Epics parsed:** 207
 - **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `63ac2f28a66ef559`
+- **Source fingerprint:** `9174f56a910e95ed`
 
 ## Risk Assessment
 
@@ -273,7 +273,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` | meta | 166.4 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | 93.2, 165.11, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | 93.2, 164.2, 165.11, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_mypy_cache_per_environment.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py` | meta | none observed |
@@ -343,7 +343,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py` | unit | 146.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_static.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_duty_protocol.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_estate.py` | unit | 123.3, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_estate.py` | unit | 123.3, 164.2, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py` | unit | 117.14, 165.2, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py` | unit | 100.13, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` | unit | 161.1, 163.1 |
@@ -438,7 +438,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py` | unit | 124.2, 133.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py` | unit | 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` | unit | 164.5, 164.6, 165.3, 165.5, 166.5 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` | unit | 164.6, 165.3, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` | unit | 164.2, 164.6, 165.3, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_config.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_github_only_marker.py` | unit | none observed |
@@ -1097,6 +1097,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 162.1 | marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2 | none observed |
 | 163.1 | estate verify holds the Guild to 3 GiB | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` |
 | 164.1 | the installed BMAD skills come from one module set, and a committed lock reco... | none observed |
+| 164.2 | BMAD setup runs from tracked answers, and every override renders or is rehomed | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
 | 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | none observed |
 | 164.4 | 164.4: Each station's Specs fold into its initiative, the citations are repai... | `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py` |
 | 164.5 | the bmad-method pin lifts to 7.2.0 with its policy row, the lock and environm... | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` |

@@ -48,7 +48,10 @@ A requirement line is read as v7's ``tickets.py`` declares one (doctor Story 83.
 item or a table row of a requirement section whose first token is an upper-case id, followed by ``:``, ``(``, a dash
 or ``--``; a line inside an HTML comment or fenced code is none.
 
-A source that reads git trees rather than the working tree matches paths: ``initiative_names`` lists the nine
+A source that reads git trees rather than the working tree matches paths: ``tracked_rekey_maps`` and
+``tracked_retirement_maps`` pick an initiative's re-key maps and retirement maps out of a tree listing;
+``plan_rename_argv`` and ``renamed_plans`` read the plans a revision holds under another path than an earlier one
+does; ``initiative_names`` lists the nine
 initiatives whether or not a checkout holds them, and ``store_rel``, ``initiative_rel`` and ``deferred_work_ledger_rel``
 name the store, an initiative's folder and its ledger relative to a checkout root (doctor Story 83.7,
 ``hunk-survival``); ``initiative_prefixes`` maps each ``initiative_rel`` back to its initiative (doctor Story 83.17:
@@ -90,11 +93,13 @@ _TICKETS = "tickets"
 _BREAKDOWN = "tickets.toml"
 #: The initiative's tracked deferred-work ledger, beside its ticket.
 _LEDGER = "deferred-work-ledger.md"
-#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, and the re-key maps a
-#: fold shipped (``rekey-<date>.md``).
+#: Beside an initiative's ticket (doctor Story 83.5): its memlog, a station's marshal policy, the re-key maps a
+#: fold shipped (``rekey-<date>.md``) and the retirement maps (``retired-<YYYY-MM-DD>.md``), each of which lists the
+#: ``done`` Stories a pull request removed.
 _MEMLOG = ".memlog.md"
 _MARSHAL_POLICY = "marshal-policy.toml"
 _REKEY = re.compile(r"^rekey-[^/]+\.md$")
+_RETIRED = re.compile(r"^retired-\d{4}-\d{2}-\d{2}\.md$")
 #: A result file's name (``tickets.py`` names it ``<leaf stem>-result.md``): the file a build of BMAD v7.3.0 writes in a
 #: plan's place, with the same ``status`` and ``ticket`` keys (doctor Story 88.1).
 RESULT_SUFFIX = "-result.md"
@@ -737,16 +742,31 @@ def _plan_epic(rest: str) -> str | None:
     return None
 
 
-def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
-    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
-    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+def _tracked_beside_tickets(
+    repo_root: Path, paths: Iterable[str], name: re.Pattern[str]
+) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths, those of the files beside an initiative's ticket that ``name`` matches,
+    sorted, by initiative."""
     prefixes = initiative_prefixes(repo_root)
     out: dict[str, list[str]] = {}
     for rel in paths:
         hit = _initiative_of(prefixes, rel)
-        if hit is not None and _REKEY.match(hit[1]):
+        if hit is not None and name.match(hit[1]):
             out.setdefault(hit[0], []).append(rel)
-    return MappingProxyType({name: tuple(sorted(found)) for name, found in out.items()})
+    return MappingProxyType({initiative: tuple(sorted(found)) for initiative, found in out.items()})
+
+
+def tracked_rekey_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the re-key maps beside each initiative's ticket
+    (``<initiative>/rekey-<date>.md``), sorted, by initiative (doctor Story 83.5)."""
+    return _tracked_beside_tickets(repo_root, paths, _REKEY)
+
+
+def tracked_retirement_maps(repo_root: Path, paths: Iterable[str]) -> Mapping[str, tuple[str, ...]]:
+    """From repository-relative paths (a ``git ls-tree`` listing), the retirement maps beside each initiative's ticket
+    (``<initiative>/retired-<YYYY-MM-DD>.md``), sorted, by initiative. A file of that folder named otherwise is no
+    retirement map, and ``ledger-regression`` retires nothing by it."""
+    return _tracked_beside_tickets(repo_root, paths, _RETIRED)
 
 
 def rekey_maps(repo_root: Path) -> Mapping[str, tuple[Path, ...]]:
@@ -848,12 +868,45 @@ def plan_grep_argv(repo_root: Path, rev: str | None) -> list[str]:
     several it tries every line against each. The lines matched are the same; on the folded tree (2,263 plans, 39 MB)
     each read fell from about 1.2 s of CPU to about 0.4 s on an idle host. The fence and the keys hold no ERE
     metacharacter."""
+    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
+    where = [rev] if rev is not None else ["--untracked"]
+    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *_plan_pathspecs(repo_root)]
+
+
+def _plan_pathspecs(repo_root: Path) -> list[str]:
+    """One pathspec for each of ``PLAN_SUFFIXES``: every plan and every result file of the store, and no other file."""
     root = Path(repo_root)
     store = planning_store.initiative_dir(root, "guild").parent.relative_to(root).as_posix()
-    pattern = "^(" + "|".join([_FRONTMATTER_FENCE, *(f"{key}:" for key in _PLAN_GREP_KEYS)]) + ")"
-    pathspecs = [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
-    where = [rev] if rev is not None else ["--untracked"]
-    return ["grep", "-n", "-z", "-I", "--no-color", "-E", "-e", pattern, *where, "--", *pathspecs]
+    return [f":(glob){store}/*/{_TICKETS}/*/{_TICKETS}/*{suffix}" for suffix in PLAN_SUFFIXES]
+
+
+def plan_rename_argv(repo_root: Path, base: str, head: str) -> list[str]:
+    """The arguments, after ``git``, of the one ``git diff`` that lists each plan and result file ``head`` holds under
+    another path than ``base`` does, as git's rename detection pairs them. The detection is on (``-M``) and its
+    exhaustive part unlimited (``-l0``) whatever ``diff.renames`` and ``diff.renameLimit`` say, so every machine gets
+    the same pairs; the plans' pathspecs keep a plan from being paired with a file that is no plan. The source runs it
+    through ``cli_bridge.run_git`` and hands the output to ``renamed_plans``."""
+    return [
+        "diff",
+        "-M",
+        "-l0",
+        "-z",
+        "--name-status",
+        "--diff-filter=R",
+        base,
+        head,
+        "--",
+        *_plan_pathspecs(repo_root),
+    ]
+
+
+def renamed_plans(output: str) -> Mapping[str, str]:
+    """``{path at base: path at head}`` from the output of ``plan_rename_argv``: NUL-ended fields, three to a pair
+    (``R<score>``, the path at ``base``, the path at ``head``)."""
+    fields = output.split("\0")
+    return MappingProxyType(
+        {fields[at + 1]: fields[at + 2] for at in range(0, len(fields) - 2, 3) if fields[at].startswith("R")}
+    )
 
 
 def plans_at_revision(repo_root: Path, rev: str | None, output: str) -> Mapping[str, tuple[PlanAtRevision, ...]]:

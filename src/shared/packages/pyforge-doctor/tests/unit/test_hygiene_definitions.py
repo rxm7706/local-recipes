@@ -153,6 +153,7 @@ def test_is_orphan_file_false_for_the_ticket_tree_s_own_names():
         ".memlog.md",
         "deferred-work.md",
         "rekey-2026-09-16.md",
+        "retired-2026-12-26.md",
         "prd-mason-2026-07-25/prd-mason-2026-07-25.md",
     ):
         assert hd.is_orphan_file(relpath, has_inbound_references=False) is False, relpath

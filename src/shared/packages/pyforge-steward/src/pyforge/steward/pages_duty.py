@@ -142,7 +142,7 @@ def head_commit_time(root: Path) -> str | None:
 
 
 def write_fleet_status(root: Path) -> Path:
-    """The fleet board's input from the tracked ledgers: ``sprint-ledger-query --format json``
+    """The fleet board's input from the ticket trees: ``sprint-ledger-query --format json``
     (the engine, in-process, without the live ``marshal watch`` call) reshaped for herald, stamped
     with HEAD's commit time as the workflow stamps it, so a local build writes the CI run's file
     (the query time only where ``root`` is no git checkout)."""

@@ -6,9 +6,8 @@ re-runs the SAME documented command -- ``marshal factory drain --once
 --campaign <run_id>`` -- on a tick until the campaign reports itself
 complete. That is what makes chaining structural rather than scripted: a
 station whose story finished merge-through-finalize (CAP-4: CI-green merge,
-scoped ``sprint-ledger-sync --project <station>``, spec promotion) has an
-advanced tracked ledger and a free in-flight slot by the next tick, so that
-cycle hands it its next story.
+then the ticket's plan marked ``done``) has moved its backlog on and freed its
+in-flight slot by the next tick, so that cycle hands it its next story.
 
 Two disciplines it inherits from the per-story dispatch supervisor:
 
@@ -64,7 +63,7 @@ def build_cycle_argv(
     EVERY tick when set -- a station-scoped or explicit-sequence campaign
     must stay scoped/sequenced for its whole lifetime, not just its first
     cycle, or a supervised re-tick would silently widen back to fleet-wide
-    ledger order.
+    backlog order.
 
     Story 81.3: ``retry_environment_blocks`` is re-appended on every tick the
     same way -- a campaign launched with ``--retry-environment-blocks`` must
