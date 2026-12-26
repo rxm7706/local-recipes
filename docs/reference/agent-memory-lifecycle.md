@@ -9,7 +9,7 @@ sources:
   - scripts/pre_push_preflight.sh
   - CLAUDE.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Agent Memory Lifecycle

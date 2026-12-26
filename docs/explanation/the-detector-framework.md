@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
   - docs/reference/judgement-vocabulary.md
   - docs/governance/guild-roster.json
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # The Detector Framework

@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/deck_facts.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Driving a PyForge station backlog forward

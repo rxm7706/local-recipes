@@ -4,7 +4,7 @@ sources:
   - scripts/spec_surface_check.py
   - scripts/memlog.py
   - .agents/memory/feedback/spec-surface-check-py-s-write-baseline-reads-git-ls-files-so.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Reconcile Spec Surface Drift

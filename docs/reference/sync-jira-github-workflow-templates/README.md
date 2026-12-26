@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/pyproject.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py
-verified: 2026-12-18
+verified: 2026-12-26
 ---
 
 # Steward `sync` — GitHub Projects V2 ↔ Jira Cloud workflow templates

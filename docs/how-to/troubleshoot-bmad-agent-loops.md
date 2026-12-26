@@ -9,7 +9,7 @@ sources:
   - .agents/skills/bmad-loop-resolve/SKILL.md
   - .agents/memory/reference/bmad-loop-escalation-and-landing-traps.md
   - .agents/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Troubleshoot BMAD Agent Loops

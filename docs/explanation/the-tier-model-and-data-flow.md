@@ -4,7 +4,7 @@ sources:
   - _bmad/method/scripts/tickets.py
   - docs/foundry/capability-id-map.yaml
   - AGENTS.md
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # The Tier Model and Data Flow

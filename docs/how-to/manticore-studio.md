@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
   - docs/governance/bmad-module-set.toml
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Herald's manticore studio
