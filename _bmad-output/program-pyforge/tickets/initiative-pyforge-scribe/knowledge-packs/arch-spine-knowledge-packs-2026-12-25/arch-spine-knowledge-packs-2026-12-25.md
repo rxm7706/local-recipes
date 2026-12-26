@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.2.0
+version: 1.2.1
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -601,7 +601,8 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 - **Binds:** all.
 - **Rule:** no command executes, imports or evaluates anything it finds in a pack or in the config. YAML is read with
-  the safe loader, and for a key lookup with the base loader, which makes only text, lists and maps. Every path that comes from the config, and the folder of every pack, is resolved, and one that
+  the safe loader, and for a key lookup with the base loader, which makes only text, lists and maps; each is the C
+  loader where PyYAML has it, because a large lock takes several times longer to read without it. Every path that comes from the config, and the folder of every pack, is resolved, and one that
   leaves the repository's root, by `..` or through a link, cannot be judged (`path-leaves-root`). A symbolic link in a
   link folder must resolve into the skills root; one that points elsewhere is `link-broken`. A copied entry is a
   folder of its own and is judged by knowledge-packs:AD-9. A pattern given to `text-pattern` is the repository's own and runs on the
