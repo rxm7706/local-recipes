@@ -14,14 +14,14 @@ framework → the BMAD agent team → the four phases → scale, governance & ec
 | React + Vite deck | `src/`, `index.html` | The presentation app: fit-to-viewport stage, overview, presenter view, URL-hash deep links. |
 | Deck prototype | `project/Agentic SDLC.dc.html` | The tracked source of every slide; `npm run extract` derives the React fragments from it. |
 | Lexicon posters | `project/Lexicon Poster.dc.html`, `project/Lexicon to PyForge.dc.html` | Two standalone posters for the seven-noun Lexicon and its PyForge worked example. |
-| Marp twins | `project/Agentic SDLC.marp.md`, `src/marp/` | The Marp deck, executive summary, infographic and narration, and the standalone infographic HTML. |
+| Marp twins | `src/marp/` | The Marp deck, executive summary, infographic and narration, and the standalone infographic HTML. |
 | PowerPoint twins | `src/pptx/` | The deck and the infographic as `.pptx`. |
 
 The deck is a worked example, not a station deck: it has no `facts.yaml`, and `herald deck currency`
 holds it to the fleet's current command, flag and task names only. It teaches the BMAD Method's
-current vocabulary: AiDD, the `bmad-build`, `bmad-build-auto`, `bmad-agent-po`, `bmad-agent-pm`,
-`bmad-agent-architect`, `bmad-deep-recon`, `bmad-review` and `bmad-project-context` skills (each under
-`.agents/skills/`), and the persona team of Mary, John, Sally, Winston, Amelia and Sofia. `UPDATE-PLAN.md` lists the old and new names.
+current vocabulary: AiDD, the `bmad-agent-dev`, `bmad-agent-po`, `bmad-agent-pm`, `bmad-agent-architect`,
+`bmad-deep-recon`, `bmad-review` and `bmad-project-context` skills (each under `.agents/skills/`), and the persona
+team of Mary, John, Sally, Winston, Amelia and Sofia.
 
 Fonts (Space Grotesk, IBM Plex Sans, IBM Plex Mono; SIL OFL 1.1) are bundled: the React app takes them
 from `@fontsource`, and the prototype and posters carry them inline. No page loads a remote font.
@@ -98,7 +98,7 @@ src/deck/
   HelpOverlay.jsx            Shortcut cheat-sheet
   deck.css                   Deck chrome styling
 public/assets/banners/       The four chapter banners, bundled locally
-project/                     The tracked prototype, posters and Marp twin (source of truth)
+project/                     The tracked prototype and posters (source of truth)
 ```
 
 ### Regenerating slides

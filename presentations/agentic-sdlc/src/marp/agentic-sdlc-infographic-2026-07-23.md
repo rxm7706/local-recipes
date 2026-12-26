@@ -39,7 +39,7 @@ Spec-driven development · agent-team framework · human-in-the-loop · MIT
 
 | Framework | Install | Runs in | Story counts | License |
 | --- | --- | --- | --- | --- |
-| BMAD Method (core · BMM) | `npx bmad-method install` | Claude Code · Cursor · Codex | 1 → 50+ (scale-adaptive) | MIT |
+| BMAD Method | `npx skills add bmad-code-org/BMAD-METHOD` | Claude Code · Cursor · Codex | 1 → 50+ (scale-adaptive) | MIT |
 
 ### The story arc — six acts
 
@@ -141,7 +141,7 @@ You don't talk to one monolithic AI — you talk to named teammates. *"Hey Mary,
 | Solutioning | Winston | `prd.md` | `architecture.md` · epics & stories |
 | Implementation | Amelia | `architecture.md` · story files | source code + tests |
 
-The per-story heartbeat: **plan → build (`bmad-build`) → code review → (retro at each epic's end)**, with Sofia's `REPLAN` for mid-sprint changes. Everything lands in `_bmad-output/` in git — new chat, same artifacts.
+The per-story heartbeat: **plan → build (`bmad-agent-dev`) → code review → (retro at each epic's end)**, with Sofia's `REPLAN` for mid-sprint changes. Everything lands in `_bmad-output/` in git — new chat, same artifacts.
 
 ---
 
@@ -160,11 +160,11 @@ Sizing the method, building *for* agents, and the wider ecosystem.
 
 | Track | Best for | Documents created |
 | --- | --- | --- |
-| **Build** | Bug fixes, clear scope · 1–15 stories | One plan (`bmad-build`) |
+| **Build** | Bug fixes, clear scope · 1–15 stories | One plan (`bmad-agent-dev`) |
 | **BMad Method** | Products & platforms · 10–50+ stories | PRD + Architecture + UX |
 | **Enterprise** | Compliance, multi-tenant · 30+ stories | + Security + DevOps |
 
-**Parallel track** — `bmad-build` (clarify → plan → implement → review in one flow) and `bmad-build-auto` (one unattended iteration) skip phases 1–3 for small, well-understood work. *Rule of thumb: if multiple epics could be built by different agents, you need the full method.*
+**Parallel track** — `bmad-agent-dev` (clarify → plan → implement → review in one flow), interactive or as one unattended iteration, skips phases 1–3 for small, well-understood work. *Rule of thumb: if multiple epics could be built by different agents, you need the full method.*
 
 ---
 
@@ -176,7 +176,7 @@ Sizing the method, building *for* agents, and the wider ecosystem.
 
 ### One core, a growing family of modules
 
-**BMM** *(core)* · **BMB** Builder — your own agents · **TEA** Test Architect — risk-based test strategy · **BMGD** Game Dev · **CIS** Creative Intelligence. All MIT, all `npx`-installed.
+**Method** *(the core)* · **Toolsmith** — your own skills and agents · **Test Architect** — risk-based test strategy · **Game Dev Studio** · **Creative Director**. All MIT, all installed the same way.
 
 ---
 
@@ -185,7 +185,7 @@ Sizing the method, building *for* agents, and the wider ecosystem.
 - **Structure beats prompting** — a process gets better output than a clever one-liner.
 - **Documents are context** — each artifact grounds the next agent's decisions.
 - **Decide hard things once** — explicit architecture prevents agent conflicts.
-- **Match ceremony to scale** — `bmad-build` for small; full method for complex.
+- **Match ceremony to scale** — one plan for small; the full method for complex.
 - **Keep a human in the loop** — you choose how tight the automation runs.
 - **Fix the doc, not the code** — wrong output is an upstream spec flaw; correct it and rerun.
 

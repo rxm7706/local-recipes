@@ -84,7 +84,7 @@ One reference slide before we walk the phases: the execution matrix. Each phase 
 
 ## Scene 21 — Skill roster
 
-The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston and Sofia solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the build and build-auto parallel track work across all phases.
+The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston and Sofia solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the dev agent's one-flow parallel track work across all phases.
 
 ## Scene 22 — Repo artifacts
 
@@ -140,11 +140,11 @@ Chapter break opening the ecosystem section.
 
 ## Scene 35 — Scale-adaptive
 
-Plan to the depth the work needs: three tracks, and bmad recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one story plan through bmad-build. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
+Plan to the depth the work needs: three tracks, and bmad recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one story plan through bmad-agent-dev. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
 
 ## Scene 36 — Quick flow
 
-Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-build clarifies, plans, implements, reviews, and presents in one flow; bmad-build-auto runs a single unattended iteration. Use the full method for the enterprise system, bmad-build for the bug fix.
+Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-agent-dev clarifies, plans, implements, reviews, and presents in one flow; in auto mode it runs a single unattended iteration. Use the full method for the enterprise system, bmad-agent-dev for the bug fix.
 
 ## Scene 37 — Governance
 
@@ -156,11 +156,11 @@ The flip side: it's not just about using agents to build — it's about building
 
 ## Scene 39 — Module ecosystem
 
-BMAD isn't one thing — the core is a module in a wider ecosystem, and the method leans hard into that. The core, BMM, is the 34+ workflow framework this deck walks through. On top of it, official modules extend the same scale-adaptive discipline into new domains, each installable during setup or any time after: BMad Builder to create your own agents and workflows; Test Architect (TEA) for risk-based test strategy; Game Dev Studio for Unity, Unreal, and Godot pipelines; and the Creative Intelligence Suite for brainstorming, innovation, and design-thinking facilitation. All MIT, all installed the same way. And when you're unsure what's next, the bmad skill tells you what to do and what's optional.
+BMAD isn't one thing — the core is a module in a wider ecosystem, and the method leans hard into that. The core tools and the method module are the framework this deck walks through. On top of it, official modules extend the same scale-adaptive discipline into new domains, each installable during setup or any time after: the Toolsmith to build, review and measure your own skills and agents; Test Architect (TEA) for risk-based test strategy; Game Dev Studio for Unity, Unreal, and Godot pipelines; and the Creative Director for talks, stories, voice and visuals. All MIT, all installed the same way. And when you're unsure what's next, the bmad skill tells you what to do and what's optional.
 
-## Scene 40 — BMad Builder
+## Scene 40 — The Toolsmith
 
-When the built-in agents don't cover your domain — HIPAA reviews, a house deployment process — BMad Builder creates your own. The packaging model: everything is a skill, a folder with a SKILL.md, following the open Agent Skills standard; agents, workflows, and utilities all ship the same way. Agents come in three types: stateless for single-session experts; memory agents that keep a persistent 'sanctum' of identity and knowledge files and greet you by name next session; and autonomous agents that add a PULSE file and wake on a schedule to work unattended. Builders run as guided conversations, then modules package skills for distribution on GitHub.
+When the built-in agents don't cover your domain — HIPAA reviews, a house deployment process — the Toolsmith builds your own. The packaging model: everything is a skill, a folder with a SKILL.md, following the open Agent Skills standard; agents, workflows, and utilities all ship the same way. Agents come in three types: stateless for single-session experts; memory agents that keep a persistent 'sanctum' of identity and knowledge files and greet you by name next session; and autonomous agents that add a PULSE file and wake on a schedule to work unattended. It runs as a guided conversation, then modules package skills for distribution on GitHub.
 
 ## Scene 41 — Plan anywhere
 
