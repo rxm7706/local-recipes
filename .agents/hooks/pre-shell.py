@@ -44,7 +44,7 @@ Cursor's `preToolUse` (captured live from cursor-agent 2026.10.22 on 2026-11-30;
 `tests/scripts/fixtures/cursor_hooks/`) fires before `Write` (a create and an edit alike), `StrReplace`, `Delete`,
 `Shell` and `MCP:<tool>`, and takes `permission: deny`, so the file rules deny an edit before it lands, as on Claude
 Code. `afterFileEdit` is still read (a post-hoc WARN: stderr plus a non-zero exit, since that event cannot deny) for a
-configuration that registers it; this repository's `.cursor/hooks.json` no longer does.
+configuration that registers it; this repository's `.cursor/hooks.json` does not.
 
 FAIL CLOSED ON A PAYLOAD IT DOES NOT KNOW (Story 156.5, ruling D8). A payload whose harness or event this script does
 not recognise, on a gated tool (a shell, an edit or delete, or an MCP submission tool, in any harness's spelling), is
