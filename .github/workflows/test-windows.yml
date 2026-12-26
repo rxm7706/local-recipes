@@ -126,6 +126,11 @@ jobs:
       PYTHONUNBUFFERED: 1
 
     steps:
+      # The planning store holds paths longer than Windows' 260-character limit once the runner's
+      # workspace prefix is added; without this the checkout fails with "Filename too long".
+      - name: Allow long paths in git
+        run: git config --system core.longpaths true
+
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
