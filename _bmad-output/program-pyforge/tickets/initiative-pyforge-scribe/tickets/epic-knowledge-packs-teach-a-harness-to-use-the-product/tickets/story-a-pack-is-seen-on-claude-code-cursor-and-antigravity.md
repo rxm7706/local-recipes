@@ -7,6 +7,7 @@ covers: [KNWPCK-CAP-7]
 invariants: []
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/test-design-knowledge-packs-2026-12-25/test-design-knowledge-packs.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md]
 after: [2]
+surface: ["src/domains/pyforge-knowledge-packs/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "scripts/.spec-surface-baseline.json"]
 refined: true
 hitl: true
 risk: medium
@@ -21,7 +22,7 @@ A watched session in each, on the operator's ask. Each record is written as an e
 
 ## Requirements
 
-Verify: Three signed records, each with the harness's version, the date, the commit, each step, what its skill list showed and the result, and each shows the product's skill and the fixture pack listed.
+Verify: Three signed records, each with the harness's version, the date, the commit, each step, what its skill list showed and the result, and each shows the product's skill and the fixture pack listed; the maintainer commits each.
 
 ## References
 

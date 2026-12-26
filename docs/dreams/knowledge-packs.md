@@ -293,6 +293,27 @@ typed.
     the full gate and merges. Releases 2 to 4 stay unapproved until their revisits." The commit is
     `fa404ab406d4cd9081e657185e3bbc0e0a88dd6c`.
 
+Rulings 44 and 45 were given on 2026-12-25 in the lead session, which passed them to the session that kept this page. No
+note was typed.
+
+44. **Starting the builds.** Asked "How may the fresh session start Story builds?", the operator chose "Per release
+    go-ahead", whose line read: "One yes per release; it dispatches that release's Stories itself".
+45. **Before building release 1.** Asked "How much knowledge-packs work do you want done before building its release
+    1?", the operator chose "Everything listed", whose line read: "Fix all seven and all nine additions before any
+    building". The list is a second reading of the plan for gaps, made after ruling 43.
+
+Ruling 46 was given on 2026-12-26 in the lead session, which passed it to the session that kept this page. No note was
+typed.
+
+46. **Release Keep approved again.** Asked "Knowledge-packs release 1 ("Keep"): approve the wording of its 35 Stories
+    at commit 66d30d4f? You approved 34 of them at fa404ab4. Since then 18 changed and 1 is new, from the sixteen gaps
+    you chose to fix, the shared page's rules and three fresh reviews. Detectors and quick suites pass; the last small
+    edits had no further review.", the operator chose "Approve at 66d30d4f (Recommended)", whose line read: "Release 1
+    locks. The session records it, runs the full gate and merges. Nothing is dispatched." The commit is
+    `66d30d4ff5ee31f4bdc5ebf8319c96016ecfda64`.
+
+
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which
@@ -429,3 +450,10 @@ installed product. It keeps no private copy of the tooling.
   product", and then: "we should try to learn, share, extend design, test systems from pyforge-pipeline-workbench ;
   after all pyforge-knowledge-packs and pyforge-pipeline-workbench though independent reusable product all launch and
   start in this one mono repo - within pyforge ecosystem ; and local-recipes". Rulings 26 to 28 followed.
+- **2026-12-25, the gaps before building.** After release Keep's approval the plan was read once more for gaps, and
+  the operator had all of them fixed first (ruling 45). Release Keep's gates now fail where they would have judged
+  nothing, a release publishes from a job that does nothing else, and Keep gains one Story, the folder's README. The
+  changed Stories wait for a new approval.
+- **2026-12-26, release Keep approved again.** The changed Stories and the new one were read three times by
+  fresh sessions, every Story was given the surface marshal needs to dispatch it, and the operator approved all 35
+  (ruling 46). Nothing is dispatched.
