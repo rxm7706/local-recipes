@@ -104,7 +104,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-252: A session that ends `blocked` or hollow shall produce no PR and no `done` promotion
 - MARSHL-CAP-254: The watch shall resolve a station's current run from the engine whose journal moved last
 - MARSHL-CAP-259: `marshal status` shall report a station whose Tier-3 under this checkout carries a dispatch run, even when no `loop/<slug>` worktree exists
-- MARSHL-CAP-265: The hand ledger sync shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing (retired 2026-12-26)
+- MARSHL-CAP-265: The ledger sync shall pull the twin's protected values and twin-only keys into the Tier-3 feed, then promote, instead of refusing (retired 2026-12-26: sync gone)
 - MARSHL-CAP-269: WHEN a landing's forge merge fails, `dispatch land` shall fetch `origin/main` and probe `refs/remotes/origin/main`, never the local `main`, for conflicts and ledger texts
 - MARSHL-CAP-273: `marshal factory dispatch` and every `factory drain` cycle shall read their scope from the station the command names and from their own worktree
 - MARSHL-CAP-274: `marshal factory drain --plan` shall compute each station's queue through the same read-only functions that a drain cycle uses

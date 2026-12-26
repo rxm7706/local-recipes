@@ -381,7 +381,7 @@ fold-exemption:
 - MARSHL-CAP-72: Marshal shall regenerate Mason's and Herald's `project-context.md` in place, each being the sole copy at its path
 - MARSHL-CAP-73: Marshal shall repoint mason's and herald's `Dream:` in the Projects table of `_bmad-output/PROJECTS.md` to their own station Dreams
 - MARSHL-CAP-74: Marshal shall move `product-brief-pyforge-marshal.md`, marshal's sole brief, into its sharded `briefs/` folder
-- MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the active-project marker, both symlink targets and the caller's expected slug in one pass (retired 2026-12-26: marker, links gone)
+- MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the active-project marker, both symlink targets and the caller's expected slug in one pass (retired 2026-12-26: marker gone)
 - MARSHL-CAP-76: Both existing guards, the project switch script and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies (retired 2026-12-26: script and primitive gone)
 - MARSHL-CAP-77: `marshal init` shall refuse, as `MRS-INIT-003`, a loop home whose `implementation-artifacts` link names another project, and never repoint it
 - MARSHL-CAP-78: All eight stations' `model_tier_map` stages shall name Cursor-catalogued models as inline tables with `harness = "cursor"`
@@ -571,7 +571,7 @@ fold-exemption:
 - MARSHL-CAP-262: The claude harness profile's launch argv shall pass `--settings` with the `agents-md` mod's option inline
 - MARSHL-CAP-263: `cli/watch.py`'s bmad-loop probes, `core/gate.py`'s `platform-ci-local` verify line and `adapters/scribe_cli.py`'s fallback bin dirs shall reach their commands through `-e pyforge-guild`
 - MARSHL-CAP-264: Ports-driven tests shall cover `dispatch_supervisor/__main__.py` to the station floor of 80%
-- MARSHL-CAP-265: The hand ledger sync shall pull the twin's protected values and twin-only keys forward into the Tier-3 feed, then promote, instead of refusing (retired 2026-12-26)
+- MARSHL-CAP-265: The ledger sync shall pull the twin's protected values and twin-only keys into the Tier-3 feed, then promote, instead of refusing (retired 2026-12-26: sync gone)
 - MARSHL-CAP-266: `marshal status`'s dispatch overlay shall keep the newest run's `dispatch_landing_findings` verbatim
 - MARSHL-CAP-267: WHEN `marshal refresh` has itself fast-forwarded `loop/<slug>` to `origin/main`, it shall send that proven fast-forward past the pre-push preflight
 - MARSHL-CAP-268: `GitVcs.merge_tree_conflict_paths` shall read git's own conflicted-file list from `git merge-tree --write-tree --name-only -z --no-messages <base> <branch>`
