@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The list of projects shows every project a person may see"
 parent: epic-pyforge-pipeline-workbench-start-a-run-from-a-typed-form
-covers: [DJKDRO-CAP-14, DJKDRO-CAP-3, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-14, PPLWKB-CAP-3, PPLWKB-CAP-11]
 invariants: [INV-7, INV-22]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: ['182.2', '176.3']
@@ -34,5 +34,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the designer says by which route the run form is reached once the page of one project exists; the product owner, with the operator, says whether a `DJKDRO-CAP` line is added for the list of projects and the search of past runs
+- Unknown: the designer says by which route the run form is reached once the page of one project exists; the product owner, with the operator, says whether a `PPLWKB-CAP` line is added for the list of projects and the search of past runs
 - Story 176.3 reaches the run form from the list of projects; this Story adds the page of one project (the Notes of Epic 176).

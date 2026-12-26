@@ -3,7 +3,7 @@ id: 6
 type: story
 title: "The pages of release Repeat stay within their times at the estate's own load"
 parent: epic-pyforge-pipeline-workbench-see-and-switch-the-parts
-covers: [DJKDRO-CAP-21, REPEAT-R06]
+covers: [PPLWKB-CAP-21, REPEAT-R06]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [2, '187.8', '188.8', '189.7']
 refined: false

@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Run a pipeline in Airflow (pyforge-pipeline-workbench E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)"
+title: "Run a pipeline in Airflow (pyforge-pipeline-workbench E24; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32]
 okrs: [OKR-2]
 invariants: [INV-19, INV-24, INV-25, INV-26, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: medium
 ---
 
-# Run a pipeline in Airflow (pyforge-pipeline-workbench E24; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32)
+# Run a pipeline in Airflow (pyforge-pipeline-workbench E24; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32)
 
 ## Description
 
@@ -43,15 +43,15 @@ The rules that the acts and the pages of this epic must keep. Rule and check sta
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-32: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E24-L01 (PRD `E24` line 1): This epic shall meet the line on a run that a person cancels as the PRD states it. ← DJKDRO-CAP-32
-- E24-R01 (PRD `E24`, Delivers and Done when; `pyforge-pipeline-workbench:AD-26`): This epic shall meet the part on the same hand-over for Airflow 3 as the PRD and the spine state it. ← DJKDRO-CAP-32
+- PPLWKB-CAP-32: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E24-L01 (PRD `E24` line 1): This epic shall meet the line on a run that a person cancels as the PRD states it. ← PPLWKB-CAP-32
+- E24-R01 (PRD `E24`, Delivers and Done when; `pyforge-pipeline-workbench:AD-26`): This epic shall meet the part on the same hand-over for Airflow 3 as the PRD and the spine state it. ← PPLWKB-CAP-32
 
 ## Done when
 
@@ -66,7 +66,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-32
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-32
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E24: Run a pipeline in Airflow
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E23: Run a pipeline in Dagster

@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A run that keeps no data works in a private lake behind its door"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-that-keeps-no-data
-covers: [DJKDRO-CAP-31, E31-R02]
+covers: [PPLWKB-CAP-31, E31-R02]
 invariants: [INV-4, INV-5, INV-14, INV-29]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2, 3]

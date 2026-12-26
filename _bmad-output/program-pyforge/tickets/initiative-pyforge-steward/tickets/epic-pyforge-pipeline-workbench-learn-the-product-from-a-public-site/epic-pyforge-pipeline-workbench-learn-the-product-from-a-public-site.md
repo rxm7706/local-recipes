@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Learn the product from a public site (pyforge-pipeline-workbench E33; DJKDRO-CAP-39)"
+title: "Learn the product from a public site (pyforge-pipeline-workbench E33; PPLWKB-CAP-39)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-39]
+covers: [PPLWKB-CAP-39]
 okrs: [OKR-2]
 invariants: [INV-18, INV-19, INV-21, INV-23]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: medium
 ---
 
-# Learn the product from a public site (pyforge-pipeline-workbench E33; DJKDRO-CAP-39)
+# Learn the product from a public site (pyforge-pipeline-workbench E33; PPLWKB-CAP-39)
 
 ## Description
 
@@ -32,20 +32,20 @@ The PRD's rows as written, without their links. Each band stays a proposal until
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-39: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
-- E33-L01 (PRD `E33` line 1): This epic shall meet the line on how the site is built and what stands behind it as the PRD states it. ← DJKDRO-CAP-39
-- E33-L02 (PRD `E33` line 2): This epic shall meet the line on the pages that the site has as the PRD states it. ← DJKDRO-CAP-39
-- E33-L03 (PRD `E33` line 3): This epic shall meet the line on what the landing page says as the PRD states it. ← DJKDRO-CAP-39
-- E33-L04 (PRD `E33` line 4): This epic shall meet the line on the sentence on the Kedro mark as the PRD states it. ← DJKDRO-CAP-39
-- E33-L05 (PRD `E33` line 5): This epic shall meet the line on the notes of each release as the PRD states it. ← DJKDRO-CAP-39
-- E33-L06 (PRD `E33` line 6): This epic shall meet the line on the index and the full text for agents as the PRD states it. ← DJKDRO-CAP-39
-- E33-L07 (PRD `E33` line 7): This epic shall meet the line on a link that leads nowhere as the PRD states it. ← DJKDRO-CAP-39
-- E33-L08 (PRD `E33` line 8): This epic shall meet the line on what the site loads and sets in a browser as the PRD states it. ← DJKDRO-CAP-39
-- E33-L09 (PRD `E33` line 9): This epic shall meet the line on the accessibility of the site as the PRD states it. ← DJKDRO-CAP-39
+- PPLWKB-CAP-39: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
+- E33-L01 (PRD `E33` line 1): This epic shall meet the line on how the site is built and what stands behind it as the PRD states it. ← PPLWKB-CAP-39
+- E33-L02 (PRD `E33` line 2): This epic shall meet the line on the pages that the site has as the PRD states it. ← PPLWKB-CAP-39
+- E33-L03 (PRD `E33` line 3): This epic shall meet the line on what the landing page says as the PRD states it. ← PPLWKB-CAP-39
+- E33-L04 (PRD `E33` line 4): This epic shall meet the line on the sentence on the Kedro mark as the PRD states it. ← PPLWKB-CAP-39
+- E33-L05 (PRD `E33` line 5): This epic shall meet the line on the notes of each release as the PRD states it. ← PPLWKB-CAP-39
+- E33-L06 (PRD `E33` line 6): This epic shall meet the line on the index and the full text for agents as the PRD states it. ← PPLWKB-CAP-39
+- E33-L07 (PRD `E33` line 7): This epic shall meet the line on a link that leads nowhere as the PRD states it. ← PPLWKB-CAP-39
+- E33-L08 (PRD `E33` line 8): This epic shall meet the line on what the site loads and sets in a browser as the PRD states it. ← PPLWKB-CAP-39
+- E33-L09 (PRD `E33` line 9): This epic shall meet the line on the accessibility of the site as the PRD states it. ← PPLWKB-CAP-39
 
 ## Invariants
 
@@ -69,7 +69,7 @@ The rules whose check comes due here. Rule and check stand in the PRD, section I
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-39
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-39
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E33: Learn the product from a public site
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E33, with `pyforge-pipeline-workbench:AD-56`

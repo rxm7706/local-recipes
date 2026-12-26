@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "The client's run command carries out a fixed request that another system hands it"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-in-dagster
-covers: [DJKDRO-CAP-32, E23-R01]
+covers: [PPLWKB-CAP-32, E23-R01]
 invariants: [INV-24]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [1]

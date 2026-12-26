@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The project page opens in time at the reference load"
 parent: epic-pyforge-pipeline-workbench-read-a-project-page-that-nobody-wrote
-covers: [DJKDRO-CAP-27, E28-M1]
+covers: [PPLWKB-CAP-27, E28-M1]
 okrs: [OKR-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [3]

@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The run record keeps each node's state under every runner"
 parent: epic-pyforge-pipeline-workbench-watch-a-run-as-it-happens
-covers: [DJKDRO-CAP-13, E02-L01, E02-L05]
+covers: [PPLWKB-CAP-13, E02-L01, E02-L05]
 invariants: [INV-7, INV-24]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [2, '176.4', '176.9', '176.10']

@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Past runs are found by project, pipeline, person and state"
 parent: epic-pyforge-pipeline-workbench-start-a-run-from-a-typed-form
-covers: [DJKDRO-CAP-14, DJKDRO-CAP-3, E03-L09]
+covers: [PPLWKB-CAP-14, PPLWKB-CAP-3, E03-L09]
 invariants: [INV-7, INV-22]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [1, '177.5', '182.7']
@@ -34,4 +34,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Unknown: the product manager, with the designer, says whether the list also filters by where a run ran, as the design names it; the product owner, with the operator, says whether a `DJKDRO-CAP` line is added for the list of projects and the search of past runs
+- Unknown: the product manager, with the designer, says whether the list also filters by where a run ran, as the design names it; the product owner, with the operator, says whether a `PPLWKB-CAP` line is added for the list of projects and the search of past runs

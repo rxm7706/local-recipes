@@ -3,7 +3,7 @@ id: 6
 type: story
 title: "A dataset saved in several parts is one version, and a failed node leaves none of it"
 parent: epic-pyforge-pipeline-workbench-keep-every-dataset-version
-covers: [DJKDRO-CAP-18, E04-L03, E04-L14]
+covers: [PPLWKB-CAP-18, E04-L03, E04-L14]
 invariants: [INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [5]

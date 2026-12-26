@@ -3,7 +3,7 @@ id: 13
 type: story
 title: "A person makes, lists and ends API tokens that reach no further than their own rights"
 parent: epic-pyforge-pipeline-workbench-bring-the-service-up-and-sign-in
-covers: [DJKDRO-CAP-3, DJKDRO-CAP-11, E22-L14]
+covers: [PPLWKB-CAP-3, PPLWKB-CAP-11, E22-L14]
 invariants: [INV-7, INV-8]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [6, 8, 12, '174.30']

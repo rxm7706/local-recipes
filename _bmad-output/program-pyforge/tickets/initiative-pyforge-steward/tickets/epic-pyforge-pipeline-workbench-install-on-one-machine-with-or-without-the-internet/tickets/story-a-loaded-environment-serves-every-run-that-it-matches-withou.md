@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A loaded environment serves every run that it matches, without the internet"
 parent: epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet
-covers: [DJKDRO-CAP-23, E06-L03]
+covers: [PPLWKB-CAP-23, E06-L03]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [3, 4]
 refined: false

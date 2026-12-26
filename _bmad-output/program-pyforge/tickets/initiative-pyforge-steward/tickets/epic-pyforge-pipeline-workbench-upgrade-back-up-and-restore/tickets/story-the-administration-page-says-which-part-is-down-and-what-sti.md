@@ -3,7 +3,7 @@ id: 6
 type: story
 title: "The administration page says which part is down and what still works"
 parent: epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore
-covers: [DJKDRO-CAP-17, DJKDRO-CAP-10, DJKDRO-CAP-11, E21-L04]
+covers: [PPLWKB-CAP-17, PPLWKB-CAP-10, PPLWKB-CAP-11, E21-L04]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: ['182.2', '175.9']

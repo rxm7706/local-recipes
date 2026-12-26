@@ -3,7 +3,7 @@ id: 19
 type: story
 title: "A hostile project is contained while the service goes on answering"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-from-a-page
-covers: [DJKDRO-CAP-6]
+covers: [PPLWKB-CAP-6]
 invariants: [INV-1, INV-4, INV-9, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [6, 7, 8, 9, 10, 11, 14, 15, 16, 17, 18]

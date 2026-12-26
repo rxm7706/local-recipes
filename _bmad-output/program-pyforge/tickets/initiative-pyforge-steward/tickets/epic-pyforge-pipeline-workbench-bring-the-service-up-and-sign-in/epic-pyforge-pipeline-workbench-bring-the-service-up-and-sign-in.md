@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Bring the service up and sign in (pyforge-pipeline-workbench E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)"
+title: "Bring the service up and sign in (pyforge-pipeline-workbench E22; PPLWKB-CAP-2, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-12)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12]
+covers: [PPLWKB-CAP-2, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-12]
 okrs: [OKR-1]
 invariants: [INV-7, INV-8, INV-11, INV-16, INV-18, INV-19, INV-20, INV-21, INV-22, INV-23, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Bring the service up and sign in (pyforge-pipeline-workbench E22; DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12)
+# Bring the service up and sign in (pyforge-pipeline-workbench E22; PPLWKB-CAP-2, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-12)
 
 ## Description
 
@@ -49,30 +49,30 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-2: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
-- DJKDRO-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
-- DJKDRO-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-12: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
-- E22-L02 (PRD `E22` line 2): This epic shall meet the line on an install without root as the PRD states it. ← DJKDRO-CAP-2
-- E22-L03 (PRD `E22` line 3): This epic shall meet the line on a missing prerequisite as the PRD states it. ← DJKDRO-CAP-2
-- E22-L04 (PRD `E22` line 4): This epic shall meet the line on the secrets of an install as the PRD states it. ← DJKDRO-CAP-2
-- E22-L05 (PRD `E22` line 5): This epic shall meet the line on the first administrator's account as the PRD states it. ← DJKDRO-CAP-2
-- E22-L06 (PRD `E22` line 6): This epic shall meet the line on any other account as the PRD states it. ← DJKDRO-CAP-2
-- E22-L07 (PRD `E22` line 7): This epic shall meet the line on an administrator and somebody else's project as the PRD states it. ← DJKDRO-CAP-3
-- E22-L08 (PRD `E22` line 8): This epic shall meet the line on the address on which the service answers as the PRD states it. ← DJKDRO-CAP-2
-- E22-L09 (PRD `E22` line 9): This epic shall meet the line on the audit events of sign-in and registration as the PRD states it. ← DJKDRO-CAP-4
-- E22-L10 (PRD `E22` line 10): This epic shall meet the line on failed sign-ins and failed tokens as the PRD states it. ← DJKDRO-CAP-2
-- E22-L11 (PRD `E22` line 11): This epic shall meet the line on times and time zones as the PRD states it. ← DJKDRO-CAP-2
-- E22-L12 (PRD `E22` line 12): This epic shall meet the line on who registers a project as the PRD states it. ← DJKDRO-CAP-3
-- E22-L13 (PRD `E22` line 13): This epic shall meet the line on a lost second factor as the PRD states it. ← DJKDRO-CAP-2
-- E22-L14 (PRD `E22` line 14): This epic shall meet the line on a person's own API tokens as the PRD states it. ← DJKDRO-CAP-3
-- E22-M1 (this epic's own, the first part of OKR-1): At each release, a timed script shall record minutes from install command to the signed-in project list on a clean reference machine, downloads included. ← DJKDRO-CAP-2
+- PPLWKB-CAP-2: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
+- PPLWKB-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
+- PPLWKB-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-12: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
+- E22-L02 (PRD `E22` line 2): This epic shall meet the line on an install without root as the PRD states it. ← PPLWKB-CAP-2
+- E22-L03 (PRD `E22` line 3): This epic shall meet the line on a missing prerequisite as the PRD states it. ← PPLWKB-CAP-2
+- E22-L04 (PRD `E22` line 4): This epic shall meet the line on the secrets of an install as the PRD states it. ← PPLWKB-CAP-2
+- E22-L05 (PRD `E22` line 5): This epic shall meet the line on the first administrator's account as the PRD states it. ← PPLWKB-CAP-2
+- E22-L06 (PRD `E22` line 6): This epic shall meet the line on any other account as the PRD states it. ← PPLWKB-CAP-2
+- E22-L07 (PRD `E22` line 7): This epic shall meet the line on an administrator and somebody else's project as the PRD states it. ← PPLWKB-CAP-3
+- E22-L08 (PRD `E22` line 8): This epic shall meet the line on the address on which the service answers as the PRD states it. ← PPLWKB-CAP-2
+- E22-L09 (PRD `E22` line 9): This epic shall meet the line on the audit events of sign-in and registration as the PRD states it. ← PPLWKB-CAP-4
+- E22-L10 (PRD `E22` line 10): This epic shall meet the line on failed sign-ins and failed tokens as the PRD states it. ← PPLWKB-CAP-2
+- E22-L11 (PRD `E22` line 11): This epic shall meet the line on times and time zones as the PRD states it. ← PPLWKB-CAP-2
+- E22-L12 (PRD `E22` line 12): This epic shall meet the line on who registers a project as the PRD states it. ← PPLWKB-CAP-3
+- E22-L13 (PRD `E22` line 13): This epic shall meet the line on a lost second factor as the PRD states it. ← PPLWKB-CAP-2
+- E22-L14 (PRD `E22` line 14): This epic shall meet the line on a person's own API tokens as the PRD states it. ← PPLWKB-CAP-3
+- E22-M1 (this epic's own, the first part of OKR-1): At each release, a timed script shall record minutes from install command to the signed-in project list on a clean reference machine, downloads included. ← PPLWKB-CAP-2
 
 ## Done when
 
@@ -89,7 +89,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-2, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-12
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-2, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-12
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E22: Bring the service up and sign in
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E22, with the decisions that every epic keeps

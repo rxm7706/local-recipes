@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "A template fix reaches ten projects as ten pull requests that keep their edits"
 parent: epic-pyforge-pipeline-workbench-keep-projects-current-with-their-template
-covers: [DJKDRO-CAP-38, E14-R01]
+covers: [PPLWKB-CAP-38, E14-R01]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [3]
 refined: false

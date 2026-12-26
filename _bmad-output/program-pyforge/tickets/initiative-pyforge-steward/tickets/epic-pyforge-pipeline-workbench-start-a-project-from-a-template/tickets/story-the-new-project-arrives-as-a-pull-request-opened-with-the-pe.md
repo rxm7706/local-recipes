@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The new project arrives as a pull request opened with the person's own rights"
 parent: epic-pyforge-pipeline-workbench-start-a-project-from-a-template
-covers: [DJKDRO-CAP-38, DJKDRO-CAP-10, E12-L01, E12-L02]
+covers: [PPLWKB-CAP-38, PPLWKB-CAP-10, E12-L01, E12-L02]
 invariants: [INV-12, INV-17, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [3]

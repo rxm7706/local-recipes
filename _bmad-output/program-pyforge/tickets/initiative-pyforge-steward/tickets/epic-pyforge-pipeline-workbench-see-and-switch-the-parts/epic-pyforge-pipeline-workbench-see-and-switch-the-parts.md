@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "See and switch the parts (pyforge-pipeline-workbench E17; DJKDRO-CAP-10, DJKDRO-CAP-21)"
+title: "See and switch the parts (pyforge-pipeline-workbench E17; PPLWKB-CAP-10, PPLWKB-CAP-21)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-21]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-21]
 okrs: [OKR-13]
 invariants: [INV-20, INV-25, INV-26, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: medium
 ---
 
-# See and switch the parts (pyforge-pipeline-workbench E17; DJKDRO-CAP-10, DJKDRO-CAP-21)
+# See and switch the parts (pyforge-pipeline-workbench E17; PPLWKB-CAP-10, PPLWKB-CAP-21)
 
 ## Description
 
@@ -42,18 +42,18 @@ The rules whose check comes due here, for what this epic builds. Rule and check 
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 190.7 counts the numbered PRD lines of release Repeat against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- E17-L01 (PRD `E17` line 1): This epic shall meet the line on parts reached only through their extension point as the PRD states it. ← DJKDRO-CAP-21
-- E17-L03 (PRD `E17` line 3): This epic shall meet the line on what the console shows of a part that is off as the PRD states it. ← DJKDRO-CAP-21
-- E17-L04 (PRD `E17` line 4): This epic shall meet the line on one test suite for each extension point as the PRD states it. ← DJKDRO-CAP-21
-- E17-L05 (PRD `E17` line 5): This epic shall meet the line on the record of a changed flag as the PRD states it. ← DJKDRO-CAP-21
-- REPEAT-R06 (test design, gate `QG-011`): This epic shall meet the part on page time and log delay as the test design states it. ← DJKDRO-CAP-21
-- REPEAT-R07 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-21
+- PPLWKB-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- E17-L01 (PRD `E17` line 1): This epic shall meet the line on parts reached only through their extension point as the PRD states it. ← PPLWKB-CAP-21
+- E17-L03 (PRD `E17` line 3): This epic shall meet the line on what the console shows of a part that is off as the PRD states it. ← PPLWKB-CAP-21
+- E17-L04 (PRD `E17` line 4): This epic shall meet the line on one test suite for each extension point as the PRD states it. ← PPLWKB-CAP-21
+- E17-L05 (PRD `E17` line 5): This epic shall meet the line on the record of a changed flag as the PRD states it. ← PPLWKB-CAP-21
+- REPEAT-R06 (test design, gate `QG-011`): This epic shall meet the part on page time and log delay as the test design states it. ← PPLWKB-CAP-21
+- REPEAT-R07 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← PPLWKB-CAP-21
 
 ## Done when
 
@@ -68,7 +68,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-21
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-21
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E17: See and switch the parts
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Shared nouns and seams, Extension points

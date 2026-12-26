@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A named place for backups gets one each day, and the console warns without one"
 parent: epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore
-covers: [DJKDRO-CAP-17, E21-L09]
+covers: [PPLWKB-CAP-17, E21-L09]
 invariants: [INV-16, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [1, 4]

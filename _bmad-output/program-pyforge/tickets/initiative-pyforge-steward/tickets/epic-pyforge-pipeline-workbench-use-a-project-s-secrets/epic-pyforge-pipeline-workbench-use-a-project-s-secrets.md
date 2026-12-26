@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Use a project's secrets (pyforge-pipeline-workbench E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)"
+title: "Use a project's secrets (pyforge-pipeline-workbench E20; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15]
 okrs: [OKR-10, OKR-12]
 invariants: [INV-4, INV-7, INV-12, INV-16, INV-19, INV-20, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Use a project's secrets (pyforge-pipeline-workbench E20; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15)
+# Use a project's secrets (pyforge-pipeline-workbench E20; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15)
 
 ## Description
 
@@ -46,24 +46,24 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
 Story 186.12 counts the numbered PRD lines of release Watch against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition.
 
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-15: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
-- E20-L01 (PRD `E20` line 1): This epic shall meet the line on the fetch of a private repository as the PRD states it. ← DJKDRO-CAP-15
-- E20-L02 (PRD `E20` line 2): This epic shall meet the line on whose runs get a secret as the PRD states it. ← DJKDRO-CAP-15
-- E20-L03 (PRD `E20` line 3): This epic shall meet the line on the name under which Kedro gets a secret as the PRD states it. ← DJKDRO-CAP-15
-- E20-L04 (PRD `E20` line 4): This epic shall meet the line on a credential that nobody has set as the PRD states it. ← DJKDRO-CAP-15
-- E20-L05 (PRD `E20` line 5): This epic shall meet the line on the encryption of stored secrets as the PRD states it. ← DJKDRO-CAP-15
-- E20-L06 (PRD `E20` line 6): This epic shall meet the line on a secret that is too short as the PRD states it. ← DJKDRO-CAP-15
-- E20-L07 (PRD `E20` line 7): This epic shall meet the line on containers that only read, build or draw as the PRD states it. ← DJKDRO-CAP-15
-- E20-L08 (PRD `E20` line 8): This epic shall meet the line on secrets after a new repository address as the PRD states it. ← DJKDRO-CAP-15
-- E20-M1 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← DJKDRO-CAP-15
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-15: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
+- E20-L01 (PRD `E20` line 1): This epic shall meet the line on the fetch of a private repository as the PRD states it. ← PPLWKB-CAP-15
+- E20-L02 (PRD `E20` line 2): This epic shall meet the line on whose runs get a secret as the PRD states it. ← PPLWKB-CAP-15
+- E20-L03 (PRD `E20` line 3): This epic shall meet the line on the name under which Kedro gets a secret as the PRD states it. ← PPLWKB-CAP-15
+- E20-L04 (PRD `E20` line 4): This epic shall meet the line on a credential that nobody has set as the PRD states it. ← PPLWKB-CAP-15
+- E20-L05 (PRD `E20` line 5): This epic shall meet the line on the encryption of stored secrets as the PRD states it. ← PPLWKB-CAP-15
+- E20-L06 (PRD `E20` line 6): This epic shall meet the line on a secret that is too short as the PRD states it. ← PPLWKB-CAP-15
+- E20-L07 (PRD `E20` line 7): This epic shall meet the line on containers that only read, build or draw as the PRD states it. ← PPLWKB-CAP-15
+- E20-L08 (PRD `E20` line 8): This epic shall meet the line on secrets after a new repository address as the PRD states it. ← PPLWKB-CAP-15
+- E20-M1 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← PPLWKB-CAP-15
 
 ## Done when
 
@@ -81,7 +81,7 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-15
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-15
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E20: Use a project's secrets
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E20, with the decisions that every epic keeps

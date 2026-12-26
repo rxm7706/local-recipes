@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A run that is going on during an upgrade ends with a complete log"
 parent: epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore
-covers: [DJKDRO-CAP-17, E21-L02]
+covers: [PPLWKB-CAP-17, E21-L02]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [2, '174.9']
 refined: false

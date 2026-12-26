@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A run gets its project's secrets under the names its catalog uses"
 parent: epic-pyforge-pipeline-workbench-use-a-project-s-secrets
-covers: [DJKDRO-CAP-15, E20-L02, E20-L03, E20-L07]
+covers: [PPLWKB-CAP-15, E20-L02, E20-L03, E20-L07]
 invariants: [INV-4, INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [1, '182.9']

@@ -79,7 +79,7 @@ and 60). The folder later moves as it is to the **foundry** (ruling 64). The fou
 and later its one monorepo. The **cutover** is the day on which the foundry takes over from this repository as the
 estate's root of record: the one place where its plans and its capability ledger are written. **The Spec** is
 the list of this product's requirements in [steward's initiative ticket](../../initiative-pyforge-steward.md), the lines
-`DJKDRO-CAP-n`. It was a draft until 2026-12-25. On that day the operator accepted the stop rules (ruling 43), the last
+`PPLWKB-CAP-n`. It was a draft until 2026-12-25. On that day the operator accepted the stop rules (ruling 43), the last
 decision that it waited for, and it is ready. No row of the [decision table](#deferred-decisions-and-risks) holds it
 back. Linked facts come from research digests of 2026-12-23; the author read the digests, not the pages behind them.
 
@@ -253,7 +253,7 @@ with no console. The containment trial and the reference run go through it. `E16
 that it needs from `E22`, is built beside the thin path (ruling 30), because it needs no container and every result of
 the trials keeps it. Nothing else is built before both trials have been read. That rule stands, although the thin path
 and all four epics of Run are sliced into Stories before then (ruling 55). A trial's result may rewrite a Story. The
-hook and the run button still ship together, in Run. The Spec holds the thin path as `DJKDRO-CAP-1`, with an epic of its
+hook and the run button still ship together, in Run. The Spec holds the thin path as `PPLWKB-CAP-1`, with an epic of its
 own.
 
 **Why this order.** Run puts the page's run button and the hook side by side, because ruling 11 ships them together.

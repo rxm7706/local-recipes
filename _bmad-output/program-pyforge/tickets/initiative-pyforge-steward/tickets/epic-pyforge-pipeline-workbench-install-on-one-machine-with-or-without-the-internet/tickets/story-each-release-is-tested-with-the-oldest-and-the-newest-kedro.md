@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "Each release is tested with the oldest and the newest Kedro, and says so"
 parent: epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet
-covers: [DJKDRO-CAP-23, E06-L09]
+covers: [PPLWKB-CAP-23, E06-L09]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [1, 6]
 refined: false

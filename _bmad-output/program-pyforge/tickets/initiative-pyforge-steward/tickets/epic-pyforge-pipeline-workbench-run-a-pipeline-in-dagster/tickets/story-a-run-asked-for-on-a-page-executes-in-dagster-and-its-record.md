@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "A run asked for on a page executes in Dagster, and its record says what that gives up"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-in-dagster
-covers: [DJKDRO-CAP-32, DJKDRO-CAP-10, DJKDRO-CAP-11, E23-R01, E23-R02]
+covers: [PPLWKB-CAP-32, PPLWKB-CAP-10, PPLWKB-CAP-11, E23-R01, E23-R02]
 invariants: [INV-8, INV-24, INV-25, INV-26, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html, docs/reference/library-llms-full.md]
 after: [2, 3, '193.3', '201.3']

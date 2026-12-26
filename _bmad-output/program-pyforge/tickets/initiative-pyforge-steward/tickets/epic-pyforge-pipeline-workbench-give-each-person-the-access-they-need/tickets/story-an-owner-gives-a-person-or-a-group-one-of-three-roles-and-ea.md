@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "An owner gives a person or a group one of three roles, and each act asks for the right one"
 parent: epic-pyforge-pipeline-workbench-give-each-person-the-access-they-need
-covers: [DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-11, E05-L04, E05-L13]
+covers: [PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-11, E05-L04, E05-L13]
 invariants: [INV-7, INV-8, INV-16]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [2, '175.8', '175.11']

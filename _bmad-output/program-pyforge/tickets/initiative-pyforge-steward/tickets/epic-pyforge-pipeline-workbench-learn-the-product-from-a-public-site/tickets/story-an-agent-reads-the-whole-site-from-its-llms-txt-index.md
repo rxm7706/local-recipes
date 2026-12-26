@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "An agent reads the whole site from its llms.txt index"
 parent: epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site
-covers: [DJKDRO-CAP-39, E33-L06]
+covers: [PPLWKB-CAP-39, E33-L06]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [2]
 refined: false

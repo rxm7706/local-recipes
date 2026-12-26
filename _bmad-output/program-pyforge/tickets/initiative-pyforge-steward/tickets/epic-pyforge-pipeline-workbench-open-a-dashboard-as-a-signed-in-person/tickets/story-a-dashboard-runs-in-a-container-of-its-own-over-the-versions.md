@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A dashboard runs in a container of its own, over the versions it shows"
 parent: epic-pyforge-pipeline-workbench-open-a-dashboard-as-a-signed-in-person
-covers: [DJKDRO-CAP-29, DJKDRO-CAP-10]
+covers: [PPLWKB-CAP-29, PPLWKB-CAP-10]
 invariants: [INV-4, INV-14, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [1, 2]

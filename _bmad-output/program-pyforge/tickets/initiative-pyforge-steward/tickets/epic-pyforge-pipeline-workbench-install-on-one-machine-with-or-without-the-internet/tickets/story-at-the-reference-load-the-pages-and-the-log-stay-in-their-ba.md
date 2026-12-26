@@ -3,7 +3,7 @@ id: 10
 type: story
 title: "At the reference load the pages and the log stay in their bands"
 parent: epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet
-covers: [DJKDRO-CAP-23, PROVE-R02]
+covers: [PPLWKB-CAP-23, PROVE-R02]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [1]
 refined: false

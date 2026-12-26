@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "Several processes under one key show as one run"
 parent: epic-pyforge-pipeline-workbench-record-a-run-started-elsewhere
-covers: [DJKDRO-CAP-8, E16-L06]
+covers: [PPLWKB-CAP-8, E16-L06]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [5, 6]
 refined: true

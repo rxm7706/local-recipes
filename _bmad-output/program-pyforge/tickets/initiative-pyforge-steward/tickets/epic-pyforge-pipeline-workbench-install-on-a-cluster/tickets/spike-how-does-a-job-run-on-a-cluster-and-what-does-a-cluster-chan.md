@@ -3,7 +3,7 @@ id: 1
 type: spike
 title: "How does a job run on a cluster, and what does a cluster change in the guarantees?"
 parent: epic-pyforge-pipeline-workbench-install-on-a-cluster
-covers: [DJKDRO-CAP-36]
+covers: [PPLWKB-CAP-36]
 invariants: [INV-2, INV-4, INV-5, INV-6, INV-9, INV-17, INV-25]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: ['204.1']

@@ -3,7 +3,7 @@ id: 16
 type: story
 title: "The store warns above one dataset size and refuses above another"
 parent: epic-pyforge-pipeline-workbench-keep-every-dataset-version
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-18, E04-L15]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-18, E04-L15]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [6]

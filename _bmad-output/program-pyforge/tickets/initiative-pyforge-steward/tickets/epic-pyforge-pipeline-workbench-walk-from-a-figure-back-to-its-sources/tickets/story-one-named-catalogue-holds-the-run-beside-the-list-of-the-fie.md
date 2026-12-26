@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "One named catalogue holds the run, beside the list of the fields it dropped"
 parent: epic-pyforge-pipeline-workbench-walk-from-a-figure-back-to-its-sources
-covers: [DJKDRO-CAP-28, DJKDRO-CAP-10, E29-L04]
+covers: [PPLWKB-CAP-28, PPLWKB-CAP-10, E29-L04]
 invariants: [INV-12, INV-17, INV-20, INV-26, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, docs/reference/library-llms-full.md]
 after: [4]

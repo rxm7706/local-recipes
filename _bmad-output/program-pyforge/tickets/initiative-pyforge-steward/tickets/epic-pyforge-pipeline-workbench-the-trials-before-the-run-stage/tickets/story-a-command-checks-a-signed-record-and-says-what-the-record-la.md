@@ -3,7 +3,7 @@ id: 33
 type: story
 title: "A command checks a signed record, and says what the record lacks"
 parent: epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage
-covers: [DJKDRO-CAP-1, TRIAL-R31]
+covers: [PPLWKB-CAP-1, TRIAL-R31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [1]
 refined: true

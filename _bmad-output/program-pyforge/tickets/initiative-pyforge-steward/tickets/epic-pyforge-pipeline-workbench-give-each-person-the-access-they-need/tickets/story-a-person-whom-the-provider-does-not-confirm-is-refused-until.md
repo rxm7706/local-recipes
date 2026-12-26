@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "A person whom the provider does not confirm is refused until it does"
 parent: epic-pyforge-pipeline-workbench-give-each-person-the-access-they-need
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, E05-L07, E18-L03.2, E21-L04.2]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, E05-L07, E18-L03.2, E21-L04.2]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [2, 6]

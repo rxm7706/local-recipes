@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The estate's identity provider is proved to give offline access"
 parent: epic-pyforge-pipeline-workbench-give-each-person-the-access-they-need
-covers: [DJKDRO-CAP-19, REPEAT-R04]
+covers: [PPLWKB-CAP-19, REPEAT-R04]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: ['187.1']
 refined: false

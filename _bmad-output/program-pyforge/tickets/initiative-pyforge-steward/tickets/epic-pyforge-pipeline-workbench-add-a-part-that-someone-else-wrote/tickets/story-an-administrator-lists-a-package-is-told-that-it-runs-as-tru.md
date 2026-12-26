@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "An administrator lists a package, is told that it runs as trusted code, and only a listed package is loaded"
 parent: epic-pyforge-pipeline-workbench-add-a-part-that-someone-else-wrote
-covers: [DJKDRO-CAP-37, DJKDRO-CAP-10, DJKDRO-CAP-11, E32-L01, E32-L02]
+covers: [PPLWKB-CAP-37, PPLWKB-CAP-10, PPLWKB-CAP-11, E32-L01, E32-L02]
 invariants: [INV-19, INV-26, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [1, '194.8']

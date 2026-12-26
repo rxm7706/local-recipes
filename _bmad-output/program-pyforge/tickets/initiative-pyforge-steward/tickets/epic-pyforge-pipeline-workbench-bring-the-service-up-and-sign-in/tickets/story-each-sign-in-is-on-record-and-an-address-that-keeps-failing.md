@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "Each sign-in is on record, and an address that keeps failing is refused"
 parent: epic-pyforge-pipeline-workbench-bring-the-service-up-and-sign-in
-covers: [DJKDRO-CAP-2, DJKDRO-CAP-4, DJKDRO-CAP-10, E22-L09, E22-L10]
+covers: [PPLWKB-CAP-2, PPLWKB-CAP-4, PPLWKB-CAP-10, E22-L09, E22-L10]
 invariants: [INV-16, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [4]

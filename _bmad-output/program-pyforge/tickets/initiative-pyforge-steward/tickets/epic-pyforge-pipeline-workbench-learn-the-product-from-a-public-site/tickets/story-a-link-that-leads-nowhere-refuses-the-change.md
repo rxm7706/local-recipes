@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A link that leads nowhere refuses the change"
 parent: epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site
-covers: [DJKDRO-CAP-39, E33-L07]
+covers: [PPLWKB-CAP-39, E33-L07]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [1]
 refined: false

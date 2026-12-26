@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "A project carries the agent settings, with no token and no person's address in them"
 parent: epic-pyforge-pipeline-workbench-let-one-agent-write-run-and-show
-covers: [DJKDRO-CAP-30, DJKDRO-CAP-10, E26-L01]
+covers: [PPLWKB-CAP-30, PPLWKB-CAP-10, E26-L01]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, .claude/docs/kedro-ecosystem-knowledge-base.md, docs/reference/library-llms-full.md]
 after: [1]

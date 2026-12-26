@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "The installer stops when a release's signature does not match its files"
 parent: epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet
-covers: [DJKDRO-CAP-23, DJKDRO-CAP-10, E06-L06, E06-L11]
+covers: [PPLWKB-CAP-23, PPLWKB-CAP-10, E06-L06, E06-L11]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [1]

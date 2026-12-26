@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Watch a run as it happens (pyforge-pipeline-workbench E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)"
+title: "Watch a run as it happens (pyforge-pipeline-workbench E02; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-13)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-13]
 okrs: [OKR-3, OKR-7, OKR-8, OKR-13]
 invariants: [INV-1, INV-4, INV-7, INV-17, INV-19, INV-20, INV-22, INV-24, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Watch a run as it happens (pyforge-pipeline-workbench E02; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13)
+# Watch a run as it happens (pyforge-pipeline-workbench E02; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-13)
 
 ## Description
 
@@ -50,29 +50,29 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
 Story 186.12 counts the numbered PRD lines of release Watch against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition.
 
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-13: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
-- E02-L01 (PRD `E02` line 1): This epic shall meet the line on node states on the graph as the PRD states it. ← DJKDRO-CAP-13
-- E02-L02 (PRD `E02` line 2): This epic shall meet the line on the log after a reconnect as the PRD states it. ← DJKDRO-CAP-13
-- E02-L03 (PRD `E02` line 3): This epic shall meet the line on a project's own text as the PRD states it. ← DJKDRO-CAP-13
-- E02-L04 (PRD `E02` line 4): This epic shall meet the line on a log past its size limits as the PRD states it. ← DJKDRO-CAP-13
-- E02-L05 (PRD `E02` line 5): This epic shall meet the line on node states under Kedro's runners as the PRD states it. ← DJKDRO-CAP-13
-- E02-L06 (PRD `E02` line 6): This epic shall meet the line on the build of Kedro-Viz as the PRD states it. ← DJKDRO-CAP-13
-- E02-L07 (PRD `E02` line 7): This epic shall meet the line on a lost connection as the PRD states it. ← DJKDRO-CAP-13
-- E02-L08 (PRD `E02` line 8): This epic shall meet the line on the list beside the graph as the PRD states it. ← DJKDRO-CAP-13
-- E02-L09 (PRD `E02` line 9): This epic shall meet the line on what a screen reader announces as the PRD states it. ← DJKDRO-CAP-13
-- E02-L10 (PRD `E02` line 10): This epic shall meet the line on the browser address of Kedro-Viz as the PRD states it. ← DJKDRO-CAP-13
-- E02-L11 (PRD `E02` line 11): This epic shall meet the line on the script that a page sends as the PRD states it. ← DJKDRO-CAP-13
-- E02-M1 (OKR-8): This epic shall take the figure of OKR-8 as the PRD states it. ← DJKDRO-CAP-13
-- E02-M2 (OKR-7): This epic shall take the figure of OKR-7 for the page of a run as the PRD states it. ← DJKDRO-CAP-13
-- E02-M3 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the run status task as the PRD and the design state it. ← DJKDRO-CAP-13
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-13: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
+- E02-L01 (PRD `E02` line 1): This epic shall meet the line on node states on the graph as the PRD states it. ← PPLWKB-CAP-13
+- E02-L02 (PRD `E02` line 2): This epic shall meet the line on the log after a reconnect as the PRD states it. ← PPLWKB-CAP-13
+- E02-L03 (PRD `E02` line 3): This epic shall meet the line on a project's own text as the PRD states it. ← PPLWKB-CAP-13
+- E02-L04 (PRD `E02` line 4): This epic shall meet the line on a log past its size limits as the PRD states it. ← PPLWKB-CAP-13
+- E02-L05 (PRD `E02` line 5): This epic shall meet the line on node states under Kedro's runners as the PRD states it. ← PPLWKB-CAP-13
+- E02-L06 (PRD `E02` line 6): This epic shall meet the line on the build of Kedro-Viz as the PRD states it. ← PPLWKB-CAP-13
+- E02-L07 (PRD `E02` line 7): This epic shall meet the line on a lost connection as the PRD states it. ← PPLWKB-CAP-13
+- E02-L08 (PRD `E02` line 8): This epic shall meet the line on the list beside the graph as the PRD states it. ← PPLWKB-CAP-13
+- E02-L09 (PRD `E02` line 9): This epic shall meet the line on what a screen reader announces as the PRD states it. ← PPLWKB-CAP-13
+- E02-L10 (PRD `E02` line 10): This epic shall meet the line on the browser address of Kedro-Viz as the PRD states it. ← PPLWKB-CAP-13
+- E02-L11 (PRD `E02` line 11): This epic shall meet the line on the script that a page sends as the PRD states it. ← PPLWKB-CAP-13
+- E02-M1 (OKR-8): This epic shall take the figure of OKR-8 as the PRD states it. ← PPLWKB-CAP-13
+- E02-M2 (OKR-7): This epic shall take the figure of OKR-7 for the page of a run as the PRD states it. ← PPLWKB-CAP-13
+- E02-M3 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the run status task as the PRD and the design state it. ← PPLWKB-CAP-13
 
 ## Done when
 
@@ -91,7 +91,7 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-13
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-13
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E02: Watch a run as it happens
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Scope and non-goals, the Releases table, the row Watch

@@ -3,7 +3,7 @@ id: 12
 type: story
 title: "Every numbered line of release Watch has a test or a signed review"
 parent: epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore
-covers: [DJKDRO-CAP-17, WATCH-R01]
+covers: [PPLWKB-CAP-17, WATCH-R01]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/pyforge-pipeline-workbench-handoff.md]
 after: [3, 7, 8, 9, 10, '182.13', '183.10', '183.11', '183.5', '183.8', '183.9', '184.4', '184.6', '185.4', '185.5', '185.6']
 refined: false

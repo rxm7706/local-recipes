@@ -3,7 +3,7 @@ id: 9
 type: story
 title: "The site stands at one public address"
 parent: epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site
-covers: [DJKDRO-CAP-39, E33-L05]
+covers: [PPLWKB-CAP-39, E33-L05]
 invariants: [INV-21, INV-23]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [5, 6, 8]

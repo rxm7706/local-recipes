@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A dataset's description leaves as a data contract file that other tools read"
 parent: epic-pyforge-pipeline-workbench-say-what-the-data-means
-covers: [DJKDRO-CAP-35]
+covers: [PPLWKB-CAP-35]
 invariants: [INV-7, INV-27, INV-28]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/research/t13-data-product-features.md]
 after: [2, 4]

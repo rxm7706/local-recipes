@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A release is one signed archive with a list of all it holds"
 parent: epic-pyforge-pipeline-workbench-install-on-one-machine-with-or-without-the-internet
-covers: [DJKDRO-CAP-23, E06-L07, E06-L11]
+covers: [PPLWKB-CAP-23, E06-L07, E06-L11]
 invariants: [INV-18]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/pyforge-pipeline-workbench-handoff.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: ['191.1', '175.9']

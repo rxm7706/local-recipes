@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A machine taken away during a run leaves a true end state, and the other runs go on"
 parent: epic-pyforge-pipeline-workbench-install-on-a-cluster
-covers: [DJKDRO-CAP-36, E11-M1]
+covers: [PPLWKB-CAP-36, E11-M1]
 okrs: [OKR-5]
 invariants: [INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]

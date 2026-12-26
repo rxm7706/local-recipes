@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "Revisit release Leave nothing before any of it is built"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-that-keeps-no-data
-covers: [DJKDRO-CAP-31]
+covers: [PPLWKB-CAP-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: ['192.11']
 refined: false

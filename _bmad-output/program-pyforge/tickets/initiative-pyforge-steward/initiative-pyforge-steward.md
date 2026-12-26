@@ -401,46 +401,46 @@ pyforge-steward, converted from its v6 planning folder.
 - CAPBLT-CAP-1: The operator shall classify every live capability as `rebuild`, `retire`, `A-only` or `B-only` in one tracked file, each mode by written rule.
 - CAPBLT-CAP-2: `detectors-ci` shall refuse unclassified or undated rows using a CAP heading extract, not wholesale SPEC bodies.
 - CAPBLT-CAP-3: A `verified-in-foundry` claim shall name a case, since it is meaningless without one.
-- DJKDRO-CAP-1: WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01)
-- DJKDRO-CAP-2: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
-- DJKDRO-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
-- DJKDRO-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
-- DJKDRO-CAP-5: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
-- DJKDRO-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
-- DJKDRO-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
-- DJKDRO-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
-- DJKDRO-CAP-9: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-12: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
-- DJKDRO-CAP-13: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
-- DJKDRO-CAP-14: WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03)
-- DJKDRO-CAP-15: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
-- DJKDRO-CAP-16: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
-- DJKDRO-CAP-17: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
-- DJKDRO-CAP-18: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
-- DJKDRO-CAP-19: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
-- DJKDRO-CAP-20: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
-- DJKDRO-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
-- DJKDRO-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
-- DJKDRO-CAP-23: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
-- DJKDRO-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
-- DJKDRO-CAP-25: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
-- DJKDRO-CAP-26: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
-- DJKDRO-CAP-27: WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28)
-- DJKDRO-CAP-28: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
-- DJKDRO-CAP-29: WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25)
-- DJKDRO-CAP-30: WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26)
-- DJKDRO-CAP-31: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
-- DJKDRO-CAP-32: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
-- DJKDRO-CAP-33: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
-- DJKDRO-CAP-34: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
-- DJKDRO-CAP-35: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
-- DJKDRO-CAP-36: WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11)
-- DJKDRO-CAP-37: WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32)
-- DJKDRO-CAP-38: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
-- DJKDRO-CAP-39: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
-- DJKDRO-CAP-40: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
+- PPLWKB-CAP-1: WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01)
+- PPLWKB-CAP-2: WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22)
+- PPLWKB-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
+- PPLWKB-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
+- PPLWKB-CAP-5: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
+- PPLWKB-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
+- PPLWKB-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
+- PPLWKB-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
+- PPLWKB-CAP-9: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-12: The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18)
+- PPLWKB-CAP-13: WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02)
+- PPLWKB-CAP-14: WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03)
+- PPLWKB-CAP-15: WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12)
+- PPLWKB-CAP-16: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
+- PPLWKB-CAP-17: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
+- PPLWKB-CAP-18: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
+- PPLWKB-CAP-19: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
+- PPLWKB-CAP-20: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
+- PPLWKB-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
+- PPLWKB-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
+- PPLWKB-CAP-23: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
+- PPLWKB-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
+- PPLWKB-CAP-25: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
+- PPLWKB-CAP-26: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
+- PPLWKB-CAP-27: WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28)
+- PPLWKB-CAP-28: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
+- PPLWKB-CAP-29: WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25)
+- PPLWKB-CAP-30: WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26)
+- PPLWKB-CAP-31: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
+- PPLWKB-CAP-32: WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25)
+- PPLWKB-CAP-33: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
+- PPLWKB-CAP-34: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
+- PPLWKB-CAP-35: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
+- PPLWKB-CAP-36: WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11)
+- PPLWKB-CAP-37: WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32)
+- PPLWKB-CAP-38: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
+- PPLWKB-CAP-39: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
+- PPLWKB-CAP-40: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
 
 ## Constraints
 
@@ -584,7 +584,7 @@ pyforge-steward, converted from its v6 planning folder.
 - The product's name must hold no other party's mark (INV-21). The operator has named the product (rulings 65 to 68): its package and its command are `pyforge-pipeline-workbench`, its folder is `src/domains/pyforge-pipeline-workbench/`, a release's tag is `pyforge-pipeline-workbench-YYYY.M.D`, and in a title and on a page it is PyForge Pipeline Workbench. A trademark search clears the name before release Run publishes anything (the PRD's decision *Name*; operator ruling 70, which moved it from before the first code, and ruling 111). The client's package is `pyforge-pipeline-workbench-client`, the two packages are imported as `pyforge_pipeline_workbench` and `pyforge_pipeline_workbench_client`, and the command comes with the client's package (ruling 71). A Story that builds the product carries the name where `[NAME]` stood (ruling 56), and `flag-exempt: standalone-product` in place of a flag of the estate (ruling 58).
 - Until the containment trial and the reference run are read, nobody builds anything of the product but the thin path and `E16`, with the sign-in and registration that `E16` needs from `E22` (ruling 30; the spine, *What must be proved first*). The Run epics have been cut into Stories all the same: Story 174.30 reads the trials, every Story that has to wait for them reaches it through its `after`, and a trial's result may rewrite one (ruling 55). A failed row changes the decision that the spine names beside it. If a run cannot be isolated on one machine, the record ships alone: one of the four stop rules that the operator accepted (ruling 43), which the PRD lists under *Settled since the first draft*.
 - `pyforge-pipeline-workbench`: every release is cut into Stories now (operator ruling 69 of `docs/dreams/pyforge-pipeline-workbench.md`, "All of it - I want to reach a point where the entire product and all releases and planning complete"); that those of the later releases are drafts is the lead session's choice. In the lead session's reading, each release after Run is revisited before any of it is built, and the first Story of that release does it.
-- A `DJKDRO` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
+- A `PPLWKB` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
 - Where a workbench release Run Story's Description or Verify has changed since commit e39dc15a, no session shall dispatch it before a new approval (ruling 123).
 
 ## Boundaries
@@ -771,10 +771,10 @@ pyforge-steward, converted from its v6 planning folder.
 - Assumption: Scribe 13.1 / 14.1 already prove extract-not-truncate on this estate; reuse the shape, do not vendor cocoindex.
 - Assumption: 54.1’s case-list is the join surface even if that Story is still in progress when this Spec lands.
 - Dropped: STEWRD-REQ-74 (operator ruling 2026-12-19 (ed), recorded on `docs/dreams/pyforge-steward.md`: the line keeps its one clause; its provenance FR-75 is the PRD's next free id, which no Epic or Story builds)
-- Assumption: DJKDRO-CAP-1 to DJKDRO-CAP-40 (2026-12-25): the unit is ready. The operator accepted the four stop rules (ruling 43), the last decision that kept it a draft, so each line carries `(ready 2026-12-25)` in the capability id map and the Dream reads `specified`. The marker says that a line binds as written and that its success is not met. This ticket reads no more into it: a trademark search clears the product's name before release Run publishes anything, and not before the first code (the PRD's decision *Name*; rulings 70 and 111); until the trials are read nobody builds more of the product than the thin path and `E16`, with what `E16` needs from `E22` (ruling 30); a line without an epic stays parked (ruling 25); no epic is refined by it; and each OKR band stays a proposal until its figure has been measured (ruling 35).
-- Assumption: DJKDRO-CAP-1 to DJKDRO-CAP-9 (2026-12-24): the Run epics move OKR-1, OKR-5, OKR-10, OKR-11, OKR-13 and OKR-14 as the PRD's table says. OKR-2, OKR-3, OKR-4, OKR-6, OKR-7, OKR-8, OKR-9 and OKR-12 stand on epics of the later releases (ruling 69).
+- Assumption: PPLWKB-CAP-1 to PPLWKB-CAP-40 (2026-12-25): the unit is ready. The operator accepted the four stop rules (ruling 43), the last decision that kept it a draft, so each line carries `(ready 2026-12-25)` in the capability id map and the Dream reads `specified`. The marker says that a line binds as written and that its success is not met. This ticket reads no more into it: a trademark search clears the product's name before release Run publishes anything, and not before the first code (the PRD's decision *Name*; rulings 70 and 111); until the trials are read nobody builds more of the product than the thin path and `E16`, with what `E16` needs from `E22` (ruling 30); a line without an epic stays parked (ruling 25); no epic is refined by it; and each OKR band stays a proposal until its figure has been measured (ruling 35).
+- Assumption: PPLWKB-CAP-1 to PPLWKB-CAP-9 (2026-12-24): the Run epics move OKR-1, OKR-5, OKR-10, OKR-11, OKR-13 and OKR-14 as the PRD's table says. OKR-2, OKR-3, OKR-4, OKR-6, OKR-7, OKR-8, OKR-9 and OKR-12 stand on epics of the later releases (ruling 69).
 - Decision: 2026-12-25 — `pyforge-pipeline-workbench`: rulings 27 to 42, PRD 1.8.0 and spine 1.1.0 are taken over here and in Epics 174 to 178. The memlog entries of this date say what each changed, and what answered each question, or part of one, that left these Notes.
-- Decision: 2026-12-25, later the same day — `pyforge-pipeline-workbench`: rulings 43 to 59, PRD 1.9.0 and spine 1.2.0 are taken over here and in Epics 174 to 178. The unit is ready (43). The product is built in this repository, in one folder that later moves to the foundry, and the unit's rows in the capability ledger read `A-only` until then (57, which changed 4, 45 and 49). The Run epics are cut into Stories now, with `[NAME]` in the place of the name and the exemption `standalone-product` (55, 56 and 58). An owner of a project changes its repository address, which DJKDRO-CAP-6 carries (44). The memlog entries of this date say what each ruling changed, and what answered each question, or part of one, that left these Notes.
+- Decision: 2026-12-25, later the same day — `pyforge-pipeline-workbench`: rulings 43 to 59, PRD 1.9.0 and spine 1.2.0 are taken over here and in Epics 174 to 178. The unit is ready (43). The product is built in this repository, in one folder that later moves to the foundry, and the unit's rows in the capability ledger read `A-only` until then (57, which changed 4, 45 and 49). The Run epics are cut into Stories now, with `[NAME]` in the place of the name and the exemption `standalone-product` (55, 56 and 58). An owner of a project changes its repository address, which PPLWKB-CAP-6 carries (44). The memlog entries of this date say what each ruling changed, and what answered each question, or part of one, that left these Notes.
 - Decision: 2026-12-25, after the pattern for products — `pyforge-pipeline-workbench`: rulings 60 to 64, PRD 1.10.0 and spine 1.3.0 are taken over here, in Epic 174 and in `foundry-capability-ledger/modes.md`. The product gets no repository of its own (60). Where its plan lives (61), the tag of a release (62), its public source until the cutover (63) and how its folder reaches the foundry (64) stand in the Constraints on a product. No ruling says what the runner of ruling 48 waits for now, where outside changes are taken, where the public source stands after the cutover, where the packages are published, or which mode the unit's rows take at the cutover, and the address for security reports is not chosen: each is a question below. The memlog entries of this date say what each ruling changed, and what answered each question, or part of one, that left these Notes.
 - Decision: 2026-12-25, after the name — `pyforge-pipeline-workbench`: rulings 65 to 68, PRD 1.11.0 and spine 1.4.0 are taken over here and in Epics 174 to 178. The product is `pyforge-pipeline-workbench` as a package, a folder, a release's tag and a command (65 to 67), and PyForge Pipeline Workbench in a title and on a page (68). The Stories carry the name where `[NAME]` stood. This Spec unit, its folder of documents and its ids keep `pyforge-pipeline-workbench`, because no ruling renames them. The prefix `pyforge-` holds for every product and stands in the Constraints on a product. The trademark search, the name of the client's package, the names of the imports and a shorter form of the name are open: each is a question below. The memlog entries of this date say what each ruling changed.
 - Decision: 2026-12-25, after ruling 69 — `pyforge-pipeline-workbench`: every release is cut into Stories. Epics 182 to 210 join Epics 174 to 178, and the first Story of each release after Run revisits it before anything of it is built. The memlog entry of this date says what changed.

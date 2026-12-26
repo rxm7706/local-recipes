@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A capability is switched by its flag, and off removes no check"
 parent: epic-pyforge-pipeline-workbench-bring-the-service-up-and-sign-in
-covers: [DJKDRO-CAP-3]
+covers: [PPLWKB-CAP-3]
 invariants: [INV-20]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: ['174.4', '174.5']
@@ -37,5 +37,5 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 ## Notes
 
 - Operator, ruling 54: "Own flag fixture".
-- It proves INV-20 (`pyforge-pipeline-workbench:AD-5`): off refuses the acts of a capability and removes no check. No line of the epic asks for flags, so `DJKDRO-CAP-3` stands for the half on checks, and no clause on grants belongs here.
+- It proves INV-20 (`pyforge-pipeline-workbench:AD-5`): off refuses the acts of a capability and removes no check. No line of the epic asks for flags, so `PPLWKB-CAP-3` stands for the half on checks, and no clause on grants belongs here.
 - Each operation names its flag, or that it carries none, since 174.4, *Every act is a registered operation that leaves an audit event*. So nothing in Epic 174 has to wait for this Story.

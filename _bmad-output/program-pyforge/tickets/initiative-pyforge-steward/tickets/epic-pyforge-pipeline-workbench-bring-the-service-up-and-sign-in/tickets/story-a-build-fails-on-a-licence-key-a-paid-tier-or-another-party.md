@@ -3,7 +3,7 @@ id: 14
 type: story
 title: "A build fails on a licence key, a paid tier or another party's mark"
 parent: epic-pyforge-pipeline-workbench-bring-the-service-up-and-sign-in
-covers: [DJKDRO-CAP-12]
+covers: [PPLWKB-CAP-12]
 invariants: [INV-18, INV-21, INV-23]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [9]

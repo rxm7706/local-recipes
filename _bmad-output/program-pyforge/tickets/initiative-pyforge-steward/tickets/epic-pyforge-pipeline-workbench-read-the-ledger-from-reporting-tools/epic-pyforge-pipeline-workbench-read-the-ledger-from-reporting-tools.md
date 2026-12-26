@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Read the ledger from reporting tools (pyforge-pipeline-workbench E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)"
+title: "Read the ledger from reporting tools (pyforge-pipeline-workbench E13; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-34)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-34]
 okrs: [OKR-2, OKR-14]
 invariants: [INV-7, INV-14, INV-19, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Read the ledger from reporting tools (pyforge-pipeline-workbench E13; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34)
+# Read the ledger from reporting tools (pyforge-pipeline-workbench E13; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-34)
 
 ## Description
 
@@ -43,20 +43,20 @@ The rules whose check this epic runs on something new. Rule and check stand in t
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-34: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E13-L01 (PRD `E13` line 1): This epic shall meet the line on what a view that fails to build leaves in place as the PRD states it. ← DJKDRO-CAP-34
-- E13-L02 (PRD `E13` line 2): This epic shall meet the line on what the run page shows of a view that fails to build as the PRD states it. ← DJKDRO-CAP-34
-- E13-L03 (PRD `E13` line 3): This epic shall meet the line on a refresh of a view as the PRD states it. ← DJKDRO-CAP-34
-- E13-L04 (PRD `E13` line 4): This epic shall meet the line on the columns of a view as the PRD states it. ← DJKDRO-CAP-34
-- E13-L05 (PRD `E13` line 5): This epic shall meet the line on a reader's database role as the PRD states it. ← DJKDRO-CAP-34
-- E13-L06 (PRD `E13` line 6): This epic shall meet the line on a grant that ends as the PRD states it. ← DJKDRO-CAP-34
-- E13-M1 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-34
+- PPLWKB-CAP-34: WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E13-L01 (PRD `E13` line 1): This epic shall meet the line on what a view that fails to build leaves in place as the PRD states it. ← PPLWKB-CAP-34
+- E13-L02 (PRD `E13` line 2): This epic shall meet the line on what the run page shows of a view that fails to build as the PRD states it. ← PPLWKB-CAP-34
+- E13-L03 (PRD `E13` line 3): This epic shall meet the line on a refresh of a view as the PRD states it. ← PPLWKB-CAP-34
+- E13-L04 (PRD `E13` line 4): This epic shall meet the line on the columns of a view as the PRD states it. ← PPLWKB-CAP-34
+- E13-L05 (PRD `E13` line 5): This epic shall meet the line on a reader's database role as the PRD states it. ← PPLWKB-CAP-34
+- E13-L06 (PRD `E13` line 6): This epic shall meet the line on a grant that ends as the PRD states it. ← PPLWKB-CAP-34
+- E13-M1 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← PPLWKB-CAP-34
 
 ## Done when
 
@@ -72,7 +72,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-34
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-34
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E13: Read the ledger from reporting tools, and section Scope and non-goals, the table of the later releases
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E13, with `pyforge-pipeline-workbench:AD-36` and `pyforge-pipeline-workbench:AD-66` and the decisions that every epic keeps

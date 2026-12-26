@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Let an agent work through the same door (pyforge-pipeline-workbench E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)"
+title: "Let an agent work through the same door (pyforge-pipeline-workbench E10; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25]
 okrs: [OKR-9, OKR-13]
 invariants: [INV-6, INV-7, INV-8, INV-9, INV-10, INV-19, INV-20, INV-26, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Let an agent work through the same door (pyforge-pipeline-workbench E10; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25)
+# Let an agent work through the same door (pyforge-pipeline-workbench E10; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25)
 
 ## Description
 
@@ -48,31 +48,31 @@ The rules whose check first comes due here, or that this epic extends to a new a
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-25: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
-- DJKDRO-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
-- E10-L01 (PRD `E10` line 1): This epic shall meet the part on the protocol's revision as the PRD states it. ← DJKDRO-CAP-25
-- E10-L01.2 (PRD `E10` line 1): This epic shall meet the part on a run as a task as the PRD states it. ← DJKDRO-CAP-25
-- E10-L02 (PRD `E10` line 2): This epic shall meet the line on a run that an agent requests as the PRD states it. ← DJKDRO-CAP-25
-- E10-L03 (PRD `E10` line 3): This epic shall meet the line on text that comes back as data as the PRD states it. ← DJKDRO-CAP-25
-- E10-L04 (PRD `E10` line 4): This epic shall meet the line on the limit of requests as the PRD states it. ← DJKDRO-CAP-25
-- E10-L05 (PRD `E10` line 5): This epic shall meet the line on an agent's own name as the PRD states it. ← DJKDRO-CAP-25
-- E10-L06 (PRD `E10` line 6): This epic shall meet the line on a project that is not opened to agents as the PRD states it. ← DJKDRO-CAP-25
-- E10-L07 (PRD `E10` line 7): This epic shall meet the line on an agent's access that is ended as the PRD states it. ← DJKDRO-CAP-25
-- E10-L08 (PRD `E10` line 8): This epic shall meet the line on the run's state beside the task's state as the PRD states it. ← DJKDRO-CAP-25
-- E10-L09 (PRD `E10` line 9): This epic shall meet the line on a credential of an agent's own as the PRD states it. ← DJKDRO-CAP-25
-- E10-R01 (PRD `E10`, *Delivers*, *Done when* and the ten tasks): This epic shall meet the part on what an agent can do as the PRD states it. ← DJKDRO-CAP-25
-- E09-L02.2 (PRD `E09` line 2; `E10` line 2): This epic shall meet the part on a person who approves a request of their own agent as the PRD states it. ← DJKDRO-CAP-24
-- E17-L02 (PRD `E17` line 2): This epic shall meet the line on turning a part off as the PRD states it. ← DJKDRO-CAP-21
-- E17-R01 (PRD `E17`, *Delivers*; ruling 28; design, *Optional Parts*): This epic shall meet the part on the held parts page as the PRD and the design state it. ← DJKDRO-CAP-21
-- E10-M1 (OKR-9): This epic shall take the figure of OKR-9 as the PRD states it. ← DJKDRO-CAP-25
-- E10-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a part as the PRD and the design state it. ← DJKDRO-CAP-21
+- PPLWKB-CAP-25: WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-21: WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20)
+- PPLWKB-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
+- E10-L01 (PRD `E10` line 1): This epic shall meet the part on the protocol's revision as the PRD states it. ← PPLWKB-CAP-25
+- E10-L01.2 (PRD `E10` line 1): This epic shall meet the part on a run as a task as the PRD states it. ← PPLWKB-CAP-25
+- E10-L02 (PRD `E10` line 2): This epic shall meet the line on a run that an agent requests as the PRD states it. ← PPLWKB-CAP-25
+- E10-L03 (PRD `E10` line 3): This epic shall meet the line on text that comes back as data as the PRD states it. ← PPLWKB-CAP-25
+- E10-L04 (PRD `E10` line 4): This epic shall meet the line on the limit of requests as the PRD states it. ← PPLWKB-CAP-25
+- E10-L05 (PRD `E10` line 5): This epic shall meet the line on an agent's own name as the PRD states it. ← PPLWKB-CAP-25
+- E10-L06 (PRD `E10` line 6): This epic shall meet the line on a project that is not opened to agents as the PRD states it. ← PPLWKB-CAP-25
+- E10-L07 (PRD `E10` line 7): This epic shall meet the line on an agent's access that is ended as the PRD states it. ← PPLWKB-CAP-25
+- E10-L08 (PRD `E10` line 8): This epic shall meet the line on the run's state beside the task's state as the PRD states it. ← PPLWKB-CAP-25
+- E10-L09 (PRD `E10` line 9): This epic shall meet the line on a credential of an agent's own as the PRD states it. ← PPLWKB-CAP-25
+- E10-R01 (PRD `E10`, *Delivers*, *Done when* and the ten tasks): This epic shall meet the part on what an agent can do as the PRD states it. ← PPLWKB-CAP-25
+- E09-L02.2 (PRD `E09` line 2; `E10` line 2): This epic shall meet the part on a person who approves a request of their own agent as the PRD states it. ← PPLWKB-CAP-24
+- E17-L02 (PRD `E17` line 2): This epic shall meet the line on turning a part off as the PRD states it. ← PPLWKB-CAP-21
+- E17-R01 (PRD `E17`, *Delivers*; ruling 28; design, *Optional Parts*): This epic shall meet the part on the held parts page as the PRD and the design state it. ← PPLWKB-CAP-21
+- E10-M1 (OKR-9): This epic shall take the figure of OKR-9 as the PRD states it. ← PPLWKB-CAP-25
+- E10-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a part as the PRD and the design state it. ← PPLWKB-CAP-21
 
 ## Done when
 
@@ -91,7 +91,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-21, DJKDRO-CAP-24, DJKDRO-CAP-25
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-21, PPLWKB-CAP-24, PPLWKB-CAP-25
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings, ruling 28
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E10: Let an agent work through the same door
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E17: See and switch the parts

@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Export a run as evidence (pyforge-pipeline-workbench E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)"
+title: "Export a run as evidence (pyforge-pipeline-workbench E08; PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22]
+covers: [PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22]
 okrs: [OKR-6]
 invariants: [INV-7, INV-12, INV-16, INV-19, INV-24, INV-27, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Export a run as evidence (pyforge-pipeline-workbench E08; DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22)
+# Export a run as evidence (pyforge-pipeline-workbench E08; PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22)
 
 ## Description
 
@@ -45,26 +45,26 @@ The rules whose check first comes due here, or that this epic extends to a new a
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 192.11 counts the numbered PRD lines of release Prove against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
-- DJKDRO-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E08-L01 (PRD `E08` line 1): This epic shall meet the line on the parts of a bundle as the PRD states it. ← DJKDRO-CAP-22
-- E08-L02 (PRD `E08` line 2): This epic shall meet the line on rows, files and the log in a bundle as the PRD states it. ← DJKDRO-CAP-22
-- E08-L03 (PRD `E08` line 3): This epic shall meet the line on how long records and events are kept as the PRD states it. ← DJKDRO-CAP-4
-- E08-L04 (PRD `E08` line 4): This epic shall meet the line on a shortened period as the PRD states it. ← DJKDRO-CAP-4
-- E08-L05 (PRD `E08` line 5): This epic shall meet the line on a short period as the PRD states it. ← DJKDRO-CAP-4
-- E08-L07 (PRD `E08` line 7): This epic shall meet the line on what a bundle says of approval as the PRD states it. ← DJKDRO-CAP-22
-- E08-L08 (PRD `E08` line 8): This epic shall meet the line on the signature of a bundle as the PRD states it. ← DJKDRO-CAP-22
-- E08-L09 (PRD `E08` line 9): This epic shall meet the line on the first page of a bundle as the PRD states it. ← DJKDRO-CAP-22
-- E08-L11 (PRD `E08` line 11): This epic shall meet the line on the public half of the signing key as the PRD states it. ← DJKDRO-CAP-22
-- E08-L12 (PRD `E08` line 12): This epic shall meet the line on a replaced signing key as the PRD states it. ← DJKDRO-CAP-22
-- E08-R01 (PRD `E08`, *Delivers*): This epic shall meet the part on the export of audit events as the PRD states it. ← DJKDRO-CAP-4
-- E08-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← DJKDRO-CAP-22
+- PPLWKB-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
+- PPLWKB-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E08-L01 (PRD `E08` line 1): This epic shall meet the line on the parts of a bundle as the PRD states it. ← PPLWKB-CAP-22
+- E08-L02 (PRD `E08` line 2): This epic shall meet the line on rows, files and the log in a bundle as the PRD states it. ← PPLWKB-CAP-22
+- E08-L03 (PRD `E08` line 3): This epic shall meet the line on how long records and events are kept as the PRD states it. ← PPLWKB-CAP-4
+- E08-L04 (PRD `E08` line 4): This epic shall meet the line on a shortened period as the PRD states it. ← PPLWKB-CAP-4
+- E08-L05 (PRD `E08` line 5): This epic shall meet the line on a short period as the PRD states it. ← PPLWKB-CAP-4
+- E08-L07 (PRD `E08` line 7): This epic shall meet the line on what a bundle says of approval as the PRD states it. ← PPLWKB-CAP-22
+- E08-L08 (PRD `E08` line 8): This epic shall meet the line on the signature of a bundle as the PRD states it. ← PPLWKB-CAP-22
+- E08-L09 (PRD `E08` line 9): This epic shall meet the line on the first page of a bundle as the PRD states it. ← PPLWKB-CAP-22
+- E08-L11 (PRD `E08` line 11): This epic shall meet the line on the public half of the signing key as the PRD states it. ← PPLWKB-CAP-22
+- E08-L12 (PRD `E08` line 12): This epic shall meet the line on a replaced signing key as the PRD states it. ← PPLWKB-CAP-22
+- E08-R01 (PRD `E08`, *Delivers*): This epic shall meet the part on the export of audit events as the PRD states it. ← PPLWKB-CAP-4
+- E08-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← PPLWKB-CAP-22
 
 ## Done when
 
@@ -83,7 +83,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E08: Export a run as evidence
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E08, and `pyforge-pipeline-workbench:AD-45`, `pyforge-pipeline-workbench:AD-49`, `pyforge-pipeline-workbench:AD-50`

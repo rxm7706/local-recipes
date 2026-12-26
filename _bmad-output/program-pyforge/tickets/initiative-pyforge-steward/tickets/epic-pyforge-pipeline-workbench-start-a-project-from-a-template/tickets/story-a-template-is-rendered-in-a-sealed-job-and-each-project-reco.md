@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A template is rendered in a sealed job, and each project records it"
 parent: epic-pyforge-pipeline-workbench-start-a-project-from-a-template
-covers: [DJKDRO-CAP-38, E12-L03, E12-L04]
+covers: [PPLWKB-CAP-38, E12-L03, E12-L04]
 invariants: [INV-1, INV-4, INV-5, INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, docs/reference/library-llms-full.md]
 after: [2]

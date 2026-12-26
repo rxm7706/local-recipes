@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Start a project from a template (pyforge-pipeline-workbench E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)"
+title: "Start a project from a template (pyforge-pipeline-workbench E12; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38]
 okrs: [OKR-2]
 invariants: [INV-1, INV-2, INV-4, INV-5, INV-7, INV-8, INV-12, INV-17, INV-19, INV-20, INV-22, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Start a project from a template (pyforge-pipeline-workbench E12; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38)
+# Start a project from a template (pyforge-pipeline-workbench E12; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38)
 
 ## Description
 
@@ -50,18 +50,18 @@ The rules that the acts and the pages of this epic must keep. Rule and check sta
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-38: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E12-L01 (PRD `E12` line 1): This epic shall meet the line on how a new project is delivered as the PRD states it. ← DJKDRO-CAP-38
-- E12-L02 (PRD `E12` line 2): This epic shall meet the line on whose rights open the pull request as the PRD states it. ← DJKDRO-CAP-38
-- E12-L03 (PRD `E12` line 3): This epic shall meet the line on the isolation in which a project is generated as the PRD states it. ← DJKDRO-CAP-38
-- E12-L04 (PRD `E12` line 4): This epic shall meet the line on the record of the template and its version as the PRD states it. ← DJKDRO-CAP-38
-- E12-R01 (PRD `E12`, Delivers and Done when): This epic shall meet the part on a template, its questions and a project that runs as the PRD and the spine state it. ← DJKDRO-CAP-38
+- PPLWKB-CAP-38: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E12-L01 (PRD `E12` line 1): This epic shall meet the line on how a new project is delivered as the PRD states it. ← PPLWKB-CAP-38
+- E12-L02 (PRD `E12` line 2): This epic shall meet the line on whose rights open the pull request as the PRD states it. ← PPLWKB-CAP-38
+- E12-L03 (PRD `E12` line 3): This epic shall meet the line on the isolation in which a project is generated as the PRD states it. ← PPLWKB-CAP-38
+- E12-L04 (PRD `E12` line 4): This epic shall meet the line on the record of the template and its version as the PRD states it. ← PPLWKB-CAP-38
+- E12-R01 (PRD `E12`, Delivers and Done when): This epic shall meet the part on a template, its questions and a project that runs as the PRD and the spine state it. ← PPLWKB-CAP-38
 
 ## Done when
 
@@ -76,7 +76,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-38
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E12: Start a project from a template
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E12, with `pyforge-pipeline-workbench:AD-46` and `pyforge-pipeline-workbench:AD-6`

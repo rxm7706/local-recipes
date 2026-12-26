@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Record a run started elsewhere (pyforge-pipeline-workbench E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title: "Record a run started elsewhere (pyforge-pipeline-workbench E16; PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11]
 okrs: [OKR-11, OKR-13]
 invariants: [INV-7, INV-19, INV-24, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Record a run started elsewhere (pyforge-pipeline-workbench E16; DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+# Record a run started elsewhere (pyforge-pipeline-workbench E16; PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)
 
 ## Description
 
@@ -43,27 +43,27 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E16-L01 (PRD `E16` line 1): This epic shall meet the line on a hook that is not set up as the PRD states it. ← DJKDRO-CAP-8
-- E16-L02 (PRD `E16` line 2): This epic shall meet the line on the reach of a reporting token as the PRD states it. ← DJKDRO-CAP-8
-- E16-L03 (PRD `E16` line 3): This epic shall meet the parts on a silent service and on a run without a record as the PRD states them. ← DJKDRO-CAP-8
-- E16-L03.2 (PRD `E16` line 3): This epic shall meet the part on the gap that the run page shows as the PRD states it. ← DJKDRO-CAP-8
-- E16-L04 (PRD `E16` line 4): This epic shall meet the line on log text and error messages as the PRD states it. ← DJKDRO-CAP-8
-- E16-L05 (PRD `E16` line 5): This epic shall meet the line on a silent run as the PRD states it. ← DJKDRO-CAP-8
-- E16-L06 (PRD `E16` line 6): This epic shall meet the line on several processes of one run as the PRD states it. ← DJKDRO-CAP-8
-- E16-L07 (PRD `E16` line 7): This epic shall meet the line on what a reported run cannot offer as the PRD states it. ← DJKDRO-CAP-8
-- E16-L09 (PRD `E16` line 9): This epic shall meet the line on the versions of the client package as the PRD states it. ← DJKDRO-CAP-8
-- E16-L10 (PRD `E16` line 10): This epic shall meet the line on a project's reporting tokens as the PRD states it. ← DJKDRO-CAP-8
-- E16-L11 (PRD `E16` line 11): This epic shall meet the line on the sign of life as the PRD states it. ← DJKDRO-CAP-8
-- E16-L12 (PRD `E16` line 12): This epic shall meet the line on a late report as the PRD states it. ← DJKDRO-CAP-8
-- E16-L13 (PRD `E16` line 13): This epic shall meet the line on a sensitive parameter as the PRD states it. ← DJKDRO-CAP-8
-- E16-M1 (OKR-11): This epic shall take the figure of OKR-11 as the PRD states it. ← DJKDRO-CAP-8
+- PPLWKB-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E16-L01 (PRD `E16` line 1): This epic shall meet the line on a hook that is not set up as the PRD states it. ← PPLWKB-CAP-8
+- E16-L02 (PRD `E16` line 2): This epic shall meet the line on the reach of a reporting token as the PRD states it. ← PPLWKB-CAP-8
+- E16-L03 (PRD `E16` line 3): This epic shall meet the parts on a silent service and on a run without a record as the PRD states them. ← PPLWKB-CAP-8
+- E16-L03.2 (PRD `E16` line 3): This epic shall meet the part on the gap that the run page shows as the PRD states it. ← PPLWKB-CAP-8
+- E16-L04 (PRD `E16` line 4): This epic shall meet the line on log text and error messages as the PRD states it. ← PPLWKB-CAP-8
+- E16-L05 (PRD `E16` line 5): This epic shall meet the line on a silent run as the PRD states it. ← PPLWKB-CAP-8
+- E16-L06 (PRD `E16` line 6): This epic shall meet the line on several processes of one run as the PRD states it. ← PPLWKB-CAP-8
+- E16-L07 (PRD `E16` line 7): This epic shall meet the line on what a reported run cannot offer as the PRD states it. ← PPLWKB-CAP-8
+- E16-L09 (PRD `E16` line 9): This epic shall meet the line on the versions of the client package as the PRD states it. ← PPLWKB-CAP-8
+- E16-L10 (PRD `E16` line 10): This epic shall meet the line on a project's reporting tokens as the PRD states it. ← PPLWKB-CAP-8
+- E16-L11 (PRD `E16` line 11): This epic shall meet the line on the sign of life as the PRD states it. ← PPLWKB-CAP-8
+- E16-L12 (PRD `E16` line 12): This epic shall meet the line on a late report as the PRD states it. ← PPLWKB-CAP-8
+- E16-L13 (PRD `E16` line 13): This epic shall meet the line on a sensitive parameter as the PRD states it. ← PPLWKB-CAP-8
+- E16-M1 (OKR-11): This epic shall take the figure of OKR-11 as the PRD states it. ← PPLWKB-CAP-8
 
 ## Done when
 
@@ -79,7 +79,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E16: Record a run started elsewhere
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E16

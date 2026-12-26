@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A prune takes a version's Parquet files off the disk"
 parent: epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake
-covers: [DJKDRO-CAP-33, E15-L04]
+covers: [PPLWKB-CAP-33, E15-L04]
 invariants: [INV-15]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2]

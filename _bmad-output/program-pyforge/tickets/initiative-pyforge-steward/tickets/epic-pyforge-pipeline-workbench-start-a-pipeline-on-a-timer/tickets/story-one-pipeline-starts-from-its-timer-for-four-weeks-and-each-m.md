@@ -3,7 +3,7 @@ id: 8
 type: story
 title: "One pipeline starts from its timer for four weeks, and each missed time is named"
 parent: epic-pyforge-pipeline-workbench-start-a-pipeline-on-a-timer
-covers: [DJKDRO-CAP-16, E18-M1]
+covers: [PPLWKB-CAP-16, E18-M1]
 okrs: [OKR-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [4, 5, 6, 7]

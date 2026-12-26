@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The product passes its tests with Vizro absent, and a dashboard is a part behind a flag"
 parent: epic-pyforge-pipeline-workbench-open-a-dashboard-as-a-signed-in-person
-covers: [DJKDRO-CAP-29, DJKDRO-CAP-10, E25-L03]
+covers: [PPLWKB-CAP-29, PPLWKB-CAP-10, E25-L03]
 invariants: [INV-20, INV-25, INV-26]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: ['195.1']

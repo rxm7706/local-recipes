@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "An agent asks for a run, and the run waits for a person"
 parent: epic-pyforge-pipeline-workbench-let-an-agent-work-through-the-same-door
-covers: [DJKDRO-CAP-25, DJKDRO-CAP-24, E10-L02, E10-L05, E10-L09, E09-L02.2, E10-R01]
+covers: [PPLWKB-CAP-25, PPLWKB-CAP-24, E10-L02, E10-L05, E10-L09, E09-L02.2, E10-R01]
 invariants: [INV-8, INV-10, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [2, '193.3', '193.5']

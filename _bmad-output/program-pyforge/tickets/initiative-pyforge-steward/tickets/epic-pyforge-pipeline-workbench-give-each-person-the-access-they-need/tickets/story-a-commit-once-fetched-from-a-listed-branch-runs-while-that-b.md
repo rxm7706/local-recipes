@@ -3,7 +3,7 @@ id: 13
 type: story
 title: "A commit once fetched from a listed branch runs while that branch is listed and not blocked"
 parent: epic-pyforge-pipeline-workbench-give-each-person-the-access-they-need
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-40, E05-L11]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-40, E05-L11]
 invariants: [INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [12, '176.17']

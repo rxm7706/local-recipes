@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "The same acts work through the API, and every change of it shows"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-from-a-page
-covers: [DJKDRO-CAP-5, E01-L17]
+covers: [PPLWKB-CAP-5, E01-L17]
 invariants: [INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [4, '175.13']

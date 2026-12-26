@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "The store trial is read, and each failed row has its replacement"
 parent: epic-pyforge-pipeline-workbench-keep-every-dataset-version
-covers: [DJKDRO-CAP-18, REPEAT-R03]
+covers: [PPLWKB-CAP-18, REPEAT-R03]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md]
 after: [3]
 refined: false

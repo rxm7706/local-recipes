@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A sample agent takes a new pipeline from its merge to a dashboard through the door"
 parent: epic-pyforge-pipeline-workbench-let-one-agent-write-run-and-show
-covers: [DJKDRO-CAP-30, DJKDRO-CAP-10]
+covers: [PPLWKB-CAP-30, PPLWKB-CAP-10]
 invariants: [INV-8, INV-10, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, .claude/docs/kedro-ecosystem-knowledge-base.md, docs/reference/library-llms-full.md]
 after: [2, '198.7']

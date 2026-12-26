@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Give each person the access they need (pyforge-pipeline-workbench E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)"
+title: "Give each person the access they need (pyforge-pipeline-workbench E05; PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, PPLWKB-CAP-40)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40]
+covers: [PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, PPLWKB-CAP-40]
 okrs: [OKR-2]
 invariants: [INV-7, INV-8, INV-14, INV-16, INV-19, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Give each person the access they need (pyforge-pipeline-workbench E05; DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40)
+# Give each person the access they need (pyforge-pipeline-workbench E05; PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, PPLWKB-CAP-40)
 
 ## Description
 
@@ -44,33 +44,33 @@ The rules whose check comes due here, for what this epic builds. Rule and check 
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 190.7 counts the numbered PRD lines of release Repeat against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-19: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
-- DJKDRO-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
-- DJKDRO-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-40: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
-- E05-L01 (PRD `E05` line 1): This epic shall meet the line on sign-in through a configured identity provider as the PRD states it. ← DJKDRO-CAP-19
-- E05-L04 (PRD `E05` line 4): This epic shall meet the line on the roles on a project as the PRD states it. ← DJKDRO-CAP-3
-- E05-L05 (PRD `E05` line 5): This epic shall meet the line on reading a person's groups again as the PRD states it. ← DJKDRO-CAP-19
-- E05-L06 (PRD `E05` line 6): This epic shall meet the line on the limits of a project's token as the PRD states it. ← DJKDRO-CAP-3
-- E05-L07 (PRD `E05` line 7): This epic shall meet the line on a person whom the provider does not confirm as the PRD states it. ← DJKDRO-CAP-19
-- E05-L08 (PRD `E05` line 8): This epic shall meet the line on open live pages after a lost grant as the PRD states it. ← DJKDRO-CAP-19
-- E05-L09 (PRD `E05` line 9): This epic shall meet the line on answers for absent and unseen things as the PRD states it. ← DJKDRO-CAP-3
-- E05-L10 (PRD `E05` line 10): This epic shall meet the line on who may register a project as the PRD states it. ← DJKDRO-CAP-3
-- E05-L11 (PRD `E05` line 11): This epic shall meet the line on which commits may run as the PRD states it. ← DJKDRO-CAP-40
-- E05-L12 (PRD `E05` line 12): This epic shall meet the line on the limit on run requests as the PRD states it. ← DJKDRO-CAP-3
-- E05-L13 (PRD `E05` line 13): This epic shall meet the line on the audit events of grants as the PRD states it. ← DJKDRO-CAP-4
-- E05-L14 (PRD `E05` line 14): This epic shall meet the line on the block of a commit as the PRD states it. ← DJKDRO-CAP-40
-- E03-L09.2 (PRD `E03` line 9): This epic shall meet the part on a second person as the PRD states it. ← DJKDRO-CAP-3
-- E18-L03.2 (PRD `E18` line 3): This epic shall meet the part on a timer of a provider's user as the PRD states it. ← DJKDRO-CAP-19
-- E21-L04.2 (PRD `E21` line 4): This epic shall meet the part on an identity provider that does not answer as the PRD states it. ← DJKDRO-CAP-19
-- REPEAT-R04 (test design, *Other proofs that come before a stage*): This epic shall meet the part on offline access from the estate's provider as the test design states it. ← DJKDRO-CAP-19
-- REPEAT-R05 (test design, *Interworking & Regression*): This epic shall meet the part on a manual pass against the estate's own identity provider as the test design states it. ← DJKDRO-CAP-19
+- PPLWKB-CAP-19: WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05)
+- PPLWKB-CAP-3: IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8)
+- PPLWKB-CAP-4: The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-40: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
+- E05-L01 (PRD `E05` line 1): This epic shall meet the line on sign-in through a configured identity provider as the PRD states it. ← PPLWKB-CAP-19
+- E05-L04 (PRD `E05` line 4): This epic shall meet the line on the roles on a project as the PRD states it. ← PPLWKB-CAP-3
+- E05-L05 (PRD `E05` line 5): This epic shall meet the line on reading a person's groups again as the PRD states it. ← PPLWKB-CAP-19
+- E05-L06 (PRD `E05` line 6): This epic shall meet the line on the limits of a project's token as the PRD states it. ← PPLWKB-CAP-3
+- E05-L07 (PRD `E05` line 7): This epic shall meet the line on a person whom the provider does not confirm as the PRD states it. ← PPLWKB-CAP-19
+- E05-L08 (PRD `E05` line 8): This epic shall meet the line on open live pages after a lost grant as the PRD states it. ← PPLWKB-CAP-19
+- E05-L09 (PRD `E05` line 9): This epic shall meet the line on answers for absent and unseen things as the PRD states it. ← PPLWKB-CAP-3
+- E05-L10 (PRD `E05` line 10): This epic shall meet the line on who may register a project as the PRD states it. ← PPLWKB-CAP-3
+- E05-L11 (PRD `E05` line 11): This epic shall meet the line on which commits may run as the PRD states it. ← PPLWKB-CAP-40
+- E05-L12 (PRD `E05` line 12): This epic shall meet the line on the limit on run requests as the PRD states it. ← PPLWKB-CAP-3
+- E05-L13 (PRD `E05` line 13): This epic shall meet the line on the audit events of grants as the PRD states it. ← PPLWKB-CAP-4
+- E05-L14 (PRD `E05` line 14): This epic shall meet the line on the block of a commit as the PRD states it. ← PPLWKB-CAP-40
+- E03-L09.2 (PRD `E03` line 9): This epic shall meet the part on a second person as the PRD states it. ← PPLWKB-CAP-3
+- E18-L03.2 (PRD `E18` line 3): This epic shall meet the part on a timer of a provider's user as the PRD states it. ← PPLWKB-CAP-19
+- E21-L04.2 (PRD `E21` line 4): This epic shall meet the part on an identity provider that does not answer as the PRD states it. ← PPLWKB-CAP-19
+- REPEAT-R04 (test design, *Other proofs that come before a stage*): This epic shall meet the part on offline access from the estate's provider as the test design states it. ← PPLWKB-CAP-19
+- REPEAT-R05 (test design, *Interworking & Regression*): This epic shall meet the part on a manual pass against the estate's own identity provider as the test design states it. ← PPLWKB-CAP-19
 
 ## Done when
 
@@ -86,7 +86,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-3, DJKDRO-CAP-4, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-19, DJKDRO-CAP-40
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-3, PPLWKB-CAP-4, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-19, PPLWKB-CAP-40
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E05: Give each person the access they need
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E05

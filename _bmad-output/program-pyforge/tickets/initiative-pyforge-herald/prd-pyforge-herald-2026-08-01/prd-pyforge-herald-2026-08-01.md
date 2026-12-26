@@ -2170,7 +2170,7 @@ it into five Stories. HERALD-REQ-65 to HERALD-REQ-69 on that ticket state the fi
 Same-day reconcile; each requirement derives from its capability.
 
 The subject is new to this PRD, whose deck requirements speak of the decks of the stations and of the fleet.
-`pyforge-pipeline-workbench` is a product, planned as a Spec unit inside steward's initiative (prefix `DJKDRO`, Dream
+`pyforge-pipeline-workbench` is a product, planned as a Spec unit inside steward's initiative (prefix `PPLWKB`, Dream
 `docs/dreams/pyforge-pipeline-workbench.md`), and it is no station. Its deck stands outside the station family, as
 `presentations/agentic-sdlc/` does.
 
@@ -2254,7 +2254,7 @@ This group is new: Group 9 holds the versions of a deck's exports, Group 16 what
 - `pixi run -e site pages-check` exits 0 on a build that holds both pages and the entry, and
   `pixi run -e pyforge-herald pyforge-herald-live-test` exits 0. Story 76.5.
 
-**Out of this group.** The product's own public site, built from the product's folder, is the product's (DJKDRO-CAP-39 on
+**Out of this group.** The product's own public site, built from the product's folder, is the product's (PPLWKB-CAP-39 on
 steward's ticket). So is all code of the product. The planning set of the product is read here and never edited. No
 surface says more of the earlier private proof of the idea than that it exists.
 

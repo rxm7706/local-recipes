@@ -3,7 +3,7 @@ id: 20
 type: story
 title: "A run's end comes from its container, and a killed run gets an end state"
 parent: epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage
-covers: [DJKDRO-CAP-1, TRIAL-R18, TRIAL-R18.2, TRIAL-R19]
+covers: [PPLWKB-CAP-1, TRIAL-R18, TRIAL-R18.2, TRIAL-R19]
 okrs: [OKR-5]
 invariants: [INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-architecture.md]

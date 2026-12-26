@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)"
+title: "Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-33)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-33]
 okrs: [OKR-2]
 invariants: [INV-4, INV-7, INV-13, INV-14, INV-15, INV-17, INV-19, INV-25, INV-26, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33)
+# Keep large datasets in DuckLake (pyforge-pipeline-workbench E15; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-33)
 
 ## Description
 
@@ -48,17 +48,17 @@ The rules whose check this epic runs on something new. Rule and check stand in t
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-33: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E15-L01 (PRD `E15` line 1): This epic shall meet the line on the version that a run wrote or read as the PRD states it. ← DJKDRO-CAP-33
-- E15-L02 (PRD `E15` line 2): This epic shall meet the line on the writer of the DuckLake catalog as the PRD states it. ← DJKDRO-CAP-33
-- E15-L03 (PRD `E15` line 3): This epic shall meet the line on data whose ledger row never came as the PRD states it. ← DJKDRO-CAP-33
-- E15-L04 (PRD `E15` line 4): This epic shall meet the line on a prune and the files it leaves as the PRD states it. ← DJKDRO-CAP-33
+- PPLWKB-CAP-33: WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E15-L01 (PRD `E15` line 1): This epic shall meet the line on the version that a run wrote or read as the PRD states it. ← PPLWKB-CAP-33
+- E15-L02 (PRD `E15` line 2): This epic shall meet the line on the writer of the DuckLake catalog as the PRD states it. ← PPLWKB-CAP-33
+- E15-L03 (PRD `E15` line 3): This epic shall meet the line on data whose ledger row never came as the PRD states it. ← PPLWKB-CAP-33
+- E15-L04 (PRD `E15` line 4): This epic shall meet the line on a prune and the files it leaves as the PRD states it. ← PPLWKB-CAP-33
 
 ## Done when
 
@@ -75,7 +75,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-33
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-33
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E15: Keep large datasets in DuckLake, and section Scope and non-goals, the table of the later releases
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E15, with `pyforge-pipeline-workbench:AD-35` and `pyforge-pipeline-workbench:AD-66` and the decisions that every epic keeps

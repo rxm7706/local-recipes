@@ -3,7 +3,7 @@ id: 9
 type: story
 title: "The estate's pipeline runs on its own Dagster, from a page and by its timer"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-in-dagster
-covers: [DJKDRO-CAP-32, E23-M1, E23-M2]
+covers: [PPLWKB-CAP-32, E23-M1, E23-M2]
 okrs: [OKR-11, OKR-12]
 invariants: [INV-24, INV-25]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, src/shared/packages/pyforge-atlas/src/pyforge/atlas/orchestration/definitions.py, docs/dreams/pyforge-pipeline-workbench.md]

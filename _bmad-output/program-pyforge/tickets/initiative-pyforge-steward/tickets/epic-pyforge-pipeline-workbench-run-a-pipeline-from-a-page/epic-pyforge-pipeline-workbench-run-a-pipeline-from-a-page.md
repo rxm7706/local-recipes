@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Run a pipeline from a page (pyforge-pipeline-workbench E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title: "Run a pipeline from a page (pyforge-pipeline-workbench E01; PPLWKB-CAP-5, PPLWKB-CAP-6, PPLWKB-CAP-7, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-5, PPLWKB-CAP-6, PPLWKB-CAP-7, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11]
 okrs: [OKR-1, OKR-5, OKR-10, OKR-13]
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-9, INV-17, INV-19, INV-24, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Run a pipeline from a page (pyforge-pipeline-workbench E01; DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11)
+# Run a pipeline from a page (pyforge-pipeline-workbench E01; PPLWKB-CAP-5, PPLWKB-CAP-6, PPLWKB-CAP-7, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11)
 
 ## Description
 
@@ -52,44 +52,44 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-5: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
-- DJKDRO-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
-- DJKDRO-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
-- DJKDRO-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E01-L01 (PRD `E01` line 1): This epic shall meet the line on the fetch at registration as the PRD states it. ← DJKDRO-CAP-5
-- E01-L02 (PRD `E01` line 2): This epic shall meet the line on the commit of a request as the PRD states it. ← DJKDRO-CAP-5
-- E01-L03 (PRD `E01` line 3): This epic shall meet the line on the reading of a project as the PRD states it. ← DJKDRO-CAP-5
-- E01-L04 (PRD `E01` line 4): This epic shall meet the line on the project directory as the PRD states it. ← DJKDRO-CAP-6
-- E01-L05 (PRD `E01` line 5): This epic shall meet the line on a commit without a package lock as the PRD states it. ← DJKDRO-CAP-7
-- E01-L06 (PRD `E01` line 6): This epic shall meet the line on the limits of a run as the PRD states it. ← DJKDRO-CAP-6
-- E01-L07 (PRD `E01` line 7): This epic shall meet the line on the cancel of a run as the PRD states it. ← DJKDRO-CAP-5
-- E01-L09 (PRD `E01` line 9): This epic shall meet the line on the hosts that a run may reach as the PRD states it. ← DJKDRO-CAP-6
-- E01-L10 (PRD `E01` line 10): This epic shall meet the line on Kedro's own usage reporting as the PRD states it. ← DJKDRO-CAP-5
-- E01-L11 (PRD `E01` line 11): This epic shall meet the line on the code and the environment of a kept run as the PRD states it. ← DJKDRO-CAP-5
-- E01-L12 (PRD `E01` line 12): This epic shall meet the line on the time to the first node as the PRD states it. ← DJKDRO-CAP-5
-- E01-L13 (PRD `E01` line 13): This epic shall meet the line on the queue and the memory budget as the PRD states it. ← DJKDRO-CAP-5
-- E01-L14 (PRD `E01` line 14): This epic shall meet the line on a folder of the host as the PRD states it. ← DJKDRO-CAP-6
-- E01-L15 (PRD `E01` line 15): This epic shall meet the line on free disk as the PRD states it. ← DJKDRO-CAP-6
-- E01-L16 (PRD `E01` line 16): This epic shall meet the part on the addresses that code is fetched from as the PRD states it. ← DJKDRO-CAP-6
-- E01-L16.2 (PRD `E01` line 16; `E05` line 11): This epic shall meet the part on the branches that a project lists as the PRD states it. ← DJKDRO-CAP-6
-- E01-L17 (PRD `E01` line 17): This epic shall meet the line on the changes of the API as the PRD states it. ← DJKDRO-CAP-5
-- E01-L18 (PRD `E01` line 18): This epic shall meet the line on a run that sends the service too much as the PRD states it. ← DJKDRO-CAP-6
-- E01-L19 (PRD `E01` line 19): This epic shall meet the line on a credential that nobody has set as the PRD states it. ← DJKDRO-CAP-5
-- E01-L20 (PRD `E01` line 20): This epic shall meet the line on the client package in the run record as the PRD states it. ← DJKDRO-CAP-5
-- E01-L21 (PRD `E01` line 21): This epic shall meet the line on a memory limit above the budget as the PRD states it. ← DJKDRO-CAP-6
-- E01-L22 (PRD `E01` line 22): This epic shall meet the line on a package that the lock names only as source as the PRD states it. ← DJKDRO-CAP-7
-- E01-L23 (PRD `E01` line 23): This epic shall meet the line on the repository address of a project as the PRD states it. ← DJKDRO-CAP-6
-- E16-L08 (PRD `E16` line 8): This epic shall meet the line on a reported commit as the PRD states it. ← DJKDRO-CAP-8
-- E01-M1 (OKR-1): This epic shall take the figure of OKR-1 as the PRD states it. ← DJKDRO-CAP-5
-- E01-M2 (OKR-5): This epic shall take the figure of OKR-5 as the PRD states it. ← DJKDRO-CAP-5
-- E01-M3 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← DJKDRO-CAP-5
-- E16-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a reported run as the PRD and the design state it. ← DJKDRO-CAP-8
+- PPLWKB-CAP-5: WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9)
+- PPLWKB-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
+- PPLWKB-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
+- PPLWKB-CAP-8: WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E01-L01 (PRD `E01` line 1): This epic shall meet the line on the fetch at registration as the PRD states it. ← PPLWKB-CAP-5
+- E01-L02 (PRD `E01` line 2): This epic shall meet the line on the commit of a request as the PRD states it. ← PPLWKB-CAP-5
+- E01-L03 (PRD `E01` line 3): This epic shall meet the line on the reading of a project as the PRD states it. ← PPLWKB-CAP-5
+- E01-L04 (PRD `E01` line 4): This epic shall meet the line on the project directory as the PRD states it. ← PPLWKB-CAP-6
+- E01-L05 (PRD `E01` line 5): This epic shall meet the line on a commit without a package lock as the PRD states it. ← PPLWKB-CAP-7
+- E01-L06 (PRD `E01` line 6): This epic shall meet the line on the limits of a run as the PRD states it. ← PPLWKB-CAP-6
+- E01-L07 (PRD `E01` line 7): This epic shall meet the line on the cancel of a run as the PRD states it. ← PPLWKB-CAP-5
+- E01-L09 (PRD `E01` line 9): This epic shall meet the line on the hosts that a run may reach as the PRD states it. ← PPLWKB-CAP-6
+- E01-L10 (PRD `E01` line 10): This epic shall meet the line on Kedro's own usage reporting as the PRD states it. ← PPLWKB-CAP-5
+- E01-L11 (PRD `E01` line 11): This epic shall meet the line on the code and the environment of a kept run as the PRD states it. ← PPLWKB-CAP-5
+- E01-L12 (PRD `E01` line 12): This epic shall meet the line on the time to the first node as the PRD states it. ← PPLWKB-CAP-5
+- E01-L13 (PRD `E01` line 13): This epic shall meet the line on the queue and the memory budget as the PRD states it. ← PPLWKB-CAP-5
+- E01-L14 (PRD `E01` line 14): This epic shall meet the line on a folder of the host as the PRD states it. ← PPLWKB-CAP-6
+- E01-L15 (PRD `E01` line 15): This epic shall meet the line on free disk as the PRD states it. ← PPLWKB-CAP-6
+- E01-L16 (PRD `E01` line 16): This epic shall meet the part on the addresses that code is fetched from as the PRD states it. ← PPLWKB-CAP-6
+- E01-L16.2 (PRD `E01` line 16; `E05` line 11): This epic shall meet the part on the branches that a project lists as the PRD states it. ← PPLWKB-CAP-6
+- E01-L17 (PRD `E01` line 17): This epic shall meet the line on the changes of the API as the PRD states it. ← PPLWKB-CAP-5
+- E01-L18 (PRD `E01` line 18): This epic shall meet the line on a run that sends the service too much as the PRD states it. ← PPLWKB-CAP-6
+- E01-L19 (PRD `E01` line 19): This epic shall meet the line on a credential that nobody has set as the PRD states it. ← PPLWKB-CAP-5
+- E01-L20 (PRD `E01` line 20): This epic shall meet the line on the client package in the run record as the PRD states it. ← PPLWKB-CAP-5
+- E01-L21 (PRD `E01` line 21): This epic shall meet the line on a memory limit above the budget as the PRD states it. ← PPLWKB-CAP-6
+- E01-L22 (PRD `E01` line 22): This epic shall meet the line on a package that the lock names only as source as the PRD states it. ← PPLWKB-CAP-7
+- E01-L23 (PRD `E01` line 23): This epic shall meet the line on the repository address of a project as the PRD states it. ← PPLWKB-CAP-6
+- E16-L08 (PRD `E16` line 8): This epic shall meet the line on a reported commit as the PRD states it. ← PPLWKB-CAP-8
+- E01-M1 (OKR-1): This epic shall take the figure of OKR-1 as the PRD states it. ← PPLWKB-CAP-5
+- E01-M2 (OKR-5): This epic shall take the figure of OKR-5 as the PRD states it. ← PPLWKB-CAP-5
+- E01-M3 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← PPLWKB-CAP-5
+- E16-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a reported run as the PRD and the design state it. ← PPLWKB-CAP-8
 
 ## Done when
 
@@ -106,7 +106,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-5, DJKDRO-CAP-6, DJKDRO-CAP-7, DJKDRO-CAP-8, DJKDRO-CAP-10, DJKDRO-CAP-11
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-5, PPLWKB-CAP-6, PPLWKB-CAP-7, PPLWKB-CAP-8, PPLWKB-CAP-10, PPLWKB-CAP-11
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E01: Run a pipeline from a page
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E01, and sections A run, end to end, Run states and Threat model
@@ -116,7 +116,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## Notes
 
-- Decision: 2026-12-25 — the branch list of ruling 23 comes with this epic (PRD `E01` line 16), where it came with `E05`; the block of a single commit still comes with `E05` (DJKDRO-CAP-40). A disk limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a run uses (PRD `E01` line 6).
+- Decision: 2026-12-25 — the branch list of ruling 23 comes with this epic (PRD `E01` line 16), where it came with `E05`; the block of a single commit still comes with `E05` (PPLWKB-CAP-40). A disk limit that is neither the default nor the ceiling holds only if the containment trial finds a way to read what a run uses (PRD `E01` line 6).
 - Decision: 2026-12-25, later the same day — an owner of a project changes its repository address in this epic (PRD `E01` line 23; ruling 44), and until `E05` that is the one account. A commit that no listed branch at the new address holds is refused from here on (`E05` line 11). That each secret entered for the old address counts as not set comes with `E20`, and the refusal of a replay with `E07`.
 - Decision: 2026-12-25, later the same day — this epic is cut into Stories before the trials are read, and nothing of it is built before then. A trial's result may rewrite a Story (ruling 55).
 - Decision: 2026-12-25 — the sketch that the References name is redrawn when this epic is taken up (ruling 46). Until then the text of `EXPERIENCE.md` wins, and the design's `ux-system-pyforge-pipeline-workbench.md` lists what differs under *Sketches that are behind*.
@@ -139,7 +139,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 - Not carried here: the parts of PRD `E05` line 11 on a timer and on a replay — timers come with `E18` and replays with `E07`.
 - Parked: the limit on rows of PRD `E01` line 18 — Story 176.11 builds the line but for rows, which no run can send before `E04`; the slicing of `E04` writes that part as a Story of its own.
 - Decision: 2026-12-25 — in each other conflict that these Notes name, the entries follow the PRD, and a ruling where one speaks. This is the product owner's reading; whoever keeps the other document brings it into line, or says why not.
-- Decision: 2026-12-25, later the same day — this epic is cut into Stories, and Story 176.1 waits for Story 174.30. It carries line 8 of `E16` as `E16-L08`, so it covers DJKDRO-CAP-8 and holds INV-24 too, and it carries the watched session of `E16` (`E16-M2`), which needs a page of both kinds of run. `tickets.toml` lets it wait on Epic 177, which builds the list of runs and the page of a run first; so each page here comes after the operator's second look at Story 177.5 (ruling 47). The risk stays high, as that of its Stories.
+- Decision: 2026-12-25, later the same day — this epic is cut into Stories, and Story 176.1 waits for Story 174.30. It carries line 8 of `E16` as `E16-L08`, so it covers PPLWKB-CAP-8 and holds INV-24 too, and it carries the watched session of `E16` (`E16-M2`), which needs a page of both kinds of run. `tickets.toml` lets it wait on Epic 177, which builds the list of runs and the page of a run first; so each page here comes after the operator's second look at Story 177.5 (ruling 47). The risk stays high, as that of its Stories.
 - Decision: 2026-12-25, after the operator's list for release Run — rulings 77, 79, 81, 83, 84, 91 to 95, 101, 102, 104 and 107 answer the questions that held the Stories of this epic. One is left: the walks of 176.22 wait for the Windows machine and the Mac (ruling 80).
 - Decision: 2026-12-25, after ruling 109 — the screen-reader walks of 176.22 are waived for release Run. No question holds a Story of this epic.
 - Decision: 2026-12-26 — a Story that needs a person carries `hitl` and says in its Unknown line whom and what it waits for, as the ticket rules of `docs/how-to/plan-and-build-a-pyforge-product.md` ask. The ticket tool shows an approved Story with such a line as blocked until the line is cleared, which happens when its turn has come and the person has answered: through `bmad-agent-po`, with a line on this epic's memlog. Clearing it changes neither the description nor the Verify that the operator approved.

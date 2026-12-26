@@ -236,46 +236,46 @@ Capabilities whose marker reads `(ready <date>)`: contracted, and not yet met.
 | steward | `foundry-regenerate-not-fold` | REGEN-CAP-2 | Rebuild `pyforge-core` in foundry |
 | steward | `foundry-regenerate-not-fold` | REGEN-CAP-3 | Rebuild steward in foundry |
 | steward | `foundry-regenerate-not-fold` | REGEN-CAP-4 | Rebuild marshal in foundry |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-1 | WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-2 | WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-3 | IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-4 | The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-5 | WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-6 | The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-7 | IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-8 | WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-9 | WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-10 | WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-11 | The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-12 | The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-13 | WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-14 | WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-15 | WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-16 | WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-17 | IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-18 | WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-19 | WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-20 | WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-21 | WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-22 | WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-23 | WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-24 | WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-25 | WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-26 | WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-27 | WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-28 | WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-29 | WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-30 | WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-31 | WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-32 | WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-33 | WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-34 | WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-35 | WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-36 | WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-37 | WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-38 | The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-39 | WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33) |
-| steward | `pyforge-pipeline-workbench` | DJKDRO-CAP-40 | WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-1 | WHEN the trials end, the thin path shall give a pass or fail for each row of the containment trial and reference run. (E22, E01) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-2 | WHEN an engineer runs one command on a prepared machine, the installer shall bring up a service its first administrator signs in to. (E22) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-3 | IF a caller holds no grant on a project, THEN the service shall refuse every act by every way in. (E22, INV-7, INV-8) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-4 | The service shall record each act as an audit event that no role changes or deletes before its retention ends. (E22, INV-16) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-5 | WHEN a person starts a pipeline at a commit, the run engine shall carry the run to a true end state. (E01, INV-6, INV-9) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-6 | The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-7 | IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-8 | WHEN a run started elsewhere reports through the hook, the service shall list it beside the others, each fact marked observed or reported. (E16, INV-24) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-9 | WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-10 | WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-11 | The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-12 | The product shall ship every feature in one open-source edition under Apache-2.0. (INV-18) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-13 | WHILE a run goes on, the console shall show each node's state on the graph beside the log. (E02) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-14 | WHEN a person picks a pipeline, the console shall offer a form built from that pipeline's own typed parameters. (E03) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-15 | WHERE a project owner has saved a secret, the run engine shall give it to that project's runs alone, masked in every log. (E20, INV-12) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-16 | WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-17 | IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-18 | WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-19 | WHEN a person leaves a group at the identity provider, the service shall withdraw the matching access with no act in the product. (E05) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-20 | WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-21 | WHILE a part's flag is off, the service shall refuse its acts and keep every permission, approval and audit check. (E17, INV-20) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-22 | WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-23 | WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-24 | WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-25 | WHEN an agent acts for a named person, the agent door shall give it that person's rights and no more. (E10) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-26 | WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-27 | WHEN a person opens a project's page, the console shall describe its pipelines, parameters and datasets from stored facts. (E28) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-28 | WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-29 | WHERE a project has a dashboard, the service shall open it for a signed-in person with a grant and for nobody else. (E25) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-30 | WHERE a project carries the agent settings, one agent shall write a pipeline, ask for its run and show the result. (E26) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-31 | WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-32 | WHERE a team picks Dagster or Airflow, the service shall hand over the whole run and record each guarantee given up. (E23, E24, INV-25) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-33 | WHERE a dataset is too large for JSONB, the store shall keep it in DuckLake under the same ledger and grants. (E15) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-34 | WHERE an analyst's reporting tool holds a reader role, the store shall answer it with a typed view of each published dataset. (E13) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-35 | WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-36 | WHERE a team outgrows one machine, one chart shall install the service on a cluster and spread its runs. (E11) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-37 | WHERE an administrator has listed another party's package, the service shall load its part at one extension point. (E32) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-38 | The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-39 | WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33) |
+| steward | `pyforge-pipeline-workbench` | PPLWKB-CAP-40 | WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05) |
 | steward | `pyforge-steward` | STEWRD-CAP-165 | the protected refs are declared once, the live rulesets are proven to match, and no session deletes what would orphan commits |
 | steward | `pyforge-steward` | STEWRD-CAP-172 | the teammate CLI bmp shares the catalog engine |
 | steward | `pyforge-steward` | STEWRD-CAP-173 | contribution lanes wait on a desk test |

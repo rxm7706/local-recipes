@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "The release carries DuckLake and its extensions, and fetches nothing while it runs"
 parent: epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake
-covers: [DJKDRO-CAP-33]
+covers: [PPLWKB-CAP-33]
 invariants: [INV-17, INV-26, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2, 5]

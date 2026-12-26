@@ -12,12 +12,15 @@ product_name = "Pipeline Workbench (Recommended)"
 unit_slugs = "Full package names (Recommended)"
 further_terms = "cf-atlas-legacy / cf_atlas, marshal factory spin, Claude Design, BMAD v6 move machinery"
 archive = "Delete it (Recommended)"
+atlas_store = "conda_forge_atlas (Recommended)"
+capability_prefix = "PPLWKB (Recommended)"
 
 [products.pyforge-knowledge-packs]
 display = "PyForge Knowledge Packs"
 package = "pyforge-knowledge-packs"
 command = "pyforge-knowledge-packs"
 unit = "pyforge-knowledge-packs"
+id_prefix = "KNWPCK"
 dream = "docs/dreams/pyforge-knowledge-packs.md"
 owner = "scribe"
 
@@ -26,6 +29,7 @@ display = "PyForge Pipeline Workbench"
 package = "pyforge-pipeline-workbench"
 command = "pyforge-pipeline-workbench"
 unit = "pyforge-pipeline-workbench"
+id_prefix = "PPLWKB"
 dream = "docs/dreams/pyforge-pipeline-workbench.md"
 owner = "steward"
 
@@ -62,6 +66,11 @@ pattern = '(?i)django[-_ ]kedro'
 use = "pyforge-pipeline-workbench (in prose: PyForge Pipeline Workbench)"
 
 [[term]]
+id = "product-id-prefix"
+pattern = 'DJKDRO'
+use = "PPLWKB"
+
+[[term]]
 id = "product-unit-slug"
 pattern = '(?<!pyforge-)(?<![A-Za-z0-9_])knowledge-packs(?![A-Za-z0-9_])'
 use = "pyforge-knowledge-packs (in prose: PyForge Knowledge Packs)"
@@ -90,11 +99,11 @@ use = ""
 [[term]]
 id = "atlas-store-name"
 pattern = 'cf-atlas-legacy|cf_atlas(?![A-Za-z0-9])|cf-atlas(?![A-Za-z0-9-])'
-use = "set with the operator before the rename; see the pull request of this file"
+use = "conda_forge_atlas (the database conda_forge_atlas.db; the tasks build-conda-forge-atlas, detail-conda-forge-atlas, query-conda-forge-atlas, stats-conda-forge-atlas)"
 
 [[term]]
 id = "marshal-verb"
-pattern = 'factory spin|marshal spin|MRS-SPIN-[0-9]+|LOOP_HOMES_PARKED'
+pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+|LOOP_HOMES_PARKED'
 use = "marshal factory dispatch"
 
 [[term]]

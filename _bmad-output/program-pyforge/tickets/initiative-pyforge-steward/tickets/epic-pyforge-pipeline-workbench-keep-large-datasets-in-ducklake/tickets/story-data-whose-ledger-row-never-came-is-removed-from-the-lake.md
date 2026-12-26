@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "Data whose ledger row never came is removed from the lake"
 parent: epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake
-covers: [DJKDRO-CAP-33, E15-L03]
+covers: [PPLWKB-CAP-33, E15-L03]
 invariants: [INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2]

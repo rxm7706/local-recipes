@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "Only the store writes a lake, and only the ledger says which version a run used"
 parent: epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake
-covers: [DJKDRO-CAP-33, E15-L01, E15-L02]
+covers: [PPLWKB-CAP-33, E15-L01, E15-L02]
 invariants: [INV-4, INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2]

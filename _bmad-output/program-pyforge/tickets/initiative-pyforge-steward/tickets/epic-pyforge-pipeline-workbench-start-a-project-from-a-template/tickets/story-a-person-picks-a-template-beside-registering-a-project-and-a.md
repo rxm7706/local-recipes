@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "A person picks a template beside registering a project and answers its questions"
 parent: epic-pyforge-pipeline-workbench-start-a-project-from-a-template
-covers: [DJKDRO-CAP-38, DJKDRO-CAP-10, DJKDRO-CAP-11, E12-R01]
+covers: [PPLWKB-CAP-38, PPLWKB-CAP-10, PPLWKB-CAP-11, E12-R01]
 invariants: [INV-7, INV-8, INV-19, INV-20, INV-22, INV-30, INV-31]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/DESIGN.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [1]

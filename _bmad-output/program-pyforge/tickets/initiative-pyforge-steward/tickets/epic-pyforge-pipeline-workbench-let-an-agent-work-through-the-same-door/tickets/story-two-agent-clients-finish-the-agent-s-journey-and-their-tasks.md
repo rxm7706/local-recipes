@@ -3,7 +3,7 @@ id: 10
 type: story
 title: "Two agent clients finish the agent's journey, and their tasks are counted"
 parent: epic-pyforge-pipeline-workbench-let-an-agent-work-through-the-same-door
-covers: [DJKDRO-CAP-25, E10-M1, E10-R01]
+covers: [PPLWKB-CAP-25, E10-M1, E10-R01]
 okrs: [OKR-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [4, 5, 6, 7]

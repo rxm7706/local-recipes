@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "One chart installs the service on a cluster, with a database and a sign-in that are there already"
 parent: epic-pyforge-pipeline-workbench-install-on-a-cluster
-covers: [DJKDRO-CAP-36, DJKDRO-CAP-10, E11-L01]
+covers: [PPLWKB-CAP-36, PPLWKB-CAP-10, E11-L01]
 invariants: [INV-11, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [1]

@@ -3,7 +3,7 @@ id: 12
 type: story
 title: "At the estate's own load the pages of release Run open within their band"
 parent: epic-pyforge-pipeline-workbench-keep-the-files-a-run-reads-and-writes
-covers: [DJKDRO-CAP-9, RUN-R02]
+covers: [PPLWKB-CAP-9, RUN-R02]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-architecture.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [11]
 refined: true

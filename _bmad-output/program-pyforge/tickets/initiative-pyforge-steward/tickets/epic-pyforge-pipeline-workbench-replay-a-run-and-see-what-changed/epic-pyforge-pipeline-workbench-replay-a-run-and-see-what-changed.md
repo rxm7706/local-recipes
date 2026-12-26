@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Replay a run and see what changed (pyforge-pipeline-workbench E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)"
+title: "Replay a run and see what changed (pyforge-pipeline-workbench E07; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-20)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-20]
 okrs: [OKR-4, OKR-13]
 invariants: [INV-1, INV-2, INV-3, INV-8, INV-13, INV-19, INV-24, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Replay a run and see what changed (pyforge-pipeline-workbench E07; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20)
+# Replay a run and see what changed (pyforge-pipeline-workbench E07; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-20)
 
 ## Description
 
@@ -47,26 +47,26 @@ The rules whose check comes due here, for what this epic builds. Rule and check 
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 190.7 counts the numbered PRD lines of release Repeat against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-20: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E07-L01 (PRD `E07` line 1): This epic shall meet the line on the ingredients of a replay as the PRD states it. ← DJKDRO-CAP-20
-- E07-L02 (PRD `E07` line 2): This epic shall meet the line on a replay refused for a cause as the PRD states it. ← DJKDRO-CAP-20
-- E07-L03 (PRD `E07` line 3): This epic shall meet the line on an unpinned input before a replay as the PRD states it. ← DJKDRO-CAP-20
-- E07-L04 (PRD `E07` line 4): This epic shall meet the line on how the comparison reports each output as the PRD states it. ← DJKDRO-CAP-20
-- E07-L05 (PRD `E07` line 5): This epic shall meet the line on the versions of a replay as the PRD states it. ← DJKDRO-CAP-20
-- E07-L06 (PRD `E07` line 6): This epic shall meet the line on targets outside the store as the PRD states it. ← DJKDRO-CAP-20
-- E07-L07 (PRD `E07` line 7): This epic shall meet the line on the fingerprint of an unpinned input in the comparison as the PRD states it. ← DJKDRO-CAP-20
-- E07-L08 (PRD `E07` line 8): This epic shall meet the line on an environment removed and built again as the PRD states it. ← DJKDRO-CAP-20
-- E07-L09 (PRD `E07` line 9): This epic shall meet the line on the sentence beside every replay as the PRD states it. ← DJKDRO-CAP-20
-- E07-L10 (PRD `E07` line 10): This epic shall meet the line on the fingerprint of a file read outside the store as the PRD states it. ← DJKDRO-CAP-20
-- E05-L11.3 (PRD `E05` line 11): This epic shall meet the part on a replay as the PRD states it. ← DJKDRO-CAP-20
-- E07-M1 (OKR-4): This epic shall take the figure of OKR-4 as the PRD states it. ← DJKDRO-CAP-20
-- E07-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the replay tasks as the PRD and the design state it. ← DJKDRO-CAP-20
+- PPLWKB-CAP-20: WHEN a person replays a finished run, the service shall start it from the same ingredients and compare every output. (E07)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E07-L01 (PRD `E07` line 1): This epic shall meet the line on the ingredients of a replay as the PRD states it. ← PPLWKB-CAP-20
+- E07-L02 (PRD `E07` line 2): This epic shall meet the line on a replay refused for a cause as the PRD states it. ← PPLWKB-CAP-20
+- E07-L03 (PRD `E07` line 3): This epic shall meet the line on an unpinned input before a replay as the PRD states it. ← PPLWKB-CAP-20
+- E07-L04 (PRD `E07` line 4): This epic shall meet the line on how the comparison reports each output as the PRD states it. ← PPLWKB-CAP-20
+- E07-L05 (PRD `E07` line 5): This epic shall meet the line on the versions of a replay as the PRD states it. ← PPLWKB-CAP-20
+- E07-L06 (PRD `E07` line 6): This epic shall meet the line on targets outside the store as the PRD states it. ← PPLWKB-CAP-20
+- E07-L07 (PRD `E07` line 7): This epic shall meet the line on the fingerprint of an unpinned input in the comparison as the PRD states it. ← PPLWKB-CAP-20
+- E07-L08 (PRD `E07` line 8): This epic shall meet the line on an environment removed and built again as the PRD states it. ← PPLWKB-CAP-20
+- E07-L09 (PRD `E07` line 9): This epic shall meet the line on the sentence beside every replay as the PRD states it. ← PPLWKB-CAP-20
+- E07-L10 (PRD `E07` line 10): This epic shall meet the line on the fingerprint of a file read outside the store as the PRD states it. ← PPLWKB-CAP-20
+- E05-L11.3 (PRD `E05` line 11): This epic shall meet the part on a replay as the PRD states it. ← PPLWKB-CAP-20
+- E07-M1 (OKR-4): This epic shall take the figure of OKR-4 as the PRD states it. ← PPLWKB-CAP-20
+- E07-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the replay tasks as the PRD and the design state it. ← PPLWKB-CAP-20
 
 ## Done when
 
@@ -82,7 +82,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-20
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-20
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E07: Replay a run and see what changed
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E07

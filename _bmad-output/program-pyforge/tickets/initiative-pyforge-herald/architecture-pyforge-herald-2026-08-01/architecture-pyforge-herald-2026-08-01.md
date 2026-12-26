@@ -1379,7 +1379,7 @@ script reads the tree through the one store-path resolver and ticket-tree reader
 `pyforge.herald` reads the planning store. FR-18.1 adds rows to that read and no new route.
 
 *One rule is left to its Story.* Steward's initiative holds the epics of the unit beside its own, and FR-18.1 counts the
-unit's alone. The tracked field that tells them apart is an epic's `covers:`, which on Epics 174 to 178 names `DJKDRO`
+unit's alone. The tracked field that tells them apart is an epic's `covers:`, which on Epics 174 to 178 names `PPLWKB`
 ids only. One script of herald's will hold that rule, and no second one needs it: the currency check does not judge the
 ledger rows of this deck (`judge_facts`, `scripts/deck_currency.py` line 785). Story 76.1 settles it. If a second reader
 is ever to count a unit's epics, the rule moves to one shared place first.

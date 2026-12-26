@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "A run goes to a machine of the cluster in a container of its own, and its record says where"
 parent: epic-pyforge-pipeline-workbench-install-on-a-cluster
-covers: [DJKDRO-CAP-36, DJKDRO-CAP-10]
+covers: [PPLWKB-CAP-36, PPLWKB-CAP-10]
 invariants: [INV-4, INV-5, INV-25, INV-26, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [1, 2]

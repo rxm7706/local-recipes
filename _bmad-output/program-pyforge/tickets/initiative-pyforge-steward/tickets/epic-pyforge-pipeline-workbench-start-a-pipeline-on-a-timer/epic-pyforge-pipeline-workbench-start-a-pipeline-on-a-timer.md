@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Start a pipeline on a timer (pyforge-pipeline-workbench E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)"
+title: "Start a pipeline on a timer (pyforge-pipeline-workbench E18; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-16)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-16]
 okrs: [OKR-12]
 invariants: [INV-7, INV-8, INV-19, INV-20, INV-22, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Start a pipeline on a timer (pyforge-pipeline-workbench E18; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16)
+# Start a pipeline on a timer (pyforge-pipeline-workbench E18; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-16)
 
 ## Description
 
@@ -44,24 +44,24 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
 Story 186.12 counts the numbered PRD lines of release Watch against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition.
 
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-16: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
-- E18-L01 (PRD `E18` line 1): This epic shall meet the line on the number of timers on a pipeline as the PRD states it. ← DJKDRO-CAP-16
-- E18-L02 (PRD `E18` line 2): This epic shall meet the line on the rights with which a timer requests a run as the PRD states it. ← DJKDRO-CAP-16
-- E18-L03 (PRD `E18` line 3): This epic shall meet the line on the pause of a timer after refused starts as the PRD states it. ← DJKDRO-CAP-16
-- E18-L04 (PRD `E18` line 4): This epic shall meet the line on a last run that is still going as the PRD states it. ← DJKDRO-CAP-16
-- E18-L05 (PRD `E18` line 5): This epic shall meet the line on starts after downtime as the PRD states it. ← DJKDRO-CAP-16
-- E18-L06 (PRD `E18` line 6): This epic shall meet the line on a short interval as the PRD states it. ← DJKDRO-CAP-16
-- E18-L07 (PRD `E18` line 7): This epic shall meet the line on a change of the clocks as the PRD states it. ← DJKDRO-CAP-16
-- E05-L11.2 (PRD `E05` line 11): This epic shall meet the part on a timer's run of a commit on no listed branch as the PRD states it. ← DJKDRO-CAP-16
-- E18-M1 (OKR-12): This epic shall take the figure of OKR-12 as the PRD states it. ← DJKDRO-CAP-16
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-16: WHEN a pipeline's timer fires, the service shall request one run with its setter's rights at that moment. (E18)
+- E18-L01 (PRD `E18` line 1): This epic shall meet the line on the number of timers on a pipeline as the PRD states it. ← PPLWKB-CAP-16
+- E18-L02 (PRD `E18` line 2): This epic shall meet the line on the rights with which a timer requests a run as the PRD states it. ← PPLWKB-CAP-16
+- E18-L03 (PRD `E18` line 3): This epic shall meet the line on the pause of a timer after refused starts as the PRD states it. ← PPLWKB-CAP-16
+- E18-L04 (PRD `E18` line 4): This epic shall meet the line on a last run that is still going as the PRD states it. ← PPLWKB-CAP-16
+- E18-L05 (PRD `E18` line 5): This epic shall meet the line on starts after downtime as the PRD states it. ← PPLWKB-CAP-16
+- E18-L06 (PRD `E18` line 6): This epic shall meet the line on a short interval as the PRD states it. ← PPLWKB-CAP-16
+- E18-L07 (PRD `E18` line 7): This epic shall meet the line on a change of the clocks as the PRD states it. ← PPLWKB-CAP-16
+- E05-L11.2 (PRD `E05` line 11): This epic shall meet the part on a timer's run of a commit on no listed branch as the PRD states it. ← PPLWKB-CAP-16
+- E18-M1 (OKR-12): This epic shall take the figure of OKR-12 as the PRD states it. ← PPLWKB-CAP-16
 
 ## Done when
 
@@ -79,7 +79,7 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-16
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-16
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E18: Start a pipeline on a timer
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Scope and non-goals, Never

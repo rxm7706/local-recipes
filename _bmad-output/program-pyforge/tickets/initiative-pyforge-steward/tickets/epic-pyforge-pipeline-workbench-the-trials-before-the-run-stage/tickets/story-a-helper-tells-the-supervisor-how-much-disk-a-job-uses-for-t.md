@@ -3,7 +3,7 @@ id: 10
 type: story
 title: "A helper tells the supervisor how much disk a job uses, for the trial to judge"
 parent: epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage
-covers: [DJKDRO-CAP-1, TRIAL-R21]
+covers: [PPLWKB-CAP-1, TRIAL-R21]
 invariants: [INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [3, 8]

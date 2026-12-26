@@ -3,7 +3,7 @@ id: 8
 type: story
 title: "A job runs in a sealed container and is stopped at its limits"
 parent: epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage
-covers: [DJKDRO-CAP-1, TRIAL-R06]
+covers: [PPLWKB-CAP-1, TRIAL-R06]
 invariants: [INV-4, INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [3, 4]

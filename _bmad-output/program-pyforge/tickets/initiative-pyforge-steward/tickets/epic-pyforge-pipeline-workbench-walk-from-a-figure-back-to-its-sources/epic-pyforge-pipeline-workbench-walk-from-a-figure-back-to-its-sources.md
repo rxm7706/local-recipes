@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Walk from a figure back to its sources (pyforge-pipeline-workbench E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title: "Walk from a figure back to its sources (pyforge-pipeline-workbench E29; PPLWKB-CAP-28, PPLWKB-CAP-10, PPLWKB-CAP-11)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-28, PPLWKB-CAP-10, PPLWKB-CAP-11]
 okrs: [OKR-6, OKR-14]
 invariants: [INV-7, INV-12, INV-15, INV-17, INV-19, INV-20, INV-22, INV-24, INV-26, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Walk from a figure back to its sources (pyforge-pipeline-workbench E29; DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11)
+# Walk from a figure back to its sources (pyforge-pipeline-workbench E29; PPLWKB-CAP-28, PPLWKB-CAP-10, PPLWKB-CAP-11)
 
 ## Description
 
@@ -33,19 +33,19 @@ The PRD's rows as written, without their links. Each band stays a proposal until
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-28: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E29-L01 (PRD `E29` line 1): This epic shall meet the line on where the path is drawn from as the PRD states it. ← DJKDRO-CAP-28
-- E29-L02 (PRD `E29` line 2): This epic shall meet the line on a step in a project that the reader may not see as the PRD states it. ← DJKDRO-CAP-28
-- E29-L03 (PRD `E29` line 3): This epic shall meet the line on the end of a path as the PRD states it. ← DJKDRO-CAP-28
-- E29-L04 (PRD `E29` line 4): This epic shall meet the line on the names of datasets and runs in the events as the PRD states it. ← DJKDRO-CAP-28
-- E29-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← DJKDRO-CAP-28
-- E29-M2 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-28
+- PPLWKB-CAP-28: WHEN a person starts from a dataset version, the console shall show the path back to its first inputs. (E29)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E29-L01 (PRD `E29` line 1): This epic shall meet the line on where the path is drawn from as the PRD states it. ← PPLWKB-CAP-28
+- E29-L02 (PRD `E29` line 2): This epic shall meet the line on a step in a project that the reader may not see as the PRD states it. ← PPLWKB-CAP-28
+- E29-L03 (PRD `E29` line 3): This epic shall meet the line on the end of a path as the PRD states it. ← PPLWKB-CAP-28
+- E29-L04 (PRD `E29` line 4): This epic shall meet the line on the names of datasets and runs in the events as the PRD states it. ← PPLWKB-CAP-28
+- E29-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← PPLWKB-CAP-28
+- E29-M2 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← PPLWKB-CAP-28
 
 ## Invariants
 
@@ -76,7 +76,7 @@ The rules whose check comes due here. Rule and check stand in the PRD, section I
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-28, DJKDRO-CAP-10, DJKDRO-CAP-11
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-28, PPLWKB-CAP-10, PPLWKB-CAP-11
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E29: Walk from a figure back to its sources
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E29, with `pyforge-pipeline-workbench:AD-37` and `pyforge-pipeline-workbench:AD-69`

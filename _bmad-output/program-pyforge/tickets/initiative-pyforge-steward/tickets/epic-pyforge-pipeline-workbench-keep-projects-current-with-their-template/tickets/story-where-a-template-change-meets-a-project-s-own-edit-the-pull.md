@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "Where a template change meets a project's own edit, the pull request shows both"
 parent: epic-pyforge-pipeline-workbench-keep-projects-current-with-their-template
-covers: [DJKDRO-CAP-38, E14-L01]
+covers: [PPLWKB-CAP-38, E14-L01]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [2]
 refined: false

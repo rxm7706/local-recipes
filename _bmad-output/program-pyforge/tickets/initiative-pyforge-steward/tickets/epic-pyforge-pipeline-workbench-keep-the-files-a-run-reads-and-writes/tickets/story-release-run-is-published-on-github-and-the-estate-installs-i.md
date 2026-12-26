@@ -3,7 +3,7 @@ id: 16
 type: story
 title: "Release Run is published on GitHub, and the estate installs it"
 parent: epic-pyforge-pipeline-workbench-keep-the-files-a-run-reads-and-writes
-covers: [DJKDRO-CAP-9, RUN-R05]
+covers: [PPLWKB-CAP-9, RUN-R05]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, docs/dreams/pyforge-steward.md]
 after: [15]
 refined: true

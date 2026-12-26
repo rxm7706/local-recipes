@@ -87,7 +87,7 @@ This spine serves the team that builds the first release and whoever slices it i
 [PRD](../prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md) under the
 [Dream](../../../../../../docs/dreams/pyforge-pipeline-workbench.md), beside the
 [design](../ux-system-pyforge-pipeline-workbench-2026-12-23/ux-system-pyforge-pipeline-workbench.md). The product is the unit `pyforge-pipeline-workbench` of
-[steward's initiative ticket](../../initiative-pyforge-steward.md), where its requirements stand as `DJKDRO-CAP-n`. The
+[steward's initiative ticket](../../initiative-pyforge-steward.md), where its requirements stand as `PPLWKB-CAP-n`. The
 PRD's invariants (`INV-1` to `INV-31`), OKRs, shared nouns and epic lines hold as written. One row, on the design, is
 left in [Where this document differs](#where-this-document-differs-from-its-neighbours). `E01.3` means line 3 of `E01`
 in the PRD.

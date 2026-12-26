@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Approve a run before it starts (pyforge-pipeline-workbench E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)"
+title: "Approve a run before it starts (pyforge-pipeline-workbench E09; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22, PPLWKB-CAP-24)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22, PPLWKB-CAP-24]
 okrs: [OKR-6]
 invariants: [INV-2, INV-8, INV-10, INV-19, INV-20, INV-27, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Approve a run before it starts (pyforge-pipeline-workbench E09; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24)
+# Approve a run before it starts (pyforge-pipeline-workbench E09; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22, PPLWKB-CAP-24)
 
 ## Description
 
@@ -45,22 +45,22 @@ The rules whose check first comes due here, or that this epic extends to a new a
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
-- E09-L01 (PRD `E09` line 1): This epic shall meet the line on a request that changes after an approval as the PRD states it. ← DJKDRO-CAP-24
-- E09-L02 (PRD `E09` line 2): This epic shall meet the line on a requester who approves as the PRD states it. ← DJKDRO-CAP-24
-- E09-L03 (PRD `E09` line 3): This epic shall meet the line on a run that a timer starts as the PRD states it. ← DJKDRO-CAP-24
-- E09-L04 (PRD `E09` line 4): This epic shall meet the line on a version that an approval does not cover as the PRD states it. ← DJKDRO-CAP-24
-- E09-R01 (PRD `E09`, *Delivers* and *Done when*): This epic shall meet the part on which runs wait for approval as the PRD states it. ← DJKDRO-CAP-24
-- E09-R02 (PRD `E09`, *Delivers*; INV-10): This epic shall meet the part on what an approver sees and how an approval is given as the PRD states it. ← DJKDRO-CAP-24
-- E08-L07.2 (PRD `E08` line 7; `E09`, *Done when*): This epic shall meet the part on the approver's name in a bundle as the PRD states it. ← DJKDRO-CAP-22
-- E09-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← DJKDRO-CAP-24
+- PPLWKB-CAP-24: WHERE a project asks for approval, the service shall hold each run until a person approves it. (E09, INV-10)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-22: WHEN a reviewer exports a run, the service shall write one signed file that another machine can check. (E08, INV-27)
+- E09-L01 (PRD `E09` line 1): This epic shall meet the line on a request that changes after an approval as the PRD states it. ← PPLWKB-CAP-24
+- E09-L02 (PRD `E09` line 2): This epic shall meet the line on a requester who approves as the PRD states it. ← PPLWKB-CAP-24
+- E09-L03 (PRD `E09` line 3): This epic shall meet the line on a run that a timer starts as the PRD states it. ← PPLWKB-CAP-24
+- E09-L04 (PRD `E09` line 4): This epic shall meet the line on a version that an approval does not cover as the PRD states it. ← PPLWKB-CAP-24
+- E09-R01 (PRD `E09`, *Delivers* and *Done when*): This epic shall meet the part on which runs wait for approval as the PRD states it. ← PPLWKB-CAP-24
+- E09-R02 (PRD `E09`, *Delivers*; INV-10): This epic shall meet the part on what an approver sees and how an approval is given as the PRD states it. ← PPLWKB-CAP-24
+- E08-L07.2 (PRD `E08` line 7; `E09`, *Done when*): This epic shall meet the part on the approver's name in a bundle as the PRD states it. ← PPLWKB-CAP-22
+- E09-M1 (OKR-6): This epic shall take the figure of OKR-6 as the PRD states it. ← PPLWKB-CAP-24
 
 ## Done when
 
@@ -78,7 +78,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-22, DJKDRO-CAP-24
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-22, PPLWKB-CAP-24
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E09: Approve a run before it starts
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E09, and section Explicitly deferred decisions, the row on approvals

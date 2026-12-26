@@ -3,7 +3,7 @@ id: 6
 type: story
 title: "A team's dashboard keeps answering while its dataset is written, and its figures lead back to their runs"
 parent: epic-pyforge-pipeline-workbench-read-the-ledger-from-reporting-tools
-covers: [DJKDRO-CAP-34, E13-M1]
+covers: [PPLWKB-CAP-34, E13-M1]
 okrs: [OKR-14]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [2, 3, 5]

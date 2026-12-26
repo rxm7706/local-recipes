@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Keep every dataset version (pyforge-pipeline-workbench E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)"
+title: "Keep every dataset version (pyforge-pipeline-workbench E04; PPLWKB-CAP-6, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-18)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18]
+covers: [PPLWKB-CAP-6, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-18]
 okrs: [OKR-4]
 invariants: [INV-2, INV-4, INV-5, INV-8, INV-13, INV-14, INV-15, INV-19, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Keep every dataset version (pyforge-pipeline-workbench E04; DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18)
+# Keep every dataset version (pyforge-pipeline-workbench E04; PPLWKB-CAP-6, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-18)
 
 ## Description
 
@@ -47,36 +47,36 @@ The rules whose check comes due here, for what this epic builds. Rule and check 
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 190.7 counts the numbered PRD lines of release Repeat against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-18: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
-- DJKDRO-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E04-L01 (PRD `E04` line 1): This epic shall meet the line on a dataset whose columns changed as the PRD states it. ← DJKDRO-CAP-18
-- E04-L02 (PRD `E04` line 2): This epic shall meet the line on the transaction and the chunks of a save as the PRD states it. ← DJKDRO-CAP-18
-- E04-L03 (PRD `E04` line 3): This epic shall meet the line on a node that fails after some of its saves as the PRD states it. ← DJKDRO-CAP-18
-- E04-L04 (PRD `E04` line 4): This epic shall meet the line on what the ledger row of a version holds as the PRD states it. ← DJKDRO-CAP-18
-- E04-L05 (PRD `E04` line 5): This epic shall meet the line on an empty dataset as the PRD states it. ← DJKDRO-CAP-18
-- E04-L07 (PRD `E04` line 7): This epic shall meet the line on what a load returns as the PRD states it. ← DJKDRO-CAP-18
-- E04-L08 (PRD `E04` line 8): This epic shall meet the line on a column that cannot come back unchanged as the PRD states it. ← DJKDRO-CAP-18
-- E04-L09 (PRD `E04` line 9): This epic shall meet the line on the kinds of load as the PRD states it. ← DJKDRO-CAP-18
-- E04-L10 (PRD `E04` line 10): This epic shall meet the line on a save to a pinned input as the PRD states it. ← DJKDRO-CAP-18
-- E04-L11 (PRD `E04` line 11): This epic shall meet the line on keeping the last versions as the PRD states it. ← DJKDRO-CAP-18
-- E04-L12 (PRD `E04` line 12): This epic shall meet the line on the processes of a run under Kedro's runners as the PRD states it. ← DJKDRO-CAP-18
-- E04-L13 (PRD `E04` line 13): This epic shall meet the line on the command line that lists and prunes as the PRD states it. ← DJKDRO-CAP-18
-- E04-L14 (PRD `E04` line 14): This epic shall meet the line on a dataset saved in several parts as the PRD states it. ← DJKDRO-CAP-18
-- E04-L15 (PRD `E04` line 15): This epic shall meet the line on the dataset sizes that warn and refuse as the PRD states it. ← DJKDRO-CAP-18
-- E04-L16 (PRD `E04` line 16): This epic shall meet the line on the digest of a version as the PRD states it. ← DJKDRO-CAP-18
-- E04-L17 (PRD `E04` line 17): This epic shall meet the line on a store dataset among the outputs of a run outside the product as the PRD states it. ← DJKDRO-CAP-18
-- E04-L18 (PRD `E04` line 18): This epic shall meet the line on a load of what the same run wrote as the PRD states it. ← DJKDRO-CAP-18
-- E04-L19 (PRD `E04` line 19): This epic shall meet the line on which version is latest as the PRD states it. ← DJKDRO-CAP-18
-- E01-L18.2 (PRD `E01` line 18): This epic shall meet the part on the limit on rows as the PRD states it. ← DJKDRO-CAP-6
-- REPEAT-R01 (the spine, *What must be proved first*, the store trial): This epic shall meet the part on the path that the trial runs on as the spine states it. ← DJKDRO-CAP-18
-- REPEAT-R02 (the spine, *What must be proved first*, the store trial; test design, store trial): This epic shall meet the part on the running of the trial as the spine and the test design state it. ← DJKDRO-CAP-18
-- REPEAT-R03 (the spine, *What must be proved first*, the store trial): This epic shall meet the part on what follows a failed row as the spine states it. ← DJKDRO-CAP-18
+- PPLWKB-CAP-18: WHEN a run saves a dataset to the store, the store shall keep its rows as one version that loads back unchanged. (E04)
+- PPLWKB-CAP-6: The run engine shall execute each run in a container of its own, under limits, without any service credential. (E01, INV-1, INV-4, INV-5, INV-17)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E04-L01 (PRD `E04` line 1): This epic shall meet the line on a dataset whose columns changed as the PRD states it. ← PPLWKB-CAP-18
+- E04-L02 (PRD `E04` line 2): This epic shall meet the line on the transaction and the chunks of a save as the PRD states it. ← PPLWKB-CAP-18
+- E04-L03 (PRD `E04` line 3): This epic shall meet the line on a node that fails after some of its saves as the PRD states it. ← PPLWKB-CAP-18
+- E04-L04 (PRD `E04` line 4): This epic shall meet the line on what the ledger row of a version holds as the PRD states it. ← PPLWKB-CAP-18
+- E04-L05 (PRD `E04` line 5): This epic shall meet the line on an empty dataset as the PRD states it. ← PPLWKB-CAP-18
+- E04-L07 (PRD `E04` line 7): This epic shall meet the line on what a load returns as the PRD states it. ← PPLWKB-CAP-18
+- E04-L08 (PRD `E04` line 8): This epic shall meet the line on a column that cannot come back unchanged as the PRD states it. ← PPLWKB-CAP-18
+- E04-L09 (PRD `E04` line 9): This epic shall meet the line on the kinds of load as the PRD states it. ← PPLWKB-CAP-18
+- E04-L10 (PRD `E04` line 10): This epic shall meet the line on a save to a pinned input as the PRD states it. ← PPLWKB-CAP-18
+- E04-L11 (PRD `E04` line 11): This epic shall meet the line on keeping the last versions as the PRD states it. ← PPLWKB-CAP-18
+- E04-L12 (PRD `E04` line 12): This epic shall meet the line on the processes of a run under Kedro's runners as the PRD states it. ← PPLWKB-CAP-18
+- E04-L13 (PRD `E04` line 13): This epic shall meet the line on the command line that lists and prunes as the PRD states it. ← PPLWKB-CAP-18
+- E04-L14 (PRD `E04` line 14): This epic shall meet the line on a dataset saved in several parts as the PRD states it. ← PPLWKB-CAP-18
+- E04-L15 (PRD `E04` line 15): This epic shall meet the line on the dataset sizes that warn and refuse as the PRD states it. ← PPLWKB-CAP-18
+- E04-L16 (PRD `E04` line 16): This epic shall meet the line on the digest of a version as the PRD states it. ← PPLWKB-CAP-18
+- E04-L17 (PRD `E04` line 17): This epic shall meet the line on a store dataset among the outputs of a run outside the product as the PRD states it. ← PPLWKB-CAP-18
+- E04-L18 (PRD `E04` line 18): This epic shall meet the line on a load of what the same run wrote as the PRD states it. ← PPLWKB-CAP-18
+- E04-L19 (PRD `E04` line 19): This epic shall meet the line on which version is latest as the PRD states it. ← PPLWKB-CAP-18
+- E01-L18.2 (PRD `E01` line 18): This epic shall meet the part on the limit on rows as the PRD states it. ← PPLWKB-CAP-6
+- REPEAT-R01 (the spine, *What must be proved first*, the store trial): This epic shall meet the part on the path that the trial runs on as the spine states it. ← PPLWKB-CAP-18
+- REPEAT-R02 (the spine, *What must be proved first*, the store trial; test design, store trial): This epic shall meet the part on the running of the trial as the spine and the test design state it. ← PPLWKB-CAP-18
+- REPEAT-R03 (the spine, *What must be proved first*, the store trial): This epic shall meet the part on what follows a failed row as the spine states it. ← PPLWKB-CAP-18
 
 ## Done when
 
@@ -93,7 +93,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-6, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-18
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-6, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-18
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E04: Keep every dataset version
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E04, and sections What the storage specification becomes and What must be proved first

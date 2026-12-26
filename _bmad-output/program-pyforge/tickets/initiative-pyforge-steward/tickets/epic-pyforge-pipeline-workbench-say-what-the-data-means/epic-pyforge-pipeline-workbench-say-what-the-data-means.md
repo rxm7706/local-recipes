@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Say what the data means (pyforge-pipeline-workbench E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)"
+title: "Say what the data means (pyforge-pipeline-workbench E30; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-35)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-35]
 okrs: [OKR-9]
 invariants: [INV-7, INV-19, INV-27, INV-28, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: medium
 ---
 
-# Say what the data means (pyforge-pipeline-workbench E30; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35)
+# Say what the data means (pyforge-pipeline-workbench E30; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-35)
 
 ## Description
 
@@ -43,18 +43,18 @@ The rules whose check this epic runs on something new. Rule and check stand in t
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-35: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E30-L01 (PRD `E30` line 1): This epic shall meet the line on a replaced description as the PRD states it. ← DJKDRO-CAP-35
-- E30-L02 (PRD `E30` line 2): This epic shall meet the line on a classification and grants as the PRD states it. ← DJKDRO-CAP-35
-- E30-L03 (PRD `E30` line 3): This epic shall meet the line on a column classed as personal as the PRD states it. ← DJKDRO-CAP-35
-- E30-L04 (PRD `E30` line 4): This epic shall meet the line on what a proposal shows as the PRD states it. ← DJKDRO-CAP-35
-- E30-M1 (OKR-9): This epic shall take the figure of OKR-9 as the PRD states it. ← DJKDRO-CAP-35
+- PPLWKB-CAP-35: WHEN an agent proposes a description or a term, the service shall show it as a proposal until a person accepts it. (E30, INV-28)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E30-L01 (PRD `E30` line 1): This epic shall meet the line on a replaced description as the PRD states it. ← PPLWKB-CAP-35
+- E30-L02 (PRD `E30` line 2): This epic shall meet the line on a classification and grants as the PRD states it. ← PPLWKB-CAP-35
+- E30-L03 (PRD `E30` line 3): This epic shall meet the line on a column classed as personal as the PRD states it. ← PPLWKB-CAP-35
+- E30-L04 (PRD `E30` line 4): This epic shall meet the line on what a proposal shows as the PRD states it. ← PPLWKB-CAP-35
+- E30-M1 (OKR-9): This epic shall take the figure of OKR-9 as the PRD states it. ← PPLWKB-CAP-35
 
 ## Done when
 
@@ -70,7 +70,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-35
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-35
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E30: Say what the data means, and section Scope and non-goals, the table of the later releases
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E30, with `pyforge-pipeline-workbench:AD-38` and `pyforge-pipeline-workbench:AD-69` and the decisions that every epic keeps

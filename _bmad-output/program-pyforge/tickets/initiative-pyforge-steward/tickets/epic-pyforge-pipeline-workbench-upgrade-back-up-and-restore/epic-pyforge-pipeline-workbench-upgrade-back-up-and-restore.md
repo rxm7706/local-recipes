@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Upgrade, back up and restore (pyforge-pipeline-workbench E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)"
+title: "Upgrade, back up and restore (pyforge-pipeline-workbench E21; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-17)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-17]
 okrs: [OKR-12]
 invariants: [INV-6, INV-11, INV-16, INV-17, INV-19, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Upgrade, back up and restore (pyforge-pipeline-workbench E21; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17)
+# Upgrade, back up and restore (pyforge-pipeline-workbench E21; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-17)
 
 ## Description
 
@@ -44,28 +44,28 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
 Story 186.12 counts the numbered PRD lines of release Watch against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition.
 
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- DJKDRO-CAP-17: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
-- E21-L01 (PRD `E21` line 1): This epic shall meet the line on the backup before an upgrade as the PRD states it. ← DJKDRO-CAP-17
-- E21-L02 (PRD `E21` line 2): This epic shall meet the line on live runs during an upgrade as the PRD states it. ← DJKDRO-CAP-17
-- E21-L03 (PRD `E21` line 3): This epic shall meet the line on live runs in a restored backup as the PRD states it. ← DJKDRO-CAP-17
-- E21-L04 (PRD `E21` line 4): This epic shall meet the line on a part that does not answer as the PRD states it. ← DJKDRO-CAP-17
-- E21-L05 (PRD `E21` line 5): This epic shall meet the line on the disk that is used and the day it fills as the PRD states it. ← DJKDRO-CAP-17
-- E21-L06 (PRD `E21` line 6): This epic shall meet the line on the figures of the install as the PRD states it. ← DJKDRO-CAP-17
-- E21-L07 (PRD `E21` line 7): This epic shall meet the line on the last backup and the last tested restore as the PRD states it. ← DJKDRO-CAP-17
-- E21-L08 (PRD `E21` line 8): This epic shall meet the line on the encryption of a backup as the PRD states it. ← DJKDRO-CAP-17
-- E21-L09 (PRD `E21` line 9): This epic shall meet the line on the daily backup as the PRD states it. ← DJKDRO-CAP-17
-- E21-L10 (PRD `E21` line 10): This epic shall meet the line on the time to restore as the PRD states it. ← DJKDRO-CAP-17
-- E22-L01.2 (PRD `E22` line 1): This epic shall meet the part on a backup and an upgrade without root access as the PRD states it. ← DJKDRO-CAP-17
-- E01-L12.2 (PRD `E01` line 12): This epic shall meet the part on the time to the first node on the administrator page as the PRD states it. ← DJKDRO-CAP-17
-- WATCH-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-17
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- PPLWKB-CAP-17: IF an upgrade fails, THEN the installer shall leave the earlier version running with its data. (E21)
+- E21-L01 (PRD `E21` line 1): This epic shall meet the line on the backup before an upgrade as the PRD states it. ← PPLWKB-CAP-17
+- E21-L02 (PRD `E21` line 2): This epic shall meet the line on live runs during an upgrade as the PRD states it. ← PPLWKB-CAP-17
+- E21-L03 (PRD `E21` line 3): This epic shall meet the line on live runs in a restored backup as the PRD states it. ← PPLWKB-CAP-17
+- E21-L04 (PRD `E21` line 4): This epic shall meet the line on a part that does not answer as the PRD states it. ← PPLWKB-CAP-17
+- E21-L05 (PRD `E21` line 5): This epic shall meet the line on the disk that is used and the day it fills as the PRD states it. ← PPLWKB-CAP-17
+- E21-L06 (PRD `E21` line 6): This epic shall meet the line on the figures of the install as the PRD states it. ← PPLWKB-CAP-17
+- E21-L07 (PRD `E21` line 7): This epic shall meet the line on the last backup and the last tested restore as the PRD states it. ← PPLWKB-CAP-17
+- E21-L08 (PRD `E21` line 8): This epic shall meet the line on the encryption of a backup as the PRD states it. ← PPLWKB-CAP-17
+- E21-L09 (PRD `E21` line 9): This epic shall meet the line on the daily backup as the PRD states it. ← PPLWKB-CAP-17
+- E21-L10 (PRD `E21` line 10): This epic shall meet the line on the time to restore as the PRD states it. ← PPLWKB-CAP-17
+- E22-L01.2 (PRD `E22` line 1): This epic shall meet the part on a backup and an upgrade without root access as the PRD states it. ← PPLWKB-CAP-17
+- E01-L12.2 (PRD `E01` line 12): This epic shall meet the part on the time to the first node on the administrator page as the PRD states it. ← PPLWKB-CAP-17
+- WATCH-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← PPLWKB-CAP-17
 
 ## Done when
 
@@ -83,7 +83,7 @@ Story 186.12 counts the numbered PRD lines of release Watch against the tests an
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-17
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-17
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E21: Upgrade, back up and restore
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E22: Bring the service up and sign in, line 1

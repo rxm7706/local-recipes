@@ -3,7 +3,7 @@ id: 9
 type: story
 title: "One table has one digest, however it was saved"
 parent: epic-pyforge-pipeline-workbench-keep-every-dataset-version
-covers: [DJKDRO-CAP-18, E04-L16]
+covers: [PPLWKB-CAP-18, E04-L16]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md]
 after: [6, 7]
 refined: false

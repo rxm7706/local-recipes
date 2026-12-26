@@ -3,7 +3,7 @@ id: 5
 type: spike
 title: "Can a picture on a slide carry a text alternative?"
 parent: epic-pyforge-pipeline-workbench-take-a-run-away-as-a-workbook-or-a-deck
-covers: [DJKDRO-CAP-26]
+covers: [PPLWKB-CAP-26]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, docs/reference/library-llms-full.md]
 after: [1]
 refined: false

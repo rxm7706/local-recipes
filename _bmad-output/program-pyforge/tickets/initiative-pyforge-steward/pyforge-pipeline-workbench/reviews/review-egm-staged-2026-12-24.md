@@ -282,9 +282,9 @@ those choices was ruled on by itself, and each can be changed.
   from low to medium.
 - **Steward's ticket**, 121 changes in ten files. The lead session appended the seven decisions first, with the
   product owner's memlog tool, then applied the 112 changes outside the memlog by script, from the plan's
-  exact texts, and appended the two event entries last. One line joins, `DJKDRO-CAP-40`: "WHILE an owner's
+  exact texts, and appended the two event entries last. One line joins, `PPLWKB-CAP-40`: "WHILE an owner's
   block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run
-  included." `DJKDRO-CAP-8` is reworded: each fact
+  included." `PPLWKB-CAP-8` is reworded: each fact
   is marked "observed or reported", where it said "as reported". One Constraints line now lets `E16` be built
   beside the trials (ruling 30). Of 51 open questions on this unit, 13 leave, 15 change and 6 join, so 44 stand.
   The epic of `E16` moves before the epic of the run button, and the epic of `E22` is split by its lines: line 1

@@ -3,7 +3,7 @@ id: 2
 type: spike
 title: "What does the reference project's dashboard need to run behind one socket?"
 parent: epic-pyforge-pipeline-workbench-open-a-dashboard-as-a-signed-in-person
-covers: [DJKDRO-CAP-29]
+covers: [PPLWKB-CAP-29]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, .claude/docs/kedro-ecosystem-knowledge-base.md, docs/reference/library-llms-full.md]
 after: ['195.1']
 refined: false

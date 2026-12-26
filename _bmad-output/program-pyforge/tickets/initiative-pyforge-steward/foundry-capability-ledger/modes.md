@@ -229,7 +229,7 @@ ruling 4), and `remode-2026-11-10.md` records each with it:
 `pyforge-warden:WARDEN-CAP-29` `A-only`, expiry `"steward:121.5"` (its portal half).
 
 A later ruling decides the rows of one Spec unit by name. Every row of
-`pyforge-pipeline-workbench` (`DJKDRO-CAP-n`) is `A-only`, expiry `"flip"`: by operator
+`pyforge-pipeline-workbench` (`PPLWKB-CAP-n`) is `A-only`, expiry `"flip"`: by operator
 ruling 57 of `docs/dreams/pyforge-pipeline-workbench.md`, given on 2026-12-25, its code is
 built on A in one movable folder, and its rows stay on A until the root of
 record moves. The rules below would give `retire` while no Story carries a

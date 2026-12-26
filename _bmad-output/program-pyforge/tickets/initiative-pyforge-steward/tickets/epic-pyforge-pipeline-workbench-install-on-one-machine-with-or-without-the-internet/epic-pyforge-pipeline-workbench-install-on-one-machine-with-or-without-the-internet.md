@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)"
+title: "Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; PPLWKB-CAP-7, PPLWKB-CAP-10, PPLWKB-CAP-23)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23]
+covers: [PPLWKB-CAP-7, PPLWKB-CAP-10, PPLWKB-CAP-23]
 okrs: [OKR-1]
 invariants: [INV-2, INV-12, INV-16, INV-17, INV-18, INV-21, INV-30]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23)
+# Install on one machine, with or without the internet (pyforge-pipeline-workbench E06; PPLWKB-CAP-7, PPLWKB-CAP-10, PPLWKB-CAP-23)
 
 ## Description
 
@@ -44,25 +44,25 @@ The rules whose check first comes due here, or that this epic extends to a new a
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 192.11 counts the numbered PRD lines of release Prove against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-23: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
-- DJKDRO-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- E06-L03 (PRD `E06` line 3): This epic shall meet the line on a loaded environment as the PRD states it. ← DJKDRO-CAP-23
-- E06-L06 (PRD `E06` line 6): This epic shall meet the line on a signature that does not match as the PRD states it. ← DJKDRO-CAP-23
-- E06-L07 (PRD `E06` line 7): This epic shall meet the line on the software bill of materials as the PRD states it. ← DJKDRO-CAP-23
-- E06-L08 (PRD `E06` line 8): This epic shall meet the line on the guides of a release as the PRD states it. ← DJKDRO-CAP-23
-- E06-L09 (PRD `E06` line 9): This epic shall meet the line on the tested Kedro releases as the PRD states it. ← DJKDRO-CAP-23
-- E06-L10 (PRD `E06` line 10): This epic shall meet the line on what the archive carries as the PRD states it. ← DJKDRO-CAP-23
-- E06-L11 (PRD `E06` line 11): This epic shall meet the line on the release key as the PRD states it. ← DJKDRO-CAP-23
-- E06-L12 (PRD `E06` line 12): This epic shall meet the line on packing a project's environment as the PRD states it. ← DJKDRO-CAP-23
-- E06-R01 (ruling 33; PRD, *Supported versions*): This epic shall meet the part on a `uv.lock` as the PRD states it. ← DJKDRO-CAP-7
-- E06-M1 (OKR-1): This epic shall take the figure of OKR-1 as the PRD states it. ← DJKDRO-CAP-23
-- PROVE-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-23
-- PROVE-R02 (test design, gate `QG-012`): This epic shall meet the gate on the proofs of release Prove as the test design states it. ← DJKDRO-CAP-23
+- PPLWKB-CAP-23: WHERE a machine has no internet, the installer shall bring the service up from one signed archive. (E06)
+- PPLWKB-CAP-7: IF a run's commit, package lock, parameters or pinned input is not fixed, THEN the run engine shall refuse it. (E01, INV-2)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- E06-L03 (PRD `E06` line 3): This epic shall meet the line on a loaded environment as the PRD states it. ← PPLWKB-CAP-23
+- E06-L06 (PRD `E06` line 6): This epic shall meet the line on a signature that does not match as the PRD states it. ← PPLWKB-CAP-23
+- E06-L07 (PRD `E06` line 7): This epic shall meet the line on the software bill of materials as the PRD states it. ← PPLWKB-CAP-23
+- E06-L08 (PRD `E06` line 8): This epic shall meet the line on the guides of a release as the PRD states it. ← PPLWKB-CAP-23
+- E06-L09 (PRD `E06` line 9): This epic shall meet the line on the tested Kedro releases as the PRD states it. ← PPLWKB-CAP-23
+- E06-L10 (PRD `E06` line 10): This epic shall meet the line on what the archive carries as the PRD states it. ← PPLWKB-CAP-23
+- E06-L11 (PRD `E06` line 11): This epic shall meet the line on the release key as the PRD states it. ← PPLWKB-CAP-23
+- E06-L12 (PRD `E06` line 12): This epic shall meet the line on packing a project's environment as the PRD states it. ← PPLWKB-CAP-23
+- E06-R01 (ruling 33; PRD, *Supported versions*): This epic shall meet the part on a `uv.lock` as the PRD states it. ← PPLWKB-CAP-7
+- E06-M1 (OKR-1): This epic shall take the figure of OKR-1 as the PRD states it. ← PPLWKB-CAP-23
+- PROVE-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← PPLWKB-CAP-23
+- PROVE-R02 (test design, gate `QG-012`): This epic shall meet the gate on the proofs of release Prove as the test design states it. ← PPLWKB-CAP-23
 
 ## Done when
 
@@ -81,7 +81,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-7, DJKDRO-CAP-10, DJKDRO-CAP-23
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-7, PPLWKB-CAP-10, PPLWKB-CAP-23
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings, rulings 33, 35, 41 and 62
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E06: Install on one machine, with or without the internet
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E06, and `pyforge-pipeline-workbench:AD-13`, `pyforge-pipeline-workbench:AD-54`, `pyforge-pipeline-workbench:AD-61`

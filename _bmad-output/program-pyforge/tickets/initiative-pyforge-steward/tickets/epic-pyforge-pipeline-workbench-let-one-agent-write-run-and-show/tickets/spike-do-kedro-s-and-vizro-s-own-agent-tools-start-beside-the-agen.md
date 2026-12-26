@@ -3,7 +3,7 @@ id: 1
 type: spike
 title: "Do Kedro's and Vizro's own agent tools start beside the agent door?"
 parent: epic-pyforge-pipeline-workbench-let-one-agent-write-run-and-show
-covers: [DJKDRO-CAP-30]
+covers: [PPLWKB-CAP-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, .claude/docs/kedro-ecosystem-knowledge-base.md, docs/reference/library-llms-full.md]
 after: ['195.1']
 refined: false

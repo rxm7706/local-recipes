@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "Every numbered line of release Repeat has a test or a signed review"
 parent: epic-pyforge-pipeline-workbench-see-and-switch-the-parts
-covers: [DJKDRO-CAP-21, REPEAT-R07]
+covers: [PPLWKB-CAP-21, REPEAT-R07]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/pyforge-pipeline-workbench-handoff.md]
 after: [1, 2, 3, 4, 5, 6, '178.11', '187.5', '187.6', '187.7', '187.8', '187.9', '187.10', '187.11', '187.12', '187.13', '187.14', '187.15', '187.16', '187.17', '187.18', '187.19', '188.2', '188.3', '188.4', '188.5', '188.6', '188.7', '188.8', '188.9', '188.10', '188.11', '188.12', '188.13', '189.1', '189.2', '189.3', '189.4', '189.5', '189.6', '189.7', '189.8']
 refined: false

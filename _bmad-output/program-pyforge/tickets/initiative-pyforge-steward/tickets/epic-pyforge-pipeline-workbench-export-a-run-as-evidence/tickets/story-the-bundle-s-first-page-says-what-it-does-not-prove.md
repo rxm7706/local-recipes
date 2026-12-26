@@ -3,7 +3,7 @@ id: 8
 type: story
 title: "The bundle's first page says what it does not prove"
 parent: epic-pyforge-pipeline-workbench-export-a-run-as-evidence
-covers: [DJKDRO-CAP-22, E08-L07, E08-L09]
+covers: [PPLWKB-CAP-22, E08-L07, E08-L09]
 invariants: [INV-24, INV-27]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/pyforge-pipeline-workbench-handoff.md]
 after: [2]

@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)"
+title: "Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-31)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31]
+covers: [PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-31]
 okrs: [OKR-12]
 invariants: [INV-4, INV-5, INV-7, INV-12, INV-13, INV-14, INV-15, INV-16, INV-19, INV-24, INV-27, INV-29, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31)
+# Run a pipeline that keeps no data (pyforge-pipeline-workbench E31; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-31)
 
 ## Description
 
@@ -51,23 +51,23 @@ The rules that the acts and the pages of this epic must keep. Rule and check sta
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-31: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E31-L01 (PRD `E31` line 1): This epic shall meet the line on the end of a session as the PRD states it. ← DJKDRO-CAP-31
-- E31-L02 (PRD `E31` line 2): This epic shall meet the line on the output of a run that a timer started as the PRD states it. ← DJKDRO-CAP-31
-- E31-L03 (PRD `E31` line 3): This epic shall meet the line on what goes into the tray as the PRD states it. ← DJKDRO-CAP-31
-- E31-L04 (PRD `E31` line 4): This epic shall meet the line on a write to a place outside the session as the PRD states it. ← DJKDRO-CAP-31
-- E31-L05 (PRD `E31` line 5): This epic shall meet the line on what the receipt opens with as the PRD states it. ← DJKDRO-CAP-31
-- E31-L06 (PRD `E31` line 6): This epic shall meet the line on running such a run again as the PRD states it. ← DJKDRO-CAP-31
-- E31-L07 (PRD `E31` line 7): This epic shall meet the line on the log of such a run as the PRD states it. ← DJKDRO-CAP-31
-- E31-L08 (PRD `E31` line 8): This epic shall meet the line on what the console says that the word removed does not cover as the PRD states it. ← DJKDRO-CAP-31
-- E31-R01 (PRD `E31`, Needs; `pyforge-pipeline-workbench:AD-66`): This epic shall meet the part on the DuckLake trial as the PRD and the spine state it. ← DJKDRO-CAP-31
-- E31-R02 (PRD `E31`, Delivers; `pyforge-pipeline-workbench:AD-67`): This epic shall meet the part on the private lake of a session as the PRD and the spine state it. ← DJKDRO-CAP-31
+- PPLWKB-CAP-31: WHEN the session of a run that keeps no data ends, the run engine shall remove its working data and keep a receipt. (E31, INV-29)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E31-L01 (PRD `E31` line 1): This epic shall meet the line on the end of a session as the PRD states it. ← PPLWKB-CAP-31
+- E31-L02 (PRD `E31` line 2): This epic shall meet the line on the output of a run that a timer started as the PRD states it. ← PPLWKB-CAP-31
+- E31-L03 (PRD `E31` line 3): This epic shall meet the line on what goes into the tray as the PRD states it. ← PPLWKB-CAP-31
+- E31-L04 (PRD `E31` line 4): This epic shall meet the line on a write to a place outside the session as the PRD states it. ← PPLWKB-CAP-31
+- E31-L05 (PRD `E31` line 5): This epic shall meet the line on what the receipt opens with as the PRD states it. ← PPLWKB-CAP-31
+- E31-L06 (PRD `E31` line 6): This epic shall meet the line on running such a run again as the PRD states it. ← PPLWKB-CAP-31
+- E31-L07 (PRD `E31` line 7): This epic shall meet the line on the log of such a run as the PRD states it. ← PPLWKB-CAP-31
+- E31-L08 (PRD `E31` line 8): This epic shall meet the line on what the console says that the word removed does not cover as the PRD states it. ← PPLWKB-CAP-31
+- E31-R01 (PRD `E31`, Needs; `pyforge-pipeline-workbench:AD-66`): This epic shall meet the part on the DuckLake trial as the PRD and the spine state it. ← PPLWKB-CAP-31
+- E31-R02 (PRD `E31`, Delivers; `pyforge-pipeline-workbench:AD-67`): This epic shall meet the part on the private lake of a session as the PRD and the spine state it. ← PPLWKB-CAP-31
 
 ## Done when
 
@@ -83,7 +83,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-10, DJKDRO-CAP-11, DJKDRO-CAP-31
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-31
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E31: Run a pipeline that keeps no data
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section Invariants, INV-29

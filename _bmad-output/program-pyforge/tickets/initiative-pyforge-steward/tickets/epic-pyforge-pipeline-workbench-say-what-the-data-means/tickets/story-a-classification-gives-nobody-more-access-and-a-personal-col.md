@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "A classification gives nobody more access, and a personal column stays out of an export"
 parent: epic-pyforge-pipeline-workbench-say-what-the-data-means
-covers: [DJKDRO-CAP-35, E30-L02, E30-L03]
+covers: [PPLWKB-CAP-35, E30-L02, E30-L03]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [1, '195.6', '195.7']

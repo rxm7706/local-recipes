@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A developer outside the product tests a part of their own with the suite that the product's parts pass"
 parent: epic-pyforge-pipeline-workbench-add-a-part-that-someone-else-wrote
-covers: [DJKDRO-CAP-37]
+covers: [PPLWKB-CAP-37]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: ['204.1']
 refined: false

@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title: "Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; PPLWKB-CAP-26, PPLWKB-CAP-10, PPLWKB-CAP-11)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-26, PPLWKB-CAP-10, PPLWKB-CAP-11]
 okrs: [OKR-14]
 invariants: [INV-7, INV-15, INV-17, INV-19, INV-20, INV-22, INV-24, INV-25, INV-26, INV-27, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: medium
 ---
 
-# Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11)
+# Take a run away as a workbook or a deck (pyforge-pipeline-workbench E27; PPLWKB-CAP-26, PPLWKB-CAP-10, PPLWKB-CAP-11)
 
 ## Description
 
@@ -32,19 +32,19 @@ The PRD's rows as written, without their links. Each band stays a proposal until
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-26: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E27-L01 (PRD `E27` line 1): This epic shall meet the line on project text and formulas as the PRD states it. ← DJKDRO-CAP-26
-- E27-L02 (PRD `E27` line 2): This epic shall meet the line on what the person who asked may read as the PRD states it. ← DJKDRO-CAP-26
-- E27-L03 (PRD `E27` line 3): This epic shall meet the line on a dataset with more rows than a format can hold as the PRD states it. ← DJKDRO-CAP-26
-- E27-L04 (PRD `E27` line 4): This epic shall meet the line on the container that makes an export as the PRD states it. ← DJKDRO-CAP-26
-- E27-L05 (PRD `E27` line 5): This epic shall meet the line on slide titles and text alternatives as the PRD states it. ← DJKDRO-CAP-26
-- E27-M1 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-26
+- PPLWKB-CAP-26: WHEN a person exports a run, comparison or dataset, the exporter shall write a workbook or deck that names its source run. (E27, INV-27)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E27-L01 (PRD `E27` line 1): This epic shall meet the line on project text and formulas as the PRD states it. ← PPLWKB-CAP-26
+- E27-L02 (PRD `E27` line 2): This epic shall meet the line on what the person who asked may read as the PRD states it. ← PPLWKB-CAP-26
+- E27-L03 (PRD `E27` line 3): This epic shall meet the line on a dataset with more rows than a format can hold as the PRD states it. ← PPLWKB-CAP-26
+- E27-L04 (PRD `E27` line 4): This epic shall meet the line on the container that makes an export as the PRD states it. ← PPLWKB-CAP-26
+- E27-L05 (PRD `E27` line 5): This epic shall meet the line on slide titles and text alternatives as the PRD states it. ← PPLWKB-CAP-26
+- E27-M1 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← PPLWKB-CAP-26
 
 ## Invariants
 
@@ -76,7 +76,7 @@ The rules whose check comes due here. Rule and check stand in the PRD, section I
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-26, DJKDRO-CAP-10, DJKDRO-CAP-11
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-26, PPLWKB-CAP-10, PPLWKB-CAP-11
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E27: Take a run away as a workbook or a deck
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E27, with `pyforge-pipeline-workbench:AD-49` and `pyforge-pipeline-workbench:AD-68`

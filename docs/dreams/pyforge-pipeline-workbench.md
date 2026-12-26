@@ -798,8 +798,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
 - **2026-12-24, the Spec unit.** The planning set moved into steward's initiative as the Spec unit
   `pyforge-pipeline-workbench`, at `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/`: a PRD, an
   architecture spine, a design, a test design, the stress test, a naming study, three independent reviews and
-  nine research digests from public sources. Steward's ticket carries 38 capability lines, `DJKDRO-CAP-1` to
-  `DJKDRO-CAP-38`, and five epics with no Story yet: one for the trials that come before anything is built,
+  nine research digests from public sources. Steward's ticket carries 38 capability lines, `PPLWKB-CAP-1` to
+  `PPLWKB-CAP-38`, and five epics with no Story yet: one for the trials that come before anything is built,
   then the Run stage's four. Thirteen research tracks ran in all; four of their digests draw on private
   sources and stay out of this repository. Every document is a draft:
   the name, the OKR bands and the stop rules are open, so no capability line is marked ready, this Dream stays
@@ -816,7 +816,7 @@ An agent may propose a description or a term; a person accepts it, and the recor
   the newest Kedro and Vizro versions the same day, in a change of their own; they hold Dagster 1.13.28.
 - **2026-12-24, documentation and the public face.** The operator asked that the herald work be part of the
   plan. The PRD gained `E33`, the product's own public site, and steward's ticket a thirty-ninth line,
-  `DJKDRO-CAP-39`, parked like the other later lines. The estate's own deck, poster and docs pages for this
+  `PPLWKB-CAP-39`, parked like the other later lines. The estate's own deck, poster and docs pages for this
   product are herald's: `HERALD-CAP-68` and herald's Epic 76, from the entry of the same date on
   `docs/dreams/pyforge-herald.md`.
 - **2026-12-24, the staged review and rulings 27 to 38.** The PRD and the spine each went through the staged
@@ -841,8 +841,8 @@ An agent may propose a description or a term; a person accepts it, and the recor
 - **2026-12-25, the design, the test design and steward's ticket catch up.** The three now carry rulings 27 to
   42, PRD 1.8.0 and spine 1.1.0. The design is version 1.1.0: it holds back the parts page (ruling 28), shows
   one account until `E05` (ruling 29), and gives the block of a commit a place (ruling 42). The test design has
-  76 scenarios where it had 66. Steward's ticket gains `DJKDRO-CAP-40` for the block of a commit, and
-  `DJKDRO-CAP-8` now says that each fact is marked observed or reported. `E16` is built beside the trials, so
+  76 scenarios where it had 66. Steward's ticket gains `PPLWKB-CAP-40` for the block of a commit, and
+  `PPLWKB-CAP-8` now says that each fact is marked observed or reported. `E16` is built beside the trials, so
   its epic stands before the epic of the run button (ruling 30). The operator accepted the three drafts
   together, with their authors' choices where a question was open; none of those choices is a ruling. By the
   PRD's reading the four stop rules are now the one decision that keeps the unit from `ready`. Nobody has said

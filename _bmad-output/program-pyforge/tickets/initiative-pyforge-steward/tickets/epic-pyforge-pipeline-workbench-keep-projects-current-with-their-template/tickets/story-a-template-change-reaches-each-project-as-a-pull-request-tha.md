@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "A template change reaches each project as a pull request that keeps its own edits"
 parent: epic-pyforge-pipeline-workbench-keep-projects-current-with-their-template
-covers: [DJKDRO-CAP-38, DJKDRO-CAP-10, E14-R01]
+covers: [PPLWKB-CAP-38, PPLWKB-CAP-10, E14-R01]
 invariants: [INV-1, INV-4, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [1, '209.4']

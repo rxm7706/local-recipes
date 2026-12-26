@@ -3,7 +3,7 @@ id: 2
 type: spike
 title: "Can DuckLake write, read and prune one dataset of the reference project?"
 parent: epic-pyforge-pipeline-workbench-run-a-pipeline-that-keeps-no-data
-covers: [DJKDRO-CAP-31, E31-R01]
+covers: [PPLWKB-CAP-31, E31-R01]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, docs/reference/library-llms-full.md]
 after: [1]
 refined: false

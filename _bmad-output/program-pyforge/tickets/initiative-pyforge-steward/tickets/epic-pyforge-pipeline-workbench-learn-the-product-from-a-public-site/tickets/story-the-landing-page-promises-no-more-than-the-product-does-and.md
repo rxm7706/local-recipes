@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "The landing page promises no more than the product does, and every page says what the mark is"
 parent: epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site
-covers: [DJKDRO-CAP-39, E33-L03, E33-L04]
+covers: [PPLWKB-CAP-39, E33-L03, E33-L04]
 invariants: [INV-18, INV-21]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [1]

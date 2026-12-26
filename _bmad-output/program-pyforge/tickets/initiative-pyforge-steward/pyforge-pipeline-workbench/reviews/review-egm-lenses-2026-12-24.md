@@ -61,8 +61,8 @@ One part of one finding (EC-1) was already answered at the check. Its row is cou
 | Comprehension | completed | Spine past line 259 (except 469-483), EXPERIENCE outside 627-656, DESIGN.md, mockups, research, reviews, test design, naming study, stress test outside 276-297 |
 | Design | completed | Design files, test design, research digests, stress test, naming study, PRD review, reference project source, library catalog |
 | Structural | completed | Research digests, review bodies, naming study and stress test bodies, DESIGN.md body, HTML anchors, parts of the spine's decision text (listed as not checked) |
-| Style | completed | Most other PRD sections and epics, capability sections past DJKDRO-CAP-15, the spine (searched only), design and test design |
-| Implementation readiness | completed | DJKDRO-CAP-20 to 38, most spine decisions, architecture test design beyond the blockers, UX files, research (one search), stress test, reviews |
+| Style | completed | Most other PRD sections and epics, capability sections past PPLWKB-CAP-15, the spine (searched only), design and test design |
+| Implementation readiness | completed | PPLWKB-CAP-20 to 38, most spine decisions, architecture test design beyond the blockers, UX files, research (one search), stress test, reviews |
 | Codebase details | completed | Listed as not checked: the size and file counts of the reference project, the 7/19/5 input split, whether `seed_gaps` runs unchanged, Kedro and Podman behaviour, web facts, and UX, stress test and test-design documents beyond the lines cited |
 
 ## What a newcomer understood
@@ -455,7 +455,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### EW-1
 - Severity: Major
 - Scope: ticket:400; PRD:839
-- Discrepancy: DJKDRO-CAP-8 marks each fact as reported, but a commit that the service verifies is marked observed.
+- Discrepancy: PPLWKB-CAP-8 marks each fact as reported, but a commit that the service verifies is marked observed.
 - Recommendation: "marked reported, except a commit the service verifies."
 - Status: confirmed. PRD:839 and spine:610 mark a found commit as observed.
 - Kind: wording
@@ -463,7 +463,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### EW-2
 - Severity: Major
 - Scope: ticket:398; PRD:314-316, 329-331
-- Discrepancy: DJKDRO-CAP-6 drops INV-4's "or of another project", and "each run" takes in orchestrator runs, which the PRD excludes.
+- Discrepancy: PPLWKB-CAP-6 drops INV-4's "or of another project", and "each run" takes in orchestrator runs, which the PRD excludes.
 - Recommendation: No rewrite given.
 - Status: confirmed. PRD:330 holds the missing words and PRD:314 the exclusion.
 - Kind: wording
@@ -487,7 +487,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### EW-5
 - Severity: Major
 - Scope: ticket:395; PRD:341-343; capabilities:1238
-- Discrepancy: DJKDRO-CAP-3 says every act is refused, which contradicts INV-7's exception for an administrator.
+- Discrepancy: PPLWKB-CAP-3 says every act is refused, which contradicts INV-7's exception for an administrator.
 - Recommendation: No rewrite given.
 - Status: confirmed. PRD:343 lets an administrator see that a project exists; capabilities:1238 carries the exception and the ticket line does not.
 - Kind: wording
@@ -503,7 +503,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### EW-7
 - Severity: Major
 - Scope: ticket:418; PRD:409-411
-- Discrepancy: DJKDRO-CAP-26 names a source run, but uploaded versions have no run, and INV-27 also asks for the versions.
+- Discrepancy: PPLWKB-CAP-26 names a source run, but uploaded versions have no run, and INV-27 also asks for the versions.
 - Recommendation: No rewrite given.
 - Status: confirmed. PRD:409-410 name runs and dataset versions.
 - Kind: wording
@@ -609,7 +609,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### ER-6
 - Severity: Major
 - Scope: epic 174:45-48; capabilities:1230; qa:133-139, 380
-- Discrepancy: The done-when is weaker than DJKDRO-CAP-1: it omits five of the seven reference-run rows, "each difference has a cause" passes what the QA row fails, and it cites a gate that needs a pass and not a record.
+- Discrepancy: The done-when is weaker than PPLWKB-CAP-1: it omits five of the seven reference-run rows, "each difference has a cause" passes what the QA row fails, and it cites a gate that needs a pass and not a record.
 - Recommendation: Require every row.
 - Status: confirmed. epic 174:46-47 cover outputs and timing only; qa:137 allows differences that come from a source only; qa:380 requires pass.
 - Kind: readiness
@@ -625,7 +625,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### ER-8
 - Severity: Major
 - Scope: capabilities:1242; tickets.toml:1259, 1268, 1277, 1286
-- Discrepancy: DJKDRO-CAP-4 needs events for run request, cancel and flag change, but only epic 175 covers DJKDRO-CAP-3 and 4.
+- Discrepancy: PPLWKB-CAP-4 needs events for run request, cancel and flag change, but only epic 175 covers PPLWKB-CAP-3 and 4.
 - Recommendation: Extend the coverage to epics 176 to 178; settle the flag clause.
 - Status: confirmed. The three later `covers` lists omit both.
 - Kind: readiness
@@ -641,7 +641,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### ER-10
 - Severity: Major
 - Scope: spine:625-626, 815-818; `.github/workflows/kedro-viz-publish.yml:37, 170, 252`; t12:46
-- Discrepancy: DJKDRO-CAP-8 wants the weekly job listed, but it runs on a hosted runner while an install listens on the loopback address, and the client's "from the install's address" has no format.
+- Discrepancy: PPLWKB-CAP-8 wants the weekly job listed, but it runs on a hosted runner while an install listens on the loopback address, and the client's "from the install's address" has no format.
 - Recommendation: Define the network path and the package index.
 - Status: partly. The job and runner are as cited; an administrator can open the install with a certificate or a proxy (spine:817-818), so being unreachable is inferred. No line read defines the path or the index.
 - Kind: readiness
@@ -657,7 +657,7 @@ The reviewer also reported as consistent, and these were not re-checked: the cou
 ### ER-12
 - Severity: Nit
 - Scope: capabilities:1234, 1246; ticket:759, 760, 787; PRD:225, 234-235, 857-859, 1619
-- Discrepancy: DJKDRO-CAP-2 and 5 bundle many behaviours and their success checks skip lines that their detail claims; three questions listed as open are already answered.
+- Discrepancy: PPLWKB-CAP-2 and 5 bundle many behaviours and their success checks skip lines that their detail claims; three questions listed as open are already answered.
 - Recommendation: Slice from the PRD's lines; close the three.
 - Status: partly. The skipped lines are real (for example E22 lines 5, 6, 8, 10, 11 and 13; E01 lines 10 to 13, 17, 19 and 20). PRD:225 and 234 speak only to the third question, PRD:1619 gives the first a recommendation that still awaits the operator, and PRD:857-859 answers the second.
 - Kind: readiness

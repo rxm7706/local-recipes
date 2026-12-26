@@ -3,7 +3,7 @@ id: 5
 type: story
 title: "A merged project from a template runs its first pipeline with no edit by hand"
 parent: epic-pyforge-pipeline-workbench-start-a-project-from-a-template
-covers: [DJKDRO-CAP-38, E12-R01]
+covers: [PPLWKB-CAP-38, E12-R01]
 invariants: [INV-2]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: [4]

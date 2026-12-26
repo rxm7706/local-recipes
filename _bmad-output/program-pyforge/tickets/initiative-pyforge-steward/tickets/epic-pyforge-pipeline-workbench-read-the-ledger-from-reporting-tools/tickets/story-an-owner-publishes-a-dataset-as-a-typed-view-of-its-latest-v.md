@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "An owner publishes a dataset as a typed view of its latest version"
 parent: epic-pyforge-pipeline-workbench-read-the-ledger-from-reporting-tools
-covers: [DJKDRO-CAP-34, E13-L04]
+covers: [PPLWKB-CAP-34, E13-L04]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md]
 after: ['204.1']

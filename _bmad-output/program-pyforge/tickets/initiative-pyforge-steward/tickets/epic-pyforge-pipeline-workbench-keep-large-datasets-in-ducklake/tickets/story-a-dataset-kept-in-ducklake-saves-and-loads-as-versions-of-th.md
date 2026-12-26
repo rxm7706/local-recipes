@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "A dataset kept in DuckLake saves and loads as versions of the same ledger"
 parent: epic-pyforge-pipeline-workbench-keep-large-datasets-in-ducklake
-covers: [DJKDRO-CAP-33, DJKDRO-CAP-10]
+covers: [PPLWKB-CAP-33, PPLWKB-CAP-10]
 invariants: [INV-13, INV-14, INV-25, INV-26, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/research/t9-storage-backends.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md]
 after: [1, '201.2']

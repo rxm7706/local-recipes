@@ -1,8 +1,8 @@
 ---
 type: epic
-title: "Keep the files a run reads and writes (pyforge-pipeline-workbench E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)"
+title: "Keep the files a run reads and writes (pyforge-pipeline-workbench E19; PPLWKB-CAP-9, PPLWKB-CAP-10, PPLWKB-CAP-11)"
 parent: initiative-pyforge-steward
-covers: [DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11]
+covers: [PPLWKB-CAP-9, PPLWKB-CAP-10, PPLWKB-CAP-11]
 okrs: [OKR-10, OKR-13, OKR-14]
 invariants: [INV-3, INV-10, INV-13, INV-14, INV-15, INV-19, INV-30, INV-31]
 sources: [docs/dreams/pyforge-pipeline-workbench.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md]
@@ -12,7 +12,7 @@ refined: true
 risk: high
 ---
 
-# Keep the files a run reads and writes (pyforge-pipeline-workbench E19; DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11)
+# Keep the files a run reads and writes (pyforge-pipeline-workbench E19; PPLWKB-CAP-9, PPLWKB-CAP-10, PPLWKB-CAP-11)
 
 ## Description
 
@@ -47,34 +47,34 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 ## Requirements
 
-Each line below, but the copies of the parent's `DJKDRO-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
+Each line below, but the copies of the parent's `PPLWKB-CAP` lines and a line marked as this epic's own, binds the epic to what its brackets name in the PRD, the spine, the design, the test design or a ruling, as it is stated there. Those words govern, except where a Note of this epic decides a `Source conflict:`, or marks a part as parked or not carried here. The line here names the part, and states none of its figures or conditions.
 
 A Story that covers a line owes all of what governs for that line or named part, whether or not its checks name each condition. Where several Stories cover the same line, they owe it together, and the one that comes last in the order of the store owes whatever the others' checks do not show. Story 178.11 counts the numbered PRD lines of release Run against the tests and signed reviews at the end of that release. That count finds a line with nothing behind it, not a missed condition. For conditions, the review of the last covering Story is the check.
 
-- DJKDRO-CAP-9: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
-- DJKDRO-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
-- DJKDRO-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
-- E19-L01 (PRD `E19` line 1): This epic shall meet the line on an upload in the console as the PRD states it. ← DJKDRO-CAP-9
-- E19-L02 (PRD `E19` line 2): This epic shall meet the line on the placing of fixed versions as the PRD states it. ← DJKDRO-CAP-9
-- E19-L03 (PRD `E19` line 3): This epic shall meet the line on a dataset that adds to its own past as the PRD states it. ← DJKDRO-CAP-9
-- E19-L04 (PRD `E19` line 4): This epic shall meet the line on a node that has not finished as the PRD states it. ← DJKDRO-CAP-9
-- E19-L05 (PRD `E19` line 5): This epic shall meet the line on a dataset outside the store as the PRD states it. ← DJKDRO-CAP-9
-- E19-L06 (PRD `E19` line 6): This epic shall meet the line on the latest version on a day as the PRD states it. ← DJKDRO-CAP-9
-- E19-L07 (PRD `E19` line 7): This epic shall meet the line on a picture as the PRD states it. ← DJKDRO-CAP-9
-- E19-L08 (PRD `E19` line 8): This epic shall meet the line on a version that a run has fixed as the PRD states it. ← DJKDRO-CAP-9
-- E19-L09 (PRD `E19` line 9): This epic shall meet the line on an input file of the commit as the PRD states it. ← DJKDRO-CAP-9
-- E19-L10 (PRD `E19` line 10): This epic shall meet the line on a cache that a pipeline fills as the PRD states it. ← DJKDRO-CAP-9
-- E19-L11 (PRD `E19` line 11): This epic shall meet the line on a run that succeeds as the PRD states it. ← DJKDRO-CAP-9
-- E19-L12 (PRD `E19` line 12): This epic shall meet the line on a prune as the PRD states it. ← DJKDRO-CAP-9
-- E19-M1 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← DJKDRO-CAP-9
-- E19-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a figure as the PRD and the design state it. ← DJKDRO-CAP-9
-- E19-M3 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← DJKDRO-CAP-9
-- RUN-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← DJKDRO-CAP-9
-- RUN-R02 (test design, gate `QG-009` and the seam *Load seeder*; ruling 76): This epic shall meet the load test of the release as the test design states it. ← DJKDRO-CAP-9
-- RUN-R03 (test design, Exit Criteria, gates `QG-001` to `QG-009`): This epic shall pass the gates of release Run at one commit as the test design states them. ← DJKDRO-CAP-9
-- RUN-R04 (this epic's own; `docs/how-to/plan-and-build-a-pyforge-product.md`, level 1, line 3): WHEN the gates have passed, a person shall install the release by hand from its files and use it once. ← DJKDRO-CAP-9
-- RUN-R05 (this epic's own; rulings 62, 66, 110 and 111): WHEN the rehearsal has passed and the name search is done, the release shall be published on GitHub. ← DJKDRO-CAP-9
-- RUN-R06 (this epic's own; PRD `E06`, line 8, whose first form this is): The release shall carry one guide to installing, setting up and using it, naming what it lacks and does not protect against. ← DJKDRO-CAP-9
+- PPLWKB-CAP-9: WHEN a run reads or writes a kept file, the store shall record the version and what made it. (E19, INV-3, INV-13)
+- PPLWKB-CAP-10: WHEN the service refuses or ends something, the service shall name the reason and one next act. (INV-30)
+- PPLWKB-CAP-11: The console shall let a person finish every step by keyboard or screen reader, in one look from the design's tokens. (INV-19, INV-31)
+- E19-L01 (PRD `E19` line 1): This epic shall meet the line on an upload in the console as the PRD states it. ← PPLWKB-CAP-9
+- E19-L02 (PRD `E19` line 2): This epic shall meet the line on the placing of fixed versions as the PRD states it. ← PPLWKB-CAP-9
+- E19-L03 (PRD `E19` line 3): This epic shall meet the line on a dataset that adds to its own past as the PRD states it. ← PPLWKB-CAP-9
+- E19-L04 (PRD `E19` line 4): This epic shall meet the line on a node that has not finished as the PRD states it. ← PPLWKB-CAP-9
+- E19-L05 (PRD `E19` line 5): This epic shall meet the line on a dataset outside the store as the PRD states it. ← PPLWKB-CAP-9
+- E19-L06 (PRD `E19` line 6): This epic shall meet the line on the latest version on a day as the PRD states it. ← PPLWKB-CAP-9
+- E19-L07 (PRD `E19` line 7): This epic shall meet the line on a picture as the PRD states it. ← PPLWKB-CAP-9
+- E19-L08 (PRD `E19` line 8): This epic shall meet the line on a version that a run has fixed as the PRD states it. ← PPLWKB-CAP-9
+- E19-L09 (PRD `E19` line 9): This epic shall meet the line on an input file of the commit as the PRD states it. ← PPLWKB-CAP-9
+- E19-L10 (PRD `E19` line 10): This epic shall meet the line on a cache that a pipeline fills as the PRD states it. ← PPLWKB-CAP-9
+- E19-L11 (PRD `E19` line 11): This epic shall meet the line on a run that succeeds as the PRD states it. ← PPLWKB-CAP-9
+- E19-L12 (PRD `E19` line 12): This epic shall meet the line on a prune as the PRD states it. ← PPLWKB-CAP-9
+- E19-M1 (OKR-10): This epic shall take the figure of OKR-10 as the PRD states it. ← PPLWKB-CAP-9
+- E19-M2 (OKR-13; EXPERIENCE.md, Testing with Outside People): This epic shall take the figure of OKR-13 for the task on a figure as the PRD and the design state it. ← PPLWKB-CAP-9
+- E19-M3 (OKR-14): This epic shall take the figure of OKR-14 as the PRD states it. ← PPLWKB-CAP-9
+- RUN-R01 (test design, gate `QG-003`): This epic shall meet the gate on the coverage of the release's lines and invariants as the test design states it. ← PPLWKB-CAP-9
+- RUN-R02 (test design, gate `QG-009` and the seam *Load seeder*; ruling 76): This epic shall meet the load test of the release as the test design states it. ← PPLWKB-CAP-9
+- RUN-R03 (test design, Exit Criteria, gates `QG-001` to `QG-009`): This epic shall pass the gates of release Run at one commit as the test design states them. ← PPLWKB-CAP-9
+- RUN-R04 (this epic's own; `docs/how-to/plan-and-build-a-pyforge-product.md`, level 1, line 3): WHEN the gates have passed, a person shall install the release by hand from its files and use it once. ← PPLWKB-CAP-9
+- RUN-R05 (this epic's own; rulings 62, 66, 110 and 111): WHEN the rehearsal has passed and the name search is done, the release shall be published on GitHub. ← PPLWKB-CAP-9
+- RUN-R06 (this epic's own; PRD `E06`, line 8, whose first form this is): The release shall carry one guide to installing, setting up and using it, naming what it lacks and does not protect against. ← PPLWKB-CAP-9
 
 ## Done when
 
@@ -92,7 +92,7 @@ A Story that covers a line owes all of what governs for that line or named part,
 
 ## References
 
-- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, DJKDRO-CAP-9, DJKDRO-CAP-10, DJKDRO-CAP-11
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, PPLWKB-CAP-9, PPLWKB-CAP-10, PPLWKB-CAP-11
 - dream — docs/dreams/pyforge-pipeline-workbench.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, section E19: Keep the files a run reads and writes
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, section Capability map, the row E19, and section The reference project

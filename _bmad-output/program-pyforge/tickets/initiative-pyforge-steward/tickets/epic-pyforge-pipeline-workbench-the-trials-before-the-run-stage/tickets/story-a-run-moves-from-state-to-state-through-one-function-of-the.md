@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "A run moves from state to state through one function of the database"
 parent: epic-pyforge-pipeline-workbench-the-trials-before-the-run-stage
-covers: [DJKDRO-CAP-1, TRIAL-R05]
+covers: [PPLWKB-CAP-1, TRIAL-R05]
 invariants: [INV-1]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-architecture.md]
 after: [4]

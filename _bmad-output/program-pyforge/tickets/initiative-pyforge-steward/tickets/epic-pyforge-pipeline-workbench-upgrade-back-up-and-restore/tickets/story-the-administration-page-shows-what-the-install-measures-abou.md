@@ -3,7 +3,7 @@ id: 8
 type: story
 title: "The administration page shows what the install measures about itself"
 parent: epic-pyforge-pipeline-workbench-upgrade-back-up-and-restore
-covers: [DJKDRO-CAP-17, DJKDRO-CAP-11, E21-L06, E01-L12.2]
+covers: [PPLWKB-CAP-17, PPLWKB-CAP-11, E21-L06, E01-L12.2]
 invariants: [INV-17]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: [6, '182.12', '176.5']

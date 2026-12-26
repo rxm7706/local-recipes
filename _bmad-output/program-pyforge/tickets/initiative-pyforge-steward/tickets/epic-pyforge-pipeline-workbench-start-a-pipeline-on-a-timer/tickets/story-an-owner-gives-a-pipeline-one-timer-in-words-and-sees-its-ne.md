@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "An owner gives a pipeline one timer in words and sees its next starts"
 parent: epic-pyforge-pipeline-workbench-start-a-pipeline-on-a-timer
-covers: [DJKDRO-CAP-16, DJKDRO-CAP-10, DJKDRO-CAP-11, E18-L01, E18-L06]
+covers: [PPLWKB-CAP-16, PPLWKB-CAP-10, PPLWKB-CAP-11, E18-L01, E18-L06]
 invariants: [INV-22, INV-30]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/test-design-pyforge-pipeline-workbench-2026-12-24/test-design-qa.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/EXPERIENCE.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ux-system-pyforge-pipeline-workbench-2026-12-23/wireframes/the-rest-of-the-map.html]
 after: ['182.2', '183.4', '183.5', '183.6', '183.7']

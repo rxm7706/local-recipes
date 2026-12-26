@@ -3,7 +3,7 @@ id: 7
 type: story
 title: "Every page of the site passes the scan in each build"
 parent: epic-pyforge-pipeline-workbench-learn-the-product-from-a-public-site
-covers: [DJKDRO-CAP-39, E33-L09]
+covers: [PPLWKB-CAP-39, E33-L09]
 invariants: [INV-19]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prd-pyforge-pipeline-workbench-2026-12-23/prd-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/prfaq-pyforge-pipeline-workbench-2026-12-23/prfaq-pyforge-pipeline-workbench.md, docs/dreams/pyforge-pipeline-workbench.md]
 after: [2, 3]
