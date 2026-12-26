@@ -87,7 +87,7 @@ LEGACY_LEFTOVERS = (
     "bmm/v6-shims",
 )
 # The v6.12 install answers v7 has no key for. Only these are removed, so a key added later is never touched.
-V6_KEYS = (
+LEDGER_KEYS = (
     ("core", "user_name"),
     ("core", "communication_language"),
     ("core", "document_output_language"),
@@ -138,7 +138,7 @@ def inside_bmad(path: Path, project_root: Path) -> bool:
 
 
 def stale_config_keys(project_root: Path) -> list[tuple[str, tuple[str, ...]]]:
-    """The V6_KEYS set in the central config files."""
+    """The LEDGER_KEYS set in the central config files."""
     stale: list[tuple[str, tuple[str, ...]]] = []
     for relative in CENTRAL_CONFIGS:
         path = project_root / relative
@@ -148,7 +148,7 @@ def stale_config_keys(project_root: Path) -> list[tuple[str, tuple[str, ...]]]:
             data = tomllib.loads(path.read_text(encoding="utf-8-sig"))
         except (OSError, UnicodeError, tomllib.TOMLDecodeError):
             continue
-        stale += [(relative, key) for key in V6_KEYS if lookup(data, key) is not _MISSING]
+        stale += [(relative, key) for key in LEDGER_KEYS if lookup(data, key) is not _MISSING]
     return stale
 
 

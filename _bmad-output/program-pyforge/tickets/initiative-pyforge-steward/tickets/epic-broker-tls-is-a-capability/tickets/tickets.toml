@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "141-1-broker-tls-is-a-capability-and-the-story-and-code-that-build-it-cite-it"
+ledger_key = "141-1-broker-tls-is-a-capability-and-the-story-and-code-that-build-it-cite-it"

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-1-ranked-export-bridge-quartet-vizro-feed"
+ledger_key = "21-1-ranked-export-bridge-quartet-vizro-feed"
 notes = []
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = []
 after = ["22.1"]
 hitl = false
 risk = "low"
-v6_key = "21-2-vizro-identity-catalog-page"
+ledger_key = "21-2-vizro-identity-catalog-page"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = []
 after = ["22.1"]
 hitl = false
 risk = "low"
-v6_key = "21-3-vizro-identity-ops-page"
+ledger_key = "21-3-vizro-identity-ops-page"
 
 [[entry]]
 id = 4
@@ -47,7 +47,7 @@ covers = []
 after = ["22.1"]
 hitl = false
 risk = "low"
-v6_key = "21-4-vizro-identity-workbook-page"
+ledger_key = "21-4-vizro-identity-workbook-page"
 
 [[entry]]
 id = 5
@@ -59,7 +59,7 @@ covers = []
 after = ["22.2", "22.3"]
 hitl = false
 risk = "low"
-v6_key = "21-5-canvas-vs-vizro-parity-gate"
+ledger_key = "21-5-canvas-vs-vizro-parity-gate"
 
 [[entry]]
 id = 6
@@ -71,4 +71,4 @@ covers = []
 after = ["22.5"]
 hitl = false
 risk = "low"
-v6_key = "21-6-canvas-deprecation-switch"
+ledger_key = "21-6-canvas-deprecation-switch"

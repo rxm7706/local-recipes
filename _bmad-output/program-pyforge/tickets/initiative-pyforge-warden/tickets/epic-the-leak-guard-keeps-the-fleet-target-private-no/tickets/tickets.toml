@@ -10,4 +10,4 @@ covers = ["WARDEN-CAP-26", "WARDEN-REQ-43"]
 after = ["16.5"]
 hitl = false
 risk = "low"
-v6_key = "18-1-the-leak-guard-forbids-the-listed-terms-everywhere-and-the-organisation-s-name-in-warden-s-files"
+ledger_key = "18-1-the-leak-guard-forbids-the-listed-terms-everywhere-and-the-organisation-s-name-in-warden-s-files"

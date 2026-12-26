@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-96"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-reason"
+ledger_key = "62-1-the-kill-switch-writes-the-flag-tree-whole-and-reports-its-reason"

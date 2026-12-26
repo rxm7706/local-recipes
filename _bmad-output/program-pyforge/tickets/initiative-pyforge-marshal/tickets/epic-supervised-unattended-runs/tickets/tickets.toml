@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-18"]
 after = ["1.1", "1.5"]
 hitl = false
 risk = "low"
-v6_key = "3-1-run-identity-and-the-journal-writer"
+ledger_key = "3-1-run-identity-and-the-journal-writer"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-18"]
 after = ["3.1"]
 hitl = false
 risk = "low"
-v6_key = "3-2-the-journal-fold-one-producer-for-accumulating-run-state"
+ledger_key = "3-2-the-journal-fold-one-producer-for-accumulating-run-state"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]
 after = ["1.7", "3.1"]
 hitl = false
 risk = "low"
-v6_key = "3-3-detached-launch-with-scoped-story-selection"
+ledger_key = "3-3-detached-launch-with-scoped-story-selection"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-11"]
 after = ["3.1", "3.3"]
 hitl = false
 risk = "low"
-v6_key = "3-4-supervisor-process-lifecycle"
+ledger_key = "3-4-supervisor-process-lifecycle"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-12"]
 after = ["3.4"]
 hitl = false
 risk = "low"
-v6_key = "3-5-idle-strand-detection"
+ledger_key = "3-5-idle-strand-detection"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-13", "MARSHL-REQ-14"]
 after = ["3.5"]
 hitl = false
 risk = "low"
-v6_key = "3-6-budget-ceilings-and-the-heaviest-story-advisory"
+ledger_key = "3-6-budget-ceilings-and-the-heaviest-story-advisory"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-REQ-15", "MARSHL-REQ-16", "MARSHL-REQ-17"]
 after = ["3.4", "3.2"]
 hitl = false
 risk = "low"
-v6_key = "3-7-escalation-deferral-and-resume"
+ledger_key = "3-7-escalation-deferral-and-resume"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-REQ-19", "MARSHL-CAP-90"]
 after = ["3.4", "3.1"]
 hitl = false
 risk = "low"
-v6_key = "3-8-stage-bound-durability-and-fleet-launch-wiring"
+ledger_key = "3-8-stage-bound-durability-and-fleet-launch-wiring"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-REQ-20"]
 after = ["3.8"]
 hitl = false
 risk = "low"
-v6_key = "3-9-a-retired-story-branch-is-not-a-push-failure"
+ledger_key = "3-9-a-retired-story-branch-is-not-a-push-failure"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MARSHL-REQ-21", "MARSHL-CAP-89"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-10-unpushed-work-is-measured-by-tip-never-by-name"
+ledger_key = "3-10-unpushed-work-is-measured-by-tip-never-by-name"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-REQ-32"]
 after = ["1.3", "6.1"]
 hitl = false
 risk = "low"
-v6_key = "3-11-a-storys-declared-difficulty-actually-picks-its-model"
+ledger_key = "3-11-a-storys-declared-difficulty-actually-picks-its-model"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MARSHL-REQ-33", "MARSHL-CAP-20"]
 after = ["3.11", "3.6", "3.7"]
 hitl = false
 risk = "low"
-v6_key = "3-12-a-struggling-retry-runs-under-a-stronger-model"
+ledger_key = "3-12-a-struggling-retry-runs-under-a-stronger-model"
 
 [[entry]]
 id = 13
@@ -154,4 +154,4 @@ covers = ["MARSHL-REQ-34", "MARSHL-CAP-123", "MARSHL-CAP-124", "MARSHL-CAP-125"]
 after = ["3.3", "6.8"]
 hitl = false
 risk = "low"
-v6_key = "3-13-the-parallel-fan-out-clamp-is-surfaced-not-silent"
+ledger_key = "3-13-the-parallel-fan-out-clamp-is-surfaced-not-silent"

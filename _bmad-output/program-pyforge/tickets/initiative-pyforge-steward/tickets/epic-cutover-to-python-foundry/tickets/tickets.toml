@@ -10,7 +10,7 @@ covers = ["CUTOVR-CAP-2"]
 after = ["44.13"]
 hitl = false
 risk = "low"
-v6_key = "44-1-the-capability-ledger-and-the-move-list-manifest"
+ledger_key = "44-1-the-capability-ledger-and-the-move-list-manifest"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-2-the-red-team-document-fixes"
+ledger_key = "44-2-the-red-team-document-fixes"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["CUTOVR-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-3-open-the-foundry"
+ledger_key = "44-3-open-the-foundry"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["CUTOVR-CAP-2"]
 after = ["44.3", "44.12"]
 hitl = false
 risk = "low"
-v6_key = "44-4-fold-the-packages"
+ledger_key = "44-4-fold-the-packages"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["CUTOVR-CAP-2"]
 after = ["44.4", "14.9"]
 hitl = false
 risk = "low"
-v6_key = "44-5-move-the-estate"
+ledger_key = "44-5-move-the-estate"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["CUTOVR-CAP-3"]
 after = ["44.5"]
 hitl = false
 risk = "low"
-v6_key = "44-6-cfe-comes-home"
+ledger_key = "44-6-cfe-comes-home"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["CUTOVR-CAP-4"]
 after = ["44.3"]
 hitl = false
 risk = "low"
-v6_key = "44-7-the-factory-island"
+ledger_key = "44-7-the-factory-island"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["CUTOVR-CAP-5", "CUTOVR-CAP-8"]
 after = ["44.7"]
 hitl = false
 risk = "low"
-v6_key = "44-8-the-working-set"
+ledger_key = "44-8-the-working-set"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["CUTOVR-CAP-6"]
 after = ["44.6", "44.8"]
 hitl = false
 risk = "low"
-v6_key = "44-9-mason-submits-to-conda-forge"
+ledger_key = "44-9-mason-submits-to-conda-forge"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["CUTOVR-CAP-7"]
 after = ["44.1", "44.2", "44.3", "44.4", "44.5", "44.6", "44.7", "44.8", "44.9"]
 hitl = false
 risk = "low"
-v6_key = "44-10-archive-local-recipes"
+ledger_key = "44-10-archive-local-recipes"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["CUTOVR-CAP-1", "CUTOVR-CAP-2", "CUTOVR-CAP-3"]
 after = ["44.3"]
 hitl = false
 risk = "low"
-v6_key = "44-11-windows-native-estate"
+ledger_key = "44-11-windows-native-estate"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["CUTOVR-CAP-8"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-12-cutover-flag-and-replay-harness"
+ledger_key = "44-12-cutover-flag-and-replay-harness"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["CUTOVR-CAP-2", "CUTOVR-CAP-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-13-memlog-fidelity"
+ledger_key = "44-13-memlog-fidelity"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["CUTOVR-CAP-9"]
 after = ["44.12", "44.15"]
 hitl = false
 risk = "low"
-v6_key = "44-14-rebuild-harness-and-oracle-gate"
+ledger_key = "44-14-rebuild-harness-and-oracle-gate"
 
 [[entry]]
 id = 15
@@ -178,4 +178,4 @@ covers = ["CUTOVR-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-15-actions-minutes-metering"
+ledger_key = "44-15-actions-minutes-metering"

@@ -10,7 +10,7 @@ covers = []
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "18-1-skf-domain-skill-and-bmad-persona-for-doctor"
+ledger_key = "18-1-skf-domain-skill-and-bmad-persona-for-doctor"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "18-2-first-portal-slice-last-fleet-pulse"
+ledger_key = "18-2-first-portal-slice-last-fleet-pulse"

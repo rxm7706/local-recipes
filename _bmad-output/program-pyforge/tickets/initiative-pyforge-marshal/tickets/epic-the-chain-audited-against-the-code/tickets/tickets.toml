@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-25"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-1-phase-0-mechanical-debt-to-zero-before-any-semantic-audit"
+ledger_key = "37-1-phase-0-mechanical-debt-to-zero-before-any-semantic-audit"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-26", "MARSHL-CAP-28", "MARSHL-CAP-29"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-2-phase-1-every-remaining-story-gets-a-cited-verdict"
+ledger_key = "37-2-phase-1-every-remaining-story-gets-a-cited-verdict"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-27"]
 after = ["37.2"]
 hitl = false
 risk = "low"
-v6_key = "37-3-phase-2-the-five-completed-stations-audited-at-equal-rigor"
+ledger_key = "37-3-phase-2-the-five-completed-stations-audited-at-equal-rigor"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-32"]
 after = ["37.2"]
 hitl = false
 risk = "low"
-v6_key = "37-4-phase-2b-all-61-dreams-dispositioned"
+ledger_key = "37-4-phase-2b-all-61-dreams-dispositioned"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-30"]
 after = ["37.3"]
 hitl = false
 risk = "low"
-v6_key = "37-5-phase-3-decomposition-only-behind-a-landed-gate-report"
+ledger_key = "37-5-phase-3-decomposition-only-behind-a-landed-gate-report"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["MARSHL-CAP-31"]
 after = ["37.5"]
 hitl = false
 risk = "low"
-v6_key = "37-6-phase-4-the-operator-resumes-on-measured-artifacts"
+ledger_key = "37-6-phase-4-the-operator-resumes-on-measured-artifacts"

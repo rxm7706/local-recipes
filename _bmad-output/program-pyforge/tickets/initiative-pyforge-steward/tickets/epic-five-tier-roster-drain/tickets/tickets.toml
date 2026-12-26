@@ -10,4 +10,4 @@ covers = ["UNIFY-CAP-15", "UNIFY-CAP-16"]
 after = ["29.3"]
 hitl = false
 risk = "low"
-v6_key = "37-1-declare-eight-stations-five-tier-complete"
+ledger_key = "37-1-declare-eight-stations-five-tier-complete"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-183", "STEWRD-CAP-185"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "147-1-cap-183-and-cap-185-read-shipped"
+ledger_key = "147-1-cap-183-and-cap-185-read-shipped"

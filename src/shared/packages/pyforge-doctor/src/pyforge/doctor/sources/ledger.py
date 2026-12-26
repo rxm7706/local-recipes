@@ -1012,7 +1012,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
     Per initiative that holds entries (each entry's status is its plan's, read through the store adapter):
 
     * ``landed-but-unpromoted`` — a story id appears in ``main``'s merge
-      subjects for this station, under its ``v6_key`` or its ticket ref, but its plan does not read ``done``
+      subjects for this station, under its ``ledger_key`` or its ticket ref, but its plan does not read ``done``
       (FAIL): the landing's plan mark failed (MRS-DISP-071) or has not run yet (an open plan-mark intent,
       MRS-DEPLOY-021). A plan that reads ``built`` is not ``done`` (ruling (aw)); one that reads ``dropped`` asks no
       landing evidence (ruling (af)).
@@ -1114,7 +1114,7 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         if not working:
             working.update(plan_statuses_at(target, None, ids) or {})
         held = working.get(initiative, {})
-        for key in (entry.v6_key, f"{entry.epic.id}-{entry.id}"):
+        for key in (entry.ledger_key, f"{entry.epic.id}-{entry.id}"):
             if key and key in held:
                 return held[key][1]
         return None
@@ -1145,14 +1145,14 @@ def gather_direction(target: Path, *, base_ref: str = MAIN) -> tuple[Finding, ..
         # or its ticket's (doctor Story 83.5).
         done_entries: list[tuple[str, frozenset[str]]] = []
         for entry in listed:
-            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.v6_key, entry.ref) if t) if sid)
+            sids = frozenset(sid for sid in (_story_id(t) for t in (entry.ledger_key, entry.ref) if t) if sid)
             if entry.status in TERMINAL and sids:
-                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.v6_key or ""), sid)), sids))
-            for token in (entry.v6_key, entry.ref):
+                done_entries.append((min(sids, key=lambda sid: (sid != _story_id(entry.ledger_key or ""), sid)), sids))
+            for token in (entry.ledger_key, entry.ref):
                 sid = _story_id(token) if token else None
                 if sid is None:
                     continue
-                raw_by_id.setdefault(sid, entry.v6_key or entry.ref)
+                raw_by_id.setdefault(sid, entry.ledger_key or entry.ref)
                 entry_by_id.setdefault(sid, entry)
                 if entry.status in TERMINAL or entry.status == _DROPPED:
                     settled_ids.add(sid)

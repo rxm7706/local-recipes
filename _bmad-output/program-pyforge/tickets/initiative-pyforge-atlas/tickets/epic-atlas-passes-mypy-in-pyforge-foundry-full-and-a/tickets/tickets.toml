@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-20", "STEWRD-CAP-153", "STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-atlas-passes-mypy-in-pyforge-foundry-full-and-a-lane-keeps-it-so"
+ledger_key = "31-1-atlas-passes-mypy-in-pyforge-foundry-full-and-a-lane-keeps-it-so"

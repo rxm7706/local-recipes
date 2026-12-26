@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-298"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity"
+ledger_key = "130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-298"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do"
+ledger_key = "130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds"
+ledger_key = "130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds"

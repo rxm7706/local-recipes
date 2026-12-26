@@ -35,7 +35,7 @@ def _entry(number: int, title: str, *, after: tuple[object, ...] = (), status: s
     """An entry with no plan (``planned``) when ``status`` is ``None``, else with a plan at ``status``."""
     plan = kit.Plan(status=status) if status is not None else None
     return kit.Entry(
-        id=number, title=title, after=after, v6_key=f"1-{number}-{title.lower().replace(' ', '-')}", plan=plan
+        id=number, title=title, after=after, ledger_key=f"1-{number}-{title.lower().replace(' ', '-')}", plan=plan
     )
 
 
@@ -73,7 +73,7 @@ def test_an_entry_waiting_on_a_later_entry_with_no_plan_is_reported(tmp_path: Pa
     assert fail.source is Source.FORWARD_DEPENDENCY
     assert fail.evidence["station"] == "pyforge-doctor"
     assert fail.evidence["story"] == "1.1"
-    assert fail.evidence["v6_key"] == "1-1-waiting"
+    assert fail.evidence["ledger_key"] == "1-1-waiting"
     assert fail.evidence["forward"] == ["1.2"]
     assert fail.evidence["ledger_status"] == "planned"
     assert _coverage(findings).evidence["measured"] == 1

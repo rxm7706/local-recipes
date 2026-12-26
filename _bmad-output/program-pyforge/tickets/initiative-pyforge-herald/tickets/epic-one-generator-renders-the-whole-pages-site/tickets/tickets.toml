@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
 after = ["41.1"]
 hitl = false
 risk = "low"
-v6_key = "43-1-astro-renders-the-dossier-from-dossier-yml"
+ledger_key = "43-1-astro-renders-the-dossier-from-dossier-yml"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
 after = ["43.1"]
 hitl = false
 risk = "low"
-v6_key = "43-2-the-overview-gallery-and-deck-family-pages-are-astro-pages"
+ledger_key = "43-2-the-overview-gallery-and-deck-family-pages-are-astro-pages"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
 after = ["43.2", "42.2"]
 hitl = false
 risk = "low"
-v6_key = "43-3-astro-assembles-the-artifact-mounts-redirects-and-search"
+ledger_key = "43-3-astro-assembles-the-artifact-mounts-redirects-and-search"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
 after = ["43.1"]
 hitl = false
 risk = "low"
-v6_key = "43-4-fonts-and-theme-come-from-one-design-system"
+ledger_key = "43-4-fonts-and-theme-come-from-one-design-system"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-48"]
 after = ["43.1"]
 hitl = false
 risk = "low"
-v6_key = "43-5-every-number-is-measured-and-every-page-says-what-built-it"
+ledger_key = "43-5-every-number-is-measured-and-every-page-says-what-built-it"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-48"]
 after = ["43.1", "42.1"]
 hitl = false
 risk = "low"
-v6_key = "43-6-agents-and-the-changes-feed-read-the-site"
+ledger_key = "43-6-agents-and-the-changes-feed-read-the-site"
 notes = ["needs: steward:102.2"]
 
 [[entry]]
@@ -83,5 +83,5 @@ covers = ["HERALD-CAP-61", "HERALD-REQ-35"]
 after = ["43.2", "43.3", "43.4", "43.5", "43.6"]
 hitl = false
 risk = "low"
-v6_key = "43-7-docsite-retires-and-one-generator-remains"
+ledger_key = "43-7-docsite-retires-and-one-generator-remains"
 notes = ["needs: doctor:48.1"]

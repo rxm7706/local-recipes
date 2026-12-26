@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159", "CORE-CAP-8", "TEST-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "98-1-station-tests-run-when-what-they-read-changes"
+ledger_key = "98-1-station-tests-run-when-what-they-read-changes"

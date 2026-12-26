@@ -5636,7 +5636,7 @@ def resolve_dispatch_ticket(
     """Marshal Story 139.2's launch precondition on the ticket tree, decided before any worktree is provisioned, in
     place of a tracked story spec: ``tickets.py find`` resolves the reference (else ``MRS-DISP-005``) and the
     station's feed (Story 139.4) lists it as startable (else ``MRS-DISP-070``, naming why). A key written before the
-    move resolves through the initiative's ``v6_key``; any other form is read as the reference it normalizes to.
+    move resolves through the initiative's ``ledger_key``; any other form is read as the reference it normalizes to.
     Reads only: the script runs through ``process`` with the canonical checkout as ``--project-root``."""
     root = dispatch_core.canonical_repo_root(repo_root)
     initiative = planning_store.initiative_dir(root, slug)
@@ -5645,7 +5645,7 @@ def resolve_dispatch_ticket(
         return None, Finding(code=code, severity=Severity.ERROR, message=message)
 
     try:
-        by_ledger_key = ticket_tree.v6_keys(root, slug)
+        by_ledger_key = ticket_tree.ledger_keys(root, slug)
     except ticket_tree.TicketTreeError as exc:
         return refuse(TICKET_NOT_FOUND_CODE, f"cannot read the ticket tree of {str(initiative)!r}: {exc}")
     try:
@@ -5700,7 +5700,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
     """One station's story feed from its initiative (marshal Story 139.4, MARSHL-CAP-307).
 
     ``status`` and ``next_tickets`` run the ticket tree's own script through ``process`` with the canonical
-    checkout as ``--project-root``; ``read_statuses`` and ``v6_keys`` read the same initiative without a process;
+    checkout as ``--project-root``; ``read_statuses`` and ``ledger_keys`` read the same initiative without a process;
     each ready ticket's story file gives its declared surface and difficulty. Raises what
     ``pyforge.core.ticket_tree`` raises (``TicketTreeError``, ``TicketStoreRefused``)."""
     root = dispatch_core.canonical_repo_root(repo_root)
@@ -5708,7 +5708,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
     status_payload = ticket_tree.status(root, slug, runner=process)
     next_payload = ticket_tree.next_tickets(root, slug, runner=process)
     reader_refs = tuple(row.ref for row in ticket_tree.read_statuses(root, slug))
-    by_ledger_key = ticket_tree.v6_keys(root, slug)
+    by_ledger_key = ticket_tree.ledger_keys(root, slug)
     ready = next_payload.get("ready_to_start")
     ready_rows = [row for row in (ready if isinstance(ready, list) else []) if isinstance(row, Mapping)]
     declarations = {str(row.get("ref")): _ticket_declaration(initiative, row) for row in ready_rows}
@@ -5720,7 +5720,7 @@ def read_station_ticket_feed(repo_root: Path, slug: str, *, process: ProcessPort
         status_payload=status_payload,
         next_payload=next_payload,
         reader_refs=reader_refs,
-        v6_keys=by_ledger_key,
+        ledger_keys=by_ledger_key,
         declarations=declarations,
         needs=needs,
         station_statuses=needs_target_statuses(root, needs.values()),
@@ -5764,7 +5764,7 @@ def plan_station_cycle(
     given (newest landing first), before ``plan_station_queue`` runs -- so mode accounting, declared skips, the
     blocked map and campaign blocks apply to it as to any story. Never under ``explicit_stories``
     (``--stories`` is unchanged)."""
-    # Marshal Story 139.4: the station's initiative is its feed. The queue file's keys resolve through `v6_key` or
+    # Marshal Story 139.4: the station's initiative is its feed. The queue file's keys resolve through `ledger_key` or
     # take `<station>:<epic>.<entry>`; the order is the script's build order, overrides first. Marshal Story 139.26:
     # it is the only feed -- a station whose initiative holds no breakdown is reported.
     ledger_path, missing = station_feed_path(repo_root, slug)
@@ -5775,8 +5775,8 @@ def plan_station_cycle(
     except (ticket_tree.TicketTreeError, ticket_tree.TicketStoreRefused, OSError, ValueError) as exc:
         return StationCyclePlan(slug=slug, ledger_path=ledger_path, ledger_error=str(exc))
     statuses = feed.statuses
-    resolved_skips, skip_findings = dispatch_fleet.resolve_station_skips(slug, station_skips, feed.v6_keys)
-    resolved_override, override_findings = dispatch_fleet.resolve_queue_keys(slug, order_override, feed.v6_keys)
+    resolved_skips, skip_findings = dispatch_fleet.resolve_station_skips(slug, station_skips, feed.ledger_keys)
+    resolved_override, override_findings = dispatch_fleet.resolve_queue_keys(slug, order_override, feed.ledger_keys)
     station_skips = resolved_skips
     order_override = resolved_override if order_override is not None else None
     feed_findings = (*feed.findings, *skip_findings, *override_findings)

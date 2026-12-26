@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause"
+ledger_key = "161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause"

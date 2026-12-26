@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-261"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-1-the-dispatched-session-is-told-and-gated-like-a-loop-session"
+ledger_key = "53-1-the-dispatched-session-is-told-and-gated-like-a-loop-session"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-261"]
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-2-the-landing-reconciles-from-git-facts-and-runs-intake"
+ledger_key = "53-2-the-landing-reconciles-from-git-facts-and-runs-intake"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-264"]
 after = ["53.2"]
 hitl = false
 risk = "low"
-v6_key = "53-3-the-supervisor-entrypoint-reaches-the-floor"
+ledger_key = "53-3-the-supervisor-entrypoint-reaches-the-floor"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["MARSHL-CAP-261"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-4-a-dispatch-landing-leaves-every-spec-it-touched-stampable"
+ledger_key = "53-4-a-dispatch-landing-leaves-every-spec-it-touched-stampable"

@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "39-1-canonical-suite-manifest"
+ledger_key = "39-1-canonical-suite-manifest"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-41"]
 after = ["39.1"]
 hitl = false
 risk = "low"
-v6_key = "39-2-metapackage-recipe"
+ledger_key = "39-2-metapackage-recipe"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-42"]
 after = ["39.2"]
 hitl = false
 risk = "low"
-v6_key = "39-3-generator-and-batch-build"
+ledger_key = "39-3-generator-and-batch-build"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-CAP-43"]
 after = ["39.3"]
 hitl = false
 risk = "low"
-v6_key = "39-4-optional-pixi-feature-bundle-suite-cap-4"
+ledger_key = "39-4-optional-pixi-feature-bundle-suite-cap-4"

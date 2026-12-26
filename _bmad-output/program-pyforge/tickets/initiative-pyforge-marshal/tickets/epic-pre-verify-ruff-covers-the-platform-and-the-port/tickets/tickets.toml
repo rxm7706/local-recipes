@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-161"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "95-1-dispatch-applies-ruff-to-a-story-s-files-under-each-tree-s-own-config"
+ledger_key = "95-1-dispatch-applies-ruff-to-a-story-s-files-under-each-tree-s-own-config"

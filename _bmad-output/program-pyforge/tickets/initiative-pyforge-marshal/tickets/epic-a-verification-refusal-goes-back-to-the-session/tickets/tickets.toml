@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-1-a-verification-refusal-goes-back-to-the-session-that-wrote-the-change-for-one-fix-turn"
+ledger_key = "85-1-a-verification-refusal-goes-back-to-the-session-that-wrote-the-change-for-one-fix-turn"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = ["85.1"]
 hitl = false
 risk = "low"
-v6_key = "85-2-a-fix-turn-that-turns-verification-green-lands-and-survives-a-restart"
+ledger_key = "85-2-a-fix-turn-that-turns-verification-green-lands-and-survives-a-restart"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = ["85.2"]
 hitl = false
 risk = "low"
-v6_key = "85-3-the-fix-turn-is-safe-to-switch-on-in-dev-and-staging"
+ledger_key = "85-3-the-fix-turn-is-safe-to-switch-on-in-dev-and-staging"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = ["85.3"]
 hitl = false
 risk = "low"
-v6_key = "85-4-the-fix-turn-s-redaction-never-hangs-the-supervisor-or-hides-what-the-fix-needs"
+ledger_key = "85-4-the-fix-turn-s-redaction-never-hangs-the-supervisor-or-hides-what-the-fix-needs"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = ["85.4"]
 hitl = false
 risk = "low"
-v6_key = "85-5-the-verify-fix-turn-s-edits-get-the-spec-surface-reconcile-before-re-verification"
+ledger_key = "85-5-the-verify-fix-turn-s-edits-get-the-spec-surface-reconcile-before-re-verification"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-6-a-fix-turn-re-runs-only-the-failing-commands-and-knows-the-flag-checklist"
+ledger_key = "85-6-a-fix-turn-re-runs-only-the-failing-commands-and-knows-the-flag-checklist"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["MARSHL-CAP-286", "MARSHL-REQ-233"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-7-a-cross-surface-refusal-gets-the-same-one-fix-turn"
+ledger_key = "85-7-a-cross-surface-refusal-gets-the-same-one-fix-turn"

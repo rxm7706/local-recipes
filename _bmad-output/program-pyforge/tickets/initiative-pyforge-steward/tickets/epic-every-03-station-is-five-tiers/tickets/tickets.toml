@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-skf-domain-skills-from-station-packages"
+ledger_key = "29-1-skf-domain-skills-from-station-packages"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-38", "UNIFY-CAP-16"]
 after = ["22.1", "21.4", "29.1"]
 hitl = false
 risk = "low"
-v6_key = "29-2-personas-act-only-through-grammar-and-mcp"
+ledger_key = "29-2-personas-act-only-through-grammar-and-mcp"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-39", "UNIFY-CAP-15", "UNIFY-CAP-16"]
 after = ["29.2"]
 hitl = false
 risk = "low"
-v6_key = "29-3-five-tier-check"
+ledger_key = "29-3-five-tier-check"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "29-4-the-station-skills-are-recompiled-to-cover-the-verbs-the-contract-names"
+ledger_key = "29-4-the-station-skills-are-recompiled-to-cover-the-verbs-the-contract-names"
 
 [[entry]]
 id = 5
@@ -58,5 +58,5 @@ covers = ["STEWRD-REQ-37", "UNIFY-CAP-15"]
 after = ["121.2", "124.5"]
 hitl = false
 risk = "low"
-v6_key = "29-5-the-station-skills-carry-the-fixes-the-2026-11-05-audit-accepted"
+ledger_key = "29-5-the-station-skills-carry-the-fixes-the-2026-11-05-audit-accepted"
 notes = []

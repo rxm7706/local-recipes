@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-175", "MARSHL-REQ-253", "MARSHL-REQ-254", "TEST-CAP-3", "T
 after = ["118.2"]
 hitl = false
 risk = "low"
-v6_key = "118-1-the-testing-kit-s-suite-runs-without-the-host-and-its-public-surface-is-written-down"
+ledger_key = "118-1-the-testing-kit-s-suite-runs-without-the-host-and-its-public-surface-is-written-down"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-REQ-253", "MARSHL-REQ-254", "TEST-CAP-1", "TEST-CAP-3", "TEST-
 after = []
 hitl = false
 risk = "low"
-v6_key = "118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-s-capabilities"
+ledger_key = "118-2-the-testing-charter-says-what-was-built-and-carries-epic-118-s-capabilities"

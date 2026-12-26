@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-25"]
 after = ["8.5"]
 hitl = false
 risk = "low"
-v6_key = "16-1-recall-modes-join-the-cli"
+ledger_key = "16-1-recall-modes-join-the-cli"

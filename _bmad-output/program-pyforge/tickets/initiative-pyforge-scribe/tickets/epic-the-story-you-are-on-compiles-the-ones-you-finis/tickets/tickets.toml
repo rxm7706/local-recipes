@@ -10,4 +10,4 @@ covers = []
 after = ["8.4"]
 hitl = false
 risk = "low"
-v6_key = "10-1-in-flight-story-specs-join-the-compile"
+ledger_key = "10-1-in-flight-story-specs-join-the-compile"

@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-9", "STEWRD-CAP-10", "STEWRD-CAP-11", "STEWRD-CAP-12", "ST
 after = ["164.13"]
 hitl = false
 risk = "low"
-v6_key = "165-1-the-upgrade-duty-moves-bmad-by-pinned-refs-its-pre-flight-and-its-apply-read-v7"
+ledger_key = "165-1-the-upgrade-duty-moves-bmad-by-pinned-refs-its-pre-flight-and-its-apply-read-v7"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-13", "STEWRD-CAP-167", "STEWRD-CAP-196", "STEWRD-REQ-69"]
 after = ["165.1", "164.3"]
 hitl = false
 risk = "low"
-v6_key = "165-2-prove-landed-and-estate-realize-judge-a-v7-tree-and-a-parked-loop-home-is-neither-passed-nor-failed"
+ledger_key = "165-2-prove-landed-and-estate-realize-judge-a-v7-tree-and-a-parked-loop-home-is-neither-passed-nor-failed"
 notes = ["needs: marshal:139.7"]
 
 [[entry]]
@@ -35,7 +35,7 @@ covers = ["STEWRD-CAP-18", "STEWRD-CAP-191", "STEWRD-CAP-196", "STEWRD-REQ-64", 
 after = ["164.6", "164.13"]
 hitl = false
 risk = "low"
-v6_key = "165-3-module-provisioning-the-suite-s-pipeline-truth-and-the-session-check-read-the-v7-install-record"
+ledger_key = "165-3-module-provisioning-the-suite-s-pipeline-truth-and-the-session-check-read-the-v7-install-record"
 notes = ["needs: marshal:139.1"]
 
 [[entry]]
@@ -48,7 +48,7 @@ covers = ["STEWRD-CAP-146", "STEWRD-CAP-197", "STEWRD-REQ-70"]
 after = ["164.9", "164.10"]
 hitl = false
 risk = "low"
-v6_key = "165-5-steward-s-own-duties-read-the-ticket-tree"
+ledger_key = "165-5-steward-s-own-duties-read-the-ticket-tree"
 notes = ["needs: marshal:139.1"]
 
 [[entry]]
@@ -61,7 +61,7 @@ covers = ["STEWRD-CAP-197", "STEWRD-REQ-70"]
 after = ["164.7", "164.9"]
 hitl = false
 risk = "low"
-v6_key = "165-6-atlas-mason-and-warden-read-the-ticket-tree-tests-skills-and-personas"
+ledger_key = "165-6-atlas-mason-and-warden-read-the-ticket-tree-tests-skills-and-personas"
 notes = ["needs: marshal:139.1"]
 
 [[entry]]
@@ -74,7 +74,7 @@ covers = ["STEWRD-CAP-198", "STEWRD-REQ-71"]
 after = ["164.4", "164.10", "165.5"]
 hitl = false
 risk = "low"
-v6_key = "165-7-the-frames-the-foundry-seed-and-the-capability-ledger-name-the-v7-store"
+ledger_key = "165-7-the-frames-the-foundry-seed-and-the-capability-ledger-name-the-v7-store"
 
 [[entry]]
 id = 8
@@ -86,7 +86,7 @@ covers = ["STEWRD-CAP-165", "STEWRD-CAP-194", "STEWRD-REQ-67"]
 after = ["164.3", "164.10", "165.5"]
 hitl = false
 risk = "low"
-v6_key = "165-8-the-tiers-and-the-session-hook-name-the-v7-store"
+ledger_key = "165-8-the-tiers-and-the-session-hook-name-the-v7-store"
 notes = ["needs: marshal:139.1", "needs: marshal:139.17"]
 
 [[entry]]
@@ -99,7 +99,7 @@ covers = ["STEWRD-CAP-193", "STEWRD-CAP-197", "STEWRD-REQ-70"]
 after = ["164.7", "165.1", "165.3", "165.5"]
 hitl = false
 risk = "low"
-v6_key = "165-10-steward-s-own-skill-and-persona-read-v7"
+ledger_key = "165-10-steward-s-own-skill-and-persona-read-v7"
 
 [[entry]]
 id = 11
@@ -111,7 +111,7 @@ covers = ["STEWRD-CAP-197", "STEWRD-REQ-70"]
 after = ["164.3", "164.4", "164.9", "164.10", "165.5"]
 hitl = false
 risk = "low"
-v6_key = "165-11-the-readers-no-other-story-owned-read-the-v7-store"
+ledger_key = "165-11-the-readers-no-other-story-owned-read-the-v7-store"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3", "needs: marshal:139.11"]
 
 [[entry]]
@@ -124,7 +124,7 @@ covers = ["STEWRD-CAP-194", "STEWRD-CAP-199", "STEWRD-REQ-67"]
 after = ["165.5", "165.8"]
 hitl = false
 risk = "low"
-v6_key = "165-12-a-fresh-clone-with-an-empty-tier-3-passes-the-gates-and-can-dispatch-land-and-mark-a-ticket"
+ledger_key = "165-12-a-fresh-clone-with-an-empty-tier-3-passes-the-gates-and-can-dispatch-land-and-mark-a-ticket"
 notes = ["needs: marshal:139.2", "needs: marshal:139.3", "needs: marshal:139.4", "needs: marshal:139.6", "needs: marshal:139.8", "needs: marshal:139.10"]
 
 [[entry]]
@@ -137,7 +137,7 @@ covers = ["STEWRD-CAP-195", "STEWRD-CAP-197", "STEWRD-REQ-68"]
 after = ["164.4", "164.10"]
 hitl = false
 risk = "low"
-v6_key = "165-13-every-live-citation-of-a-capability-takes-its-prefixed-id"
+ledger_key = "165-13-every-live-citation-of-a-capability-takes-its-prefixed-id"
 notes = ["needs: marshal:139.19", "needs: doctor:83.3"]
 
 [[entry]]
@@ -150,5 +150,5 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-165", "STEWRD-CAP-196", "STEWRD-CAP-199"
 after = ["164.6", "164.7", "164.8", "164.10", "164.11", "164.12", "164.13", "165.2", "165.3", "165.6", "165.7", "165.8", "165.10", "165.11", "165.12", "165.13"]
 hitl = false
 risk = "low"
-v6_key = "165-9-the-cutover-has-an-order-and-the-way-back-is-run-before-the-merge"
+ledger_key = "165-9-the-cutover-has-an-order-and-the-way-back-is-run-before-the-merge"
 notes = ["needs: marshal:139.*", "needs: doctor:83.*", "needs: scribe:44.*", "needs: herald:74.1", "needs: herald:74.2", "needs: herald:74.3", "needs: herald:74.4", "needs: herald:74.5"]

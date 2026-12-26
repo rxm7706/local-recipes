@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-1-generate-legacy-contextual-skill"
+ledger_key = "1-1-generate-legacy-contextual-skill"

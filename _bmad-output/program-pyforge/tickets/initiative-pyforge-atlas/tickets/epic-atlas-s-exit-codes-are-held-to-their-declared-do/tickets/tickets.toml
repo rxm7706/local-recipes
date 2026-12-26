@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-69", "STEWRD-CAP-184"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "54-1-atlas-s-exit-codes-are-held-to-their-declared-domain-and-its-status-page-reads-the-tracked-ledger"
+ledger_key = "54-1-atlas-s-exit-codes-are-held-to-their-declared-domain-and-its-status-page-reads-the-tracked-ledger"
 
 [[entry]]
 id = 2

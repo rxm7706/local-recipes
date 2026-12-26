@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "106-1-every-marshal-seed-installer-fr-names-the-capability-that-realizes-it"
+ledger_key = "106-1-every-marshal-seed-installer-fr-names-the-capability-that-realizes-it"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-293", "MARSHL-CAP-294", "MARSHL-CAP-295", "MARSHL-CAP-296"
 after = []
 hitl = false
 risk = "low"
-v6_key = "106-2-fr-144-to-fr-147-trace-to-the-capabilities-the-fold-dropped"
+ledger_key = "106-2-fr-144-to-fr-147-trace-to-the-capabilities-the-fold-dropped"

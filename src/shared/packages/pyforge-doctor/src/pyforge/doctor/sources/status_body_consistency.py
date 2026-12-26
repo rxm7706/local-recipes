@@ -701,7 +701,7 @@ class StatusCommentScanStats:
 
 
 def _store_statuses(target: Path) -> dict[str, dict[str, str]]:
-    """Each initiative's statuses by project slug (doctor Story 83.5): each entry's status under its ``v6_key`` and
+    """Each initiative's statuses by project slug (doctor Story 83.5): each entry's status under its ``ledger_key`` and
     its ``<epic>-<id>`` key, and each epic's under ``epic-<id>``. An initiative whose tickets cannot be read has none."""
     out: dict[str, dict[str, str]] = {}
     try:
@@ -713,7 +713,7 @@ def _store_statuses(target: Path) -> dict[str, dict[str, str]]:
         try:
             listed = store.entries(target, name, joins=False)
             for entry in listed:
-                for key in (entry.v6_key, f"{entry.epic.id}-{entry.id}"):
+                for key in (entry.ledger_key, f"{entry.epic.id}-{entry.id}"):
                     if key:
                         statuses.setdefault(key, entry.status)
             for epic_id, status in store.epic_statuses(target, name, listed=listed).items():

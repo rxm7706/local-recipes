@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-the-webhook-routes-move-onto-the-station-api-seam"
+ledger_key = "19-1-the-webhook-routes-move-onto-the-station-api-seam"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-39"]
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "19-2-one-real-ship-records-itself-against-a-persistent-store"
+ledger_key = "19-2-one-real-ship-records-itself-against-a-persistent-store"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-3-the-deck-qa-gate-gets-a-caller"
+ledger_key = "19-3-the-deck-qa-gate-gets-a-caller"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["HERALD-CAP-41"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-4-one-real-station-deck-renders-through-the-pptx-pipeline"
+ledger_key = "19-4-one-real-station-deck-renders-through-the-pptx-pipeline"

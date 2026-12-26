@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5"]
 after = ["161.1"]
 hitl = false
 risk = "low"
-v6_key = "163-1-estate-verify-holds-the-guild-to-3-gib"
+ledger_key = "163-1-estate-verify-holds-the-guild-to-3-gib"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["60.1"]
 hitl = false
 risk = "low"
-v6_key = "63-1-herald-s-site-shell-group-holds-only-its-own-build"
+ledger_key = "63-1-herald-s-site-shell-group-holds-only-its-own-build"

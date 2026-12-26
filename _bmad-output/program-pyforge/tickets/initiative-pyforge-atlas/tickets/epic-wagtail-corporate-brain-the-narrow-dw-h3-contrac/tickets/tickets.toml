@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-58"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-instance-deploy-definition-cap-1"
+ledger_key = "15-1-instance-deploy-definition-cap-1"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["ATLAS-CAP-60"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "15-2-httpx-opener-and-rehearsal-cap-2-cap-3"
+ledger_key = "15-2-httpx-opener-and-rehearsal-cap-2-cap-3"

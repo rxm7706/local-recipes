@@ -9,7 +9,7 @@ covers = ["SCRIBE-CAP-37", "SCRIBE-REQ-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-the-sentinel-text-lands-in-the-intake-archive"
+ledger_key = "40-1-the-sentinel-text-lands-in-the-intake-archive"
 
 [[entry]]
 id = 2
@@ -21,4 +21,4 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-2-agents-md-follows-herald-s-retired-design-verbs"
+ledger_key = "40-2-agents-md-follows-herald-s-retired-design-verbs"

@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-280", "MARSHL-REQ-227"]
 after = ["67.1"]
 hitl = false
 risk = "low"
-v6_key = "72-1-the-dispatch-supervisor-reads-merge-facts-from-origin-main"
+ledger_key = "72-1-the-dispatch-supervisor-reads-merge-facts-from-origin-main"

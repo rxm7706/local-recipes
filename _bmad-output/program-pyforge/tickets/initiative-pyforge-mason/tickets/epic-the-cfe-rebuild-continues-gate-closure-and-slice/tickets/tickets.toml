@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-1-landed-retros-are-mirrored-into-the-pilot-brief"
+ledger_key = "12-1-landed-retros-are-mirrored-into-the-pilot-brief"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-2-ci-enforcement-for-the-guard-and-the-equivalence-net"
+ledger_key = "12-2-ci-enforcement-for-the-guard-and-the-equivalence-net"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim"
+ledger_key = "12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-4-the-re-scope-gate-is-machine-enforced"
+ledger_key = "12-4-the-re-scope-gate-is-machine-enforced"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-5-the-ownership-decision-is-recorded"
+ledger_key = "12-5-the-ownership-decision-is-recorded"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["12.2", "12.3", "12.4", "12.5"]
 hitl = false
 risk = "low"
-v6_key = "12-6-slice-2-brief-cross-slice-dependencies-re-derived-first"
+ledger_key = "12-6-slice-2-brief-cross-slice-dependencies-re-derived-first"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = ["12.6"]
 hitl = false
 risk = "low"
-v6_key = "12-7-slice-2-compiled-and-equivalence-validated"
+ledger_key = "12-7-slice-2-compiled-and-equivalence-validated"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = []
 after = ["12.7"]
 hitl = false
 risk = "low"
-v6_key = "12-8-the-slice-2-re-scope-checkpoint"
+ledger_key = "12-8-the-slice-2-re-scope-checkpoint"

@@ -10,7 +10,7 @@ covers = ["CORE-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-1-the-front-door-names-the-environment-a-roster-station-runs-in-sits-behind-a-kill-switch"
+ledger_key = "110-1-the-front-door-names-the-environment-a-roster-station-runs-in-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-2-loop-homes-and-isolation-sits-behind-a-kill-switch"
+ledger_key = "110-2-loop-homes-and-isolation-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-3-supervised-unattended-runs-sits-behind-a-kill-switch"
+ledger_key = "110-3-supervised-unattended-runs-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-4-gates-you-can-run-sits-behind-a-kill-switch"
+ledger_key = "110-4-gates-you-can-run-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-5-fleet-visibility-sits-behind-a-kill-switch"
+ledger_key = "110-5-fleet-visibility-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-CAP-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-6-policy-composition-sits-behind-a-kill-switch"
+ledger_key = "110-6-policy-composition-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-10", "MARSHL-REQ-89", "MARSHL-REQ-90", "MARSHL-REQ-92"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-7-operating-model-as-data-sits-behind-a-kill-switch"
+ledger_key = "110-7-operating-model-as-data-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-11", "MARSHL-REQ-131", "MARSHL-REQ-135"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-8-managed-region-upgrades-sits-behind-a-kill-switch"
+ledger_key = "110-8-managed-region-upgrades-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-9-adopt-onto-a-living-repo-sits-behind-a-kill-switch"
+ledger_key = "110-9-adopt-onto-a-living-repo-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MARSHL-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-10-seed-check-in-ci-sits-behind-a-kill-switch"
+ledger_key = "110-10-seed-check-in-ci-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-CAP-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-11-adapters-from-one-contract-sits-behind-a-kill-switch"
+ledger_key = "110-11-adapters-from-one-contract-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MARSHL-CAP-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-12-genesis-owned-state-file-sits-behind-a-kill-switch"
+ledger_key = "110-12-genesis-owned-state-file-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["MARSHL-CAP-141"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-13-supervisor-finalizes-when-the-harness-cannot-run-shell-sits-behind-a-kill-switch"
+ledger_key = "110-13-supervisor-finalizes-when-the-harness-cannot-run-shell-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["MARSHL-CAP-154"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-14-marshal-watch-reports-what-changed-and-a-recommended-delay-sits-behind-a-kill-switch"
+ledger_key = "110-14-marshal-watch-reports-what-changed-and-a-recommended-delay-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = ["MARSHL-CAP-160"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-15-completion-is-judged-from-git-and-process-facts-never-self-reports-sits-behind-a-kill-switch"
+ledger_key = "110-15-completion-is-judged-from-git-and-process-facts-never-self-reports-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["MARSHL-CAP-161"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-16-a-session-s-self-report-is-input-to-verification-never-the-verdict-sits-behind-a-kill-switch"
+ledger_key = "110-16-a-session-s-self-report-is-input-to-verification-never-the-verdict-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["MARSHL-CAP-162"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-17-dispatch-lands-through-existing-landing-machinery-never-a-second-path-sits-behind-a-kill-switch"
+ledger_key = "110-17-dispatch-lands-through-existing-landing-machinery-never-a-second-path-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 18
@@ -214,7 +214,7 @@ covers = ["MARSHL-CAP-163"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-18-one-story-in-flight-per-station-cross-station-dispatches-run-concurrently-sits-behind-a-kill-switch"
+ledger_key = "110-18-one-story-in-flight-per-station-cross-station-dispatches-run-concurrently-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 19
@@ -226,7 +226,7 @@ covers = ["MARSHL-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-19-branch-merged-is-never-true-on-ancestry-alone-sits-behind-a-kill-switch"
+ledger_key = "110-19-branch-merged-is-never-true-on-ancestry-alone-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 20
@@ -238,7 +238,7 @@ covers = ["MARSHL-CAP-169"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-20-after-harness-exit-at-most-one-follow-up-review-then-land-sits-behind-a-kill-switch"
+ledger_key = "110-20-after-harness-exit-at-most-one-follow-up-review-then-land-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 21
@@ -250,7 +250,7 @@ covers = ["MARSHL-CAP-174"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-21-declared-context-pipeline-sits-behind-a-kill-switch"
+ledger_key = "110-21-declared-context-pipeline-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 22
@@ -262,7 +262,7 @@ covers = ["MARSHL-CAP-229"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-22-promotion-runs-on-landing-not-on-memory-sits-behind-a-kill-switch"
+ledger_key = "110-22-promotion-runs-on-landing-not-on-memory-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 23
@@ -274,7 +274,7 @@ covers = ["MARSHL-CAP-259"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-23-a-dispatch-only-checkout-still-has-fleet-rows-sits-behind-a-kill-switch"
+ledger_key = "110-23-a-dispatch-only-checkout-still-has-fleet-rows-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 24
@@ -286,7 +286,7 @@ covers = ["MARSHL-CAP-263"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-24-marshal-s-shell-outs-name-the-guild-env-sits-behind-a-kill-switch"
+ledger_key = "110-24-marshal-s-shell-outs-name-the-guild-env-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 25
@@ -298,7 +298,7 @@ covers = ["MARSHL-CAP-267"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-25-a-loop-home-refresh-sends-its-proven-fast-forward-past-the-pre-push-preflight-journaled-sits-behind-a-kill-switch"
+ledger_key = "110-25-a-loop-home-refresh-sends-its-proven-fast-forward-past-the-pre-push-preflight-journaled-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 26
@@ -310,7 +310,7 @@ covers = ["MARSHL-CAP-275"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-26-a-follow-up-review-a-landed-story-recommends-is-carried-into-the-deferred-work-ledger-never-dropped-sits-behind-a-kill-switch"
+ledger_key = "110-26-a-follow-up-review-a-landed-story-recommends-is-carried-into-the-deferred-work-ledger-never-dropped-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 27
@@ -322,7 +322,7 @@ covers = ["MARSHL-CAP-277"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-27-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent-sits-behind-a-kill-switch"
+ledger_key = "110-27-a-landing-s-ledger-promotion-reaches-origin-main-and-a-failed-one-is-never-silent-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 28
@@ -334,7 +334,7 @@ covers = ["MARSHL-CAP-278"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-28-the-switch-script-runs-where-it-is-documented-to-run-or-says-in-one-line-why-it-cannot-sits-behind-a-kill-switch"
+ledger_key = "110-28-the-switch-script-runs-where-it-is-documented-to-run-or-says-in-one-line-why-it-cannot-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 29
@@ -346,7 +346,7 @@ covers = ["MARSHL-CAP-279"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-29-marshal-seed-check-judges-the-paths-the-manifest-means-never-its-unrendered-placeholders-sits-behind-a-kill-switch"
+ledger_key = "110-29-marshal-seed-check-judges-the-paths-the-manifest-means-never-its-unrendered-placeholders-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 30
@@ -358,7 +358,7 @@ covers = ["MARSHL-CAP-281"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-30-a-drain-runs-the-follow-up-review-a-landed-story-recommended-gated-by-its-deferred-work-row-never-by-the-ledger-sits-behind-a-kill-switch"
+ledger_key = "110-30-a-drain-runs-the-follow-up-review-a-landed-story-recommended-gated-by-its-deferred-work-row-never-by-the-ledger-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 31
@@ -370,7 +370,7 @@ covers = ["MARSHL-CAP-282"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-31-every-dispatch-session-opens-on-the-shared-codegraph-index-sits-behind-a-kill-switch"
+ledger_key = "110-31-every-dispatch-session-opens-on-the-shared-codegraph-index-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 32
@@ -382,7 +382,7 @@ covers = ["MARSHL-CAP-283"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-32-a-landing-unions-append-only-memlogs-instead-of-refusing-sits-behind-a-kill-switch"
+ledger_key = "110-32-a-landing-unions-append-only-memlogs-instead-of-refusing-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 33
@@ -394,7 +394,7 @@ covers = ["MARSHL-CAP-285"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-33-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift-sits-behind-a-kill-switch"
+ledger_key = "110-33-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 34
@@ -406,7 +406,7 @@ covers = ["MARSHL-CAP-288", "MARSHL-REQ-235"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-34-a-dev-pass-receives-relevant-team-memory-feedback-before-it-starts-sits-behind-a-kill-switch"
+ledger_key = "110-34-a-dev-pass-receives-relevant-team-memory-feedback-before-it-starts-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 35
@@ -418,7 +418,7 @@ covers = ["MARSHL-CAP-289", "MARSHL-REQ-236"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-35-a-review-pass-sees-the-same-feedback-the-dev-pass-saw-sits-behind-a-kill-switch"
+ledger_key = "110-35-a-review-pass-sees-the-same-feedback-the-dev-pass-saw-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 36
@@ -430,7 +430,7 @@ covers = ["MARSHL-CAP-290", "MARSHL-REQ-237"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-36-the-recall-injection-is-its-own-context-layer-sits-behind-a-kill-switch"
+ledger_key = "110-36-the-recall-injection-is-its-own-context-layer-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 37
@@ -442,7 +442,7 @@ covers = ["MARSHL-CAP-291", "MARSHL-REQ-238"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "110-37-a-recall-miss-or-failure-injects-nothing-sits-behind-a-kill-switch"
+ledger_key = "110-37-a-recall-miss-or-failure-injects-nothing-sits-behind-a-kill-switch"
 
 [[entry]]
 id = 38
@@ -454,4 +454,4 @@ covers = []
 after = ["110.1"]
 hitl = false
 risk = "low"
-v6_key = "110-38-the-retrofit-kill-switches-retire-on-their-cleanup-date"
+ledger_key = "110-38-the-retrofit-kill-switches-retire-on-their-cleanup-date"

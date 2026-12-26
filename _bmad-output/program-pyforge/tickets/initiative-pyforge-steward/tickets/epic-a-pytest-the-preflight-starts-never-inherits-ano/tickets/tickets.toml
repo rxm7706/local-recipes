@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "90-1-a-pytest-the-preflight-starts-never-inherits-another-run-s-basetemp"
+ledger_key = "90-1-a-pytest-the-preflight-starts-never-inherits-another-run-s-basetemp"

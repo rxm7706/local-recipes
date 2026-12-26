@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-17", "DOCTOR-CAP-84"]
 after = ["79.1", "80.1"]
 hitl = false
 risk = "low"
-v6_key = "81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected"
+ledger_key = "81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected"

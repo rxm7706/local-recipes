@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-bmad-eval-quality-builds-a-__win-variant"
+ledger_key = "14-1-bmad-eval-quality-builds-a-__win-variant"

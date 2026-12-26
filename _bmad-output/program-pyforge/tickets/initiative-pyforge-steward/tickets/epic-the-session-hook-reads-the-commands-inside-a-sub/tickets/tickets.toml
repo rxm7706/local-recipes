@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "139-1-the-session-hook-reads-the-commands-inside-a-substitution"
+ledger_key = "139-1-the-session-hook-reads-the-commands-inside-a-substitution"

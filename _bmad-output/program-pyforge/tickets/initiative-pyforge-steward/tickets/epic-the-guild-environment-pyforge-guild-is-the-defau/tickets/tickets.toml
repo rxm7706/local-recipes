@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-1-the-pyforge-guild-feature-and-environment-exist-and-the-guild-tasks-live-in-it"
+ledger_key = "63-1-the-pyforge-guild-feature-and-environment-exist-and-the-guild-tasks-live-in-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-5"]
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-2-every-agent-surface-names-pyforge-guild-as-the-session-default"
+ledger_key = "63-2-every-agent-surface-names-pyforge-guild-as-the-session-default"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-5"]
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted"
+ledger_key = "63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-5"]
 after = ["63.1", "63.3"]
 hitl = false
 risk = "low"
-v6_key = "63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point"
+ledger_key = "63-4-steward-session-check-one-verdict-for-the-session-preconditions-run-from-every-entry-point"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["63.1"]
 hitl = false
 risk = "low"
-v6_key = "63-5-pyforge-foundry-full-the-fleet-s-whole-dependency-closure-is-one-locked-artifact"
+ledger_key = "63-5-pyforge-foundry-full-the-fleet-s-whole-dependency-closure-is-one-locked-artifact"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["63.5"]
 hitl = false
 risk = "low"
-v6_key = "63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime"
+ledger_key = "63-6-no-station-code-assumes-the-local-recipes-environment-at-runtime"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-152"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir"
+ledger_key = "63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs"
+ledger_key = "63-8-marp-resolves-in-the-guild-env-so-deck-export-runs-where-every-agent-runs"

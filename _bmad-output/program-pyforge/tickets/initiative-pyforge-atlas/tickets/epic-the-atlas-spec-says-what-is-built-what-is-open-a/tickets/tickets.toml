@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-7", "ATLAS-CAP-18", "ATLAS-CAP-19", "ATLAS-CAP-21", "ATLAS-
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-1-each-atlas-capability-s-marker-says-what-is-built-open-or-retired"
+ledger_key = "46-1-each-atlas-capability-s-marker-says-what-is-built-open-or-retired"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["ATLAS-CAP-1", "ATLAS-CAP-35", "ATLAS-CAP-36", "ATLAS-CAP-43", "ATLAS-
 after = ["46.1"]
 hitl = false
 risk = "low"
-v6_key = "46-2-the-atlas-capabilities-describe-the-code-that-runs"
+ledger_key = "46-2-the-atlas-capabilities-describe-the-code-that-runs"

@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-17", "STEWRD-REQ-18", "UNIFY-CAP-10", "UNIFY-CAP-8"]
 after = ["20.2"]
 hitl = false
 risk = "low"
-v6_key = "24-1-cloudevents-on-redis-broker"
+ledger_key = "24-1-cloudevents-on-redis-broker"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-REQ-19", "STEWRD-REQ-20", "UNIFY-CAP-8"]
 after = ["24.1"]
 hitl = false
 risk = "low"
-v6_key = "24-2-cascades-halt-adapters-validate"
+ledger_key = "24-2-cascades-halt-adapters-validate"

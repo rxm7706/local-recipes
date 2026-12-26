@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-the-state-layer-survives-a-second-writer"
+ledger_key = "13-1-the-state-layer-survives-a-second-writer"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["13.1"]
 hitl = false
 risk = "low"
-v6_key = "13-2-the-serverless-intermediate-decision-recorded"
+ledger_key = "13-2-the-serverless-intermediate-decision-recorded"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-37"]
 after = ["13.2"]
 hitl = false
 risk = "low"
-v6_key = "13-3-db-backed-storage-behind-the-existing-seam-with-migrations"
+ledger_key = "13-3-db-backed-storage-behind-the-existing-seam-with-migrations"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["13.3"]
 hitl = false
 risk = "low"
-v6_key = "13-4-the-webhook-endpoint-ci-calls"
+ledger_key = "13-4-the-webhook-endpoint-ci-calls"
 notes = ["needs: steward:9.1"]
 
 [[entry]]
@@ -59,7 +59,7 @@ covers = ["HERALD-CAP-39"]
 after = ["13.3"]
 hitl = false
 risk = "low"
-v6_key = "13-5-the-scheduler-enforces-what-was-displayed"
+ledger_key = "13-5-the-scheduler-enforces-what-was-displayed"
 
 [[entry]]
 id = 6
@@ -71,4 +71,4 @@ covers = []
 after = ["13.4", "13.5"]
 hitl = false
 risk = "low"
-v6_key = "13-6-a-ship-records-itself-end-to-end"
+ledger_key = "13-6-a-ship-records-itself-end-to-end"

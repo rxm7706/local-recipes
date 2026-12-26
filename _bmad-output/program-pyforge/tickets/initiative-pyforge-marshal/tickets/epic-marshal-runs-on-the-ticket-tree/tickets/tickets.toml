@@ -10,7 +10,7 @@ covers = ["CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-16", "CORE-CAP-17", "CORE-CAP-6
 after = []
 hitl = false
 risk = "low"
-v6_key = "139-1-one-resolver-and-one-reader-for-the-planning-store-in-pyforge-core"
+ledger_key = "139-1-one-resolver-and-one-reader-for-the-planning-store-in-pyforge-core"
 notes = ["needs: steward:164.2", "needs: steward:164.3"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["MARSHL-CAP-159", "MARSHL-CAP-160", "MARSHL-CAP-161", "MARSHL-CAP-162"
 after = ["139.1", "139.3", "139.4"]
 hitl = false
 risk = "low"
-v6_key = "139-2-factory-dispatch-and-drain-run-one-ticket-on-the-v7-build-contract"
+ledger_key = "139-2-factory-dispatch-and-drain-run-one-ticket-on-the-v7-build-contract"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = ["MARSHL-REQ-265", "TEST-CAP-3", "TEST-CAP-6", "TEST-CAP-7", "TEST-CAP-
 after = ["139.1"]
 hitl = false
 risk = "low"
-v6_key = "139-3-the-testing-kit-builds-a-ticket-tree-a-test-can-read"
+ledger_key = "139-3-the-testing-kit-builds-a-ticket-tree-a-test-can-read"
 
 [[entry]]
 id = 4
@@ -47,7 +47,7 @@ covers = ["MARSHL-CAP-187", "MARSHL-CAP-274", "MARSHL-CAP-307", "MARSHL-REQ-257"
 after = ["139.1", "139.3"]
 hitl = false
 risk = "low"
-v6_key = "139-4-the-story-feed-and-the-story-key-come-from-the-ticket-tree"
+ledger_key = "139-4-the-story-feed-and-the-story-key-come-from-the-ticket-tree"
 
 [[entry]]
 id = 5
@@ -59,7 +59,7 @@ covers = ["MARSHL-CAP-152", "MARSHL-CAP-187", "MARSHL-CAP-308", "MARSHL-REQ-258"
 after = ["139.4"]
 hitl = false
 risk = "low"
-v6_key = "139-5-a-dependency-on-another-station-s-story-holds-a-ticket-back"
+ledger_key = "139-5-a-dependency-on-another-station-s-story-holds-a-ticket-back"
 notes = ["needs: steward:164.3"]
 
 [[entry]]
@@ -72,7 +72,7 @@ covers = ["MARSHL-CAP-162", "MARSHL-CAP-213", "MARSHL-CAP-229", "MARSHL-CAP-230"
 after = ["139.2"]
 hitl = false
 risk = "low"
-v6_key = "139-6-a-landing-marks-the-plan-done-and-reads-no-feed-or-ledger"
+ledger_key = "139-6-a-landing-marks-the-plan-done-and-reads-no-feed-or-ledger"
 
 [[entry]]
 id = 8
@@ -84,7 +84,7 @@ covers = ["MARSHL-CAP-6", "MARSHL-CAP-7", "MARSHL-CAP-189", "MARSHL-CAP-190", "M
 after = ["139.1"]
 hitl = false
 risk = "low"
-v6_key = "139-8-the-station-policy-lives-in-the-initiative-folder"
+ledger_key = "139-8-the-station-policy-lives-in-the-initiative-folder"
 notes = ["needs: steward:164.3", "needs: steward:164.9", "needs: steward:164.10"]
 
 [[entry]]
@@ -97,7 +97,7 @@ covers = ["MARSHL-CAP-169", "MARSHL-CAP-310", "MARSHL-CAP-177", "MARSHL-CAP-220"
 after = ["139.2"]
 hitl = false
 risk = "low"
-v6_key = "139-9-marshal-s-build-session-rules-are-overrides-and-gates"
+ledger_key = "139-9-marshal-s-build-session-rules-are-overrides-and-gates"
 notes = ["needs: steward:164.2"]
 
 [[entry]]
@@ -110,7 +110,7 @@ covers = ["MARSHL-CAP-159", "MARSHL-CAP-273", "MARSHL-CAP-311", "MARSHL-REQ-261"
 after = ["139.1"]
 hitl = false
 risk = "low"
-v6_key = "139-10-a-dispatch-worktree-is-its-own-project-root"
+ledger_key = "139-10-a-dispatch-worktree-is-its-own-project-root"
 notes = ["needs: steward:164.2"]
 
 [[entry]]
@@ -123,7 +123,7 @@ covers = ["MARSHL-CAP-37", "MARSHL-CAP-160", "MARSHL-CAP-252", "MARSHL-CAP-312",
 after = ["139.2"]
 hitl = false
 risk = "low"
-v6_key = "139-11-one-table-maps-every-ticket-status-built-among-them"
+ledger_key = "139-11-one-table-maps-every-ticket-status-built-among-them"
 
 [[entry]]
 id = 12
@@ -135,7 +135,7 @@ covers = ["MARSHL-CAP-298", "MARSHL-CAP-299", "MARSHL-CAP-300", "MARSHL-CAP-301"
 after = ["139.1", "139.3"]
 hitl = false
 risk = "low"
-v6_key = "139-12-the-challenge-stages-read-the-ticket-tree"
+ledger_key = "139-12-the-challenge-stages-read-the-ticket-tree"
 notes = ["needs: steward:164.4", "needs: steward:164.9", "needs: steward:164.10"]
 
 [[entry]]
@@ -148,7 +148,7 @@ covers = ["MARSHL-CAP-174", "MARSHL-CAP-178", "MARSHL-CAP-179", "MARSHL-CAP-192"
 after = ["139.1", "139.9"]
 hitl = false
 risk = "low"
-v6_key = "139-13-the-context-layer-reads-the-ticket-tree"
+ledger_key = "139-13-the-context-layer-reads-the-ticket-tree"
 
 [[entry]]
 id = 14
@@ -160,7 +160,7 @@ covers = ["MARSHL-CAP-60", "MARSHL-CAP-80", "MARSHL-CAP-81", "MARSHL-CAP-83", "M
 after = ["139.1", "139.3", "139.11"]
 hitl = false
 risk = "low"
-v6_key = "139-14-the-fleet-scan-reads-the-ticket-tree-and-dates-the-chain-s-stages-from-it"
+ledger_key = "139-14-the-fleet-scan-reads-the-ticket-tree-and-dates-the-chain-s-stages-from-it"
 notes = ["needs: steward:164.3"]
 
 [[entry]]
@@ -173,7 +173,7 @@ covers = ["MARSHL-CAP-39", "MARSHL-CAP-41", "MARSHL-CAP-42"]
 after = ["139.1", "139.8"]
 hitl = false
 risk = "low"
-v6_key = "139-15-the-drift-check-and-the-sync-runbook-follow-the-store"
+ledger_key = "139-15-the-drift-check-and-the-sync-runbook-follow-the-store"
 notes = ["needs: steward:164.9"]
 
 [[entry]]
@@ -186,7 +186,7 @@ covers = ["MARSHL-REQ-151", "TEST-CAP-2", "TEST-CAP-5"]
 after = ["139.1", "139.3"]
 hitl = false
 risk = "low"
-v6_key = "139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts"
+ledger_key = "139-16-the-test-matrix-reads-the-initiative-and-runs-from-scripts"
 notes = ["needs: steward:164.2"]
 
 [[entry]]
@@ -199,7 +199,7 @@ covers = ["MARSHL-CAP-5", "MARSHL-CAP-60", "MARSHL-CAP-154", "MARSHL-CAP-155", "
 after = ["139.4", "139.11"]
 hitl = false
 risk = "low"
-v6_key = "139-18-fleet-picture-watch-and-status-read-the-ticket-tree"
+ledger_key = "139-18-fleet-picture-watch-and-status-read-the-ticket-tree"
 
 [[entry]]
 id = 19
@@ -211,7 +211,7 @@ covers = ["MARSHL-CAP-112"]
 after = ["139.1"]
 hitl = false
 risk = "low"
-v6_key = "139-19-the-citation-check-and-the-governance-check-resolve-ids-and-names-after-the-fold"
+ledger_key = "139-19-the-citation-check-and-the-governance-check-resolve-ids-and-names-after-the-fold"
 notes = ["needs: steward:164.4", "needs: steward:164.1", "needs: steward:164.9"]
 
 [[entry]]
@@ -224,7 +224,7 @@ covers = ["MARSHL-CAP-6", "MARSHL-REQ-70", "MARSHL-REQ-71"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "139-21-marshal-s-skill-projection-takes-agents-skills-as-the-real-tree"
+ledger_key = "139-21-marshal-s-skill-projection-takes-agents-skills-as-the-real-tree"
 notes = ["needs: steward:164.9", "needs: steward:164.11"]
 
 [[entry]]
@@ -237,7 +237,7 @@ covers = ["MARSHL-CAP-102", "MARSHL-CAP-103", "MARSHL-CAP-104", "MARSHL-CAP-105"
 after = ["139.6"]
 hitl = false
 risk = "low"
-v6_key = "139-22-marshal-planning-chain-regenerate-refuses-by-name-on-the-ticket-tree"
+ledger_key = "139-22-marshal-planning-chain-regenerate-refuses-by-name-on-the-ticket-tree"
 notes = ["needs: steward:164.1", "needs: steward:164.3"]
 
 [[entry]]
@@ -250,7 +250,7 @@ covers = ["CORE-CAP-17", "MARSHL-REQ-265", "TEST-CAP-8"]
 after = ["139.3"]
 hitl = false
 risk = "low"
-v6_key = "139-23-the-kit-s-ticket-tree-builder-writes-what-a-reader-s-fixture-needs"
+ledger_key = "139-23-the-kit-s-ticket-tree-builder-writes-what-a-reader-s-fixture-needs"
 
 [[entry]]
 id = 20
@@ -262,7 +262,7 @@ covers = ["MARSHL-CAP-157", "MARSHL-CAP-159", "MARSHL-CAP-229", "MARSHL-CAP-307"
 after = ["139.1", "139.2", "139.3", "139.4", "139.5", "139.6", "139.8", "139.9", "139.10", "139.11", "139.12", "139.13", "139.14", "139.15", "139.16", "139.18", "139.19", "139.21", "139.22"]
 hitl = false
 risk = "low"
-v6_key = "139-20-marshal-s-skill-and-persona-read-v7"
+ledger_key = "139-20-marshal-s-skill-and-persona-read-v7"
 notes = ["needs: steward:164.2", "needs: steward:164.7", "needs: steward:164.9", "needs: steward:165.4"]
 
 [[entry]]

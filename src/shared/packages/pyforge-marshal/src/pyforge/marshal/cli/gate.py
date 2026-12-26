@@ -580,7 +580,7 @@ def _read_ticket_file(path: Path | None) -> str | None:
 def _story_texts(root: Path, project_slug: str, story_arg: str, story_key: StoryKey) -> tuple[str | None, str | None]:
     """``(plan text, declaring text)`` for ``--story`` (marshal Story 139.29, MARSHL-CAP-310).
 
-    On the ticket tree ``story_arg`` names a ticket of the station's initiative by its ``v6_key`` or any form of its
+    On the ticket tree ``story_arg`` names a ticket of the station's initiative by its ``ledger_key`` or any form of its
     reference, resolved as ``factory dispatch`` resolves it (``dispatch_core.ticket_row``): the plan text is the ticket's plan (its ``risk`` and its ``## Verification``), and
     the declaring text is the file the launch reads the ``surface`` in (``ticket_declaring_file``: the story file,
     else the plan). A ticket with no plan yet has no plan text, and a reference that names no ticket has neither. A

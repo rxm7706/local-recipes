@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "128-1-the-platform-suite-and-its-checks-run-on-a-macos-laptop"
+ledger_key = "128-1-the-platform-suite-and-its-checks-run-on-a-macos-laptop"

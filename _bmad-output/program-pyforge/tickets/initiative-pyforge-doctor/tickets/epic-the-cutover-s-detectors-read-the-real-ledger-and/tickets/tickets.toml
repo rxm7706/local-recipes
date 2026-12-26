@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-94", "DOCTOR-REQ-25"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-1-frozen-path-changed-reads-the-ledger-s-rebuilding-rows-not-a-manifest-that-never-existed"
+ledger_key = "56-1-frozen-path-changed-reads-the-ledger-s-rebuilding-rows-not-a-manifest-that-never-existed"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-95", "CAPBLT-CAP-2", "DOCTOR-REQ-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-2-capability-ledger-judges-every-v1-row-by-its-spec-heading-its-mode-and-its-expiry-clock"
+ledger_key = "56-2-capability-ledger-judges-every-v1-row-by-its-spec-heading-its-mode-and-its-expiry-clock"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-CAP-93", "DOCTOR-REQ-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-3-the-aggregate-reads-a-source-that-measured-nothing-as-unmeasured-never-pass"
+ledger_key = "56-3-the-aggregate-reads-a-source-that-measured-nothing-as-unmeasured-never-pass"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["DOCTOR-CAP-93"]
 after = ["56.1", "56.2", "56.3"]
 hitl = false
 risk = "low"
-v6_key = "56-4-a-source-that-finds-no-subject-says-so-in-one-cannot-evaluate-warning"
+ledger_key = "56-4-a-source-that-finds-no-subject-says-so-in-one-cannot-evaluate-warning"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["DOCTOR-CAP-100", "CUTOVR-CAP-8", "DOCTOR-REQ-32"]
 after = ["56.3", "56.4"]
 hitl = false
 risk = "low"
-v6_key = "56-5-a-chain-write-on-a-checkout-that-is-not-the-writer-is-a-named-finding"
+ledger_key = "56-5-a-chain-write-on-a-checkout-that-is-not-the-writer-is-a-named-finding"

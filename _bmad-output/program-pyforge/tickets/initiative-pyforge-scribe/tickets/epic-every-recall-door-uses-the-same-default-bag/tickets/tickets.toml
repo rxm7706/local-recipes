@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-21"]
 after = ["8.5"]
 hitl = false
 risk = "low"
-v6_key = "12-1-portal-and-marshal-inherit-default-recall"
+ledger_key = "12-1-portal-and-marshal-inherit-default-recall"

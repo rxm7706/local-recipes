@@ -471,7 +471,7 @@ def _load_known_story_keys(*, repo_root: Path, project_slug: str) -> frozenset[S
     subject carries no station token of its own.
 
     Marshal Story 139.6: the keys are the station's ticket references and
-    the ``v6_key`` of each, read from the ticket tree
+    the ``ledger_key`` of each, read from the ticket tree
     (``pyforge.core.ticket_tree.read_statuses``, no process). Degrades to ``frozenset()`` (no corroboration available
     -- fails CLOSED, trusting nothing from the templated shape) on a
     checkout with no ticket tree or a tree that will not read, never
@@ -484,7 +484,7 @@ def _load_known_story_keys(*, repo_root: Path, project_slug: str) -> frozenset[S
         return frozenset()
     keys: set[StoryKey] = set()
     for row in rows:
-        for raw_key in (row.ref, row.v6_key):
+        for raw_key in (row.ref, row.ledger_key):
             if not raw_key:
                 continue
             try:

@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-90"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-dependencies-are-pixi-sourced-single-authority"
+ledger_key = "16-1-dependencies-are-pixi-sourced-single-authority"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-88"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-2-startup-refuses-misconfiguration-two-stage-and-named"
+ledger_key = "16-2-startup-refuses-misconfiguration-two-stage-and-named"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-87"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-3-every-process-speaks-structlog-otel"
+ledger_key = "16-3-every-process-speaks-structlog-otel"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-89"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "16-4-policy-is-a-test-suite"
+ledger_key = "16-4-policy-is-a-test-suite"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["STEWRD-CAP-86"]
 after = ["16.2"]
 hitl = false
 risk = "low"
-v6_key = "16-5-identity-is-oidc-delegated-no-local-passwords"
+ledger_key = "16-5-identity-is-oidc-delegated-no-local-passwords"

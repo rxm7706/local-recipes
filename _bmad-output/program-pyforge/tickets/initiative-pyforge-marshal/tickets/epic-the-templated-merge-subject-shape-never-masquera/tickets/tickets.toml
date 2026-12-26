@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-a-templated-form-merge-subject-is-corroborated-against-the-querying-projects-own-tracked-ledger-not-trusted-from-text-alone"
+ledger_key = "35-1-a-templated-form-merge-subject-is-corroborated-against-the-querying-projects-own-tracked-ledger-not-trusted-from-text-alone"

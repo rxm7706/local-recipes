@@ -10,4 +10,4 @@ covers = ["WARDEN-REQ-27", "WARDEN-CAP-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-cyclonedx-sbom-emission"
+ledger_key = "4-1-cyclonedx-sbom-emission"

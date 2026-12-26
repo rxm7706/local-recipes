@@ -580,7 +580,7 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
 
     The drain reads one feed, the ticket tree, and a package-half test cannot run its script; the drain's own tests
     hand the cycle the feed ``read_station_ticket_feed`` would build. Each pair is a script row whose reference and
-    ``v6_key`` are the key, and its ``after`` the one the test's ``TICKET_ENTRIES`` file gives it; a row the feed does not close is ready to start, in story-key order. Each ready row
+    ``ledger_key`` are the key, and its ``after`` the one the test's ``TICKET_ENTRIES`` file gives it; a row the feed does not close is ready to start, in story-key order. Each ready row
     declares what the test's tracked story spec for it declares, as a ticket's story file would, or the station's
     own surface when the test wrote no spec (so the dispatch's own refusal of the missing spec is what runs); a
     closed row with a spec declares it too, so a follow-up review's surface reaches the wave (the real reader
@@ -620,7 +620,7 @@ def ledger_ticket_feed(repo_root: Path, slug: str, pairs: Iterable[tuple[str, st
         status_payload={"tickets": rows},
         next_payload={"ready_to_start": ready},
         reader_refs=tuple(str(row["ref"]) for row in rows),
-        v6_keys={str(row["ref"]): str(row["ref"]) for row in rows},
+        ledger_keys={str(row["ref"]): str(row["ref"]) for row in rows},
         declarations=declarations,
     )
 
@@ -634,7 +634,7 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
     plan and story file, and from the story's entry of the station's ``TICKET_ENTRIES`` file, which gives the
     description. ``read_statuses``, which the prose-park scan reads since marshal
     Story 139.27, answers each of the station's rows from the same two sources, under the reference the reader gives
-    (the key's canonical ``<epic>.<story>``, the key itself its ``v6_key``), as the script reads a ticket: a story
+    (the key's canonical ``<epic>.<story>``, the key itself its ``ledger_key``), as the script reads a ticket: a story
     with a tracked spec has a story file, which holds the ticket's text (the spec's, then its description, written to
     a folder of the harness's own outside the checkout), and the entry's description is not read; a story with none
     has no story file, and the entry's description is read. Only the drain's feed reads, ``find`` and
@@ -692,7 +692,7 @@ def ticket_feed_from(harness: FakeHarness) -> Iterator[None]:
                     ref=ref,
                     title=key,
                     type="story",
-                    v6_key=key,
+                    ledger_key=key,
                     status=status,
                     story=story,
                     plan=Path(str(plan)) if plan else None,

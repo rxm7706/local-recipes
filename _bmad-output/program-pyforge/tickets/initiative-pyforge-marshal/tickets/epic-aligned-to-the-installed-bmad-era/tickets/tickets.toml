@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-33"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-retired-skill-ids-are-purged-and-guarded"
+ledger_key = "25-1-retired-skill-ids-are-purged-and-guarded"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-34"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-2-bmad-loops-repo-skills-match-the-installed-package"
+ledger_key = "25-2-bmad-loops-repo-skills-match-the-installed-package"
 
 [[entry]]
 id = 4
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-36"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-4-the-0-10-0-11-policy-knobs-are-governable"
+ledger_key = "25-4-the-0-10-0-11-policy-knobs-are-governable"
 
 [[entry]]
 id = 5
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-5-marshal-speaks-the-0-11-status-vocabulary"
+ledger_key = "25-5-marshal-speaks-the-0-11-status-vocabulary"
 
 [[entry]]
 id = 6
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-38"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-6-a-hand-driven-runs-deferrals-reach-the-ledger-unaided"
+ledger_key = "25-6-a-hand-driven-runs-deferrals-reach-the-ledger-unaided"
 
 [[entry]]
 id = 7
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-7-the-factorys-living-docs-are-re-grounded-with-a-named-owner"
+ledger_key = "25-7-the-factorys-living-docs-are-re-grounded-with-a-named-owner"
 
 [[entry]]
 id = 8
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-39"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-stamped-after-the-reconcile"
+ledger_key = "25-8-the-living-factory-docs-are-re-grounded-and-the-drift-baseline-is-stamped-after-the-reconcile"
 
 [[entry]]
 id = 9
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-39"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0"
+ledger_key = "25-9-the-living-factory-docs-follow-conda-forge-expert-v8-109-0"
 
 [[entry]]
 id = 10
@@ -106,4 +106,4 @@ covers = ["MARSHL-CAP-39"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories"
+ledger_key = "25-10-the-epics-file-s-frontmatter-counts-match-its-epics-and-stories"

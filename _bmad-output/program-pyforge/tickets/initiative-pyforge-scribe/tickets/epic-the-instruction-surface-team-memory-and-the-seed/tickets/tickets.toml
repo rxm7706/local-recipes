@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them"
+ledger_key = "32-1-agents-md-states-the-writer-lock-and-the-seed-as-the-operator-ruled-them"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-2-a-test-holds-the-team-memory-index"
+ledger_key = "32-2-a-test-holds-the-team-memory-index"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["SCRIBE-CAP-35", "SCRIBE-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite"
+ledger_key = "32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite"

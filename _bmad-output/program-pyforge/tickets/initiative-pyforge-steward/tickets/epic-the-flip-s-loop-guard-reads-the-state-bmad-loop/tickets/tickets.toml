@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "132-1-cutover-flip-reads-bmad-loop-s-own-run-state"
+ledger_key = "132-1-cutover-flip-reads-bmad-loop-s-own-run-state"

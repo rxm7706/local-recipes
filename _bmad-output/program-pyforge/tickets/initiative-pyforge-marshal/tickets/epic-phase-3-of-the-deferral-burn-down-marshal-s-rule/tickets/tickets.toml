@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-1-seed-honours-recorded-skips-refuses-shared-manifest-paths-and-pins-directory-entries"
+ledger_key = "86-1-seed-honours-recorded-skips-refuses-shared-manifest-paths-and-pins-directory-entries"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["70.1"]
 hitl = false
 risk = "low"
-v6_key = "86-2-local-recipes-is-genesis-adopted-so-the-seed-adopt-oracle-goes-green"
+ledger_key = "86-2-local-recipes-is-genesis-adopted-so-the-seed-adopt-oracle-goes-green"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran"
+ledger_key = "86-3-spin-and-the-journal-clean-up-a-failed-launch-and-record-what-they-ran"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-4-status-drain-plan-and-the-ledger-publish-read-the-station-as-it-is"
+ledger_key = "86-4-status-drain-plan-and-the-ledger-publish-read-the-station-as-it-is"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-5-the-chain-tooling-sheds-its-retired-and-noisy-paths"
+ledger_key = "86-5-the-chain-tooling-sheds-its-retired-and-noisy-paths"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-6-the-test-coverage-matrices-are-regenerated-and-their-check-blocks-drift"
+ledger_key = "86-6-the-test-coverage-matrices-are-regenerated-and-their-check-blocks-drift"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-7-the-session-close-docs-name-the-context-advisory-and-the-retired-id-guard-scans-the-planning-docs"
+ledger_key = "86-7-the-session-close-docs-name-the-context-advisory-and-the-retired-id-guard-scans-the-planning-docs"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "86-8-path-form-spec-cites-count-as-missing-and-the-retired-chain-verb-leaves-no-trace"
+ledger_key = "86-8-path-form-spec-cites-count-as-missing-and-the-retired-chain-verb-leaves-no-trace"

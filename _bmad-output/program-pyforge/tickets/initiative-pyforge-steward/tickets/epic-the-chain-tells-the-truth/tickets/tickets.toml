@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-1-the-ledger-syncer-guards-blocked-and-missing-keys"
+ledger_key = "48-1-the-ledger-syncer-guards-blocked-and-missing-keys"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-2-r-18-sizing-rewrite"
+ledger_key = "48-2-r-18-sizing-rewrite"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-3-r-19-network-baseline"
+ledger_key = "48-3-r-19-network-baseline"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-4-r-20-secrets-profile"
+ledger_key = "48-4-r-20-secrets-profile"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-5-r-21-observability-contract"
+ledger_key = "48-5-r-21-observability-contract"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-6-r-22-live-browser-streaming-or-the-pillar-deleted"
+ledger_key = "48-6-r-22-live-browser-streaming-or-the-pillar-deleted"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-7-the-cap-axis-namespace-pass"
+ledger_key = "48-7-the-cap-axis-namespace-pass"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-8-the-single-spec-merge"
+ledger_key = "48-8-the-single-spec-merge"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = []
 after = ["48.4"]
 hitl = false
 risk = "low"
-v6_key = "48-9-oidc-default-profile-keycloak-in-cluster-byo-seam-kept"
+ledger_key = "48-9-oidc-default-profile-keycloak-in-cluster-byo-seam-kept"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-10-the-one-container-guild-proves-itself-at-build-time-ci-builds-the-root-containerfile"
+ledger_key = "48-10-the-one-container-guild-proves-itself-at-build-time-ci-builds-the-root-containerfile"
 
 [[entry]]
 id = 11
@@ -130,4 +130,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-11-the-platform-image-can-import-the-warden-engine-it-calls"
+ledger_key = "48-11-the-platform-image-can-import-the-warden-engine-it-calls"

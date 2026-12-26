@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-1-cli-runbooks-troubleshooting"
+ledger_key = "12-1-cli-runbooks-troubleshooting"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-2-web-surface-ux-guide"
+ledger_key = "12-2-web-surface-ux-guide"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-3-operator-runbook"
+ledger_key = "12-3-operator-runbook"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-4-automation-troubleshooting-guide"
+ledger_key = "12-4-automation-troubleshooting-guide"

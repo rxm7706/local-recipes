@@ -4,7 +4,7 @@ read a plan's status.
 Each case is a tiny repository whose planning store the testing kit writes (marshal Story 139.3): a plan's status is
 its frontmatter, ``built`` comes before ``done`` and is never ``done`` (operator ruling 2026-12-07 (aw)), ``dropped``
 is terminal and asks no landing evidence (ruling (af)), and a merge that names another key a Story was landed under
-resolves through the entry's ``v6_key``.
+resolves through the entry's ``ledger_key``.
 """
 
 from __future__ import annotations
@@ -55,17 +55,19 @@ def _commit(repo: Path, message: str) -> str:
 
 
 def _store(
-    repo: Path, statuses: dict[str, str], *, epic: int = 5, v6_keys: dict[str, str] | None = None
+    repo: Path, statuses: dict[str, str], *, epic: int = 5, ledger_keys: dict[str, str] | None = None
 ) -> kit.BuiltStore:
     """Doctor's initiative with one epic whose entries are ``statuses`` (an entry id to its plan's status), each
-    entry's ``v6_key`` ``<epic>-<id>-story-<id>`` unless ``v6_keys`` names another; and the guild's, empty."""
-    v6_keys = v6_keys or {}
+    entry's ``ledger_key`` ``<epic>-<id>-story-<id>`` unless ``ledger_keys`` names another; and the guild's, empty."""
+    ledger_keys = ledger_keys or {}
     entries = tuple(
         kit.Entry(
             id=int(number),
             title=f"Story {number}",
-            v6_key=v6_keys.get(number, f"{epic}-{number}-story-{number}"),
-            plan=kit.Plan(status=status, frontmatter={"story": v6_keys.get(number, f"{epic}-{number}-story-{number}")}),
+            ledger_key=ledger_keys.get(number, f"{epic}-{number}-story-{number}"),
+            plan=kit.Plan(
+                status=status, frontmatter={"story": ledger_keys.get(number, f"{epic}-{number}-story-{number}")}
+            ),
         )
         for number, status in statuses.items()
     )
@@ -175,7 +177,7 @@ def test_a_plan_key_is_its_story_else_its_epic_and_ticket_else_its_path(
 def _epic_row_plans(tmp_path: Path) -> tuple[Path, kit.BuiltStore]:
     """Two plans, one keyed `epic-9` (a roll-up key; no plan of the store carries one) and one story, both done."""
     repo = _repo(tmp_path)
-    built = _store(repo, {"1": "done", "2": "done"}, epic=9, v6_keys={"1": "epic-9", "2": "9-1-first"})
+    built = _store(repo, {"1": "done", "2": "done"}, epic=9, ledger_keys={"1": "epic-9", "2": "9-1-first"})
     return repo, built
 
 
@@ -233,10 +235,10 @@ def test_a_merge_naming_a_story_whose_plan_reads_dropped_is_not_landed_but_unpro
     assert [(f.check, f.status) for f in findings] == [("ledger-direction", DoctorStatus.OK)]
 
 
-def test_a_merge_naming_the_entrys_other_key_resolves_through_v6_key(tmp_path: Path) -> None:
+def test_a_merge_naming_the_entrys_other_key_resolves_through_ledger_key(tmp_path: Path) -> None:
     """The entry is ticket 9.1, its key is 5-3-..., and the merge names that key."""
     repo = _repo(tmp_path)
-    _store(repo, {"1": "done"}, epic=9, v6_keys={"1": "5-3-an-old-title"})
+    _store(repo, {"1": "done"}, epic=9, ledger_keys={"1": "5-3-an-old-title"})
     _commit(repo, "the plan")
     _commit(repo, "Merge pyforge-doctor/5-3-an-old-title into main")
     findings = ledger.gather_direction(repo)
@@ -334,8 +336,8 @@ def test_a_status_comment_that_names_a_done_epic_as_backlog_is_the_warn(tmp_path
                         id=5,
                         title="Epic 5",
                         entries=(
-                            kit.Entry(id=1, title="Story 1", v6_key="5-1-story-1", plan=kit.Plan(status="done")),
-                            kit.Entry(id=2, title="Story 2", v6_key="5-2-story-2", plan=kit.Plan(status="done")),
+                            kit.Entry(id=1, title="Story 1", ledger_key="5-1-story-1", plan=kit.Plan(status="done")),
+                            kit.Entry(id=2, title="Story 2", ledger_key="5-2-story-2", plan=kit.Plan(status="done")),
                         ),
                     ),
                 ),

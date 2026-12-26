@@ -10,4 +10,4 @@ covers = ["MASON-CAP-24"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-1-the-atlas-reads-the-conda-forge-bot-s-split-graph-repos"
+ledger_key = "34-1-the-atlas-reads-the-conda-forge-bot-s-split-graph-repos"

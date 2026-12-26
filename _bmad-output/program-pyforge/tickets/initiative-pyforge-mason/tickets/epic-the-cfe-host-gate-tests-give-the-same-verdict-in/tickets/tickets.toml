@@ -10,4 +10,4 @@ covers = ["MASON-CAP-34", "MASON-REQ-56"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "24-1-cfe-s-host-gate-tests-pass-in-any-developer-shell"
+ledger_key = "24-1-cfe-s-host-gate-tests-pass-in-any-developer-shell"

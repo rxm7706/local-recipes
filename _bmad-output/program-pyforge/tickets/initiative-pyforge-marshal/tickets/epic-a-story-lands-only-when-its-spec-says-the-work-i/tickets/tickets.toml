@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-169"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "89-1-a-re-dispatch-never-lands-a-story-whose-review-failed"
+ledger_key = "89-1-a-re-dispatch-never-lands-a-story-whose-review-failed"

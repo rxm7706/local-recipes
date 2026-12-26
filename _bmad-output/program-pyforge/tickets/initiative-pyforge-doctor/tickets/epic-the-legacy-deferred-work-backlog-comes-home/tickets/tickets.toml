@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-1-the-parser-reads-every-legacy-tier-3-shape"
+ledger_key = "8-1-the-parser-reads-every-legacy-tier-3-shape"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-2-minting-picks-the-next-free-suffix-per-station-convention"
+ledger_key = "8-2-minting-picks-the-next-free-suffix-per-station-convention"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["8.2"]
 hitl = false
 risk = "low"
-v6_key = "8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision"
+ledger_key = "8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["8.3"]
 hitl = false
 risk = "low"
-v6_key = "8-4-the-baseline-re-stamps-so-a-second-run-is-a-no-op"
+ledger_key = "8-4-the-baseline-re-stamps-so-a-second-run-is-a-no-op"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-5-the-detector-recognizes-content-that-already-reached-the-ledger-by-another-path"
+ledger_key = "8-5-the-detector-recognizes-content-that-already-reached-the-ledger-by-another-path"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["8.4", "8.5"]
 hitl = false
 risk = "low"
-v6_key = "8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced"
+ledger_key = "8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = []
 after = ["8.6"]
 hitl = false
 risk = "low"
-v6_key = "8-7-the-promoter-learns-to-copy-already-identified-but-untracked-entries-too"
+ledger_key = "8-7-the-promoter-learns-to-copy-already-identified-but-untracked-entries-too"

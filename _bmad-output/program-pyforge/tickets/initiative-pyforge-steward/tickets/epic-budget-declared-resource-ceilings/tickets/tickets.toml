@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-a-ceiling-can-be-declared-machine-readably"
+ledger_key = "4-1-a-ceiling-can-be-declared-machine-readably"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-2-the-declared-ceiling-is-one-command-away"
+ledger_key = "4-2-the-declared-ceiling-is-one-command-away"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-REQ-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-3-asking-am-i-under-budget-never-lies"
+ledger_key = "4-3-asking-am-i-under-budget-never-lies"

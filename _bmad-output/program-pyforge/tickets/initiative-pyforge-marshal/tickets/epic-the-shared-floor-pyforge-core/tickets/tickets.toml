@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-179"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-the-leaf-exists-and-is-provably-a-leaf"
+ledger_key = "14-1-the-leaf-exists-and-is-provably-a-leaf"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-180", "CORE-CAP-2"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-2-atomic-write-has-one-implementation"
+ledger_key = "14-2-atomic-write-has-one-implementation"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-181", "MARSHL-REQ-182", "MARSHL-REQ-183", "CORE-CAP-3", "C
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-3-one-lattice-one-envelope-one-exception-root"
+ledger_key = "14-3-one-lattice-one-envelope-one-exception-root"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["MARSHL-REQ-184", "MARSHL-REQ-185"]
 after = ["14.2", "14.3"]
 hitl = false
 risk = "low"
-v6_key = "14-4-the-subprocess-seam-is-reconciled-and-sole-ownership-is-gated"
+ledger_key = "14-4-the-subprocess-seam-is-reconciled-and-sole-ownership-is-gated"

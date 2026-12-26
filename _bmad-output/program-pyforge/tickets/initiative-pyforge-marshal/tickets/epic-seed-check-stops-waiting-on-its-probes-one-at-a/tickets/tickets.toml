@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-13", "MARSHL-REQ-117"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "99-1-seed-check-probes-its-tools-at-once-and-says-when-a-probe-timed-out"
+ledger_key = "99-1-seed-check-probes-its-tools-at-once-and-says-when-a-probe-timed-out"

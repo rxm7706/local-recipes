@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-153"]
 after = ["148.1", "148.3"]
 hitl = false
 risk = "low"
-v6_key = "149-1-the-station-packages-build-on-the-declared-python-and-the-lock-holds-no-other"
+ledger_key = "149-1-the-station-packages-build-on-the-declared-python-and-the-lock-holds-no-other"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-153"]
 after = ["149.1"]
 hitl = false
 risk = "low"
-v6_key = "149-2-nodejs-is-declared-once-and-every-environment-that-carries-it-locks-that-version"
+ledger_key = "149-2-nodejs-is-declared-once-and-every-environment-that-carries-it-locks-that-version"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-153"]
 after = ["148.2"]
 hitl = false
 risk = "low"
-v6_key = "149-3-every-environment-that-carries-pixi-locks-the-requires-pixi-version"
+ledger_key = "149-3-every-environment-that-carries-pixi-locks-the-requires-pixi-version"

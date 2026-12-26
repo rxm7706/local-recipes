@@ -10,4 +10,4 @@ covers = ["MARSHL-REQ-78"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "133-1-the-policy-rule-names-the-four-layers-the-code-folds"
+ledger_key = "133-1-the-policy-rule-names-the-four-layers-the-code-folds"

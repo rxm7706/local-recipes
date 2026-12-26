@@ -10,4 +10,4 @@ covers = ["TEST-CAP-2"]
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-parts"
+ledger_key = "127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-parts"

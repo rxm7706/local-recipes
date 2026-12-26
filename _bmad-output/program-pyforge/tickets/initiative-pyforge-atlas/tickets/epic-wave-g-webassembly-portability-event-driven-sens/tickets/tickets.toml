@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm"
+ledger_key = "8-1-compile-the-intelligence-layer-to-pyodide-duckdb-wasm"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-17"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-2-emit-parquet-artifacts-to-a-static-web-host"
+ledger_key = "8-2-emit-parquet-artifacts-to-a-static-web-host"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["ATLAS-REQ-6", "ATLAS-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-3-implement-dagster-sensors-for-near-real-time-ingestion"
+ledger_key = "8-3-implement-dagster-sensors-for-near-real-time-ingestion"

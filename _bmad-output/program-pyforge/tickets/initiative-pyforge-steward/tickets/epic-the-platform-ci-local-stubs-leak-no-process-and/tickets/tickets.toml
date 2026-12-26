@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-152"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "101-1-the-platform-ci-local-stubs-leak-no-process-and-the-holder-scan-takes-seconds"
+ledger_key = "101-1-the-platform-ci-local-stubs-leak-no-process-and-the-holder-scan-takes-seconds"

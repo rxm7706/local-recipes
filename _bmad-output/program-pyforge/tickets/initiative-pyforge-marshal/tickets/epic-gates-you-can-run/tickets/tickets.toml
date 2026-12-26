@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-42", "MARSHL-REQ-43", "MARSHL-REQ-44"]
 after = ["1.1", "1.3"]
 hitl = false
 risk = "low"
-v6_key = "2-1-standalone-verify-command-runner-project-scoped"
+ledger_key = "2-1-standalone-verify-command-runner-project-scoped"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-49"]
 after = ["2.1"]
 hitl = false
 risk = "low"
-v6_key = "2-2-verdict-aggregation-that-never-false-greens"
+ledger_key = "2-2-verdict-aggregation-that-never-false-greens"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-45"]
 after = ["1.2", "2.2", "3.2"]
 hitl = false
 risk = "low"
-v6_key = "2-3-frozen-surface-scope-check-narrowing-only"
+ledger_key = "2-3-frozen-surface-scope-check-narrowing-only"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-46"]
 after = ["2.2"]
 hitl = false
 risk = "low"
-v6_key = "2-4-doc-only-story-classification"
+ledger_key = "2-4-doc-only-story-classification"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-47"]
 after = ["1.3", "2.2"]
 hitl = false
 risk = "low"
-v6_key = "2-5-gate-mode-ladder-with-autonomy-labels"
+ledger_key = "2-5-gate-mode-ladder-with-autonomy-labels"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-48"]
 after = ["2.2"]
 hitl = false
 risk = "low"
-v6_key = "2-6-gate-evidence-record-with-redaction-at-egress"
+ledger_key = "2-6-gate-evidence-record-with-redaction-at-egress"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-REQ-51", "MARSHL-CAP-99"]
 after = ["2.1"]
 hitl = false
 risk = "low"
-v6_key = "2-7-a-gate-binds-to-the-specs-success-signal"
+ledger_key = "2-7-a-gate-binds-to-the-specs-success-signal"
 notes = []
 
 [[entry]]
@@ -95,4 +95,4 @@ covers = ["MARSHL-REQ-35"]
 after = ["2.4"]
 hitl = false
 risk = "low"
-v6_key = "2-8-a-low-risk-storys-review-runs-lighter-never-absent"
+ledger_key = "2-8-a-low-risk-storys-review-runs-lighter-never-absent"

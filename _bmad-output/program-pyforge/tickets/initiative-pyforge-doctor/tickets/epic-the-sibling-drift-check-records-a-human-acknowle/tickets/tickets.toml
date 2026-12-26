@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-82"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-a-per-dream-acknowledgement-silences-exactly-one-sibling-hash-and-the-sibling-coordinates-are-current"
+ledger_key = "29-1-a-per-dream-acknowledgement-silences-exactly-one-sibling-hash-and-the-sibling-coordinates-are-current"

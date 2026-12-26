@@ -2271,7 +2271,7 @@ def test_the_prose_park_scan_reads_the_reader_s_row_and_runs_no_find(tmp_path: P
         no_surface=(),
         declarations={},
         deps_graph={},
-        v6_keys={},
+        ledger_keys={},
         findings=(),
     )
     cycle = dispatch_cli.StationCyclePlan(
@@ -2312,7 +2312,7 @@ def test_the_prose_park_scan_finds_a_parked_ticket_by_any_spelling_of_its_key(tm
         no_surface=(),
         declarations={},
         deps_graph={},
-        v6_keys={},
+        ledger_keys={},
         findings=(),
     )
     cycle = dispatch_cli.StationCyclePlan(

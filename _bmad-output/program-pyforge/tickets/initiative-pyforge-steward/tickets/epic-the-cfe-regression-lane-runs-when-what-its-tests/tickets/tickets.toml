@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "104-1-cfe-regression-net-runs-when-a-script-its-tests-load-changes"
+ledger_key = "104-1-cfe-regression-net-runs-when-a-script-its-tests-load-changes"

@@ -83,9 +83,11 @@ class RecordingHarness(FakeBuildHarness):
 
 def _store(root: Path, *, second_after_first: bool = True) -> kit.BuiltStore:
     entries = [
-        kit.Entry(1, "Ready one", v6_key="7-1-ready-one", story=_SURFACE),
-        kit.Entry(2, "After the first", after=[1] if second_after_first else [], v6_key="7-2-after", story=_SURFACE),
-        kit.Entry(3, "No surface declared", v6_key="7-3-no-surface", story={"difficulty": "low"}),
+        kit.Entry(1, "Ready one", ledger_key="7-1-ready-one", story=_SURFACE),
+        kit.Entry(
+            2, "After the first", after=[1] if second_after_first else [], ledger_key="7-2-after", story=_SURFACE
+        ),
+        kit.Entry(3, "No surface declared", ledger_key="7-3-no-surface", story={"difficulty": "low"}),
     ]
     built = kit.build_store(
         root, [kit.Initiative("marshal"), kit.Initiative(_STEWARD, [kit.Epic(7, "Steward", entries)])]
@@ -474,7 +476,7 @@ def test_the_drain_plan_reads_a_ticket_as_dispatch_does_and_binds_its_verificati
     monkeypatch.setattr(dispatch_cli, "dispatch_once", _forbidden)
     monkeypatch.setattr(dispatch_cli, "_journal_dispatch_wave", _forbidden)
     verification = "## Verification\n\n**Commands:**\n\n- `no-policy-runs-this-command`\n"
-    entry = kit.Entry(1, "Planned one", v6_key="7-1-planned-one", story=_SURFACE, plan=kit.Plan(body=verification))
+    entry = kit.Entry(1, "Planned one", ledger_key="7-1-planned-one", story=_SURFACE, plan=kit.Plan(body=verification))
     kit.build_store(root, [kit.Initiative("marshal"), kit.Initiative(_STEWARD, [kit.Epic(7, "Steward", [entry])])])
     kit.install_tickets_script(root, _REPO)
     (root / "_bmad-output" / "projects" / _STEWARD).mkdir(parents=True, exist_ok=True)

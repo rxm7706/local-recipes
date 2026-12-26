@@ -589,7 +589,7 @@ Key rules:
 - The planning folder is renamed to `initiative-<slug>/`, named after `core.project_name`. One planning folder
   becomes one initiative; it asks when the inventory suggests several.
 - `epics.md`: each `## Epic N:` becomes an `[[epic]]`; each `### Story N.M:` an `[[entry]]` with `id = M` and
-  `v6_key = "N-M-<slug>"`.
+  `ledger_key = "N-M-<slug>"`.
 - A started story's file becomes `story-<slug>-plan.md`. An unstarted story's file (`backlog`, `ready-for-dev`,
   `drafted`, `contexted`) is folded into its entry by default and the file goes to `archive-v6/`.
 - Status map: `backlog` (entry only), `ready-for-dev`, `in-progress`, `review` or `in-review` to `in-review`,

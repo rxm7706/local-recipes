@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs"
+ledger_key = "77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-102"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests"
+ledger_key = "77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests"
 
 [[entry]]
 id = 3

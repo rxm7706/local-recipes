@@ -10,7 +10,7 @@ covers = ["MASON-CAP-29", "MASON-REQ-51"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-mason-s-station-skill-is-skf-compiled-exported-and-consulted-by-the-persona"
+ledger_key = "19-1-mason-s-station-skill-is-skf-compiled-exported-and-consulted-by-the-persona"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-29", "MASON-REQ-51"]
 after = ["19.1"]
 hitl = false
 risk = "low"
-v6_key = "19-2-the-package-craft-skill-teaches-mason-package-build-and-ship"
+ledger_key = "19-2-the-package-craft-skill-teaches-mason-package-build-and-ship"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-CAP-29", "MASON-REQ-51"]
 after = ["19.2"]
 hitl = false
 risk = "low"
-v6_key = "19-3-the-environment-craft-skill-teaches-mason-environment-lock-and-check"
+ledger_key = "19-3-the-environment-craft-skill-teaches-mason-environment-lock-and-check"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-CAP-29", "MASON-REQ-51", "MASON-CAP-20"]
 after = ["19.3"]
 hitl = false
 risk = "low"
-v6_key = "19-4-the-two-feedstock-campaigns-become-mason-skills"
+ledger_key = "19-4-the-two-feedstock-campaigns-become-mason-skills"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MASON-CAP-29", "MASON-REQ-51", "MASON-CAP-26"]
 after = ["19.4"]
 hitl = false
 risk = "low"
-v6_key = "19-5-the-closing-rule-2-retro-teaches-conda-forge-expert-it-is-one-of-mason-s-skills"
+ledger_key = "19-5-the-closing-rule-2-retro-teaches-conda-forge-expert-it-is-one-of-mason-s-skills"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["MASON-CAP-29", "MASON-REQ-51"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb"
+ledger_key = "19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb"

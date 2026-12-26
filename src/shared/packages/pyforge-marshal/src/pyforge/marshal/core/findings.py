@@ -749,7 +749,7 @@ numbers are not reused.
 Story 83.20 (landing finalize never promotes a Tier-3 spec no story owns)
 adds ``MRS-DEPLOY-028``: a Tier-3 spec candidate of a merged, not-yet-promoted
 story is an orphan -- its full key (the file name after ``spec-``) is the
-``v6_key`` of no ticket of the station's initiative (read on the ticket tree
+``ledger_key`` of no ticket of the station's initiative (read on the ticket tree
 since marshal Story 139.6), or a tracked spec already carries its title slug
 under another story key -- and was not promoted. It classifies
 ``Verdict.WARN``, the same "reported, never blocks" tier as

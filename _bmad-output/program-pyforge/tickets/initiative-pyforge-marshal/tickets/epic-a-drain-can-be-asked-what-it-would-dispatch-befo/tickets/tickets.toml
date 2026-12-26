@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "65-1-a-drain-plan-reports-every-refusal-it-can-decide-before-launch"
+ledger_key = "65-1-a-drain-plan-reports-every-refusal-it-can-decide-before-launch"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-274", "MARSHL-REQ-220"]
 after = ["65.1"]
 hitl = false
 risk = "low"
-v6_key = "65-2-a-story-whose-spec-cannot-bind-is-refused-before-a-session-is-spent"
+ledger_key = "65-2-a-story-whose-spec-cannot-bind-is-refused-before-a-session-is-spent"

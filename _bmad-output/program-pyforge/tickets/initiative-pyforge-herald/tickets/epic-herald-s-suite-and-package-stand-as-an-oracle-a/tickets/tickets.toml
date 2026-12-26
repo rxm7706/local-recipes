@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "52-1-herald-s-live-tree-readers-carry-the-live-tree-marker"
+ledger_key = "52-1-herald-s-live-tree-readers-carry-the-live-tree-marker"
 
 [[entry]]
 id = 2
@@ -23,4 +23,4 @@ after = []
 notes = []
 hitl = false
 risk = "low"
-v6_key = "52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14"
+ledger_key = "52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14"

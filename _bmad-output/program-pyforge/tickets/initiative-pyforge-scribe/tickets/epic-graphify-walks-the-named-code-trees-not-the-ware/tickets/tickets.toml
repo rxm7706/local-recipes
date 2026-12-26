@@ -10,4 +10,4 @@ covers = []
 after = ["8.2"]
 hitl = false
 risk = "low"
-v6_key = "15-1-graphify-target-list-joins-the-compile"
+ledger_key = "15-1-graphify-target-list-joins-the-compile"

@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-77", "MARSHL-REQ-80"]
 after = ["1.3", "1.7"]
 hitl = false
 risk = "low"
-v6_key = "6-1-profile-driven-adapter-selection-project-scoped"
+ledger_key = "6-1-profile-driven-adapter-selection-project-scoped"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-70"]
 after = ["6.1"]
 hitl = false
 risk = "low"
-v6_key = "6-2-skill-tree-projection"
+ledger_key = "6-2-skill-tree-projection"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-71"]
 after = ["6.2"]
 hitl = false
 risk = "low"
-v6_key = "6-3-projection-drift-detection-that-can-actually-fail"
+ledger_key = "6-3-projection-drift-detection-that-can-actually-fail"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-72"]
 after = ["6.1"]
 hitl = false
 risk = "low"
-v6_key = "6-4-adapter-probe-with-a-machine-scoped-record"
+ledger_key = "6-4-adapter-probe-with-a-machine-scoped-record"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-73"]
 after = ["6.2", "6.4"]
 hitl = false
 risk = "low"
-v6_key = "6-5-conformance-smoke-in-an-ephemeral-home"
+ledger_key = "6-5-conformance-smoke-in-an-ephemeral-home"
 notes = []
 
 [[entry]]
@@ -71,7 +71,7 @@ covers = ["MARSHL-REQ-74"]
 after = ["6.5"]
 hitl = false
 risk = "low"
-v6_key = "6-6-the-conformance-matrix"
+ledger_key = "6-6-the-conformance-matrix"
 
 [[entry]]
 id = 7
@@ -83,7 +83,7 @@ covers = ["MARSHL-REQ-75"]
 after = ["1.1"]
 hitl = false
 risk = "low"
-v6_key = "6-7-entry-file-family-drift-check-detect-only"
+ledger_key = "6-7-entry-file-family-drift-check-detect-only"
 
 [[entry]]
 id = 8
@@ -95,7 +95,7 @@ covers = ["MARSHL-REQ-87"]
 after = ["1.1"]
 hitl = false
 risk = "low"
-v6_key = "6-8-upstream-contribution-register"
+ledger_key = "6-8-upstream-contribution-register"
 
 [[entry]]
 id = 9
@@ -107,4 +107,4 @@ covers = ["MARSHL-REQ-5", "MARSHL-REQ-78"]
 after = ["1.7", "6.1"]
 hitl = false
 risk = "low"
-v6_key = "6-9-tool-surface-rendering-and-preflight-probe"
+ledger_key = "6-9-tool-surface-rendering-and-preflight-probe"

@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-52"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-1-every-docs-page-renders-its-body-and-its-links-resolve"
+ledger_key = "44-1-every-docs-page-renders-its-body-and-its-links-resolve"

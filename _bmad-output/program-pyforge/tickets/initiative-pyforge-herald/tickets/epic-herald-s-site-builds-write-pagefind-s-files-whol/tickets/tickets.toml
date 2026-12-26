@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["62.1"]
 hitl = false
 risk = "low"
-v6_key = "64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load"
+ledger_key = "64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load"

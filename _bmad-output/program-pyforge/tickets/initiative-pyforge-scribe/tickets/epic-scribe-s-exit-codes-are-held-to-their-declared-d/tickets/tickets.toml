@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-184"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "36-1-scribe-s-exit-codes-are-held-to-their-declared-domain"
+ledger_key = "36-1-scribe-s-exit-codes-are-held-to-their-declared-domain"

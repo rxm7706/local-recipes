@@ -5,7 +5,7 @@ A test describes the store it needs with ``Initiative``, ``Epic``, ``Entry`` and
 directory it gives with ``build_store``: the program file and its ``tickets.toml``, one initiative for each name
 given (a station's, in its short or its ``pyforge-`` form, or the guild's), each initiative's file and its
 ``tickets.toml`` of ``[[epic]]`` tables, each epic's file and its ``tickets.toml`` of ``[[entry]]`` tables (an entry
-with a chosen ``after``, ``risk``, ``notes`` and ``v6_key``), a story file for each entry that asks for one, with a
+with a chosen ``after``, ``risk``, ``notes`` and ``ledger_key``), a story file for each entry that asks for one, with a
 chosen frontmatter (``surface``, ``difficulty`` and a flag block among its keys), and a plan with a chosen ``status``
 and frontmatter. Every path comes from ``pyforge.core.planning_store``, so a change of the layout is one change of
 that resolver and of this module, never of a station's tests.
@@ -52,7 +52,7 @@ class Entry:
     ``story`` is ``None`` for an entry with no story file yet (the script reads it as ``planned``), else the extra
     frontmatter keys of its story file, written after the keys ``pull`` writes (``id``, ``type``, ``title``,
     ``parent``, ``after``, ``hitl``); a key that is also one of those replaces it. ``body`` follows the story file's
-    title heading. ``v6_key`` is written to the entry table: the Story's ``<epic>-<seq>-<slug>`` key."""
+    title heading. ``ledger_key`` is written to the entry table: the Story's ``<epic>-<seq>-<slug>`` key."""
 
     id: int
     title: str
@@ -60,7 +60,7 @@ class Entry:
     after: Sequence[int | str] = ()
     risk: str | None = None
     notes: Sequence[str] = ()
-    v6_key: str | None = None
+    ledger_key: str | None = None
     story: Mapping[str, object] | None = None
     body: str = ""
     plan: Plan | None = None
@@ -201,7 +201,7 @@ def _write_epic(epic: Epic, folder: Path, name: str, story_files: dict[str, Path
             "after": list(entry.after) if entry.after else None,
             "risk": entry.risk,
             "notes": list(entry.notes) if entry.notes else None,
-            "v6_key": entry.v6_key,
+            "ledger_key": entry.ledger_key,
         }
         for entry in epic.entries
     ]

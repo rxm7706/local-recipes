@@ -10,4 +10,4 @@ covers = []
 after = ["8.4"]
 hitl = false
 risk = "low"
-v6_key = "11-1-recall-withholds-sources-committed-after-compile"
+ledger_key = "11-1-recall-withholds-sources-committed-after-compile"

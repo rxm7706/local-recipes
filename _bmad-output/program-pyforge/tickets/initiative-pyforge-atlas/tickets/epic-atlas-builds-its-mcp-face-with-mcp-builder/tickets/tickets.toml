@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-1-mcp-builder-is-atlas-wielded-for-the-mcp-face"
+ledger_key = "23-1-mcp-builder-is-atlas-wielded-for-the-mcp-face"

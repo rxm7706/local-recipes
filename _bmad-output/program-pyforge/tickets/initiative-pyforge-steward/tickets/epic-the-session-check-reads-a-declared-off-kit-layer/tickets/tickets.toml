@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-162"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-1-the-session-check-reads-a-declared-off-kit-layer-as-silent"
+ledger_key = "81-1-the-session-check-reads-a-declared-off-kit-layer-as-silent"

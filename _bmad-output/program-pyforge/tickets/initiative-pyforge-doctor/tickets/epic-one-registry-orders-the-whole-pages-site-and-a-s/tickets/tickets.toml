@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-90", "DOCTOR-REQ-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-1-one-registry-orders-every-section-of-the-pages-site"
+ledger_key = "48-1-one-registry-orders-every-section-of-the-pages-site"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-91", "DOCTOR-REQ-24"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-2-a-pages-deploy-more-than-a-day-behind-its-inputs-is-named-in-fleet-picture"
+ledger_key = "48-2-a-pages-deploy-more-than-a-day-behind-its-inputs-is-named-in-fleet-picture"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["DOCTOR-CAP-91"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-3-pages-liveness-reads-its-published-inputs-from-pages-yml"
+ledger_key = "48-3-pages-liveness-reads-its-published-inputs-from-pages-yml"

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "146-1-every-plugin-registration-name-starts-with-its-package-s-token"
+ledger_key = "146-1-every-plugin-registration-name-starts-with-its-package-s-token"

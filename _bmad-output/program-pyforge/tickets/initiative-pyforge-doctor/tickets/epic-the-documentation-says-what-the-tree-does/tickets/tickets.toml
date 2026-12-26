@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-84"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does"
+ledger_key = "61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does"

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-1-a-drain-cycle-whose-wave-holds-every-story-reports-held-instead-of-crashing"
+ledger_key = "81-1-a-drain-cycle-whose-wave-holds-every-story-reports-held-instead-of-crashing"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-2-the-drain-plan-reads-a-prose-park-only-where-one-is-written-never-in-a-story-s-own-rules"
+ledger_key = "81-2-the-drain-plan-reads-a-prose-park-only-where-one-is-written-never-in-a-story-s-own-rules"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["MARSHL-REQ-193"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "81-3-the-campaign-supervisor-keeps-retry-environment-blocks-across-its-cycles"
+ledger_key = "81-3-the-campaign-supervisor-keeps-retry-environment-blocks-across-its-cycles"

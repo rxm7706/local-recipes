@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-the-range-test-server-records-each-response-before-the-client-can-read-it"
+ledger_key = "29-1-the-range-test-server-records-each-response-before-the-client-can-read-it"

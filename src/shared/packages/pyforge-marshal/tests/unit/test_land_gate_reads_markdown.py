@@ -658,7 +658,7 @@ def test_the_supervisor_s_stop_before_verification_does_too(tmp_path: Path, kind
 def test_the_board_does_too(tmp_path: Path, kind: str) -> None:
     file = tmp_path / f"story-one-{kind}.md"
     file.write_text(_UNQUOTED_STOP, encoding="utf-8")
-    row = ticket_tree.TicketRow(ref="7.1", title="One", type="story", v6_key=None, status="blocked", plan=file)
+    row = ticket_tree.TicketRow(ref="7.1", title="One", type="story", ledger_key=None, status="blocked", plan=file)
     assert status_cli._blocked_reasons([row]) == {"7.1": _UNQUOTED}
 
 

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-1-warden-publishes-the-pr-gate-hook-book"
+ledger_key = "9-1-warden-publishes-the-pr-gate-hook-book"
 notes = ["needs: steward:32.1"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = []
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-2-current-scanners-become-optional-plugins"
+ledger_key = "9-2-current-scanners-become-optional-plugins"
 
 [[entry]]
 id = 3
@@ -35,4 +35,4 @@ covers = []
 after = ["9.2"]
 hitl = false
 risk = "low"
-v6_key = "9-3-default-warden-stays-green-without-checkmarx"
+ledger_key = "9-3-default-warden-stays-green-without-checkmarx"

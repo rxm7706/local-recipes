@@ -10,7 +10,7 @@ covers = []
 after = ["7.2"]
 hitl = false
 risk = "low"
-v6_key = "9-1-findings-model-severity-types-remedies"
+ledger_key = "9-1-findings-model-severity-types-remedies"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["7.4", "8.2", "9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-2-repo-inventory-walker-and-artifact-classification"
+ledger_key = "9-2-repo-inventory-walker-and-artifact-classification"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["9.2", "8.2"]
 hitl = false
 risk = "low"
-v6_key = "9-3-content-hashing-for-managed-files-and-regions"
+ledger_key = "9-3-content-hashing-for-managed-files-and-regions"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-103"]
 after = ["9.2"]
 hitl = false
 risk = "low"
-v6_key = "9-4-legacy-convention-detection"
+ledger_key = "9-4-legacy-convention-detection"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-91"]
 after = ["7.5", "9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-5-manifest-coverage-check"
+ledger_key = "9-5-manifest-coverage-check"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = ["9.2", "9.3", "9.4"]
 hitl = false
 risk = "low"
-v6_key = "9-6-plan-and-action-types-repo-fingerprint-and-the-plan-builder"
+ledger_key = "9-6-plan-and-action-types-repo-fingerprint-and-the-plan-builder"

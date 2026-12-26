@@ -10,7 +10,7 @@ covers = ["MASON-REQ-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-1-engine-protocol-and-provisioning"
+ledger_key = "3-1-engine-protocol-and-provisioning"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-REQ-15", "MASON-REQ-21", "MASON-REQ-22"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-2-mason-package-build"
+ledger_key = "3-2-mason-package-build"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-REQ-16", "MASON-REQ-19"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-3-ship-target-vocabulary-and-dry-run-default"
+ledger_key = "3-3-ship-target-vocabulary-and-dry-run-default"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-4-the-pypi-ship-target"
+ledger_key = "3-4-the-pypi-ship-target"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MASON-REQ-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-5-the-channel-name-ship-target"
+ledger_key = "3-5-the-channel-name-ship-target"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MASON-REQ-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-6-the-conda-forge-ship-target"
+ledger_key = "3-6-the-conda-forge-ship-target"
 
 [[entry]]
 id = 9
@@ -82,7 +82,7 @@ covers = ["MASON-REQ-15", "MASON-REQ-16", "MASON-REQ-24", "MASON-REQ-50"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-9-the-ship-verb-and-testpypi-rehearsal"
+ledger_key = "3-9-the-ship-verb-and-testpypi-rehearsal"
 
 [[entry]]
 id = 7
@@ -94,7 +94,7 @@ covers = ["MASON-REQ-17", "MASON-REQ-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-7-asymmetric-receipts-partial-failure-and-idempotence"
+ledger_key = "3-7-asymmetric-receipts-partial-failure-and-idempotence"
 
 [[entry]]
 id = 8
@@ -106,4 +106,4 @@ covers = ["MASON-REQ-24"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-8-mason-ships-mason"
+ledger_key = "3-8-mason-ships-mason"

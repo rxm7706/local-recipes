@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-warden-s-source-cites-the-suite-spine-s-decisions-qualified"
+ledger_key = "31-1-warden-s-source-cites-the-suite-spine-s-decisions-qualified"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-153"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-django-herald-is-lint-clean-and-leaves-the-not-yet-clean-list"
+ledger_key = "38-1-django-herald-is-lint-clean-and-leaves-the-not-yet-clean-list"

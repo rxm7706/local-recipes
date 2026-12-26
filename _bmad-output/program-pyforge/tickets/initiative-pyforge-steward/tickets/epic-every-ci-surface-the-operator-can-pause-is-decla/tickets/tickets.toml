@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "99-1-the-ci-surfaces-are-declared-once-and-the-workflows-are-judged-against-them"
+ledger_key = "99-1-the-ci-surfaces-are-declared-once-and-the-workflows-are-judged-against-them"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.1"]
 hitl = false
 risk = "low"
-v6_key = "99-2-every-ci-job-carries-its-pause-switch"
+ledger_key = "99-2-every-ci-job-carries-its-pause-switch"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.1"]
 hitl = false
 risk = "low"
-v6_key = "99-3-the-operator-sees-the-pause-state-of-every-ci-surface-in-one-command"
+ledger_key = "99-3-the-operator-sees-the-pause-state-of-every-ci-surface-in-one-command"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.3"]
 hitl = false
 risk = "low"
-v6_key = "99-4-the-operator-pauses-and-resumes-a-ci-surface-through-one-journaled-path"
+ledger_key = "99-4-the-operator-pauses-and-resumes-a-ci-surface-through-one-journaled-path"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.2", "99.3"]
 hitl = false
 risk = "low"
-v6_key = "99-5-the-preflight-honors-what-ci-will-skip-and-says-so"
+ledger_key = "99-5-the-preflight-honors-what-ci-will-skip-and-says-so"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.2", "99.3"]
 hitl = false
 risk = "low"
-v6_key = "99-6-a-paused-expensive-build-still-runs-once-a-week"
+ledger_key = "99-6-a-paused-expensive-build-still-runs-once-a-week"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-166"]
 after = ["99.1", "99.4"]
 hitl = false
 risk = "low"
-v6_key = "99-7-the-hand-disabled-workflows-are-retired-or-parked-and-the-convention-is-documented"
+ledger_key = "99-7-the-hand-disabled-workflows-are-retired-or-parked-and-the-convention-is-documented"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "99-8-a-red-main-run-on-a-ci-surface-reaches-the-next-preflight"
+ledger_key = "99-8-a-red-main-run-on-a-ci-surface-reaches-the-next-preflight"
 
 [[entry]]
 id = 9
@@ -106,4 +106,4 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "99-9-the-ci-pause-dry-run-test-carries-its-own-clock"
+ledger_key = "99-9-the-ci-pause-dry-run-test-carries-its-own-clock"

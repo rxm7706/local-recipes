@@ -10,4 +10,4 @@ covers = ["MASON-CAP-18", "MASON-CAP-23"]
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "30-1-recipes-that-import-playwright-depend-on-playwright-python"
+ledger_key = "30-1-recipes-that-import-playwright-depend-on-playwright-python"

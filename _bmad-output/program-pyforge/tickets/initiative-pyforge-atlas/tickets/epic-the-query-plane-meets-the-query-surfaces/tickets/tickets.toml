@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-one-boot-script-raises-both-plane-faces-cap-5"
+ledger_key = "19-1-one-boot-script-raises-both-plane-faces-cap-5"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["20.1"]
 hitl = false
 risk = "low"
-v6_key = "19-2-face-parity-is-part-of-done-cap-5"
+ledger_key = "19-2-face-parity-is-part-of-done-cap-5"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-CAP-49"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-3-named-pipeline-derivation-of-the-dashboard-stores-cap-6"
+ledger_key = "19-3-named-pipeline-derivation-of-the-dashboard-stores-cap-6"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-4-the-cis-two-spine-specs-exist-cap-7"
+ledger_key = "19-4-the-cis-two-spine-specs-exist-cap-7"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = []
 after = ["20.3", "20.4"]
 hitl = false
 risk = "low"
-v6_key = "19-5-port-the-remaining-nineteen-vizro-pages-cap-7"
+ledger_key = "19-5-port-the-remaining-nineteen-vizro-pages-cap-7"

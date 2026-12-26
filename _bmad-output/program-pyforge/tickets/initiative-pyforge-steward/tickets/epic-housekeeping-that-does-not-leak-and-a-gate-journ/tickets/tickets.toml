@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-155"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "68-1-a-workspace-archive-holds-the-work-not-the-environments-and-one-bad-record-never-stops-the-sweep"
+ledger_key = "68-1-a-workspace-archive-holds-the-work-not-the-environments-and-one-bad-record-never-stops-the-sweep"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-156"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "68-2-the-pre-push-gate-skips-a-push-that-carries-nothing-new-and-its-journal-names-what-was-pushed"
+ledger_key = "68-2-the-pre-push-gate-skips-a-push-that-carries-nothing-new-and-its-journal-names-what-was-pushed"

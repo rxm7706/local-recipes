@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-185"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "65-1-doctor-s-verbs-take-both-spellings-for-json"
+ledger_key = "65-1-doctor-s-verbs-take-both-spellings-for-json"

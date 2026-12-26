@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-100"]
 after = ["57.3", "71.1"]
 hitl = false
 risk = "low"
-v6_key = "85-1-the-live-writer-lock-proof-runs-on-a-pull-request-into-another-base"
+ledger_key = "85-1-the-live-writer-lock-proof-runs-on-a-pull-request-into-another-base"

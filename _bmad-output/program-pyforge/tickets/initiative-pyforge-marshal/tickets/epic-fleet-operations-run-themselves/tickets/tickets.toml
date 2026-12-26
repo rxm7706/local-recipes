@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156", "MARSHL-REQ-157"
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-one-command-refreshes-the-fleets-homes"
+ledger_key = "15-1-one-command-refreshes-the-fleets-homes"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-231", "MARSHL-CAP-232", "MARSHL-REQ-158", "MARSHL-REQ-159"
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-2-landing-promotes-the-ledger-and-staleness-is-its-own-check"
+ledger_key = "15-2-landing-promotes-the-ledger-and-staleness-is-its-own-check"

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "97-1-the-not-yet-clean-ceiling-may-shrink-but-never-grow"
+ledger_key = "97-1-the-not-yet-clean-ceiling-may-shrink-but-never-grow"

@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-1", "SCRIBE-CAP-32"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill"
+ledger_key = "38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill"

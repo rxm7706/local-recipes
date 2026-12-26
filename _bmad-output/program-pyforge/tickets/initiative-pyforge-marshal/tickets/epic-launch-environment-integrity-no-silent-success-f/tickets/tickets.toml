@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-2-a-dispatch-spin-sessions-worktree-is-checkpointed-before-it-can-be-lost-to-a-crash"
+ledger_key = "34-2-a-dispatch-spin-sessions-worktree-is-checkpointed-before-it-can-be-lost-to-a-crash"
 
 [[entry]]
 id = 3
@@ -22,7 +22,7 @@ covers = []
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-3-factory-drain-tells-a-crashed-session-apart-from-a-genuinely-failed-one"
+ledger_key = "34-3-factory-drain-tells-a-crashed-session-apart-from-a-genuinely-failed-one"
 
 [[entry]]
 id = 4
@@ -34,4 +34,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-4-the-attention-blocks-own-refused-verdict-check-gets-the-same-test-coverage-its-station-state-sibling-has"
+ledger_key = "34-4-the-attention-blocks-own-refused-verdict-check-gets-the-same-test-coverage-its-station-state-sibling-has"

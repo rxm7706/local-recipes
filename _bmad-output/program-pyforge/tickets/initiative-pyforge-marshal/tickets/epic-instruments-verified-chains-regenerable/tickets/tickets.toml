@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-166", "MARSHL-REQ-167", "MARSHL-REQ-168"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-1-the-detectors-remaining-blind-spots-are-fixture-pinned-with-an-incident-log"
+ledger_key = "17-1-the-detectors-remaining-blind-spots-are-fixture-pinned-with-an-incident-log"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-169"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-2-the-dreams-hygiene-mode-exists"
+ledger_key = "17-2-the-dreams-hygiene-mode-exists"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-172", "MARSHL-REQ-174"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-3-chain-completeness-audit-mode-reports-layers"
+ledger_key = "17-3-chain-completeness-audit-mode-reports-layers"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["MARSHL-REQ-170", "MARSHL-REQ-171", "MARSHL-REQ-173"]
 after = ["17.3"]
 hitl = false
 risk = "low"
-v6_key = "17-4-orchestrated-regeneration-that-cannot-lose-code-status"
+ledger_key = "17-4-orchestrated-regeneration-that-cannot-lose-code-status"

@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-266", "MARSHL-REQ-212"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-1-a-refused-landing-whose-story-has-since-landed-reads-as-superseded"
+ledger_key = "56-1-a-refused-landing-whose-story-has-since-landed-reads-as-superseded"

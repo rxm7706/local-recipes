@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-61"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-1-kedro-skills-audit-then-adopt-fr-61"
+ledger_key = "11-1-kedro-skills-audit-then-adopt-fr-61"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-2-publish-the-real-dag-continuously-fr-62"
+ledger_key = "11-2-publish-the-real-dag-continuously-fr-62"
 notes = ["needs: steward:2.1"]
 
 [[entry]]
@@ -35,4 +35,4 @@ covers = ["ATLAS-REQ-63"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "11-3-record-the-vscode-kedro-verdict-fr-63"
+ledger_key = "11-3-record-the-vscode-kedro-verdict-fr-63"

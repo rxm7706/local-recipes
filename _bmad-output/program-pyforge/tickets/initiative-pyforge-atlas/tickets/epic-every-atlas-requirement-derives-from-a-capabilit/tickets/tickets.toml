@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-72"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-1-fr-15-names-the-capability-minted-from-its-constraint-and-the-spec-s-cut-text-is-restored"
+ledger_key = "41-1-fr-15-names-the-capability-minted-from-its-constraint-and-the-spec-s-cut-text-is-restored"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-18"]
 after = ["41.1", "46.2"]
 hitl = false
 risk = "low"
-v6_key = "41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space"
+ledger_key = "41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["41.1"]
 hitl = false
 risk = "low"
-v6_key = "41-3-every-atlas-nfr-names-the-capabilities-it-bounds"
+ledger_key = "41-3-every-atlas-nfr-names-the-capabilities-it-bounds"

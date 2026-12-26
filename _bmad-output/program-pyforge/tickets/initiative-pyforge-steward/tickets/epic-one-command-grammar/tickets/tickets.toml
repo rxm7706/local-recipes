@@ -10,4 +10,4 @@ covers = ["STEWRD-REQ-13", "UNIFY-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-1-pyforge-dispatches-without-reimplementing"
+ledger_key = "22-1-pyforge-dispatches-without-reimplementing"

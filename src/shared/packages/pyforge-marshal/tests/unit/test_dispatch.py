@@ -1613,7 +1613,7 @@ def test_gather_dispatch_git_facts_does_not_leak_another_stations_templated_key(
     subjects = ("Merge 22.11 into main",)
     vcs = _SubjectsVcs(tmp_path, subjects)
 
-    owns = Entry(1, "Owns", v6_key="1-1-atlas-owns-story", plan=Plan("done"))
+    owns = Entry(1, "Owns", ledger_key="1-1-atlas-owns-story", plan=Plan("done"))
     build_store(tmp_path, [Initiative("atlas", epics=(Epic(1, "Epic", entries=(owns,)),))])
     fs = FakeFs()
 
@@ -1636,14 +1636,14 @@ def test_gather_dispatch_git_facts_still_recognizes_the_project_own_templated_ke
 ) -> None:
     """The corroboration signal must not become a blanket denial: once
     atlas's own tickets name "22.11" as one of ITS stories (marshal Story
-    139.6: a ticket's ``v6_key``), the identical
+    139.6: a ticket's ``ledger_key``), the identical
     templated merge subject IS trusted for atlas."""
     from pyforge.marshal.dispatch_supervisor.__main__ import gather_dispatch_git_facts
 
     subjects = ("Merge 22.11 into main",)
     vcs = _SubjectsVcs(tmp_path, subjects)
 
-    owned = Entry(1, "Owned", v6_key="22-11-atlas-owns-this-one", plan=Plan("built"))
+    owned = Entry(1, "Owned", ledger_key="22-11-atlas-owns-this-one", plan=Plan("built"))
     build_store(tmp_path, [Initiative("atlas", epics=(Epic(1, "Epic", entries=(owned,)),))])
     fs = FakeFs()
 

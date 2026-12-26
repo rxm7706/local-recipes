@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-1-agents-md-opens-with-what-this-repository-is"
+ledger_key = "21-1-agents-md-opens-with-what-this-repository-is"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["SCRIBE-CAP-27"]
 after = ["21.1"]
 hitl = false
 risk = "low"
-v6_key = "21-2-agents-md-says-what-runs-governance-currency"
+ledger_key = "21-2-agents-md-says-what-runs-governance-currency"

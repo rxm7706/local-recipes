@@ -28,7 +28,7 @@ iff BOTH:
    prefix — git, the sole authority for what a merge actually shipped,
    decides who a bare subject belongs to, never a numeric coincidence.
 2. that station's own tickets already carry the extracted key, as an
-   entry's ``v6_key`` or its ``<epic>.<id>`` ref, ANY status (see
+   entry's ``ledger_key`` or its ``<epic>.<id>`` ref, ANY status (see
    below) — confirming this is really one of the
    station's own numbered stories, not a path that happens to be touched by
    an unrelated fleet-wide commit that also grazes this station's tree.
@@ -185,7 +185,7 @@ def known_story_keys(
 ) -> frozenset[StoryKeyRef]:
     """Every story key ``project_slug``'s OWN tickets carry, at ANY status (see
     module docstring for why this diverges from Story 27.3's done-only
-    reading): each entry's ``v6_key`` and its ``<epic>.<id>`` ref, read from the
+    reading): each entry's ``ledger_key`` and its ``<epic>.<id>`` ref, read from the
     WORKING TREE through the store adapter (doctor Story 83.5).
 
     Degrades to ``frozenset()`` (fails CLOSED — corroborates nothing) on a
@@ -204,7 +204,7 @@ def known_story_keys(
             return frozenset()
     keys: set[StoryKeyRef] = set()
     for entry in listed:
-        for raw_key in (entry.v6_key or "", f"{entry.epic.id}-{entry.id}-"):
+        for raw_key in (entry.ledger_key or "", f"{entry.epic.id}-{entry.id}-"):
             match = _LEDGER_KEY_RE.match(raw_key)
             if match is None:
                 continue

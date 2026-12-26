@@ -189,10 +189,10 @@ def _loose_alias_match(
 
 
 def _entry_key(entry: store.EntryTicket) -> str:
-    """The key a ``done`` entry is audited under (doctor Story 83.5): its ``v6_key``, the key its harness record, its
+    """The key a ``done`` entry is audited under (doctor Story 83.5): its ``ledger_key``, the key its harness record, its
     merge subject and a fold's re-key map name, else ``<epic>-<id>-<title slug>``, the same shape."""
-    if entry.v6_key:
-        return entry.v6_key
+    if entry.ledger_key:
+        return entry.ledger_key
     slug = _TITLE_SLUG_RE.sub("-", str(entry.table.get("title", "")).lower()).strip("-") or "story"
     return f"{entry.epic.id}-{entry.id}-{slug}"
 

@@ -10,4 +10,4 @@ covers = []
 after = ["8.4"]
 hitl = false
 risk = "low"
-v6_key = "13-1-planning-pointers-join-the-compile"
+ledger_key = "13-1-planning-pointers-join-the-compile"

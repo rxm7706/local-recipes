@@ -387,13 +387,13 @@ def test_a_ticket_whose_worktree_plan_reads_blocked_blocks_its_station_naming_th
 
 
 def _carried_key_store(tmp_path: Path) -> None:
-    """One steward ticket, 7.1, whose carried ``v6_key`` names another number (22.11)."""
-    entry = kit.Entry(1, "One", v6_key="22-11-carried-key", story=_SURFACE)
+    """One steward ticket, 7.1, whose carried ``ledger_key`` names another number (22.11)."""
+    entry = kit.Entry(1, "One", ledger_key="22-11-carried-key", story=_SURFACE)
     kit.build_store(tmp_path, [kit.Initiative(_STEWARD, [kit.Epic(7, "Steward builds", [entry])])])
 
 
 def test_ticket_row_resolves_a_carried_ledger_key_to_its_reference(tmp_path: Path) -> None:
-    """Review round 1 (D4): a ledger key resolves through the initiative's ``v6_key``, never by the
+    """Review round 1 (D4): a ledger key resolves through the initiative's ``ledger_key``, never by the
     number it would normalize to (``22.11`` names no ticket here)."""
     _carried_key_store(tmp_path)
     row = dispatch_core.ticket_row(tmp_path, _STEWARD, "22-11-carried-key")
@@ -402,7 +402,7 @@ def test_ticket_row_resolves_a_carried_ledger_key_to_its_reference(tmp_path: Pat
 
 
 def test_ticket_row_reads_a_malformed_story_key_as_no_ticket(tmp_path: Path) -> None:
-    """Review round 1 (D5): a story that is no story key and no ``v6_key`` is no ticket, never an error."""
+    """Review round 1 (D5): a story that is no story key and no ``ledger_key`` is no ticket, never an error."""
     _carried_key_store(tmp_path)
     assert dispatch_core.ticket_row(tmp_path, _STEWARD, "not-a-story-key") is None
 

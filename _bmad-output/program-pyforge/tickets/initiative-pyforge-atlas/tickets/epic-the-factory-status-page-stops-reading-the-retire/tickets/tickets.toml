@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-the-factory-status-frame-drops-its-docs-specs-rows"
+ledger_key = "26-1-the-factory-status-frame-drops-its-docs-specs-rows"

@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-30"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-1-the-parity-meta-test-reds-a-todo-inside-the-managed-block"
+ledger_key = "20-1-the-parity-meta-test-reds-a-todo-inside-the-managed-block"

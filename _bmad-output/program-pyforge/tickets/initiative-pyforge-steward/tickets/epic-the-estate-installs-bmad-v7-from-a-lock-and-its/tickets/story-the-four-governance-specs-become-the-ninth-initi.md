@@ -5,7 +5,6 @@ parent: epic-the-estate-installs-bmad-v7-from-a-lock-and-its
 after: ['164.4']
 hitl: false
 build_type: chore
-v6_status: in-review
 created: '2026-12-12'
 story: 164-10-the-four-governance-specs-become-the-ninth-initiative
 spec: spec-pyforge-steward
@@ -14,7 +13,6 @@ review_loop_iteration: 2
 surface: [".github/workflows/pyforge-station-tests.yml", "_bmad/custom/bmad-agent-architect.toml", "_bmad/custom/bmad-agent-pm.toml", "_bmad/custom/bmad-agent-po.toml", "_bmad/custom/bmad-agent-dev.toml", "_bmad/custom/bmad-agent-dev.toml", "_bmad/custom/bmad-tea.toml", "docs/governance/coverage-thresholds.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml", "docs/foundry/capability-id-map.yaml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "docs/governance/spec-one-chain-per-station/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/"]
 context:
   - docs/dreams/pyforge-steward.md
-  - .agents/skills/bmad/scripts/migrate_v6.py
   - _bmad/method/scripts/tickets.py
 warnings: []
 deferred:

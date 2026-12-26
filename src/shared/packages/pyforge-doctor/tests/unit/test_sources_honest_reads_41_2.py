@@ -263,7 +263,7 @@ def _alias_feed_repo(tmp_path: Path, subject: str | None) -> tuple[Path, Path]:
     target.mkdir()
     _init_repo(target)
     _git(target, "commit", "-q", "--allow-empty", "-m", "chore: initialize fixture")
-    ROWS.write(target, "atlas", {"a1-scaffold-the-kedro": "done"})  # an entry whose v6_key is the alias form
+    ROWS.write(target, "atlas", {"a1-scaffold-the-kedro": "done"})  # an entry whose ledger_key is the alias form
     if subject is not None:
         _git(target, "commit", "-q", "--allow-empty", "-m", subject)
     loop_root = tmp_path / "loop_root"
@@ -314,7 +314,7 @@ def _audited(tmp_path: Path, statuses: dict[str, str]) -> int:
 
 
 def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
-    """Doctor Story 83.5: two entries carrying one ``v6_key``."""
+    """Doctor Story 83.5: two entries carrying one ``ledger_key``."""
     from pyforge.testing_kit import ticket_store as kit
 
     target = tmp_path / "target"
@@ -323,8 +323,8 @@ def test_a_key_two_done_entries_carry_is_audited_once(tmp_path: Path) -> None:
     _git(target, "commit", "-q", "--allow-empty", "-m", "chore: initialize fixture")
     done = kit.Plan(status="done")
     entries = (
-        kit.Entry(id=1, title="foo", v6_key="1-1-foo", plan=done),
-        kit.Entry(id=2, title="foo again", v6_key="1-1-foo", plan=done),
+        kit.Entry(id=1, title="foo", ledger_key="1-1-foo", plan=done),
+        kit.Entry(id=2, title="foo again", ledger_key="1-1-foo", plan=done),
     )
     kit.build_store(target, (kit.Initiative(name="warden", epics=(kit.Epic(id=1, title="Epic 1", entries=entries),)),))
     findings = marshal.gather_story_status(target, loop_root=tmp_path / "loop_root")

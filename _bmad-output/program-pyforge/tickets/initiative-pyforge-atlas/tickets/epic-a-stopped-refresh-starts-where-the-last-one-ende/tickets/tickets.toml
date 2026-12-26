@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-64", "ATLAS-CAP-65"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-1-a-stopped-refresh-starts-where-the-last-one-ended"
+ledger_key = "51-1-a-stopped-refresh-starts-where-the-last-one-ended"

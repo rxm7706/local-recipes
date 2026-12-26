@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-101"]
 after = ["74.1"]
 hitl = false
 risk = "low"
-v6_key = "75-1-doctor-warns-once-per-drifted-deck"
+ledger_key = "75-1-doctor-warns-once-per-drifted-deck"

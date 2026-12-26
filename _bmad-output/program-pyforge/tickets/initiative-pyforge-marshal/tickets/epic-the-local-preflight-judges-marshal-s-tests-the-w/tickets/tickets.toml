@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "98-1-two-marshal-tests-stop-failing-every-local-preflight"
+ledger_key = "98-1-two-marshal-tests-stop-failing-every-local-preflight"

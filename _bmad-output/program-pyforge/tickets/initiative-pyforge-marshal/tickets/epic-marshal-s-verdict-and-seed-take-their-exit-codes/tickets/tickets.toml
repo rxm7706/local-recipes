@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-304", "STEWRD-CAP-184"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "122-1-marshal-s-verdict-and-seed-take-their-exit-codes-from-the-declaration"
+ledger_key = "122-1-marshal-s-verdict-and-seed-take-their-exit-codes-from-the-declaration"

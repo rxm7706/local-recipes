@@ -12,7 +12,7 @@ line cannot go green while the live helper is broken.
 Steward Story 165.11: a story reads ``done`` in marshal's initiative of the
 ticket tree, which the testing kit builds under the fake ``REPO`` (every path
 from ``pyforge.core.planning_store``); the run journal names the story by its
-ledger key, which the tree keeps as the entry's ``v6_key``.
+ledger key, which the tree keeps as the entry's ``ledger_key``.
 """
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ def _seed_ticket_tree(repo: Path, *, done: bool = False) -> Path:
     entry = kit.Entry(
         1,
         "Plan and action types",
-        v6_key=STORY_KEY,
+        ledger_key=STORY_KEY,
         story={},
         plan=kit.Plan(status="done" if done else "in-progress"),
     )

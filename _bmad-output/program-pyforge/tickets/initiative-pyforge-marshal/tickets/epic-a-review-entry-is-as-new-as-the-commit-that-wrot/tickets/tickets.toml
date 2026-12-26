@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-169"]
 after = ["93.1"]
 hitl = false
 risk = "low"
-v6_key = "94-1-the-review-gate-orders-review-entries-by-their-real-commit-times"
+ledger_key = "94-1-the-review-gate-orders-review-entries-by-their-real-commit-times"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-169"]
 after = ["94.1"]
 hitl = false
 risk = "low"
-v6_key = "94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes"
+ledger_key = "94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes"

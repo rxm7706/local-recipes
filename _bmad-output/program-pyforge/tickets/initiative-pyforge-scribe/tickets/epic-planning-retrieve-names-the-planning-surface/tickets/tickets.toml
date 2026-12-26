@@ -10,4 +10,4 @@ covers = ["SCRIBE-CAP-22", "SCRIBE-CAP-23", "SCRIBE-CAP-24"]
 after = ["16.1"]
 hitl = false
 risk = "low"
-v6_key = "18-1-retrieve-and-sessions-pass-mode-planning"
+ledger_key = "18-1-retrieve-and-sessions-pass-mode-planning"

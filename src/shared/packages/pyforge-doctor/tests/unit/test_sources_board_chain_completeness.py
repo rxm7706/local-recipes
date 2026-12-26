@@ -60,12 +60,12 @@ DONE = kit.Entry(
     id=1,
     title="Done work",
     covers=("DOCTOR-CAP-1", "CHNSTN-CAP-1"),
-    v6_key="1-1-done-work",
+    ledger_key="1-1-done-work",
     story={},
     plan=kit.Plan(status="done"),
 )
-UNSTARTED = kit.Entry(id=2, title="Unstarted work", after=(1,), v6_key="1-2-unstarted-work", story={})
-UNWRITTEN = kit.Entry(id=3, title="Unwritten work", v6_key="1-3-unwritten-work")
+UNSTARTED = kit.Entry(id=2, title="Unstarted work", after=(1,), ledger_key="1-2-unstarted-work", story={})
+UNWRITTEN = kit.Entry(id=3, title="Unwritten work", ledger_key="1-3-unwritten-work")
 
 
 def _program(

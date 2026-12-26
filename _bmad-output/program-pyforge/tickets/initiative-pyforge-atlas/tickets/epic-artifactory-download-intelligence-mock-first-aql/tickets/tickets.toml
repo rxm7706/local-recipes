@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-32"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-injectable-aql-adapter-cap-1"
+ledger_key = "14-1-injectable-aql-adapter-cap-1"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-33", "ATLAS-CAP-34"]
 after = ["15.1"]
 hitl = false
 risk = "low"
-v6_key = "14-2-identity-join-and-internal-flag-cap-2-cap-3"
+ledger_key = "14-2-identity-join-and-internal-flag-cap-2-cap-3"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["15.2"]
 hitl = false
 risk = "low"
-v6_key = "14-3-kedro-pipeline-surfacing-cap-4"
+ledger_key = "14-3-kedro-pipeline-surfacing-cap-4"

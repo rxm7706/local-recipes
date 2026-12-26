@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-1-the-platform-host-boots-without-herald-and-says-why"
+ledger_key = "87-1-the-platform-host-boots-without-herald-and-says-why"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["CUTOVR-CAP-12", "CUTOVR-CAP-13"]
 after = ["87.1"]
 hitl = false
 risk = "low"
-v6_key = "87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it"
+ledger_key = "87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it"
 notes = []
 
 [[entry]]
@@ -35,7 +35,7 @@ covers = []
 after = ["87.1"]
 hitl = false
 risk = "low"
-v6_key = "87-3-the-host-forwards-herald-s-webhooks-to-the-mcp-host-sidecar"
+ledger_key = "87-3-the-host-forwards-herald-s-webhooks-to-the-mcp-host-sidecar"
 
 [[entry]]
 id = 4
@@ -47,7 +47,7 @@ covers = []
 after = ["87.3"]
 hitl = false
 risk = "low"
-v6_key = "87-4-the-herald-webhook-forward-closes-its-review-findings"
+ledger_key = "87-4-the-herald-webhook-forward-closes-its-review-findings"
 
 [[entry]]
 id = 5
@@ -59,4 +59,4 @@ covers = []
 after = ["87.4"]
 hitl = false
 risk = "low"
-v6_key = "87-5-the-herald-webhook-forward-survives-a-client-disconnect-and-proves-ac-6-in-any-order"
+ledger_key = "87-5-the-herald-webhook-forward-survives-a-client-disconnect-and-proves-ac-6-in-any-order"

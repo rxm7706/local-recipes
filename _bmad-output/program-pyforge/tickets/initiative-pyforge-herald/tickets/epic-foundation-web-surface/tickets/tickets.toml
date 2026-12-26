@@ -10,7 +10,7 @@ covers = ["HERALD-REQ-4", "HERALD-REQ-5", "HERALD-REQ-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-1-design-implement-web-layout-header-tabs-sidebar-responsive"
+ledger_key = "7-1-design-implement-web-layout-header-tabs-sidebar-responsive"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-2-implement-web-tooltips-inline-help"
+ledger_key = "7-2-implement-web-tooltips-inline-help"

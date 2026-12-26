@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-169"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "109-1-the-reset-marketplace-has-a-product-brief"
+ledger_key = "109-1-the-reset-marketplace-has-a-product-brief"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-43"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "109-2-three-pilot-skills-run-without-the-estate-environment"
+ledger_key = "109-2-three-pilot-skills-run-without-the-estate-environment"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-44"]
 after = ["109.2"]
 hitl = false
 risk = "low"
-v6_key = "109-3-a-marketplace-tree-renders-a-pages-index-from-listings"
+ledger_key = "109-3-a-marketplace-tree-renders-a-pages-index-from-listings"
 
 [[entry]]
 id = 5
@@ -46,7 +46,7 @@ covers = ["STEWRD-REQ-46"]
 after = ["109.3"]
 hitl = false
 risk = "low"
-v6_key = "109-5-contribution-lanes-wait-on-a-desk-test-and-a-wizard-of-oz-pilot"
+ledger_key = "109-5-contribution-lanes-wait-on-a-desk-test-and-a-wizard-of-oz-pilot"
 
 [[entry]]
 id = 4
@@ -58,7 +58,7 @@ covers = ["STEWRD-REQ-45"]
 after = ["109.3", "109.5"]
 hitl = false
 risk = "low"
-v6_key = "109-4-the-teammate-cli-bmp-shares-the-catalog-engine"
+ledger_key = "109-4-the-teammate-cli-bmp-shares-the-catalog-engine"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-REQ-44"]
 after = ["109.3", "109.5"]
 hitl = false
 risk = "low"
-v6_key = "109-6-the-cards-and-the-catalog-note-carry-claude-codes-round-0-result"
+ledger_key = "109-6-the-cards-and-the-catalog-note-carry-claude-codes-round-0-result"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-REQ-44", "STEWRD-REQ-43"]
 after = ["109.2", "109.3", "109.6"]
 hitl = false
 risk = "low"
-v6_key = "109-7-the-pilot-skills-and-cards-fix-what-round-0-found"
+ledger_key = "109-7-the-pilot-skills-and-cards-fix-what-round-0-found"
 
 [[entry]]
 id = 8
@@ -94,4 +94,4 @@ covers = ["STEWRD-REQ-44", "STEWRD-REQ-43"]
 after = ["109.3", "109.7"]
 hitl = false
 risk = "low"
-v6_key = "109-8-the-marketplace-closes-story-109-3s-deferred-review-rows"
+ledger_key = "109-8-the-marketplace-closes-story-109-3s-deferred-review-rows"

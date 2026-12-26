@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-282", "MARSHL-REQ-229"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "77-1-dispatch-seeds-each-worktree-s-codegraph-index-from-the-shared-base-and-syncs-it"
+ledger_key = "77-1-dispatch-seeds-each-worktree-s-codegraph-index-from-the-shared-base-and-syncs-it"

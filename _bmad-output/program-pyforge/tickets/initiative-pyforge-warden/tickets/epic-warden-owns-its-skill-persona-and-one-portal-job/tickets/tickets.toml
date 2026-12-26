@@ -10,7 +10,7 @@ covers = []
 after = ["9.3"]
 hitl = false
 risk = "low"
-v6_key = "10-1-skf-domain-skill-and-bmad-persona-for-warden"
+ledger_key = "10-1-skf-domain-skill-and-bmad-persona-for-warden"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["10.1"]
 hitl = false
 risk = "low"
-v6_key = "10-2-first-portal-slice-start-get-one-audit"
+ledger_key = "10-2-first-portal-slice-start-get-one-audit"

@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-1-the-drift-check-classifies-an-attended-smoke-record"
+ledger_key = "82-1-the-drift-check-classifies-an-attended-smoke-record"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-152"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "96-1-platform-ci-local-never-runs-a-stage-on-a-stale-env"
+ledger_key = "96-1-platform-ci-local-never-runs-a-stage-on-a-stale-env"

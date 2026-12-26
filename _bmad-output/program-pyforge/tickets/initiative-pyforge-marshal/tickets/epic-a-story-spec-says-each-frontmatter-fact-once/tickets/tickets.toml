@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-161"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "96-1-a-story-spec-carries-each-frontmatter-key-once"
+ledger_key = "96-1-a-story-spec-carries-each-frontmatter-key-once"

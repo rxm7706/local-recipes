@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-6", "ATLAS-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-integrate-kedro-dagster-for-scheduling-execution"
+ledger_key = "4-1-integrate-kedro-dagster-for-scheduling-execution"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["ATLAS-REQ-6", "ATLAS-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-2-integrate-kedro-viz-expose-a-pixi-task"
+ledger_key = "4-2-integrate-kedro-viz-expose-a-pixi-task"

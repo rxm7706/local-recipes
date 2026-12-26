@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-161"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "72-1-the-guild-environment-answers-pyforge-mason"
+ledger_key = "72-1-the-guild-environment-answers-pyforge-mason"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-160"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "72-2-mason-s-five-tier-skill-cell-requires-its-station-skill-and-conda-forge-expert"
+ledger_key = "72-2-mason-s-five-tier-skill-cell-requires-its-station-skill-and-conda-forge-expert"

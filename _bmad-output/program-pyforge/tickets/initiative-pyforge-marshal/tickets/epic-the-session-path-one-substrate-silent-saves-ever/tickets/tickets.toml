@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-1-a-bare-clone-bootstraps-the-substrate"
+ledger_key = "46-1-a-bare-clone-bootstraps-the-substrate"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-2-the-canonical-context-bundle-is-digest-pinned"
+ledger_key = "46-2-the-canonical-context-bundle-is-digest-pinned"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["46.7"]
 hitl = false
 risk = "low"
-v6_key = "46-3-scribe-capture-is-the-blessed-session-close-ritual"
+ledger_key = "46-3-scribe-capture-is-the-blessed-session-close-ritual"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-4-wire-auto-resolves-against-the-declared-wrapper"
+ledger_key = "46-4-wire-auto-resolves-against-the-declared-wrapper"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["46.4"]
 hitl = false
 risk = "low"
-v6_key = "46-5-the-journal-splits-silent-saves-from-configured-layers-and-the-rollup-speaks-per-harness-currency"
+ledger_key = "46-5-the-journal-splits-silent-saves-from-configured-layers-and-the-rollup-speaks-per-harness-currency"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["46.4"]
 hitl = false
 risk = "low"
-v6_key = "46-6-an-interactive-session-whose-layers-lapse-gets-a-persistence-advisory"
+ledger_key = "46-6-an-interactive-session-whose-layers-lapse-gets-a-persistence-advisory"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-194"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-7-the-docs-name-marshal-dispatch-and-spin-the-execution-front-door"
+ledger_key = "46-7-the-docs-name-marshal-dispatch-and-spin-the-execution-front-door"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-195"]
 after = ["46.7"]
 hitl = false
 risk = "low"
-v6_key = "46-8-the-interactive-claude-session-path-is-one-documented-invocation"
+ledger_key = "46-8-the-interactive-claude-session-path-is-one-documented-invocation"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-CAP-196"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-9-benchmark-legs-run-per-layer-with-cache-hit-rates"
+ledger_key = "46-9-benchmark-legs-run-per-layer-with-cache-hit-rates"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MARSHL-CAP-197"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-10-the-matrix-tells-the-truth-copilot-wrapper-gemini-probe-per-currency-cells"
+ledger_key = "46-10-the-matrix-tells-the-truth-copilot-wrapper-gemini-probe-per-currency-cells"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-CAP-262", "SCRIBE-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-11-the-dispatched-claude-session-is-launched-with-the-instruction-file-mode-pinned"
+ledger_key = "46-11-the-dispatched-claude-session-is-launched-with-the-instruction-file-mode-pinned"
 
 [[entry]]
 id = 12
@@ -142,4 +142,4 @@ covers = ["MARSHL-CAP-263"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-12-marshal-s-shell-outs-name-the-guild-env"
+ledger_key = "46-12-marshal-s-shell-outs-name-the-guild-env"

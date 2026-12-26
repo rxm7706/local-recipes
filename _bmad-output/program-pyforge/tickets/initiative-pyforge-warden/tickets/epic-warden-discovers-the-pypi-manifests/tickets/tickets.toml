@@ -10,4 +10,4 @@ covers = ["WARDEN-CAP-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles"
+ledger_key = "36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles"

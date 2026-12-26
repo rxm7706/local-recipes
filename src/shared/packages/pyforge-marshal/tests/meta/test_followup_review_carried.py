@@ -27,7 +27,7 @@ def list_followup_review_orphans(repo_root: Path | None = None) -> list[tuple[st
 
     Steward Story 165.9: the stories live as plans on the ticket tree (``ticket_tree.read_statuses``), and each
     station's ledger sits in its initiative folder. A row carries a plan by the plan's own basename (what a landing
-    writes) or by ``spec-<v6_key>.md``, its ledger key's (what the older rows name)."""
+    writes) or by ``spec-<ledger_key>.md``, its ledger key's (what the older rows name)."""
     if repo_root is None:
         repo_root = _repo_root()
     orphans: list[tuple[str, str]] = []
@@ -41,7 +41,7 @@ def list_followup_review_orphans(repo_root: Path | None = None) -> list[tuple[st
             if row.plan is None:
                 continue
             text = row.plan.read_text(encoding="utf-8")
-            names = [row.plan.name] + ([f"spec-{row.v6_key}.md"] if row.v6_key else [])
+            names = [row.plan.name] + ([f"spec-{row.ledger_key}.md"] if row.ledger_key else [])
             if all(followup_review_orphans(spec_basename=n, spec_text=text, ledger_text=ledger_text) for n in names):
                 orphans.append((station, row.plan.name))
     return orphans
@@ -54,7 +54,7 @@ def test_no_done_and_flagged_plan_is_uncarried_across_the_eight_stations():
 
 def test_a_flagged_done_plan_is_an_orphan_until_a_row_carries_it(tmp_path: Path) -> None:
     flagged = Plan("done", {"followup_review_recommended": True})
-    entries = (Entry(1, "Demo", v6_key="1-1-demo", plan=flagged), Entry(2, "New", plan=flagged))
+    entries = (Entry(1, "Demo", ledger_key="1-1-demo", plan=flagged), Entry(2, "New", plan=flagged))
 
     def build(root: Path, ledger: str) -> Path:
         build_store(root, [Initiative("marshal", deferred_work=ledger, epics=(Epic(1, "One", entries=entries),))])

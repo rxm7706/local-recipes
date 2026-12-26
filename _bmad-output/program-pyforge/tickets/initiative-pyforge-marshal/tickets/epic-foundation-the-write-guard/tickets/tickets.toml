@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "7-1-the-seed-module-tree-inside-pyforge-marshal"
+ledger_key = "7-1-the-seed-module-tree-inside-pyforge-marshal"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-148"]
 after = ["7.1", "14.3"]
 hitl = false
 risk = "low"
-v6_key = "7-2-error-taxonomy-and-exit-codes"
+ledger_key = "7-2-error-taxonomy-and-exit-codes"
 notes = []
 
 [[entry]]
@@ -35,7 +35,7 @@ covers = []
 after = ["7.2", "14.2"]
 hitl = false
 risk = "low"
-v6_key = "7-3-the-fs-write-primitive-and-the-never-write-guard"
+ledger_key = "7-3-the-fs-write-primitive-and-the-never-write-guard"
 notes = []
 
 [[entry]]
@@ -48,7 +48,7 @@ covers = []
 after = ["7.2"]
 hitl = false
 risk = "low"
-v6_key = "7-4-manifest-schema-loader-and-model-version-ranges"
+ledger_key = "7-4-manifest-schema-loader-and-model-version-ranges"
 
 [[entry]]
 id = 5
@@ -60,7 +60,7 @@ covers = ["MARSHL-REQ-140", "MARSHL-REQ-88", "MARSHL-REQ-93", "MARSHL-CAP-18", "
 after = ["7.4"]
 hitl = false
 risk = "low"
-v6_key = "7-5-the-v1-extraction-manifest-the-model-as-data"
+ledger_key = "7-5-the-v1-extraction-manifest-the-model-as-data"
 
 [[entry]]
 id = 6
@@ -72,4 +72,4 @@ covers = ["MARSHL-REQ-142"]
 after = ["7.1"]
 hitl = false
 risk = "low"
-v6_key = "7-6-spike-0-copier-api-fit-critical-gate"
+ledger_key = "7-6-spike-0-copier-api-fit-critical-gate"

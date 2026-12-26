@@ -10,4 +10,4 @@ covers = []
 after = ["93.1"]
 hitl = false
 risk = "low"
-v6_key = "95-1-the-portal-packages-and-the-platform-target-python-3-14"
+ledger_key = "95-1-the-portal-packages-and-the-platform-target-python-3-14"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "105-1-the-preflight-never-runs-two-docs-site-lanes-at-once"
+ledger_key = "105-1-the-preflight-never-runs-two-docs-site-lanes-at-once"

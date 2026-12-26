@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-184", "CORE-CAP-3", "STEWRD-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas"
+ledger_key = "142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas"

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "64-1-doctor-s-source-cites-marshal-s-and-the-cutover-s-decisions-qualified"
+ledger_key = "64-1-doctor-s-source-cites-marshal-s-and-the-cutover-s-decisions-qualified"

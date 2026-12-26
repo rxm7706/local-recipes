@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-66"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "68-1-the-posters-are-published-and-a-weekly-check-keeps-watch"
+ledger_key = "68-1-the-posters-are-published-and-a-weekly-check-keeps-watch"

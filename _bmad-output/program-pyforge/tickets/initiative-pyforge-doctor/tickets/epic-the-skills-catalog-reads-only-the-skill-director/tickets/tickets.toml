@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-84"]
 after = ["30.3"]
 hitl = false
 risk = "low"
-v6_key = "79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps"
+ledger_key = "79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps"

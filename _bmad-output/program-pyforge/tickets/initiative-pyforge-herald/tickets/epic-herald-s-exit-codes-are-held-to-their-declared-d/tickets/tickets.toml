@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-62", "STEWRD-CAP-184", "HERALD-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-1-herald-s-exit-codes-are-held-to-their-declared-domain"
+ledger_key = "56-1-herald-s-exit-codes-are-held-to-their-declared-domain"

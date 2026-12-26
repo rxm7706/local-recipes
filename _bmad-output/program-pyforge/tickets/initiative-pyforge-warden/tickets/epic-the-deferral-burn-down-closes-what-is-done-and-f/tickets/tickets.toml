@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-1-the-ledger-closes-the-rows-the-burn-down-found-done"
+ledger_key = "37-1-the-ledger-closes-the-rows-the-burn-down-found-done"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-2-the-burn-down-s-quick-fixes"
+ledger_key = "37-2-the-burn-down-s-quick-fixes"

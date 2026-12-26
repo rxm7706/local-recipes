@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-160"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "92-1-the-dispatch-supervisor-reads-session-liveness-correctly-and-never-treats-a-vanished-worktree-as-live"
+ledger_key = "92-1-the-dispatch-supervisor-reads-session-liveness-correctly-and-never-treats-a-vanished-worktree-as-live"

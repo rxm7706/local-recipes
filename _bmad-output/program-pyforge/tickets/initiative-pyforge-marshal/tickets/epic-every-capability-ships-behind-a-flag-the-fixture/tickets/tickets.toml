@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-152"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-1-the-testing-kit-runs-a-story-in-both-flag-states-through-one-fixture"
+ledger_key = "74-1-the-testing-kit-runs-a-story-in-both-flag-states-through-one-fixture"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-2-dispatch-refuses-a-story-the-flag-gate-would-red-before-any-session-starts"
+ledger_key = "74-2-dispatch-refuses-a-story-the-flag-gate-would-red-before-any-session-starts"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["74.1"]
 hitl = false
 risk = "low"
-v6_key = "74-3-bmad-spec-bmad-build-and-bmad-tea-carry-the-flag-mandate-in-their-overrides"
+ledger_key = "74-3-bmad-spec-bmad-build-and-bmad-tea-carry-the-flag-mandate-in-their-overrides"

@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-scaffold-the-kedro-pixi-project-via-nebi"
+ledger_key = "2-1-scaffold-the-kedro-pixi-project-via-nebi"
 notes = []
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["ATLAS-REQ-1", "ATLAS-CAP-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-define-the-data-catalog-for-all-sources-outputs"
+ledger_key = "2-2-define-the-data-catalog-for-all-sources-outputs"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = ["ATLAS-REQ-3", "ATLAS-REQ-4", "ATLAS-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-implement-incrementalparquetdataset-for-ttl-gating"
+ledger_key = "2-3-implement-incrementalparquetdataset-for-ttl-gating"
 
 [[entry]]
 id = 4

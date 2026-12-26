@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-273", "MARSHL-REQ-219", "MARSHL-REQ-40"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "64-1-the-dispatch-worktree-carries-its-own-scope-never-the-shared-marker"
+ledger_key = "64-1-the-dispatch-worktree-carries-its-own-scope-never-the-shared-marker"

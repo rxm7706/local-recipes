@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "56-1-django-debug-toolbar-on-platform-dev-only"
+ledger_key = "56-1-django-debug-toolbar-on-platform-dev-only"

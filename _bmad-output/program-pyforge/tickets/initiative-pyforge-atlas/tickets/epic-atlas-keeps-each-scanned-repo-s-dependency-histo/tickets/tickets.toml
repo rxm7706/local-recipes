@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-61", "ATLAS-REQ-69"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser"
+ledger_key = "25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["ATLAS-CAP-61", "ATLAS-REQ-69"]
 after = ["25.1"]
 hitl = false
 risk = "low"
-v6_key = "25-2-a-poll-cursor-sensor-refreshes-the-history-over-warden-s-fleet-inventory"
+ledger_key = "25-2-a-poll-cursor-sensor-refreshes-the-history-over-warden-s-fleet-inventory"

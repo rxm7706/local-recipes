@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "88-1-the-preflight-runs-each-task-once-after-its-dependencies"
+ledger_key = "88-1-the-preflight-runs-each-task-once-after-its-dependencies"

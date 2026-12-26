@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses"
+ledger_key = "103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network"
+ledger_key = "103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say"
+ledger_key = "103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-4-the-ci-surface-gates-tests-write-their-fixtures-under-tmp-path"
+ledger_key = "103-4-the-ci-surface-gates-tests-write-their-fixtures-under-tmp-path"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-5-the-preflight-keys-each-lane-by-its-task-and-its-environment"
+ledger_key = "103-5-the-preflight-keys-each-lane-by-its-task-and-its-environment"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-6-a-touched-scope-preflight-leaves-the-other-lanes-to-ci-and-verify-deferred-catches-up"
+ledger_key = "103-6-a-touched-scope-preflight-leaves-the-other-lanes-to-ci-and-verify-deferred-catches-up"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "103-7-steward-ci-status-reads-no-runs-for-a-retired-row-so-a-landing-records-the-ci-pauses"
+ledger_key = "103-7-steward-ci-status-reads-no-runs-for-a-retired-row-so-a-landing-records-the-ci-pauses"

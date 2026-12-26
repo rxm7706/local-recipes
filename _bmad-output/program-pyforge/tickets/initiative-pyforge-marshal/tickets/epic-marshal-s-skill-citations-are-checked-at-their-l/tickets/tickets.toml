@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "131-1-marshal-s-skill-citations-are-checked-at-their-lines"
+ledger_key = "131-1-marshal-s-skill-citations-are-checked-at-their-lines"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "106-1-the-two-mypy-lanes-keep-separate-caches"
+ledger_key = "106-1-the-two-mypy-lanes-keep-separate-caches"

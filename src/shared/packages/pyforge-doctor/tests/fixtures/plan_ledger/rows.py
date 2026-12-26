@@ -3,7 +3,7 @@
 A story's status is its plan's frontmatter. ``write(root, project, rows)`` writes ``rows`` (``key: status`` pairs, a
 key being ``<epic>-<seq>-<slug>``) as the
 project's initiative through the testing kit (marshal Story 139.3): one entry per story key, whose plan reads the
-row's status and carries the key as its ``story`` and its ``v6_key``; an ``epic-<n>``
+row's status and carries the key as its ``story`` and its ``ledger_key``; an ``epic-<n>``
 row is that epic ticket's ``status``. Every call rebuilds the whole store from the rows and files each project of
 ``root`` was given, so a later call replaces only its own project's, and ``delete`` takes a project out.
 
@@ -111,7 +111,7 @@ def _epics(rows: dict[str, str]) -> tuple[kit.Epic, ...]:
             kit.Entry(
                 id=number[1],
                 title=key,
-                v6_key=key,
+                ledger_key=key,
                 plan=kit.Plan(status=status, frontmatter={"story": key}),
             )
         )

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-1-the-five-hygiene-finding-classes-get-testable-definitions"
+ledger_key = "9-1-the-five-hygiene-finding-classes-get-testable-definitions"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["9.1"]
 hitl = false
 risk = "low"
-v6_key = "9-2-the-sweep-runs-against-all-eight-stations"
+ledger_key = "9-2-the-sweep-runs-against-all-eight-stations"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["9.2"]
 hitl = false
 risk = "low"
-v6_key = "9-3-hygiene-findings-report-and-never-mutate"
+ledger_key = "9-3-hygiene-findings-report-and-never-mutate"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "9-4-loop-home-staleness-surfaces-in-the-attention-block"
+ledger_key = "9-4-loop-home-staleness-surfaces-in-the-attention-block"

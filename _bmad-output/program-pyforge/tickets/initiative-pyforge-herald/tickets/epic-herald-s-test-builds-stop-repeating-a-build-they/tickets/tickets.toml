@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["59.1", "61.1"]
 hitl = false
 risk = "low"
-v6_key = "72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs"
+ledger_key = "72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs"

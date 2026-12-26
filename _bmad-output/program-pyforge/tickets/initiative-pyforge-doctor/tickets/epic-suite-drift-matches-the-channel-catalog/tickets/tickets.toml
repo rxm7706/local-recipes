@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry"
+ledger_key = "19-1-the-suite-watched-set-matches-the-channel-catalog-and-upstream-follows-recipe-registry"

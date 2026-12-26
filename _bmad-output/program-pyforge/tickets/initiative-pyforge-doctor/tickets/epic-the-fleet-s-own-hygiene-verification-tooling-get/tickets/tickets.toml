@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-1-the-hygiene-verification-catalog-stays-a-maintained-current-artifact"
+ledger_key = "12-1-the-hygiene-verification-catalog-stays-a-maintained-current-artifact"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-2-the-exemplar-standard-conformance-table-is-refreshed-and-re-verified"
+ledger_key = "12-2-the-exemplar-standard-conformance-table-is-refreshed-and-re-verified"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-3-chain-completeness-parses-capability-ids-not-a-bare-substring-match"
+ledger_key = "12-3-chain-completeness-parses-capability-ids-not-a-bare-substring-match"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-4-dream-chain-gap-count-surfaces-in-the-ambient-attention-block"
+ledger_key = "12-4-dream-chain-gap-count-surfaces-in-the-ambient-attention-block"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "12-5-the-spec-surface-baseline-write-race-is-closed"
+ledger_key = "12-5-the-spec-surface-baseline-write-race-is-closed"

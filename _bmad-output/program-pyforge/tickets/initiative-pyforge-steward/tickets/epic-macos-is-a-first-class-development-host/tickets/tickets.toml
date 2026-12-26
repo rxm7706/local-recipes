@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem"
+ledger_key = "126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-2-every-environment-carries-git-and-macos-carries-bash-4-and-gnu-find"
+ledger_key = "126-2-every-environment-carries-git-and-macos-carries-bash-4-and-gnu-find"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text-are-corrected"
+ledger_key = "126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text-are-corrected"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-4-marshal-reads-a-zombie-without-proc-and-its-remedies-name-commands-that-exist"
+ledger_key = "126-4-marshal-reads-a-zombie-without-proc-and-its-remedies-name-commands-that-exist"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-5-the-four-compiled-station-skills-match-their-clis"
+ledger_key = "126-5-the-four-compiled-station-skills-match-their-clis"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["STEWRD-CAP-5", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-green-with-fewer-skips"
+ledger_key = "126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-green-with-fewer-skips"

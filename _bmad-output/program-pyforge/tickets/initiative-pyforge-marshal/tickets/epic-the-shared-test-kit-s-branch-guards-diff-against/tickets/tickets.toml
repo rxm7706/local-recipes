@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-272", "MARSHL-REQ-218"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "62-1-the-kits-branch-guards-default-to-the-remote-tracking-ref"
+ledger_key = "62-1-the-kits-branch-guards-default-to-the-remote-tracking-ref"

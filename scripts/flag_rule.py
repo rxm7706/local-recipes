@@ -388,7 +388,7 @@ def in_v7_scope(kind: str, *, ref: str, keyed: bool, listed: Collection[str]) ->
     ``kind`` is the ticket's `type`, ``ref`` its `<initiative>:<epic id>.<entry id>`, ``keyed`` whether its entry
     carries a ledger key, and ``listed`` the baseline's v7 list (``load_v7_baseline``). A kind other than `spike`
     and `bug` is read as a Story, so a ticket whose kind is missing or misspelt is judged and not passed over.
-    A keyed Story states its build type and is judged by it (``in_scope``). The key is the entry's `v6_key`:
+    A keyed Story states its build type and is judged by it (``in_scope``). The key is the entry's `ledger_key`:
     `tickets.py` never writes the field, and the gate trusts it.
     """
     return not keyed and kind not in V7_KINDS_OUT_OF_SCOPE and ref not in listed

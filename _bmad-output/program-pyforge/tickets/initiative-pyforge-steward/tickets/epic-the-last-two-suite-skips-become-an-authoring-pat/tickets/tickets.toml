@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console"
+ledger_key = "52-1-module-template-is-authoring-only-and-mybmad-is-an-isolated-sidecar-never-the-console"

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "94-1-no-platform-test-leaves-structlog-configured-differently"
+ledger_key = "94-1-no-platform-test-leaves-structlog-configured-differently"

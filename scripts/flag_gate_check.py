@@ -248,7 +248,7 @@ class Subject:
     rel: str  # repo-relative posix path of the file read
     station: str  # ``pyforge-<initiative>``
     order: tuple[int, int]  # (epic id, entry id), for ordering declarations (Story 34.6)
-    v6_key: str  # the entry's ledger key (``""`` for a story whose entry carries none)
+    ledger_key: str  # the entry's ledger key (``""`` for a story whose entry carries none)
     v7: bool = False  # a Story minted under BMAD v7 that is in the rule's scope (doctor Story 89.2)
     ref: str = ""  # ``<initiative>:<epic id>.<entry id>``; ``""`` for a file that joins no entry
     record: str = ""  # the result file or plan that stands beside the Story file judged, or ``""``
@@ -379,7 +379,7 @@ def _entry_subject(
         rel,
         f"pyforge-{name}",
         (_ordinal(entry.epic.id), _ordinal(entry.id)),
-        entry.v6_key or "",
+        entry.ledger_key or "",
         v7=v7,
         ref=f"{name}:{entry.ref}",
         status=entry.status if beside else "",
@@ -433,7 +433,7 @@ def subjects(root: Path) -> list[Subject]:
                     misread.add((path.parent.parent, str(frontmatter.get("id"))))
             for entry in entries:
                 ref = f"{name}:{entry.ref}"
-                v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, keyed=entry.v6_key is not None, listed=listed)
+                v7 = flag_rule.in_v7_scope(_kind(entry), ref=ref, keyed=entry.ledger_key is not None, listed=listed)
                 subject = _entry_subject(root, store, name, entry, v7=v7, tracked=tracked)
                 if subject is None or (not subject.carries_key and (entry.epic.folder, entry.id) in misread):
                     continue
@@ -455,7 +455,7 @@ def v7_stories(root: Path) -> list[str]:
             f"{name}:{entry.ref}"
             for name in store.initiatives(root)
             for entry in store.entries(root, name)
-            if flag_rule.in_v7_scope(_kind(entry), ref="", keyed=entry.v6_key is not None, listed=())
+            if flag_rule.in_v7_scope(_kind(entry), ref="", keyed=entry.ledger_key is not None, listed=())
         )
     except store.StoreUnavailable as exc:
         raise StoreUnreadable(f"the planning store cannot be read: {exc}") from exc

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact"
+ledger_key = "26-1-the-dossier-reads-the-a-b-cutover-as-control-plane-fact"

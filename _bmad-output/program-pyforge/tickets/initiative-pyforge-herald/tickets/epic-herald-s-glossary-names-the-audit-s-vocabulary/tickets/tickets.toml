@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream"
+ledger_key = "65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream"

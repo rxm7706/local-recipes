@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-4", "MARSHL-REQ-54"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "88-1-marshal-commits-a-tracked-file-under-an-ignored-directory"
+ledger_key = "88-1-marshal-commits-a-tracked-file-under-an-ignored-directory"

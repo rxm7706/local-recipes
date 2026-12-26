@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "100-1-the-pin-policy-is-declared-once-and-an-upgrade-is-judged-against-it"
+ledger_key = "100-1-the-pin-policy-is-declared-once-and-an-upgrade-is-judged-against-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.1"]
 hitl = false
 risk = "low"
-v6_key = "100-2-one-command-moves-the-library-pins-on-the-policy-and-restores-what-the-upgrade-loses"
+ledger_key = "100-2-one-command-moves-the-library-pins-on-the-policy-and-restores-what-the-upgrade-loses"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.2"]
 hitl = false
 risk = "low"
-v6_key = "100-3-every-derived-surface-regenerates-from-the-lock-by-its-own-generator"
+ledger_key = "100-3-every-derived-surface-regenerates-from-the-lock-by-its-own-generator"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.2", "100.5"]
 hitl = false
 risk = "low"
-v6_key = "100-4-the-refreshed-estate-proves-itself-in-every-environment-and-every-station-suite"
+ledger_key = "100-4-the-refreshed-estate-proves-itself-in-every-environment-and-every-station-suite"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.2"]
 hitl = false
 risk = "low"
-v6_key = "100-5-a-moved-pin-is-realized-not-just-locked"
+ledger_key = "100-5-a-moved-pin-is-realized-not-just-locked"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.3", "100.4", "100.5"]
 hitl = false
 risk = "low"
-v6_key = "100-6-the-hand-sequence-is-retired-by-one-how-to-and-one-pointer"
+ledger_key = "100-6-the-hand-sequence-is-retired-by-one-how-to-and-one-pointer"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.6"]
 hitl = false
 risk = "low"
-v6_key = "100-7-the-first-refresh-lands-through-the-path"
+ledger_key = "100-7-the-first-refresh-lands-through-the-path"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-167"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-lifts-it"
+ledger_key = "100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-lifts-it"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.8"]
 hitl = false
 risk = "low"
-v6_key = "100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path"
+ledger_key = "100-9-bmad-core-moves-to-6-12-4-the-last-6-x-release-through-the-upgrade-path"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.9"]
 hitl = false
 risk = "low"
-v6_key = "100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-apply"
+ledger_key = "100-10-skill-forge-moves-to-12-0-0-with-the-core-through-the-same-apply"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = []
 after = ["100.10"]
 hitl = false
 risk = "low"
-v6_key = "100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-and-name-the-active-version"
+ledger_key = "100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-and-name-the-active-version"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["STEWRD-CAP-15"]
 after = ["100.10"]
 hitl = false
 risk = "low"
-v6_key = "100-12-the-apply-lays-a-custom-module-s-skill-folders-from-the-locked-package"
+ledger_key = "100-12-the-apply-lays-a-custom-module-s-skill-folders-from-the-locked-package"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.10"]
 hitl = false
 risk = "low"
-v6_key = "100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-raises-a-held-package"
+ledger_key = "100-13-the-suite-generator-takes-its-moves-from-the-lock-and-never-raises-a-held-package"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["STEWRD-CAP-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "100-14-prove-landed-s-loop-home-gate-asks-marshal"
+ledger_key = "100-14-prove-landed-s-loop-home-gate-asks-marshal"
 notes = ["needs: marshal:136.9"]
 
 [[entry]]
@@ -179,7 +179,7 @@ covers = ["STEWRD-CAP-167"]
 after = ["100.13"]
 hitl = false
 risk = "low"
-v6_key = "100-15-the-suite-metapackage-carries-the-pin-policy-s-cap-and-passes-its-own-test"
+ledger_key = "100-15-the-suite-metapackage-carries-the-pin-policy-s-cap-and-passes-its-own-test"
 
 [[entry]]
 id = 16
@@ -191,4 +191,4 @@ covers = ["STEWRD-CAP-184"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero"
+ledger_key = "100-16-the-bmad-drift-check-task-says-when-it-exits-non-zero"

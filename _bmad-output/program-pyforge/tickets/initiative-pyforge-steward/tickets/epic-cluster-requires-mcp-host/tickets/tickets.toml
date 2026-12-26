@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-70"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-cluster-requires-mcp-host"
+ledger_key = "35-1-cluster-requires-mcp-host"

@@ -11,7 +11,7 @@ after = ["139.2", "139.6", "139.19"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "140-1-the-requirement-lines-of-marshal-s-initiative-pass-spec-lint"
+ledger_key = "140-1-the-requirement-lines-of-marshal-s-initiative-pass-spec-lint"
 notes = ["needs: steward:165.9", "needs: steward:164.4", "needs: doctor:83.11"]
 
 [[entry]]
@@ -25,7 +25,7 @@ after = ["140.1", "139.2", "139.6"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "140-2-the-plans-and-entries-of-marshal-s-initiative-pass-the-ticket-trace"
+ledger_key = "140-2-the-plans-and-entries-of-marshal-s-initiative-pass-the-ticket-trace"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]
 
 [[entry]]

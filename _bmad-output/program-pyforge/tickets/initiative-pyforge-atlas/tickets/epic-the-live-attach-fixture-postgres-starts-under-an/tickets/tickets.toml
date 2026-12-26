@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "28-1-the-live-attach-fixture-postgres-starts-under-any-basetemp"
+ledger_key = "28-1-the-live-attach-fixture-postgres-starts-under-any-basetemp"

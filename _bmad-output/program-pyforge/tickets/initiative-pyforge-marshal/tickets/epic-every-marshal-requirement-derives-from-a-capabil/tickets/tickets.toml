@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-12", "MARSHL-CAP-13", "MARSHL-CAP-14", "MARSHL-CAP-15", "M
 after = []
 hitl = false
 risk = "low"
-v6_key = "108-1-every-marshal-requirement-cites-a-capability-the-spec-s-cut-text-is-restored-and-the-harness-layers-carry-the-rule"
+ledger_key = "108-1-every-marshal-requirement-cites-a-capability-the-spec-s-cut-text-is-restored-and-the-harness-layers-carry-the-rule"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["108.1"]
 hitl = false
 risk = "low"
-v6_key = "108-2-every-marshal-nfr-names-the-capabilities-it-bounds"
+ledger_key = "108-2-every-marshal-nfr-names-the-capabilities-it-bounds"

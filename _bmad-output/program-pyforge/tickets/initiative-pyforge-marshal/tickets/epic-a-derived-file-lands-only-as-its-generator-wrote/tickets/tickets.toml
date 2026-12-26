@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-170"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "91-1-a-corrupt-environment-yaml-never-lands"
+ledger_key = "91-1-a-corrupt-environment-yaml-never-lands"

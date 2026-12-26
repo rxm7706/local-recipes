@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-167", "STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master"
+ledger_key = "108-1-estate-reconcile-reds-on-a-failed-generator-and-a-retired-ci-row-is-never-paused-by-the-master"

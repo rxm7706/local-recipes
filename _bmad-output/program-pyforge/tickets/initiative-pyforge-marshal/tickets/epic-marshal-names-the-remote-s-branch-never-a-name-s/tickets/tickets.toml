@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-270", "MARSHL-REQ-216"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-1-every-remote-tracking-read-names-the-full-ref"
+ledger_key = "60-1-every-remote-tracking-read-names-the-full-ref"

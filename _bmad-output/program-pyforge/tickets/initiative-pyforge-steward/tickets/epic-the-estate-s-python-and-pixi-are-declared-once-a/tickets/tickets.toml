@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-153"]
 after = ["66.1", "124.3"]
 hitl = false
 risk = "low"
-v6_key = "148-1-python-3-14-10-is-declared-once-and-every-environment-locks-it"
+ledger_key = "148-1-python-3-14-10-is-declared-once-and-every-environment-locks-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-153"]
 after = ["148.1"]
 hitl = false
 risk = "low"
-v6_key = "148-2-pixi-0-85-0-at-every-pin-site"
+ledger_key = "148-2-pixi-0-85-0-at-every-pin-site"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-CAP-153"]
 after = ["148.1", "117.27"]
 hitl = false
 risk = "low"
-v6_key = "148-3-every-workflow-sets-python-up-from-the-one-declaration"
+ledger_key = "148-3-every-workflow-sets-python-up-from-the-one-declaration"

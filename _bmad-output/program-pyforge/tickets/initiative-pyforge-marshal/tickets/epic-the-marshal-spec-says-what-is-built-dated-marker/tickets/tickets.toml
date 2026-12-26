@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-304", "MARSHL-CAP-305", "MARSHL-CAP-208", "MARSHL-CAP-227"
 after = ["117.5", "118.2"]
 hitl = false
 risk = "low"
-v6_key = "114-1-every-marshal-capability-carries-a-marker-that-matches-the-ledger-and-the-spec-records-this-change-s-two-capabilities-and-seven-amendments"
+ledger_key = "114-1-every-marshal-capability-carries-a-marker-that-matches-the-ledger-and-the-spec-records-this-change-s-two-capabilities-and-seven-amendments"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["114.1"]
 hitl = false
 risk = "low"
-v6_key = "114-2-no-marshal-capability-or-constraint-names-a-file-flag-verb-or-skill-that-is-gone"
+ledger_key = "114-2-no-marshal-capability-or-constraint-names-a-file-flag-verb-or-skill-that-is-gone"
 notes = []
 
 [[entry]]
@@ -35,5 +35,5 @@ covers = ["MARSHL-CAP-304", "MARSHL-REQ-246"]
 after = ["115.3", "115.4"]
 hitl = false
 risk = "low"
-v6_key = "114-3-marshal-s-public-contract-is-one-companion-and-a-meta-test-keeps-it-complete"
+ledger_key = "114-3-marshal-s-public-contract-is-one-companion-and-a-meta-test-keeps-it-complete"
 notes = []

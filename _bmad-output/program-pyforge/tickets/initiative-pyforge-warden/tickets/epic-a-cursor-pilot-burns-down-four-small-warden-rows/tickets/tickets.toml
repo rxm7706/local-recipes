@@ -10,4 +10,4 @@ covers = ["WARDEN-CAP-5", "WARDEN-CAP-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-the-cursor-pilot-s-four-warden-fixes"
+ledger_key = "38-1-the-cursor-pilot-s-four-warden-fixes"

@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-1-docs-specs-and-docs-intake-empty-and-the-legacy-tier-s-index-and-check-retire"
+ledger_key = "37-1-docs-specs-and-docs-intake-empty-and-the-legacy-tier-s-index-and-check-retire"

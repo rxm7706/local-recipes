@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-8"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-the-dashboard-builds-through-steward-not-a-bare-pixi-task-the-operator-has-to-remember"
+ledger_key = "2-1-the-dashboard-builds-through-steward-not-a-bare-pixi-task-the-operator-has-to-remember"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-nothing-happens-unless-something-actually-changed"
+ledger_key = "2-2-nothing-happens-unless-something-actually-changed"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-the-operator-can-see-what-would-change-before-it-changes"
+ledger_key = "2-3-the-operator-can-see-what-would-change-before-it-changes"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["STEWRD-REQ-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-4-the-operator-can-ask-when-did-the-dashboard-last-actually-deploy"
+ledger_key = "2-4-the-operator-can-ask-when-did-the-dashboard-last-actually-deploy"

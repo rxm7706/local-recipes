@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-1-actionable-diagnostics-safe-by-default-posture"
+ledger_key = "5-1-actionable-diagnostics-safe-by-default-posture"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["WARDEN-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-2-fleet-scale-validation-corpus-oracle-maturation"
+ledger_key = "5-2-fleet-scale-validation-corpus-oracle-maturation"

@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-a-verified-line-written-from-now-on-cites-what-it-read"
+ledger_key = "38-1-a-verified-line-written-from-now-on-cites-what-it-read"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-88", "DOCTOR-REQ-21"]
 after = ["38.1"]
 hitl = false
 risk = "low"
-v6_key = "38-2-spec-surface-names-a-spec-surface-glob-that-matches-nothing"
+ledger_key = "38-2-spec-surface-names-a-spec-surface-glob-that-matches-nothing"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-3-the-fleet-hygiene-sweep-runs-with-the-other-detectors-warn-only"
+ledger_key = "38-3-the-fleet-hygiene-sweep-runs-with-the-other-detectors-warn-only"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["DOCTOR-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-4-doctor-check-completes-on-the-primary-checkout"
+ledger_key = "38-4-doctor-check-completes-on-the-primary-checkout"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["DOCTOR-CAP-42"]
 after = ["38.3"]
 hitl = false
 risk = "low"
-v6_key = "38-5-the-detector-aggregate-tests-run-where-doctor-s-run-deps-are-installed"
+ledger_key = "38-5-the-detector-aggregate-tests-run-where-doctor-s-run-deps-are-installed"

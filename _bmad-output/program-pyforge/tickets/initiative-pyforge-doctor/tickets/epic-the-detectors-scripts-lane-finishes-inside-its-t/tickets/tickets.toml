@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-42", "DOCTOR-CAP-43"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "47-1-the-aggregate-scripts-test-checks-scope-filtering-without-gathering"
+ledger_key = "47-1-the-aggregate-scripts-test-checks-scope-filtering-without-gathering"

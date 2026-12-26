@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-43", "ATLAS-CAP-54", "ATLAS-CAP-55"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-1-the-two-live-companions-sit-in-the-station-spec-folder"
+ledger_key = "53-1-the-two-live-companions-sit-in-the-station-spec-folder"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-73"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-2-the-lineage-producer-is-a-layout-free-identifier"
+ledger_key = "53-2-the-lineage-producer-is-a-layout-free-identifier"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["ATLAS-CAP-73", "STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-3-atlas-s-comments-cite-the-test-layout-and-the-specs-that-exist"
+ledger_key = "53-3-atlas-s-comments-cite-the-test-layout-and-the-specs-that-exist"

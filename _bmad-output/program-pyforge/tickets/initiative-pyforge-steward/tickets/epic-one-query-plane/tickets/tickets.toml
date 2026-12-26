@@ -10,7 +10,7 @@ covers = ["UNIFY-CAP-19"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "34-1-read-only-live-attach"
+ledger_key = "34-1-read-only-live-attach"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["UNIFY-CAP-19"]
 after = ["34.1"]
 hitl = false
 risk = "low"
-v6_key = "34-2-kedro-writes-the-parquet-cache"
+ledger_key = "34-2-kedro-writes-the-parquet-cache"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["UNIFY-CAP-19"]
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-3-vectors-persist-on-the-plane"
+ledger_key = "34-3-vectors-persist-on-the-plane"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["UNIFY-CAP-19"]
 after = ["34.2"]
 hitl = false
 risk = "low"
-v6_key = "34-4-agents-cannot-reach-oltp"
+ledger_key = "34-4-agents-cannot-reach-oltp"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["UNIFY-CAP-19"]
 after = ["34.3"]
 hitl = false
 risk = "low"
-v6_key = "34-5-scribe-semantic-recall-uses-the-plane"
+ledger_key = "34-5-scribe-semantic-recall-uses-the-plane"

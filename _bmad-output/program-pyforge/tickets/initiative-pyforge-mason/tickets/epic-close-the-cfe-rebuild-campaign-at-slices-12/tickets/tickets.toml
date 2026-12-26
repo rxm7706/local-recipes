@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-1-close-the-cfe-rebuild-campaign-cut-callers-over-to-slices-1-2-or-retire-the-mirrors"
+ledger_key = "15-1-close-the-cfe-rebuild-campaign-cut-callers-over-to-slices-1-2-or-retire-the-mirrors"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "15-2-rule-2-retro-for-story-13-2-lands-in-the-cfe-skill"
+ledger_key = "15-2-rule-2-retro-for-story-13-2-lands-in-the-cfe-skill"

@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-284", "MARSHL-REQ-231"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "80-1-a-dispatch-landing-waits-for-its-pr-s-checks-and-refuses-on-a-red-one"
+ledger_key = "80-1-a-dispatch-landing-waits-for-its-pr-s-checks-and-refuses-on-a-red-one"

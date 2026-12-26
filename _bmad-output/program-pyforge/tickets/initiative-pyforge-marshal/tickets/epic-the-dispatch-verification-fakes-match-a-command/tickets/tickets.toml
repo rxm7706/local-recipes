@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-170"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-1-the-dispatch-verification-fakes-match-a-command-by-its-words"
+ledger_key = "120-1-the-dispatch-verification-fakes-match-a-command-by-its-words"

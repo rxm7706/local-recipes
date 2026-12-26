@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-47"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-1-a-pixi-task-generates-mdc-from-skill-md"
+ledger_key = "45-1-a-pixi-task-generates-mdc-from-skill-md"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-47"]
 after = ["45.1"]
 hitl = false
 risk = "low"
-v6_key = "45-2-a-drift-detector-fails-a-stale-generated-mdc"
+ledger_key = "45-2-a-drift-detector-fails-a-stale-generated-mdc"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["MARSHL-CAP-47", "MARSHL-CAP-48"]
 after = ["45.1"]
 hitl = false
 risk = "low"
-v6_key = "45-3-the-pilot-pair-uses-task-when-available-and-halts-when-it-is-not"
+ledger_key = "45-3-the-pilot-pair-uses-task-when-available-and-halts-when-it-is-not"

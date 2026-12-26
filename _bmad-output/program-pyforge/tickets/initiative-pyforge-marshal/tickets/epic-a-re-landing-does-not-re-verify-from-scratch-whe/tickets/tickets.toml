@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-161", "MARSHL-REQ-193"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "102-1-a-landing-reuses-its-verified-verdict-when-only-a-merge-of-main-moved-the-branch"
+ledger_key = "102-1-a-landing-reuses-its-verified-verdict-when-only-a-merge-of-main-moved-the-branch"

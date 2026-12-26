@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-249", "MARSHL-REQ-201"]
 after = ["51.2"]
 hitl = false
 risk = "low"
-v6_key = "51-1-verification-sees-the-merge-result"
+ledger_key = "51-1-verification-sees-the-merge-result"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-250", "MARSHL-REQ-202"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory"
+ledger_key = "51-2-the-landing-record-follows-the-session-s-write-not-the-primary-s-directory"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-251"]
 after = ["51.2"]
 hitl = false
 risk = "low"
-v6_key = "51-3-the-campaign-reads-the-ledger-it-just-promoted"
+ledger_key = "51-3-the-campaign-reads-the-ledger-it-just-promoted"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-252"]
 after = ["51.1", "51.9"]
 hitl = false
 risk = "low"
-v6_key = "51-4-a-blocked-outcome-never-lands"
+ledger_key = "51-4-a-blocked-outcome-never-lands"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-253", "MARSHL-REQ-205"]
 after = ["51.4"]
 hitl = false
 risk = "low"
-v6_key = "51-5-mrs-disp-043-speaks-for-an-uncatalogued-model"
+ledger_key = "51-5-mrs-disp-043-speaks-for-an-uncatalogued-model"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-CAP-254"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station"
+ledger_key = "51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-255", "MARSHL-REQ-207"]
 after = ["51.8"]
 hitl = false
 risk = "low"
-v6_key = "51-7-landing-evidence-is-intent-scoped-not-just-station-scoped"
+ledger_key = "51-7-landing-evidence-is-intent-scoped-not-just-station-scoped"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-256", "MARSHL-REQ-208"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-8-the-banner-skip-family-is-complete"
+ledger_key = "51-8-the-banner-skip-family-is-complete"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-CAP-251"]
 after = ["51.2"]
 hitl = false
 risk = "low"
-v6_key = "51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3"
+ledger_key = "51-9-the-campaign-reads-the-ledger-it-just-promoted-re-mint-of-51-3"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = ["MARSHL-CAP-257"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-10-the-watch-s-marshal-status-probe-is-executable-and-proven-against-the-real-interpreter"
+ledger_key = "51-10-the-watch-s-marshal-status-probe-is-executable-and-proven-against-the-real-interpreter"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-CAP-258"]
 after = ["51.4", "51.7"]
 hitl = false
 risk = "low"
-v6_key = "51-11-a-session-that-halts-blocked-with-its-verdict-uncommitted-is-a-blocked-outcome-not-an-operator-stop"
+ledger_key = "51-11-a-session-that-halts-blocked-with-its-verdict-uncommitted-is-a-blocked-outcome-not-an-operator-stop"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MARSHL-CAP-259"]
 after = ["51.10"]
 hitl = false
 risk = "low"
-v6_key = "51-12-a-dispatch-only-checkout-still-has-fleet-rows"
+ledger_key = "51-12-a-dispatch-only-checkout-still-has-fleet-rows"
 
 [[entry]]
 id = 13
@@ -154,4 +154,4 @@ covers = ["MARSHL-CAP-260"]
 after = ["51.10"]
 hitl = false
 risk = "low"
-v6_key = "51-13-the-watch-reads-the-dispatch-verdict-in-the-supervisor-s-own-vocabulary"
+ledger_key = "51-13-the-watch-reads-the-dispatch-verdict-in-the-supervisor-s-own-vocabulary"

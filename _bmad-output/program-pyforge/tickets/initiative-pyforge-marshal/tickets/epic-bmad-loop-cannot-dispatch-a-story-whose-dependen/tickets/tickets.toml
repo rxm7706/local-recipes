@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "38-1-every-stations-epics-doc-is-swept-for-forward-epic-dependencies"
+ledger_key = "38-1-every-stations-epics-doc-is-swept-for-forward-epic-dependencies"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-54"]
 after = ["38.1"]
 hitl = false
 risk = "low"
-v6_key = "38-2-a-forward-dependent-story-is-structurally-non-actionable"
+ledger_key = "38-2-a-forward-dependent-story-is-structurally-non-actionable"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-55"]
 after = ["38.2"]
 hitl = false
 risk = "low"
-v6_key = "38-3-a-permanent-detector-prevents-recurrence"
+ledger_key = "38-3-a-permanent-detector-prevents-recurrence"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["MARSHL-CAP-56"]
 after = ["38.3"]
 hitl = false
 risk = "low"
-v6_key = "38-4-an-unparseable-epics-format-is-reported-honestly-never-silently-clean"
+ledger_key = "38-4-an-unparseable-epics-format-is-reported-honestly-never-silently-clean"

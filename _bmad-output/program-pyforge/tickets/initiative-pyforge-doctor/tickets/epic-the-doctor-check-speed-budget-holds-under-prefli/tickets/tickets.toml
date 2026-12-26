@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-1-the-doctor-check-speed-budget-is-judged-on-the-cpu-the-check-spends"
+ledger_key = "44-1-the-doctor-check-speed-budget-is-judged-on-the-cpu-the-check-spends"

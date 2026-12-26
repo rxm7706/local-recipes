@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 refine = true
-v6_key = "58-1-atlas-s-requirement-lines-pass-spec-lint-each-changed-through-bmad-agent-po"
+ledger_key = "58-1-atlas-s-requirement-lines-pass-spec-lint-each-changed-through-bmad-agent-po"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]
 
 [[entry]]
@@ -25,5 +25,5 @@ after = ["58.1"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "58-2-atlas-s-plans-and-entries-pass-the-ticket-trace"
+ledger_key = "58-2-atlas-s-plans-and-entries-pass-the-ticket-trace"
 notes = ["needs: steward:165.9", "needs: doctor:83.11"]

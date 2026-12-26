@@ -10,7 +10,7 @@ covers = ["MASON-REQ-44"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-1-cfe-independence-test"
+ledger_key = "5-1-cfe-independence-test"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-REQ-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-2-governance-test"
+ledger_key = "5-2-governance-test"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-REQ-46"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-3-delegation-fidelity-test"
+ledger_key = "5-3-delegation-fidelity-test"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-4-free-inheritance-verification"
+ledger_key = "5-4-free-inheritance-verification"
 notes = []
 
 [[entry]]
@@ -59,4 +59,4 @@ covers = ["MASON-REQ-45", "MASON-REQ-47"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-5-rule-2-conda-forge-expert-retrospective"
+ledger_key = "5-5-rule-2-conda-forge-expert-retrospective"

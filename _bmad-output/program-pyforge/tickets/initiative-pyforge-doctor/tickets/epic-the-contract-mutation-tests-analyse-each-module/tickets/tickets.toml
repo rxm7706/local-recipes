@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-97", "STEWRD-CAP-175"]
 after = ["57.2"]
 hitl = false
 risk = "low"
-v6_key = "67-1-the-contract-mutation-tests-analyse-each-module-once"
+ledger_key = "67-1-the-contract-mutation-tests-analyse-each-module-once"

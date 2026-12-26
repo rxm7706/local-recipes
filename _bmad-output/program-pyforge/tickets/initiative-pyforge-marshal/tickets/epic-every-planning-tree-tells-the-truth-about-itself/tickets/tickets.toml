@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-67", "MARSHL-CAP-68", "MARSHL-CAP-71"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-1-dead-scaffolding-is-archived-never-deleted"
+ledger_key = "41-1-dead-scaffolding-is-archived-never-deleted"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-69", "MARSHL-CAP-70", "MARSHL-CAP-72"]
 after = ["41.1"]
 hitl = false
 risk = "low"
-v6_key = "41-2-templated-fiction-is-replaced-with-real-content"
+ledger_key = "41-2-templated-fiction-is-replaced-with-real-content"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-73", "MARSHL-CAP-74"]
 after = ["41.1"]
 hitl = false
 risk = "low"
-v6_key = "41-3-stale-pointers-and-off-convention-layouts-are-corrected"
+ledger_key = "41-3-stale-pointers-and-off-convention-layouts-are-corrected"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["41.3"]
 hitl = false
 risk = "low"
-v6_key = "41-4-the-currency-detector-is-fixed-before-its-data-is-caught-up"
+ledger_key = "41-4-the-currency-detector-is-fixed-before-its-data-is-caught-up"

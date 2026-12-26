@@ -10,7 +10,7 @@ covers = []
 after = ["4.1"]
 hitl = false
 risk = "low"
-v6_key = "5-1-skf-skill-ownership-and-bmad-persona-for-scribe"
+ledger_key = "5-1-skf-skill-ownership-and-bmad-persona-for-scribe"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["5.1"]
 hitl = false
 risk = "low"
-v6_key = "5-2-first-portal-slice-one-recall-query"
+ledger_key = "5-2-first-portal-slice-one-recall-query"

@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-1-eval-quality-joins-the-suite"
+ledger_key = "45-1-eval-quality-joins-the-suite"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-8"]
 after = ["45.1"]
 hitl = false
 risk = "low"
-v6_key = "45-2-the-reviewer-is-measured-against-a-planted-defect"
+ledger_key = "45-2-the-reviewer-is-measured-against-a-planted-defect"

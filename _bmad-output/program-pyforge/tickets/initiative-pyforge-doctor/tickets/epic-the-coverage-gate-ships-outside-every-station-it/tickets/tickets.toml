@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "24-1-the-evaluator-and-the-thresholds-move-out-of-marshal-s-package-together"
+ledger_key = "24-1-the-evaluator-and-the-thresholds-move-out-of-marshal-s-package-together"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["24.1"]
 hitl = false
 risk = "low"
-v6_key = "24-2-an-import-linter-contract-catches-the-class-structurally"
+ledger_key = "24-2-an-import-linter-contract-catches-the-class-structurally"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = []
 after = ["24.1"]
 hitl = false
 risk = "low"
-v6_key = "24-3-the-surfaces-are-reconciled-so-no-file-is-governed-twice-or-not-at-all"
+ledger_key = "24-3-the-surfaces-are-reconciled-so-no-file-is-governed-twice-or-not-at-all"

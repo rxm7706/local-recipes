@@ -10,4 +10,4 @@ covers = ["MASON-CAP-28"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "18-1-the-recipe-ci-picks-changed-recipes-from-the-remote-tracking-ref"
+ledger_key = "18-1-the-recipe-ci-picks-changed-recipes-from-the-remote-tracking-ref"

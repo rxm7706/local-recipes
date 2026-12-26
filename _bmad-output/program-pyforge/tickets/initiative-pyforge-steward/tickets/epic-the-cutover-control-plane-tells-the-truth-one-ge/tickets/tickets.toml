@@ -10,7 +10,7 @@ covers = ["CAPBLT-CAP-1"]
 after = ["120.1", "120.2"]
 hitl = false
 risk = "low"
-v6_key = "121-1-a-generator-derives-the-capability-ledger-from-the-live-specs"
+ledger_key = "121-1-a-generator-derives-the-capability-ledger-from-the-live-specs"
 notes = []
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["121.1", "121.6"]
 hitl = false
 risk = "low"
-v6_key = "121-2-steward-cutover-plans-the-ledger-and-no-longer-copies-trees"
+ledger_key = "121-2-steward-cutover-plans-the-ledger-and-no-longer-copies-trees"
 notes = []
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["CAPBLT-CAP-1"]
 after = ["120.2"]
 hitl = false
 risk = "low"
-v6_key = "121-3-the-capability-ledger-takes-the-rulings-archived-rows-leave-modes-and-expiries-are-decided"
+ledger_key = "121-3-the-capability-ledger-takes-the-rulings-archived-rows-leave-modes-and-expiries-are-decided"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["120.1"]
 hitl = false
 risk = "low"
-v6_key = "121-4-a-chain-write-off-the-writer-is-refused-in-session"
+ledger_key = "121-4-a-chain-write-off-the-writer-is-refused-in-session"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["CAPBLT-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "121-5-the-host-platform-and-portals-get-their-foundry-contract"
+ledger_key = "121-5-the-host-platform-and-portals-get-their-foundry-contract"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["CAPBLT-CAP-1"]
 after = ["121.1"]
 hitl = false
 risk = "low"
-v6_key = "121-6-the-ledger-check-refuses-a-row-that-contradicts-its-spec-or-the-rules"
+ledger_key = "121-6-the-ledger-check-refuses-a-row-that-contradicts-its-spec-or-the-rules"
 
 [[entry]]
 id = 7
@@ -82,5 +82,5 @@ covers = ["CAPBLT-CAP-1"]
 after = ["120.3", "120.5", "121.1", "121.2", "121.3", "121.6"]
 hitl = false
 risk = "low"
-v6_key = "121-7-the-capability-ledger-is-regenerated-from-the-swept-specs-and-holds"
+ledger_key = "121-7-the-capability-ledger-is-regenerated-from-the-swept-specs-and-holds"
 notes = []

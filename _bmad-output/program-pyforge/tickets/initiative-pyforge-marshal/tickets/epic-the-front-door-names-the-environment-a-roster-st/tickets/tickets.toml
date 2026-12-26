@@ -10,4 +10,4 @@ covers = ["CORE-CAP-11", "MARSHL-REQ-226"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "71-1-the-front-door-names-the-environment-a-roster-station-runs-in"
+ledger_key = "71-1-the-front-door-names-the-environment-a-roster-station-runs-in"

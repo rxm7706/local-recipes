@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-192"]
 after = ["17.3"]
 hitl = false
 risk = "low"
-v6_key = "21-1-chain-completeness-audit-mode-extends-layer-presence-into-full-cap-3-coverage"
+ledger_key = "21-1-chain-completeness-audit-mode-extends-layer-presence-into-full-cap-3-coverage"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-192"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-2-orchestrated-chain-regeneration"
+ledger_key = "21-2-orchestrated-chain-regeneration"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-REQ-192"]
 after = ["21.2"]
 hitl = false
 risk = "low"
-v6_key = "21-3-code-status-preservation"
+ledger_key = "21-3-code-status-preservation"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-192"]
 after = ["21.2"]
 hitl = false
 risk = "low"
-v6_key = "21-4-orphan-detection-with-review-gated-cleanup"
+ledger_key = "21-4-orphan-detection-with-review-gated-cleanup"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MARSHL-REQ-192"]
 after = ["21.2"]
 hitl = false
 risk = "low"
-v6_key = "21-5-configurable-per-project-invocation"
+ledger_key = "21-5-configurable-per-project-invocation"

@@ -10,4 +10,4 @@ covers = ["WARDEN-CAP-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "28-1-the-upload-and-the-job-views-answer-only-to-the-warden-role"
+ledger_key = "28-1-the-upload-and-the-job-views-answer-only-to-the-warden-role"

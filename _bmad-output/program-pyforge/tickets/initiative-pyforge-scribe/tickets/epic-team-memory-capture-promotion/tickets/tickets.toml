@@ -10,7 +10,7 @@ covers = ["SCRIBE-REQ-1", "SCRIBE-REQ-2", "SCRIBE-REQ-7", "SCRIBE-REQ-8", "SCRIB
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-1-package-scaffold-direct-capture-into-team-memory"
+ledger_key = "1-1-package-scaffold-direct-capture-into-team-memory"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-REQ-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-2-claude-md-wiring-team-memory-loads-automatically"
+ledger_key = "1-2-claude-md-wiring-team-memory-loads-automatically"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["SCRIBE-REQ-3", "SCRIBE-REQ-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-3-promotion-workflow-proposal-then-confirm-team-voice-rewrite"
+ledger_key = "1-3-promotion-workflow-proposal-then-confirm-team-voice-rewrite"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["SCRIBE-REQ-5", "SCRIBE-REQ-6", "SCRIBE-REQ-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-4-pointer-stub-write-back-idempotent-re-invocation"
+ledger_key = "1-4-pointer-stub-write-back-idempotent-re-invocation"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-5-seed-promotion-the-end-to-end-proof"
+ledger_key = "1-5-seed-promotion-the-end-to-end-proof"

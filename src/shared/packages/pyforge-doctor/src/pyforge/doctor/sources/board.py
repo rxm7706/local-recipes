@@ -389,7 +389,7 @@ def _check_initiative(
                 "project": project,
                 "subject": f"{len(missing)} story(ies)",
                 "status": _listed([f"{entry.ref} ({entry.status})" for entry in missing]),
-                "ids": [entry.v6_key or entry.ref for entry in missing],
+                "ids": [entry.ledger_key or entry.ref for entry in missing],
                 "detail": (
                     "an entry reads a status no plan records — an entry with no plan reads `planned` or `backlog`, "
                     "so its plan file is missing and the board counts a status nothing holds"

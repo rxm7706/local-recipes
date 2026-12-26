@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-176"]
 after = ["28.31", "28.33"]
 hitl = false
 risk = "low"
-v6_key = "55-1-the-7-non-marshal-stations-stop-overriding-context-and-inherit-the-clean-default"
+ledger_key = "55-1-the-7-non-marshal-stations-stop-overriding-context-and-inherit-the-clean-default"

@@ -10,7 +10,7 @@ covers = []
 after = ["40.1"]
 hitl = false
 risk = "low"
-v6_key = "42-1-mcp-transport-authorization-and-a-streaming-proxy"
+ledger_key = "42-1-mcp-transport-authorization-and-a-streaming-proxy"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["40.2"]
 hitl = false
 risk = "low"
-v6_key = "42-2-agent-rate-limits-and-run-bounds"
+ledger_key = "42-2-agent-rate-limits-and-run-bounds"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["40.2"]
 hitl = false
 risk = "low"
-v6_key = "42-3-bus-delivery-semantics-and-a-deployed-consumer"
+ledger_key = "42-3-bus-delivery-semantics-and-a-deployed-consumer"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["40.2"]
 hitl = false
 risk = "low"
-v6_key = "42-4-celery-hardening-and-the-builds-pool"
+ledger_key = "42-4-celery-hardening-and-the-builds-pool"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["40.1"]
 hitl = false
 risk = "low"
-v6_key = "42-5-role-namespaces-and-the-tenant-claim"
+ledger_key = "42-5-role-namespaces-and-the-tenant-claim"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = ["42.3"]
 hitl = false
 risk = "low"
-v6_key = "42-6-the-real-redis-backoff-test-accepts-the-server-s-millisecond-clock"
+ledger_key = "42-6-the-real-redis-backoff-test-accepts-the-server-s-millisecond-clock"

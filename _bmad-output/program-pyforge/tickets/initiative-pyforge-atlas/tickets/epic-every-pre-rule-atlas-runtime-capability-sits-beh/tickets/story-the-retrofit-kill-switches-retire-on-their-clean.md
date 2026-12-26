@@ -5,7 +5,6 @@ parent: epic-every-pre-rule-atlas-runtime-capability-sits-beh
 after: ['42.1']
 hitl: false
 build_type: feature
-v6_status: backlog
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false

@@ -2595,8 +2595,8 @@ _TICKET_POLICY = (
 _TICKET_VERIFICATION = "## Verification\n\n**Commands:**\n- `true` -- expected: ok.\n"
 
 
-def _ticket_gate_env(tmp_path, monkeypatch, *, plan=None, story=None, v6_key="7-3-a-ticket"):
-    """A kit-built steward initiative holding one ticket, ``7.3`` (``v6_key`` ``7-3-a-ticket`` unless ``v6_key`` says
+def _ticket_gate_env(tmp_path, monkeypatch, *, plan=None, story=None, ledger_key="7-3-a-ticket"):
+    """A kit-built steward initiative holding one ticket, ``7.3`` (``ledger_key`` ``7-3-a-ticket`` unless ``ledger_key`` says
     otherwise): ``story`` is its story file's extra frontmatter, ``plan`` its plan (``None``: no plan yet), and the
     station's policy sits in its initiative folder, where ``gate evaluate`` reads it."""
     from pyforge.testing_kit import ticket_store as kit
@@ -2604,7 +2604,7 @@ def _ticket_gate_env(tmp_path, monkeypatch, *, plan=None, story=None, v6_key="7-
     from pyforge.marshal.cli import config as config_module
     from pyforge.marshal.cli import gate as gate_module
 
-    entry = kit.Entry(3, "A ticket", v6_key=v6_key, story=story if story is not None else {}, plan=plan)
+    entry = kit.Entry(3, "A ticket", ledger_key=ledger_key, story=story if story is not None else {}, plan=plan)
     built = kit.build_store(tmp_path, [kit.Initiative(_TICKET_STATION, [kit.Epic(7, "Steward gates", [entry])])])
     (built.initiatives["steward"] / "marshal-policy.toml").write_text(_TICKET_POLICY, encoding="utf-8")
     monkeypatch.setattr(config_module, "repo_root", lambda: tmp_path)
@@ -2623,7 +2623,7 @@ def _ticket_gate(capsys, story="7.3", *, changed=("src/steward/a.py",), scope_ch
 
 @pytest.mark.parametrize("story", ["7.3", "7-3-a-ticket"])
 def test_gate_evaluate_story_reads_a_ticket_s_plan_risk(tmp_path, capsys, monkeypatch, story):
-    """Marshal Story 139.29: ``--story`` names a ticket by its reference or its ``v6_key``; the review weight reads
+    """Marshal Story 139.29: ``--story`` names a ticket by its reference or its ``ledger_key``; the review weight reads
     ``risk`` from the ticket's plan, never ``null`` for a plan that writes one."""
     from pyforge.testing_kit import ticket_store as kit
 
@@ -2754,7 +2754,7 @@ def test_gate_evaluate_story_binds_to_a_ticket_plan_s_verification_commands(tmp_
 def test_gate_evaluate_story_reads_the_plan_for_every_form_the_launch_takes(tmp_path, capsys, monkeypatch, story):
     """Marshal Story 139.29, review round 1 (D2): ``--story`` resolves a ticket as ``factory dispatch`` does
     (``dispatch_core.ticket_row``): any form that normalizes to the reference reads the ticket's plan, not only the
-    exact reference or ``v6_key``."""
+    exact reference or ``ledger_key``."""
     from pyforge.testing_kit import ticket_store as kit
 
     _ticket_gate_env(tmp_path, monkeypatch, plan=kit.Plan("in-progress", {"risk": "high"}, _TICKET_VERIFICATION))
@@ -2765,7 +2765,7 @@ def test_gate_evaluate_story_reads_the_plan_for_every_form_the_launch_takes(tmp_
 
 def test_gate_evaluate_story_reads_the_plan_of_a_ticket_named_by_a_carried_ledger_key(tmp_path, capsys, monkeypatch):
     """Marshal Story 139.29, review round 2 (E2): a ledger key whose number is not the ticket's
-    reference (``22-11-carried-key`` for 7.3) resolves through the initiative's ``v6_key`` map, as the launch resolves
+    reference (``22-11-carried-key`` for 7.3) resolves through the initiative's ``ledger_key`` map, as the launch resolves
     it, never through the number it normalizes to."""
     from pyforge.testing_kit import ticket_store as kit
 
@@ -2773,7 +2773,7 @@ def test_gate_evaluate_story_reads_the_plan_of_a_ticket_named_by_a_carried_ledge
         tmp_path,
         monkeypatch,
         plan=kit.Plan("in-progress", {"risk": "high"}, _TICKET_VERIFICATION),
-        v6_key="22-11-carried-key",
+        ledger_key="22-11-carried-key",
     )
     _code, payload = _ticket_gate(capsys, "22-11-carried-key")
     assert payload["data"]["review_depth"]["risk"] == "high"

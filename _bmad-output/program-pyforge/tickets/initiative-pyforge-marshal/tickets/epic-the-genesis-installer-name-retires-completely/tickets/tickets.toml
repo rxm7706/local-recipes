@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-115", "MARSHL-CAP-122"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-one-canonical-epics-md-with-landed-story-identity-preserved"
+ledger_key = "40-1-one-canonical-epics-md-with-landed-story-identity-preserved"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-116", "MARSHL-CAP-117"]
 after = ["40.1"]
 hitl = false
 risk = "low"
-v6_key = "40-2-one-contiguous-fr-space-and-every-installer-only-namespace-decided"
+ledger_key = "40-2-one-contiguous-fr-space-and-every-installer-only-namespace-decided"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-118", "MARSHL-CAP-119"]
 after = ["40.2"]
 hitl = false
 risk = "low"
-v6_key = "40-3-both-cli-contradictions-are-decided-not-flagged"
+ledger_key = "40-3-both-cli-contradictions-are-decided-not-flagged"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-120"]
 after = ["40.2"]
 hitl = false
 risk = "low"
-v6_key = "40-4-no-document-still-frames-it-as-a-separate-thing"
+ledger_key = "40-4-no-document-still-frames-it-as-a-separate-thing"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["MARSHL-CAP-121"]
 after = ["40.1"]
 hitl = false
 risk = "low"
-v6_key = "40-5-one-dashboard-row-and-no-code-reference-to-the-retired-name"
+ledger_key = "40-5-one-dashboard-row-and-no-code-reference-to-the-retired-name"

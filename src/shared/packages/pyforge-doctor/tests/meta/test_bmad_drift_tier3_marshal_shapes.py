@@ -44,7 +44,7 @@ def _story_plan(root: Path, reference: str) -> Path:
     a writer that is a plan is cited this way, since only the store adapter spells the ticket tree's paths)."""
     station, _, number = reference.partition(":")
     prefix = number.replace(".", "-") + "-"
-    plans = [row.plan for row in ticket_tree.read_statuses(root, station) if (row.v6_key or "").startswith(prefix)]
+    plans = [row.plan for row in ticket_tree.read_statuses(root, station) if (row.ledger_key or "").startswith(prefix)]
     assert len(plans) == 1 and plans[0] is not None, (reference, plans)
     return plans[0]
 

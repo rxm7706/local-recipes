@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-182"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-1-steward-s-last-two-modules-derive-the-station-packages-directory-from-the-root-layout"
+ledger_key = "136-1-steward-s-last-two-modules-derive-the-station-packages-directory-from-the-root-layout"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-179"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-2-three-steward-package-data-files-cite-today-s-capability-ids"
+ledger_key = "136-2-three-steward-package-data-files-cite-today-s-capability-ids"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-182"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-3-the-host-s-ingest-imports-steward-s-transport-by-its-public-name"
+ledger_key = "136-3-the-host-s-ingest-imports-steward-s-transport-by-its-public-name"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-4-the-eight-station-personas-cite-their-requirements-and-capabilities-in-qualified-form"
+ledger_key = "136-4-the-eight-station-personas-cite-their-requirements-and-capabilities-in-qualified-form"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-179"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-5-story-lines-in-steward-s-epics-cite-today-s-capability-ids"
+ledger_key = "136-5-story-lines-in-steward-s-epics-cite-today-s-capability-ids"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-175", "SCRIBE-CAP-26", "STEWRD-CAP-166"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-6-the-tests-that-ran-in-no-ci-job-run-in-one"
+ledger_key = "136-6-the-tests-that-ran-in-no-ci-job-run-in-one"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-7-each-sharded-suite-splits-by-recorded-durations"
+ledger_key = "136-7-each-sharded-suite-splits-by-recorded-durations"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-5", "ATLAS-CAP-50", "ATLAS-CAP-69"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-8-the-seven-atlas-gate-tasks-run-in-atlas-s-own-environment"
+ledger_key = "136-8-the-seven-atlas-gate-tasks-run-in-atlas-s-own-environment"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-9-the-two-named-test-steps-have-a-local-preflight-lane"
+ledger_key = "136-9-the-two-named-test-steps-have-a-local-preflight-lane"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-10-six-station-skills-and-their-briefs-cite-the-persona-ids-in-qualified-form"
+ledger_key = "136-10-six-station-skills-and-their-briefs-cite-the-persona-ids-in-qualified-form"
 
 [[entry]]
 id = 11
@@ -130,4 +130,4 @@ covers = ["STEWRD-CAP-179"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-11-the-story-lines-the-page-did-not-resolve-name-their-capabilities"
+ledger_key = "136-11-the-story-lines-the-page-did-not-resolve-name-their-capabilities"

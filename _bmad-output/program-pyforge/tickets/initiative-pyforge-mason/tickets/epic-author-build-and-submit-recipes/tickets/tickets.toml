@@ -10,7 +10,7 @@ covers = ["MASON-REQ-1", "MASON-REQ-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-the-cfe-port"
+ledger_key = "2-1-the-cfe-port"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-REQ-42", "MASON-REQ-43"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-the-seam-guard"
+ledger_key = "2-2-the-seam-guard"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-REQ-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-credential-isolation"
+ledger_key = "2-3-credential-isolation"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-REQ-7"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-4-mason-recipe-new"
+ledger_key = "2-4-mason-recipe-new"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MASON-REQ-8"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-5-mason-recipe-validate"
+ledger_key = "2-5-mason-recipe-validate"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MASON-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-6-mason-recipe-build"
+ledger_key = "2-6-mason-recipe-build"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MASON-REQ-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-7-mason-recipe-diagnose"
+ledger_key = "2-7-mason-recipe-diagnose"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MASON-REQ-11", "MASON-REQ-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-8-mason-recipe-optimize-and-mason-recipe-scan"
+ledger_key = "2-8-mason-recipe-optimize-and-mason-recipe-scan"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MASON-REQ-13"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-9-mason-recipe-submit"
+ledger_key = "2-9-mason-recipe-submit"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["MASON-REQ-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-10-mason-recipe-update"
+ledger_key = "2-10-mason-recipe-update"

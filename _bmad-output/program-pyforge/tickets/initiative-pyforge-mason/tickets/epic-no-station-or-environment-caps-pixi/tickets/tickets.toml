@@ -10,4 +10,4 @@ covers = ["MASON-CAP-30", "MASON-REQ-52"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-1-mason-s-pixi-run-dependency-is-a-floor-and-a-guard-reds-any-pixi-ceiling"
+ledger_key = "20-1-mason-s-pixi-run-dependency-is-a-floor-and-a-guard-reds-any-pixi-ceiling"

@@ -10,5 +10,5 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist"
+ledger_key = "48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist"
 notes = ["needs: steward:117.8", "needs: steward:117.16"]

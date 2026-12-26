@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-36", "SCRIBE-REQ-22"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "37-1-team-memory-moves-into-hubs"
+ledger_key = "37-1-team-memory-moves-into-hubs"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-REQ-22"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-2-the-index-test-holds-the-two-tier-shape"
+ledger_key = "37-2-the-index-test-holds-the-two-tier-shape"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["SCRIBE-CAP-1"]
 after = ["37.1"]
 hitl = false
 risk = "low"
-v6_key = "37-3-scribe-capture-files-each-record-s-line-under-a-hub"
+ledger_key = "37-3-scribe-capture-files-each-record-s-line-under-a-hub"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = []
 after = ["37.3"]
 hitl = false
 risk = "low"
-v6_key = "37-4-scribe-capture-description-states-the-rule-in-the-hub-line"
+ledger_key = "37-4-scribe-capture-description-states-the-rule-in-the-hub-line"

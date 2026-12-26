@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-1", "STEWRD-CAP-3", "STEWRD-CAP-56", "STEWRD-CAP-62", "STE
 after = []
 hitl = false
 risk = "low"
-v6_key = "118-1-steward-deploy-nic-brings-up-and-tears-down-an-nkp-cluster-on-local-kind"
+ledger_key = "118-1-steward-deploy-nic-brings-up-and-tears-down-an-nkp-cluster-on-local-kind"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
 after = ["118.1"]
 hitl = false
 risk = "low"
-v6_key = "118-2-nebi-pack-and-the-data-science-pack-reach-healthy-on-kind-and-a-notebook-spawns"
+ledger_key = "118-2-nebi-pack-and-the-data-science-pack-reach-healthy-on-kind-and-a-notebook-spawns"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-1", "STEWRD-CAP-176", "STEWRD-CAP-177", "STEWRD-CAP-178", 
 after = ["118.1", "118.2", "118.8", "118.9"]
 hitl = false
 risk = "low"
-v6_key = "118-3-the-gitops-branch-of-the-monorepo-is-the-gitops-source-and-a-hetzner-cluster-runs-on-it"
+ledger_key = "118-3-the-gitops-branch-of-the-monorepo-is-the-gitops-source-and-a-hetzner-cluster-runs-on-it"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-176", "STEWRD-REQ-49"]
 after = ["118.1"]
 hitl = false
 risk = "low"
-v6_key = "118-4-steward-deploy-nic-down-tears-the-cluster-down-without-a-prompt"
+ledger_key = "118-4-steward-deploy-nic-down-tears-the-cluster-down-without-a-prompt"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
 after = ["118.2"]
 hitl = false
 risk = "low"
-v6_key = "118-5-deploy-nic-up-installs-the-packs-under-nebari-apps-and-waits-for-the-sync-it-rendered"
+ledger_key = "118-5-deploy-nic-up-installs-the-packs-under-nebari-apps-and-waits-for-the-sync-it-rendered"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-177", "STEWRD-REQ-50"]
 after = ["118.5"]
 hitl = false
 risk = "low"
-v6_key = "118-6-the-attended-nkp-sign-in-spawn-and-landing-probes-are-tracked-commands"
+ledger_key = "118-6-the-attended-nkp-sign-in-spawn-and-landing-probes-are-tracked-commands"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-176", "STEWRD-REQ-49", "STEWRD-REQ-50"]
 after = ["118.5"]
 hitl = false
 risk = "low"
-v6_key = "118-7-deploy-nic-finds-kubectl-and-helm-in-the-pyforge-steward-environment"
+ledger_key = "118-7-deploy-nic-finds-kubectl-and-helm-in-the-pyforge-steward-environment"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-50", "STEWRD-REQ-51"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "118-8-the-gitops-branch-has-one-named-writer-enforced"
+ledger_key = "118-8-the-gitops-branch-has-one-named-writer-enforced"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-1", "STEWRD-CAP-178", "STEWRD-REQ-49", "STEWRD-REQ-51"]
 after = ["118.8"]
 hitl = false
 risk = "low"
-v6_key = "118-9-the-gitops-branch-is-guarded-before-any-cloud-run"
+ledger_key = "118-9-the-gitops-branch-is-guarded-before-any-cloud-run"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["STEWRD-CAP-129", "STEWRD-REQ-51"]
 after = ["118.9"]
 hitl = false
 risk = "low"
-v6_key = "118-10-the-guild-image-s-secret-scan-passes-on-the-test-keypair"
+ledger_key = "118-10-the-guild-image-s-secret-scan-passes-on-the-test-keypair"

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-1-deferred_specs-stops-reading-as-a-live-exemption-when-it-is-not-one"
+ledger_key = "21-1-deferred_specs-stops-reading-as-a-live-exemption-when-it-is-not-one"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-2-a-spec-with-no-status-line-is-a-finding-not-a-silent-exemption"
+ledger_key = "21-2-a-spec-with-no-status-line-is-a-finding-not-a-silent-exemption"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-CAP-71"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-3-sibling-dreams-drift-joins-on-the-key-the-two-trees-actually-share"
+ledger_key = "21-3-sibling-dreams-drift-joins-on-the-key-the-two-trees-actually-share"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-4-constitutive-is-derived-from-the-roster-not-hardcoded-beside-it"
+ledger_key = "21-4-constitutive-is-derived-from-the-roster-not-hardcoded-beside-it"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["DOCTOR-CAP-28"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-5-the-deferred-work-verifier-resolves-a-project-relative-source_spec-from-the-project-root"
+ledger_key = "21-5-the-deferred-work-verifier-resolves-a-project-relative-source_spec-from-the-project-root"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-6-dreams-hygiene-reconciles-every-dream-file-and-readme-71-is-enforced"
+ledger_key = "21-6-dreams-hygiene-reconciles-every-dream-file-and-readme-71-is-enforced"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-7-the-pixi-candidate-ledgers-get-their-staleness-check"
+ledger_key = "21-7-the-pixi-candidate-ledgers-get-their-staleness-check"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["DOCTOR-CAP-34"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-8-deferred-work-intake-refuses-an-entry-that-cites-nothing-checkable"
+ledger_key = "21-8-deferred-work-intake-refuses-an-entry-that-cites-nothing-checkable"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-9-a-capability-with-no-caller-outside-its-own-tests-is-a-finding"
+ledger_key = "21-9-a-capability-with-no-caller-outside-its-own-tests-is-a-finding"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = ["21.9"]
 hitl = false
 risk = "low"
-v6_key = "21-10-a-verified-line-on-a-capability-is-read-and-rendered"
+ledger_key = "21-10-a-verified-line-on-a-capability-is-read-and-rendered"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["DOCTOR-CAP-19"]
 after = ["21.9"]
 hitl = false
 risk = "low"
-v6_key = "21-11-the-effect-check-renders-beside-story-status-check"
+ledger_key = "21-11-the-effect-check-renders-beside-story-status-check"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["DOCTOR-CAP-72"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-12-a-body-that-says-3-of-9-under-realized-is-a-finding"
+ledger_key = "21-12-a-body-that-says-3-of-9-under-realized-is-a-finding"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = []
 after = ["21.12"]
 hitl = false
 risk = "low"
-v6_key = "21-13-open_questions-over-a-live-memlog-question-is-a-finding"
+ledger_key = "21-13-open_questions-over-a-live-memlog-question-is-a-finding"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = ["DOCTOR-CAP-74"]
 after = ["21.12"]
 hitl = false
 risk = "low"
-v6_key = "21-14-promissory-language-under-a-terminal-status-is-measured-before-it-ships"
+ledger_key = "21-14-promissory-language-under-a-terminal-status-is-measured-before-it-ships"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = []
 after = ["21.12"]
 hitl = false
 risk = "low"
-v6_key = "21-15-a-status-comment-that-contradicts-its-own-ledger-is-a-finding"
+ledger_key = "21-15-a-status-comment-that-contradicts-its-own-ledger-is-a-finding"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["DOCTOR-CAP-76"]
 after = ["21.12", "21.13", "21.15"]
 hitl = false
 risk = "low"
-v6_key = "21-16-the-status-body-check-renders-where-the-operator-already-looks"
+ledger_key = "21-16-the-status-body-check-renders-where-the-operator-already-looks"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["DOCTOR-CAP-69"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-watched"
+ledger_key = "21-17-the-pixi-currency-staleness-check-retires-with-the-campaigns-it-watched"
 
 [[entry]]
 id = 18

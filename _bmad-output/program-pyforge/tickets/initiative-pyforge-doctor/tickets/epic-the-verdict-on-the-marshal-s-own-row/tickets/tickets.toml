@@ -10,7 +10,7 @@ covers = ["DOCTOR-REQ-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-1-marshal-durability-source-independent-by-construction"
+ledger_key = "5-1-marshal-durability-source-independent-by-construction"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["DOCTOR-REQ-14"]
 after = ["5.1", "6.1"]
 hitl = false
 risk = "low"
-v6_key = "5-2-render-the-verdict-through-a-doctor-verb"
+ledger_key = "5-2-render-the-verdict-through-a-doctor-verb"

@@ -71,7 +71,7 @@ def _doctor() -> Initiative:
                         1,
                         "Read the ticket",
                         risk="low",
-                        v6_key="83-1-read-the-ticket",
+                        ledger_key="83-1-read-the-ticket",
                         covers=("DOCTOR-CAP-1",),
                         description="the adapter reads the ticket",
                         verify="the unit test exits 0",
@@ -180,7 +180,7 @@ def test_an_entry_carries_its_covers_description_verify_and_the_chosen_table_key
         "description": "the adapter reads the ticket",
         "verify": "the unit test exits 0",
         "risk": "low",
-        "v6_key": "83-1-read-the-ticket",
+        "ledger_key": "83-1-read-the-ticket",
         "covers": ["DOCTOR-CAP-1"],
         "hitl": False,
     }
@@ -277,7 +277,7 @@ def test_the_memlog_and_the_deferred_work_ledger_sit_beside_the_initiative_ticke
 
 def test_the_core_reader_reads_a_store_that_uses_the_new_fields(built, tmp_path):
     rows = ticket_tree.read_statuses(tmp_path, "doctor")
-    assert [(r.ref, r.status, r.v6_key) for r in rows] == [
+    assert [(r.ref, r.status, r.ledger_key) for r in rows] == [
         ("1.1", "done", "83-1-read-the-ticket"),
         ("1.2", "backlog", None),
     ]
@@ -306,7 +306,7 @@ def test_a_new_field_the_script_would_refuse_is_refused_before_it_is_written(tmp
 
 _FIELDS_OF_139_3 = {
     Plan: ["status", "frontmatter"],
-    Entry: ["id", "title", "type", "after", "risk", "notes", "v6_key", "story", "body", "plan"],
+    Entry: ["id", "title", "type", "after", "risk", "notes", "ledger_key", "story", "body", "plan"],
     Epic: ["id", "title", "entries", "slug", "description"],
     Initiative: ["name", "epics", "title"],
     BuiltStore: ["root", "store", "initiatives", "story_files", "plans"],

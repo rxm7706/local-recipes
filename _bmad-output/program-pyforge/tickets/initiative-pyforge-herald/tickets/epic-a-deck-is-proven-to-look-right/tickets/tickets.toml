@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-28"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-gate-report-interface"
+ledger_key = "14-1-gate-report-interface"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-26"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-2-headless-render-gate"
+ledger_key = "14-2-headless-render-gate"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["HERALD-CAP-27"]
 after = ["14.1"]
 hitl = false
 risk = "low"
-v6_key = "14-3-image-slot-scan"
+ledger_key = "14-3-image-slot-scan"

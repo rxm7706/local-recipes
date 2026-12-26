@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "4-1-register-graphstore-as-cap-18-plugins"
+ledger_key = "4-1-register-graphstore-as-cap-18-plugins"

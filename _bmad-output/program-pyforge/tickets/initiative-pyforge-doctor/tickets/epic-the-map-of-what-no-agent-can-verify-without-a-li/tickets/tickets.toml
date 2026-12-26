@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-77"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-a-touched-live-proof-only-surface-gets-an-advisory-doctor-finding-naming-it"
+ledger_key = "26-1-a-touched-live-proof-only-surface-gets-an-advisory-doctor-finding-naming-it"

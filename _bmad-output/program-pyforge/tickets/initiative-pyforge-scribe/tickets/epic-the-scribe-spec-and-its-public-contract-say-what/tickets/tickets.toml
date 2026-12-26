@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-4", "SCRIBE-REQ-21"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it"
+ledger_key = "31-1-scribe-s-public-contract-is-written-down-and-a-meta-test-holds-it"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-CAP-1"]
 after = ["31.1", "32.1", "32.2", "32.3", "33.1", "33.2"]
 hitl = false
 risk = "low"
-v6_key = "31-2-the-scribe-spec-says-what-the-code-does"
+ledger_key = "31-2-the-scribe-spec-says-what-the-code-does"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["SCRIBE-CAP-4", "SCRIBE-CAP-27", "SCRIBE-CAP-33", "SCRIBE-CAP-34", "SC
 after = ["31.2"]
 hitl = false
 risk = "low"
-v6_key = "31-3-the-scribe-planning-chain-follows-the-spec"
+ledger_key = "31-3-the-scribe-planning-chain-follows-the-spec"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["SCRIBE-CAP-32"]
 after = ["31.1", "31.2", "31.3", "32.1", "32.2", "32.3", "33.1", "33.2"]
 hitl = false
 risk = "low"
-v6_key = "31-4-scribe-s-part-of-the-cutover-readiness-change-closes-at-the-integration-head"
+ledger_key = "31-4-scribe-s-part-of-the-cutover-readiness-change-closes-at-the-integration-head"

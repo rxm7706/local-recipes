@@ -10,5 +10,5 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci"
+ledger_key = "160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci"
 notes = ["needs: mason:51.1"]

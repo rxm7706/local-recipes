@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-162"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "73-1-steward-session-check-reads-marshal-seed-check-s-envelope-whatever-its-exit-code"
+ledger_key = "73-1-steward-session-check-reads-marshal-seed-check-s-envelope-whatever-its-exit-code"

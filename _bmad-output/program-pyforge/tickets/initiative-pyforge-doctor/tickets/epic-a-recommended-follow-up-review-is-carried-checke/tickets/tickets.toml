@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-86", "DOCTOR-REQ-19"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "33-1-the-deferred-work-source-reds-a-done-story-whose-recommended-follow-up-review-nothing-carries"
+ledger_key = "33-1-the-deferred-work-source-reds-a-done-story-whose-recommended-follow-up-review-nothing-carries"

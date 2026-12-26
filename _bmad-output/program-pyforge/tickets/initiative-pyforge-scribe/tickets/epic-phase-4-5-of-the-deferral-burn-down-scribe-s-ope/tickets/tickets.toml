@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close"
+ledger_key = "26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close"

@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "51-1-the-flag-inventory-and-the-gate-measure-the-retrofit-as-ruled"
+ledger_key = "51-1-the-flag-inventory-and-the-gate-measure-the-retrofit-as-ruled"

@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-4", "HERALD-CAP-25"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode"
+ledger_key = "71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode"

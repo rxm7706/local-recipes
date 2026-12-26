@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 refine = true
-v6_key = "45-1-the-requirement-lines-of-scribe-s-initiative-pass-spec-lint"
+ledger_key = "45-1-the-requirement-lines-of-scribe-s-initiative-pass-spec-lint"
 notes = ["needs: steward:165.9", "needs: steward:164.4", "needs: doctor:83.11"]
 
 [[entry]]
@@ -25,7 +25,7 @@ after = ["45.1"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "45-2-scribe-s-converted-plans-and-entries-pass-the-ticket-trace"
+ledger_key = "45-2-scribe-s-converted-plans-and-entries-pass-the-ticket-trace"
 notes = ["needs: steward:165.9", "needs: steward:164.3", "needs: steward:164.4", "needs: doctor:83.11"]
 
 [[entry]]

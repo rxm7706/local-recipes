@@ -10,5 +10,5 @@ covers = ["MARSHL-REQ-74"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-extract-the-loop-runner-hook"
+ledger_key = "26-1-extract-the-loop-runner-hook"
 notes = ["needs: steward:32.1"]

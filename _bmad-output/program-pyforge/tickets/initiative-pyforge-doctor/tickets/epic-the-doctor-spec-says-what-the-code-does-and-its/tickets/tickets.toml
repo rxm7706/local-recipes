@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-96", "DOCTOR-CAP-98", "DOCTOR-CAP-99", "DOCTOR-CAP-26", "D
 after = []
 hitl = false
 risk = "low"
-v6_key = "57-1-the-doctor-spec-s-markers-and-text-say-what-the-code-does"
+ledger_key = "57-1-the-doctor-spec-s-markers-and-text-say-what-the-code-does"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-97", "DOCTOR-REQ-28"]
 after = ["56.1", "56.2", "56.3", "56.4", "56.5"]
 hitl = false
 risk = "low"
-v6_key = "57-2-doctor-s-public-contract-is-one-companion-file-and-a-meta-test-reds-what-it-lacks"
+ledger_key = "57-2-doctor-s-public-contract-is-one-companion-file-and-a-meta-test-reds-what-it-lacks"
 
 [[entry]]
 id = 3
@@ -34,6 +34,6 @@ covers = ["DOCTOR-CAP-94", "DOCTOR-CAP-95", "DOCTOR-CAP-96", "DOCTOR-CAP-97", "D
 after = ["56.1", "56.2", "56.3", "56.4", "56.5", "57.1", "57.2"]
 hitl = false
 risk = "low"
-v6_key = "57-3-doctor-s-chain-closes-the-oracle-meta-test-the-live-ledger-proof-the-new-capabilities-shipped"
+ledger_key = "57-3-doctor-s-chain-closes-the-oracle-meta-test-the-live-ledger-proof-the-new-capabilities-shipped"
 notes = []
 

@@ -10,7 +10,7 @@ covers = []
 after = ["87.3", "87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-1-the-sweeper-reaches-remote-branches-and-never-deletes-a-protected-ref"
+ledger_key = "87-1-the-sweeper-reaches-remote-branches-and-never-deletes-a-protected-ref"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-REQ-234", "MARSHL-REQ-68"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy"
+ledger_key = "87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-3-preserved-work-has-one-grammar-and-one-verb"
+ledger_key = "87-3-preserved-work-has-one-grammar-and-one-verb"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-39"]
 after = ["87.3", "87.13", "87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it"
+ledger_key = "87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-193", "MARSHL-REQ-234"]
 after = ["87.3", "87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin"
+ledger_key = "87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MARSHL-REQ-60", "MARSHL-REQ-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-6-land-retire-and-the-station-branch-never-fight-the-protected-list"
+ledger_key = "87-6-land-retire-and-the-station-branch-never-fight-the-protected-list"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-8"]
 after = ["87.3", "87.4"]
 hitl = false
 risk = "low"
-v6_key = "87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work"
+ledger_key = "87-7-teardown-refuses-to-remove-a-loop-home-that-holds-unpreserved-work"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.1", "87.3", "87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-8-the-sweeper-preserves-to-tags-and-retires-promoted-engine-scratch"
+ledger_key = "87-8-the-sweeper-preserves-to-tags-and-retires-promoted-engine-scratch"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = ["MARSHL-REQ-234", "MARSHL-REQ-26", "MARSHL-REQ-39", "MARSHL-REQ-68"]
 after = ["87.3"]
 hitl = false
 risk = "low"
-v6_key = "87-9-every-preserve-reader-sees-preserve-tags-and-origin"
+ledger_key = "87-9-every-preserve-reader-sees-preserve-tags-and-origin"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-10-merged-check-objects-never-enter-the-object-store"
+ledger_key = "87-10-merged-check-objects-never-enter-the-object-store"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.3"]
 hitl = false
 risk = "low"
-v6_key = "87-11-the-build-skills-and-recovery-recipes-preserve-before-they-revert-or-rebuild"
+ledger_key = "87-11-the-build-skills-and-recovery-recipes-preserve-before-they-revert-or-rebuild"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.3", "87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-12-legacy-refs-are-promoted-and-attempt-preserve-leaves-the-protected-list"
+ledger_key = "87-12-legacy-refs-are-promoted-and-attempt-preserve-leaves-the-protected-list"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-13-nothing-in-a-loop-home-prunes-a-preserve-or-rewrites-a-station-branch"
+ledger_key = "87-13-nothing-in-a-loop-home-prunes-a-preserve-or-rewrites-a-station-branch"
 
 [[entry]]
 id = 14
@@ -166,7 +166,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-14-the-sweeper-reports-stale-locked-agent-worktrees-and-orphan-directories"
+ledger_key = "87-14-the-sweeper-reports-stale-locked-agent-worktrees-and-orphan-directories"
 
 [[entry]]
 id = 15
@@ -178,7 +178,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.3"]
 hitl = false
 risk = "low"
-v6_key = "87-15-a-preserve-reaches-origin-only-through-the-content-gate"
+ledger_key = "87-15-a-preserve-reaches-origin-only-through-the-content-gate"
 
 [[entry]]
 id = 16
@@ -190,7 +190,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-16-the-orphaned-tips-are-re-preserved-as-local-archive-tags"
+ledger_key = "87-16-the-orphaned-tips-are-re-preserved-as-local-archive-tags"
 
 [[entry]]
 id = 17
@@ -202,7 +202,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.12"]
 hitl = false
 risk = "low"
-v6_key = "87-17-the-legacy-promoter-reads-every-commit-s-bytes"
+ledger_key = "87-17-the-legacy-promoter-reads-every-commit-s-bytes"
 
 [[entry]]
 id = 18
@@ -214,7 +214,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.17"]
 hitl = false
 risk = "low"
-v6_key = "87-18-the-legacy-promoter-lists-every-legacy-ref"
+ledger_key = "87-18-the-legacy-promoter-lists-every-legacy-ref"
 
 [[entry]]
 id = 19
@@ -226,7 +226,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.15"]
 hitl = false
 risk = "low"
-v6_key = "87-19-the-content-gate-judges-only-what-a-push-sends"
+ledger_key = "87-19-the-content-gate-judges-only-what-a-push-sends"
 
 [[entry]]
 id = 20
@@ -238,7 +238,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main"
+ledger_key = "87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main"
 
 [[entry]]
 id = 21
@@ -250,7 +250,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.20"]
 hitl = false
 risk = "low"
-v6_key = "87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip"
+ledger_key = "87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip"
 
 [[entry]]
 id = 22
@@ -262,7 +262,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.21"]
 hitl = false
 risk = "low"
-v6_key = "87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch"
+ledger_key = "87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch"
 
 [[entry]]
 id = 23
@@ -274,7 +274,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.22"]
 hitl = false
 risk = "low"
-v6_key = "87-23-the-sweep-s-delete-is-tested-against-a-real-origin"
+ledger_key = "87-23-the-sweep-s-delete-is-tested-against-a-real-origin"
 
 [[entry]]
 id = 24
@@ -286,4 +286,4 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234"]
 after = ["87.23"]
 hitl = false
 risk = "low"
-v6_key = "87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config"
+ledger_key = "87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config"

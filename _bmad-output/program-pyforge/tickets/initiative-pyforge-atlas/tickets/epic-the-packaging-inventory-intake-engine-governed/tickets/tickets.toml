@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-the-from-scratch-run-is-a-chartered-capability"
+ledger_key = "16-1-the-from-scratch-run-is-a-chartered-capability"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["17.1"]
 hitl = false
 risk = "low"
-v6_key = "16-2-handoffs-are-execution-ready"
+ledger_key = "16-2-handoffs-are-execution-ready"

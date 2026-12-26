@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "91-1-the-stations-index-lists-each-station-portal-as-mounted-or-absent-and-why"
+ledger_key = "91-1-the-stations-index-lists-each-station-portal-as-mounted-or-absent-and-why"

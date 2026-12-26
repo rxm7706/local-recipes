@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "82-1-the-session-check-s-kit-remedy-applies-the-kit"
+ledger_key = "82-1-the-session-check-s-kit-remedy-applies-the-kit"

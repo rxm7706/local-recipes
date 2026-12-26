@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-warden-s-live-tree-readers-run-as-their-own-half"
+ledger_key = "27-1-warden-s-live-tree-readers-run-as-their-own-half"

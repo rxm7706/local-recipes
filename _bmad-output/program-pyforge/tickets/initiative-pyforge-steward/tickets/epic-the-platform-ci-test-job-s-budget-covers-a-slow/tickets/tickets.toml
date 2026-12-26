@@ -10,4 +10,4 @@ covers = ["STEWRD-REQ-47", "STEWRD-CAP-174"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror"
+ledger_key = "112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror"

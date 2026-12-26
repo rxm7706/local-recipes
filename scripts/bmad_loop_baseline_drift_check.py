@@ -38,7 +38,7 @@ scan `journal.jsonl` for a `story-deferred` entry whose `reason` matches the
 baseline-drift signature. A match is UNRECOVERED unless the story already
 reads `done` in that station's initiative of the TRACKED ticket tree
 (``pyforge.core.ticket_tree``; steward Story 165.11), where the entry keeps the
-story's ledger key, the key a run journal names, as its ``v6_key``. So a
+story's ledger key, the key a run journal names, as its ``ledger_key``. So a
 hand-landed recovery (a `land/<slug>-<story>` PR, same shape as PRs
 #482-484/#510) silences the finding the moment its plan reads `done`, without
 this detector having to understand recovery-PR shape or commit-message
@@ -116,7 +116,7 @@ def tracked_status(slug: str) -> dict[str, str]:
         rows = _ticket_tree.read_statuses(REPO, slug)
     except (_planning_store.PlanningStoreError, _ticket_tree.TicketTreeError):
         return {}
-    return {row.v6_key: row.status for row in rows if row.v6_key}
+    return {row.ledger_key: row.status for row in rows if row.ledger_key}
 
 
 def preserve_refs(run_id: str) -> list[str]:

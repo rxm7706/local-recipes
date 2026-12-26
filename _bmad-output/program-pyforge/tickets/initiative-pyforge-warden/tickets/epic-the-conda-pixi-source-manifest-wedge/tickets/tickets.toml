@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-conda-pypi-map-the-ecosystem-identity-predicate"
+ledger_key = "2-1-conda-pypi-map-the-ecosystem-identity-predicate"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-REQ-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-non-rendering-extraction-common-case-differential-oracle"
+ledger_key = "2-2-non-rendering-extraction-common-case-differential-oracle"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["WARDEN-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-the-full-supported-construct-matrix"
+ledger_key = "2-3-the-full-supported-construct-matrix"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["WARDEN-REQ-6", "WARDEN-REQ-13", "WARDEN-REQ-15", "WARDEN-REQ-16", "WA
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-4-honest-split-coverage-the-indeterminate-producer"
+ledger_key = "2-4-honest-split-coverage-the-indeterminate-producer"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["WARDEN-REQ-7", "WARDEN-REQ-11", "WARDEN-REQ-12", "WARDEN-REQ-13", "WA
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-5-name-level-cve-tier-stale-db-cross-ecosystem-non-merge"
+ledger_key = "2-5-name-level-cve-tier-stale-db-cross-ecosystem-non-merge"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["WARDEN-REQ-3", "WARDEN-REQ-13", "WARDEN-CAP-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-6-lockfile-extraction-the-locked-closure-vuln-hero-path"
+ledger_key = "2-6-lockfile-extraction-the-locked-closure-vuln-hero-path"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["58.1"]
 hitl = false
 risk = "low"
-v6_key = "59-1-herald-s-site-builds-run-side-by-side-each-worker-in-its-own-copy-of-docs-site"
+ledger_key = "59-1-herald-s-site-builds-run-side-by-side-each-worker-in-its-own-copy-of-docs-site"

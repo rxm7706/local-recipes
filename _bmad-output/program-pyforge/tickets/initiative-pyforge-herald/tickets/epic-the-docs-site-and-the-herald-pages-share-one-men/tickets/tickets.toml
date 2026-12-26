@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-58", "HERALD-REQ-34"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-the-docs-home-links-the-herald-pages-from-its-left-menu-and-a-shared-top-menu"
+ledger_key = "40-1-the-docs-home-links-the-herald-pages-from-its-left-menu-and-a-shared-top-menu"

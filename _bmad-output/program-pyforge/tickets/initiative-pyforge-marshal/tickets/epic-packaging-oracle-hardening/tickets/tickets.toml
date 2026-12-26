@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-144"]
 after = ["7.1", "11.6"]
 hitl = false
 risk = "low"
-v6_key = "12-1-full-pixi-wiring-distribution-and-repo-gate-compliance"
+ledger_key = "12-1-full-pixi-wiring-distribution-and-repo-gate-compliance"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["10.6", "11.1", "11.2"]
 hitl = false
 risk = "low"
-v6_key = "12-2-the-local-recipes-empty-plan-oracle-critical"
+ledger_key = "12-2-the-local-recipes-empty-plan-oracle-critical"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["10.7", "10.5"]
 hitl = false
 risk = "low"
-v6_key = "12-3-offline-operation-and-the-egress-counter"
+ledger_key = "12-3-offline-operation-and-the-egress-counter"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["10.3", "11.4"]
 hitl = false
 risk = "low"
-v6_key = "12-4-pattern-meta-tests-and-the-never-write-proof"
+ledger_key = "12-4-pattern-meta-tests-and-the-never-write-proof"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MARSHL-REQ-145", "MARSHL-REQ-146", "MARSHL-REQ-148"]
 after = ["10.7", "11.6"]
 hitl = false
 risk = "low"
-v6_key = "12-5-cli-contract-idempotence-harness-and-performance-gates"
+ledger_key = "12-5-cli-contract-idempotence-harness-and-performance-gates"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = []
 after = ["12.5"]
 hitl = false
 risk = "low"
-v6_key = "12-6-readme-adoption-guide-and-the-finding-remedy-reference"
+ledger_key = "12-6-readme-adoption-guide-and-the-finding-remedy-reference"

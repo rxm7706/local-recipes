@@ -10,4 +10,4 @@ covers = []
 after = ["32.6"]
 hitl = false
 risk = "low"
-v6_key = "43-1-the-citation-detector-shows-everything-it-knows"
+ledger_key = "43-1-the-citation-detector-shows-everything-it-knows"

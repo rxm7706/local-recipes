@@ -10,7 +10,7 @@ covers = ["MASON-REQ-36", "MASON-REQ-37", "MASON-REQ-38", "MASON-REQ-39", "MASON
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-1-workspace-member-scaffold-and-dual-artifact-build"
+ledger_key = "1-1-workspace-member-scaffold-and-dual-artifact-build"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-REQ-30", "MASON-REQ-35"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-2-cli-noun-verb-structure-and-global-flags"
+ledger_key = "1-2-cli-noun-verb-structure-and-global-flags"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["MASON-REQ-32", "MASON-REQ-33"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-3-error-taxonomy-and-exit-code-contract"
+ledger_key = "1-3-error-taxonomy-and-exit-code-contract"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MASON-REQ-31"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-4-dual-output-format-with-stream-discipline"
+ledger_key = "1-4-dual-output-format-with-stream-discipline"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["MASON-REQ-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-5-cfe-root-resolution-chain"
+ledger_key = "1-5-cfe-root-resolution-chain"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["MASON-REQ-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-6-interpreter-selection-and-cfe-import-floor-probe"
+ledger_key = "1-6-interpreter-selection-and-cfe-import-floor-probe"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["MASON-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-7-degradation-when-cfe-is-unavailable"
+ledger_key = "1-7-degradation-when-cfe-is-unavailable"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["MASON-REQ-31", "MASON-REQ-34"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-8-mason-doctor"
+ledger_key = "1-8-mason-doctor"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-9-fake-cfe-root-fixture-and-test-harness"
+ledger_key = "1-9-fake-cfe-root-fixture-and-test-harness"
 
 [[entry]]
 id = 10
@@ -118,4 +118,4 @@ covers = ["MASON-REQ-48", "MASON-REQ-49"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "1-10-configuration-surface-logging-and-child-output-streaming"
+ledger_key = "1-10-configuration-surface-logging-and-child-output-streaming"

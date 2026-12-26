@@ -10,7 +10,7 @@ covers = ["WARDEN-REQ-47"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "8-1-upload-runs-the-real-engines-async"
+ledger_key = "8-1-upload-runs-the-real-engines-async"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["WARDEN-REQ-47"]
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-2-results-render-with-derived-progress"
+ledger_key = "8-2-results-render-with-derived-progress"

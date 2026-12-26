@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-155", "STEWRD-CAP-157"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "69-1-workspace-clean-keeps-a-note-not-a-tarball-for-a-worktree-already-on-its-source"
+ledger_key = "69-1-workspace-clean-keeps-a-note-not-a-tarball-for-a-worktree-already-on-its-source"

@@ -10,7 +10,7 @@ covers = ["STEWRD-REQ-1", "STEWRD-REQ-2", "UNIFY-CAP-1", "UNIFY-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "18-1-django-pyforge-is-the-only-chrome"
+ledger_key = "18-1-django-pyforge-is-the-only-chrome"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-REQ-3", "UNIFY-CAP-1", "UNIFY-CAP-12"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "18-2-the-switcher-shows-only-what-the-user-may-reach"
+ledger_key = "18-2-the-switcher-shows-only-what-the-user-may-reach"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["STEWRD-REQ-14", "STEWRD-REQ-15", "UNIFY-CAP-6"]
 after = ["18.1"]
 hitl = false
 risk = "low"
-v6_key = "18-3-two-clients-one-rs256-assertion"
+ledger_key = "18-3-two-clients-one-rs256-assertion"

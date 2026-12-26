@@ -1011,7 +1011,7 @@ def render_cycle_summary(results: Sequence[StationCycleResult]) -> str:
 #
 # A station's stories are the tickets of its initiative. ``cli/dispatch.py`` reads them through
 # ``pyforge.core.ticket_tree`` (``status`` and ``next_tickets`` run the tree's own script; ``read_statuses`` and
-# ``v6_keys`` read without a process) and hands the payloads here; this section only decides. What the script
+# ``ledger_keys`` read without a process) and hands the payloads here; this section only decides. What the script
 # judges stays the script's (which ticket is ready, in which build order); marshal narrows it in one way: a
 # prerequisite is met only when it is ``done``, since a ``built`` or ``in-review`` ticket has not landed on
 # ``origin/main``, where a dispatch worktree is cut (operator ruling 2026-12-07 (aw); Epic 139's HARD boundary).
@@ -1056,7 +1056,7 @@ class TicketFeed:
     no_surface: tuple[str, ...]
     declarations: Mapping[str, TicketDeclaration]
     deps_graph: Mapping[str, tuple[StoryKey, ...]]
-    v6_keys: Mapping[str, str]
+    ledger_keys: Mapping[str, str]
     findings: tuple[Finding, ...]
     needs_held: tuple[tuple[str, tuple[tuple[str, str], ...]], ...] = ()
 
@@ -1131,13 +1131,13 @@ def build_ticket_feed(
     status_payload: Mapping[str, object],
     next_payload: Mapping[str, object],
     reader_refs: Sequence[str],
-    v6_keys: Mapping[str, str],
+    ledger_keys: Mapping[str, str],
     declarations: Mapping[str, TicketDeclaration],
     needs: Mapping[str, Sequence[str]] | None = None,
     station_statuses: Mapping[str, Mapping[str, str]] | None = None,
 ) -> TicketFeed:
     """The station's ``TicketFeed`` from the script's ``status`` and ``next`` payloads, the reader's references
-    (``read_statuses``), its ``v6_keys`` and the declarations of the ready tickets' story files. Pure.
+    (``read_statuses``), its ``ledger_keys`` and the declarations of the ready tickets' story files. Pure.
 
     Marshal Story 139.5: ``needs`` maps a ready ticket's reference to its entry's ``notes`` and ``station_statuses``
     each station's short name to its references and statuses (``read_statuses`` of each initiative a ``needs:`` line
@@ -1216,7 +1216,7 @@ def build_ticket_feed(
         no_surface=tuple(no_surface),
         declarations=dict(declarations),
         deps_graph=deps_graph,
-        v6_keys=dict(v6_keys),
+        ledger_keys=dict(ledger_keys),
         findings=tuple(findings),
         needs_held=tuple(needs_held),
     )
@@ -1229,18 +1229,18 @@ def ticket_backlog(startable: Sequence[str], override: Sequence[str] | None) -> 
     return tuple(lead + [ref for ref in startable if ref not in lead])
 
 
-def resolve_queue_key(station: str, raw: str, v6_keys: Mapping[str, str]) -> str:
-    """The reference a queue-file key names in ``station``'s initiative: a ``v6_key`` the initiative holds, or the
+def resolve_queue_key(station: str, raw: str, ledger_keys: Mapping[str, str]) -> str:
+    """The reference a queue-file key names in ``station``'s initiative: a ``ledger_key`` the initiative holds, or the
     new form ``<station>:<epic>.<entry>`` naming this station. Anything else raises ``MalformedStoryKeyError``,
     never a guess from a key's numeric prefix."""
-    if raw in v6_keys:
-        return v6_keys[raw]
+    if raw in ledger_keys:
+        return ledger_keys[raw]
     own = station_name(station)
     try:
         named = parse_ticket_key(raw)
     except MalformedStoryKeyError as exc:
         raise MalformedStoryKeyError(
-            f"{raw!r} is neither a v6_key of {own}'s initiative nor <station>:<epic>.<entry>"
+            f"{raw!r} is neither a ledger_key of {own}'s initiative nor <station>:<epic>.<entry>"
         ) from exc
     if named.station != own:
         raise MalformedStoryKeyError(f"{raw!r} names station {named.station!r}, not {own!r}")
@@ -1248,7 +1248,7 @@ def resolve_queue_key(station: str, raw: str, v6_keys: Mapping[str, str]) -> str
 
 
 def resolve_queue_keys(
-    station: str, keys: Sequence[str] | None, v6_keys: Mapping[str, str]
+    station: str, keys: Sequence[str] | None, ledger_keys: Mapping[str, str]
 ) -> tuple[tuple[str, ...], tuple[Finding, ...]]:
     """``resolve_queue_key`` over an ``order_overrides`` list: the references in order, and one ``MRS-IDENT-001``
     for each key that resolves to nothing."""
@@ -1256,14 +1256,14 @@ def resolve_queue_keys(
     findings: list[Finding] = []
     for raw in keys or ():
         try:
-            refs.append(resolve_queue_key(station, raw, v6_keys))
+            refs.append(resolve_queue_key(station, raw, ledger_keys))
         except MalformedStoryKeyError as exc:
             findings.append(unresolved_reference_finding(raw, f"fleet-drain-queue.yaml: {exc}"))
     return tuple(refs), tuple(findings)
 
 
 def resolve_station_skips(
-    station: str, skips: Mapping[str, str], v6_keys: Mapping[str, str]
+    station: str, skips: Mapping[str, str], ledger_keys: Mapping[str, str]
 ) -> tuple[dict[str, str], tuple[Finding, ...]]:
     """A station's ``skip_policies`` keyed by reference, and one ``MRS-IDENT-001`` for each key that resolves to
     nothing (that skip then skips nothing, and says so)."""
@@ -1271,7 +1271,7 @@ def resolve_station_skips(
     findings: list[Finding] = []
     for raw, reason in skips.items():
         try:
-            resolved[resolve_queue_key(station, raw, v6_keys)] = reason
+            resolved[resolve_queue_key(station, raw, ledger_keys)] = reason
         except MalformedStoryKeyError as exc:
             findings.append(unresolved_reference_finding(raw, f"fleet-drain-queue.yaml skip_policies: {exc}"))
     return resolved, tuple(findings)

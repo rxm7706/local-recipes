@@ -10,7 +10,7 @@ covers = []
 after = ["10.1"]
 hitl = false
 risk = "low"
-v6_key = "11-1-bmad-persona-consults-conda-forge-expert"
+ledger_key = "11-1-bmad-persona-consults-conda-forge-expert"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["11.1"]
 hitl = false
 risk = "low"
-v6_key = "11-2-first-portal-slice-last-diagnose"
+ledger_key = "11-2-first-portal-slice-last-diagnose"

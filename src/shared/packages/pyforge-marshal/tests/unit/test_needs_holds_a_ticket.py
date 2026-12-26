@@ -42,14 +42,14 @@ def _store(root: Path, target_status: str) -> None:
     a station no initiative answers, ``7.3`` a reference marshal's initiative lacks, ``7.4`` writes a line that names
     no ticket, and ``7.5`` needs nothing."""
     marshal = [
-        kit.Entry(1, "Marshal target", v6_key="5-1-marshal-target", story=_SURFACE, plan=kit.Plan(target_status))
+        kit.Entry(1, "Marshal target", ledger_key="5-1-marshal-target", story=_SURFACE, plan=kit.Plan(target_status))
     ]
     steward = [
-        kit.Entry(1, "Held by marshal", notes=["needs: marshal:5.1"], v6_key="7-1-held", story=_SURFACE),
-        kit.Entry(2, "Unknown station", notes=["needs: nowhere:5.1"], v6_key="7-2-unknown-station", story=_SURFACE),
-        kit.Entry(3, "Unknown reference", notes=["needs: marshal:5.9"], v6_key="7-3-unknown-ref", story=_SURFACE),
-        kit.Entry(4, "No ticket named", notes=["needs: marshal 5.1"], v6_key="7-4-no-ticket", story=_SURFACE),
-        kit.Entry(5, "Free to start", notes=["a note that is no needs line"], v6_key="7-5-free", story=_SURFACE),
+        kit.Entry(1, "Held by marshal", notes=["needs: marshal:5.1"], ledger_key="7-1-held", story=_SURFACE),
+        kit.Entry(2, "Unknown station", notes=["needs: nowhere:5.1"], ledger_key="7-2-unknown-station", story=_SURFACE),
+        kit.Entry(3, "Unknown reference", notes=["needs: marshal:5.9"], ledger_key="7-3-unknown-ref", story=_SURFACE),
+        kit.Entry(4, "No ticket named", notes=["needs: marshal 5.1"], ledger_key="7-4-no-ticket", story=_SURFACE),
+        kit.Entry(5, "Free to start", notes=["a note that is no needs line"], ledger_key="7-5-free", story=_SURFACE),
     ]
     kit.build_store(
         root,

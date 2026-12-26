@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-132"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule"
+ledger_key = "59-1-the-spec-ladder-is-declared-and-the-charter-states-the-rule"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-132"]
 after = ["59.1"]
 hitl = false
 risk = "low"
-v6_key = "59-2-detectors-read-one-declaration-in-progress-is-grandfathered"
+ledger_key = "59-2-detectors-read-one-declaration-in-progress-is-grandfathered"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-133"]
 after = ["59.1"]
 hitl = false
 risk = "low"
-v6_key = "59-3-the-charter-carries-the-bmad-cross-walk-and-pitched-stays-optional"
+ledger_key = "59-3-the-charter-carries-the-bmad-cross-walk-and-pitched-stays-optional"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-135"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "59-4-design-teaching-is-named-the-pull-cannot-silently-rot"
+ledger_key = "59-4-design-teaching-is-named-the-pull-cannot-silently-rot"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-136"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "59-5-one-mint-time-slugify-and-two-dw-families"
+ledger_key = "59-5-one-mint-time-slugify-and-two-dw-families"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-137"]
 after = ["59.1"]
 hitl = false
 risk = "low"
-v6_key = "59-6-shape-hygiene-roster-s-n-n-commits-status-comments"
+ledger_key = "59-6-shape-hygiene-roster-s-n-n-commits-status-comments"
 
 [[entry]]
 id = 7
@@ -82,4 +82,4 @@ covers = ["STEWRD-CAP-138"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "59-7-atlas-check-is-a-finding-code-only"
+ledger_key = "59-7-atlas-check-is-a-finding-code-only"

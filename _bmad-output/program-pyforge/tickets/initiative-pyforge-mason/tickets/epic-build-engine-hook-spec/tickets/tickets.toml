@@ -10,5 +10,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "10-1-extract-the-build-engine-hook"
+ledger_key = "10-1-extract-the-build-engine-hook"
 notes = ["needs: steward:32.1"]

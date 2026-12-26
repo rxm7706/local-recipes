@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "72-1-doctor-s-skill-description-says-the-persona-consults-it"
+ledger_key = "72-1-doctor-s-skill-description-says-the-persona-consults-it"

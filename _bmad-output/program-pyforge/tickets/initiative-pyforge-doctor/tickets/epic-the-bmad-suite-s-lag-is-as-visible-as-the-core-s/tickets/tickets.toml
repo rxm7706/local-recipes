@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "14-1-the-bmad-suite-is-compared-against-upstream-derived-not-declared"
+ledger_key = "14-1-the-bmad-suite-is-compared-against-upstream-derived-not-declared"

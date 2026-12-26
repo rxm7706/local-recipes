@@ -10,7 +10,7 @@ covers = ["CUTOVR-CAP-11"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-and-a-self-hosted-launch"
+ledger_key = "120-1-the-cutover-spec-and-its-decisions-name-one-writer-no-fold-and-a-self-hosted-launch"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["CAPBLT-CAP-1", "CAPBLT-CAP-3", "REGEN-CAP-1", "REGEN-CAP-2", "REGEN-C
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once"
+ledger_key = "120-2-the-regenerate-and-ledger-specs-follow-the-rulings-and-the-ledger-schema-is-written-once"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-true"
+ledger_key = "120-3-epic-44-the-epic-bindings-and-the-chain-standard-say-what-is-true"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-6", "STEWRD-CAP-53"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "120-4-the-nine-frames-point-at-the-seed-and-agree-with-the-rulings"
+ledger_key = "120-4-the-nine-frames-point-at-the-seed-and-agree-with-the-rulings"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["REGEN-CAP-1"]
 after = ["120.1"]
 hitl = false
 risk = "low"
-v6_key = "120-5-the-case-list-counts-itself-and-covers-the-launch-slice"
+ledger_key = "120-5-the-case-list-counts-itself-and-covers-the-launch-slice"

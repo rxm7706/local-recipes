@@ -10,7 +10,7 @@ covers = ["CORE-CAP-1", "CORE-CAP-12", "CORE-CAP-15", "MARSHL-REQ-256"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-1-the-loop-home-root-resolves-in-one-leaf-function"
+ledger_key = "136-1-the-loop-home-root-resolves-in-one-leaf-function"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MARSHL-CAP-306", "CORE-CAP-15", "MARSHL-REQ-255"]
 after = ["136.1", "136.7", "136.4"]
 hitl = false
 risk = "low"
-v6_key = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
+ledger_key = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
 notes = ["needs: scribe:43.3", "needs: steward:158.2", "needs: doctor:78.3"]
 
 [[entry]]
@@ -35,7 +35,7 @@ covers = ["MARSHL-CAP-306", "MARSHL-REQ-255"]
 after = ["136.2"]
 hitl = false
 risk = "low"
-v6_key = "136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified"
+ledger_key = "136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified"
 notes = ["needs: scribe:43.3", "needs: steward:158.3"]
 
 [[entry]]
@@ -48,7 +48,7 @@ covers = ["MARSHL-CAP-6", "MARSHL-REQ-156", "MARSHL-REQ-5", "MARSHL-REQ-70", "MA
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home"
+ledger_key = "136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home"
 
 [[entry]]
 id = 5
@@ -60,7 +60,7 @@ covers = ["MARSHL-CAP-133", "MARSHL-REQ-156", "MARSHL-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home"
+ledger_key = "136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home"
 
 [[entry]]
 id = 6
@@ -72,7 +72,7 @@ covers = ["MARSHL-CAP-165", "MARSHL-CAP-306", "MARSHL-REQ-255"]
 after = ["136.2"]
 hitl = false
 risk = "low"
-v6_key = "136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli"
+ledger_key = "136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli"
 notes = ["needs: steward:158.5", "needs: steward:158.5"]
 
 [[entry]]
@@ -85,7 +85,7 @@ covers = ["MARSHL-CAP-4", "MARSHL-REQ-57"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-7-the-advisory-lock-holds-against-every-contender"
+ledger_key = "136-7-the-advisory-lock-holds-against-every-contender"
 
 [[entry]]
 id = 8
@@ -97,7 +97,7 @@ covers = ["MARSHL-CAP-58"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "136-8-marshal-init-provisions-the-top-level-implementation-artifacts-link"
+ledger_key = "136-8-marshal-init-provisions-the-top-level-implementation-artifacts-link"
 
 [[entry]]
 id = 9
@@ -109,4 +109,4 @@ covers = ["MARSHL-CAP-1"]
 after = ["136.8"]
 hitl = false
 risk = "low"
-v6_key = "136-9-marshal-preflight-checks-a-loop-home-without-writing"
+ledger_key = "136-9-marshal-preflight-checks-a-loop-home-without-writing"

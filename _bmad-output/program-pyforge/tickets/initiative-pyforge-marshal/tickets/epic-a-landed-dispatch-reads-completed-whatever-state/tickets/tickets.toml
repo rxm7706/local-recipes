@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-276", "MARSHL-REQ-222"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-1-a-landed-dispatch-reads-completed-when-the-primary-checkout-cannot-be-fast-forwarded"
+ledger_key = "67-1-a-landed-dispatch-reads-completed-when-the-primary-checkout-cannot-be-fast-forwarded"

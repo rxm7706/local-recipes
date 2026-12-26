@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-46", "HERALD-REQ-48"]
 after = ["52.1"]
 hitl = false
 risk = "low"
-v6_key = "51-1-no-dossier-figure-is-typed-every-stats-band-and-the-scale-table-are-counted-at-build"
+ledger_key = "51-1-no-dossier-figure-is-typed-every-stats-band-and-the-scale-table-are-counted-at-build"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["HERALD-CAP-43", "HERALD-CAP-61", "CUTOVR-CAP-14"]
 after = ["51.1", "52.1"]
 hitl = false
 risk = "low"
-v6_key = "51-2-the-dossier-s-cutover-claims-herald-section-and-stale-prose-are-true-today-and-a-test-resolves-each-claim"
+ledger_key = "51-2-the-dossier-s-cutover-claims-herald-section-and-stale-prose-are-true-today-and-a-test-resolves-each-claim"

@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-104", "DOCTOR-REQ-37"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "83-1-a-fixture-ticket-tree-the-store-adapter-and-a-guard-that-names-every-retired-planning-path"
+ledger_key = "83-1-a-fixture-ticket-tree-the-store-adapter-and-a-guard-that-names-every-retired-planning-path"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3", "needs: marshal:139.23"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["DOCTOR-CAP-93"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-2-chain-completeness-and-forward-dependency-judge-entries-and-plans"
+ledger_key = "83-2-chain-completeness-and-forward-dependency-judge-entries-and-plans"
 notes = ["needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -36,7 +36,7 @@ covers = ["DOCTOR-CAP-18", "DOCTOR-CAP-87", "DOCTOR-CAP-92", "DOCTOR-CAP-95"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-3-the-capability-and-requirement-readers-resolve-ids-through-the-map"
+ledger_key = "83-3-the-capability-and-requirement-readers-resolve-ids-through-the-map"
 notes = ["needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -49,7 +49,7 @@ covers = ["DOCTOR-CAP-59", "DOCTOR-CAP-88"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-4-spec-surface-reads-the-surface-from-the-initiative-ticket-and-its-baseline-is-stamped-once"
+ledger_key = "83-4-spec-surface-reads-the-surface-from-the-initiative-ticket-and-its-baseline-is-stamped-once"
 notes = ["needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -62,7 +62,7 @@ covers = ["DOCTOR-CAP-9", "DOCTOR-CAP-73", "DOCTOR-CAP-75", "DOCTOR-CAP-78", "DO
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-5-the-ledger-and-status-detectors-read-a-plan-s-status"
+ledger_key = "83-5-the-ledger-and-status-detectors-read-a-plan-s-status"
 notes = ["needs: steward:164.3", "needs: marshal:139.6", "needs: steward:164.10"]
 
 [[entry]]
@@ -75,7 +75,7 @@ covers = ["DOCTOR-CAP-86", "DOCTOR-CAP-103"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-6-the-story-spec-readers-read-build-plans-the-flag-gate-among-them"
+ledger_key = "83-6-the-story-spec-readers-read-build-plans-the-flag-gate-among-them"
 notes = ["needs: steward:164.3"]
 
 [[entry]]
@@ -88,7 +88,7 @@ covers = ["DOCTOR-CAP-36", "DOCTOR-REQ-35"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-7-deferred-work-is-read-from-a-plan-s-deferred-list-and-the-initiative-s-ledger"
+ledger_key = "83-7-deferred-work-is-read-from-a-plan-s-deferred-list-and-the-initiative-s-ledger"
 notes = ["needs: steward:164.3", "needs: marshal:139.6"]
 
 [[entry]]
@@ -101,7 +101,7 @@ covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-42"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-8-the-drift-check-and-the-hygiene-sweep-know-the-ticket-tree-s-shapes"
+ledger_key = "83-8-the-drift-check-and-the-hygiene-sweep-know-the-ticket-tree-s-shapes"
 notes = ["needs: steward:164.3", "needs: marshal:139.15", "needs: steward:164.10"]
 
 [[entry]]
@@ -114,7 +114,7 @@ covers = ["DOCTOR-CAP-13", "DOCTOR-CAP-14", "DOCTOR-CAP-15", "DOCTOR-CAP-16"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-9-the-version-drift-check-reads-the-skills-lock-and-the-module-records"
+ledger_key = "83-9-the-version-drift-check-reads-the-skills-lock-and-the-module-records"
 notes = ["needs: steward:164.1", "needs: steward:164.6"]
 
 [[entry]]
@@ -127,7 +127,7 @@ covers = ["DOCTOR-CAP-22", "DOCTOR-CAP-23", "DOCTOR-CAP-24", "DOCTOR-CAP-25"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-10-the-chain-currency-sweep-and-its-runbook-follow-the-stages-the-ticket-tree-holds"
+ledger_key = "83-10-the-chain-currency-sweep-and-its-runbook-follow-the-stages-the-ticket-tree-holds"
 notes = ["needs: steward:164.3", "needs: marshal:139.14"]
 
 [[entry]]
@@ -140,7 +140,7 @@ covers = ["DOCTOR-CAP-105", "DOCTOR-CAP-106", "DOCTOR-REQ-38", "DOCTOR-REQ-39"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-11-ticket-trace-and-spec-lint-are-doctor-sources-advisory"
+ledger_key = "83-11-ticket-trace-and-spec-lint-are-doctor-sources-advisory"
 notes = ["needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.10", "needs: marshal:139.18"]
 
 [[entry]]
@@ -153,7 +153,7 @@ covers = ["DOCTOR-CAP-73"]
 after = ["83.5"]
 hitl = false
 risk = "low"
-v6_key = "83-13-a-memlog-question-closes-only-on-a-decision-that-names-it"
+ledger_key = "83-13-a-memlog-question-closes-only-on-a-decision-that-names-it"
 
 [[entry]]
 id = 14
@@ -165,7 +165,7 @@ covers = ["DOCTOR-CAP-11", "DOCTOR-CAP-17", "DOCTOR-CAP-62", "DOCTOR-CAP-84"]
 after = ["83.1"]
 hitl = false
 risk = "low"
-v6_key = "83-14-doctor-s-readers-of-the-skill-tree-read-agents-skills"
+ledger_key = "83-14-doctor-s-readers-of-the-skill-tree-read-agents-skills"
 notes = ["needs: steward:164.9", "needs: steward:165.4"]
 
 [[entry]]
@@ -178,7 +178,7 @@ covers = ["DOCTOR-CAP-104"]
 after = ["83.2", "83.3", "83.4", "83.5", "83.6", "83.7", "83.8", "83.9", "83.10", "83.11", "83.13", "83.14", "83.15"]
 hitl = false
 risk = "low"
-v6_key = "83-12-doctor-s-contract-skill-and-pages-say-what-the-sources-read-and-the-guard-s-baseline-is-empty"
+ledger_key = "83-12-doctor-s-contract-skill-and-pages-say-what-the-sources-read-and-the-guard-s-baseline-is-empty"
 notes = ["needs: steward:164.7", "needs: steward:165.4", "needs: steward:164.9"]
 
 [[entry]]

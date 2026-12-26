@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-61"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "45-1-the-built-site-tests-install-docs-site-first"
+ledger_key = "45-1-the-built-site-tests-install-docs-site-first"

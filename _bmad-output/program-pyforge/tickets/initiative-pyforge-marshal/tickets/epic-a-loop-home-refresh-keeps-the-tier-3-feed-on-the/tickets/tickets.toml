@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-265", "MARSHL-CAP-132", "MARSHL-REQ-155", "MARSHL-REQ-156"
 after = []
 hitl = false
 risk = "low"
-v6_key = "107-1-a-refresh-or-a-sync-never-carries-a-stale-slug-story-key"
+ledger_key = "107-1-a-refresh-or-a-sync-never-carries-a-stale-slug-story-key"

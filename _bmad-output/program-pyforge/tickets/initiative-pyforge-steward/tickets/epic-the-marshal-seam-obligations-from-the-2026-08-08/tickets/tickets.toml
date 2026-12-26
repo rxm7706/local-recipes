@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-1-retire-provision-runner-bmad-loop-in-favour-of-marshal-init"
+ledger_key = "5-1-retire-provision-runner-bmad-loop-in-favour-of-marshal-init"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "5-2-consume-the-sprint-ledger-never-derive-story-status"
+ledger_key = "5-2-consume-the-sprint-ledger-never-derive-story-status"

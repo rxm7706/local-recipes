@@ -10,4 +10,4 @@ covers = ["MASON-CAP-2", "MASON-CAP-5", "UNIFY-CAP-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "42-1-a-failed-wrapped-tool-makes-mason-exit-1"
+ledger_key = "42-1-a-failed-wrapped-tool-makes-mason-exit-1"

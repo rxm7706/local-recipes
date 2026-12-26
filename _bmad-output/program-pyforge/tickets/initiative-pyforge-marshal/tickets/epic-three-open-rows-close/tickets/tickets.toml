@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-13", "MARSHL-CAP-305"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts"
+ledger_key = "126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts"

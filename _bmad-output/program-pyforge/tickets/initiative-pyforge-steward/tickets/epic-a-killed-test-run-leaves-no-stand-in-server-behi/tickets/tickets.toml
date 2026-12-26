@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "129-1-a-killed-test-run-leaves-no-stand-in-server-behind"
+ledger_key = "129-1-a-killed-test-run-leaves-no-stand-in-server-behind"

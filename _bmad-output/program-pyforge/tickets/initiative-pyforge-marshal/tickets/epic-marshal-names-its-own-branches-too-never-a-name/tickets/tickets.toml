@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-271", "MARSHL-REQ-217"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "61-1-every-local-branch-read-names-the-full-ref"
+ledger_key = "61-1-every-local-branch-read-names-the-full-ref"

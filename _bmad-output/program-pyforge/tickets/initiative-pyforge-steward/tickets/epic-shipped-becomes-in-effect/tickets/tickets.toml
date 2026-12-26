@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "49-1-the-verified-column-on-every-capability"
+ledger_key = "49-1-the-verified-column-on-every-capability"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-2-the-capability-effect-check"
+ledger_key = "49-2-the-capability-effect-check"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-3-cap-4-in-effect-start-and-get-on-all-eight-with-a-real-disconnect"
+ledger_key = "49-3-cap-4-in-effect-start-and-get-on-all-eight-with-a-real-disconnect"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-4-cap-7-in-effect-the-real-board-or-the-criterion-says-fixture"
+ledger_key = "49-4-cap-7-in-effect-the-real-board-or-the-criterion-says-fixture"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-5-cap-11-in-effect-the-eviction-test"
+ledger_key = "49-5-cap-11-in-effect-the-eviction-test"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-6-cap-12-in-effect-revocation-on-the-next-request"
+ledger_key = "49-6-cap-12-in-effect-revocation-on-the-next-request"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-7-cap-14-in-effect-real-semantic-recall-or-the-criterion-says-lexical"
+ledger_key = "49-7-cap-14-in-effect-real-semantic-recall-or-the-criterion-says-lexical"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-54"]
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-8-cap-17-in-effect-marshal-publishes-run-state-to-the-supervisor"
+ledger_key = "49-8-cap-17-in-effect-marshal-publishes-run-state-to-the-supervisor"
 
 [[entry]]
 id = 9
@@ -106,7 +106,7 @@ covers = []
 after = ["49.2"]
 hitl = false
 risk = "low"
-v6_key = "49-9-index-marshal-realization-gate-effect-stories"
+ledger_key = "49-9-index-marshal-realization-gate-effect-stories"
 
 [[entry]]
 id = 10
@@ -118,7 +118,7 @@ covers = []
 after = ["49.2"]
 hitl = false
 risk = "low"
-v6_key = "49-10-index-atlas-realization-gate-effect-stories"
+ledger_key = "49-10-index-atlas-realization-gate-effect-stories"
 
 [[entry]]
 id = 11
@@ -130,7 +130,7 @@ covers = []
 after = ["49.2"]
 hitl = false
 risk = "low"
-v6_key = "49-11-index-herald-realization-gate-effect-stories"
+ledger_key = "49-11-index-herald-realization-gate-effect-stories"
 
 [[entry]]
 id = 12
@@ -142,7 +142,7 @@ covers = []
 after = ["49.2"]
 hitl = false
 risk = "low"
-v6_key = "49-12-index-mason-realization-gate-effect-stories"
+ledger_key = "49-12-index-mason-realization-gate-effect-stories"
 
 [[entry]]
 id = 13
@@ -154,7 +154,7 @@ covers = []
 after = ["49.2"]
 hitl = false
 risk = "low"
-v6_key = "49-13-index-scribe-realization-gate-effect-stories"
+ledger_key = "49-13-index-scribe-realization-gate-effect-stories"
 
 [[entry]]
 id = 14
@@ -166,4 +166,4 @@ covers = []
 after = ["49.1"]
 hitl = false
 risk = "low"
-v6_key = "49-14-cap-10-in-effect-the-resilience-primitives-get-a-real-caller-or-the-criterion-says-test-only"
+ledger_key = "49-14-cap-10-in-effect-the-resilience-primitives-get-a-real-caller-or-the-criterion-says-test-only"

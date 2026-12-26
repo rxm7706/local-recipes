@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-60"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "132-1-the-deck-scan-follows-the-retired-decks-and-the-design-head-s-retirement"
+ledger_key = "132-1-the-deck-scan-follows-the-retired-decks-and-the-design-head-s-retirement"

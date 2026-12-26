@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-29", "DOCTOR-CAP-102"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "78-1-a-resolution-line-a-branch-writes-cites-only-what-exists"
+ledger_key = "78-1-a-resolution-line-a-branch-writes-cites-only-what-exists"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-102"]
 after = ["78.1"]
 hitl = false
 risk = "low"
-v6_key = "78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci"
+ledger_key = "78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci"
 notes = ["needs: steward:157.1"]
 
 [[entry]]
@@ -35,5 +35,5 @@ covers = ["DOCTOR-CAP-103", "DOCTOR-REQ-36"]
 after = ["78.2"]
 hitl = false
 risk = "low"
-v6_key = "78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit"
+ledger_key = "78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit"
 notes = ["needs: steward:157.1"]

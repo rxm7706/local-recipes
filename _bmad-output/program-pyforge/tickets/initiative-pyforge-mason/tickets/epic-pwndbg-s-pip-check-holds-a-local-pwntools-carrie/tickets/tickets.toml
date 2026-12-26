@@ -10,4 +10,4 @@ covers = ["MASON-CAP-18", "MASON-CAP-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-pwndbg-passes-pip-check-with-a-local-pwntools-that-carries-the-upstream-unicorn-fix"
+ledger_key = "29-1-pwndbg-passes-pip-check-with-a-local-pwntools-that-carries-the-upstream-unicorn-fix"

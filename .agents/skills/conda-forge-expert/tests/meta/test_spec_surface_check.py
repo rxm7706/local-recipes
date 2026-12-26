@@ -46,7 +46,7 @@ appends, `--prune`, `--reason`) is held by doctor's
 `tests/unit/test_live_sources_chain_spec_surface.py` and
 `tests/scripts/test_spec_surface_prune.py`. One v6 case is retired, not
 restated, because doctor's test holds it in full: an unknown spec key exits 2
-and names the known ones (`test_a_v6_key_is_unknown_to_a_scoped_stamp`).
+and names the known ones (`test_a_ledger_key_is_unknown_to_a_scoped_stamp`).
 """
 from __future__ import annotations
 

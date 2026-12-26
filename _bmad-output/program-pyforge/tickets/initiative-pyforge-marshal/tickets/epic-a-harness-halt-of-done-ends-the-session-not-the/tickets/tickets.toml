@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-193"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-a-done-spec-halts-unless-follow-up-is-true"
+ledger_key = "29-1-a-done-spec-halts-unless-follow-up-is-true"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-REQ-193"]
 after = ["29.1"]
 hitl = false
 risk = "low"
-v6_key = "29-2-harness-done-is-cap-4-only-never-another-session"
+ledger_key = "29-2-harness-done-is-cap-4-only-never-another-session"

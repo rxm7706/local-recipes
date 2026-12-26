@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-117", "STEWRD-CAP-165", "STEWRD-CAP-167", "STEWRD-CAP-191"
 after = ["164.5"]
 hitl = false
 risk = "low"
-v6_key = "164-1-the-installed-bmad-skills-come-from-one-module-set-and-a-committed-lock-records-them"
+ledger_key = "164-1-the-installed-bmad-skills-come-from-one-module-set-and-a-committed-lock-records-them"
 
 [[entry]]
 id = 3
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-146", "STEWRD-CAP-194", "STEWRD-REQ-67"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "164-3-the-eight-projects-become-one-program-tree-by-a-tracked-script-and-a-verifier-per-station"
+ledger_key = "164-3-the-eight-projects-become-one-program-tree-by-a-tracked-script-and-a-verifier-per-station"
 
 [[entry]]
 id = 4
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-181", "STEWRD-CAP-195", "STEWRD-CAP-198", "DOCTOR-CAP-18",
 after = ["164.3"]
 hitl = false
 risk = "low"
-v6_key = "164-4-each-station-s-specs-fold-into-its-initiative-the-citations-are-repaired-and-one-map-joins-the-ids"
+ledger_key = "164-4-each-station-s-specs-fold-into-its-initiative-the-citations-are-repaired-and-one-map-joins-the-ids"
 
 [[entry]]
 id = 5
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-167", "STEWRD-CAP-196", "STEWRD-REQ-69"]
 after = ["164.8"]
 hitl = false
 risk = "low"
-v6_key = "164-5-the-bmad-method-pin-lifts-to-7-2-0-with-its-policy-row-the-lock-and-environment-yaml"
+ledger_key = "164-5-the-bmad-method-pin-lifts-to-7-2-0-with-its-policy-row-the-lock-and-environment-yaml"
 
 [[entry]]
 id = 6
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-26", "STEWRD-CAP-40", "STEWRD-CAP-41", "STEWRD-CAP-124", "
 after = ["164.5", "164.1"]
 hitl = false
 risk = "low"
-v6_key = "164-6-the-suite-s-members-follow-the-v7-set-and-its-metapackage-builds-on-v7"
+ledger_key = "164-6-the-suite-s-members-follow-the-v7-set-and-its-metapackage-builds-on-v7"
 
 [[entry]]
 id = 7
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-15", "STEWRD-CAP-193", "STEWRD-REQ-66"]
 after = ["164.13"]
 hitl = false
 risk = "low"
-v6_key = "164-7-skill-forge-12-runs-beside-v7-and-the-station-briefs-still-validate"
+ledger_key = "164-7-skill-forge-12-runs-beside-v7-and-the-station-briefs-still-validate"
 
 [[entry]]
 id = 8
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-104", "STEWRD-CAP-199", "STEWRD-REQ-72"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "164-8-the-execution-branch-s-procedure-is-one-how-to-page-and-a-check-holds-planning-frozen-on-main"
+ledger_key = "164-8-the-execution-branch-s-procedure-is-one-how-to-page-and-a-check-holds-planning-frozen-on-main"
 
 [[entry]]
 id = 9
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-191", "STEWRD-CAP-193", "STEWRD-CAP-197", "STEWRD-REQ-64"]
 after = ["164.1"]
 hitl = false
 risk = "low"
-v6_key = "164-9-every-skill-is-a-real-folder-under-agents-skills-and-each-harness-folder-holds-only-links"
+ledger_key = "164-9-every-skill-is-a-real-folder-under-agents-skills-and-each-harness-folder-holds-only-links"
 
 [[entry]]
 id = 10
@@ -106,7 +106,7 @@ covers = ["STEWRD-CAP-194", "STEWRD-CAP-195", "STEWRD-REQ-67", "STEWRD-REQ-68"]
 after = ["164.4"]
 hitl = false
 risk = "low"
-v6_key = "164-10-the-four-governance-specs-become-the-ninth-initiative"
+ledger_key = "164-10-the-four-governance-specs-become-the-ninth-initiative"
 
 [[entry]]
 id = 11
@@ -118,7 +118,7 @@ covers = ["STEWRD-CAP-175", "STEWRD-CAP-191", "STEWRD-REQ-64"]
 after = ["164.9", "164.4"]
 hitl = false
 risk = "low"
-v6_key = "164-11-every-filter-and-surface-that-named-a-skill-path-names-the-real-tree"
+ledger_key = "164-11-every-filter-and-surface-that-named-a-skill-path-names-the-real-tree"
 
 [[entry]]
 id = 12
@@ -130,7 +130,7 @@ covers = ["STEWRD-CAP-191", "STEWRD-REQ-64"]
 after = ["164.9"]
 hitl = false
 risk = "low"
-v6_key = "164-12-the-conda-forge-expert-skill-works-from-the-real-tree-with-one-data-directory"
+ledger_key = "164-12-the-conda-forge-expert-skill-works-from-the-real-tree-with-one-data-directory"
 
 [[entry]]
 id = 13
@@ -142,7 +142,7 @@ covers = ["STEWRD-CAP-191", "STEWRD-CAP-193", "STEWRD-REQ-64"]
 after = ["164.9"]
 hitl = false
 risk = "low"
-v6_key = "164-13-nothing-writes-a-real-folder-into-a-harness-folder"
+ledger_key = "164-13-nothing-writes-a-real-folder-into-a-harness-folder"
 
 [[entry]]
 id = 14
@@ -154,7 +154,7 @@ covers = ["STEWRD-CAP-199", "STEWRD-REQ-72"]
 after = ["164.8"]
 hitl = false
 risk = "low"
-v6_key = "164-14-a-wave-of-stories-lands-as-one-pull-request-and-the-page-says-who-merges-it"
+ledger_key = "164-14-a-wave-of-stories-lands-as-one-pull-request-and-the-page-says-who-merges-it"
 
 [[entry]]
 id = 15
@@ -166,7 +166,7 @@ covers = ["STEWRD-CAP-199", "STEWRD-REQ-72"]
 after = ["164.14"]
 hitl = false
 risk = "low"
-v6_key = "164-15-related-stories-of-one-station-share-a-build-session-and-a-review-and-the-page-says-so"
+ledger_key = "164-15-related-stories-of-one-station-share-a-build-session-and-a-review-and-the-page-says-so"
 
 [[entry]]
 id = 16
@@ -178,7 +178,7 @@ covers = ["STEWRD-CAP-151", "STEWRD-CAP-189"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "164-16-uv-is-in-each-environment-that-runs-a-ticket-script"
+ledger_key = "164-16-uv-is-in-each-environment-that-runs-a-ticket-script"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3"]
 
 [[entry]]

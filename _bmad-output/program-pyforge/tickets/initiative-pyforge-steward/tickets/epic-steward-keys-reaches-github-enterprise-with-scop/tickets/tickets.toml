@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-164"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "75-1-steward-keys-resolves-the-github-enterprise-host-with-a-read-identity-and-a-pr-draft-identity"
+ledger_key = "75-1-steward-keys-resolves-the-github-enterprise-host-with-a-read-identity-and-a-pr-draft-identity"

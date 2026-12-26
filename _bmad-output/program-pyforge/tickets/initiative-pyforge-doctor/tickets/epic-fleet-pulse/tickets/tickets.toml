@@ -10,7 +10,7 @@ covers = ["DOCTOR-REQ-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback-fr-5-ad-6"
+ledger_key = "2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback-fr-5-ad-6"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-REQ-4"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-2-cve-and-abandonment-watch-axes-fr-4"
+ledger_key = "2-2-cve-and-abandonment-watch-axes-fr-4"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["DOCTOR-CAP-4", "DOCTOR-REQ-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "2-3-doctor-monitor-fleet-cli-wiring-default-axis-set-json-fr-9"
+ledger_key = "2-3-doctor-monitor-fleet-cli-wiring-default-axis-set-json-fr-9"

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["21.9"]
 hitl = false
 risk = "low"
-v6_key = "68-1-capability-effect-runs-a-project-s-git-greps-side-by-side"
+ledger_key = "68-1-capability-effect-runs-a-project-s-git-greps-side-by-side"

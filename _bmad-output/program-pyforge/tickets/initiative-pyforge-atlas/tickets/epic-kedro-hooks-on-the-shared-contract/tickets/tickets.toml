@@ -10,5 +10,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-1-map-existing-kedro-hooks-to-cap-18"
+ledger_key = "17-1-map-existing-kedro-hooks-to-cap-18"
 notes = ["needs: steward:32.1"]

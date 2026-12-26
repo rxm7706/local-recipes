@@ -72,7 +72,7 @@ from pyforge.testing_kit.ticket_store import Entry, Epic, Initiative, Plan, buil
 store = build_store(tmp_path, [
     Initiative("marshal", epics=(
         Epic(1, "The resolver", entries=(
-            Entry(1, "Build the resolver", v6_key="1-1-build-the-resolver",
+            Entry(1, "Build the resolver", ledger_key="1-1-build-the-resolver",
                   story={"surface": ["src/a.py"], "difficulty": "high"}, plan=Plan("done")),
             Entry(2, "Build the reader", after=(1,), notes=("needs: doctor:1.1",)),
         )),

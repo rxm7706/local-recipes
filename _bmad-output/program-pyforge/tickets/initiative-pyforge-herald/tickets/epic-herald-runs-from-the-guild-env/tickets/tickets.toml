@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-51"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "25-1-the-deck-pipeline-runs-from-the-guild-env"
+ledger_key = "25-1-the-deck-pipeline-runs-from-the-guild-env"

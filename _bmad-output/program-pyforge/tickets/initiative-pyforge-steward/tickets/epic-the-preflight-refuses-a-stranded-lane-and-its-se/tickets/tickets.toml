@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "107-1-a-stranded-preflight-lane-is-refused-and-pr-preflight-lanes-resolves-under-pixi"
+ledger_key = "107-1-a-stranded-preflight-lane-is-refused-and-pr-preflight-lanes-resolves-under-pixi"

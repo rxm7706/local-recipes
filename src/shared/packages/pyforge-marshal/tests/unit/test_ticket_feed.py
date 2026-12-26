@@ -22,13 +22,17 @@ _SURFACE = {"surface": ["src/x/**"], "difficulty": "low"}
 
 
 def _two_stations(root: Path) -> kit.BuiltStore:
-    """Marshal's and steward's initiatives both hold ``1.1``, each with its own ``v6_key``."""
+    """Marshal's and steward's initiatives both hold ``1.1``, each with its own ``ledger_key``."""
     return kit.build_store(
         root,
         [
             kit.Initiative(
                 "marshal",
-                [kit.Epic(1, "Marshal epic", [kit.Entry(1, "Marshal one", v6_key="1-1-marshal-one", story=_SURFACE)])],
+                [
+                    kit.Epic(
+                        1, "Marshal epic", [kit.Entry(1, "Marshal one", ledger_key="1-1-marshal-one", story=_SURFACE)]
+                    )
+                ],
             ),
             kit.Initiative(
                 "pyforge-steward",
@@ -37,8 +41,8 @@ def _two_stations(root: Path) -> kit.BuiltStore:
                         1,
                         "Steward epic",
                         [
-                            kit.Entry(1, "Steward one", v6_key="1-1-steward-one", story=_SURFACE),
-                            kit.Entry(2, "Steward two", after=[1], v6_key="1-2-steward-two"),
+                            kit.Entry(1, "Steward one", ledger_key="1-1-steward-one", story=_SURFACE),
+                            kit.Entry(2, "Steward two", after=[1], ledger_key="1-2-steward-two"),
                         ],
                     )
                 ],
@@ -91,7 +95,7 @@ def test_a_sibling_after_names_an_entry_of_the_same_epic() -> None:
 
 def test_a_ledger_key_resolves_and_an_unknown_one_is_a_registered_finding(tmp_path: Path) -> None:
     _two_stations(tmp_path)
-    by_ledger_key = ticket_tree.v6_keys(tmp_path, "steward")
+    by_ledger_key = ticket_tree.ledger_keys(tmp_path, "steward")
     assert by_ledger_key == {"1-1-steward-one": "1.1", "1-2-steward-two": "1.2"}
 
     refs, findings = dispatch_fleet.resolve_queue_keys(
@@ -108,7 +112,7 @@ def test_a_ledger_key_resolves_and_an_unknown_one_is_a_registered_finding(tmp_pa
 
 def test_a_skip_policy_written_with_a_ledger_key_resolves_to_its_ticket(tmp_path: Path) -> None:
     _two_stations(tmp_path)
-    by_ledger_key = ticket_tree.v6_keys(tmp_path, "steward")
+    by_ledger_key = ticket_tree.ledger_keys(tmp_path, "steward")
     skips, findings = dispatch_fleet.resolve_station_skips(
         "pyforge-steward", {"1-2-steward-two": "parked", "steward:1.1": "held by hand"}, by_ledger_key
     )
@@ -160,7 +164,7 @@ def _feed(
             "ready_to_refine": [by_ref[ref] for ref in refine],
         },
         reader_refs=reader if reader is not None else tuple(by_ref),
-        v6_keys={},
+        ledger_keys={},
         declarations={
             ref: dispatch_fleet.TicketDeclaration(surface=value[0], difficulty=value[1])
             for ref, value in declared.items()
@@ -278,7 +282,7 @@ def _needs_feed(target_status: str, notes: dict[str, list[str]]) -> dispatch_fle
         status_payload={"tickets": rows, "epics": []},
         next_payload={"ready_to_start": rows[:2], "ready_to_refine": []},
         reader_refs=("7.1", "7.2", "7.3"),
-        v6_keys={},
+        ledger_keys={},
         declarations=dict(feed.declarations),
         needs=notes,
         station_statuses={"marshal": {"5.1": target_status}, "steward": {"7.1": "backlog"}},

@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-63", "HERALD-REQ-51"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "53-1-every-page-carries-the-one-header-and-dark-is-the-default"
+ledger_key = "53-1-every-page-carries-the-one-header-and-dark-is-the-default"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-63", "HERALD-REQ-52"]
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-2-every-page-reads-at-phone-width-and-names-itself"
+ledger_key = "53-2-every-page-reads-at-phone-width-and-names-itself"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["HERALD-CAP-63", "HERALD-REQ-51"]
 after = ["53.1"]
 hitl = false
 risk = "low"
-v6_key = "53-3-kedro-viz-opens-under-the-site-header-with-a-way-back"
+ledger_key = "53-3-kedro-viz-opens-under-the-site-header-with-a-way-back"

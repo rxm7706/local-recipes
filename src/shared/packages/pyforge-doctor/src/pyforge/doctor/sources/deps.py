@@ -301,7 +301,7 @@ def gather_forward_dependency(target: Path) -> tuple[Finding, ...]:
                     "prerequisite before it in build order.",
                     station=slug,
                     story=entry.ref,
-                    v6_key=entry.v6_key,
+                    ledger_key=entry.ledger_key,
                     deps=[str(item) for item in items],
                     forward=[what for what, _ in forward],
                     forward_epics=sorted(

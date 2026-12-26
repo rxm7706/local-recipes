@@ -2764,7 +2764,7 @@ _STATION_WAVE_4_4 = "Merge bmad-loop/run-1/4-4-batch into loop/pyforge-marshal (
 
 
 def _station_tickets(root: Path, status: str) -> None:
-    entry = Entry(4, "Batch", v6_key="4-4-batch", plan=Plan(status))
+    entry = Entry(4, "Batch", ledger_key="4-4-batch", plan=Plan(status))
     build_store(root, [Initiative("marshal", epics=(Epic(4, "The landing", entries=(entry,)),))])
 
 

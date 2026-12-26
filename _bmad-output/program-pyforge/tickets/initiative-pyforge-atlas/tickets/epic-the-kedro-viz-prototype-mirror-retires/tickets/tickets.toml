@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-62"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference-that-keeps-it-alive"
+ledger_key = "57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference-that-keeps-it-alive"

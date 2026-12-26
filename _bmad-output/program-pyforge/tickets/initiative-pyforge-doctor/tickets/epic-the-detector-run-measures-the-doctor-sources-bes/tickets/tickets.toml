@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["55.3"]
 hitl = false
 risk = "low"
-v6_key = "66-1-the-detector-run-measures-the-doctor-sources-beside-the-script-detectors"
+ledger_key = "66-1-the-detector-run-measures-the-doctor-sources-beside-the-script-detectors"

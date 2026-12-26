@@ -1994,9 +1994,9 @@ class _NoHarness:
 
 
 def _rc_store(tmp_path: Path, *tickets: tuple[int, str, str | None]) -> None:
-    """The marshal initiative with epic 5 holding ``(entry id, v6_key, plan status)`` tickets, ``None`` = no plan."""
+    """The marshal initiative with epic 5 holding ``(entry id, ledger_key, plan status)`` tickets, ``None`` = no plan."""
     entries = tuple(
-        Entry(n, f"Ticket {key}", v6_key=key, plan=None if status is None else Plan(status))
+        Entry(n, f"Ticket {key}", ledger_key=key, plan=None if status is None else Plan(status))
         for n, key, status in tickets
     )
     build_store(tmp_path, [Initiative("marshal", epics=(Epic(5, "Hand-landed work", entries=entries),))])

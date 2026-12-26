@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-31"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-1-scribe-pg-up-succeeds-from-a-long-path-worktree"
+ledger_key = "22-1-scribe-pg-up-succeeds-from-a-long-path-worktree"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["SCRIBE-CAP-31"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-2-scribe-pg-down-stops-only-this-checkout-s-cluster"
+ledger_key = "22-2-scribe-pg-down-stops-only-this-checkout-s-cluster"

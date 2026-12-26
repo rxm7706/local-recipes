@@ -53,7 +53,7 @@ the launch and returns promptly. The measured front door for one story. Before a
 resolve and the station's feed must list it as startable: a reference `tickets.py find` cannot resolve is
 `MRS-DISP-005`, and one the feed does not list is `MRS-DISP-070`, naming why (a prerequisite that is not `done`, a
 `needs:` line waiting on another station's ticket that is not `done`, a story file that declares no `surface`, or a
-ticket the tree lists as ready to refine); a ledger key resolves through the initiative's `v6_key`
+ticket the tree lists as ready to refine); a ledger key resolves through the initiative's `ledger_key`
 [AST:src/pyforge/marshal/cli/dispatch.py:L5633] [AST:src/pyforge/marshal/cli/dispatch.py:L5587]. The session's result
 is in the ticket's plan where it has one, else in its result file, `story-<slug>-result.md`, in the dispatch worktree:
 marshal reads the status, the `blocked_reason` and the review verdict there and writes no status into it

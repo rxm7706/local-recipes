@@ -10,7 +10,7 @@ covers = ["MASON-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-1-mason-s-self-diagnosis-is-mason-self-check-and-mason-doctor-is-its-old-name"
+ledger_key = "46-1-mason-s-self-diagnosis-is-mason-self-check-and-mason-doctor-is-its-old-name"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["MASON-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-2-mason-s-doctor-is-gone-and-self-check-is-the-one-name"
+ledger_key = "46-2-mason-s-doctor-is-gone-and-self-check-is-the-one-name"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["MASON-CAP-29"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-3-the-mason-station-skill-documents-mason-self-check"
+ledger_key = "46-3-the-mason-station-skill-documents-mason-self-check"

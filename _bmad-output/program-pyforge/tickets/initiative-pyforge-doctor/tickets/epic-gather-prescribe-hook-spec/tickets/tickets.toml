@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "17-1-extract-gather-prescribe-source-plugins"
+ledger_key = "17-1-extract-gather-prescribe-source-plugins"

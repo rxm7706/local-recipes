@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-2", "SCRIBE-CAP-10", "SCRIBE-CAP-12", "SCRIBE-CAP-13", "SC
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-1-the-compile-reads-the-planning-store-as-the-ticket-tree"
+ledger_key = "44-1-the-compile-reads-the-planning-store-as-the-ticket-tree"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3", "needs: steward:164.3"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["SCRIBE-CAP-16", "SCRIBE-REQ-25"]
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-2-a-scoped-planning-recall-admits-the-station-s-initiative"
+ledger_key = "44-2-a-scoped-planning-recall-admits-the-station-s-initiative"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = ["SCRIBE-CAP-32", "SCRIBE-REQ-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records"
+ledger_key = "44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records"
 notes = ["needs: steward:164.1", "needs: steward:164.2", "needs: steward:164.9"]
 
 [[entry]]
@@ -48,7 +48,7 @@ covers = ["SCRIBE-CAP-35"]
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-4-the-memlog-and-contract-tests-follow-the-store-and-the-ruled-rule"
+ledger_key = "44-4-the-memlog-and-contract-tests-follow-the-store-and-the-ruled-rule"
 notes = ["needs: marshal:139.1", "needs: marshal:139.3", "needs: marshal:139.14", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -61,7 +61,7 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-5-the-root-contract-claude-md-and-the-invariants-card-state-the-ticket-tree-chain"
+ledger_key = "44-5-the-root-contract-claude-md-and-the-invariants-card-state-the-ticket-tree-chain"
 notes = ["needs: marshal:139.2", "needs: marshal:139.11", "needs: marshal:139.17", "needs: marshal:139.19", "needs: steward:164.2", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.9", "needs: steward:165.7", "needs: doctor:83.4"]
 
 [[entry]]
@@ -74,7 +74,7 @@ covers = ["SCRIBE-CAP-27"]
 after = ["44.5"]
 hitl = false
 risk = "low"
-v6_key = "44-6-the-on-trigger-and-notes-pages-and-the-harness-rule-files-follow-the-root"
+ledger_key = "44-6-the-on-trigger-and-notes-pages-and-the-harness-rule-files-follow-the-root"
 notes = ["needs: marshal:139.17", "needs: marshal:139.19", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -87,7 +87,7 @@ covers = ["SCRIBE-CAP-27", "MARSHL-CAP-6"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-7-the-curated-skills-name-skills-the-v7-install-holds"
+ledger_key = "44-7-the-curated-skills-name-skills-the-v7-install-holds"
 notes = ["needs: steward:164.1", "needs: steward:164.9"]
 
 [[entry]]
@@ -100,7 +100,7 @@ covers = ["SCRIBE-CAP-38", "SCRIBE-REQ-24"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule"
+ledger_key = "44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule"
 notes = ["needs: steward:164.8"]
 
 [[entry]]
@@ -113,7 +113,7 @@ covers = ["SCRIBE-CAP-38", "SCRIBE-REQ-24"]
 after = ["44.8", "44.5"]
 hitl = false
 risk = "low"
-v6_key = "44-9-the-team-memory-rules-that-name-a-retired-artifact-are-re-pointed-or-archived"
+ledger_key = "44-9-the-team-memory-rules-that-name-a-retired-artifact-are-re-pointed-or-archived"
 notes = ["needs: steward:164.9"]
 
 [[entry]]
@@ -126,7 +126,7 @@ covers = ["SCRIBE-CAP-27"]
 after = ["44.6"]
 hitl = false
 risk = "low"
-v6_key = "44-10-the-bmad-v7-snapshot-and-its-pointers-say-v7-is-installed"
+ledger_key = "44-10-the-bmad-v7-snapshot-and-its-pointers-say-v7-is-installed"
 notes = ["needs: steward:164.1", "needs: steward:164.3"]
 
 [[entry]]
@@ -139,7 +139,7 @@ covers = ["SCRIBE-CAP-2", "SCRIBE-CAP-16", "SCRIBE-CAP-32"]
 after = ["44.1", "44.2", "44.3", "44.4", "44.6", "44.7"]
 hitl = false
 risk = "low"
-v6_key = "44-11-the-scribe-skill-and-persona-are-rebuilt-on-the-v7-store"
+ledger_key = "44-11-the-scribe-skill-and-persona-are-rebuilt-on-the-v7-store"
 notes = ["needs: steward:164.2", "needs: steward:164.7", "needs: steward:164.9", "needs: steward:165.4"]
 
 [[entry]]
@@ -152,5 +152,5 @@ covers = ["SCRIBE-CAP-10", "SCRIBE-CAP-20", "SCRIBE-REQ-25"]
 after = ["44.1"]
 hitl = false
 risk = "low"
-v6_key = "44-12-the-compile-joins-plans-through-core-s-ticket-rows-keeps-every-entry-title-in-the-ticket-index-and-degrades-on-a-file-it-cannot-read"
+ledger_key = "44-12-the-compile-joins-plans-through-core-s-ticket-rows-keeps-every-entry-title-in-the-ticket-index-and-degrades-on-a-file-it-cannot-read"
 notes = ["needs: marshal:139.1"]

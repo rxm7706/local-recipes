@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-87", "DOCTOR-REQ-20"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "35-1-capability-ledger-s-post-pin-check-reads-only-live-specs"
+ledger_key = "35-1-capability-ledger-s-post-pin-check-reads-only-live-specs"

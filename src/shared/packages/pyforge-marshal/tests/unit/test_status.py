@@ -4312,9 +4312,11 @@ class TestTicketBoardViewPins:
 
     def _rows(self):
         return [
-            ticket_tree.TicketRow(ref="9.3", title="Third in build order", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.1", title="First", type="story", v6_key=None, status="shipped"),
-            ticket_tree.TicketRow(ref="9.2", title="Second", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(
+                ref="9.3", title="Third in build order", type="story", ledger_key=None, status="done"
+            ),
+            ticket_tree.TicketRow(ref="9.1", title="First", type="story", ledger_key=None, status="shipped"),
+            ticket_tree.TicketRow(ref="9.2", title="Second", type="story", ledger_key=None, status="built"),
         ]
 
     def test_one_row_per_ticket_in_the_order_given_with_its_title(self):
@@ -4343,9 +4345,9 @@ class TestTicketBoardViewPins:
 
     def test_the_payload_counts_the_done_tickets_by_merge_and_lists_a_landed_one_only_when_asked(self):
         rows = [
-            ticket_tree.TicketRow(ref="9.1", title="Landed", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.2", title="Not landed", type="story", v6_key=None, status="done"),
-            ticket_tree.TicketRow(ref="9.3", title="Built", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(ref="9.1", title="Landed", type="story", ledger_key=None, status="done"),
+            ticket_tree.TicketRow(ref="9.2", title="Not landed", type="story", ledger_key=None, status="done"),
+            ticket_tree.TicketRow(ref="9.3", title="Built", type="story", ledger_key=None, status="built"),
         ]
         view = status.ticket_board_view(rows, merged_refs=frozenset({"9.1"}))
         listed = view.to_payload()
@@ -4357,15 +4359,15 @@ class TestTicketBoardViewPins:
         assert counted["totals"] == listed["totals"] and counted["totals"]["done"] == 2
 
     def test_a_done_ticket_with_no_merge_evidence_is_neither_counted_as_landed_nor_dropped(self):
-        rows = [ticket_tree.TicketRow(ref="9.1", title="Done", type="story", v6_key=None, status="done")]
+        rows = [ticket_tree.TicketRow(ref="9.1", title="Done", type="story", ledger_key=None, status="done")]
         payload = status.ticket_board_view(rows).to_payload(list_landed=False)
         assert [row["ref"] for row in payload["rows"]] == ["9.1"]
         assert (payload["done_with_merge"], payload["done_without_merge"]) == (0, 0)
 
     def test_a_blocked_reason_shows_on_a_blocked_ticket_only(self):
         rows = [
-            ticket_tree.TicketRow(ref="9.4", title="Held", type="story", v6_key=None, status="blocked"),
-            ticket_tree.TicketRow(ref="9.5", title="Built", type="story", v6_key=None, status="built"),
+            ticket_tree.TicketRow(ref="9.4", title="Held", type="story", ledger_key=None, status="blocked"),
+            ticket_tree.TicketRow(ref="9.5", title="Built", type="story", ledger_key=None, status="built"),
         ]
         board = status.ticket_board_view(rows, blocked_reasons={"9.4": "waits", "9.5": "stale"})
         assert [row["blocked_reason"] for row in board.rows] == ["waits", None]

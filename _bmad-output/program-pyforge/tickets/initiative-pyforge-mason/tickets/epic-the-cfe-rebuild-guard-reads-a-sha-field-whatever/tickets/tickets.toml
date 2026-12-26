@@ -10,4 +10,4 @@ covers = ["MASON-CAP-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "28-1-the-rebuild-guard-reads-a-sha-field-whatever-type-yaml-gives-it"
+ledger_key = "28-1-the-rebuild-guard-reads-a-sha-field-whatever-type-yaml-gives-it"

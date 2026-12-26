@@ -10,5 +10,5 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-extract-deck-export-format-plugins"
+ledger_key = "16-1-extract-deck-export-format-plugins"
 notes = ["needs: steward:32.1"]

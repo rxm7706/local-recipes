@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-268", "MARSHL-REQ-214"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "58-1-merge-tree-conflict-paths-reads-gits-own-conflicted-file-list"
+ledger_key = "58-1-merge-tree-conflict-paths-reads-gits-own-conflicted-file-list"

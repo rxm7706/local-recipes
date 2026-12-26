@@ -637,9 +637,9 @@ def _store_repo(tmp_path: Path) -> tuple[Path, object]:
     """A repo whose store holds doctor entries 1.1 (plan), 1.2 (story file only) and 1.3 (plan), and whose baseline
     lists the first two."""
     entries = (
-        kit.Entry(id=1, title="Old", v6_key="1-1-old", plan=kit.Plan(status="done")),
-        kit.Entry(id=2, title="Unstarted", v6_key="1-2-unstarted", story={"build_type": "feature"}),
-        kit.Entry(id=3, title="Minted after", v6_key="1-3-minted-after", plan=kit.Plan()),
+        kit.Entry(id=1, title="Old", ledger_key="1-1-old", plan=kit.Plan(status="done")),
+        kit.Entry(id=2, title="Unstarted", ledger_key="1-2-unstarted", story={"build_type": "feature"}),
+        kit.Entry(id=3, title="Minted after", ledger_key="1-3-minted-after", plan=kit.Plan()),
     )
     built = kit.build_store(tmp_path, (kit.Initiative(name="doctor", epics=(kit.Epic(id=1, title="E", entries=entries),)),))
     listed = [built.plans["doctor:1.1"], built.story_files["doctor:1.2"]]
@@ -710,7 +710,7 @@ def _v7_repo(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     before = (
         kit.Entry(id=1, title="Before", story={}),
         kit.Entry(id=2, title="Bare before"),
-        kit.Entry(id=3, title="Keyed", v6_key="1-3-keyed", story={}),
+        kit.Entry(id=3, title="Keyed", ledger_key="1-3-keyed", story={}),
         kit.Entry(id=4, title="Spike", type="spike", story={}),
         kit.Entry(id=5, title="Bug", type="bug", story={}),
     )
@@ -800,7 +800,7 @@ def test_the_live_baseline_records_the_ruling_sha_and_a_sorted_population():
 def test_each_live_row_is_the_story_the_gate_judges_for_a_keyed_entry():
     """Each row is a story the gate judges, of an entry that carries a ledger key: a Story minted under BMAD v7 carries
     none, so a hand-added row of one is a finding."""
-    keyed = {subject.rel for subject in flag_gate_check.subjects(REPO_ROOT) if subject.v6_key}
+    keyed = {subject.rel for subject in flag_gate_check.subjects(REPO_ROOT) if subject.ledger_key}
     assert [rel for rel in flag_rule.read_baseline()["specs"] if rel not in keyed] == []
 
 
@@ -811,7 +811,7 @@ def test_each_live_keyed_story_judged_from_its_story_file_states_its_build_type(
     for subject in flag_gate_check.subjects(REPO_ROOT):
         frontmatter, _why = flag_rule.read_frontmatter(subject.rel, repo_root=REPO_ROOT)
         judged_as_a_kind = frontmatter is not None and frontmatter.get("type") in flag_rule.V7_KINDS
-        if subject.v6_key and judged_as_a_kind and not frontmatter.get(flag_rule.BUILD_TYPE_FIELD):
+        if subject.ledger_key and judged_as_a_kind and not frontmatter.get(flag_rule.BUILD_TYPE_FIELD):
             silent.append(subject.rel)
     assert silent == []
 

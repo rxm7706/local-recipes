@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-283", "MARSHL-REQ-230"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "78-1-a-landing-unions-append-only-memlogs-instead-of-refusing"
+ledger_key = "78-1-a-landing-unions-append-only-memlogs-instead-of-refusing"

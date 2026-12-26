@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-65", "HERALD-REQ-61"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "74-1-the-roadmap-is-counted-from-the-ticket-tree"
+ledger_key = "74-1-the-roadmap-is-counted-from-the-ticket-tree"
 notes = ["needs: marshal:139.1", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["HERALD-CAP-46", "HERALD-CAP-60", "HERALD-REQ-62"]
 after = ["74.1"]
 hitl = false
 risk = "low"
-v6_key = "74-2-the-dossier-s-figures-and-the-fleet-board-count-the-ticket-tree-s-statuses"
+ledger_key = "74-2-the-dossier-s-figures-and-the-fleet-board-count-the-ticket-tree-s-statuses"
 notes = ["needs: marshal:139.1", "needs: marshal:139.2", "needs: marshal:139.11", "needs: steward:164.3", "needs: steward:165.11"]
 
 [[entry]]
@@ -36,7 +36,7 @@ covers = ["HERALD-CAP-15", "HERALD-REQ-63"]
 after = ["74.1"]
 hitl = false
 risk = "low"
-v6_key = "74-3-deck-facts-are-derived-from-the-ticket-tree"
+ledger_key = "74-3-deck-facts-are-derived-from-the-ticket-tree"
 notes = ["needs: marshal:139.1", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.9"]
 
 [[entry]]
@@ -49,7 +49,7 @@ covers = ["HERALD-CAP-66", "HERALD-REQ-63"]
 after = ["74.3"]
 hitl = false
 risk = "low"
-v6_key = "74-4-the-currency-check-judges-decks-against-the-ticket-tree"
+ledger_key = "74-4-the-currency-check-judges-decks-against-the-ticket-tree"
 notes = ["needs: marshal:139.1", "needs: steward:164.3", "needs: steward:164.4", "needs: steward:164.10"]
 
 [[entry]]
@@ -62,7 +62,7 @@ covers = ["HERALD-CAP-62", "HERALD-REQ-64"]
 after = ["74.1", "74.2", "74.3", "74.4"]
 hitl = false
 risk = "low"
-v6_key = "74-5-herald-s-contract-test-docs-sources-skill-and-persona-follow-the-store"
+ledger_key = "74-5-herald-s-contract-test-docs-sources-skill-and-persona-follow-the-store"
 notes = ["needs: marshal:139.1", "needs: steward:164.2", "needs: steward:164.3", "needs: steward:164.7", "needs: steward:164.9", "needs: steward:165.4"]
 
 [[entry]]
@@ -76,7 +76,7 @@ after = ["74.1", "74.2", "74.3", "74.4", "74.5"]
 hitl = false
 risk = "low"
 refine = true
-v6_key = "74-6-the-dossier-the-decks-and-herald-s-docs-pages-state-the-v7-present"
+ledger_key = "74-6-the-dossier-the-decks-and-herald-s-docs-pages-state-the-v7-present"
 notes = ["needs: marshal:139.1", "needs: marshal:139.2", "needs: marshal:139.3", "needs: marshal:139.4", "needs: marshal:139.5", "needs: marshal:139.6", "needs: marshal:139.7", "needs: marshal:139.8", "needs: marshal:139.9", "needs: marshal:139.10", "needs: marshal:139.11", "needs: marshal:139.12", "needs: marshal:139.13", "needs: marshal:139.14", "needs: marshal:139.15", "needs: marshal:139.16", "needs: marshal:139.17", "needs: marshal:139.18", "needs: marshal:139.19", "needs: marshal:139.20", "needs: marshal:139.21", "needs: marshal:139.22", "needs: marshal:139.23", "needs: marshal:139.25", "needs: marshal:139.26", "needs: marshal:139.27", "needs: marshal:139.28", "needs: marshal:139.29", "needs: marshal:139.30", "needs: doctor:83.*", "needs: scribe:44.*", "needs: steward:164.*", "needs: steward:165.*"]
 
 [[entry]]

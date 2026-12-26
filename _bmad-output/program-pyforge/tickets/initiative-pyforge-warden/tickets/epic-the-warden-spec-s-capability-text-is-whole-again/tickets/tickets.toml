@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "20-1-the-warden-spec-s-fold-cut-capability-text-is-restored"
+ledger_key = "20-1-the-warden-spec-s-fold-cut-capability-text-is-restored"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = ["20.1"]
 hitl = false
 risk = "low"
-v6_key = "20-2-every-warden-nfr-names-the-capabilities-it-bounds"
+ledger_key = "20-2-every-warden-nfr-names-the-capabilities-it-bounds"

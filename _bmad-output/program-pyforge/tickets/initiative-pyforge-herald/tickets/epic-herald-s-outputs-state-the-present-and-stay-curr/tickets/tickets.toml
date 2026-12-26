@@ -10,7 +10,7 @@ covers = ["HERALD-CAP-1", "HERALD-CAP-30", "HERALD-REQ-58"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-1-the-design-only-files-herald-keeps-land-in-the-repository"
+ledger_key = "67-1-the-design-only-files-herald-keeps-land-in-the-repository"
 
 [[entry]]
 id = 3
@@ -22,7 +22,7 @@ covers = ["HERALD-CAP-4", "HERALD-CAP-17", "HERALD-CAP-24", "HERALD-CAP-25", "HE
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-3-the-design-bridge-retires-with-every-consumer"
+ledger_key = "67-3-the-design-bridge-retires-with-every-consumer"
 
 [[entry]]
 id = 4
@@ -34,7 +34,7 @@ covers = ["HERALD-CAP-66", "HERALD-REQ-56"]
 after = ["67.3", "67.6"]
 hitl = false
 risk = "low"
-v6_key = "67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone"
+ledger_key = "67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone"
 
 [[entry]]
 id = 5
@@ -46,7 +46,7 @@ covers = ["HERALD-CAP-66", "HERALD-REQ-57", "HERALD-CAP-9", "HERALD-CAP-21", "HE
 after = ["67.3", "67.4", "67.6"]
 hitl = false
 risk = "low"
-v6_key = "67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge"
+ledger_key = "67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge"
 
 [[entry]]
 id = 6
@@ -58,7 +58,7 @@ covers = ["HERALD-CAP-15", "HERALD-REQ-59"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker"
+ledger_key = "67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker"
 
 [[entry]]
 id = 7
@@ -70,7 +70,7 @@ covers = ["HERALD-CAP-65", "HERALD-REQ-54", "HERALD-CAP-14"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires"
+ledger_key = "67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires"
 notes = ["needs: marshal:132.1"]
 
 [[entry]]
@@ -83,7 +83,7 @@ covers = ["HERALD-CAP-65", "HERALD-REQ-55"]
 after = ["67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data"
+ledger_key = "67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data"
 
 [[entry]]
 id = 9
@@ -95,7 +95,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "DOCTOR-CAP-84", "HERALD-REQ-54", "H
 after = ["67.3", "67.4", "67.5"]
 hitl = false
 risk = "low"
-v6_key = "67-9-herald-s-docs-pages-state-the-present"
+ledger_key = "67-9-herald-s-docs-pages-state-the-present"
 
 [[entry]]
 id = 10
@@ -107,7 +107,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-10-the-atlas-deck-states-the-present"
+ledger_key = "67-10-the-atlas-deck-states-the-present"
 
 [[entry]]
 id = 11
@@ -119,7 +119,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-11-the-doctor-deck-states-the-present"
+ledger_key = "67-11-the-doctor-deck-states-the-present"
 
 [[entry]]
 id = 12
@@ -131,7 +131,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-12-the-genesis-deck-states-the-present"
+ledger_key = "67-12-the-genesis-deck-states-the-present"
 
 [[entry]]
 id = 13
@@ -143,7 +143,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-13-the-herald-deck-states-the-present"
+ledger_key = "67-13-the-herald-deck-states-the-present"
 
 [[entry]]
 id = 14
@@ -155,7 +155,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-14-the-marshal-deck-states-the-present"
+ledger_key = "67-14-the-marshal-deck-states-the-present"
 
 [[entry]]
 id = 15
@@ -167,7 +167,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-15-the-mason-deck-states-the-present"
+ledger_key = "67-15-the-mason-deck-states-the-present"
 
 [[entry]]
 id = 16
@@ -179,7 +179,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-16-the-scribe-deck-states-the-present"
+ledger_key = "67-16-the-scribe-deck-states-the-present"
 
 [[entry]]
 id = 17
@@ -191,7 +191,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-17-the-steward-deck-states-the-present"
+ledger_key = "67-17-the-steward-deck-states-the-present"
 
 [[entry]]
 id = 18
@@ -203,7 +203,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7"]
 hitl = false
 risk = "low"
-v6_key = "67-18-the-unifying-strategy-deck-states-the-present"
+ledger_key = "67-18-the-unifying-strategy-deck-states-the-present"
 
 [[entry]]
 id = 19
@@ -215,7 +215,7 @@ covers = ["HERALD-CAP-65", "HERALD-CAP-66", "HERALD-REQ-54", "HERALD-REQ-57"]
 after = ["67.5", "67.6", "67.7", "67.1"]
 hitl = false
 risk = "low"
-v6_key = "67-19-the-warden-deck-states-the-present"
+ledger_key = "67-19-the-warden-deck-states-the-present"
 
 [[entry]]
 id = 20
@@ -227,4 +227,4 @@ covers = ["HERALD-CAP-65", "HERALD-REQ-54"]
 after = ["67.1", "67.4"]
 hitl = false
 risk = "low"
-v6_key = "67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names"
+ledger_key = "67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names"

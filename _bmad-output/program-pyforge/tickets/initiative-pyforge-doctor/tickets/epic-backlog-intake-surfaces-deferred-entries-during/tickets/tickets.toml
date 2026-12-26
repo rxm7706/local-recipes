@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-a-drafting-session-surfaces-matching-deferred-work-entries-for-an-epic"
+ledger_key = "13-1-a-drafting-session-surfaces-matching-deferred-work-entries-for-an-epic"

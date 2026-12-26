@@ -10,4 +10,4 @@ covers = ["DOCTOR-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "46-1-the-env-hygiene-scan-walks-each-tree-once-and-skips-test-code"
+ledger_key = "46-1-the-env-hygiene-scan-walks-each-tree-once-and-skips-test-code"

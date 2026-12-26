@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-159"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "145-1-the-preflight-runs-a-suite-whole-when-its-coverage-gate-only-judges-reports"
+ledger_key = "145-1-the-preflight-runs-a-suite-whole-when-its-coverage-gate-only-judges-reports"

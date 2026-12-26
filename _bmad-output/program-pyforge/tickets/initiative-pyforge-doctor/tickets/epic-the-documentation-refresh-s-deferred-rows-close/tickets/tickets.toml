@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-84", "DOCTOR-CAP-2", "DOCTOR-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-1-doctor-monitor-diagnose-and-check-say-only-what-is-true"
+ledger_key = "60-1-doctor-monitor-diagnose-and-check-say-only-what-is-true"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-84", "DOCTOR-CAP-2", "DOCTOR-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-2-docs-currency-measures-before-it-trusts-git-and-the-generators-stamp-what-they-read"
+ledger_key = "60-2-docs-currency-measures-before-it-trusts-git-and-the-generators-stamp-what-they-read"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-CAP-84", "DOCTOR-CAP-2", "DOCTOR-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-antigravity-pages-are-supported-pages"
+ledger_key = "60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-antigravity-pages-are-supported-pages"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["DOCTOR-CAP-84", "DOCTOR-CAP-2", "DOCTOR-CAP-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "60-4-doctor-s-chain-closes-cap-84-reads-shipped-and-the-incident-log-s-home-is-settled"
+ledger_key = "60-4-doctor-s-chain-closes-cap-84-reads-shipped-and-the-incident-log-s-home-is-settled"

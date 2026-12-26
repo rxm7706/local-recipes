@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-70", "ATLAS-CAP-71"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "40-1-fr-15-fr-61-and-fr-63-name-what-realizes-them"
+ledger_key = "40-1-fr-15-fr-61-and-fr-63-name-what-realizes-them"

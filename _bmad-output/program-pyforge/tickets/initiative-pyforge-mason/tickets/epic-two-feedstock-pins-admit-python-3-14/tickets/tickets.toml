@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-1-langflow-base-onnxruntime-pin-admits-python-3-14"
+ledger_key = "13-1-langflow-base-onnxruntime-pin-admits-python-3-14"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14"
+ledger_key = "13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14"

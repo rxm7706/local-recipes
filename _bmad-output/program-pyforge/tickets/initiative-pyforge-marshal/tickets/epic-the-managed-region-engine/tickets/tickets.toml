@@ -10,7 +10,7 @@ covers = ["MARSHL-REQ-130", "MARSHL-REQ-132"]
 after = ["7.4"]
 hitl = false
 risk = "low"
-v6_key = "8-1-marker-grammar-and-the-per-format-registry"
+ledger_key = "8-1-marker-grammar-and-the-per-format-registry"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = ["8.1"]
 hitl = false
 risk = "low"
-v6_key = "8-2-region-parser-span-discovery-nesting-rejection-fence-awareness"
+ledger_key = "8-2-region-parser-span-discovery-nesting-rejection-fence-awareness"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = ["8.2", "7.3"]
 hitl = false
 risk = "low"
-v6_key = "8-3-span-substitution-the-update-primitive"
+ledger_key = "8-3-span-substitution-the-update-primitive"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["MARSHL-REQ-133"]
 after = ["8.2", "8.3"]
 hitl = false
 risk = "low"
-v6_key = "8-4-anchor-resolution-and-region-insertion"
+ledger_key = "8-4-anchor-resolution-and-region-insertion"
 
 [[entry]]
 id = 5
@@ -58,5 +58,5 @@ covers = ["MARSHL-REQ-134"]
 after = ["8.4"]
 hitl = false
 risk = "low"
-v6_key = "8-5-marker-deletion-as-a-sanctioned-opt-out"
+ledger_key = "8-5-marker-deletion-as-a-sanctioned-opt-out"
 notes = []

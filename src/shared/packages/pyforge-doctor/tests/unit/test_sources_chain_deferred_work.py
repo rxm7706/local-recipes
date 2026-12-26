@@ -2299,7 +2299,7 @@ def _plan_store(
     entry = kit.Entry(
         id=1,
         title="Canary",
-        v6_key="14-1-canary",
+        ledger_key="14-1-canary",
         plan=kit.Plan(status="done", frontmatter=frontmatter) if plan else None,
         story=None if plan else frontmatter,
     )
@@ -2984,7 +2984,7 @@ def _followup_store(
     entry = kit.Entry(
         id=1,
         title="Demo",
-        v6_key="1-1-demo",
+        ledger_key="1-1-demo",
         plan=kit.Plan(status=str(plan.pop("status", "done")), frontmatter=plan) if plan is not None else None,
         story=story,
     )

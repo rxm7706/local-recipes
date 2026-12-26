@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "76-1-bmad-drift-check-py-s-specs-mode-retires"
+ledger_key = "76-1-bmad-drift-check-py-s-specs-mode-retires"

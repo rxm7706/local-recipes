@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-186"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix"
+ledger_key = "156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix"
 notes = ["needs: doctor:77.2"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["STEWRD-CAP-159", "STEWRD-CAP-183"]
 after = ["155.1", "155.2"]
 hitl = false
 risk = "low"
-v6_key = "156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it"
+ledger_key = "156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it"
 
 [[entry]]
 id = 3
@@ -35,7 +35,7 @@ covers = ["STEWRD-CAP-69"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped"
+ledger_key = "156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped"
 
 [[entry]]
 id = 4
@@ -47,7 +47,7 @@ covers = ["STEWRD-CAP-175"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch"
+ledger_key = "156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch"
 
 [[entry]]
 id = 5
@@ -59,7 +59,7 @@ covers = ["STEWRD-CAP-165", "MARSHL-CAP-306"]
 after = ["155.2", "155.5"]
 hitl = false
 risk = "low"
-v6_key = "156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know"
+ledger_key = "156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know"
 notes = ["needs: marshal:135.1"]
 
 [[entry]]
@@ -72,4 +72,4 @@ covers = ["STEWRD-CAP-165", "MASON-CAP-25"]
 after = ["156.5"]
 hitl = false
 risk = "low"
-v6_key = "156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool"
+ledger_key = "156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool"

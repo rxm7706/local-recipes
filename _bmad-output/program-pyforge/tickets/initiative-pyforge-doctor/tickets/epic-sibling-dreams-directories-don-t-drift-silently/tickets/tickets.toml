@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "16-1-the-shared-title-diff-is-an-ambient-finding"
+ledger_key = "16-1-the-shared-title-diff-is-an-ambient-finding"

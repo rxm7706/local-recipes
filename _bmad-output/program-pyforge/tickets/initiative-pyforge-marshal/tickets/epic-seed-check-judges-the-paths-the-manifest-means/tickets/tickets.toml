@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-279", "MARSHL-REQ-225"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "70-1-seed-check-judges-the-paths-the-manifest-means-never-its-placeholders"
+ledger_key = "70-1-seed-check-judges-the-paths-the-manifest-means-never-its-placeholders"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-279", "MARSHL-REQ-225"]
 after = ["70.1"]
 hitl = false
 risk = "low"
-v6_key = "70-2-seed-check-honours-recorded-skips-and-every-verb-records-directory-entries"
+ledger_key = "70-2-seed-check-honours-recorded-skips-and-every-verb-records-directory-entries"

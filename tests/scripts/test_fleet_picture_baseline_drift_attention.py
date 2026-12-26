@@ -99,7 +99,7 @@ def _seed_ticket_tree(repo: Path) -> None:
     entry = kit.Entry(
         1,
         "Plan and action types",
-        v6_key=STORY_KEY,
+        ledger_key=STORY_KEY,
         story={},
         plan=kit.Plan(status="done"),
     )

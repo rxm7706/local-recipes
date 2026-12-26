@@ -10,4 +10,4 @@ covers = ["WARDEN-CAP-12", "WARDEN-CAP-16", "WARDEN-CAP-17", "WARDEN-CAP-24", "W
 after = []
 hitl = false
 risk = "low"
-v6_key = "29-1-an-unscannable-upload-fails-and-the-web-face-and-the-actuator-leave-nothing-behind"
+ledger_key = "29-1-an-unscannable-upload-fails-and-the-web-face-and-the-actuator-leave-nothing-behind"

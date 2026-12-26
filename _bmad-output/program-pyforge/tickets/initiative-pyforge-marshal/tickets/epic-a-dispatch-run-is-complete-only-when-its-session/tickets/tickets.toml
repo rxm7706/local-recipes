@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-160"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "90-1-the-dispatch-supervisor-records-completion-only-after-the-harness-session-has-really-exited"
+ledger_key = "90-1-the-dispatch-supervisor-records-completion-only-after-the-harness-session-has-really-exited"

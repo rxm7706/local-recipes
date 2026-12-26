@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-52", "HERALD-CAP-44"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "41-1-the-pages-hygiene-before-the-rework"
+ledger_key = "41-1-the-pages-hygiene-before-the-rework"

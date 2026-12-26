@@ -10,7 +10,7 @@ covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it"
+ledger_key = "26-1-warden-s-public-contract-is-one-companion-and-a-test-holds-the-code-to-it"
 
 [[entry]]
 id = 2
@@ -23,7 +23,7 @@ after = ["26.1", "26.3", "27.1"]
 hitl = false
 risk = "low"
 notes = []
-v6_key = "26-2-every-warden-capability-names-the-test-modules-that-prove-it"
+ledger_key = "26-2-every-warden-capability-names-the-test-modules-that-prove-it"
 
 [[entry]]
 id = 3
@@ -35,4 +35,4 @@ covers = ["WARDEN-CAP-28", "WARDEN-REQ-45"]
 after = ["26.1"]
 hitl = false
 risk = "low"
-v6_key = "26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots"
+ledger_key = "26-3-the-contract-names-what-other-code-imports-where-each-capability-lives-and-the-open-slots"

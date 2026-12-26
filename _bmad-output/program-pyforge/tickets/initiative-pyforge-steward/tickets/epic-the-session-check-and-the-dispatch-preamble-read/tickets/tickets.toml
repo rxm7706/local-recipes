@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "79-1-the-session-check-and-the-dispatch-preamble-read-each-others-real-output"
+ledger_key = "79-1-the-session-check-and-the-dispatch-preamble-read-each-others-real-output"

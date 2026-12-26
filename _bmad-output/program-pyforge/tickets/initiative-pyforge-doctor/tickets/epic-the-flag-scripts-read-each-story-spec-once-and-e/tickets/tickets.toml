@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["34.4"]
 hitl = false
 risk = "low"
-v6_key = "70-1-the-flag-scripts-read-each-story-spec-once-and-each-path-without-walking-its-parents"
+ledger_key = "70-1-the-flag-scripts-read-each-story-spec-once-and-each-path-without-walking-its-parents"

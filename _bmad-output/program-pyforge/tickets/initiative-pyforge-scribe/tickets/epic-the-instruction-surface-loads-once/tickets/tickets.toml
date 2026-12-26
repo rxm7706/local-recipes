@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-1-the-skf-managed-block-lives-in-agents-md-only"
+ledger_key = "23-1-the-skf-managed-block-lives-in-agents-md-only"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["SCRIBE-CAP-27"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "23-2-the-instruction-surface-guards-prove-every-clause-they-claim"
+ledger_key = "23-2-the-instruction-surface-guards-prove-every-clause-they-claim"

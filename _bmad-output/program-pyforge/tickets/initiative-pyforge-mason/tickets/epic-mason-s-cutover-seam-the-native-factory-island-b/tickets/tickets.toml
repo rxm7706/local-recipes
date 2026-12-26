@@ -10,7 +10,7 @@ covers = ["MASON-CAP-36", "CUTOVR-CAP-4", "MASON-REQ-58"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists"
+ledger_key = "39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MASON-CAP-19", "MASON-CAP-21", "MASON-CAP-25", "MASON-CAP-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips"
+ledger_key = "39-2-conda-forge-expert-gets-its-own-spec-after-the-root-of-record-flips"

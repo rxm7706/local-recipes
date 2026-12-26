@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-292", "MARSHL-REQ-239"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses"
+ledger_key = "101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses"

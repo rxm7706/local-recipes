@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-107", "STEWRD-CAP-158"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "70-1-steward-reads-the-workspace-source-and-branch-and-origin-main-by-their-full-refs"
+ledger_key = "70-1-steward-reads-the-workspace-source-and-branch-and-origin-main-by-their-full-refs"

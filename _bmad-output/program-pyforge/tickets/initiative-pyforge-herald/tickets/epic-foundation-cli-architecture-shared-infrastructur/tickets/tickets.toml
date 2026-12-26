@@ -10,7 +10,7 @@ covers = ["HERALD-REQ-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-implement-herald-cli-dispatcher"
+ledger_key = "6-1-implement-herald-cli-dispatcher"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["HERALD-REQ-2"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-2-implement-shared-argument-conventions"
+ledger_key = "6-2-implement-shared-argument-conventions"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["HERALD-REQ-3"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-3-implement-cli-authentication-authorization"
+ledger_key = "6-3-implement-cli-authentication-authorization"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-4-implement-evidence-link-validation-protocol-shared-infrastructure"
+ledger_key = "6-4-implement-evidence-link-validation-protocol-shared-infrastructure"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-5-cli-help-first-day-usability-inline"
+ledger_key = "6-5-cli-help-first-day-usability-inline"

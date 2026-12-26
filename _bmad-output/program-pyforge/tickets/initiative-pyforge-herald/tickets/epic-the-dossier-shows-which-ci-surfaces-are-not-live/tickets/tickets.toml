@@ -10,4 +10,4 @@ covers = ["HERALD-CAP-59", "HERALD-REQ-44"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "39-1-the-dossier-tile-shows-every-ci-surface-that-is-not-live"
+ledger_key = "39-1-the-dossier-tile-shows-every-ci-surface-that-is-not-live"

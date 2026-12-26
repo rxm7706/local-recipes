@@ -236,9 +236,9 @@ class EntryTicket:
     description: str = ""
 
     @property
-    def v6_key(self) -> str | None:
-        """The entry's ``v6_key``, the Story's ``<epic>-<seq>-<slug>`` key, or ``None``."""
-        value = self.table.get("v6_key")
+    def ledger_key(self) -> str | None:
+        """The entry's ``ledger_key``, the Story's ``<epic>-<seq>-<slug>`` key, or ``None``."""
+        value = self.table.get("ledger_key")
         return str(value) if value not in (None, "") else None
 
 

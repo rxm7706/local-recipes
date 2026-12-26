@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-153"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "93-1-the-lint-gate-covers-the-nine-django-portal-packages-and-its-not-yet-clean-list-only-shrinks"
+ledger_key = "93-1-the-lint-gate-covers-the-nine-django-portal-packages-and-its-not-yet-clean-list-only-shrinks"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["STEWRD-CAP-153"]
 after = ["93.1"]
 hitl = false
 risk = "low"
-v6_key = "93-2-the-lint-gate-covers-the-repository-s-own-scripts-in-bmad-scripts"
+ledger_key = "93-2-the-lint-gate-covers-the-repository-s-own-scripts-in-bmad-scripts"

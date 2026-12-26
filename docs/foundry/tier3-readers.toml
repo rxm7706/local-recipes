@@ -98,7 +98,7 @@ evidence = ".agents/skills/bmad-loop-resolve/SKILL.md:36 -- agent prose: JSON ex
 path = ".agents/skills/bmad-tea-test-design/steps-c/step-01-detect-mode.md"
 touch = "reads"
 handling = "degrades"
-entry = "bmad-testarch-test-design skill"
+entry = "bmad-tea-test-design skill"
 evidence = ".agents/skills/bmad-tea-test-design/steps-c/step-01-detect-mode.md:75 -- agent prose: reads a story-status feed under {output_folder}/implementation-artifacts where there is one; a missing file means System-Level Mode"
 
 [[reader]]

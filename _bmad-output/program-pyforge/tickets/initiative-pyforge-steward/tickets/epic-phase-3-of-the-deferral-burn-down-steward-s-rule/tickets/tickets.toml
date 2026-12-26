@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-1-an-audit-purge-records-itself-and-the-audit-table-is-append-only-by-privilege"
+ledger_key = "84-1-an-audit-purge-records-itself-and-the-audit-table-is-append-only-by-privilege"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-2-an-audit-read-records-its-scope-and-the-perimeter-refuses-an-over-long-identity"
+ledger_key = "84-2-an-audit-read-records-its-scope-and-the-perimeter-refuses-an-over-long-identity"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-3-trusted-ingress-addresses-are-ip-networks"
+ledger_key = "84-3-trusted-ingress-addresses-are-ip-networks"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-4-sync-skips-a-board-item-marked-github-only"
+ledger_key = "84-4-sync-skips-a-board-item-marked-github-only"
 
 [[entry]]
 id = 5
@@ -58,4 +58,4 @@ covers = ["STEWRD-CAP-60"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-5-the-github-only-marker-tests-can-fail-and-config-refuses-half-declarations"
+ledger_key = "84-5-the-github-only-marker-tests-can-fail-and-config-refuses-half-declarations"

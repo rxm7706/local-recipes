@@ -10,7 +10,7 @@ covers = ["ATLAS-REQ-8", "ATLAS-CAP-10"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-1-implement-the-a2a-communication-interfaces"
+ledger_key = "6-1-implement-the-a2a-communication-interfaces"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-REQ-12", "ATLAS-CAP-12"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "6-2-integrate-openlineage-opentelemetry"
+ledger_key = "6-2-integrate-openlineage-opentelemetry"
 
 [[entry]]
 id = 3

@@ -10,5 +10,5 @@ covers = ["STEWRD-CAP-175"]
 after = ["72.1"]
 hitl = false
 risk = "low"
-v6_key = "73-1-herald-s-tests-start-node-with-a-compile-cache"
+ledger_key = "73-1-herald-s-tests-start-node-with-a-compile-cache"
 notes = ["needs: steward:117.55"]

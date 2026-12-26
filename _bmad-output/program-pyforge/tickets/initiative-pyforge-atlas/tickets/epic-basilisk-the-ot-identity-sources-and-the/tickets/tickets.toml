@@ -10,7 +10,7 @@ covers = ["ATLAS-CAP-66", "ATLAS-REQ-74"]
 after = ["35.1"]
 hitl = false
 risk = "low"
-v6_key = "36-1-the-basilisk-population-runs"
+ledger_key = "36-1-the-basilisk-population-runs"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["ATLAS-CAP-67", "ATLAS-REQ-75"]
 after = ["35.1", "34.6"]
 hitl = false
 risk = "low"
-v6_key = "36-2-the-ot-board-and-the-staged-recipes-prs-fill-on-opt-in"
+ledger_key = "36-2-the-ot-board-and-the-staged-recipes-prs-fill-on-opt-in"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["ATLAS-CAP-68", "ATLAS-REQ-76"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "36-3-the-query-plane-estate-source-has-a-producer"
+ledger_key = "36-3-the-query-plane-estate-source-has-a-producer"
 
 [[entry]]
 id = 4

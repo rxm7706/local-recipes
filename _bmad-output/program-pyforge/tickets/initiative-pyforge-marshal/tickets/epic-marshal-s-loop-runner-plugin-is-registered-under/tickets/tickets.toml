@@ -10,4 +10,4 @@ covers = ["UNIFY-CAP-18"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "125-1-marshal-s-loop-runner-plugin-is-registered-under-marshal-s-name"
+ledger_key = "125-1-marshal-s-loop-runner-plugin-is-registered-under-marshal-s-name"

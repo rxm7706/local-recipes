@@ -10,4 +10,4 @@ covers = ["MASON-CAP-23"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe"
+ledger_key = "31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe"

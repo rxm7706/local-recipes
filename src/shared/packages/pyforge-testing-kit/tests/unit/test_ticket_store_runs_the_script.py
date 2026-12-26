@@ -50,8 +50,8 @@ INITIATIVES = [
                 1,
                 "The resolver",
                 entries=(
-                    Entry(1, "Build the resolver", v6_key="1-1-a", story=DECLARED, plan=Plan("done", DECLARED)),
-                    Entry(2, "Build the reader", after=(1,), risk="medium", v6_key="1-2-b", story=DECLARED),
+                    Entry(1, "Build the resolver", ledger_key="1-1-a", story=DECLARED, plan=Plan("done", DECLARED)),
+                    Entry(2, "Build the reader", after=(1,), risk="medium", ledger_key="1-2-b", story=DECLARED),
                     Entry(3, "Wire the guard", after=(1, "2.1"), notes=("needs: doctor:1.1",)),
                 ),
             ),

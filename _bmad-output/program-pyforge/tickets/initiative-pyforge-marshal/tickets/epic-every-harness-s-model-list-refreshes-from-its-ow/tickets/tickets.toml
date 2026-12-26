@@ -10,7 +10,7 @@ covers = ["MARSHL-CAP-285", "MARSHL-REQ-232"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-1-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift"
+ledger_key = "84-1-an-operator-run-refresh-reads-every-harness-s-live-model-list-and-reports-drift"
 
 [[entry]]
 id = 2
@@ -22,4 +22,4 @@ covers = ["MARSHL-CAP-285"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "84-2-the-model-list-refresh-tests-can-fail-and-a-partial-listing-is-never-complete"
+ledger_key = "84-2-the-model-list-refresh-tests-can-fail-and-a-partial-listing-is-never-complete"

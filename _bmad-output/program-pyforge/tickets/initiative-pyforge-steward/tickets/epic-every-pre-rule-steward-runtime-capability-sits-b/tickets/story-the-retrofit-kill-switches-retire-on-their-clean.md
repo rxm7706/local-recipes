@@ -5,7 +5,6 @@ parent: epic-every-pre-rule-steward-runtime-capability-sits-b
 after: ['114.1']
 hitl: false
 build_type: feature
-v6_status: backlog
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false

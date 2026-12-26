@@ -72,8 +72,8 @@ def _initiative(slug: str) -> Initiative:
                 1,
                 "Capture",
                 entries=(
-                    Entry(1, "Package scaffold", v6_key="1-1-package-scaffold", plan=Plan("done")),
-                    Entry(2, "Wiring", v6_key="1-2-wiring", story={}),
+                    Entry(1, "Package scaffold", ledger_key="1-1-package-scaffold", plan=Plan("done")),
+                    Entry(2, "Wiring", ledger_key="1-2-wiring", story={}),
                 ),
             ),
         ),

@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-175"]
 after = ["55.2"]
 hitl = false
 risk = "low"
-v6_key = "69-1-the-chain-currency-sweep-scans-the-fleet-once"
+ledger_key = "69-1-the-chain-currency-sweep-scans-the-fleet-once"

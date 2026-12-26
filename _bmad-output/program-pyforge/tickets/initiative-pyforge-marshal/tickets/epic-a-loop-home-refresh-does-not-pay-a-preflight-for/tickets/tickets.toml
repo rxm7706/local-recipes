@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-267", "MARSHL-REQ-213"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "57-1-a-refresh-pushes-its-own-fast-forward-to-main-with-the-journaled-preflight-opt-out"
+ledger_key = "57-1-a-refresh-pushes-its-own-fast-forward-to-main-with-the-journaled-preflight-opt-out"

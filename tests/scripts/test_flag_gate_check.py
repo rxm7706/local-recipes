@@ -98,14 +98,14 @@ def _build_store(root: Path):
     initiatives = []
     for station in stations or {"doctor": {}}:
         epics: dict[int, list] = {}
-        for (epic, entry), (title, kind, _text, story, v6_key) in sorted(
+        for (epic, entry), (title, kind, _text, story, ledger_key) in sorted(
             stations.get(station, {}).items()
         ):
             epics.setdefault(epic, []).append(
                 kit.Entry(
                     id=entry,
                     title=title,
-                    v6_key=v6_key,
+                    ledger_key=ledger_key,
                     plan=kit.Plan() if kind == "plan" else None,
                     story=story if kind == "story" else None,
                 )
@@ -141,10 +141,10 @@ def _add_entry(
     title = Path(name).stem
     while (epic, entry) in entries and entries[(epic, entry)][0] != title:
         entry += 1
-    v6_key = title.removeprefix("spec-") if match else None
+    ledger_key = title.removeprefix("spec-") if match else None
     if text is not None and kind == "plan":
         text = text.replace("---\n", f"---\nticket: {entry}\n", 1)
-    entries[(epic, entry)] = (title, kind, text, story, v6_key)
+    entries[(epic, entry)] = (title, kind, text, story, ledger_key)
     built = _build_store(root)
     ref = f"{station}:{epic}.{entry}"
     path = built.plans[ref] if kind == "plan" else built.story_files[ref]
@@ -2979,7 +2979,7 @@ def test_a_plan_or_story_file_no_entry_names_is_judged_on_its_own_as_a_story_of_
         kit.Entry(
             id=1,
             title="Joined",
-            v6_key="1-1-joined",
+            ledger_key="1-1-joined",
             plan=kit.Plan(frontmatter={"type": "feature", "flag-exempt": "alpha"}),
         ),
         kit.Entry(
@@ -3021,7 +3021,7 @@ def test_a_plan_or_story_file_no_entry_names_is_judged_on_its_own_as_a_story_of_
         ]
     )
     assert {
-        s.rel: (s.station, s.order, s.v6_key) for s in flag_gate_check.subjects(root)
+        s.rel: (s.station, s.order, s.ledger_key) for s in flag_gate_check.subjects(root)
     } == {
         joined: ("pyforge-doctor", (1, 1), "1-1-joined"),
         plan: ("pyforge-doctor", (0, 0), ""),
@@ -3088,7 +3088,7 @@ def test_a_story_whose_adapter_cannot_be_loaded_is_unknown_exit_2(
 
 # --- a Story built under BMAD v7 (doctor Story 89.2, FTFLAG-CAP-1) -----------------------------
 #
-# A v7 entry carries no ``v6_key``. Its Story file names the ticket's kind (`type: story`, `spike` or `bug`), and a
+# A v7 entry carries no ``ledger_key``. Its Story file names the ticket's kind (`type: story`, `spike` or `bug`), and a
 # build of BMAD v7.3.0 writes a result file that carries a status and no type. ``_v7_store`` builds such a store.
 
 V7_REF = "doctor:89.1"
@@ -3206,7 +3206,7 @@ def test_a_spike_a_bug_and_a_story_minted_before_the_rule_reached_v7_stay_out_of
         kit.Entry(id=1, title="Listed", story={}),
         kit.Entry(id=2, title="A spike", type="spike", story={}),
         kit.Entry(id=3, title="A bug", type="bug", story={}),
-        kit.Entry(id=4, title="Converted", v6_key="89-4-converted", story={}),
+        kit.Entry(id=4, title="Converted", ledger_key="89-4-converted", story={}),
         kit.Entry(id=5, title="A bare spike", type="spike"),
         kit.Entry(id=6, title="Minted today", story={}),
     )
@@ -3431,8 +3431,8 @@ def test_a_keyed_feature_story_keeps_its_scope_when_a_build_writes_its_result(
     root = _fixture(tmp_path)
     built = _v7_store(
         root,
-        kit.Entry(id=1, title="A feature", v6_key="89-1-a-feature", story={"build_type": "feature"}),
-        kit.Entry(id=2, title="A chore", v6_key="89-2-a-chore", story={"build_type": "chore"}),
+        kit.Entry(id=1, title="A feature", ledger_key="89-1-a-feature", story={"build_type": "feature"}),
+        kit.Entry(id=2, title="A chore", ledger_key="89-2-a-chore", story={"build_type": "chore"}),
         files={
             "tickets/story-a-feature-result.md": _result(1, "done"),
             "tickets/story-a-chore-result.md": _result(2, "done"),

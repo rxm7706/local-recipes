@@ -174,7 +174,7 @@ class _StationReads:
         """What ``tickets.py find`` says of ``story`` in the station's initiative (marshal Story 139.4): its story
         file, its plan and its entry's text. ``None`` when ``find`` cannot resolve it. The ticket tree is the
         drain's only feed (marshal Story 139.26). Marshal Story 139.28, review round 2: a ledger key
-        resolves through the initiative's ``v6_key`` first (``dispatch_core.ticket_row``), as the launch resolves it,
+        resolves through the initiative's ``ledger_key`` first (``dispatch_core.ticket_row``), as the launch resolves it,
         and ``find`` is asked for the reference."""
         if story not in self._tickets:
             row = dispatch_core.ticket_row(self.repo_root, self.slug, story)

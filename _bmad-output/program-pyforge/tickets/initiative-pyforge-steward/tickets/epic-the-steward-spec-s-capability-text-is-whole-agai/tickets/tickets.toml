@@ -10,4 +10,4 @@ covers = ["STEWRD-CAP-1", "CAPBLT-CAP-2", "REGEN-CAP-5", "STEWRD-CAP-100", "STEW
 after = []
 hitl = false
 risk = "low"
-v6_key = "111-1-the-steward-spec-s-fold-cut-capability-text-is-restored-and-the-foundry-inherits-the-amended-rule"
+ledger_key = "111-1-the-steward-spec-s-fold-cut-capability-text-is-restored-and-the-foundry-inherits-the-amended-rule"

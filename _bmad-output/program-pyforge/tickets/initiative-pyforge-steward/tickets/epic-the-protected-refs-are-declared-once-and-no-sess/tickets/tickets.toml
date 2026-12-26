@@ -10,7 +10,7 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-1-the-session-hook-refuses-deleting-protected-branches-and-loop-homes"
+ledger_key = "85-1-the-session-hook-refuses-deleting-protected-branches-and-loop-homes"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["STEWRD-CAP-165"]
 after = ["85.1"]
 hitl = false
 risk = "low"
-v6_key = "85-2-the-protected-ref-list-is-declared-once-and-the-live-rulesets-are-proven-to-match-it"
+ledger_key = "85-2-the-protected-ref-list-is-declared-once-and-the-live-rulesets-are-proven-to-match-it"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["STEWRD-CAP-165"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-3-the-pre-push-gate-skips-a-push-it-can-prove-carries-only-preserve-or-archive-tags"
+ledger_key = "85-3-the-pre-push-gate-skips-a-push-it-can-prove-carries-only-preserve-or-archive-tags"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["STEWRD-CAP-165"]
 after = ["85.1"]
 hitl = false
 risk = "low"
-v6_key = "85-4-the-hook-denies-every-protected-ref-deletion-and-any-deletion-that-orphans-commits"
+ledger_key = "85-4-the-hook-denies-every-protected-ref-deletion-and-any-deletion-that-orphans-commits"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["STEWRD-CAP-165"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree"
+ledger_key = "85-5-workspace-clean-parks-unlanded-commits-as-a-preserve-tag-before-removing-the-worktree"
 
 [[entry]]
 id = 6
@@ -70,7 +70,7 @@ covers = ["STEWRD-CAP-165"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-6-every-command-a-session-denial-names-as-the-sanctioned-form-exists"
+ledger_key = "85-6-every-command-a-session-denial-names-as-the-sanctioned-form-exists"
 
 [[entry]]
 id = 7
@@ -82,7 +82,7 @@ covers = ["STEWRD-CAP-165"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-7-the-session-denial-form-check-never-stamps-the-real-spec-surface-baseline"
+ledger_key = "85-7-the-session-denial-form-check-never-stamps-the-real-spec-surface-baseline"
 
 [[entry]]
 id = 8
@@ -94,7 +94,7 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-8-an-agent-session-never-writes-outside-this-repository"
+ledger_key = "85-8-an-agent-session-never-writes-outside-this-repository"
 
 [[entry]]
 id = 9
@@ -106,4 +106,4 @@ covers = ["STEWRD-CAP-5"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "85-9-the-session-hook-reads-its-denial-roster-from-its-own-tree"
+ledger_key = "85-9-the-session-hook-reads-its-denial-roster-from-its-own-tree"

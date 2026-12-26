@@ -10,7 +10,7 @@ covers = []
 after = ["3.3"]
 hitl = false
 risk = "low"
-v6_key = "8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired"
+ledger_key = "8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["SCRIBE-CAP-6", "SCRIBE-CAP-7"]
 after = ["6.1"]
 hitl = false
 risk = "low"
-v6_key = "8-2-the-nightly-compile-keeps-the-graphify-code-surface"
+ledger_key = "8-2-the-nightly-compile-keeps-the-graphify-code-surface"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["SCRIBE-CAP-8"]
 after = ["2.2"]
 hitl = false
 risk = "low"
-v6_key = "8-3-herald-fact-ledgers-join-the-compile"
+ledger_key = "8-3-herald-fact-ledgers-join-the-compile"
 
 [[entry]]
 id = 4
@@ -46,7 +46,7 @@ covers = ["SCRIBE-CAP-11"]
 after = ["6.3"]
 hitl = false
 risk = "low"
-v6_key = "8-4-the-compile-keeps-knowledge-layers-honest"
+ledger_key = "8-4-the-compile-keeps-knowledge-layers-honest"
 
 [[entry]]
 id = 5
@@ -58,7 +58,7 @@ covers = ["SCRIBE-CAP-14"]
 after = ["2.4"]
 hitl = false
 risk = "low"
-v6_key = "8-5-default-recall-omits-the-code-surface"
+ledger_key = "8-5-default-recall-omits-the-code-surface"
 
 [[entry]]
 id = 6
@@ -70,4 +70,4 @@ covers = ["SCRIBE-CAP-15"]
 after = ["8.5"]
 hitl = false
 risk = "low"
-v6_key = "8-6-session-path-names-scribe-recall"
+ledger_key = "8-6-session-path-names-scribe-recall"

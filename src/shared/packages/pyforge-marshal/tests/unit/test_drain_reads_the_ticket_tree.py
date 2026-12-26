@@ -4,7 +4,7 @@ Live half: ``marshal factory drain --plan`` runs on a kit-built store into which
 ``_bmad/method/scripts/tickets.py`` is installed, so the build order, ``ready_to_start`` and ``ready_to_refine`` are
 the script's own answers, never a fake's. The script runs with this environment's interpreter (it needs only PyYAML)
 in place of ``uv run``, so no run reaches the network. The last case holds the tracked store: in each of the nine
-initiatives every ``v6_key`` maps to exactly one reference.
+initiatives every ``ledger_key`` maps to exactly one reference.
 """
 
 from __future__ import annotations
@@ -54,14 +54,16 @@ class ScriptProcess(FakeProcess):
 
 def _store(root: Path) -> kit.BuiltStore:
     entries = [
-        kit.Entry(1, "Done first", v6_key="7-1-done-first", story=_SURFACE, plan=kit.Plan("done")),
-        kit.Entry(2, "Built not landed", v6_key="7-2-built-not-landed", story=_SURFACE, plan=kit.Plan("built")),
-        kit.Entry(3, "After the done one", after=[1], v6_key="7-3-after-the-done-one", story=_SURFACE),
-        kit.Entry(4, "After the built one", after=[2], v6_key="7-4-after-the-built-one", story=_SURFACE),
-        kit.Entry(5, "A bug to refine", type="bug", v6_key="7-5-a-bug-to-refine", story={}),
-        kit.Entry(6, "No surface declared", after=[1], v6_key="7-6-no-surface-declared", story={"difficulty": "low"}),
-        kit.Entry(7, "Parked by a ledger key", after=[1], v6_key="7-7-parked-by-a-ledger-key", story=_SURFACE),
-        kit.Entry(8, "Free to start", v6_key="7-8-free-to-start", story=_SURFACE),
+        kit.Entry(1, "Done first", ledger_key="7-1-done-first", story=_SURFACE, plan=kit.Plan("done")),
+        kit.Entry(2, "Built not landed", ledger_key="7-2-built-not-landed", story=_SURFACE, plan=kit.Plan("built")),
+        kit.Entry(3, "After the done one", after=[1], ledger_key="7-3-after-the-done-one", story=_SURFACE),
+        kit.Entry(4, "After the built one", after=[2], ledger_key="7-4-after-the-built-one", story=_SURFACE),
+        kit.Entry(5, "A bug to refine", type="bug", ledger_key="7-5-a-bug-to-refine", story={}),
+        kit.Entry(
+            6, "No surface declared", after=[1], ledger_key="7-6-no-surface-declared", story={"difficulty": "low"}
+        ),
+        kit.Entry(7, "Parked by a ledger key", after=[1], ledger_key="7-7-parked-by-a-ledger-key", story=_SURFACE),
+        kit.Entry(8, "Free to start", ledger_key="7-8-free-to-start", story=_SURFACE),
     ]
     built = kit.build_store(
         root,
@@ -155,7 +157,7 @@ def test_a_startable_ticket_with_no_declared_surface_is_named_and_never_started(
     assert all(row["story"] != "7.6" for row in station["evaluated"])
 
 
-def test_a_skip_policy_written_with_a_v6_key_still_skips_its_ticket(
+def test_a_skip_policy_written_with_a_ledger_key_still_skips_its_ticket(
     plan_env: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
     _code, envelope = _plan(plan_env, ScriptProcess(), capsys)
@@ -171,25 +173,25 @@ def test_the_feed_s_statuses_match_the_readers_rows(plan_env: Path) -> None:
     assert dict(feed.statuses) == reader
     assert feed.total == len(reader) == 8
     assert feed.findings == ()
-    assert feed.v6_keys["7-7-parked-by-a-ledger-key"] == "7.7"
+    assert feed.ledger_keys["7-7-parked-by-a-ledger-key"] == "7.7"
 
 
 @pytest.mark.parametrize("initiative", planning_store.initiatives())
-def test_every_v6_key_of_the_tracked_store_maps_to_exactly_one_reference(initiative: str) -> None:
+def test_every_ledger_key_of_the_tracked_store_maps_to_exactly_one_reference(initiative: str) -> None:
     if not planning_store.initiative_dir(_REPO, initiative).is_dir():
         pytest.fail(f"initiative {initiative!r} is not in the tracked store")
-    keys = ticket_tree.v6_keys(_REPO, initiative)
+    keys = ticket_tree.ledger_keys(_REPO, initiative)
     refs = [row.ref for row in ticket_tree.read_statuses(_REPO, initiative)]
     assert len(refs) == len(set(refs)), f"{initiative}: a reference names two tickets"
     assert len(set(keys.values())) == len(keys), f"{initiative}: two ledger keys name one reference"
     assert set(keys.values()) <= set(refs)
 
 
-def test_drain_plan_stories_plans_a_ticket_with_no_v6_key_and_refuses_a_reference_that_names_none(
+def test_drain_plan_stories_plans_a_ticket_with_no_ledger_key_and_refuses_a_reference_that_names_none(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
     """Marshal Story 139.28 (DW-steward-165-12): the ``--stories`` preflight reads the ticket where the tree keeps
-    it, so a kit-built ticket with no ``v6_key`` is planned, never ``MRS-DISP-004``; a
+    it, so a kit-built ticket with no ``ledger_key`` is planned, never ``MRS-DISP-004``; a
     reference no ticket answers still refuses with ``MRS-DISP-032``."""
     _init_git_repo(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -289,10 +291,10 @@ def test_drain_plan_stories_refuses_a_ticket_the_launch_would_not_start_as_the_l
     assert code == 4
 
 
-def _plan_stories_on_v6_keyed_tickets(
+def _plan_stories_on_ledger_keyed_tickets(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], stories: str
 ) -> tuple[int, dict]:
-    """``drain --plan --stories <stories>`` on three kit-built steward tickets that carry a ``v6_key``: 7.1 startable,
+    """``drain --plan --stories <stories>`` on three kit-built steward tickets that carry a ``ledger_key``: 7.1 startable,
     7.2 after the open 7.1, 7.3 with no declared surface. The installed ``tickets.py`` answers the feed."""
     _init_git_repo(tmp_path)
     monkeypatch.chdir(tmp_path)
@@ -305,9 +307,9 @@ def _plan_stories_on_v6_keyed_tickets(
     monkeypatch.setattr(dispatch_cli, "_journal_dispatch_wave", _forbidden)
     if not planning_store.store_root(tmp_path).exists():
         entries = [
-            kit.Entry(1, "Open one", v6_key="7-1-open-one", story=_SURFACE),
-            kit.Entry(2, "After", after=[1], v6_key="7-2-after", story=_SURFACE),
-            kit.Entry(3, "No surface", v6_key="7-3-no-surface", story={"difficulty": "low"}),
+            kit.Entry(1, "Open one", ledger_key="7-1-open-one", story=_SURFACE),
+            kit.Entry(2, "After", after=[1], ledger_key="7-2-after", story=_SURFACE),
+            kit.Entry(3, "No surface", ledger_key="7-3-no-surface", story={"difficulty": "low"}),
         ]
         kit.build_store(tmp_path, [kit.Initiative(_STEWARD, [kit.Epic(7, "Steward drains", entries)])])
         kit.install_tickets_script(tmp_path, _REPO)
@@ -337,7 +339,7 @@ def _plan_stories_on_v6_keyed_tickets(
         ("7-3-no-surface", "7.3", (False, 4), ["MRS-DISP-070"]),
     ],
 )
-def test_drain_plan_stories_reads_a_ticket_named_by_its_v6_key_as_it_reads_its_reference(
+def test_drain_plan_stories_reads_a_ticket_named_by_its_ledger_key_as_it_reads_its_reference(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
     capsys: pytest.CaptureFixture[str],
@@ -347,11 +349,11 @@ def test_drain_plan_stories_reads_a_ticket_named_by_its_v6_key_as_it_reads_its_r
     codes: list[str],
 ) -> None:
     """Marshal Story 139.28, review round 2 (E1): ``drain --plan`` resolves a ``--stories`` ledger key
-    through the initiative's ``v6_key`` before ``tickets.py find``, as the launch does: the ledger key of a ticket
+    through the initiative's ``ledger_key`` before ``tickets.py find``, as the launch does: the ledger key of a ticket
     plans exactly as its reference does."""
     planned: dict[str, tuple[bool, int, list[str]]] = {}
     for stories in (ledger_key, ref):
-        code, envelope = _plan_stories_on_v6_keyed_tickets(tmp_path, monkeypatch, capsys, stories)
+        code, envelope = _plan_stories_on_ledger_keyed_tickets(tmp_path, monkeypatch, capsys, stories)
         (station,) = envelope["data"]["stations"]
         planned[stories] = (station["would_dispatch"], code, sorted(r["code"] for r in station["refusals"]))
     assert planned[ledger_key] == planned[ref] == (*outcome, codes)

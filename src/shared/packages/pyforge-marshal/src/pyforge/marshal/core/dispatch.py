@@ -265,7 +265,7 @@ def ticket_file_in_worktree(worktree: Path, slug: str, ref: str, mapped: Path) -
 
 def ticket_row(repo_root: Path, slug: str, story: str) -> ticket_tree.TicketRow | None:
     """The row ``pyforge.core.ticket_tree.read_statuses`` gives for ``story`` in ``slug``'s initiative in the canonical
-    checkout: a ledger key resolves through the initiative's ``v6_key``, any other form is read as
+    checkout: a ledger key resolves through the initiative's ``ledger_key``, any other form is read as
     the reference it normalizes to, as the launch resolves it. ``None`` when the initiative holds no breakdown,
     no ticket answers ``story``, or the tree cannot be read. Starts no process.
     Marshal Story 139.28."""
@@ -273,7 +273,7 @@ def ticket_row(repo_root: Path, slug: str, story: str) -> ticket_tree.TicketRow 
         return None
     root = canonical_repo_root(repo_root)
     try:
-        by_ledger_key = ticket_tree.v6_keys(root, slug)
+        by_ledger_key = ticket_tree.ledger_keys(root, slug)
         ref = by_ledger_key[story] if story in by_ledger_key else render_feed_key(normalize(story))
         rows = ticket_tree.read_statuses(root, slug)
     except ticket_tree.TicketTreeError, planning_store.PlanningStoreError, ValueError:

@@ -10,7 +10,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-1-tier-3-bulk-os-indexes"
+ledger_key = "22-1-tier-3-bulk-os-indexes"
 notes = []
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-2-enterprise-jfrog-consumption-parquet"
+ledger_key = "22-2-enterprise-jfrog-consumption-parquet"
 notes = []
 
 [[entry]]
@@ -36,7 +36,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-3-priority-rules-in-kedro-inventory_priority_assignments"
+ledger_key = "22-3-priority-rules-in-kedro-inventory_priority_assignments"
 notes = []
 
 [[entry]]
@@ -49,7 +49,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-4-deliverable-a-packaging_candidate_status"
+ledger_key = "22-4-deliverable-a-packaging_candidate_status"
 notes = []
 
 [[entry]]
@@ -62,7 +62,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-5-identity_complete_export-parquet-canonical"
+ledger_key = "22-5-identity_complete_export-parquet-canonical"
 notes = []
 
 [[entry]]
@@ -75,7 +75,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-6-bsl-gist-aggregates-cap-8d"
+ledger_key = "22-6-bsl-gist-aggregates-cap-8d"
 notes = []
 
 [[entry]]
@@ -88,7 +88,7 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "22-7-zero-deferred-e2e-gate"
+ledger_key = "22-7-zero-deferred-e2e-gate"
 notes = []
 
 [[entry]]
@@ -102,7 +102,7 @@ after = []
 hitl = false
 risk = "low"
 notes = []
-v6_key = "22-8-workbook-free-metrics-universe-kedro-inventory_universe-analysis-xlsx-optional"
+ledger_key = "22-8-workbook-free-metrics-universe-kedro-inventory_universe-analysis-xlsx-optional"
 
 [[entry]]
 id = 9
@@ -114,5 +114,5 @@ covers = []
 after = ["22.1"]
 hitl = false
 risk = "low"
-v6_key = "22-9-quartet-workbook-retirement-thin-actuators-no-openpyxl-in-scripts"
+ledger_key = "22-9-quartet-workbook-retirement-thin-actuators-no-openpyxl-in-scripts"
 notes = []

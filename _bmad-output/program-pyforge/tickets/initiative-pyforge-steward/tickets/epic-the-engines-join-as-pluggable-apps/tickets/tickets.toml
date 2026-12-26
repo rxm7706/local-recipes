@@ -10,7 +10,7 @@ covers = ["PLTFRM-CAP-2"]
 after = ["10.1", "10.2"]
 hitl = false
 risk = "low"
-v6_key = "11-1-langflow-joins-as-a-pluggable-app"
+ledger_key = "11-1-langflow-joins-as-a-pluggable-app"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["PLTFRM-CAP-3"]
 after = ["10.1", "10.2", "10.5"]
 hitl = false
 risk = "low"
-v6_key = "11-2-db-gpt-joins-via-its-configured-integration-pattern"
+ledger_key = "11-2-db-gpt-joins-via-its-configured-integration-pattern"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["PLTFRM-CAP-4"]
 after = ["11.1", "11.2"]
 hitl = false
 risk = "low"
-v6_key = "11-3-async-work-never-blocks-django"
+ledger_key = "11-3-async-work-never-blocks-django"
 
 [[entry]]
 id = 4
@@ -46,4 +46,4 @@ covers = ["PLTFRM-CAP-2", "PLTFRM-CAP-3"]
 after = ["11.1", "11.2"]
 hitl = false
 risk = "low"
-v6_key = "11-4-isolation-and-statelessness-proven"
+ledger_key = "11-4-isolation-and-statelessness-proven"

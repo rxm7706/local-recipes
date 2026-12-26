@@ -10,7 +10,7 @@ covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-29", "SCRIBE-REQ-16"]
 after = ["43.3", "43.2"]
 hitl = false
 risk = "low"
-v6_key = "43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap"
+ledger_key = "43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap"
 notes = ["needs: doctor:78.2", "needs: doctor:78.3", "needs: steward:157.3"]
 
 [[entry]]
@@ -23,7 +23,7 @@ covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
 after = ["43.3"]
 hitl = false
 risk = "low"
-v6_key = "43-2-a-compact-invariants-card-is-re-injected-after-compaction"
+ledger_key = "43-2-a-compact-invariants-card-is-re-injected-after-compaction"
 notes = ["needs: steward:157.3"]
 
 [[entry]]
@@ -36,7 +36,7 @@ covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "43-3-the-curated-skills-reach-every-harness-through-one-generator"
+ledger_key = "43-3-the-curated-skills-reach-every-harness-through-one-generator"
 notes = ["needs: marshal:136.4", "needs: doctor:78.2", "needs: steward:157.3"]
 
 [[entry]]
@@ -49,7 +49,7 @@ covers = ["SCRIBE-CAP-27", "SCRIBE-REQ-16"]
 after = ["43.1", "43.3"]
 hitl = false
 risk = "low"
-v6_key = "43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks"
+ledger_key = "43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks"
 notes = ["needs: steward:158.2", "needs: marshal:136.2"]
 
 [[entry]]
@@ -62,4 +62,4 @@ covers = ["SCRIBE-CAP-1"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted"
+ledger_key = "43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted"

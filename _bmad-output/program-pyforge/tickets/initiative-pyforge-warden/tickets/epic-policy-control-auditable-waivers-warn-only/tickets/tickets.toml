@@ -10,7 +10,7 @@ covers = ["WARDEN-REQ-19", "WARDEN-REQ-30"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-1-configurable-policy"
+ledger_key = "3-1-configurable-policy"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["WARDEN-REQ-24", "WARDEN-REQ-26"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-2-auditable-expiring-waivers"
+ledger_key = "3-2-auditable-expiring-waivers"
 
 [[entry]]
 id = 3
@@ -34,4 +34,4 @@ covers = ["WARDEN-REQ-23", "WARDEN-REQ-25", "WARDEN-CAP-9"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "3-3-waiver-expiry-warn-only-adoption-on-ramp"
+ledger_key = "3-3-waiver-expiry-warn-only-adoption-on-ramp"

@@ -10,4 +10,4 @@ covers = ["ATLAS-CAP-13", "ATLAS-CAP-55", "ATLAS-CAP-65", "ATLAS-CAP-66", "ATLAS
 after = []
 hitl = false
 risk = "low"
-v6_key = "52-1-the-sbom-intake-keeps-every-dependency-and-an-empty-intake-does-not-pass-the-gate"
+ledger_key = "52-1-the-sbom-intake-keeps-every-dependency-and-an-empty-intake-does-not-pass-the-gate"

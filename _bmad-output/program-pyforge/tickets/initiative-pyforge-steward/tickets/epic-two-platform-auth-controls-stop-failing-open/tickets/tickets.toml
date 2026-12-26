@@ -10,4 +10,4 @@ covers = []
 after = []
 hitl = false
 risk = "low"
-v6_key = "78-1-the-platform-refuses-langflow-auto-login-and-honours-an-idp-revocation-on-the-next-request"
+ledger_key = "78-1-the-platform-refuses-langflow-auto-login-and-honours-an-idp-revocation-on-the-next-request"

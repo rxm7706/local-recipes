@@ -10,7 +10,7 @@ covers = ["DOCTOR-CAP-78"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "27-1-a-pr-is-judged-at-its-merge-base-and-a-merge-subject-names-its-station"
+ledger_key = "27-1-a-pr-is-judged-at-its-merge-base-and-a-merge-subject-names-its-station"
 
 [[entry]]
 id = 2
@@ -22,7 +22,7 @@ covers = ["DOCTOR-CAP-79"]
 after = ["27.1"]
 hitl = false
 risk = "low"
-v6_key = "27-2-ledger-direction-reads-the-stations-rekey-map"
+ledger_key = "27-2-ledger-direction-reads-the-stations-rekey-map"
 
 [[entry]]
 id = 3
@@ -34,7 +34,7 @@ covers = ["DOCTOR-CAP-80"]
 after = ["27.1"]
 hitl = false
 risk = "low"
-v6_key = "27-3-a-stations-legacy-template-history-stays-attributed"
+ledger_key = "27-3-a-stations-legacy-template-history-stays-attributed"
 
 [[entry]]
 id = 5
@@ -46,7 +46,7 @@ covers = ["DOCTOR-CAP-80"]
 after = ["27.3"]
 hitl = false
 risk = "low"
-v6_key = "27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches"
+ledger_key = "27-5-a-bare-form-merge-is-attributed-by-the-paths-its-diff-touches"
 
 [[entry]]
 id = 6
@@ -58,4 +58,4 @@ covers = ["DOCTOR-CAP-79"]
 after = ["27.2"]
 hitl = false
 risk = "low"
-v6_key = "27-6-a-rekey-map-translates-only-the-merges-that-came-before-it"
+ledger_key = "27-6-a-rekey-map-translates-only-the-merges-that-came-before-it"

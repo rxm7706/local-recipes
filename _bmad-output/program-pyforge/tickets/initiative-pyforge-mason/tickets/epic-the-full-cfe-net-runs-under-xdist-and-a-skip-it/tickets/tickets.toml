@@ -10,5 +10,5 @@ covers = ["STEWRD-CAP-175"]
 after = ["48.1"]
 hitl = false
 risk = "low"
-v6_key = "51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it"
+ledger_key = "51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it"
 notes = ["needs: steward:159.4"]

@@ -10,4 +10,4 @@ covers = ["MARSHL-CAP-265", "MARSHL-REQ-211"]
 after = []
 hitl = false
 risk = "low"
-v6_key = "54-1-the-landing-repairs-its-own-feed-drift-before-it-gives-up"
+ledger_key = "54-1-the-landing-repairs-its-own-feed-drift-before-it-gives-up"

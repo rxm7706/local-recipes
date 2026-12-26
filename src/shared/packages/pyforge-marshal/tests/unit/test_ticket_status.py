@@ -230,7 +230,7 @@ def test_a_built_ticket_shows_as_awaiting_landing_on_a_kit_built_store(tmp_path:
 
 
 def test_the_board_view_holds_a_status_the_table_lacks_unevaluable(tmp_path: Path) -> None:
-    row = ticket_tree.TicketRow(ref="7.9", title="Odd", type="story", v6_key=None, status="shipped")
+    row = ticket_tree.TicketRow(ref="7.9", title="Odd", type="story", ledger_key=None, status="shipped")
     board = status_core.ticket_board_view([row])
     assert board.rows[0]["shows_as"] is None
     assert board.totals["unknown"] == 1 and board.totals["done"] == 0
