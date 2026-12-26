@@ -220,7 +220,7 @@ resolution requires verification beyond what this story's tooling constraints al
     (re-verified live in this pass: re-running `kedro skills install`, not just `update`, after the
     override append also refuses and names both modified files — Edge Case Hunter's claim that only
     `update` was tested, and `install` might silently clobber, does not hold).
-  - `[low]` `[patch]` The epic-level `spec-kedro-org-tooling-adoption/SPEC.md` still asserted the
+  - `[low]` `[patch]` The epic-level `spec-kedro-org-tooling-adoption` Spec still asserted the
     pre-audit "`kedro-catalog-check=38`" figure this story's own audit disproved (live: 47).
     Corrected in place with a pointer to the audit report and the superseded value preserved for
     history, not silently overwritten (Blind Hunter finding).

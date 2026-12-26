@@ -194,8 +194,8 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 ## Auto Run Result
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
-run record survived in this tracked spec. **Summary:** landed on `main` as `9f13e032de` (2026-09-07, "scribe:
-sprint-ledger-sync -- Story 7.1 + epic-7 flip to done"); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 --
+run record survived in this tracked spec. **Summary:** landed on `main` as `9f13e032de` (2026-09-07, a scribe ledger
+commit: Story 7.1 + epic-7 flip to done); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 --
 audit-file-refs pass over docs/reference/, capture landed"); also `30589a72e9` (2026-08-07, "herald: Story 7.1 + 7.2 —
 web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row
 `7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim: done`. **Verification:** the station's

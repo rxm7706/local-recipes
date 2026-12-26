@@ -44,7 +44,7 @@ chrome/public port).
 |---|---|
 | `tickets.toml` | Append `## Canopy obligations (2026-08-24)` — five binding non-goals/cooperations |
 | `deferred-work-ledger.md` | Append `DW-CANOPY-2026-08-24`; `lane1-serves-dw-h3` **still open** |
-| `spec-wagtail-corporate-brain/SPEC.md` | **No edit** — not re-minted under Canopy Lane 1 |
+| the `spec-wagtail-corporate-brain` Spec | **No edit** — not re-minted under Canopy Lane 1 |
 
 PRD, architecture spine, and story specs: **no semantic change** beyond cross-references above.
 

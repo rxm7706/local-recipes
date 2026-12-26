@@ -257,8 +257,8 @@ dispatched until all five are done — see Design Notes.
   `lookup_assoc` / `from_inventory` / `from_board_only` parity semantics this story restates as a
   cross-CAP proof point (Story 21.6 owns deriving them; this story re-confirms them as part of
   the whole-epic gate).
-- `_bmad-output/.../specs/spec-atlas-kedro-catalog-expansion/SPEC.md` § "Success signal"
-  (~L169-177) — the literal target this story's Acceptance Criteria restate as verifiable checks.
+- The `spec-atlas-kedro-catalog-expansion` Spec, § "Success signal"
+  — the literal target this story's Acceptance Criteria restate as verifiable checks.
 - `spec-21-2-remove-conda-forge-atlas-db-seeds-from-production-datasets.md` frontmatter `deferred` — the
   `seed_gaps` `seed_root` path-resolution bug (resolves relative to the Kedro member dir instead
   of `REPO_ROOT`); this story's bootstrap AC requires it resolved (or re-verified resolved) since
@@ -317,7 +317,7 @@ dispatched until all five are done — see Design Notes.
   or pipelines; proves Stories 21.1-21.7 hold together end-to-end per initiative ticket's Success signal.
   Written ahead of Stories 21.3-21.7's implementation (only 21.1 and 21.2 are `status: done` as of
   this drafting) — see Design Notes for the resulting dispatch-timing consequence.
-- 2026-08-31: Dispatched — re-verified `stories.yaml`/`sprint-status-ledger.yaml` at dispatch time
+- 2026-08-31: Dispatched — re-verified `stories.yaml` and the tracked ledger at dispatch time
   (not this spec's drafting-time snapshot, per its own Design Notes instruction): Stories 21.3
   (PR #941), 21.4 (PR #944), 21.5 (PR #947), 21.6 (PR #950), 21.7 (PR #963) all merged, all `done`
   in the tracked ledger — the `Block If` boundary is clear. Also noted the literal

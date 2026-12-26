@@ -38,7 +38,7 @@ deferred:
 > **Epic 17** (Wagtail keeps 16, unchanged). Every mention of "16.1"/"Epic 16" below this line
 > is historical narrative from the original dev/review session and is accurate for that
 > point in time — it describes the numbering that was current when the work happened, not a
-> stale error. `tickets.toml`, `sprint-status-ledger.yaml`, this file's own name, and the owning
+> stale error. `tickets.toml`, the tracked ledger, this file's own name, and the owning
 > the initiative ticket/`.memlog.md` now all say 17.1/Epic 17.
 
 <intent-contract>

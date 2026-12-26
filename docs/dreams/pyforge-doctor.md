@@ -666,7 +666,7 @@ forward. That dream is archived; this one is the real record.
 
 - **2026-08-08** — **Doctor took the verdict on the Marshal's own row.** Charter §6
   has said since 2026-07-28 that the Doctor holds it, *"the one station that would
-  otherwise grade itself"* — but nothing implemented it. A single `sprint-ledger-sync`
+  otherwise grade itself"* — but nothing implemented it. A single ledger sync
   run then destroyed 96 `done` markers across four stations and printed success, and
   all three guards written in response lived in Marshal's own surface. Doctor gained a
   ninth Source (`marshal-durability`), CAP-9, FR-14, AD-11/AD-12 and Epic 5. The
@@ -960,7 +960,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   text change — and decomposes as Epic 76. **Constraints:** confirm each closure in the file, line or
   commit its evidence names before the row moves; a quick fix that grows past about 30 lines, or that
   needs a ruling, a governance file, a Spec text change or an outward act, stays open; no hand edit of
-  the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-doctor`.
+  the initiative ticket or a Story's status; no flag. Owner `spec-pyforge-doctor`.
 
 - **2026-11-29 (a resolved row carries its proof, and its fix survives the branch) — Ruled:** the deferral burn-down
   of 2026-11-29 (PR #2460, merged; a Cursor run on Grok 4.7) resolved rows its audit of the same day could not
@@ -997,7 +997,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   their verdict model does not move: the CI step reads the source's exit code by operator ruling, as
   `ledger-regression`'s step already does; the citation cutoff is the landing date, so `main` stays green on its own
   ledgers; hunk survival reads plain git only; no flag (a detector, `flag-exempt: detector-or-gate`); no hand edit of
-  the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+  the initiative ticket or a Story's status. Owner `spec-pyforge-doctor`.
 
 - **2026-11-30 (the skills catalog reads only the skill directories git keeps) — Found:** landing marshal Story
   137.1 (PR #2466), a full `pr-preflight` in its worktree failed only on `docs-currency-generated-stale` for
@@ -1137,7 +1137,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   Story 77.2 verdict is lost. `--fail-unevaluable` belongs to the blocking CI step, and runs elsewhere only as that
   step's own command in `tests/scripts/test_detectors_blocking_steps.py`. No check of whether the audit
   ran in a fresh session (no file records it). No flag (`flag-exempt: detector-or-gate`); no hand edit of the initiative ticket or
-  `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+  a Story's status. Owner `spec-pyforge-doctor`.
 
 - **2026-12-03 (the drift check classifies an attended-smoke record) — Ruled:** the steward effort of the
   same day found `test_bmad_artifacts_integrity` red on any machine that holds the untracked Tier-3 file
@@ -1153,7 +1153,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   reference copy in `scripts/bmad_drift_check.py`; the date is part of the shape, so a look-alike
   without one still HARD-fails as `uncovered`; `check_coverage` itself does not change; the operator's file
   is classified, not deleted; advisory behavior and every other finding stay as they are; no flag (a fix);
-  no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+  no hand edit of the initiative ticket or a Story's status. Owner `spec-pyforge-doctor`.
 
 - **2026-12-06 (the pixi-currency staleness check retires with the campaigns it watched) — Found and ruled:**
   `detectors-ci` has printed `pixi-currency-ledger-stale: warn -- external-tracking-ledger is 327 pixi.toml
@@ -1172,7 +1172,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   unit tests leave together, and the contract's three rows with them; steward's `estate reconcile` keeps its
   warn-only mechanism with no member; the archived Dream and Story 21.7's story spec stay as the record; no
   other detector, threshold or test is weakened; no flag (a retirement chore); no hand edit of the initiative
-  ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+  ticket or a Story's status. Owner `spec-pyforge-doctor`.
 - **2026-12-11 (the live writer-lock proof fails on a pull request into the execution branch) — Found and ruled:**
   pull request #2541, the first planning change into `bmad-v7-execution-2026-12-11`, failed `doctor-live-test (1)`
   on run 48759281336: `test_writer_lock_reports_this_checkout_is_the_writer` found "no merge base of origin/main
@@ -2667,7 +2667,7 @@ Dream already scoped in its first finding.
   (`local-recipes#1252`). Story 22.5: the Tutorials/How-to quadrants
   populated (`local-recipes#1256`). Story 22.6: `README.md`/`CLAUDE.md`/
   `AGENTS.md` repointed into the reorganized structure (`local-recipes#1257`).
-  All six capabilities in `spec-general-docs-consistency/SPEC.md` are done;
+  All six capabilities in the `spec-general-docs-consistency` Spec are done;
   the Spec and this Dream both close as `shipped`/`realized`. Status:
   `specified` → `realized`.
 - **2026-09-14 (residue — leftover shelf)** — Epic 22 shipped the map
@@ -3522,7 +3522,7 @@ them is exotic:
   that a third of its stories are complete (`:69`); its Spec repeats the same stale figure.
 - `docs/dreams/pyforge-herald.md` and `spec-pyforge-herald` both describe a mid-build
   station under `realized`/`shipped`.
-- `docs/governance/spec-pyforge-charter/SPEC.md` declares `open_questions: []` (`:16`)
+- The `spec-pyforge-charter` Spec declares `open_questions: []`
   while its own memlog carries a question opened 2026-07-31 that no later entry closes
   (`.memlog.md:9`, the `owner: guild` Lexicon question).
 - `spec-unified-container` sits `shipped` over a container the estate does not build.
@@ -3655,7 +3655,7 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   `scripts/chain_currency_sweep_check.py` and `scripts/deferred_work_check.py`, also on this surface, hold no such
   constant: they run the sources. **What other Specs govern, and doctor does not plan:** `scripts/fleet_scan.py` (the
   stage dates and the feeds graph the currency sweep reads), `scripts/ad_citation_check.py` with its baseline,
-  `scripts/governance_currency_check.py`, `scripts/promote_sprint_status.py`, `scripts/tea_playwright_check.py` and
+  `scripts/governance_currency_check.py`, `scripts/tea_playwright_check.py` and
   `_bmad/scripts/bmad_tea_playwright.py` are marshal's (the last under `spec-pyforge-testing-charter`);
   `scripts/docs_roadmap.py` and the deck scripts are herald's; `scripts/bmad_estate_check.py` is scribe's;
   `scripts/memlog_fidelity_check.py` and the session hook were built by steward. **For doctor:** three capabilities
@@ -3680,7 +3680,7 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   write of `done`); a prerequisite counts as met only when `done`, never `built`; each detector is proved on a fixture
   tree it passes and one it reds, shown red first; each baseline is stamped once from the converted tree under the
   operator's approval; no hand edit of an initiative ticket's requirement or invariant lines (they change through
-  `bmad-agent-po`, ruling (n)) or of `sprint-status-ledger.yaml`. **Still the operator's:** whether a new coverage gap
+  `bmad-agent-po`, ruling (n)) or of a Story's status. **Still the operator's:** whether a new coverage gap
   from `ticket-trace` fails a pull request, and whether the source joins `detectors-ci` (the rehearsal's trace of
   warden was not clean: 17 requirement ids with no cover, 59 plans that cover none); whether any `spec-lint` rule
   gates, and whether carried-over capability lines are rewritten or exempted (208 findings on warden); which id new

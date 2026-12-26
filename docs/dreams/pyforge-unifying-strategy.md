@@ -39,8 +39,8 @@ Containerfile). Do not mint a Django-root rename story.
 **extends** `spec-python-agent-platform`; it does not replace it. Cite host work as
 **`pap:CAP-1`..`pap:CAP-6`** and **`pap:AD-1`..`pap:AD-17`**. Bare **`CAP-1`..`CAP-19`**
 on Unifying Strategy are a different set (`django-pyforge` is Unifying `CAP-1`, not
-the cookiecutter host). Table + `extends:` live in
-`spec-pyforge-unifying-strategy/SPEC.md` and `convergence.md`.
+the cookiecutter host). The table lives in `convergence.md`, and the host
+capabilities in steward's initiative ticket (`PLTFRM-CAP-1`..`PLTFRM-CAP-6`).
 
 | Qualified id | Host CAP | What it is |
 |---|---|---|
@@ -550,13 +550,7 @@ re-derived: its initiative ticket is hand-edited past its memlog and `bmad-agent
 **Order.** 44.13 → 44.1 ∥ 44.2 ∥ 44.15 → **Epic 47 P1–P18 all green** → operator flips 44.3 → 44.11 ∥ 44.12 → 44.14 → capability
 realization in dependency order (moves replay, rebuilds drill) → **flag flip** when its dependencies
 are verified → 44.6 ∥ 44.7 → 44.8 → operator flips 44.9 → operator flips 44.10. Marshal's `Deps:` parser is station-local, so the Mason
-gate on 44.6 / 44.9 is ledger state, as 43.6 was behind Mason 13. Before any ledger write:
-**do not run `sprint-ledger-sync --repair-feed` until `scripts/promote_sprint_status.py` guards
-`blocked`** — as of 2026-09-09 it guards only `done`, the Tier-3 feed holds all 15 Epic 44 rows at
-`backlog`, and `--repair-feed` therefore writes those over the 14 `blocked` rows in the tracked twin
-(`research/currency-review-pyforge-unifying-strategy-2026-09-09.md` § 0; it happened once already,
-`be0a29b320`, open two days). A *bare* sync refuses today only because 47.5 reads `done` / `blocked`
-across the pair. The feed reaches Epic 47, not 38. Then `story-status-check`.
+gate on 44.6 / 44.9 is ledger state, as 43.6 was behind Mason 13.
 
 **Regenerative, not a move (operator 2026-09-04, iteration 3).** Dreams and memlogs are the only
 unconditional move; every rendered Spec, spine and epic is re-derived in foundry. Every capability

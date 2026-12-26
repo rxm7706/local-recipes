@@ -1,6 +1,6 @@
 # Public contract — Scribe
 
-Companion to the initiative ticket (SCRIBE-CAP-4, amended 2026-11-10; FR-54; AD-7, the CLI is the sole public contract). It records
+Companion to the initiative ticket (SCRIBE-CAP-4; FR-54; AD-7, the CLI is the sole public contract). It records
 everything scribe serves to a caller: every CLI verb path and flag, the MCP tools, the feature-flag key, every
 environment variable and every exit code. A second root that rebuilds scribe from its Spec rebuilds this surface.
 
@@ -31,7 +31,7 @@ command is Click's own and is not listed. The rows below are the six command gro
 | `scribe graph compile` | `--nightly` | — | Rebuilds the compiled knowledge graph and never prompts; an overlapping run against the same store skips. |
 | `scribe index build` | `--target` | — | Ingests the named target list (or `--target`) with graphifyy through the persist port `graph compile` uses; needs the `graphify` extra. |
 | `scribe index report` | `--target` | — | Writes the GRAPH_REPORT-style summary to `.claude/data/pyforge-scribe/graph-report.md`. |
-| `scribe index move-list` | — | — | **Retired with SCRIBE-CAP-34** (2026-11-10): writes `.claude/data/pyforge-scribe/move-list.json`. The verb stays until a Story removes it. |
+| `scribe index move-list` | — | — | Its capability, SCRIBE-CAP-34, is retired. The verb writes `.claude/data/pyforge-scribe/move-list.json` and stays until a Story removes it. |
 | `scribe index refresh` | `--target`, `--declare` | — | SCRIBE-CAP-33: with `SCRIBE_COCOINDEX_EXTRA` on, skips a derived artifact whose sources are unchanged; off, runs `index build` then `index move-list`. `--declare <manifest>` tracks a caller's own registrations and never consults the switch. |
 | `scribe catalog bmad-estate` | `--write`, `--check`, `--root`, `--output`, `--pipeline-truth` | — | SCRIBE-CAP-32: prints, `--write`s or `--check`s `docs/reference/bmad-estate-llms-full.md`; behind the flag key below. `--write` and `--check` exclude each other. |
 

@@ -43,7 +43,7 @@ Type / Effort / Deps: fix / M / —.
 
 **Always:** Fix each defect where the shipped behaviour lives and pin it with a test that fails without the fix. Run the touched `tests/scripts/` suites (`test_scribe_graph_freshness_check.py`, the governance-currency tests) beside the station suite. Reconcile every Spec `spec-surface` names for a governed path (a memlog entry naming the path, then a scoped stamp; AGENTS.md pre-PR item 5).
 
-**Never:** Never close DW-FU-19-1-3 or DW-8-1-2 (they need the operator: a seat per harness, and four nights of the installed timer), DW-FU-19-2 or DW-FU-19-1-2 (new capability, which enters through the station Dream and `bmad-agent-po`), or DW-SCRIBE-2026-09-09-ADR-INTEROP (a question whose own `close_when` needs an operator ruling). Never change the transcript citation format for today's flat directory. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** Never close DW-FU-19-1-3 or DW-8-1-2 (they need the operator: a seat per harness, and four nights of the installed timer), DW-FU-19-2 or DW-FU-19-1-2 (new capability, which enters through the station Dream and `bmad-agent-po`), or DW-SCRIBE-2026-09-09-ADR-INTEROP (a question whose own `close_when` needs an operator ruling). Never change the transcript citation format for today's flat directory. Never close a row without its landed fix and a cited `verified:` line. Never hand-edit the initiative ticket or a Story's status.
 
 </intent-contract>
 

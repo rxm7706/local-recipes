@@ -54,7 +54,7 @@ this story verified them and landed the remaining execution proof. Capture:
 ## Auto Run Result
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9af5410402` (2026-09-18, "Recover tracked story spec for scribe 7.1"); also `9f13e032de` (2026-09-07, "scribe: sprint-ledger-sync -- Story 7.1 + epic-7 flip to done"); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"). Ledger row `7-1-three-docs-skills-are-scribe-wielded: done`.
+**Summary:** landed on `main` as `9af5410402` (2026-09-18, "Recover tracked story spec for scribe 7.1"); also `9f13e032de` (2026-09-07, a scribe ledger commit: Story 7.1 + epic-7 flip to done); also `2df4fa7d46` (2026-09-07, "scribe: Story 7.1 -- audit-file-refs pass over docs/reference/, capture landed"). Ledger row `7-1-three-docs-skills-are-scribe-wielded: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-keeps-the-docs-with-three-utility-skills/tickets/story-three-docs-skills-are-scribe-wielded-plan.md`
 **Residual risks:** none recorded — no run record survived to carry them.

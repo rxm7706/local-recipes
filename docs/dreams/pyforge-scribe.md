@@ -165,7 +165,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   `shipped`. The legacy `docs/specs/claude-team-memory.md` intake was superseded into this chain the
   same day.
 - **2026-08-08** — Status flipped to `realized` in the stale-status hygiene pass (`bfa9fd688d`); the
-  station's planning chain is complete — read `sprint-status-ledger.yaml` under pyforge-scribe or
+  station's planning chain is complete — read the Story plans under `initiative-pyforge-scribe` or
   `fleet-picture` for what, if anything, is left.
 - **2026-09-09 (fleet readiness pass — body re-grounded, status held)** — § *What is real* was
   frozen at the 2026-07-25 chain derivation ("three of nine stories complete overall", "Epic 2 …
@@ -426,7 +426,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   text change — and decomposes as Epic 41. **Constraints:** confirm each closure in the file, line or
   commit its evidence names before the row moves; a quick fix that grows past about 30 lines, or that
   needs a ruling, a governance file, a Spec text change or an outward act, stays open; no hand edit of
-  the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-scribe`.
+  the initiative ticket or a Story's status; no flag. Owner `spec-pyforge-scribe`.
 
 - **2026-11-29 (the rulings and the lessons reach every harness) — Ruled:** the deferral burn-down of 2026-11-29 (PR
   #2460, merged; a Cursor run on Grok 4.7) had the rules and lost them: each of its seven compaction segments
@@ -466,7 +466,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   `bmad-project-context`; nested `AGENTS.md` files hold package-scoped rules only; capture hygiene holds (no secrets,
   decision-grade facts only, one rule per record); a row written for another station lands in that station's ledger;
   no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of the initiative ticket or
-  `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
+  a Story's status. Owner `spec-pyforge-scribe`.
 
 - **2026-11-30 (every harness reads the whole contract, its card and its skills) — Ruled:** the Cursor pilot of
   2026-11-30 (warden Epic 38, PR #2465, merged) passed its independent audit. Its eight gate findings are doctor's and
@@ -553,7 +553,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   record, each with a description of at most 120 characters), and a
   personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and
   `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of the initiative ticket or
-  `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
+  a Story's status. Owner `spec-pyforge-scribe`.
 
 - **2026-12-05 (every harness can reach what the estate knows about BMAD v7) — Found and ruled:** BMAD-METHOD shipped
   v7.0.0 on 2026-11-29 and v7.2.0 on 2026-12-04, with Agent Skills, layered TOML and a ticket tree; the estate runs
@@ -678,7 +678,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     installs, the setup, the store conversion and the fold with its repair are steward's (Stories 164.1 to 164.4), and
     the build contract is marshal's (Story 139.2); the snapshot's body is not rewritten, and its cutover state is a
     dated addendum; no BMAD v7 install, `bmad setup` or migration is run by a scribe Story; no hand edit of the
-    initiative ticket or `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
+    initiative ticket or a Story's status; no flag, since ruling (d) lands the move in one pull request.
     **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
     judged", which records the operator's rulings (l) to (p)): the question this entry left first, what the rule
     "Never hand-edit an initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
@@ -1820,7 +1820,7 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    initiatives' own `retros/` folders. CAP-12 as amended says retros are the epic
    retrospectives of the ticket tree, and only marshal and warden have
    them (11 nodes). The lead session names the count in the operator's wave report.
-3. **The 14 live `spec-*/SPEC.md` folders wait for the fold.** CAP-13's words that the conversion archives them are
+3. **The 14 live `spec-*` Spec folders wait for the fold.** CAP-13's words that the conversion archives them are
    false until steward Story 164.4 folds them; the lead session checks the compile after the fold.
 4. **An unknown scope slug keeps its own fact ledger** and admits nothing of the store, because two decks carry a
    ledger under a slug that names no station. The guild's initiative, which has no `tickets/tickets.toml`, yields no
@@ -2037,7 +2037,7 @@ These are decisions of the lead session, made on 2026-12-17 under the operator's
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
 
 1. **Story 44.9 applies tiers A and B only** (26 records); tier C's twenty records go to a deferral, and the four feed
-   and loop-home records stay as written while `sprint-ledger-sync` and the promote script still exist (they go when
+   and loop-home records stay as written while the feed's hand sync and the promote script still exist (they go when
    marshal retires the sprint feed, with Story 139.24). `spec-md-renders` and `bmad-v7-is-not-installed` are archived;
    `scripts/memlog.py append` stays the v7 append route; the long slugs the CLI derived are kept.
 2. **Story 44.11's body is sharded in place at 0.1.4,** as herald Story 74.7 did, since 0.1.4 had not left its lane, and

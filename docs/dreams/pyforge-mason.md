@@ -56,7 +56,7 @@ mason environment lock                        # conflicting worlds -> one lockfi
   CFE-independence seam (Epic 5) are all built; the scope also grew past the
   original 5 epics / 38 stories as later work (the recipe-build MCP surface,
   the CLI⇄tool parity gate, the CFE rebuild-campaign retirement, and more)
-  was decomposed in. See `spec-pyforge-mason` and `sprint-status-ledger.yaml`
+  was decomposed in. See `spec-pyforge-mason` and the Story plans in mason's ticket tree
   directly for the current story-by-story state rather than this bullet.
 - Superseded reading, kept for the record: *"66 of 67 tracked stories shipped
   across 15 of 16 epics (2026-09-11) — the installable shell, its output
@@ -549,8 +549,8 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   - Wave 0 ran `refresh-wave --repair --apply --gates` over a 78-recipe manifest: 62 repaired, 2 already clean, 10
     needs-review and 4 failed. None of the 14 leftovers carries a CFE metadata block, and the driver's checks require
     exactly one.
-  - Four Track B pilots were refreshed and built green on linux-64: assemblyai 1.0.0 → 1.3.0, bmad-method 6.12.0 →
-    6.12.1, cron-descriptor 2.1.0 → 2.1.1 and cssselect2 0.9.0 → 0.10.1. Two dry-runs left six more needs-review:
+  - Four Track B pilots were refreshed and built green on linux-64: assemblyai 1.0.0 → 1.3.0, `bmad-method` one patch
+    release up, cron-descriptor 2.1.0 → 2.1.1 and cssselect2 0.9.0 → 0.10.1. Two dry-runs left six more needs-review:
     airflow-code-editor, avro, azure-monitor-opentelemetry-exporter, azure-storage-file-share, billiard and
     cachetools.
 
@@ -943,7 +943,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   realized with no text change — and decomposes as Epic 50. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-mason`.
+  open; no hand edit of the initiative ticket or a Story's status; no flag. Owner `spec-pyforge-mason`.
 - **2026-12-04 (the full CFE net runs under xdist, and a skip it does not expect fails it) — Found and ruled:**
   the full net (`test-ci`, the `cfe-regression-net` job on a push to main) took 9 min 54 s on main run
   47082094341: 161 s freeing disk, 58 s installing the 9.8 GB `local-recipes` environment and a serial 350 s

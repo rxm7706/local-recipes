@@ -391,7 +391,7 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   Epic 37. **Constraints:** confirm each closure in the file, line or commit its evidence names before
   the row moves; a quick fix that grows past about 30 lines, or that needs a ruling, a governance
   file, a Spec text change or an outward act, stays open; no hand edit of the initiative ticket or
-  `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-warden`.
+  a Story's status; no flag. Owner `spec-pyforge-warden`.
 - **2026-11-30 (a Cursor pilot burns down four small warden rows under the new gates) — Ruled:** operator
   ruling D22 of 2026-11-29 (the harness-parity and burn-down-gates gap analysis, recorded in
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
@@ -410,7 +410,7 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   **Constraints:** the run follows `docs/how-to/run-a-deferral-burn-down.md` (ruling D14): one writer in the worktree,
   both warden suites before each commit, each `fixed` row proved by `steward preflight prove-row`, each resolution line
   carrying its evidence, and no `PYFORGE_PREFLIGHT_SKIP=1` push; the JSON report schema does not move, so DW-6-5-2 is a
-  text-render line only; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner
+  text-render line only; no hand edit of the initiative ticket or a Story's status; no flag. Owner
   `spec-pyforge-warden`.
 
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)

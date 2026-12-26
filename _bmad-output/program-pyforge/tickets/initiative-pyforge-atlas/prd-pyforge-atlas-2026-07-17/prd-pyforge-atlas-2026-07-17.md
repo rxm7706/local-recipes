@@ -773,8 +773,8 @@ Recorded per the headless protocol; full audit trail in `.memlog.md`.
 
 ## 10. Why Now
 
-- **The execution machinery just landed:** bmad-method 6.10 + bmad-loop v0.8.1
-  are adopted (bmad-loop-adoption W1–W3 done) — the agent workforce that
+- **The execution machinery is in place:** the estate runs BMAD 7.3.0, and
+  `marshal factory dispatch` runs a Story — the agent workforce that
   justifies node-shaped architecture exists now.
 - **Standards matured:** CycloneDX 1.7 = ECMA-424, purl = ECMA-427 (Dec 2025);
   CEP-63 conda-purl in flight; duckdb-wasm at parity.

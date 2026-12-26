@@ -44,7 +44,7 @@ Ledger key: `57-1-the-kedro-viz-prototype-mirror-is-deleted-with-every-reference
 
 **Always:** remove every tracked reference that would name a missing path or task; keep `kedro-viz-publish.yml` unchanged.
 
-**Never:** archive the mirror (history keeps it); edit the lab's dependency table; hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
+**Never:** archive the mirror (history keeps it); edit the lab's dependency table; hand-edit the initiative ticket or a Story's status.
 
 ## Acceptance Criteria
 

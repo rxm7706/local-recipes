@@ -23,7 +23,7 @@ lastSaved: '2026-09-07'
 
 ## Step 2: Load Context & Knowledge Base
 
-Loaded: PRD + addendum, ARCHITECTURE-SPINE.md, tickets.toml (all 7 epics, 19 stories, Final Validation + Canopy/Operating-model/Currency sections), deferred-work-ledger.md (all open DW-* entries), sprint-status-ledger.yaml (story/epic status), baseline `test-architecture.md` (context only, not a template source), and the live package tree `src/shared/packages/pyforge-scribe/` (pyproject.toml, all `src/pyforge/scribe/*.py` module names, all 19 test files under `tests/`).
+Loaded: PRD + addendum, ARCHITECTURE-SPINE.md, tickets.toml (all 7 epics, 19 stories, Final Validation + Canopy/Operating-model/Currency sections), deferred-work-ledger.md (all open DW-* entries), the tracked ledger (story/epic status), baseline `test-architecture.md` (context only, not a template source), and the live package tree `src/shared/packages/pyforge-scribe/` (pyproject.toml, all `src/pyforge/scribe/*.py` module names, all 19 test files under `tests/`).
 
 Stack detection: `test_stack_type` config = `auto`. Scanned `src/shared/packages/pyforge-scribe/`: no `playwright.config.*`, no `package.json`, no mobile indicators; `pyproject.toml` present → **backend**. No `page.goto`/`page.locator` anywhere → Playwright Utils API-only profile would apply if relevant, but Scribe owns no HTTP API surface of its own (its only network-adjacent code is the opt-in PG/plane `GraphStore` drivers and the portal integration, which is `PortalClient`-only and steward-owned) — Playwright tooling was judged not applicable and not loaded.
 

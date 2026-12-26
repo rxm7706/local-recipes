@@ -39,7 +39,7 @@ at `71c7fe93a2`.
 
 1. **The repo's most important rules are invisible to its most-used harness.** `CLAUDE.md` exists, so Claude
    Code never reads `AGENTS.md`, and `CLAUDE.md` does not import it. The verified block's "no
-   `Co-Authored-By`, no AI attribution", "never hand-edit `sprint-status-ledger.yaml`", "never flip a
+   `Co-Authored-By`, no AI attribution", no hand edit of the sprint ledger, "never flip a
    `blocked` key" rules therefore bind every harness *except* Claude Code. Evidence: four PRs today
    (#1507, #1511, #1512, #1514) carry `Co-Authored-By` trailers written by a Claude Code session that
    was following the harness's own default. **Fix: one line — `@AGENTS.md` in `CLAUDE.md`** (BMAD's own

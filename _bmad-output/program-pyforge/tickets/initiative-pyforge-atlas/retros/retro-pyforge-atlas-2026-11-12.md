@@ -34,7 +34,7 @@ evidence:
 - **Stories built and reviewed on the branch:** 46.1, 46.2, 48.1, 48.2, 48.3 (`a9349acaff`), 41.2 and 47.1
   (`d063699879`), 47.2 (`7554595df4`). Each build commit says the story passed an independent review and the wave gate.
   48.4 is the story writing this document.
-- The tracked ledger reads the same (`sprint-status-ledger.yaml` lines 153-154 and 161-168: `blocked` or `backlog`).
+- The tracked ledger reads the same (lines 153-154 and 161-168: `blocked` or `backlog`).
   Every built key is promoted by the change's CLOSE-LEDGERS job, after this retro; 41.3 stays retired.
 - Missing: the build agents' session logs (not kept in the tree), and any build record in the Auto Run Results of
   47.1, 47.2, 48.1, 48.2 and 48.3 (each still reads only its mint line), so the process lessons for those five stories

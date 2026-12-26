@@ -12,7 +12,7 @@ recovery_date: "2026-08-04"
 <!-- RECOVERED 2026-08-04 Tier 3 (tickets.toml-derived Intent + ACs). Promote to full spec after initial stories land. -->
 
 ## Intent
-Separate and document the distinction between per-story spec files (flat spec-<id>-*.md) and feature-level spec kernels (spec-<name>/SPEC.md), fix dashboard counting bug.
+Separate and document the distinction between per-story spec files (flat spec-<id>-*.md) and feature-level spec kernels (one `spec-<name>/` folder each), fix dashboard counting bug.
 
 ## Acceptance Criteria
 

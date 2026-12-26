@@ -35,12 +35,11 @@ gate_mode = "none"
 # cloned from warden's and inherited `pyforge-warden-test`, so a story here would have
 # gone green on warden's tests while this station's own never ran.
 #
-# Emptied on 2026-08-30 (PR #940, "temporarily, for the drain_to_zero campaign") and
-# RESTORED the same day: MRS-GATE-011 refuses to land any story whose TRACKED spec
-# names a verify command the policy no longer runs, and every pre-authored atlas spec
+# Never empty this list: MRS-GATE-011 refuses to land any story whose TRACKED spec
+# names a verify command the policy does not run, and every pre-authored atlas spec
 # names `pixi run -e pyforge-atlas kedro-catalog-check` in its ## Verification -- so an
-# empty list refused the first real landing (Story 21.4, run ...-eef859af). Never empty
-# this again; if drain throughput is the problem, narrow to a targeted pytest path.
+# empty list refuses a landing. If drain throughput is the problem, narrow to a
+# targeted pytest path.
 #
 # NO `--frozen` HERE, ON PURPOSE: GATE-011's membership test is a shallow string
 # compare (whitespace-collapse only, no argv parsing), and the atlas specs declare the
@@ -537,7 +536,7 @@ harness_preference = ["cursor"]
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/architecture-pyforge-*-20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/brief-*/**",
 ]
-"48" = [  # the atlas package and its suite stand apart from A's tree and from what was retired (relay of spec-pyforge-steward:CAP-175; Stories 48.1-48.4), added 2026-11-10.
+"48" = [  # the atlas package and its suite stand apart from A's tree (relay of spec-pyforge-steward:CAP-175; Stories 48.1-48.4).
   # The package (tests, the two root literals, the views deletion, the member manifests, AGENTS.md) and the unit's closer.
   "src/shared/packages/pyforge-atlas/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md",
@@ -659,16 +658,13 @@ harness_preference = ["cursor"]
 [dispatch]
 landing_reverify = "on-code-change"
 
-# (`harness_preference` used to sit here, inside [epic_surfaces] — moved above
-#  the first table header on 2026-09-02; see its comment there for why.)
+# (`harness_preference` sits above the first table header; see its comment there for why.)
 
 # context (Story 28.34, token-economy CAP-3): this station declares NO
-# [context] block -- 28.31 (dispatch-cost spike) and 28.33 (loop reference
-# wiring) both landed 2026-09-10/20, so the two layers this file used to
-# hold declared-off (wire, structure-graph) are no longer blocked. Per
+# [context] block. Per
 # policy-defaults.toml's own composition rule (declaring ANY part of
 # [context] here wholesale-replaces the 5-layer default for this station),
-# the fix is to declare nothing and inherit the clean repo-wide default:
+# it declares nothing and inherits the repo-wide default:
 # all 4 harness-agnostic layers on, wire auto-resolved per harness.
 
 # model_tier_map must be last in this file (TOML table scoping).

@@ -60,7 +60,7 @@ and no hosted service.
 A coding agent knows a library as it was when its model was trained. Teams that work with libraries which change
 quickly write down what is true at the version they use, and their agents read it. Then someone upgrades the library.
 The notes still read as true, nothing says otherwise, and the next agent writes code against a version the repository
-no longer has.
+does not have.
 
 With pyforge-knowledge-packs, those notes become a knowledge pack: a folder in the form that coding agents already load as a skill,
 with a short card, dated snapshots, and a record in each snapshot of the versions it was verified against. The team
@@ -109,7 +109,7 @@ arrived.
 
 **What must a pack hold before the check accepts it?**
 
-More than a page of notes. A pack that is no longer a draft needs a card of at most 150 lines, at least one version
+More than a page of notes. A pack that is not a draft needs a card of at most 150 lines, at least one version
 named in the record of each snapshot with at least one of them held by the repository, and at least ten questions, each with its answer, the heading that answers it
 and the text a right answer holds. A lone snapshot under 300 lines does not get a pack of its own; it joins a pack
 for its family of tools. Until all that is there the pack is a draft: the check lists it and judges nothing of it.
@@ -117,7 +117,7 @@ So the first pack costs real work, and the four pages of the team quoted above b
 
 **What does a red check tell me, and what does it not?**
 
-A red check means one of two things. Either a version your repository holds no longer agrees with the version a pack
+A red check means one of two things. Either a version your repository holds differs from the version a pack
 was verified against, and the message says which. Or a pack breaks the standard: a question whose expected text is
 gone from its snapshot, for one. Red does not mean that the pack is wrong: the new version may have changed nothing
 the pack speaks of. A person, or an agent, reads what changed upstream and decides.

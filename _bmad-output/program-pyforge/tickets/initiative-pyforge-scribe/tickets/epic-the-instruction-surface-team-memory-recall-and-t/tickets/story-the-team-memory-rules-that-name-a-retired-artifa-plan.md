@@ -107,7 +107,7 @@ Not run here, by the brief: `pr-preflight`, `detectors-ci`, `docs-currency-check
 
 The kept list falls from 19 files to 7: `MEMORY.md`, `hubs/chain-planning.md`, `hubs/landing-ledger.md` and `hubs/project.md` (each for one line that carries a held or ruled record's description), and the three class 3 records `copy-tier-3-feeds-...`, `keep-chain-keys-...` and the D27 ruling, each with its reason. `KEPT_ROW_LIMIT` is 7 and a floor (10 hubs, 200 records) closes the vacuous pass; both close the two `deferred:` entries of Story 44.8's review.
 
-**Held as written (no edit):** the feed records above and, outside the kept list, `flip-the-story-to-done-before-asking-to-merge` and `feed-reports-intent-run-reports-fact`: the task `sprint-ledger-sync` and `scripts/promote_sprint_status.py` still exist at this tip, and the feed retires with marshal Stories 139.24 (gated on a bmad-loop release that adds a ticket mode) and 139.26. Tier C (20 records not edited, provisionally classed) and the 12 records that name a retired artifact only in a *Why* or a dated history sentence stay as written; each of them that has a baseline row carries a written reason. Both go to the two `deferred:` entries above.
+**Held as written (no edit):** the feed records above and, outside the kept list, `flip-the-story-to-done-before-asking-to-merge` and `feed-reports-intent-run-reports-fact`: the feed's sync task and its promote script still exist at this tip, and the feed retires with marshal Stories 139.24 (gated on a bmad-loop release that adds a ticket mode) and 139.26. Tier C (20 records not edited, provisionally classed) and the 12 records that name a retired artifact only in a *Why* or a dated history sentence stay as written; each of them that has a baseline row carries a written reason. Both go to the two `deferred:` entries above.
 
 **Phase 2 reads, and what each changed.**
 - `tickets.py add <epic folder>` on a scratch copy of a done epic (`epic-team-memory-capture-promotion`): accepted the entry (5 done, 1 planned), so the fix-forward rule's v7 form holds.
@@ -128,7 +128,7 @@ No capability text moves; no initiative ticket, memlog, Dream, ledger, `tickets.
 - Applied under operator ruling (cv), 'Pre-approve as classified (Recommended)'.
 - Decisions of the lead session (under the operator's standing word 'Pre-approve, keep final gate (Recommended)'; not
   the operator's words): tiers A and B are applied (26 records) and tier C goes to a deferral; the feed and ledger
-  records are held while `sprint-ledger-sync` and the promote script still exist; `spec-md-renders` and
+  records are held while the feed's sync task and the promote script still exist; `spec-md-renders` and
   `bmad-v7-is-not-installed` are archived; `upgrade-bmad-core` is rewritten in place; `scripts/memlog.py append` stays
   the v7 append route, so the follow-up re-reads tier C's two memlog records; the long slugs the CLI derived are kept.
   At integration (`675abd1716`) the review's first and third deferrals were fixed rather than deferred: two records

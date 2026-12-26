@@ -143,7 +143,7 @@ typed-count assert).
   113.7's `bmad-project-context` refresh.
 - Never write `_bmad/skf/config.yaml`; this story only reads it.
 - Never edit `pixi.toml` or `environment.yaml`.
-- Never hand-edit the initiative ticket (memlog event, then `bmad-agent-po`) or `sprint-status-ledger.yaml`; never run a bare
+- Never hand-edit the initiative ticket (memlog event, then `bmad-agent-po`) or a Story's status; never run a bare
   `spec_surface_check.py --write-baseline`.
 - Never reword Story 19.3's, 20.1's or 23.1's criteria in `tickets.toml`.
 
@@ -395,7 +395,7 @@ Carried, non-blocking:
 - The first review's PyYAML observation still stands. The parity module imports `yaml` at module level, and PyYAML is
   still declared neither in `feature.pyforge-scribe.dependencies` nor in the scribe `pyproject.toml`.
 - The ledger row `23-2-…` is still `backlog`. Promote it through the Tier-3 feed, then
-  `sprint-ledger-sync -- --project pyforge-scribe`, then `story-status-check`.
+  a hand sync, then `story-status-check`.
 
 ## Dev Notes
 

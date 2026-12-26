@@ -75,7 +75,7 @@ per-tool file, dangling memory path).
 - `.claude/memory/feedback/{a-pr-from-a-parallel-agent-…,coverage-gates-run-per-station-…,before-pushing-a-non-recipe-branch-…}.md` + `MEMORY.md` — three direct captures (`scribe capture --type feedback`).
 - `scripts/spec_surface_allowlist.txt` — `GEMINI.md` leaves the allowlist; `spec-pyforge-scribe` surface takes `GEMINI.md`, `.gemini/settings.json`, `.github/copilot-instructions.md`, the test.
 - `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` — 18 tests (the gate).
-- Chain: `docs/dreams/pyforge-scribe.md` (2026-09-19 entry), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/spec-pyforge-scribe/{.memlog.md,the initiative ticket}` (SCRIBE-CAP-27, constraint, surface), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md`, `tickets.toml` (Epic 19), `sprint-status-ledger.yaml`, `docs/foundry/capability-ledger.yaml`.
+- Chain: `docs/dreams/pyforge-scribe.md` (2026-09-19 entry), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/spec-pyforge-scribe/{.memlog.md,the initiative ticket}` (SCRIBE-CAP-27, constraint, surface), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md`, `tickets.toml` (Epic 19), `docs/foundry/capability-ledger.yaml`.
 
 ## Binding
 

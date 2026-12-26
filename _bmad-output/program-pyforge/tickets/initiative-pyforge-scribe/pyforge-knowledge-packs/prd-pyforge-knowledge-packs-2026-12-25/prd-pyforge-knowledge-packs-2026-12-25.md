@@ -402,7 +402,7 @@ each title is where the rule comes from; "proposed" means this document.
   product's standard accepts.*
 - **INV-14 — A gap is a person's, and a closed gap leaves** (this document's reading of the Dream's "only shrinks"):
   No command shall add or widen a known gap: a person writes one, at any time, with its reason and its date (ruling 27). The check shall fail
-  on a gap for a pin when the record or the repository no longer holds the version the gap names. A gap that names a
+  on a gap for a pin when the record or the repository does not hold the version the gap names. A gap that names a
   statement is listed and never judged (AD-10). *Check: no code path writes a gap row; a fixture whose gap has closed
   exits 1. A person may add a gap after first adoption too (ruling 27).*
 - **INV-15 — A draft is called a draft** (AD-10; the last sentence proposed): The check shall list a pack marked as a
@@ -915,7 +915,7 @@ detector and docs checks look for.
 | SCRIBE-CAP-49 and SCRIBE-REQ-35, one command lays a new pack | Stay. The one command is a task of the estate that calls the product's scaffold and then writes the pack's name into the estate's skill list. The other way is that the estate's skill check learns to read the product's registry; the rewrite of Story 54.1 chooses. Three clauses of the companion change: the script, the template folder, and the refusal of a name that does not end in `-knowledge`, which the estate may keep as a rule of its own task |
 | SCRIBE-CAP-50 and SCRIBE-REQ-37, a pack's questions with and without the pack | Stay. The estate runs the product's proof on the operator's ask and keeps the rows. The companion's rule for a session's tools stands (`E10`, line 3) |
 | DOCTOR-CAP-116 and DOCTOR-REQ-45, name each upstream release no pack has read | Stay. Doctor's source calls the installed product's watch and reports what it says, as advice. The companion's clause that scribe's registry names the upstream sources changes: the spine puts them in the pack (pyforge-knowledge-packs:AD-5) |
-| MARSHL-CAP-315 and MARSHL-REQ-271, `marshal seed` lays the knowledge-pack pattern | Both texts change, because both name four files the seed no longer lays. The seed names the product as a dependency that it verifies and never installs, and tells an adopter the product's first command |
+| MARSHL-CAP-315 and MARSHL-REQ-271, `marshal seed` lays the knowledge-pack pattern | Both texts change, because both name four files the seed does not lay. The seed names the product as a dependency that it verifies and never installs, and tells an adopter the product's first command |
 
 **Two more capabilities, whose companions name a tool the product now holds.** The brief of this document named
 five; the second check found these.
@@ -947,14 +947,14 @@ the registry arrives with the first pack, so 50.1 carries Kedro's rows and 50.2 
 None needs a hold of its own: 50.2 and 52.1 wait behind 50.1, and steward 181.2 behind 51.1, and both of those are
 held.
 
-- Scribe 50.2 proves its four packs with "the pack-standard test", the meta-test that is no longer written. Most of
+- Scribe 50.2 proves its four packs with "the pack-standard test", the meta-test that is not written. Most of
   that proof moves to the product's check. Two clauses do not: that `egm-knowledge` alone carries `compatibility`, and
   that no card names a harness as its only reader. They stay a test of the estate's. 50.2 also writes its four packs'
   rows of the registry. Its content move and its guard on the old folder do not change.
 - Scribe 52.1, recall from the packs, stays scribe's. It reads a card's `draft: true`, which the contract writes as
   `draft: "true"`, and it reads the pack's layout as the contract fixes it.
 - Steward 181.2 has the estate's refresh page name `knowledge-currency-check`, which stays the name of the estate's
-  task. Its lane clause rests on two things: the job that runs scribe's meta tests, which no longer hold the pack
+  task. Its lane clause rests on two things: the job that runs scribe's meta tests, which do not hold the pack
   standard, and the detectors workflow, which runs every repo-scope detector and so carries the check. Its probe
   reads the pack names from the estate's skill list.
 - Steward 181.1 makes the group of the estate's skill list that the row for SCRIBE-CAP-49 leans on. It needs no

@@ -628,7 +628,7 @@ Working table: `spec-intelligence-hub/vocabulary-map.md`.)*
 The whitepaper names **six** shared abstractions — Frames · Cogs · Ops ·
 Guards · Gates · Tracks — and tiers **Organizational Memory** separately, as
 Layer-1 infrastructure rather than a seventh peer. *(Corrected 2026-09-14: this
-paragraph, `spec-intelligence-hub/SPEC.md` and `vocabulary-map.md` had all
+paragraph, the `spec-intelligence-hub` Spec and `vocabulary-map.md` had all
 folded Organizational Memory into the list and called them seven. The
 cross-walk table below still carries its row — the mapping is right, only the
 count and the tiering were wrong — and none of this section's substantive
@@ -666,7 +666,7 @@ onto** this Lexicon; they **do not join** it.
 |---|---|
 | Epic | a capability grouping inside a Spec's decomposition, recorded in that station's `tickets.toml` |
 | Story | the numbered unit BMAD's chain produces from a Spec, tracked as an entry of that station's ticket tree, its status in its plan or its result file |
-| Sprint | a batch of Stories drawn for one `marshal factory loop` pass, tracked implicitly through that pass's own rows in the station's `sprint-status-ledger.yaml` — not a distinct artifact of its own |
+| Sprint | a batch of Stories drawn for one `marshal factory loop` pass, tracked implicitly through each of those Stories' own status, in its plan or its result file — not a distinct artifact of its own |
 | PRD | a decomposition artifact beside the Spec, in the station's initiative folder, produced only for product/platform scope |
 | Retrospective | the mechanism that re-forges a Skill once an effort closes (Lexicon noun 6's Rule 2: "a skill sharpened by one effort upgrades **every future wielder**") |
 
@@ -685,9 +685,9 @@ Three divergences, named in the open rather than left to infer:
    `realized`, because CAP-7's Guildhall half is still unbacked, long after
    its stories landed). None of the three stands in for either of the
    others.
-2. **Ledger `blocked` is Guild-only.** `sprint-status-ledger.yaml`'s
-   `blocked` key has no BMAD counterpart — it is this estate's own
-   mechanism for a Story an operator has deliberately halted, and only an
+2. **`blocked` is the operator's to lift.** `blocked` is a status of
+   BMAD's ticket store too; this estate's own rule on it is that a plan
+   reads `blocked` for a Story an operator has deliberately halted, and only an
    operator flips it back.
 3. **BMAD's `optional` is a correctly-reused term, not an invented one.** The
    story-ledger's `optional` value reuses BMAD's own retrospective lattice, used
@@ -972,7 +972,7 @@ herald broadcast slack,email --channel engineering-updates
   cross-walk-never-join, the Cogs/Smith collision, and the reverse walk (Charter · Guild ·
   Stations have no Hub counterpart) are all independent of how many abstractions upstream
   publishes. Two downstream artifacts inherited the same error and are corrected in the same pass:
-  `spec-intelligence-hub/SPEC.md` and its `vocabulary-map.md`. Found by the 2026-09-14 three-source
+  the `spec-intelligence-hub` Spec and its `vocabulary-map.md`. Found by the 2026-09-14 three-source
   reconciliation, which read the whitepaper directly rather than trusting our own restatement of
   it — the failure mode being that the count had been copied forward three times without anyone
   re-reading the source. Closes `DW-VOCAB-2026-09-14-1`.

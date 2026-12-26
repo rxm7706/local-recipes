@@ -61,7 +61,7 @@ deferred:
     location: .claude/skills/bmad-creative-agent-director/template.md:1
     severity: low
   - summary: >-
-      No automated check in this repo verifies that a `sprint-status-ledger.yaml` `done` value
+      No automated check in this repo verifies that a Story's `done` status
       or a `deferred-work-ledger.md` `resolution:` closure claim is actually backed by the
       artifact it cites -- a future single-story dispatch could mark a planning story "done"
       and close its DW entry on a false self-report (e.g. claiming N pages covered when fewer
@@ -208,7 +208,7 @@ map is of the CIS tooling and the deliverable's landing location:
     what `bmad-creative-agent-director` actually added (said only Carson+Maya; the package installs a full
     6-persona/4-workflow suite). Corrected to disclose full scope and cite the genuine Maya
     workflow-run artifact.
-  - `[low]` `[patch]` Blind Hunter / Edge Case Hunter: `sprint-status-ledger.yaml` marked
+  - `[low]` `[patch]` Blind Hunter / Edge Case Hunter: the tracked ledger marked
     `20-4-…: done` while the spec's own `status` was still `in-review`. Resolves as part of this
     pass's Finalize step (spec `status` → `done`), bringing both back into agreement.
   - `[medium]` `[patch]` Blind Hunter: the spec's own already-recorded deferred item (19-vs-21
@@ -261,7 +261,7 @@ un-generalized rules, missing edge-case states, and ledger-accuracy issues).
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/DESIGN.md` — corrected provenance header, split `report-artifact`/`live-scan-artifact` `kind`s, fixed 2 wrong cross-references, added `Ports` to 4 seed-gap pages, added a cross-cutting non-authoritative-badge rule, added `cve-watcher`↔`library-futures` cross-links, added `add-handoff`'s claim-marker note, clarified the `kind`-transition-arrow convention.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/EXPERIENCE.md` — corrected provenance header, added the same cross-cutting badge rule + `cve-watcher`↔`library-futures` nav rule, added failed/invalid-run states to `scan-project`/`env-inspect`, added `add-handoff`'s no-cached-run-yet state + claim-marker note, extended `adoption-stage`'s 0-package fallback, split `find-alternative`'s unknown-vs-no-alternative edge case, added `distribution-breakdown`'s onboarding tooltip, corrected the TEST-phase framing (persona walkthrough, not "out of scope").
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md` — corrected DW-D2-1's closure to disclose the full CIS install scope, cite the genuine workflow-run artifact, and cross-reference the 19-vs-21 re-verification deferred item for Story 20.5.
-- (Prior session's WIP commit, preserved as this run's baseline: `.claude/skills/bmad-cis-*` — the 10 CIS skill directories copied by `bmad-creative-agent-director`; `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/` — Carson's divergent-pass record; `sprint-status-ledger.yaml` — `20-4-…: done`.)
+- (Prior session's WIP commit, preserved as this run's baseline: `.claude/skills/bmad-cis-*` — the 10 CIS skill directories copied by `bmad-creative-agent-director`; `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/` — Carson's divergent-pass record; the tracked ledger — `20-4-…: done`.)
 
 **Review findings breakdown:** 16 patched (2 high, 11 medium, 3 low), 2 deferred (1 medium, 1
 low), 0 rejected, 0 intent_gap, 0 bad_spec.

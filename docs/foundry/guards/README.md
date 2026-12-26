@@ -26,6 +26,6 @@ missing, is genuinely upstream's last.
 ```bash
 pixi run -e pyforge-steward steward guards catalog
 pixi run -e pyforge-steward steward guards lacking
-pixi run -e pyforge-steward steward guards lacking --spec path/to/SPEC.md
+pixi run -e pyforge-steward steward guards lacking --spec path/to/initiative-pyforge-<station>.md
 pixi run -e pyforge-steward steward guards source-ground --text notes.md --repo .
 ```

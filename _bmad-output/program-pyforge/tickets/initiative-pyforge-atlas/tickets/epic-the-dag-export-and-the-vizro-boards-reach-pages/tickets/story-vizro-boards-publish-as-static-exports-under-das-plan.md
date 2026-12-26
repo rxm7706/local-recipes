@@ -196,7 +196,7 @@ consumer step generalized; no blocked row).
 - Do not import Dagster, `kedro-mcp`, `pyforge.steward` or `subprocess` under `src/pyforge/atlas`; do not import vizro or
   plotly outside `dashboard/`.
 - Do not change the 34-page inventory, DESIGN.md's controls, or `dashboard-dryrun`'s assertions; do not hand-edit
-  `sprint-status-ledger.yaml` or any initiative ticket.
+  a Story's status or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

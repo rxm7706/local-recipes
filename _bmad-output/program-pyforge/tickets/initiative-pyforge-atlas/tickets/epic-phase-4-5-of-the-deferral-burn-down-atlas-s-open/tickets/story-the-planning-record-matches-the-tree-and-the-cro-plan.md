@@ -94,7 +94,7 @@ medium and low deferrals fixed together, split by package area, at most about 30
 - **Station:** pyforge-atlas · **Story:** 27.4 · **Branch:** `dispatch/pyforge-atlas/27.4` · **Baseline:** `0d2ce6c4ce707990312a0e89cf9ebe4c693ca945`
 - **Delivered:** planning-record meta-tests (`test_planning_record.py`), steward adoption-register routing constraint test, `catalog-sources.md` Tier 2 fix, DESIGN.md §6 / scope reconciliation, epics `**Status:**` lines aligned to ledger, 15 DW-FU rows closed with Story 27.4 `resolution:` / `verified:` lines, `_bmad/custom/bmad-creative-agent-director.toml` placeholder step.
 - **Verification:** `pytest` meta/planning tests green; `kedro-test` and `kedro-catalog-check` green; `pixi run --frozen -e pyforge-guild lint-types` exit 0; `python scripts/spec_surface_reconcile.py` OK (no `--write-baseline`).
-- **Ledger:** `27-4-the-planning-record-matches-the-tree-and-owed-reviews-run` → `done` via Tier-3 feed + `sprint-ledger-sync`.
+- **Ledger:** `27-4-the-planning-record-matches-the-tree-and-owed-reviews-run` → `done` via Tier-3 feed + a hand sync.
 - **Land:** uncommitted in worktree — open PR with `maintenance` label when ready.
 
 ## Criteria (Story 27.4)

@@ -657,7 +657,7 @@ Written as far as is known today, so that no release starts unplanned. Each rele
   generation, or anything that changes when only a version in a version file moves.
 - **What it owns:** a file in the pages folder that carries the generator's first line is its own. `pages` rewrites it,
   and removes it when nothing produces it any more; every other file there it leaves. `--check` compares and writes
-  nothing: a page that differs, is missing, or is its own and no longer produced, is the finding `page-stale`.
+  nothing: a page that differs, is missing, or is its own and not produced, is the finding `page-stale`.
 - **Refusals:** `pages` without a `pages-folder`, or with one that leaves the repository's root.
 - **Test:** two runs compare equal; a fixture lock refresh changes nothing; a removed pack's pages go; a hand-written
   file stays.

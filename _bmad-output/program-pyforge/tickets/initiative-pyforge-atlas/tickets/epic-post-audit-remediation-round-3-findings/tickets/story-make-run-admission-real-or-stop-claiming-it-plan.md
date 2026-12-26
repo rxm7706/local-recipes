@@ -640,7 +640,7 @@ tests.
 - `tests/test_admission.py` — 13 new tests (98 total in the file, from 85); the dagster.yml
   and deadline-expiry tests rewritten from vacuous to mutation-verified; direct hook call
   sites updated to the narrowed signatures; three stale docstrings corrected.
-- `.../ARCHITECTURE-SPINE.md` + `.../spec-pyforge-atlas/SPEC.md` — AD-23's boundary list gains
+- `.../ARCHITECTURE-SPINE.md` + the `spec-pyforge-atlas` Spec — AD-23's boundary list gains
   the non-`Exception` runner-exit window and the lock-store-deletion hazard ("Three boundaries
   stand" → four).
 - `.../deferred-work-ledger.md` — `DW-AD23-2`'s "Two coupled residuals" corrected to four and
