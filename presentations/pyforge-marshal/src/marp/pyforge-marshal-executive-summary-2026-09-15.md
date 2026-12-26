@@ -63,7 +63,7 @@ A story enters as an approved spec and leaves as merged, verified code — or it
 
 **The hand that builds must not be the gate that judges it.**
 
-Marshal · bmad-loop + `bmad-build-auto` · PyForge Guild
+Marshal · `bmad-agent-dev` · PyForge Guild
 
 <!-- herald-ledger-band -->
 

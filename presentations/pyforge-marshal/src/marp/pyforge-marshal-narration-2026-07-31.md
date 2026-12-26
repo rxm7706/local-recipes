@@ -4,7 +4,7 @@
 
 ## Scene 01 — Cover
 
-One line: Marshal is the commanding operational authority of the PyForge Dream-to-Code factory — the BMAD-method orchestrator that turns a solidified Dream into validated code without vibe coding. It is a deterministic harness: it provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands the work and watches the fleet. The supervisor is the product.
+One line: Marshal is the commanding operational authority of the PyForge Dream-to-Code factory — the BMAD-method orchestrator that turns a solidified Dream into validated code without vibe coding. It is a deterministic harness: it provisions worktrees, dispatches and supervises story sessions, evaluates gates, lands the work and watches the fleet. The supervisor is the product.
 
 ## Scene 02 — Act I — The Commander
 
@@ -44,11 +44,11 @@ Two persona layers. The Guild are the factory’s stations, each with a persona 
 
 ## Scene 11 — One method, its modules
 
-The armory, official side. The BMAD method core and its BMM workflows are the substrate; around them sit the builder for custom agents and modules, the test architect, the creative-intelligence workflows and Skill Forge, which compiles each station’s skill. The autonomy layer is bmad-loop plus the build-auto skill, wrapped by Marshal.
+The armory, official side. The BMAD core tools and the method module are the substrate; around them sit the toolsmith that builds and measures skills, the test architect, the creative director and Skill Forge, which compiles each station’s skill. The autonomy layer is the dev agent in auto mode, launched and supervised by Marshal.
 
 ## Scene 12 — The wider armory — the bmad-suite
 
-The wider bmad-code-org stack, one conda install: the method, the engine, the builder, the test architect, the creative suite, Skill Forge, the utility and labs skills, the module template, the eval-quality reviewer measurement, Herald’s studio module and the dashboards. Each member’s wielding station and provisioning path is one register, and the generated estate catalog names every version.
+The wider bmad-code-org stack, one conda install: the method, the engine, the toolsmith, the test architect, the creative director, Skill Forge, the utility and labs skills, the module template, the eval-quality reviewer measurement, Herald’s studio module and the dashboards. Each member’s wielding station and provisioning path is one register, and the generated estate catalog names every version.
 
 ## Scene 13 — Act III — Running the line
 
@@ -60,7 +60,7 @@ Watch one story travel the line: the story and its plan decomposed from its capa
 
 ## Scene 15 — Three ways work flows
 
-Three flows. One story through the measured front door, factory dispatch. An epic through a loop home, factory spin. And the fleet drain — one story per station in flight, stations in parallel, chained in dependency order, gates still on. Autonomy changes who approves, never what is checked.
+Three flows. One story through the measured front door, factory dispatch. A station’s queue, factory dispatch with --stories, one story after another. And the fleet drain — one story per station in flight, stations in parallel, chained in dependency order, gates still on. Autonomy changes who approves, never what is checked.
 
 ## Scene 16 — Graduated autonomy
 
@@ -88,7 +88,7 @@ Three laws at every autonomy level: skills are the unit of execution; the harnes
 
 ## Scene 22 — Which verb, when
 
-The selection guide: init for a station’s line, preflight before every launch, homes to audit isolation, config to see why a value is what it is, factory dispatch for one story, factory spin for an epic, factory drain for the fleet, factory challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown to retire safely.
+The selection guide: init for a station’s line, preflight before every launch, homes to audit isolation, config to see why a value is what it is, factory dispatch for one story, factory dispatch with --stories for a station’s queue, factory drain for the fleet, factory challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown to retire safely.
 
 ## Scene 23 — Every run stays visible
 

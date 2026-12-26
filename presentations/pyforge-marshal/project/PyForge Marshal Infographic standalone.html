@@ -86,7 +86,7 @@ a, a:hover { color:var(--color-accent-700); }
     </div>
     <h1 style="font-family:var(--font-heading); font-weight:900; font-size:82px; line-height:.94; letter-spacing:-0.02em; margin:0;">PyForge Marshal</h1>
     <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-marshal <span data-fact="package_version">0.1.0</span> · module pyforge.marshal · console scripts <span data-fact="console_entry">marshal</span> and marshal-mcp · persona grammar pyforge marshal …</div>
-    <p style="max-width:1030px; font-size:20px; line-height:1.45; margin:20px 0 0; font-weight:500;">The factory line of the <b>Dream-to-Code</b> operating model. <b>Spec in &#8594; gated loop &#8594; validated code out.</b> Marshal turns a story backlog into merged, verified code through <span style="color:var(--color-accent-700); font-weight:700;">graduated autonomy</span> — human gates exactly where judgment matters, full speed everywhere else. It is a deterministic harness of <span data-fact="marshal_verbs">21</span> top-level verbs that provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands and drains the work of all <span data-fact="guild_stations">8</span> Guild stations, and hands the chain to a reviewer that reads it cold. <b>The supervisor is the product.</b> Every run visible. Every number on this page a ledger row.</p>
+    <p style="max-width:1030px; font-size:20px; line-height:1.45; margin:20px 0 0; font-weight:500;">The factory line of the <b>Dream-to-Code</b> operating model. <b>Spec in &#8594; gated loop &#8594; validated code out.</b> Marshal turns a story backlog into merged, verified code through <span style="color:var(--color-accent-700); font-weight:700;">graduated autonomy</span> — human gates exactly where judgment matters, full speed everywhere else. It is a deterministic harness of <span data-fact="marshal_verbs">21</span> top-level verbs that provisions worktrees, dispatches and supervises story sessions, evaluates gates, lands and drains the work of all <span data-fact="guild_stations">8</span> Guild stations, and hands the chain to a reviewer that reads it cold. <b>The supervisor is the product.</b> Every run visible. Every number on this page a ledger row.</p>
     <div style="display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;">
       <span class="tag tag-accent"><span data-fact="marshal_stories_done_total">614/624</span>&nbsp;stories · <span data-fact="marshal_epics_done_total">132/138</span>&nbsp;epics</span>
       <span class="tag tag-accent"><span data-fact="marshal_verbs">21</span>&nbsp;top-level verbs</span>
@@ -145,8 +145,8 @@ a, a:hover { color:var(--color-accent-700); }
       <div style="font-size:10px; letter-spacing:.08em; font-weight:800; margin-top:6px; color:var(--color-accent-700);">CAP-159 · CAP-166</div>
     </div>
     <div style="padding:14px 14px; border-right:1px solid var(--color-divider); background:#fbe4de;">
-      <div class="code" style="font-size:13.5px; font-weight:700; color:var(--color-accent-700);">factory spin</div>
-      <div style="font-size:12px; margin-top:4px; line-height:1.35;" class="muted">a supervised bmad-loop run · resume · attach · checkpoint</div>
+      <div class="code" style="font-size:13.5px; font-weight:700; color:var(--color-accent-700);">factory attach · resume</div>
+      <div style="font-size:12px; margin-top:4px; line-height:1.35;" class="muted">parked with the loop homes until a released bmad-loop reads the ticket tree</div>
       <div style="font-size:10px; letter-spacing:.08em; font-weight:800; margin-top:6px; color:var(--color-accent-700);">CAP-2</div>
     </div>
     <div style="padding:14px 14px; border-right:1px solid var(--color-divider); background:#fbe4de;">
@@ -209,7 +209,7 @@ a, a:hover { color:var(--color-accent-700); }
         <tr><td><b>Pitch</b></td><td>poster · decks · exec summary — every number a fact-ledger row</td><td>Herald</td><td><span class="code">presentations/&lt;slug&gt;/</span></td><td>nothing — the pitch is Herald's; Marshal only appears in it</td></tr>
         <tr class="hot"><td><b>Spec</b></td><td>the machine contract — the station's initiative ticket, its capability lines with machine-checkable success criteria</td><td><b>Marshal · BMAD</b></td><td><span class="code">_bmad-output/…/initiative-pyforge-&lt;station&gt;/</span></td><td>the gate binds to it; a story's scope check reads its frozen surfaces; the challenger reads it cold</td></tr>
         <tr class="hot"><td><b>Stories</b></td><td>epics + numbered stories, each a story file and a plan — the plan holds the story's only status</td><td><b>Marshal · BMAD</b></td><td><span class="code">tickets.toml</span> · <span class="code">story-&lt;slug&gt;-plan.md</span></td><td><span class="code">factory drain --plan</span> reads the ticket tree's order; a build ends at <span class="code">built</span>, landing marks each plan <span class="code">done</span></td></tr>
-        <tr class="hot"><td><b>Build</b></td><td>gated story sessions in isolated worktrees; a merge subject that names its project and story</td><td><b>Marshal · bmad-loop</b></td><td>loop homes · dispatch worktrees</td><td><span class="code">factory dispatch · spin · drain</span>; the supervisor watches from outside</td></tr>
+        <tr class="hot"><td><b>Build</b></td><td>gated story sessions in isolated worktrees; a merge subject that names its project and story</td><td><b>Marshal · BMAD</b></td><td>dispatch worktrees</td><td><span class="code">factory dispatch · drain</span>; the supervisor watches from outside</td></tr>
         <tr class="hot"><td><b>Land</b></td><td>PR opened, labelled, checked, merged, branch retired, plan marked done — as policy, not ritual</td><td><b>Marshal</b></td><td><span class="code">marshal land</span> · <span class="code">deploy land-story</span></td><td>the last mile lands itself (CAP-9); refusal mirrors teardown</td></tr>
         <tr><td><b>Realized</b></td><td>shipped + governed — surface manifests, detectors, the Dream's status</td><td>the whole Guild</td><td>surface manifests · <span class="code">spec-surface-check</span></td><td><span class="code">marshal check</span> routes the detector registry; Doctor judges</td></tr>
       </tbody>
@@ -351,7 +351,7 @@ a, a:hover { color:var(--color-accent-700); }
       <div style="padding:16px 16px; border-right:1px solid var(--color-divider);">
         <div style="font-family:var(--font-heading); font-weight:900; font-size:22px;">Amelia</div>
         <div style="font-size:13.5px; font-weight:700; margin-top:4px;">Dev</div>
-        <div style="font-size:12.5px; margin-top:4px; line-height:1.4;" class="muted">story execution, implementation — <span class="code">bmad-build</span> · <span class="code">bmad-build-auto</span></div>
+        <div style="font-size:12.5px; margin-top:4px; line-height:1.4;" class="muted">story execution, implementation — <span class="code">bmad-agent-dev</span></div>
       </div>
       <div style="padding:16px 16px;">
         <div style="font-family:var(--font-heading); font-weight:900; font-size:22px;">Murat</div>
@@ -384,7 +384,7 @@ a, a:hover { color:var(--color-accent-700); }
         <tr><td><b>dispatch</b></td><td>one story, one fresh worktree from <span class="code">origin/main</span>, one detached session — refused when the station already has a story in flight or the launch environment is unfit</td><td>Marshal, mechanically</td><td><span class="code">marshal factory dispatch &lt;slug&gt; &lt;story&gt;</span> · intent journaled before the session spins</td></tr>
         <tr><td><b>readiness</b></td><td>where a station opts in, the challenger asks whether the story's plan is ready before the dev session starts</td><td>a cold reviewer</td><td>the <span class="code">[challenge]</span> policy block · a report, never a gate</td></tr>
         <tr class="hot"><td><b>gate</b></td><td>the policy's gate mode — per-story approval PAUSES the run; the scope check names each offending path and the story that froze it</td><td>human / scope-check</td><td><span class="code">marshal gate evaluate</span> · a durable record of commands, exit codes and output</td></tr>
-        <tr><td><b>build</b></td><td>implementation in the isolated worktree; the model tier chosen by the story's declared difficulty; team-memory feedback injected before the pass starts</td><td>dev session (tiered)</td><td><span class="code">bmad-build-auto</span> · the shared codegraph index · the token-economy layers</td></tr>
+        <tr><td><b>build</b></td><td>implementation in the isolated worktree; the model tier chosen by the story's declared difficulty; team-memory feedback injected before the pass starts</td><td>dev session (tiered)</td><td><span class="code">bmad-agent-dev</span> · the shared codegraph index · the token-economy layers</td></tr>
         <tr><td><b>review</b></td><td>independent multi-lens hunt — adversarial · edge-case · verification-gap — weighted by the story's risk, the independent reviewer never skipped</td><td>review sessions</td><td>findings triaged into the story's plan; a follow-up review is carried into the deferred-work ledger</td></tr>
         <tr><td><b>verify</b></td><td>the station's verify commands, run again on the tree the merge would produce; a refusal goes back to the session that wrote the change for one fix turn</td><td>the supervisor, from facts</td><td>a session's self-report is input, never the verdict</td></tr>
         <tr class="hot"><td><b>land</b></td><td>PR opened or updated (never duplicated), labelled, its checks awaited — a red check refuses — merged, the plan marked <span class="code">done</span> on <span class="code">origin/main</span>, never on the shared checkout</td><td>Marshal, per policy</td><td><span class="code">marshal land</span> · <span class="code">deploy land-story</span></td></tr>
@@ -433,13 +433,13 @@ a, a:hover { color:var(--color-accent-700); }
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:16px;">
       <div class="card">
         <div class="kicker">Flow A · one story</div>
-        <p style="font-size:15px; line-height:1.5; margin:10px 0 0; font-weight:500;">The measured front door for a single story. One detached session in a fresh worktree, journaled and benchmarked; the harness owns verify and scope-check, the review checkpoints fire, and the landing can be held for the operator. A judgment-heavy story can instead be driven interactively with <span class="code">bmad-build</span> — the documented, unmeasured path.</p>
+        <p style="font-size:15px; line-height:1.5; margin:10px 0 0; font-weight:500;">The measured front door for a single story. One detached session in a fresh worktree, journaled and benchmarked; the harness owns verify and scope-check, the review checkpoints fire, and the landing can be held for the operator. A judgment-heavy story can instead be driven interactively with <span class="code">bmad-agent-dev</span> — the documented, unmeasured path.</p>
         <div class="code" style="font-size:12px; margin-top:12px; color:var(--color-accent-700);">marshal factory dispatch &lt;slug&gt; &lt;story&gt; --hold-landing</div>
       </div>
       <div class="card">
-        <div class="kicker">Flow B · an epic, loop-gated</div>
-        <p style="font-size:15px; line-height:1.5; margin:10px 0 0; font-weight:500;">The multi-story front door. A provisioned loop home runs bmad-loop over an epic: approve once per story or per epic; the loop drives dev → review → verify → merge; deferrals land in the deferred-work ledger, escalations pause the run and are resolved interactively with <span class="code">bmad-loop-resolve</span>. Stage-boundary pushes mean no finished work sits unpushed.</p>
-        <div class="code" style="font-size:12px; margin-top:12px; color:var(--color-accent-700);">marshal init &lt;slug&gt; → marshal factory spin &lt;slug&gt; --epic N</div>
+        <div class="kicker">Flow B · one station, in order</div>
+        <p style="font-size:15px; line-height:1.5; margin:10px 0 0; font-weight:500;">The multi-story front door. Name a station's stories in the order they must land and Marshal chains them: each starts in a fresh worktree once its predecessor's plan reads <span class="code">done</span>, and goes dev → review → verify → merge on its own. One story that is not eligible refuses the whole sequence before any worktree exists. Deferrals land in the deferred-work ledger, and each story branch is pushed before it is verified, so no finished work sits unpushed.</p>
+        <div class="code" style="font-size:12px; margin-top:12px; color:var(--color-accent-700);">marshal factory dispatch &lt;slug&gt; --stories K1,K2</div>
       </div>
       <div class="card hot">
         <div class="kicker">Flow C · the fleet drain</div>
@@ -447,7 +447,7 @@ a, a:hover { color:var(--color-accent-700); }
         <div class="code" style="font-size:12px; margin-top:12px; color:var(--color-accent-700);">marshal factory drain --mode drain_to_zero --plan</div>
       </div>
     </div>
-    <p style="font-size:15px; line-height:1.5; margin:16px 0 0;" class="muted">Both supervisors — the loop sidecar and the dispatch supervisor — publish run state and savings telemetry over one hop to the platform host, with the operator's bearer passed by reference (<span class="code">marshal login</span>), so a run is a fact the estate holds rather than a file one laptop holds.</p>
+    <p style="font-size:15px; line-height:1.5; margin:16px 0 0;" class="muted">The supervisor publishes run state and savings telemetry over one hop to the platform host, with the operator's bearer passed by reference (<span class="code">marshal login</span>), so a run is a fact the estate holds rather than a file one laptop holds.</p>
   </section>
 
   <!-- 08 · GRADUATED AUTONOMY -->
@@ -481,7 +481,7 @@ a, a:hover { color:var(--color-accent-700); }
       </div>
     </div>
     <div style="border-left:3px solid var(--color-accent); padding:10px 0 10px 18px; margin-top:16px;">
-      <p style="font-size:15px; line-height:1.5; margin:0; font-weight:500;"><b>L3 evidence, from the ticket trees:</b> Atlas <span data-fact="atlas_stories_done_total">177/183</span> · Warden <span data-fact="warden_stories_done_total">101/103</span> · Doctor <span data-fact="doctor_stories_done_total">244/250</span> · Mason <span data-fact="mason_stories_done_total">149/155</span> · Scribe <span data-fact="scribe_stories_done_total">101/106</span> stories through gated loops and dispatches · CRITICAL escalations resolved with <span class="code">bmad-loop-resolve</span> · Context-Gate escalations answered by a human · model tier chosen per story from its declared difficulty.</p>
+      <p style="font-size:15px; line-height:1.5; margin:0; font-weight:500;"><b>L3 evidence, from the ticket trees:</b> Atlas <span data-fact="atlas_stories_done_total">177/183</span> · Warden <span data-fact="warden_stories_done_total">101/103</span> · Doctor <span data-fact="doctor_stories_done_total">244/250</span> · Mason <span data-fact="mason_stories_done_total">149/155</span> · Scribe <span data-fact="scribe_stories_done_total">101/106</span> stories through gated sessions · CRITICAL and Context-Gate escalations answered by a human · model tier chosen per story from its declared difficulty.</p>
     </div>
     <svg viewBox="0 0 1128 210" style="width:100%; display:block; margin-top:18px;" xmlns="http://www.w3.org/2000/svg">
       <rect x="10" y="120" width="340" height="70" fill="#f3f2f2" stroke="#201e1d" stroke-width="2"/>
@@ -489,7 +489,7 @@ a, a:hover { color:var(--color-accent-700); }
       <text x="28" y="170" font-size="12" fill="#605d5d">a human gates every story</text>
       <rect x="394" y="75" width="340" height="70" fill="#f3f2f2" stroke="#201e1d" stroke-width="2"/>
       <text x="412" y="103" font-size="16" font-weight="800" fill="#201e1d">per-epic</text>
-      <text x="412" y="125" font-size="12" fill="#605d5d">one approval per epic; factory spin drives the rest</text>
+      <text x="412" y="125" font-size="12" fill="#605d5d">one approval per epic; the queue drives the rest</text>
       <rect x="778" y="30" width="340" height="70" fill="#fbe4de" stroke="#ec3013" stroke-width="2.5"/>
       <text x="796" y="58" font-size="16" font-weight="800" fill="#201e1d">unattended (gate_mode none)</text>
       <text x="796" y="80" font-size="12" fill="#605d5d">fleet drain — one story per station in flight</text>
@@ -506,12 +506,12 @@ a, a:hover { color:var(--color-accent-700); }
         <p style="font-size:15px; line-height:1.45; margin:10px 0 0;" class="muted">Parity checks, bring-ups, benchmarks, publishes, external PRs — events a human should witness. Features, not friction. An external PR is never a queued next step.</p>
       </div>
       <div class="card">
-        <div class="kicker">Build-auto</div>
+        <div class="kicker">Interactive</div>
         <div style="font-family:var(--font-heading); font-size:22px; font-weight:800; line-height:1.1; margin-top:8px;">Judgment-heavy</div>
         <p style="font-size:15px; line-height:1.45; margin:10px 0 0;" class="muted">Scaffolds and design-heavy stories driven with the dev skill — its mandatory review sub-agents intact, in a plain agent, never a fork.</p>
       </div>
       <div class="card">
-        <div class="kicker">Loop-gated</div>
+        <div class="kicker">Gated dispatch</div>
         <div style="font-family:var(--font-heading); font-size:22px; font-weight:800; line-height:1.1; margin-top:8px;">The bulk</div>
         <p style="font-size:15px; line-height:1.45; margin:10px 0 0;" class="muted">Per-story or per-epic approval — the workhorse mode behind the story counts above.</p>
       </div>
@@ -532,7 +532,7 @@ a, a:hover { color:var(--color-accent-700); }
       <tbody>
         <tr><td><b>Dream &amp; Pitch</b></td><td>Human · Herald</td><td>dated entries on each station's Dream in <span class="code">docs/dreams/</span>; posters, decks and exec summaries, each with a <span class="code">facts.yaml</span>, a refresh run and a currency check</td><td>every deck held current by the currency check, at every refresh</td></tr>
         <tr><td><b>Plan &amp; Spec</b></td><td>Marshal + BMAD team (Mary · John · Winston · Sally · Sofia)</td><td><span class="code">bmad-agent-po</span> writes the initiative ticket and its ticket tree; <span class="code">bmad-agent-pm</span> · <span class="code">bmad-agent-architect</span> the PRD and architecture; the challenger's mint and decompose stages</td><td>every NFR names the capabilities it bounds</td></tr>
-        <tr class="hot"><td><b>Build</b></td><td>Marshal + BMAD team (Amelia · Murat)</td><td><span class="code">bmad-loop</span> <span data-fact="bmad_loop_version">0.12.0</span> on BMAD core <span data-fact="bmad_core_version">7.2.1</span>; <b>the marshal CLI — <span data-fact="marshal_verbs">21</span> top-level verbs</b>; TEA test strategy; recall in the dev and review passes; the token-economy kit per home</td><td>attribution that cannot be forged, before the Track serves a second principal</td></tr>
+        <tr class="hot"><td><b>Build</b></td><td>Marshal + BMAD team (Amelia · Murat)</td><td><span class="code">bmad-agent-dev</span> on BMAD core <span data-fact="bmad_core_version">7.2.1</span>; <b>the marshal CLI — <span data-fact="marshal_verbs">21</span> top-level verbs</b>; TEA test strategy; recall in the dev and review passes; the token-economy kit per session</td><td>attribution that cannot be forged, before the Track serves a second principal</td></tr>
         <tr><td><b>Map dependencies</b></td><td>Atlas</td><td><span class="code">pyforge atlas run</span> — Kedro pipelines over DuckDB; trending discovery; Vizro boards — <b><span data-fact="atlas_stories_done_total">177/183</span></b></td><td>the station's open stories in its ticket tree</td></tr>
         <tr><td><b>Audit</b></td><td>Warden</td><td><span class="code">warden scan</span> — hygiene · security · license · currency, one lattice, hard CI gate — <b><span data-fact="warden_stories_done_total">101/103</span></b></td><td>the verdict artifact every gate reads, pinned to its revision</td></tr>
         <tr><td><b>Package &amp; Ship</b></td><td>Mason</td><td><span class="code">mason recipe build · package ship</span>; conda-forge-expert <span data-fact="cfe_skill_version">8.110.4</span> over <span data-fact="recipes_count">8075</span> recipes — <b><span data-fact="mason_stories_done_total">149/155</span></b></td><td>the station's open stories in its ticket tree</td></tr>
@@ -601,7 +601,7 @@ a, a:hover { color:var(--color-accent-700); }
         <div style="opacity:.55; margin-top:10px;"># gates as objects — CAP-3</div>
         <div style="font-size:15px;">marshal gate evaluate</div>
         <div style="opacity:.55; margin-top:10px;"># run — CAP-2 · CAP-159 · CAP-166</div>
-        <div style="font-size:15px;">marshal factory dispatch · spin · drain · resume · attach · checkpoint</div>
+        <div style="font-size:15px;">marshal factory dispatch · drain · dispatch-attach · dispatch-resume · checkpoint</div>
         <div style="opacity:.55; margin-top:10px;"># challenge — CAP-298: a cold review of one chain artifact</div>
         <div style="font-size:15px;">marshal factory challenge --stage readiness · challenge resolve</div>
         <div style="opacity:.55; margin-top:10px;"># land — CAP-4 · CAP-9: the last mile lands itself</div>
@@ -632,10 +632,10 @@ a, a:hover { color:var(--color-accent-700); }
       <text x="30" y="166" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#d7d3d3">never checked out twice</text>
       <rect x="330" y="20" width="230" height="66" fill="#fbe4de" stroke="#ec3013" stroke-width="2"/>
       <text x="348" y="48" font-size="15" font-weight="700" fill="#201e1d">loop home · atlas</text>
-      <text x="348" y="68" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#605d5d">worktree + branch + marker + kit</text>
+      <text x="348" y="68" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#605d5d">worktree + branch + kit</text>
       <rect x="330" y="117" width="230" height="66" fill="#fbe4de" stroke="#ec3013" stroke-width="2"/>
       <text x="348" y="145" font-size="15" font-weight="700" fill="#201e1d">loop home · warden</text>
-      <text x="348" y="165" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#605d5d">own HEAD · symlinks · .mcp.json</text>
+      <text x="348" y="165" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#605d5d">own HEAD · own kit · .mcp.json</text>
       <rect x="330" y="214" width="230" height="66" fill="#fbe4de" stroke="#ec3013" stroke-width="2"/>
       <text x="348" y="242" font-size="15" font-weight="700" fill="#201e1d">dispatch worktree · story</text>
       <text x="348" y="262" font-size="11.5" font-family="ui-monospace,Menlo,monospace" fill="#605d5d">fresh from origin/main · one story</text>
@@ -729,13 +729,13 @@ a, a:hover { color:var(--color-accent-700); }
     <table class="grid">
       <thead><tr><th>Package</th><th>Version</th><th>Role</th><th>What it is</th></tr></thead>
       <tbody>
-        <tr><td><span class="code"><b>bmad-method</b></span></td><td><span data-fact="bmad_core_version">7.2.1</span></td><td>the method core</td><td>core + BMM — planning · build · review · research · personas; the ticket tree, the retrospective. The installed skill files are the authority, catalogued in <span class="code">docs/reference/bmad-estate-llms-full.md</span></td></tr>
-        <tr><td><span class="code"><b>bmad-loop</b></span></td><td><span data-fact="bmad_loop_version">0.12.0</span></td><td>the engine</td><td>Unattended gated dev loops (run · resume · resolve · sweep). <b style="color:var(--color-accent-700);">Wrapped by Marshal, never absorbed</b> — the locked conda package, one harness seam, a declared supported range</td></tr>
+        <tr><td><span class="code"><b>bmad-method</b></span></td><td><span data-fact="bmad_core_version">7.2.1</span></td><td>the method core</td><td>the core tools and the method module — planning · build · review · research · personas; the ticket tree, the retrospective. The installed skill files are the authority, catalogued in <span class="code">docs/reference/bmad-estate-llms-full.md</span></td></tr>
+        <tr><td><span class="code"><b>bmad-loop</b></span></td><td><span data-fact="bmad_loop_version">0.12.0</span></td><td>the engine</td><td>Unattended gated dev loops (run · resume · resolve · sweep), parked until a release reads the ticket tree. <b style="color:var(--color-accent-700);">Wrapped by Marshal, never absorbed</b> — the locked conda package, one harness seam, a declared supported range</td></tr>
         <tr class="hot"><td><span class="code"><b>pyforge-marshal</b></span></td><td><span data-fact="package_version">0.1.0</span></td><td>the harness</td><td>This station — <span data-fact="marshal_verbs">21</span> top-level verbs and the <span class="code">marshal-mcp</span> tool server; its suite runs as an oracle off the monorepo</td></tr>
         <tr><td><span class="code"><b>conda-forge-expert</b></span></td><td><span data-fact="cfe_skill_version">8.110.4</span></td><td>Mason's craft</td><td>The recipe lifecycle skill — generate · validate · build · submit — with <span data-fact="groundtruth_mcp_tools">46</span> MCP tools and a gotcha catalog through G<span data-fact="groundtruth_gotcha_max">132</span>; every conda-forge effort ends with a retro that improves it</td></tr>
-        <tr><td><span class="code">bmad-builder</span> (BMB)</td><td class="muted">—</td><td>authoring</td><td>Custom agents, workflows and modules — agent-builder · workflow-builder · module-builder · eval-runner</td></tr>
+        <tr><td><span class="code">toolsmith</span></td><td class="muted">—</td><td>authoring</td><td>Skills built, reviewed and measured — <span class="code">bmad-toolsmith</span> · <span class="code">bmad-eval</span></td></tr>
         <tr><td><span class="code">test-architecture-enterprise</span> (TEA)</td><td class="muted">—</td><td>test strategy</td><td>Murat's workflows: risk-based test design, ATDD scaffolds, traceability, NFR audit, and the review lens</td></tr>
-        <tr><td><span class="code">creative-intelligence-suite</span> (CIS)</td><td class="muted">—</td><td>ideation</td><td>Brainstorming, design-thinking, innovation-strategy, storytelling and problem-solving workflows</td></tr>
+        <tr><td><span class="code">creative</span></td><td class="muted">—</td><td>ideation</td><td>Clio, the Creative Director (<span class="code">bmad-creative-agent-director</span>) — talks, stories, voice, visuals and hard problems</td></tr>
         <tr><td><span class="code">bmad-loop skills</span></td><td class="muted">—</td><td>the loop's own hands</td><td><span class="code">bmad-loop-resolve</span> for a CRITICAL escalation with a human present; <span class="code">bmad-loop-sweep</span> for the deferred-work ledger, automation-only</td></tr>
         <tr><td><span class="code">skill-forge</span> (SKF)</td><td class="muted">—</td><td>skill compilation</td><td>Compile domain knowledge into agent skills — brief · create · audit · update · export; each station's skill is compiled from its own package</td></tr>
         <tr><td><span class="code">pyforge-core</span> · <span class="code">pyforge-testing-kit</span></td><td class="muted">—</td><td>the shared floor</td><td>The primitives every station would otherwise rewrite — atomic write, verdict lattice, report envelope, station roster, exception root, landing evidence — as one leaf package; the testing kit beside it</td></tr>
@@ -755,7 +755,7 @@ a, a:hover { color:var(--color-accent-700); }
         <tr><td>Audit isolation across parallel lines</td><td><span class="code">marshal homes</span></td><td>every discovered loop home, its isolation verified</td></tr>
         <tr><td>See why a policy value is what it is</td><td><span class="code">marshal config --project &lt;slug&gt;</span></td><td>defaults → repo defaults → project policy → invocation flags, last wins; every key carries its winning layer</td></tr>
         <tr class="hot"><td>Ship one story with a paper trail</td><td><span class="code">marshal factory dispatch &lt;slug&gt; &lt;story&gt;</span></td><td>one fresh worktree, intent journaled before the session spins, verdict recorded, landing through the landing machinery</td></tr>
-        <tr><td>Ship an epic while you review elsewhere</td><td><span class="code">marshal factory spin &lt;slug&gt; --epic N</span></td><td>one approval, then the loop drives dev → review → verify → merge under the outside supervisor</td></tr>
+        <tr><td>Ship a station's stories in order while you review elsewhere</td><td><span class="code">marshal factory dispatch &lt;slug&gt; --stories K1,K2</span></td><td>each story starts when the one before it lands, dev → review → verify → merge under the outside supervisor</td></tr>
         <tr class="hot"><td>Run the fleet overnight</td><td><span class="code">marshal factory drain --mode drain_to_zero</span></td><td>one story per station in flight, review pass standing, ceilings enforced; stops with a named reason, never a silent defer</td></tr>
         <tr><td>Ask a stranger whether a spec makes sense</td><td><span class="code">marshal factory challenge --stage readiness</span></td><td>a fresh-context review of one artifact; a report, never a gate</td></tr>
         <tr><td>Evaluate the gate with no run in flight</td><td><span class="code">marshal gate evaluate</span></td><td>the same gate a run uses, as a standalone object for humans and CI — never mutates the tree</td></tr>
@@ -860,7 +860,7 @@ a, a:hover { color:var(--color-accent-700); }
       <div class="seam"><b>The station face</b><div><span class="code">POST /stations/marshal/mcp</span> on the platform host: the watch report, held-loop runs, and a gated start that runs one dispatch for an admin caller while its switch is on.</div></div>
       <div class="seam"><b>Machine-readable everything</b><div>one envelope per command, coded <span class="code">MRS-*</span> findings, one public contract file kept complete by a meta-test — the platform, the fleet view and CI consume without scraping.</div></div>
     </div>
-    <div style="border:2px solid var(--color-accent); background:#fbe4de; padding:16px 22px; margin-top:16px; font-size:14px; font-weight:600;">Shared Tier-2 writes serialize at the integration boundary. The parallel-agent rule is HARD: address a project by physical path, pass the active project per invocation, never move the shared switch — a dispatch carries its own scope, never the shared marker.</div>
+    <div style="border:2px solid var(--color-accent); background:#fbe4de; padding:16px 22px; margin-top:16px; font-size:14px; font-weight:600;">Shared Tier-2 writes serialize at the integration boundary. The parallel-agent rule is HARD: address a project by physical path, pass the active project per invocation, a dispatch carries its own scope.</div>
   </section>
 
   <!-- ACT VI -->

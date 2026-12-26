@@ -4,7 +4,7 @@
 
 ## Scene 01 — At a glance
 
-The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. A deterministic harness that provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands and drains the Guild's work, and hands the chain to a reviewer that reads it cold. The supervisor is the product; every number on the page is a ledger row.
+The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. A deterministic harness that provisions worktrees, dispatches and supervises story sessions, evaluates gates, lands and drains the Guild's work, and hands the chain to a reviewer that reads it cold. The supervisor is the product; every number on the page is a ledger row.
 
 ## Scene 02 — Act I: the problem and the model
 
@@ -44,7 +44,7 @@ One story down the line: the spec, the dispatch into a fresh worktree, an option
 
 ## Scene 11 — Three ways work flows
 
-One story through the measured front door, factory dispatch; an epic through a loop home, factory spin; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
+One story through the measured front door, factory dispatch; a station's queue through factory dispatch with --stories, one story after another; the fleet through factory drain, one story per station in flight. The supervisor publishes run state over one hop, so a run is a fact the estate holds.
 
 ## Scene 12 — Graduated autonomy
 
@@ -80,11 +80,11 @@ The operating model installs. Greenfield, seed init builds a Dream-first reposit
 
 ## Scene 20 — The stack Marshal drives
 
-The method core and its modules, the engine wrapped never absorbed, this harness, the conda-forge-expert craft, the builder, the test architect, the creative suite, the loop's own skills, Skill Forge and the shared floor — versions shown only where a ledger row derives them.
+The method core and its modules, the engine wrapped never absorbed, this harness, the conda-forge-expert craft, the toolsmith, the test architect, the creative director, the loop's own skills, Skill Forge and the shared floor — versions shown only where a ledger row derives them.
 
 ## Scene 21 — Which mode, which verb
 
-The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story, spin for an epic, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
+The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story or a station's queue, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
 
 ## Scene 22 — Escalation and the ledger
 
