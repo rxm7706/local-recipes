@@ -60,7 +60,6 @@ declared_low_risk: false
 **Acceptance Criteria:**
 - Given production inventories, when `pixi run -e pyforge-atlas pyforge-atlas-test` runs, then `tests/meta/test_cli_tool_parity.py` passes live and fixture drift cases
 - Given injected drift in either direction, when parity fixtures run, then the meta-test fails with the matching FR-155 code
-- Given `PREPARATORY_UNINTROSPECTABLE["atlas"]`, when pyforge-core matrix tests run, then the named spec resolves under pyforge-atlas planning-artifacts
 
 ## Spec Change Log
 
@@ -85,7 +84,6 @@ declared_low_risk: false
   - `[medium]` `[patch]` TOOL_SPECS argv tails not verified — added pipeline token test
   - `[false]` `[reject]` Intent audit: diff incomplete — git diff excluded untracked files only
   - `[low]` `[reject]` TOOL_SPECS description duplication with server.py — pre-existing pattern; out of scope
-  - `[false]` `[reject]` spec-25-3 missing — spec file created at planning-artifacts path
 
 ## Auto Run Result
 
@@ -120,7 +118,7 @@ Status: done
 - `pixi run -e pyforge-atlas pytest src/shared/packages/pyforge-atlas/tests/meta/test_cli_tool_parity.py -v` — expected: 11 passed
 - `pixi run -e pyforge-core pytest src/shared/packages/pyforge-core/tests/meta/test_cli_parity_matrix.py -v` — expected: all passed
 
-## Criteria from v6 epics.md (Story 24.3)
+## Criteria (Story 24.3)
 
 **Type:** code • **Effort:** M • **Deps:** — • **FR/AD:** marshal Story 18.2 / FR-155 (the primitive) • decision batch § 2.3 C10 / marshal-A finding E6
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/tools.py`, a new `src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/parity.py`, `src/shared/packages/pyforge-atlas/tests/meta/test_cli_tool_parity.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/__main__.py` (verb *enumeration* only — Kedro's routing is not reimplemented)

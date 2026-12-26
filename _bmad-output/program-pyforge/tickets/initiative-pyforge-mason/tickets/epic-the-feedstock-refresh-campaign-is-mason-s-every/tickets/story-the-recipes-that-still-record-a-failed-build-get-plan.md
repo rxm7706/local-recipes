@@ -11,27 +11,26 @@ flag-exempt: recipe-build
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
 deferred:
   - id: ibm-watsonx-orchestrate-core-sha-mismatch
     summary: "ibm-watsonx-orchestrate-core stays at 2.12.0, needs-review: refresh-wave recomputed 3a38ab17eed5380db21eafeb8cbaf37aa5e828e7e5be2055cffadd303bf3e092 for the 2.19.0 GitHub archive, and the feedstock declares ae99a16d5cf48005ad4ecb817d2d74fea1029e60c5cd66f044dd54bd04351deb. Read the feedstock's source before the bump; a mismatch is never overridden."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
     severity: low
   - id: refresh-wave-driver-gaps-track-a
     summary: "refresh_wave gaps left by the first tracked Track A run: no build log is kept, there is no render-only pre-check, and a ${{ name[0] }} URL is unrenderable. Each is a CFE script change and takes its own Story."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
     severity: medium
   - id: recipes-with-unconnected-patch-files
     summary: "reactpy, conda, apache-airflow-providers-google and grpc-cpp carry patch files their recipe.yaml never names. Story 25.19 found dataprofiler, gibr and datasketches in the same state, each losing source.patches in the identity-snapshot mirror. Read each patch against the feedstock and reconnect or delete it."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
     severity: medium
   - id: ydata-synthetic-renamed-upstream
     summary: "ydata-synthetic stays at 2.0.0 and its 2026-07 G95 record: PyPI no longer serves the sdist the recipe and the feedstock name, and 2.0.1 is a stub that renames the project to fg-data-synthetic and fails on import. Whether the recipe follows the rename is a maintainer decision."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
     severity: low
   - id: refreshed-recipes-optimizer-suggestions
     summary: "65 of the 93 refreshed recipes keep optimize_recipe suggestions beyond STD-002 (TEST-002, DEP-002, PIN-001, SEL-002, DEP-001, TEST-001, LIC-001), mirrored from their feedstocks. They are suggestions, not errors, and optimize exits 1 on them, so CAP-35's admitted-findings clause is not closed for these recipes."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
     severity: low
 declared_low_risk: false
 ---
@@ -175,7 +174,7 @@ A separate reviewer read the diff against this spec on 2026-11-05 and found two 
 - 2026-11-05: run, retro `v8.104.0`, read-back and independent review recorded.
 - 2026-11-05: the operator exempted `ydata-quality` from AC3 by name; marker taken, status `done`.
 
-## Criteria from v6 epics.md (Story 25.19)
+## Criteria (Story 25.19)
 
 As the maintainer of the feedstock refresh campaign,
 I want every in-scope recipe that still records a failed build rebuilt, and Track A run through the tracked driver,
@@ -185,7 +184,6 @@ So that MASON-CAP-35's `grep` over `cfe-local-build-status: failed` matches noth
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1); its spec records `flag-exempt: recipe-build`
 **Recipes:** every recipe in MASON-CAP-35's scope, both tracks, that records `cfe-local-build-status: failed`. Known on `main` at `836a2ee286`: 33 records dated 2026-10 outside Story 25.17's list, 20 of them `opentelemetry-*` recipes whose Story 25.10 run table says success and 13 others, at least 10 of them single-maintainer. The 446 records dated 2026-08 are not examined; at least 7 look co-maintained by their local `recipe-maintainers` lists, among them `bandit`, `culsans` and `pylint-django`. The story counts them from the atlas.
 **Surface:** `recipes/<name>/recipe.yaml` for each recipe rebuilt; the story spec's run record; the CFE retro surface (`.claude/skills/conda-forge-expert/CHANGELOG.md` and its version carriers)
-**Spec:** `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
 **Given** Story 25.17 rebuilt the recipes on its list, those 33 records remain, and Track A never ran through the tracked driver under MASON-CAP-35's terms: Story 25.1 ran on uncommitted `.cursor` scripts, Wave 0 repaired 78 recipes, and no tracked-driver report for Track A exists
 **When** each track's scope is re-counted live from the atlas through `packages.feedstock_name`, and Track A's scope with every in-scope `failed` record runs through `pixi run -e local-recipes refresh-wave <manifest> --apply --gates --build --rebuild --force --report-dir <dir>`, because without `--rebuild` an `already-current` recipe finishes with no build and keeps its record
 **Then** the build stamps come from the CFE tools, never by hand, the `report.json` ends every recipe in the ruled outcome set, and `grep -l 'cfe-local-build-status: failed'` over the scope matches none
@@ -193,6 +191,5 @@ So that MASON-CAP-35's `grep` over `cfe-local-build-status: failed` matches noth
 **Ruling (operator, 2026-11-05):** `ydata-quality` is exempt by name from the `grep`: its upstream stops below the floor, so no build can run, and its `failed` record stands.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3453 (Story 25.19's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

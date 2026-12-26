@@ -48,7 +48,7 @@ declared_low_risk: false
 ## Binding
 
 Parent Spec capability: `spec-pyforge-scribe SCRIBE-CAP-29`.
-Surface: `AGENTS.md` (Claude Code row), `CLAUDE.md` (guidelines collapsed to a pointer), `.claude/settings.json` (`customInstructions`), `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `scripts/claude_instruction_mode_check.py`, `pixi.toml` (`claude-instruction-mode-check`), `docs/how-to/configure-your-coding-agent.md` (new, via `bmad-os-diataxis`), `docs/reference/agent-memory-lifecycle.md`, `docs/MAP.md`, `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md` (§ 7 addendum).
+Surface: `AGENTS.md` (Claude Code row), `CLAUDE.md` (guidelines collapsed to a pointer), `.claude/settings.json` (`customInstructions`), `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `scripts/claude_instruction_mode_check.py`, `pixi.toml` (`claude-instruction-mode-check`), `docs/how-to/configure-your-coding-agent.md` (new, via `bmad-os-diataxis`), `docs/reference/agent-memory-lifecycle.md`, `docs/MAP.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md` (§ 7 addendum).
 Ledger key: `19-3-the-instruction-surface-is-version-aware-claude-code-s-built-in-agents-md-mod`.
 Hand-driven 2026-09-20 in the fleet PR with marshal 46.11.
 
@@ -62,7 +62,7 @@ Hand-driven 2026-09-20 in the fleet PR with marshal 46.11.
 
 ## Spec Change Log
 
-- 2026-11-01 — `epics.md` § Story 19.3's `Surface:` line amended in place to match this spec's Binding Surface: the `+`-joined script fragment is split so doctor's flag inventory resolves each path, `scripts/detectors.py` is named as unchanged (the `DETECTOR` marker registers the check), and `pixi.toml` plus the three docs this spec binds are added; no criterion, status or key moved (EGM audit SCR-D-C5, marshal Story 113.7; research `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md`).
+- 2026-11-01 — `tickets.toml` § Story 19.3's `Surface:` line amended in place to match this spec's Binding Surface: the `+`-joined script fragment is split so doctor's flag inventory resolves each path, `scripts/detectors.py` is named as unchanged (the `DETECTOR` marker registers the check), and `pixi.toml` plus the three docs this spec binds are added; no criterion, status or key moved (EGM audit SCR-D-C5, marshal Story 113.7; research `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md`).
 
 ## Review Triage Log
 
@@ -81,7 +81,7 @@ Hand-driven 2026-09-20 in the fleet PR with marshal 46.11.
 **Residual risks:** the mode lives in user settings, so a new machine reads unpinned until the operator runs the check and sets it (the how-to says how); dispatched sessions are unaffected.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-19.1 • **FR/AD:** `spec-pyforge-scribe` SCRIBE-CAP-29 (operator ask 2026-09-20 09:35Z) • sits beneath the closed Epic 19 (the epic key stays `done` — `ledger-regression`)
 **difficulty:** easy

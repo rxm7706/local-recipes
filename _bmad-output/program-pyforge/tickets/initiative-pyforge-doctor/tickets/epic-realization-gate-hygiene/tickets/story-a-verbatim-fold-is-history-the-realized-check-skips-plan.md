@@ -24,16 +24,11 @@ stale progress phrases fire under `status: realized` and block the realized flip
 note clears them, and rewording breaks the verbatim rule.
 
 **Approach:** Operator ruling 2026-12-19, "Exempt folded text (Recommended)" (dated entry on
-`docs/dreams/pyforge-doctor.md`). The progress and promissory gathers skip a body line only
-when its paragraph sits under a dated `(folded from X)` heading, `archive/docs/dreams/X.md`
-exists, and the paragraph equals one of that archive file's long paragraphs (the same
-`long_paragraphs` reader `fold-complete` uses). Own text is never skipped.
+`docs/dreams/pyforge-doctor.md`). Own text is never skipped.
 
 ## Boundaries & Constraints
 
 **Always:**
-- Reuse `one_chain.long_paragraphs` and the archive path `archive/docs/dreams/` so the
-  exemption matches `fold-complete`'s boundary, not a second definition.
 - Warn-only, read-only, fail-open: an unreadable archive file exempts nothing.
 
 **Ask first:** a change to the fold banner format or to the `(folded from X)` heading form.

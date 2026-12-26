@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
@@ -48,7 +47,7 @@ Type / Effort / Deps: chore / XS / none.
 - Keep `run_git` the one subprocess site for `git grep`; keep the exit-code space `{0, 2, 130}`.
 
 **Never:**
-- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit `SPEC.md`; never reimplement a Doctor source as a subprocess.
+- Never delete, skip or re-mark a test to meet a time; never narrow `doctor_paths` by hand (Story 98.1, rulings 2026-10-12); never hand-edit the initiative ticket; never reimplement a Doctor source as a subprocess.
 
 </intent-contract>
 
@@ -89,7 +88,7 @@ Summary: built in PR #2331 (2026-10-27): the `env PYTEST_XDIST_AUTO_NUM_WORKERS=
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 55.3)
+## Criteria (Story 55.3)
 
 As the operator whose pre-push preflight and PR CI wait on Doctor's lanes,
 I want the doctor suite takes its worker count from the caller, not its own cmd,
@@ -98,7 +97,6 @@ So that Doctor's verdicts arrive in seconds with nothing judged less.
 **Type:** chore • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (relay: the preflight hands each xdist lane its share; Story 71.6 made the suite xdist) — no doctor CAP; AD-1 (library, not subprocess), AD-2 (closed exit-code space), AD-5 (one narrow, typed subprocess site)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (`[feature.pyforge-doctor.tasks.pyforge-doctor-test]`: the `env PYTEST_XDIST_AUTO_NUM_WORKERS=4` prefix goes; description updated), `.github/workflows/pyforge-station-tests.yml` (`doctor-test` job env, if a pin is still wanted on the 4-vCPU runner), steward `tests/unit/test_preflight_workers.py` (reads the share)
-**Spec:** `planning-artifacts/specs/spec-55-3-the-doctor-suite-takes-its-worker-count-from-the-caller-not-its-own-cmd.md`
 **Given** `pyforge-doctor-test` hard-codes `env PYTEST_XDIST_AUTO_NUM_WORKERS=4` inside its cmd, so the preflight's per-lane share (`preflight_xdist.lane_xdist_worker_map`) is overridden locally and a 16-core laptop runs the 3881-test suite on four workers (487 s in a full preflight; 62 s on 2026-09-27)
 **When** the task is `pytest … -q -n auto --dist loadgroup --ignore=…/test_check_speed_budget.py && pytest …/test_check_speed_budget.py -q` with no env prefix, `-n auto` reads `PYTEST_XDIST_AUTO_NUM_WORKERS` from the caller (the preflight's share; CI's four cores; a laptop's sixteen), and the speed-budget test still runs alone afterwards
 **Then** `pyforge-doctor-test` passes on 16 workers locally, on the preflight's share inside `pr-preflight`, and on four in CI with the same collected count; the lane's journal seconds drop below 200 s in a full preflight

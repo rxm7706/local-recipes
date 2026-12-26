@@ -28,4 +28,3 @@ A readable Dream, a versioned station API, no self-call, CD by digest, one inter
 
 ## Notes
 
-- Converted from v6 `## Epic 43` (ledger key `epic-43`: done).

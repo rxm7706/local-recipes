@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -48,7 +47,7 @@ Type / Effort / Deps: chore / S / 117.2.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -92,7 +91,7 @@ Summary: built in the Wave 3 PR (2026-10-27). `pyforge-station-tests.yml`: the `
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.11)
+## Criteria (Story 117.11)
 
 As the operator whose every station job waits for the `changes` job before it starts,
 I want the `changes` step and every coverage-gate diff to read a shallow fetch of the PR's base sha instead of full history,
@@ -101,13 +100,12 @@ So that the gate costs under ten seconds and no job pays twenty seconds for a cl
 **Type:** chore • **Effort:** S • **Deps:** 117.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (amended 2026-10-27, later: sharded station jobs, shallow gates, the platform suite under xdist; extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-split, pytest-xdist and the Actions matrix are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (`changes`: `fetch-depth: 1` + `git fetch --depth=1 origin $BASE_SHA` from `github.event.pull_request.base.sha`, a two-dot diff; every station and gate job drops `fetch-depth: 0` the same way), `scripts/coverage_gates_ci.py` (`--base` accepts a sha the job fetched shallowly), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` (the twin's base resolution unchanged), steward `tests/meta/test_workflow_path_filters_match.py` and `tests/unit/test_preflight_ci.py`
-**Spec:** `planning-artifacts/specs/spec-117-11-the-changes-gate-and-the-gate-diffs-run-on-shallow-fetches-of-the-pr-base.md`
 **Given** `changes` takes 24–36 s (a `fetch-depth: 0` clone of a repository with 1,900 recipes is ~20 s of it) and every station job waits for it; thirteen jobs clone full history for a coverage diff that needs two commits
 **When** the `changes` step fetches the PR's base sha at depth one and diffs `$BASE_SHA HEAD` two-dot, and every station and gate job does the same for its coverage diff, with `push` events falling back to `HEAD~1` as today
 **Then** the `changes` job finishes in ≤ 10 s, every station job's checkout is ≤ 11 s, the set of outputs `changes` emits is byte-identical to the deep-clone run on the same PR (checked on three recorded heads), and the coverage verdicts are unchanged
 **And** `test_station_tests_trigger_map.py`'s `run_changes` harness drives the shallow script unchanged; `preflight_ci` keeps `refs/remotes/origin/main` as the local base
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8010, the archived Story 117.11's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (amended 2026-10-27, later: sharded station jobs, shallow gates, the platform suite under xdist; exten
+The entry covers `STEWRD-REQ-48` (FR-49).

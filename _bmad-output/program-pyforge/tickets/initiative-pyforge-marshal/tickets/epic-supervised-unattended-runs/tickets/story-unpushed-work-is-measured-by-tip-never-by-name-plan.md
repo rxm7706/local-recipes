@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As the operator, I want `unpushed-work-check` to compare tips rather than branch names, So that a branch whose remote copy is stale stops reporting as safe.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `3-10-unpushed-work-is-measured-by-tip-never-by-name`.
 Ledger status (do not edit the ledger): `done`.
@@ -25,7 +24,7 @@ Type / Effort / Deps: change / S / —.
 
 ### Living CAP citations
 
-- Cited from epics.md: FR-171
+- Cited from tickets.toml: FR-171
 
 ## Acceptance Criteria
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: change / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: change / S / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 3.10 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 3.10 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 3.10 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.10)
+## Criteria (Story 3.10)
 
 As the operator,
 I want `unpushed-work-check` to compare tips rather than branch names,
@@ -88,8 +87,8 @@ silent — the fix must not turn every branch into a finding
 `3f43f486c9` with the local branch 8 commits ahead reported clean under the name check, and
 reports under the tip check
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-21` (FR-171). Restored: `MARSHL-REQ-21` from `archive-v6/epics.md` line 890 (Story 3.10's `**FR/AD:**` line: `FR-171`).
+The entry covers `MARSHL-REQ-21` (FR-171).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-89`. Restored: `MARSHL-CAP-89` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-21`, which Story 3.10 covers.

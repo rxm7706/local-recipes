@@ -27,10 +27,9 @@ surface:
   - 'tests/scripts/test_solve_group_edge_check.py'
   - 'tests/scripts/test_pyforge_ci_is_stdlib_only.py'
   - 'tests/scripts/scripts-lib-test.txt'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-and-a-parity-check-and-an-edge-list-hold-it.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-the-environments-that-can-share-a-solve-do-with-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -54,7 +53,7 @@ Ledger key: `159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-an
 
 **Always:** the lock is rewritten once, in the same change as the manifest, with `environment.yaml` regenerated; the edge list is derived, never kept by hand.
 
-**Never:** lower a pin or add a hold to make the solve pass; open an upstream row (ruling 20: both stay drafted); hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** lower a pin or add a hold to make the solve pass; open an upstream row (ruling 20: both stay drafted); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -86,7 +85,7 @@ Ledger key: `159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-an
 - 2026-12-03, the independent review (a fresh read-only session): an unparseable lock, or one that is not a mapping, now exits 2 with a message instead of a traceback (2 red first); path-built `conda_source` entries are documented as not compared (no version in their locator, one source path).
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.5)
+## Criteria (Story 159.5)
 
 As an operator who wants one version of every shared library on every platform,
 I want the environments that can solve together in one solve-group, a lock-parity check, and a derived list of the environments left outside with their reasons,
@@ -101,6 +100,6 @@ So that what the type gate checks, what a station suite tests and what a dispatc
 **And** the lock is rewritten once, so every environment's CI cache misses once; atlas's chain dates forward for its two manifests; no pin is lowered and no hold is added; the stale `pyarrow-core` note is corrected by an addendum, never edited in place; the ledger row of STEWRD-CAP-189 is re-moded from `B-only` to `rebuild` (state `planned`, rule 10) in this change, since the check never revisits a `B-only` row
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-62` (FR-63). Restored on the evidence of `archive-v6/epics.md` line 11576, the archived Story 159.5's `**FR/AD:**` field: spec-pyforge-steward CAP-189; FR-63; works with spec-pyforge-steward CAP-151 and CAP-167, with fnd:CAP-12 and fnd:CAP-13; no AD moves
+The entry covers `STEWRD-REQ-62` (FR-63).

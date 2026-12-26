@@ -9,14 +9,13 @@ difficulty: heavy
 story: 122.2
 spec: pyforge-steward
 surface:
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md
   - src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py
   - src/shared/packages/pyforge-steward/README.md
 context:
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-unifying-strategy.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
 warnings: []
 deferred: []
@@ -35,7 +34,7 @@ declared_low_risk: false
 
 **Problem:** Decision D1 of 2026-11-10: the Spec is not a contract a second root can build against, because most of the public surface is written nowhere but the code.
 
-**Approach:** Write `contract.md` beside `SPEC.md` as hand-written tables (no generator) and a closed-world meta-test (`live_tree`, it reads the Spec folder) that diffs the parser, the source and the MCP face against it. Build after control-plane 121.2 (the `cutover` rows), Story 123.2 (`root_layout`, the public `sync` name) and Story 123.3 (estate plan's exit 3), so the test starts true.
+**Approach:** Write `contract.md` beside the initiative ticket as hand-written tables (no generator) and a closed-world meta-test (`live_tree`, it reads the Spec folder) that diffs the parser, the source and the MCP face against it. Build after control-plane 121.2 (the `cutover` rows), Story 123.2 (`root_layout`, the public `sync` name) and Story 123.3 (estate plan's exit 3), so the test starts true.
 
 Ledger key: `122-2-steward-s-public-contract-is-one-companion-and-a-test-fails-when-the-code-has-more`. Type / Effort / Deps: feature / L / S-121.2, S-122.1, S-123.2, S-123.3.
 
@@ -176,7 +175,7 @@ An independent review failed the first build. Each finding, and what this round 
    verify-deferred`'s child), the config's `.env` secrets (`steward deploy nic`) and the `PYFORGE_REPO_ROOT` and
    `PATH` that `steward shell-init` prints for the caller's shell; a name that is also a read stays a table row.
 
-## Criteria from v6 epics.md (Story 122.2)
+## Criteria (Story 122.2)
 
 As someone who rebuilds steward on a second root,
 I want every verb, flag, MCP tool, flag key, environment variable, exit code and entry point steward exposes written in one companion, `contract.md`, with a meta-test that fails when the code has one the contract lacks,
@@ -185,13 +184,12 @@ So that the public contract is read from the Spec, not reverse-engineered from s
 **Type:** feature • **Effort:** L • **Deps:** S-121.2, S-122.1, S-123.2, S-123.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-179 / FR-53 • no AD moves
 **Flag:** none (`type: feature`, `flag-exempt: detector-or-gate`: STEWRD-CAP-179 is itself a gate; a gated gate is a silent green)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md` (new), `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py` (new), `src/shared/packages/pyforge-steward/README.md`
-**Spec:** `planning-artifacts/specs/spec-122-2-steward-s-public-contract-is-one-companion-and-a-test-fails-when-the-code-has-more.md`
 **Given** the Spec names 9 of 30 `pyforge.steward.*` flag keys, no MCP tool, no environment variable and about half the verbs, `cutover` is specced only in the cutover Spec, six external modules import steward internals, and the package README names 6 duties
 **When** `contract.md` is written as hand-made tables (verbs and flags, retired verbs, the MCP face, flag keys, environment variables, exit codes, entry points, imported names, tree dependencies, estate-bound constants), each row naming its capability, and `test_public_contract.py` reads the parser, the source by AST, the MCP face by AST and the companion
 **Then** the contract test exits 0, and each family's check fires on a planted extra (at least seven `fires` tests); all 30 steward flag keys are rows; the MCP tools and targets and the three retired verbs are named; `estate plan`'s exit 3 and `root_layout`'s constants are rows; the README points at the contract and lists exit 3
 **And** steward's package half (without the trigger-map module until Story 124.2), the live-tree half and `lint-types` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-52` (FR-53). Restored on the evidence of `archive-v6/epics.md` line 9508, the archived Story 122.2's `**FR/AD:**` field: spec-pyforge-steward CAP-179 / FR-53 • no AD moves
+The entry covers `STEWRD-REQ-52` (FR-53).

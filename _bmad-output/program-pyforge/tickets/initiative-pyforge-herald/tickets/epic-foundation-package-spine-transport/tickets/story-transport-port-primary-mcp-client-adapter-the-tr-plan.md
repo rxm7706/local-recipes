@@ -108,8 +108,6 @@ OAuth credential, and record the live spike result as re-runnable, env-gated evi
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/interfaces.py:241-248` -- `@runtime_checkable Protocol` + frozen-dataclass seam precedent to mirror
 - `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py:134-146,235-263` -- `ForgeClient` port-with-injectable-adapter + `resolve_forge(env=...)` credential convention to copy
 - `src/shared/packages/pyforge-warden/tests/conftest.py:134-246` -- socket-deny harness precedent (herald gets a smaller marker-carved variant)
-- `_bmad-output/planning-artifacts/specs/spec-design-code-bridge/bridge-protocol.md` -- the 8-tool sequence + Modernist id `fbc1d6c8-b35f-4df6-9044-a64d2675427b` + pilot project ids
-- `_bmad-output/planning-artifacts/architecture/architecture-pyforge-herald-2026-07-25/ARCHITECTURE-SPINE.md` -- AD-3 (port), AD-4 (determinism), AD-6 (errors), Deferred § (the `mcp` placement question this story closes)
 - `pixi.toml:1166-1170` -- `[feature.pyforge-herald.dependencies]`, insertion point for `mcp`
 - `src/shared/packages/pyforge-herald/pixi.toml:27-29` -- `[package.run-dependencies]`, self-documented as the Story 1.2 insertion point
 - `docs/reference/library-llms-full.md:461` -- `mcp (>=1.28.1)` already catalogued, so adding it creates **no** `llms-full-check` drift (verified)
@@ -256,12 +254,7 @@ net +17), live spike **2 passed**, `ruff format --check` and `ruff check` clean.
 
 ## Design Notes
 
-**Spike outcome is already ground truth — do not re-derive it.** The primary path was proven
-live during planning (2026-07-25 ~13:55 UTC) with `mcp` 1.28.1 from a plain
-`.pixi/envs/local-recipes/bin/python` process: `initialize` returned
-`serverInfo(name='Claude Design', version='0.1.0')`, `list_tools` returned 23 tools including
-all 8 port tools, and `get_claude_design_prompt(design_system_id=Modernist)` returned a
-33,985-character prompt. **FR-21 holds; FR-22's fallback is not V1's default.**
+**FR-21 holds; FR-22's fallback is not V1's default.**
 
 **Connection recipe (verified):** POST `https://api.anthropic.com/v1/design/mcp` via
 `mcp.client.streamable_http.streamablehttp_client`, headers `Authorization: Bearer
@@ -307,13 +300,6 @@ translation is the adapter's job and must be asserted in tests.
 
 ### Spike finding (2026-07-25) — FR-21 PRIMARY PATH PROVEN
 
-**The pure-MCP-client primary transport works from a plain, non-interactive Python process.**
-Verified twice: first as a throwaway probe during planning, then as the shipped, re-runnable
-`tests/test_live_design_spike.py` (`2 passed`, live against `api.anthropic.com`). `initialize`
-answered `serverInfo(name='Claude Design', version='0.1.0')`, `list_tools` returned 23 tools
-including all 8 port tools, and `get_claude_design_prompt(design_system_id=<Modernist>)`
-returned a 33,985-character prompt — no Claude Code session, no agent harness, only the
-credential `/design-login` had already stored.
 
 Consequences, both recorded:
 - **FR-21 holds.** `McpTransport` is V1's shipped transport; Story 1.3's `AgentSdkTransport`
@@ -416,8 +402,6 @@ previous pass had recommended, against the patched code it had never seen.
   this pass**, deliberately: a re-lock was in flight out-of-band on `build/pyforge-herald-1-2`.
 - `ARCHITECTURE-SPINE.md` — the deferred `mcp`-placement question struck through and closed.
 - `docs/reference/library-llms-full.md` — § 11's "All in `local-recipes`" corrected for `mcp`.
-- `planning-artifacts/specs/spec-1-2-...md` — this spec promoted to the tracked tier per CLAUDE.md's
-  2026-07-25 durable-story-spec convention.
 
 **Review findings.** Two independent passes. First: 17 patched, 4 deferred, 12 rejected. This
 follow-up: 11 patched (5 medium, 6 low), 10 deferred, 10 rejected — including one reviewer claim
@@ -445,6 +429,6 @@ worktree at all (see the environment note above).
 4. `AuthError` subclasses `TransportError`, so Story 4.3 must catch it first or the watch loop will
    retry a 401 that `bridge-protocol.md` says must halt. Deferred and flagged for that story.
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 **Status:** done  ·  **Ledger key:** `1-2-transport-port-primary-mcp-client-adapter-the-transport-spike`

@@ -72,7 +72,6 @@ Status: done
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/kit.py` — `_carve_out_state` byte-slice fix
 - `src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py` — 1 new regression test
 - 7 station `marshal-policy.toml` files — both layers enabled
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — 28-32 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix, a unit regression test proven to fail pre-fix and pass post-fix, and live per-station verification for both layers; no separate review-loop pass for this story.
 
@@ -87,7 +86,7 @@ Status: done
 - `pixi run -e pyforge-marshal marshal preflight pyforge-marshal` (run twice) — expected: second run reports `already-present` for caveman-skill, no `MRS-PREFLIGHT-015`
 - `for p in pyforge-atlas pyforge-steward pyforge-warden pyforge-doctor pyforge-herald pyforge-mason pyforge-scribe; do pixi run -e pyforge-marshal marshal context refresh --project "$p" --epic 1 --format json; done` — expected: every result `mode: incremental`, zero findings
 
-## Criteria from v6 epics.md (Story 28.32)
+## Criteria (Story 28.32)
 
 As a marshal operator,
 I want `[context."derived-context"]` and `[context.output]` enabled for the other 7 stations, not just `pyforge-marshal`,
@@ -99,6 +98,6 @@ So that every station's dispatch sessions get the token savings both layers now 
 **And** `wire`/`structure-graph` stay exactly as they are for these stations — this story touches only the two proven-working layers
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-176`. Restored: `MARSHL-CAP-176` from `archive-v6/epics.md` line 4901 (Story 28.32's `**FR/AD:**` line: `token-economy CAP-3`).
+The entry covers `MARSHL-CAP-176`.

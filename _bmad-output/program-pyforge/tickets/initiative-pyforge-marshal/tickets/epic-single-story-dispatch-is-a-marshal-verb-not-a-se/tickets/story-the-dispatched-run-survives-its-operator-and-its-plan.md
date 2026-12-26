@@ -61,7 +61,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6219 passed**, 12 deselected.
 Finalize: chore commit on main after merge (ledger key `22-6-the-dispatched-run-survives-its-operator-and-its-journal-carries-the-timing-signal` → done).
 
-## Criteria from v6 epics.md (Story 22.6)
+## Criteria (Story 22.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-164)
 **Surface:** journal + attach/resume (AD-22/AD-25/AD-30 precedents), Epic 1's work-preservation discipline
@@ -73,6 +73,6 @@ recovery (the `changes.patch` analog); and the journal records per-story start/e
 baseline→final revisions — making dispatch the at-source producer of the effort signal
 Epic 23 renders (E23 consumes; neither depends on the other landing first).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-164` and `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-CAP-164` from `archive-v6/epics.md` line 3618 (Story 22.6's `**FR/AD:**` line: `spec-marshal-single-story-dispatch, CAP-6`); `MARSHL-REQ-193` from `archive-v6/epics.md` line 3618 (Story 22.6's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-CAP-164` and `MARSHL-REQ-193` (FR-193).

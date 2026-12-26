@@ -72,7 +72,7 @@ Risk Medium, concentrated in 42.1 (auth on a hot path), 42.4 (queue routing),
 - **Stories (new):** fourteen tracked specs `specs/spec-41-*.md`, `spec-42-*.md`,
   `spec-43-*.md`, each with intent, ACs, Always/Block-If/Never, tasks,
   verification, and the review ids it closes.
-- **Epics:** Epics 41–43 appended to `epics.md` before the currency notes.
+- **Epics:** Epics 41–43 appended to `tickets.toml` before the currency notes.
 - **SPEC:** `### Correct-course 2026-09-02 — red-team HIGH set` block appended to
   Constraints: one Always/Never pair per story. Intent and success clauses
   untouched.
@@ -96,7 +96,7 @@ order). Route to Product Owner / Developer.
 | Atlas | 41.2 writer declaration; 43.5 option (b) if chosen. |
 | Scribe | 41.3 driver assert-only path. |
 | Doctor | 43.1 hygiene finding; 42.3 consumer for `remedy.requested`. |
-| Developer agent (`bmad-build`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger via `sprint-ledger-sync`. |
+| Developer agent (`bmad-agent-dev`) | One story per session; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger via `sprint-ledger-sync`. |
 | Warden | PR gate as usual; no second verdict. |
 
 **Success criteria.** Each story's fail-without/pass-with test exists; per
@@ -108,7 +108,7 @@ may start.
 ## 6. Applied
 
 - `specs/spec-41-1 … 43-5` (fourteen files, `ready-for-dev`)
-- `epics.md` Epics 41–43
+- `tickets.toml` Epics 41–43
 - `sprint-status-ledger.yaml` (14 story keys, 3 epics, 3 retrospectives)
 - `initiative-pyforge-steward.md` Constraints block
 - `deferred-work-ledger.md` DW-RT-2026-09-02-1..9

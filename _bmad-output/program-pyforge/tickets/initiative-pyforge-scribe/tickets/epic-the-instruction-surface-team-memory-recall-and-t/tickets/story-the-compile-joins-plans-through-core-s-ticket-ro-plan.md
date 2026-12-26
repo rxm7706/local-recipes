@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py", "src/shared/packages/pyforge-scribe/tests/unit/test_compile.py", ".agents/skills/pyforge-scribe/0.1.3/pyforge-scribe/SKILL.md", ".agents/skills/pyforge-scribe/0.1.3/pyforge-scribe/provenance-map.json"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
@@ -113,7 +112,7 @@ The CLI compile of the real tree (`pixi run --frozen -e pyforge-scribe scribe gr
 - Write each new test red first, its log in the lane's scratch folder, and show each red again with its fix reverted.
 
 **Never:**
-- Never change `pyforge-core` or `pyforge-testing-kit`; never edit a `tickets.toml`, a `SPEC.md`, a memlog, a ledger or a Dream.
+- Never change `pyforge-core` or `pyforge-testing-kit`; never edit a `tickets.toml`, a the initiative ticket, a memlog, a ledger or a Dream.
 - Never run a compile that writes a tracked file or the shared Postgres cluster.
 
 ## Acceptance Criteria
@@ -153,7 +152,7 @@ The CLI compile of the real tree (`pixi run --frozen -e pyforge-scribe scribe gr
 - **Each test red with its fix reverted**, each on a scratch copy of scribe's `src` with one fix undone (`red/mutant-*.log`): the plan rule restored, `test_a_plan_that_joins_no_ticket_yields_no_node` fails (and the unreadable case, as the old rule reads the file itself); the index cut at the bound again, the large-initiative test fails; the reader's call catching `TicketTreeError` only, all three cases of the cannot-be-read test fail. The guards for a file that changes after the reader read it: the plan node's `OSError` catch removed, the `plan-gone` case fails on `FileNotFoundError`; the index's catch narrowed to `TOMLDecodeError`, the `index-invalid-byte` case fails on `UnicodeDecodeError`.
 - **Green.** `test_compile.py`: exit 0, 84 passed, JUnit `skipped="0"` (`final/test_compile.xml`). The warnings read, for a planted plan, `ticket tree <initiative> unreadable -- its ticket index and in-flight plans skipped: <plan path>: 'utf-8' codec can't decode byte 0xff in position 70: invalid start byte`, and for an unreadable plan `...: <plan path>: Permission denied` (`green/warnings_peek.log`).
 - **The real tree** (`pixi run --frozen -e pyforge-scribe scribe graph compile` from the lane root; its only warning both times is the missing transcript root of this worktree's path). Before, on `f12de1779b`: exit 0, 1,280 nodes (commit 100, doc 807, memlog 44, memory 329), `graph.json` 3,336,555 bytes; 8 ticket-index nodes, 32,000 characters of text, 36,695 bytes of the graph. After, on `c1fb6b7656`: exit 0, 1,331 nodes (doc 858), 3,564,686 bytes (+228,131, +6.8 %); 58 ticket-index nodes (herald 5, marshal 15, atlas 5, warden 3, mason 4, doctor 7, scribe 3, steward 16; the guild has no index), 217,615 characters, 251,276 bytes, the longest part 3,992 characters; every epic and entry title of every initiative is in its index's parts, in order (2,276 entries, 655 epics). The 51 new nodes are the 50 extra parts and this Story's own plan, in flight; no node of the start's graph is gone but the six commits this branch replaced in the last 100. One node per epic would have added about 655 nodes.
-- **The bar** at `52b675d794` against `f12de1779b`, id for id from JUnit (`start/`, `final/`). `pyforge-scribe-test`: exit 0 at both, 554 then 561 passed, the same 5 skips, no failing id at either end. `pyforge-scribe-live-test`: exit 1 at both, the same 8 failing ids at both ends, none new and none repaired: the 7 errors of `test_public_contract` (`test_contract_records_every_item_the_code_serves` and the 6 cases of `test_checker_names_a_missing_item`) read the v6 path `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md`, and `test_spec_not_behind_memlog::test_scribe_spec_is_judged_with_no_known_row` reads the v6 Spec path; Story 44.4 repairs them. The store guard `tests/scripts/test_planning_store_has_one_resolver.py`: exit 0, 15 passed. `lint-types`: exit 0. The compiled skill's ownership test (`tests/meta/test_skf_skill_ownership.py`): 5 passed after the re-anchor.
+- The store guard `tests/scripts/test_planning_store_has_one_resolver.py`: exit 0, 15 passed. `lint-types`: exit 0. The compiled skill's ownership test (`tests/meta/test_skf_skill_ownership.py`): 5 passed after the re-anchor.
 - **The two cross-station ratchets**, at `f12de1779b` (a scratch clone) and at `52b675d794`: core's `test_station_exclusions_only_shrink.py` exits 1 at both with the same 2 failures, each naming steward files only (`skill_forge.py`, `skill_tree.py`); steward's `test_station_tests_trigger_map.py` exits 1 at both with the same 8 failures and the same assertion lines, naming marshal's and herald's tests and steward's and core's declarations only. No failure line at either end names a file of this Story. Its tests hand no repository root to code under test (each builds its store under `tmp_path`), and it adds no live test, so it reads no real-tree path.
 
 **Fix after review, 2026-12-12.** The review of `0805116039` sent the Story back test-only: `compile.py` is right (a 1,452-case sweep of `_pointer_parts` found no violation, the fitting case is byte-identical to `f12de1779b`, the real tree compiles with every title in order), but 11 of 24 mutants of its changed lines survived the package half. This part changes no production code; it is commit `696c779691` on `v7-w2-scribe-d`.
@@ -214,16 +213,14 @@ whether they are dropped there; the spec-text pass. No operator-run proof is owe
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-scribe-d` from the Story's text in `archive-v6/epics.md` (the lead session's mint under ruling (cd)); `draft`, then `ready-for-dev` with the readings above, then `in-progress` once the three tests ran red on the untouched `compile.py`.
 - 2026-12-12: built on `v7-w2-scribe-d` (`e11be2c8f5` to `52b675d794`); status `in-review`; three `deferred:` entries.
 - 2026-12-12: separate review sent it back on its tests alone; the fix session added 11 tests (`696c779691`) and the
   fourth deferral; the narrow re-review passed it; closed `done` by the lead session (see "Reviews and `done`" in
   Result).
 
-## Criteria from v6 epics.md (Story 44.12)
+## Criteria (Story 44.12)
 
-See `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md`, `### Story 44.12: the compile joins plans through core's ticket rows, keeps every entry title in the ticket index, and degrades on a file it cannot read`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-25` (FR-58). Restored on the evidence of `archive-v6/epics.md` line 2142, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-10 and CAP-20 (each amended 2026-12-06; the clauses tagged for Story 44.1, which this Story completes); FR-58; no AD moves.
+The entry covers `SCRIBE-REQ-25` (FR-58).

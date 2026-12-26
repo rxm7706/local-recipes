@@ -1,16 +1,16 @@
 # Proof map — Warden
 
-Companion to `SPEC.md` (WARDEN-CAP-28, FR-45; Story 26.2 of the 2026-11-10 cutover readiness plan), beside `contract.md`.
+Companion to the initiative ticket (WARDEN-CAP-28, FR-45; Story 26.2 of the 2026-11-10 cutover readiness plan), beside `contract.md`.
 CHAIN-STANDARD § 2 (operator ruling 2026-11-01) says a success clause names the test that proves it; the second root
-rebuilds each capability with this repository's tests as its oracle. This file names, per capability `SPEC.md`
+rebuilds each capability with this repository's tests as its oracle. This file names, per capability the initiative ticket
 defines, the test modules that fail when its success clause is false, the lane they run in and the command that runs
 that lane. A clause no module proves is a row under *Gaps*, with its deferred-work ledger row; it is never a
-`SPEC.md` re-word and never a new product test here. When a re-derive writes these commands into `SPEC.md`'s success
+the initiative ticket re-word and never a new product test here. When a re-derive writes these commands into the initiative ticket's success
 clauses (DW-warden-cutover-2026-11-10-11), this file keeps the lanes and the gaps.
 
 The guard is `tests/meta/test_capability_proof_map.py` (live-tree lane). It reads only the table rows under the three
 headings below, *Lanes*, *Proof map* and *Gaps*, which must stay exact, and it fails when a capability
-`SPEC.md` defines has no row or a row names one `SPEC.md` does not define; when a cited module does not exist; when a
+the initiative ticket defines has no row or a row names one the initiative ticket does not define; when a cited module does not exist; when a
 row's lane is not the lane its module runs in, or its command is not that lane's command from *Lanes*; and when a
 *Gaps* row names no ledger id, or one with no `### <id>:` row in warden's `deferred-work-ledger.md`.
 

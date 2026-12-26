@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As a fleet operator, I want every `Satellite: Genesis Installer` header and separate-thing prose removed from the planning tree, So that the retirement is real in the documents, not only in the numbering.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `40-4-no-document-still-frames-it-as-a-separate-thing`.
 Ledger status (do not edit the ledger): `done`.
@@ -33,11 +32,11 @@ Type / Effort / Deps: docs / M / S-40.2.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: docs / M / S-40.2.
 
 ## Source
 
-Contract recovered from `epics.md` Story 40.4 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 40.4 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 40.4 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 40.4)
+## Criteria (Story 40.4)
 
 As a fleet operator,
 I want every `Satellite: Genesis Installer` header and separate-thing prose removed from
@@ -82,6 +81,6 @@ fixing that header plus three prose mentions **and six more live headers in
 `../../../initiative-pyforge-marshal.md`** — marshal's own kernel Spec, which the prior pass had never
 looked at
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-120`. Restored: `MARSHL-CAP-120` from `archive-v6/epics.md` line 5811 (Story 40.4's `**FR/AD:**` line: `spec-genesis-installer-name-retirement CAP-6`).
+The entry covers `MARSHL-CAP-120`.

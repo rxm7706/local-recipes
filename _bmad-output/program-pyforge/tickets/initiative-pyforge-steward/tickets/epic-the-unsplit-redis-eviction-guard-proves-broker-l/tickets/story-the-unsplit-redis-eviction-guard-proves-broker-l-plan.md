@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-shipped-becomes-in-effect/tickets/story-cap-11-in-effect-the-eviction-test-plan.md
   - src/platform/tests/test_redis_cache_eviction_broker_survival.py
   - scripts/platform-ci-local.sh
@@ -83,7 +82,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-unifying-strategy` UNIFY-CAP-11** (Queue and cache cannot evict each other). Story 49.5 exercised its
   success clause, "Filling the cache to its eviction limit provably loses no queued task", with the split test, and
   proved that test is not vacuous with the guard. This story makes the guard reliable. It changes no behaviour STEWRD-CAP-11
-  names, so it needs no new CAP and no `SPEC.md` change.
+  names, so it needs no new CAP and no the initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-11 (eviction guard flake). Operator ruling
   2026-10-11, verbatim label "Mint steward fix story (Recommended)": "Steward fix story: make the regression guard
@@ -164,7 +163,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-unifying-strategy` UNIFY-CAP-11 (Queue and cache cannot evict each other), the CAP
-  Story 49.5 bound. No CAP is minted, and no `SPEC.md` text changes.
+  Story 49.5 bound. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (eviction guard flake) entry.
 - Epic: Epic 92 (new). Epic 49, which shipped the guard, is `done`, so the fix opens its own epic. `epic-92` and
   `epic-92-retrospective` are minted with it.
@@ -226,7 +225,7 @@ Verification:
 
 Residual risk: bounded rounds make a false red vanishingly unlikely; spec documents worst-case local write volume if eviction never reaches broker keys.
 
-## Criteria from v6 epics.md (Story 92.1)
+## Criteria (Story 92.1)
 
 As the operator whose platform-touching landings were refused by a guard that fails about one run in eight,
 I want the unsplit-Redis guard to keep applying cache pressure, a bounded number of times, until it sees the broker lose state,
@@ -235,7 +234,6 @@ So that it passes on every run while still proving the split survival test is no
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-unifying-strategy` UNIFY-CAP-11 (Story 49.5; Story 40.2's split) • Dream 2026-10-11 (eviction guard flake) • operator ruling 2026-10-11 "Mint steward fix story (Recommended)"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/platform/tests/test_redis_cache_eviction_broker_survival.py` (the guard `test_unsplit_redis_loses_broker_state_under_cache_pressure` about :271-:303, a new bounded-rounds helper beside `_fill_cache_to_eviction` about :144-:175, and one new module constant)
-**Spec:** `planning-artifacts/specs/spec-92-1-the-unsplit-redis-eviction-guard-proves-broker-loss-on-every-run.md`
 **Given** `27af54f73b`, where the guard starts one `redis-server` at 4 MB with `allkeys-lru`, seeds a queued task, a stream entry and a PEL row, runs `_fill_cache_to_eviction` once (50 KB values until `evicted_keys` moves, then 50 more writes) and asserts the broker lost something. Warden 16.1's landing verification (run `pyforge-warden-20261011T180723612Z-6ef4d113`) failed `platform-ci-local -- --test` on it (MRS-GATE-015, "1 failed, 1224 passed, 14 skipped"), herald 37.1's failed the same way, and 8 of 60 runs of the guard alone failed with "unsplit redis must lose broker-side state under cache eviction; otherwise the split survival test would pass vacuously"
 **When** the guard runs
 **Then** after the 49.5 fill it writes turnover rounds (`2 * maxmemory // _FILL_VALUE_BYTES` fresh keys each, under a round-unique name), reads the broker after each and stops at the first round that shows loss, at most `_BROKER_LOSS_MAX_ROUNDS` (20); the shared instance stays `allkeys-lru`, and `broker_lost` keeps its four conditions and its message, which also names the rounds run and `evicted_keys` when it fails

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 93.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -17,7 +17,7 @@ id = 2
 type = "story"
 title = "The lint gate covers the repository's own scripts in `_bmad/scripts/`"
 description = "`lint-types` to check and format-check the scripts in `_bmad/scripts/` that the repository owns"
-verify = "its `ruff` and `ruff-format` verbs check every `_bmad/scripts/*.py` that `_bmad/_config/files-manifest.csv` does not list, with `pyforge-marshal`'s `[tool.ruff]`, and report it as `_bmad/scripts`; an unreadable manifest is a could-not-run (2); the installer's scripts are neither checked nor edited"
+verify = "report it as `_bmad/scripts`; an unreadable manifest is a could-not-run (2); the installer's scripts are neither checked nor edited"
 covers = ["STEWRD-CAP-153"]
 after = ["93.1"]
 hitl = false

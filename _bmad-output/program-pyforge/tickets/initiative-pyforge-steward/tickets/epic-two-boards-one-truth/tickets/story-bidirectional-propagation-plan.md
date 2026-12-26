@@ -10,7 +10,6 @@ review_loop_iteration: 0  # reset — contract re-issued 2026-08-10, this is a f
 followup_review_recommended: false
 context:
   - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-jira-github-projects-sync/SPEC.md'
   - '{project-root}/docs/intake/jira-github-projects-sync/jira-github-projects-sync-prd-and-architecture.md'
 warnings: ['oversized', 'contract-reissued-2026-08-10']
 ---
@@ -665,7 +664,7 @@ at the post-Pass-3 commit) was independently reviewed by Blind Hunter + Edge Cas
 ### 2026-08-10 — Review pass 5
 
 Cold-context review of the full story diff (baseline `c8503d9def...` — this run's harness
-re-invoked `bmad-dev-auto` for this already-`done` story from a fresh worktree unaware of the
+re-invoked `bmad-agent-dev` for this already-`done` story from a fresh worktree unaware of the
 prior run's unlanded branch; see the Auto Run Result session note above for how the already-
 reviewed commits were recovered and re-verified onto this branch before this pass ran).
 
@@ -1046,7 +1045,7 @@ credentials to exercise in this environment either way.
 
 ### 2026-08-10 — Session note: work recovered from an abandoned sibling run
 
-This story's harness re-invoked `bmad-dev-auto 8-1-bidirectional-propagation` as a fresh attempt
+This story's harness re-invoked `bmad-agent-dev 8-1-bidirectional-propagation` as a fresh attempt
 (`bmad-loop` run `20260810-011324-3763`, baseline `c8503d9def...`, `sprint-status-ledger.yaml`
 still read `backlog`) even though this exact spec already existed with `status: done`. Investigation
 found the completed, twice-reviewed implementation above was real but orphaned: it lived only on
@@ -1115,14 +1114,14 @@ pre-implementation baseline; every design/review artifact above (Design Notes, S
 Review Triage Log passes 1–6) is preserved as the record for whoever resolves this next.
 
 **Unblock path:** a genuine architecture decision on the reconcile loop-guard's change-detection
-mechanism — via `bmad-architecture` (or an equivalent operator/architect decision) against
+mechanism — via `bmad-agent-architect` (or an equivalent operator/architect decision) against
 `spec-jira-github-projects-sync/SPEC.md` and this story's own Design Notes — choosing among (or
-proposing an alternative to) the three options above, then re-invoke `bmad-dev-auto` with
+proposing an alternative to) the three options above, then re-invoke `bmad-agent-dev` with
 `8-1-bidirectional-propagation`; cherry-pick `f070b75daf`+`4527fc02f0` back in as the starting
 point (still fully valid — only the reconcile loop-guard mechanism itself is in question, not the
 config/client/CLI/test scaffolding around it) rather than re-deriving from scratch again.
 
-**Residual note for the harness:** this run's `sprint-status-ledger.yaml`/`sprint-status.yaml`
+**Residual note for the harness:** this run's `sprint-status-ledger.yaml`/`tickets.toml`
 still correctly read `backlog` for this story — no correction needed there. A future run
 re-invoking this exact story slug should read this file's `status: draft` frontmatter (and this
 section) before attempting another fresh implementation from scratch.
@@ -1212,7 +1211,7 @@ required undoing as much as reusing. This session instead started from the code 
 `main` (via PR #383) and rewrote its loop-guard mechanism directly against the re-issued
 contract, which proved simpler than reconciling three divergent historical branches.
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
 **FR/AD:** spec-pyforge-steward STEWRD-CAP-57 / FR-27 • **Effort:** L • **Deps:** the three open questions
 **Given** a status/assignee/link change on either board **Then** it reaches the other with

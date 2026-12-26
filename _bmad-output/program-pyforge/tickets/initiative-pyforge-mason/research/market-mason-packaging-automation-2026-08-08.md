@@ -10,7 +10,6 @@ stepsCompleted:
 inputDocuments:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/domain-packaging-automation-tooling-research-2026-07-25/domain-packaging-automation-tooling-research-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/technical-mason-cli-seam-research-2026-07-25/technical-mason-cli-seam-research-2026-07-25.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md (38 stories, revision 2)"
   - "docs/dreams/pyforge-mason.md (status: specified)"
   - "src/shared/packages/pyforge-mason/ (shipped Epic 1 slice, 495 LOC)"
   - ".claude/skills/conda-forge-expert/SKILL.md (v8.81.0)"
@@ -37,10 +36,8 @@ chain left dangling — with **live 2026 web evidence** this time (the 2026-07-2
 exhausted search budget and known primary URLs only).
 
 **Timing note.** Only 4/38 stories are shipped (Epic 1 S-1.1–S-1.4: scaffold, CLI shell, error
-taxonomy, output contract — 495 LOC in `src/shared/packages/pyforge-mason/src/pyforge/mason/`).
-Every competitive finding below therefore still has room to shape implementation, not just
-describe it. Findings are keyed to the story IDs in
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md` they should inform.
+taxonomy, output contract — 495 LOC in `src/shared/packages/pyforge-mason/src/pyforge/mason/`). Every
+competitive finding below therefore still has room to shape implementation, not just describe it.
 
 ---
 
@@ -386,7 +383,7 @@ Web (2026-08-08 WebSearch passes):
 - dual-build analogues: https://github.com/zuzukin/whl2conda · https://github.com/conda-incubator/hatch-conda-build
 - hermetic builders: https://discourse.nixos.org/t/uv2nix-build-develop-python-projects-using-uv-with-nix/58563 · https://github.com/nix-community/poetry2nix · https://github.com/bazel-contrib/rules_python
 
-Local: `epics.md` (r2), `docs/dreams/pyforge-mason.md`, `src/shared/packages/pyforge-mason/`
+Local: `tickets.toml` (r2), `docs/dreams/pyforge-mason.md`, `src/shared/packages/pyforge-mason/`
 (495 LOC shipped), root `pixi.toml` mason wiring, `.claude/skills/conda-forge-expert/SKILL.md`
 v8.81.0, ground-truth counts 2026-08-08: 67 canonical scripts / 60 public wrappers / 46 MCP
 tools (drifted from the July report's 66/57/46 — see the domain refresh addendum).

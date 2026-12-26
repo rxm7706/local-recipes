@@ -7,11 +7,9 @@ status: done
 authored: "spec-first, ahead of implementation (operator instruction 2026-08-09: seed -> Dream -> Spec -> code)"
 owner-dream: docs/dreams/pyforge-doctor.md
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md'
   - '{project-root}/scripts/detectors.py'
   - '{project-root}/.github/workflows/detectors.yml'
   - '{project-root}/scripts/spec_surface_allowlist.txt'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-regenerable-factory/SPEC.md'
 warnings:
   - 'BLOCKING PRECONDITION, found at spec time: deleting the shims as written would leave CI discovering ZERO detectors and exiting 0 — a structural false green. See "The precondition" below. Do not start the deletions until it is closed.'
 ---
@@ -140,19 +138,22 @@ judges is Marshal-governed.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `b8131a1df6` (2026-08-07, "docs: promote marshal Story 6.9 + steward Epic 4 story specs to tracked planning-artifacts"); also `5cf23f9d33` (2026-08-07, "marshal: sync sprint-status ledger — Story 6.9 done, Epic 6 fully closed (9/9)"); also `8bd05ca2e2` (2026-08-07, "marshal: fix Story 6.9 review finding (relative-path cwd-dependent resolvability)"). Ledger row `6-9-the-scripts-shims-retire: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-portability-proven/tickets/story-tool-surface-rendering-and-preflight-probe-added-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-a-ceiling-can-be-declared-machine-readably-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-the-declared-ceiling-is-one-command-away-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-asking-am-i-under-budget-never-lies-plan.md`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. Ledger row `6-9-the-scripts-shims-retire: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Files changed:**
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-portability-proven/tickets/story-tool-surface-rendering-and-preflight-probe-added-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-a-ceiling-can-be-declared-machine-readably-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-the-declared-ceiling-is-one-command-away-plan.md`,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-budget-declared-resource-ceilings/tickets/story-asking-am-i-under-budget-never-lies-plan.md`
+**Residual risks:** none recorded — no run record survived to carry them. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready-for-dev` → `done` (ledger row `6-9-the-scripts-shims-retire: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.9)
+## Criteria (Story 6.9)
 
 **Type:** change • **Effort:** S • **Deps:** S-6.4, S-6.5, S-6.7, S-6.8 • **FR/AD:** FR-15
 **Surface:** `scripts/`, `pixi.toml`, `scripts/spec_surface_allowlist.txt`, meta-tests
@@ -181,6 +182,6 @@ else would mark the hand-off
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 764: Story 6.9's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

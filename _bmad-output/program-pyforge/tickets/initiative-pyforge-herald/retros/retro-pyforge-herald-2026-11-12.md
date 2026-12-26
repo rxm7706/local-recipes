@@ -31,15 +31,10 @@ evidence:
   52.2 (`9c2eb215fe`, BUILD-4; gate fix `0a47b5a7c4`), 50.4 (`2bde9641e9`, BUILD-5), 51.2 (`a55b810efd`, BUILD-7b).
   Each build commit says the story passed an independent review and the wave gate. Story 50.2 is the story writing
   this document (BUILD-10).
-- **Stories not `done` in the feed** (`sprint_status.py detect-epic --epic <n>` on
-  `implementation-artifacts/sprint-status.yaml`, 2026-11-12): Epic 50: 50-1, 50-2, 50-3, 50-4; Epic 51: 51-1, 51-2;
-  Epic 52: 52-1, 52-2. The tracked ledger reads the same (3 `backlog`, 5 `blocked`; 152 of 160 stories done). Every
-  key is promoted by the change's CLOSE-LEDGERS job, after this retro.
-- **Evidence inventory.** Available: the epics and story specs (`planning-artifacts/epics.md` § Epic 50 to § Epic 52;
-  `planning-artifacts/specs/spec-50-*` to `spec-52-*`), the per-story commits, the story specs' review and gate
-  records (52.1 § Review findings rounds 1 and 2; 52.2 § Gate findings; 50.1, 50.3 and 50.4 § Spec Change Log), the
-  Spec memlog, the oracle tests and both suite halves run today. Missing: the build agents' session logs (not kept in
-  the tree), so process lessons come from the review and gate records the story specs carry, nothing else.
+- The tracked ledger reads the same (3 `backlog`, 5 `blocked`; 152 of 160 stories done). Every key is promoted by
+  the change's CLOSE-LEDGERS job, after this retro.
+- Missing: the build agents' session logs (not kept in the tree), so process lessons come from the review and gate
+  records the story specs carry, nothing else.
 
 ## Findings
 
@@ -51,24 +46,18 @@ next one.
 1. **The Spec ran without Constraints, Non-goals or Assumptions for 56 days, and no check noticed.** Source: `git log
    -S'## Non-goals'` on `initiative-pyforge-herald.md` names `4251c42229` (the 2026-09-17 fold) as the commit that
    dropped them; the memlog kept 11 constraint, 4 non-goal and 7 assumption entries; the cutover readiness audit of
-   2026-11-10 found it (MUST 3, which names the two places that still cite them: the Spec's "Consolidated
-   2026-08-02" note, line 96 then and 98 now, and spec-pyforge-herald:HERALD-CAP-30). The fold lost more than the three
-   sections, and none of the rest was a typed entry of herald's memlog, so a re-derive from that memlog could not
-   recover it. From herald's own `SPEC.md` at `4251c42229^`: the two station-level constraints and the two
+   2026-11-10 found it (MUST 3, which names the two places that still cite them: the Spec's "Consolidated 2026-08-02"
+   note, line 96 then and 98 now, and spec-pyforge-herald:HERALD-CAP-30). The fold lost more than the three sections,
+   and none of the rest was a typed entry of herald's memlog, so a re-derive from that memlog could not recover it.
+   From herald's own the initiative ticket at `4251c42229^`: the two station-level constraints and the two
    station-level non-goals the consolidation note calls unchanged ("both Constraints/two of the Non-goals below");
-   five more 2026-08-02 items of its Constraints and Non-goals (the constraints "Multi-surface readiness" and "No silent
-   shipping", the non-goals "Replacing Moment 1", "Implementing automation yet" and "Marketing proclamation"); and
-   `§ Residual dependencies (2026-09-09)`, the Guildhall dependency a memlog decision of 2026-09-09 orders rendered in
-   Assumptions. From the Specs it absorbed: `spec-design-sync-loop`'s assumption naming the design-system home
-   (`presentations/_design-systems/<name>/`), which spec-pyforge-herald:HERALD-CAP-30's success cites ("see Assumptions") and
-   which that Spec's archived memlog holds
-   (`archive/_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-design-sync-loop/.memlog.md:25`) but
-   herald's never did; and the SPEC text of all nine: the fold stubbed their `SPEC.md`, whose Constraints, Non-goals
-   and Assumptions at `4251c42229^` held 89 bullets, 54 of them carried by no typed entry of their own memlogs, and 6
-   prose paragraphs in the two pptx Specs. Beyond the Spec text, the archived memlogs of the Specs folded into herald
-   hold 60 constraint, non-goal and assumption entries besides those of the two Specs the 2026-08-02 consolidation
-   replayed: 26 in the nine Specs the 2026-09-17 fold absorbed (21 constraints, 5 assumptions) and 34 in spec-deckcraft
-   and spec-design-code-bridge (19 constraints, 9 non-goals, 6 assumptions). Two of them are in herald's memlog today
+   five more 2026-08-02 items of its Constraints and Non-goals (the constraints "Multi-surface readiness" and "No
+   silent shipping", the non-goals "Replacing Moment 1", "Implementing automation yet" and "Marketing proclamation");
+   and `§ Residual dependencies (2026-09-09)`, the Guildhall dependency a memlog decision of 2026-09-09 orders
+   rendered in Assumptions. Beyond the Spec text, the archived memlogs of the Specs folded into herald hold 60
+   constraint, non-goal and assumption entries besides those of the two Specs the 2026-08-02 consolidation replayed:
+   26 in the nine Specs the 2026-09-17 fold absorbed (21 constraints, 5 assumptions) and 34 in spec-deckcraft and
+   spec-design-code-bridge (19 constraints, 9 non-goals, 6 assumptions). Two of them are in herald's memlog today
    (design-code-bridge's Story 1.3 transport constraint, and the design-system home); 58 are not. Story 50.2's first
    build missed every one of these losses; its review found the design-system home (round 1), then the station-level
    entries and the dependency (round 2), then herald's five other pre-fold items and the nine Specs' stubbed SPEC text
@@ -76,16 +65,16 @@ next one.
    eight items retired by dated change entries (six typed entries, and "No silent shipping" and "Implementing
    automation yet", which had none); the four station-level entries, the Guildhall dependency and the design-system
    home restored by memlog entries of 2026-11-12, and on round 3 "Replacing Moment 1" and "Marketing proclamation"
-   restored and "Multi-surface readiness" narrowed past spec-pyforge-herald:HERALD-CAP-6, so every Constraints and Non-goals
-   bullet of herald's `SPEC.md` at `4251c42229^` is rendered or retired and the note's "below" and
-   spec-pyforge-herald:HERALD-CAP-30's "see Assumptions" resolve again. Not restored, and tracked by `DW-herald-50-2-2`
-   (medium): the nine absorbed Specs' 54 bullets and 6 paragraphs, and the 58 archived typed entries; recovering,
-   retiring or ruling out each one is a Spec pass that a Story of its own carries (action 6). *Prevention:* a
-   re-derive's self-validate pass names the five fields it found and resolves every "below" and "see <section>" the Spec
-   cites, as Story 50.2's round-2 and round-3 passes do; a detector that reds a station Spec missing one of the five
-   fields would have caught the fold the same day; and a fold that carries the folded Specs' typed memlog entries and
-   their untyped Constraints, Non-goals and Assumptions text, and the receiving Spec's untyped sections, into the
-   receiving memlog as typed entries would have kept all of it (action 3).
+   restored and "Multi-surface readiness" narrowed past spec-pyforge-herald:HERALD-CAP-6, so every Constraints and
+   Non-goals bullet of herald's the initiative ticket at `4251c42229^` is rendered or retired and the note's "below"
+   and spec-pyforge-herald:HERALD-CAP-30's "see Assumptions" resolve again. Not restored, and tracked by
+   `DW-herald-50-2-2` (medium): the nine absorbed Specs' 54 bullets and 6 paragraphs, and the 58 archived typed
+   entries; recovering, retiring or ruling out each one is a Spec pass that a Story of its own carries (action 6).
+   *Prevention:* a re-derive's self-validate pass names the five fields it found and resolves every "below" and "see
+   <section>" the Spec cites, as Story 50.2's round-2 and round-3 passes do; a detector that reds a station Spec
+   missing one of the five fields would have caught the fold the same day; and a fold that carries the folded Specs'
+   typed memlog entries and their untyped Constraints, Non-goals and Assumptions text, and the receiving Spec's
+   untyped sections, into the receiving memlog as typed entries would have kept all of it (action 3).
 2. **spec-pyforge-herald:HERALD-CAP-46 and spec-pyforge-herald:HERALD-CAP-62 say what Stories 50.3, 51.1 and 52.2 built.**
    Source: `test_public_contract.py` and `test_verify_claims_emit.py`, 47 passed on 2026-11-12; every check key
    spec-pyforge-herald:HERALD-CAP-46 names is a key `docs-site/scripts/verify_claims.py` has (Story 50.2 AC8);
@@ -97,7 +86,7 @@ next one.
    backends" non-goal was overtaken by spec-pyforge-herald:HERALD-CAP-40..HERALD-CAP-42 and spec-pyforge-herald:HERALD-CAP-57; the
    2026-10-14 snapshot assumption was superseded on 2026-11-01. *Instance:* fixed (retired, not rendered).
    *Prevention:* a capability retirement names the memlog entries that served it in the same change.
-4. **The Why's figures were 2026-09-09 figures, read as current.** Source: the pre-render SPEC.md (`cli.py` "1764
+4. **The Why's figures were 2026-09-09 figures, read as current.** Source: the pre-render the initiative ticket (`cli.py` "1764
    lines wiring 26 subparsers"; the live-backend contract `in-progress`); `wc -l` and the `add_parser` count on
    2026-11-12 give 1,950 and 30. *Instance:* fixed by Story 50.2, each figure dated. *Prevention:* a figure in a Spec
    carries its date.
@@ -193,10 +182,9 @@ next one.
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` key (read 2026-11-12), so there was nothing
-to follow through on by id. The prior retro, `retro-pyforge-herald-2026-10-11.md`, left three candidate fix stories as
-prose (§ *Candidate fix stories (not minted here)*: dispatch refusals and a mint-time binding check, all marshal's) and
-no tracked items; none is re-checked here.
+The prior retro, `retro-pyforge-herald-2026-10-11.md`, left three candidate fix stories as prose (§ *Candidate fix
+stories (not minted here)*: dispatch refusals and a mint-time binding check, all marshal's) and no tracked items; none
+is re-checked here.
 
 ## Action items
 
@@ -240,5 +228,5 @@ human may override to **accepted-with-open-items** once the keys are promoted; t
 - Phase 5's `sprint_status.py update` was not run: this change writes no Tier-3 feed or ledger outside its
   CLOSE-LEDGERS job, so `epic-50-retrospective`, `epic-51-retrospective` and `epic-52-retrospective` stay as they are
   and the action items above are recorded here only.
-- The document lives at `planning-artifacts/retros/retro-pyforge-herald-2026-11-12.md`, the path Story 50.2 names
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-12.md`, the path Story 50.2 names
   (the station's tracked retro home, which the chain-currency sweep reads), not the skill's default Tier-3 path.

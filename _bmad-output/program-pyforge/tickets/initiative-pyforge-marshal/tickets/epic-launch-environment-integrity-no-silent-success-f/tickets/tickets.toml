@@ -1,16 +1,4 @@
-# One [[entry]] per `### Story 34.M` of the archived v6 epics.md, in the order written.
-
-[[entry]]
-id = 1
-type = "story"
-title = "`factory spin` refuses a second launch against a live loop home"
-description = "the second call refuses before launching anything, naming the live run's id/pid, using the SAME `station_in_flight_conflict` check `factory dispatch` already applies — not a second, independently-drifting implementation"
-verify = "the second call refuses before launching anything, naming the live run's id/pid, using the SAME `station_in_flight_conflict` check `factory dispatch` already applies — not a second, independently-drifting implementation"
-covers = []
-after = []
-hitl = false
-risk = "low"
-v6_key = "34-1-factory-spin-refuses-a-second-launch-against-a-live-loop-home"
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 2

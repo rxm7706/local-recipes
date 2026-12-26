@@ -8,20 +8,7 @@ baseline_revision: 'e2a1fe04044bd28a4636cc6a295c9dce422a4a0f'
 review_loop_iteration: 0
 followup_review_recommended: false
 context: []
-deferred:
-  - summary: >-
-      sprint-status-ledger.yaml still reads `backlog` for this story's key even though
-      implementation, verification and review are complete.
-    evidence: |-
-      This workflow's own step files never touch sprint-status-ledger.yaml -- that sync is
-      owned by dedicated ledger-sync tooling run separately, not a hand-edit inside
-      bmad-build-auto. A stale `backlog` row left against a story whose spec already reads
-      `done` has previously caused indefinite redispatch in this repo (auto-memory:
-      "Merged story + backlog ledger row respawns forever").
-    location: >-
-      _bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml (key
-      23-1-the-account-is-enumerated-and-reconciled-against-the-registry)
-    severity: medium
+deferred: []
 declared_low_risk: false
 ---
 
@@ -55,7 +42,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-design-sync-loop CAP-1`.
 Surface: pyforge/herald/registry.py, state.py, cli.py (deck status account view); presentations/README.md; tests..
 Ledger key: `23-1-the-account-is-enumerated-and-reconciled-against-the-registry`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-1-the-account-is-enumerated-and-reconciled-against-the-registry.md`.
 
 ## Verification
 
@@ -116,7 +102,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** the named follow-up-review risk above (untested duplicate/malformed-entry handling in the two `list_projects` transport adapters); the deferred ledger-sync item.
 
-## Criteria from v6 epics.md (Story 23.1)
+## Criteria (Story 23.1)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.10 • **FR/AD:** `spec-design-sync-loop` CAP-1
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/registry.py` (exclusion + design-system entries), `.../herald/state.py`, `.../herald/cli.py` (`deck status` gains the account view), `presentations/README.md` (the registry's exclusion list), tests.

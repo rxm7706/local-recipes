@@ -1,10 +1,10 @@
-# One [[entry]] per `### Story 41.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Dead scaffolding is archived, never deleted"
-description = "dead test scaffolding, the hollow `sprint-status.yaml` stub and orphaned single files moved into a mirrored `archive/` path"
+description = "dead test scaffolding, the hollow `tickets.toml` stub and orphaned single files moved into a mirrored `archive/` path"
 verify = "`tests/`/`pytest.ini`/`playwright.config.ts` are absent"
 covers = ["MARSHL-CAP-67", "MARSHL-CAP-68", "MARSHL-CAP-71"]
 after = []

@@ -132,7 +132,6 @@ graph TD
 | --- | --- |
 | Packaging & namespace (warden-aligned, 2026-07-25) | Workspace member `src/shared/packages/pyforge-steward/` mirroring `pyforge-warden` (and `pyforge-atlas`, the second instance of this same convention): `pyforge.steward` namespace under `src/pyforge/steward/`, `hatchling` build backend, `[project.scripts] steward = "pyforge.steward.cli:main"`, dual artifacts (conda pkg via `pixi-build-python` wrapping the wheel + wheel/sdist via `python -m build`), a dedicated `[feature.pyforge-steward]` repo-root pixi block + lean `no-default-feature = true` `pyforge-steward` env + `pyforge-steward-build-conda`/`-build-dist`/`-test`/`-dogfood` tasks (verbatim task-name pattern from `pyforge-warden`'s own block). |
 | CLI shape | `argparse` (confirmed by reading `pyforge-warden`'s `cli.py` — PRD D5), a top-level `ArgumentParser` with `--version`, and one subparser per duty (`keys`, `deploy`, `provision`, `budget`); each duty's own verbs are its subparser's further subcommands or flags, mirroring `warden scan`'s single-subcommand-plus-flags shape rather than a deep multi-level tree (v1's command surface is small enough that lazy-loading/entry-point plugin machinery, per the technical-research report's general 2026 guidance, is not warranted yet — Deferred). |
-| Config file locations | Repo-root `.steward/` dotdir, **tracked** (not gitignored, not under `_bmad-output/`) — resolves PRD open questions 2 and 3. `.steward/budget.yaml` holds FR-16's declared ceiling(s); `.steward/keys-inventory.yaml` holds FR-5's credential inventory metadata (identity name, scope, provenance, last-rotated — **never a secret value**); age-encrypted secret payloads live as `.age` files co-located with what they protect, committed directly (age's own designed-for-git-storage model). This mirrors `.bmad-loop/policy.toml`'s existing precedent for repo-root operational config that must survive `bmad-switch` (BMAD-project-scoped `_bmad-output/` is the wrong home for a durable operational fact like a budget ceiling). |
 | Credential-inventory provenance (resolves PRD OQ1) | `steward keys list` entries carry a `provenance` field: `issued` (a `age` identity Steward itself minted) or `observed` (a pre-existing repo credential Steward's `keys audit` discovered but did not create, e.g. `GITHUB_TOKEN`, `JFROG_API_KEY`, the rotated `sk-ant` key). Both are listed for FR-4's drift-audit visibility; only `issued` entries are rotatable via `steward keys rotate` in v1 — an `observed` entry's rotation is external (§5 non-goal FR-6). |
 | Host-allowlist config source (resolves PRD OQ2) | HTTP host-scoping (AD-2) reads `_http.py`'s existing `resolve_*_urls`/`*_BASE_URL` table directly — no duplicate Steward-owned URL config. Non-HTTP credential scope (e.g., what an `age` identity is *for*) is metadata in `.steward/keys-inventory.yaml`, not a routing table. |
 | Exit codes | Fixed, documented enum per duty-invoking subcommand, sole-owned by `cli.py` (AD-8): `0` success, a dedicated SIGINT code, a dedicated internal-error code, and per-duty semantic codes (e.g. budget's not-configured/under/over triad, FR-18) — never the bare interpreter default `1`. |
@@ -175,7 +174,6 @@ src/shared/packages/pyforge-steward/       # pixi build workspace member, own [p
   scripts/
     dogfood_scan.py                        # steward auditing this repo's own credential surface (analogue of Warden's dogfood script)
 
-.steward/                                  # repo-root, tracked, survives bmad-switch (new)
   budget.yaml                              # FR-16 declared ceiling(s)
   keys-inventory.yaml                      # FR-5 credential inventory metadata (no secret values)
   *.age                                    # FR-2 at-rest encrypted secret payloads
@@ -211,7 +209,7 @@ Deployment & environments (the operational envelope this altitude owns):
 No human elicitation occurred (headless/express run, per the calling task's directive). Resolutions:
 
 1. **Paradigm, the four-duty split, and the wrap-don't-reimplement doctrine are `[ADOPTED]`**, not invented — the PRD and both research reports already settled them; this spine ratifies and fixes the divergence points (the `Duty` protocol shape, the exit-code ownership rule, the config-file locations).
-2. **Altitude = feature**: the spine keeps the PRD's five epic groupings (A–E) coherent; per-story detail belongs to `bmad-create-epics-and-stories`.
+2. **Altitude = feature**: the spine keeps the PRD's five epic groupings (A–E) coherent; per-story detail belongs to `bmad-agent-po`.
 3. **PRD open questions 1-3 resolved here** (Consistency Conventions table: provenance field, host-allowlist source, `.steward/` location) — see the memlog for the reasoning trail.
 4. **`age` version range is Deferred, not pinned** — unlike Warden's `deptry`/`osv-scanner` range pins (each backed by in-repo output-schema evidence this architecture run doesn't yet have for `age`), Steward's `keys` epic should gather that evidence and land the pin per Warden's own NFR-C1 precedent (range, not exact-pin).
 5. **CLI framework (PRD D5, argparse) is verified fact**, re-confirmed here by directly reading `pyforge-warden`'s `cli.py` — not re-litigated.
@@ -240,8 +238,6 @@ No human elicitation occurred (headless/express run, per the calling task's dire
 > so a renumber could only put wrong-but-valid pointers into a graph with none.
 >
 > Original frontmatter — status: final, altitude: feature, updated: 2026-09-05.
-
-
 
 
 ### Design Paradigm
@@ -591,7 +587,7 @@ flowchart LR
 | Django 5.2.17 pin | Operator-owned feedstock bump; not a live exposure | After `django-feedstock` `5.x` publishes 5.2.17 |
 | OpenFeature / Liquibase / cachebox 5.x recipes | Operator took all packaging | Packages appear on the channel the platform env consumes |
 | Scribe dual-driver internals | Port already exists; backing store is PostgreSQL | Story for STEWRD-CAP-14; no cross-station invariant beyond parent canopy:AD-1 |
-| Ledger shape for reopening 11.1 / 11.2 | `bmad-correct-course`, not this spine | Phase 5 steward run |
+| Ledger shape for reopening 11.1 / 11.2 | `bmad-agent-po`, not this spine | Phase 5 steward run |
 | Keycloak Token Exchange / `RESOURCE_INDICATORS` | RFC-8707 flag is experimental; audience mapper is the documented interim | First CAP-6 client story that mints delegated tokens (BS-3) |
 | Additional CloudEvents extension attributes beyond `pyforgeloopdepth`, `spec_id`, git sha, SBOM purl, optional work-item id | Stream, DLQ, ceiling, `dataschema`, and Q4 identity fields are bound (canopy:AD-8 + operating-model Q4) | First producer that needs a *further* extension |
 | Supervisor ingest wire from bmad-loop | Topology is bound; Marshal hook details are station-local | Marshal + STEWRD-CAP-17 story |
@@ -613,8 +609,6 @@ flowchart LR
 > so a renumber could only put wrong-but-valid pointers into a graph with none.
 >
 > Original frontmatter — status: draft, altitude: feature, updated: 2026-09-04.
-
-
 
 
 > **Solutioning iteration 5 (2026-11-10).** Iteration 1 was revised after the reviewer gate; iteration 2 made the cutover a flag with a regenerable plan; iteration 3 made it regenerative: Dreams and memlogs seed foundry; iteration 4 closed the last two open questions: foundry is private, and CI evidence is a real run (fnd:AD-14, fnd:AD-23). Iteration 5 applies the operator's rulings of 2026-11-10 (Story 120.1): A writes every Dream, Frame, Spec and the capability ledger until the flip (fnd:AD-24); the generated capability ledger is the plan's one layer (fnd:AD-2, fnd:AD-25); the packages fold, the replay and the file manifest retire (fnd:AD-6, fnd:AD-7, fnd:AD-12, fnd:AD-13 and fnd:AD-15 retired); Launch is one story B lands on itself (fnd:AD-26). Drafted on the
@@ -781,19 +775,19 @@ flowchart LR
 
 - **Binds:** fnd:CUTOVR-CAP-2..fnd:CUTOVR-CAP-5, fnd:CUTOVR-CAP-9, fnd:CUTOVR-CAP-11; Story 44.14, Epic 54 and every `rebuild` row
 - **Prevents:** a foundry mirror that silently falls behind the evolving repo; a rebuild that is a rewrite by another name; a file copy dressed as a capability
-- **Rule:** A `rebuild` capability is realized as a regeneration drill in foundry: its Dream and memlog (`archive/**/.memlog.md` included, no backfill) → `bmad-spec` re-derives the Spec → `bmad-architecture` inherits the parent invariants → epics and stories → `bmad-build` drained by Marshal under a `steward budget` ceiling, with A-side code at the pinned SHA visible only as reference. The row reaches `verified-in-foundry` only through fnd:AD-21. No capability is copied: `steward cutover apply` is retired (2026-11-10).
+- The row reaches `verified-in-foundry` only through fnd:AD-21. No capability is copied: `steward cutover apply` is retired (2026-11-10).
 
 #### fnd:AD-19 — Native estate on stock Windows; host and supervisor remote `[ADOPTED]`
 
 - **Binds:** fnd:CUTOVR-CAP-1, fnd:CUTOVR-CAP-2, fnd:CUTOVR-CAP-3; Story 44.11
 - **Prevents:** symlinks that check out as text files; Developer Mode or WSL as a prerequisite; paths past 260 characters; shell-only tasks that break outside POSIX
-- **Rule:** No symlink is tracked in git. A link step (`steward links` — name a 44.11 task) generates every runtime link per machine: symlinks on Linux and macOS, directory junctions via `_winapi.CreateJunction` on Windows (no privilege needed); the same helper serves `bmad-switch` and the adapters. A doctor preflight fails loud when a link is missing or is a text file, and when the deepest tracked path from the clone root exceeds the Windows limit (long-path registry settings are never assumed). No pixi task depends on `bash -c`, `sed`, `grep`, `awk`, `find` or `tee`; Python replaces them, `m2-*` conda tools are the fallback. A win-64 CI leg runs the station suites, the link check and the detectors. Runtime state lives in gitignored `var/` at the repo root (`var/atlas`, `var/cfe`, `var/worktrees`). The Django host and the fleet supervisor are Linux and macOS only, reached from Windows through a remote Linux dev host; making the host native is a solver-probe story, never a promise.
+- **Rule:** No symlink is tracked in git. A doctor preflight fails loud when a link is missing or is a text file, and when the deepest tracked path from the clone root exceeds the Windows limit (long-path registry settings are never assumed). No pixi task depends on `bash -c`, `sed`, `grep`, `awk`, `find` or `tee`; Python replaces them, `m2-*` conda tools are the fallback. A win-64 CI leg runs the station suites, the link check and the detectors. Runtime state lives in gitignored `var/` at the repo root (`var/atlas`, `var/cfe`, `var/worktrees`). The Django host and the fleet supervisor are Linux and macOS only, reached from Windows through a remote Linux dev host; making the host native is a solver-probe story, never a promise.
 
 #### fnd:AD-20 — The seed is Dreams plus memlogs `[ADOPTED]`
 
 - **Binds:** fnd:CUTOVR-CAP-2, fnd:CUTOVR-CAP-9, fnd:CUTOVR-CAP-11; Story 44.13
 - **Prevents:** carrying 69 MB of rendered planning narrative into a greenfield root; re-deriving a Spec and losing hand-edits its memlog never recorded
-- **Rule:** `docs/dreams/` and every Spec and spine `.memlog.md`, `archive/**/.memlog.md` included and with no backfill, are the seed and the decision record. B reads them from A at its pin while A is the writer (fnd:AD-24); a Frame is a pointer to them, never a seed. `SPEC.md`, spines, epics and stories are re-rendered in foundry by `bmad-spec`, `bmad-architecture` and `bmad-create-epics-and-stories`. Every other planning document (research, reviews, proposals, readiness reports, retros, run records, per-story specs of shipped stories) stays on A. Prerequisite, in `local-recipes` before Phase 0 (Story 44.13, done): every hand-edit in a rendered `SPEC.md` — the unifying strategy first — is folded back into memlog entries, and each Spec proves it re-renders without loss; `scripts/memlog_fidelity_check.py` holds the seed (every live Spec has a memlog).
+- B reads them from A at its pin while A is the writer (fnd:AD-24); a Frame is a pointer to them, never a seed. the initiative ticket, spines, epics and stories are re-rendered in foundry by `bmad-agent-po`, `bmad-agent-architect` and `bmad-agent-po`. Every other planning document (research, reviews, proposals, readiness reports, retros, run records, per-story specs of shipped stories) stays on A. Prerequisite, in `local-recipes` before Phase 0 (Story 44.13, done): every hand-edit in a rendered the initiative ticket — the unifying strategy first — is folded back into memlog entries, and each Spec proves it re-renders without loss; `scripts/memlog_fidelity_check.py` holds the seed (every live Spec has a memlog).
 
 #### fnd:AD-21 — The oracle is the archived suite at a pinned source SHA
 
@@ -945,8 +939,6 @@ Answered in iteration 2 (recorded as ADs): `windows-symlink-adapters` and `runti
 > so a renumber could only put wrong-but-valid pointers into a graph with none.
 >
 > Original frontmatter — status: final, altitude: spec, updated: 2026-08-09.
-
-
 
 
 ### Design Paradigm
@@ -1297,8 +1289,6 @@ framework, and all of it installs as one Django app.
 > Original frontmatter — status: final, altitude: spec, updated: 2026-08-09.
 
 
-
-
 ### Design Paradigm
 
 **One image that tracks the fleet, because it composes stations rather than copying them.**
@@ -1476,8 +1466,6 @@ Written down so the reversal is cheap to spot rather than discovered late.
 > Original frontmatter — status: final, altitude: epic, updated: 2026-09-06.
 
 
-
-
 ### Design Paradigm
 
 **Install-class adapters over vendor installers** (steward's hexagonal paradigm applied to the
@@ -1504,7 +1492,6 @@ the pilot and the cutover keep their owners; this chain orders them and relays g
 #### suite:AD-1 — One install path per class; steward is the only writer of suite skills `[ADOPTED]`
 
 - **Binds:** suite:CAP-2, suite:CAP-5, suite:CAP-6
-- **Prevents:** hand copies into `.claude/skills/`; `cleanup-legacy.py` wiping `_bmad/core/config.yaml`; `bmad-module-skill-forge uninstall` deleting every skill dir (its manifest walks the whole tree); two copies of one skill; two writers for one class (a raw `npx skills add` beside the conda member)
 - **Rule:** module class → `steward provision --module <name>`; own-installer → the member's installer (`bmad-module-skill-forge install/update`); plugin-path → **one steward-wrapped, pinned writer** (`steward provision --plugin labs --skill <name>`, calling the conda member's share tree or `npx skills add` pinned to the recipe's commit — the register's provisioning-path cell equals that invocation); scaffold-n/a → never provisioned. A manual copy, or a second path for the same class, is a defect.
 
 #### suite:AD-2 — Routing lives with the wielder, in one durable home
@@ -1552,14 +1539,13 @@ the pilot and the cutover keep their owners; this chain orders them and relays g
 #### suite:AD-9 — One module roster, one config-pin path
 
 - **Binds:** suite:CAP-2, suite:CAP-6, suite:CAP-9
-- **Prevents:** two rosters of "installed modules" (provision writing `_bmad/config.yaml`, which 6.12 does not ship and `render_skill.py` never reads, while 14.9 / suite:CAP-7 / suite:CAP-8 read `_bmad/_config/manifest.yaml`); a provisioned module whose config keys have no writer (TEA's `test_artifacts` key, 84 references, HALTs at render); the suite:CAP-8 scan blind to conda-installed modules
-- **Rule:** installer-tree and custom modules are rostered by `_bmad/_config/manifest.yaml` (bmad-method's). Every steward-provisioned module (module class, plugin-path skills) is rostered in exactly one machine-readable place that `--list-modules`, pipeline-truth's module census, the apply's post-core re-provision step and the suite:CAP-8 scan all read: `_bmad/custom/config.toml [modules.<code>]` — the pin layer that survives applies — carrying the module's `module.yaml` answers at the installer's own key paths plus `provisioned_by`, `installer`, `skills`. The provisioning story answers the module's variables in the same PR (46.3 authors TEA's `test_artifacts`); `render_skill.py` renders one of the module's skills on the first try as that story's acceptance. `_bmad/config.yaml` is retired as a roster (46.2 moves provision's writer). The suite:CAP-8 scan compares conda-module skills against `share/<pkg>/{skills,agents,workflows}`.
+- Every steward-provisioned module (module class, plugin-path skills) is rostered in exactly one machine-readable place that `--list-modules`, pipeline-truth's module census, the apply's post-core re-provision step and the suite:CAP-8 scan all read: `_bmad/custom/config.toml [modules.<code>]` — the pin layer that survives applies — carrying the module's `module.yaml` answers at the installer's own key paths plus `provisioned_by`, `installer`, `skills`. The provisioning story answers the module's variables in the same PR (46.3 authors TEA's `test_artifacts`); `render_skill.py` renders one of the module's skills on the first try as that story's acceptance. `_bmad/config.yaml` is retired as a roster (46.2 moves provision's writer). The suite:CAP-8 scan compares conda-module skills against `share/<pkg>/{skills,agents,workflows}`.
 
 #### suite:AD-10 — Cross-station prerequisites are checks, not `Deps:` tokens
 
 - **Binds:** suite:CAP-9, suite:CAP-10, every station relay
 - **Prevents:** a `Deps:` token read three ways (fleet drain skips it fail-open; station dispatch strips the prefix to a local key — `marshal:S-30.2` aliasing steward's *done* 30.2; doctor parses it as cross-station); a relayed story dispatched before its producer landed
-- **Rule:** a `Deps:` field never carries a foreign station key; the producer is named in trailing prose ("after steward 46.3"). A cross-station prerequisite is (a) a ledger `blocked` row the operator flips when the producer lands (AGENTS.md's standing rule) **and** (b) a machine check inside the consuming story's own acceptance against the producer's live artifact, run before the irreversible act — 14.9's refusal while the harness still emits `bmad-dev-auto` is the template; 31.1 / 11.2 refuse when the suite:AD-9 roster lacks `tea`; 44.5 refuses while `cutover-readiness.md` P11 / P12 are red.
+- **Rule:** a `Deps:` field never carries a foreign station key; the producer is named in trailing prose ("after steward 46.3"). A cross-station prerequisite is (a) a ledger `blocked` row the operator flips when the producer lands (AGENTS.md's standing rule) **and** (b) a machine check inside the consuming story's own acceptance against the producer's live artifact, run before the irreversible act — 14.9's refusal while the harness still emits `bmad-agent-dev` is the template; 31.1 / 11.2 refuse when the suite:AD-9 roster lacks `tea`; 44.5 refuses while `cutover-readiness.md` P11 / P12 are red.
 
 #### suite:AD-11 — Surface ownership follows the writer class
 
@@ -1606,9 +1592,8 @@ vendor installer; the register and the suite:AD-9 roster govern both ends. Nothi
 
 | Concern | Convention |
 | --- | --- |
-| Naming | member ids = `suite-members.yaml` names; skill dirs exactly as the vendor ships them (`bmad-os-*`, `bmad-testarch-*`, BMB's five: `bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner`; `mc-*`, `skf-*`); routing notes cite the skill dir name. The eight station personas are exactly `bmad-agent-{atlas,doctor,herald,marshal,mason,scribe,steward,warden}`; BMB's `bmad-agent-builder` is a vendor skill and never a persona (suite:AD-2 routes live only in the eight). Install-class names follow `suite.py` (`scaffold-n/a`, not `scaffold`) |
+| Naming | member ids = `suite-members.yaml` names; skill dirs exactly as the vendor ships them (`bmad-os-*`, `bmad-testarch-*`, BMB's five: `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval`; `mc-*`, `skf-*`); routing notes cite the skill dir name. The eight station personas are exactly `bmad-agent-{atlas,doctor,herald,marshal,mason,scribe,steward,warden}`; BMB's `bmad-toolsmith` is a vendor skill and never a persona (suite:AD-2 routes live only in the eight). Install-class names follow `suite.py` (`scaffold-n/a`, not `scaffold`) |
 | Register data | one row per member; columns verdict / wielder / provisioning path / hazards / status; the status cell holds pointer keys (story ids) or `—`, never state words; the `Wired` column is derived from `pipeline-truth --json` (suite:AD-6) |
-| Rosters & pins | `_bmad/_config/manifest.yaml` = bmad-method's modules; `_bmad/custom/config.toml [modules.<code>]` = steward's provisioned modules and pins (suite:AD-9, suite:AD-12); `_bmad/config.yaml` and derived yamls are never a source |
 | Dependencies | `Deps:` carries only same-station `S-<epic>.<n>` tokens; cross-station order = prose + a `blocked` ledger row + an in-story check (suite:AD-10); the drain order lives in `fleet-drain-queue.yaml` |
 | Surfaces | every story that writes a path ships its `[epic_surfaces]` row in the same PR (suite:AD-11) |
 | State & cross-cutting | every chain amendment is a memlog line on the owning Spec **and** a re-render of that SPEC in the same commit (suite:AD-7); ledgers change only via `sprint_plan.py generate` + scoped `sprint-ledger-sync` (join any wrapped `key: value` pair before sync until marshal 31.4 lands); physical paths with `BMAD_ACTIVE_PROJECT`; advisory findings use `warn` at most |
@@ -1702,8 +1687,6 @@ sequenceDiagram
 > so a renumber could only put wrong-but-valid pointers into a graph with none.
 >
 > Original frontmatter — status: final, altitude: epic, updated: 2026-08-10.
-
-
 
 
 ### Design Paradigm
@@ -2075,7 +2058,7 @@ text altered.
 ## Currency reconciliation — 2026-09-14
 
 *Chain-currency sweep cascade: the PRD re-dated 2026-09-14 after reconciling against
-`spec-pyforge-steward`'s 2026-09-12 SPEC.md and 2026-09-14 memlog, which fires the
+`spec-pyforge-steward`'s 2026-09-12 the initiative ticket and 2026-09-14 memlog, which fires the
 `prd→arch` edge. This section is the as-built check.*
 
 **No structural divergence; five landed stories, all inside existing module homes.** The
@@ -2166,7 +2149,7 @@ CLI-as-driving-adapter paradigm this spine already declares. **No AD added, chan
 `fnd:CUTOVR-CAP-7` / Story 44.10; the cutover satellite now matches — fnd:AD-1, the three-roles table,
 the manifest/oracle diagram, the phase diagram, the capability trace, and fnd:AD-21 no longer
 describe `local-recipes` as read-only archived. Distilled from the architecture memlog via
-`bmad-architecture`. `fnd:CUTOVR-CAP-12..15` need no new AD: they bind to existing decisions (the pixi
+`bmad-agent-architect`. `fnd:CUTOVR-CAP-12..15` need no new AD: they bind to existing decisions (the pixi
 workspace, the dossier surface, the instruction-surface parity contract). `updated:` bumped to
 record that the check ran.
 
@@ -2793,16 +2776,13 @@ gained that day for steward's part of the move to BMAD v7, carried by Epics 164 
 
 No decision is added, amended or removed at this mint. The capabilities change what the upgrade duty calls, not how
 a duty is built: the Skills CLI, v7 setup, upstream's fold and `tickets.py` are called and never reimplemented
-(AD-1), and the conversion script encodes a prose guide that has no tool of its own, with its judgments listed. The
-checks the capabilities add (the skill-lock check, the render check, the conversion's verifier, the citation check
-and the guard on v6 planning paths) are tests or detectors, which the Stories decide, and none is a duty, so AD-7's
-one `Duty` protocol and the duty roster stay as they are. Any exit code they print stays inside the declared
-exit-code domain, with `main()` the one place that returns it (AD-8). The store-path resolver and the ticket-tree
-reader are `pyforge-core`'s, minted in marshal's lane; steward's modules read through them, and `src/platform` still
-imports no `pyforge.*`.
+(AD-1), and the conversion script encodes a prose guide that has no tool of its own, with its judgments listed. Any
+exit code they print stays inside the declared exit-code domain, with `main()` the one place that returns it (AD-8).
+The store-path resolver and the ticket-tree reader are `pyforge-core`'s, minted in marshal's lane; steward's modules
+read through them, and `src/platform` still imports no `pyforge.*`.
 
 Two decisions of the cutover spine name what the move retires, and each is owed an amendment by the Story that
-changes what it describes: fnd:AD-20 (the seed is Dreams plus memlogs, with `SPEC.md` re-rendered by three skills v7
+changes what it describes: fnd:AD-20 (the seed is Dreams plus memlogs, with the initiative ticket re-rendered by three skills v7
 removes) and fnd:AD-5 (which skill directories an installer writes). What the seed is after the move is an open
 question for the operator, so neither rule is rewritten here. The install-class adapters keep their rule, that an
 adapter drives the member's own installer; on v7 that installer is the Skills CLI for a member that ships only
@@ -2814,12 +2794,10 @@ skills. **Content changed:** this section added; the `updated:` note extended.
 2026-12-07 with STEWRD-CAP-195 and STEWRD-CAP-199 as amended and the assumed parts of the other capabilities marked, on the
 operator's rulings (l) to (p) of 2026-12-06 and the review of the planning change.*
 
-No decision is added, amended or removed. The procedure of the execution branch (Story 164.8) is a how-to page and a
-check, not a duty, so AD-7's one `Duty` protocol and the duty roster stay as they are; the planning-freeze check
-holds the v6 path as data, as the other named exemptions do. The requirement line qualified with its Spec, `R<n>
-(<spec>:CAP-N)`, is written by the repair step of the conversion script, and upstream's fold is still called and
-never copied (AD-1). Story 165.11 keeps `src/platform/` free of `pyforge.*` imports, as the host rule requires.
-**Content changed:** this section added; the `updated:` note extended.
+No decision is added, amended or removed. The requirement line qualified with its Spec, `R<n> (<spec>:CAP-N)`, is
+written by the repair step of the conversion script, and upstream's fold is still called and never copied (AD-1).
+Story 165.11 keeps `src/platform/` free of `pyforge.*` imports, as the host rule requires. **Content changed:** this
+section added; the `updated:` note extended.
 
 ## Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf))
 

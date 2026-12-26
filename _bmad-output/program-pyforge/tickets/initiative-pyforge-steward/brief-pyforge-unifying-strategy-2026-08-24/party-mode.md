@@ -15,7 +15,7 @@ inputs:
 > Unlike its two siblings in this bundle it carries no stale technical claims — it is a
 > perspective-gathering exercise, and the concerns the eight station voices raise remain live
 > input. Marked superseded only because the brief it was written against has been rewritten and
-> `SPEC.md` now binds.
+> the initiative ticket now binds.
 
 # Party Mode: Council of the 8 Station Agents
 

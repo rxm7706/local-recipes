@@ -6,7 +6,7 @@ updated: '2026-11-12'
 status: final
 type: implementation-readiness
 gate: PASS
-scope: 'The readiness gate of bmad-sprint-planning (references/readiness-gate.md), run headless for readiness only (no tracking generated, no ledger or feed written) over atlas''s planning chain after Stories 46.1, 46.2, 47.1, 47.2, 48.1, 48.2, 48.3 and 41.2 were built on branch cutover-readiness-2026-11-10 and Story 48.4 flipped CAP-73 to shipped and re-stamped the chain. Written by Story 48.4; the previous gate report is implementation-readiness-report-2026-08-10.md, past its 90-day shelf life on 2026-11-08.'
+scope: 'The readiness gate of bmad-agent-po (references/readiness-gate.md), run headless for readiness only (no tracking generated, no ledger or feed written) over atlas''s planning chain after Stories 46.1, 46.2, 47.1, 47.2, 48.1, 48.2, 48.3 and 41.2 were built on branch cutover-readiness-2026-11-10 and Story 48.4 flipped CAP-73 to shipped and re-stamped the chain. Written by Story 48.4; the previous gate report is implementation-readiness-report-2026-08-10.md, past its 90-day shelf life on 2026-11-08.'
 ---
 
 # Atlas — implementation readiness, 2026-11-12
@@ -27,7 +27,7 @@ any of them.
 | Spec | `../initiative-pyforge-atlas.md` (ATLAS-CAP-1 to ATLAS-CAP-73, each defined once) with `contract.md`, `catalog-contract.md`, `gate-contract.md`, `signals.md`, `degradation-contract.md`, `live-sources.md`, `catalog-sources.md`, `glossary.md` and the retired satellite's `constitution-provenance.md` | 2026-11-12 |
 | PRD | `../prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (FR-1 to FR-78; the retired satellites' sections are `Fold provenance` record sections since Story 41.2) | 2026-11-12 (re-stamped) |
 | Architecture | `../architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md` (AD-1 to AD-23) | 2026-11-12 (re-stamped) |
-| Epics | `epics.md` (48 Epic headings, 168 Story headings; every heading has its ledger key, `chain-completeness-check` exits 0) | 2026-11-12 |
+| Epics | `tickets.toml` (48 Epic headings, 168 Story headings; every heading has its ledger key, `chain-completeness-check` exits 0) | 2026-11-12 |
 | Story specs | `specs/spec-<epic>-<story>-*.md`, one per open story | 2026-09-18 to 2026-11-11 |
 | Test design | `test-architecture.md`, `test-design-architecture.md`, `test-design-qa.md`, `test-design-progress-system.md`, `test-design/` | earlier; no open story depends on a new test-design decision |
 | Deferred work | `deferred-work-ledger.md` (`DW-atlas-*` and the older `DW-*` rows) | live |

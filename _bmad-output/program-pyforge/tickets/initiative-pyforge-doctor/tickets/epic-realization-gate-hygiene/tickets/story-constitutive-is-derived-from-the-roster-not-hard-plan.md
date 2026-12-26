@@ -121,7 +121,7 @@ Status: done
 
 ## Review Triage Log
 
-## Criteria from v6 epics.md (Story 21.4)
+## Criteria (Story 21.4)
 
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-charter GLDCHR-CAP-3 (the constitutive-constant mirror) • batch § 2.3 C8 • guild-E1
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py` (`:96` and its gate at `:634`), `tests/unit/test_sources_chain.py`

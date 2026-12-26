@@ -6,15 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 1
 followup_review_recommended: false
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-5-identity-complete-export-parquet.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-6-bsl-gist-aggregates.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-8-end-to-end-verification-gate.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-22-1-ranked-identity-export-parquet-for-vizro-feed.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-22-5-canvas-vs-vizro-parity-gate.md'
+context: []
 warnings: []
 ---
 
@@ -251,7 +243,7 @@ progress on planning completeness, but none of them are `status: done`, and conf
 `enterprise_jfrog_consumption`, or any Epic 22 Vizro identity page exist as actual CODE in the
 repo yet — only their specs exist. Story 23.1 and Story 23.2 (`enterprise_jfrog_consumption`'s own
 producer) have no spec file at all yet as of this drafting. Do not dispatch
-`bmad-build`/`bmad-loop` against this spec until the full transitive set above is `status: done`
+`bmad-agent-dev`/`bmad-loop` against this spec until the full transitive set above is `status: done`
 — re-verify at dispatch time via `fleet-picture` or each spec's own frontmatter, not against this
 drafting-time snapshot. This mirrors `spec-21-8-end-to-end-verification-gate.md`'s identical "spec
 complete, inputs not yet built" situation one epic earlier, and `spec-23-5`/`spec-23-6`'s same
@@ -386,7 +378,7 @@ frontmatter for 23.1 and 22.4 still show non-`done` status though dependent code
   - `[low]` `[patch]` `_REPO_ROOT` used `parents[7]` (one level above repo root) — fixed to `parents[6]` to match sibling dashboard tests
   - `[low]` `[patch]` metrics thin-actuator test scanned whole file and false-failed on docstring `packaging_status` — scoped to `load_atlas_exports` + `main` via AST
 
-## Criteria from v6 epics.md (Story 22.7)
+## Criteria (Story 22.7)
 
 **Type:** feature • **Effort:** M • **Deps:** S-23.5, S-23.6, S-23.8, S-23.9 • **Status:** done
 **Given** no workbook ingest — by the bootstrap **and** by the quartet (`openpyxl` absent

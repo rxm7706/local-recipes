@@ -87,7 +87,7 @@ Type / Effort / Deps: chore / S / —.
 **Never:**
 - Do not edit marshal's seed templates.
 - Do not move or edit anything under `docs/specs/` in this story.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -165,7 +165,7 @@ Flag: none. This is a `chore` (`spec-feature-flag-governance` Q1).
     - `[low]` `[patch]` `spec_surface_allowlist.txt:7` says `drift-check --specs governs`, a governor that no longer exists — verified; dropped the clause. Doctor Story 37.1 later drops the whole line.
     - `[false]` `[reject]` No tracked owner for the `docs/specs` stubs, `AGENTS.md:221` or the atlas `factory_status.py:14` docstring — each has one: the stubs and `AGENTS.md` are 37.1's (its spec, Tasks items 3 and 5), the docstring is atlas Story 26.1's (its spec, Tasks item 2); this story's Never clause forbids editing `docs/specs/`.
     - `[low]` `[reject]` `docs-specs-nonmd` row removed while doctor still emits it — same as the third Blind Hunter row.
-    - `[low]` `[reject]` Runbook remedy names `planning-artifacts/specs/` while doctor's emitted text still says `docs/specs/` — 37.1's Tasks item 2 rewrites the emitter's remedy to name the Tier-2 folder, which is what the runbook now says; the runbook is the correct end state.
+    - `[low]` `[reject]` Runbook remedy names `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` while doctor's emitted text still says `docs/specs/` — 37.1's Tasks item 2 rewrites the emitter's remedy to name the Tier-2 folder, which is what the runbook now says; the runbook is the correct end state.
     - `[low]` `[patch]` `--json` test asserts against its own function — same root cause as the sixth Blind Hunter row; fixed together.
     - `[low]` `[reject]` `sys.modules` leak and unguarded `spec_from_file_location` — same as the eighth Blind Hunter row.
     - `[false]` `[reject]` `--json` on a checkout without the marshal project dir prints nothing, so the test would hit `JSONDecodeError` — this repository tracks `_bmad-output/projects/pyforge-marshal/`; the failure would be loud, not silent, and cannot occur here.
@@ -193,7 +193,7 @@ Status: done
 **Files changed.**
 - `scripts/bmad_drift_check.py`: the mode, its constant, its helper, its flag, dispatch, and docstring and bare-run message mentions.
 - `scripts/fleet_scan.py`: two comments repointed (the deck standard now cites `docs/how-to/presentation-deck.md`; the specs-roster header drops the path).
-- `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`: `docs/specs/` out of the surface list and the `git diff` command; `docs-specs-nonmd` row deleted; `tracked-impl-artifact` remedy repointed at `planning-artifacts/specs/` and `AGENTS.md` § *The tiers*.
+- `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`: `docs/specs/` out of the surface list and the `git diff` command; `docs-specs-nonmd` row deleted; `tracked-impl-artifact` remedy repointed at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` and `AGENTS.md` § *The tiers*.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/{development-guide,project-overview,source-tree-analysis}.md`: stop describing `--specs` as a live mode; the dead `--integrity-only` flag and the stale "19" count dropped.
 - `docs/reference/agent-instruction-notes.md`: four lines that named `--specs` or listed `docs/specs/` as a `surface-changed` trigger.
 - `scripts/spec_surface_allowlist.txt`: the two reason lines that named `--specs`.
@@ -218,7 +218,7 @@ Status: done
 - **Interim inconsistencies owned elsewhere.** Until doctor Story 37.1 lands, `AGENTS.md:221`, the three `docs/specs/*.md` stubs and doctor's `docs-specs-nonmd` emitter and remedy text still name the retired mode or tier; until atlas Story 26.1 lands, `factory_status.py`'s docstring does too. `docs/specs/` holds only `.md` files, so the emitter cannot fire.
 - **Left untouched.** `bmad-drift-check` reports `surface-changed` and `pixi-env-matrix-stale` warnings from other stories' drift; `.sync-baseline.json` was not restamped. Six pre-existing ruff findings remain in `scripts/bmad_drift_check.py` on lines this story did not touch (`scripts/` is outside the `lint-types` gate).
 
-## Criteria from v6 epics.md (Story 76.1)
+## Criteria (Story 76.1)
 
 As the maintainer of the sync runbook,
 I want the drift script to stop reporting a tier that no longer exists,

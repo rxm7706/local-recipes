@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: [oversized]
 deferred: []
 declared_low_risk: false
@@ -38,11 +37,11 @@ Type / Effort / Deps: feature / M / S-46.4.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 
@@ -177,13 +176,13 @@ The join is READ-ONLY and single-pass per file: nothing in `cli/dispatch.py`, `s
 
 ## Source
 
-Contract recovered from `epics.md` Story 46.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 46.5 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Status reconcile 2026-09-20
 
 - "Ledger status" line `backlog` → `done`.
 
-## Criteria from v6 epics.md (Story 46.5)
+## Criteria (Story 46.5)
 
 As an operator reading savings,
 I want the journal taxonomy to distinguish silent saves (repo default) from

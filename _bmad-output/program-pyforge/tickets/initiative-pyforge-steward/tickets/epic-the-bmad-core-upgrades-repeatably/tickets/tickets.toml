@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 14.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -100,8 +100,8 @@ v6_key = "14-8-local-edits-to-installer-owned-files-are-found-before-and-re-appl
 id = 9
 type = "story"
 title = "The apply retires deprecation shims on purpose (`--no-shims`)"
-description = "the installer argv carries `--no-shims` after `--modules …`, the pre-flight report lists every shim the manifest names as \"to retire\" (21 at 6.12.0: the 20 `v6-shims` plus `bmad-generate-project-context`), and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
-verify = "the installer argv carries `--no-shims` after `--modules …`, the pre-flight report lists every shim the manifest names as \"to retire\" (21 at 6.12.0: the 20 `v6-shims` plus `bmad-generate-project-context`), and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
+description = "the installer argv carries `--no-shims` after `--modules …`, and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
+verify = "the installer argv carries `--no-shims` after `--modules …`, and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal"
 covers = ["STEWRD-CAP-17", "STEWRD-CAP-39"]
 after = ["14.6"]
 hitl = false

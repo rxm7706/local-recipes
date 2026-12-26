@@ -23,7 +23,7 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "marshal read
 - Behaviour that changes, named: a bare id orders a serial queue as a prefixed one does, so a station's serial order can change where a Deps field names another backlog Story, and more edges can make a cycle among Stories that are all `backlog` (a serial queue falls back to ledger order for a cycle and its plan warns `MRS-DRAINPLAN-004`); the gate no longer counts a `station:`-qualified id as an id of its own station; with the owning station known, another station's name in front of an id makes it that station's id. A parse with no station reads such an id as the file's own, as the gate always did.
 - Left as it was, and named: only the id directly after another station's name is skipped, so a list tail (`steward 157.3, 157.4`) and a version-like number in prose (`Python 3.14`) still read as own ids in both parsers (about 40 such ids across the fleet, 78 before), because a comma list after a station name is as often own ids as foreign ones; steward's restated `parse_deps_text` in `sprint_ledger_query.py` is another station's module with its own parity test and is not changed here.
 - No flag: Story 138.1 is a fix (`spec-feature-flag-governance` Q1).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -44,4 +44,3 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "marshal read
 
 ## Notes
 
-- Converted from v6 `## Epic 138` (ledger key `epic-138`: done).

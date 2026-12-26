@@ -2,8 +2,8 @@
 type: initiative
 title: "pyforge-scribe"
 parent: program-pyforge
-sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md, ../../../../../../docs/dreams/pyforge-scribe.md, ../../briefs/brief-pyforge-scribe-2026-07-25/brief.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, ../../prds/prd-pyforge-scribe-2026-07-25/addendum.md, ../../epics.md]
-companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, ../../epics.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md]
+sources: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md, ../../../../../../docs/dreams/pyforge-scribe.md, ../../briefs/brief-pyforge-scribe-2026-07-25/brief.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, ../../prds/prd-pyforge-scribe-2026-07-25/addendum.md]
+companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md, ../../prds/prd-pyforge-scribe-2026-07-25/prd.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/glossary.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md]
 after: []
 status: in-progress
 risk: low
@@ -23,7 +23,6 @@ fold-exemption:
 
 ## Description
 
-pyforge-scribe, converted from its v6 planning folder.
 
 ## Outcome
 
@@ -80,7 +79,6 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-9: WHEN `ingest_repo()` runs with no `target`, it shall ingest each existing directory among `src/shared/packages`, `src/platform` and `scripts`.
 - SCRIBE-CAP-10: The compile shall write each in-flight story, one whose plan's `status` is `ready-for-dev`, `in-progress`, `in-review` or `built`, as one `kind=doc` node.
 - SCRIBE-CAP-11: After a full rebuild, the compile shall mark a node stale only when its source file's latest git commit is authored after the compile started.
-- SCRIBE-CAP-12: The compile walks shall exclude archive trees, `archive-v6/` trees, `implementation-artifacts/` and `tests/`, and read only the ticket tree's epic retrospectives as retros.
 - SCRIBE-CAP-13: The compile shall add each active Dream, each initiative ticket whose `status` is not `done` or `dropped`, and each Herald `presentations/*/facts.yaml` as one `kind=doc` node.
 - SCRIBE-CAP-14: `scribe recall` and `answer()` shall exclude `kind=code` by default, leaving `--kind` to select kinds explicitly and Marshal `--scope` unchanged.
 - SCRIBE-CAP-15: The session instructions shall tell agents to use `scribe recall` for decisions and not to treat graphify AST or `codegraph` as the same product.
@@ -105,7 +103,6 @@ pyforge-scribe, converted from its v6 planning folder.
 - SCRIBE-CAP-34: `scribe index move-list` (retired 2026-11-10) shall scan every `*.py` under the compile exclusion walk for four signals and write a sorted, gitignored artifact.
 - SCRIBE-CAP-35: Scribe's suite shall fail, naming the ticket and the entry, when an initiative ticket's memlog holds a decision its requirement lines have not followed.
 - SCRIBE-CAP-36: Team memory shall hold a two-tier index, one `MEMORY.md` line per hub and one hub line per record, never a landing receipt.
-- SCRIBE-CAP-37: The repository shall hold the text of the ancestor Sentinel effort under `archive/docs/intake/sentinel/`, so the archived Sentinel Dream needs no closing service.
 - SCRIBE-CAP-38: Scribe shall re-point to the ticket tree, or archive, each live team-memory rule that names a retired planning artifact, keeping dated rulings as written.
 - SCRIBE-CAP-39: Scribe shall promote each live reusable rule held only in private memory into its topic hub, naming the rule's enforcement tier.
 - SCRIBE-CAP-40: Scribe's promotion shall file each private rule in its topic hub from any worktree and report each unpromoted rule's age.
@@ -148,7 +145,7 @@ pyforge-scribe, converted from its v6 planning folder.
 - **Versioning:** semver; CLI subcommand additions are MINOR, breaking flag/output-format changes are MAJOR.
 - **Managed block and per-tool files (SCRIBE-CAP-27):** `AGENTS.md`'s `bmad:context` block stays `bmad-project-context`'s — never hand-edited, refreshed by the skill; SCRIBE-CAP-27 edits only the prose outside the markers. No instruction content that belongs in `AGENTS.md` is authored into a per-tool file — the meta-test's duplication guard is the gate, not a review. One carve-out (Fable review of 2026-11-30, C15; ruling D42): the invariants card, `.agents/rules/invariants-card.md` and the `.cursor/rules/invariants-card.mdc` generated from it, restates in at most 2,048 bytes rules `AGENTS.md` states and adds none; the parity module maps each card clause (the text between `; ` separators of a card item) to the `AGENTS.md` section that states it and reds a clause with no anchor (re-review of 2026-11-30, M2; ruling D47).
 - **Guild-env composition is steward's (SCRIBE-CAP-28):** Story 63.1 / `spec-pyforge-steward` STEWRD-CAP-5 owns `pyforge-guild`; SCRIBE-CAP-28 adds one path dependency and no extra. A future scribe dependency that is heavy or network-touching goes to `-e pyforge-scribe`, never to the Guild default.
-- **The catalog derives, never decides (SCRIBE-CAP-32):** a wiring verdict, a provisioning path or a hazard appears only as read from `adoption-register.md`; a version that disagrees between the register (`_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md`), the `pixi.toml` `bmad-*` pins and the member's `recipes/<member>/recipe.yaml` (`find_disagreements` in `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py`) is rendered as a disagreement with its sources and relayed to steward as a deferred-work row, never resolved by the generator. The 2026-09-12 cases that motivated the rule (TEA 1.24.0 / 1.25.0 / 1.26.0, eval-quality's retired commit pin, `bmad-suite` 2026.9.5 vs 2026.9.11) stay its dated motivation. The 2026-09-29 text named "a Spec header" as a source; no code reads one (amended 2026-11-01, EGM fleet audit).
+- **The catalog derives, never decides (SCRIBE-CAP-32):** a wiring verdict, a provisioning path or a hazard appears only as read from `adoption-register.md`; a version that disagrees between the register (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md`), the `pixi.toml` `bmad-*` pins and the member's `recipes/<member>/recipe.yaml` (`find_disagreements` in `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py`) is rendered as a disagreement with its sources and relayed to steward as a deferred-work row, never resolved by the generator. The 2026-09-12 cases that motivated the rule (TEA 1.24.0 / 1.25.0 / 1.26.0, eval-quality's retired commit pin, `bmad-suite` 2026.9.5 vs 2026.9.11) stay its dated motivation. The 2026-09-29 text named "a Spec header" as a source; no code reads one (amended 2026-11-01, EGM fleet audit).
 - **No station internals for a constant (SCRIBE-CAP-32):** the marshal harness range and steward's roster are read as text (regex over `HARNESS_VERSION_RANGE_TEXT`, YAML over `suite-members.yaml`); the generator is a scribe CLI verb, the detector a thin `scripts/*_check.py` wrapper with `DETECTOR = {"scope": "repo"}` so `detectors-ci` discovers it — `scripts/bmad_estate_check.py` joins this Spec's surface, the same shape as `scripts/scribe_graph_freshness_check.py` (INV-4).
 - **`AGENTS.md` under SCRIBE-CAP-27's rules (SCRIBE-CAP-32):** the `bmad:context` block is refreshed only through `bmad-project-context`; the Read-on-trigger row is prose outside the markers; every edit reconciles this Spec's surface (memlog entry, `git add`, scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`).
 - `pyforge-knowledge-packs` (Dream `docs/dreams/pyforge-knowledge-packs.md`) is a product built in this repository: independent and reusable, installed and used by another repository. No repository is made for it, and `python-foundry` eventually becomes the monorepo of the target state (operator rulings 9 and 10 of that Dream). It follows the estate's pattern for products, which steward's ticket holds in its Constraints, and its own decisions are cited here as `pyforge-knowledge-packs:AD-n`.
@@ -173,7 +170,6 @@ pyforge-scribe, converted from its v6 planning folder.
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/
 - companion — ../../architecture/architecture-pyforge-scribe-2026-07-25/ARCHITECTURE-SPINE.md
 - companion — ../../prds/prd-pyforge-scribe-2026-07-25/prd.md
-- companion — ../../epics.md
 - companion — glossary.md
 - companion — contract.md
 - companion — capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, each capability's former line text, intent and Success
@@ -181,7 +177,6 @@ pyforge-scribe, converted from its v6 planning folder.
 
 ## Notes
 
-- Converted from `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` by `scripts/bmad_v7_convert.py` (steward Story 164.3); the v6 tracking sources are in `archive-v6/`.
 - Assumption: Wave 1 and Wave 2 are sequential, not parallel tracks — Wave 2's compile step depends on Wave 1's `.agents/memory/` layer existing as one of its inputs.
 - Assumption: `scribe recall`'s output format (plain text vs. structured JSON vs. both) is left unspecified at the product level — an architecture/API-contract decision, not a product one.
 - Assumption: The two existing BMAD↔CFE feedback rules are Wave 1's seed-promotion proof; no new seed content was invented.

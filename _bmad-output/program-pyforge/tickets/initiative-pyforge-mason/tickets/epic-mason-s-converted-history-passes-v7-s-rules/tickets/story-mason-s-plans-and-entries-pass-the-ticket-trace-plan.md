@@ -9,7 +9,6 @@ spec: spec-pyforge-mason
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-converted-history-passes-v7-s-rules/epic-mason-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - docs/dreams/pyforge-steward.md
@@ -19,14 +18,9 @@ context:
 
 ## Intent
 
-**Problem:** the conversion of 2026-12 carried mason's v6 epics and stories into the v7 ticket tree with the covers it
-could read: the 50 `FR-n` of an epic whose v6 header says `none of FR-1..FR-50`, no cover at all for `FR-51` to `FR-64`
-(v6 named them in each Story's `FR/AD` line, not in a coverage map), `after` lists that name a story of an epic its own
-epic does not wait on, and plans that never name the ids their entry covers. `tickets.py trace` and doctor's
-`ticket-trace` source report 142 gaps for mason.
 
 **Approach:** the session path of operator ruling 2026-12-18 (dg), on lane branch `v7c-mason`, with ruling (dj),
-'Restore, then I rule drops (Recommended)'. Each gap is fixed by the evidence of the archived v6 `epics.md` (its
+'Restore, then I rule drops (Recommended)'. Each gap is fixed by the evidence of `tickets.toml` (its
 `FR Coverage Map`, each Epic's `FRs covered` line and each Story's `FR/AD` line) or of a done Story's plan, and the
 plan below cites it. An id with no such evidence goes to `<SCRATCH>/uncovered-proposals.md` for the operator, and no
 `Parked:` or `Dropped:` line is written (ruling (dj)). No requirement line, no memlog entry, no id, no `status` and no
@@ -38,9 +32,6 @@ plan below cites it. An id with no such evidence goes to `<SCRATCH>/uncovered-pr
 file equal to its `[[epic]]` table in the initiative's `tickets.toml`; an entry's `covers` equal to its story file's where
 one exists; a dated `Decision:` line in an epic's Notes for each sequencing decision.
 
-**Never:** a change to `tickets.py`, doctor's source or its `ticket-trace-baseline.json`; a minted, split or renumbered
-id; a requirement line or a memlog entry (the scribe check judges a ticket behind its memlog); another plan's `status`
-or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; mason's code.
 
 ## Acceptance Criteria
 
@@ -63,7 +54,7 @@ restate them. Each is checked under Verification and its evidence is in Result.
 - `pixi run --frozen -e pyforge-guild ticket-trace-check` names for mason only the ids left for the operator.
 - `pixi run --frozen -e pyforge-mason pyforge-mason-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-mason`, `memlog-fidelity-check` and
-  `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `git diff 9bab3a0565 -- _bmad/method/scripts/tickets.py src/shared/packages/pyforge-doctor/` is empty.
 
 ## Result
@@ -96,13 +87,10 @@ Story's start, and every ticket outside Epic 52 has the state it had.
 
 **Rulings of 2026-12-18 read against this build:**
 
-- (ds): `MASON-CAP-9` to `MASON-CAP-13` are covered by Epic 37's Story 37.1, whose archived `FR/AD` line (`archive-v6/epics.md` line 4017,
-  `spec-pyforge-mason:CAP-8..CAP-35 amended or re-marked`) re-marks them, as it covers `MASON-CAP-8`. Restored in batch 4 with the five
-  edits of ruling (dq)'s recipe; the Epic's Notes carry the Decision line.
-- (dq): every cover restored here rests on a Story's `**FR/AD:**` line in `archive-v6/epics.md` (`MASON-REQ-51` to `MASON-REQ-64`,
-  `MASON-CAP-5`, `20`, `25`, `26`), on Epic 6's own `FRs covered: none` line (its 50 covers removed), or, for `MASON-CAP-15`, on Story 6.3's
-  header and the done plan that names it as its success bar. None rests on the PRD's *Shipped by Epic N* line or on the FR Coverage Map
-  read through the `←` arrows alone, so none is held back for that reason; the five ids left after batch 3 were listed for the operator and are covered by (ds).
+- Restored in batch 4 with the five edits of ruling (dq)'s recipe; the Epic's Notes carry the Decision line.
+- None rests on the PRD's *Shipped by Epic N* line or on the FR Coverage Map read through the `←` arrows alone, so
+  none is held back for that reason; the five ids left after batch 3 were listed for the operator and are covered by
+  (ds).
 - (dr): not applied, and the lead accepted the reorder. The two `order_conflict` rows are one Epic, 37, waiting on later Epics 38 and 39 through Stories 37.1, 37.3 and 37.4;
   no Story of Epic 38 or 39 waits on a Story of Epic 37 (their entries carry no `after`), so there is no mutual wait and no loop to close.
   They were cleared by the remedy of `board.md` ('reorder or merge the epics'): Epic 37's table moves after Epic 39's and its `after` is
@@ -126,7 +114,7 @@ Story's start, and every ticket outside Epic 52 has the state it had.
 | `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 54 files>` | 0 |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-mason` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-mason pyforge-mason-test` | 0 |
 | `pixi run --frozen -e pyforge-mason pyforge-mason-live-test` | 0 |
 | `pixi run --frozen -e pyforge-scribe python -m pytest -q .../test_spec_not_behind_memlog.py` | 0 |
@@ -142,14 +130,11 @@ Plans touched with no `baseline_revision`: this plan only (the plans of the done
 
 | Batch | Commit | What | Gaps after |
 | --- | --- | --- | --- |
-| 1 | `d24de943e8` | covers restored from the v6 evidence: 54 entries and 13 epics (covers in each epic's file and in the initiative's `tickets.toml`), the Requirements lines of the epics re-rendered from the parent, Epic 6's 50 spurious covers removed | 142 less 51 epic-uncovered and 18 uncovered ids: uncovered 5 (`MASON-CAP-9` to `MASON-CAP-13`, for the operator), epic-uncovered 0, plan-missing-id 105 (the entries gained covers their plans do not name yet), undeclared-after 13, order-conflict 2 |
 | 2 | `65c6064365`, then `9bb87e23ab` | 89 plans name the ids their entries cover (105 ids in 88 plans, then the 5 ids of Story 1.1's `legacy_done` plan) | uncovered 5, epic-uncovered 0, plan-missing-id 0, undeclared-after 13, order-conflict 2 |
 | 3 | `6004268f8b` | the epic-level `after` declared for each entry wait that crosses epics (Epics 11, 23, 30, 37, 51), Epic 37's table moved after Epic 39's, a dated `Decision:` line in each of those five Epics' Notes | uncovered 5, all other classes 0 |
 | 4 | `797b4c4e52` | `MASON-CAP-9` to `MASON-CAP-13` covered by Epic 37's Story 37.1, by operator ruling 2026-12-18 (ds), 'Cover by Epic 37 (Recommended)': the Epic's covers (file and `tickets.toml`), its Requirements lines, the entry's covers, the plan's Covers section and a Decision line in the Epic's Notes | 0 (`tickets.py trace` reports `clean: true`) |
 ## Covers restored (batch 1)
 
-**Evidence for each restored cover** (`archive-v6/epics.md`, read in this session; a Story's line is the `FR/AD` line of its
-`### Story` block, which names `spec-pyforge-mason CAP-n (FR-m)`):
 
 | Id | Restored on (entry refs) | Evidence |
 | --- | --- | --- |
@@ -173,11 +158,9 @@ Plans touched with no `baseline_revision`: this plan only (the plans of the done
 | `MASON-REQ-63` | 37.2 | the `FR/AD` line of Story 37.2 (line 4033): `(FR-63)` |
 | `MASON-REQ-64` | 37.2 | the `FR/AD` line of Story 37.2 (line 4033): `(FR-64)` |
 
-Epic 6 (`epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the`): the conversion gave it `covers: MASON-REQ-1` to `MASON-REQ-50` and a
-Requirements line for each. The v6 text says the opposite: `**FRs covered:** none of FR-1..FR-50 — decomposes
-`spec-conda-forge-expert-rebuild`'s own contract.` (`archive-v6/epics.md`, line 181, the Epic list's entry for Epic 6; the Epic's own
-block at line 1446 carries no FR list). Its 50 ids are covered by Epics 1 to 5, whose `FR Coverage Map` rows (lines 87 to 136) name them.
-Epic 6 now declares and covers `MASON-CAP-15` alone.
+Epic 6 (`epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the`): the conversion gave it `covers: MASON-REQ-1` to
+`MASON-REQ-50` and a Requirements line for each. Its 50 ids are covered by Epics 1 to 5, whose `FR Coverage Map` rows
+(lines 87 to 136) name them. Epic 6 now declares and covers `MASON-CAP-15` alone.
 
 Ids restored only where a Story's `FR/AD` line names the id; the other ids those lines cite (for example `CAP-23` on Stories 25.3 to
 25.16, `CAP-8..CAP-35` on Story 37.1) are covered by other epics already and are not restored here.

@@ -119,7 +119,7 @@ feature (an issue or PR) is outward work and waits for operator confirmation.
 - Do not approximate the shared feature with `down_prioritize_variant`.
 - Do not open a feedstock, staged-recipes, upstream or rattler-build PR or issue without an explicit ask.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 </intent-contract>
 
@@ -160,7 +160,7 @@ Flag: `flag-exempt: recipe-build` (a recipe repair ships no runtime capability b
 
 - No independent review has run yet (implementation and review stay separate).
 
-## Criteria from v6 epics.md (Story 22.4)
+## Criteria (Story 22.4)
 
 As the fleet steward who reads `recipes/` as the local mirror of each feedstock,
 I want `recipes/vc/recipe.yaml` to say in v1 what its `meta.yaml` says, as the other ten now do,
@@ -189,6 +189,5 @@ comparison converts with `| int`; and the `vc`, `vs<year>_<platform>` and `vs_<p
 `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** blocked
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-54` (FR-54). `MASON-REQ-54` is restored from `archive-v6/epics.md` line 2490 (Story 22.4's `FR/AD` line: `spec-pyforge-mason CAP-32 (FR-54)`).

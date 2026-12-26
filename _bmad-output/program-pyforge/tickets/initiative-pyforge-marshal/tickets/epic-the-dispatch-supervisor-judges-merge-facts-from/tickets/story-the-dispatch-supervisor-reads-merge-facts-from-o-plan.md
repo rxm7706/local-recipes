@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-landed-dispatch-reads-completed-whatever-state/tickets/story-a-landed-dispatch-reads-completed-when-the-prima-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
 warnings:
@@ -67,7 +66,7 @@ Type / Effort / Deps: fix / S / 67.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 72.1. Read every merge fact the supervisor and `dispatch land` judge from `core/refs.ORIGIN_MAIN`. Keep MARSHL-CAP-276's journal-first verdict first. Keep the port's branch-name form for its other callers; add the full-ref target as keyword-only.
+**Always:** Implement only the Surface named in `tickets.toml` Story 72.1. Read every merge fact the supervisor and `dispatch land` judge from `core/refs.ORIGIN_MAIN`. Keep MARSHL-CAP-276's journal-first verdict first. Keep the port's branch-name form for its other callers; add the full-ref target as keyword-only.
 
 **Never:**
 - Do not read local `main` for any merge fact in the supervisor or in `dispatch land`'s ALREADY_LANDED check, and do not fast-forward or write the primary checkout from either.
@@ -75,7 +74,6 @@ Type / Effort / Deps: fix / S / 67.1.
 - Do not change `cli/retire.py`, `cli/init.py` or `dispatch_land_finalize`. In `dispatch_land.py` change only the ALREADY_LANDED read (`:687`), its fetch and its `MRS-DISP-016` message; `_MERGE_BASE` stays the PR base, the preview and heal paths are unchanged (widened 2026-09-28; the prior rule left `dispatch_land.py` untouched).
 - Do not move the local-`main` reads outside the dispatch path (`cli/status.py`, `cli/deploy.py`, `cli/retire.py`, `supervisor/__main__.py`); they are not this story's (recorded as an open question in the Spec's memlog).
 - Do not change the fetch cadence (`_FETCH_EVERY_N_TICKS`) beyond the one post-land fetch.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 Co-governing Specs: `spec-pyforge-marshal` (owner of `src/shared/packages/pyforge-marshal/**`) and `spec-pyforge-core` (co-governs every station's `src/`) — reconcile each one the spec-surface detector names.
 
@@ -168,7 +166,7 @@ Policy: no `[epic_surfaces]` entry; the Surface, including `dispatch_land.py`, i
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (the station's `verify_commands`; MRS-GATE-010 binding).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station's `verify_commands`; MRS-GATE-010 binding).
 
-## Criteria from v6 epics.md (Story 72.1)
+## Criteria (Story 72.1)
 
 As the operator whose dispatches land while the primary checkout cannot always be fast-forwarded,
 I want the supervisor to judge whether a story merged from `origin/main`, the ref the landing writes,
@@ -207,6 +205,6 @@ pyforge-marshal pyforge-marshal-test` green
 **Widened 2026-09-28 (operator ruling):** `dispatch_land.py`'s ALREADY_LANDED read joins the story (key, status and Deps kept);
 the prior text left `dispatch_land.py` untouched.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-227` (FR-227). Restored: `MARSHL-REQ-227` from `archive-v6/epics.md` line 7856 (Story 72.1's `**FR/AD:**` line: `FR-227`).
+The entry covers `MARSHL-REQ-227` (FR-227).

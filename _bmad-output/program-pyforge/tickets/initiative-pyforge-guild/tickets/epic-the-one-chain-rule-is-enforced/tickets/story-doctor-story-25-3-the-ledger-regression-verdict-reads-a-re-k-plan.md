@@ -19,7 +19,7 @@ created: '2026-12-19'
 - That Story's plan: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-chain-per-station-the-sprawl-gate-the-fr-che/tickets/story-the-ledger-regression-verdict-reads-a-re-key-map-plan.md` (its status reads `done`).
 - The work that enforces the rule: The ledger-regression verdict in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py` reads a fold PR's re-key map, so a rebase moves a done row as done.
 
-## Covers (v7 ids)
+## Covers
 
 - CHNSTN-CAP-3: Each station fold shall rebase its chain to one current state across the four BMAD phases, numbered from 1 with no gaps.
 

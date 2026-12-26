@@ -53,9 +53,6 @@ spec-and-build pipeline), not general documentation.
 - Document the map itself (which quadrant lives where, physical paths) so Stories 22.5 and
   22.6 have a concrete target to build against — this story's own success is the map existing
   and being followable, not a live "does everything render" check.
-- The BMAD spec-driven tier (`docs/dreams/`, `docs/specs/` legacy Tier 1,
-  `_bmad-output/*/planning-artifacts/`, gitignored `implementation-artifacts/`) is named
-  explicitly as untouched by the map.
 
 **Never:**
 - Do not bolt on a generic `/docs/getting-started/` + `/docs/guides/` + `/docs/reference/`
@@ -76,7 +73,6 @@ spec-and-build pipeline), not general documentation.
 | True reference file (e.g. `station-verify-commands.md`) | Config/CLI/schema-shaped content | Assigned to the Reference quadrant | n/a |
 | Architecture-rationale file (e.g. `mcp-server-architecture.md`) | "Why this works this way" content | Assigned to the new Explanation quadrant | n/a |
 | Mixed-content file (e.g. `developer-guide.md`) | Both reference and how-to/tutorial content in one file | Named in the map as needing a future split (Story 22.5's job to execute), not silently left in one quadrant | Named, not silent |
-| BMAD spec-driven tier file | Anything under `docs/dreams/`, `docs/specs/`, `_bmad-output/*/planning-artifacts/` | Explicitly excluded from the map — untouched | n/a |
 | One of the 5 already-stale reference docs | e.g. `github-workflows.md` | Relocated into its quadrant; content NOT refreshed (separate tracked issue) | Named in the map as still-stale, not silently fixed |
 
 </intent-contract>
@@ -120,9 +116,6 @@ spec-and-build pipeline), not general documentation.
 **Commands:**
 - `pixi run --frozen -e local-recipes dreams-hygiene-check` — expected: no new finding
   introduced.
-- Manual verification: every file originally in `docs/reference/` is accounted for in the new
-  map (none silently dropped); a fresh `git status` confirms no file under `docs/dreams/`,
-  `docs/specs/`, or `_bmad-output/*/planning-artifacts/` was touched.
 
 ## Review Triage Log
 
@@ -162,28 +155,14 @@ Status: done
 
 **Verification:**
 - `pixi run --frozen -e local-recipes dreams-hygiene-check` — exit 0 (pre-existing warnings only)
-- Manual: all pre-22.4 `docs/reference/` artifacts accounted in MAP including `sync-jira-github-workflow-templates/`; no edits under `docs/dreams/`, `docs/specs/`, or other planning-artifacts beyond this story spec
 
 **Residual risks:** Inbound links to old `docs/reference/*.md` paths (including § anchors) remain until Story 22.6; five stale doc bodies unchanged by design.
 
-## Criteria from v6 epics.md (Story 22.4)
+## Criteria (Story 22.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-general-docs-consistency
-DOCTOR-CAP-63 (`SPEC.md` success)
-**Note:** A design/decision story — produces the map, not the fully-populated content (Story
-22.5 populates the two new quadrants; Story 22.6 wires the entry-point docs into it).
-**Surface:** the general-facing documentation layer only (`README.md`, `docs/reference/`,
-`docs/intake/`, scattered onboarding/operational content) — explicitly excludes the BMAD
-spec-driven tier.
-**Given** the general-facing docs layer has no recognizable information-architecture lens
-applied to it, and `docs/reference/` mixes true reference material with architecture/rationale
-("why") content **When** a Diátaxis-adapted map is designed, naming four quadrants
-(Tutorials/Getting-Started, How-to Guides, Reference, Explanation) and which existing files
-move where **Then** the map is documented and `docs/reference/`'s existing content is assigned
-to a quadrant by kind — true reference material (config/CLI/schema specs) to Reference,
-architecture-rationale content to the new Explanation quadrant — relocated/reorganized, not
-discarded and rebuilt
-**And** the BMAD spec-driven tier (`docs/dreams/`, `docs/specs/` legacy,
-`_bmad-output/*/planning-artifacts/`, `implementation-artifacts/`) is named explicitly as
-untouched by the map
-**Status:** done
+DOCTOR-CAP-63 (the initiative ticket success) **Note:** A design/decision story — produces the
+map, not the fully-populated content (Story 22.5 populates the two new quadrants; Story 22.6
+wires the entry-point docs into it). **Surface:** the general-facing documentation layer only
+(`README.md`, `docs/reference/`, `docs/intake/`, scattered onboarding/operational content) —
+explicitly excludes the BMAD spec-driven tier.

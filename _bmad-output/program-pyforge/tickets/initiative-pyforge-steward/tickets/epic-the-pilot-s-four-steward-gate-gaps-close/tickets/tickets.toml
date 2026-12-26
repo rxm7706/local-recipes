@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 157.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -36,7 +36,7 @@ after = ["157.2"]
 hitl = false
 risk = "low"
 v6_key = "157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook"
-notes = ["needs: doctor:78.2", "v6 Deps names 78.3, which is no story of this station"]
+notes = ["needs: doctor:78.2"]
 
 [[entry]]
 id = 4

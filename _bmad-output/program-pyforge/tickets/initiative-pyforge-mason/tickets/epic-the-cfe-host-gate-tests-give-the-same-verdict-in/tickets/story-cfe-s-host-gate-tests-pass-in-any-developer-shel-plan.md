@@ -85,7 +85,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change `_http.py` or `inventory_channel.py`.
 - Do not make the fixture suite-wide autouse.
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `recipes/**`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -191,7 +191,7 @@ tool env vars the runner's shell exports. Tests only; CFE v8.91.1.
 other modules assert no full allowlist, so an operator's pixi mirrors cannot red them today, but a future exact-set
 assertion there would need the same stub.
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 As a maintainer running `pr-preflight` from an agent or enterprise shell,
 I want the CFE host-gate tests to ignore the mirror and tool env vars my shell exports,
@@ -213,6 +213,5 @@ disabled, it fails along with the originally failing test; the `retro(cfe):` com
 entry (v8.91.1); `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-56` (FR-56). `MASON-REQ-56` is restored from `archive-v6/epics.md` line 2625 (Story 24.1's `FR/AD` line: `spec-pyforge-mason CAP-34 (FR-56)`).

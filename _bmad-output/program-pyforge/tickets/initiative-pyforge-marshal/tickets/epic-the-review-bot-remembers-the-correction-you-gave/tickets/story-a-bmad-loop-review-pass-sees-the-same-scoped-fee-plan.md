@@ -7,7 +7,7 @@ status: done
 baseline_revision: '791030287c325966410b5f4da1fca5edb72dcb44'
 review_loop_iteration: 1 # incremented by step-04 before each review loopback
 followup_review_recommended: false # set by step-04 on status: done; step-01 READS this — false HALTs, true allows one follow-up then forces false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/SPEC.md']
+context: []
 deferred:
   - summary: >-
       augment_bmad_loop_session_prompt_with_recall is not yet invoked from an in-tree bmad-loop session launcher; end-to-end recall in live loops still needs a caller (same integration seam as Story 47.1).
@@ -81,13 +81,12 @@ second independent `scribe recall` call.
   - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/recall_feedback.py` — query/path/render helpers (new)
   - `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_recall.py` — dev+review parity and single-scribe-call tests (new)
   - `src/shared/packages/pyforge-marshal/tests/unit/test_recall_feedback.py` — pure helper tests (new)
-  - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/.memlog.md` — surface reconcile entry
   - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` — co-governor reconcile for `recall_feedback.py`
 - **Review:** 0 patches; 1 defer (integration caller outside this story’s harness surface).
 - **Verification:** `pyforge-marshal-test` pass; `pyforge-marshal-test -k recall` 54 passed; `pyforge-deps-test` 130 passed; `python scripts/spec_surface_reconcile.py` OK after memlog reconcile (no `--write-baseline`).
 - **Residual risk:** Story 47.1 remains `blocked` on intent gaps (grounding + dev reader); this branch does not land spin-time inject or bmad-loop engine wiring. Live loops gain review parity only once a session launcher calls the augment helper.
 
-## Criteria from v6 epics.md (Story 47.2)
+## Criteria (Story 47.2)
 
 As a fleet operator trusting an unattended review pass's verdict,
 I want the review pass to receive the same scoped scribe-feedback context Story 47.1's dev pass

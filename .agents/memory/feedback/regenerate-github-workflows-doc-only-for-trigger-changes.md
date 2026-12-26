@@ -11,4 +11,3 @@ A change to a workflow's path triggers makes `docs/reference/github-workflows.md
 
 **How to apply:** after a trigger edit, run the generator once and keep the page it writes; a run that prints `unchanged (no content change)` needs nothing.
 
-**Source:** archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (5), archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (5)

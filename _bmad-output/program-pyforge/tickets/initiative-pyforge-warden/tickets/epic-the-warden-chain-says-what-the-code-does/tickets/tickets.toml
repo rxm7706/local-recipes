@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 25.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -17,7 +17,7 @@ id = 2
 type = "story"
 title = "The warden PRD, spine, brief and epics follow the Spec, and the chain closes"
 description = "the PRD, spine, brief and epics to follow the corrected Spec, and the chain to close current"
-verify = "NFR-C1, the spine's two floor lines and the epics *Portability* line read Python 3.14; NFR-S9 and the epics S9 item claim an age only for the LTS registry; the bypass journey's climax names `bypassed`; the Epic 9 history line cites `spec-pyforge-unifying-strategy:CAP-18`; the spine names every shipped module; the Dream's *What is real* states no story count and names `archive/docs/specs/pyforge-wa"
+verify = "NFR-C1, the spine's two floor lines and the epics *Portability* line read Python 3.14; NFR-S9 and the epics S9 item claim an age only for the LTS registry; the bypass journey's climax names `bypassed`; the Epic 9 history line cites `spec-pyforge-unifying-strategy:CAP-18`; the spine names every shipped module"
 covers = ["WARDEN-CAP-28"]
 after = ["25.1", "25.3", "25.4", "26.1", "26.2", "26.3", "27.1"]
 hitl = false

@@ -18,7 +18,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-the-vcs-batches-come-from-the-whole-universe-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vcs_health/nodes.py
@@ -165,7 +164,7 @@ Type / Effort / Deps: feature / L / Story 35.1 (the switch, bearer auth), Story 
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-65 (FR-73), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 35 / Story 35.3 in `planning-artifacts/epics.md`.
+- Epic 35 / Story 35.3 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -203,7 +202,7 @@ Type / Effort / Deps: feature / L / Story 35.1 (the switch, bearer auth), Story 
   batch answered 200 in 5.5 s, so the 502s come and go. Approach 7 and 8 added; the re-run halved batch 1 and
   continued.
 
-## Criteria from v6 epics.md (Story 35.3)
+## Criteria (Story 35.3)
 
 As the VCS-health pipeline,
 I want the GitHub query to read releases and tags for upstream repos and health for feedstock repos, batched,
@@ -217,6 +216,6 @@ So that `vcs_upstream_versions`, `vcs_live_health` and `vcs_archived_feedstocks`
 **Then** the three datasets hold rows within the story's tolerance of legacy K (23,896 fetched), N (28,682 feedstocks) and E.5 (864 archived), all measured 2026-10-18
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-73` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 2710: spec-pyforge-atlas CAP-65 (FR-73).
+The entry covers `ATLAS-REQ-73` (FR-73).

@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 110.38"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-marshal.md
@@ -98,7 +97,7 @@ Summary: built and reviewed in the MARSHL-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 110.37)
+## Criteria (Story 110.37)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-marshal MARSHL-CAP-291 (a recall miss or failure injects nothing) behind one flag that defaults ON,
@@ -107,13 +106,12 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-291 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.marshal.recall_miss_injects_nothing` (default ON in dev, staging and production: a kill switch; an invariant switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-110-37-a-recall-miss-or-failure-injects-nothing-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `core/recall_feedback.py::layer_enabled` though the inventory's join does not read it as `runtime` (outside R1's measured population)
 **When** the retrofit lands
 **Then** `pyforge.marshal.recall_miss_injects_nothing` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `core/recall_feedback.py::layer_enabled` through `pyforge.core.flags`; OFF: recall is disabled entirely (the layer reads off), so a miss or failure can inject nothing
 **And** one test runs both states; the station's exit-code domain is unchanged (a refusal is the usage code 2, never a new code)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-238` (FR-238). Ruled: `MARSHL-REQ-238` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-291`, which Story 110.37 covers.

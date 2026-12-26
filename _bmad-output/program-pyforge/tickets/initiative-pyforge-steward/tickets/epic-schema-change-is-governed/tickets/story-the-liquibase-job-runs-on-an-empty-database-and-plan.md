@@ -8,7 +8,6 @@ baseline_revision: '27c8f1869103835bedc996170a6436a1774b18e4'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-schema-change-is-governed/tickets/story-pre-upgrade-job-and-dml-only-app-role-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-schema-change-is-governed/tickets/story-the-jdbc-driver-ships-under-its-own-name-plan.md
 warnings: []
@@ -68,7 +67,7 @@ Verified locally 2026-09-26.
 - In a scratch env of liquibase + liquibase-postgresql 5.0.4 (conda-forge) and pgjdbc 42.7.13, with PostgreSQL 17.11 + pgvector, the reordered changelog applied 27 of 27 changesets to an empty database. The schemas were `public`, `langflow_schema`, `dbgpt_schema`, `liquibase`.
 - At FINE log level, Liquibase read the switch from the environment; `LiquibaseRemoteAnalyticsConfiguration` never loaded. Without the switch it loads and consults `config.liquibase.com` (1500 ms timeout).
 
-## Criteria from v6 epics.md (Story 27.6)
+## Criteria (Story 27.6)
 
 As a platform operator,
 I want the pre-upgrade Liquibase Job to succeed on a fresh install without contacting Liquibase,
@@ -79,8 +78,8 @@ So that a new cluster migrates in an air gap and no usage data leaves any enviro
 **And** `[feature.python-agent-platform.activation.env]` sets `LIQUIBASE_ANALYTICS_ENABLED = "false"`, so the image (which sources that env's shell-hook) and `platform-dev` never fetch `config.liquibase.com` or report usage; a policy test fails if the switch is dropped or flipped
 **And** databases that already migrated are unaffected (applied changesets are skipped by id)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-9`. Restored on the evidence of `archive-v6/epics.md` line 2042, the archived Story 27.6's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-9 / canopy:FR-21a, canopy:FR-24 • canopy:AD-9
+The entry covers `UNIFY-CAP-9`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-24` (FR-24), which its entry covers. The entry's `covers` carries it since the conversion.

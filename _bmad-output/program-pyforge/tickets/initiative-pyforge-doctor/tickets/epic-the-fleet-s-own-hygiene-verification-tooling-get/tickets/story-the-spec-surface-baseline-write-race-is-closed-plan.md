@@ -104,9 +104,6 @@ interleaving in tests.
   lock-path resolution exists so the sidecar tracks `BASELINE` wherever it points —
   the test harness repoints `REPO_ROOT` in a patched copy of the script; no test
   monkeypatches `BASELINE` directly, as this section originally claimed.]
-- `.gitignore` -- ignore `scripts/.spec-surface-baseline.json.lock` and
-  `scripts/.spec-surface-baseline.json.tmp` (precedent: `planning-artifacts/specs.lock`,
-  line ~733).
 - `.claude/skills/conda-forge-expert/tests/meta/test_spec_surface_check.py` -- new
   S-12.5 test section; extend `_patched_checker` with an importable-module loader
   (importlib from the patched copy) for the in-process interleaving test.
@@ -260,7 +257,7 @@ neutralized → 3 deterministic failures) as the proof the tests can fail.
 ## Design Notes
 
 - **Spec location deviation (recorded):** this spec is authored directly at the
-  tracked `planning-artifacts/specs/` path (sibling format) instead of the workflow's
+  tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/` path (sibling format) instead of the workflow's
   default Tier-3 `implementation-artifacts/` scratch location — per the dispatching
   instruction, since story specs are durable/tracked by repo convention and this
   worktree's Tier-3 is torn down at landing.
@@ -356,7 +353,7 @@ reviewed (its negative control has been re-run, but fresh eyes are warranted).
 - The baseline sidecar lockfile appears on disk after any stamp; it is gitignored and
   deliberately never unlinked.
 
-## Criteria from v6 epics.md (Story 12.5)
+## Criteria (Story 12.5)
 
 **Given** two concurrent `--write-baseline` invocations against
 `scripts/.spec-surface-baseline.json` **When** both run **Then** the race is closed (locked,

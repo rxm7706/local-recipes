@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 7.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -23,7 +23,7 @@ after = ["7.1", "14.3"]
 hitl = false
 risk = "low"
 v6_key = "7-2-error-taxonomy-and-exit-codes"
-notes = ["v6 Deps names 16.8, which is no story of this station"]
+notes = []
 
 [[entry]]
 id = 3
@@ -36,7 +36,7 @@ after = ["7.2", "14.2"]
 hitl = false
 risk = "low"
 v6_key = "7-3-the-fs-write-primitive-and-the-never-write-guard"
-notes = ["v6 Deps names 16.8, which is no story of this station"]
+notes = []
 
 [[entry]]
 id = 4

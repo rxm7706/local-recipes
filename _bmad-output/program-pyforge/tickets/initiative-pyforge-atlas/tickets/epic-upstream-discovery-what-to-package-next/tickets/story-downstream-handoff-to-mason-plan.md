@@ -55,14 +55,14 @@ Any ineligible or under-specified input is refused, never silently passed.
 
 **Block If:** Mason (`pyforge-mason`) already has a committed, documented intake
 format/location for candidate handoff data. Verified live for this spec: `spec-packaging-factory/SPEC.md`
-and `epics.md` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` contain zero
+and `tickets.toml` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` contain zero
 references to "trending"/"candidate"/"campaign machinery"/"intake" — no such contract
 exists today, so this does not currently block. If a future run finds one, HALT rather
 than inventing a competing format.
 
 **Never:**
 - Compute or call pyforge-doctor's actual abandonment/license logic, or any live scan —
-  SPEC.md's own ATLAS-CAP-57 non-goal. The verdict is a caller-supplied recorded input; this
+  the initiative ticket's own ATLAS-CAP-57 non-goal. The verdict is a caller-supplied recorded input; this
   story builds the structural gate ("the gate exists"), not the screen itself.
 - Validate the TRUTH of supplied health-screen evidence — only that both fields are
   present and non-empty. The operator/agent is trusted for accuracy (mirrors the
@@ -112,9 +112,6 @@ than inventing a competing format.
 - `tests/trending_candidates/test_handoff.py` -- NEW. Reuses `conftest.py`'s
   `seed_catalog` fixture; one test per I/O matrix row plus a structural
   conformance check of the happy-path record against `HANDOFF_ENVELOPE_SCHEMA`.
-- `_bmad-output/planning-artifacts/specs/spec-upstream-discovery/tier-taxonomy.md` --
-  append an "As-built (Story 13.5, 2026-08-10)" note (mirrors 13.3's own), documenting
-  the `trending-handoff` gate contract.
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- append resolution notes
   (never delete) to the 3 entries this story addresses: the multi-window dedup item
   (source_spec `spec-13-2-tier-classification.md`, "A repo trending in more than one
@@ -152,7 +149,7 @@ than inventing a competing format.
 - Given a `tier="skip"` candidate, a `--verdict fail`, or a missing evidence field, when
   `trending-handoff` runs, then it refuses (no JSON emitted, exit 1) with a stderr
   message naming the specific reason — discovery output alone never opens a
-  staged-recipes PR (SPEC.md ATLAS-CAP-57 success signal).
+  staged-recipes PR (the initiative ticket ATLAS-CAP-57 success signal).
 - Given `pixi run --frozen -e pyforge-atlas pytest tests/trending_candidates/test_handoff.py -q`,
   when run, then it passes.
 - Given `pixi run --frozen -e pyforge-atlas kedro-test`, when run after this change, then
@@ -234,7 +231,7 @@ than inventing a competing format.
     Changes); a claim that
     `test_happy_path_emits_one_record_never_a_recipe_or_pr`'s `assert "recipe" not
     in record` / `assert "pr_url" not in record` are "tautological" (true but
-    inconsequential — a harmless documentation-style assertion pinning SPEC.md's
+    inconsequential — a harmless documentation-style assertion pinning the initiative ticket's
     own "never a recipe, never a PR" language, not a defect); a claim that the
     dedup step picks a duplicate-window row by `stars_total`/`period` BEFORE
     checking tier, so window-duplicate rows with DIFFERENT tiers could cause a
@@ -290,11 +287,11 @@ than inventing a competing format.
 
 **Why the health-screen verdict is caller-supplied, not computed.** pyforge-doctor's
 abandonment axis composes `feedstock_health` (filtered `stuck`/`bad`) + `release_cadence`
-— both keyed to an ALREADY-tracked conda-forge feedstock (doctor `epics.md` Story 2.2).
+— both keyed to an ALREADY-tracked conda-forge feedstock (doctor `tickets.toml` Story 2.2).
 A discovery candidate is by definition not-yet-on-conda-forge (ATLAS-CAP-55's default
 `--not-on-cf` filter), so no feedstock exists for doctor to diagnose; Story 13.2's own
 Design Notes independently confirm `vcs_health` "only enriches FROM an already-known
-feedstock's repo, the opposite direction." SPEC.md's ATLAS-CAP-57 non-goal states building the
+feedstock's repo, the opposite direction." the initiative ticket's ATLAS-CAP-57 non-goal states building the
 screen logic is pyforge-doctor's job, not this kernel's — so this story builds the
 structural requirement ("the gate exists") and takes the verdict as input. A future story
 can wire an automated screen behind the same two parameters with zero CLI contract
@@ -383,7 +380,7 @@ and do not block or affect story 13.5's shipped behavior.
 
 - frontmatter `status` `shipped` → `done` (ledger row `12-5-downstream-handoff-to-mason-fr-68: done`).
 
-## Criteria from v6 epics.md (Story 12.5)
+## Criteria (Story 12.5)
 
 **Effort:** XS • **Deps:** S-13.3 • **Status:** done
 **Given** a selected candidate **Then** it hands off as structured data, not prose; Atlas
@@ -391,6 +388,6 @@ proposes and never authors a recipe.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-68` (FR-68) and `ATLAS-CAP-57`. Restored on the evidence of `archive-v6/epics.md` line 1513: Story 12.5 heading names FR-68 (PRD arrow `FR-68 <- ATLAS-CAP-57`).
+The entry covers `ATLAS-REQ-68` (FR-68) and `ATLAS-CAP-57`.

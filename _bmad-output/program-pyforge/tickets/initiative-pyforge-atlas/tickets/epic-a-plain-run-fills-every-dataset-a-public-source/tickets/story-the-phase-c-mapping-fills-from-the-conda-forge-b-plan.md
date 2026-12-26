@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/request_datasets.py
@@ -131,7 +130,7 @@ test that touches the network.
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a `fix`.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data), R3.
-- Epic 34 / Story 34.2 in `planning-artifacts/epics.md`; this change also mints Story 34.10 (Phase H coverage).
+- Epic 34 / Story 34.2 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`; this change also mints Story 34.10 (Phase H coverage).
 
 ## Spec Change Log
 
@@ -147,7 +146,7 @@ test that touches the network.
 - 2026-10-18: re-review PASS; its two nits fixed (a test pins the `HTTP <status>:` prefix; Story 34.10's Then clause
   says 34.2 counts every `DatasetError` as a miss). Promoted to `done`.
 
-## Criteria from v6 epics.md (Story 34.2)
+## Criteria (Story 34.2)
 
 As the PyPI-intelligence pipeline,
 I want `pypi_parselmouth_mapping_raw` to read the bot's published `mappings/pypi/name_mapping.yaml`,
@@ -162,6 +161,6 @@ So that `pypi_conda_mapping`, and every PyPI-keyed dataset after it, fills on a 
 **And** `pypi_current_versions`, `pypi_intelligence_enriched` and `vcs_release_velocity` hold rows on the same run
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2463: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

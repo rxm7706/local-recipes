@@ -11,4 +11,3 @@ scripts/lint_types.py runs ruff with each package's own `[tool.ruff]` from insid
 
 **How to apply:** Prefer lint-types; use the per-file forms above only for a quick check.
 
-**Source:** archive/.claude/memory/feedback/traps-met-landing-a-documentation-fix-with-two-code-stories.md item (7), archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (2), archive/.claude/memory/feedback/traps-met-running-doctor-s-speed-budget-test-alone-in-the-pr.md item (7)

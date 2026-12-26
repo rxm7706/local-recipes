@@ -62,7 +62,6 @@ The writes of each verb the skill describes, read from the code: a branch create
 | `factory drain`, `factory dispatch --stories` (`:121`, `:115`) | the launch of a dispatch for each story, with the writes above | `cli/dispatch.py:6359` |
 | `factory drain` alone | a review session for an open follow-up review row, by the same call; the rows join the backlog at `:5874` | `cli/dispatch.py:6359` |
 | the same | starts the campaign supervisor | `cli/dispatch.py:7107`, `:6742` |
-| `factory spin`, `attach`, `resume` (`:134`) | none: they refuse while parked | `cli/spin.py:1123` |
 | `factory challenge` (`:164`) | starts a paid review session; `--audit` one for each review; no commit | `cli/challenge.py:722`, `:1032`, `adapters/challenge_harness.py:280` |
 | `factory challenge resolve` (`:164`) | none | `cli/challenge.py:1096` |
 | `context`, its six sub-verbs (`:192`) | none | no such call in `cli/context.py`, `cli/context_bootstrap.py`, `adapters/scribe_cli.py` and `adapters/substrate_store.py` |
@@ -183,7 +182,7 @@ Gates, each `pixi run --frozen -e pyforge-guild <task>` unless another command i
 | `.pixi/envs/pyforge-guild/bin/python -m pyforge.doctor.sources home-path-citations` | the head | 2, one finding: a home path at line 83 of the result file of 142.5; 142.3 is not in it |
 | `lint-types` | 2dffc4d0 | 0 |
 | `skill-lock-check` | 2dffc4d0 | 0 |
-| `python scripts/v6_planning_path_check.py` | 2dffc4d0 | 0 |
+| `python scripts/canonical_names_check.py` | 2dffc4d0 | 0 |
 | `bmad-estate-check` | edccff9a | 0 |
 | `python scripts/deferred_work_check.py` | edccff9a | 0 |
 | `docs-currency-check` | edccff9a | 2, three pages: `docs/reference/roadmap.md`, `docs/reference/station-cheat-sheet.md`, `docs/how-to/monitor-the-fleet.md` |

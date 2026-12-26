@@ -38,4 +38,3 @@ Minted 2026-12-04 from the station Dream's entry of the same date ("The estate v
 
 ## Notes
 
-- Converted from v6 `## Epic 161` (ledger key `epic-161`: done).

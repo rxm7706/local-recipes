@@ -11,7 +11,7 @@ surface:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-128-1-the-landing-heal-unions-appended-team-memory-hub-lines.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-landing-unions-appended-team-memory-hub-lines/tickets/story-the-landing-heal-unions-appended-team-memory-hub-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -73,7 +73,7 @@ Ledger key: `128-1-the-landing-heal-unions-appended-team-memory-hub-lines`. Type
 
 - None against this story: the predicate and the union were read clean. The review's m1 (scribe capture dropped blank lines inside `## Entries`, which would have made a grouped hub's capture a rewrite this heal escalates) is fixed in scribe Story 37.3.
 
-## Criteria from v6 epics.md (Story 128.1)
+## Criteria (Story 128.1)
 
 As the operator whose landings capture team memory,
 I want the landing heal to union two landings' appended lines in the same hub file,
@@ -82,13 +82,12 @@ So that a hub conflict is not refused and fixed by hand, as `MEMORY.md` conflict
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** MARSHL-CAP-283 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a capture-only conflict the heal already resolves for `MEMORY.md`)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_landing.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py`
-**Spec:** `planning-artifacts/specs/spec-128-1-the-landing-heal-unions-appended-team-memory-hub-lines.md`
 **Given** a hub file under `.claude/memory/hubs/` to which main and a landing branch each appended an entry line
 **When** the landing heal meets the conflict
 **Then** the hub resolves to the base lines, then main's appended lines, then the branch's, as `MEMORY.md` does
 **And** a hub that either side edited, removed from or reordered still escalates, and a path outside `.claude/memory/hubs/*.md` is not made mechanical
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-283`. Restored: `MARSHL-CAP-283` from `archive-v6/epics.md` line 12209 (Story 128.1's `**FR/AD:**` line: `CAP-283 (a bare CAP-283 in an Epic whose Requirements declare MARSHL-CAP-283)`).
+The entry covers `MARSHL-CAP-283`.

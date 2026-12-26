@@ -2,7 +2,7 @@
 
 All 8 retro files, promoted here from gitignored `implementation-artifacts/`
 where they'd sat untracked since the epics landed. Mirrors Atlas's
-`planning-artifacts/retros/` convention.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/retros/` convention.
 
 **Canonical set (6, one per epic):** `epic-1-retro-2026-07-25.md` through
 `epic-6-retro-2026-07-25.md` — one per shipped epic, all 6 epics / 31 stories.

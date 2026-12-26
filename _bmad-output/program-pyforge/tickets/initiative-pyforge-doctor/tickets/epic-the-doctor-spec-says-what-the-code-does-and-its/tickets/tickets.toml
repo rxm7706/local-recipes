@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 57.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -35,5 +35,5 @@ after = ["56.1", "56.2", "56.3", "56.4", "56.5", "57.1", "57.2"]
 hitl = false
 risk = "low"
 v6_key = "57-3-doctor-s-chain-closes-the-oracle-meta-test-the-live-ledger-proof-the-new-capabilities-shipped"
-notes = ["waited on 58.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)", "waited on 58.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md:3817); kept as a note by ruling (dr)"]
+notes = []
 

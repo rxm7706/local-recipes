@@ -9,7 +9,7 @@ followup_review_recommended: false
 context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
-  - .claude/skills/bmad-build-auto/step-01-clarify-and-route.md
+  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -19,7 +19,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** Story 28.3 deployed the caveman output-compression skill into every loop home (`<home>/.claude/skills/caveman/SKILL.md`), but a dispatch worktree — the fleet's primary engine (`we are always primarily using dispatch`) — never got the same treatment: `seed/`'s AD-11 write boundary is scoped to a loop home, so `run_kit`/`_apply_caveman_skill` cannot reach a dispatch worktree, and `bmad-build-auto`'s own skill files had zero references to caveman at all (unlike `derived-context`/`planning-graph`, both wired into `step-01-clarify-and-route.md`). `[context].output` was already `enabled = true` for `pyforge-marshal` (the Story 33.2 "enable all five layers" flip), so every dispatch since then silently got zero benefit from a layer its own policy already turned on.
+**Problem:** Story 28.3 deployed the caveman output-compression skill into every loop home (`<home>/.claude/skills/caveman/SKILL.md`), but a dispatch worktree — the fleet's primary engine (`we are always primarily using dispatch`) — never got the same treatment: `seed/`'s AD-11 write boundary is scoped to a loop home, so `run_kit`/`_apply_caveman_skill` cannot reach a dispatch worktree, and `bmad-agent-dev`'s own skill files had zero references to caveman at all (unlike `derived-context`/`planning-graph`, both wired into `step-01-clarify-and-route.md`). `[context].output` was already `enabled = true` for `pyforge-marshal` (the Story 33.2 "enable all five layers" flip), so every dispatch since then silently got zero benefit from a layer its own policy already turned on.
 
 **Approach:** Reuse `seed/verbs/kit.py`'s own packaged-payload resolution (`probe_instrument`) and render step (`render_deployed_skill`) from a new `cli/dispatch.py::_seed_dispatch_output_layer`, called once per dispatch right after the worktree is provisioned, writing through the same `FsPort` `dispatch_once` already threads (not `seed/`'s AD-11-scoped port, since a dispatch worktree is not a loop home). Add a new instruction block to `step-01-clarify-and-route.md`, placed before the intent check so it governs the whole session regardless of which early-exit branch fires, telling the agent to invoke the deployed skill via the Skill tool when present.
 
@@ -45,7 +45,7 @@ declared_low_risk: false
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — `_seed_dispatch_output_layer` (new), called from `dispatch_once` right after `data["worktree_path"]` is set
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py` / `core/verdict.py` — new registered code `MRS-DISP-042` (WARN)
-- `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` — new "Output compression" section, before the intent check
+- `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` — new "Output compression" section, before the intent check
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py` / `seed/detect/kit.py` / `seed/model/kit.py` — reused unchanged (`probe_instrument`, `render_deployed_skill`, `KitItemId.CAVEMAN_SKILL`, `CAVEMAN_SKILL_RELPATH`)
 
 ## Tasks & Acceptance
@@ -57,7 +57,7 @@ declared_low_risk: false
 - `tests/unit/test_dispatch_output_layer.py` (new) — 6 tests covering the full matrix above
 
 **Acceptance Criteria:**
-- Given a dispatch worktree for a project with `[context].output.enabled = true`, when the worktree is created, then `<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-build-auto`'s own skill files reference it
+- Given a dispatch worktree for a project with `[context].output.enabled = true`, when the worktree is created, then `<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-agent-dev`'s own skill files reference it
 - Given a project with the layer declared off, when a worktree is created, then nothing is deployed — today's behavior, byte-identical
 - Given an unavailable/unresolvable caveman payload, when dispatch runs, then the layer disables with a named finding and dispatch proceeds unwrapped
 
@@ -77,8 +77,7 @@ Status: done
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py` — classified `MRS-DISP-042` as WARN
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_output_layer.py` (new) — 6 tests
 - `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py` — registry-completeness list updated
-- `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` — new "Output compression" section
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — 28-30 → done
+- `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` — new "Output compression" section
 
 **Review:** Implementation verified directly against the spec's own I/O matrix, unit tests with an injected probe, and one live end-to-end run against the real installed instrument; no separate review-loop pass for this story.
 
@@ -93,19 +92,19 @@ Status: done
 - `pixi run -e pyforge-marshal pyforge-marshal-test` — expected: all pass
 - Live: instantiate `_seed_dispatch_output_layer` against a scratch worktree with real `LocalFs()` and confirm the deployed file + carve-out marker
 
-## Criteria from v6 epics.md (Story 28.30)
+## Criteria (Story 28.30)
 
 As a marshal operator,
-I want the caveman skill genesis-seeded into every dispatch worktree and `bmad-build-auto`'s own skill files to reference it,
+I want the caveman skill genesis-seeded into every dispatch worktree and `bmad-agent-dev`'s own skill files to reference it,
 So that a dispatched story's own dev-session speech compresses the same way a spun story's already does — verdicts, journals, and escalation context still fully articulated.
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (dispatch half; spin half already shipped, Story 28.3)
-**Note:** Confirmed live 2026-09-10: `.claude/skills/bmad-build-auto/*.md` has zero references to caveman today (unlike `derived-context`/`planning-graph`, which ARE wired into `step-01-clarify-and-route.md`) — this is a real gap, not a proven-but-off layer like 28.27's. `seed/verbs/kit.py::_apply_caveman_skill` already knows how to deploy `<home>/.claude/skills/caveman/SKILL.md` for a loop home; the dispatch worktree equivalent needs the same deployment at worktree-creation time in `cli/dispatch.py`, gated on `[context].output.enabled`.
-**Given** a dispatch worktree for a project with `[context].output.enabled = true` **When** the worktree is created (`dispatch_once`'s existing worktree-seed step) **Then** `<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-build-auto`'s own skill files reference it the way `step-01-clarify-and-route.md` already references `derived-context`/`planning-graph` (a new instruction block, same file)
+**Note:** Confirmed live 2026-09-10: `.claude/skills/bmad-agent-dev/*.md` has zero references to caveman today (unlike `derived-context`/`planning-graph`, which ARE wired into `step-01-clarify-and-route.md`) — this is a real gap, not a proven-but-off layer like 28.27's. `seed/verbs/kit.py::_apply_caveman_skill` already knows how to deploy `<home>/.claude/skills/caveman/SKILL.md` for a loop home; the dispatch worktree equivalent needs the same deployment at worktree-creation time in `cli/dispatch.py`, gated on `[context].output.enabled`.
+**Given** a dispatch worktree for a project with `[context].output.enabled = true` **When** the worktree is created (`dispatch_once`'s existing worktree-seed step) **Then** `<worktree>/.claude/skills/caveman/SKILL.md` is deployed from the same packaged payload `seed/verbs/kit.py` uses, and `bmad-agent-dev`'s own skill files reference it the way `step-01-clarify-and-route.md` already references `derived-context`/`planning-graph` (a new instruction block, same file)
 **And** a project with the layer declared off deploys nothing — today's behavior, byte-identical
 **And** an unavailable/unresolvable caveman payload disables the layer with a named finding (matching Story 28.3's own degrade contract) and dispatch proceeds unwrapped
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-176`. Restored: `MARSHL-CAP-176` from `archive-v6/epics.md` line 4874 (Story 28.30's `**FR/AD:**` line: `token-economy CAP-3`).
+The entry covers `MARSHL-CAP-176`.

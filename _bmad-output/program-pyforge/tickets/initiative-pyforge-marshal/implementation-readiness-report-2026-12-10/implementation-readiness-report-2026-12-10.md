@@ -11,7 +11,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 
 **Ledger:** 611 story rows. 2 backlog, 24 blocked, 585 done.
 
-**Verdict:** Backlog 108.2 and 110.38 have story specs and can proceed on those specs. Epic 139 (epics.md, minted 2026-12-06) says every story is minted blocked and no story spec is minted until the operator releases the key. Stories 139.1–139.20 are that set. 136.3, 136.5, 136.6 and 33.11 stay blocked; their specs exist and the ledger key is the gate.
+**Verdict:** Backlog 108.2 and 110.38 have story specs and can proceed on those specs. Epic 139 (tickets.toml, minted 2026-12-06) says every story is minted blocked and no story spec is minted until the operator releases the key. Stories 139.1–139.20 are that set. 136.3, 136.5, 136.6 and 33.11 stay blocked; their specs exist and the ledger key is the gate.
 
 ## Not done
 
@@ -44,4 +44,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-9-marshal-s-build-session-rules-are-overrides-and-gates | blocked | no |
 | 33-11-attribution-becomes-unforgeable-before-the-track-serves-a-second-principal | blocked | yes |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

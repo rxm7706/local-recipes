@@ -9,7 +9,6 @@ final_revision: 'e97c81a887b0d72ab360722b32ad81842313cf67'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md'
   - '{project-root}_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md'
 warnings: ['oversized']
 ---
@@ -208,7 +207,7 @@ story of this size. The CLI verb writes them to `--output-dir` when given.
 
 **Residual risks:** `DW-FU-9-5`/`DW-FU-9-5-2` (deferred, see ledger) — no CLI override for the daphne/nginx base port or bind host, and hardcoded manifest/upstream names that would collide across two perimeter deployments to the same host. Both are scope additions beyond this story's frozen Code Map, not defects in what it currently promises. The two-file rename in `_run_perimeter` still cannot be made fully atomic across both files (if the second rename fails after the first succeeds, the newly cleaned-up temp file is removed but the first file's rename is not rolled back) — the fix in this pass converts an uncaught crash into a named refusal but does not add multi-file transactional rollback, which would require backing up any pre-existing content at the target paths and was judged out of this pass's scope.
 
-## Criteria from v6 epics.md (Story 9.5)
+## Criteria (Story 9.5)
 
 **Type:** infra • **Effort:** M • **Deps:** S-9.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-114; AD-1
 **Surface:** `pyforge-steward[dashboard]` extra, deployment manifests, edge config

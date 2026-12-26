@@ -123,12 +123,12 @@ Status: done
 
 **Residual risks:** Live sibling fetch still requires operator token; unreachable finding surfaces in fleet ATTENTION when token absent (intentional per spec).
 
-## Criteria from v6 epics.md (Story 21.3)
+## Criteria (Story 21.3)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-sibling-dreams-drift CAP-1 (re-keyed) • batch § 2.2 doctor-B4
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/sibling_dreams.py` (`:118`, `:155`, `:189`, `:194`, and the fail-open returns at `:45`/`:48`), `tests/unit/test_sources_sibling_dreams.py`
 **Given** the detector keys both fingerprint maps on frontmatter `title:` while the sibling tree shares **0 titles and 8 filenames** (measured live 2026-09-09 with the operator's token: 131 local Dreams parsed, 15 sibling), so Story 16.1 is `done` and the capability is structurally incapable of a live finding **When** the join moves to the filename slug, with `title` demoted to a compared axis **Then** `_local_fingerprints` and `_fetch_sibling_fingerprints` key on the path stem, `_diff_shared_titles` intersects on slug, `title` joins `("status","owner","content_hash")` in the compared axes, and the eight shared filenames report their real divergence (at least `developer-machine-bootstrap`, local `specified` vs sibling `dreamt`); the token-absent and fetch-failed paths emit a warn-only `sibling-dreams-unreachable` finding naming the reason instead of `return ()`, so "could not look" never renders as "looked and agreed"; and the unit test is rebuilt on the **real** 8-shared-filename shape rather than today's single synthetic `_DECK_TITLE`, which by construction cannot reproduce the live failure
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-71`. Restored `DOCTOR-CAP-71` on `archive-v6/epics.md` line 1681: Story 21.3's `FR/AD` line names it through `docs/foundry/capability-id-map.yaml` (`cited_as` of `DOCTOR-CAP-71`).
+The entry covers `DOCTOR-CAP-71`.

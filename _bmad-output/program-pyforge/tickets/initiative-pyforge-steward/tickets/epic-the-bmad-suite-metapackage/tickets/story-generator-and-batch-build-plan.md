@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-39-3-generator-and-batch-build.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -34,17 +34,16 @@ declared_low_risk: false
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
-| story body in epics.md | story lands | acceptance criteria in the epic excerpt hold | n/a |
+| story body in tickets.toml | story lands | acceptance criteria in the epic excerpt hold | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `39-3-generator-and-batch-build`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-39-3-generator-and-batch-build.md`.
 
 ## Epic excerpt
 
@@ -68,7 +67,7 @@ So that metapackage bumps are mechanical after member upstream moves.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 39.3)
+## Criteria (Story 39.3)
 
 As a factory operator,
 I want ``generate-bmad-suite`` / ``build-bmad-suite`` to refresh pins from registry class,

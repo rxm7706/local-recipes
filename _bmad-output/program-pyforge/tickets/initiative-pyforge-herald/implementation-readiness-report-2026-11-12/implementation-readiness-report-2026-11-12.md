@@ -6,7 +6,7 @@ updated: '2026-11-12'
 status: final
 type: implementation-readiness
 gate: PASS
-scope: 'The readiness gate of bmad-sprint-planning (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over herald''s planning chain after Story 50.2 re-derived spec-pyforge-herald and re-stamped the brief, PRD, spine and epics. Written by Story 50.2 step (k); it replaces the 2026-08-10 report as herald''s current gate.'
+scope: 'The readiness gate of bmad-agent-po (references/readiness-gate.md), run for readiness only (no tracking generated, no ledger written) over herald''s planning chain after Story 50.2 re-derived spec-pyforge-herald and re-stamped the brief, PRD, spine and epics. Written by Story 50.2 step (k); it replaces the 2026-08-10 report as herald''s current gate.'
 ---
 
 # Herald — implementation readiness, 2026-11-12
@@ -28,7 +28,7 @@ Dream entry. The concerns below are recorded with owners and block nothing.
 | Spec | `../initiative-pyforge-herald.md` (spec-pyforge-herald:HERALD-CAP-1 to spec-pyforge-herald:HERALD-CAP-62: 59 shipped, 3 retired; Constraints, Non-goals and Assumptions back with 11, 7 and 11 bullets, among them the two station-level constraints and two station-level non-goals the Spec's "Consolidated 2026-08-02" note cites, the Guildhall dependency a 2026-09-09 memlog decision orders rendered, the design-system home spec-pyforge-herald:HERALD-CAP-30 cites, and the 2026-08-02 items the fold dropped, restored, narrowed or retired; every Constraints and Non-goals bullet of the Spec's own text before the 2026-09-17 fold is rendered or retired) with `contract.md` and nine other companions | 2026-11-12 |
 | PRD | `../prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md` (Feature Groups 1 to 12 and 14; FR-14.1 ← spec-pyforge-herald:HERALD-CAP-62, FR-12.5 ← spec-pyforge-herald:HERALD-CAP-61, spec-pyforge-herald:HERALD-CAP-46) | 2026-11-12 |
 | Architecture | `../architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md` (no AD added by the change) | 2026-11-12 |
-| Epics | `epics.md` (Epics 1 to 52; 160 Story headings, each with its ledger key) | 2026-11-12 |
+| Epics | `tickets.toml` (Epics 1 to 52; 160 Story headings, each with its ledger key) | 2026-11-12 |
 | Story specs | `specs/spec-<epic>-<story>-*.md`, one per story of Epics 50 to 52 | 2026-11-10 to 2026-11-12 |
 | Retro | `../retros/retro-pyforge-herald-2026-11-12.md` (Epics 50 to 52) | 2026-11-12 |
 | UX | none; no open story depends on a UX decision | n/a |

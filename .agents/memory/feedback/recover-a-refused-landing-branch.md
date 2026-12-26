@@ -11,4 +11,3 @@ A refused branch is recovered by merging origin/main into it, unioning memlogs a
 
 **How to apply:** Parse every file you unioned before pushing.
 
-**Source:** archive/.claude/memory/feedback/dispatch-landing-traps-learned-2026-10-07-nine-landings-in-o.md item (3)

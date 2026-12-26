@@ -40,13 +40,13 @@ scratch and no longer exist.
 6. **Core Spec covers 23% of core.** 3323 of 4299 LOC (11 of 17 modules) are described by no core CAP. The Spec still says "six primitives", "not a plugin system", "not the roster, yet", and lists Q1–Q3 open, while `roster.py`, `hooks.py` and the separate kit exist. No CAP carries a `(ready …)` or `(shipped …)` marker, though stories 14.1–14.4, 52.1–52.2, 63.1, 71.1 and 110.1 are `done`. MARSHL-CAP-10 names `coverage-gates.yml`, deleted 2026-10-27. MARSHL-CAP-9 pins the kit exemption to `dependencies == []`, which was retired 2026-09-30.
 7. **Ledger gaps.**
    - Core is present as `pyforge-core:CORE-CAP-1..11`, station `pyforge-marshal`, all `rebuild`. No row in the whole ledger carries a `verified-in-foundry` claim.
-   - `spec-feature-flag-governance` (7 CAPs, governs `core.flags`) has zero rows; the detector globs only `planning-artifacts/specs`.
+   - `spec-feature-flag-governance` (7 CAPs, governs `core.flags`) has zero rows; the detector globs only `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
    - Ledger `pap:PLTFRM-CAP-1..20` are the Unifying CAPs. The Spec's own `pap:PLTFRM-CAP-1..6` (the host itself) have no distinct rows: 26 headings, 20 rows.
 8. **Testing kit is `A-only` (expiry 2026-12-31) but Launch suites need it.** 22 steward and 23 marshal test files import it. The kit's own suite imports `django_pyforge`, and `cfe_surface.py` hard-codes `.claude/skills/conda-forge-expert`.
 9. **Frames have forked, with A ahead.** A edited Frames on 2026-09-14, 09-16 and 10-08, after B's last commit, despite the writer lock naming B.
    - Company Frame: A has `type: frame`, `identifier: pyforge/company`, `name: PyForge`, `maintainer` as a list, no `owner`. B has `frame [0.3]`, `identifier: pyforge`, `name: pyforge`, `owner: steward/guild`, scalar `maintainer`. Bodies are identical.
    - `frames/README.md` differs by 103 lines; all 8 station Frames differ.
-   - A has no `docs/foundry/PIN.md`. B carries two pins: `PIN.md` at `9e9f6854` and `SPEC.md` at `08f75c2b`.
+   - A has no `docs/foundry/PIN.md`. B carries two pins: `PIN.md` at `9e9f6854` and the initiative ticket at `08f75c2b`.
 
 ### SHOULD RECHECK
 
@@ -85,8 +85,8 @@ scratch and no longer exist.
 | 17 nodeids exist; 16 identical | `/tmp/kaudit/cases2.py` | VERIFIED | ast across pin, HEAD, B |
 | Case-list 40 rows, not 38 | `case-list.md:57`; `grep -c '^\| k-'` | VERIFIED | grep, A and B |
 | Station import counts | `/tmp/kaudit/imports.out` | VERIFIED | ast scan |
-| 77% of core outside core CAPs | core `SPEC.md` MARSHL-CAP-1..11 vs `wc -l` | VERIFIED | read + count |
-| MARSHL-CAP-10 stale workflow | `SPEC.md` MARSHL-CAP-10; deleted in `7e2ab1cb17` | VERIFIED | `git log --diff-filter=D` |
+| 77% of core outside core CAPs | core the initiative ticket MARSHL-CAP-1..11 vs `wc -l` | VERIFIED | read + count |
+| MARSHL-CAP-10 stale workflow | the initiative ticket MARSHL-CAP-10; deleted in `7e2ab1cb17` | VERIFIED | `git log --diff-filter=D` |
 | Ledger scope, `pap:` collision | `capability_ledger.py:38,75,274` | VERIFIED | read + yaml |
 | Kit use and mode | AST scan; ledger `pyforge-testing-charter:TEST-CAP-3` | VERIFIED | ast + yaml |
 | Frame fork | `diff` A vs `git show origin/main:` | VERIFIED | diff |

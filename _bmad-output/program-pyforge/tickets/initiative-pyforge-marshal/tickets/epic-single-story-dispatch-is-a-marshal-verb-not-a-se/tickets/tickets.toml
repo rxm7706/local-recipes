@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 22.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -148,7 +148,7 @@ v6_key = "22-12-a-shared-surface-diff-also-clears-its-own-full-suite-not-just-th
 id = 13
 type = "story"
 title = "A landing sets the story's epics status to match the ledger"
-description = "`dispatch_land_finalize` to set the story's `**Status:**` line in its station's `epics.md` when it marks the story done"
+description = "`dispatch_land_finalize` to set the story's `**Status:**` line in its station's `tickets.toml` when it marks the story done"
 verify = "the same publish sets that line to `Status: done`, and doctor's `test_live_tree_every_doctor_epics_status_matches_the_ledger` stays green after a doctor landing"
 covers = ["MARSHL-CAP-162"]
 after = []
@@ -173,7 +173,7 @@ id = 15
 type = "story"
 title = "A landing matches the epics status even when the spec is already done"
 description = "`dispatch_land_finalize` to match the landed story's `**Status:**` line to `done` whether or not its tracked spec still needs promoting"
-verify = "it publishes one `commit_paths_onto_remote_tip` commit onto `origin/main` whose only path is `epics.md`, setting that line to `Status: done`, and the spec is not rewritten"
+verify = "it publishes one `commit_paths_onto_remote_tip` commit onto `origin/main` whose only path is `tickets.toml`, setting that line to `Status: done`, and the spec is not rewritten"
 covers = ["MARSHL-CAP-162"]
 after = []
 hitl = false

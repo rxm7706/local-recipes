@@ -539,7 +539,7 @@ This subsystem feeds:
 
 ## Spec-Surface Governance (new in v8.79.1)
 
-Since v8.79.1 the skill's own files are a **governed surface** under the repo-wide regenerable-factory program. The brownfield Spec `spec-packaging-factory` (at `planning-artifacts/specs/spec-packaging-factory/`) declares:
+Since v8.79.1 the skill's own files are a **governed surface** under the repo-wide regenerable-factory program. The brownfield Spec `spec-packaging-factory` (at `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`) declares:
 
 ```yaml
 surface:

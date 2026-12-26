@@ -15,10 +15,9 @@ surface:
   - 'docs/map.yaml'
   - 'docs/MAP.md'
   - 'docs/how-to/README.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-gates-bind-every-machine-and-every-pr/tickets/story-a-durable-how-to-says-how-a-deferral-burn-down-r-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -50,7 +49,7 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
 **Never:**
 - Never move the dated Tier-3 specifics into the page.
 - Never document a skip as a normal step; state the no-skip push rule as a rule, not by omission.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -111,9 +110,9 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
   - AC1 needed more than the new page: the branch's earlier commits had made 21 pages stale. A source they cite moved after their `verified:` date: `pixi.toml`'s new task, `scripts/detectors.py`, doctor's `chain.py`, `sources/__init__.py` and `contract.md`, and steward's `cli.py` help. Each page was read against what moved and re-verified 2026-11-30.
   - Two of those pages gain a sentence: `docs/tutorials/onboard-a-machine.md` (its dated 2026-11-25 capture predates the two new readiness rows) and `docs/how-to/run-and-understand-detectors.md` (the four blocking Detectors steps).
   - `docs/reference/roadmap.md` is regenerated (`docs-roadmap`). Later commits that move those sources again are re-checked before the PR.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 155.4)
+## Criteria (Story 155.4)
 
 As an agent on any harness asked to burn down deferred rows,
 I want one tracked page that says how the run is shaped and what each closure must prove,
@@ -122,7 +121,6 @@ So that the rules of the run live in the repository, not in one machine's Tier-3
 **Type:** docs • **Effort:** S • **Deps:** doctor 77.1 (the citation rule it teaches) • **FR/AD:** spec-pyforge-doctor:DOCTOR-CAP-84 (documentation currency, realized); it teaches spec-pyforge-doctor:DOCTOR-CAP-29 and DOCTOR-CAP-102 and spec-pyforge-steward STEWRD-CAP-186; no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation)
 **Surface:** `docs/how-to/run-a-deferral-burn-down.md`, `docs/map.yaml`, `docs/MAP.md`, `docs/how-to/README.md`
-**Spec:** `planning-artifacts/specs/spec-155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs.md`
 **Given** the only burn-down runbook (`CURSOR-RUNBOOK.md`) is Tier 3, gitignored and on one machine, and no `docs/how-to` page covers a burn-down
 **When** `docs/how-to/run-a-deferral-burn-down.md` states ruling D14's run shape (one station per session, with a hard stop after that station's two suites; both suites before each commit; one writer per worktree, no parallel writer subagents; no batch closures across stations; no push with `PYFORGE_PREFLIGHT_SKIP=1` on the PR branch), that closures cite evidence (Story 77.1's rule), that each `fixed:` row proves its test fails without its hunk (by hand until `steward preflight prove-row`, Story 156.1), that the reviewer is a fresh session or another harness fed the triage list, that `TMPDIR` is on disk before any push, that the last mile is `ruff-format-fix` then `lint-types`, and the merge bar, and links `docs/how-to/bootstrap-a-machine-with-steward.md`
 **Then** the page has its `docs/map.yaml` row with `sources:` and `verified:`, and `docs-currency-check` exits 0

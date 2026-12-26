@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "2-1-scaffold-the-kedro-pixi-project-via-nebi"
-notes = ["v6 Deps names 0.1, which is no story of this station"]
+notes = []
 
 [[entry]]
 id = 2

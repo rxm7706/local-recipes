@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 40.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
-title = "One canonical epics.md, with landed story identity preserved"
-description = "`epics-genesis-installer.md` merged into one `epics.md` and archived rather than deleted, with every already-landed story key unchanged"
-verify = "one `epics.md` remains and the old file is archived, not deleted"
+title = "One canonical tickets.toml, with landed story identity preserved"
+description = "`epics-genesis-installer.md` merged into one `tickets.toml` and archived rather than deleted, with every already-landed story key unchanged"
+verify = "one `tickets.toml` remains and the old file is archived, not deleted"
 covers = ["MARSHL-CAP-115", "MARSHL-CAP-122"]
 after = []
 hitl = false

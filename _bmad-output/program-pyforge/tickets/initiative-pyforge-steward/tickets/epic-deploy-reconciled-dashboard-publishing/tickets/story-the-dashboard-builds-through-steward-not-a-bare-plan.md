@@ -116,7 +116,7 @@ warnings: []
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As the repo maintainer,
 I want `steward deploy dashboard --build` to run the existing `dashboard-gen` pixi task,
@@ -131,6 +131,6 @@ So that the dashboard build step lives behind the same CLI as everything else St
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-8` (FR-8). Restored on the evidence of `archive-v6/epics.md` line 101, the archived FR Coverage Map (ruling (dq)): FR-8: Epic 2 (Deploy) - Story 2.1 - dashboard build wrapper
+The entry covers `STEWRD-REQ-8` (FR-8).

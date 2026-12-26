@@ -344,4 +344,4 @@ timestamp.
 The paradigm, layer map, and ban-lists hold under attack; the holes are all at the
 *shared-shape* level (keys, markers, timestamps, one report, one lock) — exactly the
 level the next artifact (epics/stories) will freeze, so these should land in the spine
-before `bmad-create-epics-and-stories` runs.
+before `bmad-agent-po` runs.

@@ -114,7 +114,7 @@ The Dream: the socket directory is short and per-user (`SCRIBE_PG_SOCKET_DIR`, e
 `$XDG_RUNTIME_DIR/scribe-pg`, else `/tmp/scribe-pg-<uid>`), the data directory stays under the
 checkout's gitignored `var/scribe-pg/`, and `scribe-pg-up` succeeds from any checkout the estate
 creates. Port 5433, the DSN the tests hard-code, and the no-container rule do not change.
-`bmad-spec` mints **CAP-31**; Epic 22 / Story 22.1.
+`bmad-agent-po` mints **CAP-31**; Epic 22 / Story 22.1.
 
 ## 2026-09-26 — The instruction surface loads once, and says what runs it
 
@@ -134,21 +134,15 @@ the line; Epic 23 / Story 23.1 moves the block.
 
 ## 2026-09-29 — Every session knows the BMAD estate it stands on
 
-Found by the 2026-09-12 research pass (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/technical-bmad-suite-lifecycle-agent-knowledge-surface-research-2026-09-12.md`)
-and re-verified at `bd1a03dc` on 2026-09-29. The estate already writes down almost everything
-about the BMAD Method it runs on: the installed core and modules (`_bmad/_config/manifest.yaml`),
-the 127-directory skill catalog with a `description:` on every `SKILL.md`, the phase and sequence
-table BMAD ships (`_bmad/_config/bmad-help.csv`), the 13 bmad-suite members and their install
-classes (`recipes/bmad-suite/suite-members.yaml`, steward's adoption register), the release
-cadence, and the Marshal↔bmad-loop harness contract. What a session actually gets is one pointer
-line to the adoption register and, under pitfalls, the shim and config traps. Nothing agent-facing
-states the installed core version; the suite verbs (`steward suite pipeline-truth` / `advance`,
-`provision --module`, `upgrade bmad-core`), the cadence and the metapackage appear in no
-instruction file; upstream stopped publishing `llms-full.txt` at 6.12.0, so the only
-machine-readable upstream snapshot in the tree is the 6.11-era file; and the same version numbers
-disagree across the register, a Spec header and `pixi.toml` because they are hand-carried in
-four places. The 2026-09-26 fold (CAP-27) closed the load-path half of the gap — `CLAUDE.md`
-now imports `AGENTS.md` — and left the knowledge half open.
+Found by the 2026-09-12 research pass
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/technical-bmad-suite-lifecycle-agent-knowledge-surface-2026-09-12/technical-bmad-suite-lifecycle-agent-knowledge-surface-2026-09-12.md`)
+and re-verified at `bd1a03dc` on 2026-09-29. What a session actually gets is one pointer line to the adoption register
+and, under pitfalls, the shim and config traps. Nothing agent-facing states the installed core version; the suite
+verbs (`steward suite pipeline-truth` / `advance`, `provision --module`, `upgrade bmad-core`), the cadence and the
+metapackage appear in no instruction file; upstream stopped publishing `llms-full.txt` at 6.12.0, so the only
+machine-readable upstream snapshot in the tree is the 6.11-era file; and the same version numbers disagree across the
+register, a Spec header and `pixi.toml` because they are hand-carried in four places. The 2026-09-26 fold (CAP-27)
+closed the load-path half of the gap — `CLAUDE.md` now imports `AGENTS.md` — and left the knowledge half open.
 
 The Dream: **one derived picture of the BMAD estate, never hand-written.** A generated
 `docs/reference/bmad-estate-llms-full.md` — the shape `library-llms-full.md` already proved,
@@ -158,7 +152,7 @@ path, the cadence and the harness range from one file that a detector keeps curr
 instruction file points at it once. The library catalog's freshness is already this station's
 curation surface (§ *What it owns*), so the estate catalog is Scribe's too; Steward stays the
 owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdict on them.
-`bmad-spec` mints the CAP on this station's Spec; Epic 24 carries the three stories.
+`bmad-agent-po` mints the CAP on this station's Spec; Epic 24 carries the three stories.
 
 ## Realization log
 
@@ -218,7 +212,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   session's AGENTS.md / GEMINI.md governance PR).** "What the team knows, every agent and every
   session knows" was true for one harness: Claude Code imports `.claude/memory/MEMORY.md`, and
   nothing else did. The research that decided the shape —
-  `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md` (every harness's
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md` (every harness's
   live docs checked that day: Claude Code, Cursor, Gemini CLI / Antigravity, Copilot cloud agent +
   CLI, Devin, Codex, BMAD-METHOD) — found: (1) **Claude Code never loads `AGENTS.md` here** — a
   `CLAUDE.md` exists and does not import it, so the verified `bmad:context` block bound every
@@ -232,7 +226,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   (`~/.claude/projects/…`), not in `.claude/memory/` — the promotion path is `scribe capture`.
   Decomposed the same day as **`spec-pyforge-scribe` CAP-27 / Epic 19 / Story 19.1** (operator
   rulings: point, don't copy; import + no trailers; direct-capture the team-relevant notes; full
-  chain). Seeded, not decomposed — each a later `bmad-spec` pass: (4) the root `AGENTS.md` (402
+  chain). Seeded, not decomposed — each a later `bmad-agent-po` pass: (4) the root `AGENTS.md` (402
   lines) and `CLAUDE.md` (357) shrink to the < 200-line / "expensive to rediscover" bar with a
   nested `AGENTS.md` per station package (atlas is the exemplar) and path-scoped rules; (5) the
   skill tree (`.claude/skills/`, 76 BMAD + 7 SKF) is exposed on the Agent Skills neutral path so
@@ -269,17 +263,17 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   (owner: doctor); (c) the session contract in `AGENTS.md` says a session that leaves an
   operator-only ask writes it with `scribe capture --type project` before it ends, and the
   `.claude/memory/project/operator-inbox-*` entry is the human-readable twin of the DW rows
-  (owner: scribe — this item). Seeded here; `bmad-spec` mints the CAPs on the next pass.
+  (owner: scribe — this item). Seeded here; `bmad-agent-po` mints the CAPs on the next pass.
 - **2026-09-25** — Dated section *The local Postgres cluster starts from any worktree* seeded (socket-path limit found landing PR #1605); `spec-pyforge-scribe` CAP-31 minted; Epic 22 / Story 22.1 `backlog` with a tracked spec.
 - **2026-09-29** — Dated section *Every session knows the BMAD estate it stands on* seeded from the 2026-09-12 research pass (`spec-bmad-suite-lifecycle` research, steward tree); `spec-pyforge-scribe` CAP-32 minted; Epic 24 / Stories 24.1–24.3 `backlog` with tracked specs.
 - **2026-09-30** — A defect in CAP-32's realization, found during the wave-1 landings: the estate catalog reads every directory under `.claude/skills/` on disk, not the in-tree sources CAP-32 names. On a checkout where marshal's token-economy kit has deployed the gitignored `caveman` skill (the primary and every dispatch worktree), and where retired skills left `__pycache__`-only directories behind (`cfe-recipe-generation`, `cfe-recipe-lifecycle`), `bmad-estate-check` reds locally while CI, which has neither, stays green. No new CAP: CAP-32 already says in-tree. A new Epic 25 / Story 25.1 (`backlog`, tracked spec) makes the catalog count only the skill directories git does not ignore.
-- **2026-10-03 (Phase 4+5)** — **Ruled: scribe's open medium and low deferrals close in one fix story.** The operator ruled on 2026-10-03 that the deferral burn-down's Phase 4 (open medium rows) and Phase 5 (open low rows) run together on the idle station lanes, then, the same day, that each station takes exactly one story. Scribe carries 2 open medium and 12 open low rows (measured with a parser over its `deferred-work-ledger.md`). **What it looks like when fixed:** recall breaks an overlap tie by recency, so a reversed statement no longer outranks its reversal; transcript node ids stay unique across subdirectories; the freshness check's period is tested against the timer; `governance-currency` reads the per-tool pointer files; the Epic 3 surface is reconciled; four recommended follow-up reviews have run. **Constraints:** a `fix` story, no CAP, no flag; a row closes only with a `resolution:` and a cited `verified:` line. Five rows cannot close through a fix and stay open: DW-FU-19-1-3 (a live session per harness needs a seat) and DW-8-1-2 (four nights of the installed timer) need the operator; DW-FU-19-2 (recall over the station MCP) and DW-FU-19-1-2 (a shorter `AGENTS.md`) are new capability, which enters here and through `bmad-spec`; DW-SCRIBE-2026-09-09-ADR-INTEROP's own `close_when` asks for an operator ruling. Owner `spec-pyforge-scribe`. → Epic 26 / Story 26.1, specced 2026-10-03.
+- **2026-10-03 (Phase 4+5)** — **Ruled: scribe's open medium and low deferrals close in one fix story.** The operator ruled on 2026-10-03 that the deferral burn-down's Phase 4 (open medium rows) and Phase 5 (open low rows) run together on the idle station lanes, then, the same day, that each station takes exactly one story. Scribe carries 2 open medium and 12 open low rows (measured with a parser over its `deferred-work-ledger.md`). **What it looks like when fixed:** recall breaks an overlap tie by recency, so a reversed statement no longer outranks its reversal; transcript node ids stay unique across subdirectories; the freshness check's period is tested against the timer; `governance-currency` reads the per-tool pointer files; the Epic 3 surface is reconciled; four recommended follow-up reviews have run. **Constraints:** a `fix` story, no CAP, no flag; a row closes only with a `resolution:` and a cited `verified:` line. Five rows cannot close through a fix and stay open: DW-FU-19-1-3 (a live session per harness needs a seat) and DW-8-1-2 (four nights of the installed timer) need the operator; DW-FU-19-2 (recall over the station MCP) and DW-FU-19-1-2 (a shorter `AGENTS.md`) are new capability, which enters here and through `bmad-agent-po`; DW-SCRIBE-2026-09-09-ADR-INTEROP's own `close_when` asks for an operator ruling. Owner `spec-pyforge-scribe`. → Epic 26 / Story 26.1, specced 2026-10-03.
 - **2026-10-26 (every requirement derives from a capability) — Found:** the rule the Guild amended on 2026-10-26 (a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5, CHAIN-STANDARD § 12) and the multi-station-PR shape #2240 and #2319 set reach a harness only through the surface scribe owns, and none of it was there: AGENTS.md's Pre-PR checklist said nothing about arrows or several stations in one PR, the managed block did not point at CHAIN-STANDARD, no pitfall recorded the shared scribe Postgres (`127.0.0.1:5433`) that failed #2319's parallel preflight, and team memory held neither the rule nor the ruling. **Asked** (2026-10-26, operator): encode the rule so agents stay aligned. **For scribe:** two pointer bullets in items 6 and 7 (outside the block; point, never copy, CAP-27/CAP-29), the pointer and the pitfall inside the block through `bmad-project-context` (record, provenance re-verified against `92fa3edbbd`), the incident in `docs/reference/agent-instruction-notes.md`, and two `scribe capture` entries. Epic 27 / Story 27.1, built in the one-PR effort with the other seven stations; no scribe CAP minted, no code.
 - **2026-10-26 (every pre-rule runtime capability sits behind a kill switch) — Found:** the flag inventory (doctor Story 34.4, regenerated on the fixed join) reads 1 scribe capabilities minted before the rule date as reachable at runtime with no flag; the operator ruled on 2026-09-28 that every capability ships behind a flag, with one retrofit flag per capability defaulting ON (Q6), and no station had minted its retrofit. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended, R1–R8 — flag the unflagged runtime rows only, one key per CAP, an invariant's switch makes the dependent verb refuse, the 90-day clock stands and each station mints its retirement story now). **For scribe:** 1 keys `pyforge.scribe.<capability>` ON in dev, staging and production with their clocks from 2026-10-26, each read through `pyforge.core.flags` at its verb or behaviour site with one two-state test; a flag-off verb stays listed and refuses with the usage code 2 (Q3); no exit code changes. Epic 29 / Stories 29.1–29.1, built in the one-PR retrofit effort; Story 29.2 (the retirement, due 2027-01-24) minted backlog; no scribe CAP minted.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-29..CAP-32 and Stories 19.3 to Epic 25, and owns the rules findings
   on AGENTS.md: 31 findings, 23 accepted, 7 rejected, 1 deferred; residue
-  `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/egm-audit-2026-11-01.md`. Fixed in the
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md`. Fixed in the
   same PR: Stories 19.4 (docs that teach capture and recall name the session env, CAP-28), 22.2
   (scribe-pg-down stops only this checkout's cluster, CAP-31), 23.2 (the instruction-surface guards prove
   every clause, CAP-27, CAP-29, CAP-30) and 25.2 (the estate catalog writes and checks byte-stably, CAP-32);
@@ -287,17 +281,24 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
 - **2026-11-05 (the first automated EGM audit) — Found:** `marshal factory challenge --audit` (marshal Story 113.18,
   spec-pyforge-marshal:CAP-302) read the compiled skill, CAP-32 and Epics 24 and 25: 11 high findings, 3 accepted, 5 rejected,
   3 deferred, with 79 medium and 27 low not triaged; residue
-  `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/egm-audit-2026-11-05.md`. CAP-32 drops its `governance-currency` clause, which proved nothing about the catalog. Story 29.5 carries the staleness wording fix.
-- **2026-11-10 (cutover readiness) — Found:** the fleet audit at main `82a2b18828` returned "not ready" for scribe as a rebuild seed (`_bmad-output/projects/pyforge-scribe/planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`): the Spec states the memory schema flat where the code and all 121 records nest `metadata.type`, names three command groups where the CLI has five, leaves CAP-17 and CAP-18 as "See absorbed memlog", and carries 26 stale markers; `AGENTS.md` still states the writer lock and the seed the rulings reversed; seven tests of the "extra unavailable" branches skip in the only environment the suite runs in. **Ruled** (operator, 2026-11-10, `docs/dreams/pyforge-unifying-strategy.md` § Realization log, the 2026-11-10 entry and its two addenda): A writes every Dream, Frame, Spec and the capability ledger until the flip, B reads A at a pinned SHA, the seed is Dream plus memlog and a Frame is a pointer; the operator flips `pyforge.cutover_root` by hand, with no loop running, once the Launch slice is proven; the effort lands as one PR. The second addendum answers what the plan had left open for scribe: the seed includes `archive/**/.memlog.md`, with no backfill and no ratchet; Story 32.1 refreshes the `bmad:context` block of `AGENTS.md` headless from the rulings, the whole block shown in the PR; `scribe capture --supersedes` stays library-only and a deferred-work row holds the ask; `scribe index move-list` retires (CAP-34), and its verb and its half of `scribe index refresh` stay in the code until a Story removes them (a deferred-work row); the about 45 superseded team-memory records move with `git mv` to `archive/.claude/memory/project/` in Story 32.2; steward Story 120.3 re-derives the two Guild Specs that are behind their memlogs. Decided by the single-PR plan, not by the operator (plan decisions D1, D2, D4 and D6): a `contract.md` companion under a meta-test, the `live_tree` marker split with a `postgres` marker that fails rather than skips, markers that read `(shipped <date>)` once stories are done, and the 3.14 floor. No product behaviour and no kill switch is added. `bmad-spec` mints CAP-33 (`scribe index refresh`, which Story 6.2 shipped under `spec-pyforge-unifying-strategy:CAP-18` with no scribe capability), CAP-34 (`scribe index move-list`, which Story 6.1 shipped, minted retired) and CAP-35 (no Spec is behind its memlog), and amends CAP-1, CAP-4, CAP-27, CAP-28 and CAP-31; the PRD registers FR-51 to FR-54. → Epics 31 to 33 on `spec-pyforge-scribe`: Stories 31.1 to 31.4, 32.1 to 32.3, 33.1 and 33.2, minted with tracked specs, `backlog` except 31.2 and 31.4, which are `blocked` (forward dependency: their Deps name Epics 32 and 33; the operator unblocks them).
-  **Built** (2026-11-11, Story 31.3): Epics 31 to 33 are built on branch `cutover-readiness-2026-11-10`. Stories
-  31.1, 31.2, 32.1 to 32.3, 33.1 and 33.2 were built and independently reviewed: the public contract in `contract.md`
-  held by `test_public_contract.py`; the Spec re-derived from its memlog, both self-validate passes logged; the
-  `bmad:context` block refreshed from the rulings and held by `test_cutover_wording.py`; the team-memory index held by
-  `test_team_memory_index.py`, with 40 superseded records moved to `archive/.claude/memory/project/`; no Spec behind
-  its memlog (CAP-35, `test_spec_not_behind_memlog.py`); the suite split on `live_tree` and `postgres`; the package
-  metadata and docs agreeing with the estate. Story 31.3 re-stamps the brief, PRD, spine and epics in that order on
-  2026-11-11, writes `retros/retro-pyforge-scribe-2026-11-11.md` and `implementation-readiness-report-2026-11-11.md`,
-  opens the seven deferred-work rows the rulings leave (DW-scribe-cutover-2026-11-10-1 to -5, -7 and -10) and closes
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-05.md`. CAP-32 drops its `governance-currency` clause, which proved nothing about the catalog. Story 29.5 carries the staleness wording fix.
+- **2026-11-10 (cutover readiness) — Found:** the fleet audit at main `82a2b18828` returned "not ready" for scribe as
+  a rebuild seed
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/cutover-readiness-audit-2026-11-10.md`):
+  the Spec states the memory schema flat where the code and all 121 records nest `metadata.type`, names three command
+  groups where the CLI has five, leaves CAP-17 and CAP-18 as "See absorbed memlog", and carries 26 stale markers;
+  `AGENTS.md` still states the writer lock and the seed the rulings reversed; seven tests of the "extra unavailable"
+  branches skip in the only environment the suite runs in. **Ruled** (operator, 2026-11-10,
+  `docs/dreams/pyforge-unifying-strategy.md` § Realization log, the 2026-11-10 entry and its two addenda): A writes
+  every Dream, Frame, Spec and the capability ledger until the flip, B reads A at a pinned SHA, the seed is Dream plus
+  memlog and a Frame is a pointer; the operator flips `pyforge.cutover_root` by hand, with no loop running, once the
+  Launch slice is proven; the effort lands as one PR. Decided by the single-PR plan, not by the operator (plan
+  decisions D1, D2, D4 and D6): a `contract.md` companion under a meta-test, the `live_tree` marker split with a
+  `postgres` marker that fails rather than skips, markers that read `(shipped <date>)` once stories are done, and the
+  3.14 floor. **Built** (2026-11-11, Story 31.3): Epics 31 to 33 are built on branch `cutover-readiness-2026-11-10`.
+  Story 31.3 re-stamps the brief, PRD, spine and epics in that order on 2026-11-11, writes
+  `retros/retro-pyforge-scribe-2026-11-11.md` and `implementation-readiness-report-2026-11-11.md`, opens the seven
+  deferred-work rows the rulings leave (DW-scribe-cutover-2026-11-10-1 to -5, -7 and -10) and closes
   DW-scribe-egm-2026-11-05-3. Story 31.4 closes scribe's part at the integration head; the keys are promoted by the
   change's ledger close, not by a story. The Dream stays `specified`.
 - **2026-11-21 (the src/platform import guard reads code, not text) — Ruled** (operator, 2026-11-21: "fix the scribe guard
@@ -345,7 +346,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   import loads whole, with a warning past 200 lines. The cost that grows is the tokens every session pays.
   **Ruled** (operator, 2026-11-28, answering four questions: "Two-tier hub index", "Archive them" for the 87 rules a
   check or a doc already holds, "Stop writing them" for landing records, "One PR, two stories"; then "Start build",
-  and approval of an anchored script render of `SPEC.md` for this PR). **For scribe:** this entry binds
+  and approval of an anchored script render of the initiative ticket for this PR). **For scribe:** this entry binds
   `spec-pyforge-scribe` — CAP-1 amended (capture files each record's index line under a hub, the type's own hub
   unless `--hub` names a topic hub) and CAP-36 minted (the imported index lists hubs only, every record is linked
   from exactly one hub, and no record is a landing receipt or a trap episode) — and decomposes as Epic 37, three
@@ -380,22 +381,18 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
 - **2026-11-28 (the sample's remaining scribe findings are fixed) — Found:** the 2026-11-28 sample accepted S42 (Epic
   24's boundary cites a bare AD-2 meaning steward's `suite:AD-2`) and the S59 and S60 fixes that reach scribe's skill
   test and description. **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM
-  sample of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md`
+  sample of the same day, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`
   § Sample). **For scribe:** this entry decomposes as Epic 39, one chore story (39.1); no capability text moves.
   **Constraints:** no flag (fixes and chores). Owner `spec-pyforge-scribe`.
-- **2026-11-28 (the Sentinel text comes home before Claude Design closes) — Ruled:** standalone Claude Design closes
-  on 2026-12-14. The archived Sentinel Dream lists its v2.1 build spec, two decks, superseded drafts and design-token
-  tools as "deliberately left at the source (pull on activation)" in the Design project "LLM Knowledge Bases"; they
-  were fetched on 2026-11-28 and are in no repository. **Ruled** (operator, 2026-11-28: "repatriate the sentinel
-  material into the repo", then "Land the text"): the 23 text files land in `archive/docs/intake/sentinel/` beside
-  `COMMIT_MSG.txt` and `PR_BODY.md`, and the 26 images do not. This is an operator exception to CHAIN-STANDARD §11,
-  whose archive otherwise takes only a `git mv` of a tracked path. Herald's entry of the same date also retires
-  herald's Design verbs, so AGENTS.md's herald skill line and its Read-on-trigger row for the `claude-design` MCP
-  change. **For scribe:** this entry binds `spec-pyforge-scribe` (a new capability: the Sentinel evidence is
-  repatriated and the intake README's table moves those rows to "repatriated"; CAP-27, the instruction surface,
-  realized for the AGENTS.md lines) and decomposes as Epic 40. **Constraints:** a staged-diff secret audit and removal
-  of local user names before commit, since the repository is public; no image lands; one PR with herald's Epic 67.
-  Owner `spec-pyforge-scribe`.
+- The archived Sentinel Dream lists its v2.1 build spec, two decks, superseded drafts and design-token tools as
+  "deliberately left at the source (pull on activation)" in the Design project "LLM Knowledge Bases"; they were
+  fetched on 2026-11-28 and are in no repository. This is an operator exception to CHAIN-STANDARD §11, whose archive
+  otherwise takes only a `git mv` of a tracked path. Herald's entry of the same date also retires herald's Design
+  verbs, so AGENTS.md's herald skill line and its Read-on-trigger row for the `claude-design` MCP change. **For
+  scribe:** this entry binds `spec-pyforge-scribe` (a new capability: the Sentinel evidence is repatriated and the
+  intake README's table moves those rows to "repatriated"; CAP-27, the instruction surface, realized for the AGENTS.md
+  lines) and decomposes as Epic 40. **Constraints:** a staged-diff secret audit and removal of local user names before
+  commit, since the repository is public; no image lands; one PR with herald's Epic 67. Owner `spec-pyforge-scribe`.
 
 - **2026-11-29 (the deferral burn-down closes what is done and fixes what is small) — Ruled:** the
   triage of 2026-11-29 (ten read-only agents against main `29ed526669`, recorded in
@@ -407,7 +404,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   text change — and decomposes as Epic 41. **Constraints:** confirm each closure in the file, line or
   commit its evidence names before the row moves; a quick fix that grows past about 30 lines, or that
   needs a ruling, a governance file, a Spec text change or an outward act, stays open; no hand edit of
-  `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-scribe`.
+  the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-scribe`.
 
 - **2026-11-29 (the rulings and the lessons reach every harness) — Ruled:** the deferral burn-down of 2026-11-29 (PR
   #2460, merged; a Cursor run on Grok 4.7) had the rules and lost them: each of its seven compaction segments
@@ -446,7 +443,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   **Constraints:** Story 42.3 cuts no text (that is Phase 3); the `bmad:context` block moves only through
   `bmad-project-context`; nested `AGENTS.md` files hold package-scoped rules only; capture hygiene holds (no secrets,
   decision-grade facts only, one rule per record); a row written for another station lands in that station's ledger;
-  no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or
+  no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of the initiative ticket or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
 
 - **2026-11-30 (every harness reads the whole contract, its card and its skills) — Ruled:** the Cursor pilot of
@@ -465,7 +462,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   here; the Codex, Copilot cloud agent and Devin Stories are minted `blocked`, each naming what unblocks it, and only
   the operator flips a blocked key), D32 (keep the SKF index at the root: the `bmad:context` block shrinks through
   `bmad-project-context`, compact SKF snippets are re-exported, and the root lands near 13.5 KB under the 16 KiB cap;
-  the 10 KiB figure is a target, not a gate) and D33 (`bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep`
+  the 10 KiB figure is a target, not a gate) and D33 (`bmad-agent-dev`, `bmad-loop-resolve` and `bmad-loop-sweep`
   join D11's curated set, so an Antigravity or Codex dispatch finds the skill its prompt names). The planner's calls
   of the same day: `AGENTS.md` § Session guardrails drops its typed rule count and points at the roster's
   `session_denials`; D13's stale deletions are 16, not 19, since Story 42.1 promoted the three D2 and D2a records and
@@ -533,15 +530,12 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   force-added; no new nested `AGENTS.md`; capture hygiene holds (no secrets, decision-grade facts only, one rule per
   record, each with a description of at most 120 characters), and a
   personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and
-  `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of `SPEC.md` or
+  `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of the initiative ticket or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
 
-- **2026-12-05 (every harness can reach what the estate knows about BMAD v7) — Found and ruled:** BMAD-METHOD
-  shipped v7.0.0 on 2026-11-29 and v7.2.0 on 2026-12-04. v7 replaces the v6 installer, the YAML configuration,
-  `epics.md`, `sprint-status.yaml` and `bmad-spec` with Agent Skills, layered TOML and a ticket tree; the estate runs
-  the 6.12 line. The § 2026-09-29 entry above found that upstream stopped publishing `llms-full.txt` at 6.12.0, so the
-  only upstream snapshot in the tree is the 6.11-era file. That still holds, and the live docs site describes v7, not
-  the installed line (checked 2026-12-05). A read-only research pass of 2026-12-05 wrote the missing snapshot,
+- The § 2026-09-29 entry above found that upstream stopped publishing `llms-full.txt` at 6.12.0, so the only upstream
+  snapshot in the tree is the 6.11-era file. That still holds, and the live docs site describes v7, not the installed
+  line (checked 2026-12-05). A read-only research pass of 2026-12-05 wrote the missing snapshot,
   `.claude/docs/bmad-v7-knowledge-base.md`, beside the 6.11-era file: every v7 release body, the docs source at tag
   `v7.2.0`, the module records and both method migrations, with the list of what a move would touch here. No
   instruction file, on-trigger row or team-memory record names v7 or says it is not installed here, so a session that
@@ -549,151 +543,135 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   sessions to be aware and know the knowledge, documents and how to use bmad 7"; then, asked whether to land it
   through a Dream, Spec and Story, "Yes, land it"): the snapshot is tracked and every harness is pointed at it once.
   **For scribe:** this entry works with `CAP-27` (the on-trigger page and the documentation note), `CAP-1` and
-  `CAP-36` (one record under one hub), each realized with no text change; `CAP-32` bounds it, since no instruction file
-  may type an estate fact the catalog derives. It decomposes as one Story under Epic 24 (24.4, documentation).
+  `CAP-36` (one record under one hub), each realized with no text change; `CAP-32` bounds it, since no instruction
+  file may type an estate fact the catalog derives. It decomposes as one Story under Epic 24 (24.4, documentation).
   **Constraints:** the root `AGENTS.md` gains no row, since rulings D48 and D52 hold its Read-on-trigger table at nine
-  rows and one pointer row: the trigger is one pitfall with its index row on
-  `docs/reference/agents-md-on-trigger.md`, and the `skills-tooling` hub's trigger names a v7 name; the snapshot is
-  dated and amended only by a dated addendum; it is not a research record of this chain, so no brief or PRD moves; no
-  BMAD install, `bmad setup` or migration runs, and the move to v7 itself, with the cap on the `bmad-method` pin that
-  must precede it, is steward's to seed on its own Dream; no flag (documentation). Owner `spec-pyforge-scribe`.
-- **2026-12-06 (the BMAD v7 snapshot takes its first dated addendum) — Found and ruled:** the day after the
-  snapshot landed (Story 24.4) the operator ordered the estate to v7: "yes - upgrade the repository to use bmad
-  conda-forge 7.2.0", then "we want all bmad 6 and older skills / modules removed and replaced by the latest modules -
-  taking the entire ecosystem to v7 +". The session rehearsed a v7.2.0 install, setup and v6 cleanup on a disposable
-  clone and read upstream again. Three things followed. One fact in the snapshot is wrong: it places bmad-loop's
+  rows and one pointer row: the trigger is one pitfall with its index row on `docs/reference/agents-md-on-trigger.md`,
+  and the `skills-tooling` hub's trigger names a v7 name; the snapshot is dated and amended only by a dated addendum;
+  it is not a research record of this chain, so no brief or PRD moves; no BMAD install, `bmad setup` or migration
+  runs, and the move to v7 itself, with the cap on the `bmad-method` pin that must precede it, is steward's to seed on
+  its own Dream; no flag (documentation). Owner `spec-pyforge-scribe`.
+- **2026-12-06 (the BMAD v7 snapshot takes its first dated addendum) — Found and ruled:** the day after the snapshot
+  landed (Story 24.4) the operator ordered the estate to v7: "yes - upgrade the repository to use bmad conda-forge
+  7.2.0", then "we want all bmad 6 and older skills / modules removed and replaced by the latest modules - taking the
+  entire ecosystem to v7 +". Three things followed. One fact in the snapshot is wrong: it places bmad-loop's
   ticket-tree mode in release 0.13.2, and that mode is unreleased (bmad-loop's changelog holds it under
   `[Unreleased]`; tag `v0.13.2` has no v7 module record and no tickets mode). The rehearsal settled what the snapshot
   marked as not read: setup deletes `_bmad/scripts/memlog.py` and `_bmad/scripts/bmad_tea_playwright.py`. And the
   team-memory record of 2026-12-05 does not say that the move is ordered or that a rehearsal ran. Every harness is
-  pointed at this file, so a wrong fact in it reaches every harness. **Ruled** (operator,
-  2026-12-06, asked "Start the addendum and Dream entry PR now?": "Yes, start"): the snapshot takes a dated addendum,
-  as the entry of 2026-12-05 constrains, and the record's *How to apply* states the order to move and the operator's
-  ruling on the cap ("Cap first: <7 now, lifted by upgrade PR"). **For scribe:** this
-  entry works with `CAP-27` (the pitfall on the on-trigger page names this file; no page changes), `CAP-1` and
-  `CAP-36` (the record keeps its name, its description and its one hub line), each realized with no text change;
-  `CAP-32` bounds it. It decomposes as one Story under Epic 24 (24.5, documentation). **Constraints:** the body of
-  the snapshot is not rewritten: the only lines added outside the addendum are two pointers to it; the addendum marks
-  what the session ran and saw apart from what a subagent reported and from what the session only inferred; neither
-  the addendum nor steward's entry records a reading of the session as the operator's ruling; it carries no
-  home-directory path; the operator's
-  rulings on the move and the decisions still open are steward's, recorded on its Dream the same day; no BMAD
-  install, `bmad setup` or migration runs in this tree; no flag (documentation). Owner `spec-pyforge-scribe`.
-- **2026-12-06 (scribe's part of the move to BMAD v7) — Found and ruled; the plan is minted and every Story is
-  held:** steward's entry of this date, "The operator rules the shape of the move to BMAD v7"
-  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (a) to (k) and leaves the work by station as
-  the session's proposal: "Scribe: the instruction files, the team-memory rules that name a retired artifact, the
-  estate catalog and the snapshot." This entry is scribe's own chain entry for that part. It plans. It changes no
-  code, no instruction file and no team-memory record. The ruling it rests on first, as steward's entry records it:
-  (a) "BMAD v7 retires bmad-spec, the shared memlog.py, epics.md and sprint-status. Which planning store does the
-  estate run on after the move?", from "Split by tier (Recommended)", "Full ticket tree" and "Keep estate chain":
-  "Full ticket tree". Its text: "The v7 container ticket becomes the Spec too. SPEC.md and memlogs are archived;
-  the foundry seed and the nine Frames re-point. Closest to upstream, largest rewrite."
-  It rests also on (b): a build's last status is `built`, and marshal marks `done`; on (c): tracked Skills CLI
-  installs, with `skills-lock.json` the record; on (d): a planning pull request, then one execution pull request;
+  pointed at this file, so a wrong fact in it reaches every harness. **Ruled** (operator, 2026-12-06, asked "Start the
+  addendum and Dream entry PR now?": "Yes, start"): the snapshot takes a dated addendum, as the entry of 2026-12-05
+  constrains, and the record's *How to apply* states the order to move and the operator's ruling on the cap ("Cap
+  first: <7 now, lifted by upgrade PR"). **For scribe:** this entry works with `CAP-27` (the pitfall on the on-trigger
+  page names this file; no page changes), `CAP-1` and `CAP-36` (the record keeps its name, its description and its one
+  hub line), each realized with no text change; `CAP-32` bounds it. It decomposes as one Story under Epic 24 (24.5,
+  documentation). **Constraints:** the body of the snapshot is not rewritten: the only lines added outside the
+  addendum are two pointers to it; the addendum marks what the session ran and saw apart from what a subagent reported
+  and from what the session only inferred; neither the addendum nor steward's entry records a reading of the session
+  as the operator's ruling; it carries no home-directory path; the operator's rulings on the move and the decisions
+  still open are steward's, recorded on its Dream the same day; no BMAD install, `bmad setup` or migration runs in
+  this tree; no flag (documentation). Owner `spec-pyforge-scribe`.
+- **2026-12-06 (scribe's part of the move to BMAD v7) — Found and ruled; the plan is minted and every Story is held:**
+  steward's entry of this date, "The operator rules the shape of the move to BMAD v7"
+  (`docs/dreams/pyforge-steward.md`), records the operator's rulings (a) to (k) and leaves the work by station as the
+  session's proposal: "Scribe: the instruction files, the team-memory rules that name a retired artifact, the estate
+  catalog and the snapshot." This entry is scribe's own chain entry for that part. It plans. It changes no code, no
+  instruction file and no team-memory record. Its text: "The v7 container ticket becomes the Spec too. the initiative
+  ticket and memlogs are archived; the foundry seed and the nine Frames re-point. Closest to upstream, largest
+  rewrite." It rests also on (b): a build's last status is `built`, and marshal marks `done`; on (c): tracked Skills
+  CLI installs, with `skills-lock.json` the record; on (d): a planning pull request, then one execution pull request;
   on (e): one program, `program-pyforge`, with one `initiative-pyforge-<station>` for each station; on (f) and (j):
-  upstream's migration converts the store with the capability fold, and a repair pass follows; on (g): everything
-  is converted, finished work included; and on (h): the utility and labs skills stay, tracked.
-  **Found** (read in this tree at `b346fe314a` on 2026-12-06; a count is the lines or files of tracked text that
-  match the one pattern Epic 44's block gives, so it bounds what a Story reads, not what it changes):
+  upstream's migration converts the store with the capability fold, and a repair pass follows; on (g): everything is
+  converted, finished work included; and on (h): the utility and labs skills stay, tracked. **Found** (read in this
+  tree at `b346fe314a` on 2026-12-06; a count is the lines or files of tracked text that match the one pattern Epic
+  44's block gives, so it bounds what a Story reads, not what it changes):
   - *The instruction surface.* `AGENTS.md` names a retired artifact on 17 lines. Twelve are prose a Story edits
     by hand: Dream-first items 1, 2, 4, 5 and 6, behavioural guidelines 6 and 7, both tier lines, pre-PR items 5
     and 6, and one Read-on-trigger row. Five sit inside the `bmad:context` block: the line on the seed, the three
-    Policy lines on `SPEC.md`, the sprint ledger and `implementation-artifacts/`, and one pitfall. The invariants
+    Policy lines on the initiative ticket, the sprint ledger and `implementation-artifacts/`, and one pitfall. The invariants
     card names three in its item 8. The on-trigger page has 61 such lines and the notes page 38;
     `.cursor/rules/specs.mdc` has 4, `.cursor/rules/trunk-worktree-pr.mdc` 2, `GEMINI.md` 1 and `CLAUDE.md` 1.
     Behavioural guideline 6 states the status ladder without `built`. One of the nine kept Read-on-trigger rows
-    names `bmad-prd` and `bmad-create-epics-and-stories` in its `When` cell, and the parity module holds those
+    names `bmad-agent-pm` and `bmad-agent-po` in its `When` cell, and the parity module holds those
     cells unchanged.
-  - *The curated skills.* `scripts/harness_projection.py` projects 18 skills (rulings D11 and D33). Three of
-    them, `bmad-spec`, `bmad-create-epics-and-stories` and `bmad-sprint-planning`, are skills v7 removes.
+  - *The curated skills.* `scripts/harness_projection.py` projects 18 skills (rulings D11 and D33).
   - *Team memory.* 75 of the 330 live records match the pattern (68 feedback, 4 project, 3 reference), and 19 of
     them name a retired artifact in the rule line a hub shows. Four hubs carry 20 such lines, and `MEMORY.md` and
     `README.md` two each. 115 of the 290 archived records match.
-  - *The compile and recall.* `compile.py` reads the planning store on five surfaces, each by a path it builds
-    itself: memlogs, station retros, folder `SPEC.md` files, in-flight story specs (the sprint ledger says which),
-    and the planning pointers (`epics.md`, the PRD, the brief and the spine). `recall.py` admits a scope by the
-    prefix `_bmad-output/projects/<scope>/`. The walk excludes `archive` by name and not the `archive-v6` a
-    conversion leaves.
-  - *The estate catalog.* `catalog.py` reads `_bmad/_config/manifest.yaml` and `_bmad/_config/bmad-help.csv` and
-    groups skills by name prefix; `scripts/bmad_estate_check.py` wraps its check. The rehearsal's cleanup removed
-    both files (the snapshot's section 14.3), and v7 renames or removes the `bmad-testarch-*`, `bmad-cis-*` and
-    builder skills those prefixes name.
+  - *The compile and recall.* `compile.py` reads the planning store on five surfaces, each by a path it builds itself:
+    memlogs, station retros, folder the initiative ticket files, in-flight story specs (the sprint ledger says which),
+    and the planning pointers (`tickets.toml`, the PRD, the brief and the spine). `recall.py` admits a scope by the
+    prefix `_bmad-output/projects/<scope>/`.
+  - The rehearsal's cleanup removed both files (the snapshot's section 14.3), and v7 renames or removes the
+    `bmad-testarch-*`, `bmad-cis-*` and builder skills those prefixes name.
   - *Scribe's tests.* Nine test files hold a planning path or a retired name, `test_spec_not_behind_memlog.py`
     and `test_compile.py` the most (46 lines each). `test_cutover_wording.py` holds the seed clause, which ruling
     (a) re-points. `test_public_contract.py` reads `contract.md` from the Spec folder, and the rehearsal's fold
     deleted that folder.
-  - *The snapshot.* `.claude/docs/bmad-v7-knowledge-base.md` says in its section 12.1 that v7 is not installed,
-    and the on-trigger pitfall and one team-memory record say the same. Two files beside it describe the 6.x line.
-  **For scribe:** this entry binds `spec-pyforge-scribe`. One capability is minted: `CAP-38`, no live team-memory
-  rule teaches a retired planning artifact. Eight are amended. Each stays `shipped` for its built part, and each
-  new clause reads `(unbuilt; Story 44.n)` until its Story lands, the convention of ruling D46: `CAP-2`, `CAP-10`,
-  `CAP-12`, `CAP-13` and `CAP-20` (the compile reads the ticket tree), `CAP-16` (a scope's planning tree is its
-  station's initiative), `CAP-27` (the contract states the ticket-tree chain and the ladder with `built`, the
-  pages and the rule files follow the root, and the curated skills name skills the v7 install holds) and `CAP-32`
-  (the catalog reads the skills lock and the module records). `CAP-35` did not move at the mint, since what it
-  becomes followed the operator's ruling on the hand-edit rule; once ruled ((n) below) it is amended the same way, its
-  new clause unbuilt until Story 44.4 lands. `CAP-1`, `CAP-4` and `CAP-36` are realized with no change to what they
-  hold. The PRD registers FR-57 to FR-59 and amends FR-16 in place. It decomposes as Epic 44, eleven Stories, each
-  minted `blocked` with no story spec (the precedent is steward's Epic 159) and held for the v7 execution branch
-  until the operator releases it. Story 44.1: the compile reads the planning store as the ticket tree, through the
-  resolver and reader of marshal Story 139.1. Story 44.2: a scoped planning recall admits the station's initiative. Story
-  44.3: the estate catalog reads `skills-lock.json` and the module records. Story 44.4: the test that no Spec is
-  behind its memlog, and the contract test, follow the store and the ruled rule. Story 44.5: the root `AGENTS.md`,
-  `CLAUDE.md` and the invariants card state the ticket-tree chain. Story 44.6: the on-trigger and notes pages and
-  each harness's rule files follow the root. Story 44.7: the curated skills name skills the v7 install holds.
-  Story 44.8: a meta-test holds team memory to the retired-name rule. Story 44.9: the records that name a retired
-  artifact are re-pointed or archived. Story 44.10: the snapshot and its pointers say v7 is installed. Story
-  44.11: the scribe skill and persona are rebuilt on the v7 store.
-  **Constraints:** the `bmad:context` block, which holds § Policy, moves only through `bmad-project-context` and
-  is shown whole to the operator before it lands (the precedent is ruling D82), and the SKF block only through
-  `skf-export-skill`; the root's Read-on-trigger table keeps nine rows and one pointer row (rulings D48 and D52),
-  the root stays within 16,384 bytes and 199 lines, and the invariants card within 2,048 bytes, restating only
-  what `AGENTS.md` states; a dated record that names a retired artifact stays as written, and only live pointers
-  and rules move; no team-memory record is archived without the operator's yes in the session; scribe reaches the
-  store only through `pyforge.core.planning_store` and `pyforge.core.ticket_tree`, the resolver and reader of
-  marshal Story 139.1, and builds no planning path of its own (that Story's guard reads Python under package `src/`,
-  `scripts/` and `.claude/hooks/` only, so scribe's tests and fixtures are held by a test in scribe's own suite, and
-  a fixture ticket tree is written by the testing kit's builder of marshal Story 139.3); scribe plans no detector:
-  the change to `governance-currency` itself is marshal's Story 139.19, and every other detector's is doctor's
-  Epic 83; the status ladder is marshal's one table (Story 139.11), which the contract cites; marshal's seed templates move
-  with marshal Story 139.17, and in this repository none of them renders into an instruction file (the seed state
-  lists `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, the Copilot file and `.cursor/rules/specs.mdc` under `skips`), so
-  the only managed regions of `AGENTS.md` are the `bmad:context` block and the SKF block, and the rest of the
-  instruction surface is scribe's own prose; the installs,
-  the setup, the store conversion and the fold with its repair are steward's (Stories 164.1 to 164.4), and the
-  build contract is marshal's (Story 139.2); the snapshot's body is not rewritten, and its cutover state is a
-  dated addendum; no BMAD v7 install, `bmad setup` or migration is run by a scribe Story; no hand edit of
-  `SPEC.md` or `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
-  **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
-  judged", which records the operator's rulings (l) to (p)): the question this entry left first, what the rule
-  "Never hand-edit a `SPEC.md`" becomes when the container ticket is the Spec, is answered by (n), "Through
-  bmad-agent-po (Recommended)". The text under that choice, the choice's text (scribe's proposal, which the question named as the first option; the plan reads the pick of that option as ruling it, the session's reading, and the operator's confirmation (q) does not cover it): a container ticket's requirement and invariant lines are never edited by hand; they change
-  through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first. `CAP-35`, Story 44.4 and
-  the card's item 8 follow it (memlog decisions of 2026-12-07; the `SPEC.md` render was written on the operator's approval in session ("Approve all five", 2026-12-07)). Epic 44 is also built under (m), "Attended on the branch (Recommended)": each Story in its own
-  worktree cut from the integration branch, by one session, reviewed by a separate session, merged on the
-  operator's release, by the procedure of steward Story 164.8; under (o), "Freeze planning on main
-  (Recommended)": no scribe planning change lands on `main` while the branch is open; and under (p), "One bar
-  (Recommended)": a Story is done when scribe's own suites pass and it names which other lanes may still be red and
-  why, full `detectors-ci` and full `pr-preflight` being steward Story 165.9's alone. The render of `SPEC.md` from
-  this entry's decisions was approved by the operator in session ("Approve all seven") and is written.
-  **Still the operator's:** (1) The wording of every rewritten rule line of `AGENTS.md` and of the refreshed block,
-  approved before Story 44.5 lands. (2) Which v7 skills take the place of the three retired names in the curated
-  set, and whether the two bmad-loop skills stay in it while `factory spin` is parked; proposed, `bmad-agent-po` and
-  `bmad`, the loop skills kept. (3) Whether the two 6.x files beside the snapshot (`bmad-method-llms-full.txt`,
-  `bmad-skill-customization-mechanics.md`) are retired or rewritten at the cutover: the session proposed it on
-  2026-12-06, and it is not ruled. (4) Each archive of a team-memory record (Story 44.9). (5) The form of the four
-  Guild Specs under `docs/governance/` after the move, which no scribe Story decides. (6) The release of every Story. Owner `spec-pyforge-scribe`.
+  - *The snapshot.* `.claude/docs/bmad-v7-knowledge-base.md` says in its section 12.1 that v7 is not installed, and
+    the on-trigger pitfall and one team-memory record say the same. Two files beside it describe the 6.x line. **For
+    scribe:** this entry binds `spec-pyforge-scribe`. One capability is minted: `CAP-38`, no live team-memory rule
+    teaches a retired planning artifact. Eight are amended. Each stays `shipped` for its built part, and each new
+    clause reads `(unbuilt; Story 44.n)` until its Story lands, the convention of ruling D46: `CAP-2`, `CAP-10`,
+    `CAP-12`, `CAP-13` and `CAP-20` (the compile reads the ticket tree), `CAP-16` (a scope's planning tree is its
+    station's initiative), `CAP-27` (the contract states the ticket-tree chain and the ladder with `built`, the pages
+    and the rule files follow the root, and the curated skills name skills the v7 install holds) and `CAP-32` (the
+    catalog reads the skills lock and the module records). `CAP-35` did not move at the mint, since what it becomes
+    followed the operator's ruling on the hand-edit rule; once ruled ((n) below) it is amended the same way, its new
+    clause unbuilt until Story 44.4 lands. `CAP-1`, `CAP-4` and `CAP-36` are realized with no change to what they
+    hold. The PRD registers FR-57 to FR-59 and amends FR-16 in place. It decomposes as Epic 44, eleven Stories, each
+    minted `blocked` with no story spec (the precedent is steward's Epic 159) and held for the v7 execution branch
+    until the operator releases it. Story 44.1: the compile reads the planning store as the ticket tree, through the
+    resolver and reader of marshal Story 139.1. Story 44.2: a scoped planning recall admits the station's initiative.
+    Story 44.3: the estate catalog reads `skills-lock.json` and the module records. Story 44.4: the test that no Spec
+    is behind its memlog, and the contract test, follow the store and the ruled rule. Story 44.5: the root
+    `AGENTS.md`, `CLAUDE.md` and the invariants card state the ticket-tree chain. Story 44.6: the on-trigger and notes
+    pages and each harness's rule files follow the root. Story 44.7: the curated skills name skills the v7 install
+    holds. Story 44.8: a meta-test holds team memory to the retired-name rule. Story 44.9: the records that name a
+    retired artifact are re-pointed or archived. Story 44.10: the snapshot and its pointers say v7 is installed. Story
+    44.11: the scribe skill and persona are rebuilt on the v7 store. **Constraints:** the `bmad:context` block, which
+    holds § Policy, moves only through `bmad-project-context` and is shown whole to the operator before it lands (the
+    precedent is ruling D82), and the SKF block only through `skf-export-skill`; the root's Read-on-trigger table
+    keeps nine rows and one pointer row (rulings D48 and D52), the root stays within 16,384 bytes and 199 lines, and
+    the invariants card within 2,048 bytes, restating only what `AGENTS.md` states; a dated record that names a
+    retired artifact stays as written, and only live pointers and rules move; no team-memory record is archived
+    without the operator's yes in the session; scribe reaches the store only through `pyforge.core.planning_store` and
+    `pyforge.core.ticket_tree`, the resolver and reader of marshal Story 139.1, and builds no planning path of its own
+    (that Story's guard reads Python under package `src/`, `scripts/` and `.claude/hooks/` only, so scribe's tests and
+    fixtures are held by a test in scribe's own suite, and a fixture ticket tree is written by the testing kit's
+    builder of marshal Story 139.3); scribe plans no detector: the change to `governance-currency` itself is marshal's
+    Story 139.19, and every other detector's is doctor's Epic 83; the status ladder is marshal's one table (Story
+    139.11), which the contract cites; marshal's seed templates move with marshal Story 139.17, and in this repository
+    none of them renders into an instruction file (the seed state lists `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, the
+    Copilot file and `.cursor/rules/specs.mdc` under `skips`), so the only managed regions of `AGENTS.md` are the
+    `bmad:context` block and the SKF block, and the rest of the instruction surface is scribe's own prose; the
+    installs, the setup, the store conversion and the fold with its repair are steward's (Stories 164.1 to 164.4), and
+    the build contract is marshal's (Story 139.2); the snapshot's body is not rewritten, and its cutover state is a
+    dated addendum; no BMAD v7 install, `bmad setup` or migration is run by a scribe Story; no hand edit of the
+    initiative ticket or `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
+    **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
+    judged", which records the operator's rulings (l) to (p)): the question this entry left first, what the rule
+    "Never hand-edit a the initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
+    "Through bmad-agent-po (Recommended)". The text under that choice, the choice's text (scribe's proposal, which the
+    question named as the first option; the plan reads the pick of that option as ruling it, the session's reading,
+    and the operator's confirmation (q) does not cover it): a container ticket's requirement and invariant lines are
+    never edited by hand; they change through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md`
+    first. `CAP-35`, Story 44.4 and the card's item 8 follow it (memlog decisions of 2026-12-07; the the initiative
+    ticket render was written on the operator's approval in session ("Approve all five", 2026-12-07)). Epic 44 is also
+    built under (m), "Attended on the branch (Recommended)": each Story in its own worktree cut from the integration
+    branch, by one session, reviewed by a separate session, merged on the operator's release, by the procedure of
+    steward Story 164.8; under (o), "Freeze planning on main (Recommended)": no scribe planning change lands on `main`
+    while the branch is open; and under (p), "One bar (Recommended)": a Story is done when scribe's own suites pass
+    and it names which other lanes may still be red and why, full `detectors-ci` and full `pr-preflight` being steward
+    Story 165.9's alone. The render of the initiative ticket from this entry's decisions was approved by the operator
+    in session ("Approve all seven") and is written. Owner `spec-pyforge-scribe`.
 - **2026-12-07 (scribe's part of the operator's answers on the move to BMAD v7) — Ruled; the plan is amended and every
   Story stays held:** steward's entry of this date, "The operator answers what the plan of the move to BMAD v7 left
   open" (`docs/dreams/pyforge-steward.md`), records forty answers, lettered (s) to (bf), each with the choices offered
   and the label the operator picked. This entry is scribe's own chain entry for what they change in the plan of the
   entry above. It plans. It changes no code, no instruction file, no team-memory record and no skill. A ruling is the
   label the operator picked; where this entry says "this plan reads", the reading is the plan's and not the operator's
-  words. By (bf), "Confirm all seven (Recommended)", seven texts are rulings as written; the three scribe uses are the
-  name `initiative-pyforge-guild`, the removal of `scripts/bmad-switch` together with its session-hook row, and the
-  route of the history rewrite, station by station through the v7 dispatch, as its own Epics on main.
-  **What is scribe's, and what each ruling changes.**
+  words. **What is scribe's, and what each ruling changes.**
   - *One real skill tree: (x) "Several harnesses", (aa) "All seven" and (bd) "One real tree for everything".* After
     the move every skill, the estate's own among them, is a real folder under `.agents/skills/`, and `.claude/skills/`
     and `.devin/skills/` hold only relative links to it; steward's Story 164.9 moves the estate's skills and adds the
@@ -732,27 +710,21 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     capability citations of the instruction files to the prefixed ids, beside steward's Story 165.13, which takes the
     rest of the estate; a dated incident note keeps its ids. Counted 2026-12-07 at `0c3827120e`: `AGENTS.md` cites one
     capability (`fnd:CAP-12`, inside the `bmad:context` block), `CLAUDE.md` cites on four lines, `GEMINI.md` and the
-    Copilot file once each, the on-trigger page on six lines and the notes page on eleven. This entry, the memlog
-    lines and the Stories of this change still cite in today's forms, since the store is v6 until the move converts
-    it.
+    Copilot file once each, the on-trigger page on six lines and the notes page on eleven.
   - *The instruction files' paths and rules.* By (bd), no live line names a skill by a `.claude/skills/` path.
     `AGENTS.md` does on ten lines (one in the `bmad:context` block, one kept `When` cell of the Read-on-trigger table,
     eight `root:` lines of the SKF block), the on-trigger page on four and the notes page on nineteen. The kept cell
     is a second recorded rewording beside the one Story 44.5 already planned; the SKF lines move only through
-    `skf-export-skill`, each in the Story that rebuilds its station's skill. By (ao), "Remove it (Recommended)", no
-    rule line names `scripts/bmad-switch`; marshal's Story 139.17 removes the script. By (ak), "Line on the initiative
-    memlog (Recommended)", the pre-PR line on the spec surface states the reconcile as doctor's Story 83.4 builds it.
-    By (as), "Dream, ticket and its memlog (Recommended)", the seed clause that `test_cutover_wording.py` holds names
+    `skf-export-skill`, each in the Story that rebuilds its station's skill. By (ak), "Line on the initiative memlog
+    (Recommended)", the pre-PR line on the spec surface states the reconcile as doctor's Story 83.4 builds it. By
+    (as), "Dream, ticket and its memlog (Recommended)", the seed clause that `test_cutover_wording.py` holds names
     those three, worded by steward's Story 165.7. By (ae), "Stays, add fresh-machine Story (Recommended)", Tier 3
     keeps its path, so the tier line and the Policy line on `implementation-artifacts/` keep theirs. The on-trigger
     page names the chain standard under `docs/governance/spec-one-chain-per-station/` on five lines and the notes page
     on one; Story 44.6 re-points the live ones to where Story 164.10 leaves it.
   - *Team memory: (ae), (bd), (ao) and (ax).* `CAP-38` listed `implementation-artifacts/` among the retired paths.
-    Tier 3 stays, so the path is not retired and leaves the test's closed list; six live records name it. The list
-    gains `scripts/bmad-switch`, the two retired 6.x files and the path prefix `.claude/skills/`: 16 of the 329 live
-    records (14 feedback, 2 reference) name such a path, none in a line a hub shows, and git matches nothing below a
-    link, so a rule that sends a session to stage or diff one would fail without a message. Story 44.9 re-points them.
-    `CAP-38` is amended.
+    Tier 3 stays, so the path is not retired and leaves the test's closed list; six live records name it. Story 44.9
+    re-points them. `CAP-38` is amended.
   - *The two 6.x files: (ax) "Retire both (Recommended)".* The third item of *Still the operator's* above, and the
     question OQ-CAP-27-4, are answered. Story 44.10 removes both. This plan reads the text under (ax) as: what still
     holds for v7 is carried into the snapshot's dated addendum first, since the snapshot's body is not rewritten.
@@ -781,9 +753,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   scribe's compiled skill by a `.claude/skills/` path, and Story 44.11 re-points that reader with scribe's others
   (ruling (bd)). The PRD amends FR-16, FR-53, FR-57, FR-58 and FR-59 in place and
   registers none. Epic 44 keeps its eleven Stories and their keys; Stories 44.3, 44.7 and 44.10 are retitled, and a
-  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The `SPEC.md` render
+  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The the initiative ticket render
   is prepared as a script with a `--check` mode and is not written by this entry's session.
-  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no `SPEC.md` and no ledger is
+  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no the initiative ticket and no ledger is
   edited by hand, and no `blocked` key is flipped; scribe writes no real folder into a harness folder and no link at
   all, the links being the Skills CLI's and steward's Story 164.9's; the layout and its check are steward's and are
   not repeated in scribe's suite; the prefix table is cited from steward's Story 164.4 and never copied; a dated
@@ -829,28 +801,21 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   the operator's words: the render that drops CAP-27's `(unbuilt; Story 44.7)` tags and takes the two skill-tree
   globs off scribe's surface waits for steward Story 164.11, so that the files under `.agents/skills/` are never
   governed by no Spec. No capability is minted and no `blocked` key moves.
-- **2026-12-12** — Story 44.3 is built and `done` on the branch of the move to BMAD v7: `scribe catalog bmad-estate`
-  derives the installed modules, their versions and their skills from `skills-lock.json`, the module records and the
-  one real skill tree, and `bmad-estate-check` exits 0 again (it exited 2 on the missing v6 manifest). A separate
-  review passed it. Three decisions of the lead session, made under the operator's standing word of 2026-12-11,
-  'Pre-approve, keep final gate (Recommended)', and not the operator's words. (1) CAP-32's last clause and the
-  Story's Then judge the lines the generator itself writes; a cell of steward's adoption register is quoted as it
-  reads, since the catalog derives and never decides. The register still names the v6 manifest and four retired
-  skill families in five rows; that upkeep is a deferral row, with steward's register test to be restated in the
-  same change. (2) A `bmod-*` folder is a module's record and never a skill, and a record with no `skills` key is a
-  module of one skill, as v7's own reader has it. (3) The scribe skill 0.1.3 is re-anchored in place; Story 44.11
-  rebuilds what it still says of the old reader. The render of CAP-32's amended clause, and of its four
+- A separate review passed it. Three decisions of the lead session, made under the operator's standing word of
+  2026-12-11, 'Pre-approve, keep final gate (Recommended)', and not the operator's words. (1) CAP-32's last clause
+  and the Story's Then judge the lines the generator itself writes; a cell of steward's adoption register is quoted
+  as it reads, since the catalog derives and never decides. The render of CAP-32's amended clause, and of its four
   `(unbuilt; Story 44.3)` tags, waits with CAP-27's for steward Story 164.11, a decision of the lead session.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/pyforge-scribe-team-memory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-scribe-team-memory.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 > **Superseded.** This Dream proposes a team-memory system for Scribe — structured
 > frontmatter entries, `/remember` capture, promotion review, automatic context loading,
 > a compact `MEMORY.md` index. [`docs/dreams/pyforge-scribe.md`](pyforge-scribe.md)
 > (status: specified) already owns this exact scope via `spec-pyforge-scribe` and the
-> pre-existing `spec-team-memory` it absorbed 2026-07-25. Scribe's `epics.md` already
+> pre-existing `spec-team-memory` it absorbed 2026-07-25. Scribe's `tickets.toml` already
 > carries the stories this dream would duplicate — Epic 1 "Team Memory — Capture &
 > Promotion" (Story 1.1 `scribe capture` + frontmatter schema parity, Story 1.2 `CLAUDE.md`
 > wiring so "every session starts already knowing what the team knows", Story 1.3
@@ -914,7 +879,7 @@ Scribe is done when:
 
 ## 2026-10-26 — One owner for “where is this symbol?” (folded from scribe-code-navigation-owner)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-code-navigation-owner.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-code-navigation-owner.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## One owner for “where is this symbol?”
 
@@ -957,7 +922,7 @@ symbols. Graphify `code:` stays a derived extra for `index report`,
 
 ## 2026-10-26 — The nightly graph still knows the code (folded from scribe-graphify-nightly-currency)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-graphify-nightly-currency.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-graphify-nightly-currency.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## The nightly graph still knows the code
 
@@ -1023,7 +988,7 @@ tree)
 
 ## 2026-10-26 — The code map covers the host and factory scripts, not the recipe warehouse (folded from scribe-graphify-target-list)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-graphify-target-list.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-graphify-target-list.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## The code map covers the host and factory scripts, not the recipe warehouse
 
@@ -1067,13 +1032,13 @@ host, and `scripts/`. Missing optional dirs are silent. `recipes/` and
 
 ## 2026-10-26 — The story you are on is in the graph; the ones you finished are not (folded from scribe-in-flight-story-specs)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-in-flight-story-specs.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-in-flight-story-specs.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## The story you are on is in the graph; the ones you finished are not
 
 ### The Dream
 
-Folder `SPEC.md` files already compile when they are `ready` or
+Folder the initiative ticket files already compile when they are `ready` or
 `in-progress`. Per-story specs — the atomic SM→dev handoff — do not.
 An agent mid-story asking “what does 10.1 actually bind?” gets silence,
 or would get every historical `spec-2-1-…` if we globbed the folder.
@@ -1087,7 +1052,7 @@ The ledger is the filter. Done and backlog stay out.
 ### What it looks like when real
 
 - A ledger row `10-1-…: in-progress` plus
-  `planning-artifacts/specs/spec-10-1-….md` becomes one `doc:` node.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md….md` becomes one `doc:` node.
 - The same file with ledger `done` produces no node, even if frontmatter
   still says `ready-for-dev`.
 - A project with no ledger, or every story `done`, compiles zero
@@ -1097,8 +1062,8 @@ The ledger is the filter. Done and backlog stay out.
 
 - Do not ingest the historical corpus. Do not use frontmatter as the
   in-flight oracle.
-- Do not compile folder `SPEC.md` here (already CAP-3).
-- Do not compile `prd.md` / `epics.md` bodies (CAP-7, parked).
+- Do not compile folder the initiative ticket here (already CAP-3).
+- Do not compile `prd.md` / `tickets.toml` bodies (CAP-7, parked).
 
 ### Kinships
 
@@ -1112,7 +1077,7 @@ The ledger is the filter. Done and backlog stay out.
 
 ## 2026-10-26 — The graph is layered knowledge, not one bag (folded from scribe-knowledge-layers)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-knowledge-layers.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-knowledge-layers.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## The graph is layered knowledge, not one bag
 
@@ -1163,10 +1128,8 @@ fleet truth.
   (hygiene, named surfaces, kind-filtered recall, session path). Spec
   `spec-scribe-knowledge-layers` under pyforge-scribe; Epic 8 Stories 8.4–8.6
   (8.3 fact ledgers already minted on the currency Dream).
-- **2026-09-13** — Parked later CAPs recorded in
-  `planning-artifacts/specs/spec-scribe-knowledge-layers/later-caps.md`
-  (CAP-6–CAP-14). Not in the five-field contract; do not implement until
-  hoisted + Story-minted.
+- Not in the five-field contract; do not implement until hoisted +
+  Story-minted.
 - **2026-09-13** — CAP-4/CAP-5 realized in Stories 8.5–8.6: default recall
   omits `code:`; `AGENTS.md` session path (outside `bmad:context`).
 - **2026-09-13** — Parked CAP-10 hoisted to Dream
@@ -1196,7 +1159,7 @@ fleet truth.
 
 ## 2026-10-26 — Dispatch cites the same numbers the poster already shows (folded from scribe-marshal-fact-visibility)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-marshal-fact-visibility.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-marshal-fact-visibility.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Dispatch cites the same numbers the poster already shows
 
@@ -1246,7 +1209,7 @@ is a legal citation — not every deck, not the export tree, not a second
 
 ## 2026-10-26 — Scribe reaches past curated memory into the raw session transcripts underneath it (folded from scribe-mines-raw-session-transcripts)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-mines-raw-session-transcripts.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-mines-raw-session-transcripts.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Scribe reaches past curated memory into the raw session transcripts underneath it
 
@@ -1373,7 +1336,7 @@ discussed but not carried forward).
 
 ## 2026-10-26 — How-tos and the library catalog are in the graph; the rest of docs/ is not (folded from scribe-named-docs)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-named-docs.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-named-docs.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## How-tos and the library catalog are in the graph; the rest of docs/ is not
 
@@ -1420,14 +1383,14 @@ file stays SoT on disk.
 
 ## 2026-10-26 — Where is the PRD?" is a pointer, not forty-six thousand tokens (folded from scribe-planning-pointers)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-planning-pointers.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-planning-pointers.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## "Where is the PRD?" is a pointer, not forty-six thousand tokens
 
 ### The Dream
 
 Folder SPECs and in-flight story specs already compile. The planning
-novels — Brief, PRD, Architecture spine, `epics.md` — do not. An agent
+novels — Brief, PRD, Architecture spine, `tickets.toml` — do not. An agent
 asking where the PRD lives should get a path, a status, and the FR/AD
 list. Serving the wholesale body recreates the token failure Marshal
 already forbids (`*prd*` / `*epic*` loads).
@@ -1438,10 +1401,7 @@ there. Never the prose.
 
 ### What it looks like when real
 
-- `planning-artifacts/prds/<chain>/prd.md` compiles as a pointer whose
-  text names `FR-1` … and never contains a unique sentence from the
-  body.
-- Canonical `epics.md` compiles the same way (Epic / Story headings
+- Canonical `tickets.toml` compiles the same way (Epic / Story headings
   only). `epics-<chain>.md` stays out.
 - Architecture is the spine (`ARCHITECTURE-SPINE.md` or a root
   `architecture.md`), not the adjacent novels.
@@ -1451,7 +1411,7 @@ there. Never the prose.
 
 - Do not ingest wholesale PRD / epics / architecture bodies.
 - Do not compile research, addenda, test-architecture, or folder
-  `SPEC.md` here (already CAP-3 / CAP-6).
+  the initiative ticket here (already CAP-3 / CAP-6).
 - Do not add cocoindex to compile. Do not open `docs/**`.
 
 ### Kinships
@@ -1466,7 +1426,7 @@ there. Never the prose.
 
 ## 2026-10-26 — Every recall door uses the same default bag (folded from scribe-portal-recall-defaults)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-portal-recall-defaults.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-portal-recall-defaults.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Every recall door uses the same default bag
 
@@ -1506,7 +1466,7 @@ rule that points at the AGENTS session path. No portal redesign.
 
 ## 2026-10-26 — Planning retrieve names --mode planning (folded from scribe-recall-mode-wiring)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-recall-mode-wiring.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-recall-mode-wiring.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Planning retrieve names --mode planning
 
@@ -1548,7 +1508,7 @@ invent `--kind`.
 
 ## 2026-10-26 — Ask for planning, memory, or code without inventing --kind bags (folded from scribe-recall-modes)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-recall-modes.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-recall-modes.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Ask for planning, memory, or code without inventing --kind bags
 
@@ -1590,7 +1550,7 @@ modes.
 
 ## 2026-10-26 — Yesterday's graph withholds today's commit (folded from scribe-recall-stale-between-nightlies)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/scribe-recall-stale-between-nightlies.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/scribe-recall-stale-between-nightlies.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Yesterday's graph withholds today's commit
 
@@ -1632,7 +1592,7 @@ authored after that stamp. The next nightly rewrite resets the stamp.
 
 ## 2026-10-26 — Sentinel — the AI Software Factory (the ancestor) (folded from sentinel)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/sentinel.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/sentinel.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 ## Sentinel — the graph is the product
 
@@ -1656,13 +1616,7 @@ is the round-trip. Its thesis, four properties:
 
 ### What exists (stranded in Design, to be repatriated)
 
-Design project *"LLM Knowledge Bases"* (`fca0375d-…`): Build-Spec **v2.1**
-(764 lines, BMAD-METHOD v6.3.x, "Ready for Implementation", Apache-2.0 license
-bar), engineering + stakeholder decks, five airgap/WASM audits, the LLM
-Knowledge Bases deck (origin: a 2026-04-18 essay on LLM-powered personal
-knowledge bases), and an **unshipped `COMMIT_MSG.txt` + `PR_BODY.md`** — the
-effort was ready and never landed. Repatriation via the bridge is the first
-realization step.
+Repatriation via the bridge is the first realization step.
 
 ### Lineage — what the descendants took
 
@@ -1700,7 +1654,7 @@ That remains this Dream's open claim — **owned, as of 2026-07-23, by the Scrib
 
 ## 2026-10-26 — Team memory — what the team knows, the agents know (folded from team-memory)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/team-memory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/team-memory.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1).
 
 > **Superseded.** This Dream carried Scribe's shared, version-controlled
 > memory layer as a standalone contract — MEM-1 (memory is committed, not
@@ -1761,12 +1715,11 @@ The separate review of Story 44.1 (the compile reads the planning store as the t
 deferrals, which are one Story's worth of work. First, the compile finds in-flight plans itself and counts a plan
 that joins no ticket, where core's reader skips it; core's `TicketRow.plan` is the join. Second, the ticket-index
 pointer is cut at the 4,000-character pointer bound, so on the real tree the entry titles are dropped for seven of
-the eight initiatives (entry counts 103 to 660). Third, the compile catches two exception types only, so a story file
-or plan with an invalid UTF-8 byte crashes the whole compile, where the v6 compile read with `errors="replace"`.
-Two more findings, read the same day, belong to Stories already minted. Since steward's Story 165.1 the team-memory
-record on upgrading BMAD core gives the 6.x command, which is now false. And with the separate review of Story 44.2:
-the compiled scribe skill at 0.1.3 was re-anchored in place by that Story, and its `provenance-map.json` still
-quotes the signature of `recall_cmd` with the `--scope` help text from before it.
+the eight initiatives (entry counts 103 to 660). Two more findings, read the same day, belong to Stories already
+minted. Since steward's Story 165.1 the team-memory record on upgrading BMAD core gives the 6.x command, which is now
+false. And with the separate review of Story 44.2: the compiled scribe skill at 0.1.3 was re-anchored in place by
+that Story, and its `provenance-map.json` still quotes the signature of `recall_cmd` with the `--scope` help text
+from before it.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
@@ -1789,17 +1742,11 @@ Owner `spec-pyforge-scribe` (Epic 44).
 ## 2026-12-12 — Scribe's Stories 44.1 and 44.2 are built and `done`: the compile and the scoped recall read the ticket tree
 
 Scribe's Stories 44.1 and 44.2 are built and `done` on the execution branch of the move to BMAD v7. Story 44.1 makes
-`compile_graph` read the planning store as the v7 ticket tree. Through the one store resolver and ticket-tree reader
-of `pyforge-core` it takes each ticket's memlog, each epic's retrospective, each initiative ticket that is not `done`
-or `dropped`, each in-flight plan, and one pointer each for an initiative's ticket index, each epic ticket and the
-main file of each brief, PRD and architecture run folder; the walks exclude `archive-v6`. A new meta-test holds
-scribe's package to naming no planning-store path. Story 44.2 makes a scoped recall admit the station's initiative
-folder, as the resolver names it, in place of the v6 projects folder.
+`compile_graph` read the planning store as the v7 ticket tree. A new meta-test holds scribe's package to naming no
+planning-store path.
 
-One separate review of both Stories, in a session apart from the build, passed them with no send-back. A real compile
-of the lane's head wrote 1,169 nodes, none of them citing `archive-v6`, `planning-artifacts` or
-`implementation-artifacts`. Scribe's package half exits 0 (527 passed, 5 skipped); its live half stays red on the
-eight ids it had at the start.
+One separate review of both Stories, in a session apart from the build, passed them with no send-back. Scribe's
+package half exits 0 (527 passed, 5 skipped); its live half stays red on the eight ids it had at the start.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
@@ -1809,9 +1756,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    103 to 660 entries). The Then is met on the kit-built fixture and every epic has its own pointer, so the lead
    session kept it open. Scribe Story 44.12, minted the same day, takes it with the unreadable-file crash and the plan
    that joins no ticket, and switches the compile to `TicketRow.plan`.
-2. **The 84 dated retros that leave the compile are no deferral.** 71 sit in the initiatives' own `retros/` folders
-   and 13 under `archive-v6/retros/`. CAP-12 as amended says retros are the epic retrospectives of the ticket tree,
-   and only marshal and warden have them (11 nodes). The lead session names the count in the operator's wave report.
+2. CAP-12 as amended says retros are the epic retrospectives of the ticket tree, and only marshal and warden have
+   them (11 nodes). The lead session names the count in the operator's wave report.
 3. **The 14 live `spec-*/SPEC.md` folders wait for the fold.** CAP-13's words that the conversion archives them are
    false until steward Story 164.4 folds them; the lead session checks the compile after the fold.
 4. **An unknown scope slug keeps its own fact ledger** and admits nothing of the store, because two decks carry a
@@ -1821,11 +1767,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    CAP-20, each by an anchored script after a memlog decision line. The review's notes on the wording of CAP-2 and
    CAP-20 are held for the lead session, and no capability text moves.
 
-Seven deferrals stay open in the two plans: three owned by Story 44.12 (the ticket-index bound, the unreadable-file
-crash and the plan rule), and four with no owner named (two docs pages that still describe the v6 surfaces, the
-lexical literal scan of the meta-test and the scope prefix worked out for each node). The compiled skill's
-`provenance-map.json` at 0.1.3 still quotes `recall_cmd` with the earlier help text; Story 44.11 rebuilds the skill.
-No operator-run proof is open.
+The compiled skill's `provenance-map.json` at 0.1.3 still quotes `recall_cmd` with the earlier help text; Story
+44.11 rebuilds the skill. No operator-run proof is open.
 
 No `blocked` key moves and nothing is pushed.
 Owner `spec-pyforge-scribe` (Epic 44; CAP-2, CAP-10, CAP-12, CAP-13, CAP-16 and CAP-20).
@@ -1887,16 +1830,15 @@ Scribe's Story 44.4 is built and `done` on the execution branch of the move to B
 reviewer in a session apart from the build, which sent it back once, narrowly, on one finding. The lead session applied
 the reviewer's own fix at the landing, with no re-review.
 
-The memlog test, `test_spec_not_behind_memlog.py`, had globbed `SPEC.md` files that no longer exist, so its live case
-passed with nothing judged and its scribe case failed. It now judges every initiative ticket the store-path resolver
-names, the guild's among them, against that ticket's own `.memlog.md`: an entry added since the commit that last changed
-the ticket's requirement or invariant lines, and not bookkeeping, means the ticket is behind. It fails naming the path
-it looked for when a ticket is missing, and naming the initiative when the program holds one it did not collect. The
-definition of bookkeeping stays `scripts/fleet_scan.py`'s, imported. The contract test finds scribe's `contract.md`
-through the resolver, and a guard holds that neither test module names the v6 planning folder or the governance folder
-under `docs/`. The eight start reds of the live half are repaired and none is new. The review took 20 mutants and killed
-16; the send-back was the guard's unpinned scope, two mutants the lead session's two asserts now kill, and the other two
-survivors are a low deferral in the plan.
+The memlog test, `test_spec_not_behind_memlog.py`, had globbed the initiative ticket files that no longer exist, so
+its live case passed with nothing judged and its scribe case failed. It now judges every initiative ticket the
+store-path resolver names, the guild's among them, against that ticket's own `.memlog.md`: an entry added since the
+commit that last changed the ticket's requirement or invariant lines, and not bookkeeping, means the ticket is behind.
+It fails naming the path it looked for when a ticket is missing, and naming the initiative when the program holds one
+it did not collect. The definition of bookkeeping stays `scripts/fleet_scan.py`'s, imported. The eight start reds of
+the live half are repaired and none is new. The review took 20 mutants and killed 16; the send-back was the guard's
+unpinned scope, two mutants the lead session's two asserts now kill, and the other two survivors are a low deferral in
+the plan.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
@@ -1916,10 +1858,6 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    Story and read `(built 2026-12-12; Story 44.4)` now. SCRIBE-REQ-20 reads "an initiative ticket" where it read "a
    Spec", since the builder's hand-back and the review give the same two phrases for that line and the current sentence
    occurs once in the ticket.
-5. **The root handoffs go to the wave 2 integration change.** The steward trigger map must declare that
-   `test_public_contract.py` hands `initiative-pyforge-scribe/contract.md` and that `test_spec_not_behind_memlog.py` hands
-   the initiative tickets, the memlogs and `scripts/fleet_scan.py`, in place of its v6 globs, and the workflow's
-   `scribe_live_paths` gains the three program-tree globs.
 
 What stays open, and who owns it:
 
@@ -1979,13 +1917,12 @@ Scribe's Story 44.5 is built and `done` on the execution branch of the move to B
 session apart from the build, passed it as built with the five lines of the `bmad:context` block applied in a clone, and sent
 nothing back.
 
-The root's prose outside the managed block and `CLAUDE.md` state the chain the initiative ticket holds: the Dream, the initiative
-ticket and its memlog as the seed; requirement lines changed only through `bmad-agent-po`, with the decision appended to the
-memlog first; a plan's `done` written through `tickets.py`. The invariants card's item 8 names `bmad-agent-po` and the container
-ticket's lines. The parity module and the seed clause of `test_cutover_wording.py` hold each of them, and the v6 path guard's
-baseline dropped the card, its Cursor rule and `CLAUDE.md`. The block moves only through `bmad-project-context`: the operator
-approved its five lines in session, 'Approve all five (Recommended)' (ruling (cf), recorded on the steward Dream), and the lead
-session refreshed the block as `6e256e493c`; the scribe live half then passed whole.
+The root's prose outside the managed block and `CLAUDE.md` state the chain the initiative ticket holds: the Dream, the
+initiative ticket and its memlog as the seed; requirement lines changed only through `bmad-agent-po`, with the
+decision appended to the memlog first; a plan's `done` written through `tickets.py`. The invariants card's item 8
+names `bmad-agent-po` and the container ticket's lines. The block moves only through `bmad-project-context`: the
+operator approved its five lines in session, 'Approve all five (Recommended)' (ruling (cf), recorded on the steward
+Dream), and the lead session refreshed the block as `6e256e493c`; the scribe live half then passed whole.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
@@ -1997,7 +1934,7 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 What stays open, and who owns it:
 
-- Marshal Story 139.17's follow-up or the lead session: two of marshal's seed templates still name `bmad-spec` (a medium
+- Marshal Story 139.17's follow-up or the lead session: two of marshal's seed templates still name `bmad-agent-po` (a medium
   deferral).
 - The next block refresh: the phrase "ledger `blocked` key" in the block's Policy line and the card's item 11. The notes page's
   line "Never switch the active BMAD project of a checkout" stays under ruling (ao).
@@ -2031,8 +1968,7 @@ These are decisions of the lead session, made on 2026-12-17 under the operator's
 1. **Story 44.9 applies tiers A and B only** (26 records); tier C's twenty records go to a deferral, and the four feed
    and loop-home records stay as written while `sprint-ledger-sync` and the promote script still exist (they go when
    marshal retires the sprint feed, with Story 139.24). `spec-md-renders` and `bmad-v7-is-not-installed` are archived;
-   `scripts/memlog.py append` stays the v7 append route; the long slugs the CLI derived are kept. The review's section on
-   capability ids in the v6 form, corrected for Story 14.8's CAP-8, goes in the pull request's body.
+   `scripts/memlog.py append` stays the v7 append route; the long slugs the CLI derived are kept.
 2. **Story 44.11's body is sharded in place at 0.1.4,** as herald Story 74.7 did, since 0.1.4 had not left its lane, and
    the `AGENTS.md` SKF block keeps every row with the later stamp.
 3. **Epic 44 reads `done`,** every Story of it being `done`.
@@ -2072,7 +2008,7 @@ Owner `spec-pyforge-scribe`.
 
 ## 2026-12-22 — The BMAD knowledge pack reads v7.3.0 once it is installed
 
-BMAD v7.3.0 was released on the day Story 47.1 landed a card that names 7.2.1, and the operator ruled the full move (the steward Dream, this date). SCRIBE-CAP-44 asks for a current card, so no new capability is needed: Story 47.2 updates the operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files that name the build skill, after steward Story 170.2 installs v7.3.0. The card says `bmad-agent-dev` builds, that `bmad-build` and `bmad-build-auto` are deprecated and still run, and that `bmad-distill` replaces `bmad-ingest`.
+BMAD v7.3.0 was released on the day Story 47.1 landed a card that names 7.2.1, and the operator ruled the full move (the steward Dream, this date). SCRIBE-CAP-44 asks for a current card, so no new capability is needed: Story 47.2 updates the operating card, the field-guide index, the boot how-to, the snapshot's dated addendum and the instruction files that name the build skill, after steward Story 170.2 installs v7.3.0.
 
 Owner `spec-pyforge-scribe` (Epic 47; SCRIBE-CAP-44).
 
@@ -2084,9 +2020,9 @@ Story 47.2 moved the card, boot how-to and instruction front door. Live how-tos,
 
 So:
 
-- **Live docs and knowledge name BMAD 7.3.0 and `bmad-agent-dev`.** A how-to, instruction note, flag-block page or knowledge snapshot session path does not send a reader to `bmad-build`, `bmad-build-auto`, `bmad-spec` or 7.2.1 as the current line (SCRIBE-CAP-44).
+- **Live docs and knowledge name BMAD 7.3.0 and `bmad-agent-dev`.** A how-to, instruction note, flag-block page or knowledge snapshot session path does not send a reader to `bmad-agent-dev`, `bmad-agent-dev`, `bmad-agent-po` or 7.2.1 as the current line (SCRIBE-CAP-44).
 - **The local `bmad-method` recipe names 7.3.0.** `recipes/bmad-method/recipe.yaml` matches the lock.
-- **Installer-owned 7.3.0 aliases stay in the lock.** v7.3.0 still ships `bmad-build` and `bmad-build-auto`. `skill-lock-check` holds those folders. Live surfaces do not invoke them.
+- Live surfaces do not invoke them.
 
 Out of scope: rewriting dated Dream and memlog history; deleting installer-owned 7.3.0 skill folders the lock requires.
 

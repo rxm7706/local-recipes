@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-local-preflight-judges-marshal-s-tests-the-w/tickets/story-two-marshal-tests-stop-failing-every-local-prefl-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py
@@ -53,7 +52,7 @@ main since.
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-13 (`marshal seed check` "completes offline in under 5 seconds on
   a `local-recipes`-sized repo"; NFR-P1) and FR-95 (referenced-dependency presence and floor, Story 11.5). No CAP is
-  minted, and no `SPEC.md` text changes.
+  minted, and no the initiative ticket text changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. Two defects qualify: a "not installed"
   finding for an installed tool, and a budget spent waiting on programs one at a time.
 - **Origin.** `DW-marshal-98-1` (Story 98.1). `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-12 (seed
@@ -127,7 +126,7 @@ main since.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 (NFR-P1) and FR-95. No CAP is minted, and no `SPEC.md` text
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 (NFR-P1) and FR-95. No CAP is minted, and no the initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (seed check waits on its probes one at a
   time) entry.
@@ -170,7 +169,7 @@ main since.
 
 - 2026-10-12: adversarial review (build-auto). Patched doctor-absent AC1 timing stub (`which` must leave CLI tools on PATH); removed duplicate `_local_findings` in favour of `_findings_from_probes`; closed `DW-marshal-98-1` in deferred-work-ledger. Accepted: timeout detection via `ProcessError` text matches pyforge-core contract.
 
-## Criteria from v6 epics.md (Story 99.1)
+## Criteria (Story 99.1)
 
 As the operator whose `marshal seed check` spends most of its five seconds starting other programs one after another, and calls a slow `copier` missing,
 I want the delegation and the tool probes started together, a timed-out probe reported as a timeout, and the real check timed again,
@@ -178,14 +177,13 @@ So that the check stays inside its budget on a busy machine and never reports an
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-13 (`marshal seed check` completes offline in under 5 seconds on a `local-recipes`-sized repo; NFR-P1); FR-95 (Story 11.5) • closes `DW-marshal-98-1` • Dream 2026-10-12 (seed check waits on its probes one at a time) • operator asks 2026-10-12 "start the flaky marshal tests fix", "merge 2171 and rescope 2172"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py` (`referenced_dep_findings`, `_doctor_findings`, `_local_findings`, `_cli_installed_version`, `_finding_for_entry`); `tests/unit/test_seed_detect_referenced_deps.py`; `tests/integration/test_performance_gates.py` (a `slow` real-probe budget test); `planning-artifacts/deferred-work-ledger.md` (`DW-marshal-98-1`)
-**Spec:** `planning-artifacts/specs/spec-99-1-seed-check-probes-its-tools-at-once-and-says-when-a-probe-timed-out.md`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py` (`referenced_dep_findings`, `_doctor_findings`, `_local_findings`, `_cli_installed_version`, `_finding_for_entry`); `tests/unit/test_seed_detect_referenced_deps.py`; `tests/integration/test_performance_gates.py` (a `slow` real-probe budget test); `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` (`DW-marshal-98-1`)
 **Given** `c447946b3f`, where `referenced_dep_findings` first runs Doctor's `genesis-referenced-deps` source when `doctor` is on PATH (it always exits 2, 0.32 s), then probes `copier` (1.78 s), `bmad-loop` (1.07 s), `pixi` and `tmux` one at a time, so `run_check` on the NFR-P1 fixture takes 2.65-2.95 s with 0.05 s of its own work. A probe timeout maps to "referenced dependency is not installed", and since Story 98.1 nothing times the real check against its budget
 **When** `marshal seed check` runs, with or without `doctor` on PATH
 **Then** the delegation and every CLI probe start together, and a successful delegation still wins. Local findings keep manifest order. A probe that times out names the command and the limit, never "not installed", with the same DRIFT severity and type. One `slow` test times the real `run_check` against 5 s in the serial slow lane, and `DW-marshal-98-1` closes with the before and after numbers
 **And** each of these fails a named test (mutation): serial probing, completion-order findings, a local result winning over the delegation, a timeout reported as "not installed"
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-117` (FR-95). Restored: `MARSHL-REQ-117` from `archive-v6/epics.md` line 10164 (Story 99.1's `**FR/AD:**` line: `FR-95`).
+The entry covers `MARSHL-REQ-117` (FR-95).

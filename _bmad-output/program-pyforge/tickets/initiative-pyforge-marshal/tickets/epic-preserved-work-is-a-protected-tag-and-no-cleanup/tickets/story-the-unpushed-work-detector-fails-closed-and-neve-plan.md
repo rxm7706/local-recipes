@@ -9,7 +9,6 @@ baseline_revision: 'fe98582a06cfb1e3b69edde46eaab05efe292c79'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - scripts/unpushed_work_check.py
@@ -81,7 +80,7 @@ Minted 2026-10-04 under the operator's ruling of the same day (the review's reco
 
 ## Spec Change Log
 
-- 2026-10-09: Shipped fail-closed observation, unpushed-ref findings, report-only remedies, and Story 87.2 test suite (bmad-build-auto).
+- 2026-10-09: Shipped fail-closed observation, unpushed-ref findings, report-only remedies, and Story 87.2 test suite (bmad-agent-dev).
 
 ## Review Triage Log
 
@@ -113,7 +112,7 @@ Verification:
 - `pixi run -e pyforge-guild lint-types` — pass
 - `python scripts/spec_surface_reconcile.py` — pass (memlog names governed paths on spec-pyforge-marshal)
 
-## Criteria from v6 epics.md (Story 87.2)
+## Criteria (Story 87.2)
 
 As the operator whose detector turned a failed `git fsck` into "0 dangling commits" and whose printed remedy minted 682 public tags,
 I want the unpushed-work detector to fail closed, see tags and custom refs, ignore marshal's synthetic commits and print no minting remedy,
@@ -121,12 +120,11 @@ So that "is any work only on this disk?" gets a true answer and no session mints
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-62, FR-234; AD-48 (as amended), AD-81 • **Flag:** none (operator ruling 2026-10-04: the urgent hotfix ships unflagged)
 **Surface:** `scripts/unpushed_work_check.py`, `tests/scripts/test_unpushed_work_check_full_ref.py`, `tests/scripts/test_unpushed_work_check.py` (new)
-**Spec:** `planning-artifacts/specs/spec-87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy.md`
 **Given** a repository where a git call the detector depends on exits non-zero
 **When** the detector runs
 **Then** it exits 2 (could-not-observe) naming the failing command, never reporting 0 dangling commits
 **And** a local-only tag or `refs/<custom>/*` ref holding a commit on no `origin` ref is an `unpushed-ref` finding; a commit whose subject ends "(not a real commit)" is never a finding; no remedy contains `git tag` or `git push`; removing each rule fails a test (mutation)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-68` (FR-62). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9437 (Story 87.2's `**FR/AD:**` line: `FR-234`); `MARSHL-REQ-68` from `archive-v6/epics.md` line 9437 (Story 87.2's `**FR/AD:**` line: `FR-62`).
+The entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-68` (FR-62).

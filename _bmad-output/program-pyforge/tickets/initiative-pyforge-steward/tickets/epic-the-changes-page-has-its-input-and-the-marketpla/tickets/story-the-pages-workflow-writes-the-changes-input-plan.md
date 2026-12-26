@@ -14,10 +14,9 @@ surface:
   - 'scripts/pages_changes.py'
   - '.github/workflows/pages.yml'
   - 'src/shared/packages/pyforge-steward/tests/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -91,7 +90,7 @@ with no trees that log fetches each tree lazily and does not finish (measured on
 `test_pages_yml_never_fetches_history_without_trees` holds it. The review's "no later step reads git history" was
 wrong: the build does, through Starlight.
 
-## Criteria from v6 epics.md (Story 130.1)
+## Criteria (Story 130.1)
 
 As a reader who opens Changes from the site's menu,
 I want the page to list what merged to `main` in the last 30 days,
@@ -100,13 +99,12 @@ So that it stops saying its input is absent.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (amended 2026-11-22); FR-8 ← STEWRD-CAP-2, STEWRD-CAP-168; no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/pages_changes.py`, `.github/workflows/pages.yml`, `src/shared/packages/pyforge-steward/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-130-1-the-pages-workflow-writes-the-changes-input.md`
 **Given** no Guild step of `pages.yml` writes `docs-site/src/content/changes.json`, so `/changes/` and its feed publish "input absent" (`DW-steward-43-6-1`, part 1)
 **When** `pages.yml` runs `scripts/pages_changes.py` before `pages-check`, with the history the window needs
 **Then** `changes.json` lists the first-parent merges to `main` in the 30 days before the built commit, each with its date, station, subject and commit id, `generated_at` and the window anchored on that commit, in the shape herald's `parseChanges` accepts
 **And** a second run on the same commit writes the same bytes, and steward's suite passes with tests that fail by name on a clock-anchored window or a merge off the first-parent line
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-8` (FR-8). Restored on the evidence of `archive-v6/epics.md` line 9979, the archived Story 130.1's `**FR/AD:**` field: spec-pyforge-steward CAP-168 (amended 2026-11-22); FR-8 ← CAP-2, CAP-168; no AD moves
+The entry covers `STEWRD-REQ-8` (FR-8).

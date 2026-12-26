@@ -75,7 +75,7 @@ Type / Effort / Deps: docs / M / S-19.3.
 - Do not rewrite, summarize or reorder the campaign bodies; do not copy CFE guide or gotcha text into a skill.
 - Do not edit the CFE surface (AD-15) — its pointer back is Story 19.5's `retro(cfe):` commit.
 - Do not move `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` or edit any `recipes/**`.
-- Do not author a new file under `docs/specs/`; do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not author a new file under `docs/specs/`; do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -137,38 +137,23 @@ Follow-up review recommended: false
 
 ## Spec Change Log
 
-- 2026-11-01: append-only note (EGM audit MAS-D-C6, marshal Story 113.7): the two legacy `docs/specs/feedstock-*.md` stubs this story pointed at its skills now live at `archive/docs/specs/feedstock-platform-expansion.md` and `archive/docs/specs/feedstock-failure-remediation.md` (spec-one-chain-per-station:CHNSTN-CAP-11), each still linking its skill; doctor Story 37.1 repointed the epics.md Surface entry for them at the how-tos, which the line already lists, and that entry carries a dated note. Body, ACs and status unchanged.
+- Body, ACs and status unchanged.
 
-## Criteria from v6 epics.md (Story 19.4)
+## Criteria (Story 19.4)
 
 As a recipe maintainer running a feedstock campaign,
 I want platform expansion and red-PR remediation to run from Mason skills,
 So that each campaign is a skill an agent loads, with CFE still owning every recipe step it drives.
 
-**Type:** docs • **Effort:** M • **Deps:** S-19.3 • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (FR-51); MASON-CAP-20 (the recurring
-campaigns); canopy:AD-17
-**Surface:** `.claude/skills/mason-feedstock-platform-expansion/**` and `.claude/skills/mason-feedstock-failure-remediation/**`
-(new: `SKILL.md` carrying the how-to's parameterized body, `references/worked-examples.md` carrying its Worked Examples);
-`docs/how-to/feedstock-platform-expansion.md` and `docs/how-to/feedstock-failure-remediation.md` (each becomes a short
-pointer to its skill, frontmatter kept); `docs/how-to/feedstock-platform-expansion.md` and
-`docs/how-to/feedstock-failure-remediation.md` (the stubs point at the skill) (amended 2026-11-01 in place: this
-second pair named the `docs/specs/` stubs at mint; doctor Story 37.1 repointed it at the how-tos the line already
-lists when `docs/specs/` retired, and the stubs now live at `archive/docs/specs/feedstock-platform-expansion.md` and
-`archive/docs/specs/feedstock-failure-remediation.md` under spec-one-chain-per-station:CHNSTN-CAP-11, each still pointing at
-its skill, EGM audit MAS-D-C6); `CLAUDE.md` (the two legacy-index rows'
-descriptions); `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` (extended);
-`docs/reference/skills-catalog.md` (regenerated); `docs/reference/agent-instruction-notes.md` § *Skill Reference* (two rows).
-**Given** the two how-tos are the orchestration layer over CFE's procedure — in their own words CFE "owns the procedural
-detail" and is authoritative on any conflict
-**When** this story lands, with `conda-forge-expert` invoked first (Rule 1)
-**Then** each campaign runs from its Mason skill — parameters, waves, open questions, acceptance and the Worked Examples new
-cases append to — moved verbatim, not rewritten; the timeless workflow stays in
-`.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md` and CFE's diagnostic chain, linked, never copied
-**And** the how-to and the `docs/specs/` stub each resolve to the skill; `CLAUDE.md`'s legacy index still names both stub
-filenames (`bmad-drift-check`); `test_mason_skills.py` covers both skills; `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` does not
-move; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
-**Status:** done
+**Given** the two how-tos are the orchestration layer over CFE's procedure — in their own words CFE "owns the
+procedural detail" and is authoritative on any conflict **When** this story lands, with `conda-forge-expert` invoked
+first (Rule 1) **Then** each campaign runs from its Mason skill — parameters, waves, open questions, acceptance and
+the Worked Examples new cases append to — moved verbatim, not rewritten; the timeless workflow stays in
+`.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md` and CFE's diagnostic chain, linked, never
+copied **And** the how-to and the `docs/specs/` stub each resolve to the skill; `CLAUDE.md`'s legacy index still names
+both stub filenames (`bmad-drift-check`); `test_mason_skills.py` covers both skills;
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` does not move; `pixi run --frozen
+-e pyforge-mason pyforge-mason-test` green **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2142 (Story 19.4's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).

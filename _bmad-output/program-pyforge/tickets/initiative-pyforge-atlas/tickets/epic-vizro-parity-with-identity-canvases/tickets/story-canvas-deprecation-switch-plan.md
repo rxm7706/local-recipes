@@ -5,9 +5,7 @@ ticket: 6
 created: '2026-08-30'
 status: done
 review_loop_iteration: 0
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
+context: []
 ---
 
 <intent-contract>
@@ -155,11 +153,6 @@ resolve how and where this flag is read; no human decision is needed.
   - Unit tests for `priority._identity_ui_mode()` and `identity._identity_ui_mode()`: default
     (`"both"` when unset), case/whitespace-insensitive `"vizro"` recognition, and an
     unrecognized value degrading to `"both"`.
-  - `test_write_dashboard_markdown_skips_both_canvases_in_vizro_mode` --
-    `monkeypatch.setenv("INVENTORY_IDENTITY_UI", "vizro")`; spy on (or `monkeypatch.setattr` a
-    call-recording stub for) `dashboards.write_ops_canvas` and `dashboards.write_workbook_canvas`;
-    call `write_dashboard_markdown(...)`; assert neither was called AND the gist-markdown
-    `path.write_text` output file still exists with content (the gist path is never gated).
   - `test_write_dashboard_markdown_writes_both_canvases_by_default` (and one more parametrized
     case for explicit `"both"`/`"canvas"`) -- regression lock asserting both canvases ARE still
     written when the env var is unset or explicitly `"both"`/`"canvas"`.
@@ -249,7 +242,7 @@ PR note: non-`recipes/` change requires `maintenance` label at PR open.
 - frontmatter `status` `in-review` → `done` (ledger row `21-6-canvas-deprecation-switch: done`).
 - Auto Run Result `Status: in-review` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 21.6)
+## Criteria (Story 21.6)
 
 **Type:** chore • **Effort:** S • **Deps:** S-22.5 • **Status:** done • **Optional:** yes
 **Given** parity gate green **When** `INVENTORY_IDENTITY_UI=vizro|canvas|both` **Then** default

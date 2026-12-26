@@ -10,7 +10,6 @@ gates: "canopy:FR-7 (removal of the old build path) — this artifact is its pre
 inputs:
   - "pyforge.doctor.sources.fleet_scan"
   - "docs/dashboard/index.html"
-  - "archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-factory-console/SPEC.md"
 ---
 
 # Console parity inventory
@@ -62,7 +61,7 @@ door can query, or live run state leaves the front door and stays a local-only v
 
 **Ruled 2026-08-24: build the supervisor.** This document recommended the cheaper local-only
 option; the operator chose to keep the surfaces and pay for them. That makes live run state a
-**capability rather than a gap** — recorded as **UNIFY-CAP-17** in `SPEC.md` — and it absorbs the
+**capability rather than a gap** — recorded as **UNIFY-CAP-17** in the initiative ticket — and it absorbs the
 journal-derived timing decision below, since a supervisor that publishes live state is also the
 natural place to ingest a run's timing when it completes. So of the four decisions this inventory
 identified, two are now answered by one capability, and what remains for the parity build is

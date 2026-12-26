@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-answers-in-under-a-minute/tickets/story-a-preflight-lane-s-scratch-lives-outside-the-che-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-runs-each-task-once-after-its-depe/tickets/story-the-preflight-runs-each-task-once-after-its-depe-plan.md
@@ -135,7 +134,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32; Epic 71): Story 71.3's per-lane basetemp and cache
   dir, Story 71.8's scratch outside the checkout, and Story 71.9's reduced segments and `--collect-only`, plus Story
   88.1's dependency lanes. This story fixes the realization of shipped behaviour, so it needs no new CAP and no
-  SPEC.md change.
+  the initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-10 (preflight basetemp inherited). Operator
@@ -326,7 +325,7 @@ Verification:
 
 Residual risk: unlisted future pytest spellings for basetemp/cache_dir could still pass through (documented in spec).
 
-## Criteria from v6 epics.md (Story 90.1)
+## Criteria (Story 90.1)
 
 As the operator whose hygiene PR #2092 could not get a green preflight because steward's own suite failed under it,
 I want every pytest the preflight starts to carry only its own basetemp and cache dir,
@@ -335,7 +334,6 @@ So that steward's suite gives the same verdict under `pr-preflight` as in CI, an
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (FR-32; Stories 71.3, 71.8, 71.9); AD-1; AD-8 • Dream 2026-10-10 (preflight basetemp inherited) • operator ruling 2026-10-10 "yes mint the steward preflight fix story"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (`_lane_scratch_env` about :248-:259), `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py` (`collect_pytest_node_ids` about :416-:441), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py` (`_run_reduced_lane_via_preflight` about :115-:169 and `test_collect_pytest_node_ids_raises_on_failure` about :639), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py` (`test_pytest_fails_when_scratch_lives_inside_checkout_mutation` about :132), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py` (new)
-**Spec:** `planning-artifacts/specs/spec-90-1-a-pytest-the-preflight-starts-never-inherits-another-run-s-basetemp.md`
 **Given** `a0f47b7301`, where `_lane_scratch_env` appends the lane's `--basetemp` and `-o cache_dir` to the inherited `PYTEST_ADDOPTS` unchanged, `collect_pytest_node_ids` runs `pytest --collect-only` with the inherited environment, and the reduced-lane test helper hands its child pytest a raw copy of the environment. On hygiene PR #2092's `--keep-going` preflight (run `089d593c`, 28 lanes) `pyforge-steward-test` failed 9 of 2294 tests with "basetemp must not be empty, the current working directory or any parent directory of it", "config source: via PYTEST_ADDOPTS"; the same 32 tests pass with `PYTEST_ADDOPTS` unset and fail the same 9 with `PYTEST_ADDOPTS=--basetemp=<dir>`
 **When** a lane, the node-id collection or a steward test starts a pytest while `PYTEST_ADDOPTS` carries another run's `--basetemp` or cache dir
 **Then** the child pytest carries only its own: the lane's env keeps the inherited options except any `--basetemp` and any `cache_dir` override, in every spelling pytest accepts, then adds the lane's own once; the collection run drops the same two and adds none; the reduced-lane test helper builds its env with `_lane_scratch_env`, as the pool does; the other inherited options pass through in order

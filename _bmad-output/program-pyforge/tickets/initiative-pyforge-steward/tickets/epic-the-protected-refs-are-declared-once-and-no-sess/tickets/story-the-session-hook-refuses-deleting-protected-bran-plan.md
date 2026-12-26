@@ -9,7 +9,6 @@ followup_review_recommended: false
 baseline_revision: '3ec837c431a989d926417ed04fe7edda3c659a24'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - .claude/hooks/pre-shell.py
   - docs/governance/guild-roster.json
   - tests/scripts/test_pre_shell_hook.py
@@ -124,7 +123,7 @@ Minted 2026-10-04 at the operator's request ("chain the sweeper fixes"); the new
 
 **Residual risks:** Tag deletion and widened forms remain Story 85.4; `recover/`/`rescue/` branch deletion stays allowed by design.
 
-## Criteria from v6 epics.md (Story 85.1)
+## Criteria (Story 85.1)
 
 As the operator whose loop homes and protected branches were deleted by an agent's cleanup,
 I want the session hook to refuse deleting a `loop/`, `attempt-preserve/` or `main` branch and removing a loop home,

@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-a-re-dispatched-send-back-waits-for-its-landing-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
@@ -100,7 +99,7 @@ Type / Effort / Deps: fix / S / 94.1 (the queue order the operator's fold implie
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-169 (← `spec-marshal-single-story-dispatch` CAP-11): Story 29.2's
   land-only path, extended by Stories 83.7, 83.10 and 83.18. Story 83.18 added the landing hold and its AC4 release.
-  This story realizes AC4's spec route, so it mints no CAP and changes no `SPEC.md`. MARSHL-CAP-229, the other CAP Story 94.1
+  This story realizes AC4's spec route, so it mints no CAP and changes no the initiative ticket. MARSHL-CAP-229, the other CAP Story 94.1
   binds, is not bound here: the promotion does not change.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores behaviour Story 83.18
   promised, and a flag would keep the defect reachable.
@@ -294,7 +293,7 @@ Status: done
 
 **Residual risks:** Ready mark may appear on GitHub briefly before merge; merge failure leaves PR ready (documented in spec).
 
-## Criteria from v6 epics.md (Story 94.2)
+## Criteria (Story 94.2)
 
 As the operator whose steward 87.5 land-only re-dispatch could not merge PR #2111 because the held landing had left it a draft,
 I want a landing whose spec reads `landing_review: passed` to mark its draft PR ready before it merges,
@@ -303,7 +302,6 @@ So that a passed landing review lands without a hand-run `gh pr ready`.
 **Type:** fix • **Effort:** S • **Deps:** S-94.1 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-169 (← spec-marshal-single-story-dispatch CAP-11; the land-only path of Stories 29.2, 83.7, 83.10 and 83.18, whose landing hold Story 83.18 added); AD-4, AD-8 • Dream 2026-10-11 (a held PR is never marked ready) • operator ruling 2026-10-11 "Fold into 94.1 (Recommended)", applied as a second story of Epic 94 because Story 94.1 had already been dispatched
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`execute_dispatch_land`: the hold decision :1771-:1816, `forge.merge_pr` :1821), `cli/dispatch.py` (the land-only data copy :3384-:3389), `dispatch_supervisor/__main__.py` (the `dispatch-land` OUTCOME payload :2100-:2117); their unit tests (`tests/unit/test_dispatch_landing.py`, `test_dispatch.py`, `test_dispatch_supervisor_spec_block.py`)
-**Spec:** `planning-artifacts/specs/spec-94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes.md`
 **Given** `c0956c0f14`, where `dispatch_land.py` marks a PR a draft at :1600 and :1779 (Story 83.18's hold) and nothing calls `ForgePort.set_pr_draft(draft=False)` (`GhForge.set_pr_draft`, `adapters/forge_gh.py:268`-`:283`, runs `gh pr ready`), so a spec reading `landing_review: passed` (`core/dispatch_harness_done.py:162`) clears the hold and `forge.merge_pr` runs against the draft the held landing left. Steward 87.5's supervisor held its landing at 09:27:58Z (PR #2111 opened as a draft, run `pyforge-steward-20261011T085345666Z-55f786aa`); once its spec read `landing_review: 'passed'`, the land-only re-dispatch verified at 12:52:17Z and refused with `MRS-DISP-020` (`gh pr merge 2111 … --match-head-commit ad5b3126d1 …` failed on the draft), and `gh pr ready 2111` was run by hand (13:12:38Z). `test_execute_dispatch_land_merges_after_landing_review_passed` passes only because its fake forge opens a fresh non-draft PR
 **When** `execute_dispatch_land` (the land-only path of `marshal factory dispatch`, and the supervisor's landing) lands a verified story whose spec reads `landing_review: passed` and whose open PR is a draft
 **Then** after the check wait and the hold decision, and immediately before `forge.merge_pr`, the landing marks the PR ready through `set_pr_draft(draft=False)`, records `marked_ready_for_review: true` in its envelope data (copied into the land-only dispatch's data and the supervisor's `dispatch-land` OUTCOME payload, as `landing_checks` is), and merges; a ready call that raises, or whose answer still reads draft, refuses with `MRS-DISP-018` and merges nothing (AD-8); a held story (`landing_review: required`, or `--hold-landing`, without `passed`) still opens or keeps a draft, and marshal never marks ready a draft whose spec does not read `passed`

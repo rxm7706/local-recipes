@@ -51,7 +51,7 @@ slice.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 54.2)
+## Criteria (Story 54.2)
 
 As a platform operator,
 I want `pyforge-core` born under foundry `src/packages/` from the port /

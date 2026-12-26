@@ -6,7 +6,7 @@ created: '2026-08-20'
 status: done
 review_loop_iteration: 1
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/ARCHITECTURE-SPINE.md']
+context: []
 warnings: ['multiple-goals', 'oversized']
 baseline_revision: '1dc1ca68bea3433b57541b4437a3f19cf42084bf'
 final_revision: '065eea947f'
@@ -234,8 +234,6 @@ scheduled follow-up review pass (pass 2's own `followup_review_recommended: true
 normal workflow and found two real, verified bugs, both fixed.
 
 **Files changed this session:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/.memlog.md` — reconciled Story 11.1's 12 changed paths, then this pass's own 2.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-django-accelerator-framework/.memlog.md` — same reconciliation for the 11 (of 12) overlapping paths.
 - `scripts/.spec-surface-baseline.json` — restamped for both specs, twice (once per reconciliation round).
 - `src/platform/config/asgi.py` — `_strip_langflow_prefix` corrected to extend `root_path` only (real Starlette `Mount` semantics), not slice `path`/`raw_path`.
 - `src/platform/tests/test_langflow_mount.py` — the prefix-strip test's assertion corrected to prove the fix; new `test_lifespan_startup_failure_rolls_back_already_started_subapp` closes a lifespan-rollback coverage gap.
@@ -269,7 +267,7 @@ though correctly out of this story's declared scope per its own frozen Never sec
 verified, low-risk patches (a scope-dict fix confined to one function, and one new test) — not the
 breadth/complexity/behavior-impact profile that would justify a fourth pass.
 
-## Criteria from v6 epics.md (Story 11.1)
+## Criteria (Story 11.1)
 
 **Type:** feature • **Effort:** L • **Deps:** S-10.1, S-10.2 • **FR/AD:** pap:PLTFRM-CAP-2
 **Surface:** `src/platform/langflow_integration/`
@@ -285,6 +283,6 @@ per-user `postgresql` + `pgvector` + `redis-server` (plus `kubernetes-helm`/
 guaranteed baseline with no managed services and no containers; its pixi.toml edit carries
 the standard env-count reconcile ripple.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `PLTFRM-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 939, the archived Story 11.1's `**FR/AD:**` field: pap:CAP-2
+The entry covers `PLTFRM-CAP-2`.

@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '55c0e5eb218df2a086277cf2b4070f536f43a6c9'
 final_revision: 'c592cb0794'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -279,7 +278,7 @@ in case a future story's real-world usage proves one wrong (in particular, if `s
 `cli/seed.py` ever re-parents `ManifestError` onto `SeedError`, that reconciliation should also
 audit whether `MarkerError`/`RegionParseError`/`FsError` follow).
 
-## Criteria from v6 epics.md (Story 7.2)
+## Criteria (Story 7.2)
 
 As a CI pipeline invoking Genesis,
 I want distinct, documented exit codes per failure mode,
@@ -304,6 +303,6 @@ error · `3` precondition failure (dirty worktree, not a git repo, hand-edited m
 adding an exception without a code fails the build
 **And** no module raises a bare `Exception` or `SystemExit` outside `cli.py`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-148` (FR-126). Restored: `MARSHL-REQ-148` from `archive-v6/epics.md` line 1909 (Story 7.2's `**FR/AD:**` line: `FR-126`).
+The entry covers `MARSHL-REQ-148` (FR-126).

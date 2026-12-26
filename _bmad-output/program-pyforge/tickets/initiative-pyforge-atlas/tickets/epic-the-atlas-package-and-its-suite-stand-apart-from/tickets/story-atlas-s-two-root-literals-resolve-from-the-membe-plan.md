@@ -15,7 +15,7 @@ surface:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/identity_gist.py
   - src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py
   - src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_identity_gist.py
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-2-atlas-s-two-root-literals-resolve-from-the-member.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-package-and-its-suite-stand-apart-from/tickets/story-atlas-s-two-root-literals-resolve-from-the-membe-plan.md
 context:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_boot.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/identity_gist.py
@@ -124,7 +124,7 @@ Status: backlog (minted 2026-11-10).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 48.2)
+## Criteria (Story 48.2)
 
 As an operator who runs atlas from another directory, or from a package installed in another tree,
 I want the query plane's default path and the identity gist's fallback root to resolve from the member, not from A's layout,
@@ -133,7 +133,6 @@ So that both point at the same files from any working directory and in any tree.
 **Type:** fix • **Effort:** S • **Deps:** S-48.1 • **FR/AD:** fix under spec-pyforge-atlas ATLAS-CAP-48 and ATLAS-CAP-69; no CAP, no FR; AD-4 (the DuckDB plane)
 **Flag:** none (a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_boot.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/identity_gist.py`, `src/shared/packages/pyforge-atlas/tests/unit/test_query_plane_boot.py`, `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_identity_gist.py`
-**Spec:** `planning-artifacts/specs/spec-48-2-atlas-s-two-root-literals-resolve-from-the-member.md`
 **Given** `query_plane_boot.DEFAULT_PLANE_PATH` is the working-directory-relative literal `src/shared/packages/pyforge-atlas/data/plane` and `identity_gist._pyforge_atlas_root` falls back to the same literal under a guessed repository root
 **When** both resolve the member the way `dashboard/data.default_data_root` does (`Path(__file__).resolve().parents[3]` when it holds `conf/base/catalog.yml`, else the working directory)
 **Then** the plane default is absolute and ends in `data/plane/atlas.duckdb` from any working directory, `--path` still overrides it, `PYFORGE_ATLAS_DATA_ROOT` still does not move it, and no path in the package source is built from the A-tree literal

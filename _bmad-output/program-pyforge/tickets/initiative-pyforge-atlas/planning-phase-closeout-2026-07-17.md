@@ -2,7 +2,7 @@
 
 **Verdict: planning phase COMPLETE.** Readiness gate: **READY** (iteration 1,
 zero blocking findings). The effort is handed off to Tier-3 execution
-(bmad-loop + bmad-dev-auto per spec § 2.5 graduated autonomy).
+(bmad-loop + bmad-agent-dev per spec § 2.5 graduated autonomy).
 
 Intake spec: `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` (v5.6,
 `status: in-progress` since intake). Groundtruth: § 3.3 snapshot (`58a6dcc`)
@@ -17,32 +17,30 @@ re-verified valid at intake HEAD `4cf1b74`
 | 1b | `agents-and-skills.md` (persona/skill record) | done |
 | 1a | `prd-pyforge-atlas-2026-07-17/` — `prd.md` (status: final) + `addendum.md` + validation report + 2 reviewer artifacts | validated, 0 open findings (post-fix grade Good) |
 | 2 | `architecture-pyforge-atlas-2026-07-17/` — `ARCHITECTURE-SPINE.md` (status: final, AD-1..AD-23) + 4 reviewer/reconcile artifacts | lint clean, 0 findings |
-| 3 | `epics.md` — 9 epics, 32 frozen-ID stories (0.1, A1–A3, B1–B10, C1–C2, D1–D3, E1–E2, F1–F4, G1–G3, H1–H4), decisions D-1..D-15 | validated 32/32, 22/22 FRs |
+| 3 | `tickets.toml` — 9 epics, 32 frozen-ID stories (0.1, A1–A3, B1–B10, C1–C2, D1–D3, E1–E2, F1–F4, G1–G3, H1–H4), decisions D-1..D-15 | validated 32/32, 22/22 FRs |
 | 4a | `implementation-readiness-report-2026-07-17.md` | **READY**, 7 non-blocking observations |
-| 4b | `../implementation-artifacts/sprint-status.yaml` | generated + validated (Tier-3, gitignored — see § 2) |
 | 5 | this document | — |
 
-Mode distribution (binding, from epics.md): 6 ATTENDED (0.1, B4, C1, D3, F1,
+Mode distribution (binding, from tickets.toml): 6 ATTENDED (0.1, B4, C1, D3, F1,
 G2) · 4 DEV-AUTO (A1, A2, D2, H2) · 11 LOOP-S (A3, B1, B2, B3, B5, B6, B7,
 B8, B9, B10, F4) · 11 LOOP-E (C2, D1, E1, E2, F2, F3, G1, G3, H1, H3, H4).
 
 ## 2. Sprint feed (Tier-3 — local-only by design)
 
-`sprint-status.yaml` lives in this project's `implementation-artifacts/`
+`tickets.toml` lives in this project's `implementation-artifacts/`
 (gitignored per the three-tier rule, `.gitignore:719`). The generating
 container is ephemeral, so the feed is **regenerable, not archival**:
 
 ```
-scripts/bmad-switch pyforge-atlas
-# then invoke the bmad-sprint-planning skill (unattended; it re-parses
-# planning-artifacts/epics.md, carries modes + verify gates, wave-ordered,
+# then invoke the bmad-agent-po skill (unattended; it re-parses
+# _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml, carries modes + verify gates, wave-ordered,
 # and preserves existing statuses if the file already exists)
 ```
 
 Feed shape as generated: 50 `development_status` keys (32 stories + 9 epics +
 9 retrospectives), all `backlog`; parallel `story_meta` with per-story
 `spec_id`/`epic`/`wave`/`mode`/`verify_gate`/`q_gate`/`depends_on` for
-bmad-loop / bmad-dev-auto consumption; header assumptions A-1..A-5. First
+bmad-loop / bmad-agent-dev consumption; header assumptions A-1..A-5. First
 runnable story: **0.1** (Epic 1 / Wave 0, ATTENDED, no dependencies).
 Spec § 14 also mandates per-wave re-planning, so the feed is refreshed at
 every wave start regardless.
@@ -67,9 +65,6 @@ every wave start regardless.
    three are Wave-0 preconditions (AD-18); run them in the first
    workstation session **before** any loop run, together with hooks approval
    and the worktree symlink bootstrap.
-7. **`bmad-switch` supersession**: every § 2.5/§ 14 `bmad-switch
-   local-recipes` literal is superseded by
-   `bmad-switch pyforge-atlas` (PRD § 9.11 / AD-18 / D-4).
 
 ## 4. Next steps (execution phase)
 
@@ -91,20 +86,18 @@ one orchestrator + one subagent per stage, commit+push between stages, no
 human pauses. Recipe (any future Tier-2 intake):
 
 1. **Scaffold**: create `_bmad-output/projects/<slug>/{planning,implementation}-artifacts`
-   + `.bmad-config.toml` + PROJECTS.md row; `scripts/bmad-switch <slug>`
-   (verify marker/symlink agreement); groundtruth note; spec `status:
-   in-progress`; CLAUDE.md row move. Commit.
-2. **PRD**: subagent invokes `bmad-prd` (create → validate → fix) with the
+   + Commit.
+2. **PRD**: subagent invokes `bmad-agent-pm` (create → validate → fix) with the
    spec + analysis artifacts as inputs. Unattended rules: no elicitation
    pauses; open questions at the spec's recommended defaults; every
    resolution recorded in a "Decisions & Assumptions (unattended intake)"
    section. Parallel lane: persona/skill record doc. Commit.
-3. **Architecture**: subagent invokes `bmad-architecture` (PRD + spec target
+3. **Architecture**: subagent invokes `bmad-agent-architect` (PRD + spec target
    sections + technical research + brownfield docs). Commit.
-4. **Epics**: subagent invokes `bmad-create-epics-and-stories` with frozen
+4. **Epics**: subagent invokes `bmad-agent-po` with frozen
    spec story IDs as a hard constraint. Commit.
-5. **Parallel pair**: `bmad-check-implementation-readiness` (iterate to
-   READY) ∥ `bmad-sprint-planning` (Tier-3 feed). Commit.
+5. **Parallel pair**: `bmad-agent-po` (iterate to
+   READY) ∥ `bmad-agent-po` (Tier-3 feed). Commit.
 6. **Closeout**: this document's shape. Commit + push.
 
 Operational notes: BMAD create-skills spawn their own reviewer subagents and
@@ -118,19 +111,10 @@ never gets tracked (Tier-3), its regeneration command gets recorded instead.
 
 Owner decision after PR #66 merged: project slug renamed
 `conda-forge-atlas-datapipeline` → **`pyforge-atlas`** (aligns with the
-sibling `pyforge-warden` naming family). Applied as a rename-in-place, NOT a
-re-run: `git mv` of the project directory + both dated run folders
-(`prd-pyforge-atlas-2026-07-17`, `architecture-pyforge-atlas-2026-07-17`),
-plus a global reference update across all planning artifacts, PROJECTS.md,
-CLAUDE.md, the spec § 1 status line, and the Tier-3 files (story 0.1,
-sprint-status.yaml). `scripts/bmad-switch pyforge-atlas` re-pointed marker +
-symlinks; repo-wide grep confirms zero stale references.
+sibling `pyforge-warden` naming family).
 
 **The readiness verdict (READY) carries over unchanged** — no artifact
 content was altered beyond the slug string; FR/story/AD numbering untouched.
-Every `bmad-switch conda-forge-atlas-datapipeline` instruction recorded in
-the artifacts (PRD § 9.11 / AD-18 / epics D-4 / story 0.1) now reads
-`bmad-switch pyforge-atlas`.
 
 ---
 

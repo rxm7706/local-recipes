@@ -97,7 +97,7 @@ Status: done
   - `[false]` `[reject]` `load_ledger_status_index` keeps only the first project for duplicate keys — verified epic-14 reads `done` fleet-wide; live scan fires once as intended
   - `[false]` `[reject]` `_resolve_story_ledger_key` picks first prefix match when multiple story keys share a prefix — no live comment uses ambiguous story references; spec scopes to explicitly named keys
 
-## Criteria from v6 epics.md (Story 21.15)
+## Criteria (Story 21.15)
 
 **Type:** feature • **Effort:** XS • **Deps:** S-21.12 • **FR/AD:** spec-status-body-consistency CAP-4 • batch § 2.4 D1
 **Surface:** the same new source module, `tests/unit/`

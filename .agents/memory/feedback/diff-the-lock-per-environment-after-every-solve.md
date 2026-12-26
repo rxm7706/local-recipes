@@ -11,4 +11,3 @@ A re-solve moves more than you asked: a new Python patch moved libsqlite, libexp
 
 **How to apply:** Read `git diff pixi.lock` grouped by environment before committing a lock.
 
-**Source:** archive/.claude/memory/feedback/traps-met-declaring-the-estate-s-python-once-and-moving-pixi.md item (3), archive/.claude/memory/feedback/traps-met-holding-the-platform-to-one-pixi-one-python-and-on.md item (5)

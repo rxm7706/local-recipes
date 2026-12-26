@@ -10,7 +10,6 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a CI job, a test task or a preflight report (spec-feature-flag-governance Q1; roster list)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -50,7 +49,7 @@ Type / Effort / Deps: feature / S / mason's `test-ci-meta` task story (minted on
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -96,7 +95,7 @@ Summary: built in the Wave 3 PR (2026-10-27). `cfe-regression-net.yml`: the full
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.8)
+## Criteria (Story 117.8)
 
 As the operator whose every push and every PR waits on these gates,
 I want the CFE regression net leaves the pull-request path, and the PR keeps its meta suite,
@@ -105,13 +104,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** feature • **Effort:** S • **Deps:** mason's `test-ci-meta` task story (minted on the mason chain; cites this story) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`flag-exempt: detector-or-gate`: a CI job, a test task or a preflight report; `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/cfe-regression-net.yml` (`pull_request` removed; push-to-main, nightly via `ci-canary.yml`, `workflow_dispatch`), a `cfe-meta` job (in `pyforge-station-tests.yml` or `detectors.yml`) that runs mason's `test-ci-meta` task on the CFE paths, `docs/governance/ci-surfaces.yaml` (the net's row `trigger: main`; a `cfe-meta` row), `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py`
-**Spec:** `planning-artifacts/specs/spec-117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite.md`
 **Given** the CFE regression net (716 s: a 121 s disk-free step, a 57 s install of the 9.8 GB `local-recipes` env and a 564 s serial suite) is the slowest workflow on any PR that touches the CFE skill, while its `tests/meta` (221 tests) is the part that catches a recipe-rule regression in minutes
 **When** the net runs on push-to-main and the nightly canary, a PR that touches the CFE paths runs `cfe-meta` instead, and the registry declares both (operator ruling D1, 2026-10-27)
 **Then** a CFE PR's slowest workflow is ≤ 5 min, every `main` commit still runs the full net, and the meta suite's verdict is on the PR
 **And** `test_cfe_regression_net_paths.py` asserts the new trigger shape; `ci_surface_gates.py --check` exits 0; the net is never paused or disabled
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7962, the archived Story 117.8's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

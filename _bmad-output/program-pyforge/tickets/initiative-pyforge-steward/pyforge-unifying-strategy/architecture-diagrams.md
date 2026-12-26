@@ -7,7 +7,7 @@ updated: "2026-09-01"
 
 # Architecture diagrams
 
-Companion to `SPEC.md` — Spec Law rule 2 keeps diagrams out of the kernel. These render the
+Companion to the initiative ticket — Spec Law rule 2 keeps diagrams out of the kernel. These render the
 contract: **solid** boxes are shipped (`pap:PLTFRM-CAP-1`..`6` **or** this chain's Unifying UNIFY-CAP-1..19 drain,
 2026-08-25; closeout 2026-08-26). **Dashed** leftover is honesty-only (isolated `mfa`
 sqlmigrate fake; optional 12.9 `ocp-portability-smoke` when Actions minutes return).

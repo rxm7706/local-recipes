@@ -14,11 +14,10 @@ surface:
   - 'scripts/worktree_sweep.py'
   - 'tests/scripts/test_worktree_sweep.py'
   - 'docs/how-to/manage-worktrees-with-bmad.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-every-sweep-refusal-names-its-next-step-and-the-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-preserved-work-is-a-protected-tag-and-no-cleanup/tickets/story-the-sweeper-names-a-way-out-of-each-refusal-and-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
 warnings: []
@@ -64,7 +63,7 @@ Ledger key: `87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-sa
 
 **Never:**
 - Never move or delete a preserve or archive tag, locally or on `origin`.
-- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, `SPEC.md` or `sprint-status-ledger.yaml` by hand.
+- Never change `pyforge.core.preserve_refs`, the text of MARSHL-CAP-287, the initiative ticket or `sprint-status-ledger.yaml` by hand.
 
 ## Acceptance Criteria
 
@@ -110,7 +109,7 @@ Ledger key: `87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-sa
 - 2026-12-04: status done. Seven tests were red on the Story 87.21 script and green after; the file passes whole (86 passed, 2 skipped).
 - 2026-12-04: the independent review of PR #2483 (verdict FAIL: F1 should-fix, N1 to N3 nits; delete-or-keep unchanged across 39 probe scenarios) was taken in full. F1: only a confirmed refusal (`DELETE_REFUSED`) is blamed on a rule; a merely failed delete (`DELETE_FAILED`) says to check `origin` and re-run. N3: the refused text states the branch's state once, and on `--retire` names the GitHub-side act. N1 and N2: the content-gate test asserts a unique gate detail and the local text test asserts the reason on the `kept` line; each kills the mutation the review ran. One new test, red on `c1888db6ae`; the file passes whole (87 passed, 2 skipped).
 
-## Criteria from v6 epics.md (Story 87.22)
+## Criteria (Story 87.22)
 
 As the operator who reads a sweep's findings to decide what to do next,
 I want every refusal, on every path, to end with the step that clears it,
@@ -118,7 +117,6 @@ So that no branch the sweep keeps leaves me guessing why or what to do.
 
 **Type:** fix • **Effort:** XS • **Deps:** S-87.21 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04, last (every sweep refusal names its next step, and the local path says why it kept a branch) • the operator's "Yes, fix them" of 2026-12-04 • **Flag:** none (a fix) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
 **Surface:** `scripts/worktree_sweep.py` (`delete_merged_local_branches`, `ensure_local_archive_twin`, `write_and_push_archive_twin`, `_delete_refused_message`, `delete_remote_branch`, `execute_remote_deletes`, `run_retire_branches`, `main`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
-**Spec:** `planning-artifacts/specs/spec-87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch.md`
 **Given** the review of PR #2482 found three nits:
 - N1: a content-gate refusal, an unreadable `origin`, a failed `git tag`, a push error and `github-delete-refused` named no next step, though Story 87.21 and its Dream entry promised every refusal one.
 - N2: `delete_merged_local_branches` dropped each refusal's reason.
@@ -129,6 +127,6 @@ So that no branch the sweep keeps leaves me guessing why or what to do.
 **And** eight new tests in `tests/scripts/test_worktree_sweep.py` fail on the Story 87.21 script and pass on the new one (the eighth from the review of PR #2483, F1); the file passes whole (87 passed, 2 skipped)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9757 (Story 87.22's `**FR/AD:**` line: `FR-234`).
+The entry covers `MARSHL-REQ-234` (FR-234).

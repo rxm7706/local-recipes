@@ -9,7 +9,6 @@ baseline_revision: c3f75232a15bb3c28730c546e8f955cda59054df
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -32,7 +31,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` literally. `BMAD_ACTIVE_PROJECT=pyforge-warden` only — never `scripts/bmad-switch`. Ledger key `10-2-first-portal-slice-start-get-one-audit`.
+Ledger key `10-2-first-portal-slice-start-get-one-audit`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -78,7 +77,7 @@ deferred: []
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 - 2026-08-26: planned — PortalClient.start/get, warden MCP start_audit/get_audit, HTMX on chrome content block
 
 ## Review Triage Log
@@ -128,7 +127,7 @@ Verification:
 
 Residual risks: `run_audit` is a supervised stub, not a live Warden engine scan. HTMX attributes work without a bundled htmx.js on chrome (plain POST still starts).
 
-## Criteria from v6 epics.md (Story 10.2)
+## Criteria (Story 10.2)
 
 As a compliance operator,
 I want `/stations/warden/` to start one audit and retrieve it after disconnect,

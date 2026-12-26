@@ -104,7 +104,7 @@ Type / Effort / Deps: feature / M / S-28.2.
 - Do not render slides as images, and do not require Chrome.
 - Do not add a mason dependency or edit a mason file; `pptxgenjs-plus-jsx` is out of scope.
 - Do not remove `pptxgenjs-plus` from `[feature.local-recipes.dependencies]`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -180,7 +180,7 @@ Verification: `pixi run --frozen -e pyforge-herald pyforge-herald-test` — 1648
 
 Residual risks: Marp parsing is intentionally minimal (not full Marp/HTML); image-only slides place a picture shape (allowed by matrix). Driver failure and missing-node paths covered in unit tests.
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 As a presenter who needs to edit a deck in PowerPoint,
 I want `herald deck pptx-native <slug>` to write a native `.pptx` whose slides are real text, tables and notes,
@@ -214,6 +214,6 @@ So that I can change a deck without rebuilding it from images, and without Chrom
 **And** with the flag OFF the verb is listed as disabled and exits 2 with a "flag off" message; `environment.yaml` is regenerated in the same PR; `pyforge-station-tests` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-43` (FR-10.6). Restored on the evidence of `archive-v6/epics.md` line 1533, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-57 (FR-10.6; D7); AD-3 (amended 2026-09-28 (night)) • flag: `pyforge.herald.deck_export_native`
+The entry covers `HERALD-REQ-43` (FR-10.6).

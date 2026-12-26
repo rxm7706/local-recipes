@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 15.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -59,7 +59,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "12-4-the-cluster-bring-up-is-documented-reproducible-and-key-disciplined"
-notes = ["v6 Story 12.4 sits under v6 Epic 15"]
+notes = []
 
 [[entry]]
 id = 6
@@ -72,7 +72,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "12-5-the-db-gpt-sidecar-joins-the-chart"
-notes = ["v6 Story 12.5 sits under v6 Epic 15"]
+notes = []
 
 [[entry]]
 id = 7
@@ -85,7 +85,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "12-6-redis-is-hardened-still-ephemeral"
-notes = ["v6 Story 12.6 sits under v6 Epic 15"]
+notes = []
 
 [[entry]]
 id = 8
@@ -98,7 +98,7 @@ after = ["15.5", "15.6", "15.7"]
 hitl = false
 risk = "low"
 v6_key = "12-7-the-12-1-tier-3-items-are-verified-on-the-live-cluster"
-notes = ["v6 Story 12.7 sits under v6 Epic 15"]
+notes = []
 
 [[entry]]
 id = 9
@@ -111,7 +111,7 @@ after = ["15.5"]
 hitl = false
 risk = "low"
 v6_key = "12-8-github-projects-v2-lands-in-github-metrics-via-dlt"
-notes = ["v6 Story 12.8 sits under v6 Epic 15"]
+notes = []
 
 [[entry]]
 id = 10
@@ -124,4 +124,4 @@ after = ["12.1", "12.2"]
 hitl = false
 risk = "low"
 v6_key = "12-9-ocp-as-a-portability-profile"
-notes = ["v6 Story 12.9 sits under v6 Epic 15"]
+notes = []

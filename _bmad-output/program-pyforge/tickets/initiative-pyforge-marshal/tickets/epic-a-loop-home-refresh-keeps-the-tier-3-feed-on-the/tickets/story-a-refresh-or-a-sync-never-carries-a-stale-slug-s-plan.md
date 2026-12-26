@@ -9,7 +9,6 @@ baseline_revision: '48445a6b8d8b1869495f6f2618516eeb0161dfbb'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
@@ -22,7 +21,7 @@ context:
   - src/shared/packages/pyforge-marshal/tests/unit/test_refresh.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
-  - .claude/skills/bmad-sprint-planning/scripts/sprint_plan.py
+  - .claude/skills/bmad-agent-po/scripts/sprint_plan.py
 declared_low_risk: false
 ---
 
@@ -34,11 +33,6 @@ declared_low_risk: false
 title is long or unusual, at `backlog`, and a bare `sprint-ledger-sync` copies those keys into the tracked ledger. Line
 numbers are at `48445a6b8d`.
 
-- **The writer.** `cli/refresh.py::_sync_status_step` (`:149-216`) runs `uv run
-  .claude/skills/bmad-sprint-planning/scripts/sprint_plan.py generate` from the station's `epics.md` into the shared
-  `_bmad-output/projects/<slug>/implementation-artifacts/sprint-status.yaml`, which every worktree and loop home reads
-  through its symlink. `marshal refresh` runs it for every home, after the policy re-render (`:251`, `:280`, `:311`,
-  `:350`, `:394`).
 - **Why the keys differ.** `sprint_plan.py::_slug` (`:133-142`) cuts a title at 60 characters and keeps `\w`, so `_`
   and non-ASCII letters stay. The tracked ledger's keys are minted by doctor's `chain.slugify_title` (Ruling 12,
   `sources/chain.py:3710`), which neither cuts nor keeps them. So `1-2-...-the-transport-spike: done` in the ledger
@@ -48,11 +42,8 @@ numbers are at `48445a6b8d`.
   10-25-2026 04:22`, the date `_sync_status_step` passes (`:177`). They held 550 such keys: marshal 213, steward 122,
   doctor 83, mason 36, herald 33, warden 30, atlas 27, scribe 6 (548 at `backlog`, 2 at `done`). Replaying `generate`
   on the cleaned herald feed re-adds 34. The 14 steward duplicates found on 2026-09-25 had the same shape.
-- **What a duplicate does.** `marshal factory spin` and `bmad-loop` read the feed for actionable stories, so a
-  `backlog` duplicate of a `done` story is work to them. `scripts/promote_sprint_status.py::main` (`:341`) promotes
-  every feed key the twin lacks: MARSHL-CAP-265's repair (`repair_feed`, `:278`) adds twin keys the feed lacks but never drops
-  a feed key the twin lacks. PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics
-  back to `in-progress` (reverted; nothing committed).
+- PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics back to `in-progress`
+  (reverted; nothing committed).
 - **A second wart in the same output.** `_print_repaired_keys` (`:323`) prints a `done` key the feed lacks twice: it
   sits in both `lost` (`regressions` reports it `<absent>`) and `missing`.
 
@@ -105,7 +96,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-132** (← `spec-loop-home-fleet-refresh` CAP-1, FR-133) and **MARSHL-CAP-134** (← CAP-3,
   FR-135): the fleet refresh and its checked steps; `sync_status` stays a checked step reporting `done | skipped |
   failed` (AD-21).
-- This story mints no CAP and changes no `SPEC.md` text.
+- This story mints no CAP and changes no the initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry; the operator's direction of 2026-10-25.
 
@@ -156,14 +147,14 @@ Type / Effort / Deps: fix / S / —.
 
 **Residual risk:**
 - The refresh reads the primary checkout's twin, which can trail `origin/main` until that checkout fast-forwards; a
-  story minted on `main` reaches the feed one refresh later. `sprint_plan.py` read the same checkout's `epics.md`, so
+  story minted on `main` reaches the feed one refresh later. `sprint_plan.py` read the same checkout's `tickets.toml`, so
   this is unchanged.
 - A retitled story whose new key reaches only the feed is dropped by a sync until the twin carries it; a re-key goes
   through `--rekey` (doctor Story 25.3), which translates first.
 - The refresh runs the primary checkout's copy of `promote_sprint_status.py`. Until that checkout fast-forwards past
   this story, a newer `marshal` run against it gets argparse exit 2 on `--feed-only`, and every home's `sync_status`
   reports `failed` (`MRS-REFRESH-008`, WARN) without writing anything (review N2).
-- A project with a tracked ledger but no board key (no `epics.md`) reports `failed` (`unknown --project key`) where
+- A project with a tracked ledger but no board key (no `tickets.toml`) reports `failed` (`unknown --project key`) where
   it used to report `skipped`. Every loop home today has both (review N3).
 
 ## I/O & Edge-Case Matrix
@@ -176,7 +167,7 @@ Type / Effort / Deps: fix / S / —.
 | feed key whose number the twin lacks | promoted | promoted (unchanged) |
 | feed advanced a key past the twin | kept | kept (unchanged) |
 | `--rekey` sync | translated, then judged | translated, stale keys judged through the map, then judged |
-| refresh, no tracked twin | ran `generate` if `epics.md` existed | `skipped` |
+| refresh, no tracked twin | ran `generate` if `tickets.toml` existed | `skipped` |
 | stale key ahead of its twin key | promoted as a duplicate | kept, named for `--rekey`, promoted as before |
 | feed empty or truncated before its map | `generate` rebuilt it | rebuilt from the twin |
 | landing, feed holds a stale key | published into the twin | left out |
@@ -186,7 +177,7 @@ Type / Effort / Deps: fix / S / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-265, MARSHL-CAP-132 (FR-133) and MARSHL-CAP-134 (FR-135); AD-21. No CAP is
-  minted, and no `SPEC.md` text changes.
+  minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry.
 - Epic: Epic 107 (new), minted with this story, because Epics 15 and 54 are done. `epic-107` and
@@ -221,7 +212,7 @@ feed, and `sprint-ledger-sync -- --project <station>` reports `unchanged`.
 - 2026-10-25: review round 1 applied (see the triage log): the S2 keep rule (`split_stale_keys`), the rebuilt markerless
   feed, the landing path's filter, the real parser in the test stub, AC6a–AC6c, two residual risks and the
   after-landing order.
-- 2026-10-25: promoted to `done` in the landing PR after the independent review (this spec, its `epics.md` Status line
+- 2026-10-25: promoted to `done` in the landing PR after the independent review (this spec, its `tickets.toml` Status line
   and its ledger keys); the merge subject names this story's key.
 
 ## Review Triage Log
@@ -247,7 +238,7 @@ feed, and `sprint-ledger-sync -- --project <station>` reports `unchanged`.
   - Nits (fixed): the Dream's "cannot add one to a tracked ledger" now says a key that carries no progress; the refresh
     detail leads with the kept count instead of `in sync`.
 
-## Criteria from v6 epics.md (Story 107.1)
+## Criteria (Story 107.1)
 
 As the operator whose loop spins and ledger syncs read the shared Tier-3 feed,
 I want `marshal refresh` to sync the feed from the tracked ledger, and every sync to drop a story key the ledger carries under another slug,
@@ -256,13 +247,12 @@ So that no spin sees a finished story as actionable and no sync adds a duplicate
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-265 (the hand sync repairs feed drift itself), MARSHL-CAP-132 and MARSHL-CAP-134 (← spec-loop-home-fleet-refresh CAP-1 and CAP-3, FR-133..FR-135); AD-21 • Dream 2026-10-25 (the refresh writes keys the ledger does not carry) • operator direction 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `scripts/promote_sprint_status.py`; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py`; `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py` (the landing's feed sync, review round 1); `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/refresh.py` (docstring); `tests/unit/test_promote_sprint_status_regressions.py`, `tests/unit/test_refresh.py` and `tests/unit/test_land_epic_rollups.py`
-**Spec:** `planning-artifacts/specs/spec-107-1-a-refresh-or-a-sync-never-carries-a-stale-slug-story-key.md`
 **Given** `48445a6b8d`, where `_sync_status_step` runs `sprint_plan.py generate` into the shared feed and a bare sync promotes every feed key the twin lacks
 **When** the story lands
 **Then** `marshal refresh`'s `sync_status` step runs `promote_sprint_status.py --feed-only`, which drops and names each stale-slug key, repairs the feed from the twin and never writes the twin; a bare sync and a landing drop the same keys before they promote; a key whose story number the twin lacks survives, and a stale key further along than its twin key is kept and named for a `--rekey`
 **And** replaying the 2026-10-25 herald feed leaves zero stale-slug keys and the twin unchanged; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-132`, `MARSHL-REQ-155` (FR-133), `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-157` (FR-135). Restored: `MARSHL-CAP-132` from `archive-v6/epics.md` line 10420 (Story 107.1's `**FR/AD:**` line: `spec-loop-home-fleet-refresh CAP-1`); `MARSHL-REQ-155` from `archive-v6/epics.md` line 10420 (Story 107.1's `**FR/AD:**` line: `FR-133..FR-135`); `MARSHL-REQ-156` from `archive-v6/epics.md` line 10420 (Story 107.1's `**FR/AD:**` line: `FR-133..FR-135`); `MARSHL-REQ-157` from `archive-v6/epics.md` line 10420 (Story 107.1's `**FR/AD:**` line: `FR-133..FR-135`).
+The entry covers `MARSHL-CAP-132`, `MARSHL-REQ-155` (FR-133), `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-157` (FR-135).

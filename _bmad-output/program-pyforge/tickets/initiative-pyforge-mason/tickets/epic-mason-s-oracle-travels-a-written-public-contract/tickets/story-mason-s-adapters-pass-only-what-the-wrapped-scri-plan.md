@@ -95,7 +95,6 @@ Expect: 0.
 **AC5 — The live-run fidelity gap for the other nine scripts is recorded.**
 
 ```bash
-python3 - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-38-3-*.md' 'wrapped scripts' <<'EOF'
 """Exit 0 when a story spec's frontmatter `deferred:` list carries one row for each phrase given (case-
 insensitive match in the row's summary). Run from the repo root. argv: story spec path (glob allowed),
 then one or more phrases."""
@@ -131,7 +130,7 @@ Expect: 0.
 - Parent: `spec-pyforge-mason`; amends MASON-CAP-7.
 - Requirements: FR-62 ← MASON-CAP-7.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 38, `### Story 38.3: Mason's adapters pass only what the wrapped scripts declare` in `planning-artifacts/epics.md`.
+- Epic 38, `### Story 38.3: Mason's adapters pass only what the wrapped scripts declare` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-1 (cutover readiness plan).
 - Findings closed: SHOULD: real-CFE fidelity covers validate only.
 
@@ -143,9 +142,9 @@ Expect: 0.
 
 ## Gate findings (build, BUILD-1)
 
-- 2026-11-11, `pixi run -e pyforge-guild deferred-work-check` (exit 2): `spec-frontmatter-only-deferral` for this spec's frontmatter `deferred:` row `real-cfe-fidelity-nine-wrapped-scripts`, which has no twin in `pyforge-mason/planning-artifacts/deferred-work-ledger.md`. Not fixed here, by plan (Notes above): the mason ledger belongs to Story 37.4 (BUILD-9), whose intake mints the DW-mason twin. The finding stays red at each wave gate until 37.4 lands, unless the orchestrator moves the intake earlier.
+- Not fixed here, by plan (Notes above): the mason ledger belongs to Story 37.4 (BUILD-9), whose intake mints the DW-mason twin. The finding stays red at each wave gate until 37.4 lands, unless the orchestrator moves the intake earlier.
 
-## Criteria from v6 epics.md (Story 38.3)
+## Criteria (Story 38.3)
 
 As a maintainer of Mason's CFE adapter,
 I want a static check that every wrapped script exists and declares every option an adapter can pass,
@@ -154,13 +153,11 @@ So that a renamed script or a dropped option in conda-forge-expert reds Mason's 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-7 (FR-62); AD-1, AD-3
 **Flag:** none (`flag-exempt: detector-or-gate`: a meta-test only)
 **Surface:** `src/shared/packages/pyforge-mason/tests/meta/test_cfe_adapter_argv_live.py` (new)
-**Spec:** `planning-artifacts/specs/spec-38-3-mason-s-adapters-pass-only-what-the-wrapped-scripts-declare.md`
 **Given** the one real-CFE fidelity test covers `validate`, and the other nine wrapped scripts run only against stubs Mason wrote
 **When** the check reads the script table from `cfe._CFE_SCRIPTS` and the adapter options by AST, follows each wrapper to its canonical script and reads that script's `add_argument` calls as text
 **Then** it passes on the tree with no skip from the repository root, and fails on a planted missing script and a planted undeclared option
 **And** it carries `pytestmark = pytest.mark.live_tree`, runs nothing and needs no network, no CFE file changes, and the live-run fidelity gap for the other nine scripts is a `deferred:` row; it is the station's lowest priority, dropped first if the PR is over budget
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-62` (FR-62). `MASON-REQ-62` is restored from `archive-v6/epics.md` line 4128 (Story 38.3's `FR/AD` line: `spec-pyforge-mason CAP-7 (FR-62)`).

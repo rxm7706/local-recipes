@@ -228,7 +228,7 @@ non-blocking rows:
   module too.
 - Row 16: the test also plants a `.marketplace.json-<x>.tmp` symlink and checks its target stays uncreated.
 
-## Criteria from v6 epics.md (Story 109.8)
+## Criteria (Story 109.8)
 
 As a contributor adding a skill, or a teammate reading its card in the pilot,
 I want the listing rules, the folder scan, the card renderer and the manifest writers to refuse or render each edge form by name, and the marketplace documents to read in one order,
@@ -237,15 +237,14 @@ So that what Story 109.3's review deferred cannot reach a card, a manifest or a 
 **Type:** fix • **Effort:** M • **Deps:** 109.3, 109.7 • **FR/AD:** FR-44 ← STEWRD-CAP-171; FR-43 ← STEWRD-CAP-170 (the pilot skills' text) • Dream 2026-10-30 (Story 109.3's deferred review rows) • closes `DW-steward-109-3-1` to `DW-steward-109-3-10` • operator rulings 2026-10-30: both `DW-steward-109-3-8` refusals stay; the loop-7 contract readings are confirmed as read; the test file is split by subject
 **Flag:** none — `type: fix` (`spec-feature-flag-governance` Q1)
 **Surface:** `src/pyforge/steward/marketplace_pages.py` (`_validate_related`, `_check_rows`, `_skill_folders`, `render_markdown`, `_inline`, the manifest writers, `render_skill_card`, `_sources_html`, `main`); `tests/unit/test_marketplace_*.py` (split by subject); `docs-site/src/lib/marketplace.ts` (comments only) and `src/shared/packages/pyforge-herald/tests/meta/test_marketplace_mount.py`; `docs/foundry/marketplace/README.md`, `MANUAL-CHECKLIST.md`, `skills/*/*/SKILL.md`, `skills/warden/scan/steps.md`; `docs/foundry/marketplace/site/` (regenerated); `.github/PULL_REQUEST_TEMPLATE/marketplace-skill.md`; `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`; Story 109.3's spec (the contract readings and its text items); `deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-109-8-the-marketplace-closes-story-109-3s-deferred-review-rows.md`
 **Given** Story 109.3 landed with `DW-steward-109-3-1` to `-10` open
 **When** a contributor writes a listing or a folder, a runbook carries the edge forms, or a manifest is written to an odd destination
 **Then** each listing, folder and destination rule refuses its breach by name, the renderer nests a marker before item text and keeps `**` out of an `href`, and every surviving mutant has a killing case
 **And** the documents read in the order the structure lens laid out, the committed `site/` matches a fresh render, and the ten rows are closed
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-44` (FR-44). Restored on the evidence of `archive-v6/epics.md` line 7507, the archived Story 109.8's `**FR/AD:**` field: FR-44 ← CAP-171; FR-43 ← CAP-170 (the pilot skills' text) • Dream 2026-10-30 (Story 109.3's deferred review rows) • closes `DW-steward-109-
+The entry covers `STEWRD-REQ-44` (FR-44).
 
-Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 7507, the archived Story 109.8's `**FR/AD:**` field: FR-44 ← CAP-171; FR-43 ← CAP-170 (the pilot skills' text) • Dream 2026-10-30 (Story 109.3's deferred review rows) • closes `DW-steward-109-
+Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-REQ-43` (FR-43).

@@ -21,7 +21,6 @@ surface:
   - 'tests/durations/pyforge-steward-live.json'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -83,7 +82,6 @@ Ledger key: `117-18-the-pr-workflows-write-caches-from-main-only-and-the-changes
 
 ## Not built in this story (2026-11-26)
 
-Three parts of the approved plan were dropped after they were measured, and the story was renamed to what it does.
 
 - **The gates in a small environment.** The local preflight matches a gate lane to its CI step by the step's command line and environment, so moving the CI step to another environment unbinds all eight lanes from CI. The gain is the environment restore of one gate job at the end of the critical path, about 10 s (`herald-gate`: 22 s).
 - **A shallower fetch for the detectors.** The detectors read commit dates (`docs-currency`, `chain-currency`), merge subjects (`story-status`) and a base commit (`fr-without-cap`, `ledger-regression`), so they need the history they fetch.
@@ -93,7 +91,7 @@ Three parts of the approved plan were dropped after they were measured, and the 
 
 The independent review held one finding: three Platform CI cluster jobs set up pixi with `cache: true` and no `cache-write`, and can run on a pull request when their variables are on, so "a PR head writes no `pixi-` cache entry" was not met. `platform-ci.yml`'s four `setup-pixi` uses now carry the same gate.
 
-## Criteria from v6 epics.md (Story 117.18)
+## Criteria (Story 117.18)
 
 As the operator landing a PR,
 I want the PR workflows to stop writing caches no later run can read, and the `changes` job to stop fetching file contents it never reads,
@@ -102,13 +100,12 @@ So that the cache stays under its limit and every station job starts sooner.
 **Type:** chore • **Effort:** S • **Deps:** 117.10, 117.11 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); spec-pyforge-steward STEWRD-CAP-166 (the CI surfaces registry: no surface is added or removed); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/pyforge-station-tests.yml`, `.github/workflows/detectors.yml`, `.github/workflows/lint-types.yml`, `.github/workflows/cfe-regression-net.yml`, `.github/workflows/pages.yml`, `.github/workflows/marshal-local-recipes-seed-oracle.yml`, `.github/workflows/copilot-setup-steps.yml`, `.github/workflows/platform-ci.yml`, `tests/durations/pyforge-steward-live.json`
-**Spec:** `planning-artifacts/specs/spec-117-18-the-pr-workflows-write-caches-from-main-only-and-the-changes-job-fetches-no-file-contents.md`
 **Given** eight PR heads of 2026-11-26: the Actions cache at 41.7 GB against a 40 GB limit with 14.9 GB written from PR refs (37 `setup-pixi` uses in seven workflows a pull request runs, and four more in Platform CI's cluster jobs, set no `cache-write`, and `lint-types` saves a new mypy cache entry for every source change), and the `changes` job taking 15 to 21 s ahead of every station job, 11 to 16 s of it a two-commit fetch of every file's contents for a job that only compares trees
 **When** each of those `setup-pixi` uses writes its cache on a push to `main` alone, the mypy cache is restored on every run and saved from `main` alone, and the `changes` job fetches with `filter: blob:none` and checks out `.github/` only
 **Then** a PR head writes no `pixi-` or `mypy-` cache entry, and `changes` computes the same outputs as before for the same diff
 **And** no job, trigger path or CI surface is added or removed, the workflow meta-tests (trigger map, duplicate keys, the CI surfaces registry) pass, and the steward live half's shard durations are re-measured after Story 117.14
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166` and `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8123, the archived Story 117.18's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); spec-pyforge-steward CAP-166 (the CI surfaces registry: no surface is adde
+The entry covers `STEWRD-CAP-166` and `STEWRD-REQ-48` (FR-49).

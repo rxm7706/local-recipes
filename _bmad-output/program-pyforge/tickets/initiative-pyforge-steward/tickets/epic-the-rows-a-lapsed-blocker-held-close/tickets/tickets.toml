@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 136.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -52,7 +52,7 @@ v6_key = "136-4-the-eight-station-personas-cite-their-requirements-and-capabilit
 id = 5
 type = "story"
 title = "Story lines in steward's epics cite today's capability ids"
-description = "each Story line in steward's `epics.md` to cite the station Spec's id"
+description = "each Story line in steward's `tickets.toml` to cite the station Spec's id"
 verify = "no Story FR/AD line cites an absorbed steward Spec's capability as a live id, every re-keyed id is a capability `spec-pyforge-steward` defines, and the lines left unresolved are counted by kind in the story's change log"
 covers = ["STEWRD-CAP-179"]
 after = []

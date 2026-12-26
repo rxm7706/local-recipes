@@ -22,7 +22,7 @@ The Dream names `python-foundry` as the lasting git root and `factory/` as the r
 island. The gate it set on that cutover (Epics 40 → 41 → 42 → 43, Mason 13.1 / 13.2)
 closed 2026-09-03 — "Then cutover Phase 1 may start" — yet nothing existed downstream:
 the Phase 0–6 table sat only in the archive under "Historical — do not build", the Spec
-had no cutover capability, `epics.md` ended at 43, and no ledger key named Phase 0.
+had no cutover capability, `tickets.toml` ended at 43, and no ledger key named Phase 0.
 Meanwhile the review's MEDIUM band ("before cutover Phase 1") was entirely open, and its
 R-17 *is* Phases 1–3.
 
@@ -35,7 +35,7 @@ planning — solutioning — reviewed and refined multiple times before implemen
 |---|---|---|---|
 | 1.1 | Triggering story | Done | None; trigger is the closed gate plus the Dream's own commitment. |
 | 1.2 | Problem type | Done | *Missing architecture* (no contract for a committed move) and *strategic decision* (repo shape). |
-| 1.3 | Evidence | Done | Three explorations 2026-09-04: ledgers, `epics.md`, Spec, archive lines 375–444, `gh repo view` (no foundry), 268 worktrees, 7,855 recipe dirs, 103 `src/shared/packages` sites in `pixi.toml`. |
+| 1.3 | Evidence | Done | Three explorations 2026-09-04: ledgers, `tickets.toml`, Spec, archive lines 375–444, `gh repo view` (no foundry), 268 worktrees, 7,855 recipe dirs, 103 `src/shared/packages` sites in `pixi.toml`. |
 | 2.1 | Current epics completable | Done | Epics 1–43 unchanged, all `done`. |
 | 2.2 | Epic-level change | Done | **Add Epic 44** (ten stories) as a solutioning decomposition. |
 | 2.3 | Remaining epics | Done | None open. 44.x deps are within-epic; Mason gates on 44.6 / 44.9 are ledger state. |
@@ -84,7 +84,7 @@ its fail-without test in the epic's ACs; the spine's open questions must be answ
 **Why solutioning is held.** Five open questions bend ADs (`windows-symlink-adapters`,
 `runtime-state-home`, `loop-home-cutover-timing`, `planning-history-scope`,
 `actions-minutes`), and the spine was drafted on the Fast path with `[ASSUMPTION]` tags. The
-readiness gate (`bmad-sprint-planning`) is the Phase 3 → 4 boundary and is **deliberately not
+readiness gate (`bmad-agent-po`) is the Phase 3 → 4 boundary and is **deliberately not
 run** in this iteration.
 
 ## 4. Detailed change proposals
@@ -92,7 +92,7 @@ run** in this iteration.
 - **Dream** — § *Cutover to `python-foundry`* (build target, promoted out of the archive),
   Grounding bullet, "How to read" list, Solutioning-first paragraph, Realization entry;
   archive pointer.
-- **Spec (new)** — `../spec-python-foundry-cutover/` (`SPEC.md`, `cutover.md`,
+- **Spec (new)** — `../spec-python-foundry-cutover/` (the initiative ticket, `cutover.md`,
   `.memlog.md`): STEWRD-CAP-1..7 one per phase, `extends:` the Canopy chain, `surface: []`,
   spine adopted as companion, open question `actions-minutes`.
 - **Architecture (new)** — `architecture/architecture-python-foundry-cutover-2026-09-04/`
@@ -119,19 +119,19 @@ Product Manager / Architect for the review loop.
 | Role | Responsibility |
 |---|---|
 | Operator (Rxm7706) | Review iteration 1: answer or defer the five open questions; correct `[ASSUMPTION]` tags in the spine; accept or reshape the ten stories; then flip stories to `backlog` one at a time. |
-| Steward (owner) | Owns the Spec, spine and epic; re-derives via `bmad-spec` (update) and `bmad-architecture` (update, keep AD ids) on each iteration. |
+| Steward (owner) | Owns the Spec, spine and epic; re-derives via `bmad-agent-po` (update) and `bmad-agent-architect` (update, keep AD ids) on each iteration. |
 | Mason | 44.6 and 44.9 under Rule 1 / Rule 2 when flipped. |
 | Marshal | Never auto-flips a `blocked` key; dispatches only flipped stories, in the stated order. |
 | Doctor | `chain-completeness`, `dream-chain`, `dreams-hygiene`, `deferred-work`, `ledger-regression` stay green through every iteration. |
 
 **How to iterate (each round).** Edit the Dream section if the intent changes → append to
-the Spec memlog and re-render `SPEC.md` (`bmad-spec` update, the single writer) → append to
-the spine memlog and re-distill (`bmad-architecture` update; amend Rules in place, add
-`fnd:AD-13+`, never renumber) → adjust Epic 44's stories in `epics.md` (keep numeric ids;
+the Spec memlog and re-render the initiative ticket (`bmad-agent-po` update, the single writer) → append to
+the spine memlog and re-distill (`bmad-agent-architect` update; amend Rules in place, add
+`fnd:AD-13+`, never renumber) → adjust Epic 44's stories in `tickets.toml` (keep numeric ids;
 INV-B) → run the five detectors above → commit. Optionally run the facilitated
-`bmad-create-epics-and-stories` dialogue against the Spec + spine to re-cut the stories.
+`bmad-agent-po` dialogue against the Spec + spine to re-cut the stories.
 When a story is ready: flip its ledger key to `backlog`, run `story-status-check`, and only
-then let `bmad-build` draft its story spec.
+then let `bmad-agent-dev` draft its story spec.
 
 **Success criteria for this iteration.** Detectors green; Epic 44 visible in
 `fleet-picture` with 10 `blocked` / 0 `backlog`; no repo, PR, or file move exists yet.
@@ -139,9 +139,9 @@ then let `bmad-build` draft its story spec.
 ## 6. Applied
 
 - `docs/dreams/pyforge-unifying-strategy.md` (+ archive pointer)
-- `../spec-python-foundry-cutover/{SPEC.md,cutover.md,.memlog.md}`; `../specs/README.md`
+- `../spec-python-foundry-cutover/{the initiative ticket,cutover.md,.memlog.md}`; `../specs/README.md`
 - `architecture/architecture-python-foundry-cutover-2026-09-04/{ARCHITECTURE-SPINE.md,.memlog.md,reviews/*}`
-- `epics.md` Epic 44 + addendum; `sprint-status-ledger.yaml` (10 + 2 keys)
+- `tickets.toml` Epic 44 + addendum; `sprint-status-ledger.yaml` (10 + 2 keys)
 - `deferred-work-ledger.md` dispositions + `DW-CC-2026-09-04-1`
 - `marshal-policy.toml` `"44"`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md` § 14
 - this proposal
@@ -164,8 +164,8 @@ per-machine, tool-detected adapters and SKF writing into `skills/`.
 **Still open:** `planning-history-scope`, `repo-visibility`, `ingest-keys-import`,
 `actions-minutes`.
 
-**Applied:** spine (AD-2, AD-5, fnd:AD-11, fnd:AD-12, fnd:AD-13 amended; fnd:AD-17..19 added), SPEC.md
-(STEWRD-CAP-8, Constraints), `cutover.md`, `epics.md` (heading cites STEWRD-CAP-8; 44.1, 44.3, 44.4, 44.5
+**Applied:** spine (AD-2, AD-5, fnd:AD-11, fnd:AD-12, fnd:AD-13 amended; fnd:AD-17..19 added), the initiative ticket
+(STEWRD-CAP-8, Constraints), `cutover.md`, `tickets.toml` (heading cites STEWRD-CAP-8; 44.1, 44.3, 44.4, 44.5
 updated; 44.11, 44.12 added, `blocked`), Dream § Cutover + Realization, `marshal-policy.toml`
 `"44"` (+ `var/**`, `flags.json`), ledger (12 keys). Order: 44.1 ∥ 44.2 → 44.3 → 44.11 ∥ 44.12 →
 44.4 → 44.5 → flip → 44.6 ∥ 44.7 → 44.8 → 44.9 → 44.10.
@@ -186,8 +186,8 @@ flips only when its dependencies are `verified-in-foundry`. Spine `fnd:AD-20` (s
 re-rendered or archived), `ingest-keys-import` (rebuild the ingest into `pyforge-steward` behind
 the station port). **Still open:** `repo-visibility`, `actions-minutes`.
 
-**Applied:** spine, SPEC.md, `cutover.md` (capability ledger section, first-pass mode table
-`[ASSUMPTION]`), `epics.md` (heading cites STEWRD-CAP-9; 44.1 reworded; 44.13, 44.14 added, `blocked`),
+**Applied:** spine, the initiative ticket, `cutover.md` (capability ledger section, first-pass mode table
+`[ASSUMPTION]`), `tickets.toml` (heading cites STEWRD-CAP-9; 44.1 reworded; 44.13, 44.14 added, `blocked`),
 Dream § Cutover + Realization, ledger (14 keys, 255 stories). Order: 44.13 → 44.1 ∥ 44.2 → 44.3 →
 44.11 ∥ 44.12 ∥ 44.14 → realization in dependency order → flip → 44.6 ∥ 44.7 → 44.8 → 44.9 → 44.10.
 
@@ -213,8 +213,8 @@ is unchanged, so the guards stand.
 **Answered:** `repo-visibility`, `actions-minutes`. **Still open:** none.
 
 **Applied:** spine (fnd:AD-14 amended; fnd:AD-23 added; capability map; open-questions section),
-SPEC.md (`open_questions: []`; STEWRD-CAP-1 success; STEWRD-CAP-10; Constraints; Assumptions), `cutover.md`
-(envelope section; 44.3 and 44.15 rows; order), `epics.md` (heading cites STEWRD-CAP-10; 44.3 and
+the initiative ticket (`open_questions: []`; STEWRD-CAP-1 success; STEWRD-CAP-10; Constraints; Assumptions), `cutover.md`
+(envelope section; 44.3 and 44.15 rows; order), `tickets.toml` (heading cites STEWRD-CAP-10; 44.3 and
 44.14 updated; 44.15 added, `blocked`), Dream § Cutover + Realization, ledger (15 keys, 256).
 Order: 44.13 → 44.1 ∥ 44.2 ∥ 44.15 → 44.3 → 44.11 ∥ 44.12 → 44.14 → realization in dependency
 order → flip → 44.6 ∥ 44.7 → 44.8 → 44.9 → 44.10.
@@ -222,5 +222,5 @@ order → flip → 44.6 ∥ 44.7 → 44.8 → 44.9 → 44.10.
 **Next → done 2026-09-04.** No iteration is pending. The first flip landed on this branch:
 `44-13-memlog-fidelity` `blocked` → `backlog` after the pre-flight (`sprint-ledger-sync --project
 steward --repair-feed`: unchanged, 256 keys; `story-status-check`: ok), promoted to the tracked twin.
-Phase 4 is open for that one story; `bmad-build` drafts its story spec next. 44.1 ∥ 44.2 ∥ 44.15
+Phase 4 is open for that one story; `bmad-agent-dev` drafts its story spec next. 44.1 ∥ 44.2 ∥ 44.15
 stay `blocked` until flipped.

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: dd1454da2afe9be88baf1f2c0ccd518791f74b08
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
   - '{project-root}/docs/dreams/atlas-kedro-catalog-expansion.md'
 warnings: []
 ---
@@ -93,7 +92,7 @@ dependency order. **Do not** remove `cf_atlas.db` seeds in this story (Story 21.
 ## Spec Change Log
 
 - 2026-08-29: Promoted from `stories.yaml` S-21.1; epic renumbered 18→21 to avoid collision
-  with Epic 18 (Kedro hooks) in `epics.md`.
+  with Epic 18 (Kedro hooks) in `tickets.toml`.
 
 ## Verification
 
@@ -103,18 +102,19 @@ dependency order. **Do not** remove `cf_atlas.db` seeds in this story (Story 21.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `e8162cae74` (2026-09-13, "docs(herald): seed deck-family-currency — Dream, Spec ATLAS-CAP-36..5, Epic 20, Story 20.1"); also `ec4dc5dfd4` (2026-09-06, "feat(pyforge-doctor): suite drift derives each member's probe class (Story 20.1)"). Ledger row `20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-deck-family-stays-current/tickets/story-the-standard-has-one-home-and-the-deck-spec-poin-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/SPEC.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/deck-inventory.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/facts-ledger.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/infographic-standard.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml`, `docs/dreams/README.md`, `docs/dreams/deck-family-currency.md`, `docs/how-to/presentation-deck.md` (+2 more)
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `e8162cae74` (2026-09-13, "docs(herald):
+seed deck-family-currency — Dream, Spec ATLAS-CAP-36..5, Epic 20, Story 20.1"); also `ec4dc5dfd4` (2026-09-06,
+"feat(pyforge-doctor): suite drift derives each member's probe class (Story 20.1)"). Ledger row
+`20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **Status:** done
 **Given** an empty `PYFORGE_ATLAS_DATA_ROOT` **When** `pixi run pyforge-atlas-bootstrap` runs

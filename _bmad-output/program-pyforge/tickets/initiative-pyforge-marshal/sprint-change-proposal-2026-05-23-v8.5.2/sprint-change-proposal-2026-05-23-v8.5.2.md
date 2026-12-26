@@ -12,13 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-23
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-phase-k-hang-fix.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-phase-k-hang-fix-2026-05-23.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -78,7 +71,7 @@ A routine "update all data for cf-atlas" request triggered a channel-wide admin 
 | `architecture-cf-atlas.md` | `source_pin: v8.1.0` → v8.5.2; Phase K/N/Q sections need v8.5.2 callouts; two new observability primitives need a callout under "Operational patterns". | Pin bump + targeted prose deltas. |
 | `architecture-conda-forge-expert.md` | `source_pin: v8.1.0` → v8.5.2; pixi env count 8 → 9 (new `gcloud` env); mention `google-cloud-bigquery` bundled in `local-recipes`. | Pin bump + env-list update. |
 | `architecture.md` (umbrella) | Cross-doc pin references. | Pin bump only. |
-| `epics.md` | `sync_lineage` append v8.5.2 entry; E8.S11/S14 reliability notes. | Lineage append; no story-status changes. |
+| `tickets.toml` | `sync_lineage` append v8.5.2 entry; E8.S11/S14 reliability notes. | Lineage append; no story-status changes. |
 | `index.md` | Doc-set pin reference. | Pin bump. |
 | `project-parts.json` | `source_pin` field; `pixi_envs` array for `conda-forge-expert` part. | Pin bump + `gcloud` added to pixi_envs. |
 | `atlas-actionable-intelligence.md` | Phase P "downloads_30d / downloads_90d" rows were 📋-open pending BigQuery enablement; now shipped. Phase Q robostack-in-channel row was 📋 due to 404; now shipped. | Flip 2-3 rows from 📋 → ✅ with v8.5.2 verification line. |
@@ -108,7 +101,7 @@ A routine "update all data for cf-atlas" request triggered a channel-wide admin 
 - All four shipped items have live verification on production data (24,821 GitHub repos through Phase K; 850,477 BigQuery rows through Phase P; 48 of 50 previously-failed feedstocks recovered through Phase N; Phase Q now 4/4 channels reporting).
 - Risk: low. The hard-timeout watchdog has been exercised both by unit tests (12 tests covering timeout / network / HTTPError / unexpected exception paths) and by the 30 min channel-wide run.
 - Effort: low. Pin updates across ~7 artifacts; ~1 page of prose updates in `architecture-cf-atlas.md` for the two new observability primitives.
-- Timeline: same-day (this proposal + subsequent `bmad-edit-prd` invocation).
+- Timeline: same-day (this proposal + subsequent `bmad-agent-pm` invocation).
 
 **Effort:** Low. **Risk:** Low. **Timeline impact:** None — closing the audit gap accelerates downstream confidence in admin-profile runs.
 
@@ -129,7 +122,7 @@ NEW:
 Append edit_history entry:
 
 ```yaml
-  - { date: '2026-05-23', via: 'bmad-correct-course', delta: 'v8.5.1 → v8.5.2 sync after the 2026-05-23 admin-refresh audit (spec-phase-k-hang-fix.md + retro-phase-k-hang-fix-2026-05-23.md): 4 bundled fixes. (a) Phase K hang fix — _phase_k_fetch_with_hard_timeout daemon-thread watchdog (45s default, env PHASE_K_BATCH_HARD_TIMEOUT_S) replaces urllib timeout that did not fire on stalled streams; per-batch progress log every N batches (env PHASE_K_LOG_EVERY_N_BATCHES, default 4); per-batch checkpoint into phase_state with running/completed status + cursor; explicit exception classification (timeout / network / HTTP / unexpected) with v7.8.1 jitter backoff helper _phase_k_backoff_seconds. (b) Phase P enablement — google-cloud-bigquery>=3.41.0 bundled in local-recipes env; new [feature.gcloud-sdk] + gcloud env for one-time gcloud auth application-default login; PHASE_P_BQ_PROJECT in .env; 4-step operator setup walkthrough in reference/atlas-phases-overview.md § Phase P. Live-verified 850,477 PyPI projects ingested. (c) Phase Q robostack 404 fix — subdir corrected to linux-64 (noarch is empty for ROS packages); current_repodata.json → repodata.json fallback in _phase_q_fetch_channel_pypi_names. Now 4/4 channels reporting. (d) Phase N partial-batch recovery — parse gh stdout regardless of returncode so partial {data, errors[]} responses from one-missing-repo batches recover the other 24 instead of poisoning the whole batch. 48 of 50 previously-failed feedstocks now recovered; the 2 remaining are real missing repos. PATCH bump (no FR/NFR scope shift; no breaking CLI or MCP changes). Suite 1088 → 1094 passing. Retro: implementation-artifacts/retro-phase-k-hang-fix-2026-05-23.md.' }
+  - { date: '2026-05-23', via: 'bmad-agent-po', delta: 'v8.5.1 → v8.5.2 sync after the 2026-05-23 admin-refresh audit (spec-phase-k-hang-fix.md + retro-phase-k-hang-fix-2026-05-23.md): 4 bundled fixes. (a) Phase K hang fix — _phase_k_fetch_with_hard_timeout daemon-thread watchdog (45s default, env PHASE_K_BATCH_HARD_TIMEOUT_S) replaces urllib timeout that did not fire on stalled streams; per-batch progress log every N batches (env PHASE_K_LOG_EVERY_N_BATCHES, default 4); per-batch checkpoint into phase_state with running/completed status + cursor; explicit exception classification (timeout / network / HTTP / unexpected) with v7.8.1 jitter backoff helper _phase_k_backoff_seconds. (b) Phase P enablement — google-cloud-bigquery>=3.41.0 bundled in local-recipes env; new [feature.gcloud-sdk] + gcloud env for one-time gcloud auth application-default login; PHASE_P_BQ_PROJECT in .env; 4-step operator setup walkthrough in reference/atlas-phases-overview.md § Phase P. Live-verified 850,477 PyPI projects ingested. (c) Phase Q robostack 404 fix — subdir corrected to linux-64 (noarch is empty for ROS packages); current_repodata.json → repodata.json fallback in _phase_q_fetch_channel_pypi_names. Now 4/4 channels reporting. (d) Phase N partial-batch recovery — parse gh stdout regardless of returncode so partial {data, errors[]} responses from one-missing-repo batches recover the other 24 instead of poisoning the whole batch. 48 of 50 previously-failed feedstocks now recovered; the 2 remaining are real missing repos. PATCH bump (no FR/NFR scope shift; no breaking CLI or MCP changes). Suite 1088 → 1094 passing. Retro: implementation-artifacts/retro-phase-k-hang-fix-2026-05-23.md.' }
 ```
 
 Optional new Deferred Work table row (if PRD's DW section is present in its current shape):
@@ -175,7 +168,7 @@ NEW:  source_pin: 'conda-forge-expert v8.5.2'
 
 **Conda-forge-expert script table** — already lists `conda_forge_atlas.py` as the 22-phase orchestrator; add a one-line v8.5.2 callout for the two new helpers.
 
-### 4.4 epics.md
+### 4.4 tickets.toml
 
 Append to sync_lineage:
 ```yaml
@@ -215,15 +208,14 @@ Pin bump only.
 
 **Scope classification:** Minor (Patch-level documentation sync — direct implementation by Developer agent).
 
-**Handoff recipient:** `bmad-edit-prd` skill (next invocation) for the PRD edits; remaining artifacts (architecture-cf-atlas, architecture-conda-forge-expert, architecture, epics, index, project-parts.json, atlas-actionable-intelligence) updated by the developer agent directly per § 4 deltas above.
+**Handoff recipient:** `bmad-agent-pm` skill (next invocation) for the PRD edits; remaining artifacts (architecture-cf-atlas, architecture-conda-forge-expert, architecture, epics, index, project-parts.json, atlas-actionable-intelligence) updated by the developer agent directly per § 4 deltas above.
 
 **Success criteria:**
 
-- [x] Sprint Change Proposal written to `planning-artifacts/sprint-change-proposal-2026-05-23-v8.5.2.md` (this document)
 - [ ] PRD `source_pin` flipped to v8.5.2; edit_history entry appended; version v1.4.0 → v1.4.1
 - [ ] `architecture-cf-atlas.md` pin bumped; Phase K/N/Q callouts added; Operational patterns subsection added (or extended) with watchdog + checkpoint primitives
 - [ ] `architecture-conda-forge-expert.md` pin bumped; pixi env count 8 → 9; new `gcloud` env documented
-- [ ] `epics.md` sync_lineage appended
+- [ ] `tickets.toml` sync_lineage appended
 - [ ] `project-parts.json` pin + pixi_envs updated
 - [ ] `index.md` pin bumped
 - [ ] `atlas-actionable-intelligence.md` rows for Phase P / Phase Q robostack flipped from 📋 to ✅
@@ -253,4 +245,4 @@ No re-validation required — existing PRD validation report at `validation-repo
 
 ---
 
-**Approval log:** Approved by `rxm7706` on `2026-05-23` in Batch mode via `bmad-correct-course` skill invocation.
+**Approval log:** Approved by `rxm7706` on `2026-05-23` in Batch mode via `bmad-agent-po` skill invocation.

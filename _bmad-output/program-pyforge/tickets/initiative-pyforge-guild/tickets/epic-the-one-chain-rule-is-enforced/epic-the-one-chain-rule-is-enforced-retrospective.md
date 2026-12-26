@@ -23,8 +23,8 @@ headless: true
 
 ### What does not
 
-- **The chain standard describes the v6 tree** (CAP-9 and the Outcome's "the chain standard says what is true"). Its hierarchy puts each station under `_bmad-output/projects/pyforge-<s>/planning-artifacts/` with a `SPEC.md`, story specs `spec-<E>-<S>-<slug>.md` and `epics.md` (lines 65-72). Its sequence runs `bmad-spec` (line 139). Lines 200 and 298 name `scripts/bmad-switch`. None of `bmad-spec`, `scripts/bmad-switch` or `_bmad/custom/bmad-prd.toml` exists. The page says it wins over any artifact that disagrees. Its frontmatter's last update is 2026-11-11.
-- **CAP-6 as written is not true.** It says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there. Those folders exist only under `archive-v6/`, and all eight initiative tickets read `in-progress`. Entries 4.8 and 4.9 cover the line with marshal's capability markers and stale-name test; neither checks a Spec's status.
+- Its sequence runs `bmad-agent-po` (line 139). The page says it wins over any artifact that disagrees. Its frontmatter's last update is 2026-11-11.
+- **CAP-6 as written is not true.** It says each of the eight `spec-pyforge-<s>` Specs reads `ready` and stays there. Entries 4.8 and 4.9 cover the line with marshal's capability markers and stale-name test; neither checks a Spec's status.
 - **CAP-8's line still says "sharding live".** The mechanism was dropped with CAP-4. Steward 166.4's plan states that entries 4.6 and 4.7 do not prove that leg.
 - **CAP-3's "numbered from 1 with no gaps"**: entries 4.4 and 4.5 are a re-key reader and a text restore. Neither names a check of the numbering.
 

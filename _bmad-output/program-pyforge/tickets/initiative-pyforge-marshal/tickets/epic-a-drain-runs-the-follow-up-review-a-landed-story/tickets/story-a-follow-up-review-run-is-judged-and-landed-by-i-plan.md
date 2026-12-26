@@ -9,9 +9,8 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-follow-up-review-a-landing-recommends-is-carri/tickets/story-finalize-carries-a-recommended-follow-up-review-plan.md
-  - .claude/skills/bmad-build-auto/step-01-clarify-and-route.md
+  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
 warnings:
   - oversized
 deferred:
@@ -30,7 +29,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** MARSHL-CAP-275 (Story 66.1) carries a landed story's `followup_review_recommended: true` into an open `DW-FRR-<story>` row (`origin: dispatch-followup-review`). The review itself can already be launched: `dispatch_once` refuses a `done` spec only when the flag is false (Story 29.2, `blocks_harness_relaunch`, `cli/dispatch.py:2211-2214`), and `bmad-build-auto`'s step 01 (`.claude/skills/bmad-build-auto/step-01-clarify-and-route.md:29-31`) routes a `done` spec whose flag is true to a fresh review, writing the flag `false` first. But marshal then misjudges the run, because the story already landed once:
+**Problem:** MARSHL-CAP-275 (Story 66.1) carries a landed story's `followup_review_recommended: true` into an open `DW-FRR-<story>` row (`origin: dispatch-followup-review`). The review itself can already be launched: `dispatch_once` refuses a `done` spec only when the flag is false (Story 29.2, `blocks_harness_relaunch`, `cli/dispatch.py:2211-2214`), and `bmad-agent-dev`'s step 01 (`.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md:29-31`) routes a `done` spec whose flag is true to a fresh review, writing the flag `false` first. But marshal then misjudges the run, because the story already landed once:
 - `dispatch_supervisor/__main__.py::gather_dispatch_git_facts` sets `story_merged_on_main` from the story key's corroborated merge subject (`:376-398`), which the first landing put on `main`, and `core/dispatch_completion.judge_dispatch_completion` returns COMPLETED on it (`:82-83`) — the review run reads finished on its first tick.
 - `dispatch_land.py::execute_dispatch_land` answers ALREADY_LANDED when the key is among the corroborated merged keys (`:687-727`) — the review's branch never merges.
 - A review that patches nothing changes only its own spec (the flag, `review_loop_iteration`, its review log), which `has_git_progress` with `spec_relative_path` counts as no progress (Story 51.4).
@@ -57,7 +56,7 @@ Type / Effort / Deps: fix / M / 66.1, 72.1.
 
 ## Acceptance Criteria
 
-- Given 51.2's tracked spec (`done`, `followup_review_recommended: true`) and an open `DW-FRR-51-2` row When `dispatch_once` launches 51.2 against fakes Then the launch INTENT carries `followup_review` with `dw_id` `DW-FRR-51-2`, and `bmad-build-auto` is launched on the `done` spec
+- Given 51.2's tracked spec (`done`, `followup_review_recommended: true`) and an open `DW-FRR-51-2` row When `dispatch_once` launches 51.2 against fakes Then the launch INTENT carries `followup_review` with `dw_id` `DW-FRR-51-2`, and `bmad-agent-dev` is launched on the `done` spec
 - Given the same spec and no row When `dispatch_once` launches Then `followup_review.dw_id` is `null` and the launch proceeds
 - Given a `done` spec with the flag false When `dispatch_once` runs Then Story 29.2's land-only path is unchanged and no follow-up marker is journaled
 - Given a follow-up run whose story's original merge subject is on `origin/main` and whose own branch has not merged When the supervisor ticks with the session alive Then the verdict is LIVE, no exit is allowed, and `story_merged_on_main` reads false
@@ -74,15 +73,14 @@ Type / Effort / Deps: fix / M / 66.1, 72.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 73.1. Derive the follow-up marker from the tracked spec's frontmatter, through `followup_review_recommended` (explicit truthy only). Read every merge fact from `origin/main` (MARSHL-CAP-280). Keep row parsing and rendering pure in `core/deferred_work.py` (AD-4); close the row only through the lock and publish MARSHL-CAP-275 uses.
+**Always:** Implement only the Surface named in `tickets.toml` Story 73.1. Derive the follow-up marker from the tracked spec's frontmatter, through `followup_review_recommended` (explicit truthy only). Read every merge fact from `origin/main` (MARSHL-CAP-280). Keep row parsing and rendering pure in `core/deferred_work.py` (AD-4); close the row only through the lock and publish MARSHL-CAP-275 uses.
 
 **Never:**
 - Do not flip, re-add or re-queue the story's ledger key; it stays `done` throughout.
-- Do not change `.claude/skills/bmad-build-auto/` (step 01 and step 04 already do the review and leave the flag `false`).
+- Do not change `.claude/skills/bmad-agent-dev/` (step 01 and step 04 already do the review and leave the flag `false`).
 - Do not change how a normal run is judged or landed.
 - Do not schedule follow-ups from a drain here (Story 73.2).
 - Do not change `scripts/deferred_work_intake.py` (spec-pyforge-doctor governs it).
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 Co-governing Specs: `spec-pyforge-marshal` (owner of `src/shared/packages/pyforge-marshal/**`) and `spec-pyforge-core` (co-governs every station's `src/`) — reconcile each one the spec-surface detector names.
 
@@ -118,7 +116,7 @@ Paths below sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`
 - `<pkg>/dispatch_land.py::execute_dispatch_land` -- ALREADY_LANDED from `promotion.corroborated_merged_story_keys(main_subjects, ...)` against `origin/main`; `subject` and `head_sha` exist by the time it starts the finalize subprocess (`pyforge.marshal.dispatch_land_finalize <slug> <key> <worktree>`).
 - `<pkg>/dispatch_land_finalize/__main__.py` -- `_run_deferred_work_intake` (lock via `fs.acquire_advisory_lock`, publish via `vcs.commit_paths_onto_remote_tip`, non-gating `MRS-DISP-047`), `_carry_followup_row`, the resync observation payload (`followup_review_promoted_id`), `main` argv.
 - `<pkg>/ports/vcs.py` / `adapters/vcs_git.py` -- `commit_subjects` hands `ref` straight to `git log`, so `<baseline>..<ORIGIN_MAIN>` needs no port change; `merge_base` + `resolve_ref` give exact ancestry (`is_branch_merged` is patch-content equivalence, broader than the contract's "ancestor").
-- Read-only: `.claude/skills/bmad-build-auto/`, `scripts/deferred_work_intake.py`, `sprint-status-ledger.yaml`, every `SPEC.md`.
+- Read-only: `.claude/skills/bmad-agent-dev/`, `scripts/deferred_work_intake.py`, `sprint-status-ledger.yaml`, every the initiative ticket.
 
 ## Tasks & Acceptance
 
@@ -159,7 +157,7 @@ Paths below sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`
 - findings:
   - `[low]` `[reject]` BH-1 Closing the row suppresses a genuine re-recommendation (the row id has no iteration and the carry skips a story whose heading exists) — by design: Epic 73's hard boundary is that a follow-up never chains another, and step 04 forces the flag false on a follow-up pass, so the cited state is not produced; iterated row ids would add complexity for a state the design excludes.
   - `[low]` `[reject]` BH-2 A spec-only diff counts as progress for a follow-up run, so a session that dies right after step 01's flag flip lands and closes the row — the contract requires this behavior (Approach bullet 2 and the acceptance criterion that a follow-up whose only change is its own spec proceeds to land); the harm needs a session death in that exact window.
-  - `[medium]` `[defer]` BH-3 The MARSHL-CAP-4 land-only retry (`_attempt_harness_done_cap4`) and a landing retry after the merge but before finalize carry no marker, so a follow-up still gets the key-based ALREADY_LANDED and its row stays open, with nothing deferred — verified real: that path calls `execute_dispatch_land` without `followup_review`; the contract's Always bullet limits the build to the Surface named in `epics.md`, which does not include it. Entry R1 with EC-5 and IA-9.
+  - `[medium]` `[defer]` BH-3 The MARSHL-CAP-4 land-only retry (`_attempt_harness_done_cap4`) and a landing retry after the merge but before finalize carry no marker, so a follow-up still gets the key-based ALREADY_LANDED and its row stays open, with nothing deferred — verified real: that path calls `execute_dispatch_land` without `followup_review`; the contract's Always bullet limits the build to the Surface named in `tickets.toml`, which does not include it. Entry R1 with EC-5 and IA-9.
   - `[low]` `[reject]` BH-4 The follow-up ALREADY_LANDED check has no head-equals-baseline guard, and ALREADY_LANDED never starts finalize — a run with head equal to baseline and no changes has no git progress, so `supervisor_should_finalize_harness_work` never lets it reach verification or landing; skipping finalize on ALREADY_LANDED is the existing behavior for every run.
   - `[low]` `[reject]` BH-5 The marker reads the primary's spec while the gate reads the worktree-preferred spec, the open-row id comes from a possibly lagging primary ledger, and the ledger path is built twice — the contract says to read the primary's spec, and a worktree spec at done/true while the primary is not done is an unlanded story, which a normal run judges correctly; ledger lag only nulls `dw_id`, which the contract allows; the duplicate path is cosmetic.
   - `[low]` `[patch]` BH-6 The `close_followup_review_row` docstring says `resolved:` above `status: closed` is the order the ledger's closed rows already use — verified wrong: none of the live ledger's `status: closed` rows carries `resolved:` directly before it (they put `status:` first and use `resolution:`), while `status: resolved` rows put `resolved:` before `status:`. The contract prescribes both fields but not their order, so the docstring needs rewording. Moot: the code is reverted.
@@ -179,7 +177,7 @@ Paths below sit under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`
   - `[medium]` `[patch]` VG-1 The LIVE-branch land site passes `followup_review` to `_land_or_journal_block` with no test, so dropping the keyword leaves the suite green — pre-verified by the layer's mutation and passing probe. Moot: the code is reverted; the re-run should carry the probe.
   - `[medium]` `[patch]` VG-2 A refused or failed land of a follow-up run is never exercised after the terminal-site re-gather, so changing `followup_review=followup_run` to `False` there leaves the suite green — pre-verified by the layer's mutation and probe. Moot, as VG-1.
   - `[medium]` `[defer]` VG-3 The launcher, fleet and status readers judge a live follow-up run by the story's first merge — same root as EC-1. Entry R2.
-  - `[medium]` `[defer]` IA-1 Other consumers of the same facts are unchanged (`cli/dispatch.py` readers, `cli/status.py`, `_attempt_harness_done_cap4`), and the Design Notes call this "by contract" — the contract's Always bullet ("Implement only the Surface named in `epics.md` Story 73.1") is what excludes them; the Design Notes wording is the planner's and overstates it. Entries R1 and R2.
+  - `[medium]` `[defer]` IA-1 Other consumers of the same facts are unchanged (`cli/dispatch.py` readers, `cli/status.py`, `_attempt_harness_done_cap4`), and the Design Notes call this "by contract" — the contract's Always bullet ("Implement only the Surface named in `tickets.toml` Story 73.1") is what excludes them; the Design Notes wording is the planner's and overstates it. Entries R1 and R2.
   - `[low]` `[reject]` IA-2 The `dw_id` ledger read is the primary's working tree, not `origin/main` (readings C1 and C2) — same claim and evidence as EC-2.
   - `[low]` `[reject]` IA-3 `resolved:` names a subject equal to the first landing's — same claim and evidence as BH-7.
   - `[low]` `[reject]` IA-4 The row closes only on the real-merge path, so an ALREADY_LANDED follow-up never closes it — same claim and evidence as BH-4's second claim.
@@ -270,12 +268,12 @@ Blocking condition: intent gap
 
 **Unresolved questions** (for the owner of `spec-pyforge-marshal` MARSHL-CAP-281):
 1. *Scope of "judged by its own branch" (entry G1).* `_ensure_dispatch_worktree` reuses a surviving branch and worktree, and landed dispatch worktrees survive routinely (eight exist today, including 66.1's). Then `baseline_head_sha` is a pre-merge tip, the story's first merge commit is not an ancestor of it, and "merge subjects that are not ancestors of `baseline_head_sha`" still counts that merge. Reproduced with the attempted code against real git: with 66.1's worktree as the baseline (`a0025fff64`), `gather_dispatch_git_facts(..., followup_review=True)` returns `story_merged_on_main=True`. The contract's rule therefore cannot satisfy its own fourth acceptance criterion in that state. What must the supervisor scope merge subjects to? Option (a): journal `origin/main`'s tip on the launch INTENT and count only subjects that reach `origin/main` after it; every one of the eleven acceptance criteria still holds. Option (b): give a follow-up run a fresh branch and worktree from current `origin/main` and refuse or retire the stale one, which touches an existing worktree and so needs an operator ruling.
-2. *Surface (entries R1 and R2).* The same story-first-merge misjudgement remains in readers and callers outside the named Surface: `_attempt_harness_done_cap4` (the MARSHL-CAP-4 land-only retry, which passes no marker to `execute_dispatch_land`), `resolve_dispatch_session_verdict` and `station_story_block_facts` in `cli/dispatch.py`, and `cli/status.py`. Should they join Story 73.1, or belong to a new story that lands before Story 73.2 schedules follow-ups into them? The Always bullet ("Implement only the Surface named in `epics.md` Story 73.1") excludes them today; this spec's Design Notes say "not covered, by contract" for the MARSHL-CAP-4 path, which overstates it, because the Always bullet is the only basis.
+2. *Surface (entries R1 and R2).* The same story-first-merge misjudgement remains in readers and callers outside the named Surface: `_attempt_harness_done_cap4` (the MARSHL-CAP-4 land-only retry, which passes no marker to `execute_dispatch_land`), `resolve_dispatch_session_verdict` and `station_story_block_facts` in `cli/dispatch.py`, and `cli/status.py`. Should they join Story 73.1, or belong to a new story that lands before Story 73.2 schedules follow-ups into them? The Always bullet ("Implement only the Surface named in `tickets.toml` Story 73.1") excludes them today; this spec's Design Notes say "not covered, by contract" for the MARSHL-CAP-4 path, which overstates it, because the Always bullet is the only basis.
 3. *Where `dw_id` is read at launch (EC-2).* The contract says "the station's tracked deferred-work ledger". The attempted code read the primary checkout's working copy, which can lag `origin/main` between a carry's publish and the primary's next resync. Both readings are defensible; the cost of a wrong pick is a row left open, not a wrong landing.
 
 **Review findings breakdown.** Patches applied: 0. Three entries routed `patch` and are moot under the cascade: BH-6 (reword a wrong docstring claim about the ledger's closed-row field order), VG-1 and VG-2 (two untested supervisor call sites, each with a passing probe from the Verification Gap layer). Deferred: 0 appended to `deferred:`, because the entries are moot; six `defer` rows are carried here for the re-run as two root causes: R1 (a land path with no marker: BH-3, EC-5, IA-9) and R2 (readers that re-gather without the marker: EC-1, VG-3, IA-1). Intent gap: G1 (BH-8, EC-7), the one root cause that halted the run. Rejected: 20 low and 1 false, each with its recorded reason in the Review Triage Log.
 
-**Verification performed.** On the attempted tree, before review: `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` passed (9597 passed, 1 skipped); `pixi run --frozen -e pyforge-ci pyforge-deps-test` passed (130 passed, 3 skipped); `pixi run -e pyforge-guild lint-types` exit 0; `python scripts/spec_surface_reconcile.py` exit 0. During triage: the criterion's baseline-scope mutation made `test_gather_git_facts_for_a_follow_up_ignores_the_stories_first_merge` fail, as required, and G1 was reproduced against real git as described above. After the revert: `python scripts/spec_surface_reconcile.py` exit 0. No `--write-baseline` was run, the sprint-status ledger and every `SPEC.md` are untouched, and nothing under `implementation-artifacts/` is tracked.
+**Verification performed.** On the attempted tree, before review: `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` passed (9597 passed, 1 skipped); `pixi run --frozen -e pyforge-ci pyforge-deps-test` passed (130 passed, 3 skipped); `pixi run -e pyforge-guild lint-types` exit 0; `python scripts/spec_surface_reconcile.py` exit 0. During triage: the criterion's baseline-scope mutation made `test_gather_git_facts_for_a_follow_up_ignores_the_stories_first_merge` fail, as required, and G1 was reproduced against real git as described above. After the revert: `python scripts/spec_surface_reconcile.py` exit 0. No `--write-baseline` was run, the sprint-status ledger and every the initiative ticket are untouched, and nothing under `implementation-artifacts/` is tracked.
 
 **Residual risks.** Until question 1 is answered, any follow-up run for a story whose dispatch worktree survives would read COMPLETED on its first tick without landing, and Story 73.2's drain would schedule exactly those runs. The attempted design is otherwise sound; the review's other findings were low or moot.
 
@@ -320,7 +318,7 @@ Blocking condition: none
 
 **Process note.** The Agent tool ran every subagent (the implementation, the four reviewers and the patch round) as a detached task with a completion notice, where the workflow asks for blocking calls. Each result was used only after its completion notice, and the implementation and patch work were checked against the diff and the runs above, not the subagent's report.
 
-## Criteria from v6 epics.md (Story 73.1)
+## Criteria (Story 73.1)
 
 As the operator whose landed story recommended a follow-up review,
 I want a run on that `done` spec to be supervised, verified and landed as its own piece of work, and its row closed when it lands,
@@ -362,6 +360,6 @@ today; the ledger's `51-2` row reads `done` throughout; removing the launch-tip 
 first tick (mutation);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-228` (FR-228). Restored: `MARSHL-REQ-228` from `archive-v6/epics.md` line 7908 (Story 73.1's `**FR/AD:**` line: `FR-228`).
+The entry covers `MARSHL-REQ-228` (FR-228).

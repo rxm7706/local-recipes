@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_reconcile.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_pin_fan_out.py", "src/shared/packages/pyforge-steward/tests/unit/test_upgrade_next_rehearsal.py", "src/shared/packages/pyforge-steward/tests/unit/upgrade_testkit.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_release_cadence_runbook.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/data/__init__.py", ".agents/skills/pyforge-steward/0.1.7/pyforge-steward/", ".agents/skills/pyforge-steward/skill-brief.yaml", "docs/reference/station-cheat-sheet.md", "docs/map.yaml", "docs/how-to/bootstrap-a-machine-with-steward.md", "docs/how-to/move-vendor-extracts-through-the-corridor.md", "docs/how-to/read-steward-registers.md", "docs/how-to/station-cli-operations.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/failure-modes.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md", "docs/how-to/upgrade-bmad-core.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-installed-bmad-skills-come-from-one-module-s-plan.md
@@ -63,14 +62,6 @@ deferred:
       2026-12-12, the separate review of Story 165.1. Owner: steward Story 165.2, which passes the module set's own
       ref (the lead session's decision of 2026-12-12).
     location: src/shared/packages/pyforge-steward/src/pyforge/steward/estate_realize.py:349
-    severity: medium
-  - summary: >-
-      The team-memory record on upgrading BMAD core and Skill Forge gives the 6.x command, with `--package-root`
-      (line 8); the hub indexes it (`.claude/memory/hubs/skills-tooling.md` line 9).
-    evidence: |-
-      2026-12-12, the separate review of Story 165.1. Owner: scribe Story 44.9, which rewrites the team-memory
-      records that name a v6 path or command.
-    location: .claude/memory/feedback/upgrade-bmad-core-and-the-skf-custom-module-only-through-pix.md:8
     severity: medium
   - summary: >-
       `_TAG` and `_COMMIT` in the lock check (`scripts/skill_lock_check.py` lines 87 and 88) end in `$`, so a ref of
@@ -132,10 +123,7 @@ deferred:
 
 ## Intent
 
-`steward upgrade bmad-core` reads a v7 target and applies it at pinned refs. The 6.x duty wraps `bmad-method install
---action update`, reads `_bmad/_config/manifest.yaml` (gone on this tree since Story 164.2) and a curated release
-catalog, and re-applies edited installer-owned files by a three-way merge against the packaged 6.x sources (the v7
-package carries no skill source). After this Story:
+`steward upgrade bmad-core` reads a v7 target and applies it at pinned refs. After this Story:
 
 - **Pre-flight** (`--target REF`, report-only): reads the module set (`docs/governance/bmad-module-set.toml`), the rows
   that move (every row on `bmad-code-org/BMAD-METHOD` by default, `--source NAME` to name others; one repository per
@@ -189,7 +177,7 @@ package carries no skill source). After this Story:
 ## Boundaries & Constraints
 
 - Epic 165's HARD boundaries and the converted-tree rules: no network step in any test, no real apply, no installer,
-  no edit of a `SPEC.md`, memlog, ledger or `tickets.toml`; capability amendments are handed to the lead.
+  no edit of a the initiative ticket, memlog, ledger or `tickets.toml`; capability amendments are handed to the lead.
 - The duty count does not move; no verb is added; `prove-landed` (STEWRD-CAP-13) and its gate stay Story 165.2's.
 - Provisioning's paths and refusals are Story 165.3's; Skill Forge's proof is Story 164.7's.
 - `contract.md` and `failure-modes.md` live under `_bmad-output/`, where this lane commits nothing but this plan: their
@@ -284,51 +272,50 @@ Built on lane `v7-w2-steward-b` from the base `b04c01cc82`; nothing under `_bmad
   the live half until then); the station cheat sheet is regenerated; four pages citing `cli.py` are re-verified.
 - **Reviews and `done`, 2026-12-12 (the lead session).** Two rounds of separate review, so `review_loop_iteration` is
   2. The first, on the lane's head `6e822671ad`, sent the Story back on two findings (S1 and S2 above). The fix lane's
-  head `06b142f56e` (five commits on `6e822671ad`) passed the second, a narrow re-review.
-  First round, as the reviewer took the measures: the package half exit 1 with 1 failed and 2,740 passed; the live
-  half 44 failed and 49 errors, the same 93 ids as the builder's list; a check against the base over 94 ids, equal;
-  `lint-types` 0; `skill-lock-check` 0; the store guard 15 passed; 33 of 51 mutants killed (the 18 that survived are
-  S1); the 94 tests pass with the network unreachable; the contract edits proved on a scratch copy (1 failed, then 31
-  passed); 17 of the 18 Spec pairs occur once (the 18th follows lane 164.13's STEWRD-CAP-15 amendment); the how-to matches
-  the code. Second round, on `06b142f56e`: 17 of the 18 surviving mutants now die; S6 (`upgrade.py:520`, the link
-  refusal in `_replace_skill_dir`) survives as a redundant second fence; S2 is cleared (the parser loses six flags,
-  gains five, and `--target` is no longer required, by introspection); the scope is clean (12 files; the comment
-  commit changes comments only, by an AST compare; `cli.py` is untouched by the fix); the package half exit 1 with the
-  same single id; the live half exit 1 with the same 93 ids; `lint-types` 0; the skill anchors 8 passed; the six
-  focused files 115 passed. The review does not map the 93 live ids to the Stories that repair them.
-  Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
-  (Recommended)' (they are not the operator's words): (1) STEWRD-CAP-16 and STEWRD-CAP-17 are retired and their oracle-map rows
-  edited together, as the header of Epic 165 says this Story does. (2) STEWRD-CAP-37's success is restated, since it names
-  `--installer`, which the parser rejects. (3) `release-cadence.md` steps 2 to 4, `docs/governance/realization-register.yaml`
-  lines 6 to 8, 16 and 18, and `estate_realize.py:349` go to Story 165.2 by an amendment to its Surface and Then.
-  (4) The four 6.x catalogs stay archived in place, since a test of the recipe skill
-  (`test_no_retired_bmad_skill_ids.py:189`) globs them; the "read by no code" line of
-  `data/bmad_core_releases/__init__.py` is corrected, in the fix. (5) `module-set-ref:bmad-method` stays under
-  STEWRD-CAP-12. (6) The in-place content edit of the compiled steward skill at 0.1.7 is accepted with this recorded note;
-  Story 165.10's And, "the version folders already tracked are not edited", is to name this exception. (7)
-  `estate_realize.py` passes the module set's own ref, `v` and the version read from `bmad-module-set.toml`: Story
-  165.2's.
-  What the close wrote, by the lead session's decisions above: the 18 current and proposed fragments of the lane's
-  amendments file render in the Spec for STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-17 and STEWRD-CAP-37,
-  each capability under its own memlog decision line; the six edits of `contract.md`, with the `GIT_TERMINAL_PROMPT`
-  sentence the re-review found true added to the environment prose; the six rows of `oracle-map.md` (STEWRD-CAP-9, STEWRD-CAP-11,
-  STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-196), where the STEWRD-CAP-9 note says "read by no steward code (the recipe skill's
-  `test_no_retired_bmad_skill_ids.py` still globs them)" in place of the builder's "read by no code", to match the
-  corrected line of the fix; the four edits of the `@next` section of `release-cadence.md`; and the section for v7 of
-  `failure-modes.md`. This Story adds no `test_*.py` module (only the helper `upgrade_testkit.py`), so no oracle-map
-  row is added for a new module. The deferral on the oracle-map row of `test_bmad_v7_conversion.py` closes: Story
-  164.3's close put a STEWRD-CAP-194 row there that names the test. The Story's Surface in `epics.md` omits
-  `release-cadence.md`, `oracle-map.md` and the compiled skill; this plan's Surface lists them.
-  Landed on the wave's branch as `586b286b07` (the plan, `ready-for-dev`) to `59e6d11436` (the plan, in review).
-  Stays open: twelve deferrals in this plan, four medium and eight low. Steward Story 165.2 owns five, scribe Story
-  44.9 one, and six name no owner. The stale hashes of the `scripts/.spec-surface-baseline.json` rows for the files
-  above move with the lead session's scoped stamp. The lead session runs `test_oracle_map.py` (it reads the v6 Spec
-  path until Story 165.5 re-points it) and `test_public_contract.py` on the edited files; this close ran no test.
-  `bmad-override-check` still exits 2 (could not run, as at the start). No operator-run proof is open.
+     head `06b142f56e` (five commits on `6e822671ad`) passed the second, a narrow re-review. First round, as the
+     reviewer took the measures: the package half exit 1 with 1 failed and 2,740 passed; the live half 44 failed and
+     49 errors, the same 93 ids as the builder's list; a check against the base over 94 ids, equal; `lint-types` 0;
+     `skill-lock-check` 0; the store guard 15 passed; 33 of 51 mutants killed (the 18 that survived are S1); the 94
+     tests pass with the network unreachable; the contract edits proved on a scratch copy (1 failed, then 31 passed);
+     17 of the 18 Spec pairs occur once (the 18th follows lane 164.13's STEWRD-CAP-15 amendment); the how-to matches
+     the code. Second round, on `06b142f56e`: 17 of the 18 surviving mutants now die; S6 (`upgrade.py:520`, the link
+     refusal in `_replace_skill_dir`) survives as a redundant second fence; S2 is cleared (the parser loses six flags,
+     gains five, and `--target` is no longer required, by introspection); the scope is clean (12 files; the comment
+     commit changes comments only, by an AST compare; `cli.py` is untouched by the fix); the package half exit 1 with
+     the same single id; the live half exit 1 with the same 93 ids; `lint-types` 0; the skill anchors 8 passed; the
+     six focused files 115 passed. The review does not map the 93 live ids to the Stories that repair them. Decisions
+     of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
+     (Recommended)' (they are not the operator's words): (1) STEWRD-CAP-16 and STEWRD-CAP-17 are retired and their
+     oracle-map rows edited together, as the header of Epic 165 says this Story does. (2) STEWRD-CAP-37's success is
+     restated, since it names `--installer`, which the parser rejects. (3) `release-cadence.md` steps 2 to 4,
+     `docs/governance/realization-register.yaml` lines 6 to 8, 16 and 18, and `estate_realize.py:349` go to Story
+     165.2 by an amendment to its Surface and Then. (4) The four 6.x catalogs stay archived in place, since a test of
+     the recipe skill (`test_no_retired_bmad_skill_ids.py:189`) globs them; the "read by no code" line of
+     `data/bmad_core_releases/__init__.py` is corrected, in the fix. (5) `module-set-ref:bmad-method` stays under
+     STEWRD-CAP-12. (6) The in-place content edit of the compiled steward skill at 0.1.7 is accepted with this
+     recorded note; Story 165.10's And, "the version folders already tracked are not edited", is to name this
+     exception. (7) `estate_realize.py` passes the module set's own ref, `v` and the version read from
+     `bmad-module-set.toml`: Story 165.2's. What the close wrote, by the lead session's decisions above: the 18
+     current and proposed fragments of the lane's amendments file render in the Spec for STEWRD-CAP-9, STEWRD-CAP-10,
+     STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-17 and STEWRD-CAP-37, each
+     capability under its own memlog decision line; the six edits of `contract.md`, with the `GIT_TERMINAL_PROMPT`
+     sentence the re-review found true added to the environment prose; the six rows of `oracle-map.md` (STEWRD-CAP-9,
+     STEWRD-CAP-11, STEWRD-CAP-15, STEWRD-CAP-16, STEWRD-CAP-17, STEWRD-CAP-196), where the STEWRD-CAP-9 note says
+     "read by no steward code (the recipe skill's `test_no_retired_bmad_skill_ids.py` still globs them)" in place of
+     the builder's "read by no code", to match the corrected line of the fix; the four edits of the `@next` section of
+     `release-cadence.md`; and the section for v7 of `failure-modes.md`. This Story adds no `test_*.py` module (only
+     the helper `upgrade_testkit.py`), so no oracle-map row is added for a new module. The deferral on the oracle-map
+     row of `test_bmad_v7_conversion.py` closes: Story 164.3's close put a STEWRD-CAP-194 row there that names the
+     test. The Story's Surface in `tickets.toml` omits `release-cadence.md`, `oracle-map.md` and the compiled skill;
+     this plan's Surface lists them. Landed on the wave's branch as `586b286b07` (the plan, `ready-for-dev`) to
+     `59e6d11436` (the plan, in review). Stays open: twelve deferrals in this plan, four medium and eight low. Steward
+     Story 165.2 owns five, scribe Story 44.9 one, and six name no owner. The stale hashes of the
+     `scripts/.spec-surface-baseline.json` rows for the files above move with the lead session's scoped stamp. No
+     operator-run proof is open.
 
 ## Spec Change Log
 
-Handed to the lead, not applied here (this lane edits no `SPEC.md`): STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14 and STEWRD-CAP-15
+Handed to the lead, not applied here (this lane edits no the initiative ticket): STEWRD-CAP-9, STEWRD-CAP-10, STEWRD-CAP-11, STEWRD-CAP-12, STEWRD-CAP-14 and STEWRD-CAP-15
 amended for the v7 route; STEWRD-CAP-16 and STEWRD-CAP-17 retired, superseded by STEWRD-CAP-196; STEWRD-CAP-37's success restated for the v7
 rehearsal (the lead's call). Companion edits, each proven on a scratch copy: `contract.md` (the bmad-core row, the
 environment prose and rows, two dependency rows), `oracle-map.md` (STEWRD-CAP-9, 11, 15, 16, 17, 196), the `@next` section of
@@ -348,9 +335,9 @@ second passed; `review_loop_iteration` is 2). The Result's last part holds the r
 what the close wrote and what stays open. The Spec's capability sentences render by the memlog decisions of the same
 day, and the companion files carry the edits handed over above. The deferral on the oracle-map row of
 `test_bmad_v7_conversion.py` closes; ten deferrals from the two reviews are added, each with its owner Story where one
-is named, and the release-cadence deferral gains its owner, Story 165.2. The Story's Surface in `epics.md` omits
+is named, and the release-cadence deferral gains its owner, Story 165.2. The Story's Surface in `tickets.toml` omits
 `release-cadence.md`, `oracle-map.md` and the compiled skill, which this plan's Surface lists.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-14` (FR-14), `STEWRD-REQ-15` (FR-15) and `STEWRD-REQ-69` (FR-70). Restored on the evidence of `archive-v6/epics.md` line 11981, the archived Story 165.1's `**FR/AD:**` field: spec-pyforge-steward CAP-196; FR-70; amends or retires spec-pyforge-steward CAP-9, CAP-10, CAP-11, CAP-12, CAP-14, CAP-16 and CAP-17 and am
+The entry covers `STEWRD-REQ-14` (FR-14), `STEWRD-REQ-15` (FR-15) and `STEWRD-REQ-69` (FR-70).

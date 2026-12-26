@@ -11,7 +11,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
 warnings: []
 deferred: []
 declared_low_risk: false
@@ -30,7 +29,7 @@ flag:
 
 **Problem:** an older version of a deck's poster, deck or exports exists only in git; GitHub shows it as raw text, and Pages serves the newest build only (its deploy artifacts expire after 14 days). The operator asked to view or download an older version, for example the genesis infographic.
 
-**Approach:** see Epic 69's Story 69.2 in `epics.md` for the Given/When/Then and the surface; spec-pyforge-herald HERALD-CAP-67 and PRD FR-16.7 for the contract. Behind `pyforge.herald.deck_history` (on in every environment from landing; cleanup by 2027-02-27).
+**Approach:** see Epic 69's Story 69.2 in `tickets.toml` for the Given/When/Then and the surface; spec-pyforge-herald HERALD-CAP-67 and PRD FR-16.7 for the contract. Behind `pyforge.herald.deck_history` (on in every environment from landing; cleanup by 2027-02-27).
 
 ## Boundaries & Constraints
 
@@ -55,7 +54,7 @@ flag:
 - 2026-11-29: done. The review's findings on this story (a shallow CI checkout under the History build, a rename followed into another deck, paths read without `-z`, a stale workflow comment) are fixed as the line above records; herald's package and live suites, `pages-check` with the history flag on, steward's workflow tests and `lint-types` exit 0.
 - 2026-11-29: the Verification names the test that runs `pyforge.herald.deck_history` in both states (`test_history.py`'s `flag_states` test, added at the close-out), as flag-gate-check asks of a done flagged story.
 
-## Criteria from v6 epics.md (Story 69.2)
+## Criteria (Story 69.2)
 
 As a reader of the Pages site,
 I want each infographic to link to its History, where every committed version of the poster renders and downloads,
@@ -64,13 +63,12 @@ So that I can open an older genesis infographic from the site itself.
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-67 (minted 2026-11-29); FR-16.7 ← HERALD-CAP-67; no AD moves
 **Flag:** `pyforge.herald.deck_history` (the same switch as Story 69.1, read by the Pages build through the site's flag export)
 **Surface:** the Pages build that publishes `herald/infographics/` (the docs-site generator and its tests), `.github/workflows/pages.yml` (full history for the build checkout), `docs/how-to/presentation-deck.md` (the section on older versions)
-**Spec:** `planning-artifacts/specs/spec-69-2-each-published-infographic-has-a-history-page-on-the-site.md`
 **Given** the gallery's infographics (`docs-site/src/content/site.yml` § include) and their posters' git history
 **When** the Pages build runs with the flag on
 **Then** it writes `herald/infographics/history/<slug>/index.html` listing every committed version of the poster, newest first, each with a rendered page and a download link, and each infographic page links to its History
 **And** with the flag off no history page is built and no link appears; the how-to names the verb, the History pages and the Claude Artifact versions recorded in `published.json`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-60` (FR-16.7). Restored on the evidence of `archive-v6/epics.md` line 3546, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-67 (minted 2026-11-29); FR-16.7 ← CAP-67; no AD moves
+The entry covers `HERALD-REQ-60` (FR-16.7).

@@ -145,12 +145,10 @@ The Story's own verification commands, on the branch:
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
 | `python -m pyforge.doctor.sources ticket-trace --fail-unevaluable` and `spec-lint --fail-unevaluable`, in `-e pyforge-guild` | 0 and 0 |
 
-`docs-currency-check` first exited 2 on the branch for the two generated pages (`docs/how-to/pixi-tasks.md`, the new
-task; `docs/reference/station-cheat-sheet.md`, the new verb) and for `docs/how-to/cut-over-to-bmad-v7.md`, whose source
-`scripts/pre_push_preflight.sh` moved. The two pages were regenerated with their generators; the cut-over page's one
-sentence about the hook (it runs the full `pr-preflight` before a push and skips only preserve and archive tags) was
-read again and still holds, so its `verified:` moved to 2026-12-19. The pre-push how-to gained the two lines that say
-the hook prints the two advisory reports.
+The two pages were regenerated with their generators; the cut-over page's one sentence about the hook (it runs the
+full `pr-preflight` before a push and skips only preserve and archive tags) was read again and still holds, so its
+`verified:` moved to 2026-12-19. The pre-push how-to gained the two lines that say the hook prints the two advisory
+reports.
 
 The existing steward test `tests/scripts/test_workflows_and_scripts_do_what_they_name.py` pinned the hook's two calls
 exactly; its expectation gains the third call, and the Story's hook tests live in the same file (25 tests, exit 0).

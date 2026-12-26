@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '523e938c79783d06d72030afdb92932d3d02f62f'
 final_revision: 'b949353f81'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 difficulty: 'heavy'
 ---
@@ -382,7 +381,7 @@ proceeding to review.
 architectural questions correctly belonging to future stories (a `seed/verbs/` precondition check,
 and the future `apply` story's write-order sequencing), not defects in this diff.
 
-## Criteria from v6 epics.md (Story 9.6)
+## Criteria (Story 9.6)
 
 As a human reviewing a change before it happens,
 I want the plan to be a complete, serializable, self-validating artifact,

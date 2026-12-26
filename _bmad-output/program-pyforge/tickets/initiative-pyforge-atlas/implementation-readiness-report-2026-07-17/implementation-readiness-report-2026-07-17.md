@@ -6,8 +6,8 @@ documentsIncluded:
   prd: ../prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
   prdAddendum: ../prd-pyforge-atlas-2026-07-17/addendum.md
   architecture: ../architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
-  epics: epics.md
-  ux: none (N/A per epics.md D-11 — data-pipeline effort, zero UX-DRs is correct)
+  epics: tickets.toml
+  ux: none (N/A per tickets.toml D-11 — data-pipeline effort, zero UX-DRs is correct)
   intakeSpec: docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.6, ground truth)
   context:
     - agents-and-skills.md
@@ -30,8 +30,8 @@ created: '2026-07-17'
 | PRD | `../prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md` (45,925 B, 2026-07-17) | Found (whole) |
 | PRD addendum | `../prd-pyforge-atlas-2026-07-17/addendum.md` (5,742 B) | Found |
 | Architecture | `../architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md` (39,554 B) | Found (whole) |
-| Epics & Stories | `epics.md` (32 frozen-ID stories, 9 epics) | Found (whole) |
-| UX | — | N/A by design (epics.md D-11: data-pipeline effort, zero UX-DRs) |
+| Epics & Stories | `tickets.toml` (32 frozen-ID stories, 9 epics) | Found (whole) |
+| UX | — | N/A by design (tickets.toml D-11: data-pipeline effort, zero UX-DRs) |
 | Intake spec (ground truth) | `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` v5.6 | Found (repo Tier 1) |
 | Context | `agents-and-skills.md`, `intake-groundtruth-2026-07-17.md` | Found |
 
@@ -87,7 +87,6 @@ The PRD carries no separately-numbered NFR list; NFR content is embedded in FR c
 
 ### Additional Requirements & Constraints
 
-- Execution-model constraints (binding, § 6.2): graduated autonomy; sequential loop (`max_parallel=1`); verify-first (loop never enters a wave whose gate doesn't exist); attended boundary events (B4, C1, D3, F1, G2); preconditions (hooks approval, `scripts/bmad-switch pyforge-atlas`, worktree symlink bootstrap, keystone budget review B1/B2/F1).
 - CLAUDE.md Rule 1/2 integration: recipe/atlas-touching stories invoke `conda-forge-expert`; closeout CFE retro mandatory.
 - Frozen contracts: FR numbering, story IDs, § 12 out-of-scope boundary, exit-code enum {0,1,2,130}.
 - Open questions Q1–Q4, Q6, Q7 adopted at § 11 defaults, re-checked at gating waves; Q5 retired into FR-22.
@@ -101,7 +100,7 @@ Strong: complete FR set with testable consequences per FR; explicit non-goals (v
 
 ### Coverage Matrix
 
-Cross-checked two ways: the epics.md FR Coverage Map table, and the per-story `**FRs:**` tags (both directions).
+Cross-checked two ways: the tickets.toml FR Coverage Map table, and the per-story `**FRs:**` tags (both directions).
 
 | FR | PRD Requirement (short) | Epic Coverage | Status |
 |---|---|---|---|
@@ -136,7 +135,7 @@ None. Zero FRs uncovered.
 
 ### NFR coverage note (beyond the step's FR mandate)
 
-epics.md enumerates NFR-1..NFR-12 (extracted from PRD/Spine) and binds them via story invariants (AD-x tags); every PRD-embedded NFR extracted in this report's PRD Analysis (NFR-A..J) maps into epics NFR-1..12 plus the Consistency Conventions block. No orphan NFR.
+tickets.toml enumerates NFR-1..NFR-12 (extracted from PRD/Spine) and binds them via story invariants (AD-x tags); every PRD-embedded NFR extracted in this report's PRD Analysis (NFR-A..J) maps into epics NFR-1..12 plus the Consistency Conventions block. No orphan NFR.
 
 ### Coverage Statistics
 
@@ -148,7 +147,7 @@ epics.md enumerates NFR-1..NFR-12 (extracted from PRD/Spine) and binds them via 
 
 ### UX Document Status
 
-Not found — and **N/A by design**, not a gap. Verified: no `*ux*` artifact under planning-artifacts. epics.md D-11 records the rationale: no bmad-ux spine pair exists for this data-pipeline effort; zero UX-DRs is correct.
+Not found — and **N/A by design**, not a gap.
 
 ### UI-implied analysis
 
@@ -196,7 +195,6 @@ All 32 stories restate spec § 9 ACs in Given/When/Then with the spec named as b
 ### E. Cross-artifact consistency (PM+Architect joint checks)
 
 - Epics ↔ Spine: all 23 ADs referenced by at least one story invariant list; Spine `binds` covers FR-1..22; Capability→Architecture map agrees with story placement (FR-20/21 in `vcs_health`, FR-19 in `vulnerability`, FR-16/18 terminal in `universal_sbom`).
-- Epics ↔ PRD: Q-gate table matches PRD § 8 (Q1–Q4, Q6, Q7; Q5 retired); execution modes match PRD § 6.1; B4 parity wording conflict resolved identically in both (D-3 = PRD § 6.1/addendum § 3); `bmad-switch` supersession recorded in all three (PRD § 9.11, AD-18, D-4).
 
 ### Findings
 
@@ -212,7 +210,7 @@ None.
 
 1. **OBS-1 — Wave-shaped epics** (D-1): technical-milestone shape accepted under the frozen contract; noted for anyone auditing against vanilla BMAD standards.
 2. **OBS-2 — Scaffold story position** (D-12): A1 not Epic-1-Story-1; frozen Wave 0 mandates it.
-3. **OBS-3 — B5 "Dagster-scheduled asset" AC clause** is only fully demonstrable after C1 (Wave C) lands the Dagster repo; epics.md already scopes B5's in-wave verification to `kedro-test` fixtures with schedule assertions as fixtures and `dagster-dryrun` applying "once C1 exists". Spec-frozen AC text; sprint planning should carry a B5 follow-through check at C1. No fix possible without violating the frozen-AC constraint; correctly handled as written.
+3. **OBS-3 — B5 "Dagster-scheduled asset" AC clause** is only fully demonstrable after C1 (Wave C) lands the Dagster repo; tickets.toml already scopes B5's in-wave verification to `kedro-test` fixtures with schedule assertions as fixtures and `dagster-dryrun` applying "once C1 exists". Spec-frozen AC text; sprint planning should carry a B5 follow-through check at C1. No fix possible without violating the frozen-AC constraint; correctly handled as written.
 4. **OBS-4 — PRD § 4.6 FR-10 cites "(Story F2.)"** while epics map FR-10 → F2 + F4 (F4's AC requires FR-10-identical failure semantics and tags FR-10). The PRD parenthetical is informative, the epics FR Coverage Map is the traceability authority, and the two are semantically compatible — cosmetic asymmetry only.
 5. **OBS-5 — Keystone sizing** (B1, B2, F1): oversized but unsplittable (frozen IDs); AD-18 budget mitigations are binding and sufficient on paper; token-budget risk remains real (pilot burned 25.8M on a keystone).
 6. **OBS-6 — D-6 `[ASSUMPTION]`** (F4 as the 11th LOOP-S slot): correctly flagged with reconciliation authority; must be re-checked at sprint planning.
@@ -226,7 +224,6 @@ None.
 - Document set complete (PRD final + addendum; Architecture Spine final, 23 ADs; epics final, 32/32 frozen-ID stories; UX N/A by recorded design).
 - FR traceability 100% (22/22 FRs → stories, verified both directions); NFRs bound via epics NFR-1..12 + AD invariants; whole-migration ACs mapped via SM-1..SM-12 (D-14).
 - No forward dependencies; epic chain strictly backward; verify-first gate wiring consistent across all three artifacts.
-- All cross-artifact contradiction hunts came back clean (Q-gates, execution modes, parity-harness wording D-3, `bmad-switch` supersession, gate inventory).
 
 ### Critical Issues Requiring Immediate Action
 
@@ -243,8 +240,7 @@ OBS-1 wave-shaped epics (D-1, contract-mandated) · OBS-2 scaffold at A1 (D-12) 
 
 ### Recommended Next Steps
 
-1. Run `bmad-sprint-planning` keyed on the spec § 9 story IDs (D-2); reconcile D-6 (11th LOOP-S slot) against the spec § 13.4 drivability map during that run.
-2. Execute Wave-0 preconditions before story 0.1: hooks approval, live `bmad-groundtruth` re-check (+ trendshift Phase T status, D-15), `scripts/bmad-switch pyforge-atlas`, worktree symlink bootstrap, keystone budget review (B1/B2/F1).
+1. Run `bmad-agent-po` keyed on the spec § 9 story IDs (D-2); reconcile D-6 (11th LOOP-S slot) against the spec § 13.4 drivability map during that run.
 3. Schedule the CIS two-spine specs (`DESIGN.md` + `EXPERIENCE.md`) ahead of D2, and carry OBS-3's B5→C1 follow-through check into the Wave-C boundary review.
 
 ### Final Note

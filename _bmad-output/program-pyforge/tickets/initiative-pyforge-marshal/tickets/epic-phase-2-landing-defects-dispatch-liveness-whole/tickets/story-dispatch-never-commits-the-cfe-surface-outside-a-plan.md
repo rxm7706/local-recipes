@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/worktree_checkpoint.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -85,7 +84,7 @@ Minted 2026-10-03 at the operator's request ("yes chain both fixes").
 Status: in-review
 Blocking condition: —
 
-## Criteria from v6 epics.md (Story 83.19)
+## Criteria (Story 83.19)
 
 As the operator whose doctor story could not land without a history rewrite,
 I want dispatch's own commits to leave the CFE surface out, and its CFE changes to land in one `retro(cfe):` commit,

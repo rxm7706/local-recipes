@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 87.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -23,7 +23,7 @@ after = ["87.1"]
 hitl = false
 risk = "low"
 v6_key = "87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it"
-notes = ["dropped: spec-87-2-the-platform-host-boots-without-langflow-and-the-full-stack-env-runs-it.md reads superseded and names no successor; its v6 ledger row read blocked"]
+notes = []
 
 [[entry]]
 id = 3

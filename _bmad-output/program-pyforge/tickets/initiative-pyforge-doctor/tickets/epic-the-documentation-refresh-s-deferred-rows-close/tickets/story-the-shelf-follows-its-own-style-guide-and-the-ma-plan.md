@@ -21,7 +21,6 @@ surface:
   - 'scripts/mirror-channels.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - docs/dreams/pyforge-doctor.md
   - docs/_STYLE_GUIDE.md
@@ -50,7 +49,7 @@ Ledger key: `60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-an
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a the initiative ticket, a generated page or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -83,7 +82,7 @@ Ledger key: `60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-an
 
 - 2026-11-18: minted from the station Dream's 2026-11-18 entry and the operator's rulings of the same date.
 
-## Criteria from v6 epics.md (Story 60.3)
+## Criteria (Story 60.3)
 
 As the operator who develops on a macOS laptop and merges one PR,
 I want each is corrected: admonitions, the tutorial skeleton, a manticore how-to written from the install that worked on 2026-11-18 (the lock's `bmad-method`), an antigravity how-to cut to what this repository wires and can check, pointers registered as pointers, cross-links, the purge list as the record of a purge, and the docstring matching the parser,
@@ -92,13 +91,12 @@ So that `DW-doctor-59-3-2` and the documentation items of `DW-doctor-59-3-1` clo
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (as amended 2026-11-17), DOCTOR-CAP-2 and DOCTOR-CAP-3 (realized, no text change); FR-17 ← DOCTOR-CAP-84; AD-1, AD-15
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `docs/how-to/**`, `docs/reference/**`, `docs/explanation/**`, `docs/tutorials/**`, `docs/map.yaml`, `docs/MAP.md`, `scripts/mirror-channels.py`
-**Spec:** `planning-artifacts/specs/spec-60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-antigravity-pages-are-supported-pages.md`
 **Given** pages use GitHub callouts where the style guide asks for admonitions; the getting-started tutorial does not follow the tutorial skeleton; the manticore page is a dated story record that documents an installer form the session hook denies; the antigravity page is one operator's dated notes; two feedstock pages are ten-line pointers registered as authored; existing pages do not link the 20 new ones; the purge runbook names a record nothing reads; `scripts/mirror-channels.py`'s docstring shows flags its parser rejects
 **When** each is corrected: admonitions, the tutorial skeleton, a manticore how-to written from the install that worked on 2026-11-18 (the lock's `bmad-method`), an antigravity how-to cut to what this repository wires and can check, pointers registered as pointers, cross-links, the purge list as the record of a purge, and the docstring matching the parser
 **Then** `docs-currency-check`, `docs-map-hygiene-check` and `docs-site-validate` exit 0; both the manticore and the antigravity pages stay registered authored pages (operator ruling: both stay supported)
 **And** `DW-doctor-59-3-2` and the documentation items of `DW-doctor-59-3-1` reads resolved in its ledger with the commit that closed it
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-2` and `DOCTOR-CAP-3`. Restored `DOCTOR-CAP-2` on `archive-v6/epics.md` line 4082: Story 60.3's `FR/AD` line names `CAP-2`; `DOCTOR-CAP-3` on `archive-v6/epics.md` line 4082: Story 60.3's `FR/AD` line names `CAP-3`.
+The entry covers `DOCTOR-CAP-2` and `DOCTOR-CAP-3`.

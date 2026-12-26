@@ -6,7 +6,7 @@ created: '2026-08-13'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-core/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '7712f80083329577ef6df81749c25b2333e05358'
 final_revision: '4c0f893964aed97db09fc37f0ec527458785f322'
@@ -525,10 +525,8 @@ e.g. spec-pyforge-marshal's own "Surface reconcile" sections for stories 14-2, 3
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-herald-moments-2-4-live-backend/.memlog.md`
   and `spec-pyforge-herald/.memlog.md` — name `pyforge-herald/src/pyforge/herald/errors.py`
   (`HeraldError` re-parent to `PyforgeError` + `exit_code_for` delegates to `dispatch_exit_code`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-adaptive-model-tiering/.memlog.md`
   — names `adapters/harness_bmadloop.py` and `core/spec_difficulty.py` (their family-root
   exceptions re-parented).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-horizontal-run-concurrency/.memlog.md`
   — names `adapters/harness_bmadloop.py`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` —
   names root `pixi.toml` plus the 10 new/changed `pyforge-core` verdict/report/errors/test paths
@@ -568,7 +566,7 @@ that the prior 3-pass review did not already see.
 of the fleet's `except` clauses, exit-code tables, or schema files that CAP-3/CAP-4/CAP-5's own
 regression net (named in the Boundaries section above) guards.
 
-## Criteria from v6 epics.md (Story 14.3)
+## Criteria (Story 14.3)
 
 **Type:** feature • **Effort:** L • **Deps:** S-14.1 • **FR/AD:** FR-159, FR-160, FR-161; AD-67, AD-68
 **Surface:** `pyforge-core`, warden/doctor/marshal report+verdict modules, herald/mason error roots
@@ -577,8 +575,8 @@ roots **Then** each collapses to one core declaration with observable behaviour 
 (AD-68): exit codes unchanged, captured real reports validate unchanged, no `except` clause
 widens (asserted by test).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-181` (FR-159), `MARSHL-REQ-182` (FR-160) and `MARSHL-REQ-183` (FR-161). Restored: `MARSHL-REQ-181` from `archive-v6/epics.md` line 3140 (Story 14.3's `**FR/AD:**` line: `FR-159`); `MARSHL-REQ-182` from `archive-v6/epics.md` line 3140 (Story 14.3's `**FR/AD:**` line: `FR-160`); `MARSHL-REQ-183` from `archive-v6/epics.md` line 3140 (Story 14.3's `**FR/AD:**` line: `FR-161`).
+The entry covers `MARSHL-REQ-181` (FR-159), `MARSHL-REQ-182` (FR-160) and `MARSHL-REQ-183` (FR-161).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `CORE-CAP-3` and `CORE-CAP-4`. Restored: `CORE-CAP-3` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-181`, which Story 14.3 covers; `CORE-CAP-4` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-182`, which Story 14.3 covers.

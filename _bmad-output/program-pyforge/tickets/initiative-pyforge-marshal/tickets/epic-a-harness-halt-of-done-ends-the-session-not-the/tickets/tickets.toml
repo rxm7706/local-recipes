@@ -1,10 +1,10 @@
-# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "A done spec HALTs unless follow-up is true"
-description = "`bmad-build-auto` to refuse a fresh review when the spec is already `done` and `followup_review_recommended` is false"
+description = "`bmad-agent-dev` to refuse a fresh review when the spec is already `done` and `followup_review_recommended` is false"
 verify = "it HALTs `done`"
 covers = ["MARSHL-REQ-193"]
 after = []

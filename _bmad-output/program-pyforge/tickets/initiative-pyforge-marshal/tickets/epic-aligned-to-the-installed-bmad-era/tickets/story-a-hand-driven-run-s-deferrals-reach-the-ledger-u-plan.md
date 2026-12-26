@@ -14,7 +14,7 @@ baseline_revision: 954216325a
 
 ## Intent
 
-**Problem:** Hand-driven `bmad-build-auto` runs can record deferrals in spec frontmatter, but the deferred-work pipeline does not ingest them — only loop runs are bridged via bmad-loop's `_harvest_spec_deferrals` (FR-611 MARSHL-CAP-38; spec-bmad-611-era-alignment; closes DW-BL011-2).
+**Problem:** Hand-driven `bmad-agent-dev` runs can record deferrals in spec frontmatter, but the deferred-work pipeline does not ingest them — only loop runs are bridged via bmad-loop's `_harvest_spec_deferrals` (FR-611 MARSHL-CAP-38; spec-bmad-611-era-alignment; closes DW-BL011-2).
 
 **Approach:** Extend `scripts/deferred_work_*.py` / `scripts/deferred_work_check.py` intake seam to read spec-frontmatter `deferred:` lists (doctor DW-14-1-1 canary shape, 2026-08-22) into the tracked ledger without human relay. Honor both sources: loop-harvested + hand-driven frontmatter. Deps: none. Does not implement MARSHL-CAP-39 (Story 25.7).
 
@@ -46,7 +46,7 @@ baseline_revision: 954216325a
 
 Status: `done`
 
-**Summary.** Hand-driven `bmad-build-auto` spec-frontmatter `deferred:` lists now reach tracked ledgers via doctor `chain.py` detection (`spec-frontmatter-only-deferral`) and `scripts/deferred_work_intake.py --fix` promotion. `scripts/deferred_work_check.py` restored as a thin CLI over `python -m pyforge.doctor.sources deferred-work`. Loop-run bridge unchanged (bmad-loop `_harvest_spec_deferrals`). **DW-BL011-2** resolved in marshal tracked ledger.
+**Summary.** Hand-driven `bmad-agent-dev` spec-frontmatter `deferred:` lists now reach tracked ledgers via doctor `chain.py` detection (`spec-frontmatter-only-deferral`) and `scripts/deferred_work_intake.py --fix` promotion. `scripts/deferred_work_check.py` restored as a thin CLI over `python -m pyforge.doctor.sources deferred-work`. Loop-run bridge unchanged (bmad-loop `_harvest_spec_deferrals`). **DW-BL011-2** resolved in marshal tracked ledger.
 
 **PR:** old PR 721 — merged with `--merge --admin` (GitHub Actions billing blocker; local tests green). **`maintenance` label applied.**
 
@@ -58,7 +58,7 @@ Status: `done`
 - `python -m pyforge.doctor.sources deferred-work` — zero `spec-frontmatter-only-deferral` / `tier3-only-deferral` findings after fleet `--fix`
 - Scoped spec-surface baseline stamps: `pyforge-doctor/spec-pyforge-doctor`, `pyforge-marshal/spec-regenerable-factory`, `pyforge-marshal/spec-bmad-611-era-alignment`
 
-## Criteria from v6 epics.md (Story 25.6)
+## Criteria (Story 25.6)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-bmad-611-era-alignment CAP-6 (closes DW-BL011-2)
 **Surface:** `scripts/deferred_work_*.py`, `scripts/deferred_work_check.py` intake seam
@@ -67,6 +67,6 @@ Status: `done`
 human relay — loop runs stay covered by bmad-loop's own `_harvest_spec_deferrals` bridge,
 both sources honored, proven by fixture.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-38`. Restored: `MARSHL-CAP-38` from `archive-v6/epics.md` line 4315 (Story 25.6's `**FR/AD:**` line: `spec-bmad-611-era-alignment CAP-6`).
+The entry covers `MARSHL-CAP-38`.

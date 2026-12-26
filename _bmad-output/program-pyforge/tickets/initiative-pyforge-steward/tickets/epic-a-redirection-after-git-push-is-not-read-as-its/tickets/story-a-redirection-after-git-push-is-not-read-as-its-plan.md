@@ -13,7 +13,7 @@ declared_low_risk: false
 surface:
   - '.claude/hooks/pre-shell.py'
   - 'tests/scripts/test_pre_shell_hook.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - .claude/hooks/pre-shell.py
   - docs/governance/guild-roster.json
@@ -94,7 +94,7 @@ Ledger key: `140-1-a-redirection-after-git-push-is-not-read-as-its-remote`.
 - 2026-11-25: session lead, on the independent review (deviation from "land the patch byte for byte", recorded here): the operator's patch loosened the hook beyond the ruling. Its redirection pattern read the bare operators `>&`, `<>`, `<<<` and `<&` as holding their own target, so `git push >& origin <url> main` read `origin` as the remote while bash pushes to `<url>`; a `>|` splits the line at the `|`, leaving `git push >` with no target, so the push was read as one to the default remote; and a quoted word such as `'>x'` was skipped as a redirection though it is a remote name. Each was allowed by the patch and denied on `main`. The fix re-tightens toward `main` and keeps only the ruled loosening: operators are matched longest first and a bare operator takes the next word as its target (`&N` and `&-` alone are self-contained); a redirection whose target is missing makes the push unreadable, which is denied; a word that stood in quotes is never a redirection. Found in passing and fixed (tightening, on `main` too): `-o`, `--push-option`, `--receive-pack` and `--exec` take the next word, so `git push -o origin <url> main` no longer reads `origin` as the remote. Ten cases added; six of them pass a foreign push through the operator's patch and are denied now. End to end against `main`'s hook over 14 commands, the one verdict that moves from deny to allow is `git push 2>&1 origin main`. AC1 exit 0 (594 passed), AC3 exit 0 (17 passed).
 - 2026-11-25: closed. The operator's patch landed with the review's re-tightening and `DW-steward-134-2-1` reads resolved; the `submit_pr.sh` half stays denied by the operator's ruling. The full local `pr-preflight` gates the PR that lands it (branch `hook-push-redirect-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 140.1)
+## Criteria (Story 140.1)
 
 As an agent session that pushes its own branch,
 I want `git push -h 2>&1` and `git push 2>&1 origin HEAD` allowed while a push to a foreign remote stays denied,
@@ -103,7 +103,6 @@ So that a redirection is not mistaken for a remote and a harmless push is not re
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5 (the closed `session_denials` list: a denial refuses the command its reason names and nothing else; realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: a false denial is removed, and a gated safety hook is a silent pass)
 **Surface:** `.claude/hooks/pre-shell.py`, `tests/scripts/test_pre_shell_hook.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-140-1-a-redirection-after-git-push-is-not-read-as-its-remote.md`
 **Given** `DW-steward-134-2-1` reports that the session hook reads a redirection after `git push` (`git push -h 2>&1`, `git push 2>&1 origin HEAD`) as the remote and denies it as an outward push to a foreign remote
 **When** `_parse_git_push_repository` skips each redirection token, and the token after a redirection operator that stands alone, before it reads the remote (the operator's patch, applied by the operator)
 **Then** a redirection after `git push` is no longer read as the remote, and a push to a foreign remote written beside a redirection (`git push 2>&1 https://github.com/someone/else.git main`, `git push > push.log <url> main`) is still denied

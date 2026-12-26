@@ -23,7 +23,7 @@ baseline_revision: 'd4b746bea868a4b74bf6d0903f3867f2adecdd35'
 
 **Always:**
 - **`--reconcile-ledger` requires `--project <slug>`** -- a fleet-wide reconciliation sweep is out of this story's own scope (mirrors Story 5.2's `--run`/`--project` pairing precedent); given without `--project`, refuse before any I/O.
-- **The ledger read reuses `bmad_loop.sprintstatus.load`** -- the SAME parser `adapters/harness_bmadloop.py` already imports for the Tier-3 feed's identical shape (`development_status`-keyed, per-story `status` values) -- never a second, hand-rolled YAML parser. Read against `_bmad-output/projects/<slug>/planning-artifacts/sprint-status-ledger.yaml` (the TRACKED twin, not the gitignored Tier-3 feed `marshal status`'s own AD-5 discipline already refuses to read for its live-state views -- this story is explicitly the ONE place in this package that reads it, diagnostically, never as a trust source for live state).
+- **The ledger read reuses `bmad_loop.sprintstatus.load`** -- the SAME parser `adapters/harness_bmadloop.py` already imports for the Tier-3 feed's identical shape (`development_status`-keyed, per-story `status` values) -- never a second, hand-rolled YAML parser.
 - **Git's own durable-merge evidence reuses `core.promotion.merged_story_keys`** (Story 4.1) over `vcs.commit_subjects(repo_root, "main")` and the project's own composed `merge_subject_template` -- the SAME primitive `marshal deploy promote`/`marshal retire` already trust, never a second detection mechanism.
 - **Both disagreement directions are reported, each named explicitly**: `"done-in-ledger-not-merged"` (a key's ledger status is `done`, absent from git's own merged set) and `"merged-not-done-in-ledger"` (a key IS in git's merged set, but the ledger's own status for it is anything other than `done`, including missing entirely) -- this is the live incident's own exact shape (the converse case) and must not be a lesser-supported afterthought.
 - **Neither source is ever rewritten** (AD-33) -- this command is read-only, diagnostic; fixing a real discrepancy stays a human/`marshal deploy promote`-driven action outside this story's own scope.
@@ -115,18 +115,18 @@ baseline_revision: 'd4b746bea868a4b74bf6d0903f3867f2adecdd35'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `8f8c223767` (2026-08-07, "Merge pull request #286 from rxm7706/marshal/5-4-ledger-vs-git-reconciliation"). Ledger row `5-4-ledger-vs-git-reconciliation-and-the-versioned-status-contract: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/status.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `8f8c223767` (2026-08-07, "Merge pull
+request #286 from rxm7706/marshal/5-4-ledger-vs-git-reconciliation"). Ledger row
+`5-4-ledger-vs-git-reconciliation-and-the-versioned-status-contract: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.4)
+## Criteria (Story 5.4)
 
 As a downstream consumer,
 I want a stable machine-readable status contract that reports disagreements rather than papering over them,
@@ -147,6 +147,6 @@ So that a dashboard can trust it without scraping human output.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-66` (FR-39) and `MARSHL-REQ-67` (FR-40). Restored: `MARSHL-REQ-66` from `archive-v6/epics.md` line 1411 (Story 5.4's `**FR/AD:**` line: `FR-39`); `MARSHL-REQ-67` from `archive-v6/epics.md` line 1411 (Story 5.4's `**FR/AD:**` line: `FR-40`).
+The entry covers `MARSHL-REQ-66` (FR-39) and `MARSHL-REQ-67` (FR-40).

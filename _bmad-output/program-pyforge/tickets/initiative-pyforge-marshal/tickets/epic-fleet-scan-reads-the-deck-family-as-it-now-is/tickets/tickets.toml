@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 132.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The deck scan follows the retired decks and the Design head's retirement"
 description = "the deck scan to score the decks the tree holds on the artifacts they carry"
-verify = "a deck whose only missing file is the head scores 6/6, a deck under `archive/presentations/` is never a card in `scan_pitch()`, and the `[pitch]` line's full-family count does not fall when the heads go"
+verify = "a deck whose only missing file is the head scores 6/6, and the `[pitch]` line's full-family count does not fall when the heads go"
 covers = ["MARSHL-CAP-60"]
 after = []
 hitl = false

@@ -10,14 +10,13 @@ difficulty: 'hard'
 review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
-surface: [".github/workflows/cfe-regression-net.yml", ".github/workflows/pyforge-pip-install.yml", ".github/workflows/marshal-local-recipes-seed-oracle.yml", ".github/workflows/pages.yml", ".github/workflows/sync-pypi-mappings.yml", ".github/actions/sync-pypi-mappings/action.yml", ".scripts/build_steps.sh", "scripts/spec_surface_allowlist.txt", "scripts/cfe_rebuild_guard_check.py", "scripts/mason_cfe_surface_check.py", "scripts/commit_msg_hook.py", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/cfe_surface.py", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py", "src/shared/packages/pyforge-testing-kit/tests/unit/test_cfe_surface.py", "src/shared/packages/pyforge-testing-kit/tests/unit/test_branch_diff_guard.py", "tests/scripts/test_cfe_rebuild_guard_check.py", "tests/scripts/test_mason_cfe_surface_check.py", "tests/scripts/test_commit_msg_hook.py", "tests/scripts/test_recipe_copy_step.py", "tests/scripts/test_cfe_matchers_take_the_kits_surface.py", "tests/scripts/test_spec_surface_allowlist_skill_lines.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py", "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py"]
+surface: [".github/workflows/cfe-regression-net.yml", ".github/workflows/pyforge-pip-install.yml", ".github/workflows/marshal-local-recipes-seed-oracle.yml", ".github/workflows/pages.yml", ".github/workflows/sync-pypi-mappings.yml", ".github/actions/sync-pypi-mappings/action.yml", ".scripts/build_steps.sh", "scripts/spec_surface_allowlist.txt", "scripts/cfe_rebuild_guard_check.py", "scripts/mason_cfe_surface_check.py", "scripts/commit_msg_hook.py", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/cfe_surface.py", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py", "src/shared/packages/pyforge-testing-kit/tests/unit/test_cfe_surface.py", "src/shared/packages/pyforge-testing-kit/tests/unit/test_branch_diff_guard.py", "tests/scripts/test_cfe_rebuild_guard_check.py", "tests/scripts/test_mason_cfe_surface_check.py", "tests/scripts/test_commit_msg_hook.py", "tests/scripts/test_recipe_copy_step.py", "tests/scripts/test_cfe_matchers_take_the_kits_surface.py", "tests/scripts/test_spec_surface_allowlist_skill_lines.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py", "src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-every-skill-is-a-real-folder-under-agents-skills-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-a-guard-names-every-reference-to-a-v6-planning-p-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-steward-s-own-duties-read-the-ticket-tree-plan.md
-  - scripts/v6_planning_path_check.py
+  - scripts/canonical_names_check.py
 warnings: []
 deferred:
   - summary: >-
@@ -90,7 +89,6 @@ lines live in the program store, which this lane does not commit: they are hande
   `sync-pypi-mappings.yml` name the folder in comments only.
 - The four matchers key on `.claude/skills/conda-forge-expert/`, except the kit's (Story 164.9).
 - The recipe copy step excludes `.claude` and `src`, not `.agents`: 27 recipe files sit under `.agents/skills/`.
-- `spec_surface_check.py` reads the v6 `SPEC.md` glob, which the fold emptied; its Then waits on doctor's Story 83.4.
 
 ## Boundaries & Constraints
 
@@ -98,7 +96,7 @@ lines live in the program store, which this lane does not commit: they are hande
 
 **Ask First:** none (the lead decides the store patch).
 
-**Never:** commit a file under `_bmad-output/` but this plan; edit `scripts/v6_planning_path_check.py`, a `SPEC.md`, a
+**Never:** commit a file under `_bmad-output/` but this plan; edit `scripts/canonical_names_check.py`, a the initiative ticket, a
 memlog, a ledger, the spec-surface baseline, the id map or a Dream; change marshal's `dispatch_cfe_commit.py` (Story
 139.21), herald's, scribe's or doctor's lines; push, merge or run `pr-preflight` or `detectors-ci`.
 
@@ -106,7 +104,6 @@ memlog, a ledger, the spec-surface baseline, the id map or a Dream; change marsh
 
 ## Acceptance Criteria
 
-From the v6 epics file (`archive-v6/epics.md`, Story 164.11), unchanged:
 
 **Then** with a fixture commit that changes one file of an estate skill and one of a locked skill, the trigger-map test
 holds that the owning station's job and the conda-forge-expert net fire, and it fails on a planted filter that names
@@ -134,7 +131,7 @@ copies exits 0; the scoped `pr-preflight` on the fixture commit selects the lane
 - `pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_commit_msg_hook.py tests/scripts/test_recipe_copy_step.py -q`; `pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_cfe_rebuild_guard_check.py tests/scripts/test_mason_cfe_surface_check.py -q`.
 - `pixi run --frozen -e pyforge-guild cfe-rebuild-guard-check` and `mason-cfe-surface-check` exit 0.
 - Both halves of steward's suite, the scripts lane, the kit's package half and the two ratchets against the start ids;
-  `lint-types`, `skill-lock-check`, `steward-share-tree-test` exit 0; `v6-planning-path-check` exits 0.
+  `lint-types`, `skill-lock-check`, `steward-share-tree-test` exit 0; `canonical-names-check` exits 0.
 
 ## Result
 
@@ -156,11 +153,6 @@ Built on `v7-w2-steward-g` from `276c76e7f7` (plan commits `c259435cfe`, `2d66e6
   `sync-pypi-mappings.yml` and `build_steps.sh` lose their skill paths in comments; the sync action's default names the
   real folder (Story 164.12's deferral). `pyforge-station-tests.yml` is unchanged (Story 164.9 had done it).
 - The copy step excludes `.agents`. The allowlist gains `.devin/skills/**` and `.agents/skills/**`.
-- `scripts/v6_planning_path_baseline.toml`: ten entries cleared, three added (the three new tests that must name a
-  harness folder: `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`,
-  `tests/scripts/test_cfe_matchers_take_the_kits_surface.py` and
-  `tests/scripts/test_spec_surface_allowlist_skill_lines.py`), seven reasons rewritten (the four "waits on Story
-  164.11" entries and the kit's and allowlist's).
 - The program store is handed back as a patch (below), with the six `WAITING` entries it clears.
 
 **Each Then, with its test (red log).**
@@ -174,12 +166,10 @@ Built on `v7-w2-steward-g` from `276c76e7f7` (plan commits `c259435cfe`, `2d66e6
   `tests/scripts/test_cfe_matchers_take_the_kits_surface.py` (a planted skill folder in a script fails) and each
   script's `test_the_matcher_takes_the_kits_surface_on_the_real_tree` / `test_conventional_subject_cfe_changelog_is_clean`
   (`matchers-red.log`, `commit-hook-without-kit-red.log`).
-- `cfe-rebuild-guard-check`: exits 2 on the tree at start and at the end, on Story 165.11's line (its campaign state
-  is read at the v6 path). With the state read where the fold put it, the check exits 0 at the start commit and at the
-  end (`rg-start.log`, `rg-after.log`); its planted-fixture tests pass, and a retro landed before the move still counts.
-- spec-surface: not checkable here; `scripts/spec_surface_check.py` reads the v6 `SPEC.md` glob, which the fold
-  emptied (doctor's Story 83.4). The allowlist lines are held by
-  `tests/scripts/test_spec_surface_allowlist_skill_lines.py` (`allowlist-lines-red.log`).
+- With the state read where the fold put it, the check exits 0 at the start commit and at the end (`rg-start.log`,
+  `rg-after.log`); its planted-fixture tests pass, and a retro landed before the move still counts.
+- The allowlist lines are held by `tests/scripts/test_spec_surface_allowlist_skill_lines.py`
+  (`allowlist-lines-red.log`).
 - The recipe walker over what the copy step copies exits 0: `tests/scripts/test_recipe_copy_step.py`, which compiles
   `check_recipes_in_correct_dir` from `build_all.py` (`recipe-copy-step-red.log`: `RuntimeError: recipe
   .agents/skills/conda-forge-expert/examples/rust-cli/recipe.yaml in wrong directory`).
@@ -204,7 +194,7 @@ Built on `v7-w2-steward-g` from `276c76e7f7` (plan commits `c259435cfe`, `2d66e6
   rebuild guard's two live-repo tests, Story 165.11); the kit's package half 0 and 0 (210 cases); marshal's
   `test_dispatch_cfe_commit.py` 7 and 4 (three `branch_diff_guard` agreements repaired by the either-path changelog;
   the four left are its mirror, marshal's Story 139.21, named red by the And).
-- `lint-types`, `skill-lock-check`, `steward-share-tree-test`, `mason-cfe-surface-check` and `v6-planning-path-check`
+- `lint-types`, `skill-lock-check`, `steward-share-tree-test`, `mason-cfe-surface-check` and `canonical-names-check`
   exit 0; `cfe-rebuild-guard-check` exits 2 at start and end (Story 165.11). The fix lane's guard
   (`v7-w2-steward-g-fix`, `b2527aa885`), run read-only on this tree, names no file of this Story (only its own four
   team-memory files).
@@ -263,8 +253,6 @@ expects `m.scan` to return no finding. Red against that mutant: 1 failed, 25 pas
 (`b4/mason-retro-mutant-red.log`, an `unsanctioned-cfe-touch` for the old `CHANGELOG.md` and `SKILL.md`); green on the
 script as built: 26 passed.
 
-**S3: the baseline count.** The Result said four keys were added to `scripts/v6_planning_path_baseline.toml`; three
-were, and it now names them.
 
 Bar at the final commit against `dc368b94b6` (failing ids, each read from its exit code): `tests/scripts` in
 `pyforge-ci` 7 and 7; `scripts-lib-test` 8 and 8; the core ratchet 0 and 0 (18 passed); the trigger-map ratchet 7 and
@@ -310,9 +298,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 5. The steward oracle map takes the Story's text in the row of STEWRD-CAP-191 and names `meta/test_skill_path_filters.py`,
    which the build left as text for the lead; it is written at this close.
 
-Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-g`, 17 picks, `5c0ce38c93` (the plan, ready for dev) to
-`6b15efbf45` (the plan's record of the fix), then the lead session's store commit `50057526cf`. The lead session read the
-citation check, the v6 guard and the fold script's repair clean at landing.
+Landed on the wave's branch by cherry-pick: lane `v7-w2-steward-g`, 17 picks, `5c0ce38c93` (the plan, ready for dev)
+to `6b15efbf45` (the plan's record of the fix), then the lead session's store commit `50057526cf`.
 
 Stays open: three deferral entries (the Azure pipelines' walker, the pip-install link entries, the three task
 descriptions; all low); the `WAITING` list of `test_skill_path_filters.py`, which still names doctor Story 83.14, herald
@@ -331,6 +318,6 @@ after scribe Story 44.7 and the lead session's one scoped stamp. No operator-run
   the second; `review_loop_iteration` is 2). Two low deferrals of the review are added; the Result's last part holds the
   reviews, the lead session's decisions and what stays open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-64` (FR-65). Restored on the evidence of `archive-v6/epics.md` line 11872, the archived Story 164.11's `**FR/AD:**` field: spec-pyforge-steward CAP-191 (as amended 2026-12-07); FR-65; works with spec-pyforge-steward CAP-175 (the trigger map), and with `spec-pyfo
+The entry covers `STEWRD-REQ-64` (FR-65).

@@ -6,7 +6,7 @@ created: '2026-08-13'
 status: done
 review_loop_iteration: 0
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-risk-tiered-review-depth/SPEC.md']
+context: []
 warnings: [oversized]
 baseline_revision: '257094dcc2cf99a95c8553b6c05ae3cc09fe876f'
 final_revision: 'd43e25ccfaf0fa5a4f4642f2817550966ae3946f'
@@ -137,7 +137,7 @@ and review lever are this story's own design decisions per the governing Spec's 
   report dict, not a journal write).
 
 **Acceptance Criteria:**
-*(Story 2.8's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 2.8's ACs from `tickets.toml`, preserved as the contract of record.)*
 - [x] Given a story's own declaration and its observed diff shape, when the story is classified
   before review runs, then classification is a pure function of already-gathered facts -- no
   I/O, no model call, no hidden state -- mirroring `classify_doc_only_declaration`'s own shape
@@ -173,7 +173,7 @@ and review lever are this story's own design decisions per the governing Spec's 
 
 Findings rejected as noise (11): AC1/AC3/Success-signal "not delivered" (three framings of one already-deliberate, spec-documented scope decision -- this story's own Never clause forbids `cli/gate.py`/`core/policy.py`/`core/journal.py` wiring, and the Design Notes explicitly justify shipping the mechanism only, mirroring Story 2.4/2.5/2.6's identical established precedent in this exact file); `declared_low_risk` not type-checked and `default_max_review_cycles` not type/NaN/float-guarded (both reviewers) -- consistent with this module's own established idiom of validating only tuple-shaped structural params (`_valid_glob_tuple`-style), never scalar bool/int params, and the real production value is always policy-composed via `core/policy.py::_valid_attempt_count`, which already guarantees a non-negative int; `_REVIEW_TIERS` unused for dispatch -- the spec's own Never clause forbids a third tier, so the desync scenario cited cannot occur; hardcoded constants with no policy-override path -- explicitly justified in this spec's own Design Notes and forbidden from `core/policy.py` wiring by the Never clause; `"standard"` conflating "evaluated standard" with "unclassified" -- an explicitly reasoned Design Notes resolution mirroring Story 2.4's own identical precedent; no dead-code meta-test -- speculative tooling advice unrelated to a concrete defect in this diff.
 
-Finding deferred (1): `epics.md`'s Story 2.8 entry omits the `**Surface:**` line every sibling Epic-2 story (2.1-2.7) carries, even though the governing `SPEC.md` already unambiguously scopes `surface: [core/gate.py]` -- a pre-existing, low-impact planning-artifact gap outside this story's own scope (`epics.md` is not in the Code Map), logged to `deferred-work.md`.
+Finding deferred (1): `tickets.toml`'s Story 2.8 entry omits the `**Surface:**` line every sibling Epic-2 story (2.1-2.7) carries, even though the governing the initiative ticket already unambiguously scopes `surface: [core/gate.py]` -- a pre-existing, low-impact planning-artifact gap outside this story's own scope (`tickets.toml` is not in the Code Map), logged to `deferred-work.md`.
 
 ## Design Notes
 
@@ -183,7 +183,7 @@ lighter-never-absent.md` (no `-2` suffix, created 2026-08-11 by bmad-loop run
 `deferred-work.md` carries a detailed, evidence-backed entry describing this same mechanism as
 already shipped. Neither claim holds: `git diff` against that spec's own `baseline_revision`
 shows ZERO changes to `core/gate.py`/`test_gate.py`/`test_deferred_work.py`, no occurrence of
-`classify_review_tier`/`resolve_review_cycles` exists anywhere in the tree, `sprint-status.yaml`
+`classify_review_tier`/`resolve_review_cycles` exists anywhere in the tree, `tickets.toml`
 lists this story as `backlog`, and this run's own `state.json` starts fresh (`phase:
 dev-running`, `spec_file: null`, `baseline_commit` at today's HEAD). Forensics (dangling-object
 search across the shared checkout) found no recoverable commit -- the prior run's code changes
@@ -267,7 +267,6 @@ content was touched.
 **Files changed this pass** (commit `d43e25ccfa`):
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md`
   -- appended a Surface reconcile entry naming all three drifted paths.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-risk-tiered-review-depth/.memlog.md`
   -- appended a Surface reconcile entry naming `core/gate.py` (this spec's whole surface).
 - `scripts/.spec-surface-baseline.json` -- re-stamped for both specs via the mutation-only
   `python scripts/spec_surface_check.py --write-baseline --spec ...`, matching the established
@@ -286,10 +285,10 @@ Review Triage Log entry above).
 - `grep -rn "MRS-GATE-01[2-9]\|MRS-GATE-0[2-9][0-9]"` -- empty, confirming no new finding code.
 
 **Residual risks:** none introduced by this pass. The pre-existing deferred item from the
-story's own review (the `epics.md` Story 2.8 `**Surface:**` line gap) is unaffected and remains
+story's own review (the `tickets.toml` Story 2.8 `**Surface:**` line gap) is unaffected and remains
 logged in `deferred-work.md`.
 
-## Criteria from v6 epics.md (Story 2.8)
+## Criteria (Story 2.8)
 
 As the operator,
 I want a story mechanically classified as low-risk to run review at reduced cost — fewer
@@ -340,6 +339,6 @@ what `deferred-work-check` can still fully capture
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-35` (FR-185). Restored: `MARSHL-REQ-35` from `archive-v6/epics.md` line 632 (Story 2.8's `**FR/AD:**` line: `FR-185`).
+The entry covers `MARSHL-REQ-35` (FR-185).

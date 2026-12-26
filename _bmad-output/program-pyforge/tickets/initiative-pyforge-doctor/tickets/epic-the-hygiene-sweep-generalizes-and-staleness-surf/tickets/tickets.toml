@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 9.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The five hygiene finding classes get testable definitions"
-description = "each of its five classes — dead test scaffolding, hollow `sprint-status.yaml`, orphan"
-verify = "each of its five classes — dead test scaffolding, hollow `sprint-status.yaml`, orphan"
+description = "each of its five classes — dead test scaffolding, hollow `tickets.toml`, orphan"
+verify = "each of its five classes — dead test scaffolding, hollow `tickets.toml`, orphan"
 covers = []
 after = []
 hitl = false

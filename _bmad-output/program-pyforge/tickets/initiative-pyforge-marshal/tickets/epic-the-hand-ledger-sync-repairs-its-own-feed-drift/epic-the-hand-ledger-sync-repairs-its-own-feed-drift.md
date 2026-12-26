@@ -48,4 +48,3 @@ Minted 2026-09-24 from the station Dream's entry of the same name: doctor 24.2 a
 
 ## Notes
 
-- Converted from v6 `## Epic 54` (ledger key `epic-54`: done).

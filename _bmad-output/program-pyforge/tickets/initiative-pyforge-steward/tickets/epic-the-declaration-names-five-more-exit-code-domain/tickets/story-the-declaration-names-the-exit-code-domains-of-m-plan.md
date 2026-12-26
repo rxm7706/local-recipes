@@ -21,7 +21,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -85,7 +84,7 @@ Ledger key: `142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-s
 
 Independent review by a fresh reviewer running `bmad-review`, given the diff and the stated intent and not the implementer's reasoning. Fourteen findings; all accepted and applied in the same change. For this story: the `steward` domain names the codes steward itself decides, and the notes and the glossary now say that `keys exec` and `deploy nic` return a child's code unchanged and that `ci`, `pages` and `estate` refuse with 3; the meta-test reads tuple and annotated `EXIT_*` assignments (`frames.py` has one); the comment in `cli.py` that still said eight duties is corrected.
 
-## Criteria from v6 epics.md (Story 142.1)
+## Criteria (Story 142.1)
 
 As a maintainer who reads or changes an exit code anywhere in the estate,
 I want the exit codes of the mason, herald, steward, scribe and atlas command lines declared beside the five already declared, by name and number,
@@ -94,13 +93,12 @@ So that what `3` or `70` means on each surface is read from one place, and a num
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-184 (amended 2026-11-26: ten domains; a station with no verdict module is held to its domain by a test); FR-58 ← STEWRD-CAP-184 (amended); works with spec-pyforge-core:CORE-CAP-3 (no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a declaration of numbers the code already uses; no behaviour changes)
 **Surface:** `docs/governance/guild-roster.json`, `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py`, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py`, `tests/scripts/test_exit_code_domains_are_declared.py`, `docs/reference/judgement-vocabulary.md`, `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py`
-**Spec:** `planning-artifacts/specs/spec-142-1-the-declaration-names-the-exit-code-domains-of-mason-herald-steward-scribe-and-atlas.md`
 **Given** five command lines spell their exit codes in their own modules and contracts, `3` means four different things across the fleet, and Epic 137 left these five undeclared
 **When** `guild-roster.json` and `pyforge.core.exit_domains` gain the domains `mason`, `herald`, `steward`, `scribe` and `atlas`, and the glossary page gains their rows
 **Then** ten domains are declared by member name and number, the live-tree test still fails when the Python table and the JSON key differ, `test_exit_code_domains_are_declared.py` fails when the glossary's row for any of the ten differs from the declaration, and steward's meta-test fails when a dispatcher constant, the documented exit set, or any `EXIT_*` constant in the package falls outside the `steward` domain
 **And** no exit number on any surface changes, and `interfaces.py` no longer lists eight duties
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-57` (FR-58). Restored on the evidence of `archive-v6/epics.md` line 10588, the archived Story 142.1's `**FR/AD:**` field: spec-pyforge-steward:CAP-184 (amended 2026-11-26: ten domains; a station with no verdict module is held to its domain by a test); FR-58 ← C
+The entry covers `STEWRD-REQ-57` (FR-58).

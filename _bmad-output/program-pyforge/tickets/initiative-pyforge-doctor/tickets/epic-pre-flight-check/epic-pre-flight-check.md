@@ -38,4 +38,3 @@ Stand up the `pyforge-doctor` package, freeze its `Finding`/`Source`/`DoctorRepo
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

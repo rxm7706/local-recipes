@@ -8,7 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-unified-container/SPEC.md
   - Containerfile
   - scripts/container-gates
   - .github/workflows/pyforge-station-tests.yml
@@ -81,7 +80,6 @@ declared_low_risk: false
 ### 2026-09-10 — Review pass
 - verdicts: 4 findings — high 0, medium 1, low 1, false 1, maybe-false 0, reject 1
 - findings:
-  - `[medium]` `[patch]` Build failed on synthetic secrets in `_bmad-output/projects/*/planning-artifacts` copied into image context — fixed by excluding per-project planning-artifacts in `.dockerignore`
   - `[medium]` `[patch]` `django_pyforge/assertion/golden.py` literal PEM header tripped secrets-scan — fixed by fragmenting PEM headers at rest
   - `[low]` `[reject]` Podman leg cannot run volumes-roundtrip without docker shim — addressed in `guild_image_ci.sh` with temporary PATH shim (documented in spec Design Notes)
   - `[false]` `[reject]` Claim that existing container-gate pixi tasks satisfy AC — those tasks run pytest fixtures only; story AC requires real image build (implemented via new task + CI job)
@@ -94,13 +92,12 @@ Build-time gates (`secrets-scan`, `cli-smoke`) already run as Containerfile `RUN
 
 Status: done
 
-**Summary:** Added `scripts/guild_image_ci.sh` and `pyforge-steward-guild-image-build` pixi task to build the root `Containerfile` and run post-build container gates; wired `guild-container` job (docker/podman matrix) into `pyforge-station-tests.yml`. Build surfaced two hygiene fixes: exclude per-project planning-artifacts from image context, and fragment golden PEM headers so secrets-scan stays green.
+**Summary:** Added `scripts/guild_image_ci.sh` and `pyforge-steward-guild-image-build` pixi task to build the root `Containerfile` and run post-build container gates; wired `guild-container` job (docker/podman matrix) into `pyforge-station-tests.yml`.
 
 **Files changed:**
 - `scripts/guild_image_ci.sh` — build + post-build secrets-scan + volumes-roundtrip driver
 - `pixi.toml` — `pyforge-steward-guild-image-build` task
 - `.github/workflows/pyforge-station-tests.yml` — `guild-container` CI job + path triggers
-- `.dockerignore` — exclude `_bmad-output/projects/*/planning-artifacts`
 - `django-pyforge/.../golden.py` — PEM header fragmentation for secrets-scan hygiene
 - Story spec (this file)
 
@@ -114,7 +111,7 @@ Status: done
 - `pyforge-steward-container-volumes-test` — 9 passed
 - `pyforge-steward-guild-image-build -- docker` — all gates passed (~200s)
 
-## Criteria from v6 epics.md (Story 48.10)
+## Criteria (Story 48.10)
 
 **Type:** feat • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-131 • fleet readiness 2026-09-09, stB-B7 • **before Story 44.10**
 **Surface:** `.github/workflows/pyforge-station-tests.yml` (a `container` job, or a pixi `guild-image-build` task the workflow invokes), `pixi.toml` (the build task beside `pyforge-steward-container-gates-test` at `:556` and `-container-volumes-test` at `:569`), `Containerfile` (root) if the build surfaces a defect

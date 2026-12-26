@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-the-pages-artifact-builds-for-the-host-that-depl-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-docs-site-deploys-to-a-second-host-from-the/tickets/story-how-to-deploy-the-docs-site-to-github-enterprise-plan.md
@@ -67,7 +66,7 @@ how-to step go.
   deploy, verify the origin.
 - **Ordering.** Steward Story 102.5 removes the "Resolve Pages host env" step and feeds `SITE_URL` from the
   `configure-pages` outputs. Deleting `export_pages_host_env.py` while that step still runs it would break the deploy,
-  so this story's PR opens after 102.5 is `done` on `main`; the dependency is named here and in `epics.md`, never as a
+  so this story's PR opens after 102.5 is `done` on `main`; the dependency is named here and in `tickets.toml`, never as a
   `blocked` row.
 
 Ledger key: `42-3-the-second-host-needs-no-flag`.
@@ -105,7 +104,7 @@ Type / Effort / Deps: feature / S / steward 102.5 (drops the host-env workflow s
   is regenerated and names no `pages_second_host`.
 - **AC5 — No tracked reference outside the record.** `git grep -l pages_second_host -- . ':!_bmad-output' ':!docs/dreams'
   ':!archive' ':!scripts/.spec-surface-baseline.json'` prints nothing: code, tests, configuration, workflows, the
-  how-to and the flag inventory are clean; the planning record (`SPEC.md`, the memlog, the story specs, the PRD, the
+  how-to and the flag inventory are clean; the planning record (the initiative ticket, the memlog, the story specs, the PRD, the
   epics) and the Dream keep the history.
 - **AC6 — The how-to.** `grep -c "pages_second_host\|export_pages_host_env" docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`
   prints 0; the page still has the Settings → Pages → GitHub Actions step, the mirror step, the deploy step and the
@@ -134,7 +133,7 @@ Type / Effort / Deps: feature / S / steward 102.5 (drops the host-env workflow s
   second artifact (AD-21).
 - Do not leave a dead flag key in `flags.json` or an overlay "for safety"; Q4 says the owning station removes it.
 - Do not change `combine_pages_host`'s normalization (the trailing-slash and duplicate-path rules Story 31.1 tested).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -160,7 +159,7 @@ Type / Effort / Deps: feature / S / steward 102.5 (drops the host-env workflow s
 - Ledger key: `42-3-the-second-host-needs-no-flag`.
 - Ledger status at mint: `backlog`.
 - Deps: steward Story 102.5 `done` on `main` before this story's PR opens (the step it removes runs the file this story
-  deletes). Named here and in `epics.md`, never as a `blocked` row; the operator flips a `blocked` key, not a session.
+  deletes). Named here and in `tickets.toml`, never as a `blocked` row; the operator flips a `blocked` key, not a session.
   `marshal factory dispatch` stamps `baseline_revision` with the launch commit.
 - Surface: `marshal-policy.toml` `[epic_surfaces]."42"`.
 - Flag: none — `flag-exempt: flag-infrastructure` (`spec-feature-flag-governance` Q2); retires
@@ -213,7 +212,7 @@ files finds nothing; `pyforge-herald-test` and `flag-gate-check` are green
 - **The release zip** for the air-gapped host (the same artifact as a release asset): steward Epic 102.
 - **`spec-31-1`, `spec-31-2` and `spec-31-3`** keep the flag's history as the record of HERALD-CAP-56 as built; they are not
   rewritten.
-- **`SPEC.md`'s HERALD-CAP-56 text** still names the flag; HERALD-CAP-60 amends it on the memlog, and the Spec is re-derived by
+- **the initiative ticket's HERALD-CAP-56 text** still names the flag; HERALD-CAP-60 amends it on the memlog, and the Spec is re-derived by
   script, never hand-edited.
 
 ## Spec Change Log
@@ -227,7 +226,7 @@ files finds nothing; `pyforge-herald-test` and `flag-gate-check` are green
     imports a module of that name, so `docsite/tools/pages_second_host.py` is now `docsite/tools/pages_site_url.py`
     (same functions: `combine_pages_host`, `public_site_url`, `site_origin`, `resolve_build_site_url` without
     `apply_second_host`, `resolve_from_process_environment` reading the two variables only). The test file keeps its
-    name and spells the retired key in pieces. The Surface line in `epics.md` names the new path.
+    name and spells the retired key in pieces. The Surface line in `tickets.toml` names the new path.
   - **The first flag retirement needed the gate to know about retirements.** With the key gone, `flag-gate-check`
     redded the `done` 31.1 spec (key not in the tree, its deleted test missing), and the regenerated inventory kept
     printing the key from 31.1's flag block (AC4, AC5). This spec now carries `retires-flag:
@@ -285,7 +284,7 @@ files finds nothing; `pyforge-herald-test` and `flag-gate-check` are green
   now lists `src/platform/tests/test_openfeature_file_flags.py` and
   `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, the tree-wide flag pins 42.1 and this story edited;
   atlas's Epic 30 surface lists them too (30.2's key).
-- 2026-11-01 (EGM fleet audit, marshal Story 113.7; append-only, no AC body edited, no status moved): `epics.md`
+- 2026-11-01 (EGM fleet audit, marshal Story 113.7; append-only, no AC body edited, no status moved): `tickets.toml`
   Story 42.3's Then and And lines gain dated in-place notes, as its Surface line: `docs-site/scripts/pages.mts` now
   does what `pages_second_host.py` (renamed `pages_site_url.py`, retired with `docsite/` by Story 43.7) did, and the
   absence check is scoped by inclusion, `git grep -l pages_second_host -- src scripts docs-site .github docs/how-to
@@ -294,7 +293,7 @@ files finds nothing; `pyforge-herald-test` and `flag-gate-check` are green
   record. EGM audit HER-D-R5 and HER-D-C4 (clusters HER-K2, HER-K7), residue
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 42.3)
+## Criteria (Story 42.3)
 
 As the maintainer of the enterprise copy of this repository,
 I want the Pages build to take its site URL and base path from `actions/configure-pages` on every host with nothing to
@@ -302,16 +301,7 @@ flip,
 So that the air-gapped host runs the same workflow as the public one and the flag, its reader and its how-to step
 can go.
 
-**Type:** feature • **Effort:** S • **Deps:** steward 102.5 (drops the host-env workflow step and feeds `SITE_URL` from `configure-pages` outputs) • **FR/AD:** spec-pyforge-herald HERALD-CAP-60 (FR-12.3, amending FR-10.5 / HERALD-CAP-56), on AD-21
-**Flag:** none — `flag-exempt: flag-infrastructure` (`spec-feature-flag-governance` Q2): the story retires a flag
-**Surface:** `docs-site/scripts/pages.mts` (amended 2026-10-15 in place: herald Story 43.7 retired `docsite/`; `pages.mts` now does what the mint-time `docsite/tools/pages_site_url.py`, unconditional and renamed from `pages_second_host.py` so nothing named the retired key, and its importer `docsite/tools/assemble_pages.py` did here: the site URL from `configure-pages` with no flag), `docsite/tools/export_pages_host_env.py` (deleted), `src/shared/packages/pyforge-herald/src/pyforge/herald/pages_host.py` (deleted or emptied of the flag reader), their tests, `src/platform/config/flags.json` and `flag-overlays.json` (the key removed), `docs/governance/flag-inventory/pyforge-herald.md`, `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md` (step 4 removed)
-**Spec:** `planning-artifacts/specs/spec-42-3-the-second-host-needs-no-flag.md`
-**Given** HERALD-CAP-56's build reads `PAGES_HOST_BASE_URL` and `PAGES_HOST_BASE_PATH` only when `pyforge.herald.pages_second_host` is on, through `export_pages_host_env.py` run from the Guild env, and the how-to tells the enterprise copy to flip the flag in `flags.json`
-**When** steward Story 102.5 has removed the host-env step and this story lands
-**Then** `pages_second_host.py` combines the two `configure-pages` values into `SITE_URL` whenever both are set and falls back to the public github.io URL otherwise, with no flag read; `pages_host.py`'s flag reader, `export_pages_host_env.py` and the `pyforge.herald.pages_second_host` key in `flags.json` and `flag-overlays.json` are gone and the flag inventory regenerates; the how-to has no flag step (amended 2026-11-01 in place, as its Surface line: `docs-site/scripts/pages.mts` combines the two `configure-pages` values into `SITE_URL` with no flag read; the mint-time `pages_second_host.py` was renamed `pages_site_url.py` and then retired with `docsite/` by herald Story 43.7; EGM audit HER-D-R5, HER-D-C4)
-**And** `pages-check` with `PAGES_HOST_BASE_URL=https://pages.ghe.example PAGES_HOST_BASE_PATH=/org/local-recipes` builds every href under that base and HERALD-CAP-56's origin check still passes; `grep -rn pages_second_host` over tracked files finds nothing; `pyforge-herald-test` and `flag-gate-check` are green (amended 2026-11-01 in place, as its Surface line: the absence check is scoped by inclusion, `git grep -l pages_second_host -- src scripts docs-site .github docs/how-to docs/governance/flag-inventory pixi.toml ':(exclude)src/shared/packages/pyforge-herald/tests/meta/test_pages_site_url.py' ':(exclude)scripts/.spec-surface-baseline.json'` exits 1, verified at `03a7aff5d9`; the planning record and the Dream keep the flag's history by design, and spec-42-3 AC5 stays the dated record; EGM audit HER-D-R5, HER-D-C4)
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-47` (FR-12.3). Restored on the evidence of `archive-v6/epics.md` line 2002, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-60 (FR-12.3, amending FR-10.5 / CAP-56), on AD-21
+The entry covers `HERALD-REQ-47` (FR-12.3).

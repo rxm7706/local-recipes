@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py
@@ -63,7 +62,7 @@ Type / Effort / Deps: fix / XS / —.
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-23 (recipe lifecycle machinery): its success line is "the skill's
-  own meta-test suite is green". No CAP is minted, no FR moves, and no `SPEC.md` text changes.
+  own meta-test suite is green". No CAP is minted, no FR moves, and no the initiative ticket text changes.
 - **Cross-station.** `pyforge-doctor:DOCTOR-CAP-89` (Story 45.1) built the probe this test now stubs. No doctor file changes;
   a one-line follow-up note sits on `spec-pyforge-doctor`'s memlog.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` FTFLAG-CAP-1, Q1).
@@ -173,7 +172,7 @@ Run 2026-10-14 in the landing worktree on `22e5c19c28`, every verdict read from 
 - 2026-10-14: minted at `done` from the station Dream's 2026-10-14 entry, with the fix (CFE v8.100.4). Fix under
   MASON-CAP-23; no CAP, no FR, no flag.
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 As a maintainer whose PR runs the CFE regression lane,
 I want the fleet-picture ATTENTION test to stub every probe `main()` calls,
@@ -184,7 +183,6 @@ flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1 + Rule 2
 **Surface:** `.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py` and the CFE version
 carriers (`.claude/skills/conda-forge-expert/{CHANGELOG.md,SKILL.md,MANIFEST.yaml,config/skill-config.yaml}`), all in
 one `retro(cfe): …` commit.
-**Spec:** `planning-artifacts/specs/spec-31-1-the-fleet-picture-attention-test-stubs-the-ci-pause-probe.md`
 **Given** `main()` calls `ci_pause_drift_findings()` between the dream-chain and sibling-dreams probes and appends
 `could not check CI pauses` when it raises, and the test's `_PROBES` tuple does not list it, so all three tests fail on
 clean `main`

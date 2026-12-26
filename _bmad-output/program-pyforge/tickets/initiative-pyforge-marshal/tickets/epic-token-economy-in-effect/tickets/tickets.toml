@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 33.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -23,18 +23,6 @@ after = ["33.1"]
 hitl = false
 risk = "low"
 v6_key = "33-2-the-layers-are-enabled-on-factory-dispatch"
-
-[[entry]]
-id = 3
-type = "story"
-title = "The layers are enabled on `factory spin`, or spin is declared a two-layer engine"
-description = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
-verify = "either the wire layer acts on spin and the Dream's five-layer matrix is corrected, or the attempt is recorded as unavailable with its reason and spin is declared a two-layer engine on the record — output and structure-graph only, with the drain routed to `factory dispatch` whenever cost is the objective"
-covers = []
-after = ["33.2"]
-hitl = false
-risk = "low"
-v6_key = "33-3-the-layers-are-enabled-on-factory-spin-or-spin-is-declared-a-two-layer-engine"
 
 [[entry]]
 id = 4

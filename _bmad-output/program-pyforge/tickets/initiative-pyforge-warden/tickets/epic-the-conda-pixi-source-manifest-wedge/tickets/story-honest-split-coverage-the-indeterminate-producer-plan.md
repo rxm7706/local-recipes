@@ -8,12 +8,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-2-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript db3290ed-e363-4de4-92c1-d4ab7d5411de.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript db3290ed-e363-4de4-92c1-d4ab7d5411de.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -75,7 +74,7 @@ warnings: [oversized]
 - [ ] `tests/unit/test_report.py` -- unit-test the `hygiene_applicable` coverage override, independent of the CLI.
 - [ ] `tests/conformance/test_scan_harness.py` -- the 4 new/verified tests described in the Code Map.
 
-**Acceptance Criteria** *(from `epics.md`, preserved verbatim)*:
+**Acceptance Criteria** *(from `tickets.toml`, preserved verbatim)*:
 
 **Given** a manifest where some deps resolve and some don't, **When** reported, **Then** coverage is **split** into hygiene vs vulnerability dimensions (FR15) and a partial result renders a **coverage-qualified verdict governed by the FR20 lattice** (partial vuln coverage ⇒ `indeterminate`, non-zero), never bare "clean" — the retired "clean at N%" phrasing is outlawed by FR16. **And** the coverage marks `direct-only` vs `locked-closure` (a loose manifest lists direct deps only; transitive vulns invisible without a lockfile).
 
@@ -126,7 +125,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `2-4-honest-split-coverage-the-indeterminate-producer: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.4)
+## Criteria (Story 2.4)
 
 As a **conda/pixi maintainer**,
 I want a truthful verdict that never claims "clean" for deps it couldn't assess,
@@ -140,8 +139,8 @@ So that a green check is trustworthy.
 
 **Given** a manifest-only repo with **no adjacent Python source** (the fleet's majority shape — feedstocks), **When** the hygiene axis runs, **Then** hygiene coverage is honestly **`not-applicable`/skipped, the reduced scope recorded — never a 100%-DEP002 noise wall** — matching Kedro FR-16's already-specced semantics for this schema's second producer. *(Added 2026-07-12 per readiness Major 3.)*
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-6` (FR-6), `WARDEN-REQ-13` (FR-13), `WARDEN-REQ-15` (FR-15) and `WARDEN-REQ-16` (FR-16). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-6` (FR-6), `WARDEN-REQ-13` (FR-13), `WARDEN-REQ-15` (FR-15) and `WARDEN-REQ-16` (FR-16).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-3` and `WARDEN-CAP-4`. Restored: `WARDEN-CAP-3` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-6`, `WARDEN-REQ-15`, `WARDEN-REQ-16`, whose line's arrow names `WARDEN-CAP-3`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 2; `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-13`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 2.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-3` and `WARDEN-CAP-4`.

@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -15,7 +14,7 @@ deferred: []
 
 ## Intent
 
-**Problem:** Governance documents cannot go stale silently (contract recovered from epics.md Intent + ACs).
+**Problem:** Governance documents cannot go stale silently (contract recovered from tickets.toml Intent + ACs).
 
 **Approach:** `scripts/governance_currency_check.py` (net-new), `pixi.toml` (`[feature.local-recipes.tasks.governance-currency]`). *(Corrected during implementation: the `SCRIPTS`-list meta-test governs the CFE skill's own `.claude/skills/conda-forge-expert/scripts/`, not repo-root `scripts/`, so a repo-root detector needs no entry there — `scripts/detectors.py` discovers it from the filesystem via its `DETECTOR = {"scope": "repo"}` declaration.)*
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: feature / M / S-32.1.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: feature / M / S-32.1.
 
 ## Source
 
-Contract recovered from `epics.md` Story 32.6 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 32.6 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 32.6 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 32.6)
+## Criteria (Story 32.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-32.1 • **FR/AD:** spec-fleet-consistency-standard CAP-6
 **Surface:** `scripts/governance_currency_check.py` (net-new), `pixi.toml` (`[feature.local-recipes.tasks.governance-currency]`). *(Corrected during implementation: the `SCRIPTS`-list meta-test governs the CFE skill's own `.claude/skills/conda-forge-expert/scripts/`, not repo-root `scripts/`, so a repo-root detector needs no entry there — `scripts/detectors.py` discovers it from the filesystem via its `DETECTOR = {"scope": "repo"}` declaration.)*

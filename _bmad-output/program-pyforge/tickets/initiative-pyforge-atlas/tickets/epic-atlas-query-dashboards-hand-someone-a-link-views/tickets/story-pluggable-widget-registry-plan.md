@@ -301,7 +301,7 @@ missing domain-wrapper type) mirrors `get_view`'s identical Story 14.1 pattern �
 — the known bmad-loop stuck-orchestrator-baseline bug (orchestrator bookkeeping drifted while
 this worktree's dev session was still running, silently rewinding the branch after pass 1's
 commit landed). The spec file survived (it lives outside git, behind the shared
-`implementation-artifacts` symlink), so `bmad-dev-auto` routed a `status: done` spec straight
+`implementation-artifacts` symlink), so `bmad-agent-dev` routed a `status: done` spec straight
 to a fresh review pass per its normal routing rules — but the working tree itself had lost all
 of Story 14.1 and 14.2's code. Recovered losslessly via a fast-forward merge from the
 orchestrator's own `attempt-preserve/20260814-202328-e168-01027a26` safety-net branch (`git
@@ -309,7 +309,7 @@ merge --ff-only`, confirmed a clean fast-forward with `git merge-base --is-ances
 merging) before constructing this pass's diff. No data was lost; both commits (Story 14.1's
 merge and Story 14.2's implementation) are intact on the branch as of `final_revision` below.
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 **Effort:** S • **Deps:** S-14.1 • **Status:** done
 **Given** the view catalog **When** a view declares its query plus a widget-type NAME
@@ -319,6 +319,6 @@ edits to existing view definitions; the seed set derives from a survey of the 11
 CLIs' query shapes (spec open question 1), not the source dream's
 Tabulator/Perspective/PGWalker catalog.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-46`. Restored on the evidence of `archive-v6/epics.md` line 1540: Story 13.2 heading names CAP-3 of `spec-atlas-query-dashboards` (= ATLAS-CAP-46).
+The entry covers `ATLAS-CAP-46`.

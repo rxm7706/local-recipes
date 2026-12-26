@@ -10,7 +10,7 @@ spec: spec-pyforge-mason
 surface:
   - .claude/skills/pyforge-mason/**
   - src/shared/packages/pyforge-mason/tests/**
-  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-sample-s-skill-findings-reach-mason-s-skill/tickets/story-mason-s-skill-shows-the-environment-and-the-cred-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -59,7 +59,7 @@ Ledger key: `49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-co
 
 - **Minor.** The `-e pyforge-mason` choice was not recorded, and the title lost its apostrophes. Both fixed (Spec Change Log above; frontmatter title).
 
-## Criteria from v6 epics.md (Story 49.1)
+## Criteria (Story 49.1)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S40, S59 fixed,
@@ -68,7 +68,6 @@ So that the text and the code say what is true.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-mason/**`, `src/shared/packages/pyforge-mason/tests/**`
-**Spec:** `planning-artifacts/specs/spec-49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line.md`
 **Given** the Quick Start runs bare `pyforge mason`, nothing names the credentials `ship` and `submit` need, and the skill test checks only that a provenance line is in range
 **When** the Quick Start runs through `pixi run -e pyforge-guild`, a [MANUAL] note names the credentials, and the test checks each export name at its line
 **Then** mason's suites pass

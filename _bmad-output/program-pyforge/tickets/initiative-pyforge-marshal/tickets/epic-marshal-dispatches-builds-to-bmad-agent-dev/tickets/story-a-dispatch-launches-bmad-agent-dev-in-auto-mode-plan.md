@@ -35,7 +35,7 @@ Move marshal's dispatch to the skill BMAD v7.3.0 builds with, by the operator's 
 | --- | --- | --- | --- |
 | MARSHL-CAP-313 — launch text | `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py:102` `_BUILD_LAUNCH = "bmad-agent-dev in auto mode (--set workflow.interactive=false)"` | read | pass |
 | MARSHL-CAP-313 — ticket + story dispatch | `harness_bmadbuild.py` emits `_BUILD_LAUNCH` for both a story spec and a ticket | `pyforge-marshal-test` | 14055 passed |
-| MARSHL-REQ-266 — live callers | `cli/dispatch.py:2,275,3770`, `cli/watch.py:47` `_DISPATCH_PATTERN = "bmad-agent-dev"` | `rg bmad-build-auto src` → only history gloss + `_HARNESS_DONE_MARKERS` recognition (`core/dispatch_supervisor_finalize.py:29`) | pass |
+| MARSHL-REQ-266 — live callers | `cli/dispatch.py:2,275,3770`, `cli/watch.py:47` `_DISPATCH_PATTERN = "bmad-agent-dev"` | `rg bmad-agent-dev src` → only history gloss + `_HARNESS_DONE_MARKERS` recognition (`core/dispatch_supervisor_finalize.py:29`) | pass |
 | MARSHL-CAP-313 — readiness standard | `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py:87` names `bmad-agent-dev`'s factory contract; v7.3.0 ships no plan template | read | pass |
 | MARSHL-CAP-313 — retrieval override | `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py:59` names `_bmad/custom/bmad-agent-dev.toml` as the override that reads the fallback mode | read | pass |
 | MARSHL-REQ-266 — status from a result file | `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py:284` | `pytest src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py` | pass (run by the reviewer of 2026-12-23 with six other marshal files: 367 passed) |

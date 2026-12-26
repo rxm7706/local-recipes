@@ -265,11 +265,10 @@ a way that breaks a uniform regex, HALT with blocking condition
   Confirm the new script files are actually `git add`-able / tracked before
   considering the story done — this test will catch it if not, but verify
   proactively too.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-machine-checked-recipe-knowledge/SPEC.md`
-  — the governing SPEC.md (MASON-CAP-21). Its `open_questions` entry
+  — the governing the initiative ticket (MASON-CAP-21). Its `open_questions` entry
   ("Catalog file home: `.claude/skills/conda-forge-expert/config/` vs
   `data/` — decide at 7.1 (it is derived+tracked, so config-side).") is
-  RESOLVED by this spec: `config/`. No SPEC.md edit needed by this story —
+  RESOLVED by this spec: `config/`. No the initiative ticket edit needed by this story —
   the resolution is recorded here in the Design Notes below for traceability.
 
 ## Tasks & Acceptance
@@ -427,7 +426,7 @@ not the whole SKILL.md file) is the traceable "what was this derived from"
 anchor instead, and doubles as the natural drift signal Story 7.2's CI gate
 can build on.
 
-**Why config/, not data/.** `SPEC.md`'s own open question resolves this:
+**Why config/, not data/.** the initiative ticket's own open question resolves this:
 the catalog is a derived-but-tracked artifact (git-committed, reviewed like
 code), not mutable runtime state — `.claude/data/conda-forge-expert/` is
 gitignored (cf_atlas.db, caches). `config/` already holds
@@ -471,7 +470,7 @@ character.
 
 **Residual risks:** None blocking. The 4 deferred findings (signature-token specificity, the colon-only fence-inclusion heuristic, `enforced_by`'s no-drift-warning brittleness, no `schema_version` field) are real but judgment-heavy quality observations that don't violate any stated AC — flagged for whoever picks up Story 7.2 (the CI drift/lint gate that will actually consume this catalog) to revisit if signature/pointer quality turns out to matter in practice.
 
-## Criteria from v6 epics.md (Story 7.1)
+## Criteria (Story 7.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-machine-checked-recipe-knowledge CAP-1
 **Given** SKILL.md's G-corpus **Then** `failure-catalog.yaml` regenerates deterministically —

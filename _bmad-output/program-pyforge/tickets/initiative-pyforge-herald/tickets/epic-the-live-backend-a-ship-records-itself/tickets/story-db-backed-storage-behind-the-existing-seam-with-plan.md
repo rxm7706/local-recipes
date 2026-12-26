@@ -19,7 +19,7 @@ final_revision: 'bac539f44a87f01c89c1325de68e4476791d318b'
 **Problem:** Herald's three storage modules (`progress.py`, `claims.py`, `notices.py`) each
 persist to a local JSON file (`.herald/progress.json`, `.herald/claims.json`,
 `.herald/notices-index.json`), serialized only by Story 13.1's per-file `fcntl`/`msvcrt`
-advisory lock. Epic 13's Spec (LB-1) and `epics.md`'s own Story 13.3 AC require replacing
+advisory lock. Epic 13's Spec (LB-1) and `tickets.toml`'s own Story 13.3 AC require replacing
 these three file stores with a real database carrying the same schemas, with migrations,
 behind the existing pure-function seam — unblocked by Story 13.2's recorded decision.
 
@@ -384,7 +384,7 @@ primitive for progress/claims/notices — this is the epic's own named alternati
 second mechanism layered on top. `state.py` keeps `locking.py` unchanged since it is out of
 Surface.
 
-**Why one shared `.herald/herald.db`, not three files:** `epics.md`'s own AC says "the
+**Why one shared `.herald/herald.db`, not three files:** `tickets.toml`'s own AC says "the
 database" (singular) carries all three schemas — matches the epic's Technical Decision framing
 ("one real database... [vs] per-document lock"). Each module's `DEFAULT_*_PATH` constant is
 redefined to `db.DEFAULT_DB_PATH` rather than removed, so every existing call site
@@ -893,7 +893,7 @@ inherited; all four survived on verified premises.
   write paths, but it means a caller's own programming error inside a read block now surfaces as
   `HeraldError` rather than its native type.
 
-## Criteria from v6 epics.md (Story 13.3)
+## Criteria (Story 13.3)
 
 **Type:** feature • **Effort:** L • **Deps:** S-13.2 • **FR/AD:** LB-1
 **Surface:** `src/pyforge/herald/{progress,claims,notices}.py`, new storage module, migrations
@@ -902,6 +902,6 @@ Progress/Claims/Notice schemas behind the existing pure function seam — CLI/we
 unchanged in shape, notices' git-tracked markdown stays the durable copy, **and migrations
 ship with it** (LB-1's clause an earlier draft dropped).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-37`. Restored on the evidence of `archive-v6/epics.md` line 330, the archived Story's `**FR/AD:**` field, which reads: LB-1. `spec-herald-moments-2-4-live-backend` LB-1 is `HERALD-CAP-37` (`provenance` in `docs/foundry/capability-id-map.yaml`).
+The entry covers `HERALD-CAP-37`.

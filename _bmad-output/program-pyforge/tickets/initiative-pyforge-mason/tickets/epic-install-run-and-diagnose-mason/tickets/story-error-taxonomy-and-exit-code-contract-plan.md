@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - '{project-root}/_bmad-output/implementation-artifacts/epic-1-context.md'
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md'
 warnings: ['oversized']
 ---
 
@@ -41,7 +40,7 @@ bare `Exception` catch, since it's a subclass). Unanticipated exceptions still p
 traceback to stderr, now returning `EXIT_FAILED` (1). `errors.py`/`exit_codes.py` hold no
 behaviour beyond the taxonomy/constants (AD-1: shared shapes, no behaviour).
 
-**Block If:** none identified — epics.md's Story 1.3 AC plus AD-7 fully specify this work.
+**Block If:** none identified — tickets.toml's Story 1.3 AC plus AD-7 fully specify this work.
 
 **Never:** Add concrete `MasonError` subclasses or raise sites for `cfe:unresolved` /
 `ship:credential-missing` / `engine:absent` — those belong to the stories that implement CFE
@@ -121,8 +120,7 @@ through `render.py` — that's Story 1.4.
   - `[low]` `[patch]` `test_mason_error_during_dispatch_prints_message_and_returns_exit_failed`'s
     name implied it exercised noun/verb dispatch, which doesn't exist yet this story (it
     monkeypatches `build_parser`, the same pattern as the `KeyboardInterrupt`/`RuntimeError`
-    tests). Renamed to `test_mason_error_raised_in_main_prints_message_and_returns_exit_failed`
-    and clarified the docstring.
+    tests).
 
 **Deferred findings (2 — pre-existing, not caused by this story, logged to
 `{implementation_artifacts}/deferred-work.md`):** `cli.py`'s stderr writes (old and new) are
@@ -243,7 +241,7 @@ EX_SOFTWARE-derived `EXIT_INTERNAL = 70`, which predates and contradicts AD-7/FR
 - frontmatter `status` `in-review` → `done` (ledger row `1-3-error-taxonomy-and-exit-code-contract: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.3)
+## Criteria (Story 1.3)
 
 As a **user scripting against Mason**,
 I want **stable exit codes and typed errors**,
@@ -273,6 +271,6 @@ error, `3` CFE unavailable, `130` interrupt
 
 *Effort: S. Realizes FR-32, FR-33, NFR-14; AD-7.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-32` (FR-32) and `MASON-REQ-33` (FR-33).

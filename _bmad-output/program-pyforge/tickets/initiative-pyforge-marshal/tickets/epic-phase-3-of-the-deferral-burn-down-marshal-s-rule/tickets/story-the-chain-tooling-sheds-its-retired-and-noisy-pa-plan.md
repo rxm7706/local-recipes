@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -71,8 +70,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 - 2026-10-04 — Build complete on `land/pyforge-marshal-86-5`, ready for an independent review. No review has run yet. Builder notes for the reviewer: the epic half of `find_orphans` (same module, same `spec-<slug>` regex) now reads cites through the same `_spec_cites` as the verify, so its orphan report drops the same prose noise; `core/chain_regen.py`'s four-phase helpers (`run_regeneration`, `PlanPhaseRunner`) are kept per the ruling and now have only test callers; `scripts/fleet_scan.py` keeps the other functions only `_generate()` reached (`load_data`, `build_status`, `scan_campaign`, ...) because the ruling names five readers.
 - 2026-10-04, landing: merged by the operator as #1821 (e78161b485) with GitHub's default merge subject, so the landing finalize promoted the ledger row (2a7ed9c769) but not this spec; status set to done by hand. The independent landing review was still running at merge time and continues as a post-landing review.
 
-## Criteria from v6 epics.md (Story 86.5)
+## Criteria (Story 86.5)
 
 **Type:** fix • **Effort:** M • **Deps:** — • **Closes:** DW-FU-21-2, DW-FU-21-2-2, DW-marshal-75-1-2 •
 **Surface:** src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/chain.py, core/chain_regen.py, the linkage verify; scripts/fleet_scan.py; their tests
-**Spec:** `planning-artifacts/specs/spec-86-5-the-chain-tooling-sheds-its-retired-and-noisy-paths.md` (the operator's 2026-10-03 Phase 3 rulings; see its rows and acceptance criteria)

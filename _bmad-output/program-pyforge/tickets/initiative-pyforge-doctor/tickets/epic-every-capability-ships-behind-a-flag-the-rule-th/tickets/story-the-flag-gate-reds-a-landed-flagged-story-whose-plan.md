@@ -74,7 +74,6 @@ Type / Effort / Deps: feature / S / S-34.2 (cross-project gate: marshal Story 74
 **Never:**
 - Do not start before marshal Story 74.1 has landed; do not flip this story's ledger key.
 - Do not edit the testing kit or any station's tests.
-- Do not edit `SPEC.md` or `sprint-status-ledger.yaml`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -233,9 +232,9 @@ Status: done
 - The docs sentence, the `flag-gate-check` task description in `pixi.toml` and its `docs/how-to/pixi-tasks.md` row do not mention the new check; the Boundaries exclude them.
 - The wip auto-checkpoint commits on this branch hold intermediate states, including one taken during the implementer's first mutation testing; HEAD holds the correct code.
 
-## Criteria from v6 epics.md (Story 34.5)
+## Criteria (Story 34.5)
 
-**Type:** feature • **Effort:** S • **Deps:** S-34.2 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-4 (`SPEC.md` success:
+**Type:** feature • **Effort:** S • **Deps:** S-34.2 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-4 (the initiative ticket success:
 "the DOCTOR-CAP-2 gate can tell when a story's Verification names no two-state test") — the gate clause of a Marshal CAP: the kit
 is Marshal's (Story 74.1), the gate that judges it is Doctor's (Charter §6) • cross-project gate: marshal Story 74.1 (the
 testing kit's flag fixture and ON/OFF helper) must have landed first — the ledger key is minted `blocked` and the operator

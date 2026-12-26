@@ -14,7 +14,7 @@ generator (`steward cutover plan`, Story 121.1) and doctor's
 Scribe already split two failure modes:
 
 - `_node_from_text_file` keeps the first 20k characters. On a large
-  `SPEC.md` that is usually Why + Constraints; Capabilities are dropped.
+  the initiative ticket that is usually Why + Constraints; Capabilities are dropped.
 - Planning pointers and the library catalog keep **IDs and headings**
   and refuse the body (`spec-scribe-planning-pointers`,
   `spec-scribe-named-docs`).
@@ -23,9 +23,8 @@ This Spec uses the second flow.
 
 ## Scope
 
-A Spec is in the inventory when its `SPEC.md` sits at
+A Spec is in the inventory when its the initiative ticket sits at
 
-- `_bmad-output/projects/<project>/planning-artifacts/specs/spec-<slug>/SPEC.md`, or
 - `docs/governance/spec-<slug>/SPEC.md`,
 
 and is live: its frontmatter `status:` reads `ready` or `in-progress` (a

@@ -23,11 +23,11 @@ context:
 deferred:
   - id: estate-plan-ignores-the-pixi-exit
     summary: "steward estate plan drops the process result of its pixi upgrade dry run (_proc, estate.py), so a failed pixi reads as no moves, exit 0, and start_duty reports success."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-2-five-read-faces-run-their-verb.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-five-read-faces-run-their-verb-plan.md:22
     severity: low
   - id: portal-recall-inherits-the-worker-environment
     summary: "_grammar_recall, the scribe portal's recall path, runs the CLI with the whole process environment, unlike the start tools' scrubbed one."
-    location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-119-2-five-read-faces-run-their-verb.md:22
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-start-tool-does-the-work-it-names/tickets/story-five-read-faces-run-their-verb-plan.md:22
     severity: low
 ---
 
@@ -80,7 +80,7 @@ Parent: `spec-pyforge-unifying-strategy` UNIFY-CAP-20
 
 Built, reviewed and proved with Story 119.1; see its run record.
 
-## Criteria from v6 epics.md (Story 119.2)
+## Criteria (Story 119.2)
 
 As an autonomous agent,
 I want `start_scan`, `start_notice`, `start_recall`, `start_duty` and `start_audit` to return their station's real output,
@@ -89,13 +89,12 @@ So that `get_*` carries work that happened.
 **Type:** feature • **Effort:** M • **Deps:** 119.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51 • canopy:AD-24
 **Flag:** `pyforge.steward.start_tool_cli` (Story 119.1's kill switch)
 **Surface:** the `mcp_asgi.py` of `django-doctor`, `django-herald`, `django-scribe`, `django-steward` and `django-warden`, `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py`, `station_cli.py`, `src/platform/tests/`
-**Spec:** `planning-artifacts/specs/spec-119-2-five-read-faces-run-their-verb.md`
 **Given** the closed table of Story 119.1
 **When** doctor `diagnose --target`, herald `notice get`, scribe `recall`, steward `ci status`, `estate plan` or `estate status`, and warden `scan` under one root join it
 **Then** each start tool on a laptop checkout ends with the CLI's real output in `get_*`, and warden's portal shows the real report
 **And** warden never passes `--open-fix-prs` or `--bypass`, `_grammar_recall` reads the exit code, and `DW-scribe-5-2` and `DW-steward-21-6-5` close
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-20`. Restored on the evidence of `archive-v6/epics.md` line 9235, the archived Story 119.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-20 / canopy:FR-51 • canopy:AD-24
+The entry covers `UNIFY-CAP-20`.

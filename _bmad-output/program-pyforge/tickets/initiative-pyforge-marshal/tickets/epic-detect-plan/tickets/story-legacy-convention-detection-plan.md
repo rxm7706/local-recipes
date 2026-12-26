@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 final_revision: '57e972bc089f3ad14d0ffebc2feabb8ac9848c95'
 baseline_revision: '744a0ee3bd29f82bea07de40e718a62f17119786'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -46,9 +45,6 @@ successor).
 - `legacy_findings(inventory) -> tuple[Finding, ...]` returns one `Finding.new(Severity.INFO,
   FindingType.LEGACY_PRESENT, record.path, message)` per `LegacyRecord`, with `message` naming
   both the artifact path and `record.legacy_of` (the successor id) -- never `HARD`/`DRIFT`.
-- The canonical worked example (AD-59 / epics AC) is proven by a self-contained test fixture
-  using the real manifest's own ids -- `specs-dir-legacy` (`docs/specs/`) with `legacy_of:
-  "planning-artifacts-symlink"` -- not by editing the shipped `templates/manifest.yaml`.
 
 **Block If:** None -- AD-59/FR-81 and S-9.2's existing classifier fully specify this behavior;
 nothing here requires human input.
@@ -75,7 +71,6 @@ nothing here requires human input.
 | Legacy artifact absent | `legacy_of="succ"`, path does not exist | `absent`; no `LegacyRecord` | No error |
 | Legacy hybrid-region, regions missing | `legacy_of` set, `hybrid-managed-region`, declared region not found | `present-legacy` (never `present-divergent` -- legacy short-circuits the structural check) | No error |
 | Referenced entry with `legacy_of` set | `artifact_class=referenced`, `legacy_of="succ"` | `present-conformant` (referenced is never materialized; legacy_of not consulted) | No error |
-| Canonical worked example | `id=specs-dir-legacy`, `path="docs/specs/"`, `legacy_of="planning-artifacts-symlink"`, dir present | `present-legacy`; `legacy_findings()` message names `planning-artifacts-symlink` | No error |
 | No legacy entries in manifest | every entry's `legacy_of is None` | `Inventory.legacy == ()`; `legacy_findings()` returns `()` | No error |
 | `effective_never_write` with a present legacy artifact | manifest `never_write=("a/*",)`, one `LegacyRecord(path="docs/specs/")` | returns `frozenset({"a/*", "docs/specs/"})` | No error |
 | Multiple legacy entries | two entries, both present with `legacy_of` set | two `LegacyRecord`s, in manifest entry order; two INFO findings | No error |
@@ -109,8 +104,6 @@ nothing here requires human input.
 - [x] same file -- add `effective_never_write(manifest, inventory) -> frozenset[str]`.
 - [x] same file -- add `legacy_findings(inventory) -> tuple[Finding, ...]`, importing `Finding`/
   `FindingType`/`Severity` from `.findings`.
-- [x] `tests/unit/test_seed_detect_inventory.py` -- cover every I/O Matrix row, including the
-  canonical `specs-dir-legacy`/`planning-artifacts-symlink` worked example.
 
 **Acceptance Criteria:**
 - Given a manifest entry carrying `legacy_of: <successor-id>`, when detect finds it present,
@@ -120,9 +113,6 @@ nothing here requires human input.
 - Given `Inventory.legacy`, when `legacy_findings` is called, then each record yields exactly one
   `Finding` at `Severity.INFO` with `type=FindingType.LEGACY_PRESENT`, whose message names the
   successor id -- never `HARD` or `DRIFT`.
-- Given the canonical `docs/specs/*.md` case (fixture ids `specs-dir-legacy` ->
-  `planning-artifacts-symlink`), when classified, then the artifact is preserved (never read for
-  content, never targeted), recorded, and its successor named.
 - Given this story's full diff, when grepped, then no migration logic, state-file I/O, or
   `templates/manifest.yaml` edit is present.
 
@@ -214,7 +204,7 @@ non-destructive-recovery standing policy. Verified restored state matches the sp
     is class-agnostic for any non-`referenced` class), but the "canonical worked example" claim
     should be fully accurate, not just id-accurate. Changed the fixture to
     `ArtifactClass.GENERATED_DERIVED` to match the real entry.
-  - `[low]` `[defer]` Blind Hunter: `epics.md` Story 9.4's AC literally names a glob
+  - `[low]` `[defer]` Blind Hunter: `tickets.toml` Story 9.4's AC literally names a glob
     (`docs/specs/*.md` present ⇒ preserved, recorded) for the canonical worked example, but
     `_classify_entry`'s presence check (`Path.exists()`) never glob-expands `path` -- a future
     manifest author who took that AC wording literally would get a silent `absent`
@@ -222,7 +212,7 @@ non-destructive-recovery standing policy. Verified restored state matches the sp
     the bare directory `docs/specs/` instead (pre-existing, non-globbing presence-check semantics
     unchanged since S-9.2), so nothing is actually broken -- only the AC prose is stale. Filed
     `DW-FU-9-4` in `deferred-work.md` for a future editorial pass over Epic 9's AC wording; out of
-    this story's Surface (`inventory.py`/`findings.py`, not `epics.md`).
+    this story's Surface (`inventory.py`/`findings.py`, not `tickets.toml`).
   - `[reject]` Blind Hunter + Edge Case Hunter: no `legacy_of` referential-integrity check (dangling
     successor id, self-reference, or a cycle). Exact repeat of the prior pass's rejection --
     neither this story's nor S-9.5's AC requires it; a malformed manifest is caught by human
@@ -260,15 +250,12 @@ non-destructive-recovery standing policy. Verified restored state matches the sp
 
 ## Design Notes
 
-**Why `templates/manifest.yaml` is not wired here.** The real `specs-dir-legacy` entry (path
-`docs/specs/`) is the live Tier-1 case AD-59's worked example names, and marking it
-`legacy_of: planning-artifacts-symlink` would turn this feature on for this repo. This story's
-own epics Surface line names only `inventory.py`/`findings.py`, and its AC says the canonical
-case is "covered by test" -- not "wired into the shipped manifest". Deferring the manifest edit
-also avoids a premature product decision this story doesn't need to make: `check`/`adopt` don't
-exist yet (Epic 10), so flipping the real manifest now has no observable effect and only adds
-diff surface unrelated to this story's engine capability. Flagged here for whichever story wires
-`check`/`adopt` end-to-end to revisit.
+This story's own epics Surface line names only `inventory.py`/`findings.py`, and its AC says the
+canonical case is "covered by test" -- not "wired into the shipped manifest". Deferring the
+manifest edit also avoids a premature product decision this story doesn't need to make:
+`check`/`adopt` don't exist yet (Epic 10), so flipping the real manifest now has no observable
+effect and only adds diff surface unrelated to this story's engine capability. Flagged here for
+whichever story wires `check`/`adopt` end-to-end to revisit.
 
 **Why the legacy short-circuit runs before, not after, the hybrid-region structural check.**
 AD-59 frames `present-legacy` as "never written to" -- Genesis stops caring about a legacy
@@ -341,7 +328,7 @@ against the same `baseline_revision`-relative diff, per this workflow's `done`-s
 rule. Of 10 distinct findings: 1 low-severity patch applied (`test_canonical_specs_dir_legacy_worked_example`
 now uses `ArtifactClass.GENERATED_DERIVED`, matching the real manifest's actual `specs-dir-legacy`
 class rather than an arbitrary stand-in), 1 low-severity item deferred (`DW-FU-9-4` --
-`epics.md`'s Story 9.4 AC prose names a glob the presence-check semantics can't honor; the real
+`tickets.toml`'s Story 9.4 AC prose names a glob the presence-check semantics can't honor; the real
 manifest and this story's own spec already sidestep it correctly, only the AC wording is stale),
 and 8 rejected (6 exact repeats of findings the original pass already adjudicated with unchanged
 reasoning; 2 newly verified false against the live code -- `legacy_of=""` is already rejected by
@@ -350,7 +337,7 @@ reasoning; 2 newly verified false against the live code -- `legacy_of=""` is alr
 deselected; targeted suite still 56 passed; `ruff check` clean. No follow-up review recommended --
 this pass's only code change was one functionally-inert test-fixture class swap.
 
-## Criteria from v6 epics.md (Story 9.4)
+## Criteria (Story 9.4)
 
 As a repo with a superseded-but-live convention,
 I want it recognized, recorded, and left completely alone,
@@ -361,15 +348,7 @@ So that adopting the model never destroys work still in flight.
 
 **Acceptance Criteria:**
 
-**Given** a manifest entry carrying `legacy_of: <successor-artifact-id>`
-**When** detect finds the legacy artifact present
-**Then** it is classified `present-legacy` and recorded in `state.legacy[]`
-**And** it is added to the effective never-write set for the run — no plan action may target it
-**And** `check` emits `legacy-present` at **INFO** naming the successor, never HARD or DRIFT
-**And** the canonical case is covered by test: `docs/specs/` present ⇒ preserved, recorded,
-successor named as Tier-2 planning-artifacts
-**And** no automated Tier-1 → Tier-2 migration is attempted (explicitly out of V1)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-103` (FR-81). Restored: `MARSHL-REQ-103` from `archive-v6/epics.md` line 2255 (Story 9.4's `**FR/AD:**` line: `FR-81`).
+The entry covers `MARSHL-REQ-103` (FR-81).

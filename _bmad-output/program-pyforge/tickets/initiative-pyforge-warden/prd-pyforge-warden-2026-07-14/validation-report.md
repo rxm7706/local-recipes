@@ -1,8 +1,8 @@
 # Validation Report — pyforge-warden PRD
 
 - **PRD:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md`
-- **Rubric:** `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`
-- **Run at:** 2026-07-16T02:45:00Z (bmad-prd update intent, headless; Reviewer Gate = rubric walker + adversarial-general, both Fable subagents)
+- **Rubric:** `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`
+- **Run at:** 2026-07-16T02:45:00Z (bmad-agent-pm update intent, headless; Reviewer Gate = rubric walker + adversarial-general, both Fable subagents)
 - **Grade:** **Poor at review → Good after same-pass triage** (2 critical + 3 high adversarial findings existed at review time; all critical/high/medium findings were autofixed in this pass — see Disposition)
 
 ## Overall verdict
@@ -60,9 +60,7 @@ Deferred: narrative FR-label rewrite to canonical IDs (crosswalk + inline clarif
 
 ## Disposition
 
-All critical, high, and medium findings were fixed in-place during this pass (bmad-prd update
-intent, headless — each change memlogged); two lows deferred with recorded rationale. The
-adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
+The adversarial register-vs-FR18 catch and the tri-spec stale-DB conflict are the pass's
 highest-value outcomes: both were invisible to the earlier direct-authoring sweeps and to the
 first gap-extraction subagent.
 

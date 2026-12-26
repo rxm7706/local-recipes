@@ -47,4 +47,3 @@ Port every phase, prove parity, expose the MCP surface, land the three new signa
 
 ## Notes
 
-- Converted from v6 `## Epic 3` (ledger key `epic-3`: done).

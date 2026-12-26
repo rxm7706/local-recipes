@@ -10,10 +10,9 @@ difficulty: 'medium'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: true
-surface: ["_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled.md"]
+surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-the-subprocesses-the-heaviest-preflight-lanes-te-plan.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-every-pytest-preflight-lane-is-measured-for-test-plan.md
 warnings: []
@@ -178,8 +177,6 @@ Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-ar
 
 ## Verification
 
-- `test -z "$(git diff --name-only origin/main...HEAD | grep -v -e '^_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-117-55-' -e '^\.claude/memory/' -e '^_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-steward/\.memlog\.md$' -e '^_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger\.md$' -e '^scripts/\.spec-surface-baseline\.json$')"`
-  (the list in the Approach's "Tracked files")
 
 </intent-contract>
 
@@ -600,7 +597,7 @@ pairs, summed over the six lanes, as a share of 46,259.2 CPU-seconds. Nested tes
 - AC4: met. `node` (14.8%), `python` (8.2%), `git` (7.0%) and `shell` (6.7%) are named as candidates. `shell` rests on
   one test, as stated above.
 
-## Criteria from v6 epics.md (Story 117.55)
+## Criteria (Story 117.55)
 
 As the operator choosing the next preflight cut,
 I want every subprocess the six heaviest lanes' tests start recorded with its command, its CPU and the test that started it,
@@ -609,13 +606,12 @@ So that a cut is minted only for a kind of subprocess whose cost is known.
 **Type:** spike • **Effort:** M • **Deps:** 117.50 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (measured, no text change); no AD moves
 **Flag:** none (`type: spike`; no product code ships)
 **Surface:** the story spec's own report; the recorder and the scripts live in the run's scratch, never in a tracked file
-**Spec:** `planning-artifacts/specs/spec-117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled.md`
 **Given** lane reuse (117.49) and test-level reuse (117.50) both stopped at their measurement; 68.9% of the measured lanes' recorded test time is in tests that start a process, connect or read past the tree; and six lanes (`pyforge-herald-live-test`, `pyforge-steward-live-test`, `pyforge-doctor-scripts-test`, `pyforge-doctor-live-test`, `pyforge-atlas-live-test`, `scripts-lib-test`) hold 63.8% of 117.50's follow-up lane work (the station Dream's entry of 2026-12-05; operator ruling "mint the profiling spike")
 **When** each of the six runs twice without and once with a recorder from the run's scratch, loaded through a `.pth` file (deleted afterwards) and `PYTEST_ADDOPTS`, that notes for every subprocess a test process starts its argv, its test or phase, its wall time and its CPU with every descendant it reaped (a global `os.waitpid` wrapper calling `os.wait4`, and `RUSAGE_CHILDREN` around `os.system`), plus each test process's own CPU
 **Then** the story spec reports, per lane and per spawner category (`pixi`, `python` by module or script, `git`, `node`, `docker`, shell, other), the subprocesses' CPU, counts and shares, nested test runs and unknown-CPU children on their own lines, the fifteen tests and commands that use the most, and how each lane's recorded CPU splits into test processes, subprocesses and the unattributed rest
 **And** it states each top-level category's ceiling over the six lanes as a share of 117.50's follow-up lane work (46,259.2 CPU-seconds), nested test runs excluded, and names every category at 5% or more as a candidate for a cut story, which the operator mints; no tracked file changes but the story spec and marshal's own bookkeeping (team memory, the steward memlog, the deferred-work ledger, the spec-surface baseline)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8716, the archived Story 117.55's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

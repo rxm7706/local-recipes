@@ -98,7 +98,7 @@ Type / Effort / Deps: feature / M / —.
 - Do not edit `docs/foundry/frames/**` — the Mason Frame's "Do not SKF-compile" line is B's (operator-owned B-side follow-up).
 - Do not touch `src/shared/packages/pyforge-mason/src/**` except `README.md` if the compile needs the CFE routing there.
 - Do not change `five_tier.py` (steward Story 72.2) or `pixi.toml`'s Guild feature (steward Story 72.1).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -139,7 +139,7 @@ Verification: `pyforge-mason-test` green; `skf-rebuild-managed-sections.py AGENT
 
 ## Review Triage Log
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 As an agent doing mason work,
 I want a `pyforge-mason` station skill compiled from Mason's own package, like the other seven stations' skills,
@@ -165,6 +165,5 @@ is hand-authored and not version-nested, and no longer assert `.claude/skills/py
 says Mason has no SKF skill is replaced; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2075 (Story 19.1's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).

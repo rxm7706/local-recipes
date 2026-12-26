@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 21.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -16,7 +16,7 @@ v6_key = "21-1-deferred_specs-stops-reading-as-a-live-exemption-when-it-is-not-o
 id = 2
 type = "story"
 title = "A Spec with no `status:` line is a finding, not a silent exemption"
-description = "a `spec-status-missing` finding names the Spec with the remedy \"add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason\"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; no implied status is guessed (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectively-shipped station flagships, for a bookkeeping omission); the branch mirrors the Dream-side check that already exists (`chain.py:993`, `Dream {slug!r} has no status: in frontmatter`); and a fixture carrying a status-less SPEC.md fires while today's tree — after the Class-B flips of this same pass — reports zero"
+description = "a `spec-status-missing` finding names the Spec with the remedy \"add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason\"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; no implied status is guessed (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectively-shipped station flagships, for a bookkeeping omission); the branch mirrors the Dream-side check that already exists (`chain.py:993`, `Dream {slug!r} has no status: in frontmatter`); and a fixture carrying a status-less the initiative ticket fires while today's tree — after the Class-B flips of this same pass — reports zero"
 verify = "a `spec-status-missing` finding names the Spec with the remedy \"add a `status:` line, or add the slug to `DEFERRED_SPECS` with the reason\"; every declared-but-terminal status (`shipped`/`archived`/`absorbed`/`superseded`/`extension-point`) stays exempt exactly as today; no implied status is guessed (treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason`, two effectiv"
 covers = ["DOCTOR-CAP-57"]
 after = []
@@ -100,7 +100,7 @@ v6_key = "21-8-deferred-work-intake-refuses-an-entry-that-cites-nothing-checkabl
 id = 9
 type = "story"
 title = "A capability with no caller outside its own tests is a finding"
-description = "it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are documents rather than modules reports \"not applicable, document surface\" rather than a false \"no callers\"; the reach is a bounded whole-word textual scan and says so in the finding text; and an unreadable `epics.md` or an absent surface path degrades to a named finding, never to silence"
+description = "it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are documents rather than modules reports \"not applicable, document surface\" rather than a false \"no callers\"; the reach is a bounded whole-word textual scan and says so in the finding text; and an unreadable `tickets.toml` or an absent surface path degrades to a named finding, never to silence"
 verify = "it names `risk-tiered-review-depth`'s `classify_review_tier` / `resolve_review_cycles` (zero callers outside `core/gate.py` and `tests/unit/test_gate.py`) as a live finding — the join proven against the real fleet before this story closes, not against a fixture that constructs both sides from one synthetic value (the `sibling-dreams-drift` failure, Story 21.3); a capability whose surfaces are docu"
 covers = []
 after = []
@@ -112,8 +112,8 @@ v6_key = "21-9-a-capability-with-no-caller-outside-its-own-tests-is-a-finding"
 id = 10
 type = "story"
 title = "A `verified:` line on a capability is read and rendered"
-description = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes"
-verify = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from `SPEC.md` rather than hand-maintained in a research file that goes stale between passes"
+description = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from the initiative ticket rather than hand-maintained in a research file that goes stale between passes"
+verify = "the check renders that line beside the capability, reports a `shipped`/`realized` capability that carries none, stays silent for a capability with a current line, and never authors one itself (read-only, NFR-1) — the column is produced mechanically from the initiative ticket rather than hand-maintained in a research file that goes stale between passes"
 covers = []
 after = ["21.9"]
 hitl = false

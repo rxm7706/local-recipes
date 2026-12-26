@@ -33,7 +33,6 @@ again before relying on one.
 |---|---|
 | Station, Smith | The eight stations: atlas, doctor, herald, marshal, mason, scribe, steward, warden. *Smith* is the brand word for a station's agent (Charter § *The Lexicon*). A station has a long and a short form; § 5 says which a place takes. |
 | Charter | The constitutive Dream `docs/dreams/pyforge-charter.md` and its Spec `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/`; *Charter §n* is a numbered section of that Dream. |
-| Spec | The contract a Dream is built against. Since the move to BMAD v7 it is an initiative ticket, a station's `initiative-pyforge-<s>.md` or the guild's (operator ruling 2026-12-06 (a)); it replaced the v6 Spec folder and its Spec file, which are archived under the initiative's `archive-v6/`. Its requirement and invariant lines change only through `bmad-agent-po`, which records the decision in the ticket's `.memlog.md` first (ruling 2026-12-06 (n)). |
 | Program, initiative, epic, Story | The ticket tree under `_bmad-output/program-pyforge/`: one program, an initiative for each station and one for the guild, each with its epics, each epic with its Stories (operator rulings 2026-12-06 (e) and 2026-12-07 (ai)). `_bmad/method/scripts/tickets.py` reads it. |
 | Plan, result file | Where a Story's status and build record sit, in its epic's `tickets/` folder beside `tickets.toml`: `story-<slug>-plan.md` from an earlier build, `story-<slug>-result.md` from a v7.3.0 build. The Story is its `[[entry]]` in `tickets.toml`; its Story file is written when the entry is pulled (`tickets.py pull`). |
 | `CAP-n` | A capability in a Spec: an intent and a success clause. Everything below the Spec cites one (§ 2). Since the move to BMAD v7 a capability is a requirement line `<PREFIX>-CAP-n` of an initiative ticket, with its intent and success under the same heading in the initiative's capabilities companion. The prefix names the Spec (`docs/foundry/capability-id-map.yaml`) and a citation is written with it (operator rulings 2026-12-07 (aj) and (be)); `CAP-n` on this page means that id. |
@@ -42,7 +41,6 @@ again before relying on one.
 | A, B | A is `rxm7706/local-recipes`, this repository; B is `rxm7706/python-foundry`, the root A's capabilities are rebuilt on, each by its capability-ledger mode. A writes every Dream, Frame, Spec and the capability ledger until the operator flips `pyforge.cutover_root`; the flip moves the writer lock, and A is never archived (operator ruling 1 of 2026-11-10, `docs/dreams/pyforge-unifying-strategy.md` § Realization log). |
 | Frame | The Intelligence Hub's word for a scoped, versioned text artifact that carries context and policy (`docs/dreams/pyforge-steward.md`, *The whitepaper, distilled* § 4.3). B rebuilds from Dream plus memlog and the re-derived Spec; a Frame is a pointer to that seed, not a seed (operator ruling 1 of 2026-11-10). |
 | CFE | The `conda-forge-expert` skill (`.claude/skills/conda-forge-expert/`), which owns recipe semantics. |
-| Twin | Retired at the move to BMAD v7. It was the tracked sprint ledger that `sprint-ledger-sync` (`scripts/promote_sprint_status.py`) generated from the gitignored Tier-3 sprint feed. A Story's status is now in its plan or result file (§ 4). Each station's last ledger is kept as `archive-v6/sprint-status-ledger.yaml` under its initiative. |
 | Tier 0, 2, 3 | Dream; Spec and planning; execution output (AGENTS.md § *The tiers*). Tier 1, the legacy intake specs under `docs/specs/`, was retired on 2026-10-10 (§ 11 item 3). |
 | The rebase | The one-time fold that brought each station to one chain: the marshal pilot on 2026-09-16, the other seven stations on 2026-09-17. "Retired at the rebase" means retired then. |
 | Path B | A station persona that acts only through the `pyforge <station> …` grammar and its `POST /stations/<station>/mcp` face (`UNIFY-CAP-16`). |
@@ -53,13 +51,7 @@ again before relying on one.
 - *Lesson N*: the numbered fold lessons in this folder's
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md` (its 2026-09-16 and
   2026-09-17 `note` entries).
-- *Vocabulary CAP-n*, and *Q14* (that Spec's open question 14): the absorbed
-  `spec-vocabulary-one-name-one-job`, whose pointer and memlog are under
-  `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-vocabulary-one-name-one-job/`.
-  Its capabilities live on as `STEWRD-CAP-132` to `STEWRD-CAP-138` of steward's initiative ticket. Each one's
-  `← spec-vocabulary-one-name-one-job CAP-n` provenance is the `provenance` of its row in
-  `docs/foundry/capability-id-map.yaml`, and the arrows themselves are in the archived copy of steward's Spec,
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-pyforge-steward/SPEC.md`.
+- Its capabilities live on as `STEWRD-CAP-132` to `STEWRD-CAP-138` of steward's initiative ticket.
 - *Spec CAP-n*: the `CHNSTN-CAP-n` lines of this folder's Spec,
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`.
 - *README*: `docs/dreams/README.md`, the Dream status vocabulary.
@@ -83,7 +75,6 @@ _bmad-output/program-pyforge/                     the planning store (Tier 2)
       architecture-pyforge-<s>-<created>/
         architecture-pyforge-<s>-<created>.md     spine        AD-n  (prefixed: canopy:AD-n, pap:AD-n, fnd:AD-n)
       deferred-work-ledger.md                     ledger       DW-<STATION>-<n>
-      archive-v6/                                 the v6 epic list, sprint ledger and Specs, as archived
       tickets/
         tickets.toml                              one [[epic]] each, in build order
         epic-<slug>/
@@ -98,24 +89,14 @@ _bmad-output/projects/pyforge-<s>/implementation-artifacts/    Tier 3: gitignore
 ```
 
 A station's research, briefs, test design and other planning documents sit in its initiative folder beside these;
-brainstorm sessions sit in `_bmad-output/brainstorming/`.
-The guild's initiative has no PRD, no spine and no deferred-work ledger. The tree replaced the v6 layout of one planning folder per project,
-with a Spec folder, an epic list and a sprint ledger (operator rulings 2026-12-06 (a) and (e)).
+brainstorm sessions sit in `_bmad-output/brainstorming/`. The guild's initiative has no PRD, no spine and no
+deferred-work ledger.
 
-Plus **declared seams** (Spec CHNSTN-CAP-3): a Spec that survives the fold
-is named by its slug in the frontmatter of the initiative ticket that holds it,
-with `fold-exemption: cross-station-seam`. Today: marshal's
-`pyforge-core` and `pyforge-testing-charter`. Plus the **Guild chain**,
-the guild's initiative, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/`, for the constitutive Dream
-and gates that judge every Smith (Charter §5 as amended 2026-09-14; operator ruling 2026-12-07 (ai): it holds the
-four governance Specs). Plus **marshal's factory-doc set** (operator ruling 2026-10-26, the one-chain re-audit):
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md`, its
-`architecture-pyforge-marshal.md` (the v6 architecture file) and four `architecture-<part>.md`, each in a folder of
-its name, `integration-architecture.md` and `validation-report-PRD.md` — the whole-factory rebuild
-contract the PRD's own § 0 decomposes across five stations, not a chain PRD: no
-`FR-n`, never read by `fr-without-cap`, governed by `bmad-drift` and
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md`, and never moved into
-a `prd-*` folder (marshal's planning README § *Deliberate asymmetries*).
+Plus **declared seams** (Spec CHNSTN-CAP-3): a Spec that survives the fold is named by its slug in the frontmatter
+of the initiative ticket that holds it, with `fold-exemption: cross-station-seam`. Today: marshal's `pyforge-core`
+and `pyforge-testing-charter`. Plus the **Guild chain**, the guild's initiative,
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/`, for the constitutive Dream and gates that judge
+every Smith (Charter §5 as amended 2026-09-14; operator ruling 2026-12-07 (ai): it holds the four governance Specs).
 
 **Everything else is a section, a CAP, or a Story** — never a new Dream file or Spec.
 Record files are not new chain artifacts and stay permitted: the fold's re-key map
@@ -133,8 +114,7 @@ Dream § dated section → <PREFIX>-CAP-n → FR-n → AD-n → Story E.S → [S
        (why)                (what)       (PRD)  (how)    (work)      (contract)            (state)
 ```
 
-The Story file and its plan or result file replaced the v6 ledger key and story spec. The brackets mark the file an
-entry need not have.
+The brackets mark the file an entry need not have.
 
 - A **CAP** cites the Dream section it realizes, in a `capability`
   entry of the initiative's `.memlog.md` (the capabilities minted since 2026-12-19 were recorded as
@@ -163,11 +143,9 @@ entry need not have.
   the PRD's *Constraints and Guardrails* section (or `addendum.md`) as prose
   naming its AD.
 - An **AD** cites the FR/CAP it decides for.
-- A **Story** is a `tickets.toml` entry whose `covers` names the capability
-  and requirement ids it serves; that replaced the v6 story heading's `FR:`
-  line and its CAP range. The `AD:` line has no key of its own: the ticket
-  template names an AD in an entry's `references`. INV-A now holds that every
-  capability line is covered by an epic or an entry (`chain-completeness`).
+- The `AD:` line has no key of its own: the ticket template names an AD in an
+  entry's `references`. INV-A now holds that every capability line is covered
+  by an epic or an entry (`chain-completeness`).
 - A **Story file**, `story-<slug>.md`, holds the Story's requirements and
   joins its entry by `id`. The entry is the Story: `tickets.py pull` writes
   its file, and an entry need not have one (75 of 2,387 had one on
@@ -181,12 +159,10 @@ entry need not have.
 | # | Phase | Act | Artifact that moves |
 |---|---|---|---|
 | 1 | analysis | append a dated section to the station Dream | `pyforge-<s>.md` |
-| 2 | analysis | append the initiative's memlog; write the requirement line through `bmad-agent-po` | `.memlog.md` → the initiative ticket's `<PREFIX>-CAP-n`, its companion and its id-map row (`scripts/bmad_v7_fold.py --append-row`) |
 | 3 | planning | re-derive the PRD; new FR cites its CAP | `prd-pyforge-<s>-<created>.md` FR-n |
 | 4 | solutioning | append an AD only if the *how* changed | spine AD-n |
 | 5 | implementation | mint the Story through `bmad-agent-po` (its `tickets.toml` entry; the Story file is written when the entry is pulled) | `tickets.toml`, then `story-<slug>.md` |
 | 6 | implementation | build in a worktree; land by PR | code |
-| 7 | implementation | story `done`; once the CAP's covering Stories are done and its success is met, its `(ready <date>)` becomes `(shipped <date>)` (`scripts/bmad_v7_fold.py --ship`, § 4); Dream log entry | plan or result file → capability id map → Dream |
 
 No step is skipped for a "small fix" (AGENTS.md Dream-first §5). Steps 3–4
 may be no-ops (recorded as such in the memlog), never absent.
@@ -196,8 +172,6 @@ may be no-ops (recorded as such in the memlog), never absent.
 | Tier | Enum (closed) | The living value | Retired at the rebase, or at the move to BMAD v7 |
 |---|---|---|---|
 | Dream | `dreamt · pitched · specified · realized · archived` | station Dream = **`specified`** | — (`living` rejected: an ongoing state in an act-based ladder; README + roster) |
-| Spec (initiative ticket) | `in-progress · done · dropped`, the ticket tree's container statuses | station initiative = **`in-progress`** — it stays so, `done` belonging to its epics, its Stories and its capabilities (Spec CHNSTN-CAP-6); each CAP reads `(ready <date>)` until met and `(shipped <date>)` once met, or `(retired <date>[: <reason>])` (below) | At the rebase: `in-progress` — 17 uses then → 0 (vocabulary CAP-1/2 said "grandfathered only, never write new"; the rebase ended the grandfathering). At the move: the v6 Spec words `draft · ready · shipped · archived · absorbed · superseded · extension-point`, which a Spec file's frontmatter held and `docs/governance/guild-roster.json` `spec_statuses` still declares; `in-progress` is the station ticket's word now |
-| Story (plan or result file) | `draft · ready-for-dev · in-progress · in-review · built · done · blocked · dropped`; a Story with no plan or result file reads `backlog` on the board where it has a Story file, and `planned` where it has none | — (a build ends at `built` and marshal marks `done`, operator ruling 2026-12-06 (b); never flip a `blocked` one without the operator, AGENTS.md § Policy) | At the move: the sprint ledger's `backlog · in-progress · done · blocked · optional` (`optional` was BMAD's retrospective lattice, vocabulary CAP-3) and the story spec's own ladder, `draft · ready-for-dev · in-progress · in-review · done · blocked · superseded`; marshal reads the v6 word `superseded` as `dropped` (ruling 2026-12-07 (af)); at the conversion, a superseded spec that named a done successor took the successor's status (ruling 2026-12-10 (bm)) |
 
 **CAP markers — three, closed** (operator ruling 2 of the 2026-11-10 second addendum,
 `docs/dreams/pyforge-unifying-strategy.md` § Realization log). A capability carries exactly one
@@ -215,32 +189,24 @@ qualifiers, each after a semicolon inside the parentheses:
 No other marker exists: such a never-built capability reads `(retired <date>: never built)`.
 
 **Where the marker is written, and what moves it.** It is the `marker` field of the capability's row in
-`docs/foundry/capability-id-map.yaml`. An initiative ticket's capability line carries no marker, except that
-some retired ones still hold a `(retired …)` note. `scripts/bmad_v7_fold.py --append-row` writes a new
-capability's row, with the marker its ticket line holds or else `(ready <today>)`.
+`docs/foundry/capability-id-map.yaml`.
 
-`scripts/bmad_v7_fold.py --ship <id>` moves a marker from `(ready <date>` to `(shipped <today>` and keeps the
-text after the date. It reads the capability's covering Stories: the entries of the live ticket tree, of any
-initiative, whose `covers` names it, or names a requirement whose line in an initiative ticket names it after its
-arrow (`← <PREFIX>-CAP-<n>`). It refuses, and writes nothing, for a capability with no covering Story, for
-one with a covering Story that is not `done`, and for a marker that is not `ready` or that says `not met` or
-`operator act open`. `steward cutover plan --check` reports, as `stale-ready-marker`, a marker `--ship` would move.
-A done Story does not prove that the success clause is met, so read the clause before the marker moves; where a part
-of it is unmet, the `not met` or `operator act open` qualifier is written into the row's `marker` by hand
-(`docs/how-to/one-chain-station-ops.md` § 2, step 6). The tool's `--repair` and a fold leave a marker that already
-opens with a dated status.
+It reads the capability's covering Stories: the entries of the live ticket tree, of any initiative, whose `covers`
+names it, or names a requirement whose line in an initiative ticket names it after its arrow (`← <PREFIX>-CAP-<n>`).
+It refuses, and writes nothing, for a capability with no covering Story, for one with a covering Story that is not
+`done`, and for a marker that is not `ready` or that says `not met` or `operator act open`. `steward cutover plan
+--check` reports, as `stale-ready-marker`, a marker `--ship` would move. A done Story does not prove that the
+success clause is met, so read the clause before the marker moves; where a part of it is unmet, the `not met` or
+`operator act open` qualifier is written into the row's `marker` by hand (`docs/how-to/one-chain-station-ops.md` §
+2, step 6). The tool's `--repair` and a fold leave a marker that already opens with a dated status.
 
 On 2026-12-24 some capabilities carried no marker while others carried remarks the qualifiers above do not allow
 (`DW-doctor-89-3-6`).
 
-**One ladder, in the plan or result file** (operator rulings 2026-12-06 (a) and (b)). The v6 story-spec ladder
-and the sprint ledger it was not mapped onto are both retired. Each station's last ledger is kept as
-`archive-v6/sprint-status-ledger.yaml` under its initiative, and `scripts/promote_sprint_status.py`
-(`sprint-ledger-sync`), which stays in the tree, has no v6 planning folder left to write to. The statuses are the
-`STATUSES` of `_bmad/method/scripts/tickets.py`. Marshal reads what each one means, and reads the v6 words, from
-its one table, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py`. At a landing
-marshal marks the Story `done` through the ticket script
-(`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py`, `mark_plan_done_on_origin_main`).
+**One ladder, in the plan or result file** (operator rulings 2026-12-06 (a) and (b)). The statuses are the
+`STATUSES` of `_bmad/method/scripts/tickets.py`. At a landing marshal marks the Story `done` through the ticket
+script (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py`,
+`mark_plan_done_on_origin_main`).
 
 Coupling: Dream `specified` ⇔ its Spec at `ready` or beyond (README), which a station ticket at `in-progress`
 counts as (`guild-roster.json` `spec_statuses_ready_or_beyond`). Spec `shipped` ≠ story `done` ≠ Dream `realized`
@@ -251,14 +217,8 @@ Story- and epic-level facts (Spec CHNSTN-CAP-6).
 
 | Concept | Form | Source |
 |---|---|---|
-| Station, long | `pyforge-<s>` — paths (`_bmad-output/program-pyforge/tickets/initiative-pyforge-<s>/`, `_bmad-output/projects/pyforge-<s>/`), packages, pixi envs (`-e pyforge-<s>`), the BMAD project slug (`BMAD_ACTIVE_PROJECT`, which replaced the v6 switch script, operator ruling 2026-12-07 (ao)) and `marshal … --project` | vocabulary CAP-7; amended 2026-11-01 |
-| Station, short | `<s>` — `owner:`, `Source`, prose, ids, the `--project` of `scripts/deferred_work_intake.py`, and `sprint-ledger-sync --project` (a dashboard key that refuses the long form; no v6 ledger is left for it, § 0 *Twin*) | vocabulary CAP-7; amended 2026-11-01 |
 | Station token | `<s>` — the short name, **the same token** in CLI, URL, distribution, skill, persona and ids; uppercased inside an id (`DW-MARSHAL-n`) | steward spine § Station token; vocabulary CAP-6 |
-| Epic | `epic-<slug>/epic-<slug>.md`, listed as `[[epic]]` `id = E` in the initiative's `tickets/tickets.toml` (it replaced the v6 heading `## Epic E: <Title>`) | operator ruling 2026-12-06 (a) |
-| Story | an `[[entry]]` of the epic's `tickets/tickets.toml`, cited `E.S` — human-canonical (it replaced the v6 heading `### Story E.S: <Title>`) | vocabulary CAP-6; operator ruling 2026-12-06 (a) |
-| Ledger key | retired at the move: `<E>-<S>-<slug>` was machine-canonical. The reference `E.S` replaced it, and a converted entry keeps the old key as `v6_key` | vocabulary CAP-6; operator ruling 2026-12-06 (a) |
 | Story file | `story-<slug>.md`, where the entry was pulled; `story-<slug>-plan.md` or `story-<slug>-result.md` holds the status, with or without it (they replaced the story spec file `spec-<E>-<S>-<slug>.md`) | operator ruling 2026-12-06 (a) |
-| Station Spec | `initiative-pyforge-<s>/` with `initiative-pyforge-<s>.md` + `.memlog.md` (it replaced the v6 `spec-pyforge-<s>` folder) | Spec CHNSTN-CAP-3; operator ruling 2026-12-06 (a) |
 | PRD / spine folder | `prd-pyforge-<s>-<created>/`, `architecture-pyforge-<s>-<created>/` in the station's initiative folder — one per station; `updated:` moves, the folder does not | AGENTS.md § Dates |
 | Detector task | `<noun>-check` (pixi task), finding `check=` is a kebab code, never a package name | vocabulary CAP-8 |
 | Memlog entry type | `event · decision · note · capability · constraint · change · question · assumption · direction · non-goal · correction · provenance · success` | live enum, 13 (the 19 malformed `(non` entries are repaired at the rebase) |
@@ -299,27 +259,15 @@ A planning artifact never waits on code to conform.
    lists every folded Dream; CAPs are sequential from 1, each with its
    `← spec-old CAP-m` provenance in its row of
    `docs/foundry/capability-id-map.yaml`.
-3. Every absorbed v6 Spec folder: pointer header + its memlog + **every
-   companion document it had** (a live companion goes to the station's
-   initiative folder, §11 step 2). Companions (inventories, whitepapers,
-   audit methods, verification records, playbooks) are *record*, not
-   derived bodies; one moves only with a memlog line naming its new path
-   and is never deleted. (Marshal pilot, lesson 15: this line read
-   "nothing else" and 24 companions were lost to it before review.)
+3. Companions (inventories, whitepapers, audit methods, verification
+   records, playbooks) are *record*, not derived bodies; one moves only
+   with a memlog line naming its new path and is never deleted. (Marshal
+   pilot, lesson 15: this line read "nothing else" and 24 companions
+   were lost to it before review.)
 4. Every folded Dream's whole body is in a dated section of the station
-   Dream, verbatim, with its headings demoted one level. Only then does the
-   file move to `archive/docs/dreams/<slug>.md` (`git mv`, never a delete),
-   and every reference to its old path is repointed. No `Consolidated into`
-   banner (§11; CHNSTN-CAP-11, 2026-09-29, superseding the banner rule).
-5. The ticket tree: epic ids sequential from 1, Story ids sequential within
-   each epic, renumbered through the map — zero `done → not-done`
-   transitions. (This replaced the v6 epic list and the regenerated ledger.)
-6. Story, plan and result files renamed to their new slug; zero spelling
-   divergences.
-   `deferred-work-ledger.md` rows citing a renamed file are **re-pointed
-   through the map** (`source_spec:`, `location:`) — never re-ingested with
-   `deferred_work_intake.py --fix`, which appends a duplicate row per
-   fingerprint (pilot lesson 16).
+   Dream, verbatim, with its headings demoted one level. No `Consolidated
+   into` banner (§11; CHNSTN-CAP-11, 2026-09-29, superseding the banner
+   rule).
 7. PRD re-derived; every FR cites a CAP (`fr-without-cap` green).
 8. `dream-chain`, `dreams-hygiene`, `chain-completeness`, `spec-surface`,
    `story-status`, `ledger-regression`, `status-body-consistency`,
@@ -379,27 +327,18 @@ parallel stations is one leftover PR. Extra checklist teeth from that wave:
 - Do not stamp a `[recipes/**]` pointer that has empty `files: {}`; keep
   `surface-drift` / `exempt` (lesson 38). No `recipes/` and no
   `.claude/skills/pyforge-mason/` on a fold PR.
-- Capability-ledger rows for every reminted CAP in the same pass as
-  `ready` (lesson 39). Cascade spine `updated:`; never two `updated:`
-  keys (lesson 40). Archive specified satellites; keep already-archived
-  banners (lesson 44). *(Superseded 2026-09-29 by §11 and CHNSTN-CAP-11: a folded
-  Dream carries no banner and moves to `archive/docs/dreams/` once its body
-  is in the station Dream.)*
+- Capability-ledger rows for every reminted CAP in the same pass as `ready`
+  (lesson 39). Cascade spine `updated:`; never two `updated:` keys (lesson 40).
+  Archive specified satellites; keep already-archived banners (lesson 44).
 - Shared `pixi.lock` / `pixi.toml` stay on their owning Specs, not the
   station Spec (lessons 25, 28, 43–44).
 
 ## 11. One archive home (CHNSTN-CAP-11, 2026-09-29)
 
-Everything the fleet retires goes to one place: `archive/<original path>`,
-structure-preserving, so `archive/docs/dreams/foo.md` was
-`docs/dreams/foo.md`. That is the rule `archive/docs/README.md` already
-states. Nothing is deleted; every move is a `git mv`. No other archive
-location is used: `docs/dreams/archive/` and atlas's `spec-archive/` fold
-into this one. (On 2026-12-24 each initiative's `archive-v6/` also held retired v6 records, `DW-doctor-89-3-9`.)
+Nothing is deleted; every move is a `git mv`.
 
 **A Dream is live or archived, never both.** A live Dream sits in
-`docs/dreams/`. An archived one sits under `archive/docs/dreams/`, and
-nothing in `docs/dreams/` reads `status: archived`.
+`docs/dreams/`.
 
 **A fold is complete before the file moves.** The satellite's whole body
 goes, verbatim, into a dated section of its station Dream, with its headings
@@ -417,35 +356,25 @@ is all that is left to do.
    companion is carried into the station's initiative folder, and only a retired one
    goes to `archive/` (the Dream's 2026-10-27 ruling 2).
    `owner-dream:` and `covers-dreams:` are repointed in the same PR.
-3. `docs/intake/`, which keeps only its README, because the inbox rule
-   stays. `docs/specs/`, whose legacy tier retires once its last files are
-   carried into a station chain or archived. `CLAUDE.md`'s legacy index,
-   `AGENTS.md`'s Tier 1 row and doctor's `check_spec_indexed` go in the same
-   PR that empties the directory. *(Done 2026-10-10, doctor Story 37.1:
-   `docs/specs/` is empty and gone, its files under `archive/docs/specs/`, and
-   the index, the Tier 1 row and `check_spec_indexed` went with it;
-   `docs/intake/` keeps only its README.)*
+3. `docs/intake/`, which keeps only its README, because the inbox rule stays.
+   `docs/specs/`, whose legacy tier retires once its last files are carried
+   into a station chain or archived. `CLAUDE.md`'s legacy index, `AGENTS.md`'s
+   Tier 1 row and doctor's `check_spec_indexed` go in the same PR that empties
+   the directory.
 
-**Readers follow the move.** Anything that lists Dreams (the console's
-Archived column, the deck facts, scribe's compile, the sibling-drift check)
-reads `archive/docs/dreams/` wherever it needs archived Dreams. Those
-changes land as Stories before the first fold PR moves a file.
+Those changes land as Stories before the first fold PR moves a file.
 
 
 ## 12. Requirements derive from capabilities (CHNSTN-CAP-5 amended, 2026-10-26)
 
-**The rule.** A requirement (`FR-n`, `NFR-n`, or a lettered NFR family)
-cites one or more *defined* CAPs and nothing else. `← <PREFIX>-CAP-m`
-resolves against a capability's *definition* line, the requirement line of
-any initiative ticket. The v6 forms `← CAP-m` and `← spec-<x>:CAP-m` (or the
-space-separated `spec-<x> CAP-m`) no longer resolve: a cite with no prefix is
-`fr-cap-unresolved`, reason `unprefixed` (doctor Story 83.3). A Spec Constraint is realized by an AD
-that names the Constraint by its bolded lead; a Constraint that promises a
-user- or operator-visible guarantee is minted as a CAP through `bmad-agent-po`
-(the Constraint is its provenance) and requirements cite that CAP; a line
-that only says how something is built is not a requirement and goes in the
-PRD's *Constraints and Guardrails* section naming its AD. Arrows are traced
-from the cited CAP's intent and success, never numbered in sequence.
+**The rule.** A requirement (`FR-n`, `NFR-n`, or a lettered NFR family) cites one or more *defined*
+CAPs and nothing else. `← <PREFIX>-CAP-m` resolves against a capability's *definition* line, the
+requirement line of any initiative ticket. A Spec Constraint is realized by an AD that names the
+Constraint by its bolded lead; a Constraint that promises a user- or operator-visible guarantee is
+minted as a CAP through `bmad-agent-po` (the Constraint is its provenance) and requirements cite
+that CAP; a line that only says how something is built is not a requirement and goes in the PRD's
+*Constraints and Guardrails* section naming its AD. Arrows are traced from the cited CAP's intent
+and success, never numbered in sequence.
 
 **Why.** §2 and §6 already required `← CAP-m` and this page's preamble says
 the artifact moves; Spec CHNSTN-CAP-7 names FR ← CAP as B's (`rxm7706/python-foundry`)
@@ -499,21 +428,11 @@ a `projects` id or `findings` key added since that no `forced` record names is
 one. A base it cannot read (no `refs/remotes/origin/main`, a shallow clone,
 the file absent there) is `fr-baseline-base-unread` (WARN), never a FAIL.
 
-**Enforced, not asserted.** `fr-without-cap` (doctor DOCTOR-CAP-92, Story 50.1)
-fails, on new findings against a baseline that only shrinks: a post-date
-requirement with no CAP; a non-CAP arrow (`fr-cites-non-capability`); a cite
-that resolves to no definition line (`fr-cap-unresolved`); an unhyphenated
-id (`fr-id-unhyphenated`); an id spelled outside the grammar
-(`fr-id-malformed`); a second definition of an id in one PRD
-(`fr-duplicate-id`); and a counted run — four or more consecutive
-requirements whose CAP number steps with the requirement number while their
-titles share no word with the CAPs' (`fr-counted-run`). It fails, too, a
-baseline key added by hand since the merge-base (`fr-baseline-grown`, Story
-50.2), and warns when that base cannot be read (`fr-baseline-base-unread`).
-A title-overlap score is advisory only. The same rule travels as `persistent_facts` in
-`_bmad/custom/bmad-agent-pm.toml`, `bmad-agent-po.toml` and `bmad-agent-architect.toml`
-(they replaced the v6 PRD, Spec and architecture overrides), as the `fr-arrow` review
-lens, now one of the `extra_review_lenses` of `bmad-agent-dev.toml`, and as
-CHNSTN-CAP-7's on-ramp line for B in the steward initiative's `.memlog.md` (§7 item 9). On 2026-12-24 the pm, po and
-dev overrides still wrote the v6 arrow form (`DW-doctor-89-3-2`), and the architect's still sent a Constraint to
-a skill that is not installed (`DW-doctor-89-3-10`).
+**Enforced, not asserted.** `fr-without-cap` (doctor DOCTOR-CAP-92, Story 50.1) fails, on new findings against a
+baseline that only shrinks: a post-date requirement with no CAP; a non-CAP arrow (`fr-cites-non-capability`); a cite
+that resolves to no definition line (`fr-cap-unresolved`); an unhyphenated id (`fr-id-unhyphenated`); an id spelled
+outside the grammar (`fr-id-malformed`); a second definition of an id in one PRD (`fr-duplicate-id`); and a counted
+run — four or more consecutive requirements whose CAP number steps with the requirement number while their titles
+share no word with the CAPs' (`fr-counted-run`). It fails, too, a baseline key added by hand since the merge-base
+(`fr-baseline-grown`, Story 50.2), and warns when that base cannot be read (`fr-baseline-base-unread`). A
+title-overlap score is advisory only.

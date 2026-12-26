@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
@@ -135,7 +134,7 @@ Status: done
 
 Verification: `pyforge-marshal-test`, `pyforge-deps-test`, and `lint-types` passed locally; `python scripts/spec_surface_reconcile.py` reported no drift on staged changes.
 
-## Criteria from v6 epics.md (Story 22.17)
+## Criteria (Story 22.17)
 
 As the operator who had to replay warden 14.2's verification by hand to learn why its land-only dispatch said only `skipped-unverified`,
 I want a harness-done land-only verification that does not pass to put every verification finding in the dispatch output and journal its outcome in the story's run dir,
@@ -144,7 +143,6 @@ So that a refused landing names the gate, command or exception that refused it, 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-162 (← spec-marshal-single-story-dispatch CAP-4; Story 22.4) on MARSHL-CAP-169's harness-done land-only path (← MARSHL-CAP-11; Story 29.2) • Dream 2026-10-07 (landing gaps, again)
 **Flag:** none
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (`_verification_verdict_for_cap4` about :1031-:1064, `_attempt_harness_done_cap4` about :1067-:1117, the harness-done CLI branch about :3000-:3040), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py` (`execute_dispatch_land`'s `MRS-DISP-014` refusal, about :1050-:1068), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py` (`_run_and_journal_verification`'s payload, shared rather than copied, about :2320-:2470); marshal tests
-**Spec:** `planning-artifacts/specs/spec-22-17-a-land-only-refusal-names-the-gate-that-refused-it.md`
 **Given** a harness-done story whose land-only verification refuses, as warden 14.2's and steward 74.2's concurrent land-only dispatches did on 2026-10-07 (`land_verdict: skipped-unverified` plus `MRS-DISP-040`, with nothing naming the gate; a hand replay on warden's worktree minutes later read `warn`, and the likely cause was the two runs' `platform-ci-local` gates colliding on fixed ports and a fixed work dir)
 **When** `marshal factory dispatch <slug> <key>` takes the MARSHL-CAP-162 land-only path
 **Then** the dispatch envelope carries every verification finding (code and message; for a caught `ProcessError`, `VcsCommandError`, `OSError`, `TypeError` or `AttributeError`, one ERROR finding naming its type and text) beside `MRS-DISP-014` and `MRS-DISP-040`, and the story's latest run dir journals a `dispatch-verification` INTENT/OUTCOME pair with the supervisor's payload shape, which `gather_dispatch_journal_facts` reads as the run's latest verification

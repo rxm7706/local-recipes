@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-bmad-loop advances a story's row in the Tier-3 `sprint-status.yaml` from the dev session's own spec status, before that attempt is reviewed or accepted (`_post_dev_state_sync` in bmad-loop's `engine.py`: `review` when dev review is on, otherwise `done`), and its writer never regresses a row, so a review that then fails leaves the feed ahead of the facts. The feed states intent; the run states fact.
+bmad-loop advances a story's row in the Tier-3 `tickets.toml` from the dev session's own spec status, before that attempt is reviewed or accepted (`_post_dev_state_sync` in bmad-loop's `engine.py`: `review` when dev review is on, otherwise `done`), and its writer never regresses a row, so a review that then fails leaves the feed ahead of the facts. The feed states intent; the run states fact.
 
 **Why:** on 2026-07-31 this one asymmetry produced four defects: three stories (marshal 1.6, doctor 1.4, mason 1.3) read `done` while deferred and never merged, so the next run would have skipped them; a dashboard said "running nothing" about a story in review; an in-flight card keyed on worktree presence counted a deferred story whose worktree `keep_failed` had kept; and a story branch's diffstat read empty while 1,102 lines sat in a dangling commit. Re-read against bmad-loop 0.12.0 on 2026-12-02.
 

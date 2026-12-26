@@ -1,6 +1,6 @@
 # Glossary — Atlas
 
-Companion to `SPEC.md` (added 2026-11-01, EGM fleet audit ATL-M-C6). Pointer-only: one line per station term, each
+Companion to the initiative ticket (added 2026-11-01, EGM fleet audit ATL-M-C6). Pointer-only: one line per station term, each
 naming where the term is defined, or defining it in one line where nothing else does. Fleet terms (station, `CAP-n`,
 `FR-n`, `AD-n` and its prefixes, A and B, CFE, twin, the tiers, Path B, Lane 1) are defined in
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` § 0. The station's other companions keep their own

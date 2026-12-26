@@ -1,6 +1,6 @@
 # PRD Quality Review — cf_atlas Kedro/Dagster/DuckDB Migration
 
-Reviewed against `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`.
+Reviewed against `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`.
 Reviewed: `prd.md` + `addendum.md` (2026-07-17, unattended intake from spec v5.6).
 
 Calibration applied: this PRD was produced headless from an authoritative intake

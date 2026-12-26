@@ -31,4 +31,3 @@ Minted by `sprint-change-proposal-2026-09-02-red-team-critical.md` after the 202
 
 ## Notes
 
-- Converted from v6 `## Epic 40` (ledger key `epic-40`: done).

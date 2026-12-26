@@ -144,7 +144,7 @@ Residual risks: beat/consume-events/migrate remain BestEffort (deferred); cluste
 
 Web memory defaults (request 2Gi / limit 4Gi) assume Langflow in-process idle RSS 1.5–3 GiB with gunicorn `--preload` and 2 uvicorn workers — Vizro/BSL dashboard memory is included in the web pod (no separate Deployment). Worker defaults bias CPU (request 1 / limit 4 cores) because rattler-build work lives on worker-builds (limit 4 CPU / 8Gi). `ANYIO_MAX_THREADS=40` matches anyio's documented default ceiling, set explicitly so operators can tune against measured Langflow blocking.
 
-## Criteria from v6 epics.md (Story 48.2)
+## Criteria (Story 48.2)
 
 **Type:** feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-2` • red-team S-7, T-7
 **Surface:** `src/platform/deploy/charts/platform/values.yaml`, `templates/*-deployment.yaml`, a new `hpa.yaml` + `pdb.yaml`

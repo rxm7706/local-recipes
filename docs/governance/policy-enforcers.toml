@@ -117,7 +117,7 @@ enforcers = [
 ]
 gap = "the rows deny another model or harness session and a write to another repository or remote; any other outside service that receives repository text is not named by a row"
 
-# Hooks deny the outward dispatch forms (outward-package-submission, outward-mcp-submission, outward-github-write). Traced 2026-12-19: nothing denies or detects a flipped ledger blocked key. scripts/promote_sprint_status.py (STICKY_STATUSES) keeps a stale feed from overwriting a blocked story on a sync of the archived v6 status twins (archive-v6/).
+# Hooks deny the outward dispatch forms (outward-package-submission, outward-mcp-submission, outward-github-write).
 [[policy]]
 bullet = "Never flip a ledger `blocked` key, and never dispatch outward work without operator confirmation."
 enforcers = [
@@ -125,7 +125,7 @@ enforcers = [
   { kind = "hook", id = "outward-mcp-submission" },
   { kind = "hook", id = "outward-github-write" },
 ]
-gap = "the dispatch half; no hook, detector or test denies flipping a ledger blocked key by hand; the one guard that ever held it, promote_sprint_status.py STICKY_STATUSES, stops a stale feed overwriting a blocked story on a sync of the archived v6 status twins, so it reads no current ledger"
+gap = "the dispatch half; no hook, detector or test denies flipping a ledger blocked key by hand; the one guard that ever held it, promote_sprint_status.py STICKY_STATUSES, so it reads no current ledger"
 
 # Traced 2026-12-19, no enforcer: docs/foundry/frames/pyforge.frame.md states the target tree (docs/foundry/, src/packages/, factory/) and no hook, detector or test judges a new path or a new package under src/shared/packages/.
 [[policy]]

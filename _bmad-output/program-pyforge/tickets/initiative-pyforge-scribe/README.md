@@ -6,4 +6,4 @@ memory, a nightly knowledge graph, and recall surfaces. Adopts the legacy
 / module `pyforge.scribe` / CLI `scribe`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`).
+`architecture/`, `tickets.toml`, `specs/`).

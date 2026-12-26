@@ -103,10 +103,10 @@ status: open
 ### DW-2-3-1
 
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-3-credential-isolation.md`
-  summary: follow-up review still recommended for 2-3 after the damping cap was spent — an independent pass is owed on the AD-14 credential-isolation guard.
-  evidence: the follow-up-review damping cap (`limits.max_followup_reviews = 2`) was spent with the story finalized (status `done`, verify green) while the review pass still recommended an independent follow-up. Committed by bmad-loop run `20260810-193147-b96d`. The story ran to 3 review cycles, each closing real bypasses (env aliasing, indirect mutation methods, non-assignment binding targets, explicit-environment spawn functions), which is the profile where an independent pass is worth spending.
-  promoted: 2026-08-11 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-3` there) under this ledger's own `DW-<epic>-<story>-<n>` convention, renamed to avoid colliding with the next damped story (bmad-loop always emits a generic id).
-  status: open
+  summary: follow-up review still recommended for 2-3 after the damping cap was spent — an independent pass is owed on
+  the AD-14 credential-isolation guard. evidence: the follow-up-review damping cap (`limits.max_followup_reviews = 2`)
+  was spent with the story finalized (status `done`, verify green) while the review pass still recommended an
+  independent follow-up. Committed by bmad-loop run `20260810-193147-b96d`.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -130,7 +130,7 @@ status: open
 ### DW-4-4-6
 
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-4-4-mason-environment-check.md`
-  summary: FR-28 — the sole FR Story 4.4 realizes (`epics.md:114`, `:1210`) — is cited nowhere in the package (`grep -rn "FR-28" src tests` returns 0 hits, vs. 17 for FR-25 and 20 for FR-27). Every new Story 4.4 docstring/comment (`errors.py:812,870,928`; `condalock.py:70,242`; `cli.py:1371`) cites FR-25/FR-27/FR-29 — the sibling story's FRs, copied wholesale.
+  summary: FR-28 — the sole FR Story 4.4 realizes (`tickets.toml:114`, `:1210`) — is cited nowhere in the package (`grep -rn "FR-28" src tests` returns 0 hits, vs. 17 for FR-25 and 20 for FR-27). Every new Story 4.4 docstring/comment (`errors.py:812,870,928`; `condalock.py:70,242`; `cli.py:1371`) cites FR-25/FR-27/FR-29 — the sibling story's FRs, copied wholesale.
   evidence: Review-verified via direct grep against the delivered code.
   severity: low
   status: closed
@@ -586,12 +586,12 @@ status: open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-4-4-mason-environment-check.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-### DW-4-4-4: Story 4.4's spec (`spec-4-4-mason-environment-check.md`) has not been promoted from gitignored `implementation-artifacts/` into the tracked `planning-artifacts/specs/` directory, matching a gap already present for Stories 4.1-4.3
+### DW-4-4-4: Story 4.4's spec (`spec-4-4-mason-environment-check.md`) has not been promoted from gitignored `implementation-artifacts/` into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` directory, matching a gap already present for Stories 4.1-4.3
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-4-4-mason-environment-check.md`
-  summary: CLAUDE.md's "Story specs are durable (tracked), NOT Tier-3" convention requires promoting a story spec into `planning-artifacts/specs/` and committing it there once the story merges, but Story 4.4 (like 4.1, 4.2, and 4.3 before it) still lives only under gitignored `implementation-artifacts/`.
-  evidence: Raised by Blind Hunter against the Story 4.4 verification-repair diff, 2026-08-15. Confirmed by listing `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/`: only Epic 1's ten story specs (`spec-1-1-...` through `spec-1-10-...`) are present, per that directory's own `README.md` ("Status (2026-08-10, Phase 1 audit): all 10 done stories (Epic 1 complete; Epics 2-5 backlog, 28 stories) have a spec here"). Epic 4's stories have no tracked spec despite S-4.1/S-4.3/S-4.4 already being landed per this Spec's own `.memlog.md`. NOT patched in this pass: this is a pre-existing, systemic gap spanning all of Epic 4 (and likely 2-3), not something Story 4.4 introduced alone -- promoting only 4.4 in isolation would leave 4.1-4.3 inconsistently behind and risks re-deriving the wrong boundary (the prior "Phase 1 audit" promoted Epic 1 as one batch, not story-by-story). Belongs with a dedicated promotion sweep covering every unpromoted Epic 2-5 story spec at once, the same shape as the 2026-08-10 Epic 1 audit.
+  summary: CLAUDE.md's "Story specs are durable (tracked), NOT Tier-3" convention requires promoting a story spec into `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` and committing it there once the story merges, but Story 4.4 (like 4.1, 4.2, and 4.3 before it) still lives only under gitignored `implementation-artifacts/`.
+  evidence: Raised by Blind Hunter against the Story 4.4 verification-repair diff, 2026-08-15. Confirmed by listing `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/`: only Epic 1's ten story specs (`spec-1-1-...` through `spec-1-10-...`) are present, per that directory's own `README.md` ("Status (2026-08-10, Phase 1 audit): all 10 done stories (Epic 1 complete; Epics 2-5 backlog, 28 stories) have a spec here"). Epic 4's stories have no tracked spec despite S-4.1/S-4.3/S-4.4 already being landed per this Spec's own `.memlog.md`. NOT patched in this pass: this is a pre-existing, systemic gap spanning all of Epic 4 (and likely 2-3), not something Story 4.4 introduced alone -- promoting only 4.4 in isolation would leave 4.1-4.3 inconsistently behind and risks re-deriving the wrong boundary (the prior "Phase 1 audit" promoted Epic 1 as one batch, not story-by-story). Belongs with a dedicated promotion sweep covering every unpromoted Epic 2-5 story spec at once, the same shape as the 2026-08-10 Epic 1 audit.
   status: resolved
-  resolution: 2026-11-29 — already fixed: the story specs are tracked under planning-artifacts/specs. (deferral burn-down, Story 50.1)
+  resolution: 2026-11-29 — already fixed: the story specs are tracked under _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/. (deferral burn-down, Story 50.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -652,19 +652,19 @@ status: open
 
 ### DW-5-4-1: SM-4 (free inheritance) recorded provisionally against v8.82.0 — re-confirm at the next organic CFE MINOR
 
-- source_spec: `epics.md` § Story 5.4 (SM-4 satisfaction record, 2026-08-21)
+- source_spec: `tickets.toml` § Story 5.4 (SM-4 satisfaction record, 2026-08-21)
   summary: Story 5.4 closed using CFE v8.82.0 (2026-08-20) as the "MINOR landing after Mason ships" — but that MINOR was produced by Mason's own closing retrospective (Story 5.5), not an unrelated effort, and the live python_min floor (3.10) currently coincides with the pre-fix hardcoded fallback, so the verb-level output delta is not yet observable. The resolution-layer A/B (old parents[3] never finds the pinning file; new get_repo_root() does) plus a green verb re-run are the recorded evidence.
-  evidence: Recorded 2026-08-21 under the operator-chosen hybrid close (record now, re-verify later). Re-confirm when the next CFE MINOR lands from an effort outside Mason's own chain (cadence: v8.79 Jul 18 → v8.80/8.81 Jul 29 → v8.82 Aug 20; the in-flight langflow closure's Rule-2 retro is the likely producer) OR when conda-forge bumps python_min past 3.10, whichever first — re-run `mason recipe optimize` and append the observed verb-level delta to the SM-4 record in epics.md, then close this entry.
+  evidence: Recorded 2026-08-21 under the operator-chosen hybrid close (record now, re-verify later). Re-confirm when the next CFE MINOR lands from an effort outside Mason's own chain (cadence: v8.79 Jul 18 → v8.80/8.81 Jul 29 → v8.82 Aug 20; the in-flight langflow closure's Rule-2 retro is the likely producer) OR when conda-forge bumps python_min past 3.10, whichever first — re-run `mason recipe optimize` and append the observed verb-level delta to the SM-4 record in tickets.toml, then close this entry.
   severity: low
   status: closed
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/epics.md:1363
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml:1363
 ### DW-7-1-1: symptom_signature tokens are not all meaningfully diagnostic: some rows carry a single generic word (e.g. "fails", "work") or a full sentence pulled verbatim as their entire signature, and common tokens (e.g. "noarch: python", "pip check") repeat across dozens of unrelated rows.
 
-- source_spec: `planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md`
   summary: symptom_signature tokens are not all meaningfully diagnostic: some rows carry a single generic word (e.g. "fails", "work") or a full sentence pulled verbatim as their entire signature, and common tokens (e.g. "noarch: python", "pip check") repeat across dozens of unrelated rows.
   evidence: Cross-validated by two independent reviewers (Blind Hunter + the Verification Gap Reviewer) against the real committed catalog: G98's row is just ["fails"] (SKILL.md:3792, an ordinary English word in quotes, not a literal error string); G13 includes "(parens)" and "isolate" (SKILL.md:1814, typographic emphasis, not symptom text); G59 includes an entire reviewer sentence verbatim. Inherent to the deliberately narrow, deterministic quote/backtick extraction rule this story's intent-contract specifies (a pure syntactic derivation, not an NLP/quality filter) — faithful to SKILL.md's prose, not a defect in the extractor. Revisit if/when a consumer (Story 7.2 or a future build-failure matcher) needs stronger signal quality; a fix would need a curated stopword/specificity heuristic that the current spec deliberately doesn't define.
   location: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:_signature_tokens
@@ -679,7 +679,7 @@ status: open
   verified: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:234
 ### DW-7-1-2: The fenced-code-block inclusion heuristic in _symptom_paragraph only fires when the Symptom paragraph's prose ends in a literal colon.
 
-- source_spec: `planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md`
   summary: The fenced-code-block inclusion heuristic in _symptom_paragraph only fires when the Symptom paragraph's prose ends in a literal colon.
   evidence: A Symptom paragraph that is a complete sentence (no trailing ':') immediately followed by a diagnostic fenced code block never gets that block's content folded into symptom_signature, even when the block is the most useful diagnostic material in the entry. Empirically grounded in G5's "fails ... with:" pattern (the one case investigated during planning); other, non-colon-ending shapes were not surveyed across all 110 gotchas. Not a defect against any stated AC — all 110 real rows already produce a non-empty signature via the whole-body fallback — but a real, narrow-heuristic limitation worth widening later if signature richness turns out to matter.
   location: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:_symptom_paragraph
@@ -694,7 +694,7 @@ status: open
   verified: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:248
 ### DW-7-1-3: _ENFORCED_BY_RE's exact-phrase match ("The optimizer's **CODE** check") has no fallback signal distinguishing "no check exists yet" from "the phrasing drifted."
 
-- source_spec: `planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md`
   summary: _ENFORCED_BY_RE's exact-phrase match ("The optimizer's **CODE** check") has no fallback signal distinguishing "no check exists yet" from "the phrasing drifted."
   evidence: This is the intent-contract's own deliberate design (Always: "This is deliberately conservative... a false non-null pointer is strictly worse than an honest null"), so the brittleness itself is intended behavior, not a bug. The gap is narrower: a future SKILL.md rewording of the two existing declarative sentences (G2/G3) — e.g. pluralizing "check" to "checks", or a typo — would silently degrade that row to null with no diagnostic distinguishing it from a genuine "not yet enforced" gotcha. Currently zero near-miss phrasings exist in the real 110-gotcha corpus, so there is no live impact today. Worth a mild warning/logging enhancement later if SKILL.md's phrasing conventions ever drift.
   location: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:extract_enforced_by
@@ -709,7 +709,7 @@ status: open
   verified: .claude/skills/conda-forge-expert/scripts/failure_catalog_generator.py:217
 ### DW-7-1-4: failure-catalog.yaml has no schema_version/format_version field.
 
-- source_spec: `planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md`
   summary: failure-catalog.yaml has no schema_version/format_version field.
   evidence: Raised by the Blind Hunter review. Reasonable forward-looking idea — nothing today consumes the file (Story 7.2, which will build the consuming lint/drift gate, doesn't exist yet), so adding a version field now would be speculative per this repo's Simplicity First principle ("minimum code that solves the problem; nothing speculative"). Revisit when Story 7.2 defines what it actually needs from the catalog's shape.
   location: .claude/skills/conda-forge-expert/config/failure-catalog.yaml
@@ -724,7 +724,7 @@ status: open
   verified: .claude/skills/conda-forge-expert/config/failure-catalog.yaml:6
 ### DW-7-2-1: _code_present()'s narrow `code="X"`/`code='X'` literal-substring match could miss a check code defined a different way (spaced `code = "X"`, a dict-literal `"code": "X"`, ...), producing a false unresolved-pointer.
 
-- source_spec: `planning-artifacts/specs/spec-7-2-the-pointers-lint-and-the-drift-gates.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-pointers-lint-and-the-drift-gates-plan.md`
   summary: _code_present()'s narrow `code="X"`/`code='X'` literal-substring match could miss a check code defined a different way (spaced `code = "X"`, a dict-literal `"code": "X"`, ...), producing a false unresolved-pointer.
   evidence: This mirrors failure_catalog_generator.py's own _REGISTRY_CODE_RE = re.compile(r'code=["\']([A-Z]+-[0-9]+)["\']') narrow-match convention verbatim -- the spec's own Code Map explicitly directs reusing this exact pattern, and Story 7.1's review already accepted the same narrowness for the generator. Not new to this story; a future widening (if a differently-styled check-code definition is ever added to recipe_optimizer.py) is a legitimate backlog item, not a defect here.
   location: scripts/failure_catalog_check.py:_code_present
@@ -739,7 +739,7 @@ status: open
   verified: scripts/failure_catalog_check.py:106
 ### DW-7-2-2: check_drift() decides ordinary drift vs. generator-broke by testing for the literal string "DRIFT DETECTED" in the generator's stderr -- a real but self-detecting coupling to Story 7.1's exact wording.
 
-- source_spec: `planning-artifacts/specs/spec-7-2-the-pointers-lint-and-the-drift-gates.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-pointers-lint-and-the-drift-gates-plan.md`
   summary: check_drift() decides ordinary drift vs. generator-broke by testing for the literal string "DRIFT DETECTED" in the generator's stderr -- a real but self-detecting coupling to Story 7.1's exact wording.
   evidence: If failure_catalog_generator.py's message text ever changes, test_check_drift_detects_drifted_catalog reds immediately (the test asserts on the finding kind, not the string), so the coupling break surfaces at test time rather than as a silent misclassification in production.
   location: scripts/failure_catalog_check.py:check_drift
@@ -754,7 +754,7 @@ status: open
   verified: scripts/failure_catalog_check.py:158
 ### DW-7-2-3: Nothing in this repo currently makes a detector finding (this one included) or a tests/scripts/ failure literally block a PR -- .github/workflows/detectors.yml is advisory-only by a pre-existing 2026-07-31 operator decision, and tests/scripts/ (including this story's new test file) is not invoked by any GitHub Actions workflow at all.
 
-- source_spec: `planning-artifacts/specs/spec-7-2-the-pointers-lint-and-the-drift-gates.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-pointers-lint-and-the-drift-gates-plan.md`
   summary: Nothing in this repo currently makes a detector finding (this one included) or a tests/scripts/ failure literally block a PR -- .github/workflows/detectors.yml is advisory-only by a pre-existing 2026-07-31 operator decision, and tests/scripts/ (including this story's new test file) is not invoked by any GitHub Actions workflow at all.
   evidence: Confirmed via the Intent Alignment Auditor's independent read of every workflow file plus this dispatch's own earlier research: detectors.yml's own header comment states findings surface as warning annotations and "the job itself always succeeds, so a detector finding never blocks a merge"; no workflow references tests/scripts or the pyforge-doctor-scripts-test pixi task. Pre-existing, repo-wide, and explicitly out of scope per this story's own spec ("Never flip .github/workflows/detectors.yml from advisory to a hard gate"). Worth a future dedicated decision, not a defect of this diff.
   location: .github/workflows/detectors.yml
@@ -771,11 +771,11 @@ status: open
 
 ### DW-CANOPY-2026-08-24: Canopy five-tier surfaces and event backbone (steward-owned)
 
-- source_spec: `docs/dreams/pyforge-unifying-strategy.md` Phase 5; `planning-artifacts/change-history/sprint-change-proposal-2026-08-24-canopy.md`
+- source_spec: `docs/dreams/pyforge-unifying-strategy.md` Phase 5; `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/sprint-change-proposal-2026-08-24-canopy/sprint-change-proposal-2026-08-24-canopy.md`
   summary: Mason mounts as Canopy station 3. Portal (`/stations/mason/`), MCP face, SKF domain skill (`pyforge-mason`), `Agent-Mason` persona, CloudEvents producer/consumer wiring, and PostgreSQL-first boot reconcile (steward S-25.4) are steward-delivered — not new mason epics beyond Epic 9.
-  evidence: Phase-5 `bmad-correct-course` 2026-08-24 (headless-express). Mason Epics 1–9 cover the CLI packaging factory only. Five-tier symmetry gaps (portal, MCP, persona; SKF skill additive to hand-authored CFE) bind to steward Epics 19, 21, 24, 29. MinIO/object-store boot scan is explicitly forbidden for mason (parent AD-1 amended; steward S-25.4: reconcile PostgreSQL + RWX files). `conda-forge-expert` remains hand-authored per canopy:AD-17. Liquibase/OpenFeature/cachebox packaging is operator-owned (steward S-26.3), outside mason epic chain.
-  location: `_bmad-output/projects/pyforge-mason/planning-artifacts/epics.md` § Canopy obligations (2026-08-24)
-  origin: bmad-correct-course Phase 5 headless-express 2026-08-24
+  evidence: Phase-5 `bmad-agent-po` 2026-08-24 (headless-express). Mason Epics 1–9 cover the CLI packaging factory only. Five-tier symmetry gaps (portal, MCP, persona; SKF skill additive to hand-authored CFE) bind to steward Epics 19, 21, 24, 29. MinIO/object-store boot scan is explicitly forbidden for mason (parent AD-1 amended; steward S-25.4: reconcile PostgreSQL + RWX files). `conda-forge-expert` remains hand-authored per canopy:AD-17. Liquibase/OpenFeature/cachebox packaging is operator-owned (steward S-26.3), outside mason epic chain.
+  location: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml` § Canopy obligations (2026-08-24)
+  origin: bmad-agent-po Phase 5 headless-express 2026-08-24
   severity: medium
   promoted: 2026-08-24
   status: resolved
@@ -802,7 +802,7 @@ status: open
 
 ### DW-12-1-1: Guard clause (b) never opens the brief it certifies -- brief_mirrored_through is a pure string equality against tracked YAML, so a re-lost or hollowed-out skill-brief.yaml ships green.
 
-- source_spec: `planning-artifacts/specs/spec-12-1-landed-retros-are-mirrored-into-the-pilot-brief.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md`
   summary: Guard clause (b) never opens the brief it certifies -- brief_mirrored_through is a pure string equality against tracked YAML, so a re-lost or hollowed-out skill-brief.yaml ships green.
   evidence: scripts/cfe_rebuild_guard_check.py:223-245 uses brief_path for truthiness only and never reads or stats the file; all 29 tests construct synthetic state dicts; a repo-wide symbol search found no other automated consumer of the brief, and the dual-copy durability arrangement (worktree + main tree) has no ongoing sync check. Natural owner: Story 12.4's clause-(d) detector addition (a runtime-scope check that the brief exists and its amendments name the mirrored SHAs).
   location: scripts/cfe_rebuild_guard_check.py:227
@@ -817,22 +817,19 @@ status: open
 
 ### DW-12-1-2: Slice-1 "equivalence: green" is stale relative to CFE v8.84.0, and guard clause (a) will pass a future compiled->parallel advancement -- the "re-port/re-validate before advancing" gate exists only as prose in next_action.
 
-- source_spec: `planning-artifacts/specs/spec-12-1-landed-retros-are-mirrored-into-the-pilot-brief.md`
-  summary: Slice-1 "equivalence: green" is stale relative to CFE v8.84.0, and guard clause (a) will pass a future compiled->parallel advancement -- the "re-port/re-validate before advancing" gate exists only as prose in next_action.
-  evidence: Clause (a) gates only parallel/audited/cut-over and trusts the recorded enum (cfe_rebuild_guard_check.py:198-218; the existing tests pin both behaviors). Recording the staleness machine-readably (an equivalence value or an equivalence_as_of SHA that clause (a) can compare) belongs to the slice-1 re-validation work (Story 12.3's real-audit pass) -- this chore's intent authorized only the brief mirror + pointer flip, and rewriting the recorded green would falsify the corpus it was legitimately run against.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:313
-  origin: spec-deferred 236876ec2b22 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md`
+  summary: Slice-1 "equivalence: green" is stale relative to CFE v8.84.0, and guard clause (a) will pass a future
+  compiled->parallel advancement -- the "re-port/re-validate before advancing" gate exists only as prose in
+  next_action. evidence: Clause (a) gates only parallel/audited/cut-over and trusts the recorded enum
+  (cfe_rebuild_guard_check.py:198-218; the existing tests pin both behaviors).
 
-  verified: 2026-09-09 — still-open-but-SUPERSEDED-IN-SCOPE — the staleness half of this entry is closed: both compiled slices read equivalence: green again (slice 1 re-verified 2026-09-05 after the v8.84.0 --head re-port; slice 2 fixed at source 2026-09-04 via _paths.get_repo_root()'s marker walk), and cfe-rebuild-guard-check is clean. The remaining half — that clause (a) would pass a future compiled->parallel advancement whose re-port/re-validate gate exists only as prose in next_action — is now the CLOSING story's business, not a future slice's: the endgame was declared over slices 1-2 on 2026-09-09 (fleet-readiness-decision-batch-2026-09-09 § 2.3 C2), so the only remaining status transitions are compiled -> cut-over or compiled -> retired, both carried by mason Story 15.1 with the guard as its acceptance criterion.
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:549
+  verified: 2026-09-09 — still-open-but-SUPERSEDED-IN-SCOPE — the staleness half of this entry is closed: both
+  compiled slices read equivalence: green again (slice 1 re-verified 2026-09-05 after the v8.84.0 --head re-port;
+  slice 2 fixed at source 2026-09-04 via _paths.get_repo_root()'s marker walk), and cfe-rebuild-guard-check is clean.
 ### DW-12-1-3: The new "retro-mirror" amendment action is outside skf consumer enums, and skill-brief.v1.json does not constrain scope.amendments at all -- "schema valid" never inspected the new entries.
 
-- source_spec: `planning-artifacts/specs/spec-12-1-landed-retros-are-mirrored-into-the-pilot-brief.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md`
   summary: The new "retro-mirror" amendment action is outside skf consumer enums, and skill-brief.v1.json does not constrain scope.amendments at all -- "schema valid" never inspected the new entries.
   evidence: skf-provenance-gap-dispatch.py::_classify has a fixed action set (promoted/skipped/demoted-*); retro-mirror falls through to unresolved, which is fail-safe (surfaces for attention rather than hiding). The consequence path is speculative today -- both retro-mirrored paths are already in scope.include -- but recorded so the next skf schema/enum touch adds retro-mirror deliberately.
   origin: spec-deferred 7e94ac4eb19e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
@@ -846,7 +843,7 @@ status: open
 
 ### DW-12-2-1: DW-12-2-3: test_github_updater_gap_closed (test_slice1_equivalence.py) makes a live GitHub API call but is marked only @pytest.mark.slow, not @pytest.mark.network, so the new blocking test-ci gate's "-m 'not network'" selection does not actually exclude it.
 
-- source_spec: `planning-artifacts/specs/spec-12-2-ci-enforcement-for-the-guard-and-the-equivalence-net.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-ci-enforcement-for-the-guard-and-the-equivalence-plan.md`
   summary: DW-12-2-3: test_github_updater_gap_closed (test_slice1_equivalence.py) makes a live GitHub API call but is marked only @pytest.mark.slow, not @pytest.mark.network, so the new blocking test-ci gate's "-m 'not network'" selection does not actually exclude it.
   evidence: Verification-gap review confirmed the module-level skip guard does not trigger (.claude/skills/cfe-recipe-generation/active resolves; github_updater.py etc. exist), and the test's own docstring states it "does make a live network call on both sides now" since Story 6.3 ported github_version_checker.py, making _CHECKER_AVAILABLE True on both sides. A transient GitHub API failure or rate limit can red this blocking gate for reasons unrelated to any real CFE regression, undermining the offline-safety guarantee this story's own I/O matrix requires ("Avoids flaky CI from unreachable network calls"). Pre-existing since Story 6.3; only consequential now that this test runs inside a blocking gate for the first time. Cannot be fixed inside this story: the test file is under .claude/skills/conda-forge-expert/**, which the Never clause forbids mason from editing (mason-cfe-surface-check gate). Needs an owner who can add @pytest.mark.network to that test, or a suite-hygiene meta-check catching unmarked network calls.
   location: .claude/skills/conda-forge-expert/tests/integration/test_slice1_equivalence.py:149
@@ -862,7 +859,7 @@ status: open
 
 ### DW-12-2-2: DW-12-2-4: cfe_rebuild_guard_check.py's clause-(b) unmirrored-retro commit scan walks every commit since a fixed baseline SHA with no rolling window or checkpoint, so its cost grows unbounded as repo history grows, and it now runs twice per PR (once inside the advisory repo-scope sweep, once more in the new dedicated blocking step).
 
-- source_spec: `planning-artifacts/specs/spec-12-2-ci-enforcement-for-the-guard-and-the-equivalence-net.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-ci-enforcement-for-the-guard-and-the-equivalence-plan.md`
   summary: DW-12-2-4: cfe_rebuild_guard_check.py's clause-(b) unmirrored-retro commit scan walks every commit since a fixed baseline SHA with no rolling window or checkpoint, so its cost grows unbounded as repo history grows, and it now runs twice per PR (once inside the advisory repo-scope sweep, once more in the new dedicated blocking step).
   evidence: Edge-case review measured roughly 1097 commits / 16s locally for the existing scan; blind review independently flagged the same unbounded-growth risk. Pre-existing design predating this story (it already ran inside the advisory sweep before Story 12.2); this story's dedicated blocking step doubles the per-PR cost inside the same job rather than introducing the unbounded-growth property itself. The re-run itself is the sanctioned branch-(a) approach recorded in this spec's Design Notes, not a defect to patch here.
   location: scripts/cfe_rebuild_guard_check.py
@@ -877,7 +874,7 @@ status: open
 
 ### DW-12-2-3: DW-12-2-5: commands-cheatsheet.md (CLAUDE.md's "canonical full recipe-lifecycle reference") documents test / test-all / test-coverage / test-recipes but was not updated to add the new test-ci task, so the cheatsheet goes stale the moment this story lands.
 
-- source_spec: `planning-artifacts/specs/spec-12-2-ci-enforcement-for-the-guard-and-the-equivalence-net.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-ci-enforcement-for-the-guard-and-the-equivalence-plan.md`
   summary: DW-12-2-5: commands-cheatsheet.md (CLAUDE.md's "canonical full recipe-lifecycle reference") documents test / test-all / test-coverage / test-recipes but was not updated to add the new test-ci task, so the cheatsheet goes stale the moment this story lands.
   evidence: Blind review confirmed the cheatsheet's Tests section lists only the pre-existing tasks. Real doc drift, but the file is under .claude/skills/conda-forge-expert/**, which the Never clause forbids mason from editing (mason-cfe-surface-check gate) -- needs an owner outside this story, e.g. the next conda-forge-expert skill retro.
   location: .claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md
@@ -890,7 +887,7 @@ status: open
   verified: .claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md:762
 ### DW-12-3-1: skf-structural-diff.py has a name-collision/dedup bug: exports sharing the same name (e.g. four scripts each exporting `main`) collapse to one entry in the "added" list.
 
-- source_spec: `planning-artifacts/specs/spec-12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-real-audit-tool-backs-the-pilot-zero-drift-c-plan.md`
   summary: skf-structural-diff.py has a name-collision/dedup bug: exports sharing the same name (e.g. four scripts each exporting `main`) collapse to one entry in the "added" list.
   evidence: extraction-snapshot.json for this audit lists 73 exports (4 of them named `main`, one per script); structural-diff-result.json's "added" list contains only 70 entries with exactly one `main`, so 3 real export rows were silently dropped. Confirmed by direct inspection of both committed JSON artifacts. Excluded from this story's severity scoring already (the export-level diff was caveated as a baseline artifact), so it did not change the recorded verdict -- but the underlying tool bug is real and will undercount on every future audit of a multi-script skill with duplicate export names.
   location: _bmad/skf/shared/scripts/skf-structural-diff.py (dedup-by-name logic)
@@ -905,33 +902,31 @@ status: open
 
 ### DW-12-3-2: cfe-recipe-generation's metadata.json records a dead doc source (a local filesystem path into a deleted ephemeral worktree), which crashes skf-detect-docs.py instead of failing gracefully.
 
-- source_spec: `planning-artifacts/specs/spec-12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim.md`
-  summary: cfe-recipe-generation's metadata.json records a dead doc source (a local filesystem path into a deleted ephemeral worktree), which crashes skf-detect-docs.py instead of failing gracefully.
-  evidence: drift-report-20260828-073026.md's own Documentation Drift section: `doc_sources[0].url` is `.../.claude/worktrees/agent-a00a0f6206d94a499/README.md` -- a local path into a worktree that no longer exists, not a fetchable URL. `skf-detect-docs.py compare-hashes` raised `ValueError: unknown url type` on it this run; the doc-drift check was skipped per the workflow's own never-hard-halt rule. Pre-existing data-quality issue from Stories 6.1-6.3's original metadata.json authorship, surfaced incidentally by this story's audit run. Will recur on every future audit of this skill until the doc_sources entry is corrected to a repo-relative path (or removed).
-  location: .claude/skills/cfe-recipe-generation/active/cfe-recipe-generation/metadata.json (doc_sources[0].url)
-  origin: spec-deferred 59b5653417e5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:549
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-real-audit-tool-backs-the-pilot-zero-drift-c-plan.md`
+  summary: cfe-recipe-generation's metadata.json records a dead doc source (a local filesystem path into a deleted
+  ephemeral worktree), which crashes skf-detect-docs.py instead of failing gracefully. evidence:
+  drift-report-20260828-073026.md's own Documentation Drift section: `doc_sources[0].url` is
+  `.../.claude/worktrees/agent-a00a0f6206d94a499/README.md` -- a local path into a worktree that no longer exists, not
+  a fetchable URL. `skf-detect-docs.py compare-hashes` raised `ValueError: unknown url type` on it this run; the
+  doc-drift check was skipped per the workflow's own never-hard-halt rule. Pre-existing data-quality issue from
+  Stories 6.1-6.3's original metadata.json authorship, surfaced incidentally by this story's audit run.
 ### DW-12-4-1: spec-12-5's own Code Map suggests a top-level campaign-state.yaml field for the ownership decision, but Story 12.4 landed a nested field under campaign.re_scope_gate.pre_conditions instead, and the spec's own Block-If "flag for coordination" step wasn't exercised as a written artifact.
 
-- source_spec: `planning-artifacts/specs/spec-12-4-the-re-scope-gate-is-machine-enforced.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-re-scope-gate-is-machine-enforced-plan.md`
   summary: spec-12-5's own Code Map suggests a top-level campaign-state.yaml field for the ownership decision, but Story 12.4 landed a nested field under campaign.re_scope_gate.pre_conditions instead, and the spec's own Block-If "flag for coordination" step wasn't exercised as a written artifact.
   evidence: Confirmed by reading spec-12-5-the-ownership-decision-is-recorded.md's Code Map directly. Mitigated in practice: campaign-state.yaml's own d_ownership_decision note already instructs Story 12.5 to "populate this entry -- do not invent a second key" -- but spec-12-5.md itself was not updated to match.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md
   origin: spec-deferred bdd85f375a8c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md:130
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md:130
 ### DW-12-4-2: Clause (d) checks a self-reported campaign.re_scope_gate.pre_conditions.<key>.status field rather than independently verified state, unlike clauses (a)-(c) which each derive their verdict from something other than a hand-set flag.
 
-- source_spec: `planning-artifacts/specs/spec-12-4-the-re-scope-gate-is-machine-enforced.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-re-scope-gate-is-machine-enforced-plan.md`
   summary: Clause (d) checks a self-reported campaign.re_scope_gate.pre_conditions.<key>.status field rather than independently verified state, unlike clauses (a)-(c) which each derive their verdict from something other than a hand-set flag.
   evidence: Confirmed by reading scan()'s clauses (a) (computed equivalence field), (b) (real git history via retro_commits_since), and (c) (campaign.callers entries) against clause (d)'s status-string membership check. The intent-contract's own Approach and AC text explicitly specify a recording-based check ("campaign-state.yaml does not record the four pre-conditions closed"), so this is a design observation the intent itself authorized, not a defect of this diff.
   location: scripts/cfe_rebuild_guard_check.py (clause (d), scan())
@@ -940,13 +935,10 @@ status: open
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
 
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.1 (27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:80; scripts/cfe_rebuild_guard_check.py:553
 
 ### DW-12-4-3: An explicit slice `id: null` (key present, value None) falls through `sl.get("id", "<unknown-slice>")`'s default, since the default only applies when the key is absent -- a finding would render the literal id value instead of the intended placeholder.
 
-- source_spec: `planning-artifacts/specs/spec-12-4-the-re-scope-gate-is-machine-enforced.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-re-scope-gate-is-machine-enforced-plan.md`
   summary: An explicit slice `id: null` (key present, value None) falls through `sl.get("id", "<unknown-slice>")`'s default, since the default only applies when the key is absent -- a finding would render the literal id value instead of the intended placeholder.
   evidence: Confirmed via grep that this exact sl.get("id", "<unknown-slice>") pattern is shared verbatim by clauses (a) and (b), predating this story -- not introduced by clause (d)'s new code, which matches the file's existing style per this story's own Boundaries.
   location: scripts/cfe_rebuild_guard_check.py:322
@@ -961,7 +953,7 @@ status: open
 
 ### DW-12-4-4: Pre-condition `status` matching (RE_SCOPE_GATE_SATISFIED_STATUSES) is case/whitespace-sensitive -- e.g. "Closed" would not satisfy the gate.
 
-- source_spec: `planning-artifacts/specs/spec-12-4-the-re-scope-gate-is-machine-enforced.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-re-scope-gate-is-machine-enforced-plan.md`
   summary: Pre-condition `status` matching (RE_SCOPE_GATE_SATISFIED_STATUSES) is case/whitespace-sensitive -- e.g. "Closed" would not satisfy the gate.
   evidence: Confirmed via grep that clause (a)'s EQUIVALENCE_GATED_STATUSES membership check uses the same exact-string frozenset pattern with no case normalization anywhere in the file -- clause (d) matches established convention rather than introducing a new gap.
   location: scripts/cfe_rebuild_guard_check.py:178,325-327
@@ -976,34 +968,17 @@ status: open
 
 ### DW-12-5-1: The Operator ruling's own prose contains an ungrammatical phrase ("authored on and its stories carried by") mirrored verbatim into all three edited artifacts.
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
-  summary: The Operator ruling's own prose contains an ungrammatical phrase ("authored on and its stories carried by") mirrored verbatim into all three edited artifacts.
-  evidence: Blind-hunter review flagged the phrase as not parsing (likely meant "authored by" or "authored within"). It is part of the operator's own verbatim ruling text, not this story's implementation prose, so editing it without operator re-confirmation risks drift between the three mirrored copies.
-  location: spec-12-5-the-ownership-decision-is-recorded.md:93 (mirrored into SPEC.md and campaign-state.yaml)
-  origin: spec-deferred 2477539da6b6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:498
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md`
+  summary: The Operator ruling's own prose contains an ungrammatical phrase ("authored on and its stories carried by")
+  mirrored verbatim into all three edited artifacts. evidence: Blind-hunter review flagged the phrase as not parsing
+  (likely meant "authored by" or "authored within").
 ### DW-12-5-2: The Operator ruling cites "CAP-19" as precedent without defining it anywhere in this SPEC's own Capabilities section or `sources:` frontmatter.
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
-  summary: The Operator ruling cites "CAP-19" as precedent without defining it anywhere in this SPEC's own Capabilities section or `sources:` frontmatter.
-  evidence: Blind-hunter review confirmed by grep that CAP-19 belongs to a different BMAD project (pyforge-steward) and is not cross-referenced from spec-conda-forge-expert-rebuild/SPEC.md, making the citation unresolvable from this file alone.
-  location: spec-conda-forge-expert-rebuild/SPEC.md (Open Questions item 1, Resolved paragraph)
-  origin: spec-deferred 174e934370f7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:502
-### DW-12-5-3: The Operator ruling's rationale is not cross-referenced against SPEC.md's own Non-goals §3, which frames the same legacy-vs-Kedro convergence question as "decided then, not now."
+### DW-12-5-3: The Operator ruling's rationale is not cross-referenced against the initiative ticket's own Non-goals §3, which frames the same legacy-vs-Kedro convergence question as "decided then, not now."
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
-  summary: The Operator ruling's rationale is not cross-referenced against SPEC.md's own Non-goals §3, which frames the same legacy-vs-Kedro convergence question as "decided then, not now."
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md`
+  summary: The Operator ruling's rationale is not cross-referenced against the initiative ticket's own Non-goals §3, which frames the same legacy-vs-Kedro convergence question as "decided then, not now."
   evidence: Blind-hunter review noted the new Resolved note already leans on that same question (assigning Slice 3's brief to atlas specifically to force the convergence decision into atlas's hands) but neither section cross-references the other.
   location: spec-conda-forge-expert-rebuild/SPEC.md (Open Questions item 1 vs Non-goals §3)
   origin: spec-deferred e217e74adbf8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
@@ -1012,10 +987,10 @@ status: open
   status: closed
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md:149
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md:149
 ### DW-12-5-4: The Code Map's cited precedent ("Story 5.4's own recheck-spec resolution-record pattern") doesn't structurally match the in-place list-annotation style this story actually used.
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md`
   summary: The Code Map's cited precedent ("Story 5.4's own recheck-spec resolution-record pattern") doesn't structurally match the in-place list-annotation style this story actually used.
   evidence: Blind-hunter review checked Story 5.4's actual precedent and found it to be a new "## Resolution record" section appended to the story's own spec file, not an in-place edit inserted into a numbered list inside a parent SPEC/PRD.
   location: spec-12-5-the-ownership-decision-is-recorded.md:80 (Code Map)
@@ -1025,10 +1000,10 @@ status: open
   status: closed
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md:130
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md:130
 ### DW-12-5-5: This story's `context:` frontmatter doesn't list the sources the Operator ruling's rationale depends on (the CAP-19 material, the Phase-T/Epic-13 claim).
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md`
   summary: This story's `context:` frontmatter doesn't list the sources the Operator ruling's rationale depends on (the CAP-19 material, the Phase-T/Epic-13 claim).
   evidence: Blind-hunter review noted the rationale's "Precedent" argument is traceable only via prose assertion, not via any document this story declares as context.
   location: spec-12-5-the-ownership-decision-is-recorded.md:10-13 (frontmatter context:)
@@ -1038,88 +1013,68 @@ status: open
   status: closed
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md:10
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md:10
 ### DW-12-6-1: campaign-state.yaml's top-of-file "HOW TO RESUME" protocol reads only current_focus's own next_action, so a resuming session can miss a still-open next_action on a different slice.
 
-- source_spec: `planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md`
-  summary: campaign-state.yaml's top-of-file "HOW TO RESUME" protocol reads only current_focus's own next_action, so a resuming session can miss a still-open next_action on a different slice.
-  evidence: Established in Story 6.1, predates this story. campaign.current_focus was reassigned from slice-1 to slice-2 by this story; slice-1's own next_action (a targeted github_updater.py re-port) remains open and unresolved. This story added an adjacent comment flagging it, but the master resume-protocol one-liner near the top of the file still only names current_focus's slice.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:11-12
-  origin: spec-deferred 88dafeb4b73e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:11
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md`
+  summary: campaign-state.yaml's top-of-file "HOW TO RESUME" protocol reads only current_focus's own next_action, so a
+  resuming session can miss a still-open next_action on a different slice. evidence: Established in Story 6.1,
+  predates this story. campaign.current_focus was reassigned from slice-1 to slice-2 by this story; slice-1's own
+  next_action (a targeted github_updater.py re-port) remains open and unresolved.
 ### DW-12-6-2: slice-map.md classifies test-skill.py as one of Slice 2's own canonical scripts, but it is a throwaway ad-hoc script unrelated to recipe lifecycle.
 
-- source_spec: `planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md`
-  summary: slice-map.md classifies test-skill.py as one of Slice 2's own canonical scripts, but it is a throwaway ad-hoc script unrelated to recipe lifecycle.
-  evidence: slice-map.md documents test-skill.py as a 10-line ad-hoc script hitting api.anaconda.org for a single package, with the real test-suite entrypoint living elsewhere. This story's brief inherited the entry verbatim from slice-map.md, which is this story's documented read-only Code Map source, not a file it may correct.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/slice-map.md
-  origin: spec-deferred 3cba2a495cd8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/slice-map.md:11
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md`
+  summary: slice-map.md classifies test-skill.py as one of Slice 2's own canonical scripts, but it is a throwaway
+  ad-hoc script unrelated to recipe lifecycle. evidence: slice-map.md documents test-skill.py as a 10-line ad-hoc
+  script hitting api.anaconda.org for a single package, with the real test-suite entrypoint living elsewhere.
 ### DW-12-6-3: Slice 2's brief_path lands inside this ephemeral dispatch worktree's gitignored implementation-artifacts/ with no promotion-to-durable-storage step, mirroring slice 1's own unresolved precedent.
 
-- source_spec: `planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md`
-  summary: Slice 2's brief_path lands inside this ephemeral dispatch worktree's gitignored implementation-artifacts/ with no promotion-to-durable-storage step, mirroring slice 1's own unresolved precedent.
-  evidence: Per this repo's own documented Tier-3-teardown incident (pyforge-warden lost 13 of 31 story specs to worktree teardown before a promotion convention existed for tracked story specs), a Tier-3 brief with no analogous promotion step risks the same fate. This story followed its own spec's explicit physical-path directive; the gap is systemic to the campaign's Tier-3 brief convention, not something this story introduced.
-  location: _bmad-output/projects/pyforge-mason/implementation-artifacts/forge-data/cfe-recipe-lifecycle/skill-brief.yaml
-  origin: spec-deferred 54551e8df924 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:832
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md`
+  summary: Slice 2's brief_path lands inside this ephemeral dispatch worktree's gitignored implementation-artifacts/
+  with no promotion-to-durable-storage step, mirroring slice 1's own unresolved precedent. evidence: Per this repo's
+  own documented Tier-3-teardown incident (pyforge-warden lost 13 of 31 story specs to worktree teardown before a
+  promotion convention existed for tracked story specs), a Tier-3 brief with no analogous promotion step risks the
+  same fate.
 ### DW-12-6-4: Slice 1's own brief_path still points at pyforge-atlas's implementation-artifacts tree rather than pyforge-mason's, a divergence from the parallel-agent physical-path rule that this story's spec explicitly flagged as precedent.
 
-- source_spec: `planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md`
-  summary: Slice 1's own brief_path still points at pyforge-atlas's implementation-artifacts tree rather than pyforge-mason's, a divergence from the parallel-agent physical-path rule that this story's spec explicitly flagged as precedent.
-  evidence: Documented in this story's own spec Boundaries section as slice 1's atypical landing location. Pre-existing state from Story 12.1, unchanged by this story, and out of this story's own boundaries (which govern only slice 2's brief_path).
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml (slice-1-recipe-generation entry)
-  origin: spec-deferred 017538d2544a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:659
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md`
+  summary: Slice 1's own brief_path still points at pyforge-atlas's implementation-artifacts tree rather than
+  pyforge-mason's, a divergence from the parallel-agent physical-path rule that this story's spec explicitly flagged
+  as precedent. evidence: Documented in this story's own spec Boundaries section as slice 1's atypical landing
+  location.
 ### DW-12-7-1: Five of the 25 tracked scripts compute a repo-root/data-dir path via a hardcoded Path(__file__) parent-hop count that resolves one directory level short of the real repo root at this package's deeper nesting -- a real behavioral divergence risk for relative-path callers, confirmed live and documented, deliberately not patched.
 
-- source_spec: `planning-artifacts/specs/spec-12-7-slice-2-compiled-and-equivalence-validated.md`
-  summary: Five of the 25 tracked scripts compute a repo-root/data-dir path via a hardcoded Path(__file__) parent-hop count that resolves one directory level short of the real repo root at this package's deeper nesting -- a real behavioral divergence risk for relative-path callers, confirmed live and documented, deliberately not patched.
-  evidence: Confirmed for recipe_editor.py: `pixi run -e local-recipes python .claude/skills/cfe-recipe-lifecycle/active/cfe-recipe-lifecycle/scripts/recipe_editor.py recipes/_probe/recipe.yaml '[...]'` (relative path, cwd=repo root) fails with "Recipe directory does not exist: .../.claude/skills/recipes/_probe" while the live original succeeds. Same root cause in _path_guard.py (REPO_ROOT = parents[4]), _paths.py's own get_repo_root() (same pattern -- ironic, since its own docstring documents this exact class of bug repo-wide), gen_yml_reference.py (visible in its own --help text, proven by test_slice2_equivalence.py::test_gen_yml_reference_help_diverges_by_known_path_depth_bug), and mapping_manager.py/vulnerability_scanner.py's un-.resolve()'d Path(__file__).parent.parent.parent.parent data-dir constant. Pre-existing, campaign-wide CFE debt (_paths.py's own Story-5.5 docstring already documents ~30-35 affected live-tree scripts), not introduced by this compile.
-  location: .claude/skills/cfe-recipe-lifecycle/1.0.0/cfe-recipe-lifecycle/scripts/{_path_guard.py,_paths.py,gen_yml_reference.py,mapping_manager.py,vulnerability_scanner.py}
-  origin: spec-deferred ba53701027a8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:680
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-compiled-and-equivalence-validated-plan.md`
+  summary: Five of the 25 tracked scripts compute a repo-root/data-dir path via a hardcoded Path(__file__) parent-hop
+  count that resolves one directory level short of the real repo root at this package's deeper nesting -- a real
+  behavioral divergence risk for relative-path callers, confirmed live and documented, deliberately not patched.
+  evidence: Confirmed for recipe_editor.py: `pixi run -e local-recipes python
+  .claude/skills/cfe-recipe-lifecycle/active/cfe-recipe-lifecycle/scripts/recipe_editor.py recipes/_probe/recipe.yaml
+  '[...]'` (relative path, cwd=repo root) fails with "Recipe directory does not exist:
+  .../.claude/skills/recipes/_probe" while the live original succeeds. Same root cause in _path_guard.py (REPO_ROOT =
+  parents[4]), _paths.py's own get_repo_root() (same pattern -- ironic, since its own docstring documents this exact
+  class of bug repo-wide), gen_yml_reference.py (visible in its own --help text, proven by
+  test_slice2_equivalence.py::test_gen_yml_reference_help_diverges_by_known_path_depth_bug), and
+  mapping_manager.py/vulnerability_scanner.py's un-.resolve()'d Path(__file__).parent.parent.parent.parent data-dir
+  constant.
 ### DW-12-7-2: 17 CLI wrapper files named in the brief's scope.include were deliberately not copied into the compiled package (each is a subprocess shim hardcoded to the live CFE tree), a scope interpretation this story made rather than one the brief/spec settled explicitly.
 
-- source_spec: `planning-artifacts/specs/spec-12-7-slice-2-compiled-and-equivalence-validated.md`
-  summary: 17 CLI wrapper files named in the brief's scope.include were deliberately not copied into the compiled package (each is a subprocess shim hardcoded to the live CFE tree), a scope interpretation this story made rather than one the brief/spec settled explicitly.
-  evidence: slice-map.md and the brief list .claude/scripts/conda-forge-expert/*.py wrapper files under scope.include; Slice 1's own compiled package (cfe-recipe-generation) set the precedent of omitting analogous non-copyable scope.include entries (its guide/reference .md docs), which this story's implementation cites as justification. Documented fully in SKILL.md's Design Notes and evidence-report.md.
-  location: .claude/skills/cfe-recipe-lifecycle/1.0.0/cfe-recipe-lifecycle/SKILL.md (Design Notes)
-  origin: spec-deferred 5536b0eb1d22 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: closed
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:681
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-compiled-and-equivalence-validated-plan.md`
+  summary: 17 CLI wrapper files named in the brief's scope.include were deliberately not copied into the compiled
+  package (each is a subprocess shim hardcoded to the live CFE tree), a scope interpretation this story made rather
+  than one the brief/spec settled explicitly. evidence: slice-map.md and the brief list
+  .claude/scripts/conda-forge-expert/*.py wrapper files under scope.include; Slice 1's own compiled package
+  (cfe-recipe-generation) set the precedent of omitting analogous non-copyable scope.include entries (its
+  guide/reference .md docs), which this story's implementation cites as justification.
 ### DW-12-7-3: Two mason meta-tests (outside this story's own Code Map) were edited to exclude the CFE-rebuild campaign's own sanctioned equivalence-test file pattern from a generic "must not touch CFE" diff guard, to satisfy this story's own pyforge-mason-test verification bar.
 
-- source_spec: `planning-artifacts/specs/spec-12-7-slice-2-compiled-and-equivalence-validated.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-compiled-and-equivalence-validated-plan.md`
   summary: Two mason meta-tests (outside this story's own Code Map) were edited to exclude the CFE-rebuild campaign's own sanctioned equivalence-test file pattern from a generic "must not touch CFE" diff guard, to satisfy this story's own pyforge-mason-test verification bar.
   evidence: src/shared/packages/pyforge-mason/tests/meta/{test_persona_consults_cfe.py,test_portal_last_diagnose.py} both added a narrow regex exclusion (`.claude/skills/conda-forge-expert/tests/integration/test_slice\d+_equivalence\.py`). test_portal_last_diagnose.py's check post-dates Story 6.3's own landing of test_slice1_equivalence.py at this same path (confirmed via `git merge-base --is-ancestor`), so this is the first time the tension surfaced, not inherited red.
   location: src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py
@@ -1134,7 +1089,7 @@ status: open
 
 ### DW-12-8-1: cfe_rebuild_guard_check.py's clause (d) enforces only campaign.re_scope_gate.pre_conditions, never re_scope_gate_2.pre_conditions, so a slice-3/4 brief_path write is not machine-blocked by this story's new gate.
 
-- source_spec: `planning-artifacts/specs/spec-12-8-the-slice-2-re-scope-checkpoint.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-slice-2-re-scope-checkpoint-plan.md`
   summary: cfe_rebuild_guard_check.py's clause (d) enforces only campaign.re_scope_gate.pre_conditions, never re_scope_gate_2.pre_conditions, so a slice-3/4 brief_path write is not machine-blocked by this story's new gate.
   evidence: Independently confirmed by 3 of 4 review-pass layers (Blind Hunter, Verification Gap Reviewer, Edge Case Hunter) against the diff since baseline_revision 7e84b9174d740a7a488ba3f5d50d9fea6d0784a4. clause (d) reads only campaign.get("re_scope_gate") and its four hardcoded RE_SCOPE_GATE_PRE_CONDITION_KEYS (a_ci_enforcement/b_skf_setup/ c_cross_slice_rederivation/d_ownership_decision) -- all four already status: closed today, so clause (d) is vacuously satisfied for any order>=2 slice's brief_path regardless of re_scope_gate_2's two new pre-conditions (slice1_equivalence_closure/slice2_equivalence_closure, both still open). tests/scripts/test_cfe_rebuild_guard_check.py has no test referencing re_scope_gate_2 either. This story's own Never-boundary explicitly forbids touching cfe_rebuild_guard_check.py's clause logic (matching Story 6.4's own GATHERED GAPS #5 precedent of naming an enforcement gap rather than closing it), so closing this is out of scope here -- deferred for a follow-up story to extend clause (d) (or add a clause (e)) to also read re_scope_gate_2.pre_conditions.
   location: scripts/cfe_rebuild_guard_check.py:304-341
@@ -1145,9 +1100,11 @@ status: open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-09 — still-open-but-MOOT — the enforcement gap this entry names is real and unclosed (clause (d) still reads only campaign.re_scope_gate.pre_conditions, never re_scope_gate_2), but the risk it guards no longer exists: the operator declared the CFE-rebuild campaign's ENDGAME over slices 1-2 on 2026-09-09 (fleet-readiness-decision-batch-2026-09-09 § 2.3 C2; campaign-state.yaml now reads endgame_declared: true), so no slice-3/4 brief_path will ever be written and there is nothing left for a clause-(d)/(e) extension to block. Do NOT open a follow-up story to extend clause (d) — close this as superseded when the closing story (mason Story 15.1) lands, or re-open it only if the campaign is ever re-scoped upward.
-  resolution: Story 27.1 (27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:80
+  verified: 2026-09-09 — still-open-but-MOOT — the enforcement gap this entry names is real and unclosed (clause (d)
+  still reads only campaign.re_scope_gate.pre_conditions, never re_scope_gate_2), but the risk it guards no longer
+  exists: the operator declared the CFE-rebuild campaign's ENDGAME over slices 1-2 on 2026-09-09
+  (fleet-readiness-decision-batch-2026-09-09 § 2.3 C2; campaign-state.yaml now reads endgame_declared: true), so no
+  slice-3/4 brief_path will ever be written and there is nothing left for a clause-(d)/(e) extension to block.
 
 ### DW-1-8-1: `render_text`'s shallow one-line-per-key rendering (Story 1.4) renders `mason doctor`'s default text-mode `engines` field as a raw Python tuple-of-dicts `repr()` on one unbroken line -- close to unreadable for a self-diagnosis tool whose main audience is a human troubleshooting their own setup.
 
@@ -1190,17 +1147,6 @@ status: open
   resolution: 2026-11-29 — already fixed: spec-surface reports no drift. (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 2/3 present (absent: _bmad-output/implementation-artifacts/spec-1-9-fake-cfe-root-fixture-and-test-harness.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
-### DW-1-10-3: `pyforge-mason/planning-artifacts/test-architecture.md`'s Story 1.10 row requires "a streaming child-process test asserts stderr passes through live while `--format json` still emits exactly one stdout document" — no such CLI-level integration test exists, and this story's own frozen intent-contract Never boundary ("nothing calls a CFE script yet; this story only adds the flag/env/resolver... this story ships only the low-level STREAM primitive") makes it impossible to write today: no CLI command wires `run_streamed` into dispatch yet.
-
-- source_spec: `_bmad-output/implementation-artifacts/spec-1-10-configuration-surface-logging-and-child-output-streaming.md`
-  summary: `pyforge-mason/planning-artifacts/test-architecture.md`'s Story 1.10 row requires "a streaming child-process test asserts stderr passes through live while `--format json` still emits exactly one stdout document" — no such CLI-level integration test exists, and this story's own frozen intent-contract Never boundary ("nothing calls a CFE script yet; this story only adds the flag/env/resolver... this story ships only the low-level STREAM primitive") makes it impossible to write today: no CLI command wires `run_streamed` into dispatch yet.
-  evidence: Confirmed by reading `test-architecture.md` line 122 directly and cross-checking against the story spec's Code Map/Never boundary — the two planning artifacts are in tension. AD-25's actual guarantee ("stdout's single-JSON-document guarantee holds unbroken during a streaming operation") is already proven at the correct layer today: `run_streamed` never writes to Mason's own `sys.stdout` under any `--format`, verified by the existing `test_run_streamed_returned_stdout_is_isolated_from_masons_own_stdout`. A literal `--format json` CLI-integration test becomes possible, and should be added, once Story 2.1 wires `run_streamed` into an actual noun's dispatch — reconcile the two artifacts at that point rather than in this repair pass, which must not touch the frozen intent-contract.
-  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: resolved
-  resolution: 2026-11-29 — obsolete: the streaming-test sentence is gone from test-architecture.md (deferral burn-down, Story 50.1)
-
-  verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-1-10-configuration-surface-logging-and-child-output-streaming.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-1-10-4: `run_streamed` accumulates the child's entire stdout in memory (`proc.stdout.read()` into one Python string) with no cap, in a primitive whose own module docstring names `recipe build`/`package build` — multi-minute conda builds that can emit hundreds of MB — as its intended callers.
 
@@ -1383,7 +1329,7 @@ status: open
 
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md`
   summary: The always-on BMAD sync loop has not run after this retro's MINOR skill bump, leaving 15 pin-behind warnings and a changed sync baseline.
-  evidence: CLAUDE.md's "Keeping BMAD artifacts in sync with the live repo (always-on)" section states the reconciler chain plus `python scripts/bmad_drift_check.py --write-baseline` runs "after every CFE retro / skill MINOR bump" — this is both. Verified live in this worktree: `pixi run -e local-recipes bmad-drift-check` now reports 15 `pin-behind: warn` lines (`pinned v8.81.0 < live v8.82.0`, across 12 living / 1 context / 2 plan artifacts), `count-stale` on gotcha range 107 < live 108 and pixi envs 20 < live 22, and `surface-changed: warn` for both `skill_version 8.81.0 -> 8.82.0` and `gotcha_max 107 -> 108`. None of these existed before the retro commit (pinned == live at 8.81.0). Deferred rather than patched here for two reasons: the remedy is a multi-skill reconciler chain (`bmad-document-project`, `bmad-generate-project-context`, `bmad-correct-course`, `bmad-create-epics-and-stories`, `bmad-prd`, `bmad-index-docs`) over a DIFFERENT station's artifacts (`_bmad-output/projects/pyforge-marshal/`), which is out of a mason story's scope and hazardous to run unattended from a run worktree; and a bare `--write-baseline` without first reconciling would hide the drift rather than resolve it, the anti-pattern SYNC-RUNBOOK.md exists to prevent. Note this follow-up review pass bumps 8.82.0 -> 8.82.1, so the pin gap widens by one PATCH. Remedy: `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`.
+  evidence: CLAUDE.md's "Keeping BMAD artifacts in sync with the live repo (always-on)" section states the reconciler chain plus `python scripts/bmad_drift_check.py --write-baseline` runs "after every CFE retro / skill MINOR bump" — this is both. Verified live in this worktree: `pixi run -e local-recipes bmad-drift-check` now reports 15 `pin-behind: warn` lines (`pinned v8.81.0 < live v8.82.0`, across 12 living / 1 context / 2 plan artifacts), `count-stale` on gotcha range 107 < live 108 and pixi envs 20 < live 22, and `surface-changed: warn` for both `skill_version 8.81.0 -> 8.82.0` and `gotcha_max 107 -> 108`. None of these existed before the retro commit (pinned == live at 8.81.0). Deferred rather than patched here for two reasons: the remedy is a multi-skill reconciler chain (`bmad-project-context`, `bmad-project-context`, `bmad-agent-po`, `bmad-agent-po`, `bmad-agent-pm`, `bmad-shard-pro`) over a DIFFERENT station's artifacts (`_bmad-output/projects/pyforge-marshal/`), which is out of a mason story's scope and hazardous to run unattended from a run worktree; and a bare `--write-baseline` without first reconciling would hide the drift rather than resolve it, the anti-pattern SYNC-RUNBOOK.md exists to prevent. Note this follow-up review pass bumps 8.82.0 -> 8.82.1, so the pin gap widens by one PATCH. Remedy: `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
   status: resolved
   resolution: 2026-11-29 — obsolete: the 8.81-versus-8.82 pin-behind snapshot is long past (deferral burn-down, Story 50.1)
@@ -1498,7 +1444,7 @@ status: open
 
 ### DW-13-2-1: Rule 2 CFE retro (G26 upper-bound cap case study, v8.86.0) deferred — mason meta-tests forbid in-story conda-forge-expert edits; land via maintenance PR.
 
-- source_spec: `planning-artifacts/specs/spec-13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md`
   summary: Rule 2 CFE retro (G26 upper-bound cap case study, v8.86.0) deferred — mason meta-tests forbid in-story conda-forge-expert edits; land via maintenance PR.
   evidence: test_persona_consults_cfe.py::test_conda_forge_expert_not_replaced_or_skf_nested fails when CFE SKILL/CHANGELOG change on the story branch.
   origin: spec-deferred 22c09d04c9a4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
@@ -1515,26 +1461,26 @@ status: open
 
 ### DW-13-2-2: Sidecar runtime validation on Python 3.14 (Celery REST round-trip + SQLite metadata store) deferred to Steward 43.6.
 
-- source_spec: `planning-artifacts/specs/spec-13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md`
   summary: Sidecar runtime validation on Python 3.14 (Celery REST round-trip + SQLite metadata store) deferred to Steward 43.6.
   evidence: dbgpt-client sqlalchemy blocker cleared, but dbgpt-app 3.14 solve still fails on dbgpt-ext-rag's onnxruntime <=1.18.1 (no cp314 build) — sidecar image rebuild belongs to platform-image story.
   origin: spec-deferred c0fc10a4d69f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-03 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  location: _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md (Story 43.7) — the story this entry defers to
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml (Story 43.7) — the story this entry defers to
   status: closed
 
-  verified: 2026-09-08 — still-open — CORRECTED POINTER: the story this entry defers to has CLOSED WITHOUT DOING IT. steward `43-6-platform-image-moves-to-python-3-14` reads `done` in the tracked ledger (`sprint-status-ledger.yaml:150`), but its acceptance criteria (`epics.md:2547-2556`) are pin-flip, `pixi lock` resolution, regenerated `environment.yaml`, and an `import pyforge.atlas, pyforge.doctor` smoke inside the image -- none of which is the Celery REST round-trip or SQLite metadata-store runtime validation this entry describes. Searched steward's epics for `Celery REST` / `round-trip` / `SQLite metadata`: zero hits in any story. So the validation is not merely late, it is unowned: 43.6 can never pick it up again. Re-homing it to a named story is the action this entry now needs.
+  verified: 2026-09-08 — still-open — CORRECTED POINTER: the story this entry defers to has CLOSED WITHOUT DOING IT. steward `43-6-platform-image-moves-to-python-3-14` reads `done` in the tracked ledger (`sprint-status-ledger.yaml:150`), but its acceptance criteria (`tickets.toml:2547-2556`) are pin-flip, `pixi lock` resolution, regenerated `environment.yaml`, and an `import pyforge.atlas, pyforge.doctor` smoke inside the image -- none of which is the Celery REST round-trip or SQLite metadata-store runtime validation this entry describes. Searched steward's epics for `Celery REST` / `round-trip` / `SQLite metadata`: zero hits in any story. So the validation is not merely late, it is unowned: 43.6 can never pick it up again. Re-homing it to a named story is the action this entry now needs.
 
   re-homed: 2026-09-08 — steward **Story 43.7** ("Sidecar runtime validation on Python 3.14") was authored to own this, and `43-7-sidecar-runtime-validation-on-python-3-14: backlog` added to steward's tracked ledger. `location:` above now points at it. ALSO: this entry's recorded blocker is STALE and no longer applies -- it says `dbgpt-ext-rag`'s `onnxruntime <=1.18.1` cap has no cp314 build, but `pixi list -e dbgpt-sidecar` resolves `python 3.14.7`, `dbgpt-app 0.8.2`, `dbgpt-ext-rag 0.8.2` and `onnxruntime 1.28.0 py314h112547c_0_cpu` (verified live 2026-09-08). 43.7 is not blocked on a solve; the missing thing is runtime coverage -- `platform-ci`'s `container-dbgpt` job polls `/api/health` for 200 and asserts nothing else.
 
   scope-corrected: 2026-09-08 — this entry's own summary says "Celery REST round-trip", and that half is NOT this sidecar's to prove. `pixi list -e dbgpt-sidecar` carries no celery and no redis package, `container-dbgpt` starts no broker, and `src/platform/compose/dbgpt/Containerfile` states the split in its own words: "Story 11.2/11.3 owns wiring this sidecar to real credentials and the shared Postgres/Celery surface; this story only has to make the container build, boot, and reach a healthy state on its own." The Celery surface belongs to python-agent-platform (pap:AD-7) and its wiring to Stories 11.2/11.3. Steward 43.7 therefore owns the achievable half — the SQLite metadata store proved created and migrated, plus a real API round-trip past /api/health — and the Celery half is recorded here as 11.2/11.3's rather than left implied. Caught before any CI step was written, which would not have passed.
   resolution: Story 27.1 (27-1-mason-s-package-and-the-repo-tooling-it-owns-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-43-7-sidecar-runtime-validation-on-python-3-14.md:80; _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-43-7-sidecar-runtime-validation-on-python-3-14.md:81; _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-43-7-sidecar-runtime-validation-on-python-3-14.md:83 (steward Story 43.7, status done); .github/workflows/platform-ci.yml:903; .github/workflows/platform-ci.yml:934
+  verified: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-sidecar-runtime-validation-on-python-3-14-plan.md:80; _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-sidecar-runtime-validation-on-python-3-14-plan.md:81; _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-sidecar-runtime-validation-on-python-3-14-plan.md:83 (steward Story 43.7, status done); .github/workflows/platform-ci.yml:903; .github/workflows/platform-ci.yml:934
 
 ### DW-13-2-3: Full pixi lock probe including dbgpt-app on 3.14 blocked on onnxruntime cap (outside dbgpt-client scope).
 
-- source_spec: `planning-artifacts/specs/spec-13-2-dbgpt-client-sqlalchemy-cap-admits-python-3-14.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-two-feedstock-pins-admit-python-3-14/tickets/story-dbgpt-client-sqlalchemy-cap-admits-python-3-14-plan.md`
   summary: Full pixi lock probe including dbgpt-app on 3.14 blocked on onnxruntime cap (outside dbgpt-client scope).
   evidence: mamba dry-run: dbgpt+dbgpt-serve+dbgpt-client+django solves on 3.14 with local build; dbgpt-app fails on onnxruntime >=1.14.1,<=1.18.1 missing for cp314.
   origin: spec-deferred b4726b1d9e43 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
@@ -1547,7 +1493,7 @@ status: open
   verified: recipes/db-gpt/recipe.yaml:309
 ### DW-PRESENTON-1-6-1: Phase-0 exit 6(a) resolved by documentary evidence — Risk R3 is `infrastructure-only`, the differentiator holds
 
-- source_spec: `planning-artifacts/epics-presenton-pixi-image.md` § Epic 1 / Story 1.6; `planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md:1650` (exit 6(a))
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/epics-presenton-pixi-image.md` § Epic 1 / Story 1.6; `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md:1650` (exit 6(a))
   summary: The verification this exit blocks on — whether Microsoft's disconnected stack (Azure Local disconnected operations + Microsoft 365 Local + Foundry Local, GA 2026-02-24) ships or roadmaps a Copilot-for-PowerPoint-equivalent — resolves to the third of the PRD's three named outcomes, **infrastructure-only**. Microsoft 365 Local's authoritative capability list is three on-premises *server* products; the Office client applications, and with them any Copilot deck generation, are not in it. Foundry Local supplies models and an inference endpoint, explicitly not an application layer. The Dream's core differentiator therefore still holds, and the escalate-immediately branch of this story's third acceptance criterion does NOT fire.
   evidence: |
     Microsoft Learn, "What is Microsoft 365 Local on Azure Local infrastructure?"
@@ -1600,7 +1546,7 @@ status: open
 
 ### DW-PRESENTON-PHASE0-1: The six Phase-0 exits, their true state, and the external action each still needs
 
-- source_spec: `planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md` § Phase 0 Exit Criteria (lines 1613-1652); `planning-artifacts/epics-presenton-pixi-image.md` § Epic 1
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md` § Phase 0 Exit Criteria (lines 1613-1652); `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/epics-presenton-pixi-image.md` § Epic 1
   summary: |
     `docs/dreams/presenton-pixi-image.md` is `status: archived`, `blocked-on:
     Phase-0 decision gate (Epic 1)`. The full planning chain (research → brief →
@@ -1651,7 +1597,7 @@ status: open
 
 ### DW-16-3-1: `pyforge-mason-test` still fails on pre-existing portal meta `test_django_mason_has_no_raw_http_pyforge_or_minio` (boot_reconcile.py imports pyforge.mason.boot); present on baseline before Story 16.3.
 
-- source_spec: `planning-artifacts/specs/spec-16-3-mason-s-mcp-tool-surface-passes-the-cli-tool-parity-gate.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-turn-on-what-is-built-mason-s-realization-gate-a/tickets/story-mason-s-mcp-tool-surface-passes-the-clitool-pari-plan.md`
   summary: `pyforge-mason-test` still fails on pre-existing portal meta `test_django_mason_has_no_raw_http_pyforge_or_minio` (boot_reconcile.py imports pyforge.mason.boot); present on baseline before Story 16.3.
   evidence: Reproduced on e16443693d before any 16.3 edits; unrelated to parity gate.
   location: src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py
@@ -1664,23 +1610,20 @@ status: open
 
 ### DW-15-1-1: pyforge-marshal/.sync-baseline.json's skill_version field is now one version behind this story's CFE retro bump (8.90.1 -> 8.90.2).
 
-- source_spec: `planning-artifacts/specs/spec-15-1-close-the-cfe-rebuild-campaign-cut-callers-over-to-slices-1-2-or-retire-the-mirrors.md`
-  summary: pyforge-marshal/.sync-baseline.json's skill_version field is now one version behind this story's CFE retro bump (8.90.1 -> 8.90.2).
-  evidence: Confirmed via `git log -- _bmad-output/projects/pyforge-marshal/.sync-baseline.json` that re-stamping this file is an established, separate periodic-reconciliation task (2 dedicated "chore(bmad-drift)"/"reconcile" commits found historically), not something bundled into individual CFE retro commits — the 15 most recent CFE retro commits (v8.86.1 through v8.90.1, including yesterday's) did not bundle a sync-baseline update either. The detector this baseline backs is advisory/integrity-only, not a PR gate.
-  location: _bmad-output/projects/pyforge-marshal/.sync-baseline.json
-  origin: spec-deferred a4d0004994b8 — promoted from Tier-3 (`implementation-artifacts/deferred-work.md` DW-7), renamed from bmad-loop's own generic damped id to this ledger's DW-<story>-<n> convention on promotion so a future damped story minting its own "DW-7" cannot collide with it
-  severity: low
-  reason: Settle by running the next scheduled `python scripts/bmad_drift_check.py --write-baseline` sweep, which will pick up 8.90.2 along with any other accumulated drift.
-  promoted: 2026-09-12 — hand-promoted from Tier-3, renamed per operator-directed fleet hygiene sweep
-  status: closed
-  resolution: Story 27.2 (27-2-cfe-its-failure-catalog-and-the-closed-rebuild-campaign-s-records-close-their-open-deferrals)
-  verified: _bmad-output/projects/pyforge-marshal/.sync-baseline.json:2
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-close-the-cfe-rebuild-campaign-at-slices-12/tickets/story-close-the-cfe-rebuild-campaign-cut-callers-over-plan.md`
+  summary: pyforge-marshal/.sync-baseline.json's skill_version field is now one version behind this story's CFE retro
+  bump (8.90.1 -> 8.90.2). evidence: Confirmed via `git log --
+  _bmad-output/projects/pyforge-marshal/.sync-baseline.json` that re-stamping this file is an established, separate
+  periodic-reconciliation task (2 dedicated "chore(bmad-drift)"/"reconcile" commits found historically), not something
+  bundled into individual CFE retro commits — the 15 most recent CFE retro commits (v8.86.1 through v8.90.1, including
+  yesterday's) did not bundle a sync-baseline update either.
 
 ### DW-17-2-1: Strip-on-push half of CAP-2 was not independently re-checked against a real published feedstock file on the 2026-09-11 realization-gate pass.
 
-- source_spec: `planning-artifacts/specs/spec-17-2-every-local-recipe-carries-its-internal-metadata-stripped-on-push.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-recipes-fleet-is-stewarded/tickets/story-every-local-recipe-carries-its-internal-metadata-plan.md`
   summary: Strip-on-push half of CAP-2 was not independently re-checked against a real published feedstock file on the 2026-09-11 realization-gate pass.
-  evidence: Spec verified: line (git `0cf57f3389` SPEC.md) and epics.md Story 17.2 Status: meta-test 6/6 including the cfe-conda-name duplicate-key guard; absence of cfe-* on a live published feedstock rests on SKILL.md step 8b / G60 / G62 and prior worked examples.
+  evidence: Spec verified: line (git `0cf57f3389` the initiative ticket) and tickets.toml Story 17.2 Status: meta-test 6/6 including the cfe-conda-name duplicate-key guard; absence of cfe-* on a live published feedstock rests on SKILL.md step 8b / G60 / G62 and prior worked examples.
   location: .claude/skills/conda-forge-expert/SKILL.md (step 8b, G60, G62)
   origin: spec-deferred 458d88df995f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
@@ -1702,10 +1645,10 @@ status: open
   verified: .github/workflows/test-linux.yml:132
 ### DW-FRR-1-3: Follow-up review still recommended for story 1.3
 
-- source_spec: `planning-artifacts/specs/spec-1-3-error-taxonomy-and-exit-code-contract.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-install-run-and-diagnose-mason/tickets/story-error-taxonomy-and-exit-code-contract-plan.md`
   summary: Story 1.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-1-3-error-taxonomy-and-exit-code-contract.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-install-run-and-diagnose-mason/tickets/story-error-taxonomy-and-exit-code-contract-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1714,10 +1657,10 @@ status: open
 
 ### DW-FRR-12-1: Follow-up review still recommended for story 12.1
 
-- source_spec: `planning-artifacts/specs/spec-12-1-landed-retros-are-mirrored-into-the-pilot-brief.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md`
   summary: Story 12.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-1-landed-retros-are-mirrored-into-the-pilot-brief.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-landed-retros-are-mirrored-into-the-pilot-brief-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1726,10 +1669,10 @@ status: open
 
 ### DW-FRR-12-2: Follow-up review still recommended for story 12.2
 
-- source_spec: `planning-artifacts/specs/spec-12-2-ci-enforcement-for-the-guard-and-the-equivalence-net.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-ci-enforcement-for-the-guard-and-the-equivalence-plan.md`
   summary: Story 12.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-2-ci-enforcement-for-the-guard-and-the-equivalence-net.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-ci-enforcement-for-the-guard-and-the-equivalence-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1738,10 +1681,10 @@ status: open
 
 ### DW-FRR-12-3: Follow-up review still recommended for story 12.3
 
-- source_spec: `planning-artifacts/specs/spec-12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-real-audit-tool-backs-the-pilot-zero-drift-c-plan.md`
   summary: Story 12.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 12.3 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-real-audit-tool-backs-the-pilot-zero-drift-c-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1750,10 +1693,10 @@ status: open
 
 ### DW-FRR-12-5: Follow-up review still recommended for story 12.5
 
-- source_spec: `planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md`
   summary: Story 12.5 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 12.5 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-5-the-ownership-decision-is-recorded.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-ownership-decision-is-recorded-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1762,10 +1705,10 @@ status: open
 
 ### DW-FRR-12-6: Follow-up review still recommended for story 12.6
 
-- source_spec: `planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md`
   summary: Story 12.6 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 12.6 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-6-slice-2-brief-cross-slice-dependencies-re-derived-first.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-brief-cross-slice-dependencies-re-derive-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1774,10 +1717,10 @@ status: open
 
 ### DW-FRR-12-7: Follow-up review still recommended for story 12.7
 
-- source_spec: `planning-artifacts/specs/spec-12-7-slice-2-compiled-and-equivalence-validated.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-compiled-and-equivalence-validated-plan.md`
   summary: Story 12.7 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 12.7 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-7-slice-2-compiled-and-equivalence-validated.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-slice-2-compiled-and-equivalence-validated-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1786,10 +1729,10 @@ status: open
 
 ### DW-FRR-12-8: Follow-up review still recommended for story 12.8
 
-- source_spec: `planning-artifacts/specs/spec-12-8-the-slice-2-re-scope-checkpoint.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-slice-2-re-scope-checkpoint-plan.md`
   summary: Story 12.8 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 12.8 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-12-8-the-slice-2-re-scope-checkpoint.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-continues-gate-closure-and-slice/tickets/story-the-slice-2-re-scope-checkpoint-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1798,10 +1741,10 @@ status: open
 
 ### DW-FRR-7-2: Follow-up review still recommended for story 7.2
 
-- source_spec: `planning-artifacts/specs/spec-7-2-the-pointers-lint-and-the-drift-gates.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-pointers-lint-and-the-drift-gates-plan.md`
   summary: Story 7.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 7.2 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-7-2-the-pointers-lint-and-the-drift-gates.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-pointers-lint-and-the-drift-gates-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1809,10 +1752,10 @@ status: open
 
 ### DW-FRR-10-1: Follow-up review still recommended for story 10.1
 
-- source_spec: `planning-artifacts/specs/spec-10-1-extract-the-build-engine-hook.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-build-engine-hook-spec/tickets/story-extract-the-build-engine-hook-plan.md`
   summary: Story 10.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 10.1 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-10-1-extract-the-build-engine-hook.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-build-engine-hook-spec/tickets/story-extract-the-build-engine-hook-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1820,10 +1763,10 @@ status: open
 
 ### DW-FRR-14-1: Follow-up review still recommended for story 14.1
 
-- source_spec: `planning-artifacts/specs/spec-14-1-bmad-eval-quality-builds-a-__win-variant.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-eval-quality-windows-variant/tickets/story-bmad-eval-quality-builds-a-win-variant-plan.md`
   summary: Story 14.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-14-1-bmad-eval-quality-builds-a-__win-variant.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-eval-quality-windows-variant/tickets/story-bmad-eval-quality-builds-a-win-variant-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1832,10 +1775,10 @@ status: open
 
 ### DW-FRR-24-1: Follow-up review still recommended for story 24.1
 
-- source_spec: `planning-artifacts/specs/spec-24-1-cfe-s-host-gate-tests-pass-in-any-developer-shell.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-host-gate-tests-give-the-same-verdict-in/tickets/story-cfe-s-host-gate-tests-pass-in-any-developer-shel-plan.md`
   summary: Story 24.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 24.1 landed on origin/main (Merge pyforge-mason/24-1 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-24-1-cfe-s-host-gate-tests-pass-in-any-developer-shell.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-host-gate-tests-give-the-same-verdict-in/tickets/story-cfe-s-host-gate-tests-pass-in-any-developer-shel-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1844,10 +1787,10 @@ status: open
 
 ### DW-FRR-5-5: Follow-up review still recommended for story 5.5
 
-- source_spec: `planning-artifacts/specs/spec-5-5-rule-2-conda-forge-expert-retrospective.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-rule-2-conda-forge-expert-retrospective-plan.md`
   summary: Story 5.5 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-5-5-rule-2-conda-forge-expert-retrospective.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-rule-2-conda-forge-expert-retrospective-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1856,10 +1799,10 @@ status: open
 
 ### DW-FRR-7-1: Follow-up review still recommended for story 7.1
 
-- source_spec: `planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md`
   summary: Story 7.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 7.1 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-7-1-the-failure-catalog-derives-from-the-skill-spec.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-machine-checked-recipe-knowledge/tickets/story-the-failure-catalog-derives-from-the-skill-spec-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1867,10 +1810,10 @@ status: open
 
 ### DW-FRR-8-1: Follow-up review still recommended for story 8.1
 
-- source_spec: `planning-artifacts/specs/spec-8-1-the-convention-is-written-and-guarded.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-one-pixi-base-layer-discipline-across-the-contai/tickets/story-the-convention-is-written-and-guarded-plan.md`
   summary: Story 8.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 8.1 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-8-1-the-convention-is-written-and-guarded.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-one-pixi-base-layer-discipline-across-the-contai/tickets/story-the-convention-is-written-and-guarded-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1878,10 +1821,10 @@ status: open
 
 ### DW-mason-25-2: Twenty genuinely-missing local mirrors (mostly dbgpt-* outputs) await Wave F after operator confirms create_missing scope (feedstock-refresh Track B Q2 default yes).
 
-- source_spec: `planning-artifacts/specs/spec-25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-track-b-refreshes-the-co-maintained-recipes-and-plan.md`
   summary: Twenty genuinely-missing local mirrors (mostly dbgpt-* outputs) await Wave F after operator confirms create_missing scope (feedstock-refresh Track B Q2 default yes).
   evidence: Wave A co_maint discovery: genuinely_missing_names in .cursor/track_b_baseline.json (20 packages).
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
   origin: spec-deferred 0bd9db62c4d1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-09 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -1890,7 +1833,7 @@ status: open
 
 ### DW-mason-25-2-2: Wave 0 repair left 14 recipes in needs-review or failed; manual CFE fixes before re-run refresh-wave --repair --apply --gates.
 
-- source_spec: `planning-artifacts/specs/spec-25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-track-b-refreshes-the-co-maintained-recipes-and-plan.md`
   summary: Wave 0 repair left 14 recipes in needs-review or failed; manual CFE fixes before re-run refresh-wave --repair --apply --gates.
   evidence: Report .claude/data/conda-forge-expert/refresh-waves/A-W0-repair-25-1/report.json (2026-10-09): needs-review 10, failed 4 (write-check or url/dist-name/indent+CFE-block reasons).
   location: recipes/
@@ -1902,7 +1845,7 @@ status: open
 
 ### DW-mason-25-2-3: Track B v1-refresh queue (92 remaining after B2) plus G53 audit and retro(cfe).
 
-- source_spec: `planning-artifacts/specs/spec-25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-track-b-refreshes-the-co-maintained-recipes-and-plan.md`
   summary: Track B v1-refresh queue (92 remaining after B2) plus G53 audit and retro(cfe).
   evidence: Wave A bucket v1-refresh count 96; refreshed assemblyai, bmad-method (B2); cron-descriptor and cssselect2 already at published version in tree. B1/B2 dry-runs: url-unrenderable, no-cfe-block, dependency-fix. Rule-2 retro not started.
   location: .cursor/track_b_baseline.json
@@ -1914,7 +1857,7 @@ status: open
 
 ### DW-mason-25-2-4: B2 dry-run blocked billiard (no CFE block) and cachetools (host setuptools-scm dependency diff).
 
-- source_spec: `planning-artifacts/specs/spec-25-2-track-b-refreshes-the-co-maintained-recipes-and-keeps-every-other-maintainer-s-work.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-track-b-refreshes-the-co-maintained-recipes-and-plan.md`
   summary: B2 dry-run blocked billiard (no CFE block) and cachetools (host setuptools-scm dependency diff).
   evidence: refresh-waves/B-B2/report.md (2026-10-09): billiard no-cfe-block; cachetools dependency-fix host -setuptools-scm.
   location: recipes/billiard/recipe.yaml
@@ -1926,7 +1869,7 @@ status: open
 
 ### DW-mason-25-4: _render_url only substitutes bare ${{ var }}; feedstock URLs with ${{ name[0] }}/{{ name }} stay unrenderable for dist lookup and block canonical URL repair planning.
 
-- source_spec: `planning-artifacts/specs/spec-25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-0-s-leftover-recipes-end-repaired-or-carry-plan.md`
   summary: _render_url only substitutes bare ${{ var }}; feedstock URLs with ${{ name[0] }}/{{ name }} stay unrenderable for dist lookup and block canonical URL repair planning.
   evidence: _render_url only substitutes bare ${{ var }}; feedstock URLs with ${{ name[0] }}/{{ name }} stay unrenderable for dist lookup and block canonical URL repair planning.
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:372
@@ -1938,7 +1881,7 @@ status: open
 
 ### DW-mason-25-4-2: _whitespace_only_change reports '#### CFE metadata count changed' when the block count is 0 before and after, hiding a missing block.
 
-- source_spec: `planning-artifacts/specs/spec-25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-0-s-leftover-recipes-end-repaired-or-carry-plan.md`
   summary: _whitespace_only_change reports '#### CFE metadata count changed' when the block count is 0 before and after, hiding a missing block.
   evidence: _whitespace_only_change reports '#### CFE metadata count changed' when the block count is 0 before and after, hiding a missing block.
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:947
@@ -1950,7 +1893,7 @@ status: open
 
 ### DW-mason-25-4-3: _dependency_diff compares maintainer-commented pins only; uncommented exact pins moved on the feedstock are not reported.
 
-- source_spec: `planning-artifacts/specs/spec-25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-0-s-leftover-recipes-end-repaired-or-carry-plan.md`
   summary: _dependency_diff compares maintainer-commented pins only; uncommented exact pins moved on the feedstock are not reported.
   evidence: _dependency_diff compares maintainer-commented pins only; uncommented exact pins moved on the feedstock are not reported.
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:398
@@ -1961,7 +1904,7 @@ status: open
 
 ### DW-mason-25-4-4: _url_problem flags url-version-baked when ${{ version }} is absent from the literal URL even if context templates the tag.
 
-- source_spec: `planning-artifacts/specs/spec-25-4-wave-0-s-leftover-recipes-end-repaired-or-carry-a-recorded-reason.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-0-s-leftover-recipes-end-repaired-or-carry-plan.md`
   summary: _url_problem flags url-version-baked when ${{ version }} is absent from the literal URL even if context templates the tag.
   evidence: _url_problem flags url-version-baked when ${{ version }} is absent from the literal URL even if context templates the tag.
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:380
@@ -1973,7 +1916,7 @@ status: open
 
 ### DW-mason-25-15: No repo-scope check refuses two recipes/* directories declaring the same package name; add a detector with today's remaining duplicates as its starting allowlist.
 
-- source_spec: `planning-artifacts/specs/spec-25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-six-duplicate-recipe-directories-retire-into-rec-plan.md`
   summary: No repo-scope check refuses two recipes/* directories declaring the same package name; add a detector with today's remaining duplicates as its starting allowlist.
   evidence: AC 4 parse at mint listed six langflow-suite declarers plus recipes/dbt-core for dbt-core; after this story the parse exits 0 with adapters pending Story 25.16.
   location: scripts/spec_surface_check.py
@@ -1984,7 +1927,7 @@ status: open
 
 ### DW-mason-25-15-2: Staged-recipes PRs #33977 (lfx-arxiv) and #33978 (lfx-docling) are superseded by langflow-feedstock publishing both bundles; operator closes them.
 
-- source_spec: `planning-artifacts/specs/spec-25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-six-duplicate-recipe-directories-retire-into-rec-plan.md`
   summary: Staged-recipes PRs #33977 (lfx-arxiv) and #33978 (lfx-docling) are superseded by langflow-feedstock publishing both bundles; operator closes them.
   evidence: langflow-feedstock now publishes lfx-arxiv and lfx-docling; PRs still open at AC 1 re-read.
   location: https://github.com/conda-forge/staged-recipes/pull/33977
@@ -1995,7 +1938,7 @@ status: open
 
 ### DW-mason-25-16: Repo-scope detector when extra.feedstock-name names a different feedstock than cfe-on-conda-forge-feedstock (identity-snapshot wrong-mirror class). At run time 2 recipes remain after this story fixed dbt-bigquery and dbt-postgres.
 
-- source_spec: `planning-artifacts/specs/spec-25-16-three-dbt-adapter-recipes-are-re-mirrored-from-their-own-feedstocks.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-three-dbt-adapter-recipes-are-re-mirrored-from-t-plan.md`
   summary: Repo-scope detector when extra.feedstock-name names a different feedstock than cfe-on-conda-forge-feedstock (identity-snapshot wrong-mirror class). At run time 2 recipes remain after this story fixed dbt-bigquery and dbt-postgres.
   evidence: Repo-scope detector when extra.feedstock-name names a different feedstock than cfe-on-conda-forge-feedstock (identity-snapshot wrong-mirror class). At run time 2 recipes remain after this story fixed dbt-bigquery and dbt-postgres.
   location: recipes/dspy/recipe.yaml
@@ -2005,7 +1948,7 @@ status: open
 
 ### DW-mason-25-7: refresh-wave maintainer union can insert a list item under the CFE header when recipe-maintainers was empty before merge
 
-- source_spec: `planning-artifacts/specs/spec-25-7-track-b-batch-3-refreshes-jhub-apps-through-niquests.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-track-b-batch-3-refreshes-jhub-apps-through-niqu-plan.md`
   summary: refresh-wave maintainer union can insert a list item under the CFE header when recipe-maintainers was empty before merge
   evidence: refresh-wave maintainer union can insert a list item under the CFE header when recipe-maintainers was empty before merge
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py
@@ -2016,19 +1959,19 @@ status: open
 
 ### DW-mason-25-14: Map co-maintained packages to feedstocks via atlas packages.feedstock_name (Wave A step A3), never by recipes/<name>/ directory name alone.
 
-- source_spec: `planning-artifacts/specs/spec-25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-f-s-other-18-packages-are-built-by-their-fe-plan.md`
   summary: Map co-maintained packages to feedstocks via atlas packages.feedstock_name (Wave A step A3), never by recipes/<name>/ directory name alone.
   evidence: Map co-maintained packages to feedstocks via atlas packages.feedstock_name (Wave A step A3), never by recipes/<name>/ directory name alone.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
   origin: spec-deferred 532381eb779f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   promoted: 2026-10-10 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
   resolution: Story 25.18 (25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas)
-  verified: 2026-11-01 — resolved — _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas.md:182 (§ Run record, Method step 2: all 318 co-maintained packages mapped to their 293 feedstocks through the atlas's `packages.feedstock_name`, each feedstock to `recipes/<feedstock_name>/`; the bucket table names every package with its feedstock and mirror)
+  verified: 2026-11-01 — resolved — _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-a-s-no-refresh-recipes-are-re-bucketed-live-plan.md:182 (§ Run record, Method step 2: all 318 co-maintained packages mapped to their 293 feedstocks through the atlas's `packages.feedstock_name`, each feedstock to `recipes/<feedstock_name>/`; the bucket table names every package with its feedstock and mirror)
 
 ### DW-mason-25-14-2: refresh-wave moves context.version only (refresh_recipe compares lv/tv from context.version); G72 suites keep sdk_version and bundle context pins behind unless hand-synced or re-mirrored.
 
-- source_spec: `planning-artifacts/specs/spec-25-14-wave-f-s-other-18-packages-are-built-by-their-feedstock-s-own-mirror.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-f-s-other-18-packages-are-built-by-their-fe-plan.md`
   summary: refresh-wave moves context.version only (refresh_recipe compares lv/tv from context.version); G72 suites keep sdk_version and bundle context pins behind unless hand-synced or re-mirrored.
   evidence: refresh-wave moves context.version only (refresh_recipe compares lv/tv from context.version); G72 suites keep sdk_version and bundle context pins behind unless hand-synced or re-mirrored.
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:701
@@ -2039,7 +1982,7 @@ status: open
 
 ### DW-mason-30-1: Neither writer of pypi_conda_map.json (mapping_manager.update_mapping_cache, atlas's export_pypi_conda_map node) applies pypi_conda_mappings/custom.yaml, so mapping_gap.py and atlas still read playwright -> playwright (the Node CLI); only name_resolver's tier 0 honours the override. Blocked on scope: the second writer is atlas's, a cross-station change.
 
-- source_spec: `planning-artifacts/specs/spec-30-1-recipes-that-import-playwright-depend-on-playwright-python.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-recipes-that-import-playwright-depend-on-playwri/tickets/story-recipes-that-import-playwright-depend-on-playwri-plan.md`
   summary: Neither writer of pypi_conda_map.json (mapping_manager.update_mapping_cache, atlas's export_pypi_conda_map node) applies pypi_conda_mappings/custom.yaml, so mapping_gap.py and atlas still read playwright -> playwright (the Node CLI); only name_resolver's tier 0 honours the override. Blocked on scope: the second writer is atlas's, a cross-station change.
   evidence: Neither writer of pypi_conda_map.json (mapping_manager.update_mapping_cache, atlas's export_pypi_conda_map node) applies pypi_conda_mappings/custom.yaml, so mapping_gap.py and atlas still read playwright -> playwright (the Node CLI); only name_resolver's tier 0 honours the override. Blocked on scope: the second writer is atlas's, a cross-station change.
   location: .claude/skills/conda-forge-expert/scripts/mapping_manager.py:230
@@ -2050,7 +1993,7 @@ status: open
 
 ### DW-mason-30-1-2: conda-forge playwright-python depends on an unpinned playwright, so an exact bindings pin (open-webui ==1.49.1, openhands-ai ==1.58.0) installs the newest driver; import and pip check never exercise the skew. Blocked on scope: this story never touches recipes/playwright-python, and the durable fix is a feedstock change (outward, operator-owned).
 
-- source_spec: `planning-artifacts/specs/spec-30-1-recipes-that-import-playwright-depend-on-playwright-python.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-recipes-that-import-playwright-depend-on-playwri/tickets/story-recipes-that-import-playwright-depend-on-playwri-plan.md`
   summary: conda-forge playwright-python depends on an unpinned playwright, so an exact bindings pin (open-webui ==1.49.1, openhands-ai ==1.58.0) installs the newest driver; import and pip check never exercise the skew. Blocked on scope: this story never touches recipes/playwright-python, and the durable fix is a feedstock change (outward, operator-owned).
   evidence: conda-forge playwright-python depends on an unpinned playwright, so an exact bindings pin (open-webui ==1.49.1, openhands-ai ==1.58.0) installs the newest driver; import and pip check never exercise the skew. Blocked on scope: this story never touches recipes/playwright-python, and the durable fix is a feedstock change (outward, operator-owned).
   location: recipes/playwright-python/recipe.yaml:41
@@ -2061,9 +2004,9 @@ status: open
 
 ### DW-mason-egm-2026-11-1: Operator-owned (EGM audit mason-c05, operator ruling 2026-11-01): merge python-foundry commit 157e5e7 (the Frame ruling for Mason's station skill) on B; outward work on B under the writer lock, which only the operator does.
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-mason/SPEC.md` (CAP-29); EGM fleet audit 2026-11-01 (marshal Story 113.7), findings MAS-M-Z3 and MAS-M-D4, cluster mason-c05-cap29-rollout
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md` (CAP-29); EGM fleet audit 2026-11-01 (marshal Story 113.7), findings MAS-M-Z3 and MAS-M-D4, cluster mason-c05-cap29-rollout
   summary: Operator-owned (EGM audit mason-c05, operator ruling 2026-11-01): merge python-foundry commit 157e5e7 (the Frame ruling for Mason's station skill) on B; outward work on B under the writer lock, which only the operator does.
-  evidence: B commit 157e5e7 "frames: Mason's station skill lives under skills/stations/ (operator ruling 2026-09-28)" is on B's local branch frames-mason-station-skill-ruling only (`git -C ../python-foundry branch --contains 157e5e7`, read 2026-11-01); B's origin/main was last fetched 2026-09-14, so its merge state there is unverified. CAP-29's A-only row and its expiry are `docs/foundry/capability-ledger.yaml:5341-5347` (`expiry: 44.5`); the exception is AGENTS.md § Policy. Until now the follow-up lived only in a 2026-09-28 session memory. Residue: `planning-artifacts/research/egm-audit-2026-11-01.md`.
+  evidence: B commit 157e5e7 "frames: Mason's station skill lives under skills/stations/ (operator ruling 2026-09-28)" is on B's local branch frames-mason-station-skill-ruling only (`git -C ../python-foundry branch --contains 157e5e7`, read 2026-11-01); B's origin/main was last fetched 2026-09-14, so its merge state there is unverified. CAP-29's A-only row and its expiry are `docs/foundry/capability-ledger.yaml:5341-5347` (`expiry: 44.5`); the exception is AGENTS.md § Policy. Until now the follow-up lived only in a 2026-09-28 session memory. Residue: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md`.
   location: docs/foundry/capability-ledger.yaml
   origin: EGM fleet audit 2026-11-01 (marshal Story 113.7), operator ruling 2026-11-01
   owner: mason
@@ -2074,7 +2017,7 @@ status: open
 
 ### DW-mason-egm-2026-11-2: The conda-forge-expert guide `feedstock-platform-expansion.md` cites a gate G8b that no gate table defines.
 
-- source_spec: `planning-artifacts/specs/spec-19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb.md` (CAP-29); EGM fleet audit 2026-11-01 (marshal Story 113.7)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-has-its-own-skills-and-conda-forge-expert/tickets/story-mason-s-skill-meta-tests-scan-every-skill-file-g-plan.md` (CAP-29); EGM fleet audit 2026-11-01 (marshal Story 113.7)
   summary: Story 19.6's meta-tests scan every Mason skill file for G-ids, and its independent review found `.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md:295` and `:543` naming G8b, which no gate table in the conda-forge-expert skill defines. The fix is an edit inside `.claude/skills/conda-forge-expert/`, which AGENTS.md routes through the skill and a `retro(cfe)` CHANGELOG semver bump, so it lands with the next conda-forge effort rather than in this docs-and-fix PR.
   evidence: Story 19.6 independent review, 2026-11-01; `grep -n G8b .claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md`.
   location: .claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md:295
@@ -2088,7 +2031,7 @@ status: open
 
 ### DW-mason-egm-2026-11-3: The compiled `pyforge-mason` station skill's `[SRC:cli.py:Lnnn]` anchors past line 435 point 30-57 lines off.
 
-- source_spec: `planning-artifacts/specs/spec-4-5-a-repeated-platform-keeps-every-value.md` (CAP-4); EGM fleet audit 2026-11-01 (marshal Story 113.7)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-bind-environments-into-lockfiles/tickets/story-a-repeated-platform-keeps-every-value-plan.md` (CAP-4); EGM fleet audit 2026-11-01 (marshal Story 113.7)
   summary: Story 4.5 changed `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py`, so the compiled skill's source anchors after line 435 now point 30-57 lines away from what they name. A refresh goes through an SKF recompile of the mason skill; steward Story 29.4's in-place recompile covered the marshal, steward, scribe and atlas skills only.
   evidence: Story 4.5 independent review, 2026-11-01.
   location: .claude/skills/pyforge-mason/0.1.0/pyforge-mason/SKILL.md
@@ -2102,7 +2045,7 @@ status: open
 
 ### DW-mason-25-17: refresh_wave's --rebuild path on an already-current recipe runs no C1/C2 meta.yaml action, no G53 union and no G96 diff; the driver never compares build.number, entry points, tests, about.license_file, conda-forge.yml or a recipe-folder CBC with the feedstock, reads only top-level requirements (multi-output recipes get no G96 diff), discards each build's output, files a clean build whose test pip check failed as failed, never cleans build_artifacts/<name> (G68) and dates its comment lines in UTC... [truncated, 688 chars total]
 
-- source_spec: `planning-artifacts/specs/spec-25-17-epic-25-s-recipes-carry-the-build-records-their-stories-claim.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-epic-25-s-recipes-carry-the-build-records-their-plan.md`
   summary: refresh_wave's --rebuild path on an already-current recipe runs no C1/C2 meta.yaml action, no G53 union and no G96 diff; the driver never compares build.number, entry points, tests, about.license_file, conda-forge.yml or a recipe-folder CBC with the feedstock, reads only top-level requirements (multi-output recipes get no G96 diff), discards each build's output, files a clean build whose test pip check failed as failed, never cleans build_artifacts/<name> (G68) and dates its comment lines in UTC... [truncated, 688 chars total]
   evidence: refresh_wave's --rebuild path on an already-current recipe runs no C1/C2 meta.yaml action, no G53 union and no G96 diff; the driver never compares build.number, entry points, tests, about.license_file, conda-forge.yml or a recipe-folder CBC with the feedstock, reads only top-level requirements (multi-output recipes get no G96 diff), discards each build's output, files a clean build whose test pip check failed as failed, never cleans build_artifacts/<name> (G68) and dates its comment lines in UTC... [truncated, 688 chars total]
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py:747
@@ -2113,10 +2056,10 @@ status: open
 
 ### DW-mason-25-18: 55 of the 99 co-maintained feedstocks that Epic 25 stories had already refreshed or re-mirrored (25.2 pilots, 25.5-25.12, 25.13, 25.14, 25.16) are behind their published version again on the 2026-11-01 atlas snapshot (the otel family at 1.45.1/0.66b1 vs 1.45.2/0.66b2, selectolax 0.4.13 vs 1.0.2, django-allauth, tox, sentry-sdk, graphifyy, bmad-method, cachetools, fastmcp and more). Story 25.18 was bounded to Wave A's no-refresh set and did not refresh them; the run record lists every one with it... [truncated, 541 chars total]
 
-- source_spec: `planning-artifacts/specs/spec-25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-a-s-no-refresh-recipes-are-re-bucketed-live-plan.md`
   summary: 55 of the 99 co-maintained feedstocks that Epic 25 stories had already refreshed or re-mirrored (25.2 pilots, 25.5-25.12, 25.13, 25.14, 25.16) are behind their published version again on the 2026-11-01 atlas snapshot (the otel family at 1.45.1/0.66b1 vs 1.45.2/0.66b2, selectolax 0.4.13 vs 1.0.2, django-allauth, tox, sentry-sdk, graphifyy, bmad-method, cachetools, fastmcp and more). Story 25.18 was bounded to Wave A's no-refresh set and did not refresh them; the run record lists every one with it... [truncated, 541 chars total]
   evidence: 55 of the 99 co-maintained feedstocks that Epic 25 stories had already refreshed or re-mirrored (25.2 pilots, 25.5-25.12, 25.13, 25.14, 25.16) are behind their published version again on the 2026-11-01 atlas snapshot (the otel family at 1.45.1/0.66b1 vs 1.45.2/0.66b2, selectolax 0.4.13 vs 1.0.2, django-allauth, tox, sentry-sdk, graphifyy, bmad-method, cachetools, fastmcp and more). Story 25.18 was bounded to Wave A's no-refresh set and did not refresh them; the run record lists every one with it... [truncated, 541 chars total]
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas.md:200
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-a-s-no-refresh-recipes-are-re-bucketed-live-plan.md:200
   origin: spec-deferred cd2dbe6c1af7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-11-01 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2124,10 +2067,10 @@ status: open
 
 ### DW-mason-25-19: ibm-watsonx-orchestrate-core stays at 2.12.0, needs-review: refresh-wave recomputed 3a38ab17eed5380db21eafeb8cbaf37aa5e828e7e5be2055cffadd303bf3e092 for the 2.19.0 GitHub archive, and the feedstock declares ae99a16d5cf48005ad4ecb817d2d74fea1029e60c5cd66f044dd54bd04351deb. Read the feedstock's source before the bump; a mismatch is never overridden.
 
-- source_spec: `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md`
   summary: ibm-watsonx-orchestrate-core stays at 2.12.0, needs-review: refresh-wave recomputed 3a38ab17eed5380db21eafeb8cbaf37aa5e828e7e5be2055cffadd303bf3e092 for the 2.19.0 GitHub archive, and the feedstock declares ae99a16d5cf48005ad4ecb817d2d74fea1029e60c5cd66f044dd54bd04351deb. Read the feedstock's source before the bump; a mismatch is never overridden.
   evidence: ibm-watsonx-orchestrate-core stays at 2.12.0, needs-review: refresh-wave recomputed 3a38ab17eed5380db21eafeb8cbaf37aa5e828e7e5be2055cffadd303bf3e092 for the 2.19.0 GitHub archive, and the feedstock declares ae99a16d5cf48005ad4ecb817d2d74fea1029e60c5cd66f044dd54bd04351deb. Read the feedstock's source before the bump; a mismatch is never overridden.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
   origin: spec-deferred a0942e396429 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2135,10 +2078,10 @@ status: open
 
 ### DW-mason-25-19-2: refresh_wave gaps left by the first tracked Track A run: no build log is kept, there is no render-only pre-check, and a ${{ name[0] }} URL is unrenderable. Each is a CFE script change and takes its own Story.
 
-- source_spec: `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md`
   summary: refresh_wave gaps left by the first tracked Track A run: no build log is kept, there is no render-only pre-check, and a ${{ name[0] }} URL is unrenderable. Each is a CFE script change and takes its own Story.
   evidence: refresh_wave gaps left by the first tracked Track A run: no build log is kept, there is no render-only pre-check, and a ${{ name[0] }} URL is unrenderable. Each is a CFE script change and takes its own Story.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
   origin: spec-deferred 55f95d674201 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2147,10 +2090,10 @@ status: open
 
 ### DW-mason-25-19-3: reactpy, conda, apache-airflow-providers-google and grpc-cpp carry patch files their recipe.yaml never names. Story 25.19 found dataprofiler, gibr and datasketches in the same state, each losing source.patches in the identity-snapshot mirror. Read each patch against the feedstock and reconnect or delete it.
 
-- source_spec: `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md`
   summary: reactpy, conda, apache-airflow-providers-google and grpc-cpp carry patch files their recipe.yaml never names. Story 25.19 found dataprofiler, gibr and datasketches in the same state, each losing source.patches in the identity-snapshot mirror. Read each patch against the feedstock and reconnect or delete it.
   evidence: reactpy, conda, apache-airflow-providers-google and grpc-cpp carry patch files their recipe.yaml never names. Story 25.19 found dataprofiler, gibr and datasketches in the same state, each losing source.patches in the identity-snapshot mirror. Read each patch against the feedstock and reconnect or delete it.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
   origin: spec-deferred 27cdaa3e8d9d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2159,10 +2102,10 @@ status: open
 
 ### DW-mason-25-19-4: ydata-synthetic stays at 2.0.0 and its 2026-07 G95 record: PyPI no longer serves the sdist the recipe and the feedstock name, and 2.0.1 is a stub that renames the project to fg-data-synthetic and fails on import. Whether the recipe follows the rename is a maintainer decision.
 
-- source_spec: `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md`
   summary: ydata-synthetic stays at 2.0.0 and its 2026-07 G95 record: PyPI no longer serves the sdist the recipe and the feedstock name, and 2.0.1 is a stub that renames the project to fg-data-synthetic and fails on import. Whether the recipe follows the rename is a maintainer decision.
   evidence: ydata-synthetic stays at 2.0.0 and its 2026-07 G95 record: PyPI no longer serves the sdist the recipe and the feedstock name, and 2.0.1 is a stub that renames the project to fg-data-synthetic and fails on import. Whether the recipe follows the rename is a maintainer decision.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
   origin: spec-deferred cdeaec8b7fb1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2170,10 +2113,10 @@ status: open
 
 ### DW-mason-25-19-5: 65 of the 93 refreshed recipes keep optimize_recipe suggestions beyond STD-002 (TEST-002, DEP-002, PIN-001, SEL-002, DEP-001, TEST-001, LIC-001), mirrored from their feedstocks. They are suggestions, not errors, and optimize exits 1 on them, so CAP-35's admitted-findings clause is not closed for these recipes.
 
-- source_spec: `planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md`
   summary: 65 of the 93 refreshed recipes keep optimize_recipe suggestions beyond STD-002 (TEST-002, DEP-002, PIN-001, SEL-002, DEP-001, TEST-001, LIC-001), mirrored from their feedstocks. They are suggestions, not errors, and optimize exits 1 on them, so CAP-35's admitted-findings clause is not closed for these recipes.
   evidence: 65 of the 93 refreshed recipes keep optimize_recipe suggestions beyond STD-002 (TEST-002, DEP-002, PIN-001, SEL-002, DEP-001, TEST-001, LIC-001), mirrored from their feedstocks. They are suggestions, not errors, and optimize exits 1 on them, so CAP-35's admitted-findings clause is not closed for these recipes.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-19-the-recipes-that-still-record-a-failed-build-get-their-own-build.md:92
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-recipes-that-still-record-a-failed-build-get-plan.md:92
   origin: spec-deferred 0034080f154b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2181,10 +2124,10 @@ status: open
 
 ### DW-mason-25-22-2: Outside CAP-35's scope, 249 recipes name a patch file that is not on disk, counted by parsing each recipe's source.patches with templated paths skipped, grpc-cpp among them (recipe at 1.83.0, patches from 1.74.1), so they cannot build locally; and 7 recipes keep patch files their recipe.yaml never names: ansi2html, cassandra-driver, dbus-python, grpc-cpp, pymupdf, python-magic and salt. The campaign builds none of them. Mirror each patch directory from its feedstock when a story needs that recip... [truncated, 502 chars total]
 
-- source_spec: `planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md`
   summary: Outside CAP-35's scope, 249 recipes name a patch file that is not on disk, counted by parsing each recipe's source.patches with templated paths skipped, grpc-cpp among them (recipe at 1.83.0, patches from 1.74.1), so they cannot build locally; and 7 recipes keep patch files their recipe.yaml never names: ansi2html, cassandra-driver, dbus-python, grpc-cpp, pymupdf, python-magic and salt. The campaign builds none of them. Mirror each patch directory from its feedstock when a story needs that recip... [truncated, 502 chars total]
   evidence: Outside CAP-35's scope, 249 recipes name a patch file that is not on disk, counted by parsing each recipe's source.patches with templated paths skipped, grpc-cpp among them (recipe at 1.83.0, patches from 1.74.1), so they cannot build locally; and 7 recipes keep patch files their recipe.yaml never names: ansi2html, cassandra-driver, dbus-python, grpc-cpp, pymupdf, python-magic and salt. The campaign builds none of them. Mirror each patch directory from its feedstock when a story needs that recip... [truncated, 502 chars total]
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md:73
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md:73
   origin: spec-deferred 2f8b76fc76ce — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2192,10 +2135,10 @@ status: open
 
 ### DW-mason-25-22-3: The identity mirror moved 17 of 949 comparable recipes to an older version, 11 of them in CAP-35's scope, because each sat ahead of its feedstock. CAP-35 holds a recipe at the published version, so most stand. The one that broke something is reactpy: an operator-directed local-only 2.0.0b13 became 1.1.0, so reactpy-django 6.0.0b1, which pins reactpy >=2.0.0b13 and whose success record dates from 2026-07-14, can no longer solve. Restore the v2 chain or retire reactpy-django.
 
-- source_spec: `planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md`
   summary: The identity mirror moved 17 of 949 comparable recipes to an older version, 11 of them in CAP-35's scope, because each sat ahead of its feedstock. CAP-35 holds a recipe at the published version, so most stand. The one that broke something is reactpy: an operator-directed local-only 2.0.0b13 became 1.1.0, so reactpy-django 6.0.0b1, which pins reactpy >=2.0.0b13 and whose success record dates from 2026-07-14, can no longer solve. Restore the v2 chain or retire reactpy-django.
   evidence: The identity mirror moved 17 of 949 comparable recipes to an older version, 11 of them in CAP-35's scope, because each sat ahead of its feedstock. CAP-35 holds a recipe at the published version, so most stand. The one that broke something is reactpy: an operator-directed local-only 2.0.0b13 became 1.1.0, so reactpy-django 6.0.0b1, which pins reactpy >=2.0.0b13 and whose success record dates from 2026-07-14, can no longer solve. Restore the v2 chain or retire reactpy-django.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-22-the-in-scope-recipes-take-back-what-the-identity-mirror-dropped.md:73
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-the-in-scope-recipes-take-back-what-the-identity-plan.md:73
   origin: spec-deferred 4510cb92ba6a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2204,10 +2147,10 @@ status: open
 
 ### DW-mason-25-23: reactpy-router 3.0.0b1 is local-only with no feedstock, pins reactpy >=2.0.0b12, and its success record predates the identity mirror, so it cannot solve against reactpy 1.1.0. reactpy-utils lists it, so it was not retired with reactpy-django. Rebuild reactpy-utils, then decide whether the router stays.
 
-- source_spec: `planning-artifacts/specs/spec-25-23-reactpy-django-retires.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-reactpy-django-retires-plan.md`
   summary: reactpy-router 3.0.0b1 is local-only with no feedstock, pins reactpy >=2.0.0b12, and its success record predates the identity mirror, so it cannot solve against reactpy 1.1.0. reactpy-utils lists it, so it was not retired with reactpy-django. Rebuild reactpy-utils, then decide whether the router stays.
   evidence: reactpy-router 3.0.0b1 is local-only with no feedstock, pins reactpy >=2.0.0b12, and its success record predates the identity mirror, so it cannot solve against reactpy 1.1.0. reactpy-utils lists it, so it was not retired with reactpy-django. Rebuild reactpy-utils, then decide whether the router stays.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-23-reactpy-django-retires.md:70
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-reactpy-django-retires-plan.md:70
   origin: spec-deferred 094c45232566 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2215,7 +2158,7 @@ status: open
 
 ### DW-mason-38-3: Mason's fidelity test runs one of ten wrapped scripts for real (validate); the other nine wrapped scripts have a static option check only. Generate, update, scan and submit need the network or credentials and submit is outward; the argv contract proper belongs to conda-forge-expert's own Spec (Story 39.2, blocked on the flip).
 
-- source_spec: `planning-artifacts/specs/spec-38-3-mason-s-adapters-pass-only-what-the-wrapped-scripts-declare.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-oracle-travels-a-written-public-contract/tickets/story-mason-s-adapters-pass-only-what-the-wrapped-scri-plan.md`
   summary: Mason's fidelity test runs one of ten wrapped scripts for real (validate); the other nine wrapped scripts have a static option check only. Generate, update, scan and submit need the network or credentials and submit is outward; the argv contract proper belongs to conda-forge-expert's own Spec (Story 39.2, blocked on the flip).
   evidence: Mason's fidelity test runs one of ten wrapped scripts for real (validate); the other nine wrapped scripts have a static option check only. Generate, update, scan and submit need the network or credentials and submit is outward; the argv contract proper belongs to conda-forge-expert's own Spec (Story 39.2, blocked on the flip).
   location: src/shared/packages/pyforge-mason/tests/integration/test_delegation_fidelity.py
@@ -2227,7 +2170,7 @@ status: open
 
 ### DW-mason-39-1: The Docker build of a factory-island recipe builds nothing from the island and reports an island artifact directory the script never wrote: cfe.py runs [interpreter, build-locally.py, config], build-locally.py reads neither factory variable, and cfe.py reports <factory root>/build_artifacts/<config>. Wiring it is a conda-forge-expert change, A-only by operator ruling 2026-11-10, and --docker on a factory path stays as recorded.
 
-- source_spec: `planning-artifacts/specs/spec-39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-cutover-seam-the-native-factory-island-b/tickets/story-the-factory-island-build-is-a-mason-capability-a-plan.md`
   summary: The Docker build of a factory-island recipe builds nothing from the island and reports an island artifact directory the script never wrote: cfe.py runs [interpreter, build-locally.py, config], build-locally.py reads neither factory variable, and cfe.py reports <factory root>/build_artifacts/<config>. Wiring it is a conda-forge-expert change, A-only by operator ruling 2026-11-10, and --docker on a factory path stays as recorded.
   evidence: The Docker build of a factory-island recipe builds nothing from the island and reports an island artifact directory the script never wrote: cfe.py runs [interpreter, build-locally.py, config], build-locally.py reads neither factory variable, and cfe.py reports <factory root>/build_artifacts/<config>. Wiring it is a conda-forge-expert change, A-only by operator ruling 2026-11-10, and --docker on a factory path stays as recorded.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py:1296
@@ -2239,7 +2182,7 @@ status: open
 
 ### DW-mason-39-1-2: Mason's ship and submit root does not follow the root of record, and no test asserts a ship never targets local-recipes: a conda-forge ship and a submit resolve <cfe-root>/recipes/<name> only (package.py:819). Blocked on steward Stories 44.8 and 44.9 (operator ruling 2026-11-10).
 
-- source_spec: `planning-artifacts/specs/spec-39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-cutover-seam-the-native-factory-island-b/tickets/story-the-factory-island-build-is-a-mason-capability-a-plan.md`
   summary: Mason's ship and submit root does not follow the root of record, and no test asserts a ship never targets local-recipes: a conda-forge ship and a submit resolve <cfe-root>/recipes/<name> only (package.py:819). Blocked on steward Stories 44.8 and 44.9 (operator ruling 2026-11-10).
   evidence: Mason's ship and submit root does not follow the root of record, and no test asserts a ship never targets local-recipes: a conda-forge ship and a submit resolve <cfe-root>/recipes/<name> only (package.py:819). Blocked on steward Stories 44.8 and 44.9 (operator ruling 2026-11-10).
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/package.py:819
@@ -2251,7 +2194,7 @@ status: open
 
 ### DW-mason-39-1-3: Mason's runtime capabilities have no kill switch; the 2026-10-26 retrofit skipped mason because its inventory read 7 capabilities (docs/governance/flag-inventory/pyforge-mason.md: CAP rows 7, runtime 0; src/platform/config/flags.json holds no pyforge.mason key). No retrofit switch is added in this change (operator ruling 2026-11-10).
 
-- source_spec: `planning-artifacts/specs/spec-39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-cutover-seam-the-native-factory-island-b/tickets/story-the-factory-island-build-is-a-mason-capability-a-plan.md`
   summary: Mason's runtime capabilities have no kill switch; the 2026-10-26 retrofit skipped mason because its inventory read 7 capabilities (docs/governance/flag-inventory/pyforge-mason.md: CAP rows 7, runtime 0; src/platform/config/flags.json holds no pyforge.mason key). No retrofit switch is added in this change (operator ruling 2026-11-10).
   evidence: Mason's runtime capabilities have no kill switch; the 2026-10-26 retrofit skipped mason because its inventory read 7 capabilities (docs/governance/flag-inventory/pyforge-mason.md: CAP rows 7, runtime 0; src/platform/config/flags.json holds no pyforge.mason key). No retrofit switch is added in this change (operator ruling 2026-11-10).
   location: docs/governance/flag-inventory/pyforge-mason.md
@@ -2263,7 +2206,7 @@ status: open
 
 ### DW-mason-37-1: validate_backend_shape's missing-contract-key branch is dead: `provided` is hard-coded to the three contract keys (airgap_contract.py:71-78), so the guard cannot fire. spec-pyforge-mason:CAP-37 is worded as the code behaves and does not claim it; making the guard live is a small code fix for a later Story under spec-pyforge-mason:CAP-37.
 
-- source_spec: `planning-artifacts/specs/spec-37-1-the-mason-spec-defines-each-capability-once-and-marks-it-as-it-stands.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-mason-spec-prd-and-package-say-what-is-built/tickets/story-the-mason-spec-defines-each-capability-once-and-plan.md`
   summary: validate_backend_shape's missing-contract-key branch is dead: `provided` is hard-coded to the three contract keys (airgap_contract.py:71-78), so the guard cannot fire. spec-pyforge-mason:CAP-37 is worded as the code behaves and does not claim it; making the guard live is a small code fix for a later Story under spec-pyforge-mason:CAP-37.
   evidence: validate_backend_shape's missing-contract-key branch is dead: `provided` is hard-coded to the three contract keys (airgap_contract.py:71-78), so the guard cannot fire. spec-pyforge-mason:CAP-37 is worded as the code behaves and does not claim it; making the guard live is a small code fix for a later Story under spec-pyforge-mason:CAP-37.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py:71
@@ -2274,25 +2217,25 @@ status: open
   status: resolved
   resolution: 2026-11-29 — fixed: `validate_backend_shape` reads the contract keys a backend carries off the backend (`airgap_contract.py:71`); `tests/unit/test_airgap_contract.py::test_a_contract_key_the_backend_carries_is_read_off_the_backend`. (deferral burn-down, Story 50.2)
 
-### DW-mason-37-2: spec-pyforge-mason's `companions:` comments trail the reviewed chain: SPEC.md's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
+### DW-mason-37-2: spec-pyforge-mason's `companions:` comments trail the reviewed chain: the initiative ticket's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
 
-- source_spec: `planning-artifacts/specs/spec-37-2-the-mason-brief-prd-and-spine-are-reviewed-against-the-spec-they-derive-from.md`
-  summary: spec-pyforge-mason's `companions:` comments trail the reviewed chain: SPEC.md's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
-  evidence: spec-pyforge-mason's `companions:` comments trail the reviewed chain: SPEC.md's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-mason-spec-prd-and-package-say-what-is-built/tickets/story-the-mason-brief-prd-and-spine-are-reviewed-again-plan.md`
+  summary: spec-pyforge-mason's `companions:` comments trail the reviewed chain: the initiative ticket's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
+  evidence: spec-pyforge-mason's `companions:` comments trail the reviewed chain: the initiative ticket's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   origin: spec-deferred ae1029afc3bd — written by mason's station closer, Story 37.4, from this spec's § Planned deferral (written at build); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location
   owner: mason
   severity: low
   promoted: 2026-11-12 — Story 37.4 (mason's station closer), cutover readiness change
-  resolution: 2026-11-26 — mason Story 46.2 (`46-2-mason-s-doctor-is-gone-and-self-check-is-the-one-name`), branch `broken-windows-2026-11-26`: SPEC.md re-rendered; the `companions:` comments read FR-1..FR-64 / NFR-1..NFR-16 / D-1..D-13 and AD-1..AD-16 + AD-25..AD-28 (Presenton AD-17..AD-24)
+  resolution: 2026-11-26 — mason Story 46.2 (`46-2-mason-s-doctor-is-gone-and-self-check-is-the-one-name`), branch `broken-windows-2026-11-26`: the initiative ticket re-rendered; the `companions:` comments read FR-1..FR-64 / NFR-1..NFR-16 / D-1..D-13 and AD-1..AD-16 + AD-25..AD-28 (Presenton AD-17..AD-24)
   status: closed
 
 ### DW-mason-37-4: 108 open mason deferrals are untriaged against what has shipped since; 72 carry no severity. Counted by the 2026-11-10 audit; the burn-down is a Dream-sized effort of its own, as the 2026-10-01 campaign was.
 
-- source_spec: `planning-artifacts/specs/spec-37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-mason-spec-prd-and-package-say-what-is-built/tickets/story-mason-s-change-closes-retro-surface-reconcile-de-plan.md`
   summary: 108 open mason deferrals are untriaged against what has shipped since; 72 carry no severity. Counted by the 2026-11-10 audit; the burn-down is a Dream-sized effort of its own, as the 2026-10-01 campaign was.
   evidence: 108 open mason deferrals are untriaged against what has shipped since; 72 carry no severity. Counted by the 2026-11-10 audit; the burn-down is a Dream-sized effort of its own, as the 2026-10-01 campaign was.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
   origin: spec-deferred ec4dd0e4c57d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2300,10 +2243,10 @@ status: open
 
 ### DW-mason-37-4-2: Two mason story specs carry a `-2` suffix no ledger key has (spec-2-5-mason-recipe-validate-2.md, spec-5-4-free-inheritance-verification-2.md); CHAIN-STANDARD section 5 names a story spec by its key exactly. Both are entries in docs/governance/flag-rule-baseline.json, which only scripts/flag_rule_baseline.py writes, so a rename needs that script's pass.
 
-- source_spec: `planning-artifacts/specs/spec-37-4-mason-s-change-closes-retro-surface-reconcile-deferrals-and-ledger.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-mason-spec-prd-and-package-say-what-is-built/tickets/story-mason-s-change-closes-retro-surface-reconcile-de-plan.md`
   summary: Two mason story specs carry a `-2` suffix no ledger key has (spec-2-5-mason-recipe-validate-2.md, spec-5-4-free-inheritance-verification-2.md); CHAIN-STANDARD section 5 names a story spec by its key exactly. Both are entries in docs/governance/flag-rule-baseline.json, which only scripts/flag_rule_baseline.py writes, so a rename needs that script's pass.
   evidence: Two mason story specs carry a `-2` suffix no ledger key has (spec-2-5-mason-recipe-validate-2.md, spec-5-4-free-inheritance-verification-2.md); CHAIN-STANDARD section 5 names a story spec by its key exactly. Both are entries in docs/governance/flag-rule-baseline.json, which only scripts/flag_rule_baseline.py writes, so a rename needs that script's pass.
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-5-4-free-inheritance-verification-2.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-prove-the-seam-holds/tickets/story-free-inheritance-verification-plan.md
   origin: spec-deferred f3b691a4233e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -2311,7 +2254,7 @@ status: open
 
 ### DW-mason-review-2026-11-24-1: The pypi-test rehearsal asks pypi.org whether the version shipped
 
-- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does.md` (found by the review that story carries)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-documentation-says-what-the-tree-does/tickets/story-the-shelf-the-front-doors-and-the-dossier-say-wh-plan.md` (found by the review that story carries)
   summary: `pypi_index.py` hardcodes the pypi.org JSON index (lead confirmed the constant), so `package ship --to pypi-test,pypi` checks the wrong index for the rehearsal: a re-run after a failed real upload re-uploads to TestPyPI, fails on "file exists" and gates pypi for that version (reviewer-traced, not executed). Reviewer-reported: `recipe build/scan/optimize/update/submit` exit 0 when the wrapped tool failed (documented as AD-4), while `package ship --to conda-forge --yes` exits 1 on the same state.
   evidence: `src/shared/packages/pyforge-mason/src/pyforge/mason/pypi_index.py:50`; `package.py:555-561`; `cli.py:1108,1284-1480`.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/pypi_index.py:50
@@ -2322,14 +2265,14 @@ status: open
   promoted: 2026-11-24 — doctor Story 61.1 (the documentation review, branch `docs-verify-2026-11-24`)
   reason: a code, tooling or Spec change outside a documentation story's surface; each needs its own Story under the owning Spec (operator ruling 2026-09-29).
   status: closed
-  resolution: 2026-11-25 — Story 41.1 (41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wrapped-tool-s-failure-exits-as-the-contract-says), branch `review-defects-2026-11-25`. Defect 1 (the rehearsal's version check asks pypi.org): reproduced and fixed — `pytest tests/unit/test_pypi_index.py tests/unit/test_package.py -q -k rehearsal_index` exited 1 with 9 failed on the unchanged tree and exits 0 after; `pypi_index.version_exists` takes `index_base`, and `package.py::ship_pypi` derives it from `repository_url` and builds the reference and both messages from it. Defect 2 (`recipe build/scan/optimize/update/submit` exit 0 when the wrapped tool failed): not a defect — `pytest tests/unit/test_cli.py -q -k wrapped_tool_exit` exits 0 on the unchanged tree, and `planning-artifacts/specs/spec-pyforge-mason/contract.md` § *Exit codes* (`EXIT_OK`, `EXIT_FAILED`) and § *Ship states* state those exits; `cli.py` and `contract.md` are unchanged. The `fix:` line's open question, whether a failed wrapped tool projects to exit 1, is the operator's and is carried to DW-mason-41-1-1
+  resolution: 2026-11-25 — Story 41.1 (41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wrapped-tool-s-failure-exits-as-the-contract-says), branch `review-defects-2026-11-25`. Defect 1 (the rehearsal's version check asks pypi.org): reproduced and fixed — `pytest tests/unit/test_pypi_index.py tests/unit/test_package.py -q -k rehearsal_index` exited 1 with 9 failed on the unchanged tree and exits 0 after; `pypi_index.version_exists` takes `index_base`, and `package.py::ship_pypi` derives it from `repository_url` and builds the reference and both messages from it. Defect 2 (`recipe build/scan/optimize/update/submit` exit 0 when the wrapped tool failed): not a defect — `pytest tests/unit/test_cli.py -q -k wrapped_tool_exit` exits 0 on the unchanged tree, and `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md` § *Exit codes* (`EXIT_OK`, `EXIT_FAILED`) and § *Ship states* state those exits; `cli.py` and `contract.md` are unchanged. The `fix:` line's open question, whether a failed wrapped tool projects to exit 1, is the operator's and is carried to DW-mason-41-1-1
 
 ### DW-mason-41-1-1: Whether a failed wrapped tool should project to exit 1 is undecided. `recipe build`, `scan`, `optimize`, `update` and `submit` exit 0 with the failure as data (`data.returncode`, or the ship state), while `package ship` with a `failed` target exits 1; `contract.md` § *Exit codes* documents today's behaviour as intended, and Story 41.1 pins it with a test. Changing it changes the contract the MCP face reads, so it is the operator's decision and needs its own Dream entry.
 
-- source_spec: `planning-artifacts/specs/spec-41-1-the-pypi-test-rehearsal-asks-the-index-it-uploads-to-and-a-wrapped-tool-s-failure-exits-as-the-contract-says.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-pypi-test-rehearsal-asks-the-index-it-upload/tickets/story-the-pypi-test-rehearsal-asks-the-index-it-upload-plan.md`
   summary: Whether a failed wrapped tool should project to exit 1 is undecided. `recipe build`, `scan`, `optimize`, `update` and `submit` exit 0 with the failure as data (`data.returncode`, or the ship state), while `package ship` with a `failed` target exits 1; `contract.md` § *Exit codes* documents today's behaviour as intended, and Story 41.1 pins it with a test. Changing it changes the contract the MCP face reads, so it is the operator's decision and needs its own Dream entry.
-  evidence: `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md` § *Exit codes* (`EXIT_OK`: "For most verbs this says nothing about the delegated tool: read `data.returncode`"; `EXIT_FAILED` names `recipe validate`, `environment lock`, `environment check` and `package ship` alone) and § *Ship states*; `src/shared/packages/pyforge-mason/tests/unit/test_cli.py` (`-k wrapped_tool_exit`, 6 cases, exit 0).
-  location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/contract.md
+  evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md` § *Exit codes* (`EXIT_OK`: "For most verbs this says nothing about the delegated tool: read `data.returncode`"; `EXIT_FAILED` names `recipe validate`, `environment lock`, `environment check` and `package ship` alone) and § *Ship states*; `src/shared/packages/pyforge-mason/tests/unit/test_cli.py` (`-k wrapped_tool_exit`, 6 cases, exit 0).
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/contract.md
   origin: written by mason's station closer, Story 41.1, from the `fix:` line of DW-mason-review-2026-11-24-1 (its second half, left undecided by the ruling of 2026-11-25); the build wrote no frontmatter row
   owner: mason
   severity: low
@@ -2340,7 +2283,7 @@ status: open
 
 ### DW-mason-46-1-1: Remove the old name `mason doctor` one release after Story 46.1
 
-- source_spec: `planning-artifacts/specs/spec-46-1-mason-s-self-diagnosis-is-mason-self-check-and-mason-doctor-is-its-old-name.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-self-diagnosis-is-not-called-doctor/tickets/story-mason-s-self-diagnosis-is-mason-self-check-and-m-plan.md`
   summary: Remove the old name `mason doctor` one release after Story 46.1
   evidence: `src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py` (`OLD_SELF_CHECK_NOUN`, the `aliases=` of the self-check parser)
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py
@@ -2354,7 +2297,7 @@ status: open
 
 ### DW-mason-46-1-2: The compiled station skill pyforge-mason still documents `mason doctor`
 
-- source_spec: `planning-artifacts/specs/spec-46-1-mason-s-self-diagnosis-is-mason-self-check-and-mason-doctor-is-its-old-name.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-s-self-diagnosis-is-not-called-doctor/tickets/story-mason-s-self-diagnosis-is-mason-self-check-and-m-plan.md`
   summary: The compiled station skill pyforge-mason still documents `mason doctor`
   evidence: `.claude/skills/pyforge-mason/active/pyforge-mason/SKILL.md`; `tests/meta/test_skf_mason_skill.py` pins `pyforge mason doctor`
   location: .claude/skills/pyforge-mason/active/pyforge-mason/SKILL.md
@@ -2368,7 +2311,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-1: The cfe spawn-failed error is a base MasonError whose message gives no actionable next step
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: Raises the base MasonError('cfe:spawn-failed', 'could not spawn <argv0>'): the message says what failed, not what to do next (NFR-14), no typed subclass or errors-table entry, and the _invoke_captured site (line 869) is untested.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Both spawn sites (cfe.py:540 and :870) still raise the base MasonError('cfe:spawn-failed', 'could not spawn <argv0>'), a message with no next step and no typed subclass; the _invoke_captured site now has a test (test_cfe.py:1184). The audit's evidence: cfe.py:538-540 and 869-870; test_recipe.py only changes the run_streamed site's expectation.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py
@@ -2379,7 +2322,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-2: The symlink-loop tests pass on the unchanged code, yet the row is closed as fixed
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The new symlink-loop tests pass on the unchanged code: on Python 3.14 Path.resolve() of a self-symlink does not raise, and read_text already raised OSError inside the try. The row was not a live defect; the resolution line 'a symlink loop is reported as an assertion' was already true.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_a_symlink_loop_is_an_assertion_not_a_raw_oserror is still present and the DW-1-3-2 resolution still reads 'fixed: a symlink loop is reported as an assertion by both scanners' (mason ledger line 47), not already-fixed/obsolete. The audit's evidence: script: origin/main's test_exit_code_ownership._find_rogue_exit_code_owners on a tmp tree with `loop.py -> loop.py` already raises AssertionError ('OLD code already raises AssertionError'); Path('loop.py').resolve() returns the path, read_text raises OSError.
   location: src/shared/packages/pyforge-mason/tests/meta/test_exit_code_ownership.py
@@ -2390,7 +2333,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-3: render_text put a nested dict or tuple on one line instead of one line per engine
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: render_text puts a nested dict/list/tuple on ONE json.dumps line under its key; the 'one line per engine' the row asked for is not produced and the splitlines loop is dead (json.dumps has no indent).
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): render_text now uses json.dumps(value, sort_keys=True, indent=2) and prints each line under the key; test_render.py:133 asserts one element's fields per line. The audit's evidence: render_text('c','ok',{'engines':({'a':1},{'b':2})},[]) prints ' engines:' then a single line '[{"a": 1}, {"b": 2}]'.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/render.py
@@ -2402,7 +2345,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-4: The reverse floor assertion was added to two floor tests, not the remaining ones
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: Reverse assertion added to two floor tests only (spawn call names, v1 field names); the row says three, and other floor tests (check-code prefixes at test_no_recipe_knowledge.py:709, the _REQUIRED_* sets in test_credential_isolation.py) still assert one direction.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_deny_list_covers_the_required_check_code_prefixes still checks only 'missing = _REQUIRED_CHECK_CODE_PREFIXES - set(_CHECK_CODE_PREFIXES)'; the reverse check exists only at line 695 (v1 fields) and in test_adapter_sole_caller.py. The audit's evidence: diff adds `extra = ...` at test_adapter_sole_caller.py:1123 and test_no_recipe_knowledge.py:695 only.
   location: src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py
@@ -2413,7 +2356,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-5: The path-boundary regex stopped matching a CFE path followed by whitespace and had no sibling fixture
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The path-boundary regex `(?:$|/)` fixes the sibling-path false positive but also stops matching a CFE path followed by a space or newline, which the guard used to catch. No sibling-path negative fixture was added as the row asked.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _names_a_cfe_path now uses a lookahead (?![\w-]) so a path followed by a space or quote still matches; positive and sibling-negative parametrized fixtures were added for both cases. The audit's evidence: script: _names_a_cfe_path('cd .claude/scripts/conda-forge-expert && ls') -> False; 'python .claude/scripts/conda-forge-expert --help' -> False; '.claude/scripts/conda-forge-expert-notes.md' -> False.
   location: src/shared/packages/pyforge-mason/tests/meta/test_adapter_sole_caller.py
@@ -2425,7 +2368,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-6: A leading-dash channel or conda_path raises a bare ValueError, not a MasonError
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: A leading-dash channel/conda_path raises a bare ValueError (AD-7: every anticipated failure is a MasonError), which reaches main()'s broad handler as a traceback. The '--' separator alone covers conda_path; clap rejects a dash-led --channel value.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): upload() still raises a bare ValueError('channel and conda_path must not start with ...') at lines 299-301 though '--' already precedes conda_path. The audit's evidence: pixi.py:299-301; pixi upload prefix --help shows [PACKAGE_FILES]... after options, so '--' is valid.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pixi.py
@@ -2436,7 +2379,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-7: Callers evaluate Path.cwd() before the resolver, so a deleted working directory still tracebacks
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The guard does not cover the deleted-cwd case the row names: every caller evaluates Path.cwd() first (cli.py:1108, 1198, 1288), which raises before resolve_cfe_root runs. `mason self-check` run from a deleted directory still ends in a traceback.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): resolve.py:141-146 now handles a deleted start directory, but every caller still evaluates Path.cwd() first (cli.py lines 1108, 1198, 1288 and others), so self-check from a deleted directory still raises before resolve_cfe_root. The audit's evidence: script: cd into a removed temp dir; main(['self-check']) -> Traceback ... cli.py line 1198 `Path.cwd()` ... FileNotFoundError; rc 1.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py
@@ -2447,7 +2390,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-8: A wheel and sdist mismatch returns failure with no stated reason and a stale docstring
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: A wheel/sdist mismatch returns returncode=1 with all paths None and no message of why, and the Pep517BuildResult docstring still says this module does not compare the sdist version.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): A wheel/sdist name or version mismatch still returns returncode=1 with all paths None and no reason (lines 197-212), and the Pep517BuildResult docstring at lines 92-96 still says the module does not compare the sdist version. The audit's evidence: pep517.py:197-212; docstring at lines 92-96 ('this module does not itself compare it against the sdist's own parsed version').
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pep517.py
@@ -2458,7 +2401,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-9: The data-directory ratchet lives in tests/unit, which the PR lane skips, and keys on a literal name
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The ratchet lives in tests/unit, which the PR lane (test-ci-meta runs only tests/meta) never runs, and it keys on the literal text 'def _get_data_dir', so a new script that hand-rolls the walk under another name passes.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The ratchet is still in tests/unit (no tests/meta copy exists) and still matches the literal 'def _get_data_dir' (line 97); test-ci-meta runs only tests/meta. The audit's evidence: pixi.toml test-ci-meta cmd: pytest .claude/skills/conda-forge-expert/tests/meta ...; test body: `'def _get_data_dir' in path.read_text()`.
   location: .claude/skills/conda-forge-expert/tests/unit/test_data_dir_consistency.py
@@ -2469,7 +2412,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-10: The recipe optimizer's python_min selector skip had no test, a dead regex and a nested-key flaw
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: No test for the selector-skip (row asked for one; CHANGELOG 8.106.8 lists no optimizer test). The edited _PINNING_PYTHON_MIN_RE is now dead code. _unselected_python_min matches an indented nested `python_min:` key, so a nested block before the top-level one wins.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _PINNING_PYTHON_MIN_RE is gone; _unselected_python_min matches only a column-0 'python_min:' key; test_recipe_optimizer_python_floor.py:96-137 covers selector-gated items (the ledger row is open again). The audit's evidence: grep: the regex is defined at 227 and used nowhere in recipe_optimizer.py; script: _unselected_python_min('foo:\n python_min:\n - 3.7\npython_min:\n - 3.10\n') -> '3.7'.
   location: .claude/skills/conda-forge-expert/scripts/recipe_optimizer.py
@@ -2481,7 +2424,7 @@ status: open
 
 ### DW-mason-audit-2026-11-29-11: The 'backend missing contract keys' branch was unreachable and untested
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: `provided` is now read off the backend, but the three explicit falsy checks above it (lines 60-70) raise first and a missing attribute raises AttributeError earlier, so 'backend missing contract keys' is still unreachable. No test.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): provided is read off the backend per AIRGAP_CONTRACT key and test_airgap_contract.py:60-100 reaches the 'backend missing contract keys' branch with a contract extended by signing_key; for the shipped three-key contract the explicit checks above still run first. The audit's evidence: airgap_contract.py:60-75: each AIRGAP_CONTRACT key is validated before the new set is built.
   location: src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py

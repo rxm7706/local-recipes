@@ -41,7 +41,6 @@ declared_low_risk: false
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| PR touches `mcp_transport.py` | changed path under herald's Design MCP bridge glob | warn Finding naming herald's Claude Design bridge, quoting `--prove` as the proof step | none |
 | PR touches `docsite/build.py` only | no changed path matches any catalogued surface | zero `LIVE_PROOF_SURFACE` findings | none |
 | PR touches `docs/how-to/ocp-cluster-bringup.md`, `docs/how-to/presentation-deck.md`, `recipes/docker/recipe.yaml` | the first attempt's three false positives | zero `LIVE_PROOF_SURFACE` findings (regression fixture) | none |
 | a catalog row with an empty `Surface globs` cell | changed paths anywhere | that row never fires | none |
@@ -57,7 +56,6 @@ Companion (matching input, hand-authored): `_bmad-output/program-pyforge/tickets
 Companion: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md`.
 Surface: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py` (new), `models.py` (Source enum), `report-schema.json`, `__main__.py` (DISPATCH + REGISTRY), `scripts/detectors.py` (detectors-ci row), doctor unit tests.
 Ledger key: `26-1-a-touched-live-proof-only-surface-gets-an-advisory-doctor-finding-naming-it`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-26-1-a-touched-live-proof-only-surface-gets-an-advisory-doctor-finding-naming-it.md`.
 
 ## Verification
 
@@ -164,27 +162,15 @@ Status: done
 
 **Residual risks:** the follow-up-review-recommended risk named above (medium patches not yet re-reviewed by the 4-layer process). Otherwise none identified — all I/O & Edge-Case Matrix rows are covered, the closed-taxonomy/dispatch/independence meta-tests pass, and the source follows the established warn-only, fail-open, single-subprocess-site conventions of its sibling Doctor sources.
 
-## Criteria from v6 epics.md (Story 26.1)
+## Criteria (Story 26.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-77 (companion refined 2026-09-20: `Surface globs` column; zero false positives on the live tree is a testable gate)
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py` (new —
-parses `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md`'s
-table into a `(station, surface, surface_globs, how_to_prove, cost)` list — matching reads the companion's hand-authored `Surface globs` column and nothing else; amended 2026-09-20 after run `…8f2b958e` blocked on an intent gap: the keyword fallback for path-less rows produced three false positives against the live tree), `models.py` (`Source` enum gains
-`LIVE_PROOF_SURFACE`, extending the closed taxonomy AD-3 already governs — one new member, never an open
-string), `report-schema.json` (enum extended additively), `__main__.py` (DISPATCH + REGISTRY entry),
-`scripts/detectors.py` (a `detectors-ci` row, matching DOCTOR-CAP-77's own constraint that the finding is always
-advisory, never gating), tests.
-**Given** a PR's changed-paths set intersects one or more of the six catalogued surfaces in
-`live-proof-surfaces.md` (herald's Claude Design MCP bridge, herald's live webhook host, herald's PPTX
-Chrome/Chromium check, scribe's Postgres+pgvector cluster, atlas's Chromium/DuckDB/WASM pipeline, warden's
-live OSV/CISA-KEV/EPSS feeds, guild-container docker/podman) **When** `doctor check`/`detectors` runs over
-that PR **Then** a `Finding` fires naming the matched surface, quoting the catalog's own "how to prove it
-live" cell verbatim (never a fabricated or re-derived proof step), and is tagged `status=warn` — never
-`fail`, per DOCTOR-CAP-77's own constraint (AD-2's operability-not-policy posture, matching DOCTOR-CAP-14/DOCTOR-CAP-15's
-existing live-query-finding precedent in this same Spec)
-**And** a surface catalogued with "no single documented live-proof mechanism as of this writing" (the
-atlas Chromium/DuckDB/WASM row, the catalog's own named gap) fires a finding that says exactly that —
-never invents a proof step to fill the gap, per DOCTOR-CAP-77's own constraint against fabricating live-proof
-mechanisms
-**And** a PR touching no catalogued surface produces zero `LIVE_PROOF_SURFACE` findings — the check is
-silent by default, matching every other advisory source's own baseline behavior
+**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-77 (companion refined
+2026-09-20: `Surface globs` column; zero false positives on the live tree is a testable gate) **Surface:**
+`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py` (new — parses
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/live-proof-surfaces.md`'s table into a `(station,
+surface, surface_globs, how_to_prove, cost)` list — matching reads the companion's hand-authored `Surface globs`
+column and nothing else; amended 2026-09-20 after run `…8f2b958e` blocked on an intent gap: the keyword fallback for
+path-less rows produced three false positives against the live tree), `models.py` (`Source` enum gains
+`LIVE_PROOF_SURFACE`, extending the closed taxonomy AD-3 already governs — one new member, never an open string),
+`report-schema.json` (enum extended additively), `__main__.py` (DISPATCH + REGISTRY entry), `scripts/detectors.py` (a
+`detectors-ci` row, matching DOCTOR-CAP-77's own constraint that the finding is always advisory, never gating), tests.

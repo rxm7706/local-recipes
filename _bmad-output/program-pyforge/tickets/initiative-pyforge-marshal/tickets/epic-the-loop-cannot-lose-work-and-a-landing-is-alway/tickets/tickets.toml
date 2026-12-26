@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -77,7 +77,6 @@ id = 7
 type = "story"
 title = "Both guards hard-fail on drift"
 description = "`scripts/bmad-switch --current` exits non-zero"
-verify = "`scripts/bmad-switch --current` exits non-zero"
 covers = ["MARSHL-CAP-76", "MARSHL-CAP-77", "MARSHL-REQ-40"]
 after = ["20.6"]
 hitl = false

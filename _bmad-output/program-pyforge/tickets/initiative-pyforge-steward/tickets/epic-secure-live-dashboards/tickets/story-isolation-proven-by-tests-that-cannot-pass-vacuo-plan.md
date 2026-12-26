@@ -18,7 +18,7 @@ warnings: ['oversized']
 
 **Problem:** STEWRD-CAP-7 requires that the dashboard-isolation guarantees (9.1-9.5) be proven by tests
 that impersonate distinct identities and would themselves fail if their guard were removed — "a
-suite that cannot fail is a failing suite." Investigation confirms two concrete gaps the epics.md
+suite that cannot fail is a failing suite." Investigation confirms two concrete gaps the tickets.toml
 AC names by name: the cache invariant (9.1, AD-5/STEWRD-CAP-2 — a role-filtered frame must never be
 written back to the shared cache) has no test exercising the real `filter_by_role` + real
 `get_master_dataset` together across two roles sharing one cache key, and `cache.py`'s own
@@ -152,7 +152,7 @@ a proof suite built over unverified infrastructure is not sound.
   - `[low]` `[patch]` `test_cache_invariant_holds_under_correct_two_role_wiring` called `get_master_dataset` twice with the identical `fetch` closure object, while its own comment said "two different-role callers" and its sibling misuse test correctly used two distinct closures — fixed by giving each caller its own closure (`east_caller_fetch`/`west_caller_fetch`), plus an explicit assertion that the second caller's fetch never runs (served from the first caller's cache write), matching the misuse test's rigor.
   - `[low]` `[patch]` The file's module docstring described itself as covering STEWRD-CAP-7 without acknowledging that the AC's "retention refusal (9.3)" half is satisfied by pre-existing tests in a different file (`test_dashboard_audit.py`), leaving a reader with no way to find that connection from this file alone — fixed by adding a paragraph naming the specific existing test and the reasoning already recorded in this spec's Design Notes.
   - `[medium]` `[defer]` `DW-FU-9-6` — this file's `settings.configure()` block (matching `test_dashboard_views.py`'s existing minimal pattern) aborts the whole run with `AssertionError: INSTALLED_APPS is []` when collected ahead of `test_dashboard_audit.py` on the command line; reproduced against both this new file and, identically, the pre-existing `test_dashboard_views.py` — confirming the pattern predates this story (Story 9.2) and is not this story's to fix. Latent in normal use (alphabetical full-suite collection always lets `test_dashboard_audit.py`'s fuller declaration win), real when a developer cherry-picks files. The actual fix (a shared `conftest.py`) touches the three existing sibling files this story's spec forbids modifying.
-  - `[low]` `[reject]` (5, all noise relative to this story's stated scope, verified independently): the guard-removed variants only demonstrate total guard removal, not a partially-weakened check such as substring matching (a materially larger mutation-testing effort than STEWRD-CAP-7's literal "fails when its guard is removed" asks for, and not named by the AC); `_navigation_view_without_role_guard` also drops `build_navigation_view`'s wiring-time path-uniqueness validation alongside the role guard (irrelevant to what the paired test actually checks — page visibility per role); the module docstring's "privileged sees more, unprivileged sees less" framing doesn't literally describe the filtering pair's peer (east/west) roles (the per-function docstrings there already say "disjoint", not "privileged", so no reader is actually misled within the file); `test_cache_invariant_is_violated_when_a_caller_pre_filters_before_caching`'s name could be misread as reporting a live regression rather than a documented, pinned demonstration (its own docstring immediately clarifies "not a defect fixed by this story"); coverage is exclusively two-actor with no 3+-role test (stronger than what STEWRD-CAP-7 or the epics.md AC ask for — "privileged... unprivileged", i.e. two).
+  - `[low]` `[reject]` (5, all noise relative to this story's stated scope, verified independently): the guard-removed variants only demonstrate total guard removal, not a partially-weakened check such as substring matching (a materially larger mutation-testing effort than STEWRD-CAP-7's literal "fails when its guard is removed" asks for, and not named by the AC); `_navigation_view_without_role_guard` also drops `build_navigation_view`'s wiring-time path-uniqueness validation alongside the role guard (irrelevant to what the paired test actually checks — page visibility per role); the module docstring's "privileged sees more, unprivileged sees less" framing doesn't literally describe the filtering pair's peer (east/west) roles (the per-function docstrings there already say "disjoint", not "privileged", so no reader is actually misled within the file); `test_cache_invariant_is_violated_when_a_caller_pre_filters_before_caching`'s name could be misread as reporting a live regression rather than a documented, pinned demonstration (its own docstring immediately clarifies "not a defect fixed by this story"); coverage is exclusively two-actor with no 3+-role test (stronger than what STEWRD-CAP-7 or the tickets.toml AC ask for — "privileged... unprivileged", i.e. two).
 
 ## Design Notes
 
@@ -178,7 +178,7 @@ plus asserts the refused purge deletes nothing — the exact shape STEWRD-CAP-7 
 duplicate test would be redundant coverage, not new proof.
 
 **Why CI-gating is out of scope.** STEWRD-CAP-7's SPEC-level "intent" prose mentions the suite running
-"before a merge is permitted," but the epics.md Given/When/Then AC — the authoritative bar for
+"before a merge is permitted," but the tickets.toml Given/When/Then AC — the authoritative bar for
 this story — does not. No pyforge-* package in this repo has its pytest suite wired into any
 GitHub Actions workflow today; wiring only pyforge-steward's would be inconsistent scope creep
 into a repo-wide gap the `detectors.yml` header already names and tracks separately.
@@ -234,7 +234,7 @@ API/behavior change.
 alphabetical full-suite collection) -- its real fix is a shared `conftest.py`, out of this
 test-only story's mandate per its own `Never` constraints.
 
-## Criteria from v6 epics.md (Story 9.6)
+## Criteria (Story 9.6)
 
 **Type:** test • **Effort:** L • **Deps:** S-9.2, S-9.3, S-9.4, S-9.5 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-115
 **Surface:** proof suite

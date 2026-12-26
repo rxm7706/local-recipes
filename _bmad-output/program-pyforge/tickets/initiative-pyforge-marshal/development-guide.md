@@ -13,7 +13,7 @@ source_pin: 'conda-forge-expert v8.109.0'
 
 > **Re-grounded 2026-10-04** (`source_pin` → **conda-forge-expert v8.91.5**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, after the `bmad-drift` `surface-changed` warns pixi_envs 30 → 35, gotcha_max 117 → 120 and skill_version 8.90.5 → 8.91.5 against the 2026-09-12 baseline). One structural change in the window: the default pixi env is now `pyforge-guild` (`pixi.toml`'s `# default-env: pyforge-guild` line, with `default` as its alias), not `local-recipes`. Live factory row (2026-10-04, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G120** · CFE **v8.91.5**; schema, MCP tools and atlas phases are unchanged. Gotchas added since G113: G114 (a noarch recipe's local build proves only the native leg), G115 (staged-recipes discards the `__win` variant of a noarch recipe), G116 (a noarch recipe with a `build.bat` but no `__unix`/`__win` split ships only the build platform's entry point), G117 (`pixi upgrade --pinning-strategy latest-up` deletes deliberate upper bounds), G118 (one name, a different artifact on another channel), G119 (`pixi lock` keeps a locked record past a new `channel =` pin) and G120 (a Maven source build is not the published jar). pixi **36 environments** across **36 features**: the `[environments]` keys plus the `[environments.python-agent-platform]` table (the drift check counted only the former, and read 35, until doctor Story 6.12). The five added since the baseline are `pyforge-guild` and its alias `default` (the Guild runtime env), `pyforge-foundry-full` and `pyforge-foundry-full-stack` (the laptop SBOM install and its local platform stack, fnd:CUTOVR-CAP-12), and `site`. Body figures below that predate this pass (15 / 18 / 20 / 26 / 28 envs, a `local-recipes` default env, G1–G107 / G1–G110 / G1–G113, 3,887 lines) are historical; read them against the live numbers here. Release notes for the window: `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
-> **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). Commands in this guide that name `-e local-recipes`, the `conda-smithy` environment, or a recipe task with no `-e` predate the factory's move: a recipe task is `pixi run -e cfe <task>`, a Guild task (the detectors, `bmad-drift-check`, `pr-preflight`) is `pixi run -e pyforge-guild <task>`, and the eight atlas dashboard, WASM and publish tasks the `local-recipes` feature held run as `pixi run -e pyforge-atlas <task>`; `pixi task list -e <env>` says which environment holds a task. A bare `pixi run <task>` resolves in `default`, which composes the Guild's features and carries no recipe task. The fifteen `wiki-*` tasks and `src/sentinel/` are gone (2026-12-03), and `docs/specs/` is retired to `archive/docs/specs/` (2026-10-10); sections below that name them are historical. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and no longer in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. In this document's body these statements also predate the window's changes and stay as written: `src/sentinel/` or its `wiki-*` tasks described as present (removed 2026-12-03); `src/prototype/` or its `kedro-viz-proto` tasks described as present (removed 2026-12-03); `docs/specs/` described as a tracked tier or cited as a live path (retired to `archive/docs/specs/` on 2026-10-10); the skill test tree given as 100 files and 1,186 test functions (153 files and 1,874 test functions on 2026-12-06); the script tier given as 41,410 lines (47,422 on 2026-12-06); `staged-recipes-linter.yml` and `scripts/linter.py` described as a gate on every PR (the workflow was deleted 2026-10-14, steward Story 99.7); `dashboard.yml` described as the deploy workflow (deleted 2026-10-14, steward Story 102.1; `.github/workflows/pages.yml` builds `docs-site/` and is the one Pages deploy); the `bmad-preflight` task described as broken (since 2026-11-18 it runs `pyforge steward session check`, steward Story 126.3); the atlas dashboard, WASM and publish tasks (`dashboard-dryrun`, `dashboard-serve`, `vizro-ai-dryrun`, `wasm-build`, `wasm-smoke`, `publish`, `publish-range`, `test-packaging`) named without an environment (they live in the `pyforge-atlas` feature, which the `pyforge-atlas`, `pyforge-container`, `pyforge-foundry-full` and `pyforge-foundry-full-stack` environments compose, and not in `cfe` or `pyforge-guild`: seven since 2026-11-25, steward Story 136.8, and `test-packaging` since 2026-12-03, steward Story 159.4). These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
+> **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). Commands in this guide that name `-e local-recipes`, the `conda-smithy` environment, or a recipe task with no `-e` predate the factory's move: a recipe task is `pixi run -e cfe <task>`, a Guild task (the detectors, `bmad-drift-check`, `pr-preflight`) is `pixi run -e pyforge-guild <task>`, and the eight atlas dashboard, WASM and publish tasks the `local-recipes` feature held run as `pixi run -e pyforge-atlas <task>`; `pixi task list -e <env>` says which environment holds a task. A bare `pixi run <task>` resolves in `default`, which composes the Guild's features and carries no recipe task. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and no longer in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
 > **Re-grounded 2026-12-06, later** (`source_pin` → **conda-forge-expert v8.109.0**; marshal Story 25.9, after the `bmad-drift` `surface-changed` warn skill_version 8.108.0 → 8.109.0 against the baseline Story 25.8 stamped). One MINOR, the retro of steward Story 100.15, no new gotcha. It moves two figures the banner above gives as measured on 2026-12-06: the skill's tests are 150 `test_*.py` files and 1,919 test functions, and the script tier is 47,671 lines by `wc -l`. Nothing else in this document's subject moved. Schema v29, 46 MCP tools, 22 atlas phases, G1–G131 and the 36 environments are unchanged. Release notes: `.claude/skills/conda-forge-expert/CHANGELOG.md` v8.109.0.
 
@@ -76,7 +76,6 @@ See [`docs/tutorials/getting-started.md`](../../../../docs/tutorials/getting-sta
 (including why `bmad-preflight` is broken). For air-gapped / JFrog setups, see
 `deployment-guide.md` and [`docs/how-to/air-gapped-mirror-setup.md`](../../../../docs/how-to/air-gapped-mirror-setup.md).
 
-The parallel-agent `scripts/bmad-switch` rule is covered below in § Multi-project addressing.
 
 ---
 
@@ -99,7 +98,6 @@ See `source-tree-analysis.md` for the full tree. Quick map:
 - **`_bmad-output/projects/<slug>/`** — 14 BMAD projects; `local-recipes/` holds this doc set
 - **`.bmad-loop/`** — external loop harness state: `policy.toml`, `bmad_loop_hook.py` (wired into `.claude/settings.json` on SessionStart / Stop / SessionEnd / PreCompact), and `runs/` (gitignored run scratch, incl. per-story worktrees)
 - **`docs/`** — `dreams/` (Tier 0, 26 Dreams), `specs/` (**legacy** Tier 1, 19 intake specs), `reference/` (mcp-server-architecture, enterprise-deployment, developer-guide, library-llms-full, pixi-config-jfrog.example.toml), `dashboard/` (the Guildhall console), `intake/`
-- **`scripts/`** — repo-level helpers: `bmad-switch`, `bmad-loop-worktree`, `load-env.sh`, `bmad_drift_check.py`, `spec_surface_check.py`, `llms_full_check.py`, `deck_export.py`, `mirror-channels.py`, `offline-build.sh`, `submit_pr.sh`, `sync-upstream-conda-forge.sh`, `sync_pypi_mappings.py`
 - **Ancillary**: `SDKs/` (gitignored macOS SDK), `build_artifacts/` (gitignored, but a **real referenced conda channel** — see `deployment-guide.md`), `archive/`, `_skf-learn/`, `conf/`, `helm/`
 
 ---
@@ -433,12 +431,11 @@ Everything starts from a **Dream** — a raw human aspiration in `docs/dreams/<s
 
 ```
 docs/dreams/<slug>.md          Tier 0 — the Dream (tracked, permanent)
-        ↓  bmad-spec
-_bmad-output/projects/<slug>/planning-artifacts/SPEC.md
+        ↓  bmad-agent-po
                                Tier 2 — the Spec: five fields — ## Why, ## Capabilities,
                                ## Constraints, ## Non-goals, ## Success signal — rendered on
                                each run from an append-only .memlog.md, never hand-patched
-        ↓  bmad-prd / bmad-architecture / bmad-create-epics-and-stories
+        ↓  bmad-agent-pm / bmad-agent-architect / bmad-agent-po
         ↓  decompose into epics + stories
 _bmad-output/projects/<slug>/implementation-artifacts/
                                Tier 3 — gitignored runtime scratch
@@ -450,41 +447,27 @@ efforts; author no new specs there.
 
 **Story specs are durable, not Tier-3.** `bmad-loop` drafts a per-story spec into the run's
 gitignored `implementation-artifacts/`; after the story merges, promote it into the tracked
-`planning-artifacts/specs/` subdir and commit it. Skipping this loses the spec to worktree
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` subdir and commit it. Skipping this loses the spec to worktree
 teardown — pyforge-warden lost 13 of 31 that way before the convention existed.
 
 ### Entry points
 
 | Skill | Use |
 |---|---|
-| `bmad-spec` | Distil a Dream (or any intent input) into the Spec — the small-scope entry point |
-| `bmad-prd` | Create / update / **validate** a PRD (one skill, three intents) |
-| `bmad-architecture` | Create / update the architecture |
-| `bmad-create-epics-and-stories` | Break the PRD into epics + stories |
-| `bmad-build` | Implement a story / feature / fix from a spec (6.11; absorbs retired `bmad-quick-dev` / `bmad-create-story`) |
-| `bmad-build-auto` | One iteration of an unattended dev loop (6.11 successor of retired `bmad-dev-auto`) |
-| `bmad-project-context` | Maintain the verified `AGENTS.md` block (6.11; not brownfield doc regen — retired `bmad-document-project`) |
-| `bmad-check-implementation-readiness` | Gate report over PRD + UX + architecture + epics |
+| `bmad-agent-po` | Distil a Dream (or any intent input) into the Spec — the small-scope entry point |
+| `bmad-agent-pm` | Create / update / **validate** a PRD (one skill, three intents) |
+| `bmad-agent-architect` | Create / update the architecture |
+| `bmad-agent-po` | Break the PRD into epics + stories |
+| `bmad-agent-po` | Gate report over PRD + UX + architecture + epics |
 | `bmad-retrospective` | Closeout retro — **mandatory** for any effort that touched conda-forge work |
 
-> **Deprecated, do not invoke:** `bmad-create-prd` and `bmad-create-architecture` are thin
-> deprecated wrappers consolidated into `bmad-prd` and `bmad-architecture`, and are slated for
-> removal in v7. (The deprecated `bmad-edit-prd` and `bmad-validate-prd` are likewise folded into `bmad-prd`.)
-> Earlier revisions of this guide recommended the two deprecated names — that was wrong.
 
 ### Multi-project addressing
 
 ```bash
-scripts/bmad-switch --current            # interactive sessions only
-scripts/bmad-switch --list               # warns on marker/symlink desync
 ```
 
-**Never call `scripts/bmad-switch` from a parallel agent.** The marker
-(`_bmad/custom/.active-project`) and the two gitignored symlinks
-(`_bmad-output/planning-artifacts`, `_bmad-output/implementation-artifacts`) are per-working-tree
-global state — `_bmad/bmm/config.yaml` hard-codes the symlink path, so every planning-artifact
-write resolves through it regardless of the marker. Address projects by physical path and pass
-`BMAD_ACTIVE_PROJECT=<slug>` per invocation.
+Address projects by physical path and pass `BMAD_ACTIVE_PROJECT=<slug>` per invocation.
 
 ### bmad-loop (the external deterministic harness)
 
@@ -680,7 +663,6 @@ For changes to **BMAD infra**:
    `_bmad-output/projects/<slug>/.bmad-config.toml` (layers 5 and 6 of the six-layer merge)
 
 For changes that span multiple parts:
-1. Plan with `bmad-architecture` (**not** the deprecated `bmad-create-architecture`) or `bmad-build`
 2. Use `bmad-walkthrough` to walk a reviewer through the diff
 3. Run `bmad-retrospective` at closeout if it touched conda-forge work
 

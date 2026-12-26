@@ -6,7 +6,6 @@ created: '2026-09-18'
 status: done
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 deferred: []
 ---
@@ -17,7 +16,7 @@ deferred: []
 
 **Problem:** As the operator, I want a memlog entry to stop speaking for governed files it never mentions, So that unrelated activity cannot silently launder pending drift.
 
-**Approach:** See Surface / Given-When-Then in epics.md.
+**Approach:** See Surface / Given-When-Then in tickets.toml.
 
 Ledger key: `13-2-a-moved-contract-reconciles-only-the-paths-it-names`.
 Ledger status (do not edit the ledger): `done`.
@@ -25,7 +24,7 @@ Type / Effort / Deps: change / M / —.
 
 ### Living CAP citations
 
-- Cited from epics.md: FR-165, FR-167
+- Cited from tickets.toml: FR-165, FR-167
 
 ## Acceptance Criteria
 
@@ -33,11 +32,11 @@ Type / Effort / Deps: change / M / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+**Always:** Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 
 ## I/O & Edge-Case Matrix
 
@@ -49,7 +48,7 @@ Type / Effort / Deps: change / M / —.
 
 ## Source
 
-Contract recovered from `epics.md` Story 13.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
+Contract recovered from `tickets.toml` Story 13.2 (Intent + ACs) so `marshal factory dispatch` can resolve `spec-<ledger-key>.md` (MRS-DISP-005). No new story minted.
 
 ## Auto Run Result
 
@@ -64,7 +63,7 @@ Contract recovered from `epics.md` Story 13.2 (Intent + ACs) so `marshal factory
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 As the operator,
 I want a memlog entry to stop speaking for governed files it never mentions,
@@ -89,8 +88,8 @@ So that unrelated activity cannot silently launder pending drift.
 **And** a mutation test proves it both ways: restoring the per-spec short-circuit re-reds that
 laundering test
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-187` (FR-165) and `MARSHL-REQ-189` (FR-167). Restored: `MARSHL-REQ-187` from `archive-v6/epics.md` line 2955 (Story 13.2's `**FR/AD:**` line: `FR-165`); `MARSHL-REQ-189` from `archive-v6/epics.md` line 2955 (Story 13.2's `**FR/AD:**` line: `FR-167`).
+The entry covers `MARSHL-REQ-187` (FR-165) and `MARSHL-REQ-189` (FR-167).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-236`. Restored: `MARSHL-CAP-236` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-187`, which Story 13.2 covers.

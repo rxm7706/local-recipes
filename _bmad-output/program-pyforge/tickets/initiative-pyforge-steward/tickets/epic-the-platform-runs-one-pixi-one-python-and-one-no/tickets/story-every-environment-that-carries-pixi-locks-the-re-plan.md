@@ -64,7 +64,7 @@ Ledger key: `149-3-every-environment-that-carries-pixi-locks-the-requires-pixi-v
 - A `requires-pixi` that is not `>=X.Y.Z`, and a lock on another pixi, each red the check; the cases sit with Story 149.2's in `test_target_version_check_surfaces.py`.
 - AC1: exit 0.
 
-## Criteria from v6 epics.md (Story 149.3)
+## Criteria (Story 149.3)
 
 As the operator of the estate,
 I want the pixi in every environment to be the one every pin site holds,
@@ -73,7 +73,6 @@ So that the platform runs one pixi, in CI, in the containers and inside its envi
 **Type:** chore • **Effort:** S • **Deps:** 148.2 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/target_version_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py`
-**Spec:** `planning-artifacts/specs/spec-149-3-every-environment-that-carries-pixi-locks-the-requires-pixi-version.md`
 **Given** `pixi-version-check` holds every pin site to `requires-pixi`, but nothing reads the pixi each environment locks, whose features name only a floor
 **When** `target-version-check` reads the pixi of every environment in the lock
 **Then** it reds any environment whose pixi is not the `requires-pixi` version

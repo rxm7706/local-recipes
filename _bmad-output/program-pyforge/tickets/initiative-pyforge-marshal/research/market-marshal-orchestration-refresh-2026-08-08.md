@@ -1,17 +1,8 @@
 # Market research — Marshal orchestration, 2026-08-08 refresh
 
 > **Refreshes** `market-agent-orchestration-research-2026-07-31.md` (which
-> refreshed the 2026-07-25 chain). That document remains valid history; this
-> one re-grounds the competitive posture against what has *shipped since*
-> — Epics 1–6 are now **50/50 done** (ledger:
-> `planning-artifacts/sprint-status-ledger.yaml`; Epic 4 closed 2026-08-06
-> PRs #266/#274–#282, Epic 5 closed 2026-08-07 PRs #283–#288, Epic 6 done
-> 9/9) — and widens the analogue set per operator direction: workflow
-> orchestrators (Airflow / Dagster / Temporal / Argo), developer-platform
-> "one front door" products (Backstage / Port), CI gate mechanics (GitHub
-> Actions / Argo Workflows), and the autonomous-agent vendors' own claims
-> (Devin / Cursor / Copilot Coding Agent). Facts about Marshal are from the
-> shipped tree (`src/shared/packages/pyforge-marshal/`), not from the PRD's
+> refreshed the 2026-07-25 chain). Facts about Marshal are from the shipped
+> tree (`src/shared/packages/pyforge-marshal/`), not from the PRD's
 > aspirations.
 
 ## 1. What changed since 2026-07-31 (Marshal's side of the table)
@@ -126,7 +117,7 @@ factory portable. Full argument: unification doc § 4.
   homes: registered, isolated executors pulling work. Differences: runner
   lifecycle is server-orchestrated; loop homes are locally provisioned
   worktrees (`marshal init`, isolation verification Story 1.6) with the
-  queue being sprint-status.yaml. A container image of a loop home (unification
+  queue being tickets.toml. A container image of a loop home (unification
   doc § 2) would make the two models nearly interchangeable.
 - **Devin** ($500+/mo tier now broadened): still sandbox-not-supervisor; its
   2026 marketing leans on "Devin reviews Devin" — self-report, exactly what

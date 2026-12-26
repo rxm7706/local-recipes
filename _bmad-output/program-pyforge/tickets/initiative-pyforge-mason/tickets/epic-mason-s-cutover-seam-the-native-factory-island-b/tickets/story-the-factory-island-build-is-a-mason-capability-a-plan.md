@@ -105,7 +105,6 @@ Expect: 0.
 **AC5 — The Docker gap, the ship root and the kill switch are recorded, not built.**
 
 ```bash
-python3 - '_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-39-1-*.md' 'Docker' 'ship and submit root' 'kill switch' <<'EOF'
 """Exit 0 when a story spec's frontmatter `deferred:` list carries one row for each phrase given (case-
 insensitive match in the row's summary). Run from the repo root. argv: story spec path (glob allowed),
 then one or more phrases."""
@@ -141,7 +140,7 @@ Expect: 0.
 - Parent: `spec-pyforge-mason` MASON-CAP-36 (minted).
 - Requirements: FR-58 ← MASON-CAP-36.
 - Dream: `docs/dreams/pyforge-mason.md`, Realization log, *2026-11-10 (the cutover readiness audit)*.
-- Epic 39, `### Story 39.1: The factory-island build is a mason capability, and its error names only what exists` in `planning-artifacts/epics.md`.
+- Epic 39, `### Story 39.1: The factory-island build is a mason capability, and its error names only what exists` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml`.
 - Wave: BUILD-1 (cutover readiness plan).
 - Findings closed: MUST 4; PLAN: factory path normalizer over-matches; PLAN: the factory island is native-only; Docker reports an island artifact directory it never writes.
 
@@ -156,9 +155,9 @@ Expect: 0.
 
 ## Gate findings (build, BUILD-1)
 
-- 2026-11-11, `pixi run -e pyforge-guild deferred-work-check` (exit 2): `spec-frontmatter-only-deferral` for this spec's three frontmatter `deferred:` rows (the Docker island build, the ship and submit root, the kill switch), none with a twin in `pyforge-mason/planning-artifacts/deferred-work-ledger.md`. Not fixed here, by plan (Notes above): the mason ledger belongs to Story 37.4 (BUILD-9), whose intake mints each DW-mason twin. The findings stay red at each wave gate until 37.4 lands, unless the orchestrator moves the intake earlier.
+- Not fixed here, by plan (Notes above): the mason ledger belongs to Story 37.4 (BUILD-9), whose intake mints each DW-mason twin. The findings stay red at each wave gate until 37.4 lands, unless the orchestrator moves the intake earlier.
 
-## Criteria from v6 epics.md (Story 39.1)
+## Criteria (Story 39.1)
 
 As a builder of a python-foundry factory-island recipe,
 I want `mason recipe build factory/recipes/<r>` to resolve the island natively and, when it cannot, to name only what I can set,
@@ -167,13 +166,11 @@ So that the error never sends me to a `--foundry-root` flag that does not exist,
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-36 (FR-58); spec-python-foundry-cutover:CUTOVR-CAP-4 (Mason's half, steward Story 44.7); AD-1, AD-13
 **Flag:** none (a fix carries no flag; the kill-switch question is a `deferred:` row, operator ruling 2026-11-10)
 **Surface:** `src/shared/packages/pyforge-mason/src/pyforge/mason/resolve.py`, `src/shared/packages/pyforge-mason/tests/unit/test_factory_island.py`
-**Spec:** `planning-artifacts/specs/spec-39-1-the-factory-island-build-is-a-mason-capability-and-its-error-names-only-what-exists.md`
 **Given** the unresolved-root error names a `--foundry-root` flag, and the path normalizer reads `../factory/recipes/x`, `/factory/recipes/x` and `..factory/recipes/x` as island paths
 **When** the message names `MASON_FOUNDRY_ROOT` and the walk marker only, and the normalizer strips one leading `./`
 **Then** only `factory/recipes/<r>` and `./factory/recipes/<r>` are island paths, and 12 or more tests cover every native branch, including exit 1 through `main()` with a fake CFE root
 **And** `cfe.py` does not change, the coverage gate passes, and the Docker gap, the ship and submit root and the kill switch are `deferred:` rows on the story spec
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-58` (FR-58). `MASON-REQ-58` is restored from `archive-v6/epics.md` line 4157 (Story 39.1's `FR/AD` line: `spec-pyforge-mason CAP-36 (FR-58)`).

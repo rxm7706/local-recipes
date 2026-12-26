@@ -16,10 +16,9 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/meta/pages_astro.py'
   - 'src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py'
   - 'src/shared/packages/pyforge-herald/tests/unit/test_shelf_docs_loader_reuse.py'
-  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md'
   - 'docs-site/README.md'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docs-site/src/rehype-shelf-links.js
 warnings: []
@@ -112,7 +111,7 @@ Ledger key: `61-1-herald-s-test-builds-keep-the-docs-pages-they-already-rendered
   | 1 | 111 s | 587 s | 88 s | 453 s |
   | 2 | 96 s | 489 s | 79 s | 414 s |
 
-## Criteria from v6 epics.md (Story 61.1)
+## Criteria (Story 61.1)
 
 As the operator whose PR waits on herald's live half,
 I want a test build to keep each docs page an earlier build in the same copy already rendered from the same source and pipeline,
@@ -120,8 +119,7 @@ So that herald's 20 or so test builds stop rendering all 94 docs pages each time
 
 **Type:** chore • **Effort:** S • **Deps:** herald 59.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `docs-site/src/loaders/shelf-docs-loader.ts`, `docs-site/astro.config.mjs`, `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py`, `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/unit/test_shelf_docs_loader_reuse.py` (new), `planning-artifacts/specs/spec-pyforge-herald/contract.md` (the new variable), `docs-site/README.md` (the loader's entry), `planning-artifacts/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-61-1-herald-s-test-builds-keep-the-docs-pages-they-already-rendered.md`
+**Surface:** `docs-site/src/loaders/shelf-docs-loader.ts`, `docs-site/astro.config.mjs`, `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py`, `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py`, `src/shared/packages/pyforge-herald/tests/unit/test_shelf_docs_loader_reuse.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md` (the new variable), `docs-site/README.md` (the loader's entry), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md` (regenerated)
 **Given** each of herald's test builds spends 4.3 of its 7 s rendering all 94 docs pages, and 6 of 16 measured test builds emptied Astro's content store because the Kedro-Viz mount changed the config's redirects
 **When** `PAGES_REUSE_RENDERED_DOCS` is on: the docs loader keeps a page whose source, path and rendering pipeline (the config, the link plugins, the loader, the base path and the repository link) match the stored digest, each set of redirects keeps its own content store, and herald's test builds turn it on
 **Then** a second build in the same copy keeps all 94 pages and writes the same site, and herald's live half takes less time and CPU than with the variable off

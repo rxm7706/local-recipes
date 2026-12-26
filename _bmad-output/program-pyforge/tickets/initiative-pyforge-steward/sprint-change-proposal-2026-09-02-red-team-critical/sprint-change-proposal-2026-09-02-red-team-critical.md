@@ -149,7 +149,7 @@ NEW:  (unchanged) + Superseded for the BROKER role 2026-09-02 by steward Story 4
 
 - Dated paragraph: Epic 40 precedes any further dispatch and cutover Phase 1.
 
-### Epics (`epics.md`)
+### Epics (`tickets.toml`)
 
 - Append Epic 40 with Stories 40.1 / 40.2 before the currency notes.
 
@@ -161,12 +161,12 @@ NEW:  (unchanged) + Superseded for the BROKER role 2026-09-02 by steward Story 4
 
 ## 5. Implementation handoff
 
-**Scope: Minor.** Route to the Developer agent (`bmad-build`) per story.
+**Scope: Minor.** Route to the Developer agent (`bmad-agent-dev`) per story.
 
 | Role | Responsibility |
 |---|---|
 | Operator (Rxm7706) | Yes/no on the two drafts; pick dispatch order (recommended 40.1 first). |
-| Developer agent (`bmad-build` + spec) | Implement each story; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger `review` → `done` via `sprint-ledger-sync`. |
+| Developer agent (`bmad-agent-dev` + spec) | Implement each story; `BMAD_ACTIVE_PROJECT=pyforge-steward`; physical paths; ledger `review` → `done` via `sprint-ledger-sync`. |
 | Steward (owner) | Chart/values/bring-up docs review; CRC re-probe optional, not a stamp gate. |
 | Warden | PR gate as usual; no second verdict. |
 
@@ -179,7 +179,7 @@ review's HIGH set (R-4 … R-16) goes through a second correct-course.
 
 - `../tickets/epic-red-team-criticals-verified-mint-durable-broker/tickets/story-idp-bearer-is-verified-before-mint-plan.md` (ready-for-dev)
 - `../tickets/epic-red-team-criticals-verified-mint-durable-broker/tickets/story-redis-broker-is-durable-and-bounded-plan.md` (ready-for-dev)
-- `epics.md` Epic 40 / 40.1 / 40.2
+- `tickets.toml` Epic 40 / 40.1 / 40.2
 - `sprint-status-ledger.yaml` four keys
 - `initiative-pyforge-steward.md` STEWRD-CAP-6, STEWRD-CAP-11 correct-course notes
 - `pyforge-unifying-strategy/resilience-invariants.md` RFC-2, RFC-3 notes

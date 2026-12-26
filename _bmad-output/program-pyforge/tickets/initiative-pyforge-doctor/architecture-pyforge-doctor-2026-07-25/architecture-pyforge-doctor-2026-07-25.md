@@ -18,7 +18,7 @@ currency_review: 'Reviewed 2026-09-24 — prd→arch cascade (doctor Story 30.3 
   2026-09-17 (prd→arch cascade after the one-chain doctor
   fold). No AD added or changed. Reviewed 2026-09-14 — chain-currency sweep cascade
   (the PRD re-dated 2026-09-14 after reconciling against spec-pyforge-doctor''s 2026-09-12
-  SPEC.md + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
+  the initiative ticket + 2026-09-14 memlog). Appended § Currency reconciliation — 2026-09-14: the
   as-built sources/ divergence bullet was found STALE against live code and corrected
   (20 modules, 22 dispatcher entries); the four new sources named by the Spec delta
   (capability_ledger, capability_effect, general_docs_consistency, status_body_consistency,
@@ -559,7 +559,7 @@ reopen, no module boundary moved, nothing to add to the divergence list above.
 ## Currency reconciliation — 2026-09-14
 
 *Chain-currency sweep cascade: the PRD re-dated 2026-09-14 after reconciling against
-`spec-pyforge-doctor`'s 2026-09-12 SPEC.md and 2026-09-14 memlog, which fires the
+`spec-pyforge-doctor`'s 2026-09-12 the initiative ticket and 2026-09-14 memlog, which fires the
 `prd→arch` edge. This section is the as-built check: does the spine above still
 describe the package.*
 
@@ -642,7 +642,7 @@ or changed. `updated:` bumped.*
 
 *`prd→arch` cascade for FR-20 / DOCTOR-CAP-87 (Epic 35, capability-ledger's post-PIN check reads only live Specs). The change
 sits inside the existing `capability-ledger` source (`sources/capability_ledger.py`), in the same gather pipeline: the
-post-PIN loop reads each added `SPEC.md`'s frontmatter `status` with the reader `iter_live_specs` already uses and skips a
+post-PIN loop reads each added the initiative ticket's frontmatter `status` with the reader `iter_live_specs` already uses and skips a
 non-live Spec. No new component, port, finding kind or station boundary. AD-2's exit domain is unchanged (the finding is
 still a WARN, which never changes the exit code), and the source stays read-only. No AD added or changed. `updated:`
 bumped.*
@@ -990,7 +990,7 @@ cutover.
 - **One decision is left to Story 83.1:** whether "a source reaches the planning store only through the adapter" is
   written as an AD when it lands, or stays a capability rule held by its guard. This section does not add it.
 - **What the spine names that the move retires.** The `sources/` modules listed in the dated counts above read
-  `epics.md`, a `SPEC.md`, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
+  `tickets.toml`, a the initiative ticket, a sprint ledger or a story spec today; those counts and lists stay as written, as dated
   record. The Story that moves a module records it in its own reconciliation.
 - **Read-only holds (NFR-1).** Neither new source writes; the trace baseline is a tracked data file a Story stamps,
   never a source.
@@ -1078,7 +1078,7 @@ landings beside them. Each move read against the ADs:
 - **Modules.** Stories 83.2 to 83.11 changed what `sources/chain.py`, `ledger.py`, `marshal.py`,
   `status_body_consistency.py`, `burn_down_audit.py`, `frontmatter_duplicate_keys.py` and `bmad_method.py` read (lines
   1389, 1391 and 1398); none moves a port, an adapter boundary or the gather -> normalize -> rank pipeline. The dated
-  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `epics.md` or a ledger) stay as dated
+  counts and lists above (20 modules, 22 dispatcher entries; the modules that read `tickets.toml` or a ledger) stay as dated
   record, as the section of 2026-12-06 says.
 
 **Content changed:** this section, AD-11's artifact sentence and test cite, AD-13's test path and `updated:`. No AD is added or

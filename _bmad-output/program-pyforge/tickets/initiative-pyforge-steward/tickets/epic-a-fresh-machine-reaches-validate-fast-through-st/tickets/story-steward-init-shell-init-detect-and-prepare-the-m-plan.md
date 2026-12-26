@@ -55,7 +55,7 @@ Merge: PR #697 admin-merged at `551de2ecdd720dd26216cc647716ec17d72f1cbd` (GitHu
 Verification:
 - `pixi run -e pyforge-steward pyforge-steward-test` → 873 passed, 1 skipped
 
-## Criteria from v6 epics.md (Story 17.1)
+## Criteria (Story 17.1)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-48
 **Given** a machine with unknown tooling **Then** `steward init` reports each prereq

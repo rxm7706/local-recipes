@@ -101,7 +101,7 @@ Verification: `pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`, and `py
 
 - 2026-10-09: Implementation review against AC — engine journal tail + reconcile scan + stage-boundary tag/push wired in supervisor; intent-gap uses preserve tag when flag on; two-state tests in `test_engine_preserve.py` and `test_intent_gap_preserve.py`. No blocking findings.
 
-## Criteria from v6 epics.md (Story 87.4)
+## Criteria (Story 87.4)
 
 As the operator whose spin attempts were parked under a prefix bmad-loop prunes, and only on one disk,
 I want the supervisor to promote every engine preserve and every intent-gap park into a `preserve/` tag,
@@ -110,12 +110,11 @@ So that no attempt depends on a scratch name surviving the next run start.
 **Type:** feature • **Effort:** M • **Deps:** S-87.3, S-87.13, S-87.15 • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-287 (FR-234), FR-189; AD-81, AD-74, AD-21, AD-9 •
 **Flag:** `pyforge.marshal.preserve_refs` (OFF: today's intent-gap `attempt-preserve/*` park; no promotion)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` (stage-boundary loop, intent gap), `supervisor/intent_gap_preserve.py`, `supervisor/durability.py`, `core/status.py`; marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it.md`
 **Given** a bmad-loop journal event that names preserved work (`attempt-commits-preserved`, `attempt-worktree-preserved`, `worktree-kept`, `story-deferred`), or an unpromoted ref a reconcile scan finds
 **When** the supervisor reaches the next stage boundary
 **Then** a `preserve/<slug>/<N.M>/bmad-loop-<sha8>` tag exists, its target resolved by `git rev-parse` of the engine ref, and is pushed through the content gate with a `stage-push` journal entry
 **And** an intent gap writes `preserve/…/intent-gap-<sha8>` with no `attempt-preserve/*` ref; offline or gate-refused, the escalation names the local tag and status shows debt; a re-run of the same event adds no second tag
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-39` (FR-189). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9466 (Story 87.4's `**FR/AD:**` line: `FR-234`); `MARSHL-REQ-39` from `archive-v6/epics.md` line 9466 (Story 87.4's `**FR/AD:**` line: `FR-189`).
+The entry covers `MARSHL-REQ-234` (FR-234) and `MARSHL-REQ-39` (FR-189).

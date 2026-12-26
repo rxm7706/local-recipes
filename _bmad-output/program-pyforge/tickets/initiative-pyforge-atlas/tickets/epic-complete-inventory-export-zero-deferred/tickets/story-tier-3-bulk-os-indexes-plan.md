@@ -7,10 +7,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/stories.yaml'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: ['oversized']
 ---
@@ -75,7 +71,7 @@ packages, AOSS"; `stories.yaml` id `21.4`) is not `status: done`. `stories.yaml`
 `pypi_cross_channel_repodata_raw`/`CrossChannelRepodataDataset` (subdir + repodata-filename
 fallback, per `catalog-sources.md` Tier 1) and establishes the SelfExplainML 5th conda
 channel. No `spec-21-4-*.md` exists yet at dispatch-check time for this draft (verified
-2026-08-30 against the live `planning-artifacts/specs/` directory and `CrossChannelRepodataDataset`
+2026-08-30 against the live `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` directory and `CrossChannelRepodataDataset`
 itself, which still only carries `_CROSS_CHANNEL_SPECS` = bioconda/pytorch/nvidia/robostack —
 no SelfExplainML). This story does not itself require 21.4's code (the 5 new sources are
 independent of `CrossChannelRepodataDataset`), but `stories.yaml`'s declared ordering is
@@ -368,7 +364,7 @@ real data.
 Status: done
 Reconciled 2026-09-20: the `in-review` verdict below is the session's own record at halt time; the story was landed afterwards and the ledger row promoted to `done` by `86d1cdf3ee 2026-09-17 land atlas fold: one chain — 13 Dreams, 10 Specs, rekey 2026-09-17` — that promotion is the ruling this record now reflects.
 
-Implementation complete (Cursor bmad-build-auto dispatch). Added `datasets/tier3_sources.py`
+Implementation complete (Cursor bmad-agent-dev dispatch). Added `datasets/tier3_sources.py`
 (five `ExternalRefreshDataset` subclasses + parse functions), `flag_tier3_channels` + five
 `refresh_discovery_*_store` trigger nodes, catalog/parameters/conftest updates (+6 catalog
 entries, +6 pipeline nodes), scale-floor tests, tier-3 dataset/node tests, and parity harness
@@ -384,7 +380,7 @@ the completing agent turn. Run locally before merge.
 - frontmatter `status` `in-review` → `done` (ledger row `22-1-tier-3-bulk-os-indexes: done`).
 - Auto Run Result `Status: in-review` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.4 • **Status:** done
 **Given** bootstrap **When** Tier 3 fetches run **Then** homebrew/nixpkgs/spack/debian/fedora

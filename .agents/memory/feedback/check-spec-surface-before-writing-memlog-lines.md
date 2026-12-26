@@ -11,4 +11,3 @@ Run `pixi run -e pyforge-guild spec-surface-check` before appending any memlog l
 
 **How to apply:** Read the check's findings first; write memlog lines only for the Specs it names, worded 'Surface reconcile …'.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-platform-ci-s-service-wait-2026-11-27-pr-2.md item (6), archive/.claude/memory/feedback/traps-met-speeding-the-flag-scripts-2026-11-27-pr-2440-docto.md item (6)

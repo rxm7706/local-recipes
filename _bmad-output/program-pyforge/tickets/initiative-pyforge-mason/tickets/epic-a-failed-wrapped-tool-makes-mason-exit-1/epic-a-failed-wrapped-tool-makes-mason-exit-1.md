@@ -19,7 +19,7 @@ Minted 2026-11-25 from the station Dream's entry of the same date on the operato
 - One rule and no exception list: a verb that wraps a tool exits 1 when that tool's return code is non-zero, and `recipe submit` exits 1 when its ship state is `failed`. Mason does not interpret the code.
 - No exit code is added and `exit_codes.py` stays the one owner; `not_attempted`, `pending` and `terminal` still exit 0, and `doctor` still always exits 0.
 - The result is still rendered whole: the envelope's `status` stays `ok` and `data` still carries the return code or the state, and a non-zero return code is never raised.
-- `SPEC.md` moves only by its memlog and the re-derive; no flag is added.
+- the initiative ticket moves only by its memlog and the re-derive; no flag is added.
 
 ## Outcome
 
@@ -41,4 +41,3 @@ Minted 2026-11-25 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 42` (ledger key `epic-42`: done).

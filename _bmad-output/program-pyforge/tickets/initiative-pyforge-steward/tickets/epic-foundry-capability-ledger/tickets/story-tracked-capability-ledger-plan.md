@@ -41,18 +41,17 @@ from `modes.md`. Inventory from CAP extracts, not SPEC novels.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `25c3f7be20` (2026-09-13, "Merge pull request #1346 from rxm7706/steward-55-1-ledger"). Ledger row `55-1-tracked-capability-ledger: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-foundry-capability-ledger/tickets/story-tracked-capability-ledger-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `docs/foundry/capability-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `25c3f7be20` (2026-09-13, "Merge pull
+request #1346 from rxm7706/steward-55-1-ledger"). Ledger row `55-1-tracked-capability-ledger: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 55.1)
+## Criteria (Story 55.1)
 
 As a platform operator,
 I want every live capability classified in one tracked yaml,

@@ -177,10 +177,10 @@ implementation.
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 **Status:** done  ·  **Ledger key:** `6-3-implement-cli-authentication-authorization`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-3` (FR-1.3). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 114 maps FR-1.1 to FR-1.3 to Epic 6, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

@@ -5,12 +5,11 @@ ticket: 2
 created: '2026-10-14'
 status: done
 baseline_revision: 'e134549afcbdcc5b55b35f291464ac60d6685243'
-flag-exempt: detector-or-gate   # a check that judges; gating it off would bring back the silent-off surface it names, the 2026-10-06 deploy (spec-feature-flag-governance Q2; bmad-spec ruling 2026-10-14, memlog)
+flag-exempt: detector-or-gate   # a check that judges; gating it off would bring back the silent-off surface it names, the 2026-10-06 deploy (spec-feature-flag-governance Q2; bmad-agent-po ruling 2026-10-14, memlog)
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-names-the-ci-surfaces-that-drifted-stuck/tickets/story-doctor-names-every-ci-surface-that-drifted-stuck-plan.md
   - docs/dreams/pyforge-doctor.md
@@ -98,7 +97,7 @@ Type / Effort / Deps: feature / S / none.
   refname.
 - **`pyforge-steward:STEWRD-CAP-166`**: the registry's `deploy_waiting_hours: 24` is the figure this source agrees with; the
   source never reads the registry or steward's report.
-- **Flag:** `flag-exempt: detector-or-gate` (bmad-spec ruling 2026-10-14, memlog). The source only judges; gating it off
+- **Flag:** `flag-exempt: detector-or-gate` (bmad-agent-po ruling 2026-10-14, memlog). The source only judges; gating it off
   would reproduce the silent-off surface it exists to name.
 - **Origin.** `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-13 entry (one registry orders the whole
   site, and a stale site tells on itself); the herald Dream's 2026-10-13 lead entry; the intent doc's M1 ("a scheduled
@@ -253,11 +252,8 @@ WARN and the degrade line when the probe raises, the sole-subprocess meta-test s
 
 ## Spec Change Log
 
-- 2026-10-14: minted with DOCTOR-CAP-91 / FR-24 and Epic 48 from the Dream's 2026-10-13 entry, the herald lead entry (M1's
-  liveness probe), the intent doc and the design-thinking doc's Success Metrics row. `type: feature`,
-  `flag-exempt: detector-or-gate` by `bmad-spec` ruling (memlog 2026-10-14). The live `last-modified` header was
-  measured on 2026-10-14 before the mint; the 2026-10-06 replay's timestamps are the fixture's, chosen inside the
-  incident window, not recovered from GitHub.
+- The live `last-modified` header was measured on 2026-10-14 before the mint; the 2026-10-06 replay's timestamps are
+  the fixture's, chosen inside the incident window, not recovered from GitHub.
 - 2026-10-15 (independent review, iteration 1 fixes):
   - argv adds `--first-parent`: the landing commit's date is when main's inputs changed. Without it, history
     simplification answered with a commit from the merged branch, dated up to 7 hours (and, for a long branch, days)
@@ -279,7 +275,7 @@ WARN and the degrade line when the probe raises, the sole-subprocess meta-test s
     minted. Spec open question 2 (a doctor meta-test pinning `PUBLISHED_INPUTS` to that filter) is now cheap
     (finding 7); that meta-test must exclude the workflow file and the build-tooling paths from the comparison.
   - The rule never consults the clock (finding 3): `DW-doctor-48-2-1` in the doctor deferred-work ledger, for a
-    `bmad-spec` change to DOCTOR-CAP-91. The identical-build case (the builder's open question) is a "Named, not fixed here"
+    `bmad-agent-po` change to DOCTOR-CAP-91. The identical-build case (the builder's open question) is a "Named, not fixed here"
     line above (finding 2).
 - 2026-10-15 (M2's reconcile, with herald 42.3 + steward 102.5): the `REGISTRY` row's `subject_station` moves from
   `herald` to `steward`, as the Intent's Model bullet foresaw ("the label follows the duct to steward on M2's
@@ -331,22 +327,21 @@ in the Spec Change Log.
 
 followup_review_recommended: false
 
-## Criteria from v6 epics.md (Story 48.2)
+## Criteria (Story 48.2)
 
 As the operator whose Pages deploy sat in `waiting` for six days while every check stayed green,
 I want `fleet-picture` to compare the live site's `last-modified` with the latest commit on `main` that touched a published input, to name a site more than a day behind, and to say so when it cannot read either,
 So that a stalled deploy reaches me within one run, with no token and no second reader of GitHub.
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-91 (FR-24), beside DOCTOR-CAP-89 and DOCTOR-CAP-71; AD-2, AD-3, AD-5, DOCTOR-CAP-85 (the full refname) • Dream 2026-10-13 (one registry orders the whole site, and a stale site tells on itself) • operator rulings 2026-10-13
-**Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2; bmad-spec ruling 2026-10-14, memlog: a check that judges; gating it off would bring back the silent-off surface it names)
+**Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2; bmad-agent-po ruling 2026-10-14, memlog: a check that judges; gating it off would bring back the silent-off surface it names)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` (a new `pages_liveness.py`; `__init__.py` `REGISTRY`; `__main__.py` `DISPATCH`), `models.py` (`Source.PAGES_LIVENESS`), their tests and fixtures under `src/shared/packages/pyforge-doctor/tests/` (`tests/fixtures/pages_liveness/`); `scripts/fleet_picture.py` (one ATTENTION probe) and its test under `tests/scripts/`
-**Spec:** `planning-artifacts/specs/spec-48-2-a-pages-deploy-more-than-a-day-behind-its-inputs-is-named-in-fleet-picture.md`
 **Given** the live Pages root `https://rxm7706.github.io/local-recipes/` answers with a `last-modified` header (measured 2026-10-14 16:41 UTC: `Wed, 14 Oct 2026 15:46:03 GMT`), `dashboard.yml` fires on every push to `main` with no path filter, the registry's `dashboard.deploy` row sets `deploy_waiting_hours: 24`, and no Doctor source or `fleet-picture` line compares the site with its inputs
 **When** `python -m pyforge.doctor.sources pages-liveness` or `fleet-picture` runs
 **Then** the source makes one HTTP request (HEAD, then GET when HEAD is not 2xx) with `urllib.request`, reads the latest commit on `refs/remotes/origin/main` over the eleven published-input pathspecs through `cli_bridge.run_git`, and yields one `pages-liveness-stale` WARN naming the URL, both timestamps, the lag in whole hours and the commit when the commit is more than 24 hours newer than `last-modified`, else one OK row naming both; no network, a non-2xx on both requests, a timeout, a missing or unparseable header or a failed git read is one `pages-liveness-unavailable` WARN naming the cause and no OK; the dispatcher exits 0 on every fixture
 **And** recorded fixtures (a fresh site, 23 hours behind, 25 hours behind, the 2026-10-06 replay with its input commit dated 2026-10-08, HEAD 405 then GET 200, HEAD 404 then GET 404, HEAD 503 then GET 503, a `URLError`, a timeout, a 200 without the header, an unparseable header, a `CliBridgeError`) each yield the stated verdict with `urlopen` and `run_git` replaced and no socket opened; `fleet-picture` prints one watch line per WARN and `could not check Pages liveness` when the probe raises; the sole-subprocess meta-test still names `cli_bridge` alone; `doctor check --list` and the speed-budget test are unchanged; each of these fails a named test (mutation): a finding emitted as FAIL, a lag of exactly 24 hours reported stale, an unreadable site returned as OK, a bare `main` in the git argv
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-24` (FR-24). Restored `DOCTOR-REQ-24` on `archive-v6/epics.md` line 3427: Story 48.2's `FR/AD` line names `FR-24`.
+The entry covers `DOCTOR-REQ-24` (FR-24).

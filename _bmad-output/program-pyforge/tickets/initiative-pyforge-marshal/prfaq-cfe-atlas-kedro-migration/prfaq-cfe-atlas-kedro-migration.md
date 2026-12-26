@@ -7,9 +7,6 @@ stage: 5
 mode: "headless kill-test (existing spec v5.4 under attack; null alternative armed)"
 inputs:
   - docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.4)
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/domain-cf-atlas-domain-triad-research-2026-07-16.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/technical-agentic-sdlc-kedro-migration-execution-research-2026-07-16.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/research/corpus-gap-analysis-research-2026-07-16.md
   - docs/specs/cfe-shipped-releases.md (legacy engineering-contract evidence)
 type: prfaq
 ---

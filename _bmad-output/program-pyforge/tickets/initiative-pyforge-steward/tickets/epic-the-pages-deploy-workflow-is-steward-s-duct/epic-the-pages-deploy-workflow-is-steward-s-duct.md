@@ -16,7 +16,7 @@ risk: low
 
 Minted 2026-10-14 from the station Dream's Realization-log entry of 2026-10-13 (the Pages duct), the herald Dream's
 same-day lead entry (the Pages deployment, redesigned; M2), the brainstorm and design-thinking records of 2026-10-13
-and the operator rulings of that day, via `bmad-spec` (STEWRD-CAP-168, FR-41; AD-4 amended). Measured 2026-10-13: the Pages
+and the operator rulings of that day, via `bmad-agent-po` (STEWRD-CAP-168, FR-41; AD-4 amended). Measured 2026-10-13: the Pages
 workflow ran 1,342 times since 2026-09-13 on an unconditional push trigger — 720 deploys, 621 cancelled — with a
 full-history checkout each time; a replay of the published-inputs filter deploys 132 times in the same 30 days; a
 deploy sat in `waiting` from 2026-10-06 to 2026-10-12 unseen. The file sat on herald's surface while steward owned the
@@ -36,7 +36,7 @@ duty, the budget, the registry row and the preflight that reads it. **HARD bound
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's Realization-log entry of 2026-10-13 (the Pages duct), the herald Dream's same-day lead entry (the Pages deployment, redesigned; M2), the brainstorm and design-thinking records of 2026-10-13 and the operator rulings of that day, via `bmad-spec` (STEWRD-CAP-168, FR-41; AD-4 amended).
+Minted 2026-10-14 from the station Dream's Realization-log entry of 2026-10-13 (the Pages duct), the herald Dream's same-day lead entry (the Pages deployment, redesigned; M2), the brainstorm and design-thinking records of 2026-10-13 and the operator rulings of that day, via `bmad-agent-po` (STEWRD-CAP-168, FR-41; AD-4 amended).
 
 ## Requirements
 
@@ -54,4 +54,3 @@ Minted 2026-10-14 from the station Dream's Realization-log entry of 2026-10-13 (
 
 ## Notes
 
-- Converted from v6 `## Epic 102` (ledger key `epic-102`: done).

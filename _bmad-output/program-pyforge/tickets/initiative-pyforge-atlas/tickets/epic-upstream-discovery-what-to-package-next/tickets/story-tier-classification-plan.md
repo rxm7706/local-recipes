@@ -261,12 +261,12 @@ to 3x from ATLAS-CAP-53's three trending windows. None blocks ATLAS-CAP-54's sta
 
 - frontmatter `status` `shipped` → `done` (ledger row `12-2-tier-classification-fr-65: done`).
 
-## Criteria from v6 epics.md (Story 12.2)
+## Criteria (Story 12.2)
 
 **Effort:** M • **Deps:** S-13.1 • **Status:** done
 **Given** ingested candidates **Then** each is tiered by declared rules, and an
 unclassifiable candidate is **reported**, never silently tiered.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-65` (FR-65). Restored on the evidence of `archive-v6/epics.md` line 1497: Story 12.2 heading names FR-65.
+The entry covers `ATLAS-REQ-65` (FR-65).

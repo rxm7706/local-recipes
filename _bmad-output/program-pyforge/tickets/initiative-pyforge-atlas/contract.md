@@ -1,6 +1,6 @@
 # The public contract — what atlas exposes and what it reads
 
-Companion to `SPEC.md` (spec-pyforge-atlas:ATLAS-CAP-73, FR-78). A reader who has only this Spec folder can name
+Companion to the initiative ticket (spec-pyforge-atlas:ATLAS-CAP-73, FR-78). A reader who has only this Spec folder can name
 everything the `pyforge-atlas` package exposes from this file: every CLI verb and option, every MCP tool, every
 feature-flag key with its default per environment, every environment variable with its default, every exit code,
 and what the package reads outside itself. The catalog datasets are `catalog-contract.md`'s and the gate tasks

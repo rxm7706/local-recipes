@@ -11,4 +11,3 @@ Removing dependencies and re-locking with the pinned pixi (never `pixi update`) 
 
 **How to apply:** Run the check before committing the lock; if it prints, pin the mover and lock again.
 
-**Source:** archive/.claude/memory/feedback/traps-met-cutting-ci-s-checkout-and-pixi-setup-and-a-herald.md item (4)

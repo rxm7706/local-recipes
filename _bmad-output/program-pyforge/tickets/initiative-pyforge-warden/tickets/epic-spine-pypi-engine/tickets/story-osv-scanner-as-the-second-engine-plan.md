@@ -11,7 +11,6 @@ followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md'
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
@@ -78,7 +77,7 @@ warnings: [oversized]
 - [x] `interfaces.py` + `report.py` + `cli.py` -- thread `vuln_data` end to end, replacing the hardcoded `None` triple -- FR11.
 - [x] `tests/unit/test_engine_env_deptry.py`, `tests/unit/test_vuln.py`, `tests/conformance/test_osv_engine.py` -- cover the I/O matrix above.
 
-**Acceptance Criteria** *(from `epics.md`, preserved verbatim):*
+**Acceptance Criteria** *(from `tickets.toml`, preserved verbatim):*
 
 **Given** the 1.4 fixture DB, **When** a lockfile with a known-vulnerable pin is scanned, **Then** osv runs offline through `_engine_env()`, its advisory + CVSS severity lands in the inventory (FR10), merged into the **same** `ResolvedInventory` as deptry's findings. **And** the synthesized osv input is a **pure data projection** (NFR-S6): any line starting with `-`, or carrying a URL / VCS ref / path / env-marker we did not author, is rejected or neutralized; manifest-derived values never become CLI flags. **And** osv exit `1` (vulns-found) is read as content, `127`→engine-error, `128`→no-packages — never a silent pass.
 
@@ -141,7 +140,7 @@ warnings: [oversized]
 
 **Residual risks:** The `deferred-work.md` entry (pre-existing `AXIS_VULNERABILITY` mislabeling of non-vulnerability-axis engine errors, owned by Story 1.7). The `osv-scanner >=2.4.0` pin has no upper bound and no runtime version-detection guard yet (explicitly deferred to Story 1.7 by the intent-contract's own "Never" clause) — a `pixi update` before 1.7 lands could silently reinterpret the exit-code contract this story's false-green defenses depend on.
 
-## Criteria from v6 epics.md (Story 1.5)
+## Criteria (Story 1.5)
 
 As a **PyPI-world developer**,
 I want osv-scanner wired in so known CVEs in my locked dependencies surface alongside hygiene,
@@ -153,8 +152,8 @@ So that one gate covers both signals.
 
 **Given** the offline posture, **When** osv runs, **Then** the **C0c socket-deny gate holds** — osv performs **no silent DB fetch** during a scan (explicit NFR-S2 AC on the DB-access surface); the report records the DB source + timestamp (FR11).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-10` (FR-10). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-10` (FR-10).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-10`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 1.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4`.

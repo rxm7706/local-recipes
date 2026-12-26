@@ -139,21 +139,23 @@ does not invent an undocumented parsing contract.
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `0addcaba50` (2026-08-15, "doctor: land Story 8.2 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `8fce539e45` (2026-08-15, "doctor: Story 8.2 -- mint_id_for_entry picks the next free suffix per station"); also `55c0e5eb21` (2026-08-13, "Story 8.2 review pass 2: fix fence-priority error dropping an unrelated open region, close"). Ledger row `8-2-implement-on-ship-webhook-weekly-cron-automation: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-legacy-deferred-work-backlog-comes-home/tickets/story-minting-picks-the-next-free-suffix-per-station-c-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `docs/dashboard/data.js`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `0addcaba50` (2026-08-15, "doctor: land
+Story 8.2 -- sprint ledger, dashboard, epics outcome, spec promotion"); also `8fce539e45` (2026-08-15, "doctor: Story
+8.2 -- mint_id_for_entry picks the next free suffix per station"); also `55c0e5eb21` (2026-08-13, "Story 8.2 review
+pass 2: fix fence-priority error dropping an unrelated open region, close"). Ledger row
+`8-2-implement-on-ship-webhook-weekly-cron-automation: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 8.2)
+## Criteria (Story 8.2)
 
 **Status:** done  ·  **Ledger key:** `8-2-implement-on-ship-webhook-weekly-cron-automation`
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-8` (FR-3.2). Covered by operator ruling 2026-12-19 (ee), relayed by the lead: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/epics-planning-scratch-2026-08-08.md` line 122 maps FR-3.1 to FR-3.4 to Epic 8, the approved epic structure preserved there when the epics file was rebuilt on 2026-08-08; this entry is the Story of that Epic whose title names the requirement.

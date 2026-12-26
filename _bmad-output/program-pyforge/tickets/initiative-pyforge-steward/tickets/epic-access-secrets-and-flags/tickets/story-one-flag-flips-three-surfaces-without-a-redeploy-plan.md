@@ -8,7 +8,6 @@ shipped_ref: '61b31b3f29c978ffe2492f51923f7ab4e8ed6197'
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
 warnings: []
@@ -32,7 +31,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** flagd JSON schema (`flags` object). `FlagdProvider(resolver_type=ResolverType.FILE, offline_flag_source_path=…)`. Polling is 5s and unconfigurable. In-cluster path `/etc/pyforge/flags.json`. Physical spec path under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/`. `BMAD_ACTIVE_PROJECT=pyforge-steward`.
+**Always:** flagd JSON schema (`flags` object). `FlagdProvider(resolver_type=ResolverType.FILE, offline_flag_source_path=…)`. Polling is 5s and unconfigurable. In-cluster path `/etc/pyforge/flags.json`.
 
 **Block If:** Reloader, flagd daemon, or any flags sidecar (parent canopy:AD-14). A second JSON tree. Loosening `openfeature-provider-flagd` off `>=0.5.0,<0.5.1`. Recipe authoring. Story 27.x or 12-7.
 
@@ -91,7 +90,7 @@ PR: old PR 815
 Merge SHA: 61b31b3f29c978ffe2492f51923f7ab4e8ed6197
 Verification: `pixi run -e platform-ci-test pytest src/platform/tests/test_openfeature_file_flags.py src/platform/tests/meta/test_no_pyforge_import.py` — 8 passed, 1 skipped (helm not on PATH locally)
 
-## Criteria from v6 epics.md (Story 26.4)
+## Criteria (Story 26.4)
 
 As a platform operator,
 I want to change one JSON flag and see Django, MCP, and CLI obey,
@@ -103,8 +102,8 @@ So that behaviour flips in an air gap without a rollout.
 **And** two trees is a review-blocking finding
 **And** CLI uses the same bytes (host fetch or local-dev file)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-13`. Restored on the evidence of `archive-v6/epics.md` line 1962, the archived Story 26.4's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-13 / canopy:FR-34 • canopy:AD-11
+The entry covers `UNIFY-CAP-13`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-34` (FR-34), which its entry covers. The entry's `covers` carries it since the conversion.

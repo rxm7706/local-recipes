@@ -12,13 +12,9 @@ followup_review_recommended: false
 declared_low_risk: false
 flag-exempt: detector-or-gate   # tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list)
 surface:
-  - '_bmad-output/projects/pyforge-*/planning-artifacts/deferred-work-ledger.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-*/planning-artifacts/specs/spec-pyforge-*/.memlog.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/sprint-status-ledger.yaml'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -46,7 +42,7 @@ Ledger key: `126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-g
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a the initiative ticket, a generated page or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -79,18 +75,9 @@ Ledger key: `126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-g
 
 - 2026-11-18: minted from the station Dream's 2026-11-18 entry and the operator's rulings of the same date.
 
-## Criteria from v6 epics.md (Story 126.6)
+## Criteria (Story 126.6)
 
 As the operator who develops on a macOS laptop and merges one PR,
 I want each row reads resolved with its commit (or names the one operator act left), every governing Spec is reconciled and stamped, and the full preflight is run on the final head,
 So that every row of `DW-doctor-59-*` and `DW-steward-125-*` closes in this change.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 and STEWRD-CAP-5 (realized, no text change); FR-49 ← STEWRD-CAP-175; no AD moves
-**Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
-**Surface:** `_bmad-output/projects/pyforge-*/planning-artifacts/deferred-work-ledger.md`, `scripts/.spec-surface-baseline.json`, `_bmad-output/projects/pyforge-*/planning-artifacts/specs/spec-pyforge-*/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Spec:** `planning-artifacts/specs/spec-126-6-every-row-this-change-opened-is-closed-and-the-preflight-is-green-with-fewer-skips.md`
-**Given** Epics 59 and 125 opened eleven deferred-work rows and the operator ruled that none is left for later
-**When** each row reads resolved with its commit (or names the one operator act left), every governing Spec is reconciled and stamped, and the full preflight is run on the final head
-**Then** `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` exits 0 on macOS and PR #2373's CI is green
-**And** every row of `DW-doctor-59-*` and `DW-steward-125-*` reads resolved in its ledger with the commit that closed it
-**Status:** done

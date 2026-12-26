@@ -8,12 +8,12 @@ scope: everything landed in src/shared/packages/pyforge-atlas since the last ret
   (epic-10 wave-I retro + SYNTHESIS.md, both 2026-08-02) — Epics 12-19 plus the
   canopy CAP-19 first slice
 basis: "git log --oneline --since=2026-08-02 -- src/shared/packages/pyforge-atlas;
-  planning-artifacts/specs/ (spec-kedro-org-tooling-adoption, spec-upstream-discovery,
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/ (spec-kedro-org-tooling-adoption, spec-upstream-discovery,
   spec-atlas-query-dashboards, spec-artifactory-download-intelligence,
   spec-wagtail-corporate-brain, spec-conda-forge-packaging-inventory-operations,
   spec-10..19 story specs); research/technical-*-2026-08-08.md (both);
   _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/spec-pyforge-unifying-strategy/
-  (SPEC.md, stack.md, convergence.md); implementation-readiness-report-2026-08-10.md;
+  (the initiative ticket, stack.md, convergence.md); implementation-readiness-report-2026-08-10.md;
   sprint-status-ledger.yaml (tracked twin, read-only)"
 ---
 
@@ -61,7 +61,7 @@ estate strategy. Written as part of the 2026-08-26 chain-currency sweep; the
   `http.server` stub). Two process events worth recording: 16.2's revised work
   sat **uncommitted in a stale run worktree** and was rescued and ruff-cleaned at
   landing (`caf8b96f9f`, `ec75feb31c`); and a **duplicate Epic 16 numbering** was
-  resolved by `bmad-correct-course` (`c388980450`). Both recovered losslessly;
+  resolved by `bmad-agent-po` (`c388980450`). Both recovered losslessly;
   both were avoidable.
 - **Epic 17 — packaging-inventory intake engine (17.1–17.2 ledger-done; the Spec
   stays `in-progress`).** 17.1 chartered the quartet's governed spec surface —
@@ -92,7 +92,7 @@ estate strategy. Written as part of the 2026-08-26 chain-currency sweep; the
   corrected false Status lines through the Tier-3+sync path
   (`implementation-readiness-report-2026-08-10.md`, `28551a6b65`), and 63
   completed story specs were promoted out of Tier-3 scratch into tracked
-  `planning-artifacts/specs/` (`538c7b5652`) — the post-warden-incident
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` (`538c7b5652`) — the post-warden-incident
   convention working as designed.
 
 ## What held

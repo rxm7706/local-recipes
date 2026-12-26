@@ -11,4 +11,3 @@ The account runs at most 40 jobs at once across every workflow. Measure it from 
 
 **How to apply:** Count shards against the budget before adding any.
 
-**Source:** archive/.claude/memory/feedback/traps-met-fitting-the-station-tests-under-the-account-s-job.md item (2), item (8)

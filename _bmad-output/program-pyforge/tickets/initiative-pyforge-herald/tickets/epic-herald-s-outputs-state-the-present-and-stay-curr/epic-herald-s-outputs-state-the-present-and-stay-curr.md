@@ -14,8 +14,14 @@ risk: low
 
 ## Description
 
-Minted 2026-11-28 from the station Dream's entry of the same date on the operator rulings of 2026-11-28: "we want to update all the inforgraphics and powerpoint decks to match the latest code - you can remove historical referances make it current state"; "all of heralds work needs refresh = and this should became a repeatable task"; "include the herald docs pages too"; the repository is the source ("Repo-first"); "retire the four never-built decks" and, of deckcraft, "Retire it too"; "a raoadmap is needed to show progression and plan", from "repo data only"; "laptop plus cloud routine for check"; artifacts viewed, commented on and edited, "merge by hand - most flexibility"; and "Everything in one PR". Standalone Claude Design closes on 2026-12-14. The epic lands in one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic 132.
-**HARD boundaries:**
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator rulings of 2026-11-28: "we want to
+update all the inforgraphics and powerpoint decks to match the latest code - you can remove historical referances make
+it current state"; "all of heralds work needs refresh = and this should became a repeatable task"; "include the herald
+docs pages too"; the repository is the source ("Repo-first"); "retire the four never-built decks" and, of deckcraft,
+"Retire it too"; "a raoadmap is needed to show progression and plan", from "repo data only"; "laptop plus cloud
+routine for check"; artifacts viewed, commented on and edited, "merge by hand - most flexibility"; and "Everything in
+one PR". The epic lands in one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic
+132. **HARD boundaries:**
 - Publishing to the operator's claude.ai account is the operator's act; nothing in the repository installs a schedule (HERALD-CAP-47's rule).
 - The currency check is advisory and never a pull-request gate; doctor, not herald, judges it (Charter §5).
 - Deck sources stay tracked so B regenerates any deck from them; the infographic pptx and Marp pair stay; a pptx is re-exported only when its inputs change.
@@ -68,4 +74,3 @@ Minted 2026-11-28 from the station Dream's entry of the same date on the operato
 
 ## Notes
 
-- Converted from v6 `## Epic 67` (ledger key `epic-67`: done).

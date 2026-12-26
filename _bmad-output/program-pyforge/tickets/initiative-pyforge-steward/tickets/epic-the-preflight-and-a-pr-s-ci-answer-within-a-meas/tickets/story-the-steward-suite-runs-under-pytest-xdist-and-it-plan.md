@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/prd-pyforge-steward-2026-07-25/prd-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/ci-surfaces.yaml
@@ -49,7 +48,7 @@ Type / Effort / Deps: chore / M / none.
 - Regenerate `environment.yaml` in the same PR as any `pixi.toml` edit; label the PR `maintenance`.
 
 **Never:**
-- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit `SPEC.md`.
+- Never skip a lane where CI's own rule would run it; never delete, skip or re-mark a test to meet a budget; never narrow a `*_paths` array by hand (Story 98.1, rulings 2026-10-12); never pause, disable or set `continue-on-error` on a lane; never hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -111,7 +110,7 @@ Summary: built in PR #2331 (2026-10-27): `pytest-xdist` in the steward feature, 
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 117.1)
+## Criteria (Story 117.1)
 
 As the operator whose every push and every PR waits on these gates,
 I want the steward suite runs under pytest-xdist and its serial remainder alone,
@@ -120,13 +119,12 @@ So that a green local run still means a green CI run, and both answer in minutes
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (extends spec-pyforge-steward STEWRD-CAP-159 and STEWRD-CAP-166; works with STEWRD-CAP-174, spec-pyforge-core:CORE-CAP-8, spec-coverage-gate-independence); lands on AD-1 (wrap, never reimplement: pytest-xdist, buildx, the registry render are the tools' own), AD-5 (provision wraps pixi) and AD-8 (exit-code sole ownership)
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (`[feature.pyforge-steward.dependencies]` gains `pytest-xdist`; task `pyforge-steward-test`), `pixi.lock`, `environment.yaml` (regenerated), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py` (runs alone: it SIGINTs its own process), `@pytest.mark.xdist_group` on fixtures that share scratch, the six heaviest test files (`test_workspace_stacked_landing.py`, `test_cutover.py`, `test_estate_verify.py`, `test_estate.py`, `test_preflight_scratch.py`, `test_estate_reconcile.py`)
-**Spec:** `planning-artifacts/specs/spec-117-1-the-steward-suite-runs-under-pytest-xdist-and-its-serial-remainder-alone.md`
 **Given** `pyforge-steward-test` is `pytest src/shared/packages/pyforge-steward/tests -q`: 2501 tests in one process, 698 s at the median of the last week's full preflights (19 s on 2026-09-27) and 547 s in CI, with 19 real `git init` repos, ~60 `subprocess.run` calls and polling sleeps in the heaviest files
 **When** the task runs `-n auto --dist loadgroup --ignore=…/test_preflight_concurrency.py && pytest …/test_preflight_concurrency.py -q` (the doctor pattern), fixtures that share a scratch path carry `@pytest.mark.xdist_group`, and the `--durations=40` offenders are fixed by class (one module-scoped `git init` template copied per test; in-process `cli.main(argv)` where a `pixi run` subprocess proves nothing extra, one true subprocess test kept per entry point; `threading.Event.wait` instead of polling sleeps)
 **Then** the suite is green under xdist with the same collected count, the lane journals ≤ 240 s on 16 cores in a touched-scope preflight (measured 2026-10-27: ~120 s for 3056 tests under `--dist loadgroup`, 698 s before; the ≤ 70 s mark is Story 117.9's, the test-level fixes) and the `steward-test` CI job finishes ≤ 300 s on `ubuntu-latest`
 **And** `environment.yaml` is regenerated in the same PR (`pyforge steward estate reconcile`), `pyforge-station-tests` runs the shared-surface fan-out green, and `preflight_xdist.lane_xdist_worker_map` now hands the lane its share
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 7850, the archived Story 117.1's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (extends spec-pyforge-steward CAP-159 and CAP-166; works with CAP-174, spec-pyforge-core:CAP-8, spec-c
+The entry covers `STEWRD-REQ-48` (FR-49).

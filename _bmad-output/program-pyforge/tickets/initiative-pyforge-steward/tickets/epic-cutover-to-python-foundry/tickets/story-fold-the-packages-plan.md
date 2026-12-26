@@ -64,7 +64,7 @@ until the flag flips. 44.12's regenerate supplies the package-tree rows;
 5. `parent_depth` rows rewritten with no silent wrong-root fallback.
 6. Ledger key `44-4-fold-the-packages` is the only 44.x key this Story may mark `done`.
 
-## Criteria from v6 epics.md (Story 44.4)
+## Criteria (Story 44.4)
 
 > **Retired 2026-11-10 — never dispatch.** Operator ruling 2 of 2026-11-10
 > (`docs/dreams/pyforge-unifying-strategy.md` § Realization log): the file-move path retires with
@@ -85,6 +85,6 @@ So that station envs solve and the host boots in foundry from workspace members.
 **Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch. File-move story superseded by Epic 54 / `fnd:CUTOVR-CAP-11`. Ledger stays `backlog`. Never `apply --phase 1a` as how packages appear.
 **Status:** blocked (retired 2026-11-10, never dispatched)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-2`. Restored on the evidence of `archive-v6/epics.md` line 2800, the archived Story 44.4's `**FR/AD:**` field: fnd:CAP-2 • fnd:AD-2, fnd:AD-3, fnd:AD-6, fnd:AD-7, fnd:AD-15, fnd:AD-18 • pap:AD-9 ratified • pap:AD-2 breach closed
+The entry covers `CUTOVR-CAP-2`.

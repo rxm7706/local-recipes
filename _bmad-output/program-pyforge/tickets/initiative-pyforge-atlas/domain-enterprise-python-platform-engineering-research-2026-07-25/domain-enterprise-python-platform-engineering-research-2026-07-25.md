@@ -576,14 +576,8 @@ the three intake gists under `docs/intake/gists/`; `{project-root}/pixi.toml`; r
 
 ## Refreshed 2026-08-08 — status change of the subject, clock update, findings stand
 
-- **The subject's planning status changed on 2026-08-02:** the Unity Data Stack satellite this
-  report grounds was folded — by explicit user override of the dream-level-only convention — into
-  Atlas's own single brief/PRD/Architecture/Spec chain as `## Satellite:` sections (capabilities
-  renumbered `ATLAS-CAP-18`..`ATLAS-CAP-31`, invariants `AD-24`..`AD-56`); its standalone planning folders
-  moved intact to `archive/` under this project's `planning-artifacts/`, and
-  `docs/dreams/unity-data-stack.md` is `status: archived / absorbed`. **Still zero epics/stories
-  and zero code** (confirmed by the 2026-08-02 Dream-coverage audit's greps) — this report's
-  findings therefore remain *pre-build* inputs, none exercised or falsified in the interval.
+- **Still zero epics/stories and zero code** (confirmed by the 2026-08-02 Dream-coverage audit's greps) —
+  this report's findings therefore remain *pre-build* inputs, none exercised or falsified in the interval.
 - **The regulatory clock advanced:** CRA exploited-vulnerability reporting (Part 1's #1 force,
   dated 2026-09-11) is now **~5 weeks out**, not seven. Unchanged as a design forcing-function;
   sharper as a scheduling fact for anyone activating the satellite.

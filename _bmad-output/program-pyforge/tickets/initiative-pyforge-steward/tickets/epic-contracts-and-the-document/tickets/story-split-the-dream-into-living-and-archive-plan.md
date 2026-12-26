@@ -11,7 +11,6 @@ severity: "HIGH"
 followup_review_recommended: false
 review_loop_iteration: 1
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/resilience-invariants.md"
@@ -46,9 +45,8 @@ finding: a `specified`/`realized` Dream may not contain a section titled
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`.
-Ledger key `43-1-split-the-dream`. Host never imports `pyforge.*`. Grounding rulings survive verbatim in the living file. Realization log stays.
+Ledger key `43-1-split-the-dream`. Host never imports `pyforge.*`. Grounding rulings survive verbatim in the living
+file. Realization log stays.
 
 **Block If:** Implementation would delete history or rewrite rulings while moving them.
 
@@ -71,7 +69,7 @@ Ledger key `43-1-split-the-dream`. Host never imports `pyforge.*`. Grounding rul
 ## Source
 
 Red-team review: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/architecture-review-pyforge-unifying-strategy-red-team-2026-09-02.md` (directive and finding ids in the FR/AD line of
-`epics.md` Story 43.1). Sprint change proposal:
+`tickets.toml` Story 43.1). Sprint change proposal:
 `sprint-change-proposal-2026-09-02-red-team-high.md`.
 
 ## Auto Run Result
@@ -128,7 +126,7 @@ Deferred: realization log and Grounding (2026-08-30) live in archive with cross-
 
 Ledger `done` promotion awaits landing (Tier-3 feed absent in dispatch worktree; tracked twin at `review`).
 
-## Criteria from v6 epics.md (Story 43.1)
+## Criteria (Story 43.1)
 
 As a platform operator,
 I want the historical topology moved to an archive file and a living Dream of at most 400 lines,

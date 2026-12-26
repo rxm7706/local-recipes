@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py
   - scripts/promote_sprint_status.py
@@ -114,7 +113,7 @@ Type / Effort / Deps: fix / S / —.
   - Mutant: dropping the chain clause fails a test.
   - Replay: the atlas fold ranges (`86d1cdf3ee`, `93bcba96dc`) read `ok`. `1be676d263`, `fd328844d6` and `cc137c9faa` still read `done-key-regressed`. The reviewer had run the same change over all 18 real-map ranges: all `ok`.
 
-## Criteria from v6 epics.md (Story 41.5)
+## Criteria (Story 41.5)
 
 As the operator who adds a fix story to the epic it belongs to,
 I want `ledger-regression` to accept the epic reopening that the sync's roll-up writes,
@@ -122,7 +121,6 @@ So that a fix joins its own epic instead of a new one, while a bad roll-up still
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-15 (Story 6.4), DOCTOR-CAP-78 •
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`; their tests under `src/shared/packages/pyforge-doctor/tests/`
-**Spec:** `planning-artifacts/specs/spec-41-5-a-new-story-reopens-its-done-epic-without-reading-as-a-ledger-regression.md`
 **Given** a done epic that gains a new non-done story, and the sync's roll-up of that epic to `in-progress`
 **When** `ledger-regression` and `MARSHAL_DURABILITY` judge the change
 **Then** neither reports a regression

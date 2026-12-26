@@ -21,9 +21,9 @@ surface:
   - src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py
   - src/shared/packages/pyforge-scribe/README.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-loads-the-hubs-not-every-record/tickets/story-scribe-capture-files-each-record-s-line-under-a-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -97,7 +97,7 @@ Ledger key: `37-3-scribe-capture-files-each-record-s-line-under-a-hub`. Type / E
 - **Minor, Surface and AC1.** They omitted `test_cli.py` and five other changed test files. Fixed above.
 - **Minor, stale text.** The package README, `graph_store.py` and herald's dossier said capture appends to `MEMORY.md`; fixed. The compiled skill (`SKILL.md:229`, `:330`) is DW-scribe-37-3-1 (named blocker: SKF-compiled, operator-attended).
 
-## Criteria from v6 epics.md (Story 37.3)
+## Criteria (Story 37.3)
 
 As an agent closing a session,
 I want `scribe capture` to append my record's line to the hub it belongs to,
@@ -106,13 +106,12 @@ So that capturing never grows the imported index.
 **Type:** fix • **Effort:** M • **Deps:** S-37.1 • **FR/AD:** SCRIBE-CAP-1 (amended 2026-11-28); FR-1; AD-1, AD-2, AD-3 hold as written
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: after Story 37.1 a capture that appends to `MEMORY.md` breaks SCRIBE-CAP-1 as amended and SCRIBE-CAP-36's test)
 **Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py` (docstring), `src/shared/packages/pyforge-scribe/README.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md` (DW-scribe-37-3-1)
-**Spec:** `planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md`
 **Given** `scribe capture` appends every record's line under a type heading of `MEMORY.md`
 **When** capture and promotion are changed to write under a hub
 **Then** a capture writes the record and exactly one line under the `## Entries` heading of its type's hub, or of the hub `--hub` names, and never writes `MEMORY.md`
 **And** an unknown `--hub` exits 2, names the hubs that exist and writes nothing; `--promote` files each promoted line under its type's hub; `contract.md` lists `--hub`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-1`. Restored on the evidence of `archive-v6/epics.md` line 1549, the archived Story's `**FR/AD:**` field: CAP-1 (amended 2026-11-28); FR-1; AD-1, AD-2, AD-3 hold as written.
+The entry covers `SCRIBE-CAP-1`.

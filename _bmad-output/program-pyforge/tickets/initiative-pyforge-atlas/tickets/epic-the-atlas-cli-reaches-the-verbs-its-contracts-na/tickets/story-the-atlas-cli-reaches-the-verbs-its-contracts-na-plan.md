@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/__main__.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/parity.py
@@ -109,7 +108,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **`spec-pyforge-atlas` ATLAS-CAP-9** (agents trigger and read the pipeline natively): its intent, an agent runs a named
   pipeline and reads the result, now holds on the CLI face as on the MCP face. A `fix`, so no CAP is minted; ATLAS-CAP-9's
-  text does not change. Recorded as a decision on the Spec's memlog; `SPEC.md` is not hand-edited.
+  text does not change. Recorded as a decision on the Spec's memlog; the initiative ticket is not hand-edited.
 - **canopy:FR-13** (`pyforge <station> …` reaches the station binary's behaviour, dispatch only): unchanged;
   `pyforge-core` still forwards argv to `pyforge-atlas`, which now has the verbs.
 - **AD-23** (one execution plane): the CLI and the MCP face now resolve the same project root.
@@ -163,7 +162,7 @@ Type / Effort / Deps: fix / S / none.
 - Never reimplement Kedro's routing, add a verb, or widen the surface to Kedro's global or plugin commands (that would
   put verbs on the binary the parity gate does not count).
 - Never change a pipeline, a dataset, a catalog entry, an MCP tool's behaviour or the `--version` intercept.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 **Residual risk:**
 - **Relative paths given to `run`.** `--config ./x.yml`, a relative `--conf-source` or a relative `PYFORGE_ATLAS_*`
@@ -196,9 +195,9 @@ Type / Effort / Deps: fix / S / none.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-9, a `fix`, so no CAP is minted and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-9, a `fix`, so no CAP is minted and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-18 entry (the atlas CLI has no verbs).
-- Epic 33 / Story 33.1 in `planning-artifacts/epics.md`; ledger keys `epic-33`, `epic-33-retrospective`,
+- Epic 33 / Story 33.1 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`; ledger keys `epic-33`, `epic-33-retrospective`,
   `33-1-the-atlas-cli-reaches-the-verbs-its-contracts-name`.
 
 ## Spec Change Log
@@ -216,7 +215,7 @@ Type / Effort / Deps: fix / S / none.
   story's landing tree, Epic 33's Then clause matches AC7, marshal-policy `"33"` lists herald's deferred-work
   ledger). Promoted to `done`; the full `pr-preflight` runs on this tree before push.
 
-## Criteria from v6 epics.md (Story 33.1)
+## Criteria (Story 33.1)
 
 As an operator or agent following atlas's skill,
 I want `pyforge atlas run --pipelines <name>` to run atlas's pipeline against atlas's own project from wherever I stand,
@@ -225,7 +224,6 @@ So that the documented grammar, the persona's RUN menu and the parity gate descr
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-9 • canopy:FR-13 • AD-23 • Dream 2026-10-18 (the atlas CLI has no verbs)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/__main__.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/tools.py` (`TOOL_SPECS` `cli` argv only), `src/shared/packages/pyforge-atlas/tests/unit/test_main_version.py`, a new `src/shared/packages/pyforge-atlas/tests/unit/test_main_dispatch.py`, `src/shared/packages/pyforge-atlas/tests/meta/test_cli_tool_parity.py`, `src/shared/packages/pyforge-atlas/README.md`, the `kedro run --pipeline` text in `dashboard/app.py`, `dashboard/data.py`, `pipelines/semantic_packages/README.md` and `tests/unit/mcp/test_audit_mapping.py` (text only), `.claude/skills/pyforge-atlas/0.1.0/pyforge-atlas/SKILL.md` and `provenance-map.json`, `.claude/skills/bmad-agent-atlas/customize.toml`, atlas's `test-architecture.md` (regenerated), herald's `deferred-work-ledger.md` (one row for the decks), the station Dream, each governor's memlog, `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-33-1-the-atlas-cli-reaches-the-verbs-its-contracts-name.md`
 **Given** `13f2df3778`, where `main` returns `find_run_command("pyforge.atlas")(*args, **kwargs)`, `pyforge atlas run` exits 2 with `Got unexpected extra argument (run)`, and a run started from the repo root resolves its Kedro project to the repo root
 **When** `pyforge atlas <verb> …` is invoked from the repo root, from the atlas member dir, or from any other directory
 **Then** each verb in `kedro.framework.cli.project.project_group` (`ipython`, `package`, `run`) is reached through `main` with the atlas project's metadata as its `obj` and atlas's member dir as the cwd; `pyforge atlas run --pipelines seed_gaps` from the repo root runs atlas's own catalog and creates no new path at the repo root; a bare `pyforge atlas` prints the three verbs and starts no run; `pyforge atlas --version` still prints one line and loads no Kedro; `TOOL_SPECS` declares `["run", "--pipelines", <name>]`; the skill, the persona and the README name that grammar and point dataset listing at MCP `list_atlas_datasets`

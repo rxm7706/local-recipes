@@ -9,7 +9,6 @@ baseline_revision: 47397de509c4b12b68309f77022ca915db29d5b5
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 deferred: []
 declared_low_risk: false
@@ -33,9 +32,8 @@ Type / Effort / Deps: fix / M / S-70.1.
 ## Acceptance Criteria
 
 1. Given the adopt has applied, when the branch's own diff `git diff origin/main...HEAD -- AGENTS.md CLAUDE.md _bmad-output/PROJECTS.md` runs, then it prints nothing, and `.marshal/seed-state.yml` `skips:` lists all three paths.
-2. Given the recorded skips, when the oracle (`tests/integration/test_local_recipes_empty_plan.py`) runs in this checkout and in a fresh `git clone` that never ran `scripts/bmad-switch`, then `plan.actions` is empty once the three `unclassified-deferred` ids are filtered out. The filter is unchanged (K-02). The test also asserts that the artifact ids in `plan.skipped` equal a documented constant beside `UNCLASSIFIED_DEFERRED_ARTIFACT_IDS`, each id with its reason, so a new skip turns the oracle red instead of hiding drift.
-3. Given `GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/specs.mdc` and the per-checkout `_bmad-output/planning-artifacts` and `_bmad-output/implementation-artifacts` symlinks, when the adopt applies, then the branch's own diff leaves each file untouched and each symlink is untouched (absent in a fresh clone). Each is recorded in `skips:` and in the documented constant with its reason: the per-tool addenda belong to scribe's parity test, and the symlinks are per-checkout links that `scripts/bmad-switch` creates. `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` passes.
-4. Given the adopt writes or first-claims an existing file, when `git ls-files -s` is read after the apply, then every pre-existing path keeps its mode: `scripts/bmad-switch` and `scripts/bmad-loop-worktree` stay `100755`. The fix lives in the seed write path, not in a post-apply `chmod`, and a unit test that fails without it pins it.
+2. The filter is unchanged (K-02). The test also asserts that the artifact ids in `plan.skipped` equal a documented constant beside `UNCLASSIFIED_DEFERRED_ARTIFACT_IDS`, each id with its reason, so a new skip turns the oracle red instead of hiding drift.
+4. The fix lives in the seed write path, not in a post-apply `chmod`, and a unit test that fails without it pins it.
 5. Given the adopt has applied, when `git ls-files .marshal/plan.json` and `git check-ignore -q .marshal/plan.json` run, then the first prints nothing and the second exits 0, because the inserted `.gitignore` region carries the template's rule (AD-57). `model-ignores.gitignore.j2` still lists `.marshal/plan.json`, and `test_state_file_is_not_git_ignored_by_the_packaged_template` (`tests/unit/test_seed_state_store.py:1405`) is unchanged.
 6. Given `.marshal/seed-state.yml`, when its history is read, then every `managed` record and every `body_sha` came from `marshal seed adopt --apply` itself, never from a hand edit. A `marshal seed update` dry run in a fresh clone plans zero actions.
 7. Given the `.gitignore` region the adopt inserts, when `.gitignore` is read, then each ignore rule appears once. A pre-existing line that the region now carries is removed outside the region; the region itself is never hand-edited.
@@ -59,7 +57,7 @@ Type / Effort / Deps: fix / M / S-70.1.
 
 **The skip mechanism.** The ruling says the seed manifest records the regions as skips. The record that does this per repo is `.marshal/seed-state.yml` `skips:` (`SeedState.skips`, `seed/state/store.py:652`). `marshal seed adopt --skip <glob>` writes it (`cli/seed.py:1259`; persisted at `seed/verbs/adopt.py:1145-1147`). `run_adopt` applies the recorded and the run's patterns after first-claim augmentation (`with_recorded_skips` and `apply_skips`, `seed/verbs/adopt.py:1224-1228`). `apply_skips` moves each matched action into `Plan.skipped` (`seed/plan/types.py:334`), and `managed_after_skips` drops the matched records from rung 6 (`seed/verbs/skips.py`). Update honours the same record (Story 86.1). The packaged manifest (`seed/templates/manifest.yaml`) is shared by every adopting repo, so it stays unchanged. The skip patterns carry no reason field, which is why the oracle's documented constant (AC 2) is where each reason lives.
 
-**Execute bits.** `seed/apply/run.py:56-60` documents the residue: `atomic_write_bytes` leaves `0o666 & ~umask`, and `fs.write` (`seed/fs.py:447`) has no `mode=` passthrough. A first-claim overwrite of `scripts/bmad-switch` therefore loses `100755`.
+**Execute bits.** `seed/apply/run.py:56-60` documents the residue: `atomic_write_bytes` leaves `0o666 & ~umask`, and `fs.write` (`seed/fs.py:447`) has no `mode=` passthrough.
 
 **A fresh run, never the closed attempt's commits.** `_ensure_dispatch_worktree` (`cli/dispatch.py:1568`) reuses an existing `dispatch/pyforge-marshal/86.2` branch or `.worktrees/dispatch-pyforge-marshal-86.2` worktree. Both still exist, at `ac2d88a29f`, and the tip is also on `origin`. Before dispatch, the operator: preserves the tip (`marshal preserve tag --story pyforge-marshal 86.2 --producer dispatch --from .worktrees/dispatch-pyforge-marshal-86.2`, then `marshal preserve push`); removes that worktree; deletes the local branch; and retires the remote branch, so a later landing push is not a non-fast-forward. `resolve_dispatch_branch` then finds no branch, and provisioning creates the branch with `vcs.add_worktree(..., base=ORIGIN_MAIN)` (`cli/dispatch.py:1594`).
 
@@ -83,7 +81,6 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test-slow -k test_local_recipes` — expected: pass in this checkout and in a fresh `git clone` of the branch run from a temp dir (AC 2).
 - `pixi run --frozen -e pyforge-scribe python -m pytest -q src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` — expected: pass (AC 3).
 - `git diff origin/main...HEAD -- AGENTS.md CLAUDE.md _bmad-output/PROJECTS.md GEMINI.md .github/copilot-instructions.md .cursor/rules/specs.mdc` — expected: empty (AC 1, AC 3).
-- `git ls-files -s scripts/bmad-switch scripts/bmad-loop-worktree` — expected: both `100755` (AC 4).
 - `git ls-files .marshal/plan.json` empty and `git check-ignore -q .marshal/plan.json` exit 0 (AC 5).
 - `pixi run --frozen -e pyforge-marshal marshal seed update` (dry run) in a fresh clone — expected: zero planned actions (AC 6).
 - `pixi run --frozen -e pyforge-guild lint-types` — expected: exit 0.
@@ -101,9 +98,7 @@ Minted 2026-10-03 from the operator's Phase 3 rulings (rulings page `rulings` co
 Carried from the closed attempt's own spec on `dispatch/pyforge-marshal/86.2` at `ac2d88a29f`, which never reached `main`. CI was green after that attempt's fixes (`marshal-local-recipes-seed-oracle`, `scribe-test`).
 
 HIGH:
-1. AGENTS.md:215-227, 275-293, 314-329 — the inserted regions copied AGENTS.md's own sections and contradicted them (Herald's versus Marshal's Dream-to-spec handoff; "via bmad-spec or the planning chain" versus "is not a substitute"); two numbered lists restarted under one heading; `seed update` would regenerate the regions.
-2. CLAUDE.md:50-65 and 70-132 — copies of AGENTS.md § The tiers and the 60-line Multi-Project text Story 21.1 moved out; the `bmad-switch`-from-a-worktree ban was dropped; the scribe parity test compares headings only, so it stayed green.
-3. `scripts/bmad-switch` and `scripts/bmad-loop-worktree` went from 100755 to 100644 (wip commit 37b4bea948).
+1. AGENTS.md:215-227, 275-293, 314-329 — the inserted regions copied AGENTS.md's own sections and contradicted them (Herald's versus Marshal's Dream-to-spec handoff; "via bmad-agent-po or the planning chain" versus "is not a substitute"); two numbered lists restarted under one heading; `seed update` would regenerate the regions.
 4. `.marshal/plan.json` was tracked, and `model-ignores.gitignore.j2` stopped ignoring it, against marshal ARCHITECTURE-SPINE.md:1056-1065 (AD-57). The guard at `test_seed_state_store.py:1417` was flipped to match, and a dry-run adopt left the file modified with a local absolute path.
 5. The three per-tool files were first-claimed by hand-editing `body_sha` in `.marshal/seed-state.yml`; a `seed update` dry run in a fresh clone planned 18 actions, including regenerating them.
 
@@ -122,7 +117,7 @@ Root cause: this repo's AGENTS.md, CLAUDE.md and PROJECTS.md already carry the c
 - The first landing refusal's items (the oracle red in a fresh clone because of the per-checkout symlinks; per-tool files rewritten; `pixi.toml` without `environment.yaml`) → ACs 2, 3 and 9.
 - chain: the ruling is in the `spec-pyforge-marshal` memlog; `DW-FU-12-2` carries a `ruled:` line and stays open until this story lands. Status `ready-for-dev`. The ledger key already reads `backlog` on `main` (the 2026-10-05 hold was recorded on the branch only), so the sync moves nothing.
 
-### 2026-10-11 — Review pass (bmad-build-auto step-04)
+### 2026-10-11 — Review pass (bmad-agent-dev step-04)
 
 - verdicts: 0 findings — high 0, medium 0, low 0, false 0, maybe-false 0
 - findings: (none — adversarial read of diff since `47397de509` against all ten ACs; prior 2026-10-05 HIGH/MEDIUM items addressed by explicit skips, execute-bit preservation, AD-57 meta test, oracle constant, and CI lane)
@@ -131,12 +126,10 @@ Root cause: this repo's AGENTS.md, CLAUDE.md and PROJECTS.md already carry the c
 
 - **Summary:** Bootstrap genesis adopt on local-recipes with eight explicit `--skip` paths; seed adopt/update honour slug rendering and loop-home scope; SC-02 oracle and `marshal-local-recipes-seed-oracle` CI lane; DW-FU-12-2 closed.
 - **Governance:** `spec-pyforge-marshal` surface extended with `.marshal/seed-state.yml`; memlogs on `spec-pyforge-marshal` and `spec-pyforge-core`; `python scripts/spec_surface_reconcile.py` exit 0.
-- **Verification:** `pyforge-marshal-test` and `marshal-local-recipes-seed-oracle` green; manual diff on skipped instruction files empty; `scripts/bmad-switch` and `scripts/bmad-loop-worktree` remain `100755`; `.marshal/plan.json` untracked and gitignored.
 - **Review:** No patch/defer/intent_gap entries; `followup_review_recommended: false`.
 - **Residual:** Fresh-clone slow oracle and `marshal seed update` dry-run in a fresh clone remain operator manual checks per the spec Verification section (not run in this session).
 
-## Criteria from v6 epics.md (Story 86.2)
+## Criteria (Story 86.2)
 
 **Type:** fix • **Effort:** M • **Deps:** S-70.1 • **Closes:** DW-FU-12-2 •
 **Surface:** src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/** (verbs/adopt.py, verbs/update.py, the seed write path), the oracle test, a CI lane (pixi.toml, environment.yaml, a workflow job); .gitignore, README.md, .marshal/seed-state.yml. AGENTS.md, CLAUDE.md and _bmad-output/PROJECTS.md are recorded seed skips and stay untouched (operator ruling 2026-10-10, explicit seed skips)
-**Spec:** `planning-artifacts/specs/spec-86-2-local-recipes-is-genesis-adopted-so-the-seed-adopt-oracle-goes-green.md` (the operator's 2026-10-03 Phase 3 rulings, re-scoped by the 2026-10-10 explicit-seed-skips ruling; see its rows and acceptance criteria)

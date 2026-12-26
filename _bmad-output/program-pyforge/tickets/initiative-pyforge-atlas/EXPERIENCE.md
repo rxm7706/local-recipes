@@ -1,9 +1,9 @@
 # pyforge-atlas — EXPERIENCE.md (behavioral spine)
 
 **Produced by:** the CIS Carson/Maya planning pass (Story 20.4, ATLAS-CAP-7), closing `DW-D2-1`. Carson
-(`bmad-cis-agent-brainstorming-coach`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
+(`bmad-creative-agent-director`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
 `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/`); Maya
-(`bmad-cis-agent-design-thinking-coach`) then ran the full `bmad-cis-design-thinking` workflow —
+(`bmad-creative-agent-director`) then ran the full `bmad-creative-agent-director` workflow —
 EMPATHIZE through TEST — recorded verbatim at
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/design-thinking-atlas-19-pages-2026-08-28.md`,
 this document's authoring source.
@@ -18,7 +18,7 @@ Infrastructure**.
 
 Carson ran the divergent EMPATHIZE + IDEATE steps: for each of the 21 remaining CLI questions
 (`DESIGN.md` § 0), who asks it, when, and what wild/broad framing of "a page that answers
-this" comes to mind first — no filtering yet. Maya then ran the full `bmad-cis-design-thinking`
+this" comes to mind first — no filtering yet. Maya then ran the full `bmad-creative-agent-director`
 workflow (EMPATHIZE through TEST) end to end — DEFINE turned each divergent idea into a
 "[Persona] needs [capability] because [insight]" POV statement; PROTOTYPE picked the
 interaction pattern that serves that need with the fewest surprises (a filter + table for a

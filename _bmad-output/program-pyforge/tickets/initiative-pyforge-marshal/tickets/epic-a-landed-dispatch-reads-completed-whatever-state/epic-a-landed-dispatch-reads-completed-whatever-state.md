@@ -43,4 +43,3 @@ Minted 2026-09-28 from the station Dream's 2026-09-19 (the third drain) entry, i
 
 ## Notes
 
-- Converted from v6 `## Epic 67` (ledger key `epic-67`: done).

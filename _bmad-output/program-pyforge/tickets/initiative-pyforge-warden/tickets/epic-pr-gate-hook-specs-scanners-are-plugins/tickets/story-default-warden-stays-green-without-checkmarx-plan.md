@@ -29,7 +29,7 @@ deferred: []
 - Consume Story 9.2's `OPTIONAL_SCANNER_IDS`, `OPTIONAL_ABSENT_IS_NOT_FAILURE`, `select_scanner_plugins`, and in-tree `scanner_plugin_registry()`. Default run = no `WARDEN_OPTIONAL_SCANNERS` (empty enable list).
 - Observed surface is the process: `pyforge.warden.cli.main(["scan", …])` exit code + JSON report `errors` / `status`. Missing Checkmarx is not a failed gate (`CONFIG_VALIDATION` / `PluginError` / non-zero exit caused by optional absence).
 - `OPTIONAL_ABSENT_IS_NOT_FAILURE` stays `True`. Default selection remains disjoint from `OPTIONAL_SCANNER_IDS`.
-- Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-warden`. Never `scripts/bmad-switch` or `bmad-loop`.
+- Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-warden`.
 
 **Block If:** Story 9.2 `select_scanner_plugins` / `OPTIONAL_SCANNER_IDS` missing from this checkout.
 
@@ -130,7 +130,7 @@ Verification: focused 9.2/9.3 tests 17 passed. `pyforge-warden-test` 2049 passed
 
 Residual: absence oracle is still partly phrase-based on JSON `errors`; a differently worded optional-required error could slip through unless it also raises `PluginError` from `select_scanner_plugins`.
 
-## Criteria from v6 epics.md (Story 9.3)
+## Criteria (Story 9.3)
 
 As CI,
 I want a default Warden invocation to pass when no named commercial scanner is installed,

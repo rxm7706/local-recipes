@@ -127,7 +127,7 @@ Status: `done`.
 - The feature is not yet reachable from `marshal gate evaluate` -- see the `deferred-work.md` entry for the three concrete pieces of follow-up wiring needed (declaration source, VCS call, output folding) before a real doc-only story can pass the gate end-to-end.
 - `has_uncommitted_changes` (once wired) is a dirty-tree check, not a "no source change vs. base ref" check -- documented as a deliberate, precedent-driven scope choice (Design Notes), not a defect, but a future wiring story should read that note before assuming the two are equivalent.
 
-## Criteria from v6 epics.md (Story 2.4)
+## Criteria (Story 2.4)
 
 As the operator,
 I want stories that legitimately produce no source change to pass,
@@ -145,6 +145,6 @@ So that a design-spike story does not trip a rollback loop.
 **And** a story **not** so classified that produces no change still fails, with a distinct registered finding
 **And** a doc-only story that nonetheless touches a frozen surface still fails the scope check
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-46` (FR-23). Restored: `MARSHL-REQ-46` from `archive-v6/epics.md` line 548 (Story 2.4's `**FR/AD:**` line: `FR-23`).
+The entry covers `MARSHL-REQ-46` (FR-23).

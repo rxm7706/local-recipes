@@ -14,11 +14,9 @@ risk: low
 
 ## Description
 
-Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the
-airgapped-decks intake (`archive/docs/intake/airgapped_pptx_architecture_specification.md`). The
-operator ruled that decks stay tracked and that each current export is *also* published to the
-object store with a metadata row; bytes in PostgreSQL were rejected. Decisions D1–D4 are on the
-Spec memlog, and AD-22 is new on the spine.
+The operator ruled that decks stay tracked and that each current export is *also* published to
+the object store with a metadata row; bytes in PostgreSQL were rejected. Decisions D1–D4 are on
+the Spec memlog, and AD-22 is new on the spine.
 
 **Cross-station gate:** both stories are minted `blocked` until steward Story 74.1 has landed.
 74.1 is the object-storage seam's first-consumer contract: the configuration names, the bucket and
@@ -41,7 +39,6 @@ marshal's `Deps:` parser is station-local.
 
 ## Outcome
 
-Minted 2026-09-28 (night) from the station Dream's entry of the same night, which triaged the airgapped-decks intake (`archive/docs/intake/airgapped_pptx_architecture_specification.md`).
 
 ## Requirements
 
@@ -59,4 +56,3 @@ Minted 2026-09-28 (night) from the station Dream's entry of the same night, whic
 
 ## Notes
 
-- Converted from v6 `## Epic 29` (ledger key `epic-29`: done).

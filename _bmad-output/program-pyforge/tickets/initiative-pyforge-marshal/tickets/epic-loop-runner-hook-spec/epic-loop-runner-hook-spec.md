@@ -26,4 +26,3 @@ FR-45.
 
 ## Notes
 
-- Converted from v6 `## Epic 26` (ledger key `epic-26`: done).

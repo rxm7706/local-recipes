@@ -319,7 +319,7 @@ identical and cheap to redo from the diff already captured in this pass's own wo
 and committed directly without a further subagent hand-off, and re-verified end-to-end against the
 final commit before this record was written.
 
-## Criteria from v6 epics.md (Story 2.7)
+## Criteria (Story 2.7)
 
 As a **user whose build failed**,
 I want **a named cause and a proposed fix**,
@@ -338,6 +338,6 @@ So that **I do not have to read a thousand lines of build log**.
 
 *Effort: S. Realizes FR-10.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-10` (FR-10).

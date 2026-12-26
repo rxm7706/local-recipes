@@ -33,4 +33,3 @@ Minted 2026-09-28 (evening) from the marshal Dream's entry of the same name (`sp
 
 ## Notes
 
-- Converted from v6 `## Epic 71` (ledger key `epic-71`: done).

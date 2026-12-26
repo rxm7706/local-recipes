@@ -307,7 +307,7 @@ rule, any PR opened for this change needs the `maintenance` label at open/update
 `pixi.toml` was not changed by this story (pure-stdlib gate, no new dependency), so
 `environment.yaml`/`pixi.lock` need no regeneration.
 
-**Second review pass (2026-08-14, re-invocation).** A follow-on `bmad-dev-auto` invocation hit
+**Second review pass (2026-08-14, re-invocation).** A follow-on `bmad-agent-dev` invocation hit
 the known stuck-orchestrator-baseline bug (`.claude/memory/project/the-stuck-orchestrator-
 baseline-bug-*.md`): the orchestrator's recorded baseline had drifted to the PR #506 merge commit
 while the first dev session was still running, so a second attempt started against a worktree
@@ -335,7 +335,7 @@ onto `bmad-loop/20260814-202329-6e05/14-2-headless-render-gate` (a clean, verifi
 build on the real, already-shipped `deck_qa.py` report interface and render gate rather than an
 outdated base missing them entirely.
 
-## Criteria from v6 epics.md (Story 14.3)
+## Criteria (Story 14.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-14.1 • **FR/AD:** HERALD-CAP-2
 **Surface:** placeholder gate in `src/pyforge/herald/deck_qa.py`, tests; verification target `presentations/agentic-sdlc/`
@@ -348,6 +348,6 @@ with more than a stub. Against `presentations/agentic-sdlc/` today it flags exac
 live true positive; a deck with every slot filled reports clean. Explicitly NOT the source
 org's PowerPoint-specific "Click to add"/Lorem-ipsum regex.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-27`. Restored on the evidence of `archive-v6/epics.md` line 409, the archived Story's `**FR/AD:**` field, which reads: CAP-2. `spec-deck-visual-qa` CAP-2 is `HERALD-CAP-27` (`cited_as`).
+The entry covers `HERALD-CAP-27`.

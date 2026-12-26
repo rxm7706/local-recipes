@@ -1,7 +1,5 @@
 # pyforge-atlas — planning artifacts
 
-BMAD Tier-2 output for this project, and the repo's **reference layout** for what a complete
-planning-artifacts tree looks like under bmad-method ≥ 6.10 with bmad-loop.
 
 Status: **shipped** — 46 of 46 stories (32 kedro-migration via PRs #69-#102, plus Epics 11-13 since; re-verified 2026-08-10)
 (2026-07-17/18). These artifacts describe what Atlas *is*, in the present tense, not a plan for
@@ -10,10 +8,9 @@ building it.
 ## Layout
 
 ```
-planning-artifacts/
 ├── specs/
 │   ├── ./          # the Spec kernel + its peer companions
-│   │   ├── SPEC.md                  #   the contract: Why / Capabilities / Constraints / Non-goals
+│   │   ├── the initiative ticket                  #   the contract: Why / Capabilities / Constraints / Non-goals
 │   │   ├── signals.md               #   companion: 23 ported phases → nodes, the 3 additive riders
 │   │   ├── catalog-contract.md      #   companion: 7 pipelines × 86 datasets, TTLs, identity
 │   │   ├── degradation-contract.md  #   companion: the 3 markers, the exit projection
@@ -26,14 +23,14 @@ planning-artifacts/
 ├── brief-pyforge-atlas-2026-07-25/brief-pyforge-atlas-2026-07-25.md
 ├── research/                        # domain + technical currency research
 ├── retros/                          # 10 per-epic retros + SYNTHESIS.md
-├── epics.md                         # 12 epics / 46 stories, each with its delivery record
+├── tickets.toml                         # 12 epics / 46 stories, each with its delivery record
 ├── deferred-work-ledger.md          # all 52 deferrals, tracked (Tier-3 copy was truncated)
 └── *-2026-07-17.md                  # readiness, groundtruth, closeout, sprint-change proposal
 ```
 
 ## The kernel/companion split
 
-The **kernel** (`SPEC.md`) states each contract once, compressed. A **companion** holds the
+The **kernel** (the initiative ticket) states each contract once, compressed. A **companion** holds the
 table that contract compresses. The rule for deciding where something goes:
 
 > If a normative claim in the kernel cannot be reviewed or refuted without an enumeration,
@@ -68,7 +65,7 @@ says plainly that no original existed. Nothing in them is invented.
 `AUD-ATLAS-045`; applied 2026-07-28).
 
 This reverses an earlier convention recorded here, and the trade is worth stating rather than
-quietly overwriting. The 12 recovered originals never had frontmatter — the `bmad-create-story`
+quietly overwriting. The 12 recovered originals never had frontmatter — the `bmad-agent-po`
 outputs they are didn't emit any — so this section previously argued that normalizing them
 "costs more in provenance than it buys in uniformity." The operator chose uniformity: one
 status field, queryable across the whole set, is worth more than byte-faithfulness to the
@@ -85,6 +82,4 @@ banner must survive on the 12. Both are checked — 32/32 and 12/12 as of 2026-0
 
 ## Regenerating
 
-Read `../../../../CLAUDE.md` § *Keeping BMAD artifacts in sync* first. Address this project by
-**physical path** (`_bmad-output/projects/pyforge-atlas/…`) or `BMAD_ACTIVE_PROJECT=pyforge-atlas`
-— never let a parallel agent touch `scripts/bmad-switch`, which is per-working-tree global state.
+Read `../../../../CLAUDE.md` § *Keeping BMAD artifacts in sync* first.

@@ -8,12 +8,11 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/implementation-artifacts/epic-3-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 95b955d8-9b72-48e5-99a1-5af7b95e4035.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 95b955d8-9b72-48e5-99a1-5af7b95e4035.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -21,7 +20,7 @@ warnings: [oversized]
 
 **Problem:** Every verdict-moving threshold is hardcoded with zero per-repo override surface: `DefaultPolicy.evaluate` (`interfaces.py`) computes DEP001's mapping-confidence trust as a fixed binary check, `vuln_rung` (`vuln.py`) always uses `DEFAULT_VULN_SEVERITY_POLICY` (block only on CRITICAL), and no coverage-floor gate exists at all — already-shipped code names this story by number as the owner: `vuln.py`'s own docstring ("Story 3.1 lifts this default into an overridable config table"), and `deferred-work.md`'s :24 entry ("left to a future coverage-floor gate (Story 3.1/FR19), which must not pass on zero real analysis") and :42 entry (both default-policy dicts are unprotected mutable module globals, "consider a `MappingProxyType` wrap ... when Story 3.1's `ConfigLoader` next touches this seam").
 
-**Approach:** Add `config.py`'s `ConfigLoader`/`EffectiveConfig` (dual `[tool.pyforge-warden]` TOML load from `pyproject.toml` + `pixi.toml`, per-key precedence, a `--fail-on`-derived vuln severity-threshold table, a `dep001-block-confidence` trust threshold); thread the resolved config into `DefaultPolicy`'s constructor and a new coverage-floor check inside `report.assemble_report`; add the two CLI flags epics.md names (`--fail-on`, `--fail-under-coverage`).
+**Approach:** Add `config.py`'s `ConfigLoader`/`EffectiveConfig` (dual `[tool.pyforge-warden]` TOML load from `pyproject.toml` + `pixi.toml`, per-key precedence, a `--fail-on`-derived vuln severity-threshold table, a `dep001-block-confidence` trust threshold); thread the resolved config into `DefaultPolicy`'s constructor and a new coverage-floor check inside `report.assemble_report`; add the two CLI flags tickets.toml names (`--fail-on`, `--fail-under-coverage`).
 
 ## Boundaries & Constraints
 
@@ -30,12 +29,12 @@ warnings: [oversized]
 - Per-key precedence: `pyproject.toml` wins a same-key conflict against `pixi.toml`; the conflict is surfaced as one stderr warning naming the key + both values + the winner, never fails the build. CLI flags win over both files. A missing file is normal (skip that source).
 - `pyproject.toml` is the primary source: malformed TOML there is a typed `config-parse` error (exit 2, `AXIS_INGESTION`, owner `"config"`), and the rest of the scan still runs and the report still emits, using built-in defaults for the failed source. `pixi.toml` is the secondary source: malformed TOML there is a stderr warning only, treated as absent (not fatal). A wrong-typed or out-of-range value for a recognized key is a typed `config-validation` error (exit 2) regardless of which file it came from.
 - `--fail-on`/`fail-on` (choices `critical`/`high`/`medium`/`low`/`none`, default `critical`) sets the vuln-axis severity-tier threshold: tiers at-or-above it compose `policy-violation`, tiers below compose `warn`. `SeverityTier.UNKNOWN` is never part of this table and always composes `indeterminate`, unaffected by any config (C0 — an unassessable severity is never treated as safely non-blocking).
-- `dep001-block-confidence` (TOML-only key, no CLI flag — epics.md names none; values `verified` [default] | `likely`) sets the minimum conda↔pypi mapping-confidence tier trusted for DEP001's block-by-default; a scan carrying any component whose `mapping_confidence` ranks below the configured tier downgrades DEP001 to `warn` — the default reproduces today's exact behavior.
+- `dep001-block-confidence` (TOML-only key, no CLI flag — tickets.toml names none; values `verified` [default] | `likely`) sets the minimum conda↔pypi mapping-confidence tier trusted for DEP001's block-by-default; a scan carrying any component whose `mapping_confidence` ranks below the configured tier downgrades DEP001 to `warn` — the default reproduces today's exact behavior.
 - `--fail-under-coverage`/`fail-under-coverage` (0–100, default `0` = off) is a per-axis floor: `report.assemble_report` computes each axis's `deps_assessed/deps_total*100`; any axis with `deps_total > 0` below the floor composes one `indeterminate` rung (`indeterminate:coverage-floor:<axis>`) with a paired `Finding`. A `deps_total == 0` axis (not-applicable or a genuinely empty scan) is never flagged. At the default (`0`), this is a structural no-op — a percentage is never negative, so the comparison never fires.
 - `verdict.py` stays the sole projector: every new config-driven outcome feeds a rung, never constructs an exit code or calls `exit_code_for` itself.
 - `DefaultPolicy()` (no `config` argument) preserves today's exact behavior byte-for-byte — every existing caller/test stays green unchanged.
 
-**Block If:** Nothing here — every decision below resolves from the epics.md AC text, the PRD's FR19 repurposing note, and the two deferred-work.md entries this story is named against.
+**Block If:** Nothing here — every decision below resolves from the tickets.toml AC text, the PRD's FR19 repurposing note, and the two deferred-work.md entries this story is named against.
 
 **Never:**
 - Never make the CVSS v3.1 §5 score→tier bands (`vuln._CVSS_BANDS`) configurable — a fixed external spec, not a policy choice. "The CVSS thresholds" in the AC means the tier→status table, which `--fail-on` sets.
@@ -85,23 +84,23 @@ warnings: [oversized]
 - [ ] `vuln.py` -- `policy` param on `status_for_severity_tier`/`vuln_rung`; `MappingProxyType` wrap -- makes the vuln table config-consumable; closes deferred-work:42's vuln half.
 - [ ] `hygiene.py` -- `MappingProxyType` wrap only -- closes deferred-work:42's hygiene half without inventing an override schema.
 - [ ] `report.py` -- `fail_under_coverage` param + reordered coverage-floor check -- the FR19 coverage-floor gate; closes deferred-work:24's remaining half (opt-in).
-- [ ] `cli.py` -- `--fail-on`/`--fail-under-coverage` flags; config loading + typed-error mapping; thread `config` into `DefaultPolicy`/`assemble_report` -- the CLI surface epics.md names.
+- [ ] `cli.py` -- `--fail-on`/`--fail-under-coverage` flags; config loading + typed-error mapping; thread `config` into `DefaultPolicy`/`assemble_report` -- the CLI surface tickets.toml names.
 - [ ] `deferred-work.md` -- mark :42 resolved, narrow :24's coverage-floor clause resolved-opt-in.
 - [ ] `test_config.py`, `test_vuln.py`, `test_hygiene.py`, `test_interfaces_and_null_engine.py`, `test_report.py`, `test_scan_harness.py`, `config_precedence/` fixture -- regression + new-behavior coverage for every I/O-matrix row.
 
-**Acceptance Criteria** *(from epics.md, story 3.1)*:
+**Acceptance Criteria** *(from tickets.toml, story 3.1)*:
 - Given a `[tool.pyforge-warden]` table in `pyproject.toml` and/or `pixi.toml`, when loaded, then config resolves with per-key precedence (pyproject wins; conflicts surfaced to stderr, never fail the build) and CLI flags override (FR30).
 - Given config values, when applied, then `--fail-on`, the CVSS thresholds (the tier→status table `--fail-on` derives), the DEP001-block confidence threshold, and the coverage-floor (`--fail-under-coverage`, default off) all move the verdict (FR18/FR19 — FR19's coverage-floor role realized here is the opt-in floor-violation gate, which subsumes the deferred-work:24 zero-real-analysis case; the warn-only guardrail and waived-indeterminate-ceiling roles activate with Story 3.2/3.3); a config-key type error → typed `config-validation` error. And the hygiene→status + CVSS-threshold tables live in the `ConfigLoader`'s domain (hygiene: read-only-exposed default, non-overridable in v1; CVSS/vuln: derived from `fail-on`).
 
 ## Design Notes
 
-**Why `--fail-on` derives the whole vuln table instead of a raw per-tier TOML override:** epics.md's AC lists `--fail-on` and "the CVSS thresholds" as one clause, and no planning doc anywhere specifies a per-tier override schema — a single ordered threshold is the simplest construct that satisfies "moves the verdict" without inventing an unspecified table shape (Simplicity First).
+**Why `--fail-on` derives the whole vuln table instead of a raw per-tier TOML override:** tickets.toml's AC lists `--fail-on` and "the CVSS thresholds" as one clause, and no planning doc anywhere specifies a per-tier override schema — a single ordered threshold is the simplest construct that satisfies "moves the verdict" without inventing an unspecified table shape (Simplicity First).
 
 **Why hygiene gets no override surface but vuln does:** the AC only names concrete vuln-axis knobs (`--fail-on`, "CVSS thresholds", DEP001-confidence); no hygiene-axis knob is named beyond the ownership statement "the hygiene→status ... table lives in the ConfigLoader." Adding a `policy` parameter to `hygiene_rung` that would always be called with the one unchanging default is speculative flexibility with no real caller variance — `MappingProxyType`-wrapping (closing deferred-work:42) satisfies the ownership/immutability half honestly without fabricating an unrequested schema.
 
 **Why the coverage-floor check moved inside `report.assemble_report` rather than `cli.py`:** `AxisCoverage`'s `deps_assessed`/`deps_total` are already computed entirely inside `assemble_report` (the module's own docstring calls coverage "ORCHESTRATOR-derived HERE"); duplicating that computation in `cli.py` to gate before calling `assemble_report` would violate the existing ownership split. Reordering `resolution_depth`/`coverage` before `compose(rungs)` is a pure move — neither computation reads `status`/`driver`.
 
-**Why `dep001-block-confidence` gets no CLI flag:** epics.md's AC text spells CLI flags for exactly two knobs (`` `--fail-on` ``, `` `--fail-under-coverage` ``) and names the DEP001 knob and the CVSS-threshold knob without a CLI spelling — read literally, not an oversight to fix.
+**Why `dep001-block-confidence` gets no CLI flag:** tickets.toml's AC text spells CLI flags for exactly two knobs (`` `--fail-on` ``, `` `--fail-under-coverage` ``) and names the DEP001 knob and the CVSS-threshold knob without a CLI spelling — read literally, not an oversight to fix.
 
 **Why `config.py` never imports from `vuln.py`/`hygiene.py`/`extract/`:** `extract/lockfiles.py` imports `interfaces.py` (`from ..interfaces import Router`); if `config.py` imported anything from `extract/` and `interfaces.py` imported `config.py` at module top, that would recreate the exact `interfaces↔extract.lockfiles` cycle the module docstring already documents working around via lazy imports. Since `config.py` only needs `SeverityTier`/`Status` (both in the cycle-free leaf `models.py`) and a locally-spelled 2-tier confidence rank (not the imported `TRUSTED_MATCH_CONFIDENCE` string), `interfaces.py` can import `config.py` normally at module top with zero lazy-import ceremony.
 
@@ -124,7 +123,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `3-1-configurable-policy: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.1)
+## Criteria (Story 3.1)
 
 As a **team lead**,
 I want to tune the gate per-repo without editing the tool,
@@ -136,6 +135,6 @@ So that the gate fits our risk posture.
 
 **Given** config values, **When** applied, **Then** `--fail-on`, the CVSS thresholds, the DEP001-block confidence threshold, and the coverage-floor (`--fail-under-coverage`, default off) all move the verdict (FR18/FR19 — incl. FR19's repurposed roles: the under-`--warn-only` coverage guardrail and the ceiling on waived-away `indeterminate` surface); a config-key type error → typed `config-validation` error. **And** the hygiene→status + CVSS-threshold tables live in the `ConfigLoader`.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-19` (FR-19) and `WARDEN-REQ-30` (FR-30). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-19` (FR-19) and `WARDEN-REQ-30` (FR-30).

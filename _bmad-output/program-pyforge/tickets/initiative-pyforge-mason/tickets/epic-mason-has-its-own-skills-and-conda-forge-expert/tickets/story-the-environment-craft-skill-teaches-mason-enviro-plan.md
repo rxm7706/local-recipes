@@ -25,7 +25,7 @@ gone stale. How to drive them — manifest discovery, explicit paths, repeatable
 not written anywhere an agent loads. The operator ruled on 2026-09-28 that it becomes a Mason skill
 (`spec-pyforge-mason` MASON-CAP-29, question 2c).
 
-**Approach:** author `.claude/skills/mason-environment/SKILL.md` with `bmad-workflow-builder`, the same way Story 19.2
+**Approach:** author `.claude/skills/mason-environment/SKILL.md` with `bmad-toolsmith`, the same way Story 19.2
 authored `mason-package` — a hand-authored operating-procedure skill, not SKF output. It walks
 `pyforge mason environment lock` (manifests discovered and listed before solving; explicit manifest paths override
 discovery; `--platform` takes comma-separated platforms and the engine's default is reported when none is given; the
@@ -61,7 +61,7 @@ Type / Effort / Deps: feature / S / S-19.2.
 **Never:**
 - Do not change Mason's code or the CFE surface.
 - Do not SKF-compile this skill or nest it under `.claude/skills/pyforge-mason/`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -114,7 +114,7 @@ Follow-up review recommended: false
 - verdicts: 0 findings — high 0, medium 0, low 0, false 0, maybe-false 0
 - findings: (none — intent-aligned documentation and meta-test extension only)
 
-## Criteria from v6 epics.md (Story 19.3)
+## Criteria (Story 19.3)
 
 As a maintainer binding a project's conda and pip dependencies,
 I want a Mason skill that walks `mason environment lock` and `mason environment check`,
@@ -122,7 +122,7 @@ So that one lockfile, and a CI check that says when it went stale, are a skill I
 
 **Type:** feature • **Effort:** S • **Deps:** S-19.2 • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (FR-51); canopy:AD-17 (an
 operating-procedure skill, hand-authored)
-**Surface:** `.claude/skills/mason-environment/**` (new, authored with `bmad-workflow-builder`);
+**Surface:** `.claude/skills/mason-environment/**` (new, authored with `bmad-toolsmith`);
 `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` (extended); `docs/reference/skills-catalog.md`
 (regenerated); `docs/reference/agent-instruction-notes.md` § *Skill Reference* (one row).
 **Given** Mason's native `environment` verbs (MASON-CAP-4)
@@ -133,6 +133,5 @@ discovery, `--platform` repeatable, the engine's name and version in the output)
 **And** `test_mason_skills.py` covers the skill the way it covers `mason-package`; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2123 (Story 19.3's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).

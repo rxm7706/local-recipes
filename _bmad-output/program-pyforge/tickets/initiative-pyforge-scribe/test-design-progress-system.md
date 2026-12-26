@@ -16,15 +16,14 @@ lastSaved: '2026-09-07'
 **Mode detected:** System-Level.
 
 - User intent: not pre-specified for this run; fell through to file-based detection (step-01 §1B).
-- File-based detection: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/sprint-status.yaml` does not exist in this worktree (it is gitignored Tier-3 and absent from every clone; the tracked twin `sprint-status-ledger.yaml` lives in `planning-artifacts/` instead, which is not the file the rule names) → System-Level Mode per the rule's "otherwise" branch.
-- Cross-check against rule A: both a PRD (`prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md`, `status: final`) and an architecture spine (`architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md`, `status: final`) exist, AND epics/stories exist (`epics.md`, 19 stories across 7 epics) — rule A's "both present" branch also resolves to System-Level Mode first. Both detection paths agree.
+- Cross-check against rule A: both a PRD (`prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md`, `status: final`) and an architecture spine (`architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md`, `status: final`) exist, AND epics/stories exist (`tickets.toml`, 19 stories across 7 epics) — rule A's "both present" branch also resolves to System-Level Mode first. Both detection paths agree.
 - Prerequisites: PRD (FR-1..FR-15) present; architecture/ADR (AD-1..AD-9) present; architecture/tech-spec present (same document). All satisfied — no halt.
 - Run identity: `run_scope = system-level`, `run_key = system`.
 - No pre-existing checkpoint at this path — fresh run.
 
 ## Step 2: Load Context & Knowledge Base
 
-Loaded: PRD + addendum, ARCHITECTURE-SPINE.md, epics.md (all 7 epics, 19 stories, Final Validation + Canopy/Operating-model/Currency sections), deferred-work-ledger.md (all open DW-* entries), sprint-status-ledger.yaml (story/epic status), baseline `test-architecture.md` (context only, not a template source), and the live package tree `src/shared/packages/pyforge-scribe/` (pyproject.toml, all `src/pyforge/scribe/*.py` module names, all 19 test files under `tests/`).
+Loaded: PRD + addendum, ARCHITECTURE-SPINE.md, tickets.toml (all 7 epics, 19 stories, Final Validation + Canopy/Operating-model/Currency sections), deferred-work-ledger.md (all open DW-* entries), sprint-status-ledger.yaml (story/epic status), baseline `test-architecture.md` (context only, not a template source), and the live package tree `src/shared/packages/pyforge-scribe/` (pyproject.toml, all `src/pyforge/scribe/*.py` module names, all 19 test files under `tests/`).
 
 Stack detection: `test_stack_type` config = `auto`. Scanned `src/shared/packages/pyforge-scribe/`: no `playwright.config.*`, no `package.json`, no mobile indicators; `pyproject.toml` present → **backend**. No `page.goto`/`page.locator` anywhere → Playwright Utils API-only profile would apply if relevant, but Scribe owns no HTTP API surface of its own (its only network-adjacent code is the opt-in PG/plane `GraphStore` drivers and the portal integration, which is `PortalClient`-only and steward-owned) — Playwright tooling was judged not applicable and not loaded.
 

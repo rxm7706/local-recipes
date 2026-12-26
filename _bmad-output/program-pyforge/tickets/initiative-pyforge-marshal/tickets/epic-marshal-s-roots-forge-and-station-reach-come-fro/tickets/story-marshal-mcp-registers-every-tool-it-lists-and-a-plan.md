@@ -24,7 +24,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/server.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/tools.py
@@ -114,7 +113,6 @@ Ledger key: `115-3-marshal-mcp-registers-every-tool-it-lists-and-a-seed-failure-
 
 Parent: `spec-pyforge-marshal` MARSHL-CAP-23 and MARSHL-CAP-13 (amended 2026-11-10). FR-155 and FR-126 body sentences (written by Story 114.1).
 
-- Epic: Epic 115 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 115.3: marshal-mcp registers every tool it lists, and a seed failure exits with the code its taxonomy documents`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -125,9 +123,9 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-23 and MARSHL-CAP-13 (amended 2026-11-
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 115.3)
+## Criteria (Story 115.3)
 
 As a caller of `marshal-mcp` or of `marshal seed`,
 I want the server to register every tool it lists and a seed failure to reach the shell with the code its taxonomy documents,
@@ -136,13 +134,12 @@ So that the MCP face carries the preserve verbs Story 87.15 recorded, and a sche
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** a fix under MARSHL-CAP-23 and MARSHL-CAP-13 (the FR-155 and FR-126 body sentences, written by Story 114.1); no new CAP; AD-7, AD-31, AD-80
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix); the preserve verbs stay behind `pyforge.marshal.preserve_refs`, off in every environment (the tool bodies run the CLI, which reads the flag)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/server.py`, `mcp/tools.py`, `mcp/parity.py`, `cli/main.py`, `seed/errors.py` (under `src/shared/packages/pyforge-marshal/src/pyforge/marshal/`), `src/shared/packages/pyforge-marshal/tests/meta/test_mcp_server_registers_every_tool_spec.py` (new), `tests/unit/test_mcp_story_103.py`, `tests/unit/test_mcp_tools.py`, `tests/unit/test_seed_exit_codes_at_main.py` (new), `tests/meta/test_ad7_verdict_sole_ownership.py`
-**Spec:** `planning-artifacts/specs/spec-115-3-marshal-mcp-registers-every-tool-it-lists-and-a-seed-failure-exits-with-the-code-its-taxonomy-documents.md`
 **Given** at `82a2b18828` `mcp/tools.py` holds 11 `TOOL_SPECS` and `mcp/server.py` registers 8, leaving `marshal_preserve_list`, `marshal_preserve_push` and `marshal_preserve_retire` unreachable; `cli/main.py` admits only {0, 1, 2, 3, 4, 130} and turns seed's 5 and 10 into 2
 **When** `build_server()` registers the three preserve tools (operator ruling of 2026-11-10) and `main` admits seed's closed set, derived from `SeedError`'s subclasses, only when the dispatched command is `seed`
 **Then** the registered names equal `TOOL_SPECS` and the test's two mutations fail it, push and retire refuse with the flag off, a schema-breaking state file exits 5 and a broken packaged manifest exits 10 through `main`, and a non-seed handler that returns 5 still exits 2
 **And** `GUARDED_EXIT_CODES` does not move, the counts in the server, tool and parity tests derive from `TOOL_SPECS`, and `lint-types` exits 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-148` (FR-126) and `MARSHL-REQ-177` (FR-155). Restored: `MARSHL-REQ-148` from `archive-v6/epics.md` line 11623 (Story 115.3's `**FR/AD:**` line: `FR-126`); `MARSHL-REQ-177` from `archive-v6/epics.md` line 11623 (Story 115.3's `**FR/AD:**` line: `FR-155`).
+The entry covers `MARSHL-REQ-148` (FR-126) and `MARSHL-REQ-177` (FR-155).

@@ -41,10 +41,7 @@ parallel dispatch fan-out, single-story dispatch, and more) were decomposed
 in — see `spec-pyforge-marshal` directly for the current capability list
 rather than this paragraph, which predates most of them.
 
-The BMAD suite underneath: BMAD 6.10 (BMM 34+ workflows) + BMB/TEA/BMGD/CIS,
-web bundles for flat-rate planning, community plugins (skill-forge), and the
-multi-project machinery (`scripts/bmad-switch`, per-project config/artifact
-isolation). Visibility runs through the GitHub Pages program console
+Visibility runs through the GitHub Pages program console
 (`docs/dashboard/`), regenerated from tracked ledgers, never hand-trusted.
 
 **Dispatch autonomy hardening (2026-09-01).** A live Epic 28 drain campaign surfaced
@@ -143,7 +140,7 @@ Marshal's chain iff its Dream is `owner: marshal`.
   zero-coverage gap the 2026-07-28 audit named (see [[agent-tool-surface]]).
 - **Retiring the installer's separate name** ([[genesis-installer-name-retirement]])
   → executed 2026-08-08, this session. One FR space (`FR-1..FR-163`, no gaps),
-  one `epics.md` (Epics 1-12, 86 stories), one dashboard row, and the two
+  one `tickets.toml` (Epics 1-12, 86 stories), one dashboard row, and the two
   contradictions the consolidation had preserved rather than resolved —
   argparse-versus-typer and the `init`/`check` verb collisions — actually
   decided (AD-51, AD-54, AD-70).
@@ -158,29 +155,19 @@ stand.
 
 ## Kept separate on purpose
 
-**Genesis installer** (`genesis init` / `genesis adopt` — standing up a repo
-with the pixi environment, bmad-method, multi-project wiring, and the
-BMM/BMB/TEA modules in one command) is real, substantial, Marshal-owned
-buildable work — but it is not the `marshal` CLI itself. **Only its epics stay
-kept separate now** (`epics-genesis-installer.md`, its own 6 epics / 36
-stories, epics 7–12) — unchanged. *(Revised 2026-08-02, explicit user
-override.)* Its brief, PRD, architecture, and Spec were **consolidated** into
-this station's own single brief / PRD / architecture / Spec
+**Genesis installer** (`genesis init` / `genesis adopt` — standing up a repo with the pixi environment, bmad-method,
+multi-project wiring, and the BMM/BMB/TEA modules in one command) is real, substantial, Marshal-owned buildable work
+— but it is not the `marshal` CLI itself. **Only its epics stay kept separate now** (`epics-genesis-installer.md`,
+its own 6 epics / 36 stories, epics 7–12) — unchanged. *(Revised 2026-08-02, explicit user override.)* Its brief,
+PRD, architecture, and Spec were **consolidated** into this station's own single brief / PRD / architecture / Spec
 (`product-brief-pyforge-marshal.md`, `prds/prd-pyforge-marshal-2026-07-25/prd.md`,
-`architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`,
-`specs/spec-pyforge-marshal/SPEC.md`), each carrying a clearly labelled
-"Satellite: Genesis Installer" section (brief/PRD) or continued `AD-`/`CAP-`
-numbering (architecture: `AD-51..AD-65`; Spec: `CAP-10..CAP-18`) rather than
-the previously-separate documents. This reverses the "not merged into
-Marshal's own FR range" line that stood here before — the FR range is still
-distinct (genesis-installer's own `FR1..FR62`, no dash, never renumbered into
-Marshal's `FR-1..FR-65`), but the *documents* are no longer separate. The four
-original standalone documents are preserved at
-`archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/{research/product-brief-pyforge-genesis.md,
-prds/prd-genesis-installer-2026-07-25/, architecture/architecture-genesis-installer-2026-07-25/,
-specs/spec-genesis-installer/}`. Constitutive records (the Charter, the
-Guild's membership) and the machine that installs them are still different
-nouns; that boundary is unchanged by this consolidation.
+`architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`, `specs/spec-pyforge-marshal/SPEC.md`),
+each carrying a clearly labelled "Satellite: Genesis Installer" section (brief/PRD) or continued `AD-`/`CAP-`
+numbering (architecture: `AD-51..AD-65`; Spec: `CAP-10..CAP-18`) rather than the previously-separate documents. This
+reverses the "not merged into Marshal's own FR range" line that stood here before — the FR range is still distinct
+(genesis-installer's own `FR1..FR62`, no dash, never renumbered into Marshal's `FR-1..FR-65`), but the *documents*
+are no longer separate. Constitutive records (the Charter, the Guild's membership) and the machine that installs
+them are still different nouns; that boundary is unchanged by this consolidation.
 
 **Factory console** (the GitHub Pages program console at
 `docs/dashboard/`, published from `main`, two-source refresh, the Dreamscape
@@ -227,17 +214,13 @@ instruments, and the instruments are the last place anyone looks. Measured
 2026-09-07 across all 8 stations, on an operator brief of *"simplicity and
 consistency decides"*:
 
-- **`_bmad-output/EXEMPLAR-STANDARD.md` — the document that defines the model —
-  is itself the largest stale customization.** Its 16-stage table names four
-  skills that no longer exist (`bmad-document-project`, `bmad-create-story`,
-  `bmad-check-implementation-readiness`, `bmad-dev-auto`) and three research
-  skills BMAD 6.12 consolidated into `bmad-deep-recon`. It mandates
-  `epics-with-stories.md`, which 6.12 produces nowhere. It carries a
-  self-invalidating clause (*"when it and pyforge-atlas disagree, pyforge-atlas
-  is right and this document is stale"*), and its own verification section
-  admits INV-2/INV-3 were measured by hand and never mechanized.
+- It mandates `epics-with-stories.md`, which 6.12 produces nowhere. It carries
+  a self-invalidating clause (*"when it and pyforge-atlas disagree,
+  pyforge-atlas is right and this document is stale"*), and its own
+  verification section admits INV-2/INV-3 were measured by hand and never
+  mechanized.
 - **`epics-with-stories.md` is a derived summary that stopped being derived** —
-  frozen at 2026-08-08 in six of eight stations while `epics.md` moved to
+  frozen at 2026-08-08 in six of eight stations while `tickets.toml` moved to
   2026-09-06. Two of its four consumers actively *exclude* it as a derived
   file; one is an inert allowlist entry; one reads it only as a fallback.
   Retirable — except steward's suite-shape mandate is buried inside it, which
@@ -245,8 +228,7 @@ consistency decides"*:
 - **The fleet grew eight test-suite names for two concepts.** CLI-contract
   conformance (steward's `conformance/`, 32 files; marshal's `contract/`, an
   empty placeholder; herald's 12 loose `test_cli_*.py`) and oracle/engine gates
-  (warden's `conformance/`, 19 files; marshal's `oracle/`, 1 file). BMAD 6.12's
-  Python default is `tests/{conftest.py, unit/, integration/, api/}`. The
+  (warden's `conformance/`, 19 files; marshal's `oracle/`, 1 file). The
   coverage gate's suite map knows neither `conformance` name, so **51 real test
   files are measured by nothing**, and `marshal/support/` is a helper module
   wearing a suite's clothes.
@@ -335,7 +317,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   parts git *did* auto-merge would have shipped a runtime `TypeError`
   (`bare_merge.py`'s 2-arg call against 50.4's 3-arg signature): a green branch
   suite is not a green merge. (2) **finalize promotes from the primary's Tier-3
-  dir, but the session writes its record into the worktree's.** bmad-build-auto
+  dir, but the session writes its record into the worktree's.** bmad-agent-dev
   wrote 50.4's Review Triage Log, Auto Run Result, `followup_review_recommended:
   true` and its one deferral to `<worktree>/implementation-artifacts/spec-50-4-…`
   (with the tracked spec as `context:`), flipped only `status:` on the tracked
@@ -365,7 +347,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   warden `tea_advisory.py`; testing-kit `branch_diff_guard.py`) and surfaced only
   because 50.4's hand-merge was verified on that suite — co-governed here, owned
   by `spec-pyforge-core`. Not decomposed tonight: (1)–(7) are the next
-  `bmad-spec` pass on this chain (Epic 51 onward; 48/49 stay reserved holes),
+  `bmad-agent-po` pass on this chain (Epic 51 onward; 48/49 stay reserved holes),
   (8) is a `spec-pyforge-core` realization gap.
   **Decomposed 2026-09-19:** (1)–(7) as CAP-249..256 / **Epic 51** (51.1–51.8, one per
   CAP, plus 50.5's two review deferrals DW-FU-50-5/-6 folded into 51.8; DW-FU-50-3 is
@@ -398,7 +380,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   auto-resolve append-only files. (5) **`followup_review_recommended: true` carries nothing
   forward** (51.2's record) — it needs a DW entry or a scheduled follow-up dispatch, or the next
   landing on the same hub files goes unreviewed. Not decomposed today: (1) is folded into
-  CAP-252's amendment (Story 51.4, widened); (2)–(5) are the next `bmad-spec` pass on this chain.
+  CAP-252's amendment (Story 51.4, widened); (2)–(5) are the next `bmad-agent-po` pass on this chain.
   **(6), found on 51.9's landing (13:0xZ):** CAP-250's promotion never fires for a
   pre-authored tracked spec — `_already_promoted_keys` (CAP-248) reads any valid-frontmatter
   tracked spec as already promoted, and every minted story HAS one (MRS-GATE-010 needs the
@@ -486,49 +468,38 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   runtime; only `pyforge-guild` exists where marshal runs (operator ruling, steward Dream
   2026-09-20 later). bmad-loop is marshal's own run-dep. → CAP-263 / Story 46.12 (the steward
   side is 63.6).
-- **2026-09-24 — Proposed: the ledger promotion is a human's job, every single landing.**
-  Doctor's Epic 24 (24.1-24.3) landed three-for-three today, and 24.2 and 24.3 each needed the
-  identical manual repair: `marshal factory dispatch`'s automated finalize left the tracked
-  `sprint-status-ledger.yaml` key at `backlog` after a genuinely-merged, review-passed story
-  (24.2: PR #1577 merged, spec `status: done`; 24.3: PR #1579 merged, spec `status: done`).
-  `sprint-ledger-sync --project doctor` refused both times — correctly — because the Tier-3 feed
-  (`implementation-artifacts/sprint-status.yaml`) had drifted stale on 13-14 *unrelated* keys
-  (24.2's promotion: 13 keys; 24.3's, run afterward: 14, including `24-2` itself reading
-  `done → backlog` in the feed again despite having just been repaired). Both times the fix was
-  the identical three-step manual dance — `--repair-feed` to pull the tracked twin's `done` keys
-  back into the feed, hand-flip the one new key, re-sync — followed by a SEPARATE PR
-  (`doctor-24-2-ledger-repair` #1578, `doctor-24-3-ledger-promote` #1580) that exists for no
+- Both times the fix was the identical three-step manual dance — `--repair-feed` to pull the tracked
+  twin's `done` keys back into the feed, hand-flip the one new key, re-sync — followed by a SEPARATE
+  PR (`doctor-24-2-ledger-repair` #1578, `doctor-24-3-ledger-promote` #1580) that exists for no
   reason but to carry a two-line YAML diff. This is the same disease Epic 51/53 already named
   (silent-success ledger state, `dispatch_land_finalize` not writing what it should) in a new
-  manifestation: it is not that finalize crashes or drops work — the dispatch completes cleanly,
-  the PR merges, the spec reads `done` — it is that nothing durable records the promotion at the
-  one place (the Tier-3 feed) `sprint-ledger-sync`'s regression guard trusts, so the very next
-  landing on the *same station* inherits the drift and refuses too. Confirmed as a repeat, not a
-  one-off, within a single session on the same station.
-  **What it looks like when real:** a dispatched story that lands (PR merged, spec `status:
-  done`) leaves the tracked ledger `done` with no further human action — no `--repair-feed`, no
-  hand-edit, no second PR — because `dispatch_land_finalize` itself keeps the Tier-3 feed current
-  as part of landing, the same way it already keeps the tracked spec current.
-  **The mechanism, sketched:** the regression guard's refusal is never wrong about the *fact* of
-  drift — the tracked twin genuinely is more current than the feed on those 13-14 keys — so the
-  refusal itself should never require a human. The twin is the authoritative record (`sprint-
-  status-ledger.yaml`'s own header calls it exactly that) and `--repair-feed` already does
-  nothing but pull the twin's `done` keys forward into the feed — a strictly safe, one-directional
-  operation with no judgment call in it. `dispatch_land_finalize`'s own promotion attempt should
-  retry with that repair automatically applied whenever the refusal names only keys *other than*
-  the one it is trying to promote, and land the two-line feed-catch-up as part of the SAME commit
-  that flips the just-landed story — never a separate PR. The regression guard still refuses (and
-  still needs a human) for the one case that is a genuine judgment call: the twin and the feed
-  disagreeing about the *story being promoted itself*. That is the whole fix: stop treating "the
-  feed is behind on unrelated stories" as a reason to block the story that IS ready, when the twin
-  already knows the truth and repairing toward it is provably safe.
-  Kinships: continues the `dispatch_land_finalize` reliability thread above (Epic 51
-  CAP-249/CAP-252, Epic 53 CAP-261); owner `spec-pyforge-marshal`.
+  manifestation: it is not that finalize crashes or drops work — the dispatch completes cleanly, the
+  PR merges, the spec reads `done` — it is that nothing durable records the promotion at the one
+  place (the Tier-3 feed) `sprint-ledger-sync`'s regression guard trusts, so the very next landing on
+  the *same station* inherits the drift and refuses too. Confirmed as a repeat, not a one-off, within
+  a single session on the same station. **What it looks like when real:** a dispatched story that
+  lands (PR merged, spec `status: done`) leaves the tracked ledger `done` with no further human
+  action — no `--repair-feed`, no hand-edit, no second PR — because `dispatch_land_finalize` itself
+  keeps the Tier-3 feed current as part of landing, the same way it already keeps the tracked spec
+  current. **The mechanism, sketched:** the regression guard's refusal is never wrong about the
+  *fact* of drift — the tracked twin genuinely is more current than the feed on those 13-14 keys — so
+  the refusal itself should never require a human. The twin is the authoritative record (`sprint-
+  status-ledger.yaml`'s own header calls it exactly that) and `--repair-feed` already does nothing
+  but pull the twin's `done` keys forward into the feed — a strictly safe, one-directional operation
+  with no judgment call in it. `dispatch_land_finalize`'s own promotion attempt should retry with
+  that repair automatically applied whenever the refusal names only keys *other than* the one it is
+  trying to promote, and land the two-line feed-catch-up as part of the SAME commit that flips the
+  just-landed story — never a separate PR. The regression guard still refuses (and still needs a
+  human) for the one case that is a genuine judgment call: the twin and the feed disagreeing about
+  the *story being promoted itself*. That is the whole fix: stop treating "the feed is behind on
+  unrelated stories" as a reason to block the story that IS ready, when the twin already knows the
+  truth and repairing toward it is provably safe. Kinships: continues the `dispatch_land_finalize`
+  reliability thread above (Epic 51 CAP-249/CAP-252, Epic 53 CAP-261); owner `spec-pyforge-marshal`.
   **Re-scoped 2026-09-28 (operator ruling): the premise above was a misread.** Doctor 24.2's and
   24.3's automatic promotions never refused over the feed: finalize computed the promotion (its
-  journaled INTENT names the key) and the push died on the pre-push hook's timeout — CAP-277 /
-  Story 68.1. The automatic promotion never depended on the feed at all: it advances the landed key
-  in the tracked twin directly and only warns about feed drift. Feed drift blocked only the *human*
+  journaled INTENT names the key) and the push died on the pre-push hook's timeout — CAP-277 / Story
+  68.1. The automatic promotion never depended on the feed at all: it advances the landed key in the
+  tracked twin directly and only warns about feed drift. Feed drift blocked only the *human*
   fallback, `sprint-ledger-sync` (`scripts/promote_sprint_status.py`), whose regression guard refuses
   a whole sync when the Tier-3 feed is stale on keys the operator is not promoting. **What it looks
   like when real now:** that hand sync repairs the unrelated drift itself — the same one-directional
@@ -665,7 +636,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   workflows the same test covers).
 - **2026-09-27 (late night) — Proposed: a drain can be asked what it would dispatch before it
   launches anything.** Reading steward's drain queue by hand today found a story parked only in
-  prose. Steward 44.4–44.6 carry "Parked 2026-09-13 … do not dispatch" in `epics.md`, their ledger
+  prose. Steward 44.4–44.6 carry "Parked 2026-09-13 … do not dispatch" in `tickets.toml`, their ledger
   rows stay `backlog`, and nothing in code reads that line. 44.4's Deps (44.3, 44.12) are `done`
   and its spec has no `## Verification`, so a steward drain would have dispatched it first.
   `MRS-GATE-010` would have refused it only after a whole session, and the drain classes that gate
@@ -778,7 +749,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   CAP-275 (Story 66.1) carries `followup_review_recommended: true` into the station's deferred-work
   ledger as an open `DW-FRR-<story>` row, and then nothing runs the review. A drain never
   dispatches a `done` key (`station_backlog` drops it; `--stories` refuses it), although
-  `bmad-build-auto` already knows what to do with one: its step 01 routes a `done` spec whose flag is
+  `bmad-agent-dev` already knows what to do with one: its step 01 routes a `done` spec whose flag is
   `true` to a fresh review, writing the flag `false` first. Two things stand in the way beyond the
   queue. The dispatch supervisor judges a run complete as soon as the story's merge subject is on
   `main` (`judge_dispatch_completion`), and the original landing already put it there, so a review
@@ -811,7 +782,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   - **The third does not.** `structure-graph` is enabled for every station by policy (Epic 55), but
     nothing on the dispatch path gives a worktree a codegraph index. The binary is not in the
     `pyforge-guild` environment that dispatch runs in (only `local-recipes` has it), the primary
-    checkout has no `.codegraph/`, and `bmad-build-auto`'s step 01 only uses an index that already
+    checkout has no `.codegraph/`, and `bmad-agent-dev`'s step 01 only uses an index that already
     exists in its worktree (Story 28.33).
   - **Story 28.31's spike already chose the shape**
     (`benchmarks/structure-graph-dispatch-28-31.json`): share one repo-level index. A fresh
@@ -903,13 +874,10 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   **Constraints:** each bundle is one `fix` story under the CAP that shipped the behaviour, so no new CAP and no flag;
   each story closes its DW rows in `deferred-work-ledger.md` when it lands.
   Owner `spec-pyforge-marshal`. → Epic 82 / Stories 82.1–82.13, specced 2026-10-02.
-- **2026-10-02 (later)** — **Ruling: Story 82.7 ships its second half only.** Its dispatch blocked on an intent gap:
-  the guard its first half asked for (refuse a second `factory spin` while the project's run is live) already ships,
-  as Story 34.1's `spin_loop_home_in_flight_conflict` (MRS-DISP-021, from Story 28.24's 2026-09-10 fix). The deferral
-  that asked for it (DW-FU-3-3-2) was last re-verified by a grep that missed the guard. Operator ruling: keep that
-  guard, add no second gate and no second liveness model, and narrow 82.7 to the launch poll that never asks whether
-  its child is alive (DW-FU-3-3-4). DW-FU-3-3-2 closes as resolved by Stories 28.24 and 34.1.
-  Owner `spec-pyforge-marshal`. → Story 82.7 re-specced 2026-10-02.
+- The deferral that asked for it (DW-FU-3-3-2) was last re-verified by a grep that missed the guard. Operator ruling:
+  keep that guard, add no second gate and no second liveness model, and narrow 82.7 to the launch poll that never
+  asks whether its child is alive (DW-FU-3-3-4). DW-FU-3-3-2 closes as resolved by Stories 28.24 and 34.1. Owner
+  `spec-pyforge-marshal`. → Story 82.7 re-specced 2026-10-02.
 - **2026-10-02 (night)** — **Found: seven dispatch and campaign defects while landing Phase 2.** Landing Epic 82
   and the steward and doctor lanes surfaced seven defects in marshal's own landing and campaign path, each worked around
   by hand the same day:
@@ -1000,7 +968,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   about 16,000 more for marshal's own synthetic merged-check commits. An independent architecture review adopted the
   standard with changes, and the operator accepted every default it recommended the same day.
   **What it looks like when fixed:** one rule in every mode (spin, dispatch on every harness, drain, bare bmad-loop,
-  bmad-build, bmad-build-auto, hand `land/*` rebuilds, steward workspaces, agent worktrees). Work outlives its working
+  bmad-agent-dev, bmad-agent-dev, hand `land/*` rebuilds, steward workspaces, agent worktrees). Work outlives its working
   copy only as a commit reachable from an annotated `refs/tags/preserve/<slug>/<N.M>/<producer>-<sha8>` tag, with no
   date in the name. A local tag is enough to remove a working copy, which makes it AD-29's declared durable local ref; an
   unpushed preserve is reported as debt, never a refusal; deleting a ref on `origin` needs the tag on `origin`. Nothing
@@ -1013,7 +981,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   `pyforge.core.preserve_refs`. Owner `spec-pyforge-marshal` (co-governors `spec-pyforge-steward`,
   `spec-pyforge-core`). → CAP-287, FR-234, AD-81, Stories 87.2–87.16 (87.1 amended), specced 2026-10-04; steward twin
   `spec-pyforge-steward:CAP-165`, Stories 85.2–85.5 (85.1 amended). Research
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/preserved-work-refs-2026-10-04.md`, its drafts and
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04.md`, its drafts and
   its review (`preserved-work-refs-2026-10-04-review.md`, same folder).
 - **2026-10-04 (finalize roll-up)** — **Found: landings overwrite epic roll-ups with stale feed rows.** The landing
   finalize renders the feed into the tracked ledger without the sync's epic roll-up. The feed's epic rows lag, because
@@ -1084,7 +1052,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
 - **2026-10-06 (landing gaps)** — **Found: four gaps the 2026-10-05 one-per-station dispatch left for a human.**
   Seven dispatches ran; five landed and two were refused, and every landing still needed hand bookkeeping after it.
   (1) Three automatic landings (doctor 34.3, herald 27.1, mason 19.1) flipped the ledger and the story spec but left
-  the story's `**Status:**` line in `epics.md` at `backlog`; doctor's own meta-test then failed CI `doctor-test` on
+  the story's `**Status:**` line in `tickets.toml` at `backlog`; doctor's own meta-test then failed CI `doctor-test` on
   every branch. (2) Warden 14.1's single fix turn ran the warden package's whole test tree, slow corpus tests
   included, instead of the failing command, and timed out at 900 s (MRS-DISP-059); atlas 25.2's fix turn cleared one
   gate and the next refused (MRS-DISP-060). Both stories added a feature flag, and neither session knew the four places
@@ -1093,14 +1061,14 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   `platform-ci-local`), so mason 19.1 landed a new station skill without `bmad-estate-check` and left it red on `main`,
   and nothing ran `flag-gate-check` on a flag story. (4) Marshal 46.10 and 70.2 landed by dispatch with
   `spec-pyforge-core` paths their journals never reconciled, so core's scoped stamp refused until a hand PR named
-  them. **What it looks like when fixed:** a landing leaves `epics.md` matching the ledger; a fix turn re-runs only
+  them. **What it looks like when fixed:** a landing leaves `tickets.toml` matching the ledger; a fix turn re-runs only
   the failing commands and has the flag checklist; the cross-surface gate runs each touched surface's own check; a
   landing leaves every Spec it touched stampable. **Constraints:** fix stories, no CAP, no flag (operator,
   2026-10-06: "do marshal prevention fixes first"). Owner `spec-pyforge-marshal`. → Stories 22.13, 22.14, 53.4,
   85.6, specced 2026-10-06.
 - **2026-10-07 (landing gaps, again)** — **Found: Story 22.13's epics flip misses the usual case, a launch outside
   pixi wastes every session it starts, and a land-only refusal does not say why.** (1) Herald 28.1 landed on 2026-10-07 (PR #1892, merge `6b3a1c4c30`). Its
-  ledger promotion (`966b166f76`) touched only the ledger, and herald's `epics.md` still reads `**Status:** backlog`
+  ledger promotion (`966b166f76`) touched only the ledger, and herald's `tickets.toml` still reads `**Status:** backlog`
   under `### Story 28.1:`. Story 22.13 put the flip inside `_promote_tracked_spec`, after the early return for a spec
   that is already `done` on `origin/main`. A dispatch session normally sets its own spec to `done` on the branch, so
   after the merge the flip never runs. (2) Three dispatches launched as
@@ -1298,27 +1266,25 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   rulings: 2026-10-10 "yes mint both stories"; 2026-10-11 "Revert 90.1 now (Recommended)" and "Retitle
   (Recommended)"). Owner `spec-pyforge-marshal`. → Epic 92 / Story 92.1 ("The dispatch supervisor reads session
   liveness correctly and never treats a vanished worktree as live"), specced 2026-10-10, reshaped 2026-10-11.
-- **2026-10-11 (recall is built and never runs)** — **Found: the recall layer is built, tested and reported as enabled,
-  and no live session has ever received a recall.** Stories 47.1–47.4 (`spec-marshal-recall-in-the-loop` CAP-1..4)
-  landed on 2026-10-08 and 2026-10-11. `inject_recall_feedback` runs `scribe recall --mode memory` and writes the loop
-  home's `recall-feedback.md`; `augment_bmad_loop_session_prompt_with_recall` folds that block into a dev or review
-  prompt behind `[context.recall]`; a miss injects nothing. Nothing outside the unit tests calls the fold
-  (`DW-marshal-47-2`, `DW-marshal-47-3`). `cli/spin.py` launches `bmad-loop run` with `[plugins] enabled = []`, so
-  bmad-loop's `pre_session` hook, the one place its session prompt can change (`proposed_prompt`), never sees the
-  block. `marshal factory dispatch` builds its `bmad-build-auto` prompt (`adapters/harness_bmadbuild.py` :415) with no
+- **2026-10-11 (recall is built and never runs)** — **Found: the recall layer is built, tested and reported as
+  enabled, and no live session has ever received a recall.** Stories 47.1–47.4 (`spec-marshal-recall-in-the-loop`
+  CAP-1..4) landed on 2026-10-08 and 2026-10-11. `inject_recall_feedback` runs `scribe recall --mode memory` and
+  writes the loop home's `recall-feedback.md`; `augment_bmad_loop_session_prompt_with_recall` folds that block into a
+  dev or review prompt behind `[context.recall]`; a miss injects nothing. Nothing outside the unit tests calls the
+  fold (`DW-marshal-47-2`, `DW-marshal-47-3`). `cli/spin.py` launches `bmad-loop run` with `[plugins] enabled = []`,
+  so bmad-loop's `pre_session` hook, the one place its session prompt can change (`proposed_prompt`), never sees the
+  block. `marshal factory dispatch` builds its `bmad-agent-dev` prompt (`adapters/harness_bmadbuild.py` :415) with no
   recall at all, while every dispatch envelope reports `"context": {"recall": {"enabled": true, ...}}`: a layer
   declared on and never attempted. The Spec also sat outside this chain under a `cross-station-seam` exemption, which
-  AGENTS.md reserves for the kernel and testing-kit seams. **What it looks like when fixed:** the satellite Dream is
-  folded into this one (the 2026-10-11 section at the end) and moves to `archive/docs/dreams/`; its four CAPs continue as
-  `spec-pyforge-marshal` CAP-288..CAP-291 and its Spec folder becomes a pointer. When `[context.recall]` is enabled,
-  both engines call the one fold before a session starts: the dispatch prompt carries a grounded block, and a
-  `bmad-loop` dev or review session gets the same block through `pre_session`. One `scribe recall` runs per story
-  dispatch. The dispatch envelope and journal say whether recall ran and whether it grounded, missed or failed, never
-  `enabled` without an attempt, and a miss injects nothing. **Constraints:** a fix story under the carried CAP-1 and
-  CAP-2 (CAP-288 and CAP-289 after the render), no further CAP, no flag; scribe stays the sole owner of capture and
-  grounding, recall stays a CLI subprocess, and marshal never edits bmad-loop's installed package (operator rulings
-  2026-10-11: "in-progress (Recommended)", "Mint a wiring story (Recommended)" and "Fold into pyforge-marshal
-  (Recommended)"). Owner `spec-pyforge-marshal`. → Epic 93 / Story 93.1, specced 2026-10-11.
+  AGENTS.md reserves for the kernel and testing-kit seams. When `[context.recall]` is enabled, both engines call the
+  one fold before a session starts: the dispatch prompt carries a grounded block, and a `bmad-loop` dev or review
+  session gets the same block through `pre_session`. One `scribe recall` runs per story dispatch. The dispatch
+  envelope and journal say whether recall ran and whether it grounded, missed or failed, never `enabled` without an
+  attempt, and a miss injects nothing. **Constraints:** a fix story under the carried CAP-1 and CAP-2 (CAP-288 and
+  CAP-289 after the render), no further CAP, no flag; scribe stays the sole owner of capture and grounding, recall
+  stays a CLI subprocess, and marshal never edits bmad-loop's installed package (operator rulings 2026-10-11:
+  "in-progress (Recommended)", "Mint a wiring story (Recommended)" and "Fold into pyforge-marshal (Recommended)").
+  Owner `spec-pyforge-marshal`. → Epic 93 / Story 93.1, specced 2026-10-11.
 - **2026-10-11 (a passing review read as older)** — **Found: the review gate read a passing review as older than the
   failure it answered, and refused a finished story.** Story 89.1's land-only gate takes the latest Review Triage Log
   entry in git's order, from `git blame --porcelain`. That format prints a commit's details, its committer time among
@@ -1384,9 +1350,9 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   reads the last.** Measured on `main` at `a21524e9d6`: 37 of the 1,407 tracked story specs with frontmatter carry 40
   repeated keys, `followup_review_recommended` 29 times and `review_loop_iteration` 11 times, in six projects (marshal
   15, steward 7, herald 6, doctor 5, mason 4, warden 3). None of the other 900 tracked frontmatter files under
-  `_bmad-output/` and `docs/` (Dreams, `SPEC.md`s, PRDs, spines, `epics.md`, memlogs) repeats a key. All 40 were
+  `_bmad-output/` and `docs/` (Dreams, the initiative tickets, PRDs, spines, `tickets.toml`, memlogs) repeats a key. All 40 were
   written on `dispatch/pyforge-*` branches and committed by marshal's `supervisor finalize` (18), its `wip: <key>
-  (auto-checkpoint)` commits (16) or the session's own step-04 commit (6). The writer is the `bmad-build-auto` session:
+  (auto-checkpoint)` commits (16) or the session's own step-04 commit (6). The writer is the `bmad-agent-dev` session:
   its installed step files tell it to "write `followup_review_recommended: false`", to set `review_loop_iteration` and
   to "increment it by 1, and write it back" (`step-01-clarify-and-route.md:31`, `step-04-review.md:70` and `:107`), and
   the session adds a line where one already exists. The same step file already guards the `deferred` list ("never add
@@ -1404,32 +1370,31 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   PR. **Constraints:** a fix story under CAP-161 (the
   pre-verify step of Story 22.3's verification, where Stories 83.9, 83.15 and 91.1 already run) with CAP-169 and
   CAP-275 (the readers of `followup_review_recommended`); no CAP, no flag. The installed step files are never edited:
-  the instruction goes in `_bmad/custom/bmad-build-auto.toml` and `bmad-build.toml` (Stories 74.3 and 87.11's layer).
+  the instruction goes in `_bmad/custom/bmad-agent-dev.toml` and `bmad-agent-dev.toml` (Stories 74.3 and 87.11's layer).
   The detector is doctor's, minted the same day as doctor Story 42.1 and gated on this story (operator ask 2026-10-11:
   "Do this task here: Stop story specs gaining duplicate frontmatter keys"). Owner `spec-pyforge-marshal`. → Epic 96 /
   Story 96.1, specced 2026-10-11.
 - **2026-10-12 (seed accept and repo-owned managed artifacts)** — **Found: once this repo was genesis-adopted, a PR
-  that edits one of the files the seed claims fails CI, and no seed verb can record the edit.** Doctor Story 42.1
-  (PR #2150) adds one row to `scripts/detectors.py`'s `_DOCTOR_SOURCE_TASKS`. That changes the file's hash
-  (`3ea83244` to `20bf7374`), and CI's `oracle` check (`marshal-local-recipes-seed-oracle`, the SC-02 adopt dry run in
+  that edits one of the files the seed claims fails CI, and no seed verb can record the edit.** Doctor Story 42.1 (PR
+  #2150) adds one row to `scripts/detectors.py`'s `_DOCTOR_SOURCE_TASKS`. That changes the file's hash (`3ea83244` to
+  `20bf7374`), and CI's `oracle` check (`marshal-local-recipes-seed-oracle`, the SC-02 adopt dry run in
   `tests/integration/test_local_recipes_empty_plan.py`) fails with `PreconditionFailure: managed-content-modified`:
   rung 6 (`seed/verbs/preconditions.py`) compares every claimed file with the hash `.marshal/seed-state.yml` recorded.
   Nothing sanctioned can move that hash. `adopt` first-claims only ids state does not record yet
-  (`seed/verbs/adopt.py:560`) and writes state only when its plan has actions (`:1360`), and this repo's plan is empty.
-  `--force` skips rung 6 and records nothing (`cli/seed.py:1280`-`:1285`, `preconditions.py:45`-`:60` and `:720`).
-  The published remedy for `managed-file-modified`, "run `marshal seed update --force` to accept it as the new
-  baseline" (`seed/detect/findings.py:117`-`:120`, `docs/finding-remedy-reference.md:18`, `docs/adoption-guide.md:71`),
-  is wrong: `update --force` recopies the file from the packaged template (FR-101: discard local edits;
-  `seed/verbs/update.py:821`-`:931`), and the template ships no payload for any `copied-managed` file. On a fixture of
-  this repo's claimed files, `update --run --yes --force` exits 2 ("copier recopy failed"); where staging succeeds,
-  `_staged_bytes_for` raises `InternalError` (`update.py:704`-`:728`). Story 86.2 claimed five `copied-managed` files
-  by recording this repo's own content (its brownfield bootstrap, `adopt.py:882`-`:890`). Three of them are this
-  repo's own files and change all the time. From 2026-09-12 to 2026-10-12, `scripts/detectors.py` changed in 11
-  commits; its 28-row `_DOCTOR_SOURCE_TASKS` is the hand list the manifest's rationale says the registry does not need
-  (`seed/templates/manifest.yaml:188`-`:192`). `docs/dreams/README.md` changed in 65; its 109-row Dream table gains a
-  row with every new Dream (AGENTS.md pre-PR item 8). `.github/workflows/detectors.yml` changed in 4. It is this
-  repo's own 238-line CI and does not run `marshal seed check`, which the manifest's rationale says it does. The two
-  scripts that are model machinery, `scripts/bmad-switch` and `scripts/bmad-loop-worktree`, changed in 2 and 1.
+  (`seed/verbs/adopt.py:560`) and writes state only when its plan has actions (`:1360`), and this repo's plan is
+  empty. `--force` skips rung 6 and records nothing (`cli/seed.py:1280`-`:1285`, `preconditions.py:45`-`:60` and
+  `:720`). The published remedy for `managed-file-modified`, "run `marshal seed update --force` to accept it as the
+  new baseline" (`seed/detect/findings.py:117`-`:120`, `docs/finding-remedy-reference.md:18`,
+  `docs/adoption-guide.md:71`), is wrong: `update --force` recopies the file from the packaged template (FR-101:
+  discard local edits; `seed/verbs/update.py:821`-`:931`), and the template ships no payload for any `copied-managed`
+  file. On a fixture of this repo's claimed files, `update --run --yes --force` exits 2 ("copier recopy failed");
+  where staging succeeds, `_staged_bytes_for` raises `InternalError` (`update.py:704`-`:728`). Story 86.2 claimed five
+  `copied-managed` files by recording this repo's own content (its brownfield bootstrap, `adopt.py:882`-`:890`). Three
+  of them are this repo's own files and change all the time. From 2026-09-12 to 2026-10-12, `scripts/detectors.py`
+  changed in 11 commits; its 28-row `_DOCTOR_SOURCE_TASKS` is the hand list the manifest's rationale says the registry
+  does not need (`seed/templates/manifest.yaml:188`-`:192`). `docs/dreams/README.md` changed in 65; its 109-row Dream
+  table gains a row with every new Dream (AGENTS.md pre-PR item 8). `.github/workflows/detectors.yml` changed in 4. It
+  is this repo's own 238-line CI and does not run `marshal seed check`, which the manifest's rationale says it does.
   The Spec companion's own watch metric (`extraction-manifest.md` § *Watch metrics*) says a class assigned wrong is
   fixed in the manifest, not in the engine. Story 86.2's AC6 does not hold either. Its landing left the check as a
   manual residual. Run at `f478cfbc5a`, `marshal seed update --repo-root .` (dry run) plans 12 actions: wholesale
@@ -1445,14 +1410,15 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   promised `update --force` would accept an edit names `seed accept` instead. And a `seed update` dry run on an
   adopted repo plans only what would really change: zero actions here. **Constraints:** fix stories under the
   capabilities that shipped the seed verbs (CAP-10, CAP-11, CAP-12, CAP-13, CAP-15, CAP-17, CAP-279), no CAP, no flag.
-  `SPEC.md`'s do-not-hand-edit rule for the state file (`SPEC.md:287`) stays true: the new verb is the sanctioned
-  writer. The oracle's exclusion set and skip table do not widen (K-02). The operator's ruling, verbatim (2026-10-12,
-  "Sign off + fix story (Recommended)"): "Authorize this one recorded hash re-record for 42.1, noted in 42.1's triage
-  log and the marshal memlog as an operator-authorized exception, then land 42.1. Also mint a marshal fix story: a
-  journaled `marshal seed accept <id>` re-record verb, reclassify the repo-owned artifacts (detectors.py, dreams
-  README, detectors.yml) so routine edits don't trip it, and correct the wrong `update --force` remedy text." Two
-  stories, not one: the update planning fix is a separate defect in a separate path (`update.py`), found while
-  checking the remedy. Owner `spec-pyforge-marshal`. → Epic 97 / Stories 97.1 and 97.2, specced 2026-10-12.
+  the initiative ticket's do-not-hand-edit rule for the state file (`the initiative ticket:287`) stays true: the new
+  verb is the sanctioned writer. The oracle's exclusion set and skip table do not widen (K-02). The operator's ruling,
+  verbatim (2026-10-12, "Sign off + fix story (Recommended)"): "Authorize this one recorded hash re-record for 42.1,
+  noted in 42.1's triage log and the marshal memlog as an operator-authorized exception, then land 42.1. Also mint a
+  marshal fix story: a journaled `marshal seed accept <id>` re-record verb, reclassify the repo-owned artifacts
+  (detectors.py, dreams README, detectors.yml) so routine edits don't trip it, and correct the wrong `update --force`
+  remedy text." Two stories, not one: the update planning fix is a separate defect in a separate path (`update.py`),
+  found while checking the remedy. Owner `spec-pyforge-marshal`. → Epic 97 / Stories 97.1 and 97.2, specced
+  2026-10-12.
 - **2026-10-12 (ci pauses at merge)** — **Found: a landing records its checks but never that a gate was paused.** With
   `PAUSE_PLATFORM_CONTAINER_BUILDS=true` since 2026-10-09 every platform-touching story landed with `container`,
   `container-dbgpt` and `golden-path-promotion` skipped, and with `PAUSE_CONTAINER_BUILDS=true` since 2026-10-04 every
@@ -1569,25 +1535,22 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   chain and implement it - we need the speed to market before we move to wave 2", and "make sure we include this -
   Optional, marshal: a landing re-verification setting - that saves time too". Owner `spec-pyforge-marshal`.
   → Epic 102 / Story 102.1, specced 2026-10-15.
-- **2026-10-22 (the legacy promoter dies on one commit's bytes, and misses nested refs)** — **Found:
-  `scripts/legacy_preserve_promote.py` has never written a manifest.** The operator ruled on 2026-10-22 to promote the 17 `refs/attempt-preserve-dirty/*` refs
-  ("go ahead"). Its first run, dry, crashed before writing anything: `UnicodeDecodeError: 'utf-8' codec can't decode
-  bytes`. To classify the `rescue/dangling-*` tags, `_origin_main_patch_ids_since` runs `git show --binary | git
-  patch-id` over every `origin/main` commit since 2026-06-01 (13,145), and `_git` decodes each output as UTF-8 text.
-  One commit's `git show` output is not UTF-8: `e09f50352d`, a 2026-09-10 merge of `origin/main` into
-  `dispatch/pyforge-doctor/21.13`, whose combined diff cuts an em-dash in a hunk header. Story 87.12's tests never fed it
-  a non-UTF-8 byte. Once it ran, the independent review found the inventory silent on 8 of the legacy refs Story 87.12
-  names: `for-each-ref 'refs/heads/*'` and `'refs/tags/*'` match one level only, the three kept `attempt-preserve/*`
-  branches exist only on `origin`, and the archive-tag skip ran before the legacy tag table, which names two `archive/`
-  tags. **What it looks like when fixed:** `_patch_id` hands `git show`'s
-  bytes to `git patch-id` undecoded, and `_git` reads git's text output with `errors="replace"`, so no commit's bytes
-  stop the run. The inventory reads ref prefixes, both `refs/heads/attempt-preserve/` and
-  `refs/remotes/origin/attempt-preserve/`, and the legacy tag table before any skip; a legacy name carrying a date,
-  which AD-81 bars from a twin's name, falls back to a `preserve/unbound/hand-*` twin. The dry run writes a complete
-  manifest, and `--execute` writes the local twins. **Constraints:** a fix under
-  CAP-287 (FR-234), with no CAP and no flag: the promoter is Story 87.12's one-off, dry-run-default script and is not
-  flag-gated. Nothing is pushed: every push stays operator-gated behind the Story 87.15 content gate. Owner
-  `spec-pyforge-marshal`. → Epic 87 / Stories 87.17 and 87.18, specced 2026-10-22.
+- Its first run, dry, crashed before writing anything: `UnicodeDecodeError: 'utf-8' codec can't decode bytes`. To
+  classify the `rescue/dangling-*` tags, `_origin_main_patch_ids_since` runs `git show --binary | git patch-id` over
+  every `origin/main` commit since 2026-06-01 (13,145), and `_git` decodes each output as UTF-8 text. One commit's
+  `git show` output is not UTF-8: `e09f50352d`, a 2026-09-10 merge of `origin/main` into
+  `dispatch/pyforge-doctor/21.13`, whose combined diff cuts an em-dash in a hunk header. Story 87.12's tests never fed
+  it a non-UTF-8 byte. Once it ran, the independent review found the inventory silent on 8 of the legacy refs Story
+  87.12 names: `for-each-ref 'refs/heads/*'` and `'refs/tags/*'` match one level only, the three kept
+  `attempt-preserve/*` branches exist only on `origin`, and the archive-tag skip ran before the legacy tag table,
+  which names two `archive/` tags. **What it looks like when fixed:** `_patch_id` hands `git show`'s bytes to `git
+  patch-id` undecoded, and `_git` reads git's text output with `errors="replace"`, so no commit's bytes stop the run.
+  The inventory reads ref prefixes, both `refs/heads/attempt-preserve/` and `refs/remotes/origin/attempt-preserve/`,
+  and the legacy tag table before any skip; a legacy name carrying a date, which AD-81 bars from a twin's name, falls
+  back to a `preserve/unbound/hand-*` twin. The dry run writes a complete manifest, and `--execute` writes the local
+  twins. **Constraints:** a fix under CAP-287 (FR-234), with no CAP and no flag: the promoter is Story 87.12's
+  one-off, dry-run-default script and is not flag-gated. Nothing is pushed: every push stays operator-gated behind the
+  Story 87.15 content gate. Owner `spec-pyforge-marshal`. → Epic 87 / Stories 87.17 and 87.18, specced 2026-10-22.
 - **2026-10-25 (marshal's own MCP server has never started)** — **Found: the `marshal` MCP server that `marshal
   init` registers cannot start, and preflight reports it healthy.** Marshal's policy declares
   `[mcp_servers.marshal] command = "marshal-mcp"` (Story 18.1), and `marshal init` renders it into the marshal loop
@@ -1667,7 +1630,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   stories that cite both, and matching titles, mapped through the Spec's `← spec-<old> CAP-k` provenance. A requirement
   whose source Spec no longer carries it (FR-144..FR-147) keeps its arrow, flagged for an operator decision.
   **Constraints:** a chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-8 (the marshal pilot);
-  no CAP, no flag, no `SPEC.md` change; no detector rule changes. Operator ruling, 2026-10-25: "Apply the PRD FR→CAP
+  no CAP, no flag, no the initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Apply the PRD FR→CAP
   re-map as proposed: 71 headings through a chore story chain, and leave FR-144..FR-147 unchanged with a note that they
   need a source-capability decision." Owner `spec-pyforge-marshal`. → Epic 105 / Story 105.1, specced 2026-10-25.
 - **2026-10-25 (the seed installer's FRs never got their arrows)** — **Found: § 15's 62 requirements name no
@@ -1680,7 +1643,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   the distribution CAP-8. Five requirements no capability states (Copier's public API, `--unsafe`, `--force`, the two
   version clocks, distinct exit codes) cite the Spec constraint that states them. **Constraints:** a chore under
   `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-8 (the marshal pilot); no CAP, no flag, no
-  `SPEC.md` change; no detector rule changes. Operator rulings, 2026-10-25: "Do rows 1-5 in one PR" and "Cite the
+  the initiative ticket change; no detector rule changes. Operator rulings, 2026-10-25: "Do rows 1-5 in one PR" and "Cite the
   constraint (Recommended)". Owner `spec-pyforge-marshal`. → Epic 106 / Story 106.1, specced 2026-10-25. **Amended the
   same day (the independent review; operator rulings "Apply all (Recommended)" and "CAP-15 + constraint
   (Recommended)"):** FR-116 also cites CAP-17 and CAP-12, FR-96 CAP-17, and FR-101 cites CAP-15 beside its
@@ -1694,30 +1657,26 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   the four as shipped CAP-293..CAP-296 (the Dream-chain detector's fixtures, the drift detector's fixtures, the
   detector-incident log, the Dream hygiene mode), with that Spec as their provenance, and FR-144..FR-147 cite them one to
   one. **Constraints:** a chore under `spec-one-chain-per-station` CAP-5 and CAP-8; four CAPs restored, rendered into
-  `SPEC.md` by script from the memlog decision; no flag; no FR text change; no detector rule change. Operator ruling,
+  the initiative ticket by script from the memlog decision; no flag; no FR text change; no detector rule change. Operator ruling,
   2026-10-25: "Restore 4 marshal CAPs (Recommended)". Owner `spec-pyforge-marshal`. → Epic 106 / Story 106.2, specced
   2026-10-25.
-- **2026-10-25 (the refresh writes keys the ledger does not carry)** — **Found: `marshal refresh` fills every Tier-3
-  feed with second copies of finished stories.** Its `sync_status` step regenerates each station's shared
-  `implementation-artifacts/sprint-status.yaml` from `epics.md` through `sprint_plan.py generate`. That script's
-  `_slug` cuts a title at 60 characters and keeps `_` and non-ASCII letters; the tracked ledger's keys come from
-  doctor's `chain.slugify_title` (Ruling 12), which does neither. So every long or unusual title gets a second key at
-  `backlog` beside the ledger's `done` one. The 04:21 refresh on 2026-10-25 wrote 550 such keys across the eight
-  feeds (marshal 213, steward 122, doctor 83, mason 36, herald 33, warden 30, atlas 27, scribe 6). A `bmad-loop` spin
-  reads that feed, so it sees finished stories as actionable work. The post-merge `sprint-ledger-sync` of #2319 then
-  copied them into six tracked ledgers and knocked 179 epics back to `in-progress`. Nothing was committed; the feeds
-  were cleaned by hand. The 14 steward duplicates found on 2026-09-25 had the same shape. **What it looks like when
-  fixed:** `marshal refresh` brings the feed into step with the tracked ledger instead of re-deriving keys. Ledger keys
-  the feed lacks are added; the ledger's `done` and `blocked` values win; a story the feed has advanced keeps the
-  feed's value; a key whose story number the ledger carries under another slug is dropped and named, unless it is
-  further along than the story's best value, which is kept and named for a re-key. A bare sync and a landing drop the
-  same keys before they promote, so a stale feed cannot add a key that carries no progress to a tracked ledger.
-  **Constraints:** a
-  fix under CAP-265 (the hand sync repairs feed drift itself) and CAP-132 / CAP-134 (the fleet refresh and its checked
-  steps), with no CAP and no flag. `sprint_plan.py` is installer-owned and stays unchanged. A story re-key still goes
-  through `--rekey`. **Kinships:** Story 54.1 (CAP-265), Story 15.1 (the refresh). Operator direction, 2026-10-25:
-  "Do this task here: Find what writes truncated slugs into Tier-3 feeds". Owner `spec-pyforge-marshal`. → Epic 107 /
-  Story 107.1, specced 2026-10-25.
+- That script's `_slug` cuts a title at 60 characters and keeps `_` and non-ASCII letters; the tracked ledger's keys
+  come from doctor's `chain.slugify_title` (Ruling 12), which does neither. So every long or unusual title gets a
+  second key at `backlog` beside the ledger's `done` one. The 04:21 refresh on 2026-10-25 wrote 550 such keys across
+  the eight feeds (marshal 213, steward 122, doctor 83, mason 36, herald 33, warden 30, atlas 27, scribe 6). A
+  `bmad-loop` spin reads that feed, so it sees finished stories as actionable work. The post-merge
+  `sprint-ledger-sync` of #2319 then copied them into six tracked ledgers and knocked 179 epics back to `in-progress`.
+  Nothing was committed; the feeds were cleaned by hand. The 14 steward duplicates found on 2026-09-25 had the same
+  shape. **What it looks like when fixed:** `marshal refresh` brings the feed into step with the tracked ledger
+  instead of re-deriving keys. Ledger keys the feed lacks are added; the ledger's `done` and `blocked` values win; a
+  story the feed has advanced keeps the feed's value; a key whose story number the ledger carries under another slug
+  is dropped and named, unless it is further along than the story's best value, which is kept and named for a re-key.
+  A bare sync and a landing drop the same keys before they promote, so a stale feed cannot add a key that carries no
+  progress to a tracked ledger. **Constraints:** a fix under CAP-265 (the hand sync repairs feed drift itself) and
+  CAP-132 / CAP-134 (the fleet refresh and its checked steps), with no CAP and no flag. `sprint_plan.py` is
+  installer-owned and stays unchanged. A story re-key still goes through `--rekey`. **Kinships:** Story 54.1
+  (CAP-265), Story 15.1 (the refresh). Operator direction, 2026-10-25: "Do this task here: Find what writes truncated
+  slugs into Tier-3 feeds". Owner `spec-pyforge-marshal`. → Epic 107 / Story 107.1, specced 2026-10-25.
 - **2026-10-03 (night, last)** — **Found: a send-back can land unreviewed, and a CFE edit cannot land at all.**
   Herald 35.1 was re-dispatched after a send-back and auto-landed before its review; drafting the PR to stop that turns
   the landing into a refusal and trips Story 83.4's hold. Doctor 41.1's CFE test edit went into `wip:` auto-checkpoint
@@ -1769,7 +1728,7 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   verification is the one authority on a finished story's tree (2-3 minutes, no tokens), but it can only refuse. A
   campaign then relaunches a fresh session, and after two failures Story 33.6 raises the model: 83.2 ran three times
   (48 minutes, the third on opus), each refused on the same unformatted line. The other refused Cursor stories were fixed
-  by hand, about four extra full-suite runs each. bmad-build-auto already tells the session to re-run the spec's checks
+  by hand, about four extra full-suite runs each. bmad-agent-dev already tells the session to re-run the spec's checks
   after its review patches; the Cursor sessions did not, so restating that rule changes nothing.
   **What it looks like when fixed:** a verification refusal never relaunches a fresh session and never raises the model;
   the story parks, or lands once its branch is fixed; and with a flag on, the refusal first goes back to the session
@@ -1784,11 +1743,11 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   commits the result; type and lint errors still refuse. **Constraints:** a `fix` story, no CAP and no flag; never a
   file the story did not change. Owner `spec-pyforge-marshal`. → Story 83.9, specced 2026-10-03.
 - **2026-10-03** — **Found: a session halts on the status a story is minted with.** Story specs are minted at
-  `status: 'backlog'` to match their ledger row, and bmad-build-auto does not recognize `backlog`. Claude sessions fell
+  `status: 'backlog'` to match their ledger row, and bmad-agent-dev does not recognize `backlog`. Claude sessions fell
   through to planning; a Cursor session for 83.5 halted before any work and set the spec `blocked`.
   **What it looks like when fixed:** dispatch hands the session `ready-for-dev` in the worktree copy of a `backlog`
   spec, journaled; the spec on `main` and the ledger are untouched. **Constraints:** a `fix` story, no CAP and no flag;
-  bmad-build-auto is installer-owned and stays unedited. Same day (operator ruling): marshal dispatches on Cursor with
+  bmad-agent-dev is installer-owned and stays unedited. Same day (operator ruling): marshal dispatches on Cursor with
   `composer-2.5-fast`, after the Epic 83 campaign landed 1 of 5 stories with the `sonnet` id passed straight through.
   Owner `spec-pyforge-marshal`. → Story 83.8, specced 2026-10-03.
 - **2026-10-02 (night, later)** — **Wanted: refresh every harness's model list from its own live source.** The model
@@ -1888,38 +1847,29 @@ alive; a seam for estates this factory cannot see ([[enterprise-airgap]]).
   installer's epics (`epics-genesis-installer.md`) stay separate, unchanged.
   Architecture gains AD-51..AD-65 (genesis-installer's former AD-01..AD-15);
   the Spec gains CAP-10..CAP-18 (former CAP-1..CAP-9); the PRD gains a
-  Satellite section carrying genesis-installer's own FR1..FR62 (no dash,
-  never renumbered into this PRD's own FR-1..FR-65). Two contradictions
-  surfaced by the fold are flagged, not resolved, in the merged Spec's
-  Constraints: the CLI framework (Marshal's shipped `argparse` vs
-  genesis-installer's designed-but-unbuilt `typer`+`rich`), and a `check`
-  verb collision (`marshal check`/FR-65 routes to `scripts/detectors.py`;
-  genesis-installer's `genesis check`/CAP-13 re-implements a generic subset
-  of `bmad_drift_check.py` for a different, external-repo question) — both
-  feed the pre-existing Open Question 17 (installer verb mapping, still
-  undecided). The four original standalone documents survive at
-  `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/`.
+  Satellite section carrying genesis-installer's own FR1..FR62 (no dash, never
+  renumbered into this PRD's own FR-1..FR-65). Two contradictions surfaced by
+  the fold are flagged, not resolved, in the merged Spec's Constraints: the
+  CLI framework (Marshal's shipped `argparse` vs genesis-installer's
+  designed-but-unbuilt `typer`+`rich`), and a `check` verb collision (`marshal
+  check`/FR-65 routes to `scripts/detectors.py`; genesis-installer's `genesis
+  check`/CAP-13 re-implements a generic subset of `bmad_drift_check.py` for a
+  different, external-repo question) — both feed the pre-existing Open
+  Question 17 (installer verb mapping, still undecided).
 - **2026-09-02** — landing-to-ledger leftover: promote-on-operator-`main`
   after `gh pr merge` (41.3 / 41.4 / 42.1). Bound as CAP-5 on
   [[sprint-status-auto-promote]]; land must publish the twin from an
   isolated worktree onto `origin/<base>` and never commit on the shared
   checkout.
-- **2026-08-21** — **AD-61 corrected: a real, live defect in the never-write
-  guard.** Story 10.7's own implementation work found that `docs/dreams/*.md`
-  and `**/planning-artifacts/**` are `never_write` patterns while the
-  extraction manifest also declares `dreams-readme`/`specs-readme` as
-  artifacts `init`/`adopt` must write to those same locations — an exception
-  `extraction-manifest.md`'s own rationale table always named, but AD-61's
-  binding text never carried a mechanism to express. Confirmed live:
-  `marshal seed init` refuses unconditionally on its first write (100%
-  reproduction), and the already-merged `marshal seed adopt --apply` (Story
-  10.6) fails identically against any target repo missing either file — a
-  shipped defect, not just a blocker on unmerged work. AD-61 corrected to
-  require subtracting manifest-declared writable paths (filtered by
-  `applies_to`) from the guard set at construction, legacy paths still
+- Confirmed live: `marshal seed init` refuses unconditionally on its first
+  write (100% reproduction), and the already-merged `marshal seed adopt
+  --apply` (Story 10.6) fails identically against any target repo missing
+  either file — a shipped defect, not just a blocker on unmerged work. AD-61
+  corrected to require subtracting manifest-declared writable paths (filtered
+  by `applies_to`) from the guard set at construction, legacy paths still
   winning per AD-59. Fix scoped as its own story, 10.8 — not folded into
-  10.7, since it touches already-merged code. 10.7's preserved
-  implementation resumes unchanged once 10.8 lands.
+  10.7, since it touches already-merged code. 10.7's preserved implementation
+  resumes unchanged once 10.8 lands.
 
 ## 2026-09-16 — One-chain fold (CAP-8 pilot)
 
@@ -2108,9 +2058,6 @@ synthesizes all four:
 
 ## The frontier
 
-- Fold the four-views white paper into the deck as a new act — all source
-  material is staged in `archive/docs/intake/agentic-sdlc/` (white paper, infographic +
-  masterclass HTMLs, updated Marp draft) awaiting the refresh.
 - **Formal L-level adoption**: label story modes L1–L5; publish the mapping.
 - Fleet-level resource budgets; privilege-drift management ([[pyforge-doctor]]).
 
@@ -2129,7 +2076,7 @@ synthesizes all four:
   anything. **The `DEFERRED_SPECS` entry stays**; `ready` makes it live and honest: a settled
   standing position with nothing to decompose, exempted on the record. Fleet ruling recorded in the
   same batch: `pitched` is not a Spec status. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — A backlog authored before the code existed is a plan for a different codebase (folded from artifact-chain-reconciliation)
 
@@ -2224,7 +2171,7 @@ to correct.
   claim with no citation is rejected in review.
 - **The audit's output is a traceability matrix, not prose**, landed in an
   existing artifact class (the gate report, via
-  `bmad-check-implementation-readiness`) — one row per claim:
+  `bmad-agent-po`) — one row per claim:
   *Claim (FR / story / AC) · Ledger status · Code reality (citation) · Verdict ·
   Action → owning skill*. A matrix cannot hide a half-audited epic the way a
   summary can; this is "emit the full contract or nothing" applied to auditing.
@@ -2233,9 +2180,9 @@ to correct.
   verdict — visible, non-gating, dispositioned by the operator.
 - **Done-claims are sampled, not trusted:** N stories per epic on every station
   — including the five that read complete — their ACs checked in code.
-- **Fixes land only through the owning skills:** `bmad-correct-course` for
-  epic/story surgery, `bmad-sprint-planning` → `sprint-ledger-sync` for the
-  ledger, `bmad-document-project` / `bmad-generate-project-context` for
+- **Fixes land only through the owning skills:** `bmad-agent-po` for
+  epic/story surgery, `bmad-agent-po` → `sprint-ledger-sync` for the
+  ledger, `bmad-project-context` / `bmad-project-context` for
   architecture and context re-grounding, `dashboard-gen` for the board. Every
   spec touched gets a memlog entry naming its paths, then a scoped stamp —
   never a stamp without the why.
@@ -2244,7 +2191,7 @@ to correct.
   artifacts' self-assessment before the diff.
 - **The five complete stations are closed out as a verified record:** Spec
   status advanced to `shipped` where earned, retro promises confirmed landed,
-  story-spec sets complete under `planning-artifacts/specs/`, board rows
+  story-spec sets complete under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, board rows
   accurate, baselines re-stamped.
 - **Decomposition extends only a reconciled chain.** The four queued chains run
   after their station's audit lands, with convergence checked before any new FR
@@ -2277,19 +2224,17 @@ landing gates *that station's* further work, not the fleet's.
   repo-validated blind parallel form. The queued decomposition-first ordering
   was deliberately inverted: verify the chain, then extend it.
 - **2026-08-10 (later)** — Specified. The three operator decisions landed
-  (marshal's 26: regenerate + verify + stamp; serial execution; steward →
-  mason → marshal), and mid-spec the operator elevated the completed stations
-  from "lighter close-out" to **first-class audit scope** — a critical part
-  and point of the audit, since three of the four queued decomposition chains
-  extend completed stations. Two further directions in the same session
-  widened the contract: the audit spans **all of PyForge** — all 61 Dreams,
-  all artifacts, all stages, all code (the non-station inventory is CAP-8) —
-  with completed stations queued after steward → mason → marshal; and
-  **rebuilding/correcting specs, code, decisions, and artifacts is
-  pre-authorized**, two-sided (stale artifact → rebuild from code; divergent
-  code → correct against contract), nothing silent. Spec:
-  `pyforge-marshal/planning-artifacts/specs/spec-artifact-chain-reconciliation/`
-  at `ready`, CAP-1..CAP-8, with the completed-station audit as CAP-3.
+  (marshal's 26: regenerate + verify + stamp; serial execution; steward → mason
+  → marshal), and mid-spec the operator elevated the completed stations from
+  "lighter close-out" to **first-class audit scope** — a critical part and point
+  of the audit, since three of the four queued decomposition chains extend
+  completed stations. Two further directions in the same session widened the
+  contract: the audit spans **all of PyForge** — all 61 Dreams, all artifacts,
+  all stages, all code (the non-station inventory is CAP-8) — with completed
+  stations queued after steward → mason → marshal; and **rebuilding/correcting
+  specs, code, decisions, and artifacts is pre-authorized**, two-sided (stale
+  artifact → rebuild from code; divergent code → correct against contract),
+  nothing silent.
 - **2026-08-10 (close)** — Realized. Phases 0–4 executed in one autonomous session
   (PRs #399–#406): 51 warns to zero by measurement, 68 backlog verdicts + 21+21+4
   done-claim samples all cited, 19 story-spec recoveries, 195 citation re-issues,
@@ -2302,7 +2247,7 @@ landing gates *that station's* further work, not the fleet's.
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — Status kept `realized` (PRs
   #399–#406 merged); **both open questions closed.**
   **OQ-1 — complete-station demotion precedent:** when sampling fails an AC on a shipped station the
-  result is a **coverage-debt row** in `planning-artifacts/deferred-work-ledger.md` — **never a
+  result is a **coverage-debt row** in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` — **never a
   ledger reopen.** Reopening a `done` row re-arms the dispatch picker on a story whose code exists,
   which is the respawn trap auto-memory already records
   (`feedback_merged_story_with_backlog_ledger_row_respawns_forever`). The first occurrence never
@@ -2314,7 +2259,7 @@ landing gates *that station's* further work, not the fleet's.
   estate now holds 131 Dream files and atlas alone carries 137 stories — outgrown ~2×.
   Housekeeping noted for doctor: this Spec's `DEFERRED_SPECS` entry is **inert** (`shipped` ∉
   `OPEN_SPEC_STATUSES`) and is deleted in doctor's own pass. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — PyForge's artifacts, patterns, and station code stay aligned to the installed BMAD era — 6.12 today, v7-ready tomorrow (folded from bmad-611-era-alignment)
 
@@ -2343,21 +2288,14 @@ holds, guarded by tests, until the next era.
    `--force-skills`).
 2. **Marshal's seed template ships a retired name to every NEW station** —
    `seed/templates/files/dream-first-workflow.md.j2` says "`bmad-loop` /
-   `bmad-dev-auto`".
+   `bmad-agent-dev`".
 3. **6 station planning artifacts name retired skills** in dispatch-instruction
-   text: epics.md of warden/steward/atlas/doctor/marshal + marshal's PRD.md.
+   text: tickets.toml of warden/steward/atlas/doctor/marshal + marshal's PRD.md.
    Plus one reference in AGENTS.md and three auto-memory entries.
-4. **22 spec folders carry pre-6.11 memlog debt**: 14 have `SPEC.md` with no
+4. **22 spec folders carry pre-6.11 memlog debt**: 14 have the initiative ticket with no
    `.memlog.md` at all; 8 more have memlogs without frontmatter, which 6.11's
-   `memlog.py` refuses outright (hit live 4× during the upgrade landing —
-   hand-appends were the workaround). Any future `bmad-spec` update against
-   these folders fails or violates the derive discipline. All 8 stations affected.
-5. **Living factory docs lost their reconciler**: `bmad-document-project` /
-   `bmad-generate-project-context` are retired; `architecture-bmad-infra.md`
-   is a 6.10-era description of a now-6.11 infra (pre-render, pre-TOML, old
-   names; last re-grounded 2026-07-25), and the 8 per-station
-   `project-context.md` rulebooks — still consumed by build-auto's
-   persistent_facts, proven by the 2026-08-22 canary — have no regenerator.
+   `memlog.py` refuses outright (hit live 4× during the upgrade landing — hand-appends
+   were the workaround). All 8 stations affected.
 6. **Marshal's policy layer knows none of the bmad-loop 0.10/0.11 knobs**
    (`review.on_timeout`, `[review] on_status_contradiction`,
    `limits.dev_contract_nudge`, `[operator] enabled`,
@@ -2374,16 +2312,6 @@ holds, guarded by tests, until the next era.
 - **The only COMMITTED v7 breakage is the 20-shim removal** ("removal rides
   the v7 cut — never a 6.x minor"; shims are now opt-out on fresh installs,
   keep-by-default on updates, identified by `metadata.lifecycle: shim`).
-- **The v7 planning lane is the `bmad-ticket` tree** (`ticket-master` branch,
-  active through 2026-08-19): `.bmad-obeya/` work store, epic folders +
-  `ticket.md`, `KEY-n-slug.md` stories, status the only stored fact, derived
-  board/frontier verbs; `bmad-create-epics-and-stories` becomes a shim;
-  **`sprint-status.yaml` survives only for in-flight v6 stories**;
-  **`stories.yaml` is being removed** before this repo ever adopted it.
-- **The config.yaml→TOML cutover is probable-at-v7 but unscheduled** — nothing
-  on main moves it yet; when it lands, the multi-project planning-artifacts
-  symlink mechanism dies (soft landing available: the repo-custom six-layer
-  `resolve_config.py` already speaks TOML layers 5/6).
 - **bmad-loop already bridges the deferred-work contract**:
   `Engine._harvest_spec_deferrals` (since 0.9.1) harvests spec-frontmatter
   `deferred:` lists into the ledger its sweep reads — so the frontmatter gap
@@ -2391,7 +2319,7 @@ holds, guarded by tests, until the next era.
   whose deferred item needed a manual relay to doctor's DW ledger).
 - No v7 date, milestone, or migration doc exists; `next` is a 6.11.1 patch
   line; Paige's replacement, the "explain this system" capability, and
-  bmad-ux/WDS absorption all have zero implementation signal.
+  bmad-agent-ux-designer/WDS absorption all have zero implementation signal.
 
 ### The 6.12.0 era shift — verified 2026-09-05 (tagged tree + CHANGELOG + local diff, not the release page)
 
@@ -2400,15 +2328,11 @@ BMAD-METHOD **6.12.0** shipped 2026-09-03 (GitHub release 2026-09-04). The
 (`steward upgrade`, operator-gated) — but the era of record has moved, and
 the residue this Dream owns is already visible:
 
-1. **Shim roster: still 20, one seat swapped.** `bmad-checkpoint-preview` is
-   a new shim forwarding to the new `bmad-walkthrough` (`CK` → `WT`);
-   `bmad-generate-project-context` (a 6.11 shim) ships as neither a shim nor
-   a `removals.txt` entry, so an update leaves its 6.11 directory orphaned in
-   `.claude/skills/`. Shims are now **opt-in on fresh installs** (`--shims`);
-   existing installs keep them by default. CAP-1's guard list and the two
-   living docs naming `bmad-checkpoint-preview` (`architecture-bmad-infra.md`,
-   `development-guide.md`) are behind.
-2. **`persistent_facts` ships empty** (`bmad-build-auto/customize.toml`: the
+1. Shims are now **opt-in on fresh installs** (`--shims`); existing installs
+   keep them by default. CAP-1's guard list and the two living docs naming
+   `bmad-walkthrough` (`architecture-bmad-infra.md`, `development-guide.md`)
+   are behind.
+2. **`persistent_facts` ships empty** (`bmad-agent-dev/customize.toml`: the
    `file:**/project-context.md` glob is gone). The eight station
    `project-context.md` rulebooks — CAP-7's premise, "still consumed by
    build-auto" — lose their only runtime consumer. The 2026-09-05 upgrade
@@ -2428,16 +2352,10 @@ the residue this Dream owns is already visible:
 5. **`{diff_output}` → `{diff_file}`** in review-layer overrides: no
    `_bmad/custom/` override and no bmad-loop reference uses it — no action.
 6. **Build-auto spec-template drift fired** (a horizon-watch trigger): the
-   "Block If" tier is gone (two tiers, Always/Never), the review log records
-   a verdict + evidence per finding, and `followup_review_recommended` no
-   longer HALTs on `false`. The frontmatter keys our readers consume
-   (`status`, `deferred`, "blocking condition") are unchanged, and
-   `bmad-spec`'s template and `memlog.py` are byte-identical at 6.12 — marshal
-   `core/status.py`, `scripts/deferred_work_intake.py` and CAP-3 need nothing.
-7. **Not shipped in 6.12:** the bmad-ticket tree (no `ticket` / `.bmad-obeya`
-   path in the tag) and the config.yaml→TOML cutover (the installer still
-   generates `_bmad/{bmm,core}/config.yaml`; no cutover language in the
-   CHANGELOG). Both watches stay watches.
+   "Block If" tier is gone (two tiers, Always/Never), the review log records a
+   verdict + evidence per finding, and `followup_review_recommended` no longer
+   HALTs on `false`.
+7. Both watches stay watches.
 8. **bmad-loop 0.11.1** (2026-08-24) is installed; the repo copy of
    `bmad-loop-setup` is one line behind (`module_version: 0.11.0`) — CAP-2's
    recurrence. 0.11.1 adds no policy key (CAP-4 holds); it adds a git ≥ 2.34
@@ -2595,7 +2513,7 @@ path to reporting this upstream. Items 1–2 + filing completed 2026-08-23 (Stor
   (`pull`, no push; Discussions off); Gate (2) duplicate search → no match (adjacent #640 noted).
   Filed coordinated issue https://github.com/bmad-code-org/bmad-loop/issues/701 (baseline-drift +
   Story 10.1 intent-gap evidence). Registered in
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json`
   (`baseline-commit-midflight-drift`). No edits to the installed `bmad_loop` package.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.**
@@ -2611,7 +2529,7 @@ path to reporting this upstream. Items 1–2 + filing completed 2026-08-23 (Stor
   the newest loop-home run in any of the eight homes is 2026-08-22. It exits 0 "OK" on an empty
   observation plane instead of reporting could-not-observe — a false green by the repo's own
   standard (`pixi.toml:1033`). Re-pointed by marshal **Story 33.7**. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — An intent-gap revert can never discard real work without a recoverable trace (folded from bmad-loop-intent-gap-work-preservation)
 
@@ -2658,7 +2576,7 @@ reviewed work it produced becomes unrecoverable through git.
   matching `baseline_revision`" — by design, per the escalation's own text — with nothing to `git
   merge-base --is-ancestor` against and no preserve branch to fetch.
 - **Recovery was still possible, but only by accident of a different feature**: the adversarial-
-  review Agent-tool prompts (`bmad-review-adversarial-general` / `bmad-review-edge-case-hunter`)
+  review Agent-tool prompts (`bmad-review` / `bmad-review`)
   embed the FULL diff-against-baseline plus the complete content of every new file, so the
   reviewed implementation could be reconstructed byte-identical from the dev session's own Claude
   Code transcript (`~/.claude/projects/**/*.jsonl`) rather than re-implemented from scratch. This
@@ -2697,7 +2615,7 @@ https://github.com/bmad-code-org/bmad-loop/issues/701, register id `baseline-com
 ## Realization log
 
 - **2026-08-14** — Dream captured immediately after recovering marshal Story 10.1 by Claude Code
-  transcript reconstruction (`_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
+  transcript reconstruction (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
   spec-pyforge-marshal/.memlog.md` has the full recovery narrative), per the operator's explicit
   request to fix marshal/bmad-loop to prevent this class of loss going forward.
 - **2026-08-14** — Spec authored (spec-bmad-loop-intent-gap-work-preservation, pyforge-marshal) by the 2026-08-14 dream-backlog audit: Marshal-side preservation symmetry at the adapter seam; upstream evidence rides spec-bmad-loop-baseline-drift's gated report track.
@@ -2718,7 +2636,7 @@ https://github.com/bmad-code-org/bmad-loop/issues/701, register id `baseline-com
   Spec `ready` → `shipped`. **Residual:** the same observation-plane blindness as
   [[bmad-loop-baseline-drift]] — `missing_preserve_check.py:61` reads `~/.bmad-loops` only and greens
   over an empty set. Re-pointed by marshal **Story 33.7**. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — Nobody has to hand-parse engine.pid to answer "is this run alive? (folded from bmad-loop-liveness-footgun)
 
@@ -2778,12 +2696,9 @@ built way to ask "is run X alive", and it's the one everyone actually reaches fo
   own refusal) only fires *after* a live engine already exists, and Marshal has no cheap way to check
   liveness itself first — "Liveness is not [fixed]: it requires probing `engine.pid`, which has no
   `HarnessPort` counterpart and no Marshal-side primitive."
-- **Empirically, today's dashboard/fleet-picture path never touches `engine.pid` at all** — `marshal
-  status` keys off the `pyforge.marshal.supervisor` sidecar `marshal factory spin` launches
-  alongside the engine, confirmed this session (a raw `bmad-loop run` invocation with no supervisor
-  read correctly as `UNSUPERVISED`, not a false `RUNNING`). So the footgun is purely an
-  operator-facing hand-diagnosis trap today, not something silently corrupting the dashboard — but
-  it's exactly the primitive spec-3-7 already flagged as missing for a real correctness gap.
+- So the footgun is purely an operator-facing hand-diagnosis trap today, not something silently
+  corrupting the dashboard — but it's exactly the primitive spec-3-7 already flagged as missing for
+  a real correctness gap.
 - **Installed version**: `bmad-loop 0.9.0` (`pixi.toml` pins `>=0.9.0`), source
   `https://github.com/bmad-code-org/bmad-loop`.
 
@@ -2816,14 +2731,10 @@ and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as 
 
 ## Realization log
 
-- **2026-08-15** — Dream captured. Surfaced during a PyForge fleet landing pass: a raw `bmad-loop
-  run` invocation (bypassing `marshal factory spin`) was correctly reported `UNSUPERVISED` by
-  `marshal status`/`fleet-picture` (no supervisor sidecar was ever started for it — not a detector
-  bug), but diagnosing *why* required manual `ps`/`tmux` checks because `engine.pid`'s two-token
-  format breaks the naive `ps -p $(cat engine.pid)` check operators reach for by habit. Traced to
-  `bmad-loop 0.9.0`'s `runs.py` (`read_named_pid_identity`/`engine_alive`/`engine_liveness`), found
-  the correct fix already exists as `bmad-loop status --json`, and found this exact gap already
-  named (but unaddressed) in pyforge-marshal's own `deferred-work.md` (spec-3-7).
+- **2026-08-15** — Dream captured. Traced to `bmad-loop 0.9.0`'s `runs.py`
+  (`read_named_pid_identity`/`engine_alive`/`engine_liveness`), found the correct fix already
+  exists as `bmad-loop status --json`, and found this exact gap already named (but unaddressed) in
+  pyforge-marshal's own `deferred-work.md` (spec-3-7).
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.**
   Epic 24 is 3/3 `done` and in effect: CAP-1 landed as `HarnessPort.engine_liveness`
@@ -2835,48 +2746,28 @@ and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as 
 *(truncated in fold; original file remains archived)*
 
 
-## 2026-09-16 — A BMAD write can never land in the wrong project's artifacts, mechanically (folded from bmad-switch-scope-enforcement)
-
 # A BMAD write can never land in the wrong project's artifacts, mechanically
 
 ## The Dream
 
-Every BMAD skill that writes planning artifacts resolves through two gitignored
-compatibility symlinks (`_bmad-output/planning-artifacts`, `_bmad-output/implementation-artifacts`)
-that must agree with the `.active-project` marker and with whatever project the caller actually
-intended. Today that agreement is checked two different ways in two different places, and both
-checks stop short of the one guarantee that actually matters: that a write lands in the project
-the caller meant to write to.
+Today that agreement is checked two different ways in two different places, and both checks stop
+short of the one guarantee that actually matters: that a write lands in the project the caller
+meant to write to.
 
-`scripts/bmad-switch --current` (repo root) warns on marker/symlink disagreement, but the
-warning is advisory — it's stderr text, the exit code stays 0, and nothing calls it automatically
-before a write. Marshal's own ported copy (`cli/init.py`'s `MRS-INIT-003` check, provisioning a
-loop home) is stricter — it hard-fails a home's `marshal init` when the marker and symlinks
-disagree — but Story 1.4's own adversarial review found it checks the wrong pair: marker-vs-symlink
-internal agreement, never marker-vs-*the slug the caller actually asked for*. A home whose marker
-and symlinks consistently agree on the WRONG project — silently repurposed by some earlier `bmad-switch`
-call, a stale worktree, or (per the live 2026-07-25 fan-out incident) a second concurrent agent
-racing the same shared marker — sails through both checks clean and gets silently reconciled onto
-the new target with no warning it was ever pointed elsewhere. The dream is a single verification
-primitive, shared by the repo-root script and Marshal's ported copy, that checks the ONE thing
-that actually matters — "does this resolve to the slug I asked for, right now" — hard-fails loud
-when it doesn't, and gets called automatically at every write boundary instead of only when someone
-remembers to run `--current` by hand.
+Marshal's own ported copy (`cli/init.py`'s `MRS-INIT-003` check, provisioning a loop home) is stricter —
+it hard-fails a home's `marshal init` when the marker and symlinks disagree — but Story 1.4's own
+adversarial review found it checks the wrong pair: marker-vs-symlink internal agreement, never
+marker-vs-*the slug the caller actually asked for*. The dream is a single verification primitive, shared
+by the repo-root script and Marshal's ported copy, that checks the ONE thing that actually matters —
+"does this resolve to the slug I asked for, right now" — hard-fails loud when it doesn't, and gets
+called automatically at every write boundary instead of only when someone remembers to run `--current`
+by hand.
 
 ## What it looks like when real
 
-- One shared verification function — `verify_scope(root, expected_slug) -> None | ScopeDrift` —
-  used by both `scripts/bmad-switch` and Marshal's `cli/init.py`, replacing today's two divergent,
-  partial checks with one. It compares the marker, both symlink targets, AND the caller's
-  `expected_slug` in one pass, closing DW-1-4-2's blind spot (2): a home whose marker and symlinks
-  agree with EACH OTHER but not with the requested slug is now a drift, not a silent pass.
-- Symlink-target parsing recognizes more than the exact `projects/<slug>/planning-artifacts`
-  shape (closing DW-1-4-2's blind spot (1)) — an absolute path or a target written by different
-  tooling is reported as "unrecognized," never silently treated as agreement.
-- `bmad-switch --current` (and any BMAD write-skill's own preflight) exits non-zero on drift,
-  not just stderr text at exit 0 — a scripted caller (or a parallel agent doing its own
-  `readlink -f` discipline today, per this repo's own auto-memory) gets a real signal instead of
-  having to parse warning text.
+- It compares the marker, both symlink targets, AND the caller's `expected_slug` in one pass,
+  closing DW-1-4-2's blind spot (2): a home whose marker and symlinks agree with EACH OTHER but
+  not with the requested slug is now a drift, not a silent pass.
 - The check is cheap enough (three file reads, no subprocess) to run before every write-skill
   invocation without meaningfully slowing anything down — closing the actual gap the 2026-07-25
   incident exposed: the switch is a mutex nobody holds, and today's mitigation is "the agents
@@ -2886,9 +2777,6 @@ remembers to run `--current` by hand.
 
 Substantial prior art already exists and this Dream does not start from zero:
 
-- **2026-07-14**: `scripts/bmad-switch` was fixed to write the marker LAST, after symlinks
-  re-point successfully, so a failed re-point can no longer leave the marker disagreeing with the
-  links (the 10h pyforge-warden near-miss this fixed is `bmad-switch`'s own docstring history).
 - **Story 1.4** (`pyforge-marshal`, already shipped) ported this into `cli/init.py` as the
   `MRS-INIT-003` guard for loop-home provisioning — stricter than the repo-root script (hard
   exit, not just a warning), but scoped only to init-time, and only to internal marker/symlink
@@ -2899,10 +2787,6 @@ Substantial prior art already exists and this Dream does not start from zero:
 - **CLAUDE.md**'s standing rule ("PARALLEL AGENTS: never touch the switch — address projects by
   physical path... pass `BMAD_ACTIVE_PROJECT` per invocation") is today's operational workaround:
   agents are told to avoid the shared mutex rather than the mutex being made safe to share.
-- **The 2026-07-25 fan-out incident** (5 concurrent agents running `bmad-switch`, the shared
-  symlink observed moving `pyforge-doctor → pyforge-marshal → pyforge-mason → deckcraft` mid-run)
-  is the concrete evidence this class of bug is not hypothetical — it was caught only because
-  every agent independently ran `readlink -f` and noticed.
 - Distant prior art: a sibling org's `bmad-workspace-integration` dream (`wf-dev-cli`'s
   `extensions/bmad.py`, 650 LOC) does a related but broader thing — automatic switch-on-workspace-open
   plus checkpoint stash/restore plus scope.yml path-boundary enforcement. That dream's automatic-switch
@@ -2912,9 +2796,6 @@ Substantial prior art already exists and this Dream does not start from zero:
 
 ## Constraints
 
-- **One verification function, not two.** `scripts/bmad-switch` and Marshal's `cli/init.py` must
-  call the SAME logic, not maintain parallel copies that can drift from each other the way the
-  current two checks already have.
 - **Hard-fail, never a warning that can be ignored.** The whole point is replacing discipline
   ("the agents checked") with enforcement; a check that only prints to stderr at exit 0 does not
   close this gap, it just documents it more visibly.
@@ -2931,16 +2812,13 @@ Substantial prior art already exists and this Dream does not start from zero:
   "don't lose work on failure" concern for loop-driven stories.
 - **Not a general `scope.yml` path-boundary enforcer** for arbitrary file writes outside BMAD
   artifacts — this Dream is scoped to the marker/symlink/expected-slug triangle specifically.
-- **Not re-litigating whether Marshal should own `bmad-switch`'s source** — `spec-pyforge-marshal`
-  already states this ("Marshal owns the source of `scripts/bmad-switch`... Genesis owns their
-  delivery as COPIED·MANAGED artifacts"); this Dream operates inside that already-decided boundary.
 
 ## Kinships
 
 [[bmad-module-provisioning]] (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
 deferred-work ledger, found during Story 1.4's adversarial review) · [[genesis-installer]] (the
-delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own SPEC.md) ·
+delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
 [[scratch-worktree-lifecycle]] (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
@@ -2959,59 +2837,49 @@ kinship, not a merge)
   `pyforge-steward`'s own chained campaign (59.4→59.5→59.6, continuously live since ~06:24) held
   the shared marker + both symlinks on itself — no silent wrong-project write occurred, which is
   the guarantee this Dream shipped. `BMAD_ACTIVE_PROJECT=pyforge-marshal` was tried as a
-  workaround and had **zero effect**: read `_dispatch_scope_refusal`
-  (`cli/dispatch.py:278-302`) directly — the env var only catches the *opposite* contradiction
-  (env disagreeing with the dispatch target), and when it agrees with the target the code falls
-  straight through to the same `verify_scope(repo_root, slug)` physical read regardless. The gap
-  this exposes: **there is no sanctioned way to launch a single-story dispatch on station B while
-  station A's chain is continuously live**, other than waiting for a gap — even though the
-  dispatch's own detached worker doesn't need the shared marker at all once running (per its own
-  `--help` text: "launches ... with `BMAD_ACTIVE_PROJECT` per-invocation and physical artifact
-  paths"). Re-checked this session's own earlier apparent successes (marshal 46.6 launching while
-  steward 59.4 was live, ~06:42): those worked only because the marker happened to already sit on
-  the right project at that instant, most plausibly a residual left by that same station's own
-  immediately-preceding launch — a timing coincidence surviving because nobody's chain had
-  claimed the marker back yet, not a guaranteed capability this Dream (or Story 22.5's
-  cross-station allowance) actually promises. **Proposed direction, not yet specced:** since only
-  the *launch* step (not the detached worker) ever touches the shared marker, and only briefly,
-  `_dispatch_scope_refusal`'s call site could atomically flip-check-launch-restore instead of
-  refusing on mismatch — hold a short-lived advisory lock, flip marker + both symlinks to the
-  target slug, launch the detached worker (which is already self-sufficient via
-  `BMAD_ACTIVE_PROJECT` + physical paths per the existing design), then restore the prior marker
-  state immediately after handoff succeeds. This still never lets a *write* land in the wrong
-  project — the property this Dream actually guarantees — it just stops requiring the marker to
-  already, coincidentally, agree before a launch is even attempted. No CAP minted, no story
-  touched.
-  **Specced 2026-09-27 — no flip needed.** Read against the code, nothing the launch starts ever
-  reads the primary's marker: the session runs in its own fresh dispatch worktree (the marker and
-  both links are gitignored, so it has none) with `BMAD_ACTIVE_PROJECT` pinned, which BMAD's
-  resolver ranks above any marker, and every launcher read and write is a physical
-  `_bmad-output/projects/<slug>/` path. So the scope moves into the worktree — its own marker and
-  links, checked by the same `verify_scope`, as `marshal init` already does for a loop home —
-  and the shared marker is neither consulted nor flipped. A flip under a lock would repoint every
-  primary-checkout writer that does not take the lock (an interactive session, `bmad-switch`) for
-  the length of the launch: the wrong-project window this Dream exists to close. A contradicting
-  `BMAD_ACTIVE_PROJECT`, or a worktree whose own triangle names another project, still refuses
-  `MRS-DISP-041`. → CAP-273 / Epic 64 / Story 64.1
-- **2026-09-28 — Proposed: the switch script runs where it is documented to run.** Every document
-  names the bare form (`scripts/bmad-switch <slug>`, `scripts/bmad-switch --current`; AGENTS.md, the
-  pre-shell hook's `bmad-switch-unsafe` denial, 326 tracked Markdown files, none with an interpreter
-  prefix), and its shebang is `#!/usr/bin/env python3`. On this machine that is the system Python
-  3.12.3, and `--current` crashes: `_load_verify_scope` first imports `pyforge.marshal.scope`, which
-  the system interpreter does not have (`ModuleNotFoundError: No module named 'pyforge'`), then falls
-  back to the source tree and imports `scope.py`, whose `except OSError, UnicodeDecodeError:` (line 60)
-  is Python 3.14-only syntax — `ruff format` wrote it under the package's py314 target on 2026-09-20.
-  `--list` crashes the same way once a marker exists; the switch itself and `--clear` never load the
-  primitive and still run. Today the read verbs work only as
-  `pixi run -e pyforge-guild python scripts/bmad-switch …`, which no document says.
-  **What it looks like when real:** every documented form works on the primary checkout. When the
-  primitive will not load, the script runs itself once more under the Guild environment and returns
-  that run's exit code. When `pixi` is missing, it prints one line naming the interpreter it ran
-  under, what it needs and the exact command, and exits non-zero — never a traceback.
-  **Constraints:** `scope.py` stays the one primitive (no local copy, no 3.12 rewrite that the
-  formatter would undo); nothing prints before the re-run; a re-run never loops; the switch and
-  `--clear` are unchanged. Kinships: CAP-75..CAP-77 (the primitive and its hard fail, Stories 20.6 /
-  20.7), CAP-201 (the worktree-aware switch); owner `spec-pyforge-marshal`.
+  workaround and had **zero effect**: read `_dispatch_scope_refusal` (`cli/dispatch.py:278-302`)
+  directly — the env var only catches the *opposite* contradiction (env disagreeing with the
+  dispatch target), and when it agrees with the target the code falls straight through to the
+  same `verify_scope(repo_root, slug)` physical read regardless. The gap this exposes: **there is
+  no sanctioned way to launch a single-story dispatch on station B while station A's chain is
+  continuously live**, other than waiting for a gap — even though the dispatch's own detached
+  worker doesn't need the shared marker at all once running (per its own `--help` text: "launches
+  ... with `BMAD_ACTIVE_PROJECT` per-invocation and physical artifact paths"). Re-checked this
+  session's own earlier apparent successes (marshal 46.6 launching while steward 59.4 was live,
+  ~06:42): those worked only because the marker happened to already sit on the right project at
+  that instant, most plausibly a residual left by that same station's own immediately-preceding
+  launch — a timing coincidence surviving because nobody's chain had claimed the marker back yet,
+  not a guaranteed capability this Dream (or Story 22.5's cross-station allowance) actually
+  promises. **Proposed direction, not yet specced:** since only the *launch* step (not the
+  detached worker) ever touches the shared marker, and only briefly, `_dispatch_scope_refusal`'s
+  call site could atomically flip-check-launch-restore instead of refusing on mismatch — hold a
+  short-lived advisory lock, flip marker + both symlinks to the target slug, launch the detached
+  worker (which is already self-sufficient via `BMAD_ACTIVE_PROJECT` + physical paths per the
+  existing design), then restore the prior marker state immediately after handoff succeeds. This
+  still never lets a *write* land in the wrong project — the property this Dream actually
+  guarantees — it just stops requiring the marker to already, coincidentally, agree before a
+  launch is even attempted. No CAP minted, no story touched. **Specced 2026-09-27 — no flip
+  needed.** Read against the code, nothing the launch starts ever reads the primary's marker: the
+  session runs in its own fresh dispatch worktree (the marker and both links are gitignored, so
+  it has none) with `BMAD_ACTIVE_PROJECT` pinned, which BMAD's resolver ranks above any marker,
+  and every launcher read and write is a physical `_bmad-output/projects/<slug>/` path. So the
+  scope moves into the worktree — its own marker and links, checked by the same `verify_scope`,
+  as `marshal init` already does for a loop home — and the shared marker is neither consulted nor
+  flipped. A contradicting `BMAD_ACTIVE_PROJECT`, or a worktree whose own triangle names another
+  project, still refuses `MRS-DISP-041`. → CAP-273 / Epic 64 / Story 64.1
+- On this machine that is the system Python 3.12.3, and `--current` crashes: `_load_verify_scope` first
+  imports `pyforge.marshal.scope`, which the system interpreter does not have (`ModuleNotFoundError: No
+  module named 'pyforge'`), then falls back to the source tree and imports `scope.py`, whose `except
+  OSError, UnicodeDecodeError:` (line 60) is Python 3.14-only syntax — `ruff format` wrote it under the
+  package's py314 target on 2026-09-20. `--list` crashes the same way once a marker exists; the switch
+  itself and `--clear` never load the primitive and still run. **What it looks like when real:** every
+  documented form works on the primary checkout. When the primitive will not load, the script runs
+  itself once more under the Guild environment and returns that run's exit code. When `pixi` is
+  missing, it prints one line naming the interpreter it ran under, what it needs and the exact command,
+  and exits non-zero — never a traceback. **Constraints:** `scope.py` stays the one primitive (no local
+  copy, no 3.12 rewrite that the formatter would undo); nothing prints before the re-run; a re-run
+  never loops; the switch and `--clear` are unchanged. Kinships: CAP-75..CAP-77 (the primitive and its
+  hard fail, Stories 20.6 / 20.7), CAP-201 (the worktree-aware switch); owner `spec-pyforge-marshal`.
 
 ## 2026-09-16 — Dashboard velocity counts every story's real effort, not just bmad-loop-journaled ones (folded from dashboard-velocity-captures-hand-driven-work)
 
@@ -3023,13 +2891,7 @@ The factory console's velocity chart (`pyforge.doctor.sources.fleet_scan`'s `# -
 timing / velocity (derived from bmad-loop run journals) ----` section) shows "active
 agent-compute per story" — but only for stories that ran through `bmad-loop`, because it is
 literally "derived from every loop home's journals" (per-run session logs bmad-loop itself
-writes). A story implemented any other way — `bmad-dev-auto` hand-driven outside the loop
-(`bmad-quick-dev`, or the assistant orchestrating a sequence of `bmad-dev-auto` calls itself,
-as doctor's Epic 8 was on 2026-08-15), a manual `bmad-quick-dev` session, anything that isn't
-a bmad-loop run — leaves no journal, so it lands in the same "not measured" bucket as
-stories that predate loop instrumentation entirely, even though real effort/duration data
-exists for it (git commit timestamps, subagent session durations, or a story's own
-`baseline_revision`/`final_revision` spec-file fields).
+writes).
 
 The chart's own caption is honest about this ("18 of 41 stories measured; the rest predate
 loop instrumentation... deliberately absent rather than plotted"), but that caption's
@@ -3051,7 +2913,7 @@ different situations with the same symptom.
   a CURATED (non-derived) entry already exists (this is how Warden's/Atlas's own
   once-computed-then-preserved numbers survive re-runs today). What's missing is a
   CAPTURE step that populates that curated slot for a hand-driven story, not the storage.
-- Two candidate capture points, either or both: (a) `bmad-dev-auto`'s own HALT protocol
+- Two candidate capture points, either or both: (a) `bmad-agent-dev`'s own HALT protocol
   gains a lightweight timing stamp (it already writes `baseline_revision`/`final_revision`
   into the spec's frontmatter at exactly the right moments — adding a duration derived from
   those two commits' timestamps is a small, natural extension); (b) `generate.py` itself
@@ -3063,7 +2925,7 @@ different situations with the same symptom.
 ## What is real
 
 Nothing. Confirmed absent 2026-08-15: after doctor's Epic 8 landed (4 stories, hand-driven
-via `bmad-dev-auto`, real adversarial review and real landing PRs for every one), the
+via `bmad-agent-dev`, real adversarial review and real landing PRs for every one), the
 dashboard's velocity chart shows no bars for 8.1–8.4 — verified by reading
 `generate.py`'s own velocity-derivation code, which only walks bmad-loop journals.
 
@@ -3083,14 +2945,14 @@ dashboard's velocity chart shows no bars for 8.1–8.4 — verified by reading
 - Not retrofitting timing for stories with no spec file at all (truly pre-instrumentation,
   no revision fields to derive from) — those stay absent, correctly.
 - Not building a NEW orchestration path — this only affects how already-shipped work
-  (via `bmad-dev-auto`/`bmad-quick-dev`, whichever route a story actually took) gets
+  (via `bmad-agent-dev`/`bmad-agent-dev`, whichever route a story actually took) gets
   reflected in the console, not how it gets built.
 
 ## Kinships
 
 [[factory-console]] (the console this Dream extends — owner: marshal, realized, narrative
 absorbed into [[pyforge-marshal]]) · doctor's Epic 8 (2026-08-15, the concrete case that
-surfaced this gap — hand-driven via `bmad-dev-auto`, see the session's own project memory
+surfaced this gap — hand-driven via `bmad-agent-dev`, see the session's own project memory
 `project_session_close_2026-08-15_epic8_doctor` for the full worked example).
 
 ## Realization log
@@ -3110,11 +2972,11 @@ surfaced this gap — hand-driven via `bmad-dev-auto`, see the session's own pro
   `docs/dashboard/index.html` is a 14-line redirect stub. `scan_timing`'s only non-test caller is
   `_generate` at `:3591`, reachable only from a `main()` that returns 2 — **the derivation this Dream
   asked for exists and nothing reads it.** Seven meta-tests keep it green.
-  **OQ-4 closed as moot:** `bmad-build-auto`'s HALT does not gain a duration stamp — `marshal factory
+  **OQ-4 closed as moot:** `bmad-agent-dev`'s HALT does not gain a duration stamp — `marshal factory
   dispatch` journals per-session timing at source (four live `journal.jsonl` runs read). OQ1–OQ3 were
   answered in the shipped code. A destination decision is owed before steward Cutover 44.1 resolves
   `scripts/fleet_scan.py`. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — Durable runs — work survives the machine that made it (folded from durable-runs)
 
@@ -3299,7 +3161,7 @@ they land. The console is how a human governs *intent* without reading logs —
 and (in the persona ideal) the stage from which Herald proclaims.
 
 Nothing on the console is hand-maintained: sprint state derives from
-`sprint-status.yaml` locally and from `main`'s commit subjects in CI; Dream
+`tickets.toml` locally and from `main`'s commit subjects in CI; Dream
 state derives from `docs/dreams/*.md` frontmatter. If the repo moved, the
 console already knows.
 
@@ -3369,7 +3231,7 @@ mono/panel language).
   superseded Spec whose surface no longer describes them. A destination decision for both is owed to
   44.1 — and it is the same decision [[dashboard-velocity-captures-hand-driven-work]] needs for
   `scan_timing`'s orphaned CAP-1..3. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — A dead supervisor and a dead engine report identically — and only one of them needs help (folded from fleet-status-supervisor-fallback)
 
@@ -3415,15 +3277,9 @@ separate landing-pass reports in that one session.
 
 The immediate trigger is being closed operationally — the standing practice
 is now "always resume via `marshal factory resume`, never bare `bmad-loop
-resume`" — so this exact reproduction path should recur less. But the
-underlying blind spot is bigger than its trigger: a supervisor sidecar can go
-missing for any number of reasons independent of the engine's own health — a
-sidecar crash, `marshal factory spin --foreground`'s own escape hatch that
-never spawns one at all, a sidecar process that is killed and never
-restarted, or (per the docstring itself) a `supervisor_pid` that is simply
-never recovered. Every one of those hits the same first branch and collapses
-to the same word, `"unsupervised"`, whether or not there is anything actually
-wrong.
+resume`" — so this exact reproduction path should recur less. Every one of
+those hits the same first branch and collapses to the same word,
+`"unsupervised"`, whether or not there is anything actually wrong.
 
 `derive_home_state`'s own AD-5 promise is that every row is derived from
 journals and run state, never hand-assembled or silently guessed at — and
@@ -3671,10 +3527,10 @@ different dialect.
   `sources/marshal.py` (routes 1-3), `core/promotion.py` (three patterns), and the live recovery
   commits (`accc097e6a`, `5290c9bcd2`, `03d8fc8c86`) that each fail a different predicate.
 - **2026-08-14** — Specified:
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-landing-evidence-grammar/SPEC.md`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`
   (status: ready) carries the contract — CAP-1 the shared grammar artifact (home decided at story
   level within the doctor-never-imports-marshal boundary), CAP-2 doctor-side adoption, CAP-3
-  marshal-side adoption. Decomposed the same day into epics.md Epic 20 (Stories 20.8–20.10,
+  marshal-side adoption. Decomposed the same day into tickets.toml Epic 20 (Stories 20.8–20.10,
   FR-191).
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`,
@@ -3691,7 +3547,7 @@ different dialect.
   green and record the coverage number in the success signal — the green is real over the 190 stories
   that carry a run record; no coverage story is minted, because recovering run records for
   pre-dispatch-era stories is what this Dream's own non-goals forbid. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — The library catalog can't see a station's own build manifest (folded from library-catalog-manifest-sync)
 
@@ -3794,17 +3650,12 @@ stations whose undocumented run-deps this Dream closes).
   chain, gap-closure included). Finding made and fully investigated in
   [[pyforge-unifying-strategy]]'s Realization log ("Manifest-sync gap found"); this
   satellite Dream carries the fix itself so it lands as a scoped `pyforge-marshal` story
-  rather than a new CAP inside the Unifying mega-spec. Next act: `bmad-spec` derives
+  rather than a new CAP inside the Unifying mega-spec. Next act: `bmad-agent-po` derives
   `spec-library-catalog-manifest-sync` under `pyforge-marshal`.
-- **2026-09-12 (spec + process correction)** — `bmad-spec` derived `spec-library-catalog-manifest-sync`
-  (CAP-1, CAP-2; `status: ready`, zero open questions — every fact confirmed live before
-  authoring). CAP-1/CAP-2 were then hand-implemented directly from the Spec with **no Story
-  minted and no sprint-status ledger entry** — caught mid-turn by the operator. Reconciled
-  same-turn: Epic 36 (Stories 36.1, 36.2) minted in `pyforge-marshal/epics.md`; `sprint_plan.py
-  generate` + `sprint-ledger-sync` + `story-status-check` landed both `done` in the tracked
-  ledger. `AGENTS.md` § Dream-first workflow gained item 5 and `CLAUDE.md`'s Dream-first
-  paragraph gained a matching clause, both citing this incident, so a `ready` Spec is never
-  again treated as license to skip decomposition.
+- **2026-09-12 (spec + process correction)** — `bmad-agent-po` derived `spec-library-catalog-manifest-sync`
+  (CAP-1, CAP-2; `status: ready`, zero open questions — every fact confirmed live before authoring).
+  CAP-1/CAP-2 were then hand-implemented directly from the Spec with **no Story minted and no sprint-status
+  ledger entry** — caught mid-turn by the operator.
 - **2026-09-12 (realized)** — CAP-1 verified: seven libraries (the original six plus `filelock`,
   a CAP-1 scoping miss found and fixed the moment CAP-2's own scan went live — see Story 36.1's
   own note) mirrored into root `pixi.toml` and documented in the catalog; `llms-full-check`
@@ -3820,7 +3671,7 @@ stations whose undocumented run-deps this Dream closes).
 
 ## The Dream
 
-Every station's backlog already carries its own dependency graph — `epics.md`'s
+Every station's backlog already carries its own dependency graph — `tickets.toml`'s
 `Deps:` line on every story. Nobody reads that graph but a human (or an agent
 standing in for one), by hand, right before dispatching, every single time.
 `factory drain --mode drain_to_zero` walks the tracked `sprint-status-ledger.yaml`
@@ -3858,7 +3709,7 @@ story a strike it didn't earn.
 
 **Finding 1 — no dependency-derived ordering.** Asked to sequence `pyforge-atlas`'s
 18 remaining backlog stories (Epics 21–23), the only way to get it right was to
-open `epics.md`, read every `Deps:` line by hand, and topologically sort 18 nodes
+open `tickets.toml`, read every `Deps:` line by hand, and topologically sort 18 nodes
 myself — catching a real risk in the process: `23.9` depends on `22.1`, a
 cross-epic dependency `drain_to_zero`'s ledger-order walk has no way to know
 about. The already-running `drain_to_zero` (no `--stories`) had started on `21.7`
@@ -3897,7 +3748,7 @@ diff needs to be preserved before anything touches this worktree again."
 
 **A. Dependency-derived ordering, by default.**
 - `factory drain` (no `--stories`) parses each backlog story's `Deps:` line from
-  the tracked `epics.md` (or an equivalent structured source, if `Deps:` moves to
+  the tracked `tickets.toml` (or an equivalent structured source, if `Deps:` moves to
   frontmatter/YAML — see Gates) and computes a topological order before
   dispatching, instead of walking `sprint-status-ledger.yaml` raw order.
 - Cross-epic dependencies (`23.9` → `22.1`, in this incident) are honored the same
@@ -3944,7 +3795,7 @@ diff needs to be preserved before anything touches this worktree again."
   redispatched should still be a visible, journaled event — the ask is a
   sanctioned path, not a hidden one.
 - Does not invent a second graph/ordering engine — if `Deps:` parsing already
-  exists anywhere in the codebase (`bmad-sprint-planning`'s readiness gate, or
+  exists anywhere in the codebase (`bmad-agent-po`'s readiness gate, or
   the planning-graph work in Epic 28/Story 28.9), this dream extends that, it
   doesn't duplicate it.
 
@@ -3958,11 +3809,6 @@ diff needs to be preserved before anything touches this worktree again."
 - **2026-08-31** — Seeded from a live dispatch-ordering/retry incident and folded into
   `spec-marshal-token-economy` as CAP-14..CAP-17 → marshal Epic 28 Stories 28.12–28.15
   (`5c947eebec`; that Spec's `sources` names this Dream).
-- **2026-09-01** — The addenda were contracted in `spec-marshal-drain-self-resolution`
-  (`e5e31c228d`: CAP-1..6 / Stories 28.18–28.23, the drain self-heal residue; `14ac9ed408`: CAP-7 /
-  Story 28.24, supervisor finalizes when the harness cannot run shell), with
-  [`marshal-drain-self-resolution.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-drain-self-resolution.md>) archived in place as a
-  pointer. `spec-marshal-verify-fail-terminalization` (status `ready`) also references this Dream.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`,
   verified in effect.** This Dream is contracted across three Specs and needs no fourth; read the
@@ -3982,7 +3828,7 @@ diff needs to be preserved before anything touches this worktree again."
   non-waivable refuse"*), which is now false against `core/policy.py:609`. And C composes with Story
   28.16 into a no-op for within-station fan-out: two same-station stories share an auto-derived
   surface by construction, so the pairwise wave test refuses (marshal **Story 33.8**). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — A GitHub PR-merge branch from one project never masquerades as a same-numbered story in another (folded from marshal-land-cross-project-story-key-collision)
 
@@ -4020,7 +3866,7 @@ Reproduced directly against `promotion.merged_story_keys` with
 returned `4.2` as an "already landed" mason key, plus several other
 clearly-bogus mason keys (`4.5`–`4.10`, `5.2`–`5.6`, `6.1`–`6.5` — several
 of which don't correspond to any real mason story in mason's own
-`epics.md`) and one nonsensical `2026.8`.
+`tickets.toml`) and one nonsensical `2026.8`.
 
 Traced each to its exact source commit:
 
@@ -4168,7 +4014,7 @@ GitHub PR merge again.
   byte-identical in shape to a human's plain PR merge. Discovered
   2026-08-12 during [[pyforge-marshal]] Story 5.9's review pass: of the keys
   `merged_story_keys` finds outside the templated/native patterns, the
-  large majority are `marshal land` landings, not genuine `bmad-quick-dev`
+  large majority are `marshal land` landings, not genuine `bmad-agent-dev`
   sessions — every consumer of this classification (fleet-picture,
   `marshal status`, `dashboard-drift-check`, and 5.9's own
   `reconcile-completions`) currently mislabels them.
@@ -4180,7 +4026,7 @@ GitHub PR merge again.
   genuine quick-dev sessions automatically.
 - Not a prerequisite for 5.9, which ships today with the coarser
   `not-loop-native` label (git alone cannot currently tell `marshal land`
-  and `bmad-quick-dev` apart, so 5.9 reports the honest, joint fact).
+  and `bmad-agent-dev` apart, so 5.9 reports the honest, joint fact).
 
 ## Realization log
 
@@ -4196,15 +4042,14 @@ GitHub PR merge again.
 
 ## The Dream
 
-`factory dispatch` and `factory spin` both promise the same shape: launch a
-detached, unattended dev session and return promptly. Neither checks, before
-launching, that the environment it is about to hand a story to is actually
-correct. Four times in one recovery session (2026-09-10), that assumption was
-silently false, and every one of the four failed the same way — minutes into
-a run, with **zero diagnostic pointing back at the cause**. The operator had
-to trace each one by hand through `bmad-loop diagnose`, raw session logs, or
-an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
-`verdict: clean` right up until the story quietly produced nothing.
+Neither checks, before launching, that the environment it is about to hand a
+story to is actually correct. Four times in one recovery session
+(2026-09-10), that assumption was silently false, and every one of the four
+failed the same way — minutes into a run, with **zero diagnostic pointing
+back at the cause**. The operator had to trace each one by hand through
+`bmad-loop diagnose`, raw session logs, or an eyeballed YAML diff, because
+the tool itself reported `verdict: ok` or `verdict: clean` right up until the
+story quietly produced nothing.
 
 **What "environment" means here, concretely, and what went wrong with each:**
 
@@ -4221,33 +4066,23 @@ an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
    **Fixed 2026-09-10:** mirrored the override onto the remaining four
    stations' `marshal-policy.toml` (`fix/marshal-harness-preference-4-stations`).
 
-2. **The multiplexer binary itself.** `factory spin` needs `tmux` on `PATH` to
-   launch `bmad-loop run`'s session. After a host reset, `tmux` was gone
-   entirely — `bmad-loop mux` reported no available backend on this platform.
-   `factory spin` did not surface this: it launched, the supervisor attached,
-   and `bmad-loop`'s own engine decided there was nothing to do and completed
-   in under 20ms with "0 done, 0 deferred, 0 escalated" — a clean exit, not an
-   error. Every mason/scribe spin attempt looked identical to "no eligible
-   stories" from the caller's side. **Fixed 2026-09-10:** `tmux` added as a
+2. Every mason/scribe spin attempt looked identical to "no eligible stories"
+   from the caller's side. **Fixed 2026-09-10:** `tmux` added as a
    `pyforge-marshal` pixi dependency (linux-64/osx-arm64-scoped, conda-forge
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. **Two unsynced views of the same fact.** `factory dispatch`/`bmad-build-auto`
-   read the tracked `sprint-status-ledger.yaml` directly. `factory
-   spin`/`bmad-loop` read a separate, gitignored Tier-3
-   `implementation-artifacts/sprint-status.yaml`. Nothing kept them in sync
-   except `bmad-sprint-planning`'s own one-shot `generate` (epics.md →
-   Tier-3, run once, never re-run automatically) and `sprint-ledger-sync`
-   (Tier-3 → tracked ledger, "run it when a story lands," also never
-   automatic). A station's Tier-3 copy sat stale for **four days**, missing
-   two whole epics, while spin reported "0 done" every run with nothing to
-   contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `epics.md` as a fourth checked step,
+3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
+   (tickets.toml → Tier-3, run once, never re-run automatically) and
+   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
+   also never automatic). A station's Tier-3 copy sat stale for **four days**,
+   missing two whole epics, while spin reported "0 done" every run with nothing
+   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
+   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
    independent of git state, and `factory <slug> preflight` compares the
    ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories
-   than dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
+   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -4263,28 +4098,16 @@ an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
    paths from "feed says `backlog`" to "feed says anything other than
    `done`," with `20-4`'s live regression as the reproduction case.
 
-5. **The operator's own fleet report trusted a stale verdict over a live
-   one.** `scripts/fleet_picture.py` reads `marshal status`'s per-station row,
-   which carries `dispatch_verification_verdict`/`dispatch_verification_
-   failed_gate` fields that persist until the NEXT `factory dispatch` run
-   overwrites them — they are not cleared when a different engine (`factory
-   spin`) starts running on the same station. Scribe's row still carried a
-   `refused` `MRS-GATE-007` verdict from a dispatch attempt on 2026-08-31
-   (10 days stale) when a brand-new, healthy `factory spin` session
-   (confirmed alive via `bmad-loop diagnose`, genuinely `dev-running`) was
-   labeled **STUCK** in both the station-state cell and the ATTENTION block
-   — the exact same pattern as findings 1-4: two pieces of state (a live
-   process fact and a recorded verdict) sitting in the same JSON row,
-   un-cross-checked. **Fixed 2026-09-10:** both call sites now require
-   `dispatch_phase is not None` (only ever set while dispatch is genuinely
-   the live engine) alongside the refused verdict before trusting it
-   (`fix/fleet-picture-stale-dispatch-verdict`). **Known gap, not yet
-   built:** the `station_state()` fix has direct unit coverage; the
-   ATTENTION-block site's own ~10-line `needs.append` branch inside
-   `main()` does not — it would need `subprocess.run` mocked the way
-   `test_fleet_picture_verification_staleness.py` already mocks
-   `marshal status`'s JSON output for a different ATTENTION probe in the
-   same file, rather than driving the real fleet's own ledger state.
+5. **Fixed 2026-09-10:** both call sites now require `dispatch_phase is not
+   None` (only ever set while dispatch is genuinely the live engine) alongside
+   the refused verdict before trusting it
+   (`fix/fleet-picture-stale-dispatch-verdict`). **Known gap, not yet built:**
+   the `station_state()` fix has direct unit coverage; the ATTENTION-block
+   site's own ~10-line `needs.append` branch inside `main()` does not — it
+   would need `subprocess.run` mocked the way
+   `test_fleet_picture_verification_staleness.py` already mocks `marshal
+   status`'s JSON output for a different ATTENTION probe in the same file,
+   rather than driving the real fleet's own ledger state.
 
 **The pattern underneath all five.** Every one of them is a silent-success
 failure mode: the tool's own reported verdict (`ok`, `clean`, `0 done`,
@@ -4330,7 +4153,7 @@ found in the same session and not yet decomposed into a story:
   (`promote_sprint_status.py`'s regression guard) is specced and mid-fix. The
   two resilience findings (no mid-session checkpoint, crashed-vs-failed
   indistinguishable to drain) are captured here, not yet decomposed into
-  marshal epics.md stories — next step.
+  marshal tickets.toml stories — next step.
 - **2026-09-10 (later, same session)** — `promote_sprint_status.py`'s
   regression guard fix landed
   (`fix/promote-sprint-status-done-strictly-senior`); the three resilience
@@ -4417,14 +4240,6 @@ in flight together, not an accident of timing.
 
 Related dreams already in flight:
 
-- [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>)
-  — ordering (28.12), sanctioned retry (28.13), scope automation (28.14/28.15).
-- [`marshal-single-story-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-single-story-dispatch.md>) — the
-  validated pattern; addendum already named "parallel when surfaces are disjoint"
-  as an open Spec question.
-- [`horizontal-run-concurrency.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/horizontal-run-concurrency.md>) — bmad-loop
-  `max_parallel` stub; **this Dream is factory-dispatch fan-out**, not in-loop
-  Phase 5.
 
 ## What this Dream asks for
 
@@ -4520,7 +4335,7 @@ each supervisor tick:
 - **2026-09-01** — Dream captured from live Epic 28 + atlas drain session: 22.5
   mutex, 22.2 git-fact zombies, 28.12 ordering gap, and operator ask for
   composer/cursor fan-out when deps and surfaces allow.
-- **2026-09-01** — `bmad-spec` → Story **28.16** +
+- **2026-09-01** — `bmad-agent-po` → Story **28.16** +
   `spec-marshal-parallel-dispatch-fanout/SPEC.md` (CAP-1 wave scheduler,
   CAP-2 narrowed conflict, CAP-3 journal, CAP-4 explicit cap default 1, CAP-5
   compose with 28.12). Status: `specified`.
@@ -4543,22 +4358,13 @@ each supervisor tick:
   **Story 33.8**, which also carries the second defect: within-station fan-out cannot form a wave at
   all until story specs declare their own `surface:` (CAP-16 auto-derivation vs the pairwise refusal
   at `core/dispatch_fleet.py:786`). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
-- **2026-09-10 (live incident — `factory spin` has no equivalent guard at all).** This Dream's own
-  `station_in_flight_conflict` protects `factory dispatch`; `factory spin` was never given the
-  same treatment. Reproduced live: two `marshal factory spin pyforge-mason` calls six seconds apart
-  (an operator error, not a deliberate fan-out) both launched cleanly — no refusal, no warning, two
-  live `bmad-loop run` processes and two live supervisors against the SAME loop home
-  (`~/.bmad-loops/pyforge-mason`) simultaneously. Caught only because the operator happened to `ps
-  aux` before either process reached a git-mutating step; the second was killed by hand. Unlike
-  dispatch's worktree-per-story isolation, spin's `bmad-loop run` operates directly on the loop
-  home's own single checkout on `loop/<slug>` — a genuine concurrent run there risks two sessions
-  writing the same working tree, not just wasted compute. **New finding, not yet decomposed into a
-  story:** `factory spin` needs the same station-in-flight check `factory dispatch` already has
-  (`cli/dispatch.py:935`) before its own `subprocess.Popen` launch in
-  `adapters/harness_bmadloop.py` — reusing the check, not re-deriving it, mirrors this Dream's own
-  CAP-2 "narrowed conflict, not a new one" precedent.
+- Caught only because the operator happened to `ps aux` before either process reached a
+  git-mutating step; the second was killed by hand. Unlike dispatch's worktree-per-story isolation,
+  spin's `bmad-loop run` operates directly on the loop home's own single checkout on `loop/<slug>`
+  — a genuine concurrent run there risks two sessions writing the same working tree, not just
+  wasted compute.
 
 ## 2026-09-16 — The operator stops re-pasting the status prompt — marshal watches its own runs (folded from marshal-run-watch)
 
@@ -4566,7 +4372,7 @@ each supervisor tick:
 
 ## The Dream
 
-Watching a live `bmad-loop` run or a `bmad-build-auto` dispatch today means an operator
+Watching a live `bmad-loop` run or a `bmad-agent-dev` dispatch today means an operator
 hand-driving a long, repeatable ritual through a chat session: run `bmad-loop status
 <run_id> --json`, run `bmad-loop list --json`, run `marshal status --project <slug>`,
 diff it against what was true five minutes ago, decide whether anything changed, and
@@ -4618,7 +4424,7 @@ in flight, which is most of the time this factory is running.
   logic does today, in real Python under `pyforge.marshal.cli`, next to `status`/
   `homes`/`check`.
 - **The stale-dispatch trap is gone.** `marshal watch` never conflates a live
-  `bmad-loop` run's per-story detail with an unrelated prior `bmad-build-auto`
+  `bmad-loop` run's per-story detail with an unrelated prior `bmad-agent-dev`
   dispatch record — it reads the right ground truth for whichever pattern is actually
   live, the way the skill already learned to.
 - **Delta and cadence are a library, not a memory.** The "what counts as changed"
@@ -4686,15 +4492,14 @@ in flight, which is most of the time this factory is running.
   reimplements, in prose, status/delta/pacing logic that belongs in marshal itself.
   Operator asked to promote it into marshal "across its planes" (CLI, unified
   grammar, MCP, persona, UI); per the always-on Dream-first rule this Dream is the
-  entry point, not a direct edit to `pyforge-marshal`'s source. Next act: `bmad-spec`
+  entry point, not a direct edit to `pyforge-marshal`'s source. Next act: `bmad-agent-po`
   derives the Spec under `pyforge-marshal`.
 - **2026-09-15** — Specified. `spec-marshal-run-watch` derived headless/express (the Dream was
   fully seeded; no open questions raised). Mints CAP-1 (the `marshal watch` CLI verb, pinned-run/
   station/fleet scope) and CAP-2 (the stale-`dispatch_*`-record trap closed) as the implementable
   round, plus CAP-3 (MCP tool), CAP-4 (persona menu entry) and CAP-5 (portal view) as named
   follow-ons for later stories in the same epic. Both self-validate passes (coherence,
-  preservation) passed clean. `status: ready`. Next act: decompose CAP-1+CAP-2 into a Story under
-  `pyforge-marshal/epics.md`.
+  preservation) passed clean. `status: ready`.
 
 ## 2026-09-16 — Single-story dispatch is a marshal verb, not a session's discipline (folded from marshal-single-story-dispatch)
 
@@ -4704,15 +4509,12 @@ in flight, which is most of the time this factory is running.
 
 The fastest story-landing pattern this factory has ever run is not a marshal
 capability — it is a ritual an interactive session performs by hand. One story
-per fresh, worktree-isolated `bmad-dev-auto` agent; wait for its *real*
+per fresh, worktree-isolated `bmad-agent-dev` agent; wait for its *real*
 completion; independently verify (run the tests, read the diff, invoke the
-live CLI); land through a PR; only then dispatch the next. On 2026-08-21 that
-ritual landed **22 stories across four stations in one session**, where the
-preceding `marshal factory spin` pass had stalled at roughly one story per
-station on per-run token budgets. The dream is that this pattern becomes a
-first-class marshal verb — `marshal factory dispatch <slug> <story>` (or a
-`marshal dev` family) — with the ritual's rigor supplied by machinery instead
-of by whichever session happens to remember it.
+live CLI); land through a PR; only then dispatch the next. The dream is that
+this pattern becomes a first-class marshal verb — `marshal factory dispatch
+<slug> <story>` (or a `marshal dev` family) — with the ritual's rigor supplied
+by machinery instead of by whichever session happens to remember it.
 
 The pattern's speed is not an accident; it is structural. It sidesteps the
 orchestrator layer where every documented bmad-loop failure lives: the
@@ -4748,17 +4550,12 @@ itself**:
 - **Hand-driven completions are already first-class in the ledger** — Story
   5.9 (FR-186, shipped) makes a story finished outside bmad-loop visible:
   `marshal deploy reconcile-completions` detects it from git and promotes the
-  ledger, recording the completion path as `bmad-quick-dev`, distinct from a
+  ledger, recording the completion path as `bmad-agent-dev`, distinct from a
   loop completion.
 - **Fleet visibility** — Epic 5 (shipped) + `fleet-picture` report per-station
   state; Epic 15 (backlog) mechanizes the surrounding rituals (loop-home
   refresh, ledger promotion at landing).
-- **The session-side protocol is documented** and validated at N=22:
-  one story per fresh `general-purpose` + worktree-isolated agent running
-  `bmad-dev-auto` with `BMAD_ACTIVE_PROJECT` passed per-invocation and
-  physical artifact paths (never `bmad-switch` from a parallel agent);
-  independent verification before every landing; `gh pr merge --merge`;
-  - story-spec promotion to tracked `planning-artifacts/specs/`; scoped
+  - story-spec promotion to tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`; scoped
   `sprint-ledger-sync` + `story-status-check` in the same commit.
 - **Fleet drain playbook (2026-08-22/23):** eight-station campaign documented in
   `spec-marshal-single-story-dispatch/fleet-drain-playbook.md` (marshal-owned companion);
@@ -4845,7 +4642,7 @@ per-station ordered-backlog reader CAP-7 alread
   **OQ-1** verb = `marshal factory dispatch`, no `marshal dev` family — now a cross-package constant
   (`pyforge-core/.../landing_evidence.py:50`), so renaming would break doctor's grammar; PRD Q-15
   inherits it. **OQ-2** launch = profile-driven, shipped as Story 22.8 — with a **new Constraint**
-  recorded: a dispatched session is never launched from a fork subagent (`bmad-build-auto`'s
+  recorded: a dispatched session is never launched from a fork subagent (`bmad-agent-dev`'s
   mandatory subagents break inside one); the profile mechanism does not enforce it. **OQ-3**
   (operator) the enforceable budget signal is wall-clock + idle-strand via the dispatch supervisor;
   token ceilings stay advisory until Epic 33's benchmark exists. **OQ-4** disjointness compares
@@ -4855,7 +4652,7 @@ per-station ordered-backlog reader CAP-7 alread
   **Consequence carried forward:** two supervisors now write run state, which is exactly why the
   CAP-17 publishing seam must be one publisher (`spec-marshal-token-economy` CAP-18, Story 33.4).
   Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 - **2026-09-11** — Addendum: CAP-3's bound verify command can miss the story's real surface
   when it crosses into a shared cross-station directory (`src/platform/`). Motivated by a live
@@ -4870,27 +4667,12 @@ per-station ordered-backlog reader CAP-7 alread
 
 ## The Dream
 
-`marshal status` (and everything built on it — `fleet-picture`'s per-station row, `dashboard-gen`'s
-in-flight card) reports a run's real state — `running`/`idle`/`stopped` — for the run's entire
-lifetime, even when the one-time poll `marshal factory spin` performs at launch to confirm
-bmad-loop's own self-minted `harness_run_id` times out. Today it does not: that poll's failure
-(`MRS-SPIN-004`) journals `"harness_run_id": null` into the run's launch OUTCOME entry
-**permanently**, and every later status read — including the one legitimate fallback that
-exists — re-derives from that same poisoned field and can never recover, even though the real
-run directory (`.bmad-loop/runs/<run_id>/state.json`) sits on disk, correctly updating, for the
-run's entire life.
 
 ## What is real
 
-Confirmed live, 2026-08-15, reproduced on a real spin (`marshal factory spin pyforge-doctor
---story 9.1`): the poll timeout fired (`MRS-SPIN-004`), the journal recorded
-`harness_run_id: null`, and `marshal status`/`fleet-picture` reported `pyforge-doctor` as
-`UNKNOWN`/"status unreadable" for the run's entire ~40-minute life — including while the run
-was demonstrably healthy (`ps` showed the process alive; `.bmad-loop/runs/<id>/state.json`
-showed `dev-running`, correct baseline, no crash) and after it finished successfully. A prior
-session (2026-08-13) recorded this same symptom as "resolved / no longer observed" — it was
-not; it simply did not reproduce that session, and nobody had root-caused it as a real,
-reproducing bug rather than a flake.
+A prior session (2026-08-13) recorded this same symptom as "resolved / no longer observed" —
+it was not; it simply did not reproduce that session, and nobody had root-caused it as a
+real, reproducing bug rather than a flake.
 
 **Root cause, traced to source** (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/`):
 
@@ -4960,11 +4742,11 @@ the same session).
   `_discover_harness_run_id_by_filesystem` (`cli/status.py:659`) is wired as the third fallback at
   `:918-921`; CAP-2's honest degradation is held at `:930-940`. Shipped by commit `e7039b9ee6`. The
   Spec, which carried **no `status:` line at all**, is set to `shipped`. Like its sibling Dream, no
-  `epics.md` story owns it — the fix landed outside the story ledger.
+  `tickets.toml` story owns it — the fix landed outside the story ledger.
   **Not to be confused with the surviving `pyforge-steward` `UNKNOWN`**, which
   `DW-STATUS-2026-09-08-1` traced to a different cause — a harness-native run marshal never launched
   — owned by Story 5.11 (FR-196, `backlog`). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — The templated merge-subject shape never masquerades as a same-numbered story from another project (folded from marshal-templated-merge-subject-cross-project-collision)
 
@@ -5004,7 +4786,7 @@ Confirmed live, 2026-09-11, while dispatching `pyforge-doctor` Epic 22
 (Stories 22.1–22.6) via `marshal factory dispatch --stories`. The dispatch
 campaign supervisor reported `story_merged_on_main: True, verdict:
 "completed"` for Stories 22.1, 22.2, and 22.4 within ~1 second of
-dispatch, before their real `bmad-build-auto` sessions had done any
+dispatch, before their real `bmad-agent-dev` sessions had done any
 meaningful work (`changed_paths: []`). Root-caused to `pyforge-marshal`
 having its OWN, unrelated Epic 22 (Stories 22.1 through at least 22.12),
 landed earlier the same session via marshal's own native
@@ -5022,7 +4804,7 @@ promotion.merged_story_keys(subjects, 'Merge {key} into main', 'pyforge-doctor')
 returns 129 keys, the large majority demonstrably NOT doctor's own —
 `22.11`, `22.12` (real marshal-only story numbers doctor has never had),
 plus entire runs of keys from other stations' epics that doctor's own
-`epics.md` does not contain: `23.1`–`23.9`, `28.1`–`28.31`, `39.4`,
+`tickets.toml` does not contain: `23.1`–`23.9`, `28.1`–`28.31`, `39.4`,
 `40.1`–`40.2`, `41.1`–`41.4`, `42.1`–`42.5`, `43.1`–`43.6`, `46.10`,
 `48.2`–`48.4`, `49.1`–`49.7`. The contamination is not a one-off — it is
 the general-case behavior of this parser for every station in this
@@ -5030,7 +4812,7 @@ repo's shared history whenever two stations' epics happen to number the
 same.
 
 The false "already merged" verdict did not always kill the real work
-underneath — 22.1/22.2/22.4's actual `bmad-build-auto` sessions kept
+underneath — 22.1/22.2/22.4's actual `bmad-agent-dev` sessions kept
 running independently and completed genuinely correct work despite the
 supervisor's premature wrong report — but Story 22.3's session was
 orphaned mid-task by the same false signal (process death with no clean
@@ -5050,7 +4832,7 @@ any caller of `merged_story_keys` inherits it.
   captured alongside the merge, or an equivalent scoping signal) confirms
   it belongs to `project_slug`.
 - Re-running the reproduction above against the fixed code returns only
-  keys doctor's own `epics.md` actually contains — no `22.11`/`22.12`, no
+  keys doctor's own `tickets.toml` actually contains — no `22.11`/`22.12`, no
   `23.x`/`28.x`/`39.x`–`49.x` bleed.
 - `marshal factory dispatch`/`factory drain` no longer reports a false
   `story_merged_on_main: True` for a story number another station has
@@ -5162,16 +4944,9 @@ Same stories landed. Same review fidelity. A fraction of the tokens.
 > none of it is switched on — so the **behaviour** this section describes is still the live
 > behaviour. See § Addendum (2026-09-09).*
 
-**Marshal's existing token posture is brakes, not diet.** Shipped: per-story /
-per-run weighted-token and wall-clock ceilings (E3.6, defaults 50M/500M
-weighted), the idle ladder (nudge → stop-retry → defer), prompt-cache TTL
-discipline (NFR-14, poll ≤60s, `cache_read_weight = 0.1`), difficulty-driven
-model tiering (FR-51, wired but rarely fed — see
-[`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>)), and single-story
-dispatch (E22). Nothing in the marshal package or the bmad-loop/bmad-build-auto
-chain compresses, indexes, or graph-serves context. The deferred-work ledger
-confirms it: token findings are all observability gaps (`DW-FU-3-6-6`
-mid-session ceiling blindness), never "context is too big".
+Nothing in the marshal package or the bmad-loop/bmad-agent-dev chain compresses, indexes, or graph-serves context. The
+deferred-work ledger confirms it: token findings are all observability gaps (`DW-FU-3-6-6` mid-session ceiling
+blindness), never "context is too big".
 
 **Where an iteration's tokens actually go** (fresh session per story):
 
@@ -5188,14 +4963,10 @@ mid-session ceiling blindness), never "context is too big".
 **The five instruments are already forged — none is wired in:**
 
 - **`recipes/headroom-ai/`** (0.32.1, Apache-2.0) — context-compression layer:
-  SmartCrusher/ContentRouter/CodeCompressor over tool outputs, logs, JSON,
-  diffs; 40–95% savings; **reversible** via the CCR store +
-  `headroom_retrieve`; ships as library, transparent proxy, MCP server, and
-  one-command agent wrap (`headroom wrap claude|copilot|cursor|…`). Critically,
-  its live-zone-only design compresses only the newest blocks and leaves the
-  provider cache hot zone untouched — it *cooperates* with NFR-14 instead of
-  fighting it. Commented-out in `pixi.toml` (blocked per
-  [`pixi-candidate-currency.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pixi-candidate-currency.md>)).
+  SmartCrusher/ContentRouter/CodeCompressor over tool outputs, logs, JSON, diffs; 40–95% savings; **reversible** via
+  the CCR store + `headroom_retrieve`; ships as library, transparent proxy, MCP server, and one-command agent wrap
+  (`headroom wrap claude|copilot|cursor|…`). Critically, its live-zone-only design compresses only the newest blocks
+  and leaves the provider cache hot zone untouched — it *cooperates* with NFR-14 instead of fighting it.
 - **`recipes/caveman/`** (2.4.0, MIT installer) — Claude Code skill cutting
   ~65% of **output** tokens (the heaviest-weighted kind) via ultra-compressed
   agent speech. This recipe ships only the MIT skill installer
@@ -5221,11 +4992,10 @@ skills' semantics — the story contract, gates, and review verdicts are never
 altered, only the encoding of what flows through.
 
 ```
-                    ┌─ Layer 4: graphifyy ── planning-artifacts as a queryable
                     │            graph: retrieve the 1.5k tokens a story needs,
-                    │            never load epics.md (65k) / prd.md (46k)
+                    │            never load tickets.toml (65k) / prd.md (46k)
                     │
-  bmad-build-auto ──┤─ Layer 3: cocoindex ── epic-context / project-context
+  bmad-agent-dev ──┤─ Layer 3: cocoindex ── epic-context / project-context
      (per story)    │            distills recomputed ONLY when sources change
                     │
                     ├─ Layer 2: codegraph ── structure questions answered from
@@ -5274,22 +5044,16 @@ altered, only the encoding of what flows through.
 - **2026-08-30** — Seeded already `specified` (`da458df364`): `spec-marshal-token-economy` `ready`,
   decomposed as marshal Epic 28 (28.1–28.9, backlog). Same-day addendum — the price sheet becomes an
   instrument (CAP-11/CAP-12 → Stories 28.10/28.11).
-- **2026-08-31** — Addendum: Layer 4 retrieval is only as good as the graph's freshness — landed as
-  CAP-13; the live dispatch-ordering incident added CAP-14..CAP-17 (Stories 28.12–28.15) through
-  [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>).
 - **2026-09-01** — Dispatch-autonomy hotfixes + Epic 28 artifact catch-up (`90c5a28bd6`).
-- **2026-09-09** — Code-level verification against `main`: Epic 28's machinery is real
-  and complete, and every layer is off — no `[context]` block is declared in any policy,
-  repo, project or rendered. Both of § *Gates and open questions*' gates closed against
-  the evidence: the measurement-first gate was bypassed (no benchmark artifact exists),
-  and the cross-engine question is answered in the negative (the block renders
-  identically on both adapters, but only dispatch/build-auto can act on the wire,
-  derived-context and planning-graph layers). Recorded as the addendum above, with the
-  `realized` guard learned from [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>).
-  Next: `bmad-correct-course` mints marshal Epic 33.
+- **2026-09-09** — Code-level verification against `main`: Epic 28's machinery is real and complete, and every layer
+  is off — no `[context]` block is declared in any policy, repo, project or rendered. Both of § *Gates and open
+  questions*' gates closed against the evidence: the measurement-first gate was bypassed (no benchmark artifact
+  exists), and the cross-engine question is answered in the negative (the block renders identically on both adapters,
+  but only dispatch/build-auto can act on the wire, derived-context and planning-graph layers). Next: `bmad-agent-po`
+  mints marshal Epic 33.
 - **2026-09-09 (later)** — § *What is real* glossed as the dated baseline (kept as record). The
   Unifying Strategy currency review
-  (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`)
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`)
   found the same built-but-inert shape on Unifying **CAP-17** (run state as a service): marshal has
   zero imports of `django_pyforge` and `marshal/cli/init.py` still reads `~/.bmad-loops`, so the
   supervisor never receives a bmad-loop run. The Hub's Track (`hub:CAP-3` on
@@ -5298,35 +5062,14 @@ altered, only the encoding of what flows through.
   should land them together, not as two writers. *(Citation corrected 2026-09-09 — the first
   draft of this line collapsed two Specs' CAP-3.)*
 
-- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **Epic 33 minted (10 stories)**
-  by `_bmad-output/projects/pyforge-marshal/planning-artifacts/change-history/sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
-  Status stays **`specified`** and does not move until Story 33.1's benchmark artifact reports a
-  measured saving on a real story — this Dream's own guard, learned from
-  [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>).
-  The epic in order: **33.1** measurement first — the on/off benchmark artifact with CAP-7's four
-  savings getters made real (`adapters/harness_bmadloop.py:1880-1898` returns `None` four times
-  today); **33.2** enable the layers on `factory dispatch` (`resolve_wire_wrap` folded); **33.3**
-  enable on `factory spin` (fold the repo defaults `cli/spin.py` never reads, `DW-FU-28-2-3`);
-  **33.4** **CAP-18 — one publisher**: run state *and* savings telemetry to
-  `django_pyforge.supervisor`, so `cli/init.py:331` and doctor's `sources/marshal.py:544` stop
-  reading `~/.bmad-loops` (this is Unifying **CAP-17** — qualified, because *this* Dream's CAP-17 is
-  `scope_violation_mode` — and the Hub's Track is **`hub:CAP-3`**; steward Story 49.8 is ledger
-  `blocked` on 33.4); **33.5** risk-tiered review wiring; **33.6** adaptive tiering fed on all eight
-  stations plus the floor-raise on dispatch; **33.7** the two Epic-20 watchdogs re-pointed off
-  `~/.bmad-loops`; **33.8** the first live fan-out wave with a real `dispatch.max_parallel` key;
-  **33.9** `verify_scope` at `factory dispatch`; **33.10** the derived CFE pin.
-  33.2 and everything after it depend on 33.1 — the measurement-first gate this Dream's § Gates named
-  and Epic 28 bypassed. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
-- **2026-09-09 (Story 33.3 shipped)** — Ruling: the loop-home launcher shim **succeeds** through
-  bmad-loop's ``adapters/profile.py`` seam. ``factory spin`` now folds
-  ``read_repo_policy_defaults()`` (closing ``DW-FU-28-2-3``), and when the wire layer is enabled it
-  writes a loop-home ``.bmad-loop/profiles/<adapter>.toml`` overlay that points ``binary`` at
-  headroom with ``launch_args = ["wrap", "<cli>", ...]`` (closing ``DW-FU-28-2`` for the claude-class
-  adapters that declare a marshal ``[wrapper]``). Spin is **not** declared a two-layer-only engine:
-  wire acts on spin the same way it acts on dispatch; derived-context and planning-graph remain
-  dispatch/build-auto-only. Cost-sensitive drain for those two layers still belongs on
-  ``factory dispatch``.
+- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **Epic 33 minted (10 stories)** by
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-change-proposal-2026-09-09-token-economy-enablement/sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
+  33.2 and everything after it depend on 33.1 — the measurement-first gate this Dream's § Gates named and Epic 28
+  bypassed. Batch:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
+- Spin is **not** declared a two-layer-only engine: wire acts on spin the same way it acts on
+  dispatch; derived-context and planning-graph remain dispatch/build-auto-only. Cost-sensitive drain
+  for those two layers still belongs on ``factory dispatch``.
 - **2026-09-24 — Proposed: the stale-blocker leftover — wire and structure-graph still off fleet-wide.**
   Story 28.32 (done, fleet rollout) deliberately rolled out only `derived-context`+`output` to all 8
   stations, leaving `wire`+`structure-graph` declared-off pending two named blockers — Story 28.31
@@ -5501,9 +5244,9 @@ today's advisory CI is why "merged green" and "actually green" can differ) ·
 
 ## The Dream
 
-A human can run `bmad-quick-dev` directly against any station's codebase, right
+A human can run `bmad-agent-dev` directly against any station's codebase, right
 now, with no Marshal involvement at all — it is a generic BMAD skill
-(`.claude/skills/bmad-quick-dev/`), documented in `pyforge-marshal`'s own
+(`.claude/skills/bmad-agent-dev/`), documented in `pyforge-marshal`'s own
 architecture doc as a parallel choice to the loop, not something the loop
 drives: `architecture-bmad-infra.md:1003`'s flow diagram shows the fork
 explicitly —
@@ -5512,14 +5255,14 @@ explicitly —
         ┌───────┴────────┐
         │ attended       │ unattended
         ▼                ▼
-4a. bmad-quick-dev   4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
-    / bmad-dev-story     in a loop home (~/.bmad-loops/<slug>), one worktree
+4a. bmad-agent-dev   4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
+    / bmad-agent-dev     in a loop home (~/.bmad-loops/<slug>), one worktree
                          + branch per story, squash-merged
 ```
 
 — two labelled, equally legitimate branches of the SAME step, never a
 Marshal-orchestrated choice. `architecture-bmad-infra.md:455` describes
-`bmad-quick-dev` as one of BMAD's four implementation skills ("implement any
+`bmad-agent-dev` as one of BMAD's four implementation skills ("implement any
 intent against existing conventions"); nothing in that description, or
 anywhere else `pyforge-marshal`'s own source was searched, treats it as
 something Marshal is aware of. A repo-wide grep of
@@ -5529,24 +5272,17 @@ something Marshal is aware of. A repo-wide grep of
 `source-tree-analysis.md`), never in `core/`, `cli/`, `adapters/`, or a
 schema.
 
-That absence is not cosmetic — it is a real hole in the ledger a run-loop
-story finishes into. `sprint-status-ledger.yaml`'s own header names the
-mechanism precisely: it is "the TRACKED twin of
-`implementation-artifacts/sprint-status.yaml`" promoted by
-`scripts/promote_sprint_status.py`, and that script's docstring is explicit
-about who writes the source of truth it promotes — "**bmad-loop** marks a
-story `done` at DEV completion" (`scripts/promote_sprint_status.py:24`). The
-`development_status:` map underneath (`sprint-status-ledger.yaml:17-`) is a
-flat `<story-key>: done | backlog` vocabulary with no third value and no
+The `development_status:` map underneath (`sprint-status-ledger.yaml:17-`) is
+a flat `<story-key>: done | backlog` vocabulary with no third value and no
 sibling field for *how* a story reached `done`. A story a human finishes by
-hand through `bmad-quick-dev` never touches this map at all — bmad-loop never
+hand through `bmad-agent-dev` never touches this map at all — bmad-loop never
 ran, so nothing ever calls the code path that flips its key to `done`. The
 work can be real, tested, merged to `main`, and durable, and the ledger will
 still show it as `backlog` forever, because the only thing that promotes a
 key out of `backlog` is a signal only the loop emits.
 
 The same gap repeats one layer up. `marshal status`'s fleet view
-(`core/status.py::derive_home_state`, Story 5.1, `epics.md:1131-1140`) derives
+(`core/status.py::derive_home_state`, Story 5.1, `tickets.toml:1131-1140`) derives
 "what is running?" from journals and run state — "never from a hand-maintained
 file" is the AD-5 promise the story's own acceptance criteria state
 verbatim. A quick-dev session against a station's codebase leaves no journal
@@ -5558,9 +5294,9 @@ the loop doing something," never "did the work get done."
 
 Epic 4's landing machinery — the one place `pyforge-marshal` already builds a
 durability guarantee around a *finished* story — makes the same assumption.
-Story 4.1's spec-promotion predicate (`epics.md:792-810`) promotes "every
+Story 4.1's spec-promotion predicate (`tickets.toml:792-810`) promotes "every
 merged story's spec... automatically and durably" the moment bmad-loop's own
-journal shows a merge; Story 4.6's reconciliation (`epics.md:893-912`) closes
+journal shows a merge; Story 4.6's reconciliation (`tickets.toml:893-912`) closes
 an open `intent` entry only against evidence bmad-loop itself produced (a
 commit sha, a worktree absence, a PR number tied to *its own* run). Neither
 story has any path for "a spec that was never in loop scratch to begin with,
@@ -5569,18 +5305,18 @@ if one exists at all — gets none of the promotion, durability, or
 reconciliation guarantees a loop-landed story gets by construction.
 
 This is a genuine gap, not a rediscovery: a repo-wide search of
-`pyforge-marshal`'s 120-story backlog (`epics.md`) for "quick-dev",
+`pyforge-marshal`'s 120-story backlog (`tickets.toml`) for "quick-dev",
 "mixed mode", "hand-implement", or any reconciliation language pointed at a
 non-loop completion path returns nothing. The one open question that brushes
 against it — PRD `Q-16`, "the route-versus-contain boundary, per `bmad-*`
 skill Marshal routes to" (`prd.md:961`) — is about whether Marshal should
 *invoke* a BMAD skill on an operator's behalf, a different question from this
-one: this Dream is not about Marshal calling `bmad-quick-dev`, it is about
+one: this Dream is not about Marshal calling `bmad-agent-dev`, it is about
 Marshal noticing, after the fact, that someone already did.
 
 ## What it looks like when real
 
-- An operator can hand-pick any backlog story and run `bmad-quick-dev`
+- An operator can hand-pick any backlog story and run `bmad-agent-dev`
   against it directly — today's workflow, unchanged — while that station's
   `bmad-loop` run sits between stories, or is actively mid-run on a
   **different** story, and Marshal's own tracked state stays coherent either
@@ -5591,7 +5327,7 @@ Marshal noticing, after the fact, that someone already did.
   reads `done`, not `backlog`, without an operator hand-editing a generated
   file.
 - The recorded fact distinguishes *how* the story reached `done` — via
-  `bmad-loop` or via `bmad-quick-dev` — so `marshal status` / the fleet
+  `bmad-loop` or via `bmad-agent-dev` — so `marshal status` / the fleet
   dashboard can show it, and nobody has to reconstruct the answer from commit
   archaeology (the exact failure mode `promote_sprint_status.py`'s own
   docstring already documents for a different reason — PR #132's squashed
@@ -5607,7 +5343,7 @@ Marshal noticing, after the fact, that someone already did.
 ## Constraints
 
 - **Not a routing change.** This Dream does not decide whether Marshal ever
-  *invokes* `bmad-quick-dev` on an operator's behalf — that is PRD `Q-16`'s
+  *invokes* `bmad-agent-dev` on an operator's behalf — that is PRD `Q-16`'s
   open question, untouched here. This is strictly about reconciling a
   completion that already happened outside Marshal's control back into
   Marshal's own tracked state.
@@ -5628,11 +5364,11 @@ Marshal noticing, after the fact, that someone already did.
 ## Realization log
 
 - **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven
-  unattended development is slower/costlier than a supervised `bmad-quick-dev`
+  unattended development is slower/costlier than a supervised `bmad-agent-dev`
   session, and what Marshal could do to let development mix modes. Confirmed
   via grep: zero references to `quick-dev`/`quick_dev` anywhere in
   `src/shared/packages/pyforge-marshal/` (only in planning prose). Confirmed
-  via `epics.md`: no existing FR/epic/story covers mixed-mode tracking.
+  via `tickets.toml`: no existing FR/epic/story covers mixed-mode tracking.
   Queued as a Dream rathe
 
 *(truncated in fold; original file remains archived)*
@@ -5665,10 +5401,10 @@ repo-wide.
 
 - **The sync loop** — `bmad-drift-check` (pins, counts, coverage
   completeness: *every project file must be classified*, baseline-vs-live
-  surface change) + reconciler skills (`bmad-document-project`,
-  `bmad-generate-project-context`, `bmad-correct-course`) + re-stamped
+  surface change) + reconciler skills (`bmad-project-context`,
+  `bmad-project-context`, `bmad-agent-po`) + re-stamped
   baselines. This Dream is that loop, applied to everything.
-- **The transformer** — `bmad-spec` distills brownfield code + docs into the
+- **The transformer** — `bmad-agent-po` distills brownfield code + docs into the
   five-field Spec with stable CAP-IDs and an append-only memlog; re-derives
   on update instead of hand-patching. Piloted on [[pyforge-herald|design-code-bridge]].
 - **The map** — 24 Dreams, no-straggler policy: every shipped surface already
@@ -5679,7 +5415,7 @@ repo-wide.
 
 ## The frontier
 
-- **Backfill waves** — brownfield-`bmad-spec` each realized Dream, smallest
+- **Backfill waves** — brownfield-`bmad-agent-po` each realized Dream, smallest
   first as the dogfood pilot ([[factory-console]]), PRD-scope only where the
   surface is a product (the CFE skill under [[packaging-factory]]).
 - **The surface map** — each backfilled spec declares the code paths it
@@ -5715,7 +5451,7 @@ framework-neutral) · [[pyforge-charter]].
   — `generate.py` is gone."* So the estate holds no *re-runnable* proof of this Dream's own central
   claim. The successor drill is named in the Unifying Dream (§ *What the Foundry becomes*) as
   foundry's own construction, rebuild-with-the-archive-as-oracle — **no new drill is owed in
-  local-recipes**. Batch: `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  local-recipes**. Batch: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-09-16 — A one-line doc fix and a cross-module rewrite get the identical review (folded from risk-tiered-review-depth)
 
@@ -5727,7 +5463,7 @@ Every station's `marshal-policy.toml` sets `gate_mode = "none"` for unattended
 operation, and its own comment is explicit about what that does and does not
 skip: "`gate_mode`: unattended (operator direction, 2026-07-26). This is the
 HUMAN approval gate ONLY — **the independent reviewer still runs on every
-story**" (e.g. `_bmad-output/projects/pyforge-marshal/planning-artifacts/
+story**" (e.g. `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
 marshal-policy.toml:26-28`, the same comment cloned into all nine loop
 homes). `core/policy.py`'s `DEFAULT_POLICY` backs that with two flat, global
 ceilings — `max_dev_attempts: 2`, `max_review_cycles: 3`
@@ -5736,7 +5472,7 @@ cross-cutting rewrite. There is no dial between "review runs" and "review
 skips": every story pays the same review cost, regardless of how mechanical
 or how consequential the change actually is. That flatness is a real
 contributor to why an unattended `bmad-loop` run is slower and costlier per
-story than a supervised `bmad-quick-dev` session — the loop cannot spend less
+story than a supervised `bmad-agent-dev` session — the loop cannot spend less
 on a change that is obviously low-risk, because nothing in the policy or the
 gate knows the difference.
 
@@ -5819,27 +5555,21 @@ mode for a class of stories, not just for the repo as a whole.
 
 ## Realization log
 
-- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven
-  unattended development is slower/costlier than a supervised `bmad-quick-dev`
-  session, and what could make unattended runs faster without weakening the
-  review guarantee. Confirmed via `epics.md`: no existing FR/epic/story ties
-  story risk to review depth or cycle count — `classify_doc_only_declaration`
-  (Story 2.4) is the only risk-classification precedent, and it feeds gate
-  pass/fail, never review scheduling. Read `DW-AD23-3`'s incident comment in
-  full before drafting the Constraints section, specifically so this Dream
-  cannot be read as license to shrink `max_followup_reviews` again. Queued as
-  a Dream rather than touched directly — `core/gate.py`, `core/policy.py`,
-  and `_bmad-output/policy-defaults.toml` were deliberately left untouched
-  pending the Spec/story chain. Companion pain, same investigation, separate
-  Dream (different subsystem, different epic):
-  [`quick-dev-reconciliation.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/quick-dev-reconciliation.md>).
+- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven unattended development is slower/costlier
+  than a supervised `bmad-agent-dev` session, and what could make unattended runs faster without weakening the review
+  guarantee. Confirmed via `tickets.toml`: no existing FR/epic/story ties story risk to review depth or cycle count —
+  `classify_doc_only_declaration` (Story 2.4) is the only risk-classification precedent, and it feeds gate pass/fail,
+  never review scheduling. Read `DW-AD23-3`'s incident comment in full before drafting the Constraints section,
+  specifically so this Dream cannot be read as license to shrink `max_followup_reviews` again. Queued as a Dream
+  rather than touched directly — `core/gate.py`, `core/policy.py`, and `_bmad-output/policy-defaults.toml` were
+  deliberately left untouched pending the Spec/story chain.
 - **2026-08-14** — Realized — Story 2.8 (FR-185) shipped `classify_review_tier`/`resolve_review_cycles` in `core/gate.py`. Status flipped and FR-185 backfilled into the PRD by the 2026-08-14 audit.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **STATUS REVERSED, `realized` →
   `specified`, under the realization gate.** Story 2.8 shipped the mechanism and only the mechanism:
   `classify_review_tier` (`core/gate.py:724`) and `resolve_review_cycles` (`:768`) have **zero
   callers anywhere outside `tests/unit/test_gate.py`**. There is no producer of `declared_low_risk`
-  (no CLI flag; no `low_risk`-shaped key in either `bmad-spec`'s or `bmad-build-auto`'s
+  (no CLI flag; no `low_risk`-shaped key in either `bmad-agent-po`'s or `bmad-agent-dev`'s
   `spec-template.md`), no `VcsPort` call computing `changed_files`, and nothing in `cli/gate.py`
   calls either functio
 
@@ -5885,7 +5615,7 @@ closed. This is the ninth, and on 2026-09-12 every finding behind it is still li
 | The front door already forbids scraping | `src/platform/tests/test_front_door_queries_supervisor.py:235` asserts no laptop state is read |
 | Four more home-dir readers sit outside both stories | steward `cli.py` and `upgrade.py`, scribe `promote.py`, doctor `sources/__init__.py` (story-status) |
 | The two stories block each other by design | steward `49-8` and marshal `33-4` both `blocked` in the tracked ledgers; 33.4 says "joint landing with 49.8", 49.8 says "until marshal's Track story exists" — it exists, nobody has dispatched the pair |
-| The contract's own verdict | Unifying `SPEC.md` CAP-17 `verified:` — "marshal loop homes still filesystem-backed; deployed egress-blocked proof unexercised" |
+| The contract's own verdict | Unifying the initiative ticket CAP-17 `verified:` — "marshal loop homes still filesystem-backed; deployed egress-blocked proof unexercised" |
 
 Every precondition the two stories name is already met: steward 49.1 (the verified column)
 is done, marshal 33.1 (the benchmark with real savings getters) is done and the five savings
@@ -6050,11 +5780,11 @@ code).
   closed with `surface-drift-exclude:` entries (a data-level, per-file fix, safe and
   already proven for two prior specs this same session); this Dream captures the
   root-cause fix so the same class of noise does not keep recurring as new narrow specs
-  get minted under existing kernel specs. Next act: `bmad-spec` derives the Spec under
+  get minted under existing kernel specs. Next act: `bmad-agent-po` derives the Spec under
   `pyforge-marshal`.
 - **2026-09-16** — `dreamt` → `realized` (fleet-inbox-disposition). Marshal Epic 42
   (Stories 42.1–42.2) shipped in PR #1378: overlap OR on a clean co-governor. Record:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-inbox-disposition-2026-09-16.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-inbox-disposition-2026-09-16.md`.
 
 ## 2026-09-16 — A drift gate nobody can clear, and a drift signal anyone can launder (folded from surface-drift-reconciliation)
 
@@ -6143,7 +5873,7 @@ a *visible, non-gating* signal — not silence.
   `spec-durable-runs`. The steward cluster is one Epic-2/3 delivery, i.e. a real
   surface change whose contract never moved — the detector is right about it.
 - The two `[ungoverned]` files are
-  `docs/governance/spec-pyforge-charter/{SPEC.md,.memlog.md}` — the Charter's own
+  `docs/governance/spec-pyforge-charter/{the initiative ticket,.memlog.md}` — the Charter's own
   spec sits outside every surface and every allowlist entry. The instrument that
   polices the chain does not cover the document that defines it.
 - The `[stale-allowlist]` entry is `pixi.toml`, which now matches nothing.
@@ -6220,15 +5950,14 @@ green gate immediately surfaced a hole none of them covered, twice in two days:
   returns **6 entries** — five informational `[drift-presumed]` (pyforge-mason ×3, pyforge-steward ×2)
   plus the green verdict *"every tracked file governed or allowlisted; no drift"*. Against this
   Dream's own opening measurement (61 findings, then 994 presumed) the instrument is clear and the
-  signal is trustworthy. Epic 13 (13.1–13.7) all `done`. Batch: `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  signal is trustworthy. Epic 13 (13.1–13.7) all `done`. Batch: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-11 — The review bot remembers the correction you gave two weeks ago (folded from marshal-recall-in-the-loop)
 
 *Folded 2026-10-11 under spec-one-chain-per-station CAP-11 (operator ruling 2026-10-11: "Fold into pyforge-marshal
-(Recommended)"). The body below is `docs/dreams/marshal-recall-in-the-loop.md`, verbatim, with its headings demoted one
-level; the file moved to `archive/docs/dreams/marshal-recall-in-the-loop.md`. Its Spec's four capabilities continue as
-`spec-pyforge-marshal` CAP-288..CAP-291 (← `spec-marshal-recall-in-the-loop` CAP-1..CAP-4), and its folder stays as a
-pointer. The wiring that makes them live is Story 93.1 (Realization log, 2026-10-11).*
+(Recommended)"). Its Spec's four capabilities continue as `spec-pyforge-marshal` CAP-288..CAP-291 (←
+`spec-marshal-recall-in-the-loop` CAP-1..CAP-4), and its folder stays as a pointer. The wiring that makes them live is
+Story 93.1 (Realization log, 2026-10-11).*
 
 ## The review bot remembers the correction you gave two weeks ago
 
@@ -6352,13 +6081,13 @@ ask their agent "trace how X works in this app".
    does conda-forge require builds from source (Gradle)?
 3. Is the osx-64/osx-arm64 native `node-pty` build covered by the recipe as
    written? So far it has only been verified on linux-64.
-- **2026-10-26 (every requirement derives from a capability) — Found:** five marshal requirements cited a Spec Constraint (FR-120, FR-121, FR-125, FR-126; FR-101 beside CAP-15), by the 2026-10-25 rulings for Story 106.1, while A-04, A-05, P-10 and L-01 already carried those Constraints unnamed; the pilot fold (`1e845b55fc`) left 124 Spec titles as `from spec-<old>`, 11 as one letter, 138 bullets as '(see absorbed Spec memlog)' and 280 cut at their first line; none of the 33 lettered NFR lines cites anything; and no harness run carried the rule the way Story 74.3 carries the flag mandate. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12; (a) FR-120 ← CAP-14, CAP-15). **For marshal:** the five arrows re-pointed (FR-121 adds CAP-12: `seed adopt` renders templates through `run_copy`); the four ADs name their Constraints; the Spec text restored by script from `1e845b55fc^` with 76 authored titles and one authored success recorded in the memlog for review; the rule carried as `persistent_facts` in `bmad-prd.toml` (new), `bmad-architecture.toml` (new) and `bmad-spec.toml`, and as the `fr-arrow` review lens in `bmad-build.toml`; the NFR backfill minted `backlog` as Story 108.2 (ruling (c)). Epic 108 / Story 108.1, built in the one-PR effort with the other seven stations; no marshal CAP minted.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** each file sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv`, nothing deleted and no text changed except the audit Spec's `status:` (`archived`, reason `superseded`); the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no `SPEC.md` change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
+- **2026-10-26 (every requirement derives from a capability) — Found:** five marshal requirements cited a Spec Constraint (FR-120, FR-121, FR-125, FR-126; FR-101 beside CAP-15), by the 2026-10-25 rulings for Story 106.1, while A-04, A-05, P-10 and L-01 already carried those Constraints unnamed; the pilot fold (`1e845b55fc`) left 124 Spec titles as `from spec-<old>`, 11 as one letter, 138 bullets as '(see absorbed Spec memlog)' and 280 cut at their first line; none of the 33 lettered NFR lines cites anything; and no harness run carried the rule the way Story 74.3 carries the flag mandate. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12; (a) FR-120 ← CAP-14, CAP-15). **For marshal:** the five arrows re-pointed (FR-121 adds CAP-12: `seed adopt` renders templates through `run_copy`); the four ADs name their Constraints; the Spec text restored by script from `1e845b55fc^` with 76 authored titles and one authored success recorded in the memlog for review; the rule carried as `persistent_facts` in `bmad-agent-pm.toml` (new), `bmad-agent-architect.toml` (new) and `bmad-agent-po.toml`, and as the `fr-arrow` review lens in `bmad-agent-dev.toml`; the NFR backfill minted `backlog` as Story 108.2 (ruling (c)). Epic 108 / Story 108.1, built in the one-PR effort with the other seven stations; no marshal CAP minted.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** each file sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv`, nothing deleted and no text changed except the audit Spec's `status:` (`archived`, reason `superseded`); the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no the initiative ticket change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
 - **2026-10-26 (every pre-rule runtime capability sits behind a kill switch) — Found:** the flag inventory (doctor Story 34.4, regenerated on the fixed join) reads 37 marshal capabilities minted before the rule date as reachable at runtime with no flag; the operator ruled on 2026-09-28 that every capability ships behind a flag, with one retrofit flag per capability defaulting ON (Q6), and no station had minted its retrofit. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended, R1–R8 — flag the unflagged runtime rows only, one key per CAP, an invariant's switch makes the dependent verb refuse, the 90-day clock stands and each station mints its retirement story now). **For marshal:** 37 keys `pyforge.marshal.<capability>` ON in dev, staging and production with their clocks from 2026-10-26, each read through `pyforge.core.flags` at its verb or behaviour site with one two-state test; a flag-off verb stays listed and refuses with the usage code 2 (Q3); no exit code changes. Epic 110 / Stories 110.1–110.37, built in the one-PR retrofit effort; Story 110.38 (the retirement, due 2027-01-24) minted backlog; no marshal CAP minted.
 
 ## 2026-10-26 — FR-51's model tiering is fully wired and never turned on (folded from adaptive-model-tiering)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/adaptive-model-tiering.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/adaptive-model-tiering.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## FR-51's model tiering is fully wired and never turned on
 
@@ -6375,31 +6104,29 @@ is not. Today Marshal cannot tell the two apart per story — every story
 pays the same review cost and gets the same dev capability, whether it is
 a one-line doc fix or a foundation story touching six modules.
 
-This is not a missing mechanism. FR-51 ("A story's declared difficulty
-selects the model tier without a between-batch config edit",
+This is not a missing mechanism. FR-51 ("A story's declared difficulty selects
+the model tier without a between-batch config edit",
 `prds/prd-pyforge-marshal-2026-07-25/prd.md:769-776`) shipped completely:
 `core/policy.py`'s `model_tier_map` field (`:272` default `{}`, `:480-498`
-`_valid_model_tier_map`'s validator — `Mapping[difficulty, Mapping[stage in
-{dev, review, triage}, model]]`) composes through the same four-layer
-precedence as every other policy key. `adapters/harness_bmadloop.py`'s
-`render_policy_toml` (`:373-461`) applies FR-51 tier-batching at `:450-459`:
-when a `difficulty` is given and present in the map, it writes
-`[adapter.<stage>].model` for each mapped stage. Story 6.1 (FR-48/FR-51/
-AD-19) closed what its own spec called "the final gap" — nothing resolved
-which difficulty a real story declared. `core/spec_difficulty.py` parses a
-story spec's `difficulty:` frontmatter; `cli/spin.py::_story_declared_difficulty`
-(`:420-474`) reads it per story, `_resolve_governing_difficulty` (`:477-533`)
-picks the one difficulty that governs a launch (the harness supports only
-run-level model selection, so a mixed batch is never split), and
-`_resolve_model_tiering` (`:536+`) resolves per-stage models and writes the
-tiered `policy.toml` before `bmad-loop run` is spawned. The whole chain is
-real, tested, and wired into `marshal factory spin`.
+`_valid_model_tier_map`'s validator — `Mapping[difficulty, Mapping[stage in {dev,
+review, triage}, model]]`) composes through the same four-layer precedence as
+every other policy key. `adapters/harness_bmadloop.py`'s `render_policy_toml`
+(`:373-461`) applies FR-51 tier-batching at `:450-459`: when a `difficulty` is
+given and present in the map, it writes `[adapter.<stage>].model` for each mapped
+stage. Story 6.1 (FR-48/FR-51/ AD-19) closed what its own spec called "the final
+gap" — nothing resolved which difficulty a real story declared.
+`core/spec_difficulty.py` parses a story spec's `difficulty:` frontmatter;
+`cli/spin.py::_story_declared_difficulty` (`:420-474`) reads it per story,
+`_resolve_governing_difficulty` (`:477-533`) picks the one difficulty that
+governs a launch (the harness supports only run-level model selection, so a mixed
+batch is never split), and `_resolve_model_tiering` (`:536+`) resolves per-stage
+models and writes the tiered `policy.toml` before `bmad-loop run` is spawned.
 
 And nothing has ever fed it. Confirmed by grep across every one of the 8
 loop-home projects: zero story specs anywhere declare a `difficulty:`
 value. Zero `marshal-policy.toml` files populate `model_tier_map` with a
 real entry — every one of the 8 carries the identical placeholder comment
-(`_bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml:16-23`):
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml:16-23`):
 *"`model_tier_map` — it maps DIFFICULTY CLASS to {stage: model} ... the
 vocabulary does not exist yet ... Populate when FR-51 tier-batching lands."*
 That comment was true when written and has been stale since Story 6.1
@@ -6433,7 +6160,7 @@ first.
   provable by diffing a rendered `policy.toml` with and without the
   declaration.
 - Some convention exists for a story to acquire a difficulty at all —
-  authored (a human or `bmad-create-story` names it against a stated
+  authored (a human or `bmad-agent-po` names it against a stated
   rubric) or derived (a heuristic over spec size / epic / prior attempt
   history, the same signals FR-14's budget advisory already reasons
   about). Which one is a downstream design decision, not settled here.
@@ -6465,22 +6192,15 @@ first.
 ### Realization log
 
 - **2026-08-11** — Captured during an investigation into why bmad-loop-driven
-  unattended runs cost more and move slower than a single supervised
-  `bmad-quick-dev` session, and what Marshal itself could do about it. Direct
-  read of `core/policy.py`, `adapters/harness_bmadloop.py`, `cli/spin.py`, and
-  `core/spec_difficulty.py` confirmed FR-51's full consumption chain (Story
-  6.1) is built, tested, and wired into `marshal factory spin` — the gap is
-  purely on the input side. Grep across every loop-home project's
-  `marshal-policy.toml` and every story spec under
-  `_bmad-output/projects/*/planning-artifacts/specs/*.md` returned zero real
-  `model_tier_map` entries and zero `difficulty:` declarations. The retry/
-  escalation half was confirmed absent in both Marshal's own code and the
-  vendored `bmad_loop==0.9.0` package
+  unattended runs cost more and move slower than a single supervised `bmad-agent-dev`
+  session, and what Marshal itself could do about it. The retry/ escalation half was
+  confirmed absent in both Marshal's own code and the vendored `bmad_loop==0.9.0`
+  package
   (`.pixi/envs/local-recipes/lib/python3.14/site-packages/bmad_loop/escalation.py:68`).
-  No existing FR, story, or `upstream-register.json` entry covers either gap.
-  Queued as a Dream rather than patched by hand — `core/policy.py`,
-  `adapters/harness_bmadloop.py`, and `cli/spin.py` were deliberately left
-  untouched pending the Spec/story chain.
+  No existing FR, story, or `upstream-register.json` entry covers either gap. Queued as
+  a Dream rather than patched by hand — `core/policy.py`,
+  `adapters/harness_bmadloop.py`, and `cli/spin.py` were deliberately left untouched
+  pending the Spec/story chain.
 - **2026-08-14** — Realized — decomposed 2026-08-11 as Stories 3.11 (FR-182) and 3.12 (FR-183), both shipped and ledger-done; `marshal-policy.toml` now carries real `model_tier_map` entries. Status flipped and FR-182/183 backfilled into the PRD by the 2026-08-14 dream-backlog chain audit. Residual is operational adoption: stories declaring `difficulty:`.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — Status kept `realized`; the
@@ -6498,7 +6218,7 @@ first.
   fires only in `run_resume`, while `cli/dispatch.py` and `core/dispatch.py` contain no floor-raise
   call at all. `marshal factory dispatch` has been the live engine since ~2026-08-22. Both halves are
   marshal **Story 33.6**. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 - **2026-09-16** — Folded into [[marshal-token-economy]] (operator-ruled token-savings
   consolidation) and archived in place. Prior status: `realized`. The Spec
   (`spec-adaptive-model-tiering`) stays live and remains the contract; the
@@ -6506,7 +6226,7 @@ first.
 
 ## 2026-10-26 — Agent portability — BMAD on any agent, never vendor-locked (folded from agent-portability)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/agent-portability.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/agent-portability.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded 2026-08-02 (dream consolidation).** This practice's concrete, buildable
 > decomposition already lives in [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) as
@@ -6562,7 +6282,7 @@ verified against the same oracle.
 
 ## 2026-10-26 — Agent tool surface — every craft reachable through one governed API (folded from agent-tool-surface)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/agent-tool-surface.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/agent-tool-surface.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Agent tool surface — the factory, callable
 
@@ -6726,11 +6446,11 @@ exposes — it carried this Dream as a single bullet until 2026-07-25) ·
   ungated, **routed cross-station to mason and atlas**; CAP-4's number is computed but published by
   no pixi task; and `.mcp.json` exists **nowhere** — not at the repo root, not in any of the eight
   loop homes, despite `cli/init.py:447 _render_mcp_json`. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — A backlog authored before the code existed is a plan for a different codebase (folded from artifact-chain-reconciliation)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/artifact-chain-reconciliation.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/artifact-chain-reconciliation.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A backlog authored before the code existed is a plan for a different codebase
 
@@ -6823,7 +6543,7 @@ to correct.
   claim with no citation is rejected in review.
 - **The audit's output is a traceability matrix, not prose**, landed in an
   existing artifact class (the gate report, via
-  `bmad-check-implementation-readiness`) — one row per claim:
+  `bmad-agent-po`) — one row per claim:
   *Claim (FR / story / AC) · Ledger status · Code reality (citation) · Verdict ·
   Action → owning skill*. A matrix cannot hide a half-audited epic the way a
   summary can; this is "emit the full contract or nothing" applied to auditing.
@@ -6832,9 +6552,9 @@ to correct.
   verdict — visible, non-gating, dispositioned by the operator.
 - **Done-claims are sampled, not trusted:** N stories per epic on every station
   — including the five that read complete — their ACs checked in code.
-- **Fixes land only through the owning skills:** `bmad-correct-course` for
-  epic/story surgery, `bmad-sprint-planning` → `sprint-ledger-sync` for the
-  ledger, `bmad-document-project` / `bmad-generate-project-context` for
+- **Fixes land only through the owning skills:** `bmad-agent-po` for
+  epic/story surgery, `bmad-agent-po` → `sprint-ledger-sync` for the
+  ledger, `bmad-project-context` / `bmad-project-context` for
   architecture and context re-grounding, `dashboard-gen` for the board. Every
   spec touched gets a memlog entry naming its paths, then a scoped stamp —
   never a stamp without the why.
@@ -6843,7 +6563,7 @@ to correct.
   artifacts' self-assessment before the diff.
 - **The five complete stations are closed out as a verified record:** Spec
   status advanced to `shipped` where earned, retro promises confirmed landed,
-  story-spec sets complete under `planning-artifacts/specs/`, board rows
+  story-spec sets complete under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, board rows
   accurate, baselines re-stamped.
 - **Decomposition extends only a reconciled chain.** The four queued chains run
   after their station's audit lands, with convergence checked before any new FR
@@ -6931,10 +6651,6 @@ the verification step is inserted, not the decisions reopened.
 - **Can a "complete" station lose the claim?** If Phase-2 sampling fails an AC
   on a shipped station: reopen the story, or record a coverage-debt row and
   leave the ledger? The answer sets precedent for what `done` means here.
-- **Where do the gate reports home?** Presumed: each station's own
-  `planning-artifacts/` under its existing gate-report class. INV-1 separately
-  requires this Dream's own Spec under
-  `pyforge-marshal/planning-artifacts/specs/spec-artifact-chain-reconciliation/`.
 - **One-shot campaign or standing practice?** If the audit proves cheap enough
   to repeat at every N-story boundary, it may want to become `type: practice` —
   deferred until the first pass prices it.
@@ -6952,19 +6668,17 @@ the verification step is inserted, not the decisions reopened.
   repo-validated blind parallel form. The queued decomposition-first ordering
   was deliberately inverted: verify the chain, then extend it.
 - **2026-08-10 (later)** — Specified. The three operator decisions landed
-  (marshal's 26: regenerate + verify + stamp; serial execution; steward →
-  mason → marshal), and mid-spec the operator elevated the completed stations
-  from "lighter close-out" to **first-class audit scope** — a critical part
-  and point of the audit, since three of the four queued decomposition chains
-  extend completed stations. Two further directions in the same session
-  widened the contract: the audit spans **all of PyForge** — all 61 Dreams,
-  all artifacts, all stages, all code (the non-station inventory is CAP-8) —
-  with completed stations queued after steward → mason → marshal; and
-  **rebuilding/correcting specs, code, decisions, and artifacts is
-  pre-authorized**, two-sided (stale artifact → rebuild from code; divergent
-  code → correct against contract), nothing silent. Spec:
-  `pyforge-marshal/planning-artifacts/specs/spec-artifact-chain-reconciliation/`
-  at `ready`, CAP-1..CAP-8, with the completed-station audit as CAP-3.
+  (marshal's 26: regenerate + verify + stamp; serial execution; steward → mason
+  → marshal), and mid-spec the operator elevated the completed stations from
+  "lighter close-out" to **first-class audit scope** — a critical part and point
+  of the audit, since three of the four queued decomposition chains extend
+  completed stations. Two further directions in the same session widened the
+  contract: the audit spans **all of PyForge** — all 61 Dreams, all artifacts,
+  all stages, all code (the non-station inventory is CAP-8) — with completed
+  stations queued after steward → mason → marshal; and **rebuilding/correcting
+  specs, code, decisions, and artifacts is pre-authorized**, two-sided (stale
+  artifact → rebuild from code; divergent code → correct against contract),
+  nothing silent.
 - **2026-08-10 (close)** — Realized. Phases 0–4 executed in one autonomous session
   (PRs #399–#406): 51 warns to zero by measurement, 68 backlog verdicts + 21+21+4
   done-claim samples all cited, 19 story-spec recoveries, 195 citation re-issues,
@@ -6977,7 +6691,7 @@ the verification step is inserted, not the decisions reopened.
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — Status kept `realized` (PRs
   #399–#406 merged); **both open questions closed.**
   **OQ-1 — complete-station demotion precedent:** when sampling fails an AC on a shipped station the
-  result is a **coverage-debt row** in `planning-artifacts/deferred-work-ledger.md` — **never a
+  result is a **coverage-debt row** in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` — **never a
   ledger reopen.** Reopening a `done` row re-arms the dispatch picker on a story whose code exists,
   which is the respawn trap auto-memory already records
   (`feedback_merged_story_with_backlog_ledger_row_respawns_forever`). The first occurrence never
@@ -6989,11 +6703,11 @@ the verification step is inserted, not the decisions reopened.
   estate now holds 131 Dream files and atlas alone carries 137 stories — outgrown ~2×.
   Housekeeping noted for doctor: this Spec's `DEFERRED_SPECS` entry is **inert** (`shipped` ∉
   `OPEN_SPEC_STATUSES`) and is deleted in doctor's own pass. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — Artifact console — the factory board, hosted as a chat artifact (folded from artifact-console)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/artifact-console.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/artifact-console.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Artifact console — the first attempt at making the factory legible
 
@@ -7023,12 +6737,10 @@ principle it violated: everything under a spec it can be rebuilt from).
 
 - **2026-07** — replaced by the GitHub Pages console at
   `https://rxm7706.github.io/local-recipes/`.
-- **2026-07-25** — **ARCHIVED (retired)** during the Dream-lifecycle
-  reconciliation; formerly a hardcoded console entry with no Dream file behind it.
 
 ## 2026-10-26 — PyForge's artifacts, patterns, and station code stay aligned to the installed BMAD era — 6.12 today, v7-ready tomorrow (folded from bmad-611-era-alignment)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-611-era-alignment.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/bmad-611-era-alignment.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## PyForge's artifacts, patterns, and station code stay aligned to the installed BMAD era
 
@@ -7055,21 +6767,14 @@ holds, guarded by tests, until the next era.
    `--force-skills`).
 2. **Marshal's seed template ships a retired name to every NEW station** —
    `seed/templates/files/dream-first-workflow.md.j2` says "`bmad-loop` /
-   `bmad-dev-auto`".
+   `bmad-agent-dev`".
 3. **6 station planning artifacts name retired skills** in dispatch-instruction
-   text: epics.md of warden/steward/atlas/doctor/marshal + marshal's PRD.md.
+   text: tickets.toml of warden/steward/atlas/doctor/marshal + marshal's PRD.md.
    Plus one reference in AGENTS.md and three auto-memory entries.
-4. **22 spec folders carry pre-6.11 memlog debt**: 14 have `SPEC.md` with no
+4. **22 spec folders carry pre-6.11 memlog debt**: 14 have the initiative ticket with no
    `.memlog.md` at all; 8 more have memlogs without frontmatter, which 6.11's
-   `memlog.py` refuses outright (hit live 4× during the upgrade landing —
-   hand-appends were the workaround). Any future `bmad-spec` update against
-   these folders fails or violates the derive discipline. All 8 stations affected.
-5. **Living factory docs lost their reconciler**: `bmad-document-project` /
-   `bmad-generate-project-context` are retired; `architecture-bmad-infra.md`
-   is a 6.10-era description of a now-6.11 infra (pre-render, pre-TOML, old
-   names; last re-grounded 2026-07-25), and the 8 per-station
-   `project-context.md` rulebooks — still consumed by build-auto's
-   persistent_facts, proven by the 2026-08-22 canary — have no regenerator.
+   `memlog.py` refuses outright (hit live 4× during the upgrade landing — hand-appends
+   were the workaround). All 8 stations affected.
 6. **Marshal's policy layer knows none of the bmad-loop 0.10/0.11 knobs**
    (`review.on_timeout`, `[review] on_status_contradiction`,
    `limits.dev_contract_nudge`, `[operator] enabled`,
@@ -7086,16 +6791,6 @@ holds, guarded by tests, until the next era.
 - **The only COMMITTED v7 breakage is the 20-shim removal** ("removal rides
   the v7 cut — never a 6.x minor"; shims are now opt-out on fresh installs,
   keep-by-default on updates, identified by `metadata.lifecycle: shim`).
-- **The v7 planning lane is the `bmad-ticket` tree** (`ticket-master` branch,
-  active through 2026-08-19): `.bmad-obeya/` work store, epic folders +
-  `ticket.md`, `KEY-n-slug.md` stories, status the only stored fact, derived
-  board/frontier verbs; `bmad-create-epics-and-stories` becomes a shim;
-  **`sprint-status.yaml` survives only for in-flight v6 stories**;
-  **`stories.yaml` is being removed** before this repo ever adopted it.
-- **The config.yaml→TOML cutover is probable-at-v7 but unscheduled** — nothing
-  on main moves it yet; when it lands, the multi-project planning-artifacts
-  symlink mechanism dies (soft landing available: the repo-custom six-layer
-  `resolve_config.py` already speaks TOML layers 5/6).
 - **bmad-loop already bridges the deferred-work contract**:
   `Engine._harvest_spec_deferrals` (since 0.9.1) harvests spec-frontmatter
   `deferred:` lists into the ledger its sweep reads — so the frontmatter gap
@@ -7103,7 +6798,7 @@ holds, guarded by tests, until the next era.
   whose deferred item needed a manual relay to doctor's DW ledger).
 - No v7 date, milestone, or migration doc exists; `next` is a 6.11.1 patch
   line; Paige's replacement, the "explain this system" capability, and
-  bmad-ux/WDS absorption all have zero implementation signal.
+  bmad-agent-ux-designer/WDS absorption all have zero implementation signal.
 
 #### The 6.12.0 era shift — verified 2026-09-05 (tagged tree + CHANGELOG + local diff, not the release page)
 
@@ -7112,15 +6807,11 @@ BMAD-METHOD **6.12.0** shipped 2026-09-03 (GitHub release 2026-09-04). The
 (`steward upgrade`, operator-gated) — but the era of record has moved, and
 the residue this Dream owns is already visible:
 
-1. **Shim roster: still 20, one seat swapped.** `bmad-checkpoint-preview` is
-   a new shim forwarding to the new `bmad-walkthrough` (`CK` → `WT`);
-   `bmad-generate-project-context` (a 6.11 shim) ships as neither a shim nor
-   a `removals.txt` entry, so an update leaves its 6.11 directory orphaned in
-   `.claude/skills/`. Shims are now **opt-in on fresh installs** (`--shims`);
-   existing installs keep them by default. CAP-1's guard list and the two
-   living docs naming `bmad-checkpoint-preview` (`architecture-bmad-infra.md`,
-   `development-guide.md`) are behind.
-2. **`persistent_facts` ships empty** (`bmad-build-auto/customize.toml`: the
+1. Shims are now **opt-in on fresh installs** (`--shims`); existing installs
+   keep them by default. CAP-1's guard list and the two living docs naming
+   `bmad-walkthrough` (`architecture-bmad-infra.md`, `development-guide.md`)
+   are behind.
+2. **`persistent_facts` ships empty** (`bmad-agent-dev/customize.toml`: the
    `file:**/project-context.md` glob is gone). The eight station
    `project-context.md` rulebooks — CAP-7's premise, "still consumed by
    build-auto" — lose their only runtime consumer. The 2026-09-05 upgrade
@@ -7140,16 +6831,10 @@ the residue this Dream owns is already visible:
 5. **`{diff_output}` → `{diff_file}`** in review-layer overrides: no
    `_bmad/custom/` override and no bmad-loop reference uses it — no action.
 6. **Build-auto spec-template drift fired** (a horizon-watch trigger): the
-   "Block If" tier is gone (two tiers, Always/Never), the review log records
-   a verdict + evidence per finding, and `followup_review_recommended` no
-   longer HALTs on `false`. The frontmatter keys our readers consume
-   (`status`, `deferred`, "blocking condition") are unchanged, and
-   `bmad-spec`'s template and `memlog.py` are byte-identical at 6.12 — marshal
-   `core/status.py`, `scripts/deferred_work_intake.py` and CAP-3 need nothing.
-7. **Not shipped in 6.12:** the bmad-ticket tree (no `ticket` / `.bmad-obeya`
-   path in the tag) and the config.yaml→TOML cutover (the installer still
-   generates `_bmad/{bmm,core}/config.yaml`; no cutover language in the
-   CHANGELOG). Both watches stay watches.
+   "Block If" tier is gone (two tiers, Always/Never), the review log records a
+   verdict + evidence per finding, and `followup_review_recommended` no longer
+   HALTs on `false`.
+7. Both watches stay watches.
 8. **bmad-loop 0.11.1** (2026-08-24) is installed; the repo copy of
    `bmad-loop-setup` is one line behind (`module_version: 0.11.0`) — CAP-2's
    recurrence. 0.11.1 adds no policy key (CAP-4 holds); it adds a git ≥ 2.34
@@ -7176,8 +6861,6 @@ the *post-upgrade alignment* half — kin, not overlap.
 - **No retired skill ID survives in live docs, templates, memory, or code** —
   and a regression guard (the 20-shim list as a meta-test) reds any
   reintroduction between now and the v7 cut.
-- **Every spec folder accepts a 6.11 `bmad-spec` update**: all memlogs carry
-  frontmatter; memlog-less folders got a genesis-baseline bootstrap.
 - **bmad-loop's repo skills match the installed package** after every
   bmad-loop bump (refresh is part of the upgrade verification gate's orbit).
 - **Marshal governs the full 0.10/0.11 policy surface** through the four-layer
@@ -7193,14 +6876,7 @@ the *post-upgrade alignment* half — kin, not overlap.
 
 ### What is real
 
-**The 6.11 round — all of it (marshal Epic 25, 7/7 done 2026-08-24).** The
-retired-ID guard (`test_no_retired_bmad_skill_ids.py`) reds a planted ID; the
-three bmad-loop skills were refreshed to 0.11.0; all 22 spec folders accept a
-6.11 `bmad-spec` update; the five 0.10/0.11 policy knobs flow through the
-AD-16 chain; `marshal status` / fleet-picture speak `awaiting-operator` /
-`preserve_ref` / `sweeps_refused` (PR #612); hand-driven deferrals reach the
-tracked ledger (PR #721); the living docs were re-grounded with marshal as
-the named owner (PR #722). DW-BL011-1/-2 closed with it.
+DW-BL011-1/-2 closed with it.
 
 **The 6.12 round — nothing yet.** Every item in § *The 6.12.0 era shift* is
 open: the guard still lists the 6.11 shim roster, the rulebooks still have
@@ -7209,9 +6885,6 @@ waits on the operator (steward Epic 14).
 
 ### Constraints
 
-- **Do not adopt what upstream is removing**: no `stories.yaml`, no folder+id
-  dispatch, no `{spec-folder}/stories/` migration — the epic-story path is the
-  surviving v6 route and v7's build-auto keeps it (V7-10).
 - **The AGENTS.md HOLD is lifted (2026-09-05).** The managed `bmad:context`
   block has been live since 2026-09-04 and 6.12's `adopt` intent is the
   rework this Dream waited out; `bmad-project-context audit` is the
@@ -7219,7 +6892,7 @@ waits on the operator (steward Epic 14).
   follow D1 — retire, with every consumer migrated first; never leave a file
   nothing loads.
 - **Watch, don't build, for the unscheduled**: the TOML cutover and the
-  bmad-ticket tree get named triggers (below), not code.
+  bmad-agent-po tree get named triggers (below), not code.
 - Retired-name sweeps annotate historical/narrative text with the new name
   rather than rewriting history (a shipped spec's story text may keep its
   original wording with a gloss).
@@ -7231,9 +6904,9 @@ waits on the operator (steward Epic 14).
 
 ### Non-goals
 
-- The **bmad-ticket tracking adapter** — its own future marshal Dream, trigger:
-  bmad-ticket lands in a tagged release (sprint feeds, ledgers, promote,
-  story-status, fleet-picture, dashboard all ride sprint-status.yaml and stay
+- The **bmad-agent-po tracking adapter** — its own future marshal Dream, trigger:
+  bmad-agent-po lands in a tagged release (sprint feeds, ledgers, promote,
+  story-status, fleet-picture, dashboard all ride tickets.toml and stay
   as-is until then).
 - The **TOML-cutover symlink migration** — steward Epic 14's watch (CAP-1 must
   flag the cutover release; the named consequence lands in that spec's
@@ -7242,10 +6915,6 @@ waits on the operator (steward Epic 14).
   alignment; the repo-custom `bmad_tea_playwright.py` generator stays.
 - Upgrading bmad-method/suite versions themselves (steward Epic 14) and
   detecting they're behind (doctor Epic 14 — both shipped or in chain).
-- Paige replacement, "explain this system" — zero upstream implementation
-  signal; nothing to align to. (The bmad-ux/WDS half resolved: 6.12's module
-  registry marks WDS deprecated, folded into `bmad-ux`, and the suite retired
-  it 2026-09-05 — see [[bmad-suite-channel-product]].)
 
 ### Kinships
 
@@ -7275,7 +6944,7 @@ the suite side of the same era shift; its roster moved 2026-09-05).
 
 ## 2026-10-26 — BMAD from inside Cursor's own chat — interactive routing, not just headless dispatch (folded from bmad-cursor-interactive-routing)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-cursor-interactive-routing.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/bmad-cursor-interactive-routing.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## BMAD from inside Cursor's own chat — interactive routing, not just headless dispatch
 
@@ -7286,9 +6955,9 @@ the suite side of the same era shift; its roster moved 2026-09-05).
 --model <m> <prompt>` (Story 22.8, FR-193, CAP-8), verified live 2026-08-27, and it is the fleet's
 *current active* `harness_preference` for both pyforge-marshal and pyforge-atlas today. Nobody has
 proven the other shape: a human sitting inside Cursor's own IDE chat panel, invoking a BMAD skill
-the way we invoke `bmad-build` inside Claude Code's chat right now, and getting the same
+the way we invoke `bmad-agent-dev` inside Claude Code's chat right now, and getting the same
 disciplined workflow back — skill discovery, the `render_skill.py` → `workflow.md` trigger, and
-(for `bmad-build-auto`) the mandatory context-free reviewer subagents (Blind Hunter, Edge Case
+(for `bmad-agent-dev`) the mandatory context-free reviewer subagents (Blind Hunter, Edge Case
 Hunter, verification-gap, intent-alignment) that this repo's own `workflow.md` HALTs
 `blocked`/`no subagents` without.
 
@@ -7302,21 +6971,16 @@ choice about workflow quality.
 - Every BMAD `SKILL.md` (`.claude/skills/bmad-*/SKILL.md`) is a two-line trigger: run
   `uv run _bmad/scripts/render_skill.py --project-root … --skill …`, then read and follow the
   printed `workflow.md`. The rendered workflow bodies themselves (grepped across
-  `_bmad/render/bmad-build*/`) contain zero references to Claude-Code tool names (`Task tool`,
+  `_bmad/render/bmad-agent-dev*/`) contain zero references to Claude-Code tool names (`Task tool`,
   `Agent tool`, `subagent_type`, `Skill tool`, `ScheduleWakeup`) — the prose is already
   agent-neutral ("Subagents, when the capability is available…").
-- `bmad-build-auto`'s `workflow.md` / `step-04-review.md` are not neutral about the *capability*,
+- `bmad-agent-dev`'s `workflow.md` / `step-04-review.md` are not neutral about the *capability*,
   only the *vendor*: "Using subagents when instructed is mandatory. If you cannot, HALT with status
   `blocked` and blocking condition `no subagents`." Each reviewer (Blind Hunter, Edge Case Hunter,
   verification-gap, intent-alignment) is launched as "a context-free subagent."
-- The headless path already proves the capability works *through `cursor-agent`*:
-  `harness_preference = ["cursor"]` is the live setting in both
-  `pyforge-marshal/planning-artifacts/marshal-policy.toml` and pyforge-atlas's, with
-  `model_tier_map` routing dev to `composer-2.5-fast` and review to `composer-2.5`
-  (`data/harness_profiles/cursor.toml`, verified live 2026-08-27). That proves `cursor-agent -p
-  --trust` headless mode's subagent tool works — it does **not** prove Cursor's own interactive IDE
-  chat surface (the panel a human types into) exposes the same tool to the model running there. No
-  evidence either way was found in-repo.
+- That proves `cursor-agent -p --trust` headless mode's subagent tool works — it does **not** prove
+  Cursor's own interactive IDE chat surface (the panel a human types into) exposes the same tool to
+  the model running there. No evidence either way was found in-repo.
 - `AGENTS.md` names Cursor as a sanctioned framework and `.cursor/rules/specs.mdc` exists as the
   cross-tool Tier pointer, but there is exactly one `.cursor/rules/*.mdc` file in the repo — none
   per-skill. Cursor's nearest analog to Claude Code's description-matched `Skill` tool is an "Agent
@@ -7338,11 +7002,11 @@ choice about workflow quality.
   context-free subagent and get a synchronous result back in the same turn? A cheap probe modeled
   on the Blind Hunter prompt shape (fixed diff in, "launch a context-free subagent that reviews
   CONTENT" instruction, real output back) is enough to answer it either way.
-- If the probe succeeds: `.mdc` routing is the whole gap, and `bmad-build`/`bmad-build-auto` run
+- If the probe succeeds: `.mdc` routing is the whole gap, and `bmad-agent-dev`/`bmad-agent-dev` run
   inside Cursor's chat with full parity to Claude Code — no quality degradation.
 - If the probe fails: the workflow HALTs `blocked`/`no subagents` exactly as designed rather than
   silently skipping the review it depends on, and the honest fallback gets documented (e.g., route
-  `bmad-build-auto`'s review step through the already-verified headless `cursor-agent -p` dispatch
+  `bmad-agent-dev`'s review step through the already-verified headless `cursor-agent -p` dispatch
   as the "subagent," or restrict Cursor's interactive chat to skills that don't mandate one).
 - Team-memory (`.claude/memory/`) reachable from Cursor chat via whatever reference mechanism
   Cursor actually resolves at load time — verified, not assumed.
@@ -7367,8 +7031,8 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
 
 - Rebuilding or replacing the already-verified headless `cursor-agent` dispatch path (Story 22.8) —
   this Dream is additive to it, not a redo.
-- Day-one parity for all ~90 BMAD skills; the pilot only needs `bmad-build` (no subagent
-  requirement) and `bmad-build-auto` (has the requirement) to answer the real question.
+- Day-one parity for all ~90 BMAD skills; the pilot only needs `bmad-agent-dev` (no subagent
+  requirement) and `bmad-agent-dev` (has the requirement) to answer the real question.
 - Porting Claude Code's auto-memory harness feature itself; only confirming team-memory content is
   reachable in whatever form Cursor natively supports.
 
@@ -7376,8 +7040,6 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
 
 - [`pyforge-marshal.md`](pyforge-marshal.md) — CAP-6 / Epic 6, the realized headless-dispatch
   portability capability this Dream extends into the interactive surface.
-- [`agent-portability.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/agent-portability.md>) — archived/absorbed into pyforge-marshal; this
-  Dream is a fresh satellite for the one gap that absorption didn't cover.
 
 ### Realization log
 
@@ -7388,7 +7050,7 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
   narrower than first assumed: (1) a mechanical `.mdc` routing layer so Cursor's own interactive
   chat can trigger BMAD skills the way Claude Code's `Skill` tool does, and (2) an unverified
   empirical question — whether Cursor's interactive IDE chat surface (not the headless CLI) can
-  spawn a context-free subagent, which `bmad-build-auto`'s review step mandates. Next: run the live
+  spawn a context-free subagent, which `bmad-agent-dev`'s review step mandates. Next: run the live
   subagent probe from inside Cursor's chat before building any `.mdc` routing.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`dreamt` → `specified`.** All
@@ -7409,7 +7071,7 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
   session. The Spec stays registered in doctor's `DEFERRED_SPECS` (a `ready` Spec *is* in
   `OPEN_SPEC_STATUSES`, so the exemption is live) until the probe runs and decomposition begins.
   Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 - **2026-09-15 (CAP-1 probe)** — Ran from Cursor Agent interactive chat (not
   `cursor-agent -p`, not a tool-less Ask panel). The running model invoked the Task
@@ -7417,7 +7079,7 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
   back in-turn; (2) clean leak check, `PARENT_USER_QUERY=UNKNOWN`. **PASS.** The
   2026-09-09 "same-prompt fan-out only" prediction did not hold for Agent+Task.
   CAP-2 is committed (mechanical `.mdc` + pixi task + drift detector for
-  `bmad-build` / `bmad-build-auto`). CAP-3b remains the residual HALT on a no-Task
+  `bmad-agent-dev` / `bmad-agent-dev`). CAP-3b remains the residual HALT on a no-Task
   surface; CAP-3a stays a later empty follow-on. CAP-4 verified: `Read` of
   `.claude/memory/MEMORY.md` works; no `@path` inline import. Leaves
   `DEFERRED_SPECS`. Dispatch home: marshal Epic 45. Dream stays `specified` until
@@ -7431,7 +7093,7 @@ solved and live, and that the interactive-chat shape is a distinct, unverified s
 
 ## 2026-10-26 — A story's orchestrator-recorded baseline can never drift out from under its own worktree (folded from bmad-loop-baseline-drift)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-loop-baseline-drift.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/bmad-loop-baseline-drift.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A story's orchestrator-recorded baseline can never drift out from under its own worktree
 
@@ -7653,7 +7315,7 @@ recorded during the 2026-08-14 recovery of 8.1-9.5, 9.6, and — via the mason p
   (`pull`, no push; Discussions off); Gate (2) duplicate search → no match (adjacent #640 noted).
   Filed coordinated issue https://github.com/bmad-code-org/bmad-loop/issues/701 (baseline-drift +
   Story 10.1 intent-gap evidence). Registered in
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/upstream-register.json`
   (`baseline-commit-midflight-drift`). No edits to the installed `bmad_loop` package.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.**
@@ -7669,11 +7331,11 @@ recorded during the 2026-08-14 recovery of 8.1-9.5, 9.6, and — via the mason p
   the newest loop-home run in any of the eight homes is 2026-08-22. It exits 0 "OK" on an empty
   observation plane instead of reporting could-not-observe — a false green by the repo's own
   standard (`pixi.toml:1033`). Re-pointed by marshal **Story 33.7**. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — bmad-loop can't see a story's own documented dependency (folded from bmad-loop-forward-dependency-blindness)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-loop-forward-dependency-blindness.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/bmad-loop-forward-dependency-blindness.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## bmad-loop can't see a story's own documented dependency
 
@@ -7682,9 +7344,9 @@ recorded during the 2026-08-14 recovery of 8.1-9.5, 9.6, and — via the mason p
 `bmad-loop`'s picker (`next_actionable` in `bmad_loop/sprintstatus.py`, called
 from `engine.py`'s `_pick_next`) is a strict file-order scan within the current
 epic. It has no `depends_on` concept at all — confirmed directly against the
-installed library source. Every station's `epics.md` can document a real
+installed library source. Every station's `tickets.toml` can document a real
 per-story dependency via a `**Deps:** S-X.Y` field, but the engine only ever
-reads a story's status in `sprint-status.yaml` (`backlog` / `ready-for-dev` /
+reads a story's status in `tickets.toml` (`backlog` / `ready-for-dev` /
 `in-progress` / `review` / `done`). When a story's own documented dependency
 lives in a *later* epic than the story itself, the engine cannot tell — it
 will dispatch that story the moment its own epic's earlier stories clear, and
@@ -7692,7 +7354,7 @@ burn a real dev attempt (and up to `max_review_cycles` review passes) on work
 that structurally cannot complete yet.
 
 Found 2026-08-03 while setting Marshal up to run its backlog unattended.
-Marshal's own `epics.md` had *already* documented the dependency for two
+Marshal's own `tickets.toml` had *already* documented the dependency for two
 stories (2.3 → S-3.2, one with a full explanatory paragraph; 2.7 → S-4.1) —
 the information existed, it just never reached the one file the engine
 actually reads. A third forward-dependency (8.5 → S-10.2) turned up in the
@@ -7706,7 +7368,7 @@ dependency happens to live in a later epic.
 
 ### What it looks like when real
 
-- Every station's `epics.md`-family document has been swept for forward-epic
+- Every station's `tickets.toml`-family document has been swept for forward-epic
   `**Deps:**` references (a story naming a dependency in a later epic than its
   own).
 - Every finding has its story's status set to a non-actionable, non-standard
@@ -7723,14 +7385,14 @@ dependency happens to live in a later epic.
   so adding a new story with a forward dependency later, and forgetting to
   mark it, is caught in CI rather than discovered by a run burning compute on
   it.
-- Stations whose `epics.md` uses an older narrative format with no structured
+- Stations whose `tickets.toml` uses an older narrative format with no structured
   `**Deps:**` field (confirmed: `pyforge-warden`) are reported by the detector
   as **not determinable from this format**, never silently passed as clean —
   this repo's own fidelity-enforcement doctrine (never claim green you didn't
   measure) applies here exactly as it does everywhere else.
 - Flipping a `blocked` story back to `backlog` once its real dependency lands
   is a one-line edit, not a rediscovery — the PROJECT NOTES comment at the top
-  of each affected `sprint-status.yaml` names exactly which dependency to
+  of each affected `tickets.toml` names exactly which dependency to
   watch for.
 
 ### What is real
@@ -7743,7 +7405,7 @@ dependency happens to live in a later epic.
   library: `next_actionable(epic=2)` now correctly returns 2.4, skipping both
   Epic-2 findings. `2-3`/`2-7` shipped in PR #237; `8-5` applied the same
   session, not yet in a PR at the time this Dream was captured.
-- A full sweep of marshal's own two epics files (`epics.md`,
+- A full sweep of marshal's own two epics files (`tickets.toml`,
   `epics-genesis-installer.md`) confirmed these are the *only* three forward
   dependencies across all 12 epics / 86 stories — every other `**Deps:**`
   reference stays within-epic-or-earlier.
@@ -7753,7 +7415,7 @@ dependency happens to live in a later epic.
   under an alias-first heading `### Story A1 (2.1):`, not marshal's plain
   `### Story 2.1:` shape; mason's `epics-presenton-pixi-image.md` satellite:
   marshal's exact shape) and both are clean. The other five (doctor, herald,
-  mason's own main `epics.md`, scribe, steward, warden) use a narrative format
+  mason's own main `tickets.toml`, scribe, steward, warden) use a narrative format
   with marshal-shaped `### Story E.N:` headings but **no Deps field of any
   kind** — several of those documents even self-validate in their own closing
   prose that no forward dependency exists ("no story depends on a future
@@ -7775,9 +7437,9 @@ dependency happens to live in a later epic.
   live output: 2 stations measured (marshal, mason) clean, 6 unmeasured
   (atlas, doctor, herald, scribe, steward, warden), 0 findings, exit 0.
 - Two unrelated findings surfaced by the audit, out of this Dream's scope,
-  left for a separate decision: herald's live `planning-artifacts/epics.md`
+  left for a separate decision: herald's live `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml`
   describes a different, undocumented "deck bridge" effort than what the
-  tracked ledger actually drives — reading `epics.md` doesn't tell you what
+  tracked ledger actually drives — reading `tickets.toml` doesn't tell you what
   herald is building. Mason's `epics-presenton-pixi-image.md` satellite and
   doctor's newly-added Epic 4 are both absent from their tracked
   sprint-status ledgers (currency gaps, not correctness bugs).
@@ -7832,7 +7494,7 @@ dependency happens to live in a later epic.
 
 ## 2026-10-26 — Nobody has to hand-parse engine.pid to answer "is this run alive? (folded from bmad-loop-liveness-footgun)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-loop-liveness-footgun.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/bmad-loop-liveness-footgun.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Nobody has to hand-parse engine.pid to answer "is this run alive?"
 
@@ -7890,12 +7552,9 @@ built way to ask "is run X alive", and it's the one everyone actually reaches fo
   own refusal) only fires *after* a live engine already exists, and Marshal has no cheap way to check
   liveness itself first — "Liveness is not [fixed]: it requires probing `engine.pid`, which has no
   `HarnessPort` counterpart and no Marshal-side primitive."
-- **Empirically, today's dashboard/fleet-picture path never touches `engine.pid` at all** — `marshal
-  status` keys off the `pyforge.marshal.supervisor` sidecar `marshal factory spin` launches
-  alongside the engine, confirmed this session (a raw `bmad-loop run` invocation with no supervisor
-  read correctly as `UNSUPERVISED`, not a false `RUNNING`). So the footgun is purely an
-  operator-facing hand-diagnosis trap today, not something silently corrupting the dashboard — but
-  it's exactly the primitive spec-3-7 already flagged as missing for a real correctness gap.
+- So the footgun is purely an operator-facing hand-diagnosis trap today, not something silently
+  corrupting the dashboard — but it's exactly the primitive spec-3-7 already flagged as missing for
+  a real correctness gap.
 - **Installed version**: `bmad-loop 0.9.0` (`pixi.toml` pins `>=0.9.0`), source
   `https://github.com/bmad-code-org/bmad-loop`.
 
@@ -7928,14 +7587,10 @@ and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as 
 
 ### Realization log
 
-- **2026-08-15** — Dream captured. Surfaced during a PyForge fleet landing pass: a raw `bmad-loop
-  run` invocation (bypassing `marshal factory spin`) was correctly reported `UNSUPERVISED` by
-  `marshal status`/`fleet-picture` (no supervisor sidecar was ever started for it — not a detector
-  bug), but diagnosing *why* required manual `ps`/`tmux` checks because `engine.pid`'s two-token
-  format breaks the naive `ps -p $(cat engine.pid)` check operators reach for by habit. Traced to
-  `bmad-loop 0.9.0`'s `runs.py` (`read_named_pid_identity`/`engine_alive`/`engine_liveness`), found
-  the correct fix already exists as `bmad-loop status --json`, and found this exact gap already
-  named (but unaddressed) in pyforge-marshal's own `deferred-work.md` (spec-3-7).
+- **2026-08-15** — Dream captured. Traced to `bmad-loop 0.9.0`'s `runs.py`
+  (`read_named_pid_identity`/`engine_alive`/`engine_liveness`), found the correct fix already
+  exists as `bmad-loop status --json`, and found this exact gap already named (but unaddressed) in
+  pyforge-marshal's own `deferred-work.md` (spec-3-7).
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.**
   Epic 24 is 3/3 `done` and in effect: CAP-1 landed as `HarnessPort.engine_liveness`
@@ -7950,11 +7605,11 @@ and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as 
   `project_steward_unknown_landing_journal`). Spec stays `in-progress` (not `shipped`) because that
   answer is still unwired: Epic 24 explicitly excluded resume-preflight consumption
   (`spec-24-2-…md:18`). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — One fabricated commit, eight stations of debris (folded from bmad-output-hygiene)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-output-hygiene.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/bmad-output-hygiene.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## One fabricated commit, eight stations of debris
 
@@ -7963,7 +7618,7 @@ and-resume`'s `deferred-work.md` entry (names the missing liveness primitive as 
 `_bmad-output/projects/` holds every station's planning record — but a single bulk commit
 (`dad47c408a`, "chore: PyForge planning artifacts and test infrastructure — all 8 stations",
 2026-08-02) stamped generic, unreviewed template content across all 8 stations at once: dead
-test scaffolding that collects zero real tests, a hollow `sprint-status.yaml` claiming 0%
+test scaffolding that collects zero real tests, a hollow `tickets.toml` claiming 0%
 completion regardless of real shipped work, and — in places — a fabricated `test-architecture.md`
 or an unfilled `README.md` `[role]`/`[responsibilities]` placeholder. Remediation since then has
 been real but inconsistent: some stations got fixed same-day (a follow-up commit rewrote
@@ -7982,15 +7637,9 @@ consolidations (a handful found, distinct from the bulk-commit problem) is archi
 - No station's `_bmad-output/projects/<station>/` contains dead test scaffolding (a `tests/`
   tree with zero real `test_*.py` files, a `pytest.ini` pointing at a nonexistent path, or a
   `playwright.config.ts` configuring a web server the station doesn't have).
-- No station's `planning-artifacts/sprint-status.yaml` claims `0%`/`stories_complete: 0` while
-  its own `sprint-status-ledger.yaml` (or code) shows real shipped work — either it's deleted (the
-  `-ledger` twin is what dashboards/scripts actually read everywhere) or it's regenerated to match
-  reality.
 - Every station's `test-architecture.md` and root `README.md` describe what's actually there —
   Genesis's especially, since it currently asserts a `src/pyforge_genesis` package and an
   installer role that moved to Marshal in the 2026-07-28 split.
-- The handful of confirmed orphaned single files (below) are archived, mirroring the
-  `archive/_bmad-output/...` convention already used for today's satellite-chain moves.
 - `_bmad-output/PROJECTS.md`'s per-project `Dream:` pointers name the actual station-charter
   Dream file (`type: dream`), not a stale filename or a `type: practice` satellite.
 - The fleet dashboard (`pyforge.doctor.sources.fleet_scan --source sprint-status`) reports zero
@@ -8012,7 +7661,6 @@ moved — this section is the evidence base for the cleanup above, not yet acted
 | Artifact | Confirmed affected | Confirmed clean / already fixed | Notes |
 |---|---|---|---|
 | Dead test scaffolding (`tests/`, `pytest.ini`, `playwright.config.ts`) | atlas, doctor, marshal, warden, scribe, mason, steward (7) | herald, genesis (never generated for them) | Zero real tests anywhere in these trees; the real, wired suites all live at `src/shared/packages/pyforge-<station>/tests/`. Atlas's copy even configures a Vite dev server; Marshal's configures Playwright `e2e/web`/`e2e/pages` for a CLI-only product. |
-| Hollow `planning-artifacts/sprint-status.yaml` (0%, empty arrays) | confirmed identical stub in all 8 stations | — | Distinct from `sprint-status-ledger.yaml`, which is real, tracked, and what dashboards/scripts actually read. Doctor's copy was explicitly called "stale" in a same-day follow-up commit (`17a3154075`) but never removed. |
 | Fabricated `test-architecture.md` | originally atlas, warden, doctor, mason, scribe, steward | **fixed same-day** by commit `2957718d4c` (real, code-grounded content) for those 6; herald and marshal's were never fabricated in the first place | **Genesis is the one exception — never fixed.** Its `test-architecture.md` still opens "Genesis bootstraps the PyForge factory installer... initializing the complete factory stack from scratch," referencing a `src/pyforge_genesis` package that doesn't exist and directly contradicting Genesis's own current, correct, constitutive PRD/architecture ("ships no product"). |
 | Unfilled `README.md` (`[role]`/`[responsibilities]` placeholder) | marshal, herald, genesis confirmed; doctor has an equivalent unfilled placeholder | — | Same generic text across all three checked; likely fleet-wide, not individually verified for the remaining 5. |
 
@@ -8110,20 +7758,18 @@ was confirmed to be permanent-by-design record, not clutter — none were flagge
 - **2026-08-02** — Dream captured from a 5-agent research-only audit (report-only, zero files
   moved) run immediately after today's Atlas/Herald/Mason/Marshal PRD/brief/architecture/Spec
   consolidation, motivated by the user noticing the file landscape looked overgrown once that
-  consolidation was done. Findings above are the full evidence base; next step is `bmad-spec` (or
-  direct execution, if the fix is judged mechanical enough to skip a full spec) to turn Cluster 1
-  and Cluster 2 into actual archive/regeneration actions.
+  consolidation was done.
 - **2026-08-02** — Added the mason/herald stale-`Dream:`-pointer finding to Cluster 3 (report-only;
   user chose to fold it into this pending cleanup rather than fix `PROJECTS.md` immediately).
 - **2026-08-02** — Realized via `spec-bmad-output-hygiene` (branch `bmad-output-hygiene`), 9
   capabilities, all archival not deletion (user directive mid-execution). CAP-1: `tests/`,
   `pytest.ini`, `playwright.config.ts` archived from the 7 confirmed stations. CAP-2: the hollow
-  `sprint-status.yaml` stub archived from all 9. CAP-3: Genesis's `test-architecture.md`
+  `tickets.toml` stub archived from all 9. CAP-3: Genesis's `test-architecture.md`
   regenerated to state plainly there is nothing to test. CAP-4: the `[role]`/`[responsibilities]`
   placeholders turned out to live in each station's **project-root** `README.md` (8 of 9
-  stations, identical template — not `planning-artifacts/README.md` as this Dream's wording
+  stations, identical template — not `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` as this Dream's wording
   implied), also describing the CAP-1-archived scaffolding as live; all 8 fixed, plus the 6
-  generic (non-literal-placeholder) `planning-artifacts/README.md` stubs rewritten with real
+  generic (non-literal-placeholder) `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/README.md` stubs rewritten with real
   content. CAP-5: both orphaned files archived. CAP-6: `project-context.md` regenerated for
   Mason/Herald — live re-check found this Dream's own cited "real" counts (4/38, 4/17) had
   themselves gone stale (now 4/48, 4/27), and both files were fabricated beyond the count
@@ -8141,10 +7787,8 @@ was confirmed to be permanent-by-design record, not clutter — none were flagge
   stations out of date, missing artifacts, and a gap. Verified against `main` (pre-existing, not
   branch-introduced) and root-caused to Cluster 4 above — herald's brief/architecture directories
   are misnamed. CAP-10 added to `spec-bmad-output-hygiene` to fix it.
-- **2026-08-02** — CAP-10 shipped: herald's `briefs/`/`architecture/` directories renamed to the
-  `pyforge-herald` convention; `docs/dashboard/data.js` regenerated. Verified
-  `pyforge-herald` now reports `gaps: []` (was `['brief', 'arch']`); fleet no-gap count 8 → 9.
-  Dream re-closed (`specified` → `realized`).
+- Verified `pyforge-herald` now reports `gaps: []` (was `['brief', 'arch']`); fleet no-gap count
+  8 → 9. Dream re-closed (`specified` → `realized`).
 - **2026-08-02** — Reopened again (`realized` → `specified`): user reported every station reading
   "outdated." Root-caused to Cluster 5 (`_FEEDS` has no grace period). User chose to fix both the
   detector and the genuinely-stale artifacts. Also clarified separately: the deployed dashboard
@@ -8154,7 +7798,7 @@ was confirmed to be permanent-by-design record, not clutter — none were flagge
 - **2026-08-02** — CAP-11/CAP-12 shipped. CAP-11: `_currency()`'s `_FEEDS` check gained a 2-day
   grace period; fleet currency findings 16 → 7. CAP-12: read each stale pair's PRD
   `currency_review` note to tell structural bumps from real drift — scribe/steward/warden
-  (`prd`/`arch`) confirmed structural, re-stamped (and their downstream `epics.md`, to avoid
+  (`prd`/`arch`) confirmed structural, re-stamped (and their downstream `tickets.toml`, to avoid
   pushing the staleness further down the pipeline); doctor (`prd`/`arch`, real FR-10..13 content
   added) and mason (`arch`/`epics`, FR-1..46 vs PRD's `frCount: 50`) left unfixed and visible —
   genuine architecture-authoring gaps, out of scope for a hygiene spec; warden's `prd`/`gates`
@@ -8164,54 +7808,32 @@ was confirmed to be permanent-by-design record, not clutter — none were flagge
 - **2026-08-02** — User caught a CAP-12 scoping oversight: genesis was never checked (the sweep
   only covered the 8 non-constitutive stations), but it carries its own `prd`/`arch` pair and was
   stale too. Same structural-only pattern as scribe/steward/warden, confirmed via genesis's own
-  PRD `currency_review`; architecture.md and epics.md (both already state "nothing here" —
+  PRD `currency_review`; architecture.md and tickets.toml (both already state "nothing here" —
   constitutive, ships no product) re-stamped. Currency findings 4 → 3; doctor/mason/warden's 3
   genuine findings unchanged.
-
-## 2026-10-26 — A BMAD write can never land in the wrong project's artifacts, mechanically (folded from bmad-switch-scope-enforcement)
-
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/bmad-switch-scope-enforcement.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/bmad-switch-scope-enforcement.md`.*
 
 ## A BMAD write can never land in the wrong project's artifacts, mechanically
 
 ### The Dream
 
-Every BMAD skill that writes planning artifacts resolves through two gitignored
-compatibility symlinks (`_bmad-output/planning-artifacts`, `_bmad-output/implementation-artifacts`)
-that must agree with the `.active-project` marker and with whatever project the caller actually
-intended. Today that agreement is checked two different ways in two different places, and both
-checks stop short of the one guarantee that actually matters: that a write lands in the project
-the caller meant to write to.
+Today that agreement is checked two different ways in two different places, and both checks stop
+short of the one guarantee that actually matters: that a write lands in the project the caller
+meant to write to.
 
-`scripts/bmad-switch --current` (repo root) warns on marker/symlink disagreement, but the
-warning is advisory — it's stderr text, the exit code stays 0, and nothing calls it automatically
-before a write. Marshal's own ported copy (`cli/init.py`'s `MRS-INIT-003` check, provisioning a
-loop home) is stricter — it hard-fails a home's `marshal init` when the marker and symlinks
-disagree — but Story 1.4's own adversarial review found it checks the wrong pair: marker-vs-symlink
-internal agreement, never marker-vs-*the slug the caller actually asked for*. A home whose marker
-and symlinks consistently agree on the WRONG project — silently repurposed by some earlier `bmad-switch`
-call, a stale worktree, or (per the live 2026-07-25 fan-out incident) a second concurrent agent
-racing the same shared marker — sails through both checks clean and gets silently reconciled onto
-the new target with no warning it was ever pointed elsewhere. The dream is a single verification
-primitive, shared by the repo-root script and Marshal's ported copy, that checks the ONE thing
-that actually matters — "does this resolve to the slug I asked for, right now" — hard-fails loud
-when it doesn't, and gets called automatically at every write boundary instead of only when someone
-remembers to run `--current` by hand.
+Marshal's own ported copy (`cli/init.py`'s `MRS-INIT-003` check, provisioning a loop home) is stricter —
+it hard-fails a home's `marshal init` when the marker and symlinks disagree — but Story 1.4's own
+adversarial review found it checks the wrong pair: marker-vs-symlink internal agreement, never
+marker-vs-*the slug the caller actually asked for*. The dream is a single verification primitive, shared
+by the repo-root script and Marshal's ported copy, that checks the ONE thing that actually matters —
+"does this resolve to the slug I asked for, right now" — hard-fails loud when it doesn't, and gets
+called automatically at every write boundary instead of only when someone remembers to run `--current`
+by hand.
 
 ### What it looks like when real
 
-- One shared verification function — `verify_scope(root, expected_slug) -> None | ScopeDrift` —
-  used by both `scripts/bmad-switch` and Marshal's `cli/init.py`, replacing today's two divergent,
-  partial checks with one. It compares the marker, both symlink targets, AND the caller's
-  `expected_slug` in one pass, closing DW-1-4-2's blind spot (2): a home whose marker and symlinks
-  agree with EACH OTHER but not with the requested slug is now a drift, not a silent pass.
-- Symlink-target parsing recognizes more than the exact `projects/<slug>/planning-artifacts`
-  shape (closing DW-1-4-2's blind spot (1)) — an absolute path or a target written by different
-  tooling is reported as "unrecognized," never silently treated as agreement.
-- `bmad-switch --current` (and any BMAD write-skill's own preflight) exits non-zero on drift,
-  not just stderr text at exit 0 — a scripted caller (or a parallel agent doing its own
-  `readlink -f` discipline today, per this repo's own auto-memory) gets a real signal instead of
-  having to parse warning text.
+- It compares the marker, both symlink targets, AND the caller's `expected_slug` in one pass,
+  closing DW-1-4-2's blind spot (2): a home whose marker and symlinks agree with EACH OTHER but
+  not with the requested slug is now a drift, not a silent pass.
 - The check is cheap enough (three file reads, no subprocess) to run before every write-skill
   invocation without meaningfully slowing anything down — closing the actual gap the 2026-07-25
   incident exposed: the switch is a mutex nobody holds, and today's mitigation is "the agents
@@ -8221,9 +7843,6 @@ remembers to run `--current` by hand.
 
 Substantial prior art already exists and this Dream does not start from zero:
 
-- **2026-07-14**: `scripts/bmad-switch` was fixed to write the marker LAST, after symlinks
-  re-point successfully, so a failed re-point can no longer leave the marker disagreeing with the
-  links (the 10h pyforge-warden near-miss this fixed is `bmad-switch`'s own docstring history).
 - **Story 1.4** (`pyforge-marshal`, already shipped) ported this into `cli/init.py` as the
   `MRS-INIT-003` guard for loop-home provisioning — stricter than the repo-root script (hard
   exit, not just a warning), but scoped only to init-time, and only to internal marker/symlink
@@ -8234,10 +7853,6 @@ Substantial prior art already exists and this Dream does not start from zero:
 - **CLAUDE.md**'s standing rule ("PARALLEL AGENTS: never touch the switch — address projects by
   physical path... pass `BMAD_ACTIVE_PROJECT` per invocation") is today's operational workaround:
   agents are told to avoid the shared mutex rather than the mutex being made safe to share.
-- **The 2026-07-25 fan-out incident** (5 concurrent agents running `bmad-switch`, the shared
-  symlink observed moving `pyforge-doctor → pyforge-marshal → pyforge-mason → deckcraft` mid-run)
-  is the concrete evidence this class of bug is not hypothetical — it was caught only because
-  every agent independently ran `readlink -f` and noticed.
 - Distant prior art: a sibling org's `bmad-workspace-integration` dream (`wf-dev-cli`'s
   `extensions/bmad.py`, 650 LOC) does a related but broader thing — automatic switch-on-workspace-open
   plus checkpoint stash/restore plus scope.yml path-boundary enforcement. That dream's automatic-switch
@@ -8247,9 +7862,6 @@ Substantial prior art already exists and this Dream does not start from zero:
 
 ### Constraints
 
-- **One verification function, not two.** `scripts/bmad-switch` and Marshal's `cli/init.py` must
-  call the SAME logic, not maintain parallel copies that can drift from each other the way the
-  current two checks already have.
 - **Hard-fail, never a warning that can be ignored.** The whole point is replacing discipline
   ("the agents checked") with enforcement; a check that only prints to stderr at exit 0 does not
   close this gap, it just documents it more visibly.
@@ -8266,16 +7878,13 @@ Substantial prior art already exists and this Dream does not start from zero:
   "don't lose work on failure" concern for loop-driven stories.
 - **Not a general `scope.yml` path-boundary enforcer** for arbitrary file writes outside BMAD
   artifacts — this Dream is scoped to the marker/symlink/expected-slug triangle specifically.
-- **Not re-litigating whether Marshal should own `bmad-switch`'s source** — `spec-pyforge-marshal`
-  already states this ("Marshal owns the source of `scripts/bmad-switch`... Genesis owns their
-  delivery as COPIED·MANAGED artifacts"); this Dream operates inside that already-decided boundary.
 
 ### Kinships
 
 [[bmad-module-provisioning]] (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
 deferred-work ledger, found during Story 1.4's adversarial review) · [[genesis-installer]] (the
-delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own SPEC.md) ·
+delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
 [[scratch-worktree-lifecycle]] (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
@@ -8283,33 +7892,24 @@ kinship, not a merge)
 ### Realization log
 
 - **2026-08-14** — Dream captured. Surfaced while evaluating a sibling org's `bmad-workspace-integration`
-  dream as a PyForge candidate; investigation found the broader dream's automatic-switch and
-  checkpoint pieces lack local justification, but its core "verify before write" concern maps
-  directly onto an already-open, already-triaged gap in `pyforge-marshal`'s own deferred-work
-  ledger (DW-1-4-2, found during Story 1.4's adversarial review, explicitly awaiting "a product
-  decision"). Scoped down to just that gap. Owner assigned to `marshal` per `one-front-door.md`'s
-  own multi-project-wiring ownership survey and `spec-pyforge-marshal/SPEC.md`'s explicit
-  "Marshal owns the source of `scripts/bmad-switch`" statement — not Steward, despite most other
-  BMAD-infra Dreams in this repo defaulting there.
-- **2026-08-14** — Spec authored (spec-bmad-switch-scope-enforcement, pyforge-marshal) by the 2026-08-14 dream-backlog audit: one shared verify_scope primitive consumed by bmad-switch and cli/init.py, closing DW-1-4-2's product-decision hook.
+  dream as a PyForge candidate; investigation found the broader dream's automatic-switch and checkpoint
+  pieces lack local justification, but its core "verify before write" concern maps directly onto an
+  already-open, already-triaged gap in `pyforge-marshal`'s own deferred-work ledger (DW-1-4-2, found
+  during Story 1.4's adversarial review, explicitly awaiting "a product decision"). Scoped down to just
+  that gap.
 
-- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`.**
-  Stories 20.6/20.7 shipped one shared stdlib-only primitive (`pyforge/marshal/scope.py`) consumed by
-  exactly two hard-failing call sites — `scripts/bmad-switch:207-210,232-233` and
-  `pyforge/marshal/cli/init.py:247`. `DW-1-4-2` closed.
-  **The open question is answered by the operator:** no further BMAD write-skill gets the preflight
-  in local-recipes — `verify_scope` is wired at **`marshal factory dispatch`** instead (marshal
-  **Story 33.9**), and the skill-injection mechanism is deferred to the foundry cutover's 44.5
-  layout. Rationale: the remaining exposure is the parallel-agent case `CLAUDE.md` documents as a
-  HARD rule, and every parallel BMAD write enters through `factory dispatch`, which already stamps
-  `BMAD_ACTIVE_PROJECT` per invocation; the two gitignored compatibility symlinks this Dream guards
-  may not survive the cutover at all. Spec `ready` → `in-progress` (CAP-1/2 in effect, the third call
-  site unbuilt). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+- **The open question is answered by the operator:** no further BMAD write-skill gets the preflight in local-recipes —
+  `verify_scope` is wired at **`marshal factory dispatch`** instead (marshal **Story 33.9**), and the skill-injection
+  mechanism is deferred to the foundry cutover's 44.5 layout. Rationale: the remaining exposure is the parallel-agent
+  case `CLAUDE.md` documents as a HARD rule, and every parallel BMAD write enters through `factory dispatch`, which
+  already stamps `BMAD_ACTIVE_PROJECT` per invocation; the two gitignored compatibility symlinks this Dream guards may
+  not survive the cutover at all. Spec `ready` → `in-progress` (CAP-1/2 in effect, the third call site unbuilt).
+  Batch:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — The tier map names Cursor models Cursor can serve (folded from cursor-native-tier-map)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/cursor-native-tier-map.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/cursor-native-tier-map.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The tier map names Cursor models Cursor can serve
 
@@ -8352,23 +7952,21 @@ Dream.
 
 ## 2026-10-26 — The dashboard assumes slug == project directory — it isn't, and won't stay (folded from dashboard-project-path-derivation)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/dashboard-project-path-derivation.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/dashboard-project-path-derivation.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The dashboard assumes slug == project directory — it isn't, and won't stay
 
 ### The Dream
 
-`pyforge.doctor.sources.fleet_scan` and `index.html` build almost every link and
-`have`/`gaps` detection by string-gluing a roster slug straight onto
-`_bmad-output/projects/<slug>/planning-artifacts/...`. That held while every
-chain's slug matched a live project directory 1:1. It stopped holding the
-moment stations started absorbing satellite chains and dissolving outright:
+That held while every chain's slug matched a live project directory 1:1. It
+stopped holding the moment stations started absorbing satellite chains and
+dissolving outright:
 `presenton-pixi-image`/`wasm-analytics-stack`/`unity-data-stack` moved into a
-Smith's tree without a project dir of their own, `pyforge-genesis` was
-retired to `docs/governance/` with none left at all, and `genesis-installer`
-writes its epics inside `pyforge-marshal`. Each of these produced the same
-bug shape twice already (found 2026-08-02): a naive `have` check reads
-"nothing landed" for real, merged work, and the slug's link 404s.
+Smith's tree without a project dir of their own, `pyforge-genesis` was retired
+to `docs/governance/` with none left at all, and `genesis-installer` writes its
+epics inside `pyforge-marshal`. Each of these produced the same bug shape twice
+already (found 2026-08-02): a naive `have` check reads "nothing landed" for
+real, merged work, and the slug's link 404s.
 
 Both known occurrences were just patched in place — `IMPL_CAMPAIGN`'s
 `epics_path` field for the build-campaign section, `CAMPAIGN_PROJECT_OVERRIDE`
@@ -8420,7 +8018,7 @@ site — so a future dissolution is a one-line addition, not a hunt through
 
 ## 2026-10-26 — A cost-tier dispatch override that cannot resolve its harness must never launch (folded from dispatch-tier-routing-fails-safe)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/dispatch-tier-routing-fails-safe.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/dispatch-tier-routing-fails-safe.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A cost-tier dispatch override that cannot resolve its harness must never launch
 
@@ -8480,9 +8078,6 @@ capability.
   the explicit `{harness, model}` form, never the bare-string shorthand — and
   rolls out one station at a time, proven across real dispatches, never
   flipped fleet-wide in a single config change (the way Cursor's was).
-- A misconfigured or dead-harness tier entry produces a loud, attributable
-  finding (an `MRS-SPIN-01x`-class code) the very first time it is hit — never
-  a silent "deferred" outcome that reads as a story-content problem.
 
 ### Constraints / Non-goals
 
@@ -8519,26 +8114,18 @@ with a new, narrowly-scoped Dream rather than reopening a shipped one).
   Root-caused by direct execution of `resolve_tier_launch` /
   `render_policy_toml` against the live pyforge-marshal policy, confirming the
   hybrid claude-adapter / cursor-model launch byte-for-byte. Next act:
-  `bmad-spec` derives the Spec under `pyforge-marshal`.
-- **2026-09-12** — Realized, same day. `resolve_stage_candidate` no longer
-  fabricates an answer when nothing is genuinely available (returns `None`
-  instead of "never block"); `render_policy_toml` cross-checks each
-  tier-mapped stage's model against the declared `model_cost_catalog`
-  (`provider_declaring_model`, new in `core/model_cost.py`) against the
-  REAL, final resolved `[adapter].name`, skipping the override on a
-  mismatch. Fleet-wide, all eight stations' `model_tier_map.{heavy,medium,
-  easy}.{dev,review}` reverted from Cursor's `composer-2.5`/`-fast` to
-  `sonnet`/`opus` — the same models the plain baseline already uses.
-  Verified by re-running the exact bug-finding probe against the live
-  policy (no more `[adapter.dev]` override for any tier) and the full
-  `pyforge-marshal-test` suite (7919 passed). One residual, documented gap:
-  `marshal factory dispatch`'s own model-resolution path doesn't route
-  through the new guard (protected today only because the config no longer
-  contains a cross-provider model) — `cli/dispatch.py`'s own live
-  binary+authcheck preflight is a separate, already-hardened defense this
-  effort did not need to duplicate. Story spec:
-  `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-dispatch-tier-routing-fails-safe.md`
-  (moved to the archive home on 2026-10-26, marshal Story 109.1).
+  `bmad-agent-po` derives the Spec under `pyforge-marshal`.
+- **2026-09-12** — Realized, same day. `resolve_stage_candidate` no longer fabricates an answer when nothing is
+  genuinely available (returns `None` instead of "never block"); `render_policy_toml` cross-checks each tier-mapped
+  stage's model against the declared `model_cost_catalog` (`provider_declaring_model`, new in `core/model_cost.py`)
+  against the REAL, final resolved `[adapter].name`, skipping the override on a mismatch. Fleet-wide, all eight
+  stations' `model_tier_map.{heavy,medium, easy}.{dev,review}` reverted from Cursor's `composer-2.5`/`-fast` to
+  `sonnet`/`opus` — the same models the plain baseline already uses. Verified by re-running the exact bug-finding
+  probe against the live policy (no more `[adapter.dev]` override for any tier) and the full `pyforge-marshal-test`
+  suite (7919 passed). One residual, documented gap: `marshal factory dispatch`'s own model-resolution path doesn't
+  route through the new guard (protected today only because the config no longer contains a cross-provider model) —
+  `cli/dispatch.py`'s own live binary+authcheck preflight is a separate, already-hardened defense this effort did
+  not need to duplicate.
 - **2026-09-12** — Residual gap closed, same day, on operator request.
   `cli/dispatch.py`'s own model-resolution path (`resolve_dispatch_model_
   with_retry_escalation`) now carries the identical `provider_declaring_
@@ -8557,7 +8144,7 @@ with a new, narrowly-scoped Dream rather than reopening a shipped one).
 
 ## 2026-10-26 — The Dream-to-Code model has never verified itself (folded from dream-to-code-model-self-verification)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/dream-to-code-model-self-verification.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/dream-to-code-model-self-verification.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The Dream-to-Code model has never verified itself
 
@@ -8567,13 +8154,9 @@ The Dream-to-Code model — Tier 0 Dreams motivating a Tier 2 Spec, decomposed
 into PRD/architecture/epics, driving code, with `scripts/dream_chain_check.py`
 enforcing the chain per `_bmad-output/EXEMPLAR-STANDARD.md` — was itself
 established by a restructure (2026-07-23) rather than born through its own
-pipeline. Two follow-ups from that restructure were named at the time and
-never built: a `dream_chain_check.py --dreams` mode, and running `bmad-spec`
-against the model's own governing documents (dogfooding). Both are still
-genuinely open — confirmed live: `dream_chain_check.py --help` lists only
-`--json` and `--inv`, no `--dreams` flag exists anywhere in the script; no
-`spec-dream-to-code*` (or equivalently named) folder exists anywhere under
-`_bmad-output/projects/*/planning-artifacts/specs/`.
+pipeline. Two follow-ups from that restructure were named at the time and never
+built: a `dream_chain_check.py --dreams` mode, and running `bmad-agent-po`
+against the model's own governing documents (dogfooding).
 
 Neither gap is urgent — `dream_chain_check.py`'s existing INV-1/2/3 checks
 already do real chain-completeness enforcement, and the model plainly works
@@ -8591,7 +8174,7 @@ them — this Dream exists so they don't stay permanently deferred by default.
   scope TBD at spec time: the exact boundary between "chain completeness"
   and "dream hygiene" needs deciding, not assumed here.)
 - A Spec exists for the Dream-to-Code model itself — produced by running
-  `bmad-spec` against `docs/dreams/README.md` / `AGENTS.md` § the tiers /
+  `bmad-agent-po` against `docs/dreams/README.md` / `AGENTS.md` § the tiers /
   `_bmad-output/EXEMPLAR-STANDARD.md`, proving the model can specify itself
   the same way it requires every station and deliverable to be specified.
   Whether this Spec lives under a station (marshal, since it owns the
@@ -8614,7 +8197,7 @@ them — this Dream exists so they don't stay permanently deferred by default.
 - Whatever `--dreams` mode is built must not duplicate INV-1/2/3's existing
   coverage — read them first (`scripts/dream_chain_check.py`) before deciding
   what a new mode actually adds.
-- Dogfooding must produce a real Spec via the real `bmad-spec` skill run, not
+- Dogfooding must produce a real Spec via the real `bmad-agent-po` skill run, not
   a hand-authored document that merely looks like one.
 
 ### Non-goals
@@ -8632,7 +8215,7 @@ them — this Dream exists so they don't stay permanently deferred by default.
 
 ## 2026-10-26 — Durable runs — work survives the machine that made it (folded from durable-runs)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/durable-runs.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/durable-runs.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded 2026-08-02 (dream consolidation).** Fully decomposed into `spec-pyforge-marshal`
 > and the real PRD as FR-61 (bounded-loss durability, stage-boundary push + fleet-launch
@@ -8812,7 +8395,7 @@ than a loop-lifecycle one) · [[pyforge-charter]].
 
 ## 2026-10-26 — Fidelity enforcement — a contract is only a contract if something fails against it (folded from fidelity-enforcement)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/fidelity-enforcement.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/fidelity-enforcement.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded 2026-08-02 (dream consolidation).** The Marshal-owned slice is fully
 > decomposed into `spec-pyforge-marshal` and the real PRD as FR-64 (a gate evaluation binds
@@ -8869,9 +8452,7 @@ stations were never repaired at all.
 
 ### The fidelity stack
 
-Eight boundaries, most declarative-only and unchecked in the reverse
-direction. Full table, the source-essay disposition, and the audit-triad's
-substrate mapping: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-fidelity-enforcement/fidelity-stack.md`.
+Eight boundaries, most declarative-only and unchecked in the reverse direction.
 
 One property is easy to miss: **every layer is declarative.** Each states
 what *should* be true, so each check compares a document to a document. What
@@ -8935,7 +8516,7 @@ introduced and merged unnoticed.
 
 The full, current capability list — with intent/success criteria, what has
 shipped, and what is still open — is the Spec, not this Dream:
-`_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-fidelity-enforcement/SPEC.md`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`.
 In order, cheapest first: wire the detectors (**shipped**) → INV-4 (a
 shipped story has a tracked spec) → automatic Tier-2 promotion → reverse
 gates binding a spec's Success signal to its verify command → the record
@@ -9065,7 +8646,7 @@ Then: [[regenerable-factory]] (coverage, to this Dream's enforcement) ·
   time: `spec-surface-check` (broken by PR #170 itself), `dashboard-drift-
   check` (transiently), `dream_chain_check`'s INV-1 (expected until the Spec
   existed).
-- **2026-08-01** — **Spec derived** (`bmad-spec`, operator-directed housekeeping
+- **2026-08-01** — **Spec derived** (`bmad-agent-po`, operator-directed housekeeping
   session): `spec-fidelity-enforcement` — 9 capabilities (CAP-1 wiring
   shipped; CAP-2..9 open), 3 companions (`fidelity-stack.md`,
   `audit-triad.md`, `migration-and-invariants.md`). This Dream trimmed in
@@ -9080,7 +8661,7 @@ Then: [[regenerable-factory]] (coverage, to this Dream's enforcement) ·
 
 ## 2026-10-26 — Fleet Chain Completeness — Orchestrated Dream-to-Code Regeneration (folded from fleet-chain-completeness)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/fleet-chain-completeness.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/fleet-chain-completeness.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Ownership reassigned 2026-08-02** (herald → marshal). Herald's own constitutive dream
 > draws an explicit boundary: "not infrastructure... BMAD monorepo/multi-project machinery
@@ -9094,7 +8675,7 @@ Then: [[regenerable-factory]] (coverage, to this Dream's enforcement) ·
 > **Narrative consolidated 2026-08-02, second pass (dream-level only).** This Dream's
 > narrative now lives in [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) under "The
 > frontier." **Its downstream Spec stays fully live and untouched**: `spec-fleet-chain-completeness`
-> (5 capabilities, authored via `bmad-spec` the same session, self-validated) is real, unbuilt,
+> (5 capabilities, authored via `bmad-agent-po` the same session, self-validated) is real, unbuilt,
 > and not yet decomposed to a PRD. Only this top-level Dream file consolidates; the Spec was
 > not merged, retired, or reworded.
 
@@ -9120,7 +8701,7 @@ Today, keeping the chain complete is **manual and fragile**: when a Dream is upd
 
 **Phase 1: Spec Generation**
 - Input: Consolidated Dream file
-- Process: Run `bmad-spec` on the Dream
+- Process: Run `bmad-agent-po` on the Dream
 - Output: `spec-<project>/SPEC.md` (five-field kernel contract)
 - Preserves: Capability IDs, decision log, assumptions, open questions
 
@@ -9138,20 +8719,20 @@ Today, keeping the chain complete is **manual and fragile**: when a Dream is upd
 
 **Phase 4: PRD Generation**
 - Input: Dream + Spec + Research + Brief
-- Process: Run `bmad-prd` to produce full PRD
+- Process: Run `bmad-agent-pm` to produce full PRD
 - Output: PRD with capabilities, constraints, success metrics, non-goals
 - Preserves: Nothing yet (first time)
 
 **Phase 5: Architecture Generation**
 - Input: Dream + Spec + PRD
-- Process: Run `bmad-architecture` to design system
+- Process: Run `bmad-agent-architect` to design system
 - Output: Architecture artifact with components, data flow, constraints
 - Preserves: Nothing yet (first time)
 
 **Phase 6: Epics & Stories Generation**
 - Input: Dream + Spec + PRD + Architecture
-- Process: Run `bmad-create-epics-and-stories` to decompose into epics and stories
-- Output: `epics.md` with full epic/story breakdown, IDs, acceptance criteria
+- Process: Run `bmad-agent-po` to decompose into epics and stories
+- Output: `tickets.toml` with full epic/story breakdown, IDs, acceptance criteria
 - **Preserves**: Existing Code implementation status (shipped versions, v1.0 markers, story completion state)
 
 **Phase 7: Code Verification**
@@ -9178,12 +8759,12 @@ Today, keeping the chain complete is **manual and fragile**: when a Dream is upd
 A project achieves **Fleet Chain Completeness** when:
 
 ✓ Dream exists and is current
-✓ Spec is derived from the Dream (via bmad-spec)
+✓ Spec is derived from the Dream (via bmad-agent-po)
 ✓ Research artifacts exist and are current
 ✓ Brief exists and synthesizes Dream + Spec + Research
-✓ PRD is derived from Dream + Spec (via bmad-prd)
-✓ Architecture is derived from Spec + PRD (via bmad-architecture)
-✓ Epics decompose the Architecture (via bmad-create-epics-and-stories)
+✓ PRD is derived from Dream + Spec (via bmad-agent-pm)
+✓ Architecture is derived from Spec + PRD (via bmad-agent-architect)
+✓ Epics decompose the Architecture (via bmad-agent-po)
 ✓ Code traces back to Epics, Specs, Dream
 ✓ All layers agree on scope, intent, success signal
 ✓ No orphaned or stale artifacts
@@ -9232,7 +8813,7 @@ When running the workflow, specify:
 
 ## 2026-10-26 — Retire genesis-installer — one marshal CLI, one PRD/architecture/epics chain (folded from genesis-installer-name-retirement)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/genesis-installer-name-retirement.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/genesis-installer-name-retirement.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Retire genesis-installer — one marshal CLI, one PRD/architecture/epics chain
 
@@ -9274,7 +8855,7 @@ answers a different question — does an *externally installed* repo still confo
 Manually renumbering IDs while leaving these open would produce one clean-looking
 numbering space still describing two CLIs that don't agree on a framework or a verb
 surface. The real fix is to **run the standard planning chain** —
-`bmad-prd` → `bmad-architecture` → `bmad-create-epics-and-stories` — against the
+`bmad-agent-pm` → `bmad-agent-architect` → `bmad-agent-po` — against the
 already-unified Spec, so the CLI gets designed once, coherently, with these
 contradictions actually decided rather than carried forward as open questions. This
 supersedes the narrower "just renumber the IDs" approach as the Dream's primary target;
@@ -9283,9 +8864,6 @@ hand-execute separately.
 
 ### What it looks like when real
 
-- One `epics.md` under `pyforge-marshal`'s planning-artifacts, Epic 1 through Epic 12,
-  no separate `epics-genesis-installer.md` file (its content merged in, archived not
-  deleted).
 - One FR space, contiguous, no bare-digit `FR62`-style leftover anywhere live, produced
   by the planning chain rather than hand-renumbered.
 - `NFR-O1`/`SC-01..10`/`OQ-1..9`/`K-01..03` folded into or reconciled with Marshal's own
@@ -9348,8 +8926,8 @@ Investigated 2026-08-02, not yet acted on:
   the user asked explicitly to spec this rather than edit the live planning tree while
   it runs, even though the loop-home is an isolated worktree/branch and unlikely to
   read these specific files for Story 2.1's own (Epic 2) work. **Confirmed again at the
-  wider scope**: the full `bmad-prd`/`bmad-architecture`/`bmad-create-epics-and-stories`
-  regeneration waits until Story 2.1's run is fully done and merged — epics.md is
+  wider scope**: the full `bmad-agent-pm`/`bmad-agent-architect`/`bmad-agent-po`
+  regeneration waits until Story 2.1's run is fully done and merged — tickets.toml is
   exactly what the active run's story identity (`sprint-status-ledger.yaml`) keys off
   of, and a chain rewrite is a bigger blast radius than the narrower renumbering this
   Dream started as.
@@ -9372,8 +8950,8 @@ Investigated 2026-08-02, not yet acted on:
 - **2026-08-02 (scope widened)** — User asked to do "the entire marshal dream to spec /
   PRD / architecture chain / epic / story rewrite... so that genesis goes away and the
   marshal cli is built correctly" — reframing this from a manual FR-renumbering exercise
-  to running the standard planning chain (`bmad-prd` → `bmad-architecture` →
-  `bmad-create-epics-and-stories`) against the already-unified Spec, so the CLI framework
+  to running the standard planning chain (`bmad-agent-pm` → `bmad-agent-architect` →
+  `bmad-agent-po`) against the already-unified Spec, so the CLI framework
   contradiction (argparse vs typer+rich) and the verb collisions (`init`, `check`) get
   actually decided instead of carried forward. Sequencing confirmed: draft the Spec now
   (planning only, no live edits), hold the full chain regeneration until Story 2.1's
@@ -9392,27 +8970,19 @@ Investigated 2026-08-02, not yet acted on:
 
 ## 2026-10-26 — Genesis installer — the seed, made executable (folded from genesis-installer)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/genesis-installer.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/genesis-installer.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
-> **Narrative consolidated 2026-08-02 (dream-level only).** This Dream's narrative now lives
-> in [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) under "Kept separate on purpose."
->
-> **Superseded the same day (explicit user override, third pass, 2026-08-02).** The
-> paragraph originally here said the downstream chain "remain[ed] exactly as they were...
-> deliberately kept separate from `marshal` the CLI's own FR-1..65." That is no longer true
-> for brief/PRD/architecture/Spec: `research/product-brief-pyforge-genesis.md`,
-> `prds/prd-genesis-installer-2026-07-25/`, `architecture/architecture-genesis-installer-2026-07-25/`,
-> and `specs/spec-genesis-installer/` were **consolidated** into `pyforge-marshal`'s own single
-> brief / PRD / architecture / Spec — a "Satellite: Genesis Installer" section in the brief and
-> PRD, a continued `AD-51..AD-65` in the architecture, a continued `CAP-10..CAP-18` in the Spec.
-> **Only the epics genuinely stay separate**, exactly as before: `epics-genesis-installer.md`
-> (6 epics / 36 stories, epics 7–12) is unchanged and was explicitly out of scope for this
-> consolidation. The four original standalone documents are preserved, not deleted, at
-> `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/{research/product-brief-pyforge-genesis.md,
-> prds/prd-genesis-installer-2026-07-25/, architecture/architecture-genesis-installer-2026-07-25/,
-> specs/spec-genesis-installer/}`. genesis-installer's own `FR1..FR62` (no dash) numbering is
-> unchanged and was never renumbered into Marshal's `FR-1..FR-65` (with dash) — the two ranges
-> stay distinct namespaces inside the one merged PRD.
+> **Narrative consolidated 2026-08-02 (dream-level only).** This Dream's narrative now lives in
+> [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) under "Kept separate on purpose."  **Superseded the same day
+> (explicit user override, third pass, 2026-08-02).** The paragraph originally here said the downstream chain
+> "remain[ed] exactly as they were... deliberately kept separate from `marshal` the CLI's own FR-1..65." That is no
+> longer true for brief/PRD/architecture/Spec: `research/product-brief-pyforge-genesis.md`,
+> `prds/prd-genesis-installer-2026-07-25/`, `architecture/architecture-genesis-installer-2026-07-25/`, and
+> `specs/spec-genesis-installer/` were **consolidated** into `pyforge-marshal`'s own single brief / PRD / architecture
+> / Spec — a "Satellite: Genesis Installer" section in the brief and PRD, a continued `AD-51..AD-65` in the
+> architecture, a continued `CAP-10..CAP-18` in the Spec. **Only the epics genuinely stay separate**, exactly as
+> before: `epics-genesis-installer.md` (6 epics / 36 stories, epics 7–12) is unchanged and was explicitly out of scope
+> for this consolidation.
 
 ## Genesis installer — the seed, made executable
 
@@ -9431,7 +9001,7 @@ marshal <verb>   # greenfield: a new repo born Dream-first
 > into Marshal's CLI. The name `genesis-installer` records the project this Dream was
 > *carved out of* in the 2026-07-28 Charter §5 split — and that split completed on
 > 2026-07-30, leaving **zero shared artifacts**: `pyforge-genesis` now holds only the two
-> constitutive Dreams and an `epics.md` beginning *"No epics, and that is the contract"*,
+> constitutive Dreams and an `tickets.toml` beginning *"No epics, and that is the contract"*,
 > while this installer's whole chain lives under `pyforge-marshal`. The product is
 > therefore named after a project deliberately separated from it, on the Charter's own
 > grounds that *"constitutive records and the machine that installs them are different
@@ -9444,14 +9014,9 @@ What it stands up — stated in the Spec's own two registers, because the differ
 the whole design and this Dream previously blurred it:
 
 - **Verified, never installed** (`REFERENCED`): the pixi environment and Python toolchain,
-  `bmad-method`, `bmad-loop`/`bmad-dev-auto`, and the BMAD module set — `skill-forge`
+  `bmad-method`, `bmad-loop`/`bmad-agent-dev`, and the BMAD module set — `skill-forge`
   and the BMM / BMB / TEA / CIS packages. Genesis asserts presence and a version floor;
   the packages come from conda-forge and are never vendored.
-- **Materialized** (`COPIED` / `GENERATED` / `HYBRID`): the multi-project wiring
-  (`scripts/bmad-switch`, per-project config and artifact isolation, concurrent loop
-  homes via `scripts/bmad-loop-worktree`), the detector set and its CI wiring, the tier
-  layout (`docs/dreams/`, `_bmad-output/projects/<station>/`), the `AGENTS.md` family,
-  and the deck family.
 
 *Corrected 2026-07-31.* The earlier wording listed `skill-forge` and BMM/BMB/TEA
 alongside the copied artifacts, implying Genesis installs them. It does not, and no
@@ -9466,21 +9031,14 @@ the Charter, the Lexicon, and the Guild's membership, and is owned by `guild` be
 precedes the stations. The installer is **buildable work**, and buildable work with no
 accountable Smith is the exact condition the station model exists to make impossible.
 
-It is the Marshal's by the Charter's own text, not by assignment: Marshal's toolkit already
-lists every component this installs (bmad-method, bmad-loop, BMM/BMB/TEA, skill-forge,
-web bundles), Marshal already owns *Monorepo & Multi-Project Operation* (`bmad-switch`,
-per-project isolation, loop homes), and Marshal's CLI cadence already opens with
-`marshal init — initialize a new BMAD-compliant project blueprint`. The installer is that
-verb, made real.
+The installer is that verb, made real.
 
 ### What is real
 
 - **The Spec** — `spec-genesis-installer`'s 9 capabilities live on as `spec-pyforge-marshal`'s
-  `CAP-10..CAP-18` *(folded in 2026-08-02, explicit user override)*, with its extraction
-  manifest (now `spec-pyforge-marshal/extraction-manifest.md`): what is **copied**
-  (conventions, skills, workflows) vs **referenced** (bmad-method releases) vs **generated**
-  (per-repo Dreams). The original standalone Spec is preserved at
-  `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-genesis-installer/`.
+  `CAP-10..CAP-18` *(folded in 2026-08-02, explicit user override)*, with its extraction manifest (now
+  `spec-pyforge-marshal/extraction-manifest.md`): what is **copied** (conventions, skills, workflows) vs
+  **referenced** (bmad-method releases) vs **generated** (per-repo Dreams).
 - **The four verbs** — `init` (CAP-14, greenfield), `adopt` (CAP-12, brownfield,
   dry-run by default), `check` (CAP-13, read-only conformance, CI-shaped), `update`
   (CAP-15, versioned migration with no hand edits) — all one `resolve → detect → plan →
@@ -9489,8 +9047,7 @@ verb, made real.
   empty plan, or the model and the repo it was extracted from have diverged. **Zero
   execution weight so far** — all 36 stories in `epics-genesis-installer.md` (epics
   7–12) are `backlog`; no code exists under `src/shared/packages/` for any of it.
-- **The proof** — this repository was the first brownfield adoption, installed by hand from
-  `archive/docs/bmad-setup-plan.md`. The installer is that procedure, generalized.
+- The installer is that procedure, generalized.
 - **The chain** — PRD and architecture *(folded in 2026-08-02, explicit user override)* now
   live inside `pyforge-marshal`'s own PRD (a "Satellite: Genesis Installer PRD" section,
   `FR1..FR62`) and architecture (a "Satellite: Genesis Installer Architecture" section,
@@ -9528,7 +9085,7 @@ verb, made real.
 - **2026-08-02 (dream-coverage audit)** — a separate pass audited the merged brief/PRD/
   architecture/Spec against this Dream and `docs/dreams/pyforge-marshal.md`, checking every
   substantial CAP-10..CAP-18 / FR1..FR62 / AD-51..AD-65 item for coverage and execution
-  weight (epics-genesis-installer.md, Marshal's own `sprint-status.yaml`, and
+  weight (epics-genesis-installer.md, Marshal's own `tickets.toml`, and
   `src/shared/packages/` — genesis-installer has none of the three: all 36 stories are
   `backlog`, no code exists). One gap found and closed: this Dream named only two of the
   four verbs (`init`, `adopt`); `check` and `update` — and the empty-plan oracle that is the
@@ -9544,18 +9101,16 @@ verb, made real.
   `pyforge-marshal`'s own single chain**, reversing the "kept separate on purpose" call
   `docs/dreams/pyforge-marshal.md` made earlier the same day. `research/product-brief-pyforge-genesis.md`
   became a "Satellite: Genesis Installer" section in `product-brief-pyforge-marshal.md`;
-  `prds/prd-genesis-installer-2026-07-25/prd.md` (`FR1..FR62`) became a "Satellite: Genesis
-  Installer PRD" section, own numbering preserved and never renumbered into Marshal's
-  `FR-1..FR-65`; `architecture/architecture-genesis-installer-2026-07-25/architecture.md`'s
-  `AD-01..AD-15` became a "Satellite: Genesis Installer Architecture" section renumbered
-  `AD-51..AD-65`; `specs/spec-genesis-installer/SPEC.md`'s `CAP-1..CAP-9` continued this
-  station's own Spec sequence as `CAP-10..CAP-18`, its `AD-01..AD-09` references renumbered
-  to match. Two contradictions surfaced by the fold, flagged rather than resolved: the CLI
-  framework (Marshal's shipped `argparse` vs this installer's designed `typer`+`rich`), and a
-  `marshal check` / `genesis check` verb-name collision (both feed Open Question 17). Only
-  `epics-genesis-installer.md` stays a separate document, unchanged, per the same override.
-  The four original standalone documents are preserved (not deleted) at
-  `archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/`.
+  `prds/prd-genesis-installer-2026-07-25/prd.md` (`FR1..FR62`) became a "Satellite: Genesis Installer
+  PRD" section, own numbering preserved and never renumbered into Marshal's `FR-1..FR-65`;
+  `architecture/architecture-genesis-installer-2026-07-25/architecture.md`'s `AD-01..AD-15` became a
+  "Satellite: Genesis Installer Architecture" section renumbered `AD-51..AD-65`;
+  `specs/spec-genesis-installer/SPEC.md`'s `CAP-1..CAP-9` continued this station's own Spec sequence as
+  `CAP-10..CAP-18`, its `AD-01..AD-09` references renumbered to match. Two contradictions surfaced by the
+  fold, flagged rather than resolved: the CLI framework (Marshal's shipped `argparse` vs this installer's
+  designed `typer`+`rich`), and a `marshal check` / `genesis check` verb-name collision (both feed Open
+  Question 17). Only `epics-genesis-installer.md` stays a separate document, unchanged, per the same
+  override.
 - **2026-07-31** — **fold the CLI into Marshal; retire the `genesis` binary** (operator
   call), and correct the Dream's over-promise (it listed `skill-forge` and BMM/BMB/TEA
   among what Genesis *stands up*, which no capability or manifest row ever claimed —
@@ -9563,7 +9118,7 @@ verb, made real.
   inventory added ten missing REFERENCED rows and flagged two as restated-rather-than-
   derived: the detector row named **one** file while the repo had grown to **ten**, and
   the `bmad-loop` floor is hand-written. Findings recorded in the Spec's memlog for
-  re-derivation, never hand-patched into `SPEC.md`. **The naming problem is that there is
+  re-derivation, never hand-patched into the initiative ticket. **The naming problem is that there is
   no relation left to name:** the 2026-07-28 split completed 2026-07-30 and the two
   projects now share zero artifacts. Verb mapping deliberately left open — `genesis init`
   collides with the shipped `marshal init <slug>`.
@@ -9572,11 +9127,11 @@ verb, made real.
   the installer becomes this Dream, owned by the Marshal. The chain (Spec, PRD,
   architecture, epics) moves to `pyforge-marshal` — physically blocked until Marshal's
   planning tree is sharded, because both trees are currently flat and their `prd.md` /
-  `architecture.md` / `epics.md` would collide.
+  `architecture.md` / `tickets.toml` would collide.
 
 ## 2026-10-26 — Refreshing every loop-home from main is a hand-run ritual (folded from loop-home-fleet-refresh)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/loop-home-fleet-refresh.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/loop-home-fleet-refresh.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Refreshing every loop-home from main is a hand-run ritual
 
@@ -9762,25 +9317,21 @@ the verdict from the first pass.
   own Story 2.4 dev pass. All three safety layers (prevention, detection,
   human review) were silent simultaneously; only the third caught it, late.
   Findings folded into "What is real" above.
-- **2026-08-03** — Folded in a related standing risk surfaced from a memory
-  review: `.bmad-loop/policy.toml` is untracked in every loop-home and has no
-  render trigger of its own (previously known from PR #139's own incident,
-  re-checked live — currently fine on all 8 homes, but the same
-  no-auto-trigger shape as the two watchers). Also folded in a concrete
-  near-miss from this same session: PR #243 silently landed only one of two
-  intended stories because the PR was opened against a stale remote branch
-  state — the fix (verify origin before opening any landing PR) is now a
-  named requirement above, not just a lesson learned in the moment.
+- Also folded in a concrete near-miss from this same session: PR #243
+  silently landed only one of two intended stories because the PR was opened
+  against a stale remote branch state — the fix (verify origin before opening
+  any landing PR) is now a named requirement above, not just a lesson learned
+  in the moment.
 
 ## 2026-10-26 — Marshal Dependency-Aware Dispatch — the fleet orders its own backlog and forgets nothing it kills (folded from marshal-dependency-aware-dispatch)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-dependency-aware-dispatch.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-dependency-aware-dispatch.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Marshal Dependency-Aware Dispatch
 
 ### The Dream
 
-Every station's backlog already carries its own dependency graph — `epics.md`'s
+Every station's backlog already carries its own dependency graph — `tickets.toml`'s
 `Deps:` line on every story. Nobody reads that graph but a human (or an agent
 standing in for one), by hand, right before dispatching, every single time.
 `factory drain --mode drain_to_zero` walks the tracked `sprint-status-ledger.yaml`
@@ -9818,7 +9369,7 @@ story a strike it didn't earn.
 
 **Finding 1 — no dependency-derived ordering.** Asked to sequence `pyforge-atlas`'s
 18 remaining backlog stories (Epics 21–23), the only way to get it right was to
-open `epics.md`, read every `Deps:` line by hand, and topologically sort 18 nodes
+open `tickets.toml`, read every `Deps:` line by hand, and topologically sort 18 nodes
 myself — catching a real risk in the process: `23.9` depends on `22.1`, a
 cross-epic dependency `drain_to_zero`'s ledger-order walk has no way to know
 about. The already-running `drain_to_zero` (no `--stories`) had started on `21.7`
@@ -9857,7 +9408,7 @@ diff needs to be preserved before anything touches this worktree again."
 
 **A. Dependency-derived ordering, by default.**
 - `factory drain` (no `--stories`) parses each backlog story's `Deps:` line from
-  the tracked `epics.md` (or an equivalent structured source, if `Deps:` moves to
+  the tracked `tickets.toml` (or an equivalent structured source, if `Deps:` moves to
   frontmatter/YAML — see Gates) and computes a topological order before
   dispatching, instead of walking `sprint-status-ledger.yaml` raw order.
 - Cross-epic dependencies (`23.9` → `22.1`, in this incident) are honored the same
@@ -9904,14 +9455,14 @@ diff needs to be preserved before anything touches this worktree again."
   redispatched should still be a visible, journaled event — the ask is a
   sanctioned path, not a hidden one.
 - Does not invent a second graph/ordering engine — if `Deps:` parsing already
-  exists anywhere in the codebase (`bmad-sprint-planning`'s readiness gate, or
+  exists anywhere in the codebase (`bmad-agent-po`'s readiness gate, or
   the planning-graph work in Epic 28/Story 28.9), this dream extends that, it
   doesn't duplicate it.
 
 ### Gates and open questions
 
 - **Where does `Deps:` parsing belong?** `factory drain` itself (marshal-native),
-  or a shared library also used by `bmad-sprint-planning`'s readiness gate (which
+  or a shared library also used by `bmad-agent-po`'s readiness gate (which
   already reasons about story ordering during planning)? Reuse is preferable if
   the parsing logic is close enough to share.
 - **Optional-story inclusion:** default include (as this Dream currently asks)
@@ -10006,7 +9557,7 @@ tick **redispatch the same story** without `MRS-DRAIN-005` permanent block.
 (SIGTERM/stopped taxonomy) — composes with it.
 
 Spec: `spec-marshal-verify-fail-terminalization/SPEC.md` (CAP-1..3). Status:
-`specified` (addendum E satisfied by bmad-spec 2026-09-01).
+`specified` (addendum E satisfied by bmad-agent-po 2026-09-01).
 
 ### Addendum (2026-09-01) — the campaign still cannot heal a named refuse
 
@@ -10057,11 +9608,6 @@ Spec: `spec-marshal-drain-self-resolution/SPEC.md`. Dream file
 - **2026-08-31** — Seeded from a live dispatch-ordering/retry incident and folded into
   `spec-marshal-token-economy` as CAP-14..CAP-17 → marshal Epic 28 Stories 28.12–28.15
   (`5c947eebec`; that Spec's `sources` names this Dream).
-- **2026-09-01** — The addenda were contracted in `spec-marshal-drain-self-resolution`
-  (`e5e31c228d`: CAP-1..6 / Stories 28.18–28.23, the drain self-heal residue; `14ac9ed408`: CAP-7 /
-  Story 28.24, supervisor finalizes when the harness cannot run shell), with
-  [`marshal-drain-self-resolution.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-drain-self-resolution.md>) archived in place as a
-  pointer. `spec-marshal-verify-fail-terminalization` (status `ready`) also references this Dream.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — **`specified` → `realized`,
   verified in effect.** This Dream is contracted across three Specs and needs no fourth; read the
@@ -10081,32 +9627,24 @@ Spec: `spec-marshal-drain-self-resolution/SPEC.md`. Dream file
   non-waivable refuse"*), which is now false against `core/policy.py:609`. And C composes with Story
   28.16 into a no-op for within-station fan-out: two same-station stories share an auto-derived
   surface by construction, so the pairwise wave test refuses (marshal **Story 33.8**). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — Fleet drain heals itself — archive pointer (folded from marshal-drain-self-resolution)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-drain-self-resolution.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-drain-self-resolution.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Fleet drain heals itself
 
-> **Consolidated 2026-09-01** into
-> [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>)
-> **addendum F** (Stories 28.18–28.23). This file is archived in place so the
-> slug does not 404; the contract is
-> `spec-marshal-drain-self-resolution/SPEC.md` covering the parent Dream.
->
-> Do not author new CAPs here.
+> This file is archived in place so the slug does not 404; the contract is
+> `spec-marshal-drain-self-resolution/SPEC.md` covering the parent Dream. Do not author new CAPs here.
 
 ### Realization log
 
-- **2026-09-01** — Seeded and consolidated the same day (`e5e31c228d`) into
-  [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>) addendum F; the
-  contract is `spec-marshal-drain-self-resolution` (CAP-1..6 → marshal Stories 28.18–28.23, status
-  `ready`), which covers the parent Dream. Archived in place so the slug keeps resolving.
+- Archived in place so the slug keeps resolving.
 
 ## 2026-10-26 — A GitHub PR-merge branch from one project never masquerades as a same-numbered story in another (folded from marshal-land-cross-project-story-key-collision)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-land-cross-project-story-key-collision.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-land-cross-project-story-key-collision.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A GitHub PR-merge branch from one project never masquerades as a same-numbered story in another
 
@@ -10142,7 +9680,7 @@ Reproduced directly against `promotion.merged_story_keys` with
 returned `4.2` as an "already landed" mason key, plus several other
 clearly-bogus mason keys (`4.5`–`4.10`, `5.2`–`5.6`, `6.1`–`6.5` — several
 of which don't correspond to any real mason story in mason's own
-`epics.md`) and one nonsensical `2026.8`.
+`tickets.toml`) and one nonsensical `2026.8`.
 
 Traced each to its exact source commit:
 
@@ -10271,29 +9809,28 @@ a field that turned out to lie" bug, found the same day) ·
   the real PR #274 subject against BOTH slugs (`pyforge-core/tests/unit/test_landing_evidence.py:72`;
   `pyforge-marshal/tests/unit/test_promotion.py:42-95`). The Spec, which carried **no `status:` line
   at all**, is set to `shipped`.
-  **Chain note, recorded rather than hidden:** no `epics.md` story ever owned this fix — it landed
+  **Chain note, recorded rather than hidden:** no `tickets.toml` story ever owned this fix — it landed
   outside the story ledger and was back-filled by 20.8, which is why doctor's chain-completeness
   reports 2/2 CAPs uncovered. This Dream's own text says it was "NOT hotfixed per this repo's
   Dream-first policy"; it was, later. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — Marshal trusts the environment it launches into — until it silently doesn't (folded from marshal-launch-environment-integrity)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-launch-environment-integrity.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-launch-environment-integrity.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Marshal trusts the environment it launches into — until it silently doesn't
 
 ### The Dream
 
-`factory dispatch` and `factory spin` both promise the same shape: launch a
-detached, unattended dev session and return promptly. Neither checks, before
-launching, that the environment it is about to hand a story to is actually
-correct. Four times in one recovery session (2026-09-10), that assumption was
-silently false, and every one of the four failed the same way — minutes into
-a run, with **zero diagnostic pointing back at the cause**. The operator had
-to trace each one by hand through `bmad-loop diagnose`, raw session logs, or
-an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
-`verdict: clean` right up until the story quietly produced nothing.
+Neither checks, before launching, that the environment it is about to hand a
+story to is actually correct. Four times in one recovery session
+(2026-09-10), that assumption was silently false, and every one of the four
+failed the same way — minutes into a run, with **zero diagnostic pointing
+back at the cause**. The operator had to trace each one by hand through
+`bmad-loop diagnose`, raw session logs, or an eyeballed YAML diff, because
+the tool itself reported `verdict: ok` or `verdict: clean` right up until the
+story quietly produced nothing.
 
 **What "environment" means here, concretely, and what went wrong with each:**
 
@@ -10310,33 +9847,23 @@ an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
    **Fixed 2026-09-10:** mirrored the override onto the remaining four
    stations' `marshal-policy.toml` (`fix/marshal-harness-preference-4-stations`).
 
-2. **The multiplexer binary itself.** `factory spin` needs `tmux` on `PATH` to
-   launch `bmad-loop run`'s session. After a host reset, `tmux` was gone
-   entirely — `bmad-loop mux` reported no available backend on this platform.
-   `factory spin` did not surface this: it launched, the supervisor attached,
-   and `bmad-loop`'s own engine decided there was nothing to do and completed
-   in under 20ms with "0 done, 0 deferred, 0 escalated" — a clean exit, not an
-   error. Every mason/scribe spin attempt looked identical to "no eligible
-   stories" from the caller's side. **Fixed 2026-09-10:** `tmux` added as a
+2. Every mason/scribe spin attempt looked identical to "no eligible stories"
+   from the caller's side. **Fixed 2026-09-10:** `tmux` added as a
    `pyforge-marshal` pixi dependency (linux-64/osx-arm64-scoped, conda-forge
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. **Two unsynced views of the same fact.** `factory dispatch`/`bmad-build-auto`
-   read the tracked `sprint-status-ledger.yaml` directly. `factory
-   spin`/`bmad-loop` read a separate, gitignored Tier-3
-   `implementation-artifacts/sprint-status.yaml`. Nothing kept them in sync
-   except `bmad-sprint-planning`'s own one-shot `generate` (epics.md →
-   Tier-3, run once, never re-run automatically) and `sprint-ledger-sync`
-   (Tier-3 → tracked ledger, "run it when a story lands," also never
-   automatic). A station's Tier-3 copy sat stale for **four days**, missing
-   two whole epics, while spin reported "0 done" every run with nothing to
-   contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `epics.md` as a fourth checked step,
+3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
+   (tickets.toml → Tier-3, run once, never re-run automatically) and
+   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
+   also never automatic). A station's Tier-3 copy sat stale for **four days**,
+   missing two whole epics, while spin reported "0 done" every run with nothing
+   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
+   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
    independent of git state, and `factory <slug> preflight` compares the
    ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories
-   than dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
+   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -10352,28 +9879,16 @@ an eyeballed YAML diff, because the tool itself reported `verdict: ok` or
    paths from "feed says `backlog`" to "feed says anything other than
    `done`," with `20-4`'s live regression as the reproduction case.
 
-5. **The operator's own fleet report trusted a stale verdict over a live
-   one.** `scripts/fleet_picture.py` reads `marshal status`'s per-station row,
-   which carries `dispatch_verification_verdict`/`dispatch_verification_
-   failed_gate` fields that persist until the NEXT `factory dispatch` run
-   overwrites them — they are not cleared when a different engine (`factory
-   spin`) starts running on the same station. Scribe's row still carried a
-   `refused` `MRS-GATE-007` verdict from a dispatch attempt on 2026-08-31
-   (10 days stale) when a brand-new, healthy `factory spin` session
-   (confirmed alive via `bmad-loop diagnose`, genuinely `dev-running`) was
-   labeled **STUCK** in both the station-state cell and the ATTENTION block
-   — the exact same pattern as findings 1-4: two pieces of state (a live
-   process fact and a recorded verdict) sitting in the same JSON row,
-   un-cross-checked. **Fixed 2026-09-10:** both call sites now require
-   `dispatch_phase is not None` (only ever set while dispatch is genuinely
-   the live engine) alongside the refused verdict before trusting it
-   (`fix/fleet-picture-stale-dispatch-verdict`). **Known gap, not yet
-   built:** the `station_state()` fix has direct unit coverage; the
-   ATTENTION-block site's own ~10-line `needs.append` branch inside
-   `main()` does not — it would need `subprocess.run` mocked the way
-   `test_fleet_picture_verification_staleness.py` already mocks
-   `marshal status`'s JSON output for a different ATTENTION probe in the
-   same file, rather than driving the real fleet's own ledger state.
+5. **Fixed 2026-09-10:** both call sites now require `dispatch_phase is not
+   None` (only ever set while dispatch is genuinely the live engine) alongside
+   the refused verdict before trusting it
+   (`fix/fleet-picture-stale-dispatch-verdict`). **Known gap, not yet built:**
+   the `station_state()` fix has direct unit coverage; the ATTENTION-block
+   site's own ~10-line `needs.append` branch inside `main()` does not — it
+   would need `subprocess.run` mocked the way
+   `test_fleet_picture_verification_staleness.py` already mocks `marshal
+   status`'s JSON output for a different ATTENTION probe in the same file,
+   rather than driving the real fleet's own ledger state.
 
 **The pattern underneath all five.** Every one of them is a silent-success
 failure mode: the tool's own reported verdict (`ok`, `clean`, `0 done`,
@@ -10433,7 +9948,7 @@ found in the same session and not yet decomposed into a story:
   (`promote_sprint_status.py`'s regression guard) is specced and mid-fix. The
   two resilience findings (no mid-session checkpoint, crashed-vs-failed
   indistinguishable to drain) are captured here, not yet decomposed into
-  marshal epics.md stories — next step.
+  marshal tickets.toml stories — next step.
 - **2026-09-10 (later, same session)** — `promote_sprint_status.py`'s
   regression guard fix landed
   (`fix/promote-sprint-status-done-strictly-senior`); the three resilience
@@ -10461,7 +9976,7 @@ found in the same session and not yet decomposed into a story:
 
 ## 2026-10-26 — Parallel dispatch fan-out when dependencies and surfaces are disjoint — without breaking the zombie guards (folded from marshal-parallel-dispatch-fanout)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-parallel-dispatch-fanout.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-parallel-dispatch-fanout.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Parallel dispatch fan-out when dependencies and surfaces are disjoint
 
@@ -10522,14 +10037,6 @@ in flight together, not an accident of timing.
 
 Related dreams already in flight:
 
-- [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>)
-  — ordering (28.12), sanctioned retry (28.13), scope automation (28.14/28.15).
-- [`marshal-single-story-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-single-story-dispatch.md>) — the
-  validated pattern; addendum already named "parallel when surfaces are disjoint"
-  as an open Spec question.
-- [`horizontal-run-concurrency.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/horizontal-run-concurrency.md>) — bmad-loop
-  `max_parallel` stub; **this Dream is factory-dispatch fan-out**, not in-loop
-  Phase 5.
 
 ### What this Dream asks for
 
@@ -10621,7 +10128,7 @@ each supervisor tick:
 - `cli/dispatch.py` — `station_in_flight_conflict` narrowing; wave journal kinds
 - `core/dispatch.py` — reuse 28.12 topo/ready helper; surface overlap already
   partially exists for `MRS-DISP-022`
-- `planning-artifacts/marshal-policy.toml` — `dispatch.max_parallel` (default 1)
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` — `dispatch.max_parallel` (default 1)
 
 **Explicit non-goals in v1:**
 
@@ -10676,7 +10183,7 @@ the other way around.
 - **2026-09-01** — Dream captured from live Epic 28 + atlas drain session: 22.5
   mutex, 22.2 git-fact zombies, 28.12 ordering gap, and operator ask for
   composer/cursor fan-out when deps and surfaces allow.
-- **2026-09-01** — `bmad-spec` → Story **28.16** +
+- **2026-09-01** — `bmad-agent-po` → Story **28.16** +
   `spec-marshal-parallel-dispatch-fanout/SPEC.md` (CAP-1 wave scheduler,
   CAP-2 narrowed conflict, CAP-3 journal, CAP-4 explicit cap default 1, CAP-5
   compose with 28.12). Status: `specified`.
@@ -10699,32 +10206,23 @@ the other way around.
   **Story 33.8**, which also carries the second defect: within-station fan-out cannot form a wave at
   all until story specs declare their own `surface:` (CAP-16 auto-derivation vs the pairwise refusal
   at `core/dispatch_fleet.py:786`). Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
-- **2026-09-10 (live incident — `factory spin` has no equivalent guard at all).** This Dream's own
-  `station_in_flight_conflict` protects `factory dispatch`; `factory spin` was never given the
-  same treatment. Reproduced live: two `marshal factory spin pyforge-mason` calls six seconds apart
-  (an operator error, not a deliberate fan-out) both launched cleanly — no refusal, no warning, two
-  live `bmad-loop run` processes and two live supervisors against the SAME loop home
-  (`~/.bmad-loops/pyforge-mason`) simultaneously. Caught only because the operator happened to `ps
-  aux` before either process reached a git-mutating step; the second was killed by hand. Unlike
-  dispatch's worktree-per-story isolation, spin's `bmad-loop run` operates directly on the loop
-  home's own single checkout on `loop/<slug>` — a genuine concurrent run there risks two sessions
-  writing the same working tree, not just wasted compute. **New finding, not yet decomposed into a
-  story:** `factory spin` needs the same station-in-flight check `factory dispatch` already has
-  (`cli/dispatch.py:935`) before its own `subprocess.Popen` launch in
-  `adapters/harness_bmadloop.py` — reusing the check, not re-deriving it, mirrors this Dream's own
-  CAP-2 "narrowed conflict, not a new one" precedent.
+- Caught only because the operator happened to `ps aux` before either process reached a
+  git-mutating step; the second was killed by hand. Unlike dispatch's worktree-per-story isolation,
+  spin's `bmad-loop run` operates directly on the loop home's own single checkout on `loop/<slug>`
+  — a genuine concurrent run there risks two sessions writing the same working tree, not just
+  wasted compute.
 
 ## 2026-10-26 — The operator stops re-pasting the status prompt — marshal watches its own runs (folded from marshal-run-watch)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-run-watch.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-run-watch.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The operator stops re-pasting the status prompt — marshal watches its own runs
 
 ### The Dream
 
-Watching a live `bmad-loop` run or a `bmad-build-auto` dispatch today means an operator
+Watching a live `bmad-loop` run or a `bmad-agent-dev` dispatch today means an operator
 hand-driving a long, repeatable ritual through a chat session: run `bmad-loop status
 <run_id> --json`, run `bmad-loop list --json`, run `marshal status --project <slug>`,
 diff it against what was true five minutes ago, decide whether anything changed, and
@@ -10776,7 +10274,7 @@ in flight, which is most of the time this factory is running.
   logic does today, in real Python under `pyforge.marshal.cli`, next to `status`/
   `homes`/`check`.
 - **The stale-dispatch trap is gone.** `marshal watch` never conflates a live
-  `bmad-loop` run's per-story detail with an unrelated prior `bmad-build-auto`
+  `bmad-loop` run's per-story detail with an unrelated prior `bmad-agent-dev`
   dispatch record — it reads the right ground truth for whichever pattern is actually
   live, the way the skill already learned to.
 - **Delta and cadence are a library, not a memory.** The "what counts as changed"
@@ -10836,7 +10334,7 @@ as a CLI verb under the same package) · [[fleet-status-supervisor-fallback]] (r
 — the sibling correctness fix for `marshal status`'s fleet view; `marshal watch`
 reuses that same supervisor/engine liveness distinction rather than re-deriving it) ·
 [[marshal-single-story-dispatch]] (realized — `marshal factory dispatch`, the
-`bmad-build-auto` pattern this capability watches) · [[run-state-one-publisher]]
+`bmad-agent-dev` pattern this capability watches) · [[run-state-one-publisher]]
 (specified, not realized — the future ground-truth source this capability can migrate
 to without changing its report shape) · [[marshal-token-economy]] (loop-home policy
 and budget fields `marshal watch` surfaces alongside phase/commit detail) ·
@@ -10852,19 +10350,18 @@ capability's liveness check must not reproduce) · [[django-accelerator-framewor
   reimplements, in prose, status/delta/pacing logic that belongs in marshal itself.
   Operator asked to promote it into marshal "across its planes" (CLI, unified
   grammar, MCP, persona, UI); per the always-on Dream-first rule this Dream is the
-  entry point, not a direct edit to `pyforge-marshal`'s source. Next act: `bmad-spec`
+  entry point, not a direct edit to `pyforge-marshal`'s source. Next act: `bmad-agent-po`
   derives the Spec under `pyforge-marshal`.
 - **2026-09-15** — Specified. `spec-marshal-run-watch` derived headless/express (the Dream was
   fully seeded; no open questions raised). Mints CAP-1 (the `marshal watch` CLI verb, pinned-run/
   station/fleet scope) and CAP-2 (the stale-`dispatch_*`-record trap closed) as the implementable
   round, plus CAP-3 (MCP tool), CAP-4 (persona menu entry) and CAP-5 (portal view) as named
   follow-ons for later stories in the same epic. Both self-validate passes (coherence,
-  preservation) passed clean. `status: ready`. Next act: decompose CAP-1+CAP-2 into a Story under
-  `pyforge-marshal/epics.md`.
+  preservation) passed clean. `status: ready`.
 
 ## 2026-10-26 — Single-story dispatch is a marshal verb, not a session's discipline (folded from marshal-single-story-dispatch)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-single-story-dispatch.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-single-story-dispatch.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Single-story dispatch is a marshal verb, not a session's discipline
 
@@ -10872,15 +10369,12 @@ capability's liveness check must not reproduce) · [[django-accelerator-framewor
 
 The fastest story-landing pattern this factory has ever run is not a marshal
 capability — it is a ritual an interactive session performs by hand. One story
-per fresh, worktree-isolated `bmad-dev-auto` agent; wait for its *real*
+per fresh, worktree-isolated `bmad-agent-dev` agent; wait for its *real*
 completion; independently verify (run the tests, read the diff, invoke the
-live CLI); land through a PR; only then dispatch the next. On 2026-08-21 that
-ritual landed **22 stories across four stations in one session**, where the
-preceding `marshal factory spin` pass had stalled at roughly one story per
-station on per-run token budgets. The dream is that this pattern becomes a
-first-class marshal verb — `marshal factory dispatch <slug> <story>` (or a
-`marshal dev` family) — with the ritual's rigor supplied by machinery instead
-of by whichever session happens to remember it.
+live CLI); land through a PR; only then dispatch the next. The dream is that
+this pattern becomes a first-class marshal verb — `marshal factory dispatch
+<slug> <story>` (or a `marshal dev` family) — with the ritual's rigor supplied
+by machinery instead of by whichever session happens to remember it.
 
 The pattern's speed is not an accident; it is structural. It sidesteps the
 orchestrator layer where every documented bmad-loop failure lives: the
@@ -10916,17 +10410,12 @@ itself**:
 - **Hand-driven completions are already first-class in the ledger** — Story
   5.9 (FR-186, shipped) makes a story finished outside bmad-loop visible:
   `marshal deploy reconcile-completions` detects it from git and promotes the
-  ledger, recording the completion path as `bmad-quick-dev`, distinct from a
+  ledger, recording the completion path as `bmad-agent-dev`, distinct from a
   loop completion.
 - **Fleet visibility** — Epic 5 (shipped) + `fleet-picture` report per-station
   state; Epic 15 (backlog) mechanizes the surrounding rituals (loop-home
   refresh, ledger promotion at landing).
-- **The session-side protocol is documented** and validated at N=22:
-  one story per fresh `general-purpose` + worktree-isolated agent running
-  `bmad-dev-auto` with `BMAD_ACTIVE_PROJECT` passed per-invocation and
-  physical artifact paths (never `bmad-switch` from a parallel agent);
-  independent verification before every landing; `gh pr merge --merge`;
-  - story-spec promotion to tracked `planning-artifacts/specs/`; scoped
+  - story-spec promotion to tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`; scoped
   `sprint-ledger-sync` + `story-status-check` in the same commit.
 - **Fleet drain playbook (2026-08-22/23):** eight-station campaign documented in
   `spec-marshal-single-story-dispatch/fleet-drain-playbook.md` (marshal-owned companion);
@@ -11013,7 +10502,7 @@ Lands as a new CAP (CAP-10) in `spec-marshal-single-story-dispatch` when specced
 
 ### Addendum (2026-09-02) — a `done` spec must not review-loop
 
-**Problem:** `drain_to_zero` + `bmad-build-auto` can spend an afternoon writing
+**Problem:** `drain_to_zero` + `bmad-agent-dev` can spend an afternoon writing
 confirmatory review commits after the story is already `status: done`. Each
 commit retriggers Cursor Auto-review. CAP-4 never flips the ledger, so the
 fleet supervisor launches another session. The loop is not a reviewer flood; it
@@ -11030,7 +10519,7 @@ is the same story re-entered as a “fresh review.”
 
 **Two stacked causes:**
 
-1. **Harness.** `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md`
+1. **Harness.** `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md`
    routes `status: done` to a fresh step-04 review and resets
    `review_loop_iteration` to `0`. Step 4 writes
    `followup_review_recommended: false` and **never reads it** on the next
@@ -11049,10 +10538,10 @@ is the same story re-entered as a “fresh review.”
    no spec commit). `done` + `true` → at most one follow-up, then force the
    flag false. A 0-patch review pass must not commit. The vendored `bmad_loop`
    package stays unmodified. This amends the earlier “do not change
-   `bmad-build-auto`” non-goal for the **in-repo skill copy only**.
+   `bmad-agent-dev`” non-goal for the **in-repo skill copy only**.
 2. **Dispatch terminal.** After the harness exits `done`, marshal runs CAP-4
    only (open/merge PR, ledger promote). It must not start another
-   `bmad-build-auto` for that story. CAP-4 fail (conflicts, no PR, dirty)
+   `bmad-agent-dev` for that story. CAP-4 fail (conflicts, no PR, dirty)
    → CHAIN / `awaiting-operator` naming the PR or worktree. Never re-dispatch
    the harness until the operator unparks.
 
@@ -11136,7 +10625,7 @@ Lands as CAP-12 in `spec-marshal-single-story-dispatch`.
   **OQ-1** verb = `marshal factory dispatch`, no `marshal dev` family — now a cross-package constant
   (`pyforge-core/.../landing_evidence.py:50`), so renaming would break doctor's grammar; PRD Q-15
   inherits it. **OQ-2** launch = profile-driven, shipped as Story 22.8 — with a **new Constraint**
-  recorded: a dispatched session is never launched from a fork subagent (`bmad-build-auto`'s
+  recorded: a dispatched session is never launched from a fork subagent (`bmad-agent-dev`'s
   mandatory subagents break inside one); the profile mechanism does not enforce it. **OQ-3**
   (operator) the enforceable budget signal is wall-clock + idle-strand via the dispatch supervisor;
   token ceilings stay advisory until Epic 33's benchmark exists. **OQ-4** disjointness compares
@@ -11146,7 +10635,7 @@ Lands as CAP-12 in `spec-marshal-single-story-dispatch`.
   **Consequence carried forward:** two supervisors now write run state, which is exactly why the
   CAP-17 publishing seam must be one publisher (`spec-marshal-token-economy` CAP-18, Story 33.4).
   Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 - **2026-09-11** — Addendum: CAP-3's bound verify command can miss the story's real surface
   when it crosses into a shared cross-station directory (`src/platform/`). Motivated by a live
@@ -11157,7 +10646,7 @@ Lands as CAP-12 in `spec-marshal-single-story-dispatch`.
 
 ## 2026-10-26 — The templated merge-subject shape never masquerades as a same-numbered story from another project (folded from marshal-templated-merge-subject-cross-project-collision)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-templated-merge-subject-cross-project-collision.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-templated-merge-subject-cross-project-collision.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The templated merge-subject shape never masquerades as a same-numbered story from another project
 
@@ -11195,7 +10684,7 @@ Confirmed live, 2026-09-11, while dispatching `pyforge-doctor` Epic 22
 (Stories 22.1–22.6) via `marshal factory dispatch --stories`. The dispatch
 campaign supervisor reported `story_merged_on_main: True, verdict:
 "completed"` for Stories 22.1, 22.2, and 22.4 within ~1 second of
-dispatch, before their real `bmad-build-auto` sessions had done any
+dispatch, before their real `bmad-agent-dev` sessions had done any
 meaningful work (`changed_paths: []`). Root-caused to `pyforge-marshal`
 having its OWN, unrelated Epic 22 (Stories 22.1 through at least 22.12),
 landed earlier the same session via marshal's own native
@@ -11213,7 +10702,7 @@ promotion.merged_story_keys(subjects, 'Merge {key} into main', 'pyforge-doctor')
 returns 129 keys, the large majority demonstrably NOT doctor's own —
 `22.11`, `22.12` (real marshal-only story numbers doctor has never had),
 plus entire runs of keys from other stations' epics that doctor's own
-`epics.md` does not contain: `23.1`–`23.9`, `28.1`–`28.31`, `39.4`,
+`tickets.toml` does not contain: `23.1`–`23.9`, `28.1`–`28.31`, `39.4`,
 `40.1`–`40.2`, `41.1`–`41.4`, `42.1`–`42.5`, `43.1`–`43.6`, `46.10`,
 `48.2`–`48.4`, `49.1`–`49.7`. The contamination is not a one-off — it is
 the general-case behavior of this parser for every station in this
@@ -11221,7 +10710,7 @@ repo's shared history whenever two stations' epics happen to number the
 same.
 
 The false "already merged" verdict did not always kill the real work
-underneath — 22.1/22.2/22.4's actual `bmad-build-auto` sessions kept
+underneath — 22.1/22.2/22.4's actual `bmad-agent-dev` sessions kept
 running independently and completed genuinely correct work despite the
 supervisor's premature wrong report — but Story 22.3's session was
 orphaned mid-task by the same false signal (process death with no clean
@@ -11241,7 +10730,7 @@ any caller of `merged_story_keys` inherits it.
   captured alongside the merge, or an equivalent scoping signal) confirms
   it belongs to `project_slug`.
 - Re-running the reproduction above against the fixed code returns only
-  keys doctor's own `epics.md` actually contains — no `22.11`/`22.12`, no
+  keys doctor's own `tickets.toml` actually contains — no `22.11`/`22.12`, no
   `23.x`/`28.x`/`39.x`–`49.x` bleed.
 - `marshal factory dispatch`/`factory drain` no longer reports a false
   `story_merged_on_main: True` for a story number another station has
@@ -11312,7 +10801,7 @@ field trusted as proof that turned out not to be").
   22.2, 22.3, 22.4) recovered and landed by hand this session
   (`local-recipes` PRs #1251–#1254); not hotfixed per this repo's
   Dream-first policy — captured as its own Dream for a real fix.
-- **2026-09-11 (later, same session)** — Specced via `bmad-spec`
+- **2026-09-11 (later, same session)** — Specced via `bmad-agent-po`
   (`spec-marshal-templated-merge-subject-cross-project-collision`, 1
   capability, self-validate PASS both passes), decomposed into Epic 35
   (Story 35.1), and fixed. `_classify_merge_subject`/`merged_story_keys`/
@@ -11338,7 +10827,7 @@ field trusted as proof that turned out not to be").
 
 ## 2026-10-26 — Marshal Token Economy — the loop that reads less, says less, and re-learns nothing (folded from marshal-token-economy)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/marshal-token-economy.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/marshal-token-economy.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Marshal Token Economy
 
@@ -11380,16 +10869,9 @@ Same stories landed. Same review fidelity. A fraction of the tokens.
 > none of it is switched on — so the **behaviour** this section describes is still the live
 > behaviour. See § Addendum (2026-09-09).*
 
-**Marshal's existing token posture is brakes, not diet.** Shipped: per-story /
-per-run weighted-token and wall-clock ceilings (E3.6, defaults 50M/500M
-weighted), the idle ladder (nudge → stop-retry → defer), prompt-cache TTL
-discipline (NFR-14, poll ≤60s, `cache_read_weight = 0.1`), difficulty-driven
-model tiering (FR-51, wired but rarely fed — see
-[`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>)), and single-story
-dispatch (E22). Nothing in the marshal package or the bmad-loop/bmad-build-auto
-chain compresses, indexes, or graph-serves context. The deferred-work ledger
-confirms it: token findings are all observability gaps (`DW-FU-3-6-6`
-mid-session ceiling blindness), never "context is too big".
+Nothing in the marshal package or the bmad-loop/bmad-agent-dev chain compresses, indexes, or graph-serves context. The
+deferred-work ledger confirms it: token findings are all observability gaps (`DW-FU-3-6-6` mid-session ceiling
+blindness), never "context is too big".
 
 **Where an iteration's tokens actually go** (fresh session per story):
 
@@ -11406,14 +10888,10 @@ mid-session ceiling blindness), never "context is too big".
 **The five instruments are already forged — none is wired in:**
 
 - **`recipes/headroom-ai/`** (0.32.1, Apache-2.0) — context-compression layer:
-  SmartCrusher/ContentRouter/CodeCompressor over tool outputs, logs, JSON,
-  diffs; 40–95% savings; **reversible** via the CCR store +
-  `headroom_retrieve`; ships as library, transparent proxy, MCP server, and
-  one-command agent wrap (`headroom wrap claude|copilot|cursor|…`). Critically,
-  its live-zone-only design compresses only the newest blocks and leaves the
-  provider cache hot zone untouched — it *cooperates* with NFR-14 instead of
-  fighting it. Commented-out in `pixi.toml` (blocked per
-  [`pixi-candidate-currency.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pixi-candidate-currency.md>)).
+  SmartCrusher/ContentRouter/CodeCompressor over tool outputs, logs, JSON, diffs; 40–95% savings; **reversible** via
+  the CCR store + `headroom_retrieve`; ships as library, transparent proxy, MCP server, and one-command agent wrap
+  (`headroom wrap claude|copilot|cursor|…`). Critically, its live-zone-only design compresses only the newest blocks
+  and leaves the provider cache hot zone untouched — it *cooperates* with NFR-14 instead of fighting it.
 - **`recipes/caveman/`** (2.4.0, MIT installer) — Claude Code skill cutting
   ~65% of **output** tokens (the heaviest-weighted kind) via ultra-compressed
   agent speech. This recipe ships only the MIT skill installer
@@ -11439,11 +10917,10 @@ skills' semantics — the story contract, gates, and review verdicts are never
 altered, only the encoding of what flows through.
 
 ```
-                    ┌─ Layer 4: graphifyy ── planning-artifacts as a queryable
                     │            graph: retrieve the 1.5k tokens a story needs,
-                    │            never load epics.md (65k) / prd.md (46k)
+                    │            never load tickets.toml (65k) / prd.md (46k)
                     │
-  bmad-build-auto ──┤─ Layer 3: cocoindex ── epic-context / project-context
+  bmad-agent-dev ──┤─ Layer 3: cocoindex ── epic-context / project-context
      (per story)    │            distills recomputed ONLY when sources change
                     │
                     ├─ Layer 2: codegraph ── structure questions answered from
@@ -11474,7 +10951,7 @@ altered, only the encoding of what flows through.
   indexes the worktree and wires the agent integration; the supervisor treats
   index staleness as a run-admission finding, not a mid-run surprise.
 - **Layer 3 — incremental derived context (cocoindex).** The epic-context
-  compile (today an "if cache invalid, re-distill" step inside bmad-build-auto)
+  compile (today an "if cache invalid, re-distill" step inside bmad-agent-dev)
   becomes a cocoindex flow: story specs, epic-context, and continuity summaries
   are derived artifacts that update incrementally when planning sources change
   — never recomputed from the full PRD on a hunch, never stale.
@@ -11501,21 +10978,12 @@ altered, only the encoding of what flows through.
    caveman benchmark deltas, graph-hit vs file-read counts) per story. This
    also chips at the standing `DW-FU-3-6-6` mid-session-blindness finding:
    the operator finally sees spend *and* savings while the run lives.
-5. **A graduated compression ladder.** Sibling to the idle ladder: as a story
-   approaches its token ceiling, the supervisor can raise compression
-   aggressiveness (compression-only — model movement stays with FR-51 declared
-   difficulty and the Story 3.12 upward-only floor-raise, since
-   [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>) forbids downgrades) before it ever
-   reaches the kill threshold. Ceilings get recalibrated once baseline savings
-   are measured — 50M weighted was sized for an uncompressed world.
+5. Ceilings get recalibrated once baseline savings are measured — 50M weighted was sized for an uncompressed world.
 6. **Index-freshness as a detector.** `marshal check` (the existing detector
    front door) gains codegraph/cocoindex staleness findings — advisory,
    consistent with the "never a second gate" doctrine.
-7. **Review-pass economy.** Reviewer lenses receive the compressed diff plus
-   graph-served context instead of re-exploring the worktree from zero —
-   multiplied across four lenses per story, this is where Layer 1+2 pay twice.
-   (Depth-scheduling itself stays with
-   [`risk-tiered-review-depth.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/risk-tiered-review-depth.md>).)
+7. **Review-pass economy.** Reviewer lenses receive the compressed diff plus graph-served context instead of
+   re-exploring the worktree from zero — multiplied across four lenses per story, this is where Layer 1+2 pay twice.
 
 ### Guardrails — what this Dream refuses to do
 
@@ -11538,16 +11006,10 @@ altered, only the encoding of what flows through.
 
 ### Gates and open questions
 
-- **Availability gate — RESOLVED 2026-08-30:** `headroom-ai` (0.37.0, all
-  platforms) and `caveman` (2.4.0 patched build 2, linux-64) are now ACTIVE in
-  `pixi.toml`. The `conda-recipe-manager` `click==8.2.1` pin chain fell by
-  moving crm+feedrattler into a grayskull-only `crm` feature (nothing in
-  local-recipes invokes them), and caveman was rebuilt against nodejs 24 so its
-  run-export coexists with codegraph's `nodejs >=24.19,<25` pin (details in
-  [`pixi-candidate-currency.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/pixi-candidate-currency.md>)). Layers 0–1 no
-  longer degrade on the linux loop fleet. `codegraph` and `caveman` are
-  linux-64-only; the loop fleet is linux, so acceptable, but the policy block
-  must still degrade gracefully on other platforms.
+- **Availability gate — RESOLVED 2026-08-30:** `headroom-ai` (0.37.0, all platforms) and `caveman` (2.4.0 patched
+  build 2, linux-64) are now ACTIVE in `pixi.toml`. Layers 0–1 no longer degrade on the linux loop fleet. `codegraph`
+  and `caveman` are linux-64-only; the loop fleet is linux, so acceptable, but the policy block must still degrade
+  gracefully on other platforms.
 - **Ownership seam:** Layer 4 must land as Scribe's `GraphStore` with Marshal
   as consumer — building a second graph inside Marshal would violate the
   station charters.
@@ -11556,7 +11018,7 @@ altered, only the encoding of what flows through.
   upstream claims (65%, 40–95%) are their benchmarks, not ours. The
   counterfactual harness caveman uses upstream is the model to copy.
 - **Where does compression config live** when a run spans engines (bmad-loop
-  multi-story vs bmad-build-auto dispatch)? The policy block must be rendered
+  multi-story vs bmad-agent-dev dispatch)? The policy block must be rendered
   identically for both adapters or the savings comparison is meaningless.
 
 ### Addendum (2026-08-30) — the price sheet becomes an instrument
@@ -11662,10 +11124,8 @@ must be rendered identically for both adapters or the savings comparison is
 meaningless."* The block **is** rendered identically — `resolve_context_layers`
 is the single composition site both adapters call, exactly as CAP-1 required.
 But rendering is not acting. `resolve_wire_wrap` is imported in exactly one
-place, `adapters/harness_bmadbuild.py`. On `factory spin` marshal launches
-`bmad-loop run` and bmad-loop launches the coding CLI, so there is no argv to
-prefix (`DW-FU-28-2`). Layers 3 and 4 are epic-context compile, which is
-bmad-build-auto's step 01. So the honest matrix is:
+place, `adapters/harness_bmadbuild.py`. Layers 3 and 4 are epic-context
+compile, which is bmad-agent-dev's step 01. So the honest matrix is:
 
 | Layer | Instrument | `factory spin` | `factory dispatch` / build-auto |
 |---|---|---|---|
@@ -11677,7 +11137,7 @@ bmad-build-auto's step 01. So the honest matrix is:
 
 Wire compression now acts on both engines when the configured bmad-loop adapter
 has a marshal harness ``[wrapper]`` and headroom resolves (Story 33.3). Layers 3
-and 4 remain build-auto-only (epic-context compile is bmad-build-auto step 01).
+and 4 remain build-auto-only (epic-context compile is bmad-agent-dev step 01).
 Cost-sensitive derived/planning work still belongs on ``factory dispatch``; wire
 is no longer spin-exclusive.
 
@@ -11719,17 +11179,11 @@ Ceiling recalibration (§ *What Marshal itself must grow*, item 5: "50M weighted
 was sized for an uncompressed world") is downstream of that artifact and of
 nothing else.
 
-**The guard this Dream needs, learned from its sibling.**
-[`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>) is the same pathology
-on the other cost lever — its title is literally "FR-51's model tiering is fully
-wired and never turned on" — and it carries `status: realized` while its own
-README row records that no story declares a `difficulty:` and no project
-populates a real tier map. It was marked realized as chain bookkeeping when the
-code landed, not when the saving arrived. **This Dream is not `realized` when
-its next epic closes. It is `realized` when a benchmark artifact reports a
-measured saving on a real story.** Nothing else counts.
+It was marked realized as chain bookkeeping when the code landed, not when the saving arrived. **This Dream is not
+`realized` when its next epic closes. It is `realized` when a benchmark artifact reports a measured saving on a real
+story.** Nothing else counts.
 
-Landing: `bmad-correct-course` on `spec-marshal-token-economy` (`ready`, so it
+Landing: `bmad-agent-po` on `spec-marshal-token-economy` (`ready`, so it
 takes the correction) mints marshal **Epic 33** — Epic 32 is the highest today,
 30 and 31 sit in backlog — carrying the enablement sequence plus the three
 entries above. Same shape as the 2026-09-02 red-team correction that minted
@@ -11892,22 +11346,16 @@ the boundary never has to be re-litigated:
 - **2026-08-30** — Seeded already `specified` (`da458df364`): `spec-marshal-token-economy` `ready`,
   decomposed as marshal Epic 28 (28.1–28.9, backlog). Same-day addendum — the price sheet becomes an
   instrument (CAP-11/CAP-12 → Stories 28.10/28.11).
-- **2026-08-31** — Addendum: Layer 4 retrieval is only as good as the graph's freshness — landed as
-  CAP-13; the live dispatch-ordering incident added CAP-14..CAP-17 (Stories 28.12–28.15) through
-  [`marshal-dependency-aware-dispatch.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/marshal-dependency-aware-dispatch.md>).
 - **2026-09-01** — Dispatch-autonomy hotfixes + Epic 28 artifact catch-up (`90c5a28bd6`).
-- **2026-09-09** — Code-level verification against `main`: Epic 28's machinery is real
-  and complete, and every layer is off — no `[context]` block is declared in any policy,
-  repo, project or rendered. Both of § *Gates and open questions*' gates closed against
-  the evidence: the measurement-first gate was bypassed (no benchmark artifact exists),
-  and the cross-engine question is answered in the negative (the block renders
-  identically on both adapters, but only dispatch/build-auto can act on the wire,
-  derived-context and planning-graph layers). Recorded as the addendum above, with the
-  `realized` guard learned from [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>).
-  Next: `bmad-correct-course` mints marshal Epic 33.
+- **2026-09-09** — Code-level verification against `main`: Epic 28's machinery is real and complete, and every layer
+  is off — no `[context]` block is declared in any policy, repo, project or rendered. Both of § *Gates and open
+  questions*' gates closed against the evidence: the measurement-first gate was bypassed (no benchmark artifact
+  exists), and the cross-engine question is answered in the negative (the block renders identically on both adapters,
+  but only dispatch/build-auto can act on the wire, derived-context and planning-graph layers). Next: `bmad-agent-po`
+  mints marshal Epic 33.
 - **2026-09-09 (later)** — § *What is real* glossed as the dated baseline (kept as record). The
   Unifying Strategy currency review
-  (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`)
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/currency-review-pyforge-unifying-strategy-2026-09-09.md`)
   found the same built-but-inert shape on Unifying **CAP-17** (run state as a service): marshal has
   zero imports of `django_pyforge` and `marshal/cli/init.py` still reads `~/.bmad-loops`, so the
   supervisor never receives a bmad-loop run. The Hub's Track (`hub:CAP-3` on
@@ -11916,39 +11364,18 @@ the boundary never has to be re-litigated:
   should land them together, not as two writers. *(Citation corrected 2026-09-09 — the first
   draft of this line collapsed two Specs' CAP-3.)*
 
-- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **Epic 33 minted (10 stories)**
-  by `_bmad-output/projects/pyforge-marshal/planning-artifacts/change-history/sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
-  Status stays **`specified`** and does not move until Story 33.1's benchmark artifact reports a
-  measured saving on a real story — this Dream's own guard, learned from
-  [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>).
-  The epic in order: **33.1** measurement first — the on/off benchmark artifact with CAP-7's four
-  savings getters made real (`adapters/harness_bmadloop.py:1880-1898` returns `None` four times
-  today); **33.2** enable the layers on `factory dispatch` (`resolve_wire_wrap` folded); **33.3**
-  enable on `factory spin` (fold the repo defaults `cli/spin.py` never reads, `DW-FU-28-2-3`);
-  **33.4** **CAP-18 — one publisher**: run state *and* savings telemetry to
-  `django_pyforge.supervisor`, so `cli/init.py:331` and doctor's `sources/marshal.py:544` stop
-  reading `~/.bmad-loops` (this is Unifying **CAP-17** — qualified, because *this* Dream's CAP-17 is
-  `scope_violation_mode` — and the Hub's Track is **`hub:CAP-3`**; steward Story 49.8 is ledger
-  `blocked` on 33.4); **33.5** risk-tiered review wiring; **33.6** adaptive tiering fed on all eight
-  stations plus the floor-raise on dispatch; **33.7** the two Epic-20 watchdogs re-pointed off
-  `~/.bmad-loops`; **33.8** the first live fan-out wave with a real `dispatch.max_parallel` key;
-  **33.9** `verify_scope` at `factory dispatch`; **33.10** the derived CFE pin.
-  33.2 and everything after it depend on 33.1 — the measurement-first gate this Dream's § Gates named
-  and Epic 28 bypassed. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
-- **2026-09-09 (Story 33.3 shipped)** — Ruling: the loop-home launcher shim **succeeds** through
-  bmad-loop's ``adapters/profile.py`` seam. ``factory spin`` now folds
-  ``read_repo_policy_defaults()`` (closing ``DW-FU-28-2-3``), and when the wire layer is enabled it
-  writes a loop-home ``.bmad-loop/profiles/<adapter>.toml`` overlay that points ``binary`` at
-  headroom with ``launch_args = ["wrap", "<cli>", ...]`` (closing ``DW-FU-28-2`` for the claude-class
-  adapters that declare a marshal ``[wrapper]``). Spin is **not** declared a two-layer-only engine:
-  wire acts on spin the same way it acts on dispatch; derived-context and planning-graph remain
-  dispatch/build-auto-only. Cost-sensitive drain for those two layers still belongs on
-  ``factory dispatch``.
+- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **Epic 33 minted (10 stories)** by
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-change-proposal-2026-09-09-token-economy-enablement/sprint-change-proposal-2026-09-09-token-economy-enablement.md`.
+  33.2 and everything after it depend on 33.1 — the measurement-first gate this Dream's § Gates named and Epic 28
+  bypassed. Batch:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
+- Spin is **not** declared a two-layer-only engine: wire acts on spin the same way it acts on
+  dispatch; derived-context and planning-graph remain dispatch/build-auto-only. Cost-sensitive drain
+  for those two layers still belongs on ``factory dispatch``.
 
 ## 2026-10-26 — One front door — Marshal drives everything BMAD installs (folded from one-front-door)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/one-front-door.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/one-front-door.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded 2026-08-02 (dream consolidation).** Fully decomposed into `spec-pyforge-marshal`
 > and the real PRD as FR-65 (`marshal check` — the detector registry through a single command,
@@ -11992,7 +11419,6 @@ Derived from the tree 2026-07-31. **This is the list to argue with.**
 | 6 | `bmad-manticore` · `bmad-labs-skills` · `bmad-utility-skills` · `bmad-method-wds-expansion` · `bmad-module-template` | Installed, largely unexercised here | **triage — keep or drop?** |
 | 7 | **Skill Forge** — 16 `skf-*` skills | Skill authoring, campaigns, audits | route |
 | 8 | **`bmad-dashboard` 1.2.2.dev0** + `docs/dashboard/` | The Guildhall board | own (it reports Marshal's runs) |
-| 9 | **Multi-project wiring** — `bmad-switch`, marker, two symlinks, six-layer config | Which project is active | **own — it is already Marshal's** |
 | 10 | **Loop homes** — `bmad-loop-worktree`, `marshal init/homes` | Isolated worktrees per station | **own — shipped** |
 | 11 | **10 detectors** + the derived registry | drift · chain · surface · story-status · stall · layout · unpushed · … | own (invoke; Doctor judges Marshal's row) |
 | 12 | **Tier layout** — `docs/dreams/`, `_bmad-output/projects/<station>/` | Dream → Spec → chain → stories | own |
@@ -12063,7 +11489,7 @@ owner*).
 
 ## 2026-10-26 — PR lifecycle — a story lands itself (folded from pr-lifecycle)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/pr-lifecycle.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/pr-lifecycle.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded 2026-08-02 (dream consolidation).** Fully decomposed into `spec-pyforge-marshal`
 > and the real PRD as FR-59 (landing rules are declared policy) and FR-60 (`marshal land` —
@@ -12221,7 +11647,7 @@ today's advisory CI is why "merged green" and "actually green" can differ) ·
 
 ## 2026-10-26 — One primitive, one home — the shared floor under eight stations (folded from pyforge-core)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/pyforge-core.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/pyforge-core.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## One primitive, one home — the shared floor under eight stations
 
@@ -12266,7 +11692,7 @@ was no package to express it in.
 #### Three corrections to the source research
 
 This Dream's census supersedes the figures in
-`_bmad-output/projects/pyforge-marshal/planning-artifacts/research/technical-pyforge-unification-2026-08-08.md`
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/technical-pyforge-unification-2026-08-08.md`
 § 7, which were the trigger for capturing it. Recorded because the third one
 inverts that document's single strongest recommendation:
 
@@ -12352,7 +11778,7 @@ inverts that document's single strongest recommendation:
 
 ## 2026-10-26 — Dream — PyForge Marshal: Loop Orchestrator (folded from pyforge-marshal-loop-orchestrator)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/pyforge-marshal-loop-orchestrator.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/pyforge-marshal-loop-orchestrator.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Superseded.** This Dream restates scope already fully governed by
 > [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) (status: realized) and its
@@ -12419,7 +11845,7 @@ Marshal is done when:
 
 ## 2026-10-26 — Dream — PyForge Testing Charter: Systematic Testing for the Guild (folded from pyforge-testing-charter)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/pyforge-testing-charter.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/pyforge-testing-charter.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 > **Narrative consolidated 2026-08-02 (dream-level only).** This Dream's narrative now lives
 > in [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md) under "The frontier." **Its
@@ -12618,18 +12044,18 @@ Each Smith owns their testing:
 #### BMAD-Standard (Required)
 
 - **DREAM** (Tier 0 — mandatory)
-- **SPEC** (bmad-spec output)
-- **PRD** (bmad-prd output)
-- **ARCH** (bmad-architecture output)
-- **EPIC** (bmad-create-epics-and-stories output)
-- **STORY** (bmad-create-epics-and-stories output)
+- **SPEC** (bmad-agent-po output)
+- **PRD** (bmad-agent-pm output)
+- **ARCH** (bmad-agent-architect output)
+- **EPIC** (bmad-agent-po output)
+- **STORY** (bmad-agent-po output)
 - **TEST** (bmad-tea-playwright output)
 
 #### Project-Specific (Optional)
 
 - **Decks** (Herald deck family)
-- **Research** (bmad-market-research AND bmad-domain-research AND bmad-technical-research output)
-- **Brief** (bmad-product-brief AND bmad-prfaq output)
+- **Research** (bmad-deep-recon AND bmad-deep-recon AND bmad-deep-recon output)
+- **Brief** (bmad-agent-analyst AND bmad-agent-pm output)
 - **Dev Status** (Fleet implementation tracking)
 
 #### Legend
@@ -12712,7 +12138,7 @@ Each Smith owns their testing:
 
 ### References
 
-- **Canonical Reference**: `_bmad-output/projects/pyforge-herald/planning-artifacts/test-architecture.md` (1,895+ lines with reusable pattern appendix)
+- **Canonical Reference**: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md` (1,895+ lines with reusable pattern appendix)
 - **Fleet Charter**: `docs/reference/test-charter.md` (Guild testing responsibility + Phase 1-4 roadmap)
 - **Automation Script**: `_bmad/scripts/bmad_tea_playwright.py` (one-command-per-project generation)
 - **Playwright Docs**: https://playwright.dev/
@@ -12730,15 +12156,15 @@ Each Smith owns their testing:
 
 ## 2026-10-26 — Two ways to finish a story, and Marshal has only ever heard of one (folded from quick-dev-reconciliation)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/quick-dev-reconciliation.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/quick-dev-reconciliation.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Two ways to finish a story, and Marshal has only ever heard of one
 
 ### The Dream
 
-A human can run `bmad-quick-dev` directly against any station's codebase, right
+A human can run `bmad-agent-dev` directly against any station's codebase, right
 now, with no Marshal involvement at all — it is a generic BMAD skill
-(`.claude/skills/bmad-quick-dev/`), documented in `pyforge-marshal`'s own
+(`.claude/skills/bmad-agent-dev/`), documented in `pyforge-marshal`'s own
 architecture doc as a parallel choice to the loop, not something the loop
 drives: `architecture-bmad-infra.md:1003`'s flow diagram shows the fork
 explicitly —
@@ -12747,14 +12173,14 @@ explicitly —
         ┌───────┴────────┐
         │ attended       │ unattended
         ▼                ▼
-4a. bmad-quick-dev   4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
-    / bmad-dev-story     in a loop home (~/.bmad-loops/<slug>), one worktree
+4a. bmad-agent-dev   4b. bmad-loop drives DEV→VERIFY→REVIEW→VERIFY→COMMIT
+    / bmad-agent-dev     in a loop home (~/.bmad-loops/<slug>), one worktree
                          + branch per story, squash-merged
 ```
 
 — two labelled, equally legitimate branches of the SAME step, never a
 Marshal-orchestrated choice. `architecture-bmad-infra.md:455` describes
-`bmad-quick-dev` as one of BMAD's four implementation skills ("implement any
+`bmad-agent-dev` as one of BMAD's four implementation skills ("implement any
 intent against existing conventions"); nothing in that description, or
 anywhere else `pyforge-marshal`'s own source was searched, treats it as
 something Marshal is aware of. A repo-wide grep of
@@ -12764,24 +12190,17 @@ something Marshal is aware of. A repo-wide grep of
 `source-tree-analysis.md`), never in `core/`, `cli/`, `adapters/`, or a
 schema.
 
-That absence is not cosmetic — it is a real hole in the ledger a run-loop
-story finishes into. `sprint-status-ledger.yaml`'s own header names the
-mechanism precisely: it is "the TRACKED twin of
-`implementation-artifacts/sprint-status.yaml`" promoted by
-`scripts/promote_sprint_status.py`, and that script's docstring is explicit
-about who writes the source of truth it promotes — "**bmad-loop** marks a
-story `done` at DEV completion" (`scripts/promote_sprint_status.py:24`). The
-`development_status:` map underneath (`sprint-status-ledger.yaml:17-`) is a
-flat `<story-key>: done | backlog` vocabulary with no third value and no
+The `development_status:` map underneath (`sprint-status-ledger.yaml:17-`) is
+a flat `<story-key>: done | backlog` vocabulary with no third value and no
 sibling field for *how* a story reached `done`. A story a human finishes by
-hand through `bmad-quick-dev` never touches this map at all — bmad-loop never
+hand through `bmad-agent-dev` never touches this map at all — bmad-loop never
 ran, so nothing ever calls the code path that flips its key to `done`. The
 work can be real, tested, merged to `main`, and durable, and the ledger will
 still show it as `backlog` forever, because the only thing that promotes a
 key out of `backlog` is a signal only the loop emits.
 
 The same gap repeats one layer up. `marshal status`'s fleet view
-(`core/status.py::derive_home_state`, Story 5.1, `epics.md:1131-1140`) derives
+(`core/status.py::derive_home_state`, Story 5.1, `tickets.toml:1131-1140`) derives
 "what is running?" from journals and run state — "never from a hand-maintained
 file" is the AD-5 promise the story's own acceptance criteria state
 verbatim. A quick-dev session against a station's codebase leaves no journal
@@ -12793,9 +12212,9 @@ the loop doing something," never "did the work get done."
 
 Epic 4's landing machinery — the one place `pyforge-marshal` already builds a
 durability guarantee around a *finished* story — makes the same assumption.
-Story 4.1's spec-promotion predicate (`epics.md:792-810`) promotes "every
+Story 4.1's spec-promotion predicate (`tickets.toml:792-810`) promotes "every
 merged story's spec... automatically and durably" the moment bmad-loop's own
-journal shows a merge; Story 4.6's reconciliation (`epics.md:893-912`) closes
+journal shows a merge; Story 4.6's reconciliation (`tickets.toml:893-912`) closes
 an open `intent` entry only against evidence bmad-loop itself produced (a
 commit sha, a worktree absence, a PR number tied to *its own* run). Neither
 story has any path for "a spec that was never in loop scratch to begin with,
@@ -12804,18 +12223,18 @@ if one exists at all — gets none of the promotion, durability, or
 reconciliation guarantees a loop-landed story gets by construction.
 
 This is a genuine gap, not a rediscovery: a repo-wide search of
-`pyforge-marshal`'s 120-story backlog (`epics.md`) for "quick-dev",
+`pyforge-marshal`'s 120-story backlog (`tickets.toml`) for "quick-dev",
 "mixed mode", "hand-implement", or any reconciliation language pointed at a
 non-loop completion path returns nothing. The one open question that brushes
 against it — PRD `Q-16`, "the route-versus-contain boundary, per `bmad-*`
 skill Marshal routes to" (`prd.md:961`) — is about whether Marshal should
 *invoke* a BMAD skill on an operator's behalf, a different question from this
-one: this Dream is not about Marshal calling `bmad-quick-dev`, it is about
+one: this Dream is not about Marshal calling `bmad-agent-dev`, it is about
 Marshal noticing, after the fact, that someone already did.
 
 ### What it looks like when real
 
-- An operator can hand-pick any backlog story and run `bmad-quick-dev`
+- An operator can hand-pick any backlog story and run `bmad-agent-dev`
   against it directly — today's workflow, unchanged — while that station's
   `bmad-loop` run sits between stories, or is actively mid-run on a
   **different** story, and Marshal's own tracked state stays coherent either
@@ -12826,7 +12245,7 @@ Marshal noticing, after the fact, that someone already did.
   reads `done`, not `backlog`, without an operator hand-editing a generated
   file.
 - The recorded fact distinguishes *how* the story reached `done` — via
-  `bmad-loop` or via `bmad-quick-dev` — so `marshal status` / the fleet
+  `bmad-loop` or via `bmad-agent-dev` — so `marshal status` / the fleet
   dashboard can show it, and nobody has to reconstruct the answer from commit
   archaeology (the exact failure mode `promote_sprint_status.py`'s own
   docstring already documents for a different reason — PR #132's squashed
@@ -12842,7 +12261,7 @@ Marshal noticing, after the fact, that someone already did.
 ### Constraints
 
 - **Not a routing change.** This Dream does not decide whether Marshal ever
-  *invokes* `bmad-quick-dev` on an operator's behalf — that is PRD `Q-16`'s
+  *invokes* `bmad-agent-dev` on an operator's behalf — that is PRD `Q-16`'s
   open question, untouched here. This is strictly about reconciling a
   completion that already happened outside Marshal's control back into
   Marshal's own tracked state.
@@ -12862,18 +12281,12 @@ Marshal noticing, after the fact, that someone already did.
 
 ### Realization log
 
-- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven
-  unattended development is slower/costlier than a supervised `bmad-quick-dev`
-  session, and what Marshal could do to let development mix modes. Confirmed
-  via grep: zero references to `quick-dev`/`quick_dev` anywhere in
-  `src/shared/packages/pyforge-marshal/` (only in planning prose). Confirmed
-  via `epics.md`: no existing FR/epic/story covers mixed-mode tracking.
-  Queued as a Dream rather than touched directly — `core/status.py`,
-  `cli/deploy.py`, `scripts/promote_sprint_status.py`, and
-  `sprint-status-ledger.yaml`'s generator were deliberately left untouched
-  pending the Spec/story chain. Companion pain, same investigation, separate
-  Dream (different subsystem, different epic):
-  [`risk-tiered-review-depth.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/risk-tiered-review-depth.md>).
+- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven unattended development is slower/costlier
+  than a supervised `bmad-agent-dev` session, and what Marshal could do to let development mix modes. Confirmed via
+  grep: zero references to `quick-dev`/`quick_dev` anywhere in `src/shared/packages/pyforge-marshal/` (only in
+  planning prose). Confirmed via `tickets.toml`: no existing FR/epic/story covers mixed-mode tracking. Queued as a
+  Dream rather than touched directly — `core/status.py`, `cli/deploy.py`, `scripts/promote_sprint_status.py`, and
+  `sprint-status-ledger.yaml`'s generator were deliberately left untouched pending the Spec/story chain.
 - **2026-08-14** — Realized — Story 5.9 (FR-186) shipped `deploy reconcile-completions` with the documented `not-loop-native` label deviation (narrows toward true quick-dev as FR-187 subjects accumulate). Status flipped and FR-186 backfilled into the PRD by the 2026-08-14 audit.
 
 - **2026-09-09 (fleet readiness pass — operator-approved batch)** — Status kept `realized`; the
@@ -12882,11 +12295,11 @@ Marshal noticing, after the fact, that someone already did.
   through the three-pattern chain (`core/promotion.py:35-36,252-256`) feeding
   `core.status.not_loop_native_completions` (`cli/deploy.py:831-835`), labelled `not-loop-native` as
   the honest joint fact, narrowing toward true quick-dev as FR-187 subjects accumulate. Only the
-  frontmatter never caught up. Batch: `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  frontmatter never caught up. Batch: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — A one-line doc fix and a cross-module rewrite get the identical review (folded from risk-tiered-review-depth)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/risk-tiered-review-depth.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/risk-tiered-review-depth.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A one-line doc fix and a cross-module rewrite get the identical review
 
@@ -12896,7 +12309,7 @@ Every station's `marshal-policy.toml` sets `gate_mode = "none"` for unattended
 operation, and its own comment is explicit about what that does and does not
 skip: "`gate_mode`: unattended (operator direction, 2026-07-26). This is the
 HUMAN approval gate ONLY — **the independent reviewer still runs on every
-story**" (e.g. `_bmad-output/projects/pyforge-marshal/planning-artifacts/
+story**" (e.g. `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/
 marshal-policy.toml:26-28`, the same comment cloned into all nine loop
 homes). `core/policy.py`'s `DEFAULT_POLICY` backs that with two flat, global
 ceilings — `max_dev_attempts: 2`, `max_review_cycles: 3`
@@ -12905,7 +12318,7 @@ cross-cutting rewrite. There is no dial between "review runs" and "review
 skips": every story pays the same review cost, regardless of how mechanical
 or how consequential the change actually is. That flatness is a real
 contributor to why an unattended `bmad-loop` run is slower and costlier per
-story than a supervised `bmad-quick-dev` session — the loop cannot spend less
+story than a supervised `bmad-agent-dev` session — the loop cannot spend less
 on a change that is obviously low-risk, because nothing in the policy or the
 gate knows the difference.
 
@@ -12988,41 +12401,30 @@ mode for a class of stories, not just for the repo as a whole.
 
 ### Realization log
 
-- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven
-  unattended development is slower/costlier than a supervised `bmad-quick-dev`
-  session, and what could make unattended runs faster without weakening the
-  review guarantee. Confirmed via `epics.md`: no existing FR/epic/story ties
-  story risk to review depth or cycle count — `classify_doc_only_declaration`
-  (Story 2.4) is the only risk-classification precedent, and it feeds gate
-  pass/fail, never review scheduling. Read `DW-AD23-3`'s incident comment in
-  full before drafting the Constraints section, specifically so this Dream
-  cannot be read as license to shrink `max_followup_reviews` again. Queued as
-  a Dream rather than touched directly — `core/gate.py`, `core/policy.py`,
-  and `_bmad-output/policy-defaults.toml` were deliberately left untouched
-  pending the Spec/story chain. Companion pain, same investigation, separate
-  Dream (different subsystem, different epic):
-  [`quick-dev-reconciliation.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/quick-dev-reconciliation.md>).
+- **2026-08-11** — Captured after the operator asked why `bmad-loop`-driven unattended development is slower/costlier
+  than a supervised `bmad-agent-dev` session, and what could make unattended runs faster without weakening the review
+  guarantee. Confirmed via `tickets.toml`: no existing FR/epic/story ties story risk to review depth or cycle count —
+  `classify_doc_only_declaration` (Story 2.4) is the only risk-classification precedent, and it feeds gate pass/fail,
+  never review scheduling. Read `DW-AD23-3`'s incident comment in full before drafting the Constraints section,
+  specifically so this Dream cannot be read as license to shrink `max_followup_reviews` again. Queued as a Dream
+  rather than touched directly — `core/gate.py`, `core/policy.py`, and `_bmad-output/policy-defaults.toml` were
+  deliberately left untouched pending the Spec/story chain.
 - **2026-08-14** — Realized — Story 2.8 (FR-185) shipped `classify_review_tier`/`resolve_review_cycles` in `core/gate.py`. Status flipped and FR-185 backfilled into the PRD by the 2026-08-14 audit.
 
-- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **STATUS REVERSED, `realized` →
-  `specified`, under the realization gate.** Story 2.8 shipped the mechanism and only the mechanism:
-  `classify_review_tier` (`core/gate.py:724`) and `resolve_review_cycles` (`:768`) have **zero
-  callers anywhere outside `tests/unit/test_gate.py`**. There is no producer of `declared_low_risk`
-  (no CLI flag; no `low_risk`-shaped key in either `bmad-spec`'s or `bmad-build-auto`'s
-  `spec-template.md`), no `VcsPort` call computing `changed_files`, and nothing in `cli/gate.py`
-  calls either function — recorded as `DW-FU-2-8-2` and `DW-FU-2-8-4`, the latter re-verified
-  `2026-09-05 — STANDS`. A one-line doc fix and a cross-module rewrite therefore still get the
-  identical review, which is this Dream's own title. The 2026-08-14 flip was chain bookkeeping — the
-  same failure [`adaptive-model-tiering.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/adaptive-model-tiering.md>) records against itself, and
-  the third instance inside marshal alone.
-  `spec-risk-tiered-review-depth` moves `shipped` → `in-progress` and gains one open question (where
-  does `declared_low_risk` come from?). **Enablement is marshal Story 33.5**, beside the token-economy
-  enablement — same "turn on what is built" shape. Batch:
-  `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+- **2026-09-09 (fleet readiness pass — operator-approved batch)** — **STATUS REVERSED, `realized` → `specified`, under
+  the realization gate.** Story 2.8 shipped the mechanism and only the mechanism: `classify_review_tier`
+  (`core/gate.py:724`) and `resolve_review_cycles` (`:768`) have **zero callers anywhere outside
+  `tests/unit/test_gate.py`**. There is no producer of `declared_low_risk` (no CLI flag; no `low_risk`-shaped key in
+  either `bmad-agent-po`'s or `bmad-agent-dev`'s `spec-template.md`), no `VcsPort` call computing `changed_files`, and
+  nothing in `cli/gate.py` calls either function — recorded as `DW-FU-2-8-2` and `DW-FU-2-8-4`, the latter re-verified
+  `2026-09-05 — STANDS`. A one-line doc fix and a cross-module rewrite therefore still get the identical review, which
+  is this Dream's own title. **Enablement is marshal Story 33.5**, beside the token-economy enablement — same "turn on
+  what is built" shape. Batch:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — Run state is a service — the loop's truth leaves the laptop (folded from run-state-one-publisher)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/run-state-one-publisher.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/run-state-one-publisher.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Run state is a service — the loop's truth leaves the laptop
 
@@ -13061,7 +12463,7 @@ closed. This is the ninth, and on 2026-09-12 every finding behind it is still li
 | The front door already forbids scraping | `src/platform/tests/test_front_door_queries_supervisor.py:235` asserts no laptop state is read |
 | Four more home-dir readers sit outside both stories | steward `cli.py` and `upgrade.py`, scribe `promote.py`, doctor `sources/__init__.py` (story-status) |
 | The two stories block each other by design | steward `49-8` and marshal `33-4` both `blocked` in the tracked ledgers; 33.4 says "joint landing with 49.8", 49.8 says "until marshal's Track story exists" — it exists, nobody has dispatched the pair |
-| The contract's own verdict | Unifying `SPEC.md` CAP-17 `verified:` — "marshal loop homes still filesystem-backed; deployed egress-blocked proof unexercised" |
+| The contract's own verdict | Unifying the initiative ticket CAP-17 `verified:` — "marshal loop homes still filesystem-backed; deployed egress-blocked proof unexercised" |
 
 Every precondition the two stories name is already met: steward 49.1 (the verified column)
 is done, marshal 33.1 (the benchmark with real savings getters) is done and the five savings
@@ -13135,9 +12537,9 @@ store and the deployed proof).
   and four more `~/.bmad-loops` readers (steward, scribe, doctor story-status) sit outside
   both stories' Surface lines. Owner **marshal** by the C8 precedent (the surface that changes
   most — both supervisors and the publisher — is marshal's); the criterion stays on the
-  Unifying Spec. Next act: `bmad-spec` derives the Spec under `pyforge-marshal`.
+  Unifying Spec. Next act: `bmad-agent-po` derives the Spec under `pyforge-marshal`.
 - **2026-09-12** — Spec derived: `spec-run-state-one-publisher` under `pyforge-marshal`
-  (`bmad-spec` headless, express; `status: draft`). Binds Unifying CAP-17 and token-economy
+  (`bmad-agent-po` headless, express; `status: draft`). Binds Unifying CAP-17 and token-economy
   CAP-18/CAP-7 by kinship and mints only CAP-1..4 (the host holds a run it does not own; a
   published external run is attributable; the deployed proof is exercised and recorded; no
   run-state read from a home directory remains). Four open questions gate `ready`: the
@@ -13159,7 +12561,7 @@ store and the deployed proof).
 
 ## 2026-10-26 — The dashboard goes stale because promotion is a remembered step (folded from sprint-status-auto-promote)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/sprint-status-auto-promote.md`, verbatim, with its headings demoted one level; the file moved to `archive/docs/dreams/sprint-status-auto-promote.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## The dashboard goes stale because promotion is a remembered step
 
@@ -13168,7 +12570,7 @@ store and the deployed proof).
 A story landing on a loop-home's branch does not, by itself, make the
 dashboard or the tracked ledger show it as done. Two separate manual steps
 have to run afterward: `python3 scripts/promote_sprint_status.py` (copies the
-loop-home's live Tier-3 `sprint-status.yaml` into the tracked
+loop-home's live Tier-3 `tickets.toml` into the tracked
 `sprint-status-ledger.yaml`) and `Lane 1 /console/ (Guildhall generator retired)
 --source sprint-status` (regenerates `data.js` from the current state).
 Nothing enforces that either happens, and nothing reminds anyone they
@@ -13271,7 +12673,7 @@ stays untouched.
 
 ## 2026-10-26 — A drift gate nobody can clear, and a drift signal anyone can launder (folded from surface-drift-reconciliation)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/surface-drift-reconciliation.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/surface-drift-reconciliation.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## A drift gate nobody can clear, and a drift signal anyone can launder
 
@@ -13358,7 +12760,7 @@ a *visible, non-gating* signal — not silence.
   `spec-durable-runs`. The steward cluster is one Epic-2/3 delivery, i.e. a real
   surface change whose contract never moved — the detector is right about it.
 - The two `[ungoverned]` files are
-  `docs/governance/spec-pyforge-charter/{SPEC.md,.memlog.md}` — the Charter's own
+  `docs/governance/spec-pyforge-charter/{the initiative ticket,.memlog.md}` — the Charter's own
   spec sits outside every surface and every allowlist entry. The instrument that
   polices the chain does not cover the document that defines it.
 - The `[stale-allowlist]` entry is `pixi.toml`, which now matches nothing.
@@ -13511,11 +12913,11 @@ correct — a number that hardens into terrain. Measured rather than estimated:
   returns **6 entries** — five informational `[drift-presumed]` (pyforge-mason ×3, pyforge-steward ×2)
   plus the green verdict *"every tracked file governed or allowlisted; no drift"*. Against this
   Dream's own opening measurement (61 findings, then 994 presumed) the instrument is clear and the
-  signal is trustworthy. Epic 13 (13.1–13.7) all `done`. Batch: `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`.
+  signal is trustworthy. Epic 13 (13.1–13.7) all `done`. Batch: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`.
 
 ## 2026-10-26 — Claude spends the tokens the factory already learned to save (folded from token-economy-claude-session-path)
 
-*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1). The body below is `docs/dreams/token-economy-claude-session-path.md`, verbatim, with its headings demoted one level and its 2026-09-16 fold banner left out; the file moved to `archive/docs/dreams/token-economy-claude-session-path.md`.*
+*Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 111.1).
 
 ## Claude spends the tokens the factory already learned to save
 
@@ -13523,7 +12925,7 @@ correct — a number that hardens into terrain. Measured rather than estimated:
 
 The factory already knows how to make an iteration cheap. Five instruments
 are on PATH. Marshal can wrap Claude through headroom, seed caveman, retrieve
-an epic's 1,500 tokens instead of `epics.md`, and journal what each layer
+an epic's 1,500 tokens instead of `tickets.toml`, and journal what each layer
 saved. That kit was built so **Claude** would read less, say less, and
 re-learn nothing.
 
@@ -13553,7 +12955,7 @@ from Claude in this repo:
 | Finding | Where it is visible |
 |---|---|
 | Interactive Claude always loads the fat always-on docs | `CLAUDE.md` ~51 KB, `AGENTS.md` ~30 KB, MEMORY import — every fresh chat |
-| All eight stations prefer Cursor | `harness_preference = ["cursor"]` in each `planning-artifacts/marshal-policy.toml` (Claude spend-limited, 2026-09-01) |
+| All eight stations prefer Cursor | `harness_preference = ["cursor"]` in each `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml` (Claude spend-limited, 2026-09-01) |
 | Wire wrap is Claude-shaped and Cursor-dead | `data/harness_profiles/claude.toml` `[wrapper]`; `cursor.toml` has none (28.29) |
 | Only marshal declares all five `[context]` layers | Other seven: `output` + `derived-context` + `planning-graph` only |
 | Repo defaults have no `[context]` block | `_bmad-output/policy-defaults.toml` — absent means every layer off (CAP-1) |
@@ -13586,7 +12988,7 @@ level:
   per-harness wire (headroom, caveman) is the secondary,
   capability-bound residue. The substrate is primary: compression
   optimizes the marginal turn; the substrate eliminates whole categories
-  of turns (the 65k-token `epics.md` re-read is the emblem).
+  of turns (the 65k-token `tickets.toml` re-read is the emblem).
 - **The substrate's gaps are named.** It does not *travel* (cloud agents
   get a bare clone — no bootstrap path exists); *write-back* is
   harness-fragmented (`scribe capture` is the neutral ritual, habitual
@@ -13614,11 +13016,11 @@ until per-layer benchmark legs with cache-hit reporting exist.
 - **Interactive Claude has a documented path.** The operator can start
   Claude from repo root through the same wrap, with caveman installed
   (`caveman-install --only claude`), and is told to retrieve/recall
-  instead of `@epics.md`. That path is written once (Dream / Spec / a
+  instead of `@tickets.toml`. That path is written once (Dream / Spec / a
   thin how-to), not rediscovered in chat.
 - **Retrieve is the planning load.** `marshal context retrieve` and
   `scribe recall --mode planning` are what a Claude session uses for
-  decisions and epic scope. Wholesale PRD / `epics.md` loads are a miss.
+  decisions and epic scope. Wholesale PRD / `tickets.toml` loads are a miss.
 - **One compare exists.** `marshal benchmark compare` on a named
   Claude-wrapped story reports weighted tokens (and dollars if the catalog
   is declared) layers-on vs layers-off. The parent Dream's realized-guard
@@ -13646,7 +13048,7 @@ until per-layer benchmark legs with cache-hit reporting exist.
 - **Savings stay advisory.** No second PR gate; CAP-7 journals inform,
   they do not fail CI.
 
-### Open questions (for `bmad-spec`, not answered here)
+### Open questions (for `bmad-agent-po`, not answered here)
 
 1. Is interactive Claude on the shared checkout a **supported** path
    (documented wrap + skill), or is the only sanctioned Claude path
@@ -13676,7 +13078,7 @@ for symbols) · [[pyforge-marshal]] (the station).
   station policies Cursor-first; only marshal has wire + structure-graph
   on; interactive Claude still pays the always-on doc tax; parent Dream
   still `specified`. Owner **marshal** (the harness profiles, `[context]`
-  composition, and dispatch launch are marshal's). Next act: `bmad-spec`
+  composition, and dispatch launch are marshal's). Next act: `bmad-agent-po`
   under `pyforge-marshal` after the three open questions are answered —
   do not mint an epic or flip `harness_preference` from this seed alone.
 - **2026-09-16 (analysis)** — Deep analysis + adversarial review; full
@@ -13738,7 +13140,7 @@ reads the report. **Integrated**: `marshal factory dispatch` asks the
 challenger whether a story spec is ready before a dev session starts, and
 `bmad-retrospective` asks it whether the code drifted from the Spec at epic
 close. **Audit**: one sweep over everything that already exists — every
-station's Dream, Spec, `epics.md` and story specs, plus the repo's own rules
+station's Dream, Spec, `tickets.toml` and story specs, plus the repo's own rules
 (`AGENTS.md`, `CHAIN-STANDARD.md`, the station `SKILL.md`s) — to say where the
 fleet stands before any new chain is minted.
 
@@ -13766,7 +13168,7 @@ Found live the same day:
 | A harness cannot `Skill`-invoke EGM | every `SKILL.md` is `disable-model-invocation: true`; the harness spawns the registered reviewer agents (`egm:egm-zoom-out`, `egm:egm-design`, `egm:egm-comprehension`, `egm:egm-implementation-readiness`, `egm:egm-codebase-details`, `egm:egm-synthesizer`) directly, or follows a `SKILL.md` in the main thread |
 | The personas live outside the repo | `~/.claude/plugins/cache/egm/egm/<version>/`; headless runs need `Read(...)` rules on `agents/`, `docs/`, `resources/`, `skills/` |
 | Young upstream | v0.1.0 released 2026-10-27; README: "not an officially supported Google product" |
-| Every Spec already ships the goldfish context | `planning-artifacts/specs/spec-pyforge-<station>/glossary.md`, "Glossary-first by design" |
+| Every Spec already ships the goldfish context | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md<station>/glossary.md`, "Glossary-first by design" |
 
 ### What it looks like when real
 
@@ -13798,15 +13200,12 @@ Found live the same day:
   writes a ledger.
 - **Audit is a sweep, once.** `marshal factory challenge --audit` runs the
   `rules` stage over `AGENTS.md`, `CHAIN-STANDARD.md` and every station
-  `SKILL.md`, and the `mint` and `decompose` stages over every station's
-  Dream, Spec and `epics.md`, and writes one fleet report and one per-station
-  report to Tier 3. The durable residue is a dated
-  `planning-artifacts/research/egm-audit-<date>.md` per station and a memlog
-  entry on each Spec whose findings were accepted, landed in the PR that acts
-  on them (a memlog or research file alone trips chain-currency).
+  `SKILL.md`, and the `mint` and `decompose` stages over every station's Dream,
+  Spec and `tickets.toml`, and writes one fleet report and one per-station report
+  to Tier 3.
 - **Accepted findings travel the only write path.** `egm-resolve` proposes;
-  the operator accepts; the fix is a memlog append plus a `bmad-spec`
-  re-derive, or a story-spec edit — never a hand edit of `SPEC.md`, never a
+  the operator accepts; the fix is a memlog append plus a `bmad-agent-po`
+  re-derive, or a story-spec edit — never a hand edit of the initiative ticket, never a
   ledger write (behavioural guidelines 6 and 7). Rejected findings are
   recorded as rejected in the report, nowhere else.
 - **Reversible to zero.** Turning it off is `enabled = false` or the flag;
@@ -13825,8 +13224,8 @@ Found live the same day:
 - **No second PR gate.** The challenger's report never fails CI, never writes
   a ledger, never flips `blocked`. The gate stays `detectors-ci` + warden.
 - **Does not replace the chain's writers.** The Dream stays the operator's;
-  the Spec stays `bmad-spec`'s output (the portability contract); stories
-  stay `bmad-create-epics-and-stories`'s; per-story review stays
+  the Spec stays `bmad-agent-po`'s output (the portability contract); stories
+  stay `bmad-agent-po`'s; per-story review stays
   `bmad-review`. `egm-brainstorm` and `egm-draft` are not wired;
   `bmad-forge-idea` already owns pre-Dream ideation.
 - **`egm-bootstrap` is never run on this repo.** A README sweep across the
@@ -13844,7 +13243,7 @@ Found live the same day:
   instruction-surface line are Kinship entries on those stations' Dreams,
   minted when their stories are reached, not from this entry.
 
-### Open questions (for `bmad-spec`, not answered here)
+### Open questions (for `bmad-agent-po`, not answered here)
 
 1. Which model challenges: `inherit`, or a fixed different model from the
    `model_cost_catalog` so the author model never reviews itself?
@@ -13879,7 +13278,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   integration) and set three conditions: reversible and behind flags with a
   configuration off-switch; runnable ad hoc or integrated; a one-time audit
   over the existing stations, repo rules and current state. Live join as in
-  § *Why now*. Owner **marshal**. Next act: `bmad-spec` under
+  § *Why now*. Owner **marshal**. Next act: `bmad-agent-po` under
   `pyforge-marshal` after the five open questions are answered — do not mint
   an epic or install the plugin into the tracked settings from this seed
   alone. The audit may run ad hoc at user scope before the Spec exists, Tier-3
@@ -13895,14 +13294,14 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   default, operator informed: the audit's durable residue is one
   `research/egm-audit-<date>.md` per station. The plugin was installed at
   user scope the same day so the next interactive session can run the ad hoc
-  audit, Tier-3 output only. Next act: `bmad-spec` under `pyforge-marshal`.
+  audit, Tier-3 output only. Next act: `bmad-agent-po` under `pyforge-marshal`.
 - **2026-11-01 (the audit lands)** — The one-time audit ran by hand on 2026-11-01 (the operator ruled it
   counts as Story 113.7's run): rules over AGENTS.md, CHAIN-STANDARD.md and the eight station skills, mint and
   decompose over each station's newest CAP slice. 269 findings (42 Blocker, 205 Major, 22 Nit as audited; 1
   Blocker after verification) were re-verified on main 03a7aff5d9 and triaged 226 accepted, 41 rejected, 2
   deferred; the operator accepted every recommendation the same day. Residue: one
   research/egm-audit-2026-11-01.md per station, rules and fleet totals in
-  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-01.md`. Fixed in the
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`. Fixed in the
   113.7 PR: marshal Stories 113.8-113.13 (the challenger's partial-run, model, isolation, precondition,
   stage-standard and resolve defects) and 23 fix stories on the other stations; parked at backlog: 113.14 (a
   size ceiling and section selector, after which the first automated --audit runs).
@@ -13918,9 +13317,9 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `SKILL.md` its whole station Dream; an ad hoc run takes its `--project` station's Dream; the glossary is
   `glossary.md` when present (six of eight stations have none). Each stage names its standard, a fallback a
   `[challenge]` block's `standards` overrides: mint `CHAIN-STANDARD.md` and
-  `.claude/skills/bmad-spec/assets/spec-template.md` (the five-field shape), decompose `CHAIN-STANDARD.md` and
-  the station `SPEC.md` whose capability range its stories claim, readiness
-  `.claude/skills/bmad-build-auto/spec-template.md`, drift the station `SPEC.md`, rules `CHAIN-STANDARD.md`.
+  `.claude/skills/bmad-agent-po/assets/spec-template.md` (the five-field shape), decompose `CHAIN-STANDARD.md` and
+  the station the initiative ticket whose capability range its stories claim, readiness
+  `.claude/skills/bmad-agent-dev/spec-template.md`, drift the station the initiative ticket, rules `CHAIN-STANDARD.md`.
 - **2026-11-04 (the first pilot, and what it cost)** — The operator ran one review before the first `--audit`: a mint
   review of atlas CAP-72. It paid for itself. Every reviewer finished and the run still ended unevaluable, because the
   session could not write its report: the challenger's `Write(<path>)` rule binds nothing on Claude Code 2.1.318, which
@@ -13929,12 +13328,9 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   check counted an `[adapter]` baseline that every tier on every station overrides, and the catalog's `sonnet-5` is no id
   `claude --model` accepts. The operator ruled the same day that a Sonnet must be able to challenge (Story 113.16). The
   rule the operator set on 2026-11-01 stands: the challenger is never the model that authored the artifact.
-- **2026-11-04 (the spin gap narrowed)** — Story 113.16 accepted a gap it called two rare fallback paths. The operator said
-  close it, and rendering the live policies showed it was not rare: bmad-loop has no Cursor adapter, so on marshal every tier
-  but `frontier` runs `marshal factory spin` on `sonnet` and `opus`, and `drift` reads what those sessions wrote. `drift` now
-  compares what spin renders and refuses a Sonnet (Story 113.17). The audit stages keep it: they read planning and rules
-  files, which a dev session can touch but does not author whole. That residual is real, and only a challenger model no
-  session can author with removes it.
+- **2026-11-04 (the spin gap narrowed)** — Story 113.16 accepted a gap it called two rare fallback paths. The audit
+  stages keep it: they read planning and rules files, which a dev session can touch but does not author whole. That
+  residual is real, and only a challenger model no session can author with removes it.
 - **2026-11-04 (spin writes a model its adapter cannot run)** — Rendering the live policies for the spin gap showed a second
   fault. On the seven stations with no model catalog, a Cursor tier renders `composer-2.5-fast` under the `claude` adapter, in
   21 of the 33 renders, and `claude --model composer-2.5-fast` exits 1 with `unrecognized_model`. The fail-safe only ever
@@ -14064,7 +13460,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   not centre on (S30); the glossary never glosses `--harness` (S28); AGENTS.md and CHAIN-STANDARD say versions are
   CalVer where packages are 0.1.x and skills semver (S26); CHAIN-STANDARD says "never a new file" where it permits
   record files (S34). **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample
-  of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` §
+  of the same day, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md` §
   Sample). **For marshal:** this entry binds `spec-pyforge-marshal` CAP-298 (amended: the severity map joins the
   report shape) and `spec-one-chain-per-station` (realized, no text change), and decomposes as Epic 130: 130.1 the
   prompt carries the map (S20); 130.2 the skill and glossary say what the code does (S25, S28, S29, S30); 130.3 the
@@ -14090,14 +13486,9 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   forbidden. **For marshal:** this entry binds `spec-pyforge-marshal` (the Constraint on policy composition, amended;
   CAP-7's text does not move), FR-49, AD-16 and AD-44, and decomposes as Epic 133. **Constraints:** no code
   behaviour moves; one PR with herald's Epic 67. Owner `spec-pyforge-marshal`.
-- **2026-11-28 (fleet_scan reads the deck family as it now is) — Ruled:** herald's Dream entry of the same date
-  retires five decks to `archive/presentations/` and the Design-wrapped infographic head (operator, 2026-11-28:
-  "retire the four never-built decks", "Retire it too", "Everything in one PR"). `scripts/fleet_scan.py` maps
-  presenton-pixi-image, unity-data-stack and wasm-analytics-stack to the projects that absorbed them, names
-  six-quarter-roadmap a non-deck twin (`_NOT_A_DECK`), and scores a deck complete only with a `- Infographic.dc.html`
-  head (`_PITCH_CHECK`); doctor's roster test and conda-forge-expert's project-resolution test read those. **For
-  marshal:** this entry binds `spec-pyforge-marshal` (the capability that owns `fleet_scan`'s deck scan, amended: the
-  retired decks leave the scan and the pitch check stops requiring the Design-wrapped head) and decomposes as Epic
+- **For marshal:** this entry binds `spec-pyforge-marshal` (the capability that owns `fleet_scan`'s deck scan,
+  amended: the retired decks leave the scan and the pitch check stops requiring the Design-wrapped head) and
+  decomposes as Epic
   132. **Constraints:** the project-resolution answers the conda-forge-expert test relies on stay; one PR with
   herald's Epic 67. Owner `spec-pyforge-marshal`.
 
@@ -14111,7 +13502,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   realized with no text change — and decomposes as Epic 134. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner
+  open; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`; no flag. Owner
   `spec-pyforge-marshal`.
 
 - **2026-11-29 (an unattended dispatch waits for a live-verified hook) — Ruled:** every station's
@@ -14138,7 +13529,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   is new), with the rest of the parity rollout on steward and scribe. **Constraints:** the gate reads marshal's own
   profiles; no new exit code (the refusal is `MRS-DISP-003`'s); the existing
   binary and authcheck walk and `--harness` precedence (CAP-165, CAP-246) are otherwise unchanged; an interactive session
-  is not gated; no flag (a gate, `flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
+  is not gated; no flag (a gate, `flag-exempt: detector-or-gate`); no hand edit of the initiative ticket or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
 - **2026-11-30 (the repo overlay carries the Cursor hook record it replaces) — Found and ruled:** marshal Story
@@ -14161,7 +13552,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   record is written and the overlay's argv does not change; an overlay record that differs from the packaged one stays
   a recorded load error (AD-27); a test asserts the record through `load_profiles(repo_root)`, the read dispatch
   makes; steward Story 158.7 (Phase 3) later updates the overlay and the packaged profile together; no flag (a fix,
-  `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  `spec-feature-flag-governance` Q1); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner
   `spec-pyforge-marshal`.
 
 - **2026-11-30 (Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked
@@ -14172,7 +13563,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   each blocked Story lands later in its own PR once the operator unblocks that harness); D31 ("Mint all, others
   blocked": only `cursor-agent` and `agy` are installed here, so Antigravity Stories are minted ready to build, and
   Codex, Copilot and Devin Stories are minted blocked, each naming the install or session that unblocks it); D33
-  (`bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep` join the curated `.agents/skills` set, so an
+  (`bmad-agent-dev`, `bmad-loop-resolve` and `bmad-loop-sweep` join the curated `.agents/skills` set, so an
   Antigravity or Codex dispatch finds the skill its prompt names); D34 ("Yes, dispatch worktrees only": marshal writes
   agy workspace trust only for its own dispatch worktrees, journaled, as `seed-claude-consent` does for Claude; the
   same rule holds for Codex when its Story unblocks; restated the same day by D38). The Fable planning review of
@@ -14265,7 +13656,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   whose lock moves from the ledger's directory to the ledger file, and `sprint-ledger-sync`'s win32 branch, which
   keeps its direct write (136.7); the Phase 3 PR lands 136.1,
   136.7, 136.2 and 136.4 with doctor Epic 78, steward Epics 157 and 158 and scribe Epic 43, and 136.3, 136.5 and 136.6
-  land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+  land later in their own PRs (D30 as amended by D37); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
   Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).
 
 - **2026-12-03 (marshal reads a story's Deps field through one grammar) — Ruled:** the independent review of the
@@ -14282,7 +13673,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   station's id, and so is another station's name in front of an id when the owning station is known (both call sites
   pass it), while a station's own name in front of its own id is an own dependency; `S-12.*` stays a whole-epic
   dependency; the two parsers read every Story of every station's epics alike, held by a live-tree test, and the two
-  call sites are pinned by tests that fail without the station; no flag (a fix); no hand edit of `SPEC.md` or
+  call sites are pinned by tests that fail without the station; no flag (a fix); no hand edit of the initiative ticket or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
 - **2026-12-04 (a refused archive twin keeps its branch, and `--retire` never takes `main`) — Found and ruled:** the
@@ -14321,7 +13712,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   which CAP-287 lets reach `origin` only after the operator reviews them); `--retire` refuses `main` before any other check and never
   calls the delete; no change to `pyforge.core.preserve_refs`; no flag (a fix); `docs/how-to/manage-worktrees-with-bmad.md`
   follows (its `--retire` example names a branch the ruleset refuses, its local-twin sentence omits the flag, and its
-  ruleset list omits `gitops/`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+  ruleset list omits `gitops/`); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
 - **2026-12-04, later (the sweeper names a way out of each refusal, and the tag that holds a deleted tip) — Found and
   ruled:** the third independent review of PR #2481 (Story 87.20) passed it with three nits, and the operator asked
@@ -14336,7 +13727,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   send it to `origin`; fetch the branch; fetch `origin`'s twin); the manifest names the tag that holds each deleted
   tip; a dated branch the operator archived by hand under a date-free name, sent to `origin`, is deleted by the next
   `--remote --execute` with that tag in its row; nothing else about what holds a tip on `origin` changes; no flag (a
-  fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+  fix); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
 - **2026-12-04, last (every sweep refusal names its next step, and the local path says why it kept a branch) — Found
   and ruled:** the independent review of PR #2482 (Story 87.21) passed it with three nits, and the operator asked them
@@ -14351,7 +13742,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `archive-twin-refused` and `github-delete-refused` finding ends with its next step, and only a delete `origin` is seen to
   refuse is blamed on a rule (the review of PR #2483, F1); the local path reports each kept
   branch with its reason; a tip on `origin/main` keeps an empty `archive_tag`, and the texts say so; no hold rule
-  changes; no flag (a fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+  changes; no flag (a fix); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
 - **2026-12-04, closing (the sweep's delete is tested against a real `origin`) — Found and ruled:** the round-2
   review of PR #2483 (Story 87.22) passed it with nit R2-N1: every test that reaches `github-delete-refused` stands in
@@ -14363,7 +13754,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `origin` the clone cannot reach; each test fails on a mutant of `delete_remote_branch` (the two outcomes swapped, or
   either one returned always) that the suite before this story passes; `scripts/worktree_sweep.py` does not change;
   R2-N2 (a delete that failed although `origin` no longer lists the branch still reads "could not confirm") stays as
-  the review recommended; no flag (tests); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  the review recommended; no flag (tests); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner
   `spec-pyforge-marshal`.
 
 - **2026-12-04, after closing (the delete-refusing test hook ignores the machine's own git config) — Found and
@@ -14375,49 +13766,37 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   no text change, and the entry decomposes as Story 87.24 under the done Epic 87. **Constraints:** tests only; the
   helper makes the hooks directory and sets a repo-local `core.hooksPath` on the bare `origin`, which outranks a
   global one; a new test runs the hook under each hostile global config and fails on the Story 87.23 helper;
-  `scripts/worktree_sweep.py` does not change; no flag (tests); no hand edit of `SPEC.md` or
+  `scripts/worktree_sweep.py` does not change; no flag (tests); no hand edit of the initiative ticket or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 - **2026-12-06 (a home `marshal init` provisions resolves its story feed) — Found and ruled:** steward's
   `prove-landed` read red on all eight loop homes after the estate moved to BMAD core 6.12.4 (steward Stories 100.9
-  and 100.10, `DW-steward-100-9`). The cause is this station's and is on its ledger as `DW-1-5-12`: `marshal init`
-  writes the nested Tier-3 backlink and the `planning-artifacts` link, and never the top-level
-  `_bmad-output/implementation-artifacts` link, while the installed `_bmad/bmm/config.yaml` resolves
-  `implementation_artifacts` to that top-level path. So in a home provisioned by `marshal init` alone, bmad-loop finds
-  no sprint status: `bmad-loop validate` reports "sprint status file not found", and this station's own story-feed
-  check (`HarnessPort.story_feed_error`, read on 2026-12-06 with `bmad_loop.bmadconfig.load_paths` in each home) fails
-  on the same path in all eight. The mitigation that row names, running `bmad-switch` in the home, is denied to an
-  agent session by the session hook. Asked whether the bmad-loop orchestrator still runs on loop homes before the move
-  to BMAD v7, the operator answered "Yes, fix gate now" (2026-12-06); the question had named steward's gate, and the
+  and 100.10, `DW-steward-100-9`). So in a home provisioned by `marshal init` alone, bmad-loop finds no sprint status:
+  `bmad-loop validate` reports "sprint status file not found", and this station's own story-feed check
+  (`HarnessPort.story_feed_error`, read on 2026-12-06 with `bmad_loop.bmadconfig.load_paths` in each home) fails on
+  the same path in all eight. Asked whether the bmad-loop orchestrator still runs on loop homes before the move to
+  BMAD v7, the operator answered "Yes, fix gate now" (2026-12-06); the question had named steward's gate, and the
   session reported before the work began that the gate is right and the fix belongs here. `DW-1-5-12` asked for a
-  product decision between porting the top-level link into marshal and narrowing the claim; the operator's answer
-  and "Solve all five here" of the same day decide for the port. **For marshal:** no new capability; CAP-58
-  (concurrent loop homes with single-sourced Tier-3 state) is realized with no text change, and the entry decomposes
-  as Story 136.8 under Epic 136. **Constraints:** the link is relative, `projects/<slug>/implementation-artifacts`,
-  like the `planning-artifacts` link beside it; a re-run on a converged home writes nothing; a real directory at
-  that path is never deleted or replaced, since it may hold Tier-3 state a consumer wrote there, and `init` refuses
-  and names it; a link that names another project is scope drift, as today; no flag (a fix); no hand edit of
-  `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
-- **2026-12-06, after the independent review (both top-level links are refused alike, and preflight can check
-  without writing) — Found and ruled:** the review of Story 136.8 found that `init` judged its two top-level links by
-  different rules: in a home with no marker, a `planning-artifacts` link that names another project was repointed,
-  as it always had been, while the new `implementation-artifacts` link in the same state was refused. The entry
-  above said "a link that names another project is scope drift, as today"; for the planning link in that state that
-  was not so. It also found `DW-1-5-12` read `closed` since the operator's close-and-keep batch of 2026-10-03, with
-  no resolution line; the entry above described it as an open ask. Asked which rule both links follow, the operator
-  answered "Refuse both (Recommended)" (2026-12-06). Told that the loop-home fix had been moved here with steward's
-  gate unchanged, and asked to confirm, the operator answered "Also change the gate": steward's `prove-landed` asks
-  marshal about each home instead of running a bare `bmad-loop validate` (steward Story 100.14). **The session's
-  design, not the operator's words:** `marshal preflight` is this station's verdict on whether a home can run, and it
-  writes (it copies the adapter's seed files and provisions the token-economy kit); an agent runs steward's gate so
-  that nothing is written in a loop home; so `preflight` gains `--check`, which runs every check and writes nothing.
-  **For marshal:** no new capability; CAP-58 is realized with no text change, and CAP-1 (loop homes and isolation)
-  is amended in its success line, which named the planning symlinks alone and knew no read-only preflight (the
-  operator, shown the three lines: "Approve amendment").
-  The first finding rides Story 136.8; the second decomposes as Story 136.9 under Epic 136. **Constraints:**
-  `--check` copies no seed file, provisions no kit and records no acknowledgement, and says what a run without it
-  would write; it is refused together with `--acknowledge`; without `--check` the verb is byte-for-byte what it
-  was; no flag (a fix for 136.8's part, an additive read-only mode for 136.9's); no hand edit of `SPEC.md` or
-  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+  product decision between porting the top-level link into marshal and narrowing the claim; the operator's answer and
+  "Solve all five here" of the same day decide for the port. **For marshal:** no new capability; CAP-58 (concurrent
+  loop homes with single-sourced Tier-3 state) is realized with no text change, and the entry decomposes as Story
+  136.8 under Epic 136. Owner `spec-pyforge-marshal`.
+- The entry above said "a link that names another project is scope drift, as today"; for the planning link in that
+  state that was not so. It also found `DW-1-5-12` read `closed` since the operator's close-and-keep batch of
+  2026-10-03, with no resolution line; the entry above described it as an open ask. Asked which rule both links
+  follow, the operator answered "Refuse both (Recommended)" (2026-12-06). Told that the loop-home fix had been moved
+  here with steward's gate unchanged, and asked to confirm, the operator answered "Also change the gate": steward's
+  `prove-landed` asks marshal about each home instead of running a bare `bmad-loop validate` (steward Story 100.14).
+  **The session's design, not the operator's words:** `marshal preflight` is this station's verdict on whether a home
+  can run, and it writes (it copies the adapter's seed files and provisions the token-economy kit); an agent runs
+  steward's gate so that nothing is written in a loop home; so `preflight` gains `--check`, which runs every check and
+  writes nothing. **For marshal:** no new capability; CAP-58 is realized with no text change, and CAP-1 (loop homes
+  and isolation) is amended in its success line, which named the planning symlinks alone and knew no read-only
+  preflight (the operator, shown the three lines: "Approve amendment"). The first finding rides Story 136.8; the
+  second decomposes as Story 136.9 under Epic 136. **Constraints:** `--check` copies no seed file, provisions no kit
+  and records no acknowledgement, and says what a run without it would write; it is refused together with
+  `--acknowledge`; without `--check` the verb is byte-for-byte what it was; no flag (a fix for 136.8's part, an
+  additive read-only mode for 136.9's); no hand edit of the initiative ticket or `sprint-status-ledger.yaml`. Owner
+  `spec-pyforge-marshal`.
 - **2026-12-06, later (the living factory docs are re-grounded to conda-forge-expert v8.108.0) — Found:**
   `detectors-ci` exits 0 and prints `[bmad-drift] surface-changed: warn -- gotcha_max: baseline 120 -> live 131
   (out-of-band change since git 845724cbf9)`; the drift check run alone prints a second line, `skill_version: baseline
@@ -14462,7 +13841,7 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   take the TUI out of every loop home. The floor moves with the suite, as the row says. No flag (a dependency range).
   Owner `spec-pyforge-marshal`.
 - **2026-12-06, after Story 1.13 (the epics file's frontmatter counts match its epics and stories) — Found:** `DW-marshal-25-8`.
-  The frontmatter of this station's `epics.md` read `epicCount: 121` and `storyCount: 555`, set 2026-11-10, while the
+  The frontmatter of this station's `tickets.toml` read `epicCount: 121` and `storyCount: 555`, set 2026-11-10, while the
   file held 136 epics and 590 stories, and the file's own note names the two fields "the up-to-date,
   actively-maintained totals". No script reads them, so nothing caught the drift. The operator asked on 2026-12-06:
   "now close DW-steward-100-15-4 and DW-marshal-25-8". **For marshal:** no new capability; CAP-39 (the living factory
@@ -14486,7 +13865,7 @@ exit codes) is mostly unwritten. The suite reads the monorepo wherever it likes 
 when the tree is not this one.
 
 The Dream is a marshal a stranger can rebuild. One Spec whose markers and text match the tree, with
-the public contract written once in a `contract.md` beside `SPEC.md` and a test that fails when the
+the public contract written once in a `contract.md` beside the initiative ticket and a test that fails when the
 code and the file disagree. Roots and reach that come from their seams: the checkout and the loop
 home through marshal's guarded roots, Doctor's verdict through Doctor's command, the forge repository
 through core's one root-of-record function. Guards that can fire, each proven by the fixture it must
@@ -14512,7 +13891,7 @@ The cutover readiness audit of the same day, at `main` `82a2b18828`, returned "n
 
 | Finding | Where it is visible |
 |---|---|
-| 104 of 303 capabilities carry no marker; 49 (CAP-244..CAP-292) read `ready` with every citing story done; CAP-293..CAP-297 read `shipped` with no date | `SPEC.md` joined to `epics.md` and the ledger: only Stories 108.2, 110.38 and 33.11 are open |
+| 104 of 303 capabilities carry no marker; 49 (CAP-244..CAP-292) read `ready` with every citing story done; CAP-293..CAP-297 read `shipped` with no date | the initiative ticket joined to `tickets.toml` and the ledger: only Stories 108.2, 110.38 and 33.11 are open |
 | CAP-82 and CAP-93..CAP-96 describe the Guildhall console's `data.js` and `generate.py`, and other capabilities name two deleted detector scripts | deleted in `e07834580d` (2026-08-25, steward Story 30.2) and `c698d4b1ad` (2026-08-10) |
 | The packaging Constraint says Python `>=3.12` and a `genesis` entry point | `pyproject.toml`: `marshal`, `marshal-mcp`, `requires-python >=3.14` |
 | The public contract is mostly absent: 66 verb paths (33 never named), 64 of 103 flags, 11 MCP tools named nowhere, 38 of 46 flag keys, 32 of 333 `MRS-*` codes | the `--help` tree, `mcp/tools.py`, `core/findings.py` |
@@ -14531,7 +13910,7 @@ The cutover readiness audit of the same day, at `main` `82a2b18828`, returned "n
   no story built reads `(retired 2026-11-10: never built)` unless a live `blocked` or `backlog`
   story carries it. No capability or Constraint names a path, flag, verb or skill that is gone,
   and a live-tree test with an allow-list for runtime, upstream and historical names keeps it so.
-- **One contract companion.** `contract.md` beside `SPEC.md` lists every CLI verb path and flag,
+- **One contract companion.** `contract.md` beside the initiative ticket lists every CLI verb path and flag,
   every `marshal-mcp` tool and every tool of the station face, every feature-flag key and
   environment variable marshal reads, every `MRS-*` code and seed finding type, and both exit-code
   domains. A meta-test derives the same sets from the code and fails in either direction.
@@ -14559,7 +13938,7 @@ The cutover readiness audit of the same day, at `main` `82a2b18828`, returned "n
   proven; this entry does not move it.
 - **Nothing is written on python-foundry.** The loop homes' git remotes are not switched
   (spec-python-foundry-cutover:CAP-8's clause stays with the control plane).
-- **`SPEC.md` is never hand-edited.** Memlog entry first, then the anchored script render with both
+- **the initiative ticket is never hand-edited.** Memlog entry first, then the anchored script render with both
   self-validate passes logged as memlog events (the per-PR approval of 2026-11-10).
 - **Station reach stays on the CLI grammar.** Marshal never imports `pyforge.doctor`; core's
   root-of-record function is the one reader of `pyforge.cutover_root` it calls.
@@ -14578,11 +13957,11 @@ entry consumes).
 ### Realization log
 
 - **2026-11-10** — Seeded from the operator's rulings of the same day and the cutover readiness
-  audit. Owner **marshal**. `bmad-spec` under `pyforge-marshal`: the memlog of
+  audit. Owner **marshal**. `bmad-agent-po` under `pyforge-marshal`: the memlog of
   `spec-pyforge-marshal` carries this entry, the rulings, the two capabilities it mints (CAP-304,
   the public contract is one companion and a meta-test keeps it complete; CAP-305, the suite is an
   oracle off the monorepo) and the amendments of CAP-13, CAP-23, CAP-208, CAP-227, CAP-229 and
-  CAP-261. Story 114.1 renders them into `SPEC.md` with the marker sweep and writes the PRD
+  CAP-261. Story 114.1 renders them into the initiative ticket with the marker sweep and writes the PRD
   requirements (FR-246..FR-249) and AD-7's sentence. Decomposed into Epic 114 (the Spec says what is
   built), Epic 115 (roots, forge and station reach from their seams) and Epic 116 (the suite as an
   oracle, and the close), Stories 114.1 to 116.5. Stories 114.1, 114.2, 114.3, 115.4 and 116.5 are
@@ -14653,7 +14032,7 @@ The cutover readiness audit of the same day, at `main` `82a2b18828`, returned "n
 | Finding | Where it is visible |
 |---|---|
 | The core Spec covers six of seventeen modules; README and package docstring omit ten | `spec-pyforge-core/SPEC.md`, `pyforge-core/README.md`, `pyforge/core/__init__.py` |
-| No core or charter capability carries a status marker; three core open questions are answered in code | both `SPEC.md` files against the ledger (Stories 14.1..14.4, 19.1..19.5, 52.1, 63.1, 71.1 done) |
+| No core or charter capability carries a status marker; three core open questions are answered in code | both the initiative ticket files against the ledger (Stories 14.1..14.4, 19.1..19.5, 52.1, 63.1, 71.1 done) |
 | `pyforge.cutover_root` has no consumer beyond its reader; the slug is a literal in marshal, herald, steward and atlas | `cutover_root.py`; four marshal modules, herald's landing record, steward and atlas |
 | A missing purge list crashes the push that preserves work | `preserve_refs.py` reads `docs/governance/preserve-purge-list.json` unguarded |
 | No `live_tree` split in core; `test_flags.py` mixes hermetic reader tests with platform-tree reads | `pyforge-core/pyproject.toml`; steward's trigger-map derivation |
@@ -14689,7 +14068,7 @@ The cutover readiness audit of the same day, at `main` `82a2b18828`, returned "n
 - **Nothing written on python-foundry;** B's kernel leaves stay the PR #1344 prototype (ruling 1).
 - **Nothing built for the never-built capabilities** the 2026-11-10 addendum retired; none is core's
   or the kit's.
-- **`SPEC.md` is never hand-edited:** memlog first, then the anchored script render with both
+- **the initiative ticket is never hand-edited:** memlog first, then the anchored script render with both
   self-validate passes logged (the per-PR approval of 2026-11-10).
 - **The leaf reads no repository file,** so the slug table is a constant, not a governance read.
 
@@ -14704,7 +14083,7 @@ markers).
 ### Realization log
 
 - **2026-11-10** — Seeded from the operator's rulings of the same day and the cutover readiness
-  audit's core and host slice. Owner **marshal** (the host station of both Specs). `bmad-spec`
+  audit's core and host slice. Owner **marshal** (the host station of both Specs). `bmad-agent-po`
   under `pyforge-marshal`: the memlog of `spec-pyforge-core` carries this entry, the rulings, the
   three capabilities it mints (spec-pyforge-core:CAP-12, the leaf's public surface is written down
   and the suite reds what it lacks; spec-pyforge-core:CAP-13, one function answers the root of
@@ -14723,7 +14102,7 @@ markers).
   orchestrator unblocks it only with operator confirmation once those are done; the rest are
   `backlog`, their in-epic Deps held by the integration branch's wave order and marshal's
   Deps-aware drain. Their cross-station deps are written in each story spec's notes, never in an
-  `epics.md` Deps line (marshal's Deps parser drops a station prefix), and only the integration
+  `tickets.toml` Deps line (marshal's Deps parser drops a station prefix), and only the integration
   branch's wave order holds them. Story 117.8 flips the markers and writes the closing reconcile.
 
 ## 2026-12-06 — Marshal runs on the ticket tree
@@ -14739,10 +14118,8 @@ initiative for each station, and a story's status is the frontmatter of its plan
 The Dream is the same job on the new store. One resolver in the shared leaf answers where a
 station's initiative is, and one reader runs the script v7 ships to read it, so no station builds
 the path or parses the tree itself. `marshal factory dispatch` and `drain` hand one ticket to
-`bmad-build-auto`, read the result from the plan, and treat `built` as what it is: finished by the
-build, not yet landed. Marshal verifies, lands, and only then marks the ticket `done`. A key
-written before the move still finds its ticket. `factory spin` says plainly that it is off, and
-why, and the eight loop homes wait.
+`bmad-agent-dev`, read the result from the plan, and treat `built` as what it is: finished by the
+build, not yet landed. Marshal verifies, lands, and only then marks the ticket `done`.
 
 > A build says `built`. Marshal says `done`.
 
@@ -14753,17 +14130,12 @@ question, the choices and the operator's words for each, on `docs/dreams/pyforge
 entry "The operator rules the shape of the move to BMAD v7", as rulings (a) to (k). This entry
 takes them as given and decides nothing they left open.
 
-The ruling that names marshal is (b). The question: "bmad-loop has no released v7 ticket mode
-(0.13.2 is v6-only; ticket mode sits unreleased on main). What does marshal run with at cutover?"
-The choices: "Dispatch only (Recommended)", "Wait for release" and "Package main preview". The
-operator's answer: "Dispatch only (Recommended)". Its text: "`factory dispatch` and `drain` launch
-bmad-build-auto without bmad-loop; they move to the v7 contract (ticket ref or plan path, `built`
-then marshal marks `done`). `factory spin` is off until bmad-loop releases ticket mode."
+The ruling that names marshal is (b). The operator's answer: "Dispatch only (Recommended)".
 
 The other rulings this entry rests on, by letter, each with this session's reading of what it means
 for marshal; the first quotation of each is the operator's picked label, (e)'s second is the
 choice's text, and each "read here as" is the session's reading, not the operator's words: (a) "Full ticket tree", read here as: the container
-ticket is the Spec, and `epics.md`, the sprint feed and the memlog rule go (what replaces the rule is
+ticket is the Spec, and `tickets.toml`, the sprint feed and the memlog rule go (what replaces the rule is
 ruling (n), in `docs/dreams/pyforge-steward.md`'s entry "The operator rules how the move's Stories
 are built, landed and judged"); (c) "Tracked Skills CLI (Recommended)", read here as: no local
 edit of an installed skill survives an install; (d) "One execution PR", read here as: nothing of the
@@ -14782,28 +14154,18 @@ Read and measured for this entry, on the tree at `b346fe314a` and in the rehears
 
 | Fact | Where | How |
 |---|---|---|
-| 56 of the 240 files under marshal's `src/` name `planning-artifacts`, 37 `implementation-artifacts`, 24 the sprint status, 19 `epics.md` and 18 `BMAD_ACTIVE_PROJECT`; 99 of its 333 test files name `planning-artifacts` | `src/shared/packages/pyforge-marshal/` | counted |
 | 50 of those source files name the `projects` folder in a path | the same tree | counted |
 | The story feed is read with `bmad_loop.sprintstatus.load` | `adapters/harness_bmadloop.py:1715` and `:1745` | read |
 | The policy template renders `[stories] source = "sprint-status"` | `adapters/harness_bmadloop.py:352-353` | read |
 | A dispatch prompt names a story-spec path and tells the session to use physical artifact paths under `_bmad-output/projects/<slug>/` | `adapters/harness_bmadbuild.py:499-507` | read |
-| The project policy is found at `_bmad-output/projects/{slug}/planning-artifacts/marshal-policy.toml` | `cli/config.py:477` | read |
-| Marshal's own policy file names `planning-artifacts` 138 times | `marshal-policy.toml` | counted |
 | The challenger's standards are two files of skills v7 removes or rebuilds | `cli/challenge.py:74-75` | read |
-| `scripts/fleet_scan.py` names the sprint status 54 times and `epics.md` 44; `scripts/bmad_drift_check.py` names `planning-artifacts` 43 times | `scripts/` | counted |
-| In the converted warden initiative `marshal-policy.toml` sits in the initiative folder, and its entries carry `v6_key` | the rehearsal's `program-pyforge/tickets/initiative-pyforge-warden/` | read |
-| `tickets.py` at v7.2.0 never names `v6_key`; its statuses are `draft`, `ready-for-dev`, `in-progress`, `in-review`, `built`, `done`, `blocked`, `dropped`; `add` refuses an entry key it does not know | the rehearsal's `_bmad/method/scripts/tickets.py` | read |
-| v7's build ends at `built`, marks a blocked ticket through `tickets.py mark`, and starts a fresh review for any `built` or `done` plan it is handed | the rehearsal's `bmad-build-auto` (`workflow.md`, `step-01`, `step-04`) | read |
-| Four files of the installed build skill carry marshal's edits: `step-01`, `step-04`, `spec-template.md` and `compile-epic-context.md` | `.claude/skills/bmad-build-auto/` | read |
+| v7's build ends at `built`, marks a blocked ticket through `tickets.py mark`, and starts a fresh review for any `built` or `done` plan it is handed | the rehearsal's `bmad-agent-dev` (`workflow.md`, `step-01`, `step-04`) | read |
+| Four files of the installed build skill carry marshal's edits: `step-01`, `step-04`, `spec-template.md` and `compile-epic-context.md` | `.claude/skills/bmad-agent-dev/` | read |
 | `_bmad/` is tracked here (480 files) and `_bmad/render/` is ignored | `git ls-files`, `.gitignore` | counted |
 
 ### What it looks like when real
 
-- **One home for the store.** `pyforge.core.planning_store` answers the program folder, a station's
-  initiative folder and the path of `tickets.py`, from `BMAD_ACTIVE_PROJECT` or a station's name,
-  and never from `core.active_initiative` (`spec-pyforge-core:CAP-16`). `pyforge.core.ticket_tree`
-  runs `status`, `next`, `find`, `mark` and `trace` with the project root and the folder always
-  passed, and reads `v6_key` itself (`spec-pyforge-core:CAP-17`). No other lane defines its own.
+- No other lane defines its own.
 - **A key that says whose story it is.** A story is its station and its reference; where one string
   must carry both it is `<station>:<epic>.<entry>`. The old ledger key still finds its ticket
   (`spec-pyforge-marshal:CAP-307`).
@@ -14814,12 +14176,9 @@ Read and measured for this entry, on the tree at `b346fe314a` and in the rehears
 - **A dependency across stations still holds.** One `needs: <station>:<epic>.<entry>` line in an
   entry's notes, and a drain that will not start the ticket until its target is `done`
   (`spec-pyforge-marshal:CAP-308`).
-- **A landing with no feed.** No `sprint-status.yaml`, no `sprint-ledger-sync`, no ledger twin to
+- **A landing with no feed.** No `tickets.toml`, no `sprint-ledger-sync`, no ledger twin to
   heal; the check for a landed story that was never marked compares merges with plan statuses
   (`spec-pyforge-marshal:CAP-229` and `spec-pyforge-marshal:CAP-230` as amended).
-- **A loop that says it is parked.** `factory spin`, `attach` and `resume` refuse with one reason
-  and the condition that ends it, and the homes show `parked` (`spec-pyforge-marshal:CAP-309`;
-  `spec-pyforge-marshal:CAP-8` as amended).
 - **Rules that survive an install.** What marshal added to the build skill is an override, a gate
   in marshal's own code, or retired, each named (`spec-pyforge-marshal:CAP-310`).
 - **A worktree that reads its own tree.** A dispatch never resolves the primary checkout as its
@@ -14848,7 +14207,6 @@ are carried by Epic 139, twenty Stories (139.20 added by the review of 2026-12-0
 | 139.4 | the story feed and the story key come from the ticket tree | `spec-pyforge-marshal:CAP-307` |
 | 139.5 | a dependency on another station's story holds a ticket back | `spec-pyforge-marshal:CAP-308` |
 | 139.6 | a landing marks the plan and reads no feed or ledger; the one owner of the `done` write | `spec-pyforge-marshal:CAP-229` and `spec-pyforge-marshal:CAP-230`, amended |
-| 139.7 | `factory spin` refuses by name and the loop homes are parked | `spec-pyforge-marshal:CAP-309`; `spec-pyforge-marshal:CAP-8`, amended |
 | 139.8 | the station policy lives in the initiative folder | the Spec's Constraint of this date; `spec-pyforge-marshal:CAP-7` realized |
 | 139.9 | marshal's build-session rules are overrides and gates | `spec-pyforge-marshal:CAP-310` |
 | 139.10 | a dispatch worktree is its own project root | `spec-pyforge-marshal:CAP-311` |
@@ -14900,7 +14258,7 @@ plan is the status.
   chain (doctor); the instruction files and team-memory rules (scribe); the generated pages
   (herald).
 - **No AD moves in this change.** Each Story that moves code amends the decisions it changes.
-- **`SPEC.md` is never hand-edited.** The memlog entries of this date come first; the lead session
+- **the initiative ticket is never hand-edited.** The memlog entries of this date come first; the lead session
   runs the anchor-asserting render after the operator approves it.
 
 ### What is still the operator's
@@ -14914,8 +14272,7 @@ plan is the status.
   for. Proposed: its story file's frontmatter, carried there by the conversion.
 - ~~With which front door the Stories of the execution branch run before Story 139.2 has landed.~~
   Ruled the same day by (m), "Attended on the branch (Recommended)"; see the realization log.
-- Whether `scripts/bmad-switch` returns as the way an interactive session picks its initiative.
-  Story 139.17 makes it refuse and name `BMAD_ACTIVE_PROJECT`.
+- Story 139.17 makes it refuse and name `BMAD_ACTIVE_PROJECT`.
 
 ### Kinships
 
@@ -14940,7 +14297,7 @@ in this file (`pyforge-core` and the testing kit are hosted here).
   spec-pyforge-core:CAP-17; the memlog of `spec-pyforge-testing-charter` carries
   spec-pyforge-testing-charter:CAP-8 and the amendment of spec-pyforge-testing-charter:CAP-2. The
   PRD registers FR-257 to FR-265. Decomposed into Epic 139, Stories 139.1 to 139.19, each
-  `blocked`. The three `SPEC.md` files are not rendered in this change: a subagent's write is
+  `blocked`. The three the initiative ticket files are not rendered in this change: a subagent's write is
   refused, so the lane leaves one anchor-asserting script per Spec, each with a `--check` mode that
   passed, for the lead session to run on the operator's approval. Until then the capability ids
   this entry names are defined in the memlogs only.
@@ -14959,37 +14316,30 @@ in this file (`pyforge-core` and the testing kit are hosted here).
   (`.marshal/seed-state.yml` skips the five files and `_bmad-output/PROJECTS.md`), so the Story changes the
   packaged templates and the `model-ignores` region of `.gitignore`, and writes no instruction file. No
   capability text of `spec-pyforge-marshal` moves. The memlog of `spec-pyforge-core` carries the revision.
-- **2026-12-06, last** — The three `SPEC.md` files were rendered by the lead session on the operator's
+- **2026-12-06, last** — The three the initiative ticket files were rendered by the lead session on the operator's
   approval ("Approve all seven"), so the capability ids above are defined in the Specs, not only in the
   memlogs. The line above that says they are not rendered describes the change before that render.
-- **2026-12-07** — Three independent reviewers read the plan before its merge, and the operator ruled
-  (l) to (p) (`docs/dreams/pyforge-steward.md`, the entry "The operator rules how the move's Stories are
-  built, landed and judged"). For marshal: (m), "Attended on the branch (Recommended)", answers the open
-  question of which front door the branch's Stories run with, so a decision entry on the memlog of
-  `spec-pyforge-marshal` closes it, and a render script (`--check` passed) removes it from the Spec's
-  open questions, a render written on the operator's approval in session ("Approve all five", 2026-12-07); the other five stay open, and
-  the frontmatter `open_questions: []` stays. Epic 139's bar is the one bar of (p): full `detectors-ci`
-  and full `pr-preflight` at exit 0 only at steward Story 165.9, so Story 139.6 drops `detectors-ci` and
-  Story 139.19 names `governance-currency` as a lane still red until scribe Story 44.6. The `done` write
-  has one owner, Story 139.6; Story 139.2 ends at `built` (the same decision entry corrects the Story
-  attributions of `spec-pyforge-marshal:CAP-159`'s success and `spec-pyforge-marshal:CAP-229`'s dated
-  clause; FR-136, FR-193 and the spine follow). Story 139.20, marshal's skill, persona and run-watch
-  skill on v7, is added `blocked`, with no new capability, as marshal's last Story to touch a v6 path:
-  it empties marshal's entries in steward Story 165.4's guard baseline. Story 139.7, the one Story with
-  no Deps, waits on steward Story 164.8 (the branch's procedure). Stories 139.3, 139.15 and 139.18 name
-  the doctor and scribe Stories that share their builder or their scripts. The reading of rulings (a),
-  (c), (d), (g) and (k) under "Why now" is marked as the session's.
+- **2026-12-07** — Three independent reviewers read the plan before its merge, and the operator ruled (l) to (p)
+  (`docs/dreams/pyforge-steward.md`, the entry "The operator rules how the move's Stories are built, landed and
+  judged"). For marshal: (m), "Attended on the branch (Recommended)", answers the open question of which front door
+  the branch's Stories run with, so a decision entry on the memlog of `spec-pyforge-marshal` closes it, and a render
+  script (`--check` passed) removes it from the Spec's open questions, a render written on the operator's approval in
+  session ("Approve all five", 2026-12-07); the other five stay open, and the frontmatter `open_questions: []` stays.
+  Epic 139's bar is the one bar of (p): full `detectors-ci` and full `pr-preflight` at exit 0 only at steward Story
+  165.9, so Story 139.6 drops `detectors-ci` and Story 139.19 names `governance-currency` as a lane still red until
+  scribe Story 44.6. The `done` write has one owner, Story 139.6; Story 139.2 ends at `built` (the same decision entry
+  corrects the Story attributions of `spec-pyforge-marshal:CAP-159`'s success and `spec-pyforge-marshal:CAP-229`'s
+  dated clause; FR-136, FR-193 and the spine follow). Story 139.7, the one Story with no Deps, waits on steward Story
+  164.8 (the branch's procedure). Stories 139.3, 139.15 and 139.18 name the doctor and scribe Stories that share their
+  builder or their scripts. The reading of rulings (a), (c), (d), (g) and (k) under "Why now" is marked as the
+  session's.
 
 ## 2026-12-07 — The operator's answers reach marshal's part of the move
 
 ### The Dream
 
-The entry of 2026-12-06, "Marshal runs on the ticket tree", left five choices to the operator and
-rested on four things it took as given: that `scripts/bmad-switch` would stay as a script that
-refuses, that a skill's real folder is under `.claude/skills/`, that the program has eight
-initiatives, and that a capability keeps the plain id the fold writes. On 2026-12-07 the operator
-answered forty questions, lettered (s) to (bf). Four of marshal's five choices are answered, the
-fifth is answered provisionally, and each of the four givens changed.
+On 2026-12-07 the operator answered forty questions, lettered (s) to (bf). Four of marshal's five
+choices are answered, the fifth is answered provisionally, and each of the four givens changed.
 
 The Dream is the same job with those answers in it. Marshal still picks a ticket, runs it and lands
 it, and a build still says `built` while marshal says `done`. What changes is where marshal looks.
@@ -15018,10 +14368,10 @@ The rulings that change marshal's plan, by letter:
   block too, which marshal's dispatch reads beside the other two, and as making the story file the
   first place marshal reads; a plan's frontmatter is read only where a story finished before the
   move has no story file's declaration.
-- **(ao)**, "Remove it (Recommended)". `scripts/bmad-switch` is removed. By (bf) the script goes
-  together with its session-hook denial row. This plan reads the rest of the text under (ao) as:
-  an interactive session selects its initiative the upstream way, automation and worktrees keep
-  `BMAD_ACTIVE_PROJECT`, and marshal reads neither a marker nor `core.active_initiative`.
+- By (bf) the script goes together with its session-hook denial row. This plan reads the rest of
+  the text under (ao) as: an interactive session selects its initiative the upstream way,
+  automation and worktrees keep `BMAD_ACTIVE_PROJECT`, and marshal reads neither a marker nor
+  `core.active_initiative`.
 - **(ap)**, "The report only (Recommended)". `challenge resolve` writes the challenge report and
   nothing else in the tree. This plan reads the text under it as: `resolve` also prints the finding
   and the hand-off to `bmad-agent-po`, the one route by which a ticket's requirement lines change
@@ -15029,8 +14379,7 @@ The rulings that change marshal's plan, by letter:
 - **(z)**, "Lock at released tag (Recommended)", and **(ay)**, "Un-park, after a proof
   (Recommended)". bmad-loop's three skills stay installed, locked at the released tag. (ay) is
   provisional by its own text: the loop homes stay parked, and when bmad-loop releases a ticket mode
-  the operator is asked again. By (bf) the homes un-park only after one Story proves `factory spin`
-  in one home. That Story is not minted now.
+  the operator is asked again. That Story is not minted now.
 - **(al)**, "Only where both ends are files (Recommended)". A chain-currency edge survives only
   where both of its ends are files. This plan reads the text under it as: the fleet scan derives
   from the converted tree which stages are still files of their own, and the derived list is shown
@@ -15072,12 +14421,8 @@ follows.
 
 - `marshal factory dispatch` judges an unstarted ticket from its story file: no surface declared
   there, no launch, with the refusal marshal gives today for a story spec that declares none.
-- `git grep` finds no `scripts/bmad-switch`, and the session hook has no row for a command that
-  no longer exists.
 - `marshal factory challenge resolve --accept F1` changes one file, the report, and prints the
   finding and the command line that hands it to `bmad-agent-po`.
-- `marshal factory spin` refuses and names what ends the refusal: a released bmad-loop ticket mode,
-  then the proof in one home.
 - `marshal adapters sync` in a home that tracks `.agents/skills/` adds no link, removes none, and
   leaves `git status --porcelain` empty.
 - `pyforge.core.planning_store.initiatives()` returns nine names, and `initiative_dir(root,
@@ -15110,7 +14455,7 @@ memlogs carry each change. Nothing is registered on the PRD, and FR-266 stays it
 | 139.6 | a landing works on an absent Tier 3 | (ae) |
 | 139.7 | the three bmad-loop skills stay locked; the refusal names the proof in one home; no un-parking is built | (z), (ay) |
 | 139.8 | marshal's own policy lines name `.agents/skills/` and the guild initiative; a glob below a link fails the test; the gate answers where no Tier-3 folder exists | (bd), (ah), (ae) |
-| 139.9 | the build skill is rendered from `.agents/skills/bmad-build-auto` | (bd) |
+| 139.9 | the build skill is rendered from `.agents/skills/bmad-agent-dev` | (bd) |
 | 139.10 | a dispatch from a fresh clone, with no Tier-3 folder, proceeds to its launch | (ae) |
 | 139.11 | `superseded` reads as `dropped`; `built` is a count of its own | (af), (aw) |
 | 139.12 | `resolve` writes the report only; the chain standard is read in the guild initiative; a capability range takes prefixed ids; standards and station skills are read under `.agents/skills/` | (ap), (ah), (be), (bd) |
@@ -15140,20 +14485,19 @@ For steward's Story 165.12 (the fresh machine): it waits on marshal's Stories 13
 139.6 (the landing and the `done` write), 139.8 (the policy a dispatch composes) and 139.10 (the
 worktree's project root), and through them on 139.1, 139.3 and 139.4.
 
-Added 2026-12-10, on the lead session's follow-up (fix-now is the estate's default). Of the 70 files
-under marshal's `src/` that name the v6 store, 25 were named by no Story of Epic 139. Each was read.
+Added 2026-12-10, on the lead session's follow-up (fix-now is the estate's default). Each was read.
 Twenty now sit in the Surface of the Story whose change they follow, each with one sentence marked
 "placed 2026-12-10": Stories 139.2, 139.4, 139.6, 139.7, 139.8, 139.13, 139.17 and 139.18. Story
 139.13 gains two files by this, and the rulings still change nothing in it. Two files need no
 change: `adapters/fs_local.py:577` names the old store in a dated code-review note, and
-`core/harness_session.py:62` in a provenance comment. Three belong to
-`marshal planning chain-regenerate` (spec-pyforge-marshal:CAP-102 to spec-pyforge-marshal:CAP-106),
-which runs a station's chain through five skills v7 removes and regenerates files the fold retires.
-No ruling named that verb then and no Story of the Epic fitted it, so Story 139.22 was minted
-`blocked` to park it: the verb would refuse by name, and its modules would stay. That was this
-plan's reading, and the question went to the operator (the next paragraph). No ruling is cited for
-any placement; each follows Epic 139's boundary that no marshal module builds a path under
-`_bmad-output/` from a pattern.
+`core/harness_session.py:62` in a provenance comment. Three belong to `marshal planning
+chain-regenerate` (spec-pyforge-marshal:CAP-102 to spec-pyforge-marshal:CAP-106), which runs a
+station's chain through five skills v7 removes and regenerates files the fold retires. No ruling
+named that verb then and no Story of the Epic fitted it, so Story 139.22 was minted `blocked` to
+park it: the verb would refuse by name, and its modules would stay. That was this plan's reading,
+and the question went to the operator (the next paragraph). No ruling is cited for any placement;
+each follows Epic 139's boundary that no marshal module builds a path under `_bmad-output/` from a
+pattern.
 
 Ruled 2026-12-10, later. The operator answered the question the same day:
 operator ruling 2026-12-10 (bg): 'Retire it (Recommended)', which `docs/dreams/pyforge-steward.md`
@@ -15211,12 +14555,11 @@ them their counts.
   recommendation. This entry writes them as ruled and does not re-argue them.
 - **(ay) is provisional.** No Story un-parks a loop home, and no capability says how.
 - **The prefix table has one home**, steward's Story 164.4. Marshal's Stories cite it and hold no
-  copy. In this change every citation is still written in today's forms, because the store is v6
-  until the move converts it.
+  copy.
 - **Other lanes' files are not written here.** The testing kit's `cfe_surface`, the workflows,
   `.gitignore`, the session hook and the other seven stations' policy files are named for their
   owners, not changed.
-- **`SPEC.md` is never hand-edited.** The memlog entries of this date come first; the lead session
+- **the initiative ticket is never hand-edited.** The memlog entries of this date come first; the lead session
   runs the anchor-asserting render after the operator approves it.
 
 ### What is still the operator's
@@ -15225,9 +14568,6 @@ them their counts.
 - The loop homes, again, when bmad-loop releases a ticket mode: (ay) is a provisional default.
 - The review of the prefixes `MSH`, `CORE` and `TEST`.
 - The list of stages the fleet scan derives from the converted tree, shown once (Story 139.14).
-- Answered on 2026-12-07 and no longer open: what `challenge resolve` writes, by (ap); whether
-  Tier 3 moves, by (ae); where an unstarted ticket declares its surface and difficulty, by (ag);
-  and whether `scripts/bmad-switch` returns, by (ao).
 - Ruled on 2026-12-10 and no longer open: what happens to `marshal planning chain-regenerate` after
   the move, by (bg). It retires, in Story 139.22. The question was raised that day on this entry and
   on Epic 139, and the Spec's memlog records the ruling in its decision entry of 2026-12-10.
@@ -15252,7 +14592,7 @@ verb) · the entry of 2026-12-06 in this file, "Marshal runs on the ticket tree"
   by name and restates the fifth as provisional, and one change entry for each amended capability;
   the memlogs of `spec-pyforge-core` and `spec-pyforge-testing-charter` carry theirs. No capability
   is minted and no requirement is registered. Epic 139 is amended in place, Story 139.21 is added,
-  and Epic 140 is minted with Stories 140.1 and 140.2, each `blocked`. The three `SPEC.md` files are
+  and Epic 140 is minted with Stories 140.1 and 140.2, each `blocked`. The three the initiative ticket files are
   not rendered in this change: the lane leaves one anchor-asserting render script, with a `--check`
   mode and one set of edits for each Spec, for the lead session to run on the operator's approval.
   Until then the amended text is in the memlogs only.
@@ -15305,11 +14645,8 @@ trigger-map test is red. Both Stories stay `in-progress`.
 The decisions below are the lead session's, made under the operator's standing word of 2026-12-11, 'Pre-approve,
 keep final gate (Recommended)'. They are not the operator's words.
 
-1. **The finding is fixed on the converted tree, with the part of Story 139.1 that waited on the store, and one
-   re-review covers both.** On the v6 layout the fix would declare marshal's `epics.md`, a path the conversion
-   removes; on the converted tree the read to declare is the store itself. A fix lane does it there, removes the
-   live test's skip for a tree with no store, and adds the tests the review found missing for eight stated rules of
-   the reader.
+1. A fix lane does it there, removes the live test's skip for a tree with no store, and adds the tests the review
+   found missing for eight stated rules of the reader.
 2. **The lane merges now, without `done`.** Every reader Story of every station builds on this code. The two ledger
    keys move to `in-progress`, an existing key's status and not `blocked`, so that the wave's conversion carries
    both story specs as plans: where a spec and its ledger row disagree, the conversion follows the row.
@@ -15319,29 +14656,22 @@ keep final gate (Recommended)'. They are not the operator's words.
    file's own status where no plan joins and an unknown plan status as `blocked`, as the script does; the guard
    counting docstrings; the two exemptions by exact path; the kit's names not re-exported; and
    `install_tickets_script`.
-4. **The review's other findings have owners.** The reader's rules with no test, and `v6_keys` keeping an entry
-   with no key under the text "None", go to the fix lane. The kit's three behaviours with no test and its import
-   test's gap go to the session that builds Story 139.23. That `uv` is in neither the core nor the testing-kit
-   environment, that every exit 2 reads as a refusal, and that the script runs with no time limit become deferral
-   rows when the Stories close; the first is checked against the wave's pull request, whose CI runs the kit's live
-   test.
+4. The kit's three behaviours with no test and its import test's gap go to the session that builds Story 139.23.
+   That `uv` is in neither the core nor the testing-kit environment, that every exit 2 reads as a refusal, and
+   that the script runs with no time limit become deferral rows when the Stories close; the first is checked
+   against the wave's pull request, whose CI runs the kit's live test.
 
 No `blocked` key moves and nothing is pushed.
 Owner `spec-pyforge-core` (CAP-16, CAP-17) and `spec-pyforge-testing-charter` (CAP-8); marshal Epic 139.
 
 ## 2026-12-12 — Marshal's Epic 139 takes what the separate reviews of Stories 139.7 and 139.8 found
 
-The separate reviews of marshal's Stories 139.7 (factory spin refuses by name and the loop homes are parked) and
-139.8 (the station policy lives in the initiative folder), and the review of doctor's Story 83.1 whose guard names
-marshal's two scripts, leave Epic 139 these findings, read the same day. Doctor's guard baseline lists rows for
-`scripts/bmad_drift_check.py` and `scripts/fleet_picture.py`, so the Stories that move those scripts must lower the
-rows in the same change. The JSON forms of `marshal homes` and `marshal status` carry `home_state: "parked"`, and the
-text forms do not show it. The review of Story 139.8 found that, on the initiative layout,
-`compose_dispatch_policy` in `dispatch_verify.py` composed bare defaults where it should read the station policy
-through the initiative folder, and that 28 live test ids still read the policy at the pre-move place. The landing's bookkeeping fence still names that place, the drain
-keeps a fallback to the v6 ledger, `cli/adapters.py` and `cli/seed.py` read the policy by the old path, and the
-compiled marshal skill still describes `factory spin` as a launch. The policy files' content waits on steward's
-conversion.
+Doctor's guard baseline lists rows for `scripts/bmad_drift_check.py` and `scripts/fleet_picture.py`, so the Stories
+that move those scripts must lower the rows in the same change. The JSON forms of `marshal homes` and `marshal status`
+carry `home_state: "parked"`, and the text forms do not show it. The review of Story 139.8 found that, on the
+initiative layout, `compose_dispatch_policy` in `dispatch_verify.py` composed bare defaults where it should read the
+station policy through the initiative folder, and that 28 live test ids still read the policy at the pre-move place.
+The policy files' content waits on steward's conversion.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words. They amend text and mint nothing.
@@ -15350,14 +14680,10 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    script's rows, or has them lowered to the script's new count, in the same change.
 2. **Story 139.18** also shows a parked home as parked in the text forms of `marshal homes` and `marshal status`,
    each with a test.
-3. **Story 139.6** owns the landing's fence, and retires the drain's fallback to the v6 ledger for a checkout with
-   no initiative folder, or names the Story that does, with the count of fixture tests that still build a v6 ledger.
 4. **Story 139.2** reads the station policy through the initiative folder in `compose_dispatch_policy`, repairs or
    lists the 28 live test ids, tests the binding read from the plan, and passes the worktree as the project root to
    the `find` precondition.
 5. **Story 139.17** reads the policy through the initiative folder in `cli/adapters.py` and `cli/seed.py`.
-6. **Story 139.20** follows Story 139.7 in the compiled skill's `[SRC:]` anchor for `cli/spin.py` and in its
-   sentences that describe `factory spin` as a launch.
 7. **Story 139.8** builds the policy content part (the eight policy files: marshal's fifteen skill-path lines, the
    store globs the conversion left unresolved, the flag-governance line) on the converted branch after steward's
    Stories 164.4 and 164.10 have run there, since a lane on a provisional conversion commits nothing under the
@@ -15369,24 +14695,14 @@ back more. These are also the lead session's decisions, under the same word, and
 
 - **Stories 139.17 and 139.18** gain `cli/adapters.py` and `cli/init.py` on their Surface; the text of each already
   names the file.
-- **Story 139.6** names the landing's own read of a v6 story spec (`execute_dispatch_land` in `dispatch_land.py`),
-  which finds none on the ticket tree.
 - **Story 139.8** gives `conventional_project_policy_path` in `cli/config.py` a root parameter and removes
   `dispatch_policy_path` in `dispatch_verify.py`, the twin that the build of Story 139.2 wrote for a root it is given.
-- **Story 139.17** says that the session hook denies, in a worktree, any shell command that carries the path of
-  `scripts/bmad-switch` as one of its words, so removing that file is a command the operator runs in their own
-  terminal; the build session builds everything else, shows the absence test red for that reason alone, and never
-  works around the hook.
 - **Story 139.15** says that a planted drift is reported with its path by doctor's Story 83.8, not here, because the
   finding line is doctor's verdict and this Story's script prints none; and that the task's exit code on the
   converted tree stays 2 on doctor's `pin-missing` findings until Story 83.8 re-points doctor's pins.
 - **Story 139.19** reads the sync runbook at its new place in marshal's initiative folder among the documents of
   `scripts/governance_currency_check.py`, so a dead reference in the runbook fails the check.
 
-The other findings of the build of Story 139.2 (the readers of a v6 story spec in `cli/dispatch.py`,
-`cli/drain_plan.py` and the dispatch supervisor, the rule that ticket mode needs a breakdown and the integration
-fixture that tripped it, the `--stories` form, and one live test) are not placed by this entry; the lead session
-places them.
 
 No `blocked` key moves, no Story is minted, renumbered or moved, and nothing is pushed.
 Owner `spec-pyforge-marshal` (Epic 139).
@@ -15414,11 +14730,7 @@ What each Story built, in one or two sentences:
 - **Story 139.10** makes the dispatch launch check that the worktree holds the files v7 needs to treat it as its own
   project root, and refuse with `MRS-DISP-069` before the run is minted; `marshal preflight` warns about the settings
   that move the root with `MRS-PREFLIGHT-017`. One round.
-- **Story 139.7** parks the loop homes. After it, `marshal factory spin`, `attach` and `resume` refuse with
-  `MRS-SPIN-019` while the loop homes are parked, `marshal refresh` renders no bmad-loop policy for a parked home, and
-  `marshal homes --format json` shows each home as `parked`. `marshal adapters smoke` still writes a bmad-loop policy
-  and starts a bmad-loop run; it stays unparked (decision 6 below), and the operator's wave report names it. One
-  round.
+- **Story 139.7** parks the loop homes. One round.
 - **Story 139.16** moves the test-architecture generator to `scripts/bmad_tea_playwright.py`, where v7 setup does not
   delete it, and makes it read the initiative through `ticket_tree.read_statuses` and write the matrix into the
   initiative folder. The first review sent it back on one false sentence in the plan (it said `pyforge-ci` carries no
@@ -15433,10 +14745,9 @@ final gate (Recommended)'. None of them is the operator's wording.
 2. **Story 139.23 was minted and released on 2026-12-12**, when doctor's Story 83.1 stopped: the kit's builder wrote
    too little for a reader's fixture. The capability CAP-8 of the testing charter was amended to say what the builder
    writes, and doctor's Story 83.1 gains Story 139.23 as a dependency.
-3. **The v6 ledger read stays where a checkout holds no initiative folder for the station** (Story 139.4). All eight
-   stations have a folder, so it never fires on the converted tree, and Story 139.6 retires it or names the Story that
-   does. `MRS-IDENT-001` serves as the completeness finding, because the Then names no code and `contract.md` classes
-   that code unevaluable.
+3. All eight stations have a folder, so it never fires on the converted tree, and Story 139.6 retires it or names the
+   Story that does. `MRS-IDENT-001` serves as the completeness finding, because the Then names no code and
+   `contract.md` classes that code unevaluable.
 4. **The refusal of Story 139.10 stands in its narrower form**: for a file the dispatching checkout holds and the
    worktree lacks. In the unconditional form 153 of 2,240 dispatch, drain and spin unit tests fail, since their
    fixture worktrees have no `_bmad/`. The gap that follows is a deferral of the plan.
@@ -15465,14 +14776,11 @@ What stays open, and who owns it:
   `docs/reference/bmad-estate-llms-full.md` does too.
 - Doctor: the Tier-3 shapes test fails on marshal's `_tier3_path` helpers, which now answer through `execution_dir`
   (Story 83.8).
-- Marshal: Story 139.2 (the policy path and the 28 test ids above), Story 139.6 (the v6 ledger fallback, and the
-  ticket feed reading only the canonical checkout's working tree), Story 139.18 (the text forms of `homes` and
-  `status`) and Story 139.20 (the skill's `cli/spin.py` anchor and its sentences about `factory spin`).
-- The lead session, with no owner named yet: core's live reads of v6 paths that are on no Surface. At the close of
-  Story 139.16: the steward ledger row `DW-steward-164-2-4`, line 7 of the testing charter's `surface:`, the
-  spec-surface baseline, the eight matrices, `docs/governance/flag-inventory/pyforge-marshal.md` and
+- At the close of Story 139.16: the steward ledger row `DW-steward-164-2-4`, line 7 of the testing charter's
+  `surface:`, the spec-surface baseline, the eight matrices, `docs/governance/flag-inventory/pyforge-marshal.md` and
   `docs/reference/github-workflows.md`. The capability sentences the builders proposed (for CAP-17, CAP-307, CAP-311,
-  and CAP-2 of the testing charter) are not rendered into any SPEC.md; they are left for the lead session.
+  and CAP-2 of the testing charter) are not rendered into any the initiative ticket; they are left for the lead
+  session.
 - No operator-run proof exists for any of the seven Stories.
 
 This entry mints, renumbers and moves no Story, no `blocked` key moves, and nothing is pushed.
@@ -15485,7 +14793,7 @@ Marshal's Stories 139.2 and 139.11 are built, reviewed and `done` on the executi
 **Story 139.2** makes `marshal factory dispatch` and `drain` run one ticket on the v7 build contract. Where a station's
 initiative holds a breakdown, a dispatch resolves the reference with `tickets.py find` and requires the feed to list the
 ticket as startable before any worktree (`MRS-DISP-005`, and the new `MRS-DISP-070` for a ticket that is not startable
-or declares no surface). It names the ticket to `bmad-build-auto` by its initiative folder and reference, writes no
+or declares no surface). It names the ticket to `bmad-agent-dev` by its initiative folder and reference, writes no
 status, and reads the result from the worktree's plan: `built` goes to verification and landing, `built` with the
 follow-up flag literally `true` gets one more review, once, and `blocked` reports its `blocked_reason` and is never
 landed. `is_planning_path` answers from the planning store, and dispatch runs live under `execution_dir`. One separate
@@ -15503,9 +14811,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 1. **The one wrong sentence of Story 139.11 is corrected at the close, with no second review of the code.** The
    reviewer advised it, and the code passed.
-2. **The status and watch CLIs stay a deferral of Story 139.18.** Both still read the v6 ledger, so `MRS-STATUS-019` is
-   reachable from no verb yet. CAP-312's success is read in two parts until then: the table and the board projection
-   are built, and the wiring is Story 139.18's, whose Surface holds both CLIs.
+2. CAP-312's success is read in two parts until then: the table and the board projection are built, and the wiring is
+   Story 139.18's, whose Surface holds both CLIs.
 3. **Marshal still writes no `done`.** Story 139.2 calls no `mark`, so a drain over a dependency chain lands one ticket
    and stops until Story 139.6 lands; whoever runs a drain is told so. The tag on the success of CAP-159 that names
    Stories 139.2 and 139.6 stays unbuilt, and the three other tags of Story 139.2 read built.
@@ -15516,10 +14823,7 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 What stays open, and who owns it:
 
-- Story 139.18: the status and watch CLIs and the fleet's missing-spec escalation read the v6 ledger.
-- Story 139.5: the readers beside the launch resolve a v6 story spec, so the parallel overlap guard (`MRS-DISP-034`)
-  cannot fire when `max_parallel` is above 1; marshal's own policy sets 2. The `--stories` form `<station>:<ref>` is
-  also Story 139.5's.
+- The `--stories` form `<station>:<ref>` is also Story 139.5's.
 - Story 139.6: the landing read, the supervisor's blocked-twin promotion and landing block, and the literal pair of
   statuses in the landing's finalize step.
 - Story 139.17 or Story 139.21: the declared-model gather of `cli/adapters.py`, which reads a policy path the move
@@ -15539,26 +14843,23 @@ separate review, by a reviewer in a session apart from the build, and each passe
 
 **Story 139.9** (marshal's rules for a build session are overrides and gates) moves the rules marshal had written into
 four files of the installed build skill to named homes. `tests/_support/build_session_render.py` runs the root's own
-`_bmad/scripts/render_skill.py` on `.agents/skills/bmad-build-auto` with the tracked override, with the suite's
+`_bmad/scripts/render_skill.py` on `.agents/skills/bmad-agent-dev` with the tracked override, with the suite's
 interpreter, and a live-tree test holds that the output names the compression step before `Intent check`, the
 structure-graph fact, the retrieval step and the five facts; on a fixture copy with one override removed the check
 exits 1 and names it. The override itself needed no change, since steward Story 164.2 had converted all eight rules.
-The one-follow-up rule is `plan_followup_review_requested(text, *, followup_pass_ran)` in `core/dispatch_harness_done.py`,
-which the dispatch and the drain call; the review weight reads the plan's `risk` (`parse_plan_risk`,
-`classify_review_tier(risk=...)`, and the gate's payload key `risk` in place of `declared_low_risk`); the challenge's
-readiness standard is the installed `plan-template.md`; and marshal's two skill-contract meta-tests read the rendered
-workflow. The review took 44 mutants (35 killed, 9 survived) and found no new red id: the live half reads 56 failing ids
-against 71 at the start, and the 15 that left are the two meta-tests' v6 ids, restated and green.
+The one-follow-up rule is `plan_followup_review_requested(text, *, followup_pass_ran)` in
+`core/dispatch_harness_done.py`, which the dispatch and the drain call; the review weight reads the plan's `risk`
+(`parse_plan_risk`, `classify_review_tier(risk=...)`, and the gate's payload key `risk` in place of
+`declared_low_risk`); the challenge's readiness standard is the installed `plan-template.md`; and marshal's two
+skill-contract meta-tests read the rendered workflow.
 
 **Story 139.17** (the seed model follows the v7 store, and the marker, the two links and the switch launcher retire)
 stops a dispatch writing the active-project marker and the two top-level links, and stops everything marshal ships
-reading them: the seed slug comes from `--project`, then `BMAD_ACTIVE_PROJECT`. The packaged manifest holds 33 entries
-and names the v7 store in its never-write set; it floors `bmad-method` and `bmad-installed-skills` at `>=7.2.1,<8` and
-drops the launcher, the two link entries, the v6 specs README and the six members that left the suite. The Projects table
-derives from the program's initiatives, the six templates state the v7 tiers, and the seed and the adapters read station
-policy from the initiative folder. `scripts/bmad-loop-worktree` lays its own Tier-3 link and writes no marker and no
-link. The launcher's two test modules are removed and an absence test holds all three files absent. The review took 29
-mutants (25 killed): `seed check` exits 0 on a clone, a `seed update` dry run is empty, the seeded regions equal their
+reading them: the seed slug comes from `--project`, then `BMAD_ACTIVE_PROJECT`. The Projects table derives from the
+program's initiatives, the six templates state the v7 tiers, and the seed and the adapters read station policy from
+the initiative folder. `scripts/bmad-loop-worktree` lays its own Tier-3 link and writes no marker and no link. The
+launcher's two test modules are removed and an absence test holds all three files absent. The review took 29 mutants
+(25 killed): `seed check` exits 0 on a clone, a `seed update` dry run is empty, the seeded regions equal their
 templates, and the live half shows one new failing id, which is the absence test's launcher case.
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
@@ -15567,17 +14868,14 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 1. **CAP-310's success clause names the suite's interpreter, and marshal's `surface:` loses four entries.** The build
    runs `render_skill.py` with `sys.executable` because `uv run` would fetch `jinja2`; the review found the check exits
    0, 1 and 2 as claimed. The four entries name files of the installed build skill, which a v7 install owns; the
-   `.cursor/rules/bmad-build-auto.mdc` entry stays, since it is a generated Cursor rule and marshal's.
+   `.cursor/rules/bmad-agent-dev.mdc` entry stays, since it is a generated Cursor rule and marshal's.
 2. **Mint keeps the chain standard alone until Story 139.12, and both override checks stay.** The installed skill
    brings no initiative template the mint stage is given yet; steward's `scripts/bmad_override_check.py` and marshal's
    render check are kept side by side.
-3. **The gate's missing plan on the ticket tree is fixed in the wave 2 integration change, not in a new Story.**
-   `_find_spec_text` in `cli/gate.py` still globs the v6 story-spec folder, so `marshal gate evaluate --story` finds no
-   plan and reads no `risk`; a mutant that made "no plan" read `low` survived. The integration change reads the plan
-   through `pyforge.core.ticket_tree`, with a test that no plan gives the standard tier and `risk: null`, and a test of
-   the malformed `risk` branch. The U+FEFF escape in `core/spec_low_risk.py` is restored there too. The planning-queue
-   item for a marshal Story on `cli/gate.py` is withdrawn. The drain's missing test of `followup_pass_ran` goes to Story
-   139.5's builder, the drain's owner.
+3. The integration change reads the plan through `pyforge.core.ticket_tree`, with a test that no plan gives the
+   standard tier and `risk: null`, and a test of the malformed `risk` branch. The U+FEFF escape in
+   `core/spec_low_risk.py` is restored there too. The planning-queue item for a marshal Story on `cli/gate.py` is
+   withdrawn. The drain's missing test of `followup_pass_ran` goes to Story 139.5's builder, the drain's owner.
 4. **CAP-256's text is not re-derived at this close.** Its success still names `parse_declared_low_risk` and
    `declared_low_risk: true`; the review says they read `parse_plan_risk` and `risk: low`, and no kept file gives the
    sentence word for word. It waits for the spec-text pass, and the build's memlog line that no capability text moves
@@ -15587,10 +14885,6 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    this branch started; the review found the drop sound (restoring the start state turns the oracle red). The pruning
    verb stays a deferral. `model-ignores` keeps the three parked-home rules, and a retired link record fails closed with
    `--skip` as the way out.
-6. **The vacuous projects test, the slug read of a provisioned loop home, the parked-warning expectation of
-   `integration/test_init_worktree.py` and the launcher's entry in `marshal_live_paths` go to the wave 2 integration
-   change.** A test that passes the v6 path and a recall that stops silently are fix-now; the expectation is Story
-   139.16's, which is done, and the workflow line was left to that change when the lane restored the file.
 7. **The switch launcher is removed by the operator, not by a session.** The session hook denies every shell command
    that names it, so the lane removed its two test modules and wrote the absence test, red for the launcher's case
    alone; the operator removes the file on the wave branch before the wave pull request, which turns the case green.
@@ -15617,9 +14911,6 @@ What stays open, and who owns it:
   hook's denial row and its tests.
 - The lead session's spec-text pass: CAP-256's text, the clauses of CAP-201, CAP-202, CAP-203, CAP-278 and CAP-279, and
   AD-11 and AD-36 with line 1952.
-- Marshal, no Story named: the compiled skill's text still says a slug falls back to the marker (a recompile), the docs
-  pages that still tell a reader to run the launcher, no verb prunes a retired seed record, the referenced-dependency
-  probe reads the v6 manifest, and low test pins of both Stories.
 
 No harness session and no challenge stage against a model ran in these builds, and the seed's write verbs ran on clones
 only. No `blocked` key moves and nothing is pushed.
@@ -15660,47 +14951,32 @@ through `pyforge.core.ticket_tree.read_statuses` and marshal's one status table 
 merged. It passed with 12 of 15 mutants killed (the survivors are low and none is on a Then). Three of doctor's live tests
 went red, for a fixture and a code cause.
 
-**Story 139.18** (fleet-picture, watch and status read the ticket tree) shows each station's tickets from its ticket tree
-in `marshal status`, `marshal watch`, `scripts/fleet_picture.py` and `scripts/worktree_sweep.py`. The review sent it back on
-two conda-forge-expert meta tests that seeded the v6 word `"backlog"`, and on two floods: 47 percent of the real tree's done
-tickets read "no merge seen on main", and the fleet's text form grew by 1,116 lines. The fix recognizes a bare
-`Merge <key> into main` subject for the one station that holds the key, prints one count line in the text forms and counts
-the landed rows of the fleet JSON: the fleet text went from 1,116 lines to 63, and the JSON from 448 KB to 242 KB. The
-re-review took 16 of 18 mutants and found no new failing id; 1,043 done tickets still read "no merge seen".
+**Story 139.18** (fleet-picture, watch and status read the ticket tree) shows each station's tickets from its ticket
+tree in `marshal status`, `marshal watch`, `scripts/fleet_picture.py` and `scripts/worktree_sweep.py`. The fix
+recognizes a bare `Merge <key> into main` subject for the one station that holds the key, prints one count line in the
+text forms and counts the landed rows of the fleet JSON: the fleet text went from 1,116 lines to 63, and the JSON from
+448 KB to 242 KB. The re-review took 16 of 18 mutants and found no new failing id; 1,043 done tickets still read "no
+merge seen".
 
 These are decisions of the lead session, made on 2026-12-12 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
 
-1. **Marshal marks a plan `done`, and nothing else does.** After the first build session the Story was not complete, since
-   its Approach retires the ledger promotion with its script and task; a continuation build finished it and one review
-   covered the whole Story. A checkout from before the move keeps the v6 read until Story 139.5, and finalize's
-   `MRS-DISP-071` on such a checkout is accepted. `_promote_blocked_twin` retires because a `blocked` write is the operator's
-   act, never a landing's. `deploy reconcile-completions` marks only plans that read `in-review` or `built`.
+1. **Marshal marks a plan `done`, and nothing else does.** After the first build session the Story was not complete,
+   since its Approach retires the ledger promotion with its script and task; a continuation build finished it and one
+   review covered the whole Story.
 2. **The finding codes keep their numbers.** `MRS-DEPLOY-024` and `-026` keep theirs with new meanings; the rename of the
    data key `missing_from_ledger` is a low deferral with no Story named. `contract.md` loses the four retired rows and
    gains `MRS-DISP-071` to `-073` and a paragraph on what a landing leaves on `origin/main`: the merge commit and the
    marshal commit that marks the plan. The reviewer's corrected sentence about doctor's `ledger-direction` source stays in
    it: until doctor Story 83.5 that source takes the status from a ledger marshal no longer writes.
-3. **Deploy's spec verbs wait for a Story minted at the wave 2 close.** `deploy promote`, `recover-spec` and `refresh-feed`
-   still read or write the v6 `planning-artifacts` place; the plan of Story 139.6 holds them as a medium deferral, and the
-   marshal Story for them is a planning-queue item.
 4. **The `no merge seen` count stays high, with its measured reason.** The send-back of Story 139.18 took the bare
    loop-merge subject, the count line and the lazy single read of the landing history as fix-now. Of the 1,043 done tickets
    that still read "no merge seen", 139 are keys that several stations hold, which would need the merge's diff paths as
    doctor's `bare_merge.py` reads them, and 904 have a squash-merge subject or a multi-key branch the grammar does not
    read; both stay as a medium deferral. `--reconcile-ledger` keeps its name; a later contract Story renames it.
-5. **The red tests and the stale text go to named owners.** Doctor's three
-   live layers-audit tests fail for a fixture and a code cause (`board.py:1358` still demands the v6 tree), so Story 83.10's
-   brief carries them and adds the test file's path to its Surface; the three surviving mutants of the scan and the two red
-   `PROJECT_SOURCES` tests of conda-forge-expert's suite go to the integration change, the second under a `retro(cfe):`
-   commit; the two untested `MRS-BENCH-001` branches of Story 139.13 get two tests there; the stale prose about
-   `MRS-CTX-002` and a planning-artifacts listing is Story 139.20's.
-6. **The status tags read built, and the success sentences wait.** The tags of CAP-229 and CAP-159 (Story 139.6), CAP-178
-   and CAP-179 (Story 139.13) and CAP-60 (Stories 139.14 and 139.18) read `built 2026-12-12`. CAP-230's tag stays, since it
-   also names doctor's own chain entry for the detector. The success sentences of those capabilities, CAP-277's text,
-   CAP-81's amendment, AD-72's amendment and the lines of `integration-layers.md` that Story 139.13's hand-back proposes
-   have no sentence pair a review judged, so they wait for the spec-text pass; the fleet scan's tag no longer names
-   Story 139.6 among those that retire the script's other v6 readers, since that Story is done and left the script alone.
+6. **The status tags read built, and the success sentences wait.** The tags of CAP-229 and CAP-159 (Story 139.6),
+   CAP-178 and CAP-179 (Story 139.13) and CAP-60 (Stories 139.14 and 139.18) read `built 2026-12-12`. CAP-230's tag
+   stays, since it also names doctor's own chain entry for the detector.
 
 What stays open, and who owns it:
 
@@ -15708,11 +14984,8 @@ What stays open, and who owns it:
   fence error of the mark; the three scan tests and the two conda-forge-expert reds; the two benchmark tests; the manifest
   of the structure-graph benchmark, which still names a companion folder the fold removed, and its live test;
   `scripts/fleet_picture.py:105` and the missing-spec glob in `cli/dispatch.py`.
-- A marshal Story to be minted at the wave 2 close for deploy's spec verbs; Story 139.20 (the stale prose); Story 139.5
-  (the drain's v6 ledger fallback); a later contract Story (the flag name); the cutover change (the workflow path filter
-  and the script's deletion); the wave close (the durations file, which holds 275 ids of tests that no longer exist).
-- Doctor Story 83.10: the three red live tests and the guard at `board.py:1358`; doctor Story 83.5: the `ledger-direction`
-  source. Herald Story 74.3 and doctor Story 83.10: the fleet scan's other v6 readers.
+- Doctor Story 83.10: the three red live tests and the guard at `board.py:1358`; doctor Story 83.5: the
+  `ledger-direction` source.
 - The lead session: the allowlist rows of `scripts/spec_surface_allowlist.txt` for the two fleet scripts, and the
   spec-text pass (the success sentences, CAP-277, CAP-81, AD-72, `integration-layers.md`).
 - Marshal, no Story named: the 1,043 done tickets that still read "no merge seen on main", and the bundle's empty
@@ -15752,10 +15025,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    id of a story's Deps, so the build reads it as every ticket of the epic, met when each is `done`. The refusal reuses
    `MRS-DISP-070` because a new code would need `core/verdict.py`'s table, which the Story's Surface does not name. The
    review agreed all six decisions the two builds recommended.
-2. **The drain's v6 ledger fallback is not retired here.** Story 139.6's close named Story 139.5 its owner, but 139.5's
-   Then does not reach it, and 23 marshal test files name the v6 ledger, so its removal rebuilds their fixtures. A marshal Story in Epic 139, after Story
-   139.18, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py`; it is minted on the execution branch at the
-   wave's close. The ledger note of `pyforge-marshal:CAP-307` says so.
+2. A marshal Story in Epic 139, after Story 139.18, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py`;
+   it is minted on the execution branch at the wave's close. The ledger note of `pyforge-marshal:CAP-307` says so.
 3. **`TicketRow` should carry `notes`.** Marshal reads each entry's notes from the breakdown files because core's row has
    none; a core Story that adds the field lets marshal's `ticket_notes` go. It is queued for the same minting.
 4. **The send-back of Story 139.22 is applied at the landing, with no re-review.** The fix is three lines the review
@@ -15771,12 +15042,6 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 What stays open, and who owns it:
 
-- The wave 2 integration change: `stage_index_paths` in `adapters/vcs_git.py`, which only its two tests use; the dead
-  `.gitignore` rule for `.chain-regen/` (the comment after it describes another rule, so read it first); the v6 contract
-  path in marshal's `tests/meta/test_public_contract.py`, which makes 31 tests error; the root handoff of
-  `tests/unit/test_needs_holds_a_ticket.py`; and the strip test of `is_needs_line`.
-- A marshal Story for the drain's v6 ledger fallback and a core Story for `TicketRow.notes`, both minted on the execution
-  branch at the wave's close.
 - The lead session: steward's trigger-map row for the deleted live test, the nine entries of the spec-surface baseline
   (the scoped stamp), the flag inventory's line for `chain_regen.py`, the regenerated station cheat sheet, doctor's six
   durations keys, herald's three files that name the verb, the deferred-work row `DW-steward-phase3-review-2026-11-30-1`,
@@ -15840,8 +15105,6 @@ Stays open, and who owns it:
 - The root handoff of marshal's live-tree challenge test for the id map, the two templates and the store: the wave 2
   integration change.
 - The guild's bare decision and capability ids, which the check does not read: steward Story 165.13.
-- The v6 clauses of MARSHL-CAP-298 to MARSHL-CAP-302, the intent sentence of MARSHL-CAP-303 and three lines of the marshal
-  PRD that still read 'unbuilt, Story 139.12, blocked': the lead session's spec-text pass.
 - Doctor's `docs_currency` mirror, which still resolves a skill under `.claude/skills/`, and the baseline's reason
   wording for the retired steward requirement prefix, whose successor exists: low deferrals in the plan of Story 139.19.
 
@@ -15874,8 +15137,6 @@ What stays open, and who owns it:
 - The lead session: the status tag and the wording of MARSHL-CAP-6 (the review asks it to say a tree tracked whole gets no link
   added while a tree missing a tracked link is still completed), the text of AD-12 and AD-36, marshal's policy lines and the
   ticket's surface line.
-- No Story named: three low deferrals in the plan (a pre-move home's real caveman folder, the slow preflight test that fails on
-  `MRS-SPIN-019`, and the literal meta-test's blind spot for a form built from segments).
 
 No `blocked` key moves and nothing is pushed.
 Owner `spec-pyforge-marshal` (Epic 139; CAP-6).
@@ -15934,7 +15195,7 @@ These are decisions of the lead session, made on 2026-12-17 under the operator's
 'Pre-approve, keep final gate (Recommended)' (ruling (cd)). They are not the operator's words.
 
 **Story 139.24, `marshal adapters smoke` stops writing a sprint feed and the feed-only sync and its tasks retire.** The
-smoke writes a one-story `sprint-status.yaml` and a bmad-loop policy with `[stories] source = "sprint-status"` into an
+smoke writes a one-story `tickets.toml` and a bmad-loop policy with `[stories] source = "sprint-status"` into an
 ephemeral home (`cli/adapters.py:207-213`, `:1915`, `:1922`; `adapters/harness_bmadloop.py:353`) and runs the installed
 bmad-loop 0.12.0 there (`cli/adapters.py:2100`). Its landing closes DW-marshal-139-7 and, for doctor to resolve, the two
 doctor rows that wait on the feed: DW-doctor-83-12-2 (the baseline rows at `sources/factory.py:385` and
@@ -15945,22 +15206,16 @@ the smoke is the tool that verifies that release and the lead session's decision
 `risk` is `medium`, its `after` is empty, and its notes say it is gated. A consequence for doctor: Story 83.12's Then
 'baseline empty' cannot be met until this Story lands, which the lead session sequences.
 
-**Story 139.25, deploy's spec promotion, `recover-spec`, `refresh-feed` and reconcile's promotion half retire or read the
-ticket tree.** `cli/deploy.py` still builds `planning-artifacts/specs` at `:750`, `:1093` and `:3592` and reads
-`planning-artifacts/epics.md` at `:1395`; `deploy reconcile-completions` ends by promoting a landed ticket's Tier-3 spec in
-a second commit (`:3731`) after its mark half has read the tickets; `marshal land`'s resync step calls the core of
-`refresh-feed` (`cli/land.py:1646`). The landing itself names no `planning-artifacts` path any more, so the lines
-`dispatch_land.py:590` and `:661` that DW-marshal-139-6-4 cites moved with Story 139.6. Its landing closes
-DW-marshal-139-6-4. It waits on nothing.
+**Story 139.25, deploy's spec promotion, `recover-spec`, `refresh-feed` and reconcile's promotion half retire or read
+the ticket tree.** `cli/deploy.py` still builds `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` at
+`:750`, `:1093` and `:3592` and reads
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml` at `:1395`; `deploy
+reconcile-completions` ends by promoting a landed ticket's Tier-3 spec in a second commit (`:3731`) after its mark
+half has read the tickets; `marshal land`'s resync step calls the core of `refresh-feed` (`cli/land.py:1646`). Its
+landing closes DW-marshal-139-6-4. It waits on nothing.
 
-**Story 139.26, the drain drops its v6 sprint-ledger fallback and the orphan `stage_index_paths` goes with its tests.** A
-station with no ticket breakdown still has its feed read from the tracked v6 ledger: `cli/dispatch.py:202` imports
-`_parse_sprint_ledger_statuses`, `_station_ledger_statuses` (`:4797-4834`) reads the ledger, and two else-branches
-(`:5944-5949`, `:7038-7049`) take it; `core/dispatch_fleet.py:428` and `cli/land.py:1466` complete the set, and 25 marshal
-test modules name the ledger. `stage_index_paths` (`adapters/vcs_git.py:2207`) has no caller in `src`, only two tests
-(`tests/unit/test_vcs_git.py:1678`, `:1691`) and two durations ids (`tests/durations/pyforge-marshal.json:13540-13541`).
-Its landing closes DW-marshal-139-5 and DW-marshal-139-22-3. It waits on nothing: Story 139.18, which the deferred-work row
-names, is done.
+Its landing closes DW-marshal-139-5 and DW-marshal-139-22-3. It waits on nothing: Story 139.18, which the
+deferred-work row names, is done.
 
 **Story 139.27, `TicketRow` carries `notes`, `after` and the description so three readers stop parsing the breakdown.**
 `pyforge.core.ticket_tree.TicketRow` (`ticket_tree.py:66-82`) holds no `notes`, `after` or `description`, so marshal's
@@ -15970,18 +15225,9 @@ adapter (`EntryTicket.table`, `sources/store.py:208`) each read the `tickets.tom
 DW-steward-165-5; the Story is marshal's, covers CORE-CAP-17 and touches the core contract's row, and steward's lead
 resolves its own row. It waits on nothing.
 
-**Story 139.28, the overlap guard and the cross-station advisory read an in-flight ticket's plan, not the v6 story-spec
-glob.** `resolve_story_spec_path` (`core/dispatch.py:264`) globs the v6 spec folder and answers `None` for a ticket, so
-`MRS-DISP-034` (`cli/dispatch.py:2535`, raised at `:2553`) and `MRS-DISP-022` (`:2680`, raised at `:2693`) never fire while
-marshal's own policy sets `max_parallel` to 2, and four more readers take the same `None` for "no spec": the block facts
-(`:2757`), the `--stories` preflight (`:4752`), the plan's first-story read (`drain_plan.py:792`) and the re-preflight
-fingerprint (`core/dispatch_re_preflight.py:91`). Its landing closes DW-marshal-139-2-2 and DW-steward-165-12. It waits on
-nothing.
+Its landing closes DW-marshal-139-2-2 and DW-steward-165-12. It waits on nothing.
 
-**Story 139.29, `marshal gate evaluate --story` reads the ticket's plan.** `_find_spec_text` (`cli/gate.py:539-566`, used
-at `:1071`) globs the v6 spec folder, so for a ticket the review weight reads `risk: null` and the standard tier (`:718`),
-and the scope and binding checks skip; a mutant at `:718` survived the review of Story 139.9, and no test drives the
-malformed-`risk` branch. Its landing closes DW-marshal-139-9-2. It waits on nothing.
+Its landing closes DW-marshal-139-9-2. It waits on nothing.
 
 1. **Story 139.24 is gated, and the gate sits in its notes.** The lead session asked for the line
    `needs: a released bmad-loop ticket mode, verified by marshal`. Marshal reads a note that begins `needs:` as a
@@ -16008,9 +15254,7 @@ What stays open, and who owns it:
 
 - The operator: the release of each of the six Stories.
 - The lead session: the deferred-work rows each Story closes, which are resolved when the Story lands, and the rows in
-  doctor's and steward's ledgers named above, which those leads resolve. One marshal row is stale on evidence already on
-  the branch and no Story here covers it: DW-marshal-139-22-4 says `tests/meta/test_public_contract.py` reads the v6
-  contract path, and `_CONTRACT_RELPATH` (`:45`) now names the initiative's contract file.
+  doctor's and steward's ledgers named above, which those leads resolve.
 - Lines that moved since the rows were written, read again in the lane: the un-park sentence is at `core/status.py:713`
   inside the block `:712-715`; `harness.run_smoke` is at `cli/adapters.py:2100` (the row says `:1931`) and
   `write_policy_toml` at `:1922` (`:1753`); the workflow filter for the script is at
@@ -16043,10 +15287,8 @@ reviewed by a separate session under operator ruling (bx).
    would refuse before any write, adds the entry with `tickets.py add`, writes its description in the lead's form,
    appends one Dream entry per station, and checks `status`, `trace` and doctor's forward-dependency source after;
    it never marks a status. One full review passed it with seven low deferrals, three fixed at integration.
-2. **Story 139.26**: the drain drops its v6 sprint-ledger fallback and `drain --plan` its v6 branches; fifteen tests
-   retired and the rest ported, each listed; the orphan `stage_index_paths` goes with its tests. Its scope was widened
-   during the build, and the entry's Surface and Then are amended to it at the close. MARSHL-CAP-307's ledger note now
-   says the fallback is retired.
+2. Its scope was widened during the build, and the entry's Surface and Then are amended to it at the close.
+   MARSHL-CAP-307's ledger note now says the fallback is retired.
 3. **Story 139.28**: the overlap guard, the cross-station advisory, the re-preflight and the fingerprint read an
    in-flight ticket through `core/dispatch.ticket_row`, which starts no process; `drain --plan --stories` refuses a
    ticket the launch would refuse, with the launch's own code and words.
@@ -16067,8 +15309,6 @@ reviewed by a separate session under operator ruling (bx).
 These are decisions of the lead session, made on 2026-12-17 under the operator's standing word of 2026-12-11,
 'Pre-approve, keep final gate (Recommended)'. They are not the operator's words.
 
-1. **Story 139.26's scope is widened** to `cli/drain_plan.py` and the retirement or port of the v6 branches' tests; four
-   of the five retirements its builder suggested are ported instead.
 2. **Lane a's review findings are fixed now,** and the re-review's last finding without a further round, the review
    budget being spent.
 3. **At integration** `VcsPort.path_has_uncommitted_changes` goes with its adapter, tests and fakes, the drain-plan
@@ -16090,12 +15330,11 @@ Story 139.20 of Epic 139 is built, reviewed and `done` on the wave-3 integration
 `bmad-v7-wave-3-2026-12-17`. It was reviewed by a separate session under operator ruling (bx).
 
 **What it built.** Marshal's compiled skill is rebuilt at 0.1.5 with Skill Forge from a brief that names the station
-contract and glossary where the conversion left them, in the initiative folder. The skill describes `factory spin`,
-`attach` and `resume` as parked, each refusing with `MRS-SPIN-019`, and names the condition that ends the park
-(MARSHL-CAP-309). Its body went from 697 to 384 lines, within skill-check's limits: the CLI contracts and the API
-listing moved, verbatim, into two references the body links. The persona `bmad-agent-marshal` now activates as v7's
-personas do. The run-watch skill reads a station's queue from the ticket tree and says the loop homes are parked. A new
-live-tree test holds the skill and its brief to the v7 store.
+contract and glossary where the conversion left them, in the initiative folder. Its body went from 697 to 384 lines,
+within skill-check's limits: the CLI contracts and the API listing moved, verbatim, into two references the body
+links. The persona `bmad-agent-marshal` now activates as v7's personas do. The run-watch skill reads a station's queue
+from the ticket tree and says the loop homes are parked. A new live-tree test holds the skill and its brief to the v7
+store.
 
 **The review.** It passed its one full review with no send-back, three low deferrals and four nits. The reviewer found
 0 failures across 50 `[SRC]` and 217 `[AST]` citations and killed 12 of 12 mutants. It checked 39 verb paths and 72
@@ -16108,16 +15347,12 @@ its generator was made to write its own citation in the v7.2 form. Marshal's sur
 it now also claims `scripts/mint_story.py` and its template, from Story 139.30.
 
 **A decision of the lead session**, made on 2026-12-18 under the operator's standing word of 2026-12-11, 'Pre-approve,
-keep final gate (Recommended)' (ruling (cd)). These are not the operator's words. The Then's guard clause on the v6
-planning-path baseline holds for the rows of this Story's own files: there are 24, and each carries a true reason. The
-130 rows of marshal's lane that carry no reason belong to other Stories' files; the reviewer measured none of them in
-this Story's Surface or diff. Those 130 rows go to the medium v6-path sweep deferral the Story filed,
-DW-marshal-139-20. The entry's Then is amended to say so, and marshal's memlog records the decision in the Story's
-landing line.
+keep final gate (Recommended)' (ruling (cd)). These are not the operator's words. The 130 rows of marshal's lane that
+carry no reason belong to other Stories' files; the reviewer measured none of them in this Story's Surface or diff.
+The entry's Then is amended to say so, and marshal's memlog records the decision in the Story's landing line.
 
 **What stays open, and who owns it.**
 
-- The v6-path sweep of those 130 rows (DW-marshal-139-20, medium).
 - The Story's seven low deferrals, DW-marshal-139-20-2 to -8: the Skill Forge root line and two generated gaps go to
   steward and the next export; `marshal watch --fleet`'s help and three test gaps go to marshal's next skill Story.
 - DW-marshal-139-13-7, open for the runtime reason strings of `adapters/scribe_cli.py`.
@@ -16132,7 +15367,7 @@ Owner `spec-pyforge-marshal` (Epic 139; MARSHL-CAP-157, MARSHL-CAP-159, MARSHL-C
 
 ## 2026-12-22 — Marshal dispatches a Story's build to `bmad-agent-dev` in auto mode
 
-BMAD v7.3.0 deprecates `bmad-build` and `bmad-build-auto`. Both still run by name; upstream plans to turn them into shims and then remove them. The operator ruled the full move on 2026-12-22 (the steward Dream, this date), marshal's dispatch included.
+Both still run by name; upstream plans to turn them into shims and then remove them. The operator ruled the full move on 2026-12-22 (the steward Dream, this date), marshal's dispatch included.
 
 Marshal names the old skill where it launches a build (`adapters/harness_bmadbuild.py`), where it reads the plan template (`cli/challenge.py`), where it names the team override it retrieves for (`core/planning_graph.py`) and where `marshal watch` labels a dispatch. `bmad-agent-dev` in auto mode has a factory contract marshal can hold: it writes `ready-for-dev`, `built` or `blocked` to the Story's existing plan, or to a result file beside a ticket that has none, and closes with one machine summary. Marshal's reader already joins any file that names its ticket, so a result file reads as a plan does.
 
@@ -16144,17 +15379,17 @@ Owner `spec-pyforge-marshal` (Epic 141; MARSHL-CAP-313).
 
 ## 2026-12-23 — The park names the build skill bmad-loop needs, and the Cursor `.mdc` pilot retires
 
-The operator ruled on 2026-12-23 that the estate carries no deprecated build skill (the steward Dream, this date). Three things in marshal stood on `bmad-build` and `bmad-build-auto`.
+The operator ruled on 2026-12-23 that the estate carries no deprecated build skill (the steward Dream, this date).
 
-**The park.** Marshal launches no bmad-loop run since the cutover to v7: `marshal factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019` (MARSHL-CAP-309). The reason they give names the sprint feed and the unreleased ticket mode. A second cause now holds: bmad-loop 0.13.2 drives the skill it finds on disk as `bmad-build-auto`, and the estate no longer carries it. The operator asked that the estate say so: "I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+". The operator also named the feature-flag capability as a way to do it. The park is a switch in code by operator ruling (bf) of 2026-12-07, and a flag would replace it; that choice is put to the operator and is not made here.
+The reason they give names the sprint feed and the unreleased ticket mode. The operator asked that the estate say so: "I would rather have the estate have a message / be aware that bmad-loop is not available and dispatch / marshal functionality is disabled till bmad-loop is updated to suppored BMAD-METHOD 7.3+". The operator also named the feature-flag capability as a way to do it. The park is a switch in code by operator ruling (bf) of 2026-12-07, and a flag would replace it; that choice is put to the operator and is not made here.
 
-**The capability text.** MARSHL-CAP-44, MARSHL-CAP-159 and MARSHL-CAP-310 (with MARSHL-REQ-260) name `bmad-build-auto` as the live skill id, as the dispatched session and as the home of marshal's build rules. Story 141.1 and steward Story 170.3 moved all three to `bmad-agent-dev`; the lines did not follow.
+**The capability text.** MARSHL-CAP-44, MARSHL-CAP-159 and MARSHL-CAP-310 (with MARSHL-REQ-260) name `bmad-agent-dev` as the live skill id, as the dispatched session and as the home of marshal's build rules. Story 141.1 and steward Story 170.3 moved all three to `bmad-agent-dev`; the lines did not follow.
 
 **The Cursor pilot.** MARSHL-CAP-47's generator wrote one `.cursor/rules/*.mdc` file for each of the two skills and nothing else.
 
 So:
 
-- **The park's one finding names both causes and the release that ends it.** `MRS-SPIN-019` says that the released bmad-loop drives a build skill the estate no longer carries, and that the homes un-park after a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev` (MARSHL-CAP-309). The first half of that condition stays word for word, because the run-watch skill, the compiled skill, the cut-over script and its runbook quote it. The finding does not spell the old skill's name: marshal's source names that skill only as history (Story 141.1).
+- The first half of that condition stays word for word, because the run-watch skill, the compiled skill, the cut-over script and its runbook quote it. The finding does not spell the old skill's name: marshal's source names that skill only as history (Story 141.1).
 - **The capability text names the skill that builds.** The three lines and the requirement say `bmad-agent-dev`, or the build skill; their former text keeps its dated record in the companion.
 - **No marshal test, policy glob or capability reads a file of the two skills.** The flag-mandate tests read `_bmad/custom/bmad-agent-dev.toml`, and the policy's surfaces name no path under the two folders.
 - **The pilot retires.** MARSHL-CAP-47 is retired; its detector, its test and its two pixi tasks go (Story 141.2).
@@ -16169,12 +15404,11 @@ Owner `spec-pyforge-marshal` (Epic 141, Stories 141.2 and 141.3; MARSHL-CAP-47, 
 
 ## 2026-12-23 — The operator rules on the park and the flag: both, each for its own job
 
-The entry above left one choice to the operator: whether a feature flag replaces the park's switch in code. The operator asked what was recommended, whether to have both or only a flag, and whether a switch in code means the verbs can be made to work now. The answer given was that neither makes `factory spin` work today (bmad-loop 0.13.2 reads a feed the ticket tree no longer writes and drives a build skill the estate no longer carries), and that the estate already holds both: the switch `LOOP_HOMES_PARKED`, and the kill switch `pyforge.marshal.loop_homes`, which gates `factory spin` and is on in every environment. The operator wrote (2026-12-23): "lets go with the recommendation - Recommend: both, each for its own job. Estate already has both."
+The entry above left one choice to the operator: whether a feature flag replaces the park's switch in code. The operator asked what was recommended, whether to have both or only a flag, and whether a switch in code means the verbs can be made to work now. The operator wrote (2026-12-23): "lets go with the recommendation - Recommend: both, each for its own job. Estate already has both."
 
 So:
 
-- **The switch in code says the loop verbs cannot work.** It changes only through a Story that proves `factory spin` in one home, as operator ruling (bf) of 2026-12-07 set it.
-- **The flag says whether the operator wants a working `spin` on.** `pyforge.marshal.loop_homes` is not changed here. Turned off today it would put the generic flag-off line in place of `MRS-SPIN-019` and its reason, so it stays on.
+- **The flag says whether the operator wants a working `spin` on.** `pyforge.marshal.loop_homes` is not changed here.
 - **That flag has a date.** It is one of marshal's retrofit kill switches: its `cleanup_by` is 2027-01-24, and Story 110.38 removes it on that date if it still reads on in every environment, as it does today; a key the operator has turned off in any environment stays in the tree, and its removal is a Story of its own. The answer the operator ruled on named the date and did not say what follows from it. After that date the estate holds the switch in code alone, unless the operator turns the flag off first or rules otherwise; a Story that un-parks `spin` ships its own flag, as the rule asks of every feature.
 - **No new flag is added, and no requirement line changes.**
 
@@ -16195,7 +15429,6 @@ So:
 - Marshal reads a build's status, its blocked reason and its review's verdict from the keys and headings v7.3.0 writes.
 - Where v7.3.0 has no twin, marshal takes the careful reading: with no `risk` a Story is reviewed in full, and no follow-up review is asked for by a key.
 - A deferral a build records reaches the initiative's deferred-work ledger from the file v7.3.0 writes it to.
-- MARSHL-CAP-48, MARSHL-CAP-57 and MARSHL-CAP-155 still name `bmad-build-auto`; each is reworded or dropped through the product owner.
 - The compiled `pyforge-marshal` skill says why the loop is parked and where a session's result is, as the code has them.
 
 `AGENTS.md` item 3 offers `spin`, which is parked (MARSHL-CAP-309). The steward Dream's entry of this date holds the operator's ruling to reword it.
@@ -16260,7 +15493,7 @@ The epic's retrospective and its closure check, on the same day, found a further
 
 ## 2026-12-24 — Marshal writes its conformance matrix and its model lists in the station's initiative
 
-Two marshal commands still write into the store BMAD v6 used. `marshal adapters matrix <slug>` writes `_bmad-output/projects/<slug>/planning-artifacts/conformance/matrix/<hostname>.md`, the place marshal:AD-37 gave it on 2026-07-30, and `marshal adapters models <slug> --write` writes its snapshots to `model-lists/` beside it. The move of 2026-12-11 took that store away, so a run makes the folder again, and STEWRD-CAP-197 says that nothing names a path of it after the conversion (row DW-steward-165-9-7).
+The move of 2026-12-11 took that store away, so a run makes the folder again, and STEWRD-CAP-197 says that nothing names a path of it after the conversion (row DW-steward-165-9-7).
 
 Asked on 2026-12-24 whether steward Epic 164, which that capability holds open, is finished and closed after the third pull request of the v7.3.0 effort, the operator answered: "Yes, after it". The place is the lead's design: both files go to the station's initiative folder, `conformance/matrix/<hostname>.md` and `model-lists/`, where the station's policy went with the move. The matrix stays a tracked file with one name for each host, as marshal:AD-37 has it. A slug that names no station has no initiative, so there the two commands write nothing and say so.
 

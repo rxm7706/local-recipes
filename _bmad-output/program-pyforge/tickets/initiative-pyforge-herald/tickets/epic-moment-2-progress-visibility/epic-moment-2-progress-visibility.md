@@ -26,4 +26,3 @@ Moment 2 — progress visibility
 
 ## Notes
 
-- Converted from v6 `## Epic 8` (ledger key `epic-8`: done).

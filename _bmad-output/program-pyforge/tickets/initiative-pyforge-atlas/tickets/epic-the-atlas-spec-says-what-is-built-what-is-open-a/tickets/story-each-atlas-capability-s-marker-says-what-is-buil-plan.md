@@ -11,15 +11,15 @@ difficulty: heavy
 story: '46.1'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/SPEC.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/.memlog.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-36-3-the-query-plane-estate-source-has-a-producer.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-46-1-each-atlas-capability-s-marker-says-what-is-built-open-or-retired.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/briefs/brief-pyforge-atlas-2026-07-25/brief.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/architecture/architecture-pyforge-atlas-2026-07-17/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-basilisk-the-ot-identity-sources-and-the/tickets/story-the-query-plane-estate-source-has-a-producer-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-spec-says-what-is-built-what-is-open-a/tickets/story-each-atlas-capability-s-marker-says-what-is-buil-plan.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/brief-pyforge-atlas-2026-07-25/brief-pyforge-atlas-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md
@@ -45,10 +45,9 @@ deferred: []
 
 **Approach:**
 - **The memlog is already written.** The mint of 2026-11-10 logged one entry per amended capability in `../../../.memlog.md` (the `decision`, `correction`, `change` and `note` entries after the 2026-11-10 `Cutover readiness mint` event). The `correction` the independent review of the mint appended the same day (the last 2026-11-10 entry before this story) replaces six of those marker literals with the ruled grammar: CAP-18..CAP-31, CAP-44..CAP-47, CAP-7, CAP-43, CAP-52 (row 8 below), CAP-66, and CAP-67, which carries no open leg because Story 36.2 recorded its attended run; render that entry's literals, not the earlier ones. Read each against the tree; where the tree disagrees, append a `correction` first. For ATLAS-CAP-61..ATLAS-CAP-67 and ATLAS-CAP-69, read the date the last citing story reached `done` from each story spec's Auto Run Result (never guessed) and append one `change` entry naming the dates.
-- **Render, never hand-edit.** Re-derive `SPEC.md` through the anchored script render the operator approved for this PR (second addendum, ruling 7): a python3 script that asserts each anchor occurs exactly once before it replaces it; then run the bmad-spec self-validation twice and log each pass as a memlog event (`Self-validate pass 1/2 after script render …`, `… pass 2/2 …`).
 - **Marker grammar.** CHAIN-STANDARD § 4 as steward Story 120.3 amends it (ruling 2 of the second addendum): `(retired <date>[: <reason>])`, and a qualifier after a semicolon (`not met: <clause>, DW-<id>`, `operator act open, DW-<id>`, `superseded by CAP-n`). There is no `(unbuilt)` token. ATLAS-CAP-64 and ATLAS-CAP-65 hold to the story-close figures `live-sources.md` records (ruling 4) and carry no open leg.
 - **Story 36.3's story spec.** Write `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-basilisk-the-ot-identity-sources-and-the/tickets/story-the-query-plane-estate-source-has-a-producer-plan.md`: `type: 'feature'`, `status: 'blocked'`, the `flag:` block for `pyforge.atlas.estate_source_producer` in the shape of `spec-42-2-…` (the key joins `flags.json` only when the story is built); blocking condition: no steward story exports the platform tables through `pyforge.core.station_port`.
-- **The chain-currency cascade.** The brief, the PRD, the spine and `epics.md` each gain `updated:` and one dated `Currency reconciliation — 2026-11-10 (Story 46.1)` section; the PRD's and the spine's say both satellites are retired, never built, and that their Python text binds nothing; `currency_review` gains a 2026-11-10 line; the `docs/specs/…` input paths in the PRD, spine and epics frontmatter gain their `archive/` prefix.
+- **The chain-currency cascade.** The brief, the PRD, the spine and `tickets.toml` each gain `updated:` and one dated `Currency reconciliation — 2026-11-10 (Story 46.1)` section; the PRD's and the spine's say both satellites are retired, never built, and that their Python text binds nothing; `currency_review` gains a 2026-11-10 line; the `docs/specs/…` input paths in the PRD, spine and epics frontmatter gain their `archive/` prefix.
 - **The deferred rows.** Write DW-atlas-46-1-1..9 into `deferred-work-ledger.md` (in this Spec's `surface:`): 1 package comments cite the pre-`tests/unit/` layout and the archived intake spec's sections; 2 most open rows carry no `severity:`; 3 atlas still reads A's conda-forge-expert tree and, in attended parity, the legacy `cf_atlas.db`; 4 seven atlas gate tasks run only in `-e local-recipes` (written: steward declined moving them, steward Story 124.1; the row's body names the plan's working id `DW-atlas-cutover-2026-11-10-4`, which steward Story 124.1's spec cites, so that cite resolves by grep); 5 the attended floors of ATLAS-CAP-64 and ATLAS-CAP-65 can only be measured where the legacy `cf_atlas.db` exists (its fix line cites ruling 4: the capabilities hold to the story-close figures); 6 `tier-taxonomy.md` and `complete-export-contract.md` are live contracts under `archive/`; 7 the OpenLineage producer URI points at `…/tree/main/pyforge-atlas`, which does not exist; 8 Story 24.2's attended, credentialed run (ATLAS-CAP-43's one recorded run, the absorbed spec-atlas-kedro-catalog-expansion:CAP-8) has not happened, so ATLAS-CAP-43 stays ready and ATLAS-CAP-52's live-execution half stays open (operator-owned; no other open row names it: Story 24.2 cites only DW-FU-23-5, closed 2026-10-03); 9 (DW-atlas-46-1-9, which Stories 41.2 and 41.3 cite) the retired Unity satellite's 48 first-defined ids (FR-23..FR-60, NFR-1..NFR-10) stay arrowless and baselined in `docs/governance/fr-baseline.json` `projects.pyforge-atlas` for good: Story 41.3, which owned them, is retired, and Story 41.2's `Fold provenance` record section suppresses duplicates only (doctor's `sources/one_chain.py` `_fr_definitions` still returns a first definition there), so doctor Story 58.4's `--prune` keeps them (owner: none; retired satellite history held in the baseline; doctor Story 58.4 replaces the baseline's hand-maintained `owners.pyforge-atlas` rows, which name Stories 41.2 and 41.3, with one row naming this one). Story 48.4's reconcile event names the file.
 - Ledger modes are not this story's: ATLAS-CAP-18..ATLAS-CAP-31 `retire`, CAP-7 `A-only` until mason Story 39.2, ATLAS-CAP-68 `B-only` are written by the capability ledger's owner (steward Stories 121.3 and 121.7).
 
@@ -131,7 +130,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 - Read every date from the tree; quote the story spec it came from.
 
 **Never:**
-- Never hand-edit `SPEC.md`; never renumber, reuse or remove a CAP id.
+- Never hand-edit the initiative ticket; never renumber, reuse or remove a CAP id.
 - Never write an `(unbuilt)` marker or a ledger mode.
 - Never touch `src/` or ATLAS-CAP-73's text or marker (the mint rendered it; Story 48.4 flips its marker to shipped once Stories 47.1 and 47.2 are done, ruling 6 of the second addendum).
 
@@ -162,7 +161,7 @@ Status: backlog (minted 2026-11-10).
 
 Build 2026-11-11 (wave BUILD-1; the status moves at the ledger close, not here):
 - Memlog first: two `correction` entries and one `change` entry (the shipped dates and where each was read; the
-  Story 24.3 key and the Spec's head note), then the anchored script render of `SPEC.md` (62 anchors, each asserted
+  Story 24.3 key and the Spec's head note), then the anchored script render of the initiative ticket (62 anchors, each asserted
   once), then both self-validate passes logged as `event` entries.
 - Shipped dates: only Stories 34.14, 34.15 and 35.5 carry a dated `done` in an Auto Run Result, and Story 32.1 in its
   Spec Change Log; for Stories 25.1, 36.1, 36.2, 37.12, 37.13 and 38.1 the date is the landing merge that names the
@@ -190,7 +189,7 @@ Build 2026-11-11 (wave BUILD-1; the status moves at the ledger close, not here):
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 46.1)
+## Criteria (Story 46.1)
 
 As a second root, or an agent, that reads the atlas Spec to learn what to rebuild,
 I want each capability's marker to say whether it is built, open or retired, and each open half to name the story or deferred-work row it waits on,
@@ -198,14 +197,13 @@ So that nothing retired is rebuilt and no parity that was never signed is truste
 
 **Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-7, ATLAS-CAP-18..ATLAS-CAP-31, ATLAS-CAP-43..ATLAS-CAP-47, ATLAS-CAP-52, ATLAS-CAP-58..ATLAS-CAP-69 (markers; the retired capabilities keep their text as history); no FR; AD-19 (CAP-7's attended half)
 **Flag:** none (`type: chore`)
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` and `.memlog.md`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-basilisk-the-ot-identity-sources-and-the/tickets/story-the-query-plane-estate-source-has-a-producer-plan.md` (new, `blocked`, with its flag block); the brief, the PRD, the spine and `epics.md` (`updated:`, `currency_review`, the `archive/` prefix on the `docs/specs/…` inputs, one dated `Currency reconciliation — 2026-11-10 (Story 46.1)` section each); `deferred-work-ledger.md` (DW-atlas-46-1-1..9)
-**Spec:** `planning-artifacts/specs/spec-46-1-each-atlas-capability-s-marker-says-what-is-built-open-or-retired.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md` and `.memlog.md`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-basilisk-the-ot-identity-sources-and-the/tickets/story-the-query-plane-estate-source-has-a-producer-plan.md` (new, `blocked`, with its flag block); the brief, the PRD, the spine and `tickets.toml` (`updated:`, `currency_review`, the `archive/` prefix on the `docs/specs/…` inputs, one dated `Currency reconciliation — 2026-11-10 (Story 46.1)` section each); `deferred-work-ledger.md` (DW-atlas-46-1-1..9)
 **Given** the Spec memlog's 2026-11-10 entries for CAP-7, CAP-18..CAP-31, CAP-43..CAP-47, CAP-52, CAP-58..CAP-69 and the stale counts, with the review's `correction` of the same day giving the ruled marker literals
 **When** the story reads each against the tree, takes each shipped date from the citing story specs' Auto Run Results, and renders through the anchored script
 **Then** ATLAS-CAP-18..ATLAS-CAP-31 read exactly `(retired 2026-11-10: never built)`, ATLAS-CAP-44..ATLAS-CAP-47 `(retired 2026-09-09: …; superseded by ATLAS-CAP-50)`, ATLAS-CAP-61..ATLAS-CAP-67 and ATLAS-CAP-69 `(shipped <date>)`, ATLAS-CAP-43 and ATLAS-CAP-68 `(ready …)`; every open half is a `not met: <clause>, DW-<id>` or `operator act open, DW-<id>` qualifier; every satellite subsection opens with the retired lead line; Story 36.3 has a `blocked` story spec; the nine deferred rows are in the ledger
 **And** `chain-completeness`, `memlog-fidelity`, `story-status`, `deferred-work` and `flag-gate` exit 0, and no qualifier falls outside the three ruled forms
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-19`, `ATLAS-CAP-21`, `ATLAS-CAP-22`, `ATLAS-CAP-23`, `ATLAS-CAP-24`, `ATLAS-CAP-25`, `ATLAS-CAP-26`, `ATLAS-CAP-27`, `ATLAS-CAP-28`, `ATLAS-CAP-29`, `ATLAS-CAP-30` and `ATLAS-CAP-31`. Restored on the evidence of `archive-v6/epics.md` line 3316: spec-pyforge-atlas CAP-7, CAP-18..CAP-31 (markers).
+The entry covers `ATLAS-CAP-19`, `ATLAS-CAP-21`, `ATLAS-CAP-22`, `ATLAS-CAP-23`, `ATLAS-CAP-24`, `ATLAS-CAP-25`, `ATLAS-CAP-26`, `ATLAS-CAP-27`, `ATLAS-CAP-28`, `ATLAS-CAP-29`, `ATLAS-CAP-30` and `ATLAS-CAP-31`.

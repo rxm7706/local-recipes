@@ -29,4 +29,3 @@ Minted 2026-11-28 from the station Dream's entry of the same date ("policy compo
 
 ## Notes
 
-- Converted from v6 `## Epic 133` (ledger key `epic-133`: done).

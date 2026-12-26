@@ -4,15 +4,12 @@ type: story
 parent: epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas
 after: ['117.1']
 hitl: false
-v6_type: chore
-v6_status: backlog
 created: '2026-10-27'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-the-steward-suite-runs-under-pytest-xdist-and-it-plan.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/tests/unit/test_workspace_stacked_landing.py

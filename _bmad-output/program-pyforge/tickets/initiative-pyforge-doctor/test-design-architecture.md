@@ -9,8 +9,6 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml
 ---
 
 # Test Design for Architecture: pyforge-doctor (Doctor)
@@ -21,7 +19,7 @@ what must be addressed — for Epic 20, Doctor's only undelivered surface — be
 epic's stories are dispatched.
 
 **Date:** 2026-09-07
-**Author:** rxm7706 (via `bmad-testarch-test-design` / TEA, autonomous run)
+**Author:** rxm7706 (via `bmad-tea-test-design` / TEA, autonomous run)
 **Status:** Architecture Review Pending (Epic 20 scope only — Epics 1–19 already shipped and reviewed)
 **Project:** pyforge-doctor
 **PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md`
@@ -330,7 +328,7 @@ already gives `ACTIONABLE_STATUSES`.
 #### Assumptions
 
 1. Epic 20's 5 stories (20.1–20.5) are the complete remaining scope for pyforge-doctor
-   as of this run — no epic beyond 20 exists in `epics.md` at this stamp (2026-09-06
+   as of this run — no epic beyond 20 exists in `tickets.toml` at this stamp (2026-09-06
    `currency_review`).
 2. The `_bmad/tea/config.yaml` substitution used for this run (`{output_folder}` →
    `_bmad-output/projects/pyforge-doctor`) is a known, disclosed workaround, not a
@@ -372,7 +370,7 @@ already gives `ACTIONABLE_STATUSES`.
 
 1. Refer to the companion QA doc (`test-design-qa.md`) for the P0–P3 coverage plan.
 2. Begin fixture construction for Story 20.1/20.2/20.3 (all three fixtures are already
-   named concretely in `epics.md`'s own Given/When/Then clauses — no invention needed).
+   named concretely in `tickets.toml`'s own Given/When/Then clauses — no invention needed).
 3. No test infrastructure setup is required beyond the existing `pixi run -e
    pyforge-doctor pyforge-doctor-test` harness — this is a backend CLI with an
    established pytest suite, not a new environment.

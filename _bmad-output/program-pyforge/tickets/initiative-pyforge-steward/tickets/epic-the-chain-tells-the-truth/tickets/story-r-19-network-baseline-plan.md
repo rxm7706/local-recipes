@@ -128,7 +128,7 @@ Follow-up review recommended: false
 
 Default-deny uses an empty `podSelector` matching every pod in the release namespace; per-component policies additive-union the allows. Web ingress namespace selectors default to `openshift-ingress` (CRC/OCP Route) and `ingress-nginx` (vanilla Ingress) so operators can trim via values. Worker-builds optional `ipBlock: 0.0.0.0/0` egress is values-gated because Mason build tasks need external registry access; general worker does not get blanket external egress per R-19.
 
-## Criteria from v6 epics.md (Story 48.3)
+## Criteria (Story 48.3)
 
 **Type:** feat • **Effort:** M • **Deps:** — • **FR/AD:** `DW-RT-2026-09-02-3` • red-team X-4, X-6
 **Surface:** chart `templates/networkpolicy-*.yaml`, `serviceaccount.yaml`

@@ -170,7 +170,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 24: Liveness is one command
 - Epic 25: Aligned to the installed BMAD era
 - Epic 28: Token economy — the loop reads less, says less, and re-learns nothing
-- Epic 30: Aligned to BMAD 6.12 — the second era round
 - Epic 32: The operating model matches its own instruments
 - Epic 36: The library catalog can't see a station's own build manifest
 - Epic 38: bmad-loop cannot dispatch a story whose dependency is still ahead of it (spec-bmad-loop-forward-dependency-blindness CAP-1..4)
@@ -525,7 +524,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli.py` | unit | 116.1 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_upstream_cli_live_tree.py` | unit | 116.1 |
-| `src/shared/packages/pyforge-marshal/tests/unit/test_v6_switch_launcher_absent_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py` | unit | 139.26 |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git_commit_onto_remote_tip.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git_merged_check_objects.py` | unit | none observed |
@@ -717,7 +715,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 24.3 | An UNSUPERVISED row has a cheap, documented double-check | none observed |
 | 25.1 | Retired skill IDs are purged and guarded | none observed |
 | 25.2 | bmad-loop's repo skills match the installed package | none observed |
-| 25.3 | Every spec folder accepts a 6.11 bmad-spec update | none observed |
 | 25.4 | The 0.10/0.11 policy knobs are governable | none observed |
 | 25.5 | Marshal speaks the 0.11 status vocabulary | none observed |
 | 25.6 | A hand-driven run's deferrals reach the ledger unaided | none observed |
@@ -785,7 +782,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.9 | governance currency does not check a cited path under `.agents/` | none observed |
 | 33.1 | Measurement first — the benchmark artifact, with real savings getters | none observed |
 | 33.2 | The layers are enabled on `factory dispatch` | none observed |
-| 33.3 | The layers are enabled on `factory spin`, or spin is declared a two-layer engine | none observed |
 | 33.4 | CAP-18 — one publisher: run state and savings telemetry reach the supervisor | none observed |
 | 33.5 | Risk-tiered review depth gets a producer and a caller | none observed |
 | 33.6 | Adaptive tiering is fed on all eight stations, and the floor-raise reaches di... | none observed |
@@ -799,7 +795,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 33.14 | CAP-5's deployed profile — a real device-code/PKCE `pyforge login` | none observed |
 | 33.15 | The tier map names Cursor models before any unattended drain | none observed |
 | 33.16 | A tier stage bmad-loop cannot launch keeps the baseline | none observed |
-| 34.1 | `factory spin` refuses a second launch against a live loop home | none observed |
 | 34.2 | A dispatch/spin session's worktree is checkpointed before it can be lost to a... | none observed |
 | 34.3 | `factory drain` tells a crashed session apart from a genuinely failed one | none observed |
 | 34.4 | The ATTENTION-block's own refused-verdict check gets the same test coverage i... | none observed |
@@ -818,7 +813,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 38.4 | An unparseable epics format is reported honestly, never silently clean | none observed |
 | 39.1 | A null harness run id recovers by filesystem discovery | none observed |
 | 39.2 | A genuinely unrecoverable run still degrades honestly | none observed |
-| 40.1 | One canonical epics.md, with landed story identity preserved | none observed |
+| 40.1 | One canonical tickets.toml, with landed story identity preserved | none observed |
 | 40.2 | One contiguous FR space, and every installer-only namespace decided | none observed |
 | 40.3 | Both CLI contradictions are decided, not flagged | none observed |
 | 40.4 | No document still frames it as a separate thing | none observed |
@@ -903,7 +898,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 73.2 | A drain schedules the follow-up review a landed story recommended | none observed |
 | 74.1 | The testing kit runs a story in both flag states through one fixture | none observed |
 | 74.2 | Dispatch refuses a story the flag gate would red, before any session starts | none observed |
-| 74.3 | bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides | none observed |
+| 74.3 | bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides | none observed |
 | 75.1 | fleet_scan reads archived Dreams from the archive | none observed |
 | 76.1 | bmad_drift_check.py's --specs mode retires | none observed |
 | 77.1 | Dispatch seeds each worktree's codegraph index from the shared base and syncs it | none observed |
@@ -934,7 +929,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 83.5 | A campaign supervisor keeps ticking through fleet-lock contention | none observed |
 | 83.6 | Dispatch resyncs a stale codegraph index before it launches a session | none observed |
 | 83.7 | A re-dispatch after a refused landing lands the existing branch without a new... | none observed |
-| 83.8 | Dispatch hands a session a story status bmad-build-auto recognizes | none observed |
+| 83.8 | Dispatch hands a session a story status bmad-agent-dev recognizes | none observed |
 | 83.9 | Dispatch applies ruff format to a story's files before it verifies | none observed |
 | 83.10 | A verification refusal never relaunches a fresh session or raises the model | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_retry_83_10.py` |
 | 83.11 | The landing heal unions appended team-memory index lines | none observed |
@@ -1139,7 +1134,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 139.4 | the story feed and the story key come from the ticket tree | none observed |
 | 139.5 | a dependency on another station's story holds a ticket back | none observed |
 | 139.6 | a landing marks the plan done and reads no feed or ledger | none observed |
-| 139.7 | factory spin refuses by name and the loop homes are parked | none observed |
 | 139.8 | the station policy lives in the initiative folder | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` |
 | 139.9 | marshal's build-session rules are overrides and gates | `src/shared/packages/pyforge-marshal/tests/meta/test_derived_context_skill_contract.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_planning_graph_skill_contract.py` |
 | 139.10 | a dispatch worktree is its own project root | none observed |
@@ -1158,12 +1152,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 139.23 | the kit's ticket-tree builder writes what a reader's fixture needs | none observed |
 | 139.24 | marshal adapters smoke stops writing a sprint feed and the feed-only sync and... | none observed |
 | 139.25 | deploy's spec promotion, recover-spec, refresh-feed and reconcile's promotion... | `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deferral_batch_2026_11_29.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_renderers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_land.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_promotion.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py` |
-| 139.26 | the drain drops its v6 sprint-ledger fallback and the orphan stage_index_path... | `src/shared/packages/pyforge-marshal/tests/meta/test_landing_path_names_no_feed_or_ledger.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ticket_status_literals_stay_in_the_table.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deps_parsers_agree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py` |
 | 139.27 | TicketRow carries notes, after and the description so three readers stop pars... | `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py` |
 | 139.28 | the overlap guard and the cross-station advisory read an in-flight ticket's p... | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_re_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_station_guard.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_plan.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_drain_reads_the_ticket_tree.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py` |
 | 139.29 | marshal gate evaluate --story reads the ticket's plan | `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py` |
 | 139.30 | A Story is minted from a short spec by one command that adds the entry and ap... | `src/shared/packages/pyforge-marshal/tests/unit/test_mint_story.py` |
-| 139.31 | two commands leave the v6 folder and write in the station's initiative | none observed |
 | 140.1 | the requirement lines of marshal's initiative pass spec_lint | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` |
 | 140.2 | the plans and entries of marshal's initiative pass the ticket trace | none observed |
 | 140.3 | marshal's open deferral rows from the move's Epic are triaged | `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_attention_dispatch_refused.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_project_root.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_preflight.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_referenced_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spec_deps.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_dispatch_readers.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_ticket_feed.py` |

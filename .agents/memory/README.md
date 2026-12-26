@@ -189,23 +189,11 @@ therefore safe to re-invoke.
 
 ## Retired planning artifacts
 
-Since the move to BMAD v7, a live rule never sends a session to an artifact
-the move retired: the v6 Spec, story and ledger files, the removed planning
-skills, the project switch script, the two 6.x reference files, or a path
-below `.claude/skills/` (every skill is real under `.agents/skills/`, and git
-neither stages nor diffs a path below a link).
-`src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py`
-holds the rule (SCRIBE-CAP-38): it reads every line of
-`MEMORY.md` and of each hub, and each record's description and *How to
-apply* (a `project` record's description only), and fails, naming the file
-and the name, on a name from the closed list in
-`src/shared/packages/pyforge-scribe/tests/meta/data/team_memory_retired_names.toml`;
-a *Why* paragraph and `archive/.claude/memory/` stay as written. The same
-file's kept list names the files that still carry such a name, each with its
-reason (Story 44.9 left only records kept as written, a ruling or a rule held until
-the Tier-3 feed retires, and the hub lines that carry their descriptions), and only
-shrinks: when a file stops naming a retired artifact, remove its name from
-the row in the same change.
+The same file's kept list names the files that still carry such a name, each with
+its reason (Story 44.9 left only records kept as written, a ruling or a rule held
+until the Tier-3 feed retires, and the hub lines that carry their descriptions), and
+only shrinks: when a file stops naming a retired artifact, remove its name from the
+row in the same change.
 
 ## Currency: cited paths and the enforcement line
 
@@ -249,6 +237,4 @@ ships or gets retired, a check starts enforcing it), move the record with
 hub — standard git workflow, no tooling required. Nothing is deleted
 (CHAIN-STANDARD § 11); a record a live surface cites (an instruction file,
 a test, a script, a docs page) keeps its path, and a dated record that
-cites a moved one resolves at `archive/<original path>`. A record pruned
-before the move to this neutral home (2026-12-19, Story 46.5) stays under
-`archive/.claude/memory/`, as written.
+cites a moved one resolves at `archive/<original path>`.

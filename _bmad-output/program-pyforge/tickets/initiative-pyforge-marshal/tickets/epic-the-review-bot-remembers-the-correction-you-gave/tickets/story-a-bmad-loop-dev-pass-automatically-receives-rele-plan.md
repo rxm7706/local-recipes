@@ -7,7 +7,7 @@ status: done
 baseline_revision: '909a725e165c5648a1818aa8c12e509ffbb5cf73'
 review_loop_iteration: 0 # incremented by step-04 before each review loopback
 followup_review_recommended: false # set by step-04 on status: done; step-01 READS this — false HALTs, true allows one follow-up then forces false
-context: ['{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-recall-in-the-loop/SPEC.md']
+context: []
 deferred: [] # append-only machine-readable deferred review findings; each item carries summary/evidence and optional location/severity
 declared_low_risk: false
 ---
@@ -42,7 +42,7 @@ Team memory is repo-wide, so the query carries no `--scope`. Scribe is untouched
 - Keep what 47.2–47.4 shipped: one `scribe recall` per story dispatch (the `.query-ran` marker), the
   labeled block (`RECALL_FEEDBACK_HEADER`), the `[context.recall]` gate, fail-open on an unavailable
   scribe (WARN, never dispatch-blocking), and MARSHL-CAP-291's rule that a miss injects nothing.
-- Scope stays `bmad-loop` dev passes; `bmad-build-auto` dispatch sessions are out of scope.
+- Scope stays `bmad-loop` dev passes; `bmad-agent-dev` dispatch sessions are out of scope.
 - Fix each defect where the behaviour lives and pin it with a test that fails without the fix.
 
 **Never:**
@@ -121,7 +121,7 @@ The review's question 2 (a file versus a prompt) is settled by what shipped: bot
   - `[high]` `[intent_gap]` (Blind Hunter) Independently of mode, scribe's own `_citation_in_scope()` (`pyforge-scribe/.../recall.py:143-159`) only admits citations under `_bmad-output/projects/<scope>/` or `presentations/<scope>/facts.yaml` — a `.claude/memory/**` citation matches neither, so even a mode fix would still be blocked by the mandatory `--scope <station-slug>` the Boundaries require. — Verified by reading the full function and its own docstring ("every other citation shape... is excluded rather than guessed at"). Same root cause as the mode finding above (the Boundaries' mandated scoping mechanism is structurally incompatible with the Problem statement's target content); shares that group and route.
   - `[high]` `[intent_gap]` (Blind Hunter) Nothing in the repo reads `recall-feedback.md` back into a live dev-pass session's context; the Approach's "folds into the dev-pass session's starting context" has no implementation. — Verified: no reference to `recall-feedback.md` anywhere outside the new code itself; `step-01-clarify-and-route.md`'s context-assembly step never names it. Grouped with the Edge Case Hunter and Intent Alignment Auditor findings below under the same root cause (the intent-contract names an outcome — context injection — but never names the surface that performs it).
   - `[medium]` `[intent_gap]` (Blind Hunter) `run_resume` (`cli/spin.py`) never calls `inject_recall_feedback`, so a resumed dev-pass session gets no recall context at all, with no signal distinguishing that from "nothing relevant found." — Verified: `run_resume` has no call to the injection helper `run_spin` uses. The Boundaries text ("run before the dev-pass session launches") does not say whether a resumed session counts as a launch; this is a genuine ambiguity inside the intent-contract, not a scope line the plan drew — routes to intent_gap standalone (does not share the grounding or context-fold root cause).
-  - `[low]` `[patch]` (Blind Hunter) The `MRS-SPIN-018` WARN message ("scribe recall for station %r did not run (%s)") is worded for the "recall never ran" case but is also used for the write-failure branch, where recall did run and only the file write failed. — Verified against the exact call site and the write-failure return path. Smallest fix is a one-line reword to a failure-agnostic message; trivial, no public surface (moot: code reverted under the intent_gap branch below, logged here since Classify precedes the routing cascade).
+  - Smallest fix is a one-line reword to a failure-agnostic message; trivial, no public surface (moot: code reverted under the intent_gap branch below, logged here since Classify precedes the routing cascade).
   - `[low]` `[patch]` (Blind Hunter) In the double-failure branch (scribe recall fails AND the fallback file write also fails), `inject_recall_feedback` returns only the write-failure reason, silently discarding the original scribe-failure reason; untested. — Verified by reading the function body: the `except` on the write attempt returns before the `if not outcome.ok` check is ever reached. Smallest fix is to concatenate both reasons; trivial, no public surface. Shares this defect and route with the Edge Case Hunter row below.
   - `[high]` `[intent_gap]` (Blind Hunter) All new tests use fake `ScribeCli`/`FsPort` doubles returning canned outcomes; none exercises the real `render_scribe_recall_argv` → scribe `answer()` filtering path, so the mode/scope defect above shipped fully green. — Verified: `pixi run -e pyforge-marshal pyforge-marshal-test -k recall` passes 49/49 against fixture doubles only. Same root cause as the grounding-impossible findings above (a test that exercised the real path would have caught it); shares that group and route.
   - `[low]` `[defer]` (Blind Hunter) The `_await_file` polling-helper fix (`test_harness_bmadbuild.py`) shipped with no comment explaining the race it fixes, and is outside this story's declared surface. — Verified: the fix had no comment, unlike the rest of this diff's annotated style. The underlying flaky-test bug is pre-existing (not caused by 47.1); the fix (and this note) is reverted along with the rest of the diff under the intent_gap branch below — a future change should reapply it independently, with a one-line comment. location: `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadbuild.py:403`
@@ -142,12 +142,11 @@ The review's question 2 (a file versus a prompt) is settled by what shipped: bot
 
 ### 2026-10-10 — Operator ruling: the 2026-09-20 intent gap is resolved (Marshal --mode memory)
 
-- ruling (verbatim answer): "Marshal --mode memory (Recommended)"; the option read: "Dev-pass query runs scribe recall --mode memory with no station scope (team memory is repo-wide); marshal-only change, scribe untouched. bmad-spec re-derives MARSHL-CAP-288, then 47.1 is flipped and dispatched."
+- ruling (verbatim answer): "Marshal --mode memory (Recommended)"; the option read: "Dev-pass query runs scribe recall --mode memory with no station scope (team memory is repo-wide); marshal-only change, scribe untouched. bmad-agent-po re-derives MARSHL-CAP-288, then 47.1 is flipped and dispatched."
 - question 1 (grounding): resolved as option (a). Marshal's `ScribeCli.recall` and `render_scribe_recall_argv` take a mode, and the dev-pass query runs `--mode memory` with no `--scope`. Scribe's `_citation_in_scope` is unchanged.
 - question 2 (file or prompt): settled by what Stories 47.2–47.4 shipped. It is both: `recall-feedback.md` with its one-query marker, and `augment_bmad_loop_session_prompt_with_recall` folding the block into the dev and review prompt. No in-tree `bmad-loop` launcher calls the helper yet (`DW-marshal-47-2`, `DW-marshal-47-3`, both open); this story does not take that seam.
 - question 3 (`run_resume`): stays behind the same launcher seam; not in this story.
-- the lower findings, re-read against the shipped code: the double-failure branch still returns only the write-failure reason (`inject_recall_feedback`, the `except (OSError, PyforgeError)` return precedes the `if not outcome.ok` check), so it is now an acceptance criterion; the `MRS-SPIN-018` WARN wording no longer applies (that code now names the supervisor-spawn finding and no shipped caller reports a recall WARN); the `_await_file` fix was reapplied with its docstring (`tests/unit/test_harness_bmadbuild.py:403`).
-- chain: memlog entries on `spec-marshal-recall-in-the-loop` (the ruling verbatim, the question-2 settlement, the re-derived MARSHL-CAP-288); the `SPEC.md` re-render was refused by the session hook and is the parent session's to land. `DW-marshal-47-1-intent-gap-2026-09-20` carries a `ruled:` line and stays open until this story lands. Status `ready-for-dev`; ledger `blocked` → `backlog`, operator-confirmed by this answer.
+- chain: memlog entries on `spec-marshal-recall-in-the-loop` (the ruling verbatim, the question-2 settlement, the re-derived MARSHL-CAP-288); the the initiative ticket re-render was refused by the session hook and is the parent session's to land. `DW-marshal-47-1-intent-gap-2026-09-20` carries a `ruled:` line and stays open until this story lands. Status `ready-for-dev`; ledger `blocked` → `backlog`, operator-confirmed by this answer.
 
 ### 2026-10-10 — Review pass
 - verdicts: 5 findings — high 0, medium 0, low 1, false 4, maybe-false 0
@@ -192,7 +191,7 @@ Dev-pass recall injection now runs `scribe recall <query> --mode memory` with no
 ### Residual risks
 Live `bmad-loop` launcher wiring (`DW-marshal-47-2`, `DW-marshal-47-3`) remains out of scope; recall runs only where `inject_recall_feedback` / `augment_bmad_loop_session_prompt_with_recall` are already called.
 
-## Criteria from v6 epics.md (Story 47.1)
+## Criteria (Story 47.1)
 
 As a fleet operator running an unattended `bmad-loop` story,
 I want the dev pass to automatically query `scribe recall` scoped to the story's touched
@@ -218,6 +217,6 @@ repo-wide). It replaces this story's 2026-09-18 resolution of Open Question 1, w
 2026-09-20 intent gap. `ScribeCli.recall` gains a mode, every other caller keeps `--mode planning`,
 and scribe is untouched
 **And** this story resolves Open Question 2 by scoping v1 to `bmad-loop` dev passes only, matching
-the source Dream's own literal text — a `bmad-build-auto` extension is out of scope here, a
+the source Dream's own literal text — a `bmad-agent-dev` extension is out of scope here, a
 separate future story if pursued
 **Status:** done

@@ -77,7 +77,7 @@ sibling ledgers and the detector both use.
 
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: Team memory is wired for Claude Code only — `AGENTS.md`, `.cursor/rules/`, `GEMINI.md`, and `.github/copilot-instructions.md` carry no pointer to `.claude/memory/MEMORY.md`, while `.claude/memory/README.md` claims the layer is loaded "into every session" for every agent.
-  evidence: Verified in Story 1.2 review pass 2: grep across the cross-tool entry files finds no team-memory reference, and no story in `_bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md` (Epics 1–2, Stories 1.1–2.4) covers cross-tool exposure — the gap is real and unplanned, not merely sequenced later. `@import` is Claude-Code-specific syntax, so non-Claude agents never see the index.
+  evidence: Verified in Story 1.2 review pass 2: grep across the cross-tool entry files finds no team-memory reference, and no story in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/tickets.toml` (Epics 1–2, Stories 1.1–2.4) covers cross-tool exposure — the gap is real and unplanned, not merely sequenced later. `@import` is Claude-Code-specific syntax, so non-Claude agents never see the index.
   status: resolved
   resolution: 2026-11-29 — already fixed: AGENTS.md names the team-memory boot read and every harness loads it (deferral burn-down, Story 41.1)
 
@@ -99,7 +99,7 @@ sibling ledgers and the detector both use.
 
 ### DW-2-1-3
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md`
   summary: 87 of Scribe's 88 `memlog` graph nodes are titled `---` — every memlog with YAML frontmatter is effectively unidentifiable in the knowledge graph Scribe exists to build.
   evidence: Measured 2026-08-09 against the live repo: `compile.py::_node_from_text_file` derives `title` as the first non-empty line (`next((line.strip("# ").strip() for line in text.splitlines() if line.strip()), relpath)`). For a `.memlog.md` that first line is the frontmatter delimiter `---`, so the title is literally `---`. `_read_memlog_surface(Path("."))` returns 88 nodes, of which **87 are titled `---`**; the single exception (`spec: herald-pitch`) is a memlog with no frontmatter. The fix is small — skip frontmatter, or prefer the `topic:` field memlogs already carry — but it is a real defect in the graph's primary human-readable field, not a cosmetic one, since a graph of 87 identically-named nodes cannot be navigated.
   related: 17 memlogs additionally carry unparseable YAML frontmatter (an unquoted `:` inside `topic:`). That is latent today precisely BECAUSE nothing parses memlog frontmatter as YAML — if this defect is fixed by reading `topic:`, those 17 must be quoted in the same change or the fix will fail on them.
@@ -112,7 +112,7 @@ sibling ledgers and the detector both use.
 
 ### DW-FU-3-2: A transcript node's citation/id is derived only from the source file's basename (not a path relative to transcript_root), so two different transcript files sharing a basename under different subdirectories would collide into the same node id.
 
-- source_spec: `planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`
   summary: A transcript node's citation/id is derived only from the source file's basename (not a path relative to transcript_root), so two different transcript files sharing a basename under different subdirectories would collide into the same node id.
   evidence: Corroborated independently by two review passes (Blind Hunter and Edge Case Hunter). Currently unreachable: scan_transcripts() globs only *.jsonl directly in transcript_root (non-recursive), and default_transcript_root() always resolves to one flat directory, so no subdirectory structure can exist under it today. A real fix would require changing the citation format away from this story's own intent-contract, which explicitly fixed it as "<jsonl filename>:L<line>" with no directory path, matching Story 3.1's established provenance convention -- so it is out of this story's scope, not a defect in what was built here.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:_read_transcript_surface
@@ -129,7 +129,7 @@ sibling ledgers and the detector both use.
 
 ### DW-FU-3-2-2: The transcript surface is the only compile surface with no cost bound, and this story puts it on the unattended nightly path: every `scribe graph compile` now reads every *.jsonl under the transcript root whole into memory and runs an O(candidates x curated-sentences) difflib comparison, with no file cap, byte cap, timeout, or mtime-incremental pass.
 
-- source_spec: `planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`
   summary: The transcript surface is the only compile surface with no cost bound, and this story puts it on the unattended nightly path: every `scribe graph compile` now reads every *.jsonl under the transcript root whole into memory and runs an O(candidates x curated-sentences) difflib comparison, with no file cap, byte cap, timeout, or mtime-incremental pass.
   evidence: Raised independently by all four review layers. Measured on this machine: the production root for the owning repo (~/.claude/projects/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes) holds 27 files totalling 631MB, roughly 4x the 161MB the owning Dream cites. Every other surface has a ceiling (`max_commits=100`, `_MAX_DOC_TEXT_CHARS=20_000`, `timeout=30` on `git log`); this one has none. Story 3.1 only ever drove `scan_transcripts()` interactively. Out of scope on this story's own intent authority, not a defect in what was built: `Block If: None` asserts every design choice is resolved, and the Approach mandates reusing `scan_transcripts()` exactly, so bounding it means either changing Story 3.1's scanner or pre-filtering ahead of it -- both new design decisions. The spec's own frontmatter open question ("Scan economics over 161MB+: incremental by transcript mtime vs full sweeps -- decide at 3.1") was never decided at 3.1 and is still open.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:_read_transcript_surface
@@ -144,10 +144,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FU-3-2-3: The `pyforge-scribe/spec-pyforge-scribe` spec-surface baseline is stale for 12 files, and the spec's .memlog.md carries no provenance entry for Story 3.1 or 3.2, so the governed-surface reconcile for Epic 3 has never been done.
 
-- source_spec: `planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`
   summary: The `pyforge-scribe/spec-pyforge-scribe` spec-surface baseline is stale for 12 files, and the spec's .memlog.md carries no provenance entry for Story 3.1 or 3.2, so the governed-surface reconcile for Epic 3 has never been done.
   evidence: `python -m pyforge.doctor.sources spec-surface` reports 12 drift-presumed warnings for pyforge-scribe/spec-pyforge-scribe. Six are this story's own files (compile.py, models.py, recall.py, test_compile.py, test_recall.py, test_supersession.py); two are Story 3.1's, never stamped (transcripts.py, test_transcripts.py); four predate Epic 3 (README.md, pixi.toml, pyproject.toml, graph_store.py). Deliberately NOT reconciled inside this review pass: the remedy the detector names is a spec-scoped `--write-baseline --spec pyforge-scribe/spec-pyforge-scribe`, which stamps all twelve at once and would silently absorb six files of drift this story neither caused nor verified -- exactly the failure mode the repo's own "three checks before a scoped stamp, never a bare --write-baseline" convention warns against. Wants its own scoped reconcile (memlog entry naming the paths, then the stamp), the same shape as commit b513e29aee did for marshal Story 11.4 on this branch.
-  location: scripts/.spec-surface-baseline.json + _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-scribe-mines-raw-session-transcripts/.memlog.md
+  location: scripts/.spec-surface-baseline.json + _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
   origin: spec-deferred 8a74d96a6c3c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -161,7 +161,7 @@ sibling ledgers and the detector both use.
 
 ### DW-FU-3-2-4: `recall.answer()` ranks candidates by token overlap and tie-breaks on node id ascending, never consulting `valid_from`, so between two equally-overlapping nodes the alphabetically-earlier id wins -- which for date-ordered session filenames is usually the OLDER, since-reversed statement.
 
-- source_spec: `planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`
   summary: `recall.answer()` ranks candidates by token overlap and tie-breaks on node id ascending, never consulting `valid_from`, so between two equally-overlapping nodes the alphabetically-earlier id wins -- which for date-ordered session filenames is usually the OLDER, since-reversed statement.
   evidence: Verified in `recall.py::answer()`: `scored.sort(key=lambda pair: (-pair[0], pair[1].id))`, and its own docstring states the id tie-break is deliberate, "for reproducibility". Pre-existing Story 2.x recall behaviour, not introduced here -- but this story is what makes it bite: transcript nodes are the first surface where two nodes routinely make contradictory claims about the same decision across time, and (per the already-rejected supersession finding) `_apply_supersession()` has no path to invalidate a transcript node, so the superseded statement stays `is_current` indefinitely. Fixing it means choosing a recency policy for ties, which is a new design decision for recall, not a defect in what this story built.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/recall.py:answer
@@ -178,12 +178,12 @@ sibling ledgers and the detector both use.
 
 ### DW-CANOPY-2026-08-24
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/change-history/sprint-change-proposal-2026-08-24-canopy.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/sprint-change-proposal-2026-08-24-canopy/sprint-change-proposal-2026-08-24-canopy.md`
   summary: Canopy CAP-14 (FR-35/FR-36) graph durability and semantic recall are steward Epic 28's vehicle — not a new scribe Epic 4. The unifying-strategy Dream's BS-1 "dual-driver Scribe engine" (SQLite local vs PostgreSQL production) was written as if already shipped; ground truth is a **single** v1 adapter — `FlatFileGraphStore` (JSON at `.claude/data/pyforge-scribe/graph.json`) behind the `GraphStore` port (Story 2.1 / AD-5). SQLite-over-RWX is explicitly rejected; multi-pod durability is PostgreSQL/pgvector under `scribe_schema` (parent AD-1 / parent AD-5).
-  evidence: Phase 5 correct-course 2026-08-24; steward `epics.md` Epic 28 Stories 28.1–28.2; scribe `spec-2-1-graphstore-port-flat-file-v1-adapter.md` (shipped); `technical-scribe-capture-promotion-graph-2026-08-08.md`. Scribe five-tier gaps (portal, MCP, skill, persona) delegate to steward Epics 19/21/29 — not scribe-local epics.
+  evidence: Phase 5 correct-course 2026-08-24; steward `tickets.toml` Epic 28 Stories 28.1–28.2; scribe `spec-2-1-graphstore-port-flat-file-v1-adapter.md` (shipped); `technical-scribe-capture-promotion-graph-2026-08-08.md`. Scribe five-tier gaps (portal, MCP, skill, persona) delegate to steward Epics 19/21/29 — not scribe-local epics.
   status: resolved
   resolution: 2026-11-29 — already fixed: steward 28-1, 28-2 and epic-28 are done (deferral burn-down, Story 41.1)
-  vehicle: `_bmad-output/projects/pyforge-steward/planning-artifacts/epics.md` Epic 28
+  vehicle: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml` Epic 28
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -205,11 +205,11 @@ sibling ledgers and the detector both use.
 
 ## DW-SCRIBE-2026-09-09-ADR-INTEROP — Should Scribe READ pre-existing `docs/adr/`-style files in a target repo?
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-scribe/SPEC.md` (body § Open Questions, Q3 — closed 2026-09-09; this is the half that was split off rather than answered)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md` (body § Open Questions, Q3 — closed 2026-09-09; this is the half that was split off rather than answered)
   summary: `scribe capture --type decision` will NOT adopt `docs/adr/` numbering (decided 2026-09-09, operator, fleet-readiness decision batch row scribe-B1 — a fourth `--type` value breaks AD-3's byte-identical parity with Claude Code's user-local auto-memory schema, which is CAP-1's own success criterion, and a second numbering scheme is the synonym-into-prose Charter CAP-4 forbids). The separable half is READING: if Scribe is ever installed in a target repo that already keeps `docs/adr/`-style decision records, should `scribe graph compile` treat that directory as a seventh named compile surface (read-only, provenance-cited, never written back)?
   evidence: `docs/adr/` does not exist in THIS repo, so nothing here can motivate or test it — the question only becomes real when a second consumer repo exists, which is also the trigger `spec-pyforge-scribe`'s "No plugin/marketplace packaging until a second consumer repo exists" Non-goal already names. `compile.py:6-27` enumerates six named surfaces plus one optional gated extra (`SCRIBE_GRAPHIFY_EXTRA`), so the shape for adding a seventh read-only surface already exists and needs no new mechanism. `spec-pyforge-scribe` Non-goal "No cross-repo synchronization — each repo's Scribe instance is self-contained" bounds it: read-in-place only, never a sync.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py
-  origin: fleet-readiness decision batch 2026-09-09 (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-readiness-decision-batch-2026-09-09.md`, § 2.1 row scribe-B1) — filed as deferred work rather than left as an open contract question
+  origin: fleet-readiness decision batch 2026-09-09 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md`, § 2.1 row scribe-B1) — filed as deferred work rather than left as an open contract question
   severity: low
   recorded: 2026-09-09
   status: open
@@ -219,34 +219,26 @@ sibling ledgers and the detector both use.
 
 ### DW-8-1-1: scribe_graph_freshness_check.py's SCHEDULE_PERIOD_HOURS (24) is a hand-maintained duplicate of the .timer unit's OnCalendar=*-*-* 02:30:00 cadence, with no test asserting the two stay in sync.
 
-- source_spec: `planning-artifacts/specs/spec-8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired.md`
-  summary: scribe_graph_freshness_check.py's SCHEDULE_PERIOD_HOURS (24) is a hand-maintained duplicate of the .timer unit's OnCalendar=*-*-* 02:30:00 cadence, with no test asserting the two stay in sync.
-  evidence: If a future change edits the timer's schedule without also updating the hardcoded 24 in scripts/scribe_graph_freshness_check.py, the detector silently reports the wrong freshness window. The module's own comment already documents this as a deliberate trade-off ("no cheap runtime value for one nightly cadence"), and the detector is advisory-only (never a PR gate), so the blast radius is a briefly wrong label rather than a red gate.
-  location: scripts/scribe_graph_freshness_check.py:176
-  origin: spec-deferred 99da4d682388 — promoted from Tier-3 (`implementation-artifacts/deferred-work.md` DW-5), renamed from bmad-loop's own generic damped id to this ledger's DW-<story>-<n> convention on promotion so a future damped story minting its own "DW-5" cannot collide with it
-  severity: low
-  reason: Settling this properly would need a test parsing the .timer's OnCalendar= value and asserting it equals SCHEDULE_PERIOD_HOURS.
-  promoted: 2026-09-12 — hand-promoted from Tier-3, renamed per operator-directed fleet hygiene sweep
-  status: done
-  resolution: Story 26.1 (26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close)
-  verified: scripts/scribe_graph_freshness_check.py:48 — scheduled_period_hours(); tests/scripts/test_scribe_graph_freshness_check.py:test_schedule_period_matches_nightly_timer_unit
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-in-effect-the-compile-runs-on-a-schedule/tickets/story-the-nightly-compile-gets-a-trigger-the-estate-ow-plan.md`
+  summary: scribe_graph_freshness_check.py's SCHEDULE_PERIOD_HOURS (24) is a hand-maintained duplicate of the .timer
+  unit's OnCalendar=*-*-* 02:30:00 cadence, with no test asserting the two stay in sync. evidence: If a future change
+  edits the timer's schedule without also updating the hardcoded 24 in scripts/scribe_graph_freshness_check.py, the
+  detector silently reports the wrong freshness window.
 
 ### DW-8-1-2: The "four consecutive scheduled runs are recorded" half of the Trigger-fires-on-schedule matrix row cannot be closed by this diff — it requires real elapsed time on an operator's own machine.
 
-- source_spec: `planning-artifacts/specs/spec-8-1-the-nightly-compile-gets-a-trigger-the-estate-owns-and-a-freshness-signal-that-proves-it-fired.md`
-  summary: The "four consecutive scheduled runs are recorded" half of the Trigger-fires-on-schedule matrix row cannot be closed by this diff — it requires real elapsed time on an operator's own machine.
-  evidence: No repo-local test or diff can assert that scheduled firings actually occurred over multiple nights; this is only observable on the operator machine that installs the trigger and lets it run.
-  location: spec-8-1 I/O & Edge-Case Matrix, row "Trigger fires on schedule"
-  origin: spec-deferred fcd967ca9b2b — promoted from Tier-3 (`implementation-artifacts/deferred-work.md` DW-6), renamed from bmad-loop's own generic damped id to this ledger's DW-<story>-<n> convention on promotion so a future damped story minting its own "DW-6" cannot collide with it
-  severity: low (unverified — no severity recorded in the original Tier-3 entry)
-  reason: Per this dispatch's own instructions, this becomes an operator_actions item at HALT (status: awaiting-operator) rather than a code defect. Only real elapsed time on an operator's own machine, running the installed trigger across four consecutive scheduled firings, can close it.
-  promoted: 2026-09-12 — hand-promoted from Tier-3, renamed per operator-directed fleet hygiene sweep
-  seen-again: 2026-11-10 — evidence from the cutover-readiness audit (`research/cutover-readiness-audit-2026-11-10.md` § SHOULD RECHECK, S3): the primary checkout's `.claude/data/pyforge-scribe/graph.json` was dated 2026-11-06 02:47 at the audit, four days old, so the graph there had not been rebuilt for four nights and four consecutive scheduled runs are not on record. Recorded by Story 31.3; the row stays open for the operator.
-  status: open
+- Only real elapsed time on an operator's own machine, running the installed trigger across four consecutive scheduled
+  firings, can close it. promoted: 2026-09-12 — hand-promoted from Tier-3, renamed per operator-directed fleet hygiene
+  sweep seen-again: 2026-11-10 — evidence from the cutover-readiness audit
+  (`research/cutover-readiness-audit-2026-11-10.md` § SHOULD RECHECK, S3): the primary checkout's
+  `.claude/data/pyforge-scribe/graph.json` was dated 2026-11-06 02:47 at the audit, four days old, so the graph there
+  had not been rebuilt for four nights and four consecutive scheduled runs are not on record. Recorded by Story 31.3;
+  the row stays open for the operator. status: open
 
 ### DW-FU-19-1: The per-tool pointer files (`GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`) are not in `governance-currency`'s `DOCUMENTS`, so a skill, script or path named there can rot unnoticed; only `AGENTS.md` and `CLAUDE.md` are checked. Extending `DOCUMENTS` is a marshal change (`spec-fleet-consistency-standard` CAP-6 owns the script) — Dream item (8).
 
-- source_spec: `planning-artifacts/specs/spec-19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-one-agents-md-reached-natively-or-by-a-one-line-plan.md`
   summary: The per-tool pointer files (`GEMINI.md`, `.github/copilot-instructions.md`, `.cursor/rules/*.mdc`) are not in `governance-currency`'s `DOCUMENTS`, so a skill, script or path named there can rot unnoticed; only `AGENTS.md` and `CLAUDE.md` are checked. Extending `DOCUMENTS` is a marshal change (`spec-fleet-consistency-standard` CAP-6 owns the script) — Dream item (8).
   evidence: `scripts/governance_currency_check.py` `DOCUMENTS = (_bmad-output/EXEMPLAR-STANDARD.md, AGENTS.md, CLAUDE.md, docs/reference/test-charter.md)`; PR #1513's GEMINI.md carried a wrong coverage-gate command that no detector saw.
   location: scripts/governance_currency_check.py
@@ -257,10 +249,10 @@ sibling ledgers and the detector both use.
   resolution: Story 26.1 (26-1-recall-breaks-ties-by-recency-and-scribe-s-other-open-deferrals-close)
   verified: 2026-10-03 — scripts/governance_currency_check.py:56-75 — _DOCUMENTS_STATIC and governed_documents() (:67) add GEMINI.md, .github/copilot-instructions.md and every .cursor/rules/*.mdc; tests/scripts/test_governance_currency_check.py:test_governed_documents_include_pointer_files
 
-### DW-FU-19-1-2: `AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-spec` pass.
+### DW-FU-19-1-2: `AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-agent-po` pass.
 
-- source_spec: `planning-artifacts/specs/spec-19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness.md`
-  summary: `AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-spec` pass.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-one-agents-md-reached-natively-or-by-a-one-line-plan.md`
+  summary: `AGENTS.md` is 476 lines and `CLAUDE.md` 357 after this story; Claude Code's guidance is under 200 lines per instruction file and BMAD's is 'only what is expensive to rediscover'. A Copilot or Devin session loads both. The shrink (nested `AGENTS.md` per station, path-scoped `.claude/rules/` and `.github/instructions/*.instructions.md`, CLAUDE.md deduplicated against the import) is Dream item (4), a later `bmad-agent-po` pass.
   evidence: `wc -l AGENTS.md CLAUDE.md` on the branch; code.claude.com/docs/en/memory 'Size: target under 200 lines per CLAUDE.md file'.
   location: AGENTS.md
   origin: spec-deferred 2595e7686b45 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
@@ -270,22 +262,19 @@ sibling ledgers and the detector both use.
 
 ### DW-FU-19-2: Recall over the station MCP (`/stations/scribe/mcp`) so a harness that cannot run pixi at all (a hosted agent with only HTTP tool access) can still ask team memory — Dream item (7), the second half. The Guild-env half landed here.
 
-- source_spec: `planning-artifacts/specs/spec-19-2-scribe-capture-and-recall-run-from-the-session-default-environment.md`
-  summary: Recall over the station MCP (`/stations/scribe/mcp`) so a harness that cannot run pixi at all (a hosted agent with only HTTP tool access) can still ask team memory — Dream item (7), the second half. The Guild-env half landed here.
-  evidence: Copilot cloud agent sessions have a 59-minute cap and only what `copilot-setup-steps.yml` installs; Devin sessions boot from a machine snapshot. Both can run pixi; a pure-MCP consumer (Claude Design, a hosted reviewer) cannot.
-  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
-  origin: spec-deferred be4d79b9014a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-11-29 — already fixed: django_scribe_portal/mcp_asgi.py serves start_recall and get_recall (deferral burn-down, Story 41.1)
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-scribe-capture-and-recall-run-from-the-session-d-plan.md`
+  summary: Recall over the station MCP (`/stations/scribe/mcp`) so a harness that cannot run pixi at all (a hosted
+  agent with only HTTP tool access) can still ask team memory — Dream item (7), the second half. The Guild-env half
+  landed here. evidence: Copilot cloud agent sessions have a 59-minute cap and only what `copilot-setup-steps.yml`
+  installs; Devin sessions boot from a machine snapshot.
 
 ### DW-FU-19-1-3: the instruction-surface parity (CAP-27) is live-verified on Claude Code only; Gemini, Cursor, Copilot (cloud agent / CLI / VS Code chat) and Devin are docs-only until an operator runs one session each
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-19-1-one-agents-md-reached-natively-or-by-a-one-line-pointer-from-every-harness.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-session-contract-reaches-every-harness/tickets/story-one-agents-md-reached-natively-or-by-a-one-line-plan.md`
   summary: Story 19.1's evidence for "every harness loads `AGENTS.md`" is documentary for every harness but Claude Code (research doc § 5). Needed, one session each, by someone with the seat: Gemini CLI at the repo root → `/memory show` lists `AGENTS.md` then `GEMINI.md`; a Cursor Agent chat that quotes the verified block's attribution bullet; VS Code Copilot chat → the reply's **References** lists `AGENTS.md` (and `/instructions` in the Copilot CLI); a Devin session → "Accessed Knowledge" shows `AGENTS.md`-derived entries, plus the app-side Repo Setup (`pixi install -e pyforge-guild`) and a "land one story" Playbook. Record each result in the research doc's § 5 table and, on any miss, open a story under Epic 19.
-  evidence: `planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md` § 5 (honesty table); Cursor's account was out of usage on 2026-09-19; no Devin seat in the session.
-  location: planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md
+  evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md` § 5 (honesty table); Cursor's account was out of usage on 2026-09-19; no Devin seat in the session.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/multi-harness-instruction-surface-2026-09-19.md
   severity: medium
   status: open
   raised: 2026-09-19 — Owner: scribe. Asked of the operator in the 2026-09-19 session; recorded here so the ask survives the session.
@@ -295,10 +284,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-5-2: Follow-up review still recommended for story 5.2
 
-- source_spec: `planning-artifacts/specs/spec-5-2-first-portal-slice-one-recall-query.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-owns-remaining-skill-persona-and-one-port/tickets/story-first-portal-slice-one-recall-query-plan.md`
   summary: Story 5.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 5.2 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-5-2-first-portal-slice-one-recall-query.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-owns-remaining-skill-persona-and-one-port/tickets/story-first-portal-slice-one-recall-query-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -307,10 +296,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-1-1: Follow-up review still recommended for story 1.1
 
-- source_spec: `planning-artifacts/specs/spec-1-1-package-scaffold-direct-capture-into-team-memory.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-package-scaffold-direct-capture-into-team-memory-plan.md`
   summary: Story 1.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 1.1 landed on origin/main (Merge pyforge-scribe/21-1 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-1-1-package-scaffold-direct-capture-into-team-memory.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-package-scaffold-direct-capture-into-team-memory-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -319,10 +308,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-3-1: Follow-up review still recommended for story 3.1
 
-- source_spec: `planning-artifacts/specs/spec-3-1-the-scanner-surfaces-what-sessions-said-but-memory-missed.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-the-scanner-surfaces-what-sessions-said-but-memo-plan.md`
   summary: Story 3.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 3.1 landed on origin/main (Merge pyforge-scribe/23-1 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-3-1-the-scanner-surfaces-what-sessions-said-but-memory-missed.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-the-scanner-surfaces-what-sessions-said-but-memo-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -331,10 +320,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-3-2: Follow-up review still recommended for story 3.2
 
-- source_spec: `planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`
   summary: Story 3.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-3-2-transcripts-join-the-compile-sources.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -343,10 +332,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-4-1: Follow-up review still recommended for story 4.1
 
-- source_spec: `planning-artifacts/specs/spec-4-1-register-graphstore-as-cap-18-plugins.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-graphstore-on-the-shared-plugin-contract/tickets/story-register-graphstore-as-cap-18-plugins-plan.md`
   summary: Story 4.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 4.1 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-4-1-register-graphstore-as-cap-18-plugins.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-graphstore-on-the-shared-plugin-contract/tickets/story-register-graphstore-as-cap-18-plugins-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -355,10 +344,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-6-2: Follow-up review still recommended for story 6.2
 
-- source_spec: `planning-artifacts/specs/spec-6-2-the-cocoindex-incremental-ingest-extra.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-cocoindex-incremental-ingest-extra-plan.md`
   summary: Story 6.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-6-2-the-cocoindex-incremental-ingest-extra.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-cocoindex-incremental-ingest-extra-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -367,10 +356,10 @@ sibling ledgers and the detector both use.
 
 ### DW-FRR-6-3: Follow-up review still recommended for story 6.3
 
-- source_spec: `planning-artifacts/specs/spec-6-3-the-graph-node-staleness-flag.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-graph-node-staleness-flag-plan.md`
   summary: Story 6.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-6-3-the-graph-node-staleness-flag.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compile-surface-extras-graphify-and-cocoinde/tickets/story-the-graph-node-staleness-flag-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -379,7 +368,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-5-2: MCP run_recall remains a stub; portal slice AC targets /stations/scribe/ POST only.
 
-- source_spec: `planning-artifacts/specs/spec-5-2-first-portal-slice-one-recall-query.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-owns-remaining-skill-persona-and-one-port/tickets/story-first-portal-slice-one-recall-query-plan.md`
   summary: MCP run_recall remains a stub; portal slice AC targets /stations/scribe/ POST only.
   evidence: django_scribe_portal/mcp_asgi.run_recall returns synthetic completed payload without PortalClient recall job; out of Story 5.2 intent contract.
   location: src/shared/packages/django-scribe/src/django_scribe_portal/mcp_asgi.py
@@ -391,7 +380,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-5-2-2: Real PortalClient.call through emit/verify/subprocess recall still lacks a golden-PEM integration test.
 
-- source_spec: `planning-artifacts/specs/spec-5-2-first-portal-slice-one-recall-query.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-owns-remaining-skill-persona-and-one-port/tickets/story-first-portal-slice-one-recall-query-plan.md`
   summary: Real PortalClient.call through emit/verify/subprocess recall still lacks a golden-PEM integration test.
   evidence: Follow-up patched chrome_home POST with mocked submit_recall; subprocess argv wiring in django_pyforge.assertion.client._grammar_recall remains unexercised in tests (grep shows no scribe recall PortalClient.call test).
   location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
@@ -403,7 +392,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-1-1: CLI capture tests omit MEMORY.md index assertions that library tests already cover.
 
-- source_spec: `planning-artifacts/specs/spec-1-1-package-scaffold-direct-capture-into-team-memory.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-package-scaffold-direct-capture-into-team-memory-plan.md`
   summary: CLI capture tests omit MEMORY.md index assertions that library tests already cover.
   evidence: test_capture.py asserts memory_index_line counts; test_cli.py happy-path and slug-collision cases assert files only on current HEAD.
   location: src/shared/packages/pyforge-scribe/tests/unit/test_cli.py:113
@@ -415,7 +404,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-1-1-2: No CLI test that capture without .claude/memory/ exits 2 and writes nothing.
 
-- source_spec: `planning-artifacts/specs/spec-1-1-package-scaffold-direct-capture-into-team-memory.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-package-scaffold-direct-capture-into-team-memory-plan.md`
   summary: No CLI test that capture without .claude/memory/ exits 2 and writes nothing.
   evidence: test_missing_memory_root_fails_loudly_instead_of_auto_creating covers capture() only; graph compile has a CLI missing-root test on a different subcommand.
   location: src/shared/packages/pyforge-scribe/tests/unit/test_capture.py:162
@@ -427,7 +416,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-1-1-3: Optional hardening for rare OSError/UTF-8/Windows lock edge paths in capture().
 
-- source_spec: `planning-artifacts/specs/spec-1-1-package-scaffold-direct-capture-into-team-memory.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-team-memory-capture-promotion/tickets/story-package-scaffold-direct-capture-into-team-memory-plan.md`
   summary: Optional hardening for rare OSError/UTF-8/Windows lock edge paths in capture().
   evidence: Not in Story 1.1 I/O matrix; normal local capture path uses UTF-8 scaffold and stdlib locking already exercised by concurrency regression test.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:411
@@ -438,7 +427,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-103-3-1: The three apscheduler-backend tests in `tests/scripts/test_scribe_install_nightly_trigger.py` run in no CI step
 
-- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-103-3-pyforge-ci-is-stdlib-only-as-its-tasks-say.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-pyforge-ci-is-stdlib-only-as-its-tasks-say-plan.md`
   summary: `test_apscheduler_backend_writes_runner_and_warns_no_persistence`, `test_apscheduler_backend_bakes_graphstore_owner` and `test_apscheduler_backend_refuses_cleanly_without_pixi` carry `@_needs_apscheduler` (a `skipif` on a `try: import apscheduler`). `apscheduler` is declared only in the `pyforge-scribe` feature (Story 8.1), and the only CI step that runs the file is the Detectors `scripts-suite` job, whose environments (`pyforge-ci`, `pyforge-doctor`, `pyforge-guild`) none carry it, so the three tests only ever skip. Steward Story 103.3's stdlib-only definition (the comment above `pyforge-ci = …` in `pixi.toml`) names this as its one exception. Follow-up, scribe's call: run the file (or those three tests) in a `pyforge-scribe` step, or declare `apscheduler` where a library step runs, or retire the backend's tests.
   evidence: Story 103.3 independent review of `b1270318ed`, finding 1 (2026-10-17). `tests/scripts/test_scribe_install_nightly_trigger.py:25`-`:35` (the try-import and `_needs_apscheduler`), `:252`, `:268`, `:282` (the three tests); `pixi.toml` `apscheduler = ">=3.11.3"` only under `[feature.pyforge-scribe.dependencies]`; `pixi list --frozen -e pyforge-guild` and `-e pyforge-doctor` carry no `apscheduler` (read at `40afdc3cf1`); `grep -rn scribe_install_nightly_trigger .github/workflows pixi.toml` names no test step.
   location: tests/scripts/test_scribe_install_nightly_trigger.py:252
@@ -450,9 +439,9 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-29-1-1: 25 capabilities of the scribe flag inventory stay `unresolved`: the join cannot reach their code, so the CAP-7 retrofit cannot judge whether they are reachable at runtime.
 
-- source_spec: `planning-artifacts/specs/spec-29-1-every-session-reads-one-derived-picture-of-the-bmad-estate-sits-behind-a-kill-switch.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-pre-rule-scribe-runtime-capability-sits-be/tickets/story-every-session-reads-one-derived-picture-of-the-b-plan.md`
   summary: 25 rows of `docs/governance/flag-inventory/pyforge-scribe.md` read `unresolved` after the join fix (doctor Story 51.1): 23 CAPs no story cites on a line naming the Spec, 2 whose Surface paths no longer exist. They are not the retrofit's debt (operator ruling R7 of 2026-10-26): a row the join cannot classify is a planning gap, not a capability known to be reachable.
-  evidence: Regenerated 2026-10-26 on the fixed join (landed stories only, best class across citing stories). The residue is the inventory's blind spot by construction: a CAP joins only through a citing story's `Surface:` line in `epics.md` or a story spec's `Parent:` line. The follow-up shape is Doctor's: let the join also read each capability's own `verified:` sub-bullet citations (they name `file:line`), then re-measure; a station backfills `Surface:` lines only where a capability turns out runtime.
+  evidence: Regenerated 2026-10-26 on the fixed join (landed stories only, best class across citing stories). The residue is the inventory's blind spot by construction: a CAP joins only through a citing story's `Surface:` line in `tickets.toml` or a story spec's `Parent:` line. The follow-up shape is Doctor's: let the join also read each capability's own `verified:` sub-bullet citations (they name `file:line`), then re-measure; a station backfills `Surface:` lines only where a capability turns out runtime.
   location: docs/governance/flag-inventory/pyforge-scribe.md
   origin: spec-deferred — recorded by hand in the CAP-7 retrofit PR (operator ruling R7, 2026-10-26)
   severity: low
@@ -462,7 +451,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-egm-2026-11-05-1: Nothing fails if the catalog's Read-on-trigger row leaves AGENTS.md (SCR-D-F1)
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-scribe/SPEC.md`; EGM audit 2026-11-05 (marshal Story 113.18)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md`; EGM audit 2026-11-05 (marshal Story 113.18)
   summary: Nothing fails if the catalog's Read-on-trigger row leaves AGENTS.md (SCR-D-F1)
   evidence: a guard covers only typed counts in the bmad:context block (Story 23.2).
   location: src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
@@ -477,7 +466,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-egm-2026-11-05-2: Four of the seven digested catalog sections have no drift test (SCR-M-F3)
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-scribe/SPEC.md`; EGM audit 2026-11-05 (marshal Story 113.18)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md`; EGM audit 2026-11-05 (marshal Story 113.18)
   summary: Four of the seven digested catalog sections have no drift test (SCR-M-F3)
   evidence: only installed, skills and harness have a test that moves a source and expects exit 1.
   location: src/shared/packages/pyforge-scribe/tests/unit/test_catalog_bmad_estate.py
@@ -492,7 +481,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-egm-2026-11-05-3: Accepted finding RUL-A-F3 waits for the next bmad-project-context refresh
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-scribe/SPEC.md`; EGM audit 2026-11-05 (marshal Story 113.18)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md`; EGM audit 2026-11-05 (marshal Story 113.18)
   summary: Accepted finding RUL-A-F3 waits for the next bmad-project-context refresh
   evidence: the operator accepted the text 2026-11-05; the line sits in AGENTS.md's bmad:context block, which only a refresh may change, and a refresh re-verifies the whole block and stamps its date and SHA.
   location: AGENTS.md (bmad:context block, the Policy line on the foundry target tree)
@@ -508,12 +497,12 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-1: `scribe capture` has no `--supersedes` flag, so supersession stays library-only
 
-- source_spec: `planning-artifacts/specs/spec-31-2-the-scribe-spec-says-what-the-code-does.md`; cutover-readiness audit 2026-11-10 (MUST 5)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-spec-says-what-the-code-does-plan.md`; cutover-readiness audit 2026-11-10 (MUST 5)
   summary: `scribe capture` has no `--supersedes` flag, so spec-pyforge-scribe:CAP-2's supersession is reachable only through the library call `capture(supersedes=)`; no record under `.claude/memory/` carries a `supersedes:` line.
   evidence: `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py:54` (`capture`) takes `supersedes`; `cli.py` has no flag for it (`grep -n supersedes cli.py` finds nothing); 0 of the 83 records under `.claude/memory/{feedback,project,reference}/` carry the field (measured 2026-11-11, after Story 32.2 moved 40 superseded receipts to the archive; the audit counted 0 of 119 at `82a2b18828`). The operator ruled on 2026-11-10 (`docs/dreams/pyforge-unifying-strategy.md` § Realization log, the second addendum) that the flag stays library-only in this change and a deferred row holds the ask; Story 31.2 made CAP-2 say the CLI door is not built.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py (capture_cmd)
   origin: cutover-readiness plan 2026-11-10, deferral row 1 (operator question 3); written by Story 31.3
-  fix: a later dated entry on `docs/dreams/pyforge-scribe.md` asks for the CLI door and `bmad-spec` amends spec-pyforge-scribe:CAP-2; a Story then adds the flag (exclusive with `--promote` and `--transcripts`; exit 2 when the named record does not exist) behind its kill switch, records it in `contract.md`, and relinks the superseded records.
+  fix: a later dated entry on `docs/dreams/pyforge-scribe.md` asks for the CLI door and `bmad-agent-po` amends spec-pyforge-scribe:CAP-2; a Story then adds the flag (exclusive with `--promote` and `--transcripts`; exit 2 when the named record does not exist) behind its kill switch, records it in `contract.md`, and relinks the superseded records.
   owner: scribe
   severity: medium
   promoted: 2026-11-11 — Story 31.3 (cutover-readiness change, branch `cutover-readiness-2026-11-10`)
@@ -522,7 +511,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-2: Five scribe tests skip in `-e pyforge-scribe` and run in no CI job
 
-- source_spec: `planning-artifacts/specs/spec-33-1-the-suite-splits-on-live-tree-and-postgres-and-no-test-skips-the-branch-it-names.md`; cutover-readiness audit 2026-11-10 (SHOULD S2)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-s-suite-is-an-oracle-a-second-root-can-ru/tickets/story-the-suite-splits-on-live-tree-and-postgres-and-n-plan.md`; cutover-readiness audit 2026-11-10 (SHOULD S2)
   summary: the plane GraphStore's four live round trips and the portal's cited-recall render skip in the only environment scribe's suite runs in, and no CI job runs them elsewhere.
   evidence: `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py:48`, `:79`, `:107` and `:127` `importorskip` duckdb and `pyforge.atlas.duckdb_writer`; `tests/meta/test_first_portal_slice.py:213` `importorskip`s django. Story 33.1's guard (`tests/meta/test_live_tree_split.py`) lists these skip sites by name, each with its reason, so a sixth cannot join silently. No CI environment carries scribe's suite together with atlas's DuckDB writer or with django.
   location: src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plane.py; src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py:213
@@ -537,12 +526,12 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-3: The scribe PRD traces requirements to 9 of the Spec's 35 capabilities
 
-- source_spec: `planning-artifacts/specs/spec-31-3-the-scribe-planning-chain-follows-the-spec.md`; cutover-readiness audit 2026-11-10 (SHOULD S5)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-planning-chain-follows-the-spec-plan.md`; cutover-readiness audit 2026-11-10 (SHOULD S5)
   summary: the PRD's requirement arrows reach spec-pyforge-scribe:CAP-1 to CAP-4, CAP-27, CAP-28 and CAP-33 to CAP-35; CAP-5 to CAP-26 and CAP-29 to CAP-32 have no requirement, and stories cite them directly.
   evidence: `prds/prd-pyforge-scribe-2026-07-25/prd.md` § 4: FR-1 to FR-17 and FR-51 to FR-54, each with one `← CAP-n` arrow (re-checked 2026-11-11 in Story 31.3's re-stamp). CHAIN-STANDARD § 2 asks that every requirement cite a defined capability; no rule or detector asks the reverse, and `fr-without-cap` is green.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/prds/prd-pyforge-scribe-2026-07-25/prd.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/prd-pyforge-scribe-2026-07-25/prd-pyforge-scribe-2026-07-25.md
   origin: cutover-readiness plan 2026-11-10, deferral row 3; written by Story 31.3
-  fix: re-derive the PRD through `bmad-prd` so each capability a user can see has a traced requirement.
+  fix: re-derive the PRD through `bmad-agent-pm` so each capability a user can see has a traced requirement.
   owner: scribe
   severity: low
   promoted: 2026-11-11 — Story 31.3 (cutover-readiness change, branch `cutover-readiness-2026-11-10`)
@@ -551,8 +540,8 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-4: No scheduled pass re-derives each Spec from its memlog and compares it with the rendered file
 
-- source_spec: `planning-artifacts/specs/spec-32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite.md`; cutover-readiness audit 2026-11-10 (SHOULD S6)
-  summary: the seed is Dream plus memlog, but nothing re-derives each live `SPEC.md` from its `.memlog.md` into scratch on a schedule and compares the result with the rendered file; `memlog-fidelity-check --compare` runs only by hand.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-spec-that-is-behind-its-memlog-reds-scribe-s-l-plan.md`; cutover-readiness audit 2026-11-10 (SHOULD S6)
+  summary: the seed is Dream plus memlog, but nothing re-derives each live the initiative ticket from its `.memlog.md` into scratch on a schedule and compares the result with the rendered file; `memlog-fidelity-check --compare` runs only by hand.
   evidence: `scripts/memlog_fidelity_check.py` (steward Story 44.13) checks that a memlog exists and offers `--compare` as a manual run; Story 32.3's `tests/meta/test_spec_not_behind_memlog.py` holds the deterministic half (a non-bookkeeping entry with no later render reds the suite) and cannot judge whether a render followed its entries faithfully.
   location: scripts/memlog_fidelity_check.py; src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py
   origin: cutover-readiness plan 2026-11-10, deferral row 4; written by Story 31.3
@@ -565,7 +554,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-5: `scribe index move-list` and its half of `scribe index refresh` stay in the code after spec-pyforge-scribe:CAP-34 retired
 
-- source_spec: `planning-artifacts/specs/spec-31-2-the-scribe-spec-says-what-the-code-does.md`; operator ruling 2026-11-10 (second addendum)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-spec-says-what-the-code-does-plan.md`; operator ruling 2026-11-10 (second addendum)
   summary: CAP-34 is retired (`(retired 2026-11-10: ...)`): the package fold `scribe index move-list` was built for is retired by operator ruling 2 of 2026-11-10, no caller remains, and B does not rebuild it. The verb, its module and its test, and the move-list half of `scribe index refresh`, stay until a Story removes them.
   evidence: `src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/move_list.py`; `tests/unit/test_extras_move_list.py`; the `scribe index move-list` row of `specs/spec-pyforge-scribe/contract.md`, marked retired with CAP-34; spec-pyforge-scribe:CAP-33's off-mode runs `index build` then `index move-list`. No story of the cutover-readiness change plans the removal, so the ruling sends it here.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/extras/move_list.py
@@ -579,7 +568,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-7: A contract change recorded as a bookkeeping memlog event passes the behind-memlog test
 
-- source_spec: `planning-artifacts/specs/spec-32-3-a-spec-that-is-behind-its-memlog-reds-scribe-s-live-tree-suite.md`; cutover-readiness audit 2026-11-10 (SHOULD S6)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-and-the-seed/tickets/story-a-spec-that-is-behind-its-memlog-reds-scribe-s-l-plan.md`; cutover-readiness audit 2026-11-10 (SHOULD S6)
   summary: `tests/meta/test_spec_not_behind_memlog.py` treats `Surface reconcile` and `Story N.M landed` events as bookkeeping, as `scripts/fleet_scan.py` classifies them, so a reconcile that says "no capability moves" while changing a capability's behaviour passes.
   evidence: the audit's own scribe case: the 2026-11-06 event that changed the portal recall argv of spec-pyforge-scribe:CAP-21 (`--` and an optional `--mode`) was recorded as a reconcile. The candidate rule (a reconcile naming a path a success clause names) fires on 268 of 2,356 reconcile events fleet-wide and still misses that case (measured at the 2026-11-10 plan).
   location: src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py
@@ -594,10 +583,10 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-cutover-2026-11-10-10: spec-pyforge-unifying-strategy:CAP-14 does not name the durable GraphStore's schema or the plane driver
 
-- source_spec: `planning-artifacts/specs/spec-31-2-the-scribe-spec-says-what-the-code-does.md`; cutover-readiness audit 2026-11-10 (MUST 4, SHOULD S3)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-the-scribe-spec-says-what-the-code-does-plan.md`; cutover-readiness audit 2026-11-10 (MUST 4, SHOULD S3)
   summary: no Spec names the four governed changesets that define `scribe_schema` or the DuckDB plane driver, so a rebuild cannot derive the durable store from any Spec; the capability is steward's, and scribe's Spec carries a decided Non-goal against a parallel one.
-  evidence: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/SPEC.md:406` (`CAP-14 — Scribe's graph outlives one file.`) names no driver and no schema (0 matches for `pyforge-scribe-1` on 2026-11-11); the changesets exist: `src/platform/db/changelog/changes/pyforge-scribe-{1-pgvector-extension,2-graph-nodes,3-app-role-grants,4-graph-nodes-stale-column}.sql`. Story 31.2 pointed scribe's Non-goal *Not CAP-14* at the steward capability and the changesets. Steward accepted the shared request as Story 124.5 (wave BUILD-7), which re-derives that Spec.
-  location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/SPEC.md (CAP-14)
+  evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:406` (`CAP-14 — Scribe's graph outlives one file.`) names no driver and no schema (0 matches for `pyforge-scribe-1` on 2026-11-11); the changesets exist: `src/platform/db/changelog/changes/pyforge-scribe-{1-pgvector-extension,2-graph-nodes,3-app-role-grants,4-graph-nodes-stale-column}.sql`. Story 31.2 pointed scribe's Non-goal *Not CAP-14* at the steward capability and the changesets. Steward accepted the shared request as Story 124.5 (wave BUILD-7), which re-derives that Spec.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md (CAP-14)
   origin: cutover-readiness plan 2026-11-10, deferral row 10; written by Story 31.3
   fix: steward:S-124.5 amends spec-pyforge-unifying-strategy:CAP-14 to name the GraphStore port, its three drivers, the four changesets and the two driver tests; scribe closes this row when it lands.
   owner: scribe (relay: steward)
@@ -605,11 +594,11 @@ sibling ledgers and the detector both use.
   promoted: 2026-11-11 — Story 31.3 (cutover-readiness change, branch `cutover-readiness-2026-11-10`)
   reason: another station's Spec and files.
   status: resolved
-  resolution: 2026-11-29 — already fixed: CAP-14 names the GraphStore port, three drivers and four changesets (SPEC.md, Story 124.5, deferral burn-down, Story 41.1)
+  resolution: 2026-11-29 — already fixed: CAP-14 names the GraphStore port, three drivers and four changesets (the initiative ticket, Story 124.5, deferral burn-down, Story 41.1)
 
 ### DW-scribe-review-2026-11-24-1: Recall's stale guard never fires on the Postgres and plane stores
 
-- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does.md` (found by the review that story carries)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-documentation-says-what-the-tree-does/tickets/story-the-shelf-the-front-doors-and-the-dossier-say-wh-plan.md` (found by the review that story carries)
   summary: reviewer-reported: `compiled_at` is set only when the store has that attribute, and `PostgresGraphStore` and `PlaneGraphStore` have none, so a stale answer is never withheld on the backends that serve `--semantic`. Also: `index refresh` fingerprints fewer targets than graphify ingests, so an edit under `src/platform/**` or `scripts/**` reads unchanged; the DSN split drops `sslmode`; lock and plugin errors escape as tracebacks.
   evidence: `src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:241-242,1170`; `recall.py:299-302`; `cli.py:170-174,537,556-559`; `graph_store_pg.py:62-63`. All four reproduced 2026-11-25 by Story 35.1, each by a failing test before its fix; the commands and what each showed are the story spec's Reproduction record.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:241
@@ -624,7 +613,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-35-1-1: The compiled scribe skill says only the flat-file store keeps the compile time
 
-- source_spec: `planning-artifacts/specs/spec-35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract.md` (found by the review of that story)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-stale-guard-fires-on-every-store-and-refresh/tickets/story-the-stale-guard-fires-on-every-store-and-refresh-plan.md` (found by the review of that story)
   summary: the compiled station skill's staleness paragraph says recall withholds a node committed after `compiled_at` "where the store keeps one; the flat-file store does"; since Story 35.1 every shipped store keeps the compile time (flat file, PostgreSQL, plane), so the skill understates the behaviour, and its source citation for `models.py` predates that story's edit of the file.
   evidence: `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md:78-89` (the paragraph; `[SRC:src/pyforge/scribe/models.py:L145-L157]` at line 79); `src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py:125-130` (`COMPILED_AT_ROW_ID`, added by Story 35.1, which moved the lines below it); `graph_store_pg.py` and `graph_store_plane.py` (each store's `compiled_at`).
   location: .claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md:78
@@ -639,7 +628,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-37-3-1: The compiled scribe skill says capture appends to MEMORY.md
 
-- source_spec: `planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md` (found by the review of Epic 37)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-loads-the-hubs-not-every-record/tickets/story-scribe-capture-files-each-record-s-line-under-a-plan.md` (found by the review of Epic 37)
   summary: the compiled station skill says a direct capture writes "an index line on `MEMORY.md`" and that capture's write path is `.claude/memory/<type>/` "plus `MEMORY.md` index"; since Story 37.3 capture appends the line to a hub under `.claude/memory/hubs/` (`--hub`, default the type's own) and never writes `MEMORY.md`, and the skill does not list `--hub`.
   evidence: `.claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md:229` and `:330`; `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py` (module docstring, `_require_hub`, `_append_hub_line`).
   location: .claude/skills/pyforge-scribe/active/pyforge-scribe/SKILL.md:229
@@ -654,42 +643,42 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-audit-2026-11-29-1: A scribe ledger row's origin line was hand-rewritten beyond status and resolution
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: A hand edit of the row beyond status and resolution: its `origin:` line was rewritten from 'ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)' to 'ingested from spec frontmatter by scripts/deferred_work_intake.py' (the promoted: line's wording). Not recorded in the Story 41.2 Spec Change Log; no reason given. `location:` is untouched.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Line 419 reads the original 'origin: spec-deferred e884592a0536 -- ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)'; git diff against the pre-PR main has no origin: line change. The audit's evidence: python3 row-level diff of the ledger at origin/main vs HEAD: the only field change beyond status/resolution in all four slice ledgers (herald, warden, doctor, scribe) is this line.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
-  origin: the PR #2460 audit of 2026-11-29, MINOR finding 55 of 74 (row DW-scribe-1-1-2, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md:419`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 55 of 74 (row DW-scribe-1-1-2, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:419`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
   fix: Restore the original origin: text, or record why in the story spec.
   severity: low
   status: resolved
-  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md:419` — Line 419 reads the original 'origin: spec-deferred e884592a0536 -- ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)'; git diff against the pre-PR main has no origin: line change.
+  resolution: 2026-11-30 — already fixed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:419` — Line 419 reads the original 'origin: spec-deferred e884592a0536 -- ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)'; git diff against the pre-PR main has no origin: line change.
 
 ### DW-scribe-audit-2026-11-29-2: The origin line was edited and 89 rows had blank-line churn, including a lost separator
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: A row line other than status:/resolution: was edited: the origin: line. Also 89 rows (marshal 34, steward 21, atlas 16, mason 16, herald 2) have blank-line-only churn, and marshal DW-FU-46-1 lost the blank line that separated it from DW-FU-46-1-2.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The origin: line is restored at line 419; git diff of every ledger against the pre-PR main shows only status:/resolution: edits plus new rows, with no blank-line churn. The audit's evidence: git diff origin/main..HEAD: '- origin: spec-deferred e884592a0536 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)' / '+ origin: spec-deferred e884592a0536 — ingested from spec frontmatter by scripts/deferred_work_intake.py' (commit ce96baa7ab). Marshal ledger line 7591 area: '-' blank line removed before '### DW-FU-46-1-2'.
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
-  origin: the PR #2460 audit of 2026-11-29, MINOR finding 56 of 74 (row DW-scribe-1-1-2, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md:419`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 56 of 74 (row DW-scribe-1-1-2, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:419`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
   fix: Restore the original origin: line and the separating blank lines.
   severity: low
   status: resolved
-  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md:419` — The origin: line is restored at line 419; git diff of every ledger against the pre-PR main shows only status:/resolution: edits plus new rows, with no blank-line churn.
+  resolution: 2026-11-30 — already fixed: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:419` — The origin: line is restored at line 419; git diff of every ledger against the pre-PR main shows only status:/resolution: edits plus new rows, with no blank-line churn.
 
 ### DW-scribe-audit-2026-11-29-3: The row closed as a duplicate drops the row's alternative remedy and a different symptom
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: Closed as 'duplicate of DW-scribe-cutover-2026-11-10-4: the row's own remedy is that re-derive pass'. The row's fix is 'the periodic re-derive comparison (-4), OR a memlog convention that a reconcile touching a capability's proof names the capability id'; the resolution drops the OR. The defect (test_spec_not_behind_memlog treats reconcile events as bookkeeping) is a different symptom from -4's (no scheduled pass), and -4 stays open, so this is 'subsumed', not 'duplicate'.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-scribe-cutover-2026-11-10-7 is still 'status: closed' with 'duplicate of DW-scribe-cutover-2026-11-10-4: the row's own remedy is that re-derive pass'; the -4 text is unchanged. The audit's evidence: Row text lines 577-590 vs DW-scribe-cutover-2026-11-10-4 (status: open, fix: 'one operator-run comparison pass per release').
-  location: _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
-  origin: the PR #2460 audit of 2026-11-29, MINOR finding 57 of 74 (row DW-scribe-cutover-2026-11-10-7, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md:577`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 57 of 74 (row DW-scribe-cutover-2026-11-10-7, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md:577`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
   fix: Acceptable to close if the resolution says 'subsumed by -4' and -4's text gains the reconcile-as-bookkeeping blind spot; otherwise leave open.
   severity: low
   status: open
 
 ### DW-scribe-43-3-1: Each loop home needs one `marshal adapters sync` after the tracked skill links land
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-curated-skills-reach-every-harness-through-o-plan.md`
   summary: Story 43.3 tracks eighteen curated skill links under `.agents/skills/` (force-added under the unchanged `/.agents/` ignore rule). Every loop home is a git worktree of this repository, so its first `marshal refresh` past the merge replaces the home's `.agents/skills` directory symlink with the tracked links. Its preflight then reds `MRS-CONFORM-001` until `marshal adapters sync <slug>` runs once for that home, which completes the per-skill tree beside the tracked links (marshal Story 136.4, Approach B). Only the operator runs it.
   evidence: `scripts/harness_projection.py` writes the links; `git ls-files -s .agents/skills` lists eighteen mode-120000 entries once 43.3 lands. Marshal Story 136.4 (`6eab68b882`) makes sync complete a tree of tracked per-skill links instead of refusing it (`MRS-ADP-007`), and conform checks each link; a home that has not run sync since the refresh still holds the old projection, which conform reads as a conflict.
   location: .agents/skills
@@ -704,7 +693,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-2-1: Copilot, Codex and Devin cloud have no documented way to re-read the invariants card after compaction
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-a-compact-invariants-card-is-re-injected-after-c-plan.md`
   summary: Story 43.2 re-injects the invariants card (`.agents/rules/invariants-card.md`) after compaction only where a harness documents a mechanism. Copilot (cloud agent and CLI), Codex and Devin cloud document none: whether their custom instructions, `AGENTS.md` or hook output come back after compaction is not stated, so a session on them can lose the card's rules mid-run.
   evidence: harness capability matrix of 2026-11-29 (Tier-3 `harness-parity-research/01-harness-capability-matrix.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only): Copilot `preCompact` is observational and `sessionStart` takes `additionalContext` at session start only (`01:220`, `:266-270`); Codex `PostCompact` exists, re-injection "docs silent" (`01:491-494`); Devin cloud "Docs silent for cloud" (`01:425-426`). Stories 158.3, 158.4 and 158.5, which own those harnesses' hook files, are blocked (ruling D31).
   location: .agents/rules/invariants-card.md
@@ -719,7 +708,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-2-2: Cursor, Antigravity and Devin CLI carry the invariants card as an always-on rule, unverified after compaction
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-a-compact-invariants-card-is-re-injected-after-c-plan.md`
   summary: Cursor (`.cursor/rules/invariants-card.mdc`, `alwaysApply: true`, rendered by `scripts/harness_projection.py`), Antigravity (`.agents/rules/invariants-card.md`, `trigger: always_on`) and Devin CLI (the same `.mdc` rule, honoured at session start) load the invariants card as an always-on rule, but no vendor document states that such a rule survives compaction; only Claude Code's `SessionStart` `compact` hook is documented and observed.
   evidence: harness capability matrix of 2026-11-29 (Tier-3, provenance only, as in DW-scribe-43-2-1): Cursor's docs are silent on rule re-injection; a forum post says always-apply rules sit in a section summarization does not rewrite, and another says alwaysApply is sometimes not applied at conversation start (`01:43`, `:154-156`, `:163-165`); Antigravity says loaded rules "remain active" after `/compact` but does not describe re-injection (`01:296-297`, `:355-357`); Devin CLI applies the rule at session start, and its `PostCompaction` hook is unverified (`01:377-378`, `:392`, `:426`).
   location: .cursor/rules/invariants-card.mdc
@@ -734,7 +723,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-review-2026-12-02-1: the parity meta-test reads a hook registration as present from a substring of its command
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-parity-meta-test-checks-each-harness-s-caps-plan.md`
   summary: `hook_registration_breaks` accepts any command under the event key that contains the hook script's path, so a matcher of `^$`, an `echo` of the path, or a `NoSuchTool` matcher all leave `test_every_live_verified_harness_registers_the_hook` passing
   evidence: review mutations (three scratch edits, each exit 0); `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` `hook_registration_breaks`
   location: src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
@@ -746,7 +735,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-review-2026-12-02-2: the moved Session guardrails section types a rule count no detector reads
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-agents-md-root-is-cut-under-a-16-kib-cap-plan.md`
   summary: `docs/reference/agents-md-on-trigger.md`'s moved § Session guardrails says "Twenty-one of this file's own rules", true today (24 session_denials, 21 plus 3 steward), but the next roster id makes it stale and nothing checks it
   evidence: `docs/reference/agents-md-on-trigger.md` § Session guardrails; `docs/governance/guild-roster.json` session_denials
   location: docs/reference/agents-md-on-trigger.md
@@ -758,7 +747,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-review-2026-12-02-3: the bmad:context provenance line carries words the approved block does not
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-agents-md-root-is-cut-under-a-16-kib-cap-plan.md`
   summary: `AGENTS.md`'s bmad:context provenance line adds ", the operator's approval under ruling D82" to the approved block.md's "(scribe Story 43.1 cut)"; everything else inside the markers matches the approved block line for line
   evidence: `AGENTS.md` the provenance line inside the bmad:context markers; the approved `block.md` (Phase 3 side-session notes, scribe-43-1-drafts)
   location: AGENTS.md
@@ -770,7 +759,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-review-2026-12-02-4: some dropped SKF gotchas survive only in older skill versions
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-agents-md-root-is-cut-under-a-16-kib-cap-plan.md`
   summary: the SKF house style (two gotchas a skill, D32) dropped about 36 of 58 prior gotcha items from the root; most still live in each active SKILL.md, but some (doctor "monitor requires --fleet", herald "deck exports needs --json", steward "MCP runs 3 read-only targets") survive only in older version directories' context-snippet.md
   evidence: the review's per-item script (scratch); `.claude/skills/pyforge-*/active/pyforge-*/SKILL.md`
   location: .claude/skills/pyforge-doctor/active/pyforge-doctor/SKILL.md; .claude/skills/pyforge-herald/active/pyforge-herald/SKILL.md; .claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md
@@ -782,7 +771,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-43-review-2026-12-02-5: harness_projection.py --write exits 1 after it removes a retired link
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-curated-skills-reach-every-harness-through-o-plan.md`
   summary: `check()` judges a retired link from git's index even when `require_tracked` is false, so `--write` prints drift and exits 1 after a successful removal, though its docstring says post-write reminders are not drift
   evidence: review reproduction in scratch (write rc 1); `scripts/harness_projection.py` `check`
   location: scripts/harness_projection.py
@@ -794,7 +783,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-7: Marshal's projection of skills into a loop home (spec-pyforge-marshal:CAP-6) takes `.claude/skills`, which since steward Story 164.9 holds only links, as its canonical skill tree; it is marshal's to re-point onto `.agents/skills`, and each loop home's `marshal adapters sync` is an operator act this Story did not run.
 
-- source_spec: `planning-artifacts/specs/spec-44-7-the-curated-skills-name-skills-the-v7-install-holds.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-curated-skill-links-retire-and-the-parity-gu-plan.md`
   summary: Marshal's projection of skills into a loop home (spec-pyforge-marshal:CAP-6) takes `.claude/skills`, which since steward Story 164.9 holds only links, as its canonical skill tree; it is marshal's to re-point onto `.agents/skills`, and each loop home's `marshal adapters sync` is an operator act this Story did not run.
   evidence: 2026-12-12. Story 44.7's And names both as out of this Story: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py` `run_adapters_sync` projects skills into a loop home's tree, and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py` line 70 reads `CANONICAL_SKILL_TREE_REL = ".claude/skills"` (read by the lead session on 2026-12-12, after the review). Closes when marshal's projection reads the one real tree and the operator has re-synced each loop home.
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:874
@@ -806,7 +795,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-7-2: Steward's trigger map still declares `.agents/skills/**` and `.claude/skills/*/SKILL.md` as reads of `test_harness_projection.py`, which since this Story reads only the invariants card, the Cursor rule and the script.
 
-- source_spec: `planning-artifacts/specs/spec-44-7-the-curated-skills-name-skills-the-v7-install-holds.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-curated-skill-links-retire-and-the-parity-gu-plan.md`
   summary: Steward's trigger map still declares `.agents/skills/**` and `.claude/skills/*/SKILL.md` as reads of `test_harness_projection.py`, which since this Story reads only the invariants card, the Cursor rule and the script.
   evidence: 2026-12-12. `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` declares the five paths for the module; the test passes either way (67 passed on `472fdae4db`), so the declaration overstates the reads and hides nothing. It is steward's file, outside this Story's Surface. Closes when the row names only the card, the rule and the script.
   location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1898
@@ -818,7 +807,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-8: The kept list's bound is 90 rows while the list holds 19, so the list can grow more than fourfold before `test_the_kept_list_stays_within_its_bound` fails; the bound should follow the list down as Story 44.9 archives the kept rows.
 
-- source_spec: `planning-artifacts/specs/spec-44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-a-meta-test-holds-team-memory-to-the-retired-nam-plan.md`
   summary: The kept list's bound is 90 rows while the list holds 19, so the list can grow more than fourfold before `test_the_kept_list_stays_within_its_bound` fails; the bound should follow the list down as Story 44.9 archives the kept rows.
   evidence: 2026-12-12, the separate review of Story 44.8. `KEPT_ROW_LIMIT = 90` is the union the Story counted on 2026-12-07 over whole records; the test's own reading finds 19 files, and the data file holds 19 kept rows. Closes when the bound is what the kept list holds after Story 44.9.
   location: src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:44
@@ -830,7 +819,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-8-2: `hits` returns nothing for a memory folder that holds no hub and no record, so once the kept list is empty a wrong path would pass the live-tree test with no text judged; a floor on the hubs and records read closes it.
 
-- source_spec: `planning-artifacts/specs/spec-44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-a-meta-test-holds-team-memory-to-the-retired-nam-plan.md`
   summary: `hits` returns nothing for a memory folder that holds no hub and no record, so once the kept list is empty a wrong path would pass the live-tree test with no text judged; a floor on the hubs and records read closes it.
   evidence: 2026-12-12, the separate review of Story 44.8. `hits` globs `hubs/*.md` and each capture type's folder and adds nothing for a folder that is not there. The pass is not vacuous today: each of the 19 kept rows is a finding when its file is missing or no longer carries its name (`retired_name_findings`). Closes when the live-tree test asserts a floor on what it read, which Story 44.9 needs once it empties the kept list.
   location: src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:105
@@ -840,21 +829,9 @@ sibling ledgers and the detector both use.
   status: resolved
   resolution: 2026-12-19 — obsolete: the live test asserts a floor on what it read; `HUB_FLOOR` is 10 and `RECORD_FLOOR` is 200 (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:50-51) and the live test adds `read_floor_findings` to its findings (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:212)
 
-### DW-scribe-44-3: Steward's adoption register still feeds v6 and retired names into the estate catalog: the bmad-method hazards cell names the v6 manifest, and the routing table names bmod-tea and skills neither the lock nor the tree holds.
-
-- source_spec: `planning-artifacts/specs/spec-44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records.md`
-  summary: Steward's adoption register still feeds v6 and retired names into the estate catalog: the bmad-method hazards cell names the v6 manifest, and the routing table names bmod-tea and skills neither the lock nor the tree holds.
-  evidence: 2026-12-12, scribe Story 44.3 build. The catalog quotes register cells as they read (AD-2). In `docs/reference/bmad-estate-llms-full.md` § 4 the bmad-method row's hazards cell reads "pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml`" (adoption-register.md:15, which also gives bmad-method as 6.12.0 against the 7.2.1 pins), and the routing rows quote `bmod-tea` as a routed skill (:36), the five builder skills (:37), `mc-*` (15) (:38) and `bmad-cis-*` (10) (:44), none of which `skills-lock.json` or `.agents/skills/` holds. The Story's Then says no rendered line names `manifest.yaml`, a `bmod-*` folder as a skill, or a skill neither the lock nor the tree holds; every line the generator writes itself meets it, these quoted cells do not. The register is steward's companion, and no Story was found that repairs these cells (steward Story 164.6, done, had the register on its Surface). The lead session decided on 2026-12-12 that CAP-32's clause and the Story's Then judge the lines the generator itself writes, with a register cell quoted as it reads; the register's rows still need their upkeep. Closes when rows 15, 36, 37, 38 and 44 of the register read as the v7 estate is, with steward's `test_adoption_register.py` restated in the same change (it asserts that a `bmad-cis-*` row exists in § 2).
-  location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md:15
-  origin: spec-deferred 9be627401296 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — the register moved and its cells still read as the row says: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md:15 still names `_bmad/_config/manifest.yaml` and rows :36, :37, :38 and :44 still quote `bmod-tea`, the five builder skills, `mc-*` and `bmad-cis-*`; the file is steward's, under the rewrite's tree, so it waits for steward's rewrite lane and for a restated test_adoption_register.py (another station's code)
-
 ### DW-scribe-44-3-2: The page's count of a module's skills counts every name the record lists, also one the tree does not hold, where v7's own reader counts the names present.
 
-- source_spec: `planning-artifacts/specs/spec-44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-estate-catalog-reads-the-skills-lock-the-mod-plan.md`
   summary: The page's count of a module's skills counts every name the record lists, also one the tree does not hold, where v7's own reader counts the names present.
   evidence: 2026-12-12, the separate review of Story 44.3, planted on a scratch clone: `bmad-ghost` added to the `skills` list of `bmod-method` makes § 1 read 14 and § 2 read 13. Line 954 takes `len(module.members)`; upstream filters to the names present (`.agents/skills/bmad/scripts/setup.py` line 1583). No record of the real tree lists an absent name. Closes when the count is of the names the tree holds, with that planted case as a test.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py:954
@@ -866,7 +843,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-3-3: Three edges of reading a module record differ from v7's own reader: a byte-order mark is refused, a record file git ignores inside a listed folder is still read, and two codes that differ only by case are two modules.
 
-- source_spec: `planning-artifacts/specs/spec-44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-estate-catalog-reads-the-skills-lock-the-mod-plan.md`
   summary: Three edges of reading a module record differ from v7's own reader: a byte-order mark is refused, a record file git ignores inside a listed folder is still read, and two codes that differ only by case are two modules.
   evidence: 2026-12-12, the separate review of Story 44.3, each planted on a scratch clone. A record is read as plain UTF-8 (line 456) where upstream reads `utf-8-sig`: a mark on `bmod-method/bmod.toml` gives exit 2, "not valid TOML" (it fails closed). A `bmod.toml` that git ignores inside a git-listed folder gives exit 0 and the same page, so "git-listed" is true of the folder and not of the record file. Upstream refuses two module codes that differ only by case (`setup.py` line 1753); the catalog renders two modules. None occurs on the real tree. Closes when each edge reads as upstream's does or is refused by name, with a test.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py:456
@@ -878,7 +855,7 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-3-4: The guard that keeps a skill outside a module out of the phase table is held by no test.
 
-- source_spec: `planning-artifacts/specs/spec-44-3-the-estate-catalog-reads-the-skills-lock-and-the-module-records.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-estate-catalog-reads-the-skills-lock-the-mod-plan.md`
   summary: The guard that keeps a skill outside a module out of the phase table is held by no test.
   evidence: 2026-12-12, the separate review of Story 44.3: with `skill.kind != KIND_MODULE` removed from `read_help` (line 585) all 55 cases of the catalog's test file pass. No clause of the Then binds it and no record of the real tree is affected. Closes when a case fails with the guard removed.
   location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py:585
@@ -913,15 +890,14 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-10-2: The record that BMAD v7 is not installed stays live beside the new record that it is, until the operator answers OQ-CAP-38-1; its hub line and the new one stand two lines apart
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-bmad-v7-snapshot-and-its-pointers-say-v7-is-plan.md`
-  summary: The record that BMAD v7 is not installed stays live beside the new record that it is, until the operator answers OQ-CAP-38-1; its hub line and the new one stand two lines apart
-  evidence: 2026-12-12, the separate review of Story 44.10. `.claude/memory/hubs/skills-tooling.md` line 22 links `bmad-v7-is-not-installed-here-before-any-work-that-names-v7` and line 27 links the new `bmad-v7-is-installed-here-before-work-that-names-a-bmad-skil`; the scribe CLI has no verb that archives a record. Owner: the operator. On the operator's yes, the record moves to `archive/.claude/memory/reference/` and line 22 goes.
-  location: .claude/memory/hubs/skills-tooling.md:22
-  origin: spec-deferred 227db9f8bef2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-18 — already fixed by scribe Story 44.9 (done): the record that BMAD v7 is not installed is archived (archive/.claude/memory/reference/bmad-v7-is-not-installed-here-before-any-work-that-names-v7.md:1) and its hub line is gone, so `.claude/memory/hubs/skills-tooling.md:25` names only the record that v7 is installed.
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-bmad-v7-snapshot-and-its-pointers-say-v7-is-plan.md`
+  summary: The record that BMAD v7 is not installed stays live beside the new record that it is, until the operator
+  answers OQ-CAP-38-1; its hub line and the new one stand two lines apart evidence: 2026-12-12, the separate review of
+  Story 44.10. `.claude/memory/hubs/skills-tooling.md` line 22 links
+  `bmad-v7-is-not-installed-here-before-any-work-that-names-v7` and line 27 links the new
+  `bmad-v7-is-installed-here-before-work-that-names-a-bmad-skil`; the scribe CLI has no verb that archives a record.
+  Owner: the operator.
 
 ### DW-scribe-44-12: `pyforge.core.ticket_tree` reads each story file and plan strictly (`read_text(encoding="utf-8-sig")`), so an invalid byte raises a bare `UnicodeDecodeError` that names no file, and it reads an initiative whole, so one bad file fails `read_statuses` for every ticket of that initiative. The compile now degrades that initiative's ticket index and in-flight plans to one warning naming the file; a finer cost, only the bad file's own ticket, needs the reader to raise `TicketTreeError` naming the file... [truncated, 541 chars total]
 
@@ -971,18 +947,6 @@ sibling ledgers and the detector both use.
   status: open
   verified: 2026-12-19 — still-open — the fix is written and tested (the head line cuts the title at 120 characters, patch kept in the lane's scratch folder) but `pixi run --frozen -e pyforge-guild pyforge steward preflight prove-rows --per-hunk` exits 1 on any fix in compile.py while Story 45.4's commit, which changed the hunks at src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:613 and :618, is in the window as an unpinned preparatory hunk; the line stays as it reads at src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:1367 until that commit is on origin/main, when the patch applies as it is
 
-### DW-scribe-44-1: `docs/how-to/schedule-the-scribe-nightly-compile.md` (lines 42 to 47) says the compile reads retros and in-flight story specs, the v6 surfaces; it should name the ticket tree as the compile's module docstring now does. It lists no compile source, so `docs-currency` does not red it.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md`
-  summary: `docs/how-to/schedule-the-scribe-nightly-compile.md` (lines 42 to 47) says the compile reads retros and in-flight story specs, the v6 surfaces; it should name the ticket tree as the compile's module docstring now does. It lists no compile source, so `docs-currency` does not red it.
-  evidence: 2026-12-12, read on `13de5b8393`: the page's text points at "the later additions the `compile.py` module docstring lists", whose lines 6 to 12 this Story rewrote. Outside this Story's Surface.
-  location: docs/how-to/schedule-the-scribe-nightly-compile.md:44
-  origin: spec-deferred bdfb4e26e203 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — corrected: the page's list of what the compile reads now names the planning store read as the BMAD v7 ticket tree (open initiative tickets and their capability sections, in-flight plans, epic retrospectives and planning pointers), as the module docstring does (docs/how-to/schedule-the-scribe-nightly-compile.md:46, src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:11)
-
 ### DW-scribe-44-1-2: `docs/reference/agent-memory-lifecycle.md` (line 48) says `scribe graph compile` rebuilds the graph from "the Spec memlogs, git history, retros and CHANGELOGs"; it should say the compile reads the planning store as the ticket tree. It lists `compile.py` and `cli.py` under `sources:` with `verified: 2026-12-12`, so `docs-currency` does not red it today.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md`
@@ -1019,29 +983,14 @@ sibling ledgers and the detector both use.
   status: resolved
   resolution: 2026-12-19 — obsolete: the ticket index is no longer cut at the pointer bound; past it the index is the numbered parts of one pointer, each within the bound and each cited at the index, so every entry title reaches the compiled graph (src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:1341 and :1384; scribe Story 44.12), held by `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py::test_the_ids_of_a_large_index_are_the_plain_id_then_three_digit_parts_in_the_stores_order`
 
-### DW-scribe-44-1-5: The compile reads a ticket index under `except (tomllib.TOMLDecodeError, ticket_tree.TicketTreeError)` (`compile.py` lines 1283 and 1284), which misses the `UnicodeDecodeError` that `read_statuses` raises on a file with an invalid UTF-8 byte, so one such file crashes the whole compile. The v6 compile read with `errors="replace"`.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md`
-  summary: The compile reads a ticket index under `except (tomllib.TOMLDecodeError, ticket_tree.TicketTreeError)` (`compile.py` lines 1283 and 1284), which misses the `UnicodeDecodeError` that `read_statuses` raises on a file with an invalid UTF-8 byte, so one such file crashes the whole compile. The v6 compile read with `errors="replace"`.
-  evidence: 2026-12-12, the separate review of Story 44.1. Owner: scribe Story 44.12, which turns a file the compile cannot read into a warning that names it and lets the compile finish with the other nodes.
-  location: src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:1284
-  origin: spec-deferred 45383180bf29 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: the compile reads the ticket index under `except (tomllib.TOMLDecodeError, UnicodeDecodeError, OSError)` and the ticket rows under `except (ticket_tree.TicketTreeError, UnicodeDecodeError, OSError)`, each a warning that names the file and lets the compile finish (src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py:1355 and :495; scribe Story 44.12), held by `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py::test_a_story_file_or_plan_that_cannot_be_read_costs_a_warning_naming_it_and_the_compile_exits_0`
-
 ### DW-scribe-44-1-6: `tests/meta/test_no_store_path_literals.py` scans each line for the three names (`NAMES`, line 23; the scan, line 54), so a literal split across two strings passes, and scribe's `README.md` and `ops/` folder are not scanned. The AST check of `recall.py` in `test_recall.py` has the same gap for a concatenated `"_bmad-output/" + "projects/"`.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md`
-  summary: `tests/meta/test_no_store_path_literals.py` scans each line for the three names (`NAMES`, line 23; the scan, line 54), so a literal split across two strings passes, and scribe's `README.md` and `ops/` folder are not scanned. The AST check of `recall.py` in `test_recall.py` has the same gap for a concatenated `"_bmad-output/" + "projects/"`.
-  evidence: 2026-12-12, the separate review of Story 44.1. No owner Story is named by the review or by the lead session.
-  location: src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py:54
-  origin: spec-deferred 7b0262b4b7af — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — pinned: the package scan now reads the package's README.md and `ops/` folder as well as `src/` and `tests/` (src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py:25-26) and finds a name that a Python source splits across strings, by the line that starts the split (`split_name_lines`, src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py:76), as `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py::test_a_planted_name_in_the_readme_or_the_ops_folder_is_named` and `src/shared/packages/pyforge-scribe/tests/meta/test_no_store_path_literals.py::test_a_name_split_across_two_strings_is_named_by_the_line_that_starts_it` plant them, each failing when its reading is removed (three planted mutants, exit 1); the AST check of recall.py folds a sum of constants too (src/shared/packages/pyforge-scribe/tests/unit/test_recall.py:835), and `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py::test_the_v6_constant_check_names_the_line_of_a_planted_constant` plants a sum of two and of three, which failed before (exit 1)
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-compile-reads-the-planning-store-as-the-tick-plan.md`
+  summary: `tests/meta/test_no_store_path_literals.py` scans each line for the three names (`NAMES`, line 23; the
+  scan, line 54), so a literal split across two strings passes, and scribe's `README.md` and `ops/` folder are not
+  scanned. The AST check of `recall.py` in `test_recall.py` has the same gap for a concatenated `"_bmad-output/" +
+  "projects/"`. evidence: 2026-12-12, the separate review of Story 44.1.
 
 ### DW-scribe-44-4: The memlog test carries its own reading of a container ticket's requirement and invariant sections (`ticket_lines`), a near copy of `section_lines` in v7's ticket script, because that script is a `uv` script that needs PyYAML and `pyforge.core` holds no reader of a container's lines; the two can drift (a fence whose info string holds a backtick is one case they read differently).
 
@@ -1078,30 +1027,6 @@ sibling ledgers and the detector both use.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-19 — obsolete: none of the five pages links the chain standard at its old place; docs/how-to/one-chain-station-ops.md:3 names the moved standard, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`, and `node docs-site/scripts/validate-doc-links.js` exits 0 (all links valid, read 2026-12-19)
-
-### DW-scribe-44-6-2: `governance-currency` still reds four references of `_bmad-output/EXEMPLAR-STANDARD.md` (marshal's, Story 32.1's Surface): a Spec folder under `docs/governance/` the fold removed and three v6 planning skills v7 removed.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-on-trigger-and-notes-pages-and-the-harness-r-plan.md`
-  summary: `governance-currency` still reds four references of `_bmad-output/EXEMPLAR-STANDARD.md` (marshal's, Story 32.1's Surface): a Spec folder under `docs/governance/` the fold removed and three v6 planning skills v7 removed.
-  evidence: 2026-12-16, the build of Story 44.6. `python scripts/governance_currency_check.py` names `_bmad-output/EXEMPLAR-STANDARD.md` lines 164 (the charter's v6 Spec folder under `docs/`), 170 (`bmad-prd`), 171 and 390 (`bmad-architecture`). No Story of the move names the file; the full check exits 1 on it, on five lines of `AGENTS.md` (Story 44.5's) and on marshal's moved `SYNC-RUNBOOK.md` (marshal Story 139.15's).
-  location: _bmad-output/EXEMPLAR-STANDARD.md:164
-  origin: spec-deferred e48c39176deb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: `python scripts/governance_currency_check.py` exits 0 (every skill, script and path named in 14 governed documents resolves, read 2026-12-19), and _bmad-output/EXEMPLAR-STANDARD.md:164 now reads the charter Spec as folded into the guild
-
-### DW-scribe-44-6-3: `AGENTS.md` still states the v6 chain in the lines the on-trigger page now leads (Specs, `epics.md`, the sprint-ledger sync and the v6 tiers), and the text handed for line 140 would red the Read-on-trigger parity test
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-on-trigger-and-notes-pages-and-the-harness-r-plan.md`
-  summary: `AGENTS.md` still states the v6 chain in the lines the on-trigger page now leads (Specs, `epics.md`, the sprint-ledger sync and the v6 tiers), and the text handed for line 140 would red the Read-on-trigger parity test
-  evidence: 2026-12-12, the separate review of Story 44.6. `AGENTS.md` lines 8, 11, 27, 65, 66 and 105 (and, beside them, 114 and 115) state the v6 chain; the text handed for line 140 reds `test_agents_md_points_once_at_the_on_trigger_index` because `_kept_when_cells` (`test_instruction_surface_parity.py` line 1119) reads the merge base's cell. Owner: Story 44.5, which changes the guard with the text.
-  location: AGENTS.md:8
-  origin: spec-deferred b6633c7a9de7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: AGENTS.md no longer states the v6 chain in the lines the row names; AGENTS.md:5 opens the Dream-first workflow and AGENTS.md:12 states the v7 form of the project rule, and the file names no `epics.md`, sprint ledger sync or planning-artifacts tier (read 2026-12-19); the text handed for line 140 is moot, `_kept_when_cells` (src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py:1139) reading the merge base's cell as before
 
 ### DW-scribe-44-6-4: A bare `CAP-17` stays in a line of the on-trigger page, which the parity guard does not judge (a bare id is not read)
 
@@ -1151,18 +1076,6 @@ sibling ledgers and the detector both use.
   status: resolved
   resolution: 2026-12-19 — pinned: `pitfall_stray_lines` (src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py:1282) holds the `## Known pitfalls` body to headings, bullets and their wrapped lines, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py::test_the_on_trigger_known_pitfalls_hold_only_headings_and_bullets` judges the live page and `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py::test_pitfall_stray_line_guard_names_each_break` plants a stray line before a heading, after a bullet and as a paragraph; a mutant guard that finds nothing fails three of its cases (exit 1)
 
-### DW-scribe-44-5: Two of marshal's seed templates still name `bmad-spec`, which v7 removed, so the Story's one grep of the retired names over the root's three sections and the three templates finds three lines, all in the templates.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-root-contract-claude-md-and-the-invariants-c-plan.md`
-  summary: Two of marshal's seed templates still name `bmad-spec`, which v7 removed, so the Story's one grep of the retired names over the root's three sections and the three templates finds three lines, all in the templates.
-  evidence: 2026-12-16, the build of scribe Story 44.5. The grep names `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/dream-first-workflow.md.j2` lines 3 and 10 and `portability-contract.md.j2` line 5; `tiers.md.j2` and the root's three sections name none. The templates are marshal's (Story 139.17 moved them and reads `done`); no `bmad-spec` folder sits under `.agents/skills/`. Closes when the templates name the initiative ticket written through `bmad-agent-po` instead. The separate review named Story 139.17's follow-up or the lead session as the owner.
-  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/dream-first-workflow.md.j2:3
-  origin: spec-deferred 6d34977d5b27 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — marshal's seed templates still name `bmad-spec`: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/dream-first-workflow.md.j2:3 and :10 and src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/portability-contract.md.j2:5; they are another station's code, so the fix is in the shared-file proposals, not in this lane
-
 ### DW-scribe-44-5-2: The block's Policy line and the card's item 11 still forbid flipping "a ledger `blocked` key"; in v7 the sprint ledger is gone and `blocked` is a plan's `status`, so the clause names a key no file holds.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-root-contract-claude-md-and-the-invariants-c-plan.md`
@@ -1198,18 +1111,6 @@ sibling ledgers and the detector both use.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
   verified: 2026-12-19 — still-open — _bmad/skf/config.yaml:27 still sets `snippet_skill_root_override: .claude/skills/`, so the managed section still names `.claude/skills/pyforge-scribe/`; the file is steward's and `_bmad/**` is a shared file this lane may not edit (in the proposals); each station's skill is exported again after it changes
-
-### DW-scribe-44-11-2: Scribe's group of the `v6_planning_path_baseline.toml` is not empty after this Story: 50 rows remain without a reason, each a file of another Story's.
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-scribe-skill-and-persona-are-rebuilt-on-the-plan.md`
-  summary: Scribe's group of the `v6_planning_path_baseline.toml` is not empty after this Story: 50 rows remain without a reason, each a file of another Story's.
-  evidence: 2026-12-17. After this Story the group holds 50 rows with no reason (the 44.9 team-memory records and hubs, the two `docs/reference` pages, `AGENTS.md`'s SKF block and one line of the bmad:context block, `pixi.toml:13`, the compact-observed fixture, and `test_compile.py`, `test_recall.py` and `test_spec_not_behind_memlog.py`, which plant a v6 store path) and 24 rows with a written reason. The Story's And asks for the group empty but for the parity module's row; that holds only for the rows this Story's surface owns (the persona, the brief and the nine re-pointed tests, all removed).
-  location: scripts/v6_planning_path_baseline.toml:393
-  origin: spec-deferred c40d9f90ab85 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: the row's premise, 50 rows of scribe's group with no reason, no longer holds; the group is 49 rows and each carries a written reason (scripts/v6_planning_path_baseline.toml:350-400, read 2026-12-19: Skill Forge output, a statement about history, or held until marshal's feed retires)
 
 ### DW-scribe-44-11-3: One generated phrase of the rebuilt skill's Overview is stale.
 
@@ -1249,39 +1150,48 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-44-9: Twenty team-memory records outside Story 44.9's literal list name a retired artifact in their rule paragraph or *How to apply* and are classed only provisionally; none is edited
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
-  summary: Twenty team-memory records outside Story 44.9's literal list name a retired artifact in their rule paragraph or *How to apply* and are classed only provisionally; none is edited
-  evidence: 2026-12-17, Story 44.9's phase 1 table, tier C of the lead's `classes.md` for Story 44.9 (a wave-2 work file, outside the repository) (12 re-point in place, 2 archive held for the Tier-3 feed, 6 keep text), found by `scripts/v6_planning_path_check.py` and by the closed list; the lead session's decision of 2026-12-17 ruled tiers A and B only. Each stays in the scribe lane of `scripts/v6_planning_path_baseline.toml` with the reason 'waits on the follow-up Story'. A reading of the table's two memlog rows (`a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat`, `agents-record-memlog-entries-as-their-own`) is due first: `docs/reference/agents-md-on-trigger.md:461` shows `scripts/memlog.py append --workspace` is still the v7 route, so the table's 'memlog.py retires' reading for them was wrong and they may need no edit. Named follow-up Story, not minted here: 'the tier C team-memory rules that name a retired artifact are re-pointed, held or archived' (scribe, after 44.9).
-  location: .claude/memory/feedback/parallel-mint-agents-brief.md:8
-  origin: spec-deferred 2be27657fb7f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — the twenty records are team memory under `.claude/memory/` (for instance .claude/memory/feedback/parallel-mint-agents-brief.md:8), a shared path this lane may not edit, and each stays in scribe's lane of scripts/v6_planning_path_baseline.toml:350-400 with a written reason; the named follow-up Story (the tier C records re-pointed, held or archived) is not minted
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
+  summary: Twenty team-memory records outside Story 44.9's literal list name a retired artifact in their rule
+  paragraph or *How to apply* and are classed only provisionally; none is edited evidence: 2026-12-17, Story 44.9's
+  phase 1 table, tier C of the lead's `classes.md` for Story 44.9 (a wave-2 work file, outside the repository) (12
+  re-point in place, 2 archive held for the Tier-3 feed, 6 keep text), found by `scripts/canonical_names_check.py` and
+  by the closed list; the lead session's decision of 2026-12-17 ruled tiers A and B only. A reading of the table's two
+  memlog rows (`a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat`,
+  `agents-record-memlog-entries-as-their-own`) is due first: `docs/reference/agents-md-on-trigger.md:461` shows
+  `scripts/memlog.py append --workspace` is still the v7 route, so the table's 'memlog.py retires' reading for them
+  was wrong and they may need no edit.
 
 ### DW-scribe-44-9-2: Four team-memory records that govern the Tier-3 feed or the loop home stay as written until marshal retires the feed
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
-  summary: Four team-memory records that govern the Tier-3 feed or the loop home stay as written until marshal retires the feed
-  evidence: 2026-12-17, the lead session's decision and Story 44.9's Phase 2 reads. `copy-tier-3-feeds-between-worktree-and-primary-by-exact-key` and `keep-chain-keys-out-of-the-feed-until-the-chain-merges` (kept-list rows, class 3 for now) and, outside the kept list, `flip-the-story-to-done-before-asking-to-merge` and `feed-reports-intent-run-reports-fact`, because the task `sprint-ledger-sync` (`pixi.toml:1918`) and `scripts/promote_sprint_status.py` still exist at this tip and the feed retires with marshal Stories 139.24 (a bmad-loop release that adds a ticket mode) and 139.26. The loop-home record `a-loop-home-needs-the-top-level-bmad-output-implementation-a` is held too: its reason names the removed `_bmad/bmm/config.yaml`, and `marshal init` still writes the link (`cli/init.py`), so what a v7 loop reads there is marshal 139.24's to settle (Phase 2 read, class changed from re-point to held). Each is archived or reworded when those Stories land; the two kept-list rows then go and `KEPT_ROW_LIMIT` falls with them.
-  location: .claude/memory/feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md:8
-  origin: spec-deferred 8211ae9f8a73 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — the Tier-3 feed has not retired: the task `sprint-ledger-sync` is still at pixi.toml:1914 and scripts/promote_sprint_status.py still exists, so the four records stay as written (.claude/memory/feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md:8) until marshal Stories 139.24 and 139.26 land; `.claude/**` is a shared path this lane may not edit
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
+  summary: Four team-memory records that govern the Tier-3 feed or the loop home stay as written until marshal retires
+  the feed evidence: 2026-12-17, the lead session's decision and Story 44.9's Phase 2 reads.
+  `copy-tier-3-feeds-between-worktree-and-primary-by-exact-key` and
+  `keep-chain-keys-out-of-the-feed-until-the-chain-merges` (kept-list rows, class 3 for now) and, outside the kept
+  list, `flip-the-story-to-done-before-asking-to-merge` and `feed-reports-intent-run-reports-fact`, because the task
+  `sprint-ledger-sync` (`pixi.toml:1918`) and `scripts/promote_sprint_status.py` still exist at this tip and the feed
+  retires with marshal Stories 139.24 (a bmad-loop release that adds a ticket mode) and 139.26. Each is archived or
+  reworded when those Stories land; the two kept-list rows then go and `KEPT_ROW_LIMIT` falls with them. location:
+  .claude/memory/feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md:8 origin: spec-deferred
+  8211ae9f8a73 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6) severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py status: open verified:
+  2026-12-19 — still-open — the Tier-3 feed has not retired: the task `sprint-ledger-sync` is still at pixi.toml:1914
+  and scripts/promote_sprint_status.py still exists, so the four records stay as written
+  (.claude/memory/feedback/copy-tier-3-feeds-between-worktree-and-primary-by-exact-key.md:8) until marshal Stories
+  139.24 and 139.26 land; `.claude/**` is a shared path this lane may not edit
 
 ### DW-scribe-44-9-3: The record `spec-md-renders-need-operator-approval-in-session` was archived on one observation, a render of two status tags into a ticket's requirement line that met no refusal; a write to a ticket's requirement lines under the permission classifier was not measured, so the rule may need recapturing for tickets.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
-  summary: The record `spec-md-renders-need-operator-approval-in-session` was archived on one observation, a render of two status tags into a ticket's requirement line that met no refusal; a write to a ticket's requirement lines under the permission classifier was not measured, so the rule may need recapturing for tickets.
-  evidence: 2026-12-17, the separate review of Story 44.9 (its fifth deferral, a watch); the owner is scribe. The observation is the close of steward Story 164.16 (`initiative-pyforge-steward.md`, STEWRD-CAP-151's two tags); the v7 gate on those lines is `.claude/hooks/pre-shell.py` (a decision entry in the memlog first) and the policy of `AGENTS.md`. If a classifier refusal shows up, the rule is recaptured for tickets.
-  location: archive/.claude/memory/feedback/spec-md-renders-need-operator-approval-in-session.md:8
-  origin: spec-deferred 4e7fb9e9f4fa — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — a watch with nothing seen: no classifier refusal of a write to a ticket's requirement lines has shown up in this lane's Stories (read 2026-12-19), so the archived record (archive/.claude/memory/feedback/spec-md-renders-need-operator-approval-in-session.md:8) is not recaptured; the archive and `.claude/**` are not this lane's to edit, and the row closes when a refusal is observed and recaptured, or the operator drops the watch
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-team-memory-rules-that-name-a-retired-artifa-plan.md`
+  summary: The record `spec-md-renders-need-operator-approval-in-session` was archived on one observation, a render of
+  two status tags into a ticket's requirement line that met no refusal; a write to a ticket's requirement lines under
+  the permission classifier was not measured, so the rule may need recapturing for tickets. evidence: 2026-12-17, the
+  separate review of Story 44.9 (its fifth deferral, a watch); the owner is scribe. The observation is the close of
+  steward Story 164.16 (`initiative-pyforge-steward.md`, STEWRD-CAP-151's two tags); the v7 gate on those lines is
+  `.claude/hooks/pre-shell.py` (a decision entry in the memlog first) and the policy of `AGENTS.md`.
 
 ### DW-scribe-44-9-4: No test holds that each hub line of the team memory equals its record's description; scribe's index test passed with a hub line edited to differ.
 
@@ -1297,13 +1207,21 @@ sibling ledgers and the detector both use.
 
 ### DW-scribe-46-5: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-team-memory-moves-to-a-neutral-home-plan.md`
-  summary: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except: dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
-  evidence: 2026-12-24, the second closure check of Epic 46 and the lead's search after it: `git grep -l '.claude/memory' -- . ':!archive'`. The standing text the check named was corrected on that date (the scribe and charter Dreams, scribe's PRD and architecture spine, MARSHL-CAP-49 and one marshal invariant). The last closure check of the epic, on the same date, found undated text in the PRD's addendum and the product brief, which was then corrected, and history the summary does not name: the `archive-v6/` folders, the compiled skill's folders `0.1.0` to `0.1.3`, one record under `.bmad-loop/operator/`, a dated note in `scripts/seed_claude_consent.py`, a comment in `scripts/spec_surface_allowlist.txt`, boundary lines of done epics, the deck source `presentations/pyforge-scribe/src/slides/fragments/06-what-scribe-owns.html`, the evidence of doctor Story 30.4, scribe's `specs/43-1-agents-md-draft.txt` and one steward plan at `built` (the live run per installed harness). What is left describes its own day. The success sentence (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187`) excepts an archive, a dated Dream entry, a memlog, a plan at done and a dated deck, and no other record. Closes when the operator accepts these as records or the sentence names them.
-  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187
-  origin: spec-deferred 78342e0715e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-rule-an-agent-learns-reaches-every-harness/tickets/story-team-memory-moves-to-a-neutral-home-plan.md`
+  summary: The old memory path `.claude/memory/` stays in text that SCRIBE-CAP-43's success sentence does not except:
+  dated sections of the PRD and architecture documents, dated research, retrospectives, deferred-work ledgers, the
+  descriptions of finished tickets in `tickets.toml` files, and two quotes of the legacy spec in scribe's PRD.
+  evidence: 2026-12-24, the second closure check of Epic 46 and the lead's search after it: `git grep -l
+  '.claude/memory' -- . ':!archive'`. The standing text the check named was corrected on that date (the scribe and
+  charter Dreams, scribe's PRD and architecture spine, MARSHL-CAP-49 and one marshal invariant). What is left
+  describes its own day. The success sentence
+  (`_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187`)
+  excepts an archive, a dated Dream entry, a memlog, a plan at done and a dated deck, and no other record. Closes when
+  the operator accepts these as records or the sentence names them. location:
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md:187
+  origin: spec-deferred 78342e0715e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal
+  Story 25.6) severity: low promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
 
 ### DW-scribe-46-6: A private note with an empty body stops a promotion batch half-written

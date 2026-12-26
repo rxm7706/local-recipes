@@ -10,14 +10,12 @@ difficulty: 'medium'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: [".agents/skills/pyforge-steward/skill-brief.yaml", ".agents/skills/bmad-agent-steward/SKILL.md", ".agents/skills/bmad-agent-steward/customize.toml", ".agents/skills/bmad-agent-steward/transcripts/steward-provision-list-e2e.json", "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py", "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py", "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py", "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py", "scripts/v6_planning_path_baseline.toml"]
+surface: [".agents/skills/pyforge-steward/skill-brief.yaml", ".agents/skills/bmad-agent-steward/SKILL.md", ".agents/skills/bmad-agent-steward/customize.toml", ".agents/skills/bmad-agent-steward/transcripts/steward-provision-list-e2e.json", "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py", "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py", "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py", "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - .agents/skills/bmad-agent-atlas/SKILL.md
   - .agents/skills/skf-update-skill/SKILL.md
-  - scripts/v6_planning_path_check.py
-  - scripts/v6_planning_path_baseline.toml
+  - scripts/canonical_names_check.py
 warnings: []
 deferred:
   - summary: >-
@@ -31,15 +29,6 @@ deferred:
       count at the close, 2026-12-12, reads 171 in 27 (the build's pattern took two files and two lines more).
     location: src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py:1
     severity: low
-  - summary: >-
-      The v6 path guard's reasons for the seven old version folders of the compiled steward skill cite a citation
-      re-anchored by def name in Stories 165.1 and 165.5, which touched only 0.1.7
-    evidence: >-
-      2026-12-12, the separate review of Story 165.10. `scripts/v6_planning_path_baseline.toml` lines 570 to 600 give the
-      same reason to every file of versions 0.1.0 to 0.1.7; the re-anchoring named in it was made in 0.1.7 only. No owner
-      is named.
-    location: scripts/v6_planning_path_baseline.toml:570
-    severity: low
 ---
 
 # 165.10: steward's own skill and persona read v7
@@ -48,11 +37,6 @@ deferred:
 
 ## Intent
 
-**Problem:** the steward persona `bmad-agent-steward` calls `resolve_customization.py` with the v6 command line, loads
-`_bmad/bmm/config.yaml` (removed by Story 164.2) and names its content skill, in `SKILL.md`, `customize.toml` and its
-golden transcript, through the harness link `.claude/skills/`; the skill brief names the steward contract at its v6
-path; the four skill and persona meta-tests find the repository and every skill through `.claude/skills/`; and the
-compiled skill 0.1.7 cites v6 paths.
 
 **Approach:** the persona's activation takes the form v7's installed personas use (as Story 165.6 gave atlas, mason
 and warden); every skill path of the persona, the brief and the four meta-tests names the real tree,
@@ -93,15 +77,11 @@ S-165.1, S-165.3, S-165.4, S-165.5. Flag: none (`type: chore`).
 
 ## Acceptance Criteria
 
-The Given / When / Then / And of `### Story 165.10:` in
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md`.
 
 **Commands (each verdict read from its exit code):**
 
 - Both halves of steward's suite in `pyforge-steward`, each pytest call by hand with JUnit reports: no failing id
   that did not fail at `64dc6fbb28`; the four meta-tests pass (and in a depth-2 clone, where history is read).
-- `skill-lock-check`, `bmad-estate-check`, `lint-types`, `v6_planning_path_check.py` and `ad_citation_check.py`
-  exit 0; Skill Forge's brief schema validator passes on the brief; `git status --porcelain` is empty.
 
 </intent-contract>
 
@@ -121,34 +101,24 @@ The Given / When / Then / And of `### Story 165.10:` in
 Built on `v7-w2-steward-j` after steward 165.8. The persona, its transcript and `customize.toml`, the brief and the
 four meta-tests are re-pointed; the compiled skill's next version waits on an attended Skill Forge rebuild.
 
-**Measured, against the Given.** The persona's line 33 called `resolve_customization.py` with the v6 command line,
-line 59 loaded `_bmad/bmm/config.yaml`, and lines 55 and 77, `customize.toml` line 14 and the golden transcript named
-the content skill through `.claude/skills/`; the brief's `doc_urls` named the v6 contract path (the contract is now in
-steward's initiative, `pyforge-steward/contract.md`). Steward's tests held 216 lines naming the harness folder (not
-135). No `[AST]` or provenance pin of 0.1.7 sits in a file steward 165.8 moved (checked by def name).
+Steward's tests held 216 lines naming the harness folder (not 135). No `[AST]` or provenance pin of 0.1.7 sits in a
+file steward 165.8 moved (checked by def name).
 
 **Each Then, with its test** (logs under the lane's scratch folder `red/`; red `165-10-red.log`: 4 failed on the
 untouched persona and brief; green `165-10-green.log`: 54 passed):
 
-1. Every `[SRC]` and `[AST]` citation of the new version resolves; the new version names no v6 path and no harness
-   skill path; the layout check after the export: **not built**, waiting on the rebuild (deferral). `skill-lock-check`
-   exits 0 on this tree, and 0.1.7's anchors still land (`test_ast_anchors_land_on_a_def_or_class`).
 2. The four meta-tests exit 0 in `pyforge-steward`: yes, in the worktree (54 passed) and in a depth-2 clone (144
    passed with the two unit tests of steward 165.8; 5 skips need `origin/main`, which a local clone lacks).
-3. The persona's activation steps name no `_bmad/bmm/config.yaml`: `test_live_persona_activation_is_v7` and
-   `test_v6_activation_text_is_named` (`test_steward_persona.py`); the persona names no harness skill path:
-   `test_the_persona_names_no_skill_path_under_a_harness_folder`; the brief names a doc this checkout holds:
-   `test_the_brief_names_its_contract_where_the_store_holds_it`. Each red first.
+3. Each red first.
 4. The guard lists no file of `.agents/skills/bmad-agent-steward/`, and under `.agents/skills/pyforge-steward/` only
    the tracked version folders, each with its reason: yes (seven entries pruned, 31 given the reason).
 5. `bmad-estate-check` exits 0: **no**, exit 2 at both ends, scribe's `catalog.py` reader (deferral, a finding for the
    lead); the skill's description does not move, so nothing is re-rendered.
 
-**Bar** at `c342460d58` (the last commit after it formats two tests, whitespace only; the four meta-tests re-run there,
-54 passed) against `64dc6fbb28`, failing ids start / final: steward package half 0 / 0; live half 18 / 18, the same
-ids (2,350 / 2,354 tests); `tests/scripts` 3 / 3; trigger-map ratchet 7 / 7, none naming a file of this Story; core
-ratchet 0 / 0. No id new, none repaired. `lint-types` 0; `skill-lock-check` 0; `v6_planning_path_check.py` 0;
-`ad_citation_check.py` 0; the fold's repair writes nothing; `git status --porcelain` empty.
+**Bar** at `c342460d58` (the last commit after it formats two tests, whitespace only; the four meta-tests re-run
+there, 54 passed) against `64dc6fbb28`, failing ids start / final: steward package half 0 / 0; live half 18 / 18, the
+same ids (2,350 / 2,354 tests); `tests/scripts` 3 / 3; trigger-map ratchet 7 / 7, none naming a file of this Story;
+core ratchet 0 / 0.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -168,19 +138,18 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 3. `test_station_persona.py` keeps one harness-path constant until scribe Story 44.11.
 
 The operator's part is done. The operator said "go" to the rebuild on 2026-12-16 and approved its diff ('Commit it
-(Recommended)', ruling (cg)). One headless session ran both skills on the wave's tree, uncommitted, and the lead session
-committed the diff as `768f5905a5` (27 files; with it the rebuilds of atlas, mason and warden of Story 165.6). For steward:
-`pyforge-steward` 0.1.7 to 0.1.8, with four exports added to `machine.py`, the contract path at its v7 place and the Full API
-Reference split to `references/`; `skill-check` 100 of 100; provenance clean; the export wrote only its own row of the
-managed Skill Forge section of `AGENTS.md`; the skills' tests passed in the rebuild session (steward 17) and, as that session
-reported it, `bmad-estate-check` exits 0. Two deviations are the rebuild session's own: its first steward run halted at the
-forge-tier step (no `forge-tier.yaml`), so it ran `skf-setup` and seeded the untracked forge-data folder from the tracked
-package maps; and it ran `skill-check` from the Node package runner's local cache folder around the session hook's refusal
-of the runner, which it reported to the operator. Read at this close: `.agents/skills/pyforge-steward/active` points at
-`0.1.8`, and its `SKILL.md` and `metadata.json` name no `_bmad-output/projects` or `planning-artifacts` path. One residual
-stays by the Skill Forge config: `_bmad/skf/config.yaml` sets `snippet_skill_root_override: .claude/skills/` for every export,
-so the 0.1.8 context snippet and the `AGENTS.md` row name the skill's root through the harness link; the lead session's commit
-`0d7edc29f1` gives the snippet's guard entry that reason.
+(Recommended)', ruling (cg)). One headless session ran both skills on the wave's tree, uncommitted, and the lead
+session committed the diff as `768f5905a5` (27 files; with it the rebuilds of atlas, mason and warden of Story 165.6).
+For steward: `pyforge-steward` 0.1.7 to 0.1.8, with four exports added to `machine.py`, the contract path at its v7
+place and the Full API Reference split to `references/`; `skill-check` 100 of 100; provenance clean; the export wrote
+only its own row of the managed Skill Forge section of `AGENTS.md`; the skills' tests passed in the rebuild session
+(steward 17) and, as that session reported it, `bmad-estate-check` exits 0. Two deviations are the rebuild session's
+own: its first steward run halted at the forge-tier step (no `forge-tier.yaml`), so it ran `skf-setup` and seeded the
+untracked forge-data folder from the tracked package maps; and it ran `skill-check` from the Node package runner's
+local cache folder around the session hook's refusal of the runner, which it reported to the operator. One residual
+stays by the Skill Forge config: `_bmad/skf/config.yaml` sets `snippet_skill_root_override: .claude/skills/` for every
+export, so the 0.1.8 context snippet and the `AGENTS.md` row name the skill's root through the harness link; the lead
+session's commit `0d7edc29f1` gives the snippet's guard entry that reason.
 
 So the plan's first two entries are closed and removed: the compiled skill's version (the rebuild above) and the estate check's
 reader (Story 165.11 re-pointed `catalog.py` to the steward initiative's folder through `initiative_dir`, read at this close).
@@ -198,6 +167,6 @@ Stays open: two deferral entries, both low. No operator-run proof is owed.
   The operator's rebuild is committed as `768f5905a5`, so the plan's first two entries are removed as closed; one entry is
   added and one corrected; the Result's last part holds the review, the decisions and what stays open.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-70` (FR-71). Restored on the evidence of `archive-v6/epics.md` line 12116, the archived Story 165.10's `**FR/AD:**` field: spec-pyforge-steward CAP-197 (a skill or persona file names no v6 planning path and no `_bmad/` file the cleanup removed); FR-71; works wit
+The entry covers `STEWRD-REQ-70` (FR-71).

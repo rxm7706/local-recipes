@@ -66,8 +66,6 @@ one (doctor's `one-chain` and `board` sources read it); the decision entry befor
 unchanged (it is the requirement's source; `prd-pyforge-mason-2026-07-25.md` holds every `FR-1` to `FR-64`); each
 capability's former text byte for byte in the companion.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; mason's code.
 
 ## Acceptance Criteria
 
@@ -89,7 +87,7 @@ this plan does not restate them. Each is checked under Verification and its evid
 - `tickets.py trace initiative-pyforge-mason` declares the same 101 ids before and after.
 - `pixi run --frozen -e pyforge-mason pyforge-mason-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-mason`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - Each capability's former text in the companion equals the line's former text byte for byte (a script compares the
   text at `9bab3a0565` with the companion).
 - `git diff 9bab3a0565 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
@@ -132,8 +130,6 @@ The ids `tickets.py trace` declares at the start: 101 (`MASON-REQ-1` to `MASON-R
   `10`, `11`, `12`, `13`, `15`, `20`, `26`): Story 52.2's concern.
 - scribe's `test_spec_not_behind_memlog.py`: a memlog entry newer than the last change of the requirement lines puts
   the ticket behind, so each batch's entries and lines land in one commit and no memlog entry follows the last line change.
-- `scripts/bmad_v7_fold_check.py` compares the fold's words with its source, but it is a one-shot check
-  (`DETECTOR = None`), not run on the live tree.
 
 **Batches:** each row below is one commit; the text of each id before and after is in the section after it.
 
@@ -175,7 +171,7 @@ only the PRD, the architecture and Epic 52's Notes):**
 | `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 54 files>` | 0 |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-mason` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-mason pyforge-mason-test` | 0 (1,807 passed, 86 deselected) |
 | `pixi run --frozen -e pyforge-mason pyforge-mason-live-test` | 0 (the station has the task) |
 | `pixi run --frozen -e pyforge-scribe python -m pytest -q .../test_spec_not_behind_memlog.py` | 0 (26 passed) |
@@ -419,7 +415,7 @@ Plans touched with no `baseline_revision`: this plan only.
   After: Mason shall take the three things `OT-FT-CDO/auto-recipe` had that Mason and CFE lacked, and auto-recipe retires.
 - `MASON-CAP-34` (initiative ticket, line 127). Before: The tests of the credential host gate stop depending on the shell that runs them. `_http._configured_enterprise_hosts()`, `inventory_channel._fallback_configured_enterprise_hosts()` and `dependency-checker.py`'s `_auth_headers` derive their allowlist from every ... (249 words; the whole text, byte for byte, is at `capabilities-pyforge-mason.md` § MASON-CAP-34)
   After: The tests of the credential host gate shall stop depending on the shell that runs them.
-- `MASON-CAP-35` (initiative ticket, line 128). Before: The two-track campaign in `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/feedstock-refresh.md` joined this Spec when `docs/specs/` retired (`spec-one-chain-per-station:CHNSTN-CAP-11`); the file has been a companion of this Spec, with its waves, landmines ... (656 words; the whole text, byte for byte, is at `capabilities-pyforge-mason.md` § MASON-CAP-35)
+- `MASON-CAP-35` (initiative ticket, line 128). Before: The two-track campaign in `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` joined this Spec when `docs/specs/` retired (`spec-one-chain-per-station:CHNSTN-CAP-11`); the file has been a companion of this Spec, with its waves, landmines ... (656 words; the whole text, byte for byte, is at `capabilities-pyforge-mason.md` § MASON-CAP-35)
   After: Two tracks shall bring every recipe in scope to its feedstock's published version through `conda-forge-expert`, each ending in a recorded local end state.
 - `MASON-CAP-36` (initiative ticket, line 129). Before: A recipe path `factory/recipes/<r>` or `./factory/recipes/<r>` names a recipe in python-foundry's factory island; no other spelling does. The native build (the default, no `--docker`) resolves ... (357 words; the whole text, byte for byte, is at `capabilities-pyforge-mason.md` § MASON-CAP-36)
   After: `mason recipe build` shall build a factory-island recipe, named `factory/recipes/<r>` or `./factory/recipes/<r>`, natively from either root.

@@ -79,8 +79,6 @@ All fixture-based, non-credentialed, tracked in the test tree (never
 
 ## 6. Config values used by this run (pixi unavailable)
 
-- `planning_artifacts` = `_bmad-output/planning-artifacts` (symlinked to
-  `projects/pyforge-atlas/planning-artifacts`).
 - Run folder: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/` (project
   slug substituted for global `project_name` — see PRD § 9.6).
 - `user_name` Rxm7706; languages English; date 2026-07-17.

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-phase-2-of-the-deferral-burn-down-doctor-s-high/tickets/story-doctor-executes-no-code-from-the-judged-tree-and-plan.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py
@@ -116,7 +115,7 @@ Verification:
 
 Residual risks: none identified beyond existing generator timeout and missing-checkout WARN paths already covered by tests.
 
-## Criteria from v6 epics.md (Story 40.2)
+## Criteria (Story 40.2)
 
 As an operator or CI lane reading Doctor's detector verdicts,
 I want the generated-page check to run Doctor's own copy of each declared generator against the judged tree's data,
@@ -124,7 +123,6 @@ So that a judged tree cannot run code at Doctor's privileges through `docs/map.y
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** FR-15 (Story 40.1), Story 30.3 (DOCTOR-CAP-84) • DW-doctor-40-1-2 •
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py` (if the run signature moves), `scripts/_docs_gen_common.py` and the five `scripts/docs_*.py` generators (`--root`), their tests
-**Spec:** `planning-artifacts/specs/spec-40-2-docs-currency-runs-doctor-s-own-generator-against-the-judged-tree-never-the-tree-s.md`
 **Given** a judged tree whose `docs/map.yaml` declares `scripts/docs_*.py` generators
 **When** `docs_currency` checks a generated page
 **Then** it runs the generator from Doctor's own checkout with `--root <target>`, never the target's copy, and the verdict matches the target's own `--check`

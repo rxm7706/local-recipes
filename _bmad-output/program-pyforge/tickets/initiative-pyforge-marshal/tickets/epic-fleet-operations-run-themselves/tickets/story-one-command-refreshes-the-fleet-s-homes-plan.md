@@ -28,7 +28,7 @@ baseline_revision: 53b166c161848e65a7acc8c0aed96223b81d99f4
 
 ## Boundaries & Constraints
 
-**Never:** Force-push. Never touch dirty homes. Never `scripts/bmad-switch` from the verb. No Story 15.2 ledger promotion scope.
+**Never:** Force-push. Never touch dirty homes. No Story 15.2 ledger promotion scope.
 
 </intent-contract>
 
@@ -58,7 +58,7 @@ Merged as 2894da04f4ced7544128a67f53af1571443d7402 (PR #655).
 
 - Auto Run Result `Status: in-review` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** M • **Deps:** none • **FR/AD:** FR-133, FR-134, FR-135; AD-21 — realizes spec-loop-home-fleet-refresh CAP-1..CAP-3
 **Surface:** `cli/factory.py` or new `cli/refresh.py`, `core/context.py`
@@ -68,6 +68,6 @@ refused by name; push targets `loop/<slug>` only), and re-renders the harness po
 checked step — each step `done | skipped | failed`; an FF-without-render reports the home
 incompletely refreshed.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-132`, `MARSHL-REQ-155` (FR-133), `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-157` (FR-135). Restored: `MARSHL-CAP-132` from `archive-v6/epics.md` line 3164 (Story 15.1's `**FR/AD:**` line: `CAP-1..CAP-3`); `MARSHL-REQ-155` from `archive-v6/epics.md` line 3164 (Story 15.1's `**FR/AD:**` line: `FR-133`); `MARSHL-REQ-156` from `archive-v6/epics.md` line 3164 (Story 15.1's `**FR/AD:**` line: `FR-134`); `MARSHL-REQ-157` from `archive-v6/epics.md` line 3164 (Story 15.1's `**FR/AD:**` line: `FR-135`).
+The entry covers `MARSHL-CAP-132`, `MARSHL-REQ-155` (FR-133), `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-157` (FR-135).

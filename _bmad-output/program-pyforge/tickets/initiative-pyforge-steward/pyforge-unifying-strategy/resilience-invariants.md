@@ -7,7 +7,7 @@ updated: "2026-09-10"
 
 # Resilience invariants
 
-Companion to `SPEC.md`. The Dream states thirteen directives — five RFCs and eight blind spots.
+Companion to the initiative ticket. The Dream states thirteen directives — five RFCs and eight blind spots.
 Four did not survive Phase-2 research against the live pins. This companion is the **authoritative
 form of each**: what the Dream asked for, what research found, and what the SPEC actually binds.
 Where a row says *revised*, the Dream's own text is superseded and the revision is recorded in its

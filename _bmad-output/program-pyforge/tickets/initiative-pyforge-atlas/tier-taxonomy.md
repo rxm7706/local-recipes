@@ -4,7 +4,7 @@ Reference detail for ATLAS-CAP-2 (tier classification) and ATLAS-CAP-3 (operator
 Carried over from the legacy `docs/specs/trendshift-conda-forge.md` Tier
 Definitions / classifier sections — the taxonomy and the operator contract
 survive the Kedro reframe unchanged; only the storage/registration mechanics
-(§ dropped in SPEC.md) do not.
+(§ dropped in the initiative ticket) do not.
 
 ## Tiers
 
@@ -88,7 +88,7 @@ entry, no new Kedro node.
   Only the PRESENCE of both evidence fields is validated (non-empty after `.strip()`),
   never their TRUTH: the verdict is a caller-supplied recorded input, not a computed
   one (pyforge-doctor's actual abandonment/license screen logic is explicitly out of
-  this kernel's scope — SPEC.md's ATLAS-CAP-5 non-goal). `--verdict fail` always refuses.
+  this kernel's scope — the initiative ticket's ATLAS-CAP-5 non-goal). `--verdict fail` always refuses.
 - **Eligibility gates on `tier` directly, never on `not_on_cf`.** `_classify_row`
   (`pipelines/upstream_discovery/nodes.py`) only ever pairs tier `"1"`/`"2"` with a
   resolved OSI-license reason string — `"already-on-conda-forge"` and

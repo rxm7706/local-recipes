@@ -35,7 +35,6 @@ built by walking installed package metadata first, falling back to scanning sibl
 known exception to a separate CLI-AST-introspection check, tracked against a named waiver spec
 under Steward's own planning artifacts.
 
-**Seven mechanisms, formerly seven copies:**
 
 | Module | What it replaced |
 |---|---|
@@ -112,8 +111,6 @@ well past that.
 
 ## 3. Herald — the Dream-to-deck bridge, and the fleet's comms desk
 
-*"Dream-to-deck bridge CLI — seeds, pulls, and syncs Claude Design decks via the herald deck
-subcommands."*
 
 **13,271 lines, 24 files.** 47 stories / 12 epics shipped. Five top-level commands: `deck`
 (seed/pull/status/watch/push/qa/pptx-spec/pptx-fill) and "the Four Moments" — `progress`,
@@ -129,9 +126,8 @@ explicitly a stub today — no real credential verification, flagged as an open 
 own docstring.
 
 **A correction, not a confirmation**: Herald's own source contains **no MCP server code at
-all** — zero `FastMCP`/server decorators anywhere. It's an MCP *client* (calls out to Claude
-Design), not a server. See §9 — this turns out to be correct behavior per an existing
-architecture ruling, not a gap.
+all** — zero `FastMCP`/server decorators anywhere. See §9 — this turns out to be correct
+behavior per an existing architecture ruling, not a gap.
 
 Relationships: explicit non-dependency on Steward for secrets (Steward's key module is
 provisioning-shaped, not a runtime secret-fetch accessor); explicit refusal to let a deck
@@ -146,7 +142,7 @@ landing, fleet status, and adapter portability."* — the package's own `pyproje
 Two independent, alternative dispatch engines, neither wrapping the other. **bmad-loop** is a
 real, separate binary with its own review/retry/landing machinery; Marshal renders its policy
 file whole every time (gitignored, never hand-edited), launches/attaches/resumes it, and reads
-its journals. **bmad-build-auto** is not a binary — a workflow prompt handed to a directly
+its journals. **bmad-agent-dev** is not a binary — a workflow prompt handed to a directly
 launched coding-agent CLI session (Claude/Cursor/Copilot/Gemini/Devin, policy-ordered, each
 candidate live-authchecked after a real 2026-08-27 incident where three dispatches died
 silently on an auth wall a presence-probe couldn't see). Marshal built six dedicated,

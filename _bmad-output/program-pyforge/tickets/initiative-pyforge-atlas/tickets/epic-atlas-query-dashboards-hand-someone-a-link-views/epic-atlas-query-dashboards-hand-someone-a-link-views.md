@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Decomposes **`spec-atlas-query-dashboards`**
-(`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`, ATLAS-CAP-44..ATLAS-CAP-47).
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, ATLAS-CAP-44..ATLAS-CAP-47).
 
 **Value delivered.** A `cf_atlas.db` query stops being CLI-text-only: the 11 atlas query
 CLIs gain linkable Panel/Bokeh views — static HTML fragments first, live filter/drill
@@ -26,7 +26,7 @@ module under a non-colliding name, querying `cf_atlas.db` directly.
 
 ## Outcome
 
-Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-query-dashboards/SPEC.md`, ATLAS-CAP-44..ATLAS-CAP-47).
+Decomposes `spec-atlas-query-dashboards` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md`, ATLAS-CAP-44..ATLAS-CAP-47).
 
 ## References
 
@@ -34,4 +34,3 @@ Decomposes `spec-atlas-query-dashboards` (`planning-artifacts/specs/spec-atlas-q
 
 ## Notes
 
-- Converted from v6 `## Epic 13` (ledger key `epic-13`: done).

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 67.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -13,25 +13,13 @@ risk = "low"
 v6_key = "67-1-the-design-only-files-herald-keeps-land-in-the-repository"
 
 [[entry]]
-id = 2
-type = "story"
-title = "Five decks retire to archive/presentations/"
-description = "the decks no station carries out of `presentations/`"
-verify = "`presentations/` holds none of the five, `git ls-files archive/presentations` lists each, and herald's suites pass"
-covers = ["HERALD-CAP-23", "HERALD-REQ-58"]
-after = []
-hitl = false
-risk = "low"
-v6_key = "67-2-five-decks-retire-to-archive-presentations"
-
-[[entry]]
 id = 3
 type = "story"
 title = "The Design bridge retires with every consumer"
 description = "the Design bridge and everything that calls it out of the tree"
 verify = "`pixi run -e pyforge-herald pyforge-herald-test` and `pyforge-herald-live-test` exit 0, with `test_public_contract.py` holding a `contract.md` that lists none of the five verbs"
 covers = ["HERALD-CAP-4", "HERALD-CAP-17", "HERALD-CAP-24", "HERALD-CAP-25", "HERALD-CAP-29", "HERALD-CAP-31", "HERALD-CAP-34", "HERALD-CAP-48", "HERALD-CAP-50", "HERALD-REQ-58"]
-after = ["67.2"]
+after = []
 hitl = false
 risk = "low"
 v6_key = "67-3-the-design-bridge-retires-with-every-consumer"
@@ -79,7 +67,7 @@ title = "The standard states the present, tests hold it, and the Design-wrapped 
 description = "the present-tense rule written down and held by tests"
 verify = "the tests fail by name on a Story, Epic or pull-request id, an unmarked date in running text, a seed, programs-shipped or receipts section, or a retired capability shown live, with the roadmap exempt"
 covers = ["HERALD-CAP-65", "HERALD-REQ-54", "HERALD-CAP-14"]
-after = ["67.2"]
+after = []
 hitl = false
 risk = "low"
 v6_key = "67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires"

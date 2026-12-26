@@ -57,9 +57,9 @@ chain’s STEWRD-CAP-9 **success** is not claimed until `/ht/` 200 after governe
 
 ### Artifact conflicts
 
-- SPEC.md + companions (convergence, architecture-diagrams, resilience RFC-5, stack sequencing, memlog)
+- the initiative ticket + companions (convergence, architecture-diagrams, resilience RFC-5, stack sequencing, memlog)
 - PRD vision / status
-- epics.md Canopy list banner
+- tickets.toml Canopy list banner
 - Dream already updated (not this SCP’s write)
 
 ### Technical impact

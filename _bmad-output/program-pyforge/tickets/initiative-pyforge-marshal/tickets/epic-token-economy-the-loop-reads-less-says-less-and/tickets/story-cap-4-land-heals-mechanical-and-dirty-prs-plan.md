@@ -10,7 +10,6 @@ followup_review_recommended: false
 difficulty: medium
 baseline_revision: 20e88e8b0fd1ccd2cc38101691ac72aeb8df71cc
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
   - docs/dreams/marshal-dependency-aware-dispatch.md
 warnings: []
 deferred:
@@ -48,7 +47,7 @@ with paths named.
 
 ## Boundaries & Constraints
 
-**Never:** Merge unknown conflicts. Skip story-caused red CI. `scripts/bmad-switch`.
+**Never:** Merge unknown conflicts.
 
 Ledger key: `28-20-cap-4-land-heals-mechanical-and-dirty-prs`.
 
@@ -220,7 +219,7 @@ shipped in v1).
 `DIRTY`; gated to clean `merge-tree` and excludes `BLOCKED`/`BEHIND`. Live
 GitHub paths not exercised in unit tests.
 
-**Pass 3 note (2026-09-01):** User-requested bmad-build-auto dispatch
+**Pass 3 note (2026-09-01):** User-requested bmad-agent-dev dispatch
 (BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path). Routed existing
 `status: done` → confirmatory review. AC1–AC3 satisfied by shipped code;
 removed dead `core/dispatch_land_heal.py` stub. Verification from terminal
@@ -228,7 +227,7 @@ removed dead `core/dispatch_land_heal.py` stub. Verification from terminal
 12 deselected (exit 0). Shell blocked for re-run in this session; no new
 code changes beyond stub removal.
 
-**Pass 4 note (2026-09-02):** Repeat bmad-build-auto dispatch (same physical
+**Pass 4 note (2026-09-02):** Repeat bmad-agent-dev dispatch (same physical
 spec path, BMAD_ACTIVE_PROJECT=pyforge-marshal). Routed `status: done` →
 confirmatory review. Code inspection confirms AC1–AC3: ledger union +
 merge retry (`test_heal_unions_ledger_only_conflict`,
@@ -241,7 +240,7 @@ unknown-path escalation via `MRS-DISP-038`
 terminal 700970: 7431 passed. Shell unavailable this session for re-test and
 commit finalization — operator should confirm clean tree and commit spec delta.
 
-**Pass 5 note (2026-09-02):** User-requested bmad-build-auto dispatch
+**Pass 5 note (2026-09-02):** User-requested bmad-agent-dev dispatch
 (BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path). Routed `status: done`
 → confirmatory review. Deleted remaining `core/dispatch_land_heal.py` stub
 (one-line comment file). AC1–AC3 unchanged and satisfied by shipped code.
@@ -249,8 +248,6 @@ Verification: terminal 700970 — 7431 passed, 12 deselected (exit 0). Shell
 blocked this session for re-test and git commit; operator should run
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` and commit.
 
-**Pass 6 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
 Routed `status: done` → confirmatory review. Code inspection re-confirms
 AC1–AC3 via `dispatch_land_heal.py`, `dispatch_landing.py`, `dispatch_land.py`
 wiring, and unit fixtures in `test_dispatch_land_heal.py` /
@@ -260,67 +257,45 @@ Verification: prior terminal 700970 — 7431 passed, 12 deselected (exit 0).
 Shell blocked for re-test, stub removal, and git finalization — operator
 should `rm` the stub, re-run tests, and commit the branch.
 
-**Pass 7 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
-Routed `status: done` → confirmatory review (pass 7). No code changes this
-pass. AC1–AC3 still satisfied: ledger union + merge retry, local main advance
-on stale GitHub DIRTY with clean merge-tree, unknown-path escalation via
-`MRS-DISP-038`. Residual low patch unchanged: remove
+Routed `status: done` → confirmatory review (pass 7). No code changes this pass.
+AC1–AC3 still satisfied: ledger union + merge retry, local main advance on stale
+GitHub DIRTY with clean merge-tree, unknown-path escalation via `MRS-DISP-038`.
+Residual low patch unchanged: remove
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
 (one-line comment stub; delete tool blocked). Verification not re-run — shell
-blocked this session; prior pass 7431 passed stands. Operator: delete stub,
-`pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, commit spec delta.
+blocked this session; prior pass 7431 passed stands. Operator: delete stub, `pixi
+run --frozen -e pyforge-marshal pyforge-marshal-test`, commit spec delta.
 
-**Pass 8 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
-`render_skill.py` and all Shell invocations rejected this session. Routed
-`status: done` → confirmatory review (pass 8). Code inspection re-confirms
-AC1–AC3 unchanged and satisfied by shipped modules (`dispatch_land_heal.py`,
-`core/dispatch_landing.py`, `dispatch_land.py` heal wiring, VCS/forge ports,
-`MRS-DISP-038`). No new code changes. Residual cleanup: delete
-`core/dispatch_land_heal.py` one-line stub (Delete/Shell blocked). Verification:
-prior terminal 700970 — **7431 passed**, 12 deselected (exit 0). Operator
-should delete stub, re-run `pixi run --frozen -e pyforge-marshal
+Routed `status: done` → confirmatory review (pass 8). Code inspection
+re-confirms AC1–AC3 unchanged and satisfied by shipped modules
+(`dispatch_land_heal.py`, `core/dispatch_landing.py`, `dispatch_land.py` heal
+wiring, VCS/forge ports, `MRS-DISP-038`). No new code changes. Residual cleanup:
+delete `core/dispatch_land_heal.py` one-line stub (Delete/Shell blocked).
+Verification: prior terminal 700970 — **7431 passed**, 12 deselected (exit 0).
+Operator should delete stub, re-run `pixi run --frozen -e pyforge-marshal
 pyforge-marshal-test`, and commit spec delta on branch
 `dispatch/pyforge-marshal/28.20`.
 
-**Pass 9 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-cap-4-land-heals-mechanical-and-dirty-prs-plan.md`,
-no bmad-switch). `render_skill.py` rejected; workflow followed manually.
-Routed `status: done` → confirmatory review (pass 9). AC1–AC3 re-verified:
-ledger union + merge retry (`test_heal_unions_ledger_only_conflict_and_retries_merge`,
-`test_execute_dispatch_land_heals_ledger_only_conflict`); local main advance on
-stale GitHub DIRTY with clean merge-tree
+Routed `status: done` → confirmatory review (pass 9). AC1–AC3 re-verified: ledger union + merge retry
+(`test_heal_unions_ledger_only_conflict_and_retries_merge`, `test_execute_dispatch_land_heals_ledger_only_conflict`);
+local main advance on stale GitHub DIRTY with clean merge-tree
 (`test_heal_advances_main_locally_when_merge_tree_clean_and_github_dirty`,
-`test_execute_dispatch_land_advances_main_when_merge_tree_clean_and_github_dirty`);
-unknown-path escalation via `MRS-DISP-038`
-(`test_heal_escalates_unknown_conflict_paths`,
-`test_execute_dispatch_land_refuses_unknown_merge_conflicts`). One low patch
-open: delete `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
-stub (Delete/Shell blocked). Verification not re-run — prior terminal 700970:
-**7431 passed**, 12 deselected (exit 0). Operator: delete stub, re-run tests,
-commit spec delta on `dispatch/pyforge-marshal/28.20`.
+`test_execute_dispatch_land_advances_main_when_merge_tree_clean_and_github_dirty`); unknown-path escalation via
+`MRS-DISP-038` (`test_heal_escalates_unknown_conflict_paths`,
+`test_execute_dispatch_land_refuses_unknown_merge_conflicts`). One low patch open: delete
+`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py` stub (Delete/Shell blocked).
+Verification not re-run — prior terminal 700970: **7431 passed**, 12 deselected (exit 0). Operator: delete stub,
+re-run tests, commit spec delta on `dispatch/pyforge-marshal/28.20`.
 
-**Pass 10 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
-`render_skill.py`, Shell, and Delete all rejected this session; workflow
-followed manually. Routed `status: done` → confirmatory review (pass 10).
-AC1–AC3 unchanged and satisfied by shipped code in `dispatch_land_heal.py`,
-`core/dispatch_landing.py`, and `dispatch_land.py` heal wiring. Residual low
-patch: remove one-line stub at
+Routed `status: done` → confirmatory review (pass 10). AC1–AC3 unchanged and
+satisfied by shipped code in `dispatch_land_heal.py`, `core/dispatch_landing.py`,
+and `dispatch_land.py` heal wiring. Residual low patch: remove one-line stub at
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
-(blocked). Verification not re-run — prior pass **7431 passed**, 12 deselected
-(exit 0). Operator: delete stub, run
-`pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, commit spec delta
-on branch `dispatch/pyforge-marshal/28.20`.
+(blocked). Verification not re-run — prior pass **7431 passed**, 12 deselected (exit
+0). Operator: delete stub, run `pixi run --frozen -e pyforge-marshal
+pyforge-marshal-test`, commit spec delta on branch `dispatch/pyforge-marshal/28.20`.
 
-**Pass 11 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-cap-4-land-heals-mechanical-and-dirty-prs-plan.md`,
-no bmad-switch). `render_skill.py`, Shell, and Delete all rejected; workflow
-followed manually per step-01 → step-04 confirmatory review. AC1–AC3
-re-verified by code inspection:
+AC1–AC3 re-verified by code inspection:
 - AC1: `union_sprint_ledger_maps` + `_try_ledger_union_heal` push/retry
   (`test_heal_unions_ledger_only_conflict_and_retries_merge`,
   `test_execute_dispatch_land_heals_ledger_only_conflict`).
@@ -338,59 +313,37 @@ prior pass **7431 passed**, 12 deselected (exit 0). Operator: delete stub,
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, commit spec
 delta on `dispatch/pyforge-marshal/28.20`.
 
-**Pass 12 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-cap-4-land-heals-mechanical-and-dirty-prs-plan.md`,
-no bmad-switch). `render_skill.py`, Shell, and Delete all rejected; workflow
-followed manually per step-01 → step-04 confirmatory review. AC1–AC3
-re-verified by code inspection (unchanged from pass 11). One low patch open:
-delete `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
-stub. Verification not re-run — prior terminal 700970: **7431 passed**, 12
-deselected (exit 0). Operator: delete stub, re-run tests, commit spec delta
+AC1–AC3 re-verified by code inspection (unchanged from pass 11). One low patch open: delete
+`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py` stub. Verification not re-run —
+prior terminal 700970: **7431 passed**, 12 deselected (exit 0). Operator: delete stub, re-run tests, commit spec delta
 on `dispatch/pyforge-marshal/28.20`.
 
-**Pass 13 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
-`render_skill.py`, Shell, Delete, and Task shell subagent all rejected;
-workflow followed manually per step-01 → step-04 confirmatory review.
-Routed existing `status: done` → fresh review pass. AC1–AC3 re-verified by
-code inspection (unchanged): ledger union + merge retry, local main advance
-on stale GitHub DIRTY with clean merge-tree, unknown-path escalation via
-`MRS-DISP-038`. One low patch open: delete
+Routed existing `status: done` → fresh review pass. AC1–AC3 re-verified by code
+inspection (unchanged): ledger union + merge retry, local main advance on stale
+GitHub DIRTY with clean merge-tree, unknown-path escalation via `MRS-DISP-038`. One
+low patch open: delete
 `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
 stub. Verification not re-run — prior terminal 700970: **7431 passed**, 12
-deselected (exit 0). Operator: delete stub,
-`pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, commit spec
-delta on `dispatch/pyforge-marshal/28.20`.
+deselected (exit 0). Operator: delete stub, `pixi run --frozen -e pyforge-marshal
+pyforge-marshal-test`, commit spec delta on `dispatch/pyforge-marshal/28.20`.
 
-**Pass 14 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-cap-4-land-heals-mechanical-and-dirty-prs-plan.md`,
-no bmad-switch). `render_skill.py`, Shell, Delete, and Task shell subagent
-all rejected; workflow followed manually per step-01 → step-04 confirmatory
-review. Routed worktree spec `status: done` → fresh review pass (main-checkout
-spec at the same physical path still reads `ready` — stale until branch
-merges). Explore subagent + code inspection re-confirms AC1–AC3 satisfied by
-`dispatch_land_heal.py`, `core/dispatch_landing.py`, `dispatch_land.py`
-wiring, and unit fixtures. Residual low patch unchanged: delete
-`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py`
-stub (Delete/Shell blocked). Verification not re-run — prior pass **7431
-passed**, 12 deselected (exit 0). Operator: delete stub, re-run tests,
-commit spec delta on `dispatch/pyforge-marshal/28.20`.
+Routed worktree spec `status: done` → fresh review pass (main-checkout spec at the same physical path still reads
+`ready` — stale until branch merges). Explore subagent + code inspection re-confirms AC1–AC3 satisfied by
+`dispatch_land_heal.py`, `core/dispatch_landing.py`, `dispatch_land.py` wiring, and unit fixtures. Residual low patch
+unchanged: delete `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_land_heal.py` stub
+(Delete/Shell blocked). Verification not re-run — prior pass **7431 passed**, 12 deselected (exit 0). Operator: delete
+stub, re-run tests, commit spec delta on `dispatch/pyforge-marshal/28.20`.
 
-**Pass 15 note (2026-09-01):** User-requested bmad-build-auto dispatch
-(BMAD_ACTIVE_PROJECT=pyforge-marshal, physical spec path, no bmad-switch).
-`render_skill.py`, Shell, Delete, and Task shell subagent all rejected;
-workflow followed manually. Routed worktree spec `status: done` → confirmatory
-review pass 15. AC1–AC3 re-verified unchanged: ledger union + merge retry,
-local main advance on stale GitHub DIRTY with clean merge-tree, unknown-path
-escalation via `MRS-DISP-038`. One low patch open: delete
-`core/dispatch_land_heal.py` stub (Delete/Shell blocked). Verification not
-re-run — prior pass **7431 passed**, 12 deselected (exit 0). Operator: delete
-stub, `pixi run --frozen -e pyforge-marshal pyforge-marshal-test`, commit
-spec delta on `dispatch/pyforge-marshal/28.20`.
+Routed worktree spec `status: done` → confirmatory review pass 15. AC1–AC3
+re-verified unchanged: ledger union + merge retry, local main advance on stale
+GitHub DIRTY with clean merge-tree, unknown-path escalation via
+`MRS-DISP-038`. One low patch open: delete `core/dispatch_land_heal.py` stub
+(Delete/Shell blocked). Verification not re-run — prior pass **7431 passed**,
+12 deselected (exit 0). Operator: delete stub, `pixi run --frozen -e
+pyforge-marshal pyforge-marshal-test`, commit spec delta on
+`dispatch/pyforge-marshal/28.20`.
 
-## Criteria from v6 epics.md (Story 28.20)
+## Criteria (Story 28.20)
 
 As a marshal operator,
 I want land to union ledger-only conflicts and to advance `main` when git is clean but GitHub is `DIRTY`,

@@ -7,7 +7,6 @@ status: done
 updated: '2026-08-25'
 baseline_revision: 865b95dc951c8a6de87d05bb10c8395a75da8008
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -31,7 +30,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/` literally. `BMAD_ACTIVE_PROJECT=pyforge-scribe` only — never `scripts/bmad-switch`. Ledger key `5-1-skf-skill-and-persona-for-scribe`.
+Ledger key `5-1-skf-skill-and-persona-for-scribe`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -47,17 +46,17 @@ warnings: []
 
 ## Tasks & Acceptance
 
-**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 5.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 5.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 
 ## Review Triage Log
 
@@ -80,7 +79,7 @@ Bind to epics.md Story 5.1 and the 2026-08-25 station-skill-portal SCP. Follow s
 - frontmatter `status` `in-progress` → `done` (ledger row `5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.1)
+## Criteria (Story 5.1)
 
 As an autonomous agent,
 I want scribe's domain skill and a `bmad-agent-scribe` persona owned in this station,

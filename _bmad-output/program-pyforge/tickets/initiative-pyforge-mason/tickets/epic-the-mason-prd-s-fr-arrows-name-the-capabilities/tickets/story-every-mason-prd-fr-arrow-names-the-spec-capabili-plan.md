@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
@@ -36,7 +35,7 @@ context:
 **Approach:**
 - **The table is the contract.** `spec-pyforge-mason`'s memlog carries the approved table (the 2026-10-25 decision
   entry "the approved table for Story 32.1"): FR-48 ← MASON-CAP-5, MASON-CAP-1; FR-49 ← MASON-CAP-5, MASON-CAP-2; FR-50 ← MASON-CAP-3 (each was
-  MASON-CAP-7). Evidence: each CAP's success text in `../../../initiative-pyforge-mason.md`, and `epics.md`'s own placement of the three
+  MASON-CAP-7). Evidence: each CAP's success text in `../../../initiative-pyforge-mason.md`, and `tickets.toml`'s own placement of the three
   FRs (FR-48 and FR-49 in Epic 1's S-1.10 with AD-13 and AD-25; FR-50 in Epic 3's S-3.9 with AD-26).
 - **The rewrite.** Each of the three headings' arrow is replaced, nothing else on the line.
 
@@ -53,7 +52,7 @@ Type / Effort / Deps: chore / XS / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes mason's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-mason` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-mason` CAP is minted, and no the initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, the 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -71,7 +70,7 @@ Type / Effort / Deps: chore / XS / —.
 - Touch no CFE file, `src/shared/packages/pyforge-mason/`, `pixi.toml` or `recipes/**` file.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 
 ## I/O & Edge-Case Matrix
 
@@ -87,7 +86,7 @@ Type / Effort / Deps: chore / XS / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) entry.
 - Epic: Epic 32 (new), minted with this story. `epic-32` and `epic-32-retrospective` are minted with it.
 - Ledger key: `32-1-every-mason-prd-fr-arrow-names-the-spec-capability-that-realizes-it`.
@@ -116,7 +115,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 
 - 2026-10-25: minted from the Dream entry of 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) at the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR". `type: chore`, no flag.
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -124,7 +123,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   Specs and the pre-fold text): PASS, 0 blockers, 5 should-fix, 9 nits across the seven stories.**
   Mason: FR-48, FR-49 and FR-50 confirmed. Nit: the spec's effort read S against the epics' XS; aligned.
 
-## Criteria from v6 epics.md (Story 32.1)
+## Criteria (Story 32.1)
 
 As the operator reading the mason PRD to learn which capability a requirement serves,
 I want every `FR-n ← CAP-m` arrow to name the capability the Spec actually carries,
@@ -132,8 +131,7 @@ So that a requirement traces to its contract instead of to the section the fold 
 
 **Type:** chore • **Effort:** XS • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-3 (the station fold procedure) • Dream 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) • operator ruling 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md` (three FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps
-**Spec:** `planning-artifacts/specs/spec-32-1-every-mason-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md` (three FR headings and a currency-reconciliation section); the spine and epics `updated:` re-stamps
 **Given** `fd06415e4d`, where the fold commit `e062c19c9d` gave FR-48, FR-49 and FR-50 the arrow `← MASON-CAP-7` with the rest of § 4.7
 **When** the story lands
 **Then** each of the three headings carries the arrow in the spec-pyforge-mason memlog's 2026-10-25 table, and every cited CAP exists

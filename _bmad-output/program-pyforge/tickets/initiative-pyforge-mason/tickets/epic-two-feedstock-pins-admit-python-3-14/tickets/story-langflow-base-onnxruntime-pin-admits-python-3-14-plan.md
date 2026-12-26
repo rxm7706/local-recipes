@@ -9,7 +9,6 @@ baseline_revision: "637f4158"
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-one-interpreter-story-plan.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md"
   - "docs/specs/langflow-conda-forge.md"
@@ -153,7 +152,7 @@ pixi run -e pyforge-mason pyforge-mason-test
 
 - frontmatter `status` `blocked` → `done` (ledger row `13-1-langflow-base-onnxruntime-pin-admits-python-3-14: done`).
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** steward 43.5 • steward `DW-FU-10-4` • CFE G26
 **Given** `langflow-base` pins `onnxruntime >=1.20,<1.24` (no `cp314` below 1.25.1)

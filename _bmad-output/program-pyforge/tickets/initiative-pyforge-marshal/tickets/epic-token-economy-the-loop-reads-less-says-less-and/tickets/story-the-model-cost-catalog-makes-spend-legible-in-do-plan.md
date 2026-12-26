@@ -9,9 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/model-economics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -46,9 +43,7 @@ with today's global constants as the fallback for undeclared providers.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-10-the-model-cost-catalog-makes-spend-legible-in-dollars`.
+Ledger key `28-10-the-model-cost-catalog-makes-spend-legible-in-dollars`.
 
 **Block If:** A change would fetch prices live, reconcile against a provider billing
 dashboard, or turn a dollar figure into a gate.
@@ -64,19 +59,18 @@ as estimates).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (catalog block; composes like every other policy key; `schemas/policy.json`)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/` + `core/supervise.py` (tally weights, journal fields — extends Story 28.4's savings fields)
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` (render)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/model-economics.md` (seed data, read-only)
 
 ## Tasks & Acceptance
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (no-catalog byte-identical, per-provider ratio, no-network, advisory-only). Land this spec
-in `planning-artifacts/specs/`.
+in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.10 and spec-marshal-token-economy CAP-11. The catalog is declared
+Bind to tickets.toml Story 28.10 and spec-marshal-token-economy CAP-11. The catalog is declared
 policy data with a dated snapshot — the refresh discipline is in `model-economics.md` §
 Refresh discipline. Layers on top of Story 28.4's savings fields (deps S-28.1, S-28.4);
 Story 28.11 consumes the same catalog for pool-preference routing, so the catalog schema
@@ -104,7 +98,7 @@ must carry pool membership even though this story does not route.
 - 2026-09-01: shipped (Story 28.10, MARSHL-CAP-184) — model-cost catalog + advisory dollar telemetry
 - 2026-08-30: drafted from the operator's 2026 model/cost catalog (MARSHL-CAP-184 minted same day; companion model-economics.md is the seed snapshot)
 
-## Criteria from v6 epics.md (Story 28.10)
+## Criteria (Story 28.10)
 
 As a marshal operator,
 I want a declared price table rendered from policy and consumed by telemetry and the benchmark,
@@ -116,6 +110,6 @@ So that spend and savings read in estimated dollars, not just weighted tokens.
 **And** per-provider token weights (e.g. cache-read) derive from declared ratios, global constants as fallback
 **And** no code path fetches prices from a network; figures stay advisory (no verdict, no exit-code change)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-184`. Restored: `MARSHL-CAP-184` from `archive-v6/epics.md` line 4620 (Story 28.10's `**FR/AD:**` line: `token-economy CAP-11`).
+The entry covers `MARSHL-CAP-184`.

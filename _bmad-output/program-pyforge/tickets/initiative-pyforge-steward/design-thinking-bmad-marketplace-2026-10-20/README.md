@@ -1,12 +1,11 @@
 # Design thinking — BMAD marketplace reset (2026-10-20)
 
-Verbatim session record for the 2026-10-21 revisit of
-`archive/docs/dreams/self-hosted-bmad-marketplace.md`. That seed stays archived.
-The living aspiration is the 2026-10-21 entry on `docs/dreams/pyforge-steward.md`
-(STEWRD-CAP-169..STEWRD-CAP-173, FR-42..FR-46, Epic 109). These files are not a second Dream.
+That seed stays archived. The living aspiration is the 2026-10-21 entry on
+`docs/dreams/pyforge-steward.md` (STEWRD-CAP-169..STEWRD-CAP-173, FR-42..FR-46, Epic 109).
+These files are not a second Dream.
 
 The product brief is
-`planning-artifacts/briefs/brief-bmad-marketplace-reset-2026-10-21/brief.md`.
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-bmad-marketplace-reset-2026-10-21/brief-bmad-marketplace-reset-2026-10-21.md`.
 
 ## Session files
 

@@ -301,7 +301,7 @@ the SC-01 fixture itself has no never-write-protected files in its synthetic rep
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` -- expected: green, no new disallowed import
 </content>
 
-## Criteria from v6 epics.md (Story 11.4)
+## Criteria (Story 11.4)
 
 As a maintainer taking a model upgrade,
 I want a plan I can review and then apply,
@@ -329,6 +329,6 @@ standing proof
 plans → `--run` applies → Dreams/PRDs/epics byte-identical before and after → `check` green
 (this is **SC-01**'s mechanical half)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-116` (FR-94), `MARSHL-REQ-120` (FR-98), `MARSHL-REQ-121` (FR-99), `MARSHL-REQ-122` (FR-100) and `MARSHL-REQ-123` (FR-101). Restored: `MARSHL-REQ-116` from `archive-v6/epics.md` line 2661 (Story 11.4's `**FR/AD:**` line: `FR-94`); `MARSHL-REQ-120` from `archive-v6/epics.md` line 2661 (Story 11.4's `**FR/AD:**` line: `FR-98`); `MARSHL-REQ-121` from `archive-v6/epics.md` line 2661 (Story 11.4's `**FR/AD:**` line: `FR-99`); `MARSHL-REQ-122` from `archive-v6/epics.md` line 2661 (Story 11.4's `**FR/AD:**` line: `FR-100`); `MARSHL-REQ-123` from `archive-v6/epics.md` line 2661 (Story 11.4's `**FR/AD:**` line: `FR-101`).
+The entry covers `MARSHL-REQ-116` (FR-94), `MARSHL-REQ-120` (FR-98), `MARSHL-REQ-121` (FR-99), `MARSHL-REQ-122` (FR-100) and `MARSHL-REQ-123` (FR-101).

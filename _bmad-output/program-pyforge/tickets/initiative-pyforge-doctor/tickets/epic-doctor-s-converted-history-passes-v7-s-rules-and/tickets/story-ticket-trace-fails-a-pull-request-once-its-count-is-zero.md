@@ -15,7 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/epic-doctor-s-converted-history-passes-v7-s-rules-and.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py
   - src/shared/packages/pyforge-doctor/tests/unit/test_sources_ticket_trace.py
@@ -76,7 +75,6 @@ Verify: `pixi run --frozen -e pyforge-doctor pytest src/shared/packages/pyforge-
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/epic-doctor-s-converted-history-passes-v7-s-rules-and.md, section Description (HARD boundaries)
 - initiative — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md, section Requirements (DOCTOR-CAP-107, DOCTOR-REQ-40)
-- evidence — _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md, Story 84.3
 - rulings — docs/dreams/pyforge-steward.md, entries of 2026-12-07 ((am), (an), (au)) and 2026-12-18
 
 ## Notes

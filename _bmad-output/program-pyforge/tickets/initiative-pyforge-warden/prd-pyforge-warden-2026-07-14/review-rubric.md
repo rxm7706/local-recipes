@@ -1,6 +1,6 @@
 # PRD Quality Review — pyforge-warden
 
-*Reviewed 2026-07-16 against `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`. PRD: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md` (no addendum.md). Frozen contracts (7-rung verdict lattice, exit enum `{0,1,2,130}`, one-verb CLI) and the canonical FR1–FR40 block are treated as settled per the spec (D12, 2026-07-16), not re-litigated here.*
+*Reviewed 2026-07-16 against `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`. PRD: `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd.md` (no addendum.md). Frozen contracts (7-rung verdict lattice, exit enum `{0,1,2,130}`, one-verb CLI) and the canonical FR1–FR40 block are treated as settled per the spec (D12, 2026-07-16), not re-litigated here.*
 
 ## Overall verdict
 

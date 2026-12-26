@@ -313,7 +313,6 @@ typed.
     `66d30d4ff5ee31f4bdc5ebf8319c96016ecfda64`.
 
 
-
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which

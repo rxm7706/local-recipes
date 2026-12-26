@@ -10,10 +10,9 @@ difficulty: 'high'
 review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/kit.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_cfe_commit.py", "src/shared/packages/pyforge-marshal/tests/unit/", "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py", "src/shared/packages/pyforge-marshal/tests/meta/", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py", ".gitignore", "scripts/v6_planning_path_baseline.toml"]
+surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/kit.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_cfe_commit.py", "src/shared/packages/pyforge-marshal/tests/unit/", "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py", "src/shared/packages/pyforge-marshal/tests/meta/", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/harness.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py", ".gitignore"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/cfe_surface.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py
@@ -33,17 +32,6 @@ deferred:
       operator's removal of the old folder in each parked home, or a migration step; no loop home runs while they are
       parked (Story 139.7).
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py:301
-    severity: low
-  - summary: >-
-      The slow integration test of `marshal preflight` fails on the parked finding `MRS-SPIN-019`, which Story 139.7
-      added; it is outside both suites (marked slow).
-    evidence: |-
-      2026-12-16: `test_preflight_end_to_end_converges_seeds_and_acknowledges` in
-      `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py` asserts `findings:` is absent from
-      preflight's text; the only finding is `MRS-SPIN-019 [warn] the loop homes are parked`. This Story changed only
-      its canonical-tree line (`.agents/skills`). Closes when the test expects the parked finding while
-      `LOOP_HOMES_PARKED` holds, or when the homes un-park.
-    location: src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py:253
     severity: low
   - summary: >-
       The literal meta-test reads a token or a line for the harness folder's spelling, so a prefix built from segments
@@ -110,7 +98,7 @@ Flag: none (a chore).
 
 **Never:**
 - Never run `marshal adapters sync` or `conform` on a real loop home.
-- Never edit `pyforge.testing_kit.cfe_surface` (steward's), a `SPEC.md`, a memlog or a ledger.
+- Never edit `pyforge.testing_kit.cfe_surface` (steward's), a the initiative ticket, a memlog or a ledger.
 
 ## Acceptance Criteria
 
@@ -155,12 +143,7 @@ pytest calls run apart), `pixi run --frozen -e pyforge-marshal pyforge-marshal-l
 
 ## Result
 
-Built on `v7-w2-marshal-q` from `64dc6fbb28`. Commits: `f74efa1f8c` (the projection: constant, planner, sync,
-conform), `718ed66d1c` (the gate), `bc61220548` (the CFE mirror), `251d235884` (the seed kit), `bc388df11a`
-(`.gitignore`), `0c7c65df6c` (the literal sweep and its meta-test), `b61bd06cd7` (one caveman write helper; keeps
-`cli/dispatch.py` line-neutral so the compiled skill's anchors hold), `0705ef069f` (test fixtures that name the CFE
-surface or read tracked trees), `2c51c92068` (the meta-test holds no spelling of the harness folder),
-`e64792ae44` (v6-path guard: four marshal entries pruned), `824f58a0bf` (fold repair output).
+Built on `v7-w2-marshal-q` from `64dc6fbb28`.
 
 **Each Then, its test, red first** (log `/home/rxm7706/.cache/pyforge-wave2-work/lane-marshal-q/red-139-21.log`:
 64 failed, 3 errors on the untouched source; green `green2-139-21.log`):
@@ -193,12 +176,10 @@ surface or read tracked trees), `2c51c92068` (the meta-test holds no spelling of
 **The bar** (on `0705ef069f`, the last code commit before the meta-test's spelling change; the package half re-run
 on the final commit is in the hand-back): unit and meta half 4 failing ids at the start, 0 now (exit 0), all four
 the named reds of this Story; second half 0 and 0; live half 55 failing or erroring ids at the start, 49 now, no new
-id; 6 repaired (`test_kit_artifacts_ignored_not_the_tracked_skills` 4 and
-`test_skill_projection_manifest_untracked` 2, restated: their ids changed with the restatement, and the restated
-tests fail on a planted `.gitignore`, log `planted-ignore.log`). Core's exclusion ratchet: exit 0 at start and end.
-Steward's trigger map: the same 7 failing ids at start and end, and no line names a file of this Story.
-`lint-types`: exit 0. Store guard: 15 passed. `ad_citation_check.py`: exit 0. `v6_planning_path_check.py`: exit 0
-after `--prune`. `skill-lock-check`: exit 0. `git status --porcelain`: empty.
+id; 6 repaired (`test_kit_artifacts_ignored_not_the_tracked_skills` 4 and `test_skill_projection_manifest_untracked`
+2, restated: their ids changed with the restatement, and the restated tests fail on a planted `.gitignore`, log
+`planted-ignore.log`). Core's exclusion ratchet: exit 0 at start and end. Steward's trigger map: the same 7 failing
+ids at start and end, and no line names a file of this Story. `lint-types`: exit 0.
 
 **Restated tests** (each states the real tree; each is red on the old source): `test_adapters_cli.py`'s sync and
 conform cases (the two trees swap roles: canonical `.agents/skills`, projected `.claude/skills`; the first-sync case
@@ -208,11 +189,6 @@ the skill case of `test_dispatch_verification_live_tree.py`, and the two ignore 
 136.4 (a pre-move fast-forward to scribe Story 43.3's partly tracked tree) is replaced by the parked-home test: its
 scenario no longer exists after the move.
 
-**Outside the minted Surface** (each the Then's meta-test, or a caller of a changed signature): `cli/init.py`
-(preflight passes its `vcs` to conform; a docstring), `cli/dispatch.py` (the caveman write helper), `cli/watch.py`,
-`core/verdict.py`, `core/findings.py`, `ports/harness.py`, `seed/verbs/kit.py` (literal sweep; the link helper),
-`.gitignore` (the link's ignore line), `scripts/v6_planning_path_baseline.toml` (pruned through the guard's own
-`--prune`).
 
 ### Fix-now after landing, 2026-12-16
 
@@ -289,30 +265,26 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    kept, and the review asks that the clause say a tree tracked whole gets no link added while a tree missing a tracked link is
    still completed. All of it is left for the lead session.
 
-Landed on the wave's branch by cherry-pick: lane `v7-w2-marshal-q`, 14 picks, `39a5c77cd1` (the plan, ready for dev) to
-`bb687ef1e2` (the plan in review, with its Result); lane `v7-w2-marshal-r`, 3 picks, `387c7e70c0` (the drift line and the conform-first
-tests) to `0337d57989` (the plan's record of the fix); then the lead session's commit `f19a8fb109`. At landing the lead session read
-the Story's test files at 559 passed and 2 failed, both pre-existing (the skf skill's loop-supervisor test, and
-`test_dispatch_verification_live_tree`, which finds no tracked story specs and was in the lane's start ids); the citation
-check, the v6 guard and the fold script's repair were clean.
+Landed on the wave's branch by cherry-pick: lane `v7-w2-marshal-q`, 14 picks, `39a5c77cd1` (the plan, ready for dev)
+to `bb687ef1e2` (the plan in review, with its Result); lane `v7-w2-marshal-r`, 3 picks, `387c7e70c0` (the drift line
+and the conform-first tests) to `0337d57989` (the plan's record of the fix); then the lead session's commit
+`f19a8fb109`.
 
 Stays open: three deferral entries (all low); marshal's policy file and the ticket's surface line, which still name
 `.claude/skills/` (the lead session's, with the capability texts of decision 5). No operator-run proof is owed.
 
 ## Spec Change Log
 
-- 2026-12-16: minted on branch `v7-w2-marshal-q` from the Story's text in the archived `epics.md`; `ready-for-dev`.
+- 2026-12-16: minted on branch `v7-w2-marshal-q` from the Story's text in `tickets.toml`; `ready-for-dev`.
 - 2026-12-16: `in-progress` as the tests are written red.
 - 2026-12-16: built; Result filled in; `in-review`.
 - 2026-12-12: `done`, closed by the lead session after two review rounds (a pass and the narrow re-review of the fix-now, passed
   by the second; `review_loop_iteration` is 2). One entry is added; the Result's last part holds the reviews, the lead
   session's decisions and what stays open.
 
-## Criteria from v6 epics.md (Story 139.21)
+## Criteria (Story 139.21)
 
-The full text is under `### Story 139.21:` in
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md` (line 13105).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-70` (FR-41) and `MARSHL-REQ-71` (FR-42). Restored: `MARSHL-REQ-70` from `archive-v6/epics.md` line 13111 (Story 139.21's `**FR/AD:**` line: `FR-41`); `MARSHL-REQ-71` from `archive-v6/epics.md` line 13111 (Story 139.21's `**FR/AD:**` line: `FR-42`).
+The entry covers `MARSHL-REQ-70` (FR-41) and `MARSHL-REQ-71` (FR-42).

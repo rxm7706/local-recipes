@@ -77,7 +77,6 @@ Status: done
 - `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py` — `--declare` option, `_index_refresh_declared`, `_declared_artifacts_index_path`
 - `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py` — 9 new tests
 - `pixi.toml` — `cocoindex` added to `[feature.pyforge-scribe.dependencies]`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — 28-28 → done
 
 **Review:** Implementation verified directly against the spec's own I/O matrix plus a real live end-to-end `marshal context refresh` call; no separate review-loop pass for this fix.
 
@@ -92,7 +91,7 @@ Status: done
 - `pixi run -e pyforge-scribe pyforge-scribe-test` — expected: all pass
 - `pixi run -e pyforge-marshal marshal context refresh --project pyforge-marshal --epic 20 --format json` — expected: `mode: incremental`, `verdict: clean`
 
-## Criteria from v6 epics.md (Story 28.28)
+## Criteria (Story 28.28)
 
 As a marshal operator,
 I want `scribe index refresh` to accept a caller-declared artifact manifest, not just its own two hardcoded registrations,

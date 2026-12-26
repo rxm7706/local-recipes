@@ -7,7 +7,7 @@ updated: "2026-11-13"
 
 # Stack — and the conda-forge gate
 
-Companion to `SPEC.md`. Every dependency this chain needs, checked against conda-forge on
+Companion to the initiative ticket. Every dependency this chain needs, checked against conda-forge on
 2026-08-24. **This table is a scheduling instrument, not a shopping list:** a package in the
 "absent" section is feedstock work that must land as its own story *before* the capability
 depending on it can be built, and per repo Rule 1 each of those stories invokes

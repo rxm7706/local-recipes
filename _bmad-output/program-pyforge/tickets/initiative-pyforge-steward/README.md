@@ -6,6 +6,6 @@ resource ceilings. dist `pyforge-steward` / module `pyforge.steward` / CLI
 `steward`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`). Canopy extension chain
+`architecture/`, `tickets.toml`, `specs/`). Canopy extension chain
 `spec-pyforge-unifying-strategy` (Dream `docs/dreams/pyforge-unifying-strategy.md`,
 Epics 18–30) lives here; the Canopy is not a ninth station.

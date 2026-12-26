@@ -26,6 +26,5 @@ Goal: the operator can close a wave in one command and the paper trail survives 
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).
 - Retrospective: epic-landing-with-a-durable-paper-trail-retrospective.md
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 1, 2, 3 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

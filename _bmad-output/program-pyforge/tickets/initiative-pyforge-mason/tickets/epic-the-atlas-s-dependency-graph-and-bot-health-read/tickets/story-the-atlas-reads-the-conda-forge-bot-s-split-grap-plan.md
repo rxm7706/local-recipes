@@ -156,7 +156,7 @@ Rebuild the full atlas. Make Phases H, J or M download (they stay offline reader
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-mason` MASON-CAP-24 (atlas intelligence). No CAP is minted, and no the initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-26 entry (the atlas's dependency graph and bot
   health read the conda-forge bot's split repos again).
@@ -241,7 +241,7 @@ Run 2026-10-26 in the worktree on `a3cfc63fcd`, every verdict read from its exit
   `surface-changed` warning. Its baseline is at CFE 8.91.8, ten releases before this story, so re-stamping it here
   would launder other stories' drift. It stays with marshal's SYNC-RUNBOOK re-ground.
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As a maintainer who asks the atlas what depends on a package,
 I want the atlas phases to read the bot's graph from the repos it now lives in, and to refuse a source that holds none of it,
@@ -254,7 +254,6 @@ fix carries no flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1
 the atlas docs (`reference/atlas-phases-overview.md`, `guides/atlas-operations.md`, `reference/conda-forge-ecosystem.md`),
 gotcha G123 and the CFE version carriers (`.claude/skills/conda-forge-expert/{CHANGELOG.md,SKILL.md,MANIFEST.yaml,config/skill-config.yaml,config/failure-catalog.yaml}`),
 all in one `retro(cfe): …` commit.
-**Spec:** `planning-artifacts/specs/spec-34-1-the-atlas-reads-the-conda-forge-bot-s-split-graph-repos.md`
 **Given** GitHub serves `conda-forge/conda-forge-bot-data` for `regro/cf-graph-countyfair`, whose archive holds no
 `node_attrs/`, `pr_info/` or `version_pr_info/`, and Phase J deletes the `dependencies` table before it re-inserts
 **When** Phase E fetches `conda-forge/conda-forge-bot-data-{node_attrs,pr_info,version_pr_info,pr_json}`, validates

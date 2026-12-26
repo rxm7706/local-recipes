@@ -57,7 +57,7 @@ step; `presentations/README.md` gains a pointer line. No second copy of the floo
 ## Tasks & Acceptance
 
 **Execution:** hand-implemented 2026-09-13 in the Dream/Spec/Epic PR (`herald/deck-family-currency`),
-low-risk docs pointers per `bmad-build`'s own skip rule for mechanical edits.
+low-risk docs pointers per `bmad-agent-dev`'s own skip rule for mechanical edits.
 
 **Acceptance Criteria:** `presentation-deck.md:245` names the home, both references and the floors;
 `presentation-deck.md:74-78` adds the poster step; `presentations/README.md` carries the pointer;
@@ -72,13 +72,13 @@ step 5 poster sub-step) and `presentations/README.md` at `infographic-standard.m
 → three hits (lines 78, 245; README line 15). `spec-surface-check` reconciles the governed
 `presentation-deck.md` change through `spec-deck-family-currency/.memlog.md` (event appended same date).
 
-## Criteria from v6 epics.md (Story 20.1)
+## Criteria (Story 20.1)
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** `spec-deck-family-currency` CAP-1
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/spec-deck-family-currency/infographic-standard.md` (the home — unchanged by this story), `docs/how-to/presentation-deck.md` (§ *Artifact dependency tree* "Exemplar for form" sentence; the verify checklist), `presentations/README.md` (pointer line)
 **Given** the standard lives in `infographic-standard.md` while `presentation-deck.md` still names "the warden family" as the sole form exemplar and its verify checklist is run-shaped and never names a floor — **When** the deck spec's editing-surfaces section and verify checklist point at the standard and name its floors (six act bands, ≥ 18 sections, ≥ 3 inline SVGs, ≥ 90 KB, every fact a ledger row, full-page PNG reviewed) — **Then** a reader of `presentation-deck.md` reaches the standard in one hop and no second copy of the floors exists anywhere in the tree
 **And** the legacy `docs/specs/` tier gains a pointer only — never a second standard
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-14`. Restored on the evidence of `archive-v6/epics.md` line 680, the archived Story's `**FR/AD:**` field, which reads: `spec-deck-family-currency` CAP-1, which is `HERALD-CAP-14` (`cited_as` in `docs/foundry/capability-id-map.yaml`).
+The entry covers `HERALD-CAP-14`.

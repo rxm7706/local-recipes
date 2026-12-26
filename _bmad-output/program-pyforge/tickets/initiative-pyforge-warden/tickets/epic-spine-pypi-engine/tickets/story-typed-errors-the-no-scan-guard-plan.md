@@ -10,18 +10,17 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-1-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-7-typed-errors-the-no-scan-guard.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-7-typed-errors-the-no-scan-guard.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** Both epics.md ACs are already shipped and tested (Stories 1.2/1.3/1.5/1.6/2.4): `models.py` has a closed `ErrorKind`/`ErrorRecord`; `engines.py`'s `_engine_env()` types every subprocess failure incl. bounded timeouts; `cli.py`'s CLI boundary catches every seam, never a bare traceback to stdout; `verdict.compose(())` already returns `not-applicable`, never `clean`. What's undone is the "error-grammar" work three modules explicitly flag by name as Story 1.7's: every error rung hardcodes `axis=AXIS_VULNERABILITY` regardless of which engine/stage actually failed (deferred-work.md:37; forward-refs in `interfaces.py`:48/224/318, `cli.py`:63/543); the error-driver `finding_id`-vs-`findings[]` referential-integrity question was left open (deferred-work.md:13); `architecture.md`:236/261/296 still calls the shipped `errors.py`-in-`models.py` design "PLANNED"; `DeptryEngine` over-reports `deps_assessed` for purity-guard-excluded components, disagreeing with `OsvEngine`'s honest accounting for the identical exclusion (deferred-work.md:24/60); and `routing.py`:16's "arrives with Story 1.7" comment is stale (already caught by `cli.py`'s extract seam).
+**Problem:** Both tickets.toml ACs are already shipped and tested (Stories 1.2/1.3/1.5/1.6/2.4): `models.py` has a closed `ErrorKind`/`ErrorRecord`; `engines.py`'s `_engine_env()` types every subprocess failure incl. bounded timeouts; `cli.py`'s CLI boundary catches every seam, never a bare traceback to stdout; `verdict.compose(())` already returns `not-applicable`, never `clean`. What's undone is the "error-grammar" work three modules explicitly flag by name as Story 1.7's: every error rung hardcodes `axis=AXIS_VULNERABILITY` regardless of which engine/stage actually failed (deferred-work.md:37; forward-refs in `interfaces.py`:48/224/318, `cli.py`:63/543); the error-driver `finding_id`-vs-`findings[]` referential-integrity question was left open (deferred-work.md:13); `architecture.md`:236/261/296 still calls the shipped `errors.py`-in-`models.py` design "PLANNED"; `DeptryEngine` over-reports `deps_assessed` for purity-guard-excluded components, disagreeing with `OsvEngine`'s honest accounting for the identical exclusion (deferred-work.md:24/60); and `routing.py`:16's "arrives with Story 1.7" comment is stale (already caught by `cli.py`'s extract seam).
 
 **Approach:** Ratify the shipped value-based `ErrorRecord` design as FR21's permanent implementation (doc-only `architecture.md` update — no raised-exception rewrite of already-tested code). Give every error rung its true axis (`AXIS_HYGIENE`/`AXIS_VULNERABILITY` per engine, new `AXIS_INGESTION` for pre-engine discovery/extract failures). Formally document + regression-test the two-namespace `finding_id` contract. Fix `DeptryEngine.deps_assessed` to subtract purity-guard exclusions, matching `OsvEngine`.
 
@@ -72,7 +71,7 @@ warnings: [oversized]
 - [x] `architecture.md` + `prd.md` -- ratify the design; close the FR21 prose gap.
 - [x] `deferred-work.md` -- close 3 items, narrow 1.
 
-**Acceptance Criteria** *(from epics.md, story 1.7, plus this story's own hardening scope):*
+**Acceptance Criteria** *(from tickets.toml, story 1.7, plus this story's own hardening scope):*
 - Given a missing/incompatible engine or a bounded-timeout breach, when scanned, then a typed `error_kind` routed to its owner is emitted with the correct `driver.axis` (hygiene/vulnerability/ingestion) and exit is 2 — never a silent pass (FR21; already-shipped mechanics, now axis-correct).
 - Given an engine timeout, then a typed `timeout` `ErrorKind` is emitted, never a hang (NFR-R5; already shipped, reconfirmed unchanged).
 - Given a run that scanned nothing meaningful, when it completes, then the status is non-passing, never `clean` (FR22; already-shipped `compose(())` behavior, reconfirmed unchanged).
@@ -142,7 +141,7 @@ warnings: [oversized]
 
 **Residual risks:** The deptry-internal-layout coverage gap (deptry silently resolving nothing due to its own non-standard-layout detection or an over-broad `[tool.deptry] extend_exclude`) remains open by design — left to a future coverage-floor gate (Story 3.1/FR19). Two narrow, low-severity gaps were deferred rather than fixed (see `deferred-work.md`): a symmetric dedup-collapse coverage imprecision shared by both engines, and the `factory_axis` fallback's reliance on an unenforced "factory is always the engine class" convention (currently unreachable, worth a guard before Epic 6 registers more engines).
 
-## Criteria from v6 epics.md (Story 1.7)
+## Criteria (Story 1.7)
 
 As a **platform engineer**,
 I want failures typed + routed and a run that scanned nothing to fail-closed,
@@ -154,6 +153,6 @@ So that a red gate is diagnosable and "found nothing" can never masquerade as "c
 
 **Given** a run that scanned nothing meaningful, **When** it completes, **Then** the status is non-passing, **never `clean`** (FR22).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-21` (FR-21) and `WARDEN-REQ-22` (FR-22). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-21` (FR-21) and `WARDEN-REQ-22` (FR-22).

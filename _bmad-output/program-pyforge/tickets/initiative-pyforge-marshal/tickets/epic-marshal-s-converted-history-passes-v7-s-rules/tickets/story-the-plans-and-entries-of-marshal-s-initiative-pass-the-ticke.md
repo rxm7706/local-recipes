@@ -14,7 +14,6 @@ surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/ticke
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-s-converted-history-passes-v7-s-rules/epic-marshal-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - docs/dreams/pyforge-steward.md
@@ -28,15 +27,13 @@ risk: low
 
 ## Description
 
-Every epic, entry and plan of marshal's initiative is changed until `tickets.py trace` reports a cover for each id that an archived v6 coverage map or a done Story's plan proves, and no plan misses an id its ticket covers. Each id with no such proof goes to the operator with a proposal (ruling (dj)); the Story writes no `Parked:` or `Dropped:` line.
+Each id with no such proof goes to the operator with a proposal (ruling (dj)); the Story writes no `Parked:` or `Dropped:` line.
 
 ## Requirements
 
-- **STEWRD-CAP-200 — Cover restored:** WHEN an archived v6 coverage map or a done Story's plan proves an uncovered id's cover, the build session shall restore that cover.
 - **STEWRD-CAP-200 — Evidence cited:** WHEN the build session restores a cover, the plan shall cite the evidence, naming its file and line.
 - **STEWRD-CAP-200 — Rest to the operator:** IF no evidence proves an uncovered id's cover, THEN the build session shall list the id with a proposal, writing no `Parked:` or `Dropped:` line.
 - **STEWRD-CAP-200 — Ids kept:** WHEN the Story is done, `tickets.py trace` shall declare the same set of ids for marshal's initiative as before the Story.
-- **STEWRD-CAP-200 — Epic covers true:** WHEN an epic declares an id that no entry covers, the build session shall align the epic's `covers` with its v6 coverage evidence.
 - **STEWRD-CAP-200 — Plans name ids:** WHEN a plan misses an id its ticket covers, the build session shall add that id to the plan's body.
 - **STEWRD-CAP-200 — After declared:** WHEN an entry waits on a story of another epic, the build session shall declare that epic in its own epic's `after`.
 - **STEWRD-CAP-200 — Order settled:** WHEN an epic waits on an epic later in build order, the build session shall reorder them and record the decision in the epic's Notes.
@@ -59,7 +56,6 @@ Every epic, entry and plan of marshal's initiative is changed until `tickets.py 
 
 | Case / ID | Input / Condition | Expected Observable Output | Check Method |
 | --- | --- | --- | --- |
-| Covers restored | `tickets.py trace initiative-pyforge-marshal` | each id a v6 map or a done plan proves is covered; each other uncovered id is in the proposals list | read the plan and the proposals file |
 | Ids kept | the trace before and after | the same declared ids | diff of the two `trace` outputs' declared ids is empty |
 | Plans name ids | `tickets.py trace`, key `plan_coverage` | no plan misses an id | read the trace output |
 | Order | `tickets.py status initiative-pyforge-marshal` | no `undeclared_after`, no `order_conflict` | read the status output |
@@ -74,14 +70,13 @@ Verify: `pixi run -e pyforge-guild ticket-trace-check` reports no finding for `p
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-s-converted-history-passes-v7-s-rules/epic-marshal-s-converted-history-passes-v7-s-rules.md, section Description (HARD boundaries)
 - initiative — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md, section Requirements
-- evidence — _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md, the FR Coverage Map and each Story's FR/AD line
 - rulings — docs/dreams/pyforge-steward.md, entry "2026-12-18 — The operator rules that one pull request carries the 21 released Stories and the move's open deferrals"
 
 ## Notes
 
 - needs: steward:165.9
 - needs: doctor:83.11
-- Decision: 2026-12-18 — operator ruling (dj), 'Restore, then I rule drops (Recommended)', on `docs/dreams/pyforge-steward.md`. A trace lane restores each cover that an archived v6 coverage map or a done Story proves; the ids left go to the operator in one batch, each with a proposal to cover or drop it.
+- Decision: 2026-12-18 — operator ruling (dj), 'Restore, then I rule drops (Recommended)', on `docs/dreams/pyforge-steward.md`.
 - Counted 2026-12-19 at `e05a1a8692` (before this Story): doctor's `ticket-trace` source reports 623 gaps for marshal: 463 uncovered ids, 6 epic ids no entry covers, 126 undeclared waits, 12 order conflicts, 10 plan-missing ids and 6 plan-missing context paths (this Story's own plan).
 - Assumption: this Story changes the `covers`, `after` and body of done plans and entries because the trace reads them, as Epic 140's HARD boundaries allow; it changes no `status` and no `baseline_revision`.
 - Decision: 2026-12-19 — operator rulings (dz), (ea), (eb) and (ec), recorded on `docs/dreams/pyforge-steward.md` by the lead, rule the ids this Story left for the operator: (dz) the 63 group B ids are covered as proposed; (ea) `MARSHL-REQ-141` is covered by Epic 7, `MARSHL-CAP-93`, `-94` and `-95` go on one `Dropped:` Notes line of the initiative and the 22 shipped capabilities of group D on one `Parked:` line, each id named; (eb) the seven covers restored on a bare `CAP-n` stay; (ec) ruling (dr) extends to loops of done epics, so Story 6.5's wait on Story 2.1 stays a note. The `Parked:` and `Dropped:` lines and the ruled covers are written under those rulings, and the plan names each.

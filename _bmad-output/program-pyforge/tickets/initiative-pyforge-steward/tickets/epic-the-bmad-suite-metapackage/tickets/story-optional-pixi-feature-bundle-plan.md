@@ -8,9 +8,6 @@ updated: '2026-09-01'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-metapackage/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md
   - recipes/bmad-suite/suite-members.yaml
   - recipes/bmad-suite/recipe.yaml
   - pixi.toml
@@ -38,7 +35,7 @@ baseline_revision: a35b7d5e59b731ef6bc7b9c42bb96c148cc57521
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` per dispatch — never `scripts/bmad-switch`. Metapackage population stays `recipes/bmad-suite/suite-members.yaml` (13 active); WDS stays published-but-skip-wired per parent install-matrix. Regenerate `pixi.lock` only for the new proof env / feature slice.
+Metapackage population stays `recipes/bmad-suite/suite-members.yaml` (13 active); WDS stays published-but-skip-wired per parent install-matrix. Regenerate `pixi.lock` only for the new proof env / feature slice.
 
 **Block If:** Individual `bmad-*` pins are removed from `[feature.local-recipes.dependencies]`; `local-recipes` env starts composing `bmad-suite-full`; dashboard deps migrate into `bmad-suite-full`; or a conda-forge feedstock for `bmad-suite` is attempted.
 
@@ -62,9 +59,7 @@ baseline_revision: a35b7d5e59b731ef6bc7b9c42bb96c148cc57521
 
 - `pixi.toml` — add `[feature.bmad-suite-full]` (+ channels/deps comment citing `spec-bmad-suite-metapackage` CAP-4); add lean `[environments.bmad-suite-full]` proof env; do **not** alter `[feature.local-recipes.dependencies]` bmad block or `[environments.local-recipes]` feature list.
 - `pixi.lock` — lockfile delta for the new feature/env only (minimal regeneration).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md` — greenfield one-pin section (feature name, metapackage channel, note that `bmad-ui` remains opt-in via `feature.bmad-ui`).
 - `tests/packaging/test_bmad_suite_full_feature.py` — new: tomllib structural tests (feature exists, local-recipes does not compose it, local-recipes pins preserved, bmad-ui untouched); optional subprocess guard skipping `pixi lock --check` when pixi absent.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-39-4-optional-pixi-feature-bundle-cap-4.md` — this spec (tracked contract).
 - Read-only references: `recipes/bmad-suite/recipe.yaml`, `recipes/bmad-suite/suite-members.yaml`, `spec-bmad-suite-metapackage/SPEC.md`.
 
 ## Tasks & Acceptance
@@ -74,7 +69,6 @@ baseline_revision: a35b7d5e59b731ef6bc7b9c42bb96c148cc57521
 - `install-matrix.md` — document greenfield one-pin install path — operator discoverability
 - `tests/packaging/test_bmad_suite_full_feature.py` — lock structural invariants — CI guard without full factory solve
 - `pixi.lock` — refresh for new env — solver proof artifact
-- planning-artifacts spec + ledger finalize on merge — durable contract
 
 **Acceptance Criteria:** (same as intent-contract AC block — dispatch uses this file as the verification oracle.)
 
@@ -110,10 +104,8 @@ baseline_revision: a35b7d5e59b731ef6bc7b9c42bb96c148cc57521
 **Files changed:**
 - `pixi.toml` — new `[feature.bmad-suite-full]` block + `bmad-suite-full` environment entry.
 - `pixi.lock` — additive-only regeneration for the new environment (0 deletions).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md` — new Greenfield one-pin section (corrected during review to accurately describe dashboard-package transitivity; added a SelfExplainML-channel note to the `pixi add --feature` example).
 - `tests/packaging/test_bmad_suite_full_feature.py` (new) — 8 tomllib structural tests covering every I/O matrix row, plus a live `pixi lock --check` solver-proof test skipped both when `pixi` is absent and when running inside the lean `pyforge-ci` sweep.
 - `docs/reference/library-llms-full.md` — envs-table row for `bmad-suite-full` + a `bmad-suite` catalog entry (§ 12), closing an `llms-full-check` drift finding surfaced during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-39-4-optional-pixi-feature-bundle-cap-4.md` — this spec (status/baseline bookkeeping + this Auto Run Result).
 
 **Review findings breakdown:** 19 raised across 4 parallel layers (blind hunter, edge-case hunter, verification-gap, intent-alignment auditor) → 4 patched (0 high, 3 medium, 1 low), 0 deferred, 15 rejected (mostly blind-hunter items grounded-out on independent verification: `environment.yaml` re-export confirmed byte-identical, the 13-vs-11-member split already documented in the test's own comments, `review_loop_iteration` correctly stays 0 outside a bad_spec loopback, etc.). See `## Review Triage Log` above for the itemized pass.
 
@@ -135,7 +127,7 @@ baseline_revision: a35b7d5e59b731ef6bc7b9c42bb96c148cc57521
 - The spec's literal `pixi lock --check -e bmad-suite-full` verification command doesn't exist in this workspace's pinned pixi (0.78.0); the test and manual verification substitute a whole-workspace `pixi lock --check`, which still fails loudly on any unresolvable environment.
 - Applying the repo's `maintenance` label (required for any non-`recipes/` PR per CLAUDE.md's always-on gate) is a PR-open-time action, not yet performed as part of this build-auto run.
 
-## Criteria from v6 epics.md (Story 39.4)
+## Criteria (Story 39.4)
 
 As a greenfield operator,
 I want ``feature.bmad-suite-full`` to depend on ``bmad-suite`` instead of 13 pins,

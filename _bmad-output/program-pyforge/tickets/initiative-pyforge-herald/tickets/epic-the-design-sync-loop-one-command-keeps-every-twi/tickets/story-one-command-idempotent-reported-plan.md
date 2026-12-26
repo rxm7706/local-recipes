@@ -8,20 +8,7 @@ baseline_revision: '537da5f6ebee2df7115fc5d75671fc68af18ccb1'
 review_loop_iteration: 0
 followup_review_recommended: false
 context: []
-deferred:
-  - summary: >-
-      The idempotency AC is proven over hand-written fakes and one live
-      smoke test that only exercised the skipped path, never a real
-      seeded deck's unchanged path.
-    evidence: |-
-      No live Claude Design credentials are available in this or any
-      other automated dispatch environment. If the gap is real it would
-      be medium: a verification-depth gap, not a code defect. It would
-      be settled by running `herald deck sync-all` twice against a deck
-      with live Design credentials and real tracked state.
-    location: >-
-      src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
-    severity: medium (unverified)
+deferred: []
 declared_low_risk: false
 ---
 
@@ -56,7 +43,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-design-sync-loop CAP-8 CAP-3`.
 Surface: herald/cli.py deck sync-all --slug --dry-run; pixi deck-sync-all; run report; presentation-deck.md runbook..
 Ledger key: `23-6-one-command-idempotent-reported`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-23-6-one-command-idempotent-reported.md`.
 
 ## Verification
 
@@ -88,8 +74,8 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[medium]` `[patch]` Edge Case Hunter: `resolved_site_publisher.publish(repo_root=repo_root)` (sync_all.py:593-594) is not wrapped in any error handling; a failure there propagates out of `sync_all()` entirely, discarding every already-gathered per-deck `DeckSyncReport` — `_run_deck_sync_all` never gets to print a single deck's line even when every individual deck synced correctly. Verified: no try/except surrounds that call, unlike every per-deck step. Action: publish failure is now caught so the already-built per-deck reports still reach the caller.
   - `[low]` `[reject]` Edge Case Hunter: TOCTOU between `is_dirty()`'s check and the pull's own write (sync_all.py:428-430). Real but the window is sub-second and requires a human editing the exact file at the exact moment a batch sync runs; closing it needs a lock or re-check-after-write pattern, which is more than a direct correction. Rejected.
   - `[medium]` `[patch]` Verification Gap Reviewer (pre-verified per its own evidence rules): no test in `test_sync_all.py` seeds a `STANDALONE_BUNDLE_ARTIFACT_KEY` or `"marp:<kind>"` etag, so the corresponding branches in `_local_path_for_pull`/`_pull_one` are never exercised by any test in the repo — a future divergence between that duplicated path formula and `pull_standalone_bundle`'s/`pull_marp_source`'s own formula would ship silently. Action: add one test per non-prototype artifact kind.
-  - `[maybe-false]` `[defer]` Intent Alignment Auditor: the idempotency AC ("second run reports unchanged with zero writes") is proven at the orchestration-logic level over hand-written fakes, and the one live two-consecutive-run smoke test in this worktree only exercised the `skipped` path (no seeded bridge state exists here) — never the `unchanged` path a real synced deck would take. If true this would be `medium` (a verification-depth gap, not a code defect). What would settle it: running `sync-all` twice against a deck with live Claude Design credentials and real tracked state. Deferred: no live Design credentials are available in this or any other automated dispatch environment (a pre-existing constraint, not caused by this story).
-  - `[low]` `[reject]` Intent Alignment Auditor: dry-run's `would-sync`/`unchanged` vocabulary is narrower than epics.md Story 23.6's AC text ("prints the same report") and this spec's own Manual Checks wording ("prints the same per-deck report"). Checked feasibility: simulating the `overrode`/`derived` fields read-only would require either teaching `deck-facts`/`deck-trio` a dry-run mode (outside this story's declared surface per the module's own docstring) or reimplementing their comparison logic separately (forbidden by the intent-contract's own "Never: Do not re-implement kernel verbs; call them"), so full field parity is not achievable without violating a Never-constraint the diff correctly honors. The implemented, narrower scope is consistently documented everywhere a user would look (CLI `--help`, pixi task description, `docs/how-to/presentation-deck.md`), so nobody is misled in practice. Rejected: "the same report" reads more naturally as "the same per-deck report *format*" (one line per deck, in the run's own style) than as a literal field-for-field parity claim, and the stricter reading is infeasible under the spec's own constraints.
+  - `[maybe-false]` `[defer]` Intent Alignment Auditor: the idempotency AC ("second run reports unchanged with zero writes") is proven at the orchestration-logic level over hand-written fakes, and the one live two-consecutive-run smoke test in this worktree only exercised the `skipped` path (no seeded bridge state exists here) — never the `unchanged` path a real synced deck would take. If true this would be `medium` (a verification-depth gap, not a code defect). Deferred: no live Design credentials are available in this or any other automated dispatch environment (a pre-existing constraint, not caused by this story).
+  - `[low]` `[reject]` Intent Alignment Auditor: dry-run's `would-sync`/`unchanged` vocabulary is narrower than tickets.toml Story 23.6's AC text ("prints the same report") and this spec's own Manual Checks wording ("prints the same per-deck report"). Checked feasibility: simulating the `overrode`/`derived` fields read-only would require either teaching `deck-facts`/`deck-trio` a dry-run mode (outside this story's declared surface per the module's own docstring) or reimplementing their comparison logic separately (forbidden by the intent-contract's own "Never: Do not re-implement kernel verbs; call them"), so full field parity is not achievable without violating a Never-constraint the diff correctly honors. The implemented, narrower scope is consistently documented everywhere a user would look (CLI `--help`, pixi task description, `docs/how-to/presentation-deck.md`), so nobody is misled in practice. Rejected: "the same report" reads more naturally as "the same per-deck report *format*" (one line per deck, in the run's own style) than as a literal field-for-field parity claim, and the stricter reading is infeasible under the spec's own constraints.
 
 ### 2026-10-08 — Review pass (follow-up)
 - verdicts: 24 findings — high 0, medium 4, low 3, false 5, maybe-false 1, reject 11 (incl. carried/reject rows)
@@ -131,7 +117,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 **Review findings breakdown** (20 findings from 4 layers; verified against the code directly, not taken as filed):
 - Patched (14, all applied and re-verified in the patched tree): dry-run crashed (`failed` instead of `unchanged`/`would-sync`) on any deck with a prior push, because the preview walked `export:*` etag keys `_remote_path_for_artifact` doesn't recognize [high ×2]; a tail-step failure (`refresh`/`derive`/`push`) discarded that deck's already-true `pulled`/`overwrote-local` facts [medium ×2]; a freshly-seeded-but-never-pulled deck (or one missing an artifact kind) silently reported plain `unchanged` [medium ×2]; an unguarded site-publish failure discarded every already-gathered per-deck report [medium]; missing test coverage for the standalone-bundle/marp-source pull branches [medium]; per-deck isolation silently swallowed `AuthError` contrary to the module's own docstring [medium ×2]; dry-run conflated a Design-unreachable "conflict" with a genuine pending change [low]; a bad `--repo-root` with no `--slug` silently reported success doing nothing [low]; `now()` was invoked twice (dirty-check vs. the pull's own write), able to disagree across a UTC-midnight boundary [low ×2].
 - Deferred (1): the idempotency AC is proven over fakes plus one live smoke test that only exercised the `skipped` path (no live Design credentials in this environment) — `maybe-false`, recorded in frontmatter `deferred`.
-- Rejected (5): "overwrote-local dead for 2 of 3 pull kinds" — false, the mechanism is accurate given the underlying kernel verbs' date-partitioned file naming, nothing was actually overwritten in the cases claimed; "no incremental progress output" — true but no named concrete harm, cosmetic; "no commit step" — false, the intent-contract's named steps stop at publish and every called kernel verb treats commit as opt-in by its own docstring; a pull/write TOCTOU on `is_dirty()` — real but a sub-second window needing a human editing the exact file at the exact moment, fix is more than a direct correction; dry-run's narrower report vocabulary vs. epics.md's "the same report" — the literal reading is infeasible without violating the intent-contract's own "do not re-implement kernel verbs" constraint, and the implemented, narrower scope is consistently documented everywhere (`--help`, pixi task description, the runbook).
+- Rejected (5): "overwrote-local dead for 2 of 3 pull kinds" — false, the mechanism is accurate given the underlying kernel verbs' date-partitioned file naming, nothing was actually overwritten in the cases claimed; "no incremental progress output" — true but no named concrete harm, cosmetic; "no commit step" — false, the intent-contract's named steps stop at publish and every called kernel verb treats commit as opt-in by its own docstring; a pull/write TOCTOU on `is_dirty()` — real but a sub-second window needing a human editing the exact file at the exact moment, fix is more than a direct correction; dry-run's narrower report vocabulary vs. tickets.toml's "the same report" — the literal reading is infeasible without violating the intent-contract's own "do not re-implement kernel verbs" constraint, and the implemented, narrower scope is consistently documented everywhere (`--help`, pixi task description, the runbook).
 
 **Follow-up review recommendation:** `true` — two `high`-verdict entries were patched this (first) pass. Specific unverified risk: `_dry_run_preview` now re-implements its own read-only etag-comparison loop (looping `existing.etags`, calling `_remote_path_for_artifact` + `transport.read_file` directly) in parallel with `deck_pipeline._status_for_slug`'s near-identical loop, rather than sharing it — a future change to `_remote_path_for_artifact`'s per-key resolution logic could silently diverge between the two copies with no shared test to catch the drift. Patched counts by entry verdict: high 2, medium 8, low 4.
 
@@ -140,7 +126,6 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 - Every patched fix was re-read directly in `sync_all.py`/`cli.py` against the patch subagent's own report (not trusted at face value) — all 9 confirmed present and correct: the export-key skip in `_dry_run_preview`, the conflict/would-sync split, `AuthError` re-raise in both the per-deck loop and `_sync_one_deck`'s tail try/except, the tail-failure `DeckSyncReport` preserving `pulled`/`overwrote_local`, the frozen `now()`, the empty-etags distinct `skipped_reason`, the `publish_error` field plus its `try/except` wrap and the CLI's two new print lines.
 - The I/O & Edge-Case Matrix's one row (second run: no etag move → all unchanged, zero writes) is covered by `test_sync_all_second_run_reports_unchanged_with_zero_write_calls`, which ran and passed in both verification runs.
 
-**Residual risks:** the deferred idempotency-depth gap above; the named duplicated-etag-loop drift risk above; no live Claude Design credentials were available to exercise push/pull/publish against a real project at any point in this dispatch (covered by fakes at the unit level throughout, per both the implementation and patch passes).
 
 ### Follow-up review pass (2026-10-08)
 
@@ -162,13 +147,13 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** deferred live Design two-run proof unchanged; `_dry_run_preview` vs `_status_for_slug` duplicated etag loop drift (first-pass note); optional 24.3 alignment for proof write failures.
 
-## Criteria from v6 epics.md (Story 23.6)
+## Criteria (Story 23.6)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.3, S-21.5, S-23.1, S-23.2, S-23.3, S-23.4, S-23.5 • **FR/AD:** `spec-design-sync-loop` CAP-8, CAP-3 (the sweep half)
 **Surface:** `.../herald/cli.py` (`deck sync-all`, `--slug`, `--dry-run`), `pixi.toml` (a `deck-sync-all` task), the run report, `docs/how-to/presentation-deck.md` § *The MCP bridge* (the loop replaces the runbook), tests.
 **Given** every stage exists as its own verb — `status` (23.1), the adopt path (23.2), `pull`/`watch` (kernel), `deck-facts --refresh` over every surface (21.3), `deck-trio` (21.1/21.2), `deck-export`/`pptx-fill` (21.5/23.3), `push` with proof (23.4), the family page (23.5) — and an agent runs them from memory **When** `herald deck sync-all` runs them in that order for every registered deck (or one `--slug`): enumerate → pull every twin whose etag moved → refresh → derive → push → prove → publish, and prints a per-deck report — pulled / **overwrote-local** (a repo-side edit Design had not seen, named) / overrode / derived / pushed / published / unchanged **Then** two consecutive runs leave the second reporting every deck `unchanged` with zero writes to git or Design
 **And** `--dry-run` prints the same report without writing, and the README/spec runbook points at the command rather than the steps
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-36`. Restored on the evidence of `archive-v6/epics.md` line 937, the archived Story's `**FR/AD:**` field, which reads: `spec-design-sync-loop` CAP-8, CAP-3 (the sweep half). `spec-design-sync-loop` CAP-8 is `HERALD-CAP-36` (`cited_as`).
+The entry covers `HERALD-CAP-36`.

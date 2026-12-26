@@ -5,14 +5,8 @@ created: "2026-07-25"
 updated: "2026-12-24"   # RE-STAMPED 2026-12-24 (the memory path of SCRIBE-CAP-43 in the undated Solution and Scope sections; the Spec's capabilities SCRIBE-CAP-39 to -45 read against the brief): problem, users, scope and success criteria unchanged; § Currency reconciliation — 2026-12-24 appended. Prior "2026-12-07"   # RE-STAMPED 2026-12-07, later (scribe's part of the operator's answers (s) to (bf) of that day): spec->brief read after the memlog decisions of the same day; problem, users, scope and success criteria unchanged; § Currency reconciliation — 2026-12-07 (the operator's answers (s) to (bf)) appended. Prior "2026-12-07"   # RE-STAMPED 2026-12-07 (the hand-edit rule is ruled, operator ruling 2026-12-06 (n)): spec->brief read after the memlog decisions of the same day (CAP-27's clause states the ruled rule; CAP-35 amended); problem, users, scope and success criteria unchanged; § Currency reconciliation — 2026-12-07 appended. Prior "2026-12-06"   # RE-STAMPED 2026-12-06 (scribe's part of the move to BMAD v7, Epic 44): spec->brief read after the Spec pass of the same day (the operator's rulings (a) to (k) of that day on the move to BMAD v7); problem, users, scope and success criteria unchanged; § Currency reconciliation — 2026-12-06 appended. Prior "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, Epic 37): research->brief read of _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/team-memory-read-2026-11-28.md and the Spec amendment of the same day (CAP-1 amended, CAP-36 minted); problem, users, scope and success criteria unchanged. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): spec->brief read after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time); the brief names no store for it, so no text moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): research->brief edge (_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/cutover-readiness-audit-2026-11-10.md); § Currency reconciliation — 2026-11-11 (cutover readiness) appended; problem, users and scope unchanged; the inputs list re-points six paths that moved (five to archive/, one Dream renamed) and gains the audit; no CAP, FR or AD is minted. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): research→brief edge (_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/egm-audit-2026-11-01.md); § Currency reconciliation — 2026-11-01 appended; problem, users and scope unchanged. Prior "2026-09-19"   # RE-STAMPED 2026-09-19: research→brief edge (multi-harness-instruction-surface-2026-09-19.md); § Currency reconciliation — 2026-09-19 appended, scope folded in.
 inputs:
   - "docs/dreams/pyforge-scribe.md"
-  - "archive/docs/dreams/team-memory.md"
-  - "archive/docs/dreams/sentinel.md"
-  - "docs/dreams/pyforge-charter.md § 7 The Scribe (renamed from ecosystem-crew.md, 2026-07-25)"
-  - "archive/docs/specs/claude-team-memory.md (legacy Tier-1 spec — ADOPTED, scope migrates into this brief/PRD)"
   - "{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/market-agent-team-memory-research-2026-07-25/market-agent-team-memory-research-2026-07-25.md"
   - "{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/domain-team-knowledge-graph-domain-research-2026-07-25/domain-team-knowledge-graph-domain-research-2026-07-25.md"
-  - "archive/docs/intake/sentinel/ (Build-Spec v2.1 evidence, unshipped)"
-  - "archive/docs/intake/gists/llm-powered-knowledge-bases-by-andrej-karpathy/ (the compile-loop's origin essay)"
   - "{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/research/cutover-readiness-audit-2026-11-10.md"
 project_slug: "pyforge-scribe"
 type: brief
@@ -28,7 +22,7 @@ Scribe ships three capabilities as one CLI: `scribe capture` (an ADR-shaped deci
 
 Why now: 2026 domain practice independently arrived at the same thesis — ADRs are being reframed industry-wide as agent-context infrastructure ("AI coding agents will refactor away reasoning they can't see"), local-first tooling has normalized "no required cloud call" as a baseline developer expectation, and the EU AI Act's August 2026 high-risk deadline is turning air-gap posture from a niche preference into a real enterprise buying trigger. Scribe does not need to invent a category; it needs to be the git-native, local-first instance of a pattern the market (Mem0, Zep/Graphiti) and the domain (ADR tooling) are both converging on from opposite directions — SaaS-first agent memory on one side, static markdown-in-repo on the other — with nobody currently occupying the middle: compiled, curated, graph-shaped, and living entirely inside the repo. *(2026-08-26: GitHub Copilot Memory has since entered the repo-scoped cell; the moat narrows to "repo-resident, git-reviewed, air-gapped" — see § Currency reconciliation.)*
 
-Scribe is not a from-scratch bet. It formalizes three things already proven at small scale inside this exact codebase: the `bmad-spec` append-only memlog discipline, the personal auto-memory pipeline (30+ entries, `MEMORY.md` indexing), and the fully-specified but unbuilt `claude-team-memory` legacy spec (10 waved stories, unstarted) — whose entire scope migrates into this product as its capture-layer foundation (see Scope, below).
+Scribe is not a from-scratch bet. It formalizes three things already proven at small scale inside this exact codebase: the `bmad-agent-po` append-only memlog discipline, the personal auto-memory pipeline (30+ entries, `MEMORY.md` indexing), and the fully-specified but unbuilt `claude-team-memory` legacy spec (10 waved stories, unstarted) — whose entire scope migrates into this product as its capture-layer foundation (see Scope, below).
 
 ## The Problem
 
@@ -250,15 +244,13 @@ still holds: the session knows which hub to open, and `scribe recall --mode memo
 BMAD v7", on the operator's rulings (a) to (k) of that day (`docs/dreams/pyforge-steward.md`). No research file was
 added.*
 
-**What moved upstream.** The estate moves from BMAD 6.12 to v7. The v7 ticket tree becomes the planning store, and
-`bmad-spec`, `epics.md`, the sprint ledger and the shared memlog script retire. Scribe's part is planned and none of
-it is built: the compile and a scoped recall read the ticket tree, the estate catalog reads what the v7 install
-records, the instruction files and team memory state the chain the estate runs on, and the BMAD v7 snapshot says
-what is installed.
+Scribe's part is planned and none of it is built: the compile and a scoped recall read the ticket tree, the estate
+catalog reads what the v7 install records, the instruction files and team memory state the chain the estate runs on,
+and the BMAD v7 snapshot says what is installed.
 
 **Scope, users and success criteria are unchanged.** Capture, compile and recall are the same three primitives for
 the same users. The compile's tool surface in § Scope still reads true: memlogs, retros and `docs/dreams/` stay
-surfaces, at other paths. The sentence that Scribe formalizes "the `bmad-spec` append-only memlog discipline" stays as
+surfaces, at other paths. The sentence that Scribe formalizes "the `bmad-agent-po` append-only memlog discipline" stays as
 the record of 2026-07-25: it says where the habit came from, and v7 keeps a memlog for each ticket. The inputs list
 does not move.
 
@@ -267,7 +259,7 @@ does not move.
 ## Currency reconciliation — 2026-12-07 (the hand-edit rule is ruled)
 
 *`spec→brief` read: on 2026-12-07 the Spec's memlog recorded the operator's ruling (n) of 2026-12-06, "Through
-bmad-agent-po (Recommended)", on what replaces the rule "Never hand-edit a `SPEC.md`" after the move. No research
+bmad-agent-po (Recommended)", on what replaces the rule "Never hand-edit a the initiative ticket" after the move. No research
 file was added.*
 
 **What moved upstream.** After the move a container ticket's requirement and invariant lines change only through

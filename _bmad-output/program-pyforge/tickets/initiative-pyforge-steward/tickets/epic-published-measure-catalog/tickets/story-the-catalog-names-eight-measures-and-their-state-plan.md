@@ -11,18 +11,6 @@ context: []
 warnings: []
 deferred:
   - summary: >-
-      The "First cut (all `on`, 2026-09-15)" section heading in measure-catalog.md
-      duplicates the new per-row `State` values with nothing forcing the heading to
-      update once Story 62.2's add/switch/archive config flips an individual row.
-    evidence: |-
-      Real future-maintenance risk once a row's state diverges from "all on", but the
-      heading text is untouched pre-existing content (outside this diff's hunk) and
-      the update mechanism belongs to Story 62.2, which is explicitly out of scope
-      for 62.1's Boundaries & Constraints.
-    location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-build-league-scorecard/measure-catalog.md:7
-    severity: medium
-  - summary: >-
       `initiative-pyforge-steward.md` CAP-44/45/46 already read "(shipped 2026-09-15)"
       ahead of Epic 62's actual landing, and their `success` bullets are truncated
       mid-sentence.
@@ -32,7 +20,7 @@ deferred:
       "the eight first-cut ids are in `measure-catalog.md` and"). Pre-existing defect in
       a different file, not caused by this diff; not this story's surface to fix.
     location: >-
-      _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md:253-261
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:253-261
     severity: medium
 declared_low_risk: true
 ---
@@ -74,14 +62,12 @@ publishes dimension, source, and state per id rather than state-by-heading.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` -- companion catalog; already has `id` / `Dimension` / `Source (already counted)` / `Notes` columns and all eight measures under "First cut (all `on`, 2026-09-15)", but state is only asserted by that heading, not a per-row column -- add an explicit `State` column, `on` for every row.
 - `docs/dreams/pyforge-unifying-strategy.md:79-83` -- Q5 entry already cites this catalog path (published 2026-09-15) -- no change needed.
 - `docs/dreams/build-league-scorecard.md` -- archived/folded Dream; already documents the three states and the all-`on` first cut in prose -- no change needed.
 
 ## Tasks & Acceptance
 
 **Execution:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` -- add a `State` column to the Registry/First-cut table, `on` for all eight rows -- makes "published with dimension, source, and state" literally true per row instead of only implied by the section heading, and gives Story 62.2's later config flip a concrete field to act on.
 
 **Acceptance Criteria:**
 - Given the catalog before this story, when read, then state is asserted only by a section heading, never a per-row field.
@@ -101,9 +87,9 @@ publishes dimension, source, and state per id rather than state-by-heading.
 ### 2026-09-19 — Review pass
 - verdicts: 8 findings — high 0, medium 2, low 0, false 6, maybe-false 0
 - findings:
-  - `[false]` `[reject]` blind-hunter: ledger key `62-1-the-catalog-names-eight-measures-and-their-states` and epics.md Story 62.1's `**Status:**` line both stay `backlog`, not flipped to `done` in this commit — refuted: ledger promotion is a separate, tool-driven `sprint-ledger-sync` commit authored by marshal, never bundled into the implementation commit itself (git history precedent: Story 60.1's landing commit is followed by its own later `marshal: promote sprint-status ledger` commit); epics.md's inline `**Status:**` field is not kept in sync either — Stories 63.1/63.2 are already `done` in the ledger yet still read `**Status:** backlog` in epics.md.
+  - `[false]` `[reject]` blind-hunter: ledger key `62-1-the-catalog-names-eight-measures-and-their-states` and tickets.toml Story 62.1's `**Status:**` line both stay `backlog`, not flipped to `done` in this commit — refuted: ledger promotion is a separate, tool-driven `sprint-ledger-sync` commit authored by marshal, never bundled into the implementation commit itself (git history precedent: Story 60.1's landing commit is followed by its own later `marshal: promote sprint-status ledger` commit); tickets.toml's inline `**Status:**` field is not kept in sync either — Stories 63.1/63.2 are already `done` in the ledger yet still read `**Status:** backlog` in tickets.toml.
   - `[false]` `[reject]` intent-alignment: same claim, framed as a divergence between the ledger surface and the content surface — same refutation as the row above.
-  - `[false]` `[reject]` blind-hunter: no memlog entry was appended to `spec-build-league-scorecard/.memlog.md` for this edit — refuted: `pixi run -e pyforge-guild spec-surface-check` exits 0 ("no drift"); the baseline's `files` set for `pyforge-steward/spec-build-league-scorecard` is empty (no file hashes tracked for this Spec), and the Spec's own `SPEC.md` declares `status: absorbed` with companion documents kept only "as record" — no active surface-reconcile obligation attaches to this file under a disposed Spec.
+  - `[false]` `[reject]` blind-hunter: no memlog entry was appended to `spec-build-league-scorecard/.memlog.md` for this edit — refuted: `pixi run -e pyforge-guild spec-surface-check` exits 0 ("no drift"); the baseline's `files` set for `pyforge-steward/spec-build-league-scorecard` is empty (no file hashes tracked for this Spec), and the Spec's own the initiative ticket declares `status: absorbed` with companion documents kept only "as record" — no active surface-reconcile obligation attaches to this file under a disposed Spec.
   - `[false]` `[reject]` intent-alignment: same claim, framed as a divergence between the memlog/spec-surface reconcile expectation and the content edit — same refutation as the row above.
   - `[medium]` `[defer]` blind-hunter: the section heading `## First cut (all \`on\`, 2026-09-15)` duplicates the new per-row `State` values and has no mechanism forcing it to update once Story 62.2's add/switch/archive config lets an operator flip an individual row — real future-maintenance risk, recorded in frontmatter `deferred`; the heading is untouched pre-existing text and its update mechanism is explicitly Story 62.2's scope, out of scope for 62.1.
   - `[medium]` `[defer]` blind-hunter: `../../../initiative-pyforge-steward.md` STEWRD-CAP-44/45/46 already read "(shipped 2026-09-15)" ahead of Epic 62's actual landing, and STEWRD-CAP-44/45/46's `success` bullets are truncated mid-sentence — real pre-existing accuracy/governance defect in a different file, not caused by this diff, recorded in frontmatter `deferred`.
@@ -112,17 +98,14 @@ publishes dimension, source, and state per id rather than state-by-heading.
 
 ## Binding
 
-Parent Spec capability: `spec-build-league-scorecard CAP-1`.
-Surface: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md; docs/dreams/pyforge-unifying-strategy.md Q5 cite..
-Ledger key: `62-1-the-catalog-names-eight-measures-and-their-states`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-62-1-the-catalog-names-eight-measures-and-their-states.md`.
+Parent Spec capability: `spec-build-league-scorecard CAP-1`. Ledger key:
+`62-1-the-catalog-names-eight-measures-and-their-states`.
 
 ## Auto Run Result
 
 **Summary of implemented change:** Added an explicit `State` column to the Registry/First-cut table in the Spec companion `measure-catalog.md`, valued `on` for all eight already-counted measures (`warden-verdict`, `owner-work-class`, `gate-record-outcomes`, `journal-timing`, `run-cost-usd`, `ledger-throughput`, `detector-pass-fail`, `five-tier-completeness`), so the catalog publishes dimension, source, and state per row rather than state-by-heading.
 
 **Files changed:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md` -- added a `State` column to the First-cut table, `on` for all eight rows.
 
 **Review findings breakdown:**
 - Patched: 0 (high 0, medium 0, low 0).
@@ -138,13 +121,7 @@ Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** The two deferred findings above (stale heading; premature Spec-status annotations) are real but pre-existing and out of this story's scope — worth a future pass (naturally Story 62.2, or a Spec-hygiene pass on `../../../initiative-pyforge-steward.md`) but not blocking for 62.1.
 
-## Criteria from v6 epics.md (Story 62.1)
+## Criteria (Story 62.1)
 
-**Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-44
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-build-league-scorecard/measure-catalog.md`;
-`docs/dreams/pyforge-unifying-strategy.md` Q5 cite.
-**Given** Q5 named faces and no numbers
-**When** this story lands
-**Then** the eight ids are published with dimension, source, and state
-**And** first cut is all `on`; no consumer invents a substitute
-**Status:** done
+**Given** Q5 named faces and no numbers **When** this story lands **Then** the eight ids are published with dimension,
+source, and state **And** first cut is all `on`; no consumer invents a substitute **Status:** done

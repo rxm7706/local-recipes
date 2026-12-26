@@ -138,10 +138,7 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 
 ## Success Criteria
 
-- `doctor check --env --engines` becomes the pre-flight step Marshal/bmad-loop runs
-  before every factory spin-up, and a missing engine or bad credential-scope config is
-  caught there — not surfaced later as a confusing mid-build failure.
-  **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
+- **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
   an environment/engine condition `doctor check` could have caught, measured over the
   first N factory runs after adoption.
 - `doctor monitor --fleet` replaces the operator's manual multi-CLI weekly-glance
@@ -264,9 +261,7 @@ refresh §1):
 
 **Success criteria, as measured at the refresh:** the consolidation half is structurally
 delivered (one CLI, one schema-versioned `DoctorReport`, `--json` everywhere, the 5-second
-budget guarded by a benchmark that also asserts a minimum findings count). The *adoption*
-half — Marshal running `doctor check` unprompted before every factory spin-up — was the
-open item as of 2026-08-08; its wiring lives outside Doctor's own stories.
+budget guarded by a benchmark that also asserts a minimum findings count).
 
 **Scope statement is now historical.** This brief bounded v1 to consolidation over
 warden + atlas. The station has since grown far past that boundary under later planning
@@ -275,7 +270,7 @@ is now the home for every detector judging another station's artifact), deferred
 visibility and re-verification, the fleet hygiene sweep, BMAD core/suite drift watch,
 the chain-layers currency audit, gather/prescribe hook plugins, and the Canopy tiers
 (portal slice at `/stations/doctor/`, MCP face `POST /stations/doctor/mcp`, SKF skill +
-persona) — see `epics.md` Epics 5–18 and the successor Specs under `specs/`. Per the
+persona) — see `tickets.toml` Epics 5–18 and the successor Specs under `specs/`. Per the
 Unifying Strategy (`spec-pyforge-unifying-strategy`), Doctor's estate role is fleet
 vitals and prescriptions whose findings stay **advisory or Warden inputs — never a
 second PR gate** — a constraint this brief's "operability, not policy" framing
@@ -321,7 +316,7 @@ brief. It is the station's record of the one-time Elephant-Goldfish (EGM) fleet 
 
 **What the research settled.** 30 findings: 18 at the mint stage (all 18 accepted) and 12 at the decompose stage
 (6 accepted, 6 rejected because the tracked story specs already carried the clauses the reviewers missed in
-`epics.md`); 24 accepted, 6 rejected, 0 deferred, every one re-checked against `main` at `03a7aff5d9` and accepted by
+`tickets.toml`); 24 accepted, 6 rejected, 0 deferred, every one re-checked against `main` at `03a7aff5d9` and accepted by
 the operator on 2026-11-01. Of the 24, 14 were fixed by re-deriving the Spec (DOCTOR-CAP-89..DOCTOR-CAP-93 amended in place, ids
 unchanged; a pointer-only `glossary.md` companion added), 7 by three fix stories (45.4, 48.3 and 50.2, all `done`),
 and 3 by append-only notes on Stories 48.1 and 50.1.
@@ -365,8 +360,8 @@ advisory and adds no second PR gate. **Content changed:** this section and `upda
 
 *Chain-currency cascade.* 2026-12-06: the operator ruled the shape of the estate's move to BMAD v7 (recorded on
 `docs/dreams/pyforge-steward.md`), and the station Dream gained its entry for doctor's part the same day. The move
-changes where Doctor reads the other stations' planning artifacts: the v7 ticket tree replaces `epics.md`, the sprint
-ledger, `SPEC.md` and the story spec files. It changes nothing this brief states: Doctor still consolidates the
+changes where Doctor reads the other stations' planning artifacts: the v7 ticket tree replaces `tickets.toml`, the sprint
+ledger, the initiative ticket and the story spec files. It changes nothing this brief states: Doctor still consolidates the
 factory's health signal, judges artifacts it does not own, ranks what it finds and stays advisory, with no second PR
 gate. Two upstream tools, a coverage trace and a specification linter, join as advisory sources, which is the brief's
 own posture (wrap an instrument that exists; add no engine). The work is planned and held: every Story waits for the

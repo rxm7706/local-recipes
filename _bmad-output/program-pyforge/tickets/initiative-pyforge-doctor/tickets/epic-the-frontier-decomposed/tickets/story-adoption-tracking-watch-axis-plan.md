@@ -109,7 +109,7 @@ Checked specifically for: exception handling (`_gather_adoption` follows `_gathe
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.3)
+## Criteria (Story 4.3)
 
 As an **operator**,
 I want `--watch adoption` to normalize cf_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes,
@@ -125,6 +125,6 @@ So that I catch abandonment signals the staleness/cve axes alone would miss (a p
 
 **Given** the `Source` enum (Story 1.1's closed taxonomy), **When** `ADOPTION` is added as a new member, **Then** the enum stays closed (AD-3) — the addition is a deliberate extension, not an open/stringly-typed escape hatch.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-7` and `DOCTOR-REQ-12` (FR-12). Restored `DOCTOR-CAP-7` through the PRD arrow `FR-12 ← DOCTOR-CAP-7` and the coverage map row of `archive-v6/epics.md` line 146 (`FR-12` -> this Epic); `DOCTOR-REQ-12` on `archive-v6/epics.md` line 419: Story 4.3's heading names `FR-12`.
+The entry covers `DOCTOR-CAP-7` and `DOCTOR-REQ-12` (FR-12).

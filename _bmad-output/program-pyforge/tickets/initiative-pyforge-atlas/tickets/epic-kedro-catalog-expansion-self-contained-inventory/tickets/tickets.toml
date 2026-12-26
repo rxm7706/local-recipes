@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 20.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -95,7 +95,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "20-8-end-to-end-verification-gate"
-notes = ["v6 Deps names 21.7, which is no story of this station"]
+notes = []
 
 [[entry]]
 id = 9
@@ -108,7 +108,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "20-9-vizro-bootstrap-health-pages-optional-cap-5"
-notes = ["v6 Deps names 21.8, which is no story of this station"]
+notes = []
 
 [[entry]]
 id = 10
@@ -121,4 +121,4 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "20-10-kedro-viz-ci-path-sync-optional-cap-6"
-notes = ["v6 Deps names 21.8, which is no story of this station"]
+notes = []

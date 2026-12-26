@@ -74,8 +74,6 @@ it stays a standalone duplicate per 7.2's Design Notes; this story only touches 
   message branch to `_deferred_work_message` (L1463).
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_deferred_work.py` -- existing
   suite for this gather function; add the new finding-kind coverage and the DOCTOR-CAP-2 mutation pair.
-- `_bmad-output/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md` -- append the dated
-  landing entry naming the changed paths (spec-surface reconciliation).
 - `scripts/.spec-surface-baseline.json` -- re-stamped by the write-baseline command below; not
   hand-edited.
 
@@ -88,8 +86,6 @@ it stays a standalone duplicate per 7.2's Design Notes; this story only touches 
   every I/O matrix row, including the DOCTOR-CAP-2 mutation pair (identified entry -> no finding; same
   entry with its id heading deleted -> FAIL) against real tmp-path fixtures -- proves the
   detector actually sees the shape it claims to check.
-- [x] `_bmad-output/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md` -- append a dated
-  entry naming the changed paths -- required before `spec_surface_reconcile.py` will pass.
 - [x] Run `python scripts/spec_surface_check.py --write-baseline --spec spec-pyforge-doctor` --
   re-stamps the governed-file baseline to match this story's diff.
 
@@ -198,7 +194,7 @@ automated freshness signal) is real but explicitly out of this story's DOCTOR-CA
 7.4 ("one severity, both sides") depends on this story's new `tier3-entry-unidentified` finding
 kind existing, which it now does.
 
-## Criteria from v6 epics.md (Story 7.3)
+## Criteria (Story 7.3)
 
 **Given** `pyforge.doctor.sources`' deferred-work source **When** it audits **Then**
 `_anonymous()` runs on the Tier-3 file too, new anonymous entries are findings, the

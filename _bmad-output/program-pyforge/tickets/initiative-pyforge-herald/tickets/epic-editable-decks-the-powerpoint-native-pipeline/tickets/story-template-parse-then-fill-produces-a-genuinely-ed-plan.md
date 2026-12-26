@@ -181,7 +181,7 @@ Blocking condition: none
 - No GitHub Actions workflow runs the `pyforge-herald` pytest suite at all (deferred, pre-existing, not introduced by this story).
 - The bundled template is python-pptx's generic default, not a PyForge-branded `.potx` — deliberate and documented (Design Notes), with the pipeline designed to accept a branded template later with zero code changes.
 
-## Criteria from v6 epics.md (Story 15.1)
+## Criteria (Story 15.1)
 
 **Type:** feature • **Effort:** L • **Deps:** — • **FR/AD:** spec-pptx-deck-generation CAP-1
 **Given** a .potx/.pptx template (own-template question resolved here with a dated entry)
@@ -190,8 +190,8 @@ Blocking condition: none
 an existing station deck renders to a .pptx whose every text run edits cleanly in
 PowerPoint (round-trip proven).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-41`. Restored on the evidence of `archive-v6/epics.md` line 429, the archived Story's `**FR/AD:**` field, which reads: spec-pptx-deck-generation CAP-1. `spec-pptx-deck-generation` CAP-1 is `HERALD-CAP-41` (`cited_as`).
+The entry covers `HERALD-CAP-41`.
 
 Also added 2026-12-19 by herald Story 75.2: the entry covers `HERALD-CAP-5`. Covered by operator ruling 2026-12-19 (ef), relayed by the lead, as the lane proposed: Epic 15, the PowerPoint-native pipeline, extends the 'render Markdown to PPTX' slice that `HERALD-CAP-5` names.

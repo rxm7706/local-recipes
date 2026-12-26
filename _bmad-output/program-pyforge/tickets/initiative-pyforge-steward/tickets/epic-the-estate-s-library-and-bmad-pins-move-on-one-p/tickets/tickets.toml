@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 100.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -17,7 +17,7 @@ id = 2
 type = "story"
 title = "One command moves the library pins on the policy and restores what the upgrade loses"
 description = "`pyforge steward estate plan|refresh|status`"
-verify = "it runs `pixi upgrade --dry-run --json` with the rendered excludes and prints one row per move (package, feature, from, to, held-by), the BMAD table (pinned floor, installed `_bmad/_config/manifest.yaml`, upstream latest through doctor's `bmad_method` reader, fail-open offline) and the days since the last journal; `--due` exits non-zero past 30 days and 0 otherwise; the plan writes nothing, so an "
+verify = "it runs `pixi upgrade --dry-run --json` with the rendered excludes and prints one row per move (package, feature, from, to, held-by), the BMAD table (pinned floor, upstream latest through doctor's `bmad_method` reader, fail-open offline) and the days since the last journal; `--due` exits non-zero past 30 days and 0 otherwise; the plan writes nothing, so an"
 covers = ["STEWRD-CAP-167"]
 after = ["100.1"]
 hitl = false

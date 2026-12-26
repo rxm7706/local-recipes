@@ -150,20 +150,19 @@ Status: done
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 14.2 Surface line now names `manifest_fixup.py`, where the copy, the edit and the re-solve landed, and the two test files, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 14.2 Surface line now names `manifest_fixup.py`, where the copy, the edit and the re-solve landed, and the two test files, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 14.2)
+## Criteria (Story 14.2)
 
 **Type:** feature • **Effort:** L • **Deps:** S-14.1 • **FR/AD:** spec-pyforge-warden WARDEN-CAP-24 (FR-41) • spine § Currency reconciliation — 2026-09-28 Decision 1
 **Flag:** `pyforge.warden.fix_manifest_edit` (OFF: the PR carries no diff, as today)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py` (the edit plan), a new `src/shared/packages/pyforge-warden/src/pyforge/warden/manifest_edit.py` (a field-scoped edit of `pixi.toml`, `pyproject.toml` and recipe requirement lines; no template rendering), a new `src/shared/packages/pyforge-warden/src/pyforge/warden/manifest_fixup.py` (`prepare_manifest_fix`: the `mkdtemp` copy, the edit and the re-solve), `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (the `pixi lock` re-solve through `_engine_env()`), `src/shared/packages/pyforge-warden/tests/unit/test_manifest_edit.py`, `src/shared/packages/pyforge-warden/tests/unit/test_manifest_fixup.py`, `src/platform/config/flags.json` (amended 2026-11-01 in place: the copy, the edit and the re-solve landed in `manifest_fixup.py`, which the line did not name, and "warden tests" are the two files named; every path written in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-14-2-the-actuator-edits-the-manifest-and-re-solves-the-lock-in-a-throwaway-copy.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** Story 14.1's target and the manifest that declares the dependency
 **When** the actuator prepares the fix
 **Then** it copies the repo into a `mkdtemp` (`0700`) directory, edits only the declaring requirement to the target floor, and re-solves the lock there when the repo has one
 **And** the scanned tree is byte-identical after the run and the copy is gone after success and after a forced failure
 **And** an edit that cannot be scoped to one requirement, or a re-solve that fails, is a `failed` outcome in `actuation`, never a rung or an exit code
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 908, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-41` (FR-41).

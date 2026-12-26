@@ -11,4 +11,3 @@ Staged renames block `git merge origin/main` even when main changed no file invo
 
 **How to apply:** Check `git status --short` for R entries before merging.
 
-**Source:** archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (8)

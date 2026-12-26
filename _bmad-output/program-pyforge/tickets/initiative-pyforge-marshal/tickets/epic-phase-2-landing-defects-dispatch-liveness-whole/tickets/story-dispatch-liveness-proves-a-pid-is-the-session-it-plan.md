@@ -9,7 +9,6 @@ followup_review_recommended: false
 baseline_revision: 7c08e887cd1398ab54f885164297971ebf6497e3
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 deferred:
   - summary: >-
       Integration tests don't verify enhanced session liveness behavior
@@ -119,7 +118,7 @@ Minted 2026-10-02 at the operator's request to chain the defects found landing P
 
 **Residual risks:** None. All syntax and logic errors patched. Deferred integration test gap is advisory only - core functionality fully tested at unit level.
 
-## Criteria from v6 epics.md (Story 83.1)
+## Criteria (Story 83.1)
 
 As the operator running a campaign,
 I want a past dispatch run judged live only while its recorded pid is still the session it launched,

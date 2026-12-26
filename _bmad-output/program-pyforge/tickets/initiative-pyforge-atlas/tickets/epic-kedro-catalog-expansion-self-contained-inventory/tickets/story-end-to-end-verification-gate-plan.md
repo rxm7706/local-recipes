@@ -8,13 +8,7 @@ baseline_revision: 'db6be12067e74e4bac79c294be28e1be89dcf0a9'
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/operator-surfaces.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-1-relocate-atlas-data-defaults-and-bootstrap.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-2-remove-cf-atlas-db-seeds-from-production-datasets.md'
 warnings: []
 deferred:
   - summary: >-
@@ -135,7 +129,7 @@ deferred:
       what [periodic verification campaigns catch]"), so this is consistent with existing
       practice, not a new failure mode -- but reconciling the full narrative prose is a
       larger rewrite than this narrow verification-gate story's authorized surface.
-    location: '_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md (Provenance section, near top)'
+    location: '_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md (Provenance section, near top)'
     severity: 'low'
   - summary: >-
       No GitHub Actions workflow runs `kedro-catalog-check` or `kedro-test` for
@@ -162,7 +156,7 @@ deferred:
 
 ## Intent
 
-**Problem:** Epic 21's own success signal (`SPEC.md` § Success signal) is never proven by any
+**Problem:** Epic 21's own success signal (the initiative ticket § Success signal) is never proven by any
 single upstream story — Stories 21.1-21.7 each verify only their own local slice (bootstrap
 smoke on an empty root, SQLite-seed removal, Tier 0/1/2 catalog completeness, the identity
 join, quartet thin-out) but nothing runs the FULL chain end-to-end on a genuinely fresh clone
@@ -217,7 +211,7 @@ dispatched until all five are done — see Design Notes.
 - Do not modify `tests/parity/parity_runner.py`'s credentialed legacy-comparison mode (same
   constraint as Story 21.2).
 - Do not touch Epic 22/23 surfaces (Vizro pages, `identity_complete_export.parquet`, ranking) —
-  out of Epic 21's core scope per `SPEC.md` § Non-goals.
+  out of Epic 21's core scope per the initiative ticket § Non-goals.
 
 ## I/O & Edge-Case Matrix
 
@@ -320,7 +314,7 @@ dispatched until all five are done — see Design Notes.
 ## Spec Change Log
 
 - 2026-08-30: Initial draft. Epic 21's own closing verification story — adds no new data sources
-  or pipelines; proves Stories 21.1-21.7 hold together end-to-end per `SPEC.md`'s Success signal.
+  or pipelines; proves Stories 21.1-21.7 hold together end-to-end per the initiative ticket's Success signal.
   Written ahead of Stories 21.3-21.7's implementation (only 21.1 and 21.2 are `status: done` as of
   this drafting) — see Design Notes for the resulting dispatch-timing consequence.
 - 2026-08-31: Dispatched — re-verified `stories.yaml`/`sprint-status-ledger.yaml` at dispatch time
@@ -360,7 +354,7 @@ spec describes the FINAL state those five stories collectively produce — the
 `verification-matrix.md` field list, the `--live-catalog` / `--live-catalog-only` CLI contract,
 and the identity-export parity checks all reference capabilities that do not exist in the
 codebase today (confirmed: zero `live-catalog` / `live_catalog` hits anywhere under `src/` or
-`scripts/` as of this drafting). Do not dispatch `bmad-build` / `bmad-loop` against this spec
+`scripts/` as of this drafting). Do not dispatch `bmad-agent-dev` / `bmad-loop` against this spec
 until `stories.yaml`'s 21.3-21.7 rows are all `status: done` — dispatching early would either
 stall immediately (the CLI flag this story verifies does not exist to run) or produce a
 false-green verification against a partial catalog, exactly the failure mode Story 21.2's own
@@ -588,7 +582,7 @@ Finalize scoring rule (no high-severity patch was needed).
 - `--live-catalog` was run without live `GITHUB_TOKEN`/`GH_TOKEN` credentials, so the OT
   board overlay and any GitHub-fan-out-dependent fields were not exercised end-to-end against live
   data in this pass — the degrade path (empty + warning, never a crash) was confirmed instead.
-- This story ran as a single autonomous `bmad-build-auto` pass (implementation + review +
+- This story ran as a single autonomous `bmad-agent-dev` pass (implementation + review +
   finalize in one session), not a separate human-attended dev/review split — the
   `followup_review_recommended: true` flag reflects that a human/adversarial look at the two
   `medium`-severity original deferred findings and the three new review-pass `defer` findings is
@@ -614,7 +608,7 @@ with real output, not cited from a prior story's narrower state.
   when explicitly asked), all changes are left in the working tree for the dispatching caller to
   review and land.
 
-## Criteria from v6 epics.md (Story 20.8)
+## Criteria (Story 20.8)
 
 **Type:** feature • **Effort:** M • **Deps:** S-21.7 • **Status:** done
 **Given** no legacy DB on Kedro path **When** full bootstrap + `--live-catalog` **Then**

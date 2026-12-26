@@ -48,7 +48,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-259`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` (`_dispatch_only_slugs`, the fleet sweep and the per-home loop in `run_status`), `src/shared/packages/pyforge-marshal/tests/unit/test_status.py` (`TestDispatchOnlyCheckoutRows`).
 Ledger key: `51-12-a-dispatch-only-checkout-still-has-fleet-rows`.
-Minted 2026-09-20 from `epics.md`; hand-driven in the 51.10 PR.
+Minted 2026-09-20 from `tickets.toml`; hand-driven in the 51.10 PR.
 
 ## Verification
 
@@ -75,7 +75,7 @@ Minted 2026-09-20 from `epics.md`; hand-driven in the 51.10 PR.
 **Residual risks:** `marshal watch --fleet` reports the checkout its binary is installed in (`cli/config.py::repo_root()` is package-relative, by design) — an operator with three dispatch clones runs it per clone; a fleet-of-clones roll-up is not in scope.
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 51.12)
+## Criteria (Story 51.12)
 
 As a fleet operator running one station per clone,
 I want `marshal status` — and so `marshal watch` — to report a station whose Tier-3 in this checkout carries a dispatch run even when no `loop/<slug>` worktree exists here,

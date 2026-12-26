@@ -16,7 +16,6 @@ review_loop_iteration: 3
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - .claude/skills/conda-forge-expert/scripts/release_cadence.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/s3_downloads.py
@@ -154,7 +153,7 @@ Type / Effort / Deps: feature / M / Story 37.1 (the data root).
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-19 entry (the Vizro boards read their data).
 - Epic: Epic 37 (in progress). Closes DW-atlas-37-6-1; opens DW-atlas-37-6-2.
 - Ledger key: `37-6-the-release-cadence-reads-per-version-upload-times`.
@@ -266,7 +265,7 @@ after review 3's fixes.
     - `release_trend_label`'s `data_wiring` is `migrated-column`;
     - the request timeout is 90 s of silence, so seven stalled subdirs end inside the node's 900 s.
 - 2026-10-23: drafted from Story 37.6, DW-atlas-37-6-1 and the operator's ruling on the source.
-- 2026-11-01: epics.md amended in place (append-only, EGM audit ATL-D-R6, ATL-D-C1): the Story 37.6 block gains the Flag line `pyforge.atlas.board_projections` (Story 37.4's, extended to this board; dev on, staging and production off) and its Then line reads "with the flag on", as this spec's `flag:` block has said since mint; this spec is otherwise unchanged.
+- 2026-11-01: tickets.toml amended in place (append-only, EGM audit ATL-D-R6, ATL-D-C1): the Story 37.6 block gains the Flag line `pyforge.atlas.board_projections` (Story 37.4's, extended to this board; dev on, staging and production off) and its Then line reads "with the flag on", as this spec's `flag:` block has said since mint; this spec is otherwise unchanged.
 
 ## Review Triage Log
 
@@ -296,7 +295,7 @@ after review 3's fixes.
   - Every Run-results number reproduces. The 515 MB is the whole process's peak; the imports alone are about 186 MB.
   - It removed its scratch directory and wrote nothing tracked.
 
-## Criteria from v6 epics.md (Story 37.6)
+## Criteria (Story 37.6)
 
 As the operator,
 I want the per-version upload time legacy reads from `package_version_downloads.upload_unix`,
@@ -310,6 +309,6 @@ So that the release-cadence board counts releases in 30, 90 and 365 days.
 **Then** release-cadence renders `releases_30d`, `releases_90d` and `releases_365d` per package (amended 2026-11-01 in place: with `pyforge.atlas.board_projections` on, as the story spec's `flag:` block states, EGM audit ATL-D-C1)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-77` (FR-77). Restored on the evidence of `archive-v6/epics.md` line 2881: FR/AD names FR-77.
+The entry covers `ATLAS-REQ-77` (FR-77).

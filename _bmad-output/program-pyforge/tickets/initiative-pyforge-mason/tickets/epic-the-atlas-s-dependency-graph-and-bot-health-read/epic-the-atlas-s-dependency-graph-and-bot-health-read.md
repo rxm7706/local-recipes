@@ -44,4 +44,3 @@ Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-pref
 
 ## Notes
 
-- Converted from v6 `## Epic 34` (ledger key `epic-34`: done).

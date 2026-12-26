@@ -7,11 +7,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/stories.yaml'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: []
 ---
@@ -296,7 +291,7 @@ Story 21.6 (`identity_packages_primary` — confirmed via `grep` across `conf/ba
 zero hits) nor Story 23.2 (`enterprise_jfrog_consumption.parquet` /
 `enterprise_conda_maintainers.parquet` — same, zero hits) has landed; no `spec-21-6-*.md` or
 `spec-23-2-*.md` file exists yet under this directory either. This spec describes the node
-Story 21.6 and 23.2's outputs make possible — do not dispatch `bmad-build`/`bmad-loop` against
+Story 21.6 and 23.2's outputs make possible — do not dispatch `bmad-agent-dev`/`bmad-loop` against
 it until both are `status: done` (same pattern `spec-21-8` already established: the spec is
 complete and actionable, but upstream code has not landed). Whoever picks this story up must
 re-check `21.6`/`23.2`'s live status (spec frontmatter or `fleet-picture`) before dispatch
@@ -385,7 +380,7 @@ signals when identity lacks explicit inventory cohort columns; explicit identity
 fields drive `work_label` only (matching `priority.py`'s falsy empty inventory row). Story 21.6 still
 `in-review` — dispatch proceeded because catalog inputs exist in this worktree.
 
-## Criteria from v6 epics.md (Story 22.3)
+## Criteria (Story 22.3)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.6, S-23.2 • **Status:** done
 **Given** frozen priority fixture **When** Kedro node runs **Then** P/Score/Work parity vs

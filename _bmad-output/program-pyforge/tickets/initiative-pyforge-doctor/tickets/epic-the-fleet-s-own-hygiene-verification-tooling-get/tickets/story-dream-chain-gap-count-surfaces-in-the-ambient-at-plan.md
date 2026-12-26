@@ -374,7 +374,7 @@ same pre-existing WARN); the underlying mis-scoped surface entry is DW-FU-12-4. 
 intent-contract's literal "understated" wording remains superseded by the Spec Change Log's
 precedence note (contract is read-only under this workflow).
 
-## Criteria from v6 epics.md (Story 12.4)
+## Criteria (Story 12.4)
 
 **Given** N Dreams fleet-wide with no Spec **When** `fleet-picture` runs **Then** its
 ATTENTION block names the count without a separate `dream-chain` invocation being remembered

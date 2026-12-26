@@ -23,10 +23,10 @@ declared_low_risk: false
 ## Intent
 
 **Problem:** the capability-ledger source (`sources/capability_ledger.py`, `capability-ledger-check`, part of
-`detectors-ci`; Story 55.2, `fcl:CAPBLT-CAP-2`) inventories only live Specs. `iter_live_specs` extracts CAPs from `SPEC.md` files
+`detectors-ci`; Story 55.2, `fcl:CAPBLT-CAP-2`) inventories only live Specs. `iter_live_specs` extracts CAPs from the initiative ticket files
 whose frontmatter `status` is in `_LIVE_STATUSES = {"ready", "in-progress"}` (line 36, applied at line 150), as steward's
 `spec-foundry-capability-ledger/extract.md` contract says. `_gather`'s second post-PIN loop (lines ~339-353) reads no
-status, though. It walks every `SPEC.md` added after the ledger's `source_sha` and warns
+status, though. It walks every the initiative ticket added after the ledger's `source_sha` and warns
 `post-PIN Spec without a ledger row --append` unless a row names the path or an extracted CAP lives in it. A non-live
 Spec has no extracted CAP, so it always warns. It also has no extract to classify, so the warning can never be cleared.
 
@@ -47,11 +47,8 @@ all `kind: append`, all from that loop:
 All eight are noise. A warning nobody can clear teaches readers to skip the source, and it would bury the one that
 matters: a live Spec added after the PIN with no row. The operator ruled on 2026-09-28 (night) to fix it (DOCTOR-CAP-87).
 
-**Approach:** in `_gather`'s post-PIN Spec loop, after the existing `endswith("/SPEC.md")` and `/planning-artifacts/specs/`
-tests, read the added file's frontmatter with the module's own `_frontmatter` helper, the one `iter_live_specs` uses, and
-`continue` when its `status` is not in `_LIVE_STATUSES`. Read `target / path`. If the file is gone from the working tree
-(renamed or deleted after the PIN), treat it as not live and skip it, since the loop only ever reports an added path.
-Change nothing else:
+Read `target / path`. If the file is gone from the working tree (renamed or deleted after the PIN), treat it as not
+live and skip it, since the loop only ever reports an added path. Change nothing else:
 
 - the first loop's per-CAP `post-PIN unclassified --append` WARN;
 - the HARD findings (an unclassified live CAP, `A-only` without an expiry, `verified-in-foundry` without a 54.1 case id);
@@ -73,9 +70,9 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a throwaway repository with a PIN commit and a post-PIN `SPEC.md` reading `status: absorbed`, carrying a CAP heading and no ledger row When `gather` runs Then it reports no WARN and no FAIL for that Spec
+- Given a throwaway repository with a PIN commit and a post-PIN the initiative ticket reading `status: absorbed`, carrying a CAP heading and no ledger row When `gather` runs Then it reports no WARN and no FAIL for that Spec
 - Given the same with `status: draft` When `gather` runs Then it reports no WARN and no FAIL for that Spec
-- Given a post-PIN `SPEC.md` reading `status: ready` with no CAP heading and no ledger row When `gather` runs Then it reports exactly one WARN of `kind: append` naming its path, as today
+- Given a post-PIN the initiative ticket reading `status: ready` with no CAP heading and no ledger row When `gather` runs Then it reports exactly one WARN of `kind: append` naming its path, as today
 - Given a post-PIN `status: ready` Spec with an unclassified CAP When `gather` runs Then the per-CAP `post-PIN unclassified --append` WARN is reported as today (`test_post_pin_spec_without_row_is_append` still passes)
 - Given a post-PIN path that is no longer in the working tree When `gather` runs Then it raises nothing and reports nothing for that path
 - Given the status test removed from the loop When the absorbed and draft tests run Then they fail (mutation)
@@ -96,7 +93,7 @@ Type / Effort / Deps: fix / S / —.
 - Do not change `_LIVE_STATUSES`, the HARD checks, the per-CAP WARN, or the finding's message or kind.
 - Do not write or edit `docs/foundry/capability-ledger.yaml` to make a finding go away.
 - Do not import `pyforge.steward` or `pyforge.scribe` (the module's independence note).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`, and do not edit `spec-foundry-capability-ledger`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket, and do not edit `spec-foundry-capability-ledger`.
 
 ## I/O & Edge-Case Matrix
 
@@ -115,12 +112,8 @@ Type / Effort / Deps: fix / S / —.
 
 ## Code Map
 
-- `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py` -- the fix site. `_LIVE_STATUSES`
-  (line 36) and `_frontmatter` (line 122) are the reuse points; `iter_live_specs` (line 144) applies the status test at
-  line 150. `_gather`'s second post-PIN loop (lines 339-354) is the only edit: after the `endswith("/SPEC.md")` and
-  `/planning-artifacts/specs/` tests, read `target / path`, skip on `FileNotFoundError` / `NotADirectoryError` (gone), skip when `_frontmatter(text).get("status")`
-  is not in `_LIVE_STATUSES`. The first loop (per-CAP WARN, lines 310-337), the HARD checks (270-303) and
-  `_added_after_pin` (222) are read-only for this story.
+- The first loop (per-CAP WARN, lines 310-337), the HARD checks (270-303) and `_added_after_pin` (222) are read-only
+  for this story.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py` -- add the tests here. Reuse `_git` (211),
   `_write_spec` (68), `_write_ledger` (74) and `_FIXTURE_SPEC` (18, `status: ready`, DOCTOR-CAP-9). The reference fixture is
   `test_post_pin_spec_without_row_is_append` (218): `git init`, commit `README.md` as the PIN, write the Spec and ledger
@@ -132,7 +125,7 @@ Type / Effort / Deps: fix / S / —.
 - `gather` wraps `_gather` in `degrade_on_exception`, so an unguarded `FileNotFoundError` would surface as a degraded
   finding, not a raise. The gone-path test therefore asserts no non-OK finding at all, not only "no exception".
 - Read-only: `docs/foundry/capability-ledger.yaml`, `spec-foundry-capability-ledger`, `sprint-status-ledger.yaml`, every
-  `SPEC.md`.
+  the initiative ticket.
 
 ## Tasks & Acceptance
 
@@ -180,7 +173,7 @@ Flag: `flag-exempt: detector-or-gate` (a detector's own logic; a flag-OFF detect
   - `[low]` `[patch]` Blind Hunter: `except OSError` skips any unreadable Spec, not only a gone one — the intent says a *gone* path is skipped. Normal `specs/*/SPEC.md` paths already degrade earlier (`iter_live_specs` reads them unguarded: measured IsADirectoryError -> one degraded WARN), so only an off-glob nested path was silently skipped (measured: `ok`). Fixed: the guard is now `except FileNotFoundError, NotADirectoryError`; test `test_post_pin_spec_present_but_unreadable_degrades_not_skips` added, and the widened-guard mutant fails it. The Code Map and Tasks wording said "unreadable" and now says "gone".
   - `[low]` `[reject]` Blind Hunter: the file is read before the `classified_paths` / extracted checks — at most a few dozen post-PIN Specs are read, and no result changes; the intent puts the read right after the two path tests.
   - `[low]` `[reject]` Blind Hunter: whole-file read for a frontmatter test, and no shared `_is_live` helper — negligible I/O, and a helper for two call sites is speculative; "live means the same" holds because both sites use `_frontmatter` + `_LIVE_STATUSES`.
-  - `[low]` `[reject]` Blind Hunter: quoted status, trailing comment and BOM are untested — a quoted status is a false claim (measured: `_frontmatter` parses `'ready'` and `"in-progress"` as live); a trailing comment or BOM would equally hide a Spec from `iter_live_specs`, and none of the 171 `SPEC.md` files uses either (statuses: absorbed 153, ready 14, archived 3, draft 1). A fix would add parsing to a shared helper.
+  - `[low]` `[reject]` Blind Hunter: quoted status, trailing comment and BOM are untested — a quoted status is a false claim (measured: `_frontmatter` parses `'ready'` and `"in-progress"` as live); a trailing comment or BOM would equally hide a Spec from `iter_live_specs`, and none of the 171 the initiative ticket files uses either (statuses: absorbed 153, ready 14, archived 3, draft 1). A fix would add parsing to a shared helper.
   - `[false]` `[reject]` Blind Hunter: no mutation proof for the gone-path guard and no after-state evidence — removing the guard fails `test_post_pin_spec_gone_from_working_tree_reports_nothing` (measured); the after-state is recorded under `## Auto Run Result`.
   - `[false]` `[reject]` Blind Hunter: surface reconcile deferred to the operator, so `spec-surface-check` is "likely red" — measured: `spec-surface-check` ok with 0 `drift-presumed`, `spec_surface_reconcile.py` exit 0. `spec-pyforge-doctor`'s memlog names both paths, and `spec-pyforge-core` carries a 35.1 entry. The run forbids `--write-baseline`.
   - `[low]` `[reject]` Blind Hunter: the narrowing of `fcl:CAPBLT-CAP-2` is not recorded on `spec-foundry-capability-ledger` — the intent says that Spec is not edited and its Never list forbids it; the module docstring's `--append` line is already narrowed.
@@ -191,7 +184,6 @@ Flag: `flag-exempt: detector-or-gate` (a detector's own logic; a flag-OFF detect
   - `[low]` `[patch]` Edge Case Hunter: no fixture for absent or unterminated frontmatter or a non-ENOENT read error — the read-error half is covered by the first patch's test (same guard, grouped with it); absent and unterminated frontmatter return `{}` in `_frontmatter`, the same path as the no-status row, so a fixture would add nothing.
   - `[low]` `[reject]` Edge Case Hunter: the intent's "the warning can never be cleared" ignores that a ledger row naming the path clears it — a claim about the intent-contract, which is read-only, and code behaviour is unaffected.
   - Verification Gap layer: no findings (it read the tests and ran them, 18 passed at that point).
-  - `[false]` `[reject]` Intent Alignment: the loop's path scope (`/planning-artifacts/specs/` + `/SPEC.md`) is wider than the inventory's `_SPEC_GLOB` — not a defect: a live off-glob Spec still warns as today, and the intent says change nothing else.
   - `[low]` `[patch]` Intent Alignment: "gone" is implemented as any `OSError` — same defect as the first Blind Hunter row, fixed with it.
   - `[low]` `[reject]` Intent Alignment: no committed test runs the CLI against the live tree (AC-7 is observed by running the task) — AC-7 is a property of `main` that moves with it, and the spec lists it as a manual check; measured: `capability-ledger` exit 0, "794 live CAP extract(s) match the ledger", 0 residual WARNs (8 before).
   - `[false]` `[reject]` Intent Alignment: status is read from the working tree while `_added_after_pin` diffs `PIN..HEAD` — the intent specifies `target / path`, and the gone-path fixture depends on it.
@@ -222,18 +214,18 @@ Status: done
 
 **Residual risks.**
 - The spec's Boundaries say to stamp each scoped with `--spec`; this run forbids `--write-baseline`. No baseline is stamped, so the operator stamps `pyforge-doctor/spec-pyforge-doctor` (and `pyforge-marshal/spec-pyforge-core`, if wanted) at landing, from a clean tree after `git add`.
-- A trailing-comment or BOM `status` line would hide a Spec from both `iter_live_specs` and this loop; none exists in the 171 current `SPEC.md` files.
+- A trailing-comment or BOM `status` line would hide a Spec from both `iter_live_specs` and this loop; none exists in the 171 current the initiative ticket files.
 - `detectors-ci` is red at this tree, so the "no new findings against main" gate rests on the baseline comparison above.
 
-## Criteria from v6 epics.md (Story 35.1)
+## Criteria (Story 35.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-20, spec-pyforge-doctor DOCTOR-CAP-87 (narrows `fcl:CAPBLT-CAP-2`'s `--append`
 clause; extends DOCTOR-CAP-36); AD-2 • `flag-exempt: detector-or-gate`
 **difficulty:** low
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py` (`_gather`'s post-PIN
-Spec loop reads the added `SPEC.md`'s frontmatter `status` with `_frontmatter` and skips one outside `_LIVE_STATUSES`),
+Spec loop reads the added the initiative ticket's frontmatter `status` with `_frontmatter` and skips one outside `_LIVE_STATUSES`),
 `src/shared/packages/pyforge-doctor/tests/unit/test_capability_ledger.py` (the absorbed, draft and live-without-CAP cases).
-**Given** a post-PIN `SPEC.md` whose frontmatter reads `status: absorbed` or `status: draft` and that no ledger row names
+**Given** a post-PIN the initiative ticket whose frontmatter reads `status: absorbed` or `status: draft` and that no ledger row names
 **When** `pixi run -e pyforge-guild capability-ledger-check` runs
 **Then** it reports nothing for that Spec
 **And** a post-PIN `status: ready` Spec with no CAP heading and no row still reports one `--append` WARN naming its path; the
@@ -242,6 +234,6 @@ status-blind loop makes the absorbed and draft tests fail (mutation); `pixi run 
 pyforge-doctor-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-20` (FR-20). Restored `DOCTOR-REQ-20` on `archive-v6/epics.md` line 2796: Story 35.1's `FR/AD` line names `FR-20`.
+The entry covers `DOCTOR-REQ-20` (FR-20).

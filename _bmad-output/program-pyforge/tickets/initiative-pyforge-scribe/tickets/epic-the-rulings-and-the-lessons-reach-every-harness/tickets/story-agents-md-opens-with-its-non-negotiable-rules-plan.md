@@ -13,10 +13,9 @@ declared_low_risk: false
 surface:
   - 'AGENTS.md'
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-3-agents-md-opens-with-its-non-negotiable-rules.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-agents-md-opens-with-its-non-negotiable-rules-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - AGENTS.md
 warnings: []
@@ -48,7 +47,7 @@ Ledger key: `42-3-agents-md-opens-with-its-non-negotiable-rules`. Type / Effort 
 **Never:**
 - Never hand-edit inside the `bmad:context` markers.
 - Never duplicate a section to put it first.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -114,9 +113,9 @@ Ledger key: `42-3-agents-md-opens-with-its-non-negotiable-rules`. Type / Effort 
   - **The parity rule.** `test_instruction_surface_parity.py` gains `first_read_gaps()` (the clauses missing from the first 16 KiB), its live assertion, and one mutation case per clause that moves it to the file's end and expects exactly that clause reported. Red first: AC1's new cases exit 1 (3 failed), AC2 exit 1.
   - **Green.** AC1 exit 0 (63 passed), AC2 exit 0, AC3 `governance-currency` exit 0, AC4 `pyforge-scribe-test` exit 0. Status `in-review` until the independent code review (Step 4).
   - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` (the D27 renders at the effort's end).
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 
-## Criteria from v6 epics.md (Story 42.3)
+## Criteria (Story 42.3)
 
 As an agent on a harness that truncates `AGENTS.md`,
 I want the rules I must not break to come first,
@@ -125,7 +124,6 @@ So that the cut falls in reference material, not in the Dream-first workflow or 
 **Type:** docs • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (amended 2026-11-29); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation)
 **Surface:** `AGENTS.md`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`
-**Spec:** `planning-artifacts/specs/spec-42-3-agents-md-opens-with-its-non-negotiable-rules.md`
 **Given** `AGENTS.md` is 61,100 bytes, Devin reads 16 KiB of it, Antigravity 24,000 bytes and Codex 32 KiB, and the Dream-first workflow starts at byte 32,658 and the pre-PR checklist at 40,140
 **When** the sections are reordered, with no text cut: Policy, the Dream-first workflow, the behavioural guidelines, the merge bar and the pre-PR checklist essentials first, the reference sections after
 **Then** the first 16,384 bytes of `AGENTS.md` hold the `## Policy` heading, the `## Dream-first workflow` heading and the merge-bar sentence, and a parity meta-test asserts it, with a mutation case naming each clause

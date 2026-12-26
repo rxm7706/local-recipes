@@ -16,7 +16,6 @@ flag:
   cleanup: 90 days after ON in every environment (Q4)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-verification-refusal-goes-back-to-the-session/tickets/story-a-verification-refusal-goes-back-to-the-session-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
@@ -159,7 +158,7 @@ Governed paths reconciled in memlogs:
 
 Residual risks: Cursor fix turns are fix-only (its launch records no session id); production still relies on `PYFORGE_ENVIRONMENT=production` for flag off.
 
-## Criteria from v6 epics.md (Story 85.3)
+## Criteria (Story 85.3)
 
 As the operator who will turn the fix turn on for every dispatch host,
 I want redaction, the timeout kill, the heartbeat and resume made safe first,
@@ -178,6 +177,6 @@ budget, the portal sees heartbeats, and the turn resumes its own recorded sessio
 **And** an unreadable flag tree journals a warning and runs no turn; the flag reads on in dev and staging and off in
 production, pinned in pyforge-core and Platform CI; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-233` (FR-233). Restored: `MARSHL-REQ-233` from `archive-v6/epics.md` line 9264 (Story 85.3's `**FR/AD:**` line: `FR-233`).
+The entry covers `MARSHL-REQ-233` (FR-233).

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 5.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -47,7 +47,7 @@ after = []
 hitl = false
 risk = "low"
 v6_key = "5-4-free-inheritance-verification"
-notes = ["supersedes: spec-5-4-free-inheritance-verification.md names spec-5-4-free-inheritance-verification-2.md its successor (kept in archive-v6/specs/)"]
+notes = []
 
 [[entry]]
 id = 5

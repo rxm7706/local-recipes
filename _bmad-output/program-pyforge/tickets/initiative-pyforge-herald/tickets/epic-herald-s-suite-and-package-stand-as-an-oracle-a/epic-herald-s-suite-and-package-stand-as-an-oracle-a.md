@@ -48,5 +48,3 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 
 ## Notes
 
-- Converted from v6 `## Epic 52` (ledger key `epic-52`: done).
-- Decision: 2026-12-19 (herald Story 75.2, `undeclared_after`, rulings (dr) and (ec)): Story 52.2's wait on Story 50.3 (`archive-v6/epics.md:2508`) closes a loop between this Epic and Epic 50, whose Stories 50.2, 50.3 and 50.4 wait on Stories 52.1 and 52.2 and none waits on itself; it leaves the machine-read `after` of entry 52.2 and stays as a note on it, and this Epic declares no wait on Epic 50.

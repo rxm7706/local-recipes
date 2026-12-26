@@ -152,6 +152,4 @@ An independent review of the first-pass build found two rows that overclaimed th
 - An AGENTS.md that holds no `- ` bullet under `## Policy` is one FAIL `policy-section-missing` (it was the cannot-evaluate WARN); only an
   AGENTS.md that cannot be read stays that WARN.
 - A test node is a module-level function, or a method written directly in a module-level class (it matched any nested function before).
-- The capability-crossing row is `prose_only` (the capability-ledger source judges a row's mode, never a crossing); the commit-message row also names
-  `tests/scripts/test_commit_msg_hook.py` for the git `commit-msg` hook; the `blocked` row's `gap` says the sync guard reads archived v6 twins.
 - The citation above now reads `factory.py:1623`. The live test counts the Policy bullets afresh instead of a typed floor of 16.

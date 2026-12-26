@@ -15,10 +15,9 @@ surface:
   - '.github/workflows/detectors.yml'
   - 'src/shared/packages/pyforge-steward/tests/meta/'
   - 'tests/scripts/'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-gates-bind-every-machine-and-every-pr/tickets/story-the-detectors-workflow-blocks-on-the-citation-an-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - AGENTS.md
 warnings: []
@@ -51,7 +50,7 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 **Never:**
 - Never gate the steps on a path filter or a ledger diff.
 - Never push to see what CI says; replay the step commands locally.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -132,10 +131,10 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
     - `test_public_contract.py`: steward STEWRD-CAP-186's rendered text names `steward preflight prove-row`, which Story 156.1 adds.
 
     Both are re-run green before the PR.
-- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
 - 2026-11-30: `detectors-ci`'s cap-citation reds this file's bare cross-project citations in the change log above; they now read `spec-pyforge-doctor:DOCTOR-CAP-102` and `spec-pyforge-marshal:MARSHL-CAP-306`.
 
-## Criteria from v6 epics.md (Story 155.1)
+## Criteria (Story 155.1)
 
 As an operator who ruled that the new gates block on all PRs,
 I want the detectors workflow to red a pull request on a bare closure or a reverted hunk,
@@ -144,7 +143,6 @@ So that no harness, machine or skipped push can land one.
 **Type:** feature • **Effort:** S • **Deps:** doctor 77.1, doctor 77.2 (same PR; hand order) • **FR/AD:** spec-pyforge-doctor:DOCTOR-CAP-29 (amended 2026-11-29) and spec-pyforge-doctor:DOCTOR-CAP-102 (minted 2026-11-29), each realized for its CI clause; spec-pyforge-marshal:MARSHL-CAP-97 unchanged (the sweep stays advisory); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a CI job, a test task or a preflight report)
 **Surface:** `.github/workflows/detectors.yml`, `src/shared/packages/pyforge-steward/tests/meta/`, `tests/scripts/`
-**Spec:** `planning-artifacts/specs/spec-155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts.md`
 **Given** `.github/workflows/detectors.yml` runs the repo-scope sweep as advisory and blocks only on two ruled steps, the CFE rebuild guard (`:260`) and `ledger-regression` (`:281`), each re-running its source after the sweep and letting its exit code stand
 **When** two steps in the same shape follow `:281`: `python -m pyforge.doctor.sources deferred-work` (Story 77.1's citation rule) and `python -m pyforge.doctor.sources hunk-survival` (Story 77.2), neither gated on a ledger diff
 **Then** a replay of each step's command against a fixture with a bare post-cutoff closure, and against the range `29ed526669..870b8c6437`, exits non-zero, and each exits 0 on this branch

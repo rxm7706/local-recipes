@@ -107,7 +107,7 @@ stay advisory — not a second PR gate," matching `skill-brief.yaml`/`CLAUDE.md`
 Files changed:
 - `src/shared/packages/pyforge-doctor/README.md`
 - `AGENTS.md`
-Review: `bmad-build-auto`'s own 4-layer pass — 10 Blind Hunter observations (all
+Review: `bmad-agent-dev`'s own 4-layer pass — 10 Blind Hunter observations (all
 defer/reject, out of scope or AC already met), 0 Edge Case findings, no verification gaps
 (doc-only change), diff matches the minimal surgical fix reading. 0 patch findings, no
 follow-up review recommended.
@@ -115,10 +115,10 @@ Verification: `pixi run --frozen -e local-recipes dreams-hygiene-check` — exit
 confirmed both corrected lines.
 Blocking condition: none
 
-## Criteria from v6 epics.md (Story 22.1)
+## Criteria (Story 22.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-general-docs-consistency CAP-1
-(`SPEC.md` success)
+(the initiative ticket success)
 **Surface:** `src/shared/packages/pyforge-doctor/README.md`, `AGENTS.md`.
 **Given** `pyforge-doctor/README.md` claims doctor consolidates warden + cf_atlas signals into
 "its own exit-code gate," contradicting `skill-brief.yaml`/`CLAUDE.md`/`AGENTS.md`'s "advisory

@@ -32,14 +32,13 @@ internals (station servers, `_bmad-output`, `.bmad-loops`, conda-forge infra, rx
 | scribe | `bmad-agent-scribe` | Persona | Low | No |
 | doctor | `pyforge-doctor/…` | Pre-flight checks and fleet-watch diagnostics, advisory findings | Low (checks are estate-shaped) | No |
 | atlas | `pyforge-atlas/…`, `cf-atlas-legacy` | conda-forge ecosystem data pipelines (Kedro/Dagster/DuckDB) | Low (conda-forge-specific data) | No |
-| herald | `pyforge-herald/…` | Seed/pull Claude Design decks; reports | Low (Claude Design bridge, playwright, boto3) | No |
 | marshal | `pyforge-marshal/…`, `marshal-run-watch` | Supervise BMAD-loop runs, fleet status | Low (`.bmad-loops`, rxm7706 refs) | No |
 | steward | `pyforge-steward/…` | Provision keys, deploy, suite install, the v1 catalog | Low (estate provisioner) | No |
 | all 8 | `bmad-agent-<station>` | Address the station as a persona | **Low** (MCP server + `_bmad`) | No |
 
 Not station-owned but in the same skills folder:
 - **BMAD official modules** (bmad-builder, CIS, TEA, utility-skills, bmad-method, …): already conda-packaged under `recipes/bmad-*`;
-  installers copy skills into `.claude/skills/` (e.g. `bmad-cis-install --dest`, default `.claude/skills`). Upstream-owned.
+  installers copy skills into `.claude/skills/` (e.g. `bmad-creative-agent-director --dest`, default `.claude/skills`). Upstream-owned.
 - **Generic engineering skills** (`api-and-interface-design`, `code-review-and-quality`, `test-driven-development`, `idea-refine`,
   `using-agent-skills`, …): frontmatter says `source: https://github.com/addyosmani/agent-skills` — **third-party**, already
   conda-packaged as `recipes/agent-skills` (0.5.0, into `$PREFIX/share/agent-skills`). Not rxm7706's to list as his.

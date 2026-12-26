@@ -43,7 +43,7 @@ baseline_revision: '66463b49860151f0a7ff4d0756cf679be95fe3a0'
 - removing the uncatalogued branch silences the fixture (mutation test); no second gate
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -58,7 +58,7 @@ baseline_revision: '66463b49860151f0a7ff4d0756cf679be95fe3a0'
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-253`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the guard at the `provider_declaring_model` / `resolved_provider` comparison), `.../core/model_cost.py::provider_declaring_model` (or a sibling predicate that knows the harness's own default/alias set), `.../core/findings.py` / `.../core/verdict.py` only if the finding text changes, tests.
 Ledger key: `51-5-mrs-disp-043-speaks-for-an-uncatalogued-model`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-5-mrs-disp-043-speaks-for-an-uncatalogued-model.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-5-mrs-disp-043-speaks-for-an-uncatalogued-model.md`.
 
 ## Verification
 
@@ -67,7 +67,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.5 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.5 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Review Triage Log
 
@@ -107,11 +107,10 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test`: 130 passed, 3 skipped (exit 0).
 - Targeted `-k` run of all 8 Story-51.5-relevant tests (the 2 no-provider/no-catalog cases, sonnet/haiku byte-identical, cross-provider, and the 3 re-fixtured escalation tests): 8 passed (exit 0).
 - Manual check: Story 51.5's Then/And hold on the named fixture — confirmed via the passing `test_dispatch_drops_a_tier_mapped_model_catalogued_under_no_provider` (uncatalogued model raises MRS-DISP-043, override dropped) and `test_dispatch_tier_mapped_sonnet_on_claude_is_byte_identical` (harness default stays silent, override survives).
-- Live-verified the Verification Gap Reviewer's central claim directly against the real tracked policy files: `_bmad-output/projects/{pyforge-atlas,pyforge-mason,pyforge-scribe,pyforge-warden}/planning-artifacts/marshal-policy.toml` all declare `harness_preference = ["cursor"]` and real cursor models in `model_tier_map` with zero occurrences of `model_cost_catalog` across all four files.
 
 **Residual risks:** the real-policy-file follow-up named above; the deferred spin-engine sibling-guard gap (medium, tracked in frontmatter `deferred`).
 
-## Criteria from v6 epics.md (Story 51.5)
+## Criteria (Story 51.5)
 
 As a fleet operator whose tier map may name a model id no provider declares,
 I want the fails-safe guard to fire for a model catalogued under *no* provider, not only under a different one —
@@ -131,6 +130,6 @@ documented design — for `sonnet` / `opus` on claude
 byte-identical (no finding), and the cross-provider case is unchanged
 **And** removing the uncatalogued branch silences the fixture (mutation test); no second gate
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-205` (FR-205). Ruled: `MARSHL-REQ-205` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-253`, which Story 51.5 covers.

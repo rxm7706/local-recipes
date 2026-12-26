@@ -13,10 +13,10 @@ surface:
   - .claude/skills/export-skill-result-latest.json
   - AGENTS.md
   - .github/workflows/pyforge-station-tests.yml
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/marshal-policy.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-compiled-skill-describes-the-hub-write-path/tickets/story-the-scribe-station-skill-is-rebuilt-with-skf-upd-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -83,7 +83,7 @@ by an agent independent of the rebuild.
 - **Minor, SKILL.md overstated the hub error.** Only an unknown hub names the hubs that exist; a hub with no `## Entries` names its file. Prose corrected by hand (a prose citation the tool does not pin).
 - **Minor, `provenance-map.json` `generated_at`** carried 2026-11-12 since 0.1.1; set to this run's date.
 
-## Criteria from v6 epics.md (Story 38.1)
+## Criteria (Story 38.1)
 
 As an agent reading the scribe station skill,
 I want it to describe capture's hub write path, `--hub` and `--description`, the dispatcher alias and the catalog's real scope,
@@ -92,7 +92,6 @@ So that the skill does not send me to write `MEMORY.md` or misread what the cata
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-1 and SCRIBE-CAP-32 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-scribe/**`, the files that pin the skill's versioned path (`.github/workflows/pyforge-station-tests.yml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml`), the SKF block of `AGENTS.md`, `.claude/skills/.export-manifest.json`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (its docstring said the catalog reads every skill directory), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/deferred-work-ledger.md` (DW-scribe-37-3-1)
-**Spec:** `planning-artifacts/specs/spec-38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill.md`
 **Given** the compiled skill says capture writes an index line on `MEMORY.md`, lists neither `--hub` nor `--description`, never names `pyforge scribe` as the same tree, and says the catalog lists every `.claude/skills/*/SKILL.md`
 **When** the skill is rebuilt with `skf-update-skill` from the module copy and exported
 **Then** it describes the hub write path, both flags, the dispatcher alias and the catalog's git-listed, not-ignored scope, against the live `--help` and the source

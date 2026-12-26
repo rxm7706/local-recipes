@@ -60,7 +60,7 @@ date: '2026-07-25'
 
 ## Action items
 
-### Tracked (recorded in sprint-status.yaml)
+### Tracked (recorded in tickets.toml)
 
 - **Fix the bmad-loop paper-trail gap** — sync gitignored `implementation-artifacts/` (specs + `deferred-work.md`) back to the main checkout before a worktree is torn down after a clean merge. Recurring loss (1.9's spec vanished this way); affects every future story.
 

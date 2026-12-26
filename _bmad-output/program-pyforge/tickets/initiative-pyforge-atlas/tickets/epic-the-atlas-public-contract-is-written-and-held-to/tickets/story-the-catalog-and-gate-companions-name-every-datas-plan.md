@@ -12,12 +12,12 @@ difficulty: medium
 story: '47.2'
 spec: pyforge-atlas
 surface:
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/catalog-contract.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/gate-contract.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/signals.md
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/degradation-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/signals.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/degradation-contract.md
   - src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py
-  - _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-47-2-the-catalog-and-gate-companions-name-every-dataset-and-gate-the-code-has.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-public-contract-is-written-and-held-to/tickets/story-the-catalog-and-gate-companions-name-every-datas-plan.md
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/gate-contract.md
@@ -48,7 +48,7 @@ deferred: []
 - **catalog-contract.md.** The pipeline table becomes the seven sealed plus the five governed additions, with the per-pipeline counts the suite already pins (`tests/unit/catalog/conftest.py::EXPECTED_PIPELINE_COUNTS`, total 147), and every dataset is named once under its pipeline; the two freshness clocks, the TTL table and the join-key rules keep their text where it is still true.
 - **gate-contract.md.** One table row per gate task, with its pixi feature, its real test path and what it proves; `kedro-test` is described as the alias of `pyforge-atlas-test` it now is; the tasks that run no pytest (`dashboard-serve`, `publish`, `wasm-build`) are listed below the table.
 - **signals.md and degradation-contract.md.** Read each cited node, dataset and test against the tree and change only what does not resolve ('seven typed pipelines' in `signals.md` becomes the sealed seven).
-- The new test reads `catalog.yml` and conftest's counts inside the package and the companions and `pixi.toml` outside it, so it carries `pytestmark = pytest.mark.live_tree`; it has one negative case per family (a synthetic dataset name, a synthetic gate task). It owns no `SPEC.md` text and appends nothing to the memlog (Story 48.4 does).
+- The new test reads `catalog.yml` and conftest's counts inside the package and the companions and `pixi.toml` outside it, so it carries `pytestmark = pytest.mark.live_tree`; it has one negative case per family (a synthetic dataset name, a synthetic gate task). It owns no the initiative ticket text and appends nothing to the memlog (Story 48.4 does).
 
 Ledger key: `47-2-the-catalog-and-gate-companions-name-every-dataset-and-gate-the-code-has`.
 Type / Effort / Deps: feature / M / S-48.1.
@@ -98,7 +98,7 @@ Each command runs from the worktree root; read every verdict from its exit code,
 - Keep the freshness clocks, TTL table and join-key rules where they are still true.
 
 **Never:**
-- Never edit `pixi.toml` (steward's); never edit `SPEC.md` or the memlog.
+- Never edit `pixi.toml` (steward's); never edit the initiative ticket or the memlog.
 - Never cite a test path that does not exist.
 
 </intent-contract>
@@ -137,7 +137,7 @@ Status: blocked (forward dependency on S-48.1, 2026-11-10; minted 2026-11-10).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 47.2)
+## Criteria (Story 47.2)
 
 As a reader who rebuilds atlas's catalog and gates from the Spec,
 I want `catalog-contract.md` to name every catalog entry under its pipeline and `gate-contract.md` every gate task with the pixi feature that holds it,
@@ -146,13 +146,12 @@ So that the companions record the 147 datasets and every gate the code has, not 
 **Type:** feature • **Effort:** M • **Deps:** S-48.1 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-73 (its catalog and gate half), ATLAS-CAP-1, ATLAS-CAP-2; FR-78 ← ATLAS-CAP-73; AD-2 (catalog-owned IO), AD-11 (gates live in the tracked test tree)
 **Flag:** `flag-exempt: detector-or-gate` (companion text and a gate that judges; no runtime path)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/catalog-contract.md`, `gate-contract.md`, `signals.md`, `degradation-contract.md`; `src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py` (new)
-**Spec:** `planning-artifacts/specs/spec-47-2-the-catalog-and-gate-companions-name-every-dataset-and-gate-the-code-has.md`
 **Given** `catalog-contract.md` names 22 of the 147 catalog entries and `gate-contract.md` lists seven gates at test paths that moved under `tests/unit/`
 **When** the companions are rewritten from `conf/base/catalog.yml`, `tests/unit/catalog/conftest.py::EXPECTED_PIPELINE_COUNTS` and `pixi.toml` as it stands once steward's pixi.toml edit is on the branch (steward Story 124.1, its cross-station dep), and `test_catalog_contract.py` holds them
 **Then** every catalog entry is named once under its pipeline (the seven sealed and the five governed additions), every pixi task that runs pytest over the atlas tests has a row naming the task and its feature, `kedro-test` reads as the alias of `pyforge-atlas-test`, and every test path the four companions cite exists
 **And** the meta-test exits 0 with one negative case per family (a synthetic dataset, a synthetic gate task)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-78` (FR-78). Restored on the evidence of `archive-v6/epics.md` line 3381: spec-pyforge-atlas CAP-73 (FR-78).
+The entry covers `ATLAS-REQ-78` (FR-78).

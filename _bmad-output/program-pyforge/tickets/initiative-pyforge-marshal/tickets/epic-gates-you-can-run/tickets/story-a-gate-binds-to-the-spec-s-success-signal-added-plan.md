@@ -22,7 +22,7 @@ baseline_revision: '88f2e3bf33b136b8d6e43d2b89e4ab08c4eb07f9'
 ## Boundaries & Constraints
 
 **Always:**
-- `core/spec_binding.py::parse_success_signal(spec_text: str) -> tuple[str, ...] | None` is pure (AD-4). Locates the `## Verification` heading, then the `**Commands:**` sub-list immediately under it, and extracts the single backtick-quoted command from each bullet (`` - `<command>` — expected: ... ``, the exact shape every spec in `planning-artifacts/specs/` already uses — verified against `spec-2-3-*.md`/`spec-4-1-*.md` live, not assumed). Returns `None` when no `## Verification` section exists at all (distinct from an empty tuple, mirroring Story 2.3's own "no declared surface" vs. "declared empty surface" discipline) — `None` means "nothing to bind against," not "bound to nothing."
+- `core/spec_binding.py::parse_success_signal(spec_text: str) -> tuple[str, ...] | None` is pure (AD-4). Locates the `## Verification` heading, then the `**Commands:**` sub-list immediately under it, and extracts the single backtick-quoted command from each bullet (`` - `<command>` — expected: ... ``, the exact shape every spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` already uses — verified against `spec-2-3-*.md`/`spec-4-1-*.md` live, not assumed). Returns `None` when no `## Verification` section exists at all (distinct from an empty tuple, mirroring Story 2.3's own "no declared surface" vs. "declared empty surface" discipline) — `None` means "nothing to bind against," not "bound to nothing."
 - `core/gate.py::check_spec_binding(declared_commands: tuple[str, ...] | None, policy_commands: tuple[str, ...]) -> tuple[Finding, ...]` is pure. `declared_commands is None` (no tracked spec, or a tracked spec with no parseable Success signal) → one registered `Finding` naming the missing binding (AC2: "reported explicitly as a finding, never evaluated silently against nothing"). Otherwise, for every command in `declared_commands` NOT present (exact string match) in `policy_commands` → one `Finding` naming that command (narrowed or removed since tracking). The check is **one-directional**: `policy_commands` running MORE than `declared_commands` named is not itself a finding — the spec's promise is a floor, not a ceiling.
 - Both new finding codes classify at a tier the closed lattice (AD-31) cannot waive to `clean` — matching AD-49's own text ("an untraceable or mismatched binding cannot itself be waived to green"). Check `core/verdict.py`'s existing `_CLASSIFY_TABLE` tiers before picking one; reuse the same tier `--scope-check`'s own hard findings (`MRS-GATE-007`/`008`) already use rather than inventing a new severity story.
 - Wired into `cli/gate.py::run_evaluate` (the Code Map's own `core/gate.py`/`core/spec_binding.py` listing is the pure core; some impure wiring is unavoidable to make this real, matching every prior story's own Spec Change Log precedent of the Surface field being approximate). Reuses the **existing** `--story`/`_find_spec_text` machinery Story 2.3 already added — no new CLI flag. Whenever `--story` is supplied (with or without `--scope-check`), the spec-binding check runs: `_find_spec_text` locates the tracked spec, `parse_success_signal` extracts its Commands, `check_spec_binding` compares against `effective.verify_commands`.
@@ -67,7 +67,7 @@ baseline_revision: '88f2e3bf33b136b8d6e43d2b89e4ab08c4eb07f9'
 - [x] `deferred-work.md` — log any scope narrowed during implementation. (No scope narrowed; nothing logged -- see Spec Change Log below for the two additive edge-case decisions the matrix left open.)
 
 **Acceptance Criteria:**
-*(Story 2.7's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 2.7's ACs from `tickets.toml`, preserved as the contract of record.)*
 - [x] Given a story with a tracked `specs/spec-<key>.md`, when its gate is evaluated, then the verify commands run are confirmed against the ones named in the spec's Success signal
 - [x] And a narrowed or removed verify command since tracking is a registered finding, not a warning folded into an otherwise-green verdict
 - [x] Given a story with no tracked spec to bind against, when its gate is evaluated, then the missing binding is reported explicitly as a finding, never evaluated silently against nothing
@@ -77,7 +77,7 @@ baseline_revision: '88f2e3bf33b136b8d6e43d2b89e4ab08c4eb07f9'
 
 **Why the Success-signal parser targets `## Verification` → `**Commands:**` specifically, not a new frontmatter field.** Every spec authored this session already carries exactly this section in exactly this shape, unprompted — it predates this story by three stories (2.3, 3.7, 3.8) and needed no retrofitting. Inventing a second, redundant "success signal" field (e.g. in frontmatter) would create two sources of truth for the same fact; the existing Verification section already is the canonical Success signal, just previously unparsed.
 
-**Why this depended on Story 4.1.** `_find_spec_text` (Story 2.3) reads from `planning-artifacts/specs/`, the TRACKED archive — until Story 4.1 shipped, that archive had no automated writer, so a story's spec could sit unpromoted indefinitely and this check would report "missing binding" for every story, including ones with a perfectly good spec sitting unpromoted in Tier-3. With 4.1 merged, the archive is a live, growing surface this check can actually bind against.
+**Why this depended on Story 4.1.** `_find_spec_text` (Story 2.3) reads from `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`, the TRACKED archive — until Story 4.1 shipped, that archive had no automated writer, so a story's spec could sit unpromoted indefinitely and this check would report "missing binding" for every story, including ones with a perfectly good spec sitting unpromoted in Tier-3. With 4.1 merged, the archive is a live, growing surface this check can actually bind against.
 
 ## Verification
 
@@ -86,7 +86,7 @@ baseline_revision: '88f2e3bf33b136b8d6e43d2b89e4ab08c4eb07f9'
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
 **Manual checks (if no CLI):**
-- Run `marshal deploy promote` for real against this repo (Story 4.1, now merged) to populate `planning-artifacts/specs/` with this story's own siblings, then `marshal gate evaluate --story 2-7` against a worktree and confirm the binding check runs against a real tracked spec. (Not run as part of this implementation task -- `marshal deploy promote` makes a real git commit, and the decision to run it for real against this repo belongs to the human operator, matching Stories 2.3/4.1's own precedent of relying on the unit-test suite only.)
+- Run `marshal deploy promote` for real against this repo (Story 4.1, now merged) to populate `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` with this story's own siblings, then `marshal gate evaluate --story 2-7` against a worktree and confirm the binding check runs against a real tracked spec. (Not run as part of this implementation task -- `marshal deploy promote` makes a real git commit, and the decision to run it for real against this repo belongs to the human operator, matching Stories 2.3/4.1's own precedent of relying on the unit-test suite only.)
 
 ## Spec Change Log
 
@@ -114,7 +114,7 @@ Neither decision narrows a stated behavior or contradicts the Never clauses -- b
   - `[medium]` `[patch]` **`data["spec_binding"]["violations"]` conflated "no spec tracked at all" with "exactly one command narrowed" -- both read `1`.** A downstream JSON consumer could not distinguish `declared_commands is None` from a genuine single `MRS-GATE-011`. Fixed: added `data["spec_binding"]["has_binding"]` (`True` when `declared_commands is not None`, `False` otherwise), `violations` left unchanged as a total count. New assertions in `test_gate_evaluate_story_with_no_tracked_spec_reports_mrs_gate_010` (`has_binding is False`) and `test_gate_evaluate_story_declared_commands_subset_of_policy_no_binding_finding` (`has_binding is True`).
   - `[medium]` `[patch]` **`core/spec_binding.py`'s heading regexes anchor on `re.MULTILINE`'s `$`, which does not match before a trailing `\r`, so a CRLF-terminated spec file would fail to match `## Verification` at all** and silently fall through to `None` ("nothing to bind against") even though the section is genuinely present. Fixed: `parse_success_signal` normalizes `\r\n`/`\r` to `\n` up front, before any regex work, rather than making every regex CRLF-aware. New test: `test_parse_success_signal_crlf_terminated_spec_still_parses`.
   - `[medium]` `[patch]` **`check_spec_binding` compared commands via exact-string membership with no whitespace normalization**, so a spec bullet and a policy entry differing only by incidental whitespace (e.g. a double space) would false-positive as narrowed/removed. Fixed: both sides are compared after collapsing whitespace runs to a single space (`" ".join(command.split())`) -- deliberately shallow, no shell-argument-aware parsing. New test: `test_check_spec_binding_incidental_whitespace_difference_is_not_a_finding`.
-  - `[low]` `[patch]` **`test_parse_success_signal_em_dash_variant_also_parses` claimed to test em-dash handling but exercised nothing dash-specific** (`_BULLET_COMMAND` has no dash-specific logic -- it only ever captures text between the two backticks). Renamed to `test_parse_success_signal_trailing_prose_after_closing_backtick_is_ignored` with a corrected comment describing what it actually verifies.
+  - `[low]` `[patch]` **`test_parse_success_signal_em_dash_variant_also_parses` claimed to test em-dash handling but exercised nothing dash-specific** (`_BULLET_COMMAND` has no dash-specific logic -- it only ever captures text between the two backticks).
 - deferred (not fixed in this pass, appended to `deferred-work.md` as NEW entries):
   - `[medium]` `cli/gate.py::run_evaluate` reaches into `core/policy.py`'s private `_is_valid_project_slug` helper across a module boundary, and calls it twice per invocation (once for `spec_text`, again in the spec-binding guard) -- an encapsulation smell and redundant computation this same guard's own surrounding "resolved exactly once" framing otherwise avoids. Fixing it needs either a public accessor or threading a single computed result through both call sites, bigger than the P1 patch above (which deliberately preserves the existing duplication).
   - `[medium]` The `_render_text` spec-binding summary line reports only a story key and a bare violation count, never which command(s) were narrowed -- that detail exists only in the separately-rendered `findings:` block. A comment claiming this text projection "carries the same data as --format json" overstates it (the JSON's `declared_commands` field has no text-format analogue). Cosmetic; out of this pass's scope.
@@ -150,18 +150,18 @@ Neither decision narrows a stated behavior or contradicts the Never clauses -- b
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9c42ba7cd1` (2026-08-06, "Merge pull request #271 from rxm7706/marshal/2-7-gate-binds-to-specs-success-signal"). Ledger row `2-7-a-gate-binds-to-the-specs-success-signal: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_binding.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_gate.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spec_binding.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9c42ba7cd1` (2026-08-06, "Merge pull
+request #271 from rxm7706/marshal/2-7-gate-binds-to-specs-success-signal"). Ledger row
+`2-7-a-gate-binds-to-the-specs-success-signal: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.7)
+## Criteria (Story 2.7)
 
 As the operator,
 I want gate evaluation to confirm it is still running the verify commands the story's tracked spec named as its Success signal,
@@ -183,8 +183,8 @@ So that a test quietly removed after the spec was tracked shows up as a contract
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-51` (FR-64). Restored: `MARSHL-REQ-51` from `archive-v6/epics.md` line 607 (Story 2.7's `**FR/AD:**` line: `FR-64`).
+The entry covers `MARSHL-REQ-51` (FR-64).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-99`. Restored: `MARSHL-CAP-99` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-51`, which Story 2.7 covers.

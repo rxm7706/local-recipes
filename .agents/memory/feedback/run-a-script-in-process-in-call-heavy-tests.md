@@ -11,4 +11,3 @@ A test file that starts an interpreter per call (about 57 ms each) can run its s
 
 **How to apply:** Move one test file at a time and keep the parity test.
 
-**Source:** archive/.claude/memory/feedback/traps-met-building-the-remaining-test-and-ci-levers-in-one-c.md item (6)

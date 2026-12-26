@@ -1,6 +1,6 @@
 ---
 status: in-progress
-implemented_by: bmad-quick-dev
+implemented_by: bmad-agent-dev
 shipped_ref: "Track A (sole): Waves B–F shipped for the 252-recipe behind set (363537dd43 + 1fe1848b43, pushed origin/main, not submitted to cf); reopened 2026-06-21 for Wave H total-coverage (179 remaining), done as pyforge-mason Story 25.1. Track B (co): in progress since 2026-09-29 as pyforge-mason Epic 25 (Stories 25.2 and 25.4-25.14); per-story status lives in that station's sprint-status ledger."
 spec_updated: 2026-10-09
 ---
@@ -18,7 +18,7 @@ spec_updated: 2026-10-09
 > maintainer choices — park proposals in `# CFE comments`; PR-not-self-merge at submission)
 > plus a NEW no-local-recipe bucket (42 feedstocks with no `dir==conda` mirror). Per-track
 > status lives in each track's Status table; track bodies below are the original specs
-> verbatim. Run via `bmad-quick-dev` with the track named in the prompt.
+> verbatim. Run via `bmad-agent-dev` with the track named in the prompt.
 
 ---
 
@@ -26,12 +26,12 @@ spec_updated: 2026-10-09
 
 # Track A — Sole-maintainer feedstock refresh (in-progress; resume at Wave H)
 
-> Original frontmatter: `status: in-progress; implemented_by: bmad-quick-dev; shipped_ref: "Waves B–F (behind set, 252 recipes) SHIPPED: 363537dd43 + 1fe1848b43 (pushed origin/main, not submitted to cf). REOPENED 2026-06-21 for Wave H — total-coverage follow-up (155 not-behind-v0→v1 + 24 missing = 179 sole) per the 769-coverage analysis in co-maintainer-feedstock-refresh.md."; spec_updated: 2026-06-21`
+> Original frontmatter: `status: in-progress; implemented_by: bmad-agent-dev; shipped_ref: "Waves B–F (behind set, 252 recipes) SHIPPED: 363537dd43 + 1fe1848b43 (pushed origin/main, not submitted to cf). REOPENED 2026-06-21 for Wave H — total-coverage follow-up (155 not-behind-v0→v1 + 24 missing = 179 sole) per the 769-coverage analysis in co-maintainer-feedstock-refresh.md."; spec_updated: 2026-06-21`
 
 # Tech Spec: Sole-Maintainer Feedstock Refresh (bulk local-recipe ↔ feedstock version sync)
 
 > **BMAD intake document.** Parameterized, BMAD-consumable. Written for
-> `bmad-quick-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
+> `bmad-agent-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
 > per-feedstock procedure in `feedstock-platform-expansion.md` — it decides
 > *which* feedstocks to refresh and *in what order*, and delegates the
 > per-feedstock "how" to that guide + the `conda-forge-expert` skill.
@@ -464,12 +464,12 @@ These surfaced during Waves C/D/E and are recorded here so they aren't lost. Non
 
 # Track B — Co-maintainer feedstock refresh (ready, unstarted)
 
-> Original frontmatter: `status: ready; implemented_by: bmad-quick-dev; shipped_ref: ""; spec_updated: 2026-06-21`
+> Original frontmatter: `status: ready; implemented_by: bmad-agent-dev; shipped_ref: ""; spec_updated: 2026-06-21`
 
 # Tech Spec: Co-Maintainer Feedstock Refresh (bulk local-recipe ↔ feedstock sync, co-maintained set)
 
 > **BMAD intake document.** Parameterized, BMAD-consumable. Written for
-> `bmad-quick-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
+> `bmad-agent-dev` / `bmad-dev`. The **bulk-orchestration** layer over the
 > per-feedstock procedure in `feedstock-platform-expansion.md` — it decides
 > *which* co-maintained feedstocks to refresh and *in what order*, and delegates
 > the per-feedstock "how" to that guide + the `conda-forge-expert` skill.
@@ -732,7 +732,7 @@ A co-maintained recipe is DONE when its local `recipe.yaml`:
   registry, two are net-new mirrors (`dbt-snowflake`, `zxing-cpp-python`: Story 25.13). The
   other 18 are mapping artifacts, outputs of `recipes/db-gpt` and `recipes/langflow`, so Story
   25.14 keeps them in those mirrors and creates no directory. The stories are in
-  `_bmad-output/projects/pyforge-mason/planning-artifacts/epics.md` Epic 25
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/tickets.toml` Epic 25
   (`spec-pyforge-mason` MASON-CAP-35).
 - **Q3 — deliberate-vs-regression threshold.** Where exactly is the line between a
   grayskull regression (fix) and a deliberate co-maintainer choice (preserve + flag)?

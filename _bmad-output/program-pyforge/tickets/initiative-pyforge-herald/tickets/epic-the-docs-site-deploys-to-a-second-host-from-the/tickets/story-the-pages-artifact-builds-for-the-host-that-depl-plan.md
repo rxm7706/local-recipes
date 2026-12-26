@@ -94,7 +94,7 @@ Type / Effort / Deps: feature / S / S-27.2.
 - Do not add a second workflow, assembler or artifact definition.
 - Do not add any runtime call to the platform or another origin, and no CORS rule anywhere.
 - Do not add a second flag file or read flags from environment variables as a provider.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -182,7 +182,7 @@ Status: done
 
 **Residual risks:** Enterprise ON path not exercised end-to-end in CI while flag default is off; Story 31.2 how-to still backlog.
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 As a maintainer who deploys the docs site to GitHub Enterprise Pages inside the enterprise,
 I want the one Pages build to take the site URL and base path of the host that runs it,
@@ -213,6 +213,6 @@ So that the same artifact works on github.io and on the enterprise host, with no
 **And** `pages-check` exits 0 on both builds and exits 1 on each planted cross-origin kind and on an absolute link to the other host; exactly one workflow uses `actions/deploy-pages`; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-42` (FR-10.5). Restored on the evidence of `archive-v6/epics.md` line 1443, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-56 (FR-10.5; D6); AD-21 (amended 2026-09-28 (night): one artifact, N hosts) • flag: `pyforge.herald.pages_second_host`
+The entry covers `HERALD-REQ-42` (FR-10.5).

@@ -2,9 +2,7 @@
 stepsCompleted: [1, 2, 3, 4, 5, 6]
 inputDocuments:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/ (shipped code, read directly)
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/retros/ (all 8 tracked epic retros)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md (verified 2026-07-30 pass)
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/marshal-policy.toml
   - docs/dreams/pyforge-warden.md
 research_type: 'technical'
@@ -137,7 +135,6 @@ Written blind to Marshal's concurrent unification research, as directed — from
 ## Sources
 
 - Shipped code read directly 2026-08-08: `src/shared/packages/pyforge-warden/src/pyforge/warden/{verdict,engines,routing,mapping,discovery,cli,vuln,models,waiver}.py` and tests
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/retros/` — all 8 tracked epic retros (1&2 combined 2026-07-17; per-epic 1–6 + 5&6 closeout, 2026-07-25)
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md` — promoted 2026-07-29, per-entry verification pass 2026-07-30 (every "open/confirmed" above cites its verified entry)
 - `gh api repos/google/osv-scanner/releases/latest` (2026-08-08) — v2.5.0 Scalibr migration; `gh api repos/osprey-oss/deptry` (2026-08-08)
 - [OSV-Scalibr supported inventory types](https://github.com/google/osv-scalibr/blob/main/docs/supported_inventory_types.md) (fetched 2026-08-08)

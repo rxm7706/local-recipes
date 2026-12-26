@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/pyproject.toml
@@ -156,7 +155,7 @@ Type / Effort / Deps: fix / M / none.
 - **`spec-pyforge-atlas` ATLAS-CAP-20** (a developer runs one command that executes every check CI executes, type checking
   included; a parity check fails on divergence) and **AD-32** (every gate is a named task, and CI invokes tasks; it
   prevents local and CI drifting apart). Here the laptop's type check and CI's diverge. This story makes them agree, and
-  the CI step invokes the existing `mypy` task, never an inline command. A `fix`, so no CAP is minted and `SPEC.md`
+  the CI step invokes the existing `mypy` task, never an inline command. A `fix`, so no CAP is minted and the initiative ticket
   does not change.
 - **`spec-pyforge-steward:STEWRD-CAP-153`** (lint and types gate the ten `pyforge-*` packages, locally and on the runners
   alike) owns the lane, and **`spec-pyforge-steward:STEWRD-CAP-159`** owns the lane list in `pixi.toml`. **`fnd:CUTOVR-CAP-13`** (the
@@ -305,7 +304,7 @@ Re-stamp them with a dated Currency reconciliation note, as
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-20 (AD-32), a `fix`, so no CAP is minted and no `SPEC.md` text
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-20 (AD-32), a `fix`, so no CAP is minted and no the initiative ticket text
   changes. Co-cited: `spec-pyforge-steward:STEWRD-CAP-153` (the lint/types gate), `spec-pyforge-steward:STEWRD-CAP-159` (the
   `pr-preflight` lane list) and `fnd:CUTOVR-CAP-13` (the laptop gate).
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-14 (foundry-full mypy) entry.
@@ -360,7 +359,7 @@ Re-stamp them with a dated Currency reconciliation note, as
 Status: done
 Verification: `pixi run --frozen -e pyforge-foundry-full mypy` exit 0; `pixi run --frozen -e pyforge-guild lint-types` exit 0; `python scripts/spec_surface_reconcile.py` exit 0; `pixi run --frozen -e pyforge-atlas pyforge-atlas-coverage-gate` exit 0.
 
-## Criteria from v6 epics.md (Story 31.1)
+## Criteria (Story 31.1)
 
 As the operator whose laptop gate has been red on `main` while every CI lane stayed green,
 I want Atlas to type-check against its real libraries, and that check to run in CI and before every push,
@@ -369,7 +368,6 @@ So that a type error only real library types reveal reds the PR that adds it, no
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** — (a `fix`, so no new CAP and no FR; `spec-feature-flag-governance` Q1: a `fix` needs no flag) • spec-pyforge-atlas ATLAS-CAP-20 • `spec-pyforge-steward:STEWRD-CAP-153`, `spec-pyforge-steward:STEWRD-CAP-159`, `fnd:CUTOVR-CAP-13` (cited) • AD-11, AD-32 • closes `DW-atlas-steward-100-7-1` • Dream 2026-10-14 (foundry-full mypy) • operator approval 2026-10-14 "chain the three DWs"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** seven atlas modules: `dashboard/app.py`, `views/widgets.py`, `datasets/upstream_discovery.py`, `orchestration/definitions.py`, `mcp/session.py`, `observability.py` and `rag/store.py` (`query_plane_vectors.py` unchanged). Also `src/shared/packages/pyforge-atlas/pyproject.toml` (one override), `tests/unit/observability/test_observability_fixtures.py` (four assertions), two new vss-free unit test modules (`rag/store.py`, `mcp/session.py`) and a new `tests/meta/test_foundry_full_mypy_lane.py`. Outside atlas: `.github/workflows/lint-types.yml` (one step) and `pixi.toml` (`pr-preflight-lanes`), with `docs/how-to/pixi-tasks.md` and `environment.yaml` regenerated if they move. Plus each governor's memlog (see the story spec), `scripts/.spec-surface-baseline.json` and the atlas `deferred-work-ledger.md` (closing the DW)
-**Spec:** `planning-artifacts/specs/spec-31-1-atlas-passes-mypy-in-pyforge-foundry-full-and-a-lane-keeps-it-so.md`
 **Given** `846d8383f5`, where `pixi run --frozen -e pyforge-foundry-full lint-types` exits 1 with `pyforge-atlas` at `Found 72 errors in 8 files`. By file: `dashboard/app.py` 59 (54 `call-arg` on Vizro models whose defaults sit inside `Annotated[..., Field(default=...)]`), `views/widgets.py` 4, two each in `upstream_discovery.py`, `definitions.py` and `query_plane_vectors.py`, and one each in `session.py`, `observability.py` and `rag/store.py`. `pyforge-guild` reports none, and no workflow runs mypy in `pyforge-foundry-full`
 **When** `pixi run --frozen -e pyforge-foundry-full mypy` runs, on a branch, in CI or in `pr-preflight`
 **Then** it exits 0. The 17 errors that are neither Vizro's `call-arg` nor the OpenLineage defect, and the one the Bokeh import fix exposes, are fixed by typed call sites, annotations or narrowing, with no `# type: ignore`, `cast` or `ignore_errors`. The only new override is `call-arg` on `pyforge.atlas.dashboard.app`, and with it removed only Vizro's "Missing named argument" errors return. `observability.py` emits `outputStatistics` under `outputFacets`, and the four assertions read it there. `pixi run --frozen -e pyforge-guild lint-types` still exits 0

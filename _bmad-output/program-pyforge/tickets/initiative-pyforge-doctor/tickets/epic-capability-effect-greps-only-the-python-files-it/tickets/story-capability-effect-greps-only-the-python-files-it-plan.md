@@ -97,7 +97,7 @@ Ledger key: `80-1-capability-effect-greps-only-the-python-files-it-counts`.
 - `pyforge-doctor-test` 2880 passed; `pyforge-doctor-live-test` 1552 and 4 passed (23 s, where the run with the data file present took 106 s); `lint-types` exit 0.
 - Independent review (a separate agent, read against this spec): the fix keeps every count; the new test's blank lines failed `ruff format` (fixed); the spy test above was added on its advice. Two other doctor greps keep the same reach and are recorded as `DW-doctor-80-1-1` (medium): `chain.py`'s `_call_site_count` and `hygiene.py`'s `_grep_lines`, neither in `detectors-ci`; `due-for-verification` peaked at 264 MB with the data file present.
 
-## Criteria from v6 epics.md (Story 80.1)
+## Criteria (Story 80.1)
 
 As an operator who runs a full `pr-preflight` in a worktree that holds large gitignored data files,
 I want capability-effect's `git grep` to open only the Python files whose hits it counts,
@@ -106,7 +106,6 @@ So that the detector cannot take the host's memory.
 **Type:** fix • **Effort:** S • **Deps:** 21.9, 68.1 • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-17 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py`
-**Spec:** `planning-artifacts/specs/spec-80-1-capability-effect-greps-only-the-python-files-it-counts.md`
 **Given** `_git_grep_symbol_lines` runs `git grep -w -I --untracked --no-exclude-standard` over every file, ignored ones included, up to eight at once, and counts a hit only in a `.py` file, so a gitignored 10 GB data file drove six greps to about 9.3 GB each and a global out-of-memory kill
 **When** each grep names `:(glob)**/*.py` as its one positive pathspec beside the existing exclusions
 **Then** a git fixture whose ignored non-Python file names the symbol yields no hit from that file, an ignored Python file still yields its hit, and the same test fails against the grep as it stood

@@ -9,7 +9,6 @@ baseline_revision: 'b0753539a36f349d608c80bfac9e62fdb3ffd485'
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
@@ -100,7 +99,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-14 / MARSHL-CAP-15** (seed init and seed update): the `.gitignore` model region carries the
   rule to every repo the seed installs or updates.
 - **AD-43:** the tool surface is policy-declared and home-rendered; the render is unchanged. This story mints no CAP and
-  changes no `SPEC.md` text.
+  changes no the initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the marshal home is dirty with
   marshal's own file) entry; the operator's direction of 2026-10-25.
 
@@ -159,7 +158,7 @@ Type / Effort / Deps: fix / S / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-133 (FR-134), MARSHL-CAP-1 (FR-5), MARSHL-CAP-14 and MARSHL-CAP-15. No CAP is minted,
-  and no `SPEC.md` text changes.
+  and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the marshal home is dirty with
   marshal's own file) entry.
 - Epic: Epic 104 (new), minted with this story, because Epics 6, 15 and 18 are done and Epic 103 is a different
@@ -214,7 +213,7 @@ Type / Effort / Deps: fix / S / —.
   - nit not applied here: the PRD's FR-133..FR-135 arrows (`← MARSHL-CAP-91..93`) are pre-fold ids, part of a PRD-wide
     FR→CAP re-map proposed as its own task.
 
-### 2026-10-25 — Review pass (bmad-build-auto)
+### 2026-10-25 — Review pass (bmad-agent-dev)
 - verdicts: 8 findings — high 0, medium 0, low 1, false 4, reject 3
 - findings:
   - `[low]` `[patch]` Module docstring claimed every case is slow — updated header for Story 104.1 fast cases.
@@ -244,7 +243,7 @@ Verification: `pyforge-marshal-test` 13359 passed; `pyforge-deps-test` 130 passe
 
 Residual risk: Loop homes whose checkout predates this ignore rule still need one operator `merge --ff-only` (spec after-landing). Fleet refresh not run in this dispatch.
 
-## Criteria from v6 epics.md (Story 104.1)
+## Criteria (Story 104.1)
 
 As the operator whose `marshal refresh` refuses the marshal loop home for a file marshal itself wrote there,
 I want the seeded `.gitignore` model region to ignore the root `.mcp.json`,
@@ -253,13 +252,12 @@ So that a home holding marshal's rendered MCP registration reads clean to refres
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-133 (← spec-loop-home-fleet-refresh CAP-2, FR-134), CAP-1 (FR-5), CAP-14 and CAP-15 (the seeded `.gitignore` region); AD-43 • Dream 2026-10-25 (the marshal home is dirty with marshal's own file) • operator direction 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/files/model-ignores.gitignore.j2`; `.gitignore` (the `model-ignores` region, re-rendered); `.marshal/seed-state.yml`; `tests/integration/test_init_worktree.py` and the seed template tests
-**Spec:** `planning-artifacts/specs/spec-104-1-the-mcp-json-marshal-renders-never-makes-a-loop-home-dirty.md`
 **Given** `d287eceb0a`, where the template has no `.mcp.json` rule, `marshal init` renders `<home>/.mcp.json` when the policy declares `mcp_servers`, and `has_uncommitted_changes` counts untracked files
 **When** the story lands
 **Then** `git check-ignore -v .mcp.json` names the `model-ignores` region at the repo root; a home holding a rendered `.mcp.json` reads clean to `has_uncommitted_changes` and to `git status --porcelain`; a nested `.mcp.json` is not ignored
 **And** `marshal seed check` and the local-recipes seed oracle stay green; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-5` (FR-5). Restored: `MARSHL-REQ-156` from `archive-v6/epics.md` line 10315 (Story 104.1's `**FR/AD:**` line: `FR-134`); `MARSHL-REQ-5` from `archive-v6/epics.md` line 10315 (Story 104.1's `**FR/AD:**` line: `FR-5`).
+The entry covers `MARSHL-REQ-156` (FR-134) and `MARSHL-REQ-5` (FR-5).

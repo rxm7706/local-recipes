@@ -19,12 +19,11 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/'
   - 'src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py'
   - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-completes-the-tracked-skill-links-in-a-l-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-loop-homes-resolve-in-one-place-antigravity-and/tickets/story-marshal-merges-its-mcp-entry-into-the-tracked-mc-plan.md
   - docs/dreams/pyforge-marshal.md
   - AGENTS.md
@@ -151,7 +150,7 @@ home; a flag would keep the breakage reachable).
 - Never add a finding code, an exit code or a platform-table row.
 - Never edit `.gitignore` or the tracked links; they are herald's and scribe's.
 - Never touch `.mcp.json` handling here; it is Story 136.5's.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -374,12 +373,12 @@ Guards that must stay green unchanged:
     `ports/fs.py` or `adapters/fs_local.py` by line, so none moved.
   - MARSHL-CAP-6's `(unbuilt; Story 136.4)` tags are not dropped here: the Always list asks for a memlog `decision` for the
     lead's render, but the Phase 3 lane protocol writes no `decision` line (scribe's spec-behind-memlog test reds one
-    without a render), and ruling D71 pre-approves the end-of-PR `SPEC.md` render, which the coordinator runs and
+    without a render), and ruling D71 pre-approves the end-of-PR the initiative ticket render, which the coordinator runs and
     which drops the tags of landed Stories.
   - AC8 runs on the PR's final HEAD once scribe Story 43.3 has landed; this commit mints no marshal row for the
     per-home migration.
 
-## Criteria from v6 epics.md (Story 136.4)
+## Criteria (Story 136.4)
 
 As an operator whose loop homes are worktrees of a repository that now tracks `.agents/skills/<name>` links,
 I want `adapters sync`, `adapters conform` and `preflight` to complete and check that tracked tree in the home instead of refusing it,
@@ -388,13 +387,12 @@ So that every skill stays reachable for the `.agents/skills` harnesses and the h
 **Type:** fix • **Effort:** L • **Deps:** — (Story 136.7's independent review and its follow-ups land before this Story's first commit, ruling D66: this Story edits `adapters/fs_local.py` and `ports/fs.py`, and under ruling D58 a commit in the window of 136.7's three rows that touches a `.py` file their fix commit's judged hunks touch is judged as their preparatory commit, where this Story's hunks would read `unpinned`; scribe Story 43.3 then tracks the links; hand order in the Phase 3 PR: doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66), 136.4, 136.2, and this Story before 43.3, or in its commit) • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-6 (amended 2026-11-30; the clauses the amendment added tagged `(unbuilt; Story 136.4)`, D46); FR-41 and FR-42 (amended with it); AD-36 (amended); no CAP or FR minted. The `.mcp.json` half (MARSHL-CAP-133, FR-134, MARSHL-CAP-1 / FR-5, AD-43) moved to Story 136.5 (ruling D40); the ledger key keeps its minted slug.
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it restores a working loop home; a flag would keep the breakage reachable)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md` (the tracked version directory `active` names), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`
-**Spec:** `planning-artifacts/specs/spec-136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home.md`
 **Given** a loop home's fast-forward to a `main` that tracks per-skill links (reproduced 2026-11-30, git 2.53.0). It silently replaces marshal's ignored directory symlink (`.gitignore:953-957`). Then `adapters sync` refuses with `MRS-ADP-007` (`cli/adapters.py:850-862`) and preflight reds with `MRS-CONFORM-001`. The eight station links point below a versioned directory (`../../.claude/skills/pyforge-<s>/active/pyforge-<s>`), not at `<canonical>/<same name>`.
 **When** sync and conform decide a tree's layout from its live state: a real directory holding at least one skill's link is per-skill, where a skill's link resolves to `<canonical>/<name>` or inside the canonical tree to a directory whose `SKILL.md` names that skill. Sync then adds ignored links for the skills it lacks, records only its own links, and removes only those. Conform checks each skill.
 **Then** sync, conform and preflight pass on such a home, every canonical skill resolves under `.agents/skills`, a tracked versioned `pyforge-x` link is confirmed, and `git status --porcelain` is empty. The eleven named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal adapters sync <slug>` each after the refresh past 43.3's merge; that operator act is scribe Story 43.3's deferred-work row `DW-scribe-43-3-1` and its `scribe capture --type project` record, which this Story cites and checks on the PR's final HEAD rather than minting a row of its own (re-review M7).
 **And** today's behaviour stands for an absent or symlinked tree and an empty or foreign real directory, with the existing tests at `test_adapters_cli.py:239`, `:304` and `:568` unchanged. No finding code or exit code is added. Marshal's suites and `lint-types` exit 0.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-156` (FR-134), `MARSHL-REQ-5` (FR-5), `MARSHL-REQ-70` (FR-41) and `MARSHL-REQ-71` (FR-42). Restored: `MARSHL-REQ-156` from `archive-v6/epics.md` line 12684 (Story 136.4's `**FR/AD:**` line: `FR-134`); `MARSHL-REQ-5` from `archive-v6/epics.md` line 12684 (Story 136.4's `**FR/AD:**` line: `FR-5`); `MARSHL-REQ-70` from `archive-v6/epics.md` line 12684 (Story 136.4's `**FR/AD:**` line: `FR-41`); `MARSHL-REQ-71` from `archive-v6/epics.md` line 12684 (Story 136.4's `**FR/AD:**` line: `FR-42`).
+The entry covers `MARSHL-REQ-156` (FR-134), `MARSHL-REQ-5` (FR-5), `MARSHL-REQ-70` (FR-41) and `MARSHL-REQ-71` (FR-42).

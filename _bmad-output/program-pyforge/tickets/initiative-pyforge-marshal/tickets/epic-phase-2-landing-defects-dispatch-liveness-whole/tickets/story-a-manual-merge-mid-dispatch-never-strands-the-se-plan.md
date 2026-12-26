@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_completion.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
@@ -90,7 +89,7 @@ Verification:
 
 Residual risk: `run_head_reached_ref` fails closed on any `merge_base` exception (matches dispatch-land follow-up pattern).
 
-## Criteria from v6 epics.md (Story 83.14)
+## Criteria (Story 83.14)
 
 As the operator who merged a PR while its re-dispatch was running,
 I want the supervisor to keep supervising and land the session's later commits,

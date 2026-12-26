@@ -19,7 +19,6 @@ lock to B (`fnd:CUTOVR-CAP-8`; operator ruling 1 of 2026-11-10).
 | Layer | A `rxm7706/local-recipes` | B `rxm7706/python-foundry` |
 |---|---|---|
 | Dream, Frame, Spec and the capability ledger | **Writer** until the flip | Reads A at the SHA in its `docs/foundry/PIN.md` and writes none of them; takes the writer lock at the flip |
-| The seed: Dream plus memlog (`archive/**/.memlog.md` included, no backfill) | Writes it until the flip | Re-derives each Spec from it; a Frame is a pointer to it, not a seed |
 | PRD / ARCH / epics / sprint / stories | Historical archive. Do not copy. | Slim foundry chain only. New numbers OK; cite the same `CAP-N`. |
 | Code | Brownfield control. Oracle. | `src/packages/` treatment. Born, not folded. The three kernel leaves are a prototype at A's PR #1344, not re-pinned until the core, steward and marshal Specs pass a truth sweep. |
 | Factory / CFE / recipes | Invent here until a foundry CFE exists | Factory island only; CFE resolve may stay on A |

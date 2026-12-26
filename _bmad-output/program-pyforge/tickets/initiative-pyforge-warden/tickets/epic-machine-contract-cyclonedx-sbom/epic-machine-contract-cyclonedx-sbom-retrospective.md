@@ -11,7 +11,7 @@ date: '2026-07-25'
 **Retro produced:** 2026-07-25 (per-epic individual; this retro was previously `optional` and never run)
 **Facilitator:** Amelia (Developer, adapted) · **Project Lead:** rxm7706
 
-> **Update 2026-07-25:** the lost specs were subsequently RECOVERED/regenerated into the tracked `planning-artifacts/specs/` (see its README) — the contract (intent + ACs) is restored; this retro's reconstruction caveat applies only to the *retro's* own dev-narrative sources, not the specs.
+> **Update 2026-07-25:** the lost specs were subsequently RECOVERED/regenerated into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` (see its README) — the contract (intent + ACs) is restored; this retro's reconstruction caveat applies only to the *retro's* own dev-narrative sources, not the specs.
 >
 > **Evidence-basis caveat:** like Epic 3, Epic 4 shipped before the current session and its spec file is **no longer on disk** (Tier-3 paper-trail loss). Reconstructed from sprint-status, the merged code (PR #104), and the SBOM behavior verified by the current suite. Single-story epic, so the reconstruction is proportionally small.
 

@@ -35,7 +35,7 @@ declared_low_risk: false
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 42.2)
+## Criteria (Story 42.2)
 
 As a station operator,
 I want proof that the OR only ever removes a false finding,
@@ -55,6 +55,6 @@ reason
 **And** the coverage half (`ungoverned`) is untouched
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-243`. Restored: `MARSHL-CAP-243` from `archive-v6/epics.md` line 5981 (Story 42.2's `**FR/AD:**` line: `spec-surface-overlap-tolerance CAP-2`).
+The entry covers `MARSHL-CAP-243`.

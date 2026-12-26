@@ -1,6 +1,6 @@
 # Complete export contract — zero deferred (ATLAS-CAP-8 / Epic 23)
 
-Companion to `SPEC.md`. Defines the **single canonical Parquet surface** that closes
+Companion to the initiative ticket. Defines the **single canonical Parquet surface** that closes
 `docs/dreams/atlas-kedro-catalog-expansion.md` with **no deferred data slices**.
 
 Epic 21 (ATLAS-CAP-1–4) delivers the public index + identity join. Epic 22 (ATLAS-CAP-7)

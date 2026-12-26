@@ -41,10 +41,8 @@ The directories hold, on 2026-09-29:
 **Approach:** one PR, after the four reader stories land (atlas 26.1, steward 77.1, herald 34.1, marshal 76.1). It works
 in six parts:
 1. **Moves**, each a `git mv`:
-   - the four done or stub files go to `archive/docs/specs/`;
    - `feedstock-refresh.md` goes to `spec-pyforge-mason/feedstock-refresh.md` and joins that Spec's `companions:` (memlog
-     first, then a render by script, because the pre-shell hook denies edits to `SPEC.md`);
-   - the two intake items go to `archive/docs/intake/`.
+     first, then a render by script, because the pre-shell hook denies edits to the initiative ticket);
 2. **Doctor:**
    - `sources/factory.py` drops `check_spec_indexed`, `_docs_specs` and the `docs-specs-nonmd` branch of
      `check_tier_alignment`;
@@ -61,14 +59,12 @@ in six parts:
    - `spec-pyforge-herald`'s surface drops `docs/how-to/presentation-deck.md` (memlog, then a render by script).
 5. **Live references repointed** to the new paths:
    - the stubs to `docs/how-to/<name>.md`;
-   - flyte to `archive/archive/docs/specs/flyte-conda-forge.md`;
    - feedstock-refresh to its companion path;
-   - the intake items to `archive/docs/intake/`.
-   This covers the CFE skill (`SKILL.md`, `guides/feedstock-platform-expansion.md`, in one `retro(cfe):` commit),
-   `docs/reference/agent-instruction-notes.md` § *Intake specs*, `docs/MAP.md`,
-   `docs/explanation/the-tier-model-and-data-flow.md`, `docs/reference/README.md`, `docs/reference/library-llms-full.md`,
-   planning artifacts' live text (mason Epic 25, and the `context:` of Stories 25.1 and 25.2), and the Dreams that name
-   the intake items.
+   - This covers the CFE skill (`SKILL.md`, `guides/feedstock-platform-expansion.md`, in one `retro(cfe):` commit),
+     `docs/reference/agent-instruction-notes.md` § *Intake specs*, `docs/MAP.md`,
+     `docs/explanation/the-tier-model-and-data-flow.md`, `docs/reference/README.md`,
+     `docs/reference/library-llms-full.md`, planning artifacts' live text (mason Epic 25, and the `context:` of
+     Stories 25.1 and 25.2), and the Dreams that name the intake items.
 6. **History stays as written:** `.memlog.md` entries, `CHANGELOG.md` entries, dated Realization-log and
    Currency-reconciliation sections, and `archive/`. They record what was true when they were written.
 
@@ -151,7 +147,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
    - `spec-pyforge-herald` (the stub, and its surface entry);
    - `spec-pyforge-mason` (the companion);
    - any other that `spec-surface-check` names.
-3. Make the moves with `git mv`, then render the two `SPEC.md` frontmatter changes (mason `companions:`, herald surface)
+3. Make the moves with `git mv`, then render the two the initiative ticket frontmatter changes (mason `companions:`, herald surface)
    by script.
 4. Edit doctor's `factory.py` and its tests; edit `CLAUDE.md`, `AGENTS.md`, `.cursor/rules/specs.mdc` and the
    allowlist.
@@ -168,7 +164,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
 **Always:**
 - Move with `git mv`; never delete a file.
 - Read every verdict from the exit code, never through a pipe.
-- Render a `SPEC.md` change by script after its memlog entry; never edit a `SPEC.md` by hand.
+- Render a the initiative ticket change by script after its memlog entry; never edit a the initiative ticket by hand.
 
 **Never:**
 - Do not rewrite history: `.memlog.md` entries, `CHANGELOG.md` entries, dated sections and `archive/` stay as written.
@@ -216,7 +212,6 @@ Flag: none. This is a `chore` (`spec-feature-flag-governance` Q1).
 - verdicts: 3 findings — high 0, medium 0, low 1, false 2, maybe-false 0
 - findings:
   - `[low]` `[reject]` Bulk repoint script touched `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-37-1-*.md` inside read-only `<intent-contract>` (archive/archive typo in item 5) — intent-contract is read-only; typo is in historical mint text only; live AC uses grep oracle, not that bullet.
-  - `[false]` `[reject]` `docs/specs/` still appears as substring inside `archive/docs/specs/*` live paths — AC excludes `archive/`; grep oracle uses path literals, not false positives on archive paths.
   - `[false]` `[reject]` CFE `CHANGELOG.md` v8.63.0 row still cites `docs/specs/flyte-conda-forge.md` — excluded from AC grep by `CHANGELOG.md`; history stays as written per story boundaries.
 
 ## Auto Run Result
@@ -228,18 +223,16 @@ Flag: none. This is a `chore` (`spec-feature-flag-governance` Q1).
 - **Follow-up review:** `followup_review_recommended: false` — no patched review findings; full `pr-preflight` remains before PR.
 - **Residual:** Working tree has staged changes uncommitted (no push in this run); scoped `--write-baseline` intentionally not run (reconcile-only guard).
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
-**Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** `spec-one-chain-per-station:CHNSTN-CAP-11` (`SPEC.md` success:
+**Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** `spec-one-chain-per-station:CHNSTN-CAP-11` (the initiative ticket success:
 "`docs/intake/` holds only its README. `docs/specs/` is gone, with `CLAUDE.md`'s legacy index, `AGENTS.md`'s Tier 1 row and
 doctor's `check_spec_indexed` retired in the same PR"); CHAIN-STANDARD §11 step 3 • cross-project gate: atlas Story 26.1,
 steward Story 77.1, herald Story 34.1 and marshal Story 76.1 land first; ledger `blocked` until the operator flips it
 **difficulty:** medium
 **Surface:**
 - Moves, each a `git mv`:
-  - the four done or stub specs under the retired `docs/specs/` tree go to `archive/docs/specs/`;
   - `feedstock-refresh.md` joins `spec-pyforge-mason` as a companion beside that Spec;
-  - the two intake items go to `archive/docs/intake/`.
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`:
   - drops `check_spec_indexed`, `_docs_specs` and the `docs-specs-nonmd` branch of `check_tier_alignment`;
   - its misfiled-intake remedy stops naming `docs/specs/`.

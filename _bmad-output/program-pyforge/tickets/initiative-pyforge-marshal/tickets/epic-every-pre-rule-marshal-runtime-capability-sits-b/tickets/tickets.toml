@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 110.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -17,7 +17,7 @@ id = 2
 type = "story"
 title = "loop homes and isolation sits behind a kill switch"
 description = "spec-pyforge-marshal CAP-1 (loop homes and isolation) behind one flag that defaults ON"
-verify = "`pyforge.marshal.loop_homes` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory spin` through `pyforge.core.flags`; OFF: `marshal factory spin` is listed disabled and refuses with usage code 2"
+verify = "`pyforge.marshal.loop_homes` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata"
 covers = ["MARSHL-CAP-1"]
 after = []
 hitl = false

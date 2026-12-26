@@ -33,7 +33,7 @@ created: '2026-08-08'
 
 Three questions, in descending order of novelty:
 
-1. **The Kedro-org tooling gap** (`docs/dreams/kedro-org-tooling-adoption.md`, dreamt 2026-08-07): Atlas runs Kedro exclusively but adopts almost none of the Kedro organization's own surrounding tooling. What exists, how mature is each piece, and what does that imply for the Dream's next step (a `bmad-spec`)?
+1. **The Kedro-org tooling gap** (`docs/dreams/kedro-org-tooling-adoption.md`, dreamt 2026-08-07): Atlas runs Kedro exclusively but adopts almost none of the Kedro organization's own surrounding tooling. What exists, how mature is each piece, and what does that imply for the Dream's next step (a `bmad-agent-po`)?
 2. **Stack currency**: is every component of the shipped Kedro/Dagster/DuckDB/BSL/Vizro stack still live, three weeks post-ship — and did the Dagster-under-Prefect risk (PRD Q2) move?
 3. **Cross-station generalization**: Marshal's parallel cross-cutting unification research may propose the Kedro/Dagster/DuckDB stack for other stations. Is Atlas's use case actually representative of what Doctor / Warden / Mason do?
 

@@ -27,7 +27,7 @@ baseline_revision: 'd7f31dd88fdc2ebd05e54ce4e60ea897a839f3af'
 - the choice function is mutation-tested (swapping the comparison re-selects the stale row)
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, perform the merge marshal only materialises, add a second gate or verdict owner, move a primary checkout that is not a clean `main`, or re-attribute landed history — the Epic 51/52 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -42,7 +42,7 @@ baseline_revision: 'd7f31dd88fdc2ebd05e54ce4e60ea897a839f3af'
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-254`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py::_gather_station` (the `_LIVE_STATUSES` row wins today; the choice becomes one pure function over the loop row's and the dispatch run's last journal timestamps), its `WatchPorts` / `_default_ports` (importing `iter_dispatch_run_dirs` / `gather_dispatch_journal_facts` from `cli/dispatch.py`, not re-implementing them), tests.
 Ledger key: `51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-51-6-marshal-watch-follows-the-engine-that-is-actually-driving-the-station.md`.
 
 ## Verification
 
@@ -51,7 +51,7 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 51.6 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 51.6 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
 ## Review Triage Log
 
@@ -101,7 +101,7 @@ Blocking condition: none
 
 **Residual risks:** the named follow-up-review risk above (no combined `--fleet` + real-`_default_ports` integration test); the deferred-as-`low` gap that `_dispatch_journal_last_fact` can't see completion/verification/land/push/wave/preserve journal-fact kinds, narrow and pre-existing to `DispatchJournalFacts`'s shape.
 
-## Criteria from v6 epics.md (Story 51.6)
+## Criteria (Story 51.6)
 
 As a fleet operator watching a station that moved from bmad-loop to `factory dispatch`,
 I want `marshal watch` to report the run whose journal moved last,

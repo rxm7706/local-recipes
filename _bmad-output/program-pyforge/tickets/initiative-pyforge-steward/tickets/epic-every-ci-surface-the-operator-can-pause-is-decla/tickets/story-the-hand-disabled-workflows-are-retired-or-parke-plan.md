@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/intake/ci-pause-control-plane/PLAN-2026-10-12.md
   - docs/governance/ci-surfaces.yaml
   - .github/workflows/staged-recipes-linter.yml
@@ -151,7 +150,7 @@ Verification: `ci-surface-gates-check`, `docs-map-render-test`, `docs-gen-test`,
 
 Residual risks: GitHub UI may still list deleted workflow files until merge; operator AC5 `--live` after landing.
 
-## Criteria from v6 epics.md (Story 99.7)
+## Criteria (Story 99.7)
 
 As the operator with six workflows disabled in the GitHub UI since 2026-08-24 and no record of why,
 I want the dead ones deleted, the parked ones recorded, and the pause convention written down once,
@@ -166,6 +165,6 @@ So that every off switch in the repo has a reason and a reader knows where to lo
 **And** `docs/how-to/pause-ci.md`, registered in `docs/map.yaml`, documents the convention, `steward ci status|pause|resume` and the dispatch carve-out; `AGENTS.md` § *Running and verifying* gains one pointer line (scribe's parity meta-test and `governance-currency` stay green); no tracked doc outside a dated log entry cites `ACTIONS_ENABLED` as current state.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-166`. Restored on the evidence of `archive-v6/epics.md` line 6575, the archived Story 99.7's `**FR/AD:**` field: spec-pyforge-steward CAP-166 (FR-39); AD-1; AD-8 • Dream 2026-10-12 (ci pause control plane)
+The entry covers `STEWRD-CAP-166`.

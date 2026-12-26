@@ -16,7 +16,6 @@ flag:
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 110.38"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
   - docs/governance/flag-inventory/pyforge-marshal.md
@@ -98,7 +97,7 @@ Summary: built and reviewed in the MARSHL-CAP-7 retrofit PR (2026-10-26).
 
 - (none yet)
 
-## Criteria from v6 epics.md (Story 110.1)
+## Criteria (Story 110.1)
 
 As the operator who can turn any capability off without a redeploy,
 I want spec-pyforge-core CORE-CAP-11 (the front door names the environment a roster station runs in) behind one flag that defaults ON,
@@ -107,13 +106,12 @@ So that the capability keeps today's behaviour until the switch is turned, and t
 **Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-core CORE-CAP-11 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
 **Flag:** `pyforge.marshal.front_door_environment` (default ON in dev, staging and production: a kill switch; a behaviour switch)
 **Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-110-1-the-front-door-names-the-environment-a-roster-station-runs-in-sits-behind-a-kill-switch.md`
 **Given** the capability reaches a user through `pyforge.core.dispatch.dispatch_argv`: the `station is not installed in this environment` refusal though the inventory's join does not read it as `runtime` (outside R1's measured population)
 **When** the retrofit lands
 **Then** `pyforge.marshal.front_door_environment` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `pyforge.core.dispatch.dispatch_argv`: the `station is not installed in this environment` refusal through `pyforge.core.flags`; OFF: an uninstalled roster station token reads `unknown station`, as before spec-pyforge-core CORE-CAP-11
 **And** one test runs both states; the station's exit-code domain is unchanged (a refusal is the usage code 2, never a new code)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-11`. Restored: `CORE-CAP-11` from `archive-v6/epics.md` line 10544 (Story 110.1's `**FR/AD:**` line: `spec-pyforge-core CAP-11`).
+The entry covers `CORE-CAP-11`.

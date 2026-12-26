@@ -1,6 +1,6 @@
 # Public contract — pyforge-core
 
-Companion to `SPEC.md` (spec-pyforge-core:CORE-CAP-12; decision D1 of the 2026-11-10 cutover readiness design pass). It
+Companion to the initiative ticket (spec-pyforge-core:CORE-CAP-12; decision D1 of the 2026-11-10 cutover readiness design pass). It
 names what the leaf `pyforge.core` offers a caller: every module and the capability that governs it, every public name
 a station may import, the environment variables the leaf reads or sets, the feature-flag keys it reads, the exit codes
 it defines, its entry points and its Python floor, so a second root can rebuild the leaf from Dream, memlog and Spec.
@@ -270,7 +270,7 @@ Public names: `LeagueMeasureError`, `MEASURE_CATALOG_RELATIVE`, `MeasureCiteVerd
 `parse_measure_catalog`, `resolve_repo_root`, `validate_measure_cite`.
 
 Estate-bound constants: `MEASURE_CATALOG_RELATIVE`
-(`_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/measure-catalog.md`, relative to
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/measure-catalog.md`, relative to
 the repository root).
 
 ### `pyforge.core.loop_home`
@@ -313,27 +313,19 @@ Public names: `PlanningStoreError`, `active_station`, `execution_dir`, `initiati
 
 Governed by: spec-pyforge-core:CORE-CAP-17.
 
-The one place the estate reads the ticket tree (marshal Story 139.1), in two ways. Without a process,
-`read_statuses` reads an initiative's `tickets.toml` files with the standard library and a few top-level lines of
-each story file's and plan's frontmatter, and returns one `TicketRow` per ticket in build order (its reference as
-`find` resolves it, its title, its type, its `v6_key` and its status: the plan's `status`, else the story file's, else
-`backlog` when a story file exists and `planned` when none does; the paths of its `story` file and of the `plan`
-joined to it; and its entry's `notes`, `after` and `description`, as the script reads them, each `after` item as
-written, and each empty for a ticket no entry lists, marshal Story 139.27); `v6_keys` maps each entry's `v6_key` to its
-reference the same way and raises on a key two entries share. A caller with neither `uv` nor an installed
-`pyforge-core` loads both modules from the tree and reads statuses this way. Through the script v7 ships, `status`,
-`next_tickets`, `find`, `trace` and `mark` run `_bmad/method/scripts/tickets.py` once on a station's initiative, and
-`program_status` runs `status` on the program folder, each as `<runner> <script> --project-root <repo_root> <command>
-<folder> ...` through the leaf's process seam (a `runner` keyword takes another `ProcessPort`), and return the one
-JSON object the script prints. `runner_argv` gives the head of that argv: the running interpreter (`sys.executable`,
-the pixi environment's Python, which carries PyYAML from conda-forge) by default, and `uv run` when
+The one place the estate reads the ticket tree (marshal Story 139.1), in two ways. A caller with neither `uv` nor an
+installed `pyforge-core` loads both modules from the tree and reads statuses this way. Through the script v7 ships,
+`status`, `next_tickets`, `find`, `trace` and `mark` run `_bmad/method/scripts/tickets.py` once on a station's
+initiative, and `program_status` runs `status` on the program folder, each as `<runner> <script> --project-root
+<repo_root> <command> <folder> ...` through the leaf's process seam (a `runner` keyword takes another `ProcessPort`),
+and return the one JSON object the script prints. `runner_argv` gives the head of that argv: the running interpreter
+(`sys.executable`, the pixi environment's Python, which carries PyYAML from conda-forge) by default, and `uv run` when
 `PYFORGE_TICKETS_RUNNER` (`RUNNER_ENV`) is `uv`, the way BMAD ships the script; any other value raises
-`TicketTreeError` before a process starts (steward Story 164.17). Exit 2 raises `TicketStoreRefused`, any other non-zero exit, a script that cannot
-start and output that is not one JSON object raise `TicketTreeError`, each a `PyforgeError` carrying the script's
-`error` text. What the script judges stays the script's, and the one write, `mark`, always goes through it.
+`TicketTreeError` before a process starts (steward Story 164.17). Exit 2 raises `TicketStoreRefused`, any other
+non-zero exit, a script that cannot start and output that is not one JSON object raise `TicketTreeError`, each a
+`PyforgeError` carrying the script's `error` text. What the script judges stays the script's, and the one write,
+`mark`, always goes through it.
 
-Public names: `RUNNER_ENV`, `TicketRow`, `TicketStoreRefused`, `TicketTreeError`, `find`, `mark`, `next_tickets`,
-`program_status`, `read_statuses`, `runner_argv`, `status`, `trace`, `v6_keys`.
 
 ## Environment variables
 

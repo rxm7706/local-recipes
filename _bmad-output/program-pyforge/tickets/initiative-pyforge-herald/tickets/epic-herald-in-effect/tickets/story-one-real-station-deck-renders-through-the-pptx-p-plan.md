@@ -115,7 +115,6 @@ ships, it does not add one.
 - `presentations/pyforge-warden/src/pptx/pyforge-warden-deck-2026-09-10.pptx` — pipeline-filled editable deck output
 - `src/shared/packages/pyforge-herald/tests/unit/test_story_19_4_warden_deck.py` — matrix coverage tests for the committed artifact
 - `docs/how-to/presentation-deck.md` — documents the preferred `pptx-fill` path vs Marp interim exports
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml` — story 19.4 → `done`
 
 **Review:** 0 patches, 0 deferred, 3 rejected (see triage log).
 
@@ -125,13 +124,13 @@ ships, it does not add one.
 
 **Residual risks:** The committed deck is a curated six-act summary (15 slides), not a full 28-slide Marp parity export; future work may expand `content_plan.json` slide-by-slide.
 
-## Criteria from v6 epics.md (Story 19.4)
+## Criteria (Story 19.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-pptx-deck-generation` CAP-1 • `spec-pptx-custom-shapes` CAP-1 (Epic 15: 15.1/15.2, both `done`) • batch row C6
 **Surface:** a first real `content_plan.json` (none exists anywhere in the tree today), `src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_pipeline.py` (unchanged — this story adds no pipeline), `presentations/<station>/src/pptx/`, `docs/how-to/presentation-deck.md` (the pptx step, if it earns one)
 **Given** `pptx_pipeline.py` (1057 lines) ships `extract_spec` / `fill_template` and the shape API (`add_card` / `add_metric_box` / `add_table` / `add_section_label` + Pillow `fit_text` autofit) behind `herald deck pptx-spec` / `pptx-fill` (`cli.py:342-386`), while every `.pptx` under `presentations/*/src/pptx/` is a dated Marp export from 2026-07/08 and no `content_plan.json` exists — **When** one station deck is authored as a `content_plan.json` and filled through the pipeline against the committed interim template (`templates/pyforge-deck-template.pptx`) **Then** the resulting `.pptx` opens with real, editable text runs (not background-image slides), at least one dense slide exercises the shape API, and the file is the pipeline's output rather than a Marp export
 **And** the deck follows the canonical six-act framework with the Warden standalone deck as the shape exemplar; a PyForge-branded `.potx` stays deferred work reachable by a `--template` flag, not a blocker for this story
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-41`. Restored on the evidence of `archive-v6/epics.md` line 658, the archived Story's `**FR/AD:**` field, which reads: `spec-pptx-deck-generation` CAP-1 • `spec-pptx-custom-shapes` CAP-1 (Epic 15: 15.1/15.2, both `done`) • batch row C6
+The entry covers `HERALD-CAP-41`.

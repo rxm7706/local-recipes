@@ -6,7 +6,7 @@ created: '2026-08-12'
 status: done
 review_loop_iteration: 2
 followup_review_recommended: false
-context: ['{project-root}/_bmad-output/planning-artifacts/specs/spec-pyforge-core/SPEC.md']
+context: []
 warnings: ['oversized']
 baseline_revision: '2cd08f7e76ac8afd5589f26d0d14a90a601cef06'
 final_revision: '1d60da0193a9bc7042b8d2f87eac78b9bbee2bf4'
@@ -686,7 +686,7 @@ loopback passes' recorded output):
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test` → 784 passed, 2 skipped
 - `pixi run --frozen -e pyforge-atlas kedro-test` → 1063 passed, 15 skipped (4 failed + 1 error
   confirmed pre-existing/unrelated: unprovisioned DuckDB `httpfs` extension, an unbuilt WASM
-  artifact, evolving `sprint-status.yaml` content — none touch story-relevant files)
+  artifact, evolving `tickets.toml` content — none touch story-relevant files)
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 3537 passed, 9 deselected (re-run
   twice: once post-re-derivation, once post-pass-3-patches — identical pass count both times)
 - `python3 -m pytest tests/packaging/test_dependency_completeness.py -q` → 67 passed (0 before the
@@ -723,7 +723,7 @@ execution-verified patches (one high-severity but mechanically simple and direct
 already-correct in-package fix), with no design, API, or security-relevant changes and no bad_spec
 loopback triggered.
 
-## Criteria from v6 epics.md (Story 14.2)
+## Criteria (Story 14.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-14.1 • **FR/AD:** FR-158; AD-67
 **Surface:** `pyforge-core` + every measured copy's module (6 stations)
@@ -731,8 +731,8 @@ loopback triggered.
 them in the same story (AD-67: extraction retires the copy), with per-call-site durability
 semantics verified, not assumed uniform.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-180` (FR-158). Restored: `MARSHL-REQ-180` from `archive-v6/epics.md` line 3133 (Story 14.2's `**FR/AD:**` line: `FR-158`).
+The entry covers `MARSHL-REQ-180` (FR-158).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `CORE-CAP-2`. Restored: `CORE-CAP-2` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-180`, which Story 14.2 covers.

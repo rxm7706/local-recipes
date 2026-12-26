@@ -33,10 +33,10 @@ final_revision: 'e503e2d070578ead7e944c2cb525296797ccbeac'
 **Block If:** none -- the mechanism (existing `render_merge_subject`, existing `ForgeRef` convention, existing `gh pr merge --subject` flag) is fully determined by already-shipped primitives; nothing here requires human adjudication.
 
 **Never:**
-- Never modify `core/identity.py`, `core/promotion.py`, `core/policy.py`, or `cli/deploy.py`'s `run_land_story`/`marshal_native_merged_keys` -- this story's Surface is `cli/land.py`, `ports/forge.py`, `adapters/forge_gh.py` only (epics.md Story 5.10's own Surface line).
+- Never modify `core/identity.py`, `core/promotion.py`, `core/policy.py`, or `cli/deploy.py`'s `run_land_story`/`marshal_native_merged_keys` -- this story's Surface is `cli/land.py`, `ports/forge.py`, `adapters/forge_gh.py` only (tickets.toml Story 5.10's own Surface line).
 - Never add new error handling for a malformed `merge_subject_template` (missing/duplicate `{key}` placeholder): `identity.render_merge_subject`'s `ValueError` on a malformed template is pre-existing, uncaught behavior `deploy land-story` already exhibits (`cli/deploy.py`, no try/except around its own `render_merge_subject` call) -- this story mirrors that precedent exactly rather than giving `land` new handling `land-story` lacks.
 - Never change any other step of `run_land` -- hygiene, required-check evaluation, acknowledgement gating, liveness/branch-retirement, resync, or deferred-work promotion. Only the value passed to `forge.merge_pr`'s new `subject` parameter, and its surfacing in `data`, are new.
-- Never retroactively relabel any ledger row already marked `done`/`not-loop-native` before this ships, and never touch `bmad-quick-dev` or Story 5.9's own `reconcile-completions` code.
+- Never retroactively relabel any ledger row already marked `done`/`not-loop-native` before this ships, and never touch `bmad-agent-dev` or Story 5.9's own `reconcile-completions` code.
 
 ## I/O & Edge-Case Matrix
 
@@ -68,12 +68,12 @@ final_revision: 'e503e2d070578ead7e944c2cb525296797ccbeac'
 - [x] `tests/unit/test_land.py` -- cover single-key and multi-key wave subject rendering, and confirm the already-landed shortcut is unaffected.
 - [x] `tests/unit/test_promotion.py` -- assert `marshal_native_merged_keys` classifies a `land`-rendered subject as native.
 
-**Acceptance Criteria:** *(epics.md Story 5.10, adapted for the wave's primary-key resolution -- see Design Notes)*
+**Acceptance Criteria:** *(tickets.toml Story 5.10, adapted for the wave's primary-key resolution -- see Design Notes)*
 - Given a `marshal land` full merge (not the already-landed shortcut) of a wave whose primary (lowest-sorted) key is `K`, when it merges, then the merge commit's subject equals `identity.render_merge_subject(K, template)` (AD-24), applied via the optional `subject` parameter on `ForgePort.merge_pr` threaded to `gh pr merge -t` -- never a separate, pre-merge PR-title-edit call.
 - And `core.promotion.marshal_native_merged_keys`, given that real subject, classifies `K` as native -- the same outcome it already produces for a `deploy land-story` merge.
 - Given `marshal land`'s existing default `landing_merge_strategy`, its gates, and every other step of `run_land`, when this story ships, then none of them change -- only the merge commit's subject line (and its surfacing in `data`/text output) changes.
 - Given the already-landed shortcut path, when it runs, then `forge.merge_pr` is still never called and no subject is rendered -- byte-identical to before this story.
-- This story does not retroactively relabel any ledger row already marked `done`/`not-loop-native` before it ships, and does not change `deploy land-story`, `bmad-quick-dev`, or Story 5.9's own `reconcile-completions` code.
+- This story does not retroactively relabel any ledger row already marked `done`/`not-loop-native` before it ships, and does not change `deploy land-story`, `bmad-agent-dev`, or Story 5.9's own `reconcile-completions` code.
 
 ## Spec Change Log
 
@@ -133,7 +133,7 @@ final_revision: 'e503e2d070578ead7e944c2cb525296797ccbeac'
 
 **Residual risks:** the three deferred findings (`DW-FU-5-10`/`-2`/`-3`) are all real but bounded: the malformed-template crash requires an operator-authored policy misconfiguration (pre-existing, not introduced here); the squash-strategy multi-key gap is a non-regression, non-default-strategy edge case; the rebase no-op is harmless (actual detectability is unaffected, since rebase-landed commits stay independently detectable via the pre-existing bmad-loop-native pattern). PRD Q-16 and Story 5.9's own `reconcile-completions` code are unchanged, per this story's own Never bullet.
 
-## Criteria from v6 epics.md (Story 5.10)
+## Criteria (Story 5.10)
 
 As the operator,
 I want `marshal land`'s own merges to render the same templated, detectable merge subject
@@ -146,39 +146,20 @@ of `marshal land`'s landings being indistinguishable from a human's plain PR mer
 **Change proposal:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-change-proposal-2026-08-12/sprint-change-proposal-2026-08-12.md`
 
 **Why now.** Discovered 2026-08-12 during Story 5.9's review pass 2: `core.promotion.
-marshal_native_merged_keys` correctly classifies `deploy land-story`'s templated subject and
-bmad-loop's own native form, but `marshal land` (`cli/land.py::run_land`) merges via
-`forge.merge_pr` → `gh pr merge`, which lets GitHub auto-generate the subject — a shape
-byte-identical to a human's plain PR merge. Of the keys `merged_story_keys` finds outside the
-templated/native patterns, the large majority are `marshal land` landings, not genuine
-`bmad-quick-dev` (retired name) sessions, so every consumer of this classification (fleet-picture, `marshal
-status`, `dashboard-drift-check`, Story 5.9's own `reconcile-completions`) currently mislabels
-them. Confirmed low-risk: `gh pr merge` already supports `-t/--subject` for every strategy
-(merge/squash/rebase). Not urgent — backlog, not a prerequisite for Story 5.9, which ships with
-the coarser `not-loop-native` label this story lets narrow automatically once it lands.
+marshal_native_merged_keys` correctly classifies `deploy land-story`'s templated subject and bmad-loop's
+own native form, but `marshal land` (`cli/land.py::run_land`) merges via `forge.merge_pr` → `gh pr merge`,
+which lets GitHub auto-generate the subject — a shape byte-identical to a human's plain PR merge. Confirmed
+low-risk: `gh pr merge` already supports `-t/--subject` for every strategy (merge/squash/rebase). Not
+urgent — backlog, not a prerequisite for Story 5.9, which ships with the coarser `not-loop-native` label
+this story lets narrow automatically once it lands.
 
 **Acceptance Criteria:**
 
-**Given** a `marshal land` landing
-**When** it merges
-**Then** the merge commit's subject is the same templated form
-`identity.render_merge_subject(story_key, template)` produces (AD-24), applied via an optional
-`subject` parameter on `ForgePort.merge_pr` threaded to `gh pr merge -t` — never a separate,
-pre-merge PR-title-edit call
-**And** `core.promotion.marshal_native_merged_keys`, given that real subject, classifies the key
-as native — the same outcome it already produces for a `deploy land-story` merge
-**Given** `marshal land`'s existing default `landing_merge_strategy`, its gates, and every other
-step of `run_land`
-**When** this story ships
-**Then** none of them change — only the merge commit's subject line changes
-**And** this story does not retroactively relabel any ledger row already marked
-`done`/`not-loop-native` before it ships, and does not change `deploy land-story`,
-`bmad-quick-dev` (retired name), or Story 5.9's own `reconcile-completions` code
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-37` (FR-187). Restored: `MARSHL-REQ-37` from `archive-v6/epics.md` line 1587 (Story 5.10's `**FR/AD:**` line: `FR-187`).
+The entry covers `MARSHL-REQ-37` (FR-187).
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-CAP-143`. Restored: `MARSHL-CAP-143` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-REQ-37`, which Story 5.10 covers.

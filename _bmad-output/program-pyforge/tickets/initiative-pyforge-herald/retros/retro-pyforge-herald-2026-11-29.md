@@ -13,8 +13,8 @@ scope: 'Epics 68 and 69 of the herald follow-up branch (herald-followups-2026-11
 evidence:
   - 'range 6591bea0c0..HEAD on herald-followups-2026-11-29 (HEAD db453087ec): 1 commit, 0 merges (git_evidence.py: commit_count 1, merge_count 0); db453087ec is on no remote ref at the time of reading'
   - 'the uncommitted working tree at the time of reading: deck files under presentations/ being re-derived by another process (20 pptx among them); read as in-flight, never judged as the epic''s state'
-  - 'epics.md § Epic 68 (lines 3493-3514) and § Epic 69 (lines 3516-3554); the three story specs spec-68-1-…, spec-69-1-…, spec-69-2-… and their Spec Change Logs, which record the independent adversarial review of the branch and its fixes'
-  - 'spec-pyforge-herald SPEC.md CAP-66 (line 403-405) and CAP-67 (line 407-409); the .memlog.md entries of 2026-11-29; contract.md (the history verb, flag and PYFORGE_DECK_HISTORY rows); PRD FR-16.7; the architecture spine''s 2026-11-29 currency reconciliation'
+  - 'tickets.toml § Epic 68 (lines 3493-3514) and § Epic 69 (lines 3516-3554); the three story specs spec-68-1-…, spec-69-1-…, spec-69-2-… and their Spec Change Logs, which record the independent adversarial review of the branch and its fixes'
+  - 'spec-pyforge-herald the initiative ticket CAP-66 (line 403-405) and CAP-67 (line 407-409); the .memlog.md entries of 2026-11-29; contract.md (the history verb, flag and PYFORGE_DECK_HISTORY rows); PRD FR-16.7; the architecture spine''s 2026-11-29 currency reconciliation'
   - 'docs/dreams/pyforge-herald.md, the two entries of 2026-11-29; docs/how-to/presentation-deck.md; presentations/*/published.json at HEAD'
   - 'runs by this retrospective on 2026-11-29, including a planted repository in the session scratch folder (not tracked): see § Behavior verification'
 ---
@@ -27,7 +27,7 @@ evidence:
 
 - **Epic 68**, *The posters are published and a weekly check keeps watch*, minted 2026-11-29 from the station Dream's
   entry of that date and the operator's rulings "complete remaining in one pr", "Posters only" and "Sun 20:00
-  Chicago". It realizes spec-pyforge-herald:HERALD-CAP-66 with no text change (`epics.md` line 3493). One story, 68.1
+  Chicago". It realizes spec-pyforge-herald:HERALD-CAP-66 with no text change (`tickets.toml` line 3493). One story, 68.1
   (chore, no flag): the ten posters published as private Claude Artifacts by the session on the operator's explicit
   instruction and recorded with `herald deck record-publish`; one private status artifact and a weekly cloud routine
   (cron `0 2 * * 1` UTC) that runs `scripts/deck_currency.py --root . --json` on the default branch.
@@ -71,8 +71,8 @@ next one.
    (action 4).
 2. **The publish and the routine as built differ from what HERALD-CAP-66 and the how-to say, under a "no text change"
    claim.** Source: `docs/how-to/presentation-deck.md` lines 299-300 ("the operator's act, never a command's and never
-   an agent's", "from the sources a merged refresh run left"); `SPEC.md` line 404 (HERALD-CAP-66: "an operator act (HERALD-CAP-47's
-   rule), never the run's"; the status artifact "republished only when the verdict changes"); `epics.md` line 3497
+   an agent's", "from the sources a merged refresh run left"); the initiative ticket line 404 (HERALD-CAP-66: "an operator act (HERALD-CAP-47's
+   rule), never the run's"; the status artifact "republished only when the verdict changes"); `tickets.toml` line 3497
    (the publish "carried out by the session on the operator's explicit instruction") and Story 68.1's When clause and
    `spec-68-1-…md` line 45 (republished "when the verdict or the drifted decks change"); the operator inbox (20)
    (`.claude/memory/project/operator-inbox-as-of-2026-09-19-…md` line 44) repeats the verdict-only trigger. Epic 68's
@@ -81,7 +81,7 @@ next one.
    *Instance:* spec reconciliation (action 3). *Prevention:* a "realized, no text change" claim is read against the
    how-to that teaches the same act before the story is minted.
 3. **Story 68.1's second criterion has no evidence, and the story was marked done before it could.** Source:
-   `epics.md` line 3513 and `spec-68-1-…md` line 61 ("the routine's first run ends `unchanged` or `published` with
+   `tickets.toml` line 3513 and `spec-68-1-…md` line 61 ("the routine's first run ends `unchanged` or `published` with
    the verdict"); the Spec Change Log records the routine "created", no run; cron `0 2 * * 1` UTC puts the first
    scheduled run at 2026-11-30 02:00 UTC, after `db453087ec` (2026-11-29 03:33 -0600) marked the story done. Nothing
    tracked names the routine or the status artifact's url (`git grep claude.ai/artifact` outside `presentations/`
@@ -189,15 +189,14 @@ the session scratch folder.
 
 ## Previous-retro follow-through
 
-`implementation-artifacts/sprint-status.yaml` carries no `action_items` key (read 2026-11-29), so nothing is
-addressable by id. The prior retro, `retro-pyforge-herald-2026-11-28.md`, listed nine prose actions:
+The prior retro, `retro-pyforge-herald-2026-11-28.md`, listed nine prose actions:
 
 | Prior # | Action | Landed? | Evidence | Status it argues for |
 |---|---|---|---|---|
 | 1 | Regenerate the roadmap and re-derive after the close-out | yes | its close-out addendum; merged in `6591bea0c0` | done |
-| 2 | Epic 67 `**Status:**` lines and Story 67.5's cleanup date | yes | `epics.md` Epic 67: 20 `done` lines; line 3235 | done |
+| 2 | Epic 67 `**Status:**` lines and Story 67.5's cleanup date | yes | `tickets.toml` Epic 67: 20 `done` lines; line 3235 | done |
 | 3 | Resolve `DW-herald-50-4-1`, narrow `DW-herald-52-1-2` | yes | its close-out addendum | done |
-| 4 | One review per refresh run; a `current` verdict is not "nothing to re-derive" | half | HERALD-CAP-66 names the one human review (`SPEC.md` line 404) and the how-to's § 4 Land the change; the second clause is absent from § The check (finding 4) | in-progress |
+| 4 | One review per refresh run; a `current` verdict is not "nothing to re-derive" | half | HERALD-CAP-66 names the one human review (the initiative ticket line 404) and the how-to's § 4 Land the change; the second clause is absent from § The check (finding 4) | in-progress |
 | 5 | `sync-all`'s per-step cap | no | `DW-herald-67-5-1` open | none |
 | 6 | `sync-all --dry-run` predicts the facts step | no | `DW-herald-67-5-2` open | none |
 | 7 | Narrow the pptx stamp's tool hash | no | `DW-herald-67-5-3` open; the cost recurred from a different cause (finding 9) | none |
@@ -214,7 +213,7 @@ All proposed; none is applied by this retrospective.
 |---|---|---|---|---|
 | 1 | Republish the nine posters from the PR's final derive to their recorded urls, record each again, then check every record's sha256 equals `git show HEAD:<source>` at the PR's head before it lands (finding 1). | operator, carried out by the integrating session | remediation | none needed: inside this PR |
 | 2 | After the routine's first run (2026-11-30 02:00 UTC), record its outcome (`unchanged` or `published`, with the verdict) and where the routine and the status artifact live; close inbox (20) citing Story 68.1 (findings 3, 11). | operator | evidence + bookkeeping | none needed if done in this PR; else a `scribe capture --type project` |
-| 3 | Reconcile HERALD-CAP-66 and the how-to's § The operator's publish with Epic 68: the publish may be carried out by a session on the operator's explicit instruction, after the run's last derive; the status artifact republishes when the verdict or the drifted decks change; update inbox (20)'s wording to match (finding 2). Rendered through `bmad-spec`. | herald | spec reconciliation | none exists; one is needed until a Story carries it |
+| 3 | Reconcile HERALD-CAP-66 and the how-to's § The operator's publish with Epic 68: the publish may be carried out by a session on the operator's explicit instruction, after the run's last derive; the status artifact republishes when the verdict or the drifted decks change; update inbox (20)'s wording to match (finding 2). Rendered through `bmad-agent-po`. | herald | spec reconciliation | none exists; one is needed until a Story carries it |
 | 4 | Make a stale publish record visible: the tracked-record check (or the check's non-verdict report) names a record whose sha256 differs from its source; `hand-merge` diffs an edited copy against the published bytes, not the current source (finding 1). | herald | remediation | none exists; one is needed |
 | 5 | Rule which merge commits count as versions, then make `herald deck history` and the History pages list a version only a merge holds, with a planted merge in both suites (finding 5). | herald | remediation | none exists; one is needed |
 | 6 | One shared case table for the output kinds and the same-output rule, read by both `test_history.py` and `test_poster_history.py` (finding 6). | herald | remediation | fold into action 5's row |
@@ -225,7 +224,7 @@ All proposed; none is applied by this retrospective.
 
 ## Acceptance verdict
 
-**Machine verdict: rejected** (headless, criteria declared in `epics.md` § Epic 68 and § Epic 69 and the three story
+**Machine verdict: rejected** (headless, criteria declared in `tickets.toml` § Epic 68 and § Epic 69 and the three story
 specs). No story is unfinished (`pending_stories` [] for both epics).
 
 - **Epic 69: accepted-with-open-items on the evidence.** The verb lists every commit `git log --follow` names, writes
@@ -253,10 +252,7 @@ items being actions 3 to 10. This run records no such decision.
 
 ## Assumptions
 
-- The epics were taken from the invocation (68 and 69), not auto-detected. The Tier-3 feed
-  (`implementation-artifacts/sprint-status.yaml`, backlinked to the primary checkout) carries no `epic-68` or
-  `epic-69` key: the branch's keys stay out of the shared feed until merge (operator inbox (19)). `detect-epic` ran on
-  the tracked ledger instead: `story_count` 1 and 2, `pending_stories` [] for both.
+- The epics were taken from the invocation (68 and 69), not auto-detected.
 - The machine verdict is **rejected** on one unevidenced declared criterion; no human decision was available.
 - `bmad-review` was not invoked: the branch had an independent adversarial review whose findings and fixes the three
   Spec Change Logs record, and this run separates review from implementation by reading the code and its tests
@@ -267,7 +263,7 @@ items being actions 3 to 10. This run records no such decision.
 - Phase 5's `sprint_status.py update` was not run: this retrospective writes no ledger or feed, so both retro keys stay
   `optional`, and the action items are recorded here only. Deferred items are named in the action table, not written
   to any ledger.
-- The document lives at `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`, the station's tracked retro
+- The document lives at `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-29.md`, the station's tracked retro
   home the chain-currency sweep reads, not the skill's default Tier-3 path.
 - The uncommitted working tree (an in-flight re-derive by another process) was not judged as the epics' state; the
   hash comparison and the history runs read `HEAD`.

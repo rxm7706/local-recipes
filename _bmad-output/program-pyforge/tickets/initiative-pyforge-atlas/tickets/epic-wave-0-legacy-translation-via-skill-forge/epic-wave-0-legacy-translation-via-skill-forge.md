@@ -27,4 +27,3 @@ Convert the legacy orchestrator into queryable, provenance-grade context so Wave
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

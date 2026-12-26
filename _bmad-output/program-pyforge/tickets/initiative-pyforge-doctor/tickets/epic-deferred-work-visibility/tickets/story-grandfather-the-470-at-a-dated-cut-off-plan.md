@@ -253,7 +253,7 @@ this story introduced). The two deferred findings above (7.1-regression-timing q
 vanished-project baseline ceiling) remain open in doctor's Tier-3 ledger for later focused
 attention.
 
-## Criteria from v6 epics.md (Story 7.2)
+## Criteria (Story 7.2)
 
 **Given** the pre-existing anonymous backlog **When** this story lands **Then** the dated
 cut-off baseline exists covering all 470 wholesale (warden's precedent); DOCTOR-CAP-3's full

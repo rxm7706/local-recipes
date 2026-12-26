@@ -182,18 +182,19 @@ def fit_text(text, width_emu, height_emu, *, max_pt, min_pt) -> FittedText:
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `7a698babbb` (2026-09-11, "pyforge-mason Story 15.2: advance brief_mirrored_through to 90537c2391"); also `ea75f98fb1` (2026-09-11, "pyforge-mason Story 15.2: append review triage log and finalize spec"); also `4a69168555` (2026-09-11, "pyforge-mason Story 15.2: advance brief_mirrored_through to 2fca30c6b0"). Ledger row `15-2-dense-content-renders-as-shapes-that-fit: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `7a698babbb` (2026-09-11, "pyforge-mason
+Story 15.2: advance brief_mirrored_through to 90537c2391"); also `ea75f98fb1` (2026-09-11, "pyforge-mason Story 15.2:
+append review triage log and finalize spec"); also `4a69168555` (2026-09-11, "pyforge-mason Story 15.2: advance
+brief_mirrored_through to 2fca30c6b0"). Ledger row `15-2-dense-content-renders-as-shapes-that-fit: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 15.2)
+## Criteria (Story 15.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-15.1 • **FR/AD:** spec-pptx-custom-shapes CAP-1, spec-pptx-deck-generation CAP-2 (owned-by cross-reference per that Spec's own CAP-2 declaration)
 **Given** content no placeholder anticipates **Then** card/metric-box/table/section-label
@@ -203,6 +204,6 @@ not guessed.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-40` and `HERALD-CAP-42`. Restored on the evidence of `archive-v6/epics.md` line 437, the archived Story's `**FR/AD:**` field, which reads: spec-pptx-custom-shapes CAP-1, spec-pptx-deck-generation CAP-2 (owned-by cross-reference per that Spec's own CAP-2 declaration). `spec-pptx-custom-shapes` CAP-1 is `HERALD-CAP-40` and `spec-pptx-deck-generation` CAP-2 is `HERALD-CAP-42` (`cited_as`).
+The entry covers `HERALD-CAP-40` and `HERALD-CAP-42`.

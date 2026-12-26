@@ -25,7 +25,6 @@ surface:
   - 'docs/how-to/pixi-tasks.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
 warnings: []
@@ -105,7 +104,7 @@ AC1 (`pixi run --frozen -e cfe test-ci`) exits 0 in the worktree, and AC2 (the g
 
 An independent review at 28dfc3f00e found no blocking or should-fix defect and six nits. Four are fixed: the guard records skips from its own report hooks (it no longer needs the terminal reporter, and an xfail never counts); the local atlas skip "cf_atlas.db has no dependency edges" is expected; the guard tests add a fixture-setup skip, a run without the terminal reporter, and a quiet xdist run (xfail, xpass, an expected skipif, a deselected skip); and the atlas build test checks the real atlas files are untouched, in place of an assert that could not fail. Two are recorded as limits in the guard docstring: the summary line still counts passes when the guard fires, and a test that returns early or calls `pytest.xfail` is not a skip. The reviewer also confirmed the task turns the guard on (a probe through `pixi run -e cfe test-ci` exited 1), a four-worker full run green with the data directory untouched, and the PR lane green in pyforge-guild.
 
-## Criteria from v6 epics.md (Story 51.1)
+## Criteria (Story 51.1)
 
 As the operator waiting on the `cfe-regression-net` job,
 I want `test-ci` to run under xdist and to fail on a skip the net does not expect,
@@ -114,7 +113,6 @@ So that the job answers in under two minutes, and a tool a slimmer environment d
 **Type:** chore • **Effort:** S • **Deps:** steward 159.4, mason 48.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml` (the `test-ci` task), `.github/workflows/cfe-regression-net.yml` (comments, the worker count), `.claude/skills/conda-forge-expert/tests/_skip_guard.py` (new), `.claude/skills/conda-forge-expert/tests/conftest.py`, `.claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py` (new), `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py`, `.claude/skills/conda-forge-expert/tests/unit/test_conda_forge_atlas_build.py`, `.claude/skills/conda-forge-expert/CHANGELOG.md`, `.claude/skills/conda-forge-expert/SKILL.md`, `.claude/skills/conda-forge-expert/MANIFEST.yaml`, `.claude/skills/conda-forge-expert/config/skill-config.yaml`, `docs/how-to/pixi-tasks.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it.md`
 **Given** main `e82256c05f`, where `pixi run -e cfe test-ci` is one process: 154 s on a 16-thread machine for `9689 passed, 30 skipped`, and 125 s of the 165 s job in run 47227835580
 **When** the task passes `-n auto --dist loadgroup` and sets `CFE_NET_SKIP_GUARD=1`, the workflow sizes `-n auto` to the runner's vCPUs, and the suite's conftest fails the session on a skip whose reason is not on the net's expected list
 **Then** the suite passes with the same passed and skipped counts, under 60 s with `-n 4`, and the `cfe-regression-net` job dispatched on the branch takes under 119 s (80% under the 594 s of run 47082094341)

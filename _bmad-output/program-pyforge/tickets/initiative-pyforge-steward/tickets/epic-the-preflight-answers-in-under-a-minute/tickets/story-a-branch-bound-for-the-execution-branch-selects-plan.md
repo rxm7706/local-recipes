@@ -203,6 +203,6 @@ under macOS's bash 3.2. `pr-preflight` and `detectors-ci` were not run (the lead
 
 - None written by this build. The lead reconciles the surface: see the hand-back.
 
-## Covers (v7 ids)
+## Covers
 
 Named 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-159`, and the plan names them here so the ticket trace finds them. The entry's `covers` carries it since the conversion.

@@ -204,7 +204,6 @@ Sources [H]: PyPI:<name>; https://registry.npmjs.org/tailwindcss ; https://getbo
 - DRF: README at tag 3.18.3 says 3.10+; on the main branch 3.11+ (unreleased).
 - django-components: PyPI has 1.0.0; the GitHub releases list I read stops at 0.152.0.
 - Free-threaded overhead: 3.14 "What's New" says about 5–10%; 3.15 HOWTO says about 1–8%.
-- pixi writes lock v7; conda's lockfile plugin reads v6.
 
 ## Open questions
 

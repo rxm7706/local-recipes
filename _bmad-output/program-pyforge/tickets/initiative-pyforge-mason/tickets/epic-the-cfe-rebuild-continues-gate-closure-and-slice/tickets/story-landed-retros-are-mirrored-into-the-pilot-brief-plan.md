@@ -6,7 +6,7 @@ created: '2026-08-27'
 status: done
 updated: '2026-08-27'
 # Implementation 2026-08-27 (session died on usage limit; work preserved as WIP commit
-# fed0094fd3 by redispatch); review pass completed same day by bmad-build-auto (see
+# fed0094fd3 by redispatch); review pass completed same day by bmad-agent-dev (see
 # Review Triage Log + Auto Run Result). Landing + ledger flip remain the dispatcher's.
 # baseline_revision was re-pointed cc8b3b2b -> 5bae7d33 at redispatch: the dispatch
 # worktree branches from the PR #882 merge (main at dispatch time), so the reviewed
@@ -15,9 +15,6 @@ baseline_revision: 5bae7d330164a14de41ca789d8edefeab858a213
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-divergence-and-endgame-guard-proven-red-firs-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-pilot-slice-recipe-generation-built-and-parallel-plan.md
 warnings: []
@@ -35,21 +32,6 @@ deferred:
       that the brief exists and its amendments name the mirrored SHAs).
     location: >-
       scripts/cfe_rebuild_guard_check.py:227
-    severity: medium
-  - summary: >-
-      Slice-1 "equivalence: green" is stale relative to CFE v8.84.0, and guard clause (a)
-      will pass a future compiled->parallel advancement -- the "re-port/re-validate before
-      advancing" gate exists only as prose in next_action.
-    evidence: |-
-      Clause (a) gates only parallel/audited/cut-over and trusts the recorded enum
-      (cfe_rebuild_guard_check.py:198-218; the existing tests pin both behaviors).
-      Recording the staleness machine-readably (an equivalence value or an
-      equivalence_as_of SHA that clause (a) can compare) belongs to the slice-1
-      re-validation work (Story 12.3's real-audit pass) -- this chore's intent authorized
-      only the brief mirror + pointer flip, and rewriting the recorded green would
-      falsify the corpus it was legitimately run against.
-    location: >-
-      _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml:313
     severity: medium
   - summary: >-
       The new "retro-mirror" amendment action is outside skf consumer enums, and
@@ -91,9 +73,7 @@ The detector, not this story, re-opens the duty the next time a retro lands unmi
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-1-landed-retros-are-mirrored-into-the-pilot-brief`.
+- Ledger key `12-1-landed-retros-are-mirrored-into-the-pilot-brief`.
 - Mirror all 4 qualifying commits' actual CFE-surface delta (read each via `git show <sha>`,
   not just its one-line subject) into slice 1's brief content, then set
   `campaign-state.yaml`'s `slices[0].brief_mirrored_through` to the newest SHA
@@ -114,7 +94,7 @@ authored here.
 - Never gate which commits count as "real" retros on their subject line — the detector's
   clause (b) is mechanical (CFE-surface touch + CHANGELOG.md touch), and this story's
   judgment about what to actually mirror must come from each commit's real diff.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -129,7 +109,6 @@ authored here.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — slice `slice-1-recipe-generation`'s `brief_mirrored_through: null` (line 293) → set to
   `565ef7d194b1ccd740951250aa6535b65bdfc7b6` once mirrored.
 - Slice 1's brief target,
@@ -139,13 +118,6 @@ authored here.
   This is gitignored Tier-3, per-worktree state (the same class of gap as GATHERED GAPS #1's
   `forge-tier.yaml`) — locating or reconstructing it is this story's first real task, not an
   assumed-solved precondition.
-- The 4 qualifying commits to mirror, newest first: `565ef7d194b1ccd740951250aa6535b65bdfc7b6`
-  (merge PR #676, 2026-08-23, steward 15-2 one-command suite advance),
-  `621ab29c72a22b2b900144be20b74823dffe36cc` (2026-08-23, the underlying steward 15-2 feat
-  commit), `2d276ecbf4bce613c369507ae74dc283de016b2c` (merge PR #606, 2026-08-21, bmad-method
-  v6.11.0 update), `6ace3fd6ab204324dffc2ec4c5e1133749d4e6c5` (2026-08-21, "cfe: v8.83.0 —
-  Rule-2 retro for the bmad-suite refresh"). `git show <sha>` each one for its real
-  CFE-surface delta rather than restating the subject line.
 - `scripts/cfe_rebuild_guard_check.py` — read-only; defines clause (b)'s exact detection
   mechanics (`retro_commits_since()`, `DEFAULT_SINCE = "806cb630469688d596cac00a53573f01f39386e2"`)
   — ground truth for what "qualifying" means. Do not edit its logic (that is Story 12.4's
@@ -195,7 +167,7 @@ authored here.
   appended the v8.84.0 divergence consequence to slice-1's `next_action` (compiled
   `github_updater.py` copy is now BEHIND live; re-port/re-validate before slice 1 advances
   past `compiled`; the recorded `equivalence: green` predates v8.84.0); `last_updated →
-  2026-08-27`. Nothing else touched — no `status`/`equivalence` value changed, `epics.md`
+  2026-08-27`. Nothing else touched — no `status`/`equivalence` value changed, `tickets.toml`
   and `sprint-status-ledger.yaml` untouched, CFE surface untouched (read-only `git show`).
 
 **Acceptance Criteria (verified):**
@@ -243,7 +215,7 @@ authored here.
 
 ## Auto Run Result
 
-Status: done. Review pass completed 2026-08-27 by bmad-build-auto (redispatch — the
+Status: done. Review pass completed 2026-08-27 by bmad-agent-dev (redispatch — the
 implementing session died on a usage limit; its work survived intact as WIP commit
 `fed0094fd3` and nothing was re-implemented).
 
@@ -272,7 +244,7 @@ intent-alignment). intent_gap 0; bad_spec 0; **8 patches applied** (1 medium, 7 
 documentation-surface accuracy fixes, no code or campaign-semantics change); **3 deferred**
 (2 medium, 1 low — in frontmatter `deferred`); 5 rejected. Intent alignment: the diff
 implements the Block-If's sanctioned "or reconstructed" reading; all Never-clauses hold
-(CFE surface, `epics.md`, `sprint-status-ledger.yaml` untouched; retro qualification never
+(CFE surface, `tickets.toml`, `sprint-status-ledger.yaml` untouched; retro qualification never
 subject-gated — the mirrored set includes a feature commit and two PR merges).
 
 **Follow-up review recommendation: true** — patched counts high 0, medium 1, low 7; score
@@ -305,7 +277,7 @@ change, so no env-sync.
 **Commands:**
 - `pixi run --frozen -e pyforge-mason pyforge-mason-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 12.1)
+## Criteria (Story 12.1)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-conda-forge-expert-rebuild CAP-3 (dual-landing rule)
 **Given** the guard's live clause-(b) finding (4 qualifying CFE Rule-2 retros in

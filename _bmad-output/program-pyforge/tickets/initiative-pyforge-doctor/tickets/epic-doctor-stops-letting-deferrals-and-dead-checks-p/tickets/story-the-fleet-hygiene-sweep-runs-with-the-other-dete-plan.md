@@ -69,7 +69,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not make a hygiene finding FAIL.
 - Do not reimplement any `hygiene_definitions` predicate.
-- Do not hand-edit any `SPEC.md`.
+- Do not hand-edit any the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -204,7 +204,7 @@ Status: done
 - The aggregate's current exit 1 (marshal 79.1 `ledger-direction`) needs marshal's `sprint-ledger-sync`, not this story.
 - The regenerated `docs/` stamps read `-dirty` (as the previous ones did); `--check` does not depend on the stamp.
 
-## Criteria from v6 epics.md (Story 38.3)
+## Criteria (Story 38.3)
 
 As the operator who wants Story 9.2's hygiene sweep to report,
 I want `sources/hygiene.py` dispatched and listed with the other detectors,

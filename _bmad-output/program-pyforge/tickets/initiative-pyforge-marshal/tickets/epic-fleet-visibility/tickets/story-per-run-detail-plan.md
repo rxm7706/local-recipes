@@ -102,18 +102,17 @@ baseline_revision: '21aad9f89e66e97717529f1f8413fb85b23cb4cc'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `0e021d10cd` (2026-08-07, "Merge pull request #284 from rxm7706/marshal/5-2-per-run-detail"). Ledger row `5-2-per-run-detail: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `0e021d10cd` (2026-08-07, "Merge pull
+request #284 from rxm7706/marshal/5-2-per-run-detail"). Ledger row `5-2-per-run-detail: done`. **Verification:** the
+station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
 As the operator,
 I want to drill into one run,
@@ -130,6 +129,6 @@ So that I can see exactly what each story did without opening a journal by hand.
 **And** every human view has a machine-readable counterpart in the standard envelope, with **no human-only information** (NFR-12)
 **And** open `intent` entries are shown as open, with the evidence they await
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-64` (FR-37). Restored: `MARSHL-REQ-64` from `archive-v6/epics.md` line 1377 (Story 5.2's `**FR/AD:**` line: `FR-37`).
+The entry covers `MARSHL-REQ-64` (FR-37).

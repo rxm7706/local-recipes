@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
 warnings: []
@@ -80,7 +79,7 @@ Ledger key: `117-57-the-preflight-s-tests-fix-the-core-count-they-run-on`.
 - The two the review found, at one core: before, the first passed in 5.67 s with lane `a` crashed and the second in 30.08 s; after, the first passes in 0.42 s with only lane `c`'s own planned failure, and the second in 0.13 s.
 - Reviewed independently before landing. Its findings changed this record and the Dream entry: the ledger row and the TEA matrix, the two tests above, when `a`@other started, the count other tests already pass, the repository's visibility, and this Result's after-change runs. Left as they were: the wall-clock bounds the changed tests already carried (`elapsed < 2.0`, `OVERLAP_SECONDS = 0.6`, ten-second marker waits); all fifteen ids passed on one core shared with three CPU-bound processes in the review's run.
 
-## Criteria from v6 epics.md (Story 117.57)
+## Criteria (Story 117.57)
 
 As the operator whose pull request into the execution branch failed `steward-test` on two tests it does not touch,
 I want every preflight test whose verdict depends on how many lanes run at once to pass a fixed core count,
@@ -89,13 +88,12 @@ So that the host's own cores never decide whether those tests pass.
 **Type:** fix • **Effort:** S • **Deps:** 117.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix to tests)
 **Surface:** `src/shared/packages/pyforge-steward/tests/unit/test_preflight_concurrency.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` (each gains `LOGICAL_CORES = 8`; the `run_preflight` call of each of sixteen tests passes `logical_cores=LOGICAL_CORES`)
-**Spec:** `planning-artifacts/specs/spec-117-57-the-preflight-s-tests-fix-the-core-count-they-run-on.md`
 **Given** Story 117.3's admission takes the core count from the host unless `run_preflight` is given `logical_cores`, so `test_a_lane_with_a_service_key_and_the_docs_site_key_takes_both_without_deadlock` and `test_a_stop_marks_only_the_twin_it_terminated` failed `steward-test (1)` on pull request #2542 twice (run 48765451303), and fifteen test ids of the steward preflight files fail at one core and four at two, while two more pass at one core without running what they test (the station Dream's entry of 2026-12-11; the operator's "Do this task here")
 **When** the `run_preflight` call of each of those sixteen test functions passes `logical_cores=LOGICAL_CORES`, eight
 **Then** `taskset -c 0` and `taskset -c 0,1` runs of `pytest src/shared/packages/pyforge-steward/tests/unit -k preflight` in `-e pyforge-steward` report no failure, where they reported fifteen and four, and at one core the two others run their stop and interrupt paths in under a second
 **And** no assertion and no preflight source line changes, and this Story's own pull request passes `steward-test`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8748, the archived Story 117.57's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

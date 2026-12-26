@@ -10,7 +10,6 @@ stepsCompleted:
 inputDocuments:
   - "docs/dreams/packaging-factory.md"
   - "docs/dreams/ecosystem-crew.md (§ 5 Mason)"
-  - "_bmad-output/projects/local-recipes/planning-artifacts/specs/spec-packaging-factory/SPEC.md"
   - ".claude/skills/conda-forge-expert/SKILL.md (v8.79.1)"
   - "pixi.toml"
 workflowType: 'research'

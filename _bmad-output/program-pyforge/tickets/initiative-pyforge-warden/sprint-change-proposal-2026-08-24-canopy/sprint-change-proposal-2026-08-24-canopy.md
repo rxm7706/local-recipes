@@ -13,7 +13,7 @@ title: "Sprint Change Proposal — Canopy obligations (2026-08-24)"
 ## 1. Issue Summary
 
 **Trigger:** Phase 5 of `docs/dreams/pyforge-unifying-strategy.md` — per-station
-`bmad-correct-course` to record Canopy obligations without expanding warden scope.
+`bmad-agent-po` to record Canopy obligations without expanding warden scope.
 
 **Category:** Cross-station platform convergence (steward-owned execution).
 
@@ -52,11 +52,11 @@ reusable-app triple).
 
 ### Artifact conflicts
 
-- **`epics.md`:** append `## Canopy obligations (2026-08-24)` — pointer to steward chain, no
+- **`tickets.toml`:** append `## Canopy obligations (2026-08-24)` — pointer to steward chain, no
   story renumbering.
 - **`deferred-work-ledger.md`:** append `DW-CANOPY-2026-08-24` — tracks rename/relocation until
   S-19.1 lands.
-- **Warden specs:** no `/compliance/` hard-codes found in `planning-artifacts/specs/`; no spec
+- **Warden specs:** no `/compliance/` hard-codes found in `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/`; no spec
   rewrites required. If future edits cite the old mount, they remain valid via the permanent
   redirect (FR-9a).
 
@@ -83,7 +83,7 @@ warden epics or add chrome/MCP/dashboard scope to warden.
 
 ## 4. Detailed Change Proposals
 
-### 4.1 `epics.md` — append `## Canopy obligations (2026-08-24)`
+### 4.1 `tickets.toml` — append `## Canopy obligations (2026-08-24)`
 
 Records five-tier status, steward ownership of FR-9a/9b execution, and pointer to this proposal.
 No story additions under warden epics.
@@ -95,7 +95,7 @@ planning artifacts must still resolve.
 
 ### 4.3 Warden specs — no edits
 
-Grep of `planning-artifacts/specs/` found no hard-coded `/compliance/` URLs. Specs name the
+Grep of `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/` found no hard-coded `/compliance/` URLs. Specs name the
 web face capability (`spec-compliance-factory-web-face`) without mount paths; they remain
 authoritative. Post-rename resolution is satisfied by FR-9a permanent redirect for any
 operational references outside this tree.
@@ -110,7 +110,7 @@ for tiers 3–5.
 **Warden station success criteria (this pass):**
 
 - [x] `sprint-change-proposal-2026-08-24-canopy.md` written and approved
-- [x] `epics.md` carries Canopy obligations section
+- [x] `tickets.toml` carries Canopy obligations section
 - [x] `deferred-work-ledger.md` carries `DW-CANOPY-2026-08-24`
 - [x] No warden package rename performed
 - [x] No new warden epic beyond 8

@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-exports-as-a-native-editable-pptx-through/tickets/story-a-deck-exports-as-a-native-editable-pptx-through-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-exports-as-a-native-editable-pptx-through/tickets/story-the-native-pptx-export-carries-every-speaker-not-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md
@@ -166,7 +165,7 @@ Type / Effort / Deps: fix / M / S-32.2.
   codes or its flag.
 - Never commit a generated `.pptx`, and never edit a Marp source under `presentations/`.
 - Never add a dependency or touch `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Never edit the PRD, the spine or `SPEC.md`.
+- Never edit the PRD, the spine or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -192,7 +191,7 @@ Type / Effort / Deps: fix / M / S-32.2.
 - Ledger status at mint: `backlog`.
 - Deps: S-32.2. Both stories change `pptx_native.py` and the driver; this one themes the blocks 32.2 adds.
 - Spec: `../../../.memlog.md` records the mint and the `design-tokens.json` name divergence. No contract
-  change; `SPEC.md` is untouched.
+  change; the initiative ticket is untouched.
 - Dispatch note: Epic 32's `[epic_surfaces]` entry already admits the herald package and its tests and
   `presentations/**`, which this story only reads. `scripts/.spec-surface-baseline.json` and every Spec memlog are
   admitted too. No widening.
@@ -260,7 +259,7 @@ Verification: `pixi run --frozen -e pyforge-herald pyforge-herald-test` passed (
 
 Residual risks: pad-bottom and accent tokens are loaded but not applied in layout; table surface fill applies to entire table.
 
-## Criteria from v6 epics.md (Story 32.3)
+## Criteria (Story 32.3)
 
 As a presenter whose decks follow the Modernist identity,
 I want the native `.pptx` to take every face, size, colour and margin from the Modernist design tokens,
@@ -269,15 +268,14 @@ So that it matches the rest of the deck family and a token change reaches it wit
 **Type:** fix • **Effort:** M • **Deps:** S-32.2 • **FR/AD:** spec-pyforge-herald HERALD-CAP-57 (FR-10.6; D7); AD-5 (Modernist design tokens as single authority) and § Invariants by Slice, PPTX Generation ("token-driven"); AD-3 as amended • repairs the PPTX-invariant divergence the spine's § Currency reconciliation — 2026-10-08 recorded and did not repair • Dream 2026-10-08 (native pptx tokens)
 **Flag:** none (a fix, spec-feature-flag-governance Q1; the verb stays behind `pyforge.herald.deck_export_native`)
 **Surface:** `src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_native.py` (a stdlib token reader over `presentations/_design-systems/modernist/`: `theme.json`, `styles.css`'s heading weight, `templates/deck/index.html`'s `--type-*`/`--pad-*`/`--baseline`; a `tokens` block in the model JSON; a named error when a token is missing); `src/shared/packages/pyforge-herald/src/pyforge/herald/node/pptx_native.mjs` (every face, size, colour and offset from that block, scaled from the 1920×1080 canvas); `tests/unit/test_pptx_native.py`, `tests/integration/test_pptx_native_render.py` (read-back and a mutated-token render), `tests/meta/test_pptx_native_driver_has_no_literals.py` (new). Read, never written: `presentations/_design-systems/modernist/**`. No `design-tokens.json` is minted: none exists (`git log --all` is empty), and a second copy of the values would be a second authority (AD-5)
-**Spec:** `planning-artifacts/specs/spec-32-3-the-native-pptx-export-takes-its-fonts-colours-and-spacing-from-the-design-tokens.md`
 **Given** the driver hardcodes `LAYOUT_16x9` (`pptx_native.mjs:22`), every offset, and font sizes of 32, 18 and 14 pt (`:33`, `:40`, `:45`), and sets no face or colour, while the Modernist tokens herald binds every deck to (`transport/base.py:113`) are tracked under `presentations/_design-systems/modernist/`
 **When** `pptx_native.py` reads those tokens and the driver takes every visual value from them
 **Then** a fixture deck read back with python-pptx shows Archivo (the heading and body families from `theme.json`), sizes of `--type-title`, `--type-body` and `--type-small` scaled to the slide, `palette.text` text on a `palette.bg` background, and a title offset of `--pad-x` scaled; a render with mutated tokens follows the mutation
 **And** a missing token file or key stops the export with a named error, exit 1, nothing written and nothing retired; the driver source holds no hex colour, `fontFace` literal or numeric size or offset literal; no file under `presentations/` changes; `pyforge-herald-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-43` (FR-10.6). Restored on the evidence of `archive-v6/epics.md` line 1583, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-57 (FR-10.6; D7); AD-5 (Modernist design tokens as single authority) and § Invariants by Slice, PPTX Generation ("token-driven"); AD-3 as amended • repairs the PPTX-invariant divergence the spine's § ...
+The entry covers `HERALD-REQ-43` (FR-10.6).
 
 Also added 2026-12-19 by herald Story 75.2: the entry covers `HERALD-CAP-7`. Covered by operator ruling 2026-12-19 (ef), relayed by the lead, as the lane proposed: Epic 32, Story 32.3 realizes the Modernist design tokens as the single authority of the pptx export (AD-5), which `HERALD-CAP-7` names.

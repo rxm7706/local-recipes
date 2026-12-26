@@ -48,8 +48,6 @@ one (doctor's `one-chain` and `board` sources read it); the decision entry befor
 PRD's own `FR-n` text unchanged (it is the requirement's source); each capability line's former text in the companion
 byte for byte.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file; scribe's code.
 
 ## Acceptance Criteria
 
@@ -71,7 +69,7 @@ plan does not restate them. Each is checked under Verification and its evidence 
 - `tickets.py trace initiative-pyforge-scribe` declares the same 64 ids before and after.
 - `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-scribe`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - every section of the companion equals its line's text at the Story's start (the check is in Result).
 - `git diff 9bab3a0565 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
   is empty.
@@ -123,8 +121,6 @@ scratch folder: `PRDh=True` for all 26), so none holds fold damage and each gain
   one doc node and no `capabilities-*` folder: a `scribe recall` of a capability's success text finds nothing once the
   text sits in the companion only. That is scribe's code, outside this Story (it keeps scribe's code unchanged); it is a
   question in the report.
-- `scripts/bmad_v7_fold_check.py` compares the fold's words with its source, but it is a one-shot check
-  (`DETECTOR = None`), not run on the live tree.
 
 **Batches:** each row is one commit; the text of each id before and after is in the section after the table.
 
@@ -158,7 +154,7 @@ rewording (the Spec stage's 2026-12-19 is one day after the PRD's 2026-12-18, in
 the architecture were re-stamped 2026-12-19 all the same, with a `## Currency reconciliation — 2026-12-19` section each and
 a second `- Validation` line in Epic 45's Notes. After the revision every check below reads as listed (re-run 2026-12-19):
 `spec_lint.py --fail-on-findings` 0 over the 49 files; `chain-currency-sweep-check` 0; `memlog-fidelity-check` 0;
-`v6-planning-path-check` 0; `pyforge-scribe-test` 0 (585 passed, 5 skipped); `pyforge-scribe-live-test` 0 (459 passed, 1
+`canonical-names-check` 0; `pyforge-scribe-test` 0 (585 passed, 5 skipped); `pyforge-scribe-live-test` 0 (459 passed, 1
 skipped); `test_spec_not_behind_memlog.py` 0 (26 passed); the advisory sources 0, `chain-completeness-check` 2 as before.
 
 66 `(decision by claude)` entries went onto scribe's `.memlog.md` (28, 19 and 19), each naming its id and carrying the new
@@ -247,7 +243,7 @@ word counts below are whitespace-separated words):
 - `SCRIBE-CAP-9` (initiative ticket, line 64). Before: 197 words, kept byte for byte under `## SCRIBE-CAP-9` of the companion. After: WHEN `ingest_repo()` runs with no `target`, it shall ingest each existing directory among `src/shared/packages`, `src/platform` and `scripts`.
 - `SCRIBE-CAP-10` (initiative ticket, line 65). Before: 260 words, kept byte for byte under `## SCRIBE-CAP-10` of the companion. After: The compile shall write each in-flight story, one whose plan's `status` is `ready-for-dev`, `in-progress`, `in-review` or `built`, as one `kind=doc` node.
 - `SCRIBE-CAP-11` (initiative ticket, line 66). Before: 55 words, kept byte for byte under `## SCRIBE-CAP-11` of the companion. After: After a full rebuild, the compile shall mark a node stale only when its source file's latest git commit is authored after the compile started.
-- `SCRIBE-CAP-12` (initiative ticket, line 67). Before: 98 words, kept byte for byte under `## SCRIBE-CAP-12` of the companion. After: The compile walks shall exclude archive trees, `archive-v6/` trees, `implementation-artifacts/` and `tests/`, and read only the ticket tree's epic retrospectives as retros.
+- `SCRIBE-CAP-12` (initiative ticket, line 67). Before: 98 words, kept byte for byte under `## SCRIBE-CAP-12` of the companion.
 - `SCRIBE-CAP-13` (initiative ticket, line 68). Before: 161 words, kept byte for byte under `## SCRIBE-CAP-13` of the companion. After: The compile shall add each active Dream, each initiative ticket whose `status` is not `done` or `dropped`, and each Herald `presentations/*/facts.yaml` as one `kind=doc` node.
 - `SCRIBE-CAP-14` (initiative ticket, line 69). Before: 38 words, kept byte for byte under `## SCRIBE-CAP-14` of the companion. After: `scribe recall` and `answer()` shall exclude `kind=code` by default, leaving `--kind` to select kinds explicitly and Marshal `--scope` unchanged.
 - `SCRIBE-CAP-15` (initiative ticket, line 70). Before: 152 words, kept byte for byte under `## SCRIBE-CAP-15` of the companion. After: The session instructions shall tell agents to use `scribe recall` for decisions and not to treat graphify AST or `codegraph` as the same product.
@@ -272,7 +268,7 @@ word counts below are whitespace-separated words):
 - `SCRIBE-CAP-34` (initiative ticket, line 89). Before: 114 words, kept byte for byte under `## SCRIBE-CAP-34` of the companion. After: `scribe index move-list` (retired 2026-11-10) shall scan every `*.py` under the compile exclusion walk for four signals and write a sorted, gitignored artifact. (revised 2026-12-19, see Review revision)
 - `SCRIBE-CAP-35` (initiative ticket, line 90). Before: 569 words, kept byte for byte under `## SCRIBE-CAP-35` of the companion. After: Scribe's suite shall fail, naming the ticket and the entry, when an initiative ticket's memlog holds a decision its requirement lines have not followed.
 - `SCRIBE-CAP-36` (initiative ticket, line 91). Before: 224 words, kept byte for byte under `## SCRIBE-CAP-36` of the companion. After: Team memory shall hold a two-tier index, one `MEMORY.md` line per hub and one hub line per record, never a landing receipt.
-- `SCRIBE-CAP-37` (initiative ticket, line 92). Before: 271 words, kept byte for byte under `## SCRIBE-CAP-37` of the companion. After: The repository shall hold the text of the ancestor Sentinel effort under `archive/docs/intake/sentinel/`, so the archived Sentinel Dream needs no closing service.
+- `SCRIBE-CAP-37` (initiative ticket, line 92). Before: 271 words, kept byte for byte under `## SCRIBE-CAP-37` of the companion.
 - `SCRIBE-CAP-38` (initiative ticket, line 93). Before: 581 words, kept byte for byte under `## SCRIBE-CAP-38` of the companion. After: Scribe shall re-point to the ticket tree, or archive, each live team-memory rule that names a retired planning artifact, keeping dated rulings as written.
 - `SCRIBE-CAP-32` (Epic 29's ticket (`epic-every-pre-rule-scribe-runtime-capability-sits-be.md`), line 29). Before: every session reads one derived picture of the BMAD estate
   After: this Epic shall give every session one derived picture of the BMAD estate
@@ -286,7 +282,7 @@ word counts below are whitespace-separated words):
 | `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 49 files>` | 0 |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-scribe` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-scribe pyforge-scribe-test` | 0 (585 passed, 5 skipped) |
 | `pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test` | 0 (459 passed, 1 skipped; the cluster on 127.0.0.1:5433 was already listening) |
 | `pixi run --frozen -e pyforge-scribe python -m pytest -q .../tests/meta/test_spec_not_behind_memlog.py` | 0 (26 passed) |

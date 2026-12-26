@@ -10,9 +10,6 @@ final_revision: c9b2cdc3a3813753cc5ee444f3d88cb6c9c0a646
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-pilot-slice-recipe-generation-built-and-parallel-plan.md
 warnings: []
 deferred:
@@ -77,9 +74,7 @@ drift the sha256 comparison could not detect.
 ## Boundaries & Constraints
 
 **Always:**
-- Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/` literally.
-  `BMAD_ACTIVE_PROJECT=pyforge-mason` only — never `scripts/bmad-switch`. Ledger key
-  `12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim`.
+- Ledger key `12-3-the-real-audit-tool-backs-the-pilot-zero-drift-claim`.
 - Run `skf-setup` in this worktree first — it writes
   `_bmad/_memory/forger-sidecar/forge-tier.yaml` and `preferences.yaml` (gitignored,
   per-worktree state; confirmed neither exists here yet).
@@ -100,7 +95,7 @@ inventing another substitute.
   this story never writes to it.
 - Never suppress a real drift finding to preserve the existing `equivalence: "green"` label —
   doing so would defeat this story's entire purpose.
-- Never touch `epics.md` or `sprint-status-ledger.yaml`.
+- Never touch `tickets.toml` or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -129,7 +124,6 @@ inventing another substitute.
   compiled package being audited (a distinct, non-CFE-surface skill tree); its own
   `metadata.json` already records each script's `source_file` pointer for the audit to diff
   against.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — slice-1's `equivalence` field's inline clause-5 comment (around lines 280-291) documents
   the sha256-substitute rationale today; replace with the real `skf-audit-skill` verdict once
   it runs.
@@ -167,7 +161,7 @@ inventing another substitute.
 - [x] `pixi run --frozen -e pyforge-mason pyforge-mason-test` — 1578 passed, 3 deselected
   (unaffected; this story touched no `pyforge.mason` code).
 - [x] No edits to `.claude/skills/conda-forge-expert/**`, `.claude/scripts/conda-forge-expert/**`,
-  `.claude/tools/conda_forge_server.py`, `epics.md`, or `sprint-status-ledger.yaml` — confirmed
+  `.claude/tools/conda_forge_server.py`, `tickets.toml`, or `sprint-status-ledger.yaml` — confirmed
   via `git status` before and after.
 
 **Acceptance Criteria:**
@@ -230,7 +224,7 @@ which is missing the CFE v8.84.0 HEAD-advance feature — exactly the divergence
 quantified and tool-confirmed. Recorded this honestly: `equivalence` flipped from `"green"` to
 `"stale"`, the clause-5 substitute language fully replaced, and `next_action` rewritten with the
 concrete remaining work (re-port `github_updater.py`). Did not fix the drift itself — out of this
-story's scope — and did not touch the CFE surface, `epics.md`, or `sprint-status-ledger.yaml`.
+story's scope — and did not touch the CFE surface, `tickets.toml`, or `sprint-status-ledger.yaml`.
 
 A subsequent adversarial review pass (see Review Triage Log below) then found the implementation
 had introduced a second false claim while writing up the honest one: the same `equivalence`
@@ -240,7 +234,6 @@ same root cause. That and 3 low-severity findings were patched in a follow-up co
 review-surfaced SKF-tooling bugs were deferred (not this story's fault, not fixed here).
 
 **Files changed:**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/campaign-state.yaml`
   — slice-1 `equivalence: "green" → "stale"`; clause-5 comment and `next_action` rewritten with
   the real verdict, then corrected in the review pass (Clause 4 now honestly marked failing,
   specific clause 1-4 evidence re-cited, precondition-(b) scoping caveat added).
@@ -337,7 +330,7 @@ that adversarial review); and the story title reading as inaccurate given the dr
 (the title describes putting a real tool behind the claim, an outcome the story's own I/O
 matrix explicitly anticipated could surface drift — not a promise of a clean result).
 
-## Criteria from v6 epics.md (Story 12.3)
+## Criteria (Story 12.3)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-conda-forge-expert-rebuild CAP-2 (re-scope pre-condition (b))
 **Given** slice 1's `equivalence: green` rests partly on a manual sha256 substitute

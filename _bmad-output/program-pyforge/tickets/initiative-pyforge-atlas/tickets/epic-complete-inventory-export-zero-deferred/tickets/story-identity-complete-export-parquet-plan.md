@@ -14,15 +14,7 @@ deferred:
     location: >-
       src/shared/packages/pyforge-atlas/tests/pipelines/derived_artifacts/test_identity_complete_export.py
     severity: low
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/complete-export-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/identity-contract.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/verification-matrix.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-3-priority-rules-in-kedro.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-23-4-deliverable-a-packaging-candidate-status.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-21-6-upstream-discovery-identity-join-and-export-parquet.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -446,7 +438,7 @@ over drafting this story in a vacuum, since their Code Maps now pin down
 Notes. Confirmed by grep that none of `inventory_priority_assignments`,
 `enterprise_jfrog_consumption`, `inventory_verified_packages`, or `identity_packages_primary`
 exist anywhere in `catalog.yml` or the pyforge-atlas source tree today — only the SPECS exist, not
-the code. Do not dispatch `bmad-build`/`bmad-loop` against this spec until Stories 23.3 and 23.4
+the code. Do not dispatch `bmad-agent-dev`/`bmad-loop` against this spec until Stories 23.3 and 23.4
 (`depends_on`) are both `status: done` — re-verify their live status at dispatch time, not against
 this spec's drafting-time snapshot, exactly as `spec-21-8`'s Design Notes instructs for its own
 analogous hard dependency.
@@ -506,7 +498,7 @@ produced yet (a dispatch-ordering constraint, recorded in `Block If` above), the
   `identity_complete_export.parquet`'s column list — expected: every `GIST_SCHEMA` name present,
   byte-identical.
 
-## Criteria from v6 epics.md (Story 22.5)
+## Criteria (Story 22.5)
 
 **Type:** feature • **Effort:** L • **Deps:** S-23.3, S-23.4 • **Status:** done
 **Given** identity + priority + enterprise joins **When** export materializes **Then** full

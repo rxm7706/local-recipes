@@ -9,12 +9,11 @@ final_revision: 'eadb002e83'  # dev (5d25a9d2ec) + loop review cycle 1 (517677f3
 review_loop_iteration: 3
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/planning-artifacts/architecture.md'
   - '{project-root}/_bmad-output/projects/python-deptry-osv-scanner/implementation-artifacts/epic-1-context.md'
 warnings: [oversized, spec-reconstructed-post-restart]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-2-interfaces-null-engine-regression-harness-socket-deny.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-1-2-interfaces-null-engine-regression-harness-socket-deny.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -101,7 +100,7 @@ warnings: [oversized, spec-reconstructed-post-restart]
 
 **Acceptance Criteria:**
 
-*(Story 1.2 ACs from epics.md, preserved verbatim — the contract of record.)*
+*(Story 1.2 ACs from tickets.toml, preserved verbatim — the contract of record.)*
 
 **Given** the completed scaffold, **When** `scan <trivial-dir>` runs with a **null engine**, **Then** it emits a schema-valid minimal `ComplianceReport` (from 1.1) to stdout and exits per the projection. **And** `extract`/`routing`/`engine`/`vuln-strategy`/`Policy` exist as interfaces with the null engine as the only registered impl (**interface-first**). **And** a **trivial single-manifest discovery stub** ships here (enough for `scan <dir>` to locate one manifest) — completed/replaced by Story 1.9's full FR1 discovery.
 
@@ -166,7 +165,7 @@ warnings: [oversized, spec-reconstructed-post-restart]
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 1.2)
+## Criteria (Story 1.2)
 
 As a **tool maintainer**,
 I want the plugin/strategy interfaces wired to a null engine, the minimum regression harness, and a deny-by-default socket harness — proven end-to-end,
@@ -180,6 +179,6 @@ So that the skeleton runs `scan → report → deterministic exit` and every fut
 
 **Given** the **C0c socket-deny harness**, **When** any scan runs under test, **Then** any outbound socket attempt is a **hard test failure** (deny-by-default) — enforcing NFR-S2 for the null engine and every future engine without re-litigation.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-1` (FR-1). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-1` (FR-1).

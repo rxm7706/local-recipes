@@ -189,7 +189,7 @@ Dispatched with the diff file path only, no shared context. Two findings landed 
 - frontmatter `status` `in-review` → `done` (ledger row `2-2-nightly-compile-from-named-tool-surfaces: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.2)
+## Criteria (Story 2.2)
 
 As a developer or agent,
 I want `scribe graph compile --nightly` to read `.claude/memory/`, `.memlog.md` files, git history, retros, and CHANGELOGs, and rebuild the graph unattended,
@@ -211,6 +211,6 @@ So that the graph reflects reality without anyone hand-maintaining a wiki.
 
 **And** the compile step performs zero required network calls in its default configuration (AD-6).
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-REQ-9` (FR-9) and `SCRIBE-REQ-11` (FR-11). The entry's `covers` in the ticket tree names them; the v7 trace reads the plan for each id its ticket covers.

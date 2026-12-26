@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 27.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -40,8 +40,8 @@ v6_key = "27-3-the-read-surfaces-render-what-design-specifies-on-real-data"
 id = 4
 type = "story"
 title = "The planning record matches the tree and the cross-station seams hold"
-description = "DESIGN.md, epics.md, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
-verify = "DESIGN.md, epics.md, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
+description = "DESIGN.md, tickets.toml, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
+verify = "DESIGN.md, tickets.toml, catalog-sources.md and the ledger match the tree under tests that fail on drift, every closed row's citation resolves, steward's register test checks the routing constraint, and the template placeholder resolves through `_bmad/custom/`"
 covers = []
 after = ["27.1", "27.2", "27.3"]
 hitl = false

@@ -21,7 +21,7 @@ when the operator answered all five open questions — fleet readiness decision 
 § 2.3 C9). **The five answers are baked into the ACs below; they are not story-time
 decisions any more.** Reuse the two already-accepted designs — `spec-2-1`'s
 verified-confidence conda→pypi map and the Story 1.4 OSV-DB decision record
-(`planning-artifacts/osv-db-offline-provisioning-decision.md`) — and do not re-derive
+(`_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/osv-db-offline-provisioning-decision.md`) — and do not re-derive
 matching or staleness semantics. **HARD boundary, unchanged:** Warden's verdict stays the
 sole PR/promotion verdict; nothing here mints a second one, and the deploy verifier's
 clean-only gate is never relaxed to make deploy pass.
@@ -43,4 +43,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 12` (ledger key `epic-12`: done).

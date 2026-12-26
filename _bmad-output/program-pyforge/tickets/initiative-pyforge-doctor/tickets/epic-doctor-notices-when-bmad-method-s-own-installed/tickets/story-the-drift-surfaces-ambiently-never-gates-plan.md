@@ -298,7 +298,7 @@ this repo's real current drift state. `doctor check` with no flags confirmed to 
 review pass (`DW-FU-10-3`, `DW-FU-10-3-2`, `DW-FU-10-3-3`, all pre-existing/out-of-scope tensions
 named in the Review Triage Log above) -- unchanged and not touched by this repair.
 
-## Criteria from v6 epics.md (Story 10.3)
+## Criteria (Story 10.3)
 
 **Given** a Finding from Story 10.1 (and Story 10.2, once unblocked) **When** doctor's report
 runs or `fleet-picture` runs **Then** the Finding appears in both places as a `warn`, never

@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 4.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Story-spec promotion with a durability predicate"
 description = "every merged story's spec promoted into tracked artifacts automatically and durably"
-verify = "the spec is copied to the tracked `planning-artifacts/specs/` archive path and committed by Marshal itself, in a dedicated commit containing only promotion paths — it never commits a pre-existing index (AD-29)"
+verify = "the spec is copied to the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` archive path and committed by Marshal itself, in a dedicated commit containing only promotion paths — it never commits a pre-existing index (AD-29)"
 covers = ["MARSHL-REQ-54"]
 after = ["3.2"]
 hitl = false
@@ -149,7 +149,7 @@ id = 13
 type = "story"
 title = "The loop's deferred work reaches the tracked ledger *(added 2026-08-09 — FR-175)*"
 description = "a follow-up the loop defers to land in the tracked ledger with a non-colliding id"
-verify = "the deferral is promoted into `planning-artifacts/deferred-work-ledger.md` under the"
+verify = "the deferral is promoted into `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md` under the"
 covers = ["MARSHL-REQ-25"]
 after = ["4.8"]
 hitl = false

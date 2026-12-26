@@ -1,10 +1,7 @@
 # SYNC-RUNBOOK — keeping marshal's living factory documents accurate
 
-*Moved 2026-12-12 (marshal Story 139.15, the move to BMAD v7) from the v6 project folder to sit beside marshal's
-initiative ticket, with the living documents it keeps: `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 The sync baseline stays in `_bmad-output/projects/pyforge-marshal/`, beside the Tier-3 folder (operator ruling
-2026-12-07 (ae)), where Doctor's `check_baseline` reads it. The skills named below are the ones the estate installs
-(BMAD 7.2.1); a skill v6 or 6.11 removed is described, never named.*
+2026-12-07 (ae)), where Doctor's `check_baseline` reads it.
 
 **Goal:** everything BMAD Quick Dev / BMAD-Method reads from this project always accurately
 portrays the live `local-recipes` repo, and can be **caught up after _any_ out-of-band change**
@@ -71,9 +68,6 @@ pixi run -e pyforge-guild bmad-groundtruth          # live facts as JSON
 python scripts/bmad_drift_check.py --fix            # auto-remediate the mechanical classes
 ```
 
-The tasks live in the `guild-tasks` feature, so they run in `pyforge-guild` (corrected 2026-12-06, marshal
-Story 25.8: the `local-recipes` environment these commands once named exposes no task since steward Epic 159,
-and this project folder was renamed from `local-recipes` to `pyforge-marshal`).
 
 The first two route through `python -m pyforge.doctor.sources bmad-drift` (the ported, read-only
 verdict). `--fix` is a mutation, not a verdict, so it never moved into Doctor (Charter §6) — it

@@ -10,7 +10,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - .claude/skills/conda-forge-expert/scripts/refresh_wave.py
@@ -223,7 +222,7 @@ Type / Effort / Deps: feature / M / S-25.3.
   `recipes/lfx`, which Story 25.15 retires (ruling 2, 2026-10-09).
 - Do not edit `refresh_wave.py`, or any CFE file outside the `retro(cfe):` commit. Do not touch
   `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -348,7 +347,7 @@ Summary: Track B batch 3 (B-25-7) refreshed ten co-maintained recipes; langflow 
 
 Verification: `refresh-wave` dry-run/apply; `pixi run --frozen -e pyforge-mason pyforge-mason-test` (exit 0); `python scripts/spec_surface_reconcile.py` (exit 0 after memlog).
 
-## Criteria from v6 epics.md (Story 25.7)
+## Criteria (Story 25.7)
 
 As a co-maintainer of these 10 feedstocks,
 I want each local recipe at its feedstock's published version, with every other maintainer's work kept,
@@ -376,7 +375,6 @@ dependency lists by package name at build time. Its `main` (`0a271a8b65`, 1.12.4
 maintainers' choice to strip integrations stands, in the feedstock's form. The re-mirror also takes the feedstock's
 `sdk_version` and bundle versions, which Story 25.14 then finds current.
 **Surface:** `recipes/<dir>/` for these 10 only; the CFE retro surface, committed alone as `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-7-track-b-batch-3-refreshes-jhub-apps-through-niquests.md`
 **Given** Story 25.2's Wave A put these 10 in the v1-refresh bucket on 2026-10-09, and Story 25.3's driver is on `main`
 **When** the story runs them as one Track B wave through `refresh-wave`: a dry-run first, a CFE fix in the recipe for
 each refusal it can clear, then `--apply --gates --build`
@@ -389,6 +387,5 @@ CFE `submit_pr` or `prepare_submission_branch`. The `retro(cfe):` commit lands a
 `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3020 (Story 25.7's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

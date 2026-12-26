@@ -41,9 +41,9 @@ they must not do. No AD or FR changes. No packaging gate.
 
 ## Dispatch order
 
-1. `bmad-build` + `spec-40-1-idp-bearer-is-verified-before-mint.md` (exploitable first)
-2. `bmad-build` + `spec-40-2-redis-broker-is-durable-and-bounded.md` (may run in parallel; disjoint files)
-3. Then a second `bmad-correct-course` for the review's HIGH set (R-4 … R-16)
+1. `bmad-agent-dev` + `spec-40-1-idp-bearer-is-verified-before-mint.md` (exploitable first)
+2. `bmad-agent-dev` + `spec-40-2-redis-broker-is-durable-and-bounded.md` (may run in parallel; disjoint files)
+3. Then a second `bmad-agent-po` for the review's HIGH set (R-4 … R-16)
 
 `BMAD_ACTIVE_PROJECT=pyforge-steward`. Physical paths only. Neither story
 starts cutover Phase 1; both gate it.

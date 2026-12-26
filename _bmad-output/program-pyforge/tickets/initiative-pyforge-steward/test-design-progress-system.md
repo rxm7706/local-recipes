@@ -15,12 +15,12 @@ lastSaved: '2026-09-07'
 
 **Mode detection (Priority Order per step-01-detect-mode.md):**
 
-- **A) User intent**: no explicit user scope statement was given for this run beyond "target station pyforge-steward, choose Create mode" — so intent is not the deciding rule on its own, but pyforge-steward's planning-artifacts carry **both** a PRD/architecture set **and** an epics/stories set. Per the rule's own text: *"Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."*
-- **B) File-based detection** (secondary confirmation): `{implementation_artifacts}/sprint-status.yaml` does not exist for pyforge-steward — its sprint tracking file is `planning-artifacts/sprint-status-ledger.yaml` (a differently-named, differently-located file; `implementation-artifacts/` for pyforge-steward has no matching file at all). Per the rule, absence of the exact expected file → **System-Level Mode**.
+- Per the rule's own text: *"Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first."*
+- Per the rule, absence of the exact expected file → **System-Level Mode**.
 
 Both signals converge: **System-Level Mode.**
 
-**Prerequisite check (System-Level):** PRD present (`prd-pyforge-steward-2026-07-25/prd.md`, FR-1..31/NFR-1..7, plus two companion PRDs for later epics), ADR/architecture present (7 architecture spines found — see below), epics present (`epics.md`, 47 epics / 190 stories) for scope. All prerequisites satisfied — no halt.
+**Prerequisite check (System-Level):** PRD present (`prd-pyforge-steward-2026-07-25/prd.md`, FR-1..31/NFR-1..7, plus two companion PRDs for later epics), ADR/architecture present (7 architecture spines found — see below), epics present (`tickets.toml`, 47 epics / 190 stories) for scope. All prerequisites satisfied — no halt.
 
 **Run identity:** `run_scope = system-level`, `run_key = system` (per rule: a project has one system-level test design).
 
@@ -36,7 +36,7 @@ Both signals converge: **System-Level Mode.**
 
 - PRD: `prd-pyforge-steward-2026-07-25/prd.md` (full read, 477 lines)
 - Architecture: `architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md` (full read, AD-1..AD-9, CLI-package authoritative) + 6 companion spines' AD headers (`architecture-secure-live-dashboards-2026-08-09`, `architecture-jira-github-projects-sync-2026-08-09`, `architecture-unified-container-2026-08-09`, `architecture-pyforge-unifying-strategy-2026-08-24`, `architecture-python-foundry-cutover-2026-09-04`, `architecture-bmad-suite-lifecycle-2026-09-06`)
-- Epics: `epics.md` (2911 lines; all 47 epic headers + all 190 story headers scanned; several epics' full story text read in detail — Epic 9 in full, Epic 8/26/34/37/40-47 story titles)
+- Epics: `tickets.toml` (2911 lines; all 47 epic headers + all 190 story headers scanned; several epics' full story text read in detail — Epic 9 in full, Epic 8/26/34/37/40-47 story titles)
 - Live code: `src/shared/packages/pyforge-steward/src/pyforge/steward/*.py` (18-module inventory) and `tests/{unit,conformance,meta}/*.py` (67-file inventory, filenames read to ground existing-coverage claims)
 
 **Knowledge fragments loaded (System-Level required set):** `risk-governance.md`, `probability-impact.md`, `nfr-criteria.md`, `adr-quality-readiness-checklist.md` (headers/structure), `test-levels-framework.md` (referenced), `test-priorities-matrix.md` (P0-P3 criteria per step-04's own inline definitions), `test-quality.md` (referenced via tea-index.csv description).
@@ -75,4 +75,4 @@ Both signals converge: **System-Level Mode.**
 
 **Deliberate scope note (Not in Scope, both documents):** This system-level pass does **not** reproduce `test-architecture.md`'s mechanically-generated full story-ID-to-test-file matrix (190 rows) — that remains the separate `_bmad/scripts/bmad_tea_playwright.py` / `tea-playwright-check` gate's job. This document organizes by risk tier (P0-P3) per TEA's own template design, citing specific story IDs only where a risk's mitigation is scoped to that story (approximately 25-30 distinct story IDs named across both documents and the handoff, out of 190 total).
 
-**Completion report:** Mode used = System-Level. Outputs = the three files above. Key risks = 8 high-priority (R-1, R-3, R-6, R-9, R-10, R-13, R-14, R-16), none critical (score 9). Gate thresholds = P0 100% / P1 ≥95% / no OPEN score-9. Open assumptions = `epics.md`'s `sprint-status-ledger.yaml` "done" markers trusted as-read, not independently re-verified against live CI; the risk register reflects one read-through of 47 epic headers + 8 architecture spines' AD inventories, not a full per-story AC read (explicitly flagged as a "Risk to Plan" in the architecture document).
+**Completion report:** Mode used = System-Level. Outputs = the three files above. Key risks = 8 high-priority (R-1, R-3, R-6, R-9, R-10, R-13, R-14, R-16), none critical (score 9). Gate thresholds = P0 100% / P1 ≥95% / no OPEN score-9. Open assumptions = `tickets.toml`'s `sprint-status-ledger.yaml` "done" markers trusted as-read, not independently re-verified against live CI; the risk register reflects one read-through of 47 epic headers + 8 architecture spines' AD inventories, not a full per-story AC read (explicitly flagged as a "Risk to Plan" in the architecture document).

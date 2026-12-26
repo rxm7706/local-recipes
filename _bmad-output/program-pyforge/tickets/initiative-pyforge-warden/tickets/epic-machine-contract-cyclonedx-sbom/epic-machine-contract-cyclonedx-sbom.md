@@ -35,5 +35,4 @@ The CI pipeline / cf_atlas consumes an honest SBOM.
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).
 - Retrospective: epic-machine-contract-cyclonedx-sbom-retrospective.md

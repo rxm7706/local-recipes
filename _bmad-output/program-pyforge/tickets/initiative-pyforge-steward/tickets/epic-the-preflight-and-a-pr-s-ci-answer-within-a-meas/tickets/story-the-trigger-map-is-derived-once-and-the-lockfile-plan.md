@@ -17,7 +17,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -78,7 +77,7 @@ Standalone on 16 threads: `pyforge-steward-live-test` 194.0 s wall, 2,521 CPU-se
 
 The independent review read the diff against this spec and held one finding. The lockfile cache was keyed by the file's size and modification time, which serves a stale document for a same-size rewrite inside one clock tick; "never cache a lockfile across a change of its bytes" was not met. The cache is now keyed by a hash of the bytes, read on every ask. `test_estate_realize.py` passes, 31 tests.
 
-## Criteria from v6 epics.md (Story 117.14)
+## Criteria (Story 117.14)
 
 As the operator whose full preflight waits longest on steward's live-tree half,
 I want the trigger-map derivation computed once in a run and `pixi.lock` parsed by PyYAML's C loader, once per file state,
@@ -87,13 +86,12 @@ So that the half stops spending two thirds of its CPU on work it has already don
 **Type:** fix • **Effort:** S • **Deps:** 117.4 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the same reads, computed once)
 **Surface:** `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_realize.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`
-**Spec:** `planning-artifacts/specs/spec-117-14-the-trigger-map-is-derived-once-and-the-lockfile-is-read-by-the-c-loader.md`
 **Given** `d039bc7de3`, where `pyforge-steward-live-test` alone takes 194 s and 2,521 CPU-seconds on 16 workers: `test_station_tests_trigger_map.py` holds `real_derivation()` in a per-process cache, so each xdist worker that receives one of its tests computes the derivation again (1,324 s summed over the module), and `estate_realize._locked_version` parses the 3.95 MB `pixi.lock` with the pure-Python loader on every call (45.35 of 45.76 s in `test_operator_gate_skipped_without_yes`)
 **When** the module's tests share one xdist group, and the lockfile is read by `yaml.CSafeLoader` (the pure-Python loader where libyaml is absent) and kept per path, size and modification time
 **Then** the module computes its derivation once in a run, `test_estate_realize.py` takes under 10 s summed, and the half runs the same tests it ran before, by count
 **And** a test holds that the two loaders read `pixi.lock` to equal documents, and that an edited lockfile is read again
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8058, the archived Story 117.14's `**FR/AD:**` field: spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+The entry covers `STEWRD-REQ-48` (FR-49).

@@ -39,4 +39,3 @@ Minted 2026-10-18 with Epic 34, from the same Dream entry and rulings ("Full uni
 
 ## Notes
 
-- Converted from v6 `## Epic 35` (ledger key `epic-35`: done).

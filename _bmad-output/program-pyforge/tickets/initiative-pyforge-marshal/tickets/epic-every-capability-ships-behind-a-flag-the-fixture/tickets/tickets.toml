@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 74.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -27,7 +27,7 @@ v6_key = "74-2-dispatch-refuses-a-story-the-flag-gate-would-red-before-any-sessi
 [[entry]]
 id = 3
 type = "story"
-title = "bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides"
+title = "bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides"
 description = "the Architect, Builder and Test Architect mandates carried in the repository's `_bmad/custom/` overrides"
 verify = "the rendered context carries the mandate, so the session names the story's flag key and its two-state test"
 covers = []

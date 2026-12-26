@@ -24,7 +24,7 @@ reader, a preserve push that crashes on a missing purge list, no `live_tree` spl
 leave stations and the leaf itself unscanned. The epic mints spec-pyforge-core:CORE-CAP-12 (the leaf's public surface),
 spec-pyforge-core:CORE-CAP-13 (one root-of-record function) and spec-pyforge-core:CORE-CAP-14 (the package half), amends
 spec-pyforge-core:CORE-CAP-1 and spec-pyforge-core:CORE-CAP-5 to spec-pyforge-core:CORE-CAP-10 (memlog 2026-11-10, rendered by Story
-117.5), and fixes spec-pyforge-marshal:MARSHL-CAP-287 (the clause rendered by Story 114.1). **HARD boundaries:** `SPEC.md` is
+117.5), and fixes spec-pyforge-marshal:MARSHL-CAP-287 (the clause rendered by Story 114.1). **HARD boundaries:** the initiative ticket is
 never hand-edited (memlog entry, then the anchored script render, both self-validate passes logged as memlog events; the
 per-PR approval of 2026-11-10); no new primitive, exception class or kill switch (ruling 5 of the second addendum); no
 station's exception classes are re-parented (Story 117.6 pins them shrink-only); the forge slug table is a constant in
@@ -68,5 +68,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date, *The shared f
 
 ## Notes
 
-- Converted from v6 `## Epic 117` (ledger key `epic-117`: done).
 - Decision: 2026-12-19 (marshal Story 140.2, `tickets.py status` `undeclared_after` and `order_conflict`): this Epic waits on Epic 115, 118 in the initiative's `tickets.toml`, so the breakdown puts it after those Epics; the epic-level `after` lines record the waits that its Stories' `after` already named.

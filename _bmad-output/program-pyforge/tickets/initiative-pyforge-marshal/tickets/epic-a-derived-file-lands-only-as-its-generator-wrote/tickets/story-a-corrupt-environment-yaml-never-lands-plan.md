@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-a-shared-surface-diff-also-clears-its-own-full-s-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-single-story-dispatch-is-a-marshal-verb-not-a-se/tickets/story-the-cross-surface-gate-runs-each-touched-surface-plan.md
@@ -123,7 +122,7 @@ Type / Effort / Deps: fix / M / none.
   22.12 and 22.14, the cross-surface gate that runs each touched shared surface's own check. This story adds the rule
   for `environment.yaml` and `pixi.toml`. With it, MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3, Story 22.3:
   verification before any landing), under which Stories 83.9 and 83.15 apply their pre-verify ruff step, the pattern
-  the regeneration step follows. It fixes their realization, so it mints no CAP and changes no `SPEC.md`.
+  the regeneration step follows. It fixes their realization, so it mints no CAP and changes no the initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour (a
   derived file equals its generator's output), and a flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (a corrupt environment.yaml landed).
@@ -281,7 +280,7 @@ Status: done
 
 **Residual risk:** Hand-landed branches still bypass dispatch verification (`DW-marshal-91-1-1` remains steward's detector work).
 
-## Criteria from v6 epics.md (Story 91.1)
+## Criteria (Story 91.1)
 
 As the operator who found pixi's "Using local manifest" warning on the first line of `main`'s `environment.yaml` after six dispatch landings in one week,
 I want dispatch to regenerate `environment.yaml` from the exporter's stdout before it verifies, and to refuse a story whose file still differs,
@@ -290,7 +289,6 @@ So that a derived file only ever lands as `pixi project export conda-environment
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-170 (← spec-marshal-single-story-dispatch CAP-12; Stories 22.12 and 22.14's cross-surface rule table), with MARSHL-CAP-161 (← CAP-3; Story 22.3's verification, under which Stories 83.9 and 83.15 run their pre-verify step); AD-4, AD-6 • Dream 2026-10-10 (a corrupt environment.yaml landed) • operator ruling 2026-10-10 "yes mint both stories"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py` (`CROSS_SURFACE_RULES` :647-:651, `_path_touched_by_cross_surface_rule` :658-:667), `dispatch_verify.py` (the cross-surface run :974-:1000), `dispatch_supervisor/__main__.py` (`_run_and_journal_verification` :2386, beside the ruff step at :2402), a new pure `core/` module for the regeneration decision, `core/dispatch.py` (a `dispatch-environment-yaml` journal kind); their unit tests
-**Spec:** `planning-artifacts/specs/spec-91-1-a-corrupt-environment-yaml-never-lands.md`
 **Given** `909a725e16`, whose `environment.yaml` starts with `\x1b[33m WARN\x1b[0m Using local manifest …/.worktrees/dispatch-pyforge-warden-15.1/pixi.toml rather than …/pixi.toml from environment variable PIXI_PROJECT_MANIFEST` (pixi's stderr inside a `pixi run` shell in a worktree), so `yaml.safe_load` fails and `steward provision --verify` exits 1. It arrived with warden 15.1's landing `bab2162d73` (PR #2099, 27 green checks) from the idle checkpoint `795ff55c06`; the same line rode the landings of marshal 86.6 (`ce04ebb710`), herald 27.3 (`ec46b781a8`), steward 71.5 (`3445952b51`), 71.7 (`a5d20bf13d`) and 87.3 (`85e70dedf5`). No dispatch verify command reads the file, the repo's only CI sync lint runs in the `staged-recipes-linter` workflow, disabled since 2026-08-24, and the pre-push preflight skips `dispatch/*` branches
 **When** dispatch verifies a story whose diff against `origin/main` touches `environment.yaml` or `pixi.toml`
 **Then** before any verify command runs, marshal regenerates `environment.yaml` from the exporter's stdout alone, commits that one path on the dispatch branch when it changed and journals a `dispatch-environment-yaml` pair; a new `environment-yaml` cross-surface rule then runs `pixi run -e pyforge-guild steward provision --verify` and, if the file still differs (an export that failed, a commit that could not be made), refuses under `MRS-GATE-015` naming `environment.yaml` and `pixi project export conda-environment -e build 2>/dev/null > environment.yaml`

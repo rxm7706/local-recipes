@@ -6,9 +6,7 @@ created: '2026-08-30'
 status: done
 review_loop_iteration: 0
 baseline_revision: '82c9908e135b8c409275902e5acbe26daf86d442'
-context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/vizro-canvas-parity.md'
+context: []
 ---
 
 <intent-contract>
@@ -289,7 +287,7 @@ concern) -- not a step-03 research item, a resolved detail.
   `conda-forge-packaging-inventory-operations_ot_identity.py` to confirm every required
   (`req == "yes"`) column the writers/loaders touch is present in the fixture rows.
 
-## Criteria from v6 epics.md (Story 21.5)
+## Criteria (Story 21.5)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.2, S-22.3 • **Status:** done • **Optional:** yes
 **Given** shared fixture **When** `dashboard-dryrun` parity test runs **Then** Vizro matches

@@ -17,7 +17,6 @@ surface:
   - '.claude/skills/pyforge-mason/0.1.2/pyforge-mason/SKILL.md'
   - 'AGENTS.md'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
 warnings: []
 deferred: []
@@ -70,9 +69,9 @@ Ledger key: `46-3-the-mason-station-skill-documents-mason-self-check`.
 
 ## Review (2026-11-26)
 
-The skill was regenerated at 0.1.2 by `skf-update-skill` and re-exported; the provenance verifier reported no findings, and both `[MANUAL]` blocks carried over byte-identical. An independent agent then read SKILL.md against live `--help` and the source: no false command, flag, exit code or environment variable, the envelope's five keys and the report's eleven fields as stated, and no current `mason doctor`. Its findings and what was done: (1) `--json` and `--version` were missing; fixed by a note in the preserved `[MANUAL:additional-notes]` block. (2) `resolve.py`'s docstring for `MASON_FACTORY_ROOT` said Mason never reads it, but `cfe.build_native` does; corrected, line count kept. (3) The contract's island note said `--docker` on an island path is "recorded, not built"; in code it runs CFE's Docker build for `--config` with the island's environment, and the contract now says so. (4) Internal names `_DOCTOR_HELP`, `doctor_parser` and two comments renamed to self-check; `models.DoctorReport` and the module `doctor.py` keep their names (internal, and the report's fields do not change).
+The skill was regenerated at 0.1.2 by `skf-update-skill` and re-exported; the provenance verifier reported no findings, and both `[MANUAL]` blocks carried over byte-identical. An independent agent then read SKILL.md against live `--help` and the source: no false command, flag, exit code or environment variable, the envelope's five keys and the report's eleven fields as stated, and no current `mason doctor`.
 
-## Criteria from v6 epics.md (Story 46.3)
+## Criteria (Story 46.3)
 
 As an agent reading mason's compiled skill,
 I want the skill to name `pyforge mason self-check`,
@@ -81,7 +80,6 @@ So that an agent never runs a refused command.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (no text change); no AD moves
 **Flag:** none (a regenerated skill)
 **Surface:** `.claude/skills/pyforge-mason/active/pyforge-mason/SKILL.md`, `src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py`, `.claude/skills/pyforge-mason/0.1.2/pyforge-mason/SKILL.md`, `AGENTS.md`
-**Spec:** `planning-artifacts/specs/spec-46-3-the-mason-station-skill-documents-mason-self-check.md`
 **Given** the compiled skill still documents `pyforge mason doctor`
 **When** `skf-update-skill` regenerates it and `skf-export-skill` re-exports it
 **Then** the skill names `pyforge mason self-check` and no `mason doctor`

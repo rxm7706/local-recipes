@@ -23,7 +23,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Consume `pyforge.core.hooks` (`HookSpec`, `HookPlugin`, `PluginRegistry`, `publish_verdict`). Canonical entry-point group is `pyforge.core.hooks` only. Default engine name is `rattler-build`. Native `recipe.build` goes through plugin `around` whose default `next` is existing `cfe.build_native`. Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-mason` only.
+**Always:** Consume `pyforge.core.hooks` (`HookSpec`, `HookPlugin`, `PluginRegistry`, `publish_verdict`). Canonical entry-point group is `pyforge.core.hooks` only. Default engine name is `rattler-build`. Native `recipe.build` goes through plugin `around` whose default `next` is existing `cfe.build_native`.
 
 **Block If:** Implementing the hook would require editing `.claude/skills/conda-forge-expert/` or CFE scripts (`native-build.sh`, `build-locally.py`).
 
@@ -122,7 +122,7 @@ Verification: focused 202 passed; full mason `-m "not slow"` 1553 passed, 3 dese
 
 Residual: selecting `conda-build` is registry-only this story; `recipe.build` always uses the default plugin. A real conda-build backend is later work.
 
-## Criteria from v6 epics.md (Story 10.1)
+## Criteria (Story 10.1)
 
 As a mason operator,
 I want rattler-build and conda-build as plugins on the shared contract,

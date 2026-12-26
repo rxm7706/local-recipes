@@ -37,4 +37,3 @@ Invert the read surface: 28 fixed questions become declared metrics + pages + on
 
 ## Notes
 
-- Converted from v6 `## Epic 5` (ledger key `epic-5`: done).

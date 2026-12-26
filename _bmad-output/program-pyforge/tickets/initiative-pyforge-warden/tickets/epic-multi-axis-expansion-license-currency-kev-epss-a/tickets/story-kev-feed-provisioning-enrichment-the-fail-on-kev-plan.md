@@ -10,7 +10,7 @@ context: []
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript 5e5ffa32-3b61-4044-aead-0305c30c98ff.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript 5e5ffa32-3b61-4044-aead-0305c30c98ff.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -35,7 +35,7 @@ warnings: [oversized]
 **Never:**
 - Never widen `report-schema.json`/`models.py` — Story 6.1 already froze `Finding.kev`/`kev_date`/`epss`, `ComplianceReport.kev_data`/`epss_data`, and `FeedProvenance`; this story populates them, it does not add fields.
 - Never build a bespoke online fetcher inside the `pyforge.warden` package or call it from `scan`/`OsvEngine` — the fetch lives in a dev/ops-only script outside the installed package (mirrors `scripts/generate_conda_pypi_map.py`).
-- Never add a `--fail-on-kev`/`--no-fail-on-kev` CLI flag — config-only (`fail-on-kev` TOML key), per epics.md:500's retired-flag-family note.
+- Never add a `--fail-on-kev`/`--no-fail-on-kev` CLI flag — config-only (`fail-on-kev` TOML key), per tickets.toml:500's retired-flag-family note.
 - Never touch `verdict.py` (sole status→exit-code owner; unaffected — it already handles `POLICY_VIOLATION`) or Epic 5/`waiver.py` (out of scope).
 
 ## I/O & Edge-Case Matrix
@@ -107,19 +107,20 @@ warnings: [oversized]
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `7a04a8f56b` (2026-08-21, "mason: promote Story 6.4 spec to tracked, mark 6-4 + epic-6 done in the sprint ledger"); also `f04553bced` (2026-08-21, "mason: record WARDEN-CAP-4's re-scope gate decision -- adjust (Story 6.4)"); also `4a65026bb0` (2026-08-07, "herald: Story 6.4 — Evidence Link Validation Protocol"). Ledger row `6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-cfe-rebuild-pilot-slice-parallel-run-and-the/tickets/story-the-re-scope-gate-measured-cost-recorded-decisio-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `7a04a8f56b` (2026-08-21, "mason: promote
+Story 6.4 spec to tracked, mark 6-4 + epic-6 done in the sprint ledger"); also `f04553bced` (2026-08-21, "mason:
+record WARDEN-CAP-4's re-scope gate decision -- adjust (Story 6.4)"); also `4a65026bb0` (2026-08-07, "herald: Story
+6.4 — Evidence Link Validation Protocol"). Ledger row `6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate:
+done`. **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git
+only — see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `draft` → `done` (ledger row `6-4-kev-feed-provisioning-enrichment-the-fail-on-kev-gate: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.4)
+## Criteria (Story 6.4)
 
 As a **security engineer**,
 I want the gate to block known-exploited vulnerabilities with honest feed semantics,
@@ -131,8 +132,8 @@ So that a KEV listing can never be silently missed (FR36).
 
 **Given** an absent or stale KEV snapshot **while a KEV-blocking policy is in effect**, **When** the scan runs, **Then** the verdict is **`indeterminate` with a KEV-provenance driver** — the gate never silently no-ops (the review-T1 fix). **And** with **no** KEV policy in effect, null slots gate on CVSS as before. **And** the report's per-feed KEV provenance (`{source, snapshot_at, max_age_ok}`) makes `kev: null` (feed absent) distinguishable from "assessed, not KEV-listed". **And** feed fetch is offline-default / opt-in-online / never silent (NFR-S2).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-36` (FR-36). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-36` (FR-36).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`. Restored: `WARDEN-CAP-4` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-36`, whose line's arrow names `WARDEN-CAP-4`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6; `WARDEN-CAP-11` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-36`, whose line's arrow names `WARDEN-CAP-11`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 6.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-4` and `WARDEN-CAP-11`.

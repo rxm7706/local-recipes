@@ -11,4 +11,3 @@ A secret table widened by shape matches look-alikes: a 64-character mixed-case t
 
 **How to apply:** Add each false positive found in the tree as a negative test case.
 
-**Source:** archive/.claude/memory/feedback/traps-met-guarding-the-gitops-branch-before-any-cloud-run-20.md item (2), archive/.claude/memory/feedback/traps-met-making-the-guild-image-s-secret-scans-pass-and-run.md item (2)

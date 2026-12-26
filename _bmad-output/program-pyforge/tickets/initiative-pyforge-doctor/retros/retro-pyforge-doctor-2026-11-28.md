@@ -8,13 +8,13 @@ updated: '2026-11-28'
 verdict: accepted-with-open-items   # rejected at the headless run; amended by the close-out addendum below once its blocking items cleared
 criteria: declared
 headless: true
-scope: 'Epic 74, Stories 74.1 and 74.2 (done at retro time), built inside the one-PR herald currency effort of 2026-11-28 (branch herald-currency-2026-11-28, base main 34cec70dd2), beside herald Epic 67, steward Epic 152, scribe Epic 40 and marshal Epics 132 and 133. Read on the close-out working tree: the ledger, SPEC.md markers and story statuses are flipped there but not yet committed. Written as the reconciler half of chain currency: the doctor code is newer than the previous doctor retro (2026-10-26).'
+scope: 'Epic 74, Stories 74.1 and 74.2 (done at retro time), built inside the one-PR herald currency effort of 2026-11-28 (branch herald-currency-2026-11-28, base main 34cec70dd2), beside herald Epic 67, steward Epic 152, scribe Epic 40 and marshal Epics 132 and 133. Read on the close-out working tree: the ledger, the initiative ticket markers and story statuses are flipped there but not yet committed. Written as the reconciler half of chain currency: the doctor code is newer than the previous doctor retro (2026-10-26).'
 evidence:
   - 'git log 34cec70dd2..HEAD (14 commits, 0 merges); doctor code in 7f7282a814 (Wave 3: 74.1, 74.2), dae92ea079 (integration after wave 3) and 34c1da6b84 (review fixes); the chain in 3f188dc7c1 (Dream) and 26c3f14f22 (CAP-101 minted, CAP-84 amended, Epic 74); the CFE retro in 49cd2fd582'
   - '.claude/skills/bmad-retrospective/scripts/git_evidence.py --range 34cec70dd2..HEAD --stories 74.1,74.2 (14 commits, 1363 files on the branch, 70 doctor-named files; subjects name 74.1 in 7f7282a814 and 49cd2fd582, 74.2 in 7f7282a814 only)'
   - 'spec-74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture.md and spec-74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire.md (intent, ACs, I/O matrices, Spec Change Logs)'
   - 'initiative-pyforge-doctor.md CAP-101 and CAP-84 (amended 2026-11-28), the CAP-101 Constraint and Assumption; .memlog.md lines 1058-1098'
-  - 'epics.md § Epic 74; sprint-status-ledger.yaml rows 215, 216, 368, 369; docs/dreams/pyforge-doctor.md, the 2026-11-28 entry (line 932)'
+  - 'tickets.toml § Epic 74; sprint-status-ledger.yaml rows 215, 216, 368, 369; docs/dreams/pyforge-doctor.md, the 2026-11-28 entry (line 932)'
   - 'commit message of 34c1da6b84 (the six-reviewer independent adversarial review and its fixes); the reviewers'' own reports are not in the repository'
   - 'retro-time runs on the close-out working tree: deck-currency source exit 0 (OK row); deck-currency unit + generator-trust meta tests 37 passed; pyforge-doctor-test exit 0 (2807 passed); pyforge-doctor-live-test exit 1 (1 failed, 1540 passed); docs-currency-check exit 2 (three docs-currency-generated-stale FAILs); a scratch-repo probe of git 2.53.0 and core.fsmonitor'
 ---
@@ -25,7 +25,7 @@ evidence:
 
 ## Epic summary
 
-**Epic.** Epic 74, *Doctor judges whether herald's outputs are current* (`epics.md` § Epic 74), two stories. Herald's
+**Epic.** Epic 74, *Doctor judges whether herald's outputs are current* (`tickets.toml` § Epic 74), two stories. Herald's
 Dream entry of 2026-11-28 makes herald's decks, posters and docs pages state the present and stay current. Doctor's
 entry of the same date (`docs/dreams/pyforge-doctor.md`, line 932) binds Doctor to judge them (Charter §5: the hand
 that builds is never the gate that judges). Story 74.1 builds DOCTOR-CAP-101, the `deck-currency` source and its
@@ -34,12 +34,12 @@ row are held by `docs-currency`, and the live-proof catalogue loses its two Desi
 
 **Diff range.** `34cec70dd2..HEAD` on `herald-currency-2026-11-28` (base: `Merge pyforge-steward/117-46 into main`,
 equal to the branch's merge-base with `origin/main`). The close-out is not committed at retro time: the ledger flips,
-both story specs' `status: done`, the SPEC.md marker render and its two memlog lines (1097, 1098).
+both story specs' `status: done`, the the initiative ticket marker render and its two memlog lines (1097, 1098).
 
 **Stories completed.** 74.1 and 74.2 read `done` in their story specs and in the working-tree ledger. HEAD's ledger
 still reads `backlog` for both. `pending_stories`: none (`detect-epic --epic 74`, `story_count: 2`).
 
-**Evidence inventory.** Available: both story specs with their change logs; SPEC.md and the memlog; `epics.md`; the
+**Evidence inventory.** Available: both story specs with their change logs; the initiative ticket and the memlog; `tickets.toml`; the
 ledger; the Dream entry; the commit list and diff; the review-fix commit message; the retro-time runs listed in the
 frontmatter. Missing: the six reviewers' own reports (only 34c1da6b84's summary, the 74.2 Spec Change Log and memlog
 lines 1095-1096 record what they found for Doctor); no dispatch journal (the stories were hand-built in waves, not
@@ -140,7 +140,7 @@ dispatched); no session logs. Process analysis is limited to what the commits, c
 - **`pyforge-doctor-live-test` exits 1.** The failing test is
   `tests/meta/test_epics_status_tracks_the_ledger.py::test_live_tree_every_doctor_epics_status_matches_the_ledger`
   (Story 41.2). Its message: "Story 74.1: epics Status 'backlog' != ledger 'done'", and the same for 74.2. The
-  close-out promoted the ledger, but `epics.md`'s two `**Status:**` lines still read `backlog`. HEAD is consistent:
+  close-out promoted the ledger, but `tickets.toml`'s two `**Status:**` lines still read `backlog`. HEAD is consistent:
   both read `backlog` there. Disposition: fix now (action item 2).
 
 ### Process lessons
@@ -153,7 +153,7 @@ dispatched); no session logs. Process analysis is limited to what the commits, c
   after the recorded green run: Wave 4's narration, and the review follow-up's own workflow edit. The authored-page
   check is also blind to sources moved but not yet committed (above). Re-run `docs-currency-check` on the final
   committed tree of every round, the follow-up included.
-- **A close-out has two halves.** `sprint-ledger-sync` moves the ledger and nothing moves `epics.md`'s `**Status:**`
+- **A close-out has two halves.** `sprint-ledger-sync` moves the ledger and nothing moves `tickets.toml`'s `**Status:**`
   lines. The live-tree test from Story 41.2 catches the mismatch, but only when the live half runs after the flip.
 - **Waves leave thin attribution.** Commit subjects name 74.1 and 74.2 only in 7f7282a814 and 49cd2fd582. Doctor's
   later edits ride integration and review-fix commits (dae92ea079, 34c1da6b84) whose subjects name no Doctor story,
@@ -213,7 +213,7 @@ Headless run: no transition was written.
    `docs-currency-check` and `detectors-ci` exit 0, reading the exit codes. Name the regenerated pages in a memlog
    Surface-reconcile line on each Spec `spec-surface-check` names, and stamp each one scoped (AGENTS.md § Pre-PR
    item 5).
-2. **Flip `epics.md` Story 74.1 and Story 74.2 `**Status:**` lines from `backlog` to `done`** (fix now, blocking).
+2. **Flip `tickets.toml` Story 74.1 and Story 74.2 `**Status:**` lines from `backlog` to `done`** (fix now, blocking).
    Owner: Doctor, in the close-out. Then confirm `pyforge-doctor-live-test` exits 0.
 3. **Move `epic-74-retrospective` from `optional` to `done`** through the Tier-3 feed, then
    `pixi run -e pyforge-guild sprint-ledger-sync -- --project doctor`, then `story-status-check`. Owner: Doctor, in
@@ -244,7 +244,7 @@ and the success text of DOCTOR-CAP-101 and DOCTOR-CAP-84 as amended.
   catalogue rows gone, the guard's mutation).
 - Not met: 74.2 AC1 and 74.1 AC10, because `docs-currency-check` exits 2 with three generated-stale FAILs. One of them,
   `github-workflows.md`, is stale against committed inputs. Also not met: 74.2 AC6, because `pyforge-doctor-live-test`
-  exits 1 on the `epics.md` Status mismatch.
+  exits 1 on the `tickets.toml` Status mismatch.
 
 Both reds are close-out bookkeeping, not defects in the capability's code, and action items 1 and 2 clear them. Once
 `docs-currency-check` and `pyforge-doctor-live-test` exit 0 on the close-out tree, the evidence supports
@@ -264,7 +264,7 @@ retrospective (it resumes from this file) or an operator decision moves it.
 - The epic was selected by invocation (`-H epic 74`, project `pyforge-doctor`). `detect-epic --epic 74` ran read-only
   against the tracked `sprint-status-ledger.yaml`; the Tier-3 feed is a symlink into the primary checkout and was not
   used. Result: `story_count: 2`, `pending_stories: []`, `retro_status: optional`.
-- The evidence is the close-out working tree, uncommitted at retro time (ledger flips, story statuses, the SPEC.md
+- The evidence is the close-out working tree, uncommitted at retro time (ledger flips, story statuses, the the initiative ticket
   render, memlog 1097-1098), alongside other stations' in-flight edits. HEAD-only claims are marked as such above.
 - The reviewers' reports are not in the repository. Their Doctor findings are taken from 34c1da6b84's message, the
   74.2 Spec Change Log and memlog 1095-1096. `bmad-review` was not re-run over the epic's diff. The diff-scope pass was

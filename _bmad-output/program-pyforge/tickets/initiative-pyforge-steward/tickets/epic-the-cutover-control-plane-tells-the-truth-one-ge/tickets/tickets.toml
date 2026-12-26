@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 121.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -11,7 +11,7 @@ after = ["120.1", "120.2"]
 hitl = false
 risk = "low"
 v6_key = "121-1-a-generator-derives-the-capability-ledger-from-the-live-specs"
-notes = ["waited on 124.4 (archived Deps, archive-v6/epics.md:9375); kept as a note by ruling (eg)"]
+notes = []
 [[entry]]
 id = 2
 type = "story"
@@ -23,7 +23,7 @@ after = ["121.1", "121.6"]
 hitl = false
 risk = "low"
 v6_key = "121-2-steward-cutover-plans-the-ledger-and-no-longer-copies-trees"
-notes = ["waited on 124.4 (archived Deps, archive-v6/epics.md:9391); kept as a note by ruling (eg)"]
+notes = []
 [[entry]]
 id = 3
 type = "story"
@@ -83,4 +83,4 @@ after = ["120.3", "120.5", "121.1", "121.2", "121.3", "121.6"]
 hitl = false
 risk = "low"
 v6_key = "121-7-the-capability-ledger-is-regenerated-from-the-swept-specs-and-holds"
-notes = ["waited on 122.1 (archived Deps, archive-v6/epics.md:9472); kept as a note by ruling (eg)", "waited on 124.5 (archived Deps, archive-v6/epics.md:9472); kept as a note by ruling (eg)"]
+notes = []

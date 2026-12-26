@@ -10,7 +10,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-requirement-arrow-resolves-to-a-defined-ca/tickets/story-fr-without-cap-resolves-every-arrow-against-a-de-plan.md
   - docs/dreams/pyforge-doctor.md
@@ -115,7 +114,7 @@ its text; the ratchet has to be enforced, not left to review. This is the EGM au
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, appended with
   `_bmad/scripts/memlog.py`, amends DOCTOR-CAP-92's success for the DOC-CL-1 re-derive: `fr-without-cap` enforces the
   ratchet against the merge-base, and a grown key passes only through the script's forced record. The DOC-M-D1 event
-  is already on that memlog (line 882). `SPEC.md` is not hand-edited.
+  is already on that memlog (line 882). the initiative ticket is not hand-edited.
 - **AC11 — Surface reconciled.** Each governed path this story changes is named in a reconcile event on every Spec
   `spec-surface-check` names for it (`spec-pyforge-doctor`; `spec-pyforge-core`, which co-governs station `src/`;
   `spec-one-chain-per-station` for the standard), then stamped scoped, one `--spec` each, from a clean tree after
@@ -132,7 +131,7 @@ its text; the ratchet has to be enforced, not left to review. This is the EGM au
 **Never:**
 - Never admit a grown key because an `owners` row names a story: `owners` is edited by hand.
 - Never fetch: a stale remote-tracking ref can only hide growth already on `main`, and the no-base case warns.
-- Never hand-edit `SPEC.md`; never stamp a Spec this story's diff does not touch.
+- Never hand-edit the initiative ticket; never stamp a Spec this story's diff does not touch.
 
 **Residual risk:**
 - A hand edit that adds a key and forges the script's record for it passes the detector. The record makes the act
@@ -156,7 +155,7 @@ its text; the ratchet has to be enforced, not left to review. This is the EGM au
 ## Binding
 
 - Parent capability: `spec-pyforge-doctor` DOCTOR-CAP-92 (Story 50.1, `fr-without-cap` and its baseline). No CAP is minted,
-  and `SPEC.md` changes only through the DOC-CL-1 re-derive.
+  and the initiative ticket changes only through the DOC-CL-1 re-derive.
 
 Parent: spec-pyforge-doctor DOCTOR-CAP-92
 
@@ -360,18 +359,17 @@ reconcile on the `spec-pyforge-doctor` memlog; `pixi.toml`'s other governors are
     `tests/scripts/` has no `[tool.ruff]` and no CI lane lints it: ruff's defaults report 188 findings across the
     directory and would reformat 75 files there. Treat that as a separate effort, not this follow-up's.
 
-## Criteria from v6 epics.md (Story 50.2)
+## Criteria (Story 50.2)
 
 As the Guild, whose `fr-without-cap` ratchet promises a baseline that only shrinks,
 I want `fr-without-cap` to fail a `projects` id or `findings` key added to `docs/governance/fr-baseline.json` since the merge-base with `main` unless `scripts/fr_baseline.py` recorded it under a reviewed `--force`, and `--project` to refuse growth as `--snapshot-findings` already does,
 So that a hand edit can no longer turn a new FAIL into an `fr-baselined` row.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-92; a fix, no new CAP • AD-1 (library, not subprocess), AD-5 (the base read through `cli_bridge.run_git`) • EGM audit 2026-11-01 finding DOC-M-D1 (cluster DOC-CL-3; marshal Story 113.7; residue `planning-artifacts/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01 (every recommendation accepted)
+**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-92; a fix, no new CAP • AD-1 (library, not subprocess), AD-5 (the base read through `cli_bridge.run_git`) • EGM audit 2026-11-01 finding DOC-M-D1 (cluster DOC-CL-3; marshal Story 113.7; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/research/egm-audit-2026-11-01.md`) • Dream 2026-11-01 (the EGM fleet audit) • operator ruling 2026-11-01 (every recommendation accepted)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py` (the fr-without-cap baseline read against the merge-base), `scripts/fr_baseline.py` (the project re-snapshot refuses growth without force), `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fr_arrows.py`, `docs/governance/fr-baseline.json`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md` (section 12 names the guard)
-**Spec:** `planning-artifacts/specs/spec-50-2-fr-baseline-json-grows-only-through-its-script.md`
 **Given** `03a7aff5d9`, where `fr-without-cap` trusts every `projects` id and `findings` key it reads in `docs/governance/fr-baseline.json` and never compares the file with a base, and only `scripts/fr_baseline.py --snapshot-findings` refuses growth (`scripts/fr_baseline.py:120-129`) while `--project` writes whatever it re-snapshots, so a hand-added key turns a new FAIL into an `fr-baselined` OK row (the class that laundered a baseline in PR #1605)
 **When** `fr-without-cap` runs on a tree whose `fr-baseline.json` differs from its copy at the merge-base of `HEAD` and `refs/remotes/origin/main`, read through `cli_bridge.run_git`
 **Then** each `projects` id or `findings` key present at `HEAD` and absent at the base is one `fr-baseline-grown` FAIL naming the key, unless `scripts/fr_baseline.py` recorded it in the file under `--force` (a reviewed `--snapshot-findings`, or a `--project` fold re-snapshot), and never because an `owners` row names a story (`owners` is edited by hand); no resolvable base is one `fr-baseline-base-unread` WARN naming the cause, never a FAIL; a removed key is never a finding; `scripts/fr_baseline.py --project` prints each id it would add and refuses growth without `--force`, as `--snapshot-findings` does
-**And** fixture tests in `test_sources_one_chain_fr_arrows.py` show a hand-added key FAILs, a forced key passes, a removed key passes and no base gives the WARN; each of these fails a named test (mutation): the base comparison removed, the force record ignored, the no-base WARN turned FAIL, `--project` growth admitted without `--force`; check-code count assertions follow the two new codes; CHAIN-STANDARD § 12 names the guard; the sole-subprocess meta-test still names `cli_bridge` alone; `doctor check` stays inside its five-second CPU budget; `fr-without-cap` is green on the live tree; a decision line on the station Spec's memlog amends the capability's success for the re-derive (the ratchet is enforced against the merge-base), and `SPEC.md` is not hand-edited
+**And** fixture tests in `test_sources_one_chain_fr_arrows.py` show a hand-added key FAILs, a forced key passes, a removed key passes and no base gives the WARN; each of these fails a named test (mutation): the base comparison removed, the force record ignored, the no-base WARN turned FAIL, `--project` growth admitted without `--force`; check-code count assertions follow the two new codes; CHAIN-STANDARD § 12 names the guard; the sole-subprocess meta-test still names `cli_bridge` alone; `doctor check` stays inside its five-second CPU budget; `fr-without-cap` is green on the live tree; a decision line on the station Spec's memlog amends the capability's success for the re-derive (the ratchet is enforced against the merge-base), and the initiative ticket is not hand-edited
 **Status:** done

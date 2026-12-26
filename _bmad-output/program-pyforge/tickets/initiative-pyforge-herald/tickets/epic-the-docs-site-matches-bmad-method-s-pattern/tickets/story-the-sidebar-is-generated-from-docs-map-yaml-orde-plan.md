@@ -59,7 +59,6 @@ Ledger key: `27-3-the-sidebar-is-generated-from-docs-map-yaml-order`.
 Ledger status at mint: `backlog`.
 Deps: S-27.1 (the site whose sidebar this replaces).
 Kinship: doctor Story 30.2 owns `docs/map.yaml` and its schema.
-Minted 2026-09-27 from `epics.md` so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -95,7 +94,7 @@ Minted 2026-09-27 from `epics.md` so `marshal factory dispatch` can resolve this
 - `pixi run -e site docs-site-build` — expected: exit 0; the built sidebar's order equals `docs/map.yaml`'s.
 - `pixi run -e pyforge-guild docs-currency-check` and `pixi run -e pyforge-guild docs-map-hygiene-check` — expected: no new finding.
 
-## Criteria from v6 epics.md (Story 27.3)
+## Criteria (Story 27.3)
 
 As a docs author,
 I want the site's sidebar to follow `docs/map.yaml`'s page order, generated at build time,
@@ -109,6 +108,6 @@ So that the shelf keeps one registry, doctor's map, and reordering a page takes 
 **And** `docs-currency-check` and `docs-map-hygiene-check` report no new finding; `test_docs_site_sidebar.py` passes in `pyforge-herald-test`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-31` (FR-8.3). Restored on the evidence of `archive-v6/epics.md` line 1050, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.3; D1); AD-21 • Kinship: doctor 30.2 owns `docs/map.yaml` and its schema; this story only reads it
+The entry covers `HERALD-REQ-31` (FR-8.3).

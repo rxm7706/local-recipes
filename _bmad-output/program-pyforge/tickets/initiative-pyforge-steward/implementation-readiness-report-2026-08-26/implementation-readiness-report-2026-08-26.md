@@ -44,7 +44,7 @@ Architecture: canopy **canopy:AD-22**. No UX artifact required (no new Lane 2 ch
 
 ## First dispatch
 
-`bmad-build` + `spec-34-1-read-only-live-attach.md`.
+`bmad-agent-dev` + `spec-34-1-read-only-live-attach.md`.
 `BMAD_ACTIVE_PROJECT=pyforge-steward`. Physical paths only.
 
 Do not re-dispatch steward 18–33.

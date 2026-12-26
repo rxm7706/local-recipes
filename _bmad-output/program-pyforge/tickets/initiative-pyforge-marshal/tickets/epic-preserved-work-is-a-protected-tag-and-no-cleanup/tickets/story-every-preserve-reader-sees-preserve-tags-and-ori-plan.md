@@ -120,7 +120,7 @@ Verification: `pyforge-marshal-test` exit 0; `pyforge-deps-test` exit 0; `lint-t
 
 Residual risk: tarball-shaped preserve debt deferred; origin-only preserve tag without any local tag and no matching branch is a narrow recovery edge case until promotion stories land.
 
-## Criteria from v6 epics.md (Story 87.9)
+## Criteria (Story 87.9)
 
 As the operator whose detectors read three `origin`-only preserves as missing and whose status discarded unmatched unpushed refs,
 I want every preserve reader to count a preserve tag or an `origin`-only ref as present, and status to report preserve debt,
@@ -129,12 +129,11 @@ So that a preserve is found wherever it lives and a debt is never reported clean
 **Type:** feature • **Effort:** S • **Deps:** S-87.3 • **FR/AD:** FR-62, FR-176, FR-189, FR-234; AD-48 (as amended) •
 **Flag:** exempt, `detector-or-gate` (the readers and status's durability dimension project the unpushed-work detector, AD-48; a gated reader reports a silent clean)
 **Surface:** `scripts/missing_preserve_check.py`, `scripts/bmad_loop_baseline_drift_check.py`, `scripts/fleet_picture.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `core/status.py`, `core/findings.py`; tests
-**Spec:** `planning-artifacts/specs/spec-87-9-every-preserve-reader-sees-preserve-tags-and-origin.md`
 **Given** an intent-gap halt whose `preserve_ref` names a `preserve/` tag, or an `attempt-preserve/*` branch that exists only on `origin` (read by `ls-remote`)
 **When** `missing-preserve-check` runs
 **Then** there is no finding, and a ref that exists nowhere is still a finding
 **And** baseline drift and `fleet_picture` name a `preserve/…/bmad-loop-…` tag as the recovery source; `marshal status` reports an unmatched unpushed ref fleet-wide and a row's preserve debt under registered codes, never clean
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-234` (FR-234), `MARSHL-REQ-26` (FR-176), `MARSHL-REQ-39` (FR-189) and `MARSHL-REQ-68` (FR-62). Restored: `MARSHL-REQ-234` from `archive-v6/epics.md` line 9540 (Story 87.9's `**FR/AD:**` line: `FR-234`); `MARSHL-REQ-26` from `archive-v6/epics.md` line 9540 (Story 87.9's `**FR/AD:**` line: `FR-176`); `MARSHL-REQ-39` from `archive-v6/epics.md` line 9540 (Story 87.9's `**FR/AD:**` line: `FR-189`); `MARSHL-REQ-68` from `archive-v6/epics.md` line 9540 (Story 87.9's `**FR/AD:**` line: `FR-62`).
+The entry covers `MARSHL-REQ-234` (FR-234), `MARSHL-REQ-26` (FR-176), `MARSHL-REQ-39` (FR-189) and `MARSHL-REQ-68` (FR-62).

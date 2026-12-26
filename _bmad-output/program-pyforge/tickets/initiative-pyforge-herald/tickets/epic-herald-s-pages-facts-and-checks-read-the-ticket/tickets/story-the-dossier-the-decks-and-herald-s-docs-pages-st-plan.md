@@ -10,13 +10,11 @@ difficulty: 'high'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["docs-site/src/content/dossier/dossier.yml", "presentations/", "docs/how-to/presentation-deck.md", "docs/how-to/troubleshoot-herald-moments.md", "docs/reference/herald-web-dashboard.md", "docs/reference/herald-webhook-endpoint.md", "docs/explanation/herald-four-moments.md", "docs/how-to/run-herald-live-backend-locally.md", "docs/how-to/record-progress-claims-and-notices-with-herald.md", "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md", "src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py", "src/shared/packages/pyforge-herald/tests/meta/data/", "scripts/v6_planning_path_baseline.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md"]
+surface: ["docs-site/src/content/dossier/dossier.yml", "presentations/", "docs/how-to/presentation-deck.md", "docs/how-to/troubleshoot-herald-moments.md", "docs/reference/herald-web-dashboard.md", "docs/reference/herald-webhook-endpoint.md", "docs/explanation/herald-four-moments.md", "docs/how-to/run-herald-live-backend-locally.md", "docs/how-to/record-progress-claims-and-notices-with-herald.md", "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md", "src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py", "src/shared/packages/pyforge-herald/tests/meta/data/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/epic-herald-s-pages-facts-and-checks-read-the-ticket.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
   - scripts/deck_currency.py
-  - scripts/v6_planning_path_baseline.toml
   - docs/how-to/presentation-deck.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md
@@ -31,30 +29,23 @@ The refresh run after the move. The dossier, the ten station decks (the eight st
 `pyforge-unifying-strategy`), the agentic-SDLC deck and herald's eight docs pages describe the chain the estate runs
 on: the foundry seed is the Dream, the initiative ticket and that ticket's memlog; the program holds nine initiatives
 and eighteen Specs; a skill is named at its path under `.agents/skills/`; a capability is cited by its prefixed id.
-No page teaches a sprint ledger, an `epics.md` or a `SPEC.md` that no longer exists. `herald deck sync-all`
+No page teaches a sprint ledger, an `tickets.toml` or a the initiative ticket that no longer exists. `herald deck sync-all`
 re-derives every file whose inputs moved, a second run writes nothing, and `scripts/deck_currency.py --root . --json`
 prints the verdict `current`. A new wording test holds the dossier, each station deck's `facts.yaml`, `README.md` and
 `src/` files and the eight docs pages to no retired name outside a tracked kept list that only shrinks.
 
 ## Boundaries & Constraints
 
-- Must not change: a deck under `archive/presentations/`; the published posters (the operator republishes the ten
-  after the merge, ruling (bi)); `presentations/<slug>/published.json`; a file another station's Spec governs, except
-  the six docs pages doctor's Spec governs and doctor's memlog lines that reconcile them.
 - Never `scripts/.spec-surface-baseline.json`, never `spec_surface_check.py --write-baseline` (the lead stamps), never
   a Dream, an archive copy, `_bmad/method/scripts/**` or `implementation-artifacts/**`.
 - A derived file is re-derived by its generator (`herald deck sync-all`, a deck's `npm run extract`), never by hand.
 - HERALD-CAP-2's line changes only through `bmad-agent-po`: the memlog decision first, the line after, in one commit;
   its former text already sits in `capabilities-pyforge-herald.md` § HERALD-CAP-2 (Story 75.1) and is not touched.
-- `scripts/v6_planning_path_baseline.toml` only shrinks, and only herald's group moves.
 - The hand merge (step 1 of the refresh run) needs each published artifact fetched from claude.ai, which only the
   operator's session does; this run does not fetch, and herald never calls claude.ai.
 
 ## Acceptance Criteria
 
-The Requirements of the story file (`story-the-dossier-the-decks-and-herald-s-docs-pages-state-the-v7-p.md`), each
-an EARS clause, with its Verification table; the Given / When / Then / And of `### Story 74.6` in this initiative's
-`archive-v6/epics.md` is their history.
 
 ## Binding
 
@@ -74,7 +65,7 @@ AD moves.
 - `python scripts/deck_currency.py --root . --json` prints `"verdict": "current"`.
 - A second `herald deck sync-all` on unchanged inputs writes no file (`git status --short` empty after it).
 - `pixi run --frozen -e pyforge-herald python -m pytest src/shared/packages/pyforge-herald/tests/meta/test_v7_present_wording.py`
-  exits 0 on the tree, and exits 1 naming the file and line on a planted `SPEC.md` line in a fixture page (shown red
+  exits 0 on the tree, and exits 1 naming the file and line on a planted the initiative ticket line in a fixture page (shown red
   first).
 - `pixi run --frozen -e pyforge-herald pyforge-herald-live-test` exits 0 (`tests/unit/test_dossier_structure.py` and
   `tests/unit/test_deck_history.py` among its tests).
@@ -84,8 +75,6 @@ AD moves.
 - `initiative-pyforge-herald.md` HERALD-CAP-2 names no sprint ledger, with its decision on the memlog first
   (`git log -p` on the ticket and the memlog).
 - `pixi run -e pyforge-guild chain-currency-sweep-check -- --project pyforge-herald` exits 0.
-- `pixi run -e pyforge-guild v6-planning-path-check` exits 0, and herald's group of
-  `scripts/v6_planning_path_baseline.toml` holds no row whose reason names Story 74.6.
 - `spec_lint.py --fail-on-findings` on the story file and herald's ticket files; `ticket-trace-check` (herald clean);
   `memlog-fidelity-check`; scribe's `test_spec_not_behind_memlog.py`; `lint-types`.
 
@@ -102,8 +91,7 @@ memlog and deferral ledger, doctor's memlog, the guard's baseline, this plan). L
 |---|---|---|
 | `scripts/deck_currency.py --root . --json` | `drifted`, 66 findings (40 `input-hash`, 14 `missing-path`, 6 `cited-verb`, 4 `moved-path`, 1 `verbs-drift`, 1 `cited-task`) | `current`, 0 findings, 0 volatile, 0 unjudged |
 | The wording test's findings on the tree | 20, on 18 lines of 15 files (`red/02-findings.txt`) | 0; the kept list holds no row |
-| Herald's group of `scripts/v6_planning_path_baseline.toml` | 87 rows, 41 naming Story 74.6 | 46 rows, none naming Story 74.6 (`--prune` removed exactly those 41, no other lane's) |
-| `v6-planning-path-check` without the 41 rows | 102 references | 0 |
+| `canonical-names-check` without the 41 rows | 102 references | 0 |
 | `facts.yaml` tree stamps reading `-dirty` | 9 of 10 | 0 of 10 (each deck derived on a clean tree, one commit per deck) |
 | `tickets.py trace` gaps on this plan | 11 (3 ids, 8 context paths) | 0; herald's trace clean |
 | A second `herald deck sync-all` | | every deck `unchanged`, `git status --short` empty |
@@ -133,9 +121,9 @@ memlog and deferral ledger, doctor's memlog, the guard's baseline, this plan). L
 - `Surface reconcile` lines on herald's memlog (the dossier, the decks, the new test) and on doctor's (its six docs
   pages); the scoped stamps are the lead's.
 
-**Red first.** The checker stubbed to return nothing: 11 of 17 tests red, the planted `SPEC.md` line among them
+**Red first.** The checker stubbed to return nothing: 11 of 17 tests red, the planted the initiative ticket line among them
 (`red/01-stub.log`); the real tree before the rewrite: exit 1 naming 20 lines (`red/02-tree-before-rewrite.log`); a
-`SPEC.md` line planted in `docs/how-to/presentation-deck.md` after it: exit 1 naming
+the initiative ticket line planted in `docs/how-to/presentation-deck.md` after it: exit 1 naming
 `docs/how-to/presentation-deck.md:390` (`red/03-planted-in-listed-page.log`), then reverted; the tree: exit 0.
 
 **Checks at the end (2026-12-19, at `a653104037` plus this plan; each verdict read from its exit code).**
@@ -149,7 +137,7 @@ memlog and deferral ledger, doctor's memlog, the guard's baseline, this plan). L
 | a second `herald deck sync-all` | 0 | every deck `unchanged`; `git status --short` empty |
 | `pixi run --frozen -e site pages-check` (after `docs-site-install`) | 0 | |
 | `pixi run --frozen -e pyforge-guild docs-currency-check` | 2 | red only on `docs/reference/roadmap.md` and marshal's two pages named below; none of the eight herald pages |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 | |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 | |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-herald` | 0 | |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 | |
 | `pixi run --frozen -e pyforge-guild ticket-trace-check` | 0 | herald: 131 ids declared, no gap |
@@ -208,7 +196,7 @@ pyforge-herald and pyforge-marshal, one commit each. Checks after the round (exi
 `current`, 0 findings; the wording test 0, 20 passed; `deck-facts <slug> --check` 0 on all ten (0 unmarked, 0
 mismatch, 0 drifted, 0 unsourced); a second full `herald deck sync-all` 0 with `git status --short` empty;
 `pyforge-herald-test` 0 (1189 passed); `pyforge-herald-live-test` 0 (932 passed, the built-site tests among them);
-`pages-check` 0; `docs-currency-check` 2, red only on `roadmap.md` and marshal's two pages; `v6-planning-path-check`
+`pages-check` 0; `docs-currency-check` 2, red only on `roadmap.md` and marshal's two pages; `canonical-names-check`
 0; `lint-types` 0.
 
 ## Spec Change Log

@@ -131,7 +131,6 @@ why = "stop only a process you started, by its recorded process id, never by nam
 
 [[forbidden_allow]]
 id = "retired-bmad-launcher"
-command = "scripts/bmad-switch"
 match = "word"
 source = "agents-md:Address BMAD projects deliberately"
 why = "the retired project launcher moves shared state; set BMAD_ACTIVE_PROJECT per invocation"

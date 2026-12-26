@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -76,7 +76,7 @@ v6_key = "46-6-an-interactive-session-whose-layers-lapse-gets-a-persistence-advi
 id = 7
 type = "story"
 title = "The docs name marshal dispatch and spin the execution front door"
-description = "AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory dispatch` / `spin` as the default execution path and bare `bmad-build-auto` as the sanctioned-but-unmeasured path"
+description = "AGENTS.md / CLAUDE.md / station skill notes to name `marshal factory dispatch` / `spin` as the default execution path and bare `bmad-agent-dev` as the sanctioned-but-unmeasured path"
 verify = "the docs point at marshal dispatch/spin as default and explain what the"
 covers = ["MARSHL-CAP-194"]
 after = []

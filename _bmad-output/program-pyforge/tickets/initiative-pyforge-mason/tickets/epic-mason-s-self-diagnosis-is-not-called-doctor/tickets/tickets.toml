@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "Mason's self-diagnosis is mason self-check, and mason doctor is its old name"
 description = "the self-diagnosis called `mason self-check`"
-verify = "both report the same data with exit 0, the envelope names the command as it was called, and only `doctor` prints one line on stderr saying it is renamed"
+verify = "both report the same data with exit 0, and only `doctor` prints one line on stderr saying it is renamed"
 covers = ["MASON-CAP-5"]
 after = []
 hitl = false

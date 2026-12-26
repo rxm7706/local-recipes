@@ -14,10 +14,9 @@ lastSaved: '2026-09-07'
 ## Step 1: Detect Mode & Prerequisites
 
 **Mode:** System-Level. Both PRD (`prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`) and ADR/architecture
-(`architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`) exist for pyforge-atlas,
-and `epics.md` also exists. Per step-01's rule A ("Both PRD/ADR + Epic/Stories → Prefer System-Level
-Mode first"), System-Level is selected. No `{implementation_artifacts}/sprint-status.yaml` check was
-needed since rule A already resolved the mode.
+(`architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`) exist for pyforge-atlas, and
+`tickets.toml` also exists. Per step-01's rule A ("Both PRD/ADR + Epic/Stories → Prefer System-Level Mode first"),
+System-Level is selected.
 
 **Prerequisites confirmed:** PRD has FRs (FR-1..22) + a Risks & Mitigations section (§11); ADR has
 AD-1..23 (invariants), a Stack table, and a Deferred list. Requirements are testable — nearly every
@@ -46,7 +45,7 @@ found; no consumer/provider contract-testing surface exists for this station (it
 Kedro node I/O and pandera schemas, not HTTP consumer/provider pacts). Contract testing and Pact
 loading are marked not relevant for this run.
 
-**Documents loaded:** `prd.md`, `ARCHITECTURE-SPINE.md`, `epics.md` (headers/scope only — story-level
+**Documents loaded:** `prd.md`, `ARCHITECTURE-SPINE.md`, `tickets.toml` (headers/scope only — story-level
 detail intentionally not re-derived; the epic list and FR/AD material carry the testable surface),
 `test-architecture.md` (baseline, for context only, not duplicated), `pixi.toml` (verify-gate task
 descriptions: `kedro-test`, `kedro-catalog-check`, `parity-diff`, `dagster-dryrun`, `bsl-metric-check`,

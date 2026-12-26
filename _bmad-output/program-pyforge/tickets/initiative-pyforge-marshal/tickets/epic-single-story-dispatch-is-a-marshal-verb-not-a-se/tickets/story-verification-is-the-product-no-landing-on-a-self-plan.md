@@ -60,7 +60,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6135 passed**, 12 deselected.
 Out of scope (Stories 22.4–22.6): landing, overlap guard, attach/resume.
 
-## Criteria from v6 epics.md (Story 22.3)
+## Criteria (Story 22.3)
 
 **Type:** feature • **Effort:** M • **Deps:** S-22.1 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-161)
 **Surface:** composition over Epic 2's standalone gate objects; the story's frozen-surface diff read
@@ -72,6 +72,6 @@ gates or an out-of-surface diff ends in a loud non-landing verdict naming the fa
 the doctor-12.3 shape (self-marked shipped, two live-reproducible leaks) is the canonical
 refusal fixture.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3589 (Story 22.3's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

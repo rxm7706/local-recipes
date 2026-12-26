@@ -9,7 +9,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-guild-environment-pyforge-guild-is-the-defau/tickets/story-no-station-code-assumes-the-local-recipes-enviro-plan.md
   - scripts/platform-ci-local.sh
   - pixi.toml
@@ -129,7 +128,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Spec: `../../../.memlog.md` records the mint; no contract change, `SPEC.md` untouched.
+- Spec: `../../../.memlog.md` records the mint; no contract change, the initiative ticket untouched.
 - Minted 2026-10-07 with Stories 85.6 and 13.5, in one chain commit. Epic 63 had no `[epic_surfaces]` entry; the
   chain adds one admitting `scripts/platform-ci-local.sh`, `docs/how-to/recipe-testing-and-builds.md` and every Spec
   memlog.
@@ -182,7 +181,7 @@ Governed paths reconciled on `../../../.memlog.md`:
 
 Residual risk: default lock wait (7200 s) is conservative; a holder longer than that still exits 2 without starting services (by design).
 
-## Criteria from v6 epics.md (Story 63.7)
+## Criteria (Story 63.7)
 
 As the operator whose warden 14.2 and steward 74.2 landings both came back `skipped-unverified` on 2026-10-07 because their dispatch verifications ran `platform-ci-local` at the same time,
 I want a second concurrent `platform-ci-local` run either to wait for the first under a bounded lock or to take its own ports and work dir,
@@ -191,7 +190,6 @@ So that two dispatch verifications that touch `src/platform/` each report their 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-152 (`platform-ci-local`, a task a station shells to; Story 63.6) • reopens Epic 63 (doctor Story 41.5) • Dream 2026-10-07 (tooling gaps)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/platform-ci-local.sh` (`PG_PORT`, `REDIS_PORT`, `TAG`, `WORK`, `APP`, about :48-:57; `start_services`, `stop_services` and the EXIT trap, about :82-:103; the summary), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` (new: it runs the real script against stub service binaries under a temporary `PIXI_PROJECT_ROOT`), `docs/how-to/recipe-testing-and-builds.md` (§ Platform CI's "Logs land under" line, only if the work dir moves; governed by `spec-pyforge-doctor`)
-**Spec:** `planning-artifacts/specs/spec-63-7-two-platform-ci-local-runs-at-once-never-share-services-or-a-work-dir.md`
 **Given** two `platform-ci-local -- --test` runs that overlap, as two dispatch verifications do when stories touching `src/platform/` land together; on `b364823896` both take PostgreSQL on 15432, Redis on 16379 and the one work dir `${TMPDIR:-/tmp}/platform-ci-local`, and the second run's `start_services` stops the first's services, deletes its data dir and truncates its `results.tsv`
 **When** the second run starts while the first still holds its services
 **Then** it never shares the first's ports, work dir, container name or image tag: either it waits on an exclusive machine-wide lock and then runs, failing after a bounded wait (`PLATFORM_CI_LOCAL_LOCK_WAIT`) with exit 2 and a message naming the holder (pid, checkout root, stages, start time), or each run takes its own free ports, work dir, container name and tag; the story records its choice in its Spec Change Log; a run's EXIT trap stops only the services that run started

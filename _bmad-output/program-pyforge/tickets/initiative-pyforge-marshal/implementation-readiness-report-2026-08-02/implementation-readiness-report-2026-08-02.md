@@ -36,7 +36,7 @@ directly (parallel-agent / physical-path convention).
 | Spec (new capability, standalone) | `../initiative-pyforge-marshal.md` + `station-tea-status.md` | **new this session, status: ready** |
 | PRD | `../prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md` | final, FR-1..65, **unchanged** — see Non-Decomposition below |
 | Architecture | `../architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md` | final, AD-1..50, unchanged |
-| Epics & Stories | `epics.md` | 6 epics / 50 stories, **1 story amended this session** (2.1, drift fix) |
+| Epics & Stories | `tickets.toml` | 6 epics / 50 stories, **1 story amended this session** (2.1, drift fix) |
 | UX | — | correctly absent (unchanged rationale, see 2026-08-01 report) |
 
 Confirmed (unchanged from 2026-08-01): the `PRD.md` / `architecture.md` / 6 other
@@ -56,7 +56,7 @@ package, CI pixi config) — the exact shape this PRD's own memlog already
 excludes elsewhere (durable-runs MARSHL-CAP-1/MARSHL-CAP-2; fidelity-enforcement MARSHL-CAP-2/5/7/8:
 "repo-level detector/BMAD-skill tooling... not the marshal CLI package, so no
 marshal FR"). `spec-pyforge-testing-charter` stands alone, `status: ready`,
-implementable directly (`bmad-quick-dev`/`bmad-dev-auto` against the Spec) —
+implementable directly (`bmad-agent-dev`/`bmad-agent-dev` against the Spec) —
 it does not block or extend this readiness gate.
 
 `spec-pyforge-marshal-loop-orchestrator` is a retirement record only (duplicate
@@ -67,13 +67,13 @@ still AD-1..50.
 
 ## Step 3 — Epic Coverage Validation (full mechanical re-check, not sampled)
 
-- PRD declares 65 FRs (`#### FR-N:` headers) — all 65 referenced in `epics.md`. **Zero missing.**
-- `epics.md` references 65 distinct FR ids — all 65 exist in the PRD. **Zero orphans.**
-- Architecture declares 50 ADs — 47 referenced in `epics.md`; 3 unreferenced, each explicable:
+- PRD declares 65 FRs (`#### FR-N:` headers) — all 65 referenced in `tickets.toml`. **Zero missing.**
+- `tickets.toml` references 65 distinct FR ids — all 65 exist in the PRD. **Zero orphans.**
+- Architecture declares 50 ADs — 47 referenced in `tickets.toml`; 3 unreferenced, each explicable:
   - **AD-18** — `[SUPERSEDED BY AD-34]`, retained only so old citations resolve. Correctly zero live references.
   - **AD-41** — cross-cutting doctrine ("Marshal sequences on verdicts it never authors"), enforced structurally wherever verdict-reads happen, not tied to one story. Consistent with the 2026-08-01 report's own finding on this AD.
-  - **AD-44** — explicitly scoped to "Epics 10–12," the sibling `epics-genesis-installer.md` — a different project's epic numbering, correctly out of pyforge-marshal's own epics.md.
-- `epics.md` references 0 AD ids with no matching architecture AD. **Zero orphans.**
+  - **AD-44** — explicitly scoped to "Epics 10–12," the sibling `epics-genesis-installer.md` — a different project's epic numbering, correctly out of pyforge-marshal's own tickets.toml.
+- `tickets.toml` references 0 AD ids with no matching architecture AD. **Zero orphans.**
 - Story-id sanity: 50 declared, 50 unique. **No duplicates.**
 - Dependency-graph walk over every story's `Deps:` line: **zero dangling references** (every dep resolves to a real story id).
 
@@ -135,7 +135,7 @@ None. The prior CRITICAL (Story 2.3→3.2) is accepted, not blocking, per the
 ### Recommended Next Steps
 
 1. **Run bmad-loop starting at Story 2.1.** Nothing else in the PRD → Architecture → Epics chain is outstanding for pyforge-marshal.
-2. **Optional, low-cost, non-blocking:** `epics-with-stories.md` self-declares as "automatically derived... from epics.md" but was not regenerated after this session's Story 2.1 edit — it is a reference/companion copy consumed by `bmad_tea_playwright.py`, not the source of truth, so this is cosmetic drift only. Regenerate before next running the TEA generator against Marshal.
+2. **Optional, low-cost, non-blocking:** `epics-with-stories.md` self-declares as "automatically derived... from tickets.toml" but was not regenerated after this session's Story 2.1 edit — it is a reference/companion copy consumed by `bmad_tea_playwright.py`, not the source of truth, so this is cosmetic drift only. Regenerate before next running the TEA generator against Marshal.
 3. **`spec-pyforge-testing-charter` is ready for direct implementation** (not through this PRD) whenever fleet test-tooling work is prioritized — see the Spec's own capabilities for scope.
 
 ### Final Note
@@ -149,7 +149,7 @@ step left on pyforge-marshal is running bmad-loop.**
 
 ---
 
-**Assessor:** bmad-check-implementation-readiness (headless autonomous run, within a larger session)
+**Assessor:** bmad-agent-po (headless autonomous run, within a larger session)
 **Date:** 2026-08-02
 **Supersedes:** nothing — additive to `implementation-readiness-report.md` and `implementation-readiness-report-2026-08-01.md`, both of which remain the record of their own passes.
 

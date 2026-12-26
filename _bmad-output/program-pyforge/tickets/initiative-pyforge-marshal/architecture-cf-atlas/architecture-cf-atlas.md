@@ -293,7 +293,6 @@ CREATE TABLE packages (
     cran_name              TEXT,
     cpan_name              TEXT,
     luarocks_name          TEXT,
-    maven_coord            TEXT,                  -- GAV coord (v6.x added)
     pypi_last_serial       INTEGER,
     -- ── Phase F (downloads) ──
     total_downloads          INTEGER,
@@ -406,7 +405,7 @@ CREATE TABLE pypi_universe (                -- Phase D side table (v7.9.0, migra
 -- via INSERT OR IGNORE + DELETE in one transaction (idempotent on re-runs).
 ```
 
-**Schema migrations**: idempotent on every connection open via `init_schema()`. Migrations are **predominantly additive** — new columns / tables; the only DROP is the v24 → v25 cleanup of Wave-A-provisioned-but-cancelled columns (native `ALTER TABLE … DROP COLUMN`, guarded). History (chronological): schema started at v1 and runs to the current **v29**; major additions tracked in CHANGELOG entries v6.0 → v8.19.0 (Phase F+ Wave 3).
+**Schema migrations**: idempotent on every connection open via `init_schema()`. Migrations are **predominantly additive** — new columns / tables; the only DROP is the v24 → v25 cleanup of Wave-A-provisioned-but-cancelled columns (native `ALTER TABLE … DROP COLUMN`, guarded).
 
 > **Corrected 2026-07-25 — a mass search-and-replace defect, not mere staleness.** An earlier reconciliation pass rewrote the *current* schema version into the **historical** per-release headings of this section, so `v8.0.0`, `v8.5.3`, `v8.6.0`, and the `pypi_universe` DDL comment all carried the current version while their own bodies described migrations `v20 → v21`, `v22 → v23`, and `v23 → v24 → v25`. The headings have been restored to match the ladders their bodies document, and reworded to say **"migration vN → vM"** rather than "schema vN" so a historical label can never again be mistaken for — or mechanically rewritten into — a current-version claim. Only the At-a-Glance table, this paragraph, and the intro now carry the current **v29**. When re-grounding this document, bump *current-version* statements only; per-release headings are history and must not move.
 

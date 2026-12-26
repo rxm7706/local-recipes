@@ -14,10 +14,9 @@ declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -88,7 +87,7 @@ The independent review found paths to a green verdict that no lane had earned, a
 
 Known limit, stated in the how-to: within the half hour, state outside the tree is as it was when the lanes ran.
 
-## Criteria from v6 epics.md (Story 117.17)
+## Criteria (Story 117.17)
 
 As the operator who runs the full preflight and then pushes,
 I want the pre-push preflight to pass at once when its journal holds a green run of the same tree at the same or a wider scope,
@@ -97,13 +96,12 @@ So that one tree is judged once.
 **Type:** feature • **Effort:** M • **Deps:** 66.2, 71.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-154 (un-preflighted pushes are refused; realized, no text change: a tree with a journaled green run is preflighted), STEWRD-CAP-175 / FR-49; no AD moves
 **Flag:** exempt, `detector-or-gate` (the preflight is a check that judges; a gated gate is a silent green). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` runs the lanes again
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md`, `docs/how-to/` page naming the preflight, if one states that every push runs every lane
-**Spec:** `planning-artifacts/specs/spec-117-17-a-push-reuses-the-green-verdict-its-tree-already-has.md`
 **Given** AGENTS.md has the operator run the full preflight before any push, and the pre-push hook then runs `pr-preflight` again on the same tree: a second run of 98 s at touched scope or about ten minutes at full, judging nothing new
 **When** `pr-preflight` starts on a clean working tree whose commit, tree hash, base commit, local day and gate variables (`PYFORGE_*`, `HERALD_*`, `CI*`, `PYTEST_ADDOPTS`, and whether `GH_TOKEN` and `GITHUB_TOKEN` are set) equal those a journaled run recorded with verdict `ok` no more than half an hour ago, and every lane this run selects passed in that run, a touched run's fast-core detectors counting as passed where `detectors-ci`, which runs each of them, passed (so a full run covers the touched run of the same commit, never the reverse)
 **Then** it prints the run it reuses, journals a `reuse` record naming that run, and exits 0 without starting a lane
 **And** any difference (a dirty or untracked file, another tree hash, which a changed lane graph or `pixi.lock` gives, another base, another value of a gate variable, a lane the earlier run deferred, cut or failed, a red or interrupted run, a later run of the same state that was not green, a reworded or squashed commit of the same tree, another day, a green run older than half an hour, `PYFORGE_PREFLIGHT_REUSE=0`) runs the lanes as before; a reuse record is never itself the proof of another reuse, and it lists what its run leaves to CI, which `steward preflight verify-deferred` reads
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8107, the archived Story 117.17's `**FR/AD:**` field: spec-pyforge-steward CAP-154 (un-preflighted pushes are refused; realized, no text change: a tree with a journaled green run is preflighted
+The entry covers `STEWRD-REQ-48` (FR-49).

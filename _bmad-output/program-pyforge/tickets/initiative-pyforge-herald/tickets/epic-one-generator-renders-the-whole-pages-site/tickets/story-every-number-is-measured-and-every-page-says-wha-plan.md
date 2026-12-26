@@ -15,7 +15,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md
   - _bmad-output/brainstorming/brainstorm-pages-deployment-redesign-2026-10-13/brainstorm-intent.md
@@ -115,7 +114,7 @@ Type / Effort / Deps: feature / M / 43.1.
 - Do not let the measurer rewrite `dossier.yml` (editorial changes stay human, as its docstring says).
 - Do not add a footer to the twins or the Kedro-Viz bundle (copied, never edited).
 - Do not move `verify_claims.py` here (Story 43.7 moves it to `docs-site/scripts/`).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -270,10 +269,7 @@ On `f8d99e0c84` plus this change (lane A of the one-PR Pages redesign); every ve
     export is mounted), and both it and `assemble_pages.py`'s check retire with 43.7; narrowing the exemption now
     would red `pages-check` until that page carried the line, which is a template 43.7 deletes. 43.7's spec carries:
     its pipelines page (if it keeps one) carries the line, and its built-from check exempts only the mounted exports
-    (`dashboard/kedro-viz/`, `dashboard/vizro/`, any other mounted board), with a test. **Why `herald/artifact/` is
-    exempt** (recorded here, as the review asked): it is HERALD-CAP-47's artifact build, the dossier as one self-contained
-    file republished to Claude Design by its ritual (`docsite/README.md`), a deliverable copied out of the site as a
-    twin is -- not a page of it -- so a per-build line would change the deliverable on every build.
+    (`dashboard/kedro-viz/`, `dashboard/vizro/`, any other mounted board), with a test.
   - **Should-fix 3 (a wall-clock date stays in the hash), fixed where it lives on.** The Astro herald pages held two:
     the shell's nav stamp ("Built <date> · <commit>") and "Site rebuilt <date>" in the overview, gallery and deck
     footers. Both are gone with the flag on (the only state these pages exist in): the built-from line below each page
@@ -364,7 +360,7 @@ On `f8d99e0c84` plus this change (lane A of the one-PR Pages redesign); every ve
   2026-10-13 entry (M3), against `verify_claims.py` and `dossier.yml` as they stand on 2026-10-14 (the `--json` compare
   output exists; `--emit` does not).
 
-## Criteria from v6 epics.md (Story 43.5)
+## Criteria (Story 43.5)
 
 As a reader who trusts a number only when it is current,
 I want each dossier stat to be measured at build, each section to say when its prose was last measured, and each page
@@ -374,13 +370,12 @@ So that a stale site tells on itself and the 17 drifted claims of 2026-10-13 can
 **Type:** feature • **Effort:** M • **Deps:** 43.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-61 (FR-12.5), on HERALD-CAP-44 (the dossier is the source) and HERALD-CAP-11 (progress visibility)
 **Flag:** `pyforge.herald.pages_one_generator` (shared with 43.1)
 **Surface:** `docsite/tools/verify_claims.py` (an `--emit` mode writing the measured values as JSON, read by the dossier loader), `dossier.yml` (a `measured:` date per section; the `check:` stats keep their keys and lose their hand-typed values), a footer component (`GITHUB_SHA`, build time, `GITHUB_RUN_ID` from the environment, placeholders locally), the site-verify task (advisory, unchanged in CI), tests
-**Spec:** `planning-artifacts/specs/spec-43-5-every-number-is-measured-and-every-page-says-what-built-it.md`
 **Given** `verify_claims.py` compares hand-typed stat values against the tree and reported 17 drifted claims on 2026-10-13 as a `continue-on-error` step nobody reads
 **When** the site builds with the flag on
 **Then** every stat with a `check:` key shows the measurer's value, a stat without `check:` shows its typed value, each dossier section shows "measured on <date>" from its `measured:` field, and every page's footer names the first seven characters of `GITHUB_SHA`, the build time and the run id (or `local build` when unset)
 **And** a fixture tree with a known line count renders that count; `site-verify` reports 0 drifted claims on the built page; `pages-check` and `pyforge-herald-test` are green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-48` (FR-12.5). Restored on the evidence of `archive-v6/epics.md` line 2116, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-61 (FR-12.5), on CAP-44 (the dossier is the source) and CAP-11 (progress visibility)
+The entry covers `HERALD-REQ-48` (FR-12.5).

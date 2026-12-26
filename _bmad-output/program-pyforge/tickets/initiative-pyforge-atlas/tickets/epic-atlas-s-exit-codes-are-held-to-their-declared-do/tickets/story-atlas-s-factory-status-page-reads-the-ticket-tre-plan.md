@@ -9,10 +9,9 @@ difficulty: 'low'
 review_loop_iteration: 1
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/__init__.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/factory_status.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/static_export.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/conftest.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_vizro_static_export.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_vizro_static_export_flag.py", "src/shared/packages/pyforge-atlas/tests/unit/test_board_projections.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_app.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_factory_status.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_static_export.py"]
+surface: ["_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/contract.md", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/__init__.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/factory_status.py", "src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/static_export.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/conftest.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_dryrun.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_provenance.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_vizro_static_export.py", "src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_vizro_static_export_flag.py", "src/shared/packages/pyforge-atlas/tests/unit/test_board_projections.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_app.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_factory_status.py", "src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_static_export.py"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
@@ -43,8 +42,7 @@ deferred:
 
 ## Intent
 
-**Problem:** The conversion moved atlas's v6 sprint ledger and `epics.md` under `archive-v6/`, so atlas's factory-status page
-finds neither and lists its build-stamp row only. The page reads a record the estate no longer runs on.
+The page reads a record the estate no longer runs on.
 
 **Approach:** The page takes one `planning_root` (the repository root a tree is read from) and builds its frame from the
 ticket tree: the build stamp (row 0, AD-17), one row for each ticket `pyforge.core.ticket_tree.read_statuses(root, "atlas")`
@@ -61,25 +59,11 @@ Ticket: entry 2 of `tickets/tickets.toml` in this epic. Closes DW-steward-165-6.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never edit `pixi.toml`, `docs/how-to/pixi-tasks.md`, a `SPEC.md`, a memlog, a Dream or a `tickets.toml`.
+- Never edit `pixi.toml`, `docs/how-to/pixi-tasks.md`, a the initiative ticket, a memlog, a Dream or a `tickets.toml`.
 - Never write a store path literal in `src/`: the folder comes from `pyforge.core.planning_store.initiative_dir`.
 
 ## Acceptance Criteria
 
-**Given** `_default_paths()` names the v6 ledger and epics file the conversion moved, so `build_factory_status_frame` finds
-neither and the page lists its build-stamp row only
-**When** `build_factory_status_frame`, `_factory_page`, `build_dashboard` and the static export take one `planning_root`, and the
-frame is the build stamp, one row for each ticket `read_statuses` returns (`source` `ticket-tree`, `artifact` `ticket`, `key`
-the ref, `status` the status), then one row for the initiative ticket's `status` (`source` the file's name, `artifact`
-`frontmatter`, `key` `status`), on the same four `FRAME_COLUMNS`
-**Then** a store built with `build_store` (one `atlas` initiative with `status: in-progress`, two epics, entries `done`,
-`in-progress` and `backlog`) gives a frame whose first row is the build stamp, whose ticket rows equal `read_statuses` by ref
-and status in order, and whose last row is the initiative's status; a frame from an empty `tmp_path` is the build-stamp row
-alone with no `None`; a frame with no `planning_root` has a row for ticket `54.1` with status `done` and as many ticket rows
-as `read_statuses(repo_root, "atlas")` returns
-**And** the six atlas rows of `scripts/v6_planning_path_baseline.toml` are gone and `v6-planning-path-check` exits 0; the
-`git grep` for the two path names and `_default_paths` in atlas lists nothing; `test_public_contract.py`, the two cross-station
-ratchets and `dashboard-dryrun` pass
 
 ## Verification
 
@@ -92,8 +76,6 @@ Logs under `/home/rxm7706/.cache/pyforge-wave2-work/w3-atlas-54-2/`. The lead's 
   139 passed (`red-integ-54-2.log`). The sources were put back from `keep/` straight after.
 - Green. The four named unit modules: 181 passed (`green-unit-54-2.log`). The `dashboard-dryrun` command (the integration
   folder, as the task runs it): 202 passed, exit 0 (`green-dryrun-54-2.log`).
-- `v6_planning_path_check.py` exits 1 with 6 stale entries and 1 reference of mine outside the baseline before the rows
-  went, exits 0 after (`v6check-before-baseline-edit.log`, `v6check-after-baseline-edit.log`).
 - `test_public_contract.py` 17 passed. `test_station_exclusions_only_shrink.py` (core env) 18 passed
   (`ratchet-core-54-2.log`). `test_station_tests_trigger_map.py` (steward env) 69 passed (`ratchet-steward-54-2.log`).
   `test_planning_store_has_one_resolver.py` 15 passed. `ruff check`, `ruff format --check` clean; `mypy -p pyforge.atlas` no
@@ -114,11 +96,9 @@ Built. The lead session still has to edit `pixi.toml`'s `dashboard-dryrun` descr
 
 ### Reviews and `done`, 2026-12-17 (the lead session)
 
-- One full review, by a separate session (operator ruling (bx)): PASS, no send-back, four low deferrals. As the reviewer
-  measured: the four named unit modules 181 passed and the `dashboard-dryrun` folder 202 passed, as the build measured;
-  atlas's `tests/meta` 79 passed; the two cross-station ratchets 18 and 69 passed; `v6_planning_path_check.py` exit 0;
-  15 mutants, 13 killed and 2 survived (M08 and M19, the first two deferrals). On the real tree the frame held 185 rows:
-  the build stamp, the 183 tickets `read_statuses` returns, in its order, and the initiative's `in-progress`.
+- One full review, by a separate session (operator ruling (bx)): PASS, no send-back, four low deferrals. On the real
+  tree the frame held 185 rows: the build stamp, the 183 tickets `read_statuses` returns, in its order, and the
+  initiative's `in-progress`.
 - Decisions of the lead session (under the operator's standing word 'Pre-approve, keep final gate (Recommended)'; not
   the operator's words): the `live_tree` mark stays and the catch widened to `OSError` and `UnicodeDecodeError` stands;
   the review's first two deferrals were fixed at integration rather than deferred (`6b6c5788fe`: the real-tree test

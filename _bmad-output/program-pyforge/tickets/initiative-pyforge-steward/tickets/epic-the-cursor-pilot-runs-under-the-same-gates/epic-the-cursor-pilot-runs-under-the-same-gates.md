@@ -21,7 +21,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the gates bi
 - The receipt is posted only by a full green run on a clean tree, never by a skip.
 - A harness's live verification is written into marshal's dispatch profile for it (`hook_live_verified`) only from a live denial, and only by Story 156.5; a `session_denials` change is a governance act landed with its PR.
 - A tracked MCP config lists no submission tool until that harness's MCP denial is live-verified (D10); for Cursor, Story 156.5's live MCP denial meets that, so `.cursor/mcp.json` lists the full set (D29).
-- No `pixi add` and no `pixi update`; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No `pixi add` and no `pixi update`; no hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -48,4 +48,3 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the gates bi
 
 ## Notes
 
-- Converted from v6 `## Epic 156` (ledger key `epic-156`: done).

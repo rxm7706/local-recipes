@@ -29,7 +29,7 @@ baseline_revision: ee39a97fcf
 
 ## Boundaries & Constraints
 
-**Never:** Edit `bmad_loop`. Never re-implement 20.4 preserve path beyond reading its convention. Never `scripts/bmad-switch`. Finalize marshal ledger only. Do not touch steward 16-3.
+**Never:** Edit `bmad_loop`. Never re-implement 20.4 preserve path beyond reading its convention. Finalize marshal ledger only. Do not touch steward 16-3.
 
 </intent-contract>
 
@@ -47,18 +47,18 @@ baseline_revision: ee39a97fcf
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9ad3509c96` (2026-08-23, "Merge pull request #690 from rxm7706/marshal/20-5-finalize"); also `7fd89e4294` (2026-08-23, "Merge pull request #689 from rxm7706/marshal/20-5-missing-preserve-detector"). Ledger row `20-5-missing-preserve-detector: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.cursor/pyforge-fleet-drain/STATUS.md`, `.cursor/pyforge-fleet-drain/queues.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-loop-cannot-lose-work-and-a-landing-is-alway/tickets/story-missing-preserve-detector-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9ad3509c96` (2026-08-23, "Merge pull
+request #690 from rxm7706/marshal/20-5-finalize"); also `7fd89e4294` (2026-08-23, "Merge pull request #689 from
+rxm7706/marshal/20-5-missing-preserve-detector"). Ledger row `20-5-missing-preserve-detector: done`. **Verification:**
+the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing
+commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 20.5)
+## Criteria (Story 20.5)
 
 **Type:** test • **Effort:** S • **Deps:** S-20.4 • **FR/AD:** FR-189 (spec-bmad-loop-intent-gap-work-preservation, MARSHL-CAP-63)
 **Surface:** the S-20.4 preserve convention + a post-hoc detector (`story-status-check`/`loop-stall-check` precedent)
@@ -66,6 +66,6 @@ baseline_revision: ee39a97fcf
 finding rather than passing silently (seam bypassed or upstream behavior shifted); a halt with
 its artifact present passes clean.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-63` and `MARSHL-REQ-39` (FR-189). Restored: `MARSHL-CAP-63` from `archive-v6/epics.md` line 3369 (Story 20.5's `**FR/AD:**` line: `spec-bmad-loop-intent-gap-work-preservation, CAP-3`); `MARSHL-REQ-39` from `archive-v6/epics.md` line 3369 (Story 20.5's `**FR/AD:**` line: `FR-189`).
+The entry covers `MARSHL-CAP-63` and `MARSHL-REQ-39` (FR-189).

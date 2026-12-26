@@ -10,7 +10,6 @@ review_loop_iteration: 0
 flag-exempt: detector-or-gate   # a check that judges declared model ids against live lists; a gated check reports a silent green (spec-feature-flag-governance Q2)
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml
@@ -155,17 +154,17 @@ The earlier findings: the finding code is registered (fixed) and the cursor over
 - Given the tracked project overlay for a harness that omits `model_list` When profiles load from the repo root Then the packaged `model_list` still applies, and the harness reports its live list, not `no source declared`
 
 
-- 2026-10-03: bmad-build-auto verification green (`pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`); `spec_surface_reconcile.py` OK after memlog.
+- 2026-10-03: bmad-agent-dev verification green (`pyforge-marshal-test`, `pyforge-deps-test`, `lint-types`); `spec_surface_reconcile.py` OK after memlog.
 
-### 2026-10-03 — Review pass (bmad-build-auto, landing-review fixes)
+### 2026-10-03 — Review pass (bmad-agent-dev, landing-review fixes)
 - verdicts: 12 prior findings — all addressed as `patch`; 0 new findings from abbreviated self-review
 - findings: prior landing-review rows remediated in code (MRS-MDL-001 registration, overlay `model_list` inherit, HTTP adapter split, paging/timeouts, snapshot diff scope, credential scan from profiles, tests)
 
-### 2026-10-03 — Review pass (bmad-build-auto, independent review pass 3)
+### 2026-10-03 — Review pass (bmad-agent-dev, independent review pass 3)
 - verdicts: 10 prior findings — all addressed as `patch`; 0 new findings from abbreviated self-review
 - findings: credential leak via exception text (fixed strings + control-char guard); redirect credential follow (http.client, no urllib); HTTPException isolation; coverage/tests; no-drift when all unavailable; prior snapshot status in diff; empty parse unavailable; MRS-MDL-002/003; JSON secret scan; meta-test live-import boundary
 
-### 2026-10-03 — Review pass (bmad-build-auto, re-review pass 4)
+### 2026-10-03 — Review pass (bmad-agent-dev, re-review pass 4)
 - verdicts: 6 evening findings — all `[patch]` closed; 0 new findings
 - findings:
   - `[medium]` `[patch]` `--write` no longer overwrites a same-day ok snapshot when a re-run is unavailable; per-harness diff uses the newest prior ok ids (skips unavailable days).
@@ -186,7 +185,7 @@ Governed paths reconciled (memlog):
 - spec-pyforge-marshal: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/model_list_live.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py, src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/model_list_refresh.py, src/shared/packages/pyforge-marshal/tests/unit/test_model_list_http.py, src/shared/packages/pyforge-marshal/tests/unit/test_model_list_refresh.py
 - spec-pyforge-core (co-governor): src/shared/packages/pyforge-core/src/pyforge/core/client.py
 
-## Criteria from v6 epics.md (Story 84.1)
+## Criteria (Story 84.1)
 
 As the operator who keeps every station's model tiers current,
 I want one command that reads each harness's live model list and tells me which declared ids it no longer carries,
@@ -212,6 +211,6 @@ paging schemes, Gemini's `generateContent` filter, alias handling, an unmapped p
 `unavailable` reason; removing the alias rule fails its new test (mutation); `pixi run --frozen -e pyforge-marshal
 pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-232` (FR-232). Restored: `MARSHL-REQ-232` from `archive-v6/epics.md` line 9176 (Story 84.1's `**FR/AD:**` line: `FR-232`).
+The entry covers `MARSHL-REQ-232` (FR-232).

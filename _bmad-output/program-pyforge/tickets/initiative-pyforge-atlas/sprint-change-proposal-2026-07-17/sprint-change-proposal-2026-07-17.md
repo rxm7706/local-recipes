@@ -7,7 +7,7 @@ created: '2026-07-17'
 # Sprint Change Proposal — pyforge-warden Alignment — 2026-07-17
 
 **Status: APPROVED (owner, attended, in-session) and APPLIED same-day.**
-Workflow: `bmad-correct-course` (unattended execution of a pre-approved
+Workflow: `bmad-agent-po` (unattended execution of a pre-approved
 change; mode = Batch; PRD/epics/architecture loaded; UX N/A; scope = Minor).
 
 ## 1. Issue Summary
@@ -67,7 +67,7 @@ smoke + a recorded flat-package fallback. Timeline impact: none.
    here.
 5. **Decisions & Assumptions**: entry 10 (this correct-course).
 
-### 4.2 Epics (`epics.md`)
+### 4.2 Epics (`tickets.toml`)
 
 - **A1**: +3 ACs (workspace-member scaffold root; `pyforge.atlas`
   namespace package + namespace-Kedro import smoke with flat
@@ -112,7 +112,7 @@ directions, by construction:**
 ## 6. Implementation Handoff
 
 **Scope: Minor** → Developer agent, folded into the normal flow: the A1
-story draft inherits the new ACs from epics.md (no separate work item);
+story draft inherits the new ACs from tickets.toml (no separate work item);
 F4 inherits at Wave F. Success criteria: A1's `kedro-test` import smoke
 passes on `pyforge.atlas` (or the fallback decision is recorded);
 `pixi.toml` gains the `[feature.pyforge-atlas]` wiring mirroring warden's;

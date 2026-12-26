@@ -93,7 +93,7 @@ declared_low_risk: false
 
 ### 2026-09-19 — follow-up review pass (no code re-derivation)
 - Triggering finding: BH2-2 (the function-local import's stated reason is false — `test_dependency_completeness.py` skips the `pyforge` namespace — and the real constraint, Q-26's stdlib leaf, is violated by any `pyforge.core` import: the built kit gains an undeclared runtime dependency).
-- Amended: the first pass's supersession is itself reverted — the Approach's opt-out clause stands, now with the TRUE rationale (Q-26 leaf declaration; spec-pyforge-core Non-goals exclude the kit until Q2; the completeness gate cannot catch a stray import) and a premise pin that retires the exemption when the leaf declaration changes. The contract is corrected at the planning tier (spec-pyforge-core CORE-CAP-9 success via memlog + render; epics.md Story 52.1 Surface; the tracked story spec's Surface) instead of shipping code that contradicts the Spec's Non-goals.
+- Amended: the first pass's supersession is itself reverted — the Approach's opt-out clause stands, now with the TRUE rationale (Q-26 leaf declaration; spec-pyforge-core Non-goals exclude the kit until Q2; the completeness gate cannot catch a stray import) and a premise pin that retires the exemption when the leaf declaration changes. The contract is corrected at the planning tier (spec-pyforge-core CORE-CAP-9 success via memlog + render; tickets.toml Story 52.1 Surface; the tracked story spec's Surface) instead of shipping code that contradicts the Spec's Non-goals.
 - Known-bad state avoided: a test-support kit whose built package requires `pyforge-core` while declaring `dependencies = []`, and a guard comment citing a detector that does not fire.
 - KEEP: everything in the first entry's KEEP list, plus the decoy-PYTHONPATH real-child test and the honest seam-delta comments (`stdin=DEVNULL`, utf-8/replace).
 
@@ -119,7 +119,7 @@ declared_low_risk: false
 ### 2026-09-19 — Review pass (first)
 - verdicts: 20 findings — high 1, medium 4, low 11, false 4, maybe-false 0
 - findings:
-  - `[medium]` `[patch]` (BH-1) the `branch_diff_guard.py` exemption contradicts the story's own Surface and MARSHL-CAP-9's success text; nothing in the planning tier records the deviation — verified: tracked story spec, epics.md Story 52.1 and spec-pyforge-core CORE-CAP-9 all say route; the exemption pinned non-conformance. Action: exemption removed; the kit's nine git calls now route through `PosixProcess.run` via a module-private `_git()` with a function-local import (the file's own `_require_ref`/`pytest` precedent), preserving `CalledProcessError` on non-zero. The Tier-3 Approach's exemption clause is superseded (Spec Change Log); the tracked contract stands as written.
+  - `[medium]` `[patch]` (BH-1) the `branch_diff_guard.py` exemption contradicts the story's own Surface and MARSHL-CAP-9's success text; nothing in the planning tier records the deviation — verified: tracked story spec, tickets.toml Story 52.1 and spec-pyforge-core CORE-CAP-9 all say route; the exemption pinned non-conformance. Action: exemption removed; the kit's nine git calls now route through `PosixProcess.run` via a module-private `_git()` with a function-local import (the file's own `_require_ref`/`pytest` precedent), preserving `CalledProcessError` on non-zero. The Tier-3 Approach's exemption clause is superseded (Spec Change Log); the tracked contract stands as written.
   - `[low]` `[patch]` (BH-2) meta-test docstring "five" vs "sixth" exemption count; pre-existing "(fourth entry)" for `query_plane_boot.py` is wrong — with the exemption removed "five" is correct again; "fourth" → "fifth" fixed (a one-word pre-existing error in the paragraph being edited).
   - `[low]` `[patch]` (BH-3) "eight git calls" undercounts nine — moot: the comment was removed with the exemption.
   - `[medium]` `[patch]` (BH-4) the leaf premise was overstated (the PYTHONPATH claim was wrong; the kit's pixi feature already ships `pyforge-core`) and the function-local-import alternative was never addressed — verified against `pixi.toml` and `test_dependency_completeness.py` (module-level imports only, `pyforge` namespace skipped). Action: adopted the alternative; same root cause as BH-1.
@@ -178,7 +178,7 @@ Blocking condition: none
 Parent Spec capability: `spec-pyforge-core CORE-CAP-9`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/oidc_pkce.py`, `.../cli/watch.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py` (exception root — re-parent to the core root, no `except` clause widens); `.../marshal/cli/login.py`, `.../marshal/cli/refresh.py` (route through the core subprocess guard); `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py` (cleared as MARSHL-CAP-6's recorded, tested opt-out — a file-level entry in the guard's `_EXEMPT_RELATIVE_PATHS` pinned to the kit's Q-26 `dependencies == []`; outside spec-pyforge-core's scope per its Non-goals until Q2 — corrected at review 2026-09-19); tests.
 Ledger key: `52-1-the-six-accumulated-violations-are-cleared`.
-Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-build-auto` (52.x) can resolve `spec-52-1-the-six-accumulated-violations-are-cleared.md`.
+Minted 2026-09-19 from `tickets.toml` so `marshal factory dispatch` (51.x) or a hand-driven `bmad-agent-dev` (52.x) can resolve `spec-52-1-the-six-accumulated-violations-are-cleared.md`.
 
 ## Verification
 
@@ -187,9 +187,9 @@ Minted 2026-09-19 from `epics.md` so `marshal factory dispatch` (51.x) or a hand
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (the station policy's second verify command).
 
 **Manual checks:**
-- The Then/And of Story 52.1 in `epics.md` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
+- The Then/And of Story 52.1 in `tickets.toml` hold on the named fixture; the mutation or byte-identical check named there is run, not inferred.
 
-## Criteria from v6 epics.md (Story 52.1)
+## Criteria (Story 52.1)
 
 As the fleet's shared floor,
 I want the six MARSHL-CAP-5/MARSHL-CAP-7 violations on `main` cleared the way MARSHL-CAP-5 and MARSHL-CAP-6 prescribe,
@@ -209,12 +209,12 @@ recorded, tested opt-out — a file-level entry in the guard's `_EXEMPT_RELATIVE
 **Then** `pixi run --frozen -e pyforge-core pyforge-core-test` → 0 failed, and `pyforge-marshal-test`,
 `pyforge-warden-test` and the testing-kit suite stay green
 **And** the MARSHL-CAP-5 widening test passes for every re-parented class
-**Outcome (2026-09-19):** landed hand-driven (bmad-build-auto: four review layers + one follow-up pass, 32 findings
+**Outcome (2026-09-19):** landed hand-driven (bmad-agent-dev: four review layers + one follow-up pass, 32 findings
 triaged); `pyforge-core-test` 6 failed → 0 failed (1863 passed); the kit's file cleared as MARSHL-CAP-6's recorded opt-out with a
 premise pin, MARSHL-CAP-9's success text corrected accordingly. The tracked story spec carries the full record.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CORE-CAP-6` and `CORE-CAP-9`. Restored: `CORE-CAP-6` from `archive-v6/epics.md` line 7016 (Story 52.1's `**FR/AD:**` line: `CAP-6`); `CORE-CAP-9` from `archive-v6/epics.md` line 7016 (Story 52.1's `**FR/AD:**` line: `spec-pyforge-core CAP-9`).
+The entry covers `CORE-CAP-6` and `CORE-CAP-9`.
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-209` (FR-209). Restored: `MARSHL-REQ-209` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `CORE-CAP-9`, which Story 52.1 covers.

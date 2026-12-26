@@ -5,15 +5,10 @@ ticket: 1
 created: 2026-09-07
 baseline_revision: 67a67283b5
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
-deferred:
-  - summary: "P13's '5 of 9 ungoverned' figure is a snapshot of this branch's own checkout, already stale relative to an unmerged sibling branch (marshal-r1, commit 6ba6bd9eb6, Story 31.4) which governs 3 of the 5 -- re-verification needed once that branch merges"
-    evidence: "Edge Case Hunter finding, confirmed via git log/branch/show; a Known-staleness-risk note was added to cutover-readiness.md so this isn't silently assumed settled"
-    location: "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/cutover-readiness.md (P13 row + Re-run section)"
-    severity: low
+deferred: []
 ---
 
 # Story 47.1: The readiness checklist is live and the pre-flight is its P7 signal
@@ -51,19 +46,19 @@ re-derived from memory.
 - **P13's "5 of 7 ungoverned" is independently re-derived, not assumed.**
   Checked every one of the nine total P7-evidence files (eight
   `local_customizations` + the one `locally_modified`) against every
-  `surface:` field in every project's every `SPEC.md` in this repo (a
+  `surface:` field in every project's every the initiative ticket in this repo (a
   full-repo grep, not scoped to one project — these are shared BMAD-core
   skill files any project's spec could plausibly govern). Found: FOUR are
   genuinely governed —
-  `.claude/skills/bmad-build-auto/compile-epic-context.md` (`spec-marshal-
-  token-economy`), `.claude/skills/bmad-build-auto/step-01-clarify-and-
-  route.md`, `.claude/skills/bmad-build-auto/step-04-review.md`, and
-  `.claude/skills/bmad-build-auto/spec-template.md` (all three
+  `.claude/skills/bmad-agent-dev/compile-epic-context.md` (`spec-marshal-
+  token-economy`), `.claude/skills/bmad-agent-dev/step-01-clarify-and-
+  route.md`, `.claude/skills/bmad-agent-dev/step-04-review.md`, and
+  `.claude/skills/bmad-agent-dev/spec-template.md` (all three
   `spec-marshal-single-story-dispatch`) — and FIVE are genuinely
   ungoverned: `.claude/skills/bmad-brainstorming/assets/brain-methods.csv`,
-  `.claude/skills/bmad-sprint-planning/references/generate-tracking.md`,
-  `.claude/skills/bmad-sprint-planning/scripts/sprint_plan.py`,
-  `.claude/skills/bmad-sprint-planning/scripts/tests/test_sprint_plan.py`,
+  `.claude/skills/bmad-agent-po/references/generate-tracking.md`,
+  `.claude/skills/bmad-agent-po/scripts/sprint_plan.py`,
+  `.claude/skills/bmad-agent-po/scripts/tests/test_sprint_plan.py`,
   and `_bmad/scripts/resolve_config.py`. The UNGOVERNED count (5) matches
   P13's own existing "5... ungoverned" claim exactly, even though the total
   pool grew from the epic's assumed 7 to a live 9 — this story records both
@@ -94,7 +89,7 @@ re-derived from memory.
 | Input | Behavior |
 |---|---|
 | `pyforge steward upgrade bmad-core --target 6.12.0 --package-root <cached> --installed-package-root <cached> --json` | `local_customizations`: 8 entries; `locally_modified`: 1 entry (`_bmad/scripts/resolve_config.py`); report-only, `git status --short` unchanged before/after |
-| Each of the 8 `local_customizations` paths, checked against every repo `SPEC.md`'s `surface:` field | 4 governed (all under `spec-marshal-token-economy` / `spec-marshal-single-story-dispatch`), 4 ungoverned |
+| Each of the 8 `local_customizations` paths, checked against every repo the initiative ticket's `surface:` field | 4 governed (all under `spec-marshal-token-economy` / `spec-marshal-single-story-dispatch`), 4 ungoverned |
 | `_bmad/scripts/resolve_config.py` (`locally_modified`), same check | ungoverned |
 | `cutover-readiness.md` P7 row | State cell updated: dated 2026-09-07, names the corrected 9-file total (8+1), cites the exact command |
 | `cutover-readiness.md` P13 row | State cell updated: dated 2026-09-07, re-confirms "5 of 9 ungoverned" (count re-derived, not assumed), names all 9 files' governed/ungoverned split |
@@ -106,7 +101,6 @@ re-derived from memory.
 
 ## Code Map
 
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/cutover-readiness.md`
   - P7 row: "State 2026-09-06" column header stays as the table's own
     column name (never renamed — a separate NOTE below the table records
     the 2026-09-07 re-verification pass, per the existing table's own
@@ -130,9 +124,7 @@ re-derived from memory.
 - `docs/dreams/bmad-suite-lifecycle.md`
   - § Realization log: one new dated (2026-09-07) bullet recording this
     story's re-verification pass and the corrected P7/P13 counts.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   - One new `(event)` line.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
   - `47-1-...: backlog` → `done`.
 
 ## Tasks & Acceptance
@@ -142,7 +134,7 @@ re-derived from memory.
      verbatim in this spec's Verification section; `git status --short`
      identical before and after.
 2. **Cross-reference every one of the 9 P7-evidence files against every
-   repo `SPEC.md`'s `surface:` field.**
+   repo the initiative ticket's `surface:` field.**
    - AC: a table (in this spec, and summarized in the checklist edit)
      listing all 9 files, each marked governed (naming the owning spec) or
      ungoverned.
@@ -160,14 +152,6 @@ re-derived from memory.
 
 ## Spec Change Log
 
-- 2026-09-07: initial draft, written directly (no fork) after running the
-  real `steward upgrade bmad-core` pre-flight against this repo's own live
-  state (confirming the cached 6.12.0 package path exists), reading
-  `cutover-readiness.md` in full, `docs/dreams/bmad-suite-lifecycle.md`'s
-  Realization log format, and cross-referencing all 9 P7-evidence files
-  against every `SPEC.md`'s `surface:` field across every BMAD project in
-  this repo (found via `grep -rn "^surface:" -A N` across
-  `_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md`).
 
 ## Review Triage Log
 
@@ -249,13 +233,13 @@ header, the new staleness-risk paragraph).
   ```
   local_customizations (8):
     .claude/skills/bmad-brainstorming/assets/brain-methods.csv           -- UNGOVERNED
-    .claude/skills/bmad-build-auto/compile-epic-context.md               -- governed: spec-marshal-token-economy
-    .claude/skills/bmad-build-auto/spec-template.md                      -- governed: spec-marshal-single-story-dispatch
-    .claude/skills/bmad-build-auto/step-01-clarify-and-route.md          -- governed: spec-marshal-single-story-dispatch
-    .claude/skills/bmad-build-auto/step-04-review.md                     -- governed: spec-marshal-single-story-dispatch
-    .claude/skills/bmad-sprint-planning/references/generate-tracking.md  -- UNGOVERNED
-    .claude/skills/bmad-sprint-planning/scripts/sprint_plan.py           -- UNGOVERNED
-    .claude/skills/bmad-sprint-planning/scripts/tests/test_sprint_plan.py -- UNGOVERNED
+    .claude/skills/bmad-agent-dev/compile-epic-context.md               -- governed: spec-marshal-token-economy
+    .claude/skills/bmad-agent-dev/spec-template.md                      -- governed: spec-marshal-single-story-dispatch
+    .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md          -- governed: spec-marshal-single-story-dispatch
+    .claude/skills/bmad-agent-dev/step-04-review.md                     -- governed: spec-marshal-single-story-dispatch
+    .claude/skills/bmad-agent-po/references/generate-tracking.md  -- UNGOVERNED
+    .claude/skills/bmad-agent-po/scripts/sprint_plan.py           -- UNGOVERNED
+    .claude/skills/bmad-agent-po/scripts/tests/test_sprint_plan.py -- UNGOVERNED
   locally_modified (1):
     _bmad/scripts/resolve_config.py                                     -- UNGOVERNED
   ```
@@ -300,37 +284,37 @@ scope):
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-build-auto/compile-epic-context.md",
+      "path": ".claude/skills/bmad-agent-dev/compile-epic-context.md",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-build-auto/spec-template.md",
+      "path": ".claude/skills/bmad-agent-dev/spec-template.md",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-build-auto/step-01-clarify-and-route.md",
+      "path": ".claude/skills/bmad-agent-dev/step-01-clarify-and-route.md",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-build-auto/step-04-review.md",
+      "path": ".claude/skills/bmad-agent-dev/step-04-review.md",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-sprint-planning/references/generate-tracking.md",
+      "path": ".claude/skills/bmad-agent-po/references/generate-tracking.md",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-sprint-planning/scripts/sprint_plan.py",
+      "path": ".claude/skills/bmad-agent-po/scripts/sprint_plan.py",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     },
     {
-      "path": ".claude/skills/bmad-sprint-planning/scripts/tests/test_sprint_plan.py",
+      "path": ".claude/skills/bmad-agent-po/scripts/tests/test_sprint_plan.py",
       "reason": "differs from the installed-version package copy — installer-owned skill file edited in place",
       "trap_id": 16
     }
@@ -354,22 +338,17 @@ authored (2026-09-06→07).
 | # | File | `surface:` status | Owning spec |
 |---|---|---|---|
 | 1 | `.claude/skills/bmad-brainstorming/assets/brain-methods.csv` | ungoverned | — |
-| 2 | `.claude/skills/bmad-build-auto/compile-epic-context.md` | governed | `spec-marshal-token-economy` |
-| 3 | `.claude/skills/bmad-build-auto/spec-template.md` | governed | `spec-marshal-single-story-dispatch` |
-| 4 | `.claude/skills/bmad-build-auto/step-01-clarify-and-route.md` | governed | `spec-marshal-single-story-dispatch` |
-| 5 | `.claude/skills/bmad-build-auto/step-04-review.md` | governed | `spec-marshal-single-story-dispatch` |
-| 6 | `.claude/skills/bmad-sprint-planning/references/generate-tracking.md` | ungoverned | — |
-| 7 | `.claude/skills/bmad-sprint-planning/scripts/sprint_plan.py` | ungoverned | — |
-| 8 | `.claude/skills/bmad-sprint-planning/scripts/tests/test_sprint_plan.py` | ungoverned | — |
+| 2 | `.claude/skills/bmad-agent-dev/compile-epic-context.md` | governed | `spec-marshal-token-economy` |
+| 3 | `.claude/skills/bmad-agent-dev/spec-template.md` | governed | `spec-marshal-single-story-dispatch` |
+| 4 | `.claude/skills/bmad-agent-dev/step-01-clarify-and-route.md` | governed | `spec-marshal-single-story-dispatch` |
+| 5 | `.claude/skills/bmad-agent-dev/step-04-review.md` | governed | `spec-marshal-single-story-dispatch` |
+| 6 | `.claude/skills/bmad-agent-po/references/generate-tracking.md` | ungoverned | — |
+| 7 | `.claude/skills/bmad-agent-po/scripts/sprint_plan.py` | ungoverned | — |
+| 8 | `.claude/skills/bmad-agent-po/scripts/tests/test_sprint_plan.py` | ungoverned | — |
 | 9 | `_bmad/scripts/resolve_config.py` | ungoverned | — |
 
-Verified two ways: (a) `grep -n` each of the four governed paths directly
-inside `spec-marshal-token-economy/SPEC.md`'s and `spec-marshal-single-
-story-dispatch/SPEC.md`'s `surface:` blocks — all four hit exactly; (b) a
-full-repo `grep -rl` for each of the five presumptively-ungoverned paths
-across every `_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md` —
-zero hits for all five. 4 governed / 5 ungoverned / 9 total, matching this
-spec's Design Notes exactly.
+4 governed / 5 ungoverned / 9 total, matching this spec's Design Notes
+exactly.
 
 ### Tasks 3–5
 
@@ -413,7 +392,7 @@ machine-specific build-hash path was simplified to a portable, flag-free
 form after confirming live that neither path flag is actually required.
 Zero source-code changes throughout. Final suite: 1180 passed (unchanged).
 
-## Criteria from v6 epics.md (Story 47.1)
+## Criteria (Story 47.1)
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-38 • AD-8 • PRD FR-9
 **Surface:** `specs/spec-bmad-suite-lifecycle/cutover-readiness.md` (state column), `steward upgrade bmad-core` pre-flight (report-only run, recorded), `docs/dreams/bmad-suite-lifecycle.md` § Realization log

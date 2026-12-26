@@ -9,7 +9,6 @@ flag-exempt: docs-only
 review_loop_iteration: 3
 followup_review_recommended: false
 context:
-  - archive/docs/dreams/self-hosted-bmad-marketplace.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/brief-bmad-marketplace-reset-2026-10-21/brief-bmad-marketplace-reset-2026-10-21.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/design-thinking-bmad-marketplace-2026-10-20/design-thinking-2026-10-20.md
@@ -35,7 +34,7 @@ declared_low_risk: false
 
 ## Boundaries
 
-- No code, no flag, no `SPEC.md` capability beyond the STEWRD-CAP-169 line this epic's chain commit adds.
+- No code, no flag, no the initiative ticket capability beyond the STEWRD-CAP-169 line this epic's chain commit adds.
 - No new Dream file.
 
 </intent-contract>
@@ -54,7 +53,7 @@ declared_low_risk: false
 ## Review (loop 1)
 
 2026-10-29, independent (a fresh subagent; the brief and its memlog against this spec, the verbatim session, P4, the
-station Dream, SPEC.md STEWRD-CAP-169..STEWRD-CAP-173, Epic 109, the brief template and Round 0's record; not the author's summary).
+station Dream, the initiative ticket STEWRD-CAP-169..STEWRD-CAP-173, Epic 109, the brief template and Round 0's record; not the author's summary).
 Verdict **FAIL** on rows 1 and 2. AC1–AC4 met: both Verification commands exit 0, the eight template sections are in
 template order with `assumptions[]` and `open_questions[]`, the manual check matches the session's success signal and
 concepts, and no commit that touched the brief added a Dream. Boundaries held.
@@ -100,21 +99,21 @@ closed; both Verification commands exit 0; AC1–AC4 and the Boundaries hold; th
 | 6 | no | § Currency reconciliation, Round 0 bullet | "Not both" reads as a Round 0 result; Round 0 did not test side by side | Mark it as the 109.6 cards' advice |
 | 7 | no | § Currency reconciliation | "Its two other gates" reads as if P4 has three | Name the two gates the brief lacked |
 | 8 | no | brief memlog, loop-1 entry | "A, B, C, F built" says more than the brief's "touches" | A correcting entry |
-| 9 | no | `epics.md` Story 109.2 Given | Repeats the estate `pixi run -e` claim loop-1 row 1 corrected | Same wording as the brief |
+| 9 | no | `tickets.toml` Story 109.2 Given | Repeats the estate `pixi run -e` claim loop-1 row 1 corrected | Same wording as the brief |
 
 ## Fixes (loop 2)
 
 All nine rows landed the same day. OQ6's premise follows the runbooks; D's adapters wait on P4's manifest and adapter gate
 and its agent-as-skill listing is out of the slice; the site index path is repository-root; the Currency section lists
 every in-place correction and names the two P4 gates the brief lacked; "109.1 closes with this review (done in the same
-change)", and this change promotes 109.1 to `done` in this spec, `epics.md` and the ledger; the side-by-side advice is
+change)", and this change promotes 109.1 to `done` in this spec, `tickets.toml` and the ledger; the side-by-side advice is
 marked as the 109.6 cards'; one memlog `event` names the loop-2 corrections and corrects the loop-1 entry; Story 109.2's
-Given in `epics.md` uses the brief's wording. A third pass verifies the loop-2 rows only.
+Given in `tickets.toml` uses the brief's wording. A third pass verifies the loop-2 rows only.
 
 ## Review (loop 3, verification)
 
 2026-10-29, a fresh subagent, the last pass. Eight of nine loop-2 rows closed; the Currency list now names every
-changed body line; statuses agree (109.1 `done` in this spec, `epics.md` and the ledger; the brief `status: ready`); every
+changed body line; statuses agree (109.1 `done` in this spec, `tickets.toml` and the ledger; the brief `status: ready`); every
 backticked path resolves; both Verification commands exit 0; AC1–AC4 and the Boundaries hold. Verdict **FAIL** on one row
 in the loop-2 fix text.
 
@@ -132,22 +131,13 @@ All five rows landed the same day in the reviewer's own wording, and the brief's
 fix is the text the verification asked for, word for word, and no other sentence changed. `followup_review_recommended`
 is `false`; 109.1 is `done`.
 
-## Criteria from v6 epics.md (Story 109.1)
+## Criteria (Story 109.1)
 
 As a teammate reading what this marketplace is,
 I want one product brief in the station's brief format,
 So that the skeleton and the pilot skills are implementations of a stated product.
 
-**Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** FR-42 ← STEWRD-CAP-169 • Dream 2026-10-21 (the marketplace reset stays on steward)
-**Flag:** none — `type: docs` (`spec-feature-flag-governance` Q1); the story spec records `flag-exempt: docs-only`
-**Surface:** `planning-artifacts/briefs/brief-bmad-marketplace-reset-2026-10-21/brief.md`; `planning-artifacts/design-thinking-bmad-marketplace-2026-10-20/`; `archive/docs/dreams/self-hosted-bmad-marketplace.md` (revisit, stays archived); `docs/dreams/pyforge-steward.md`
-**Spec:** `planning-artifacts/specs/spec-109-1-the-reset-marketplace-has-a-product-brief.md`
-**Given** the archived seed and Epic 60 describe a module-and-Frame catalog
-**When** a reader opens the 2026-10-21 brief
-**Then** it states the four jobs, the skill-folder install into `.agents/skills/` and `.claude/skills/`, the pilot audience (Claude Code, Cursor, GitHub Copilot in VS Code, Google Gemini, Devin, and no AI tool yet), which documented path each of Claude Code and Devin reads, steward as owner, concepts A–F as the selected direction, the success signal above, and Stories 109.4 and 109.5 as not built
-**And** it points at the verbatim session folder, including `prototypes/`
-**Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-169`. Restored on the evidence of `archive-v6/epics.md` line 7394, the archived Story 109.1's `**FR/AD:**` field: FR-42 ← CAP-169 • Dream 2026-10-21 (the marketplace reset stays on steward)
+The entry covers `STEWRD-CAP-169`.

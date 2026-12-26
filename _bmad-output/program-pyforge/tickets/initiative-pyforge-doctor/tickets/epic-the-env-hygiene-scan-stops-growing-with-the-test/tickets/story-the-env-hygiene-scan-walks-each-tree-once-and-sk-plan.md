@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-doctor-check-speed-budget-holds-under-prefli/tickets/story-the-doctor-check-speed-budget-is-judged-on-the-c-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/checks/env_hygiene.py
@@ -62,7 +61,7 @@ Nothing depends on the dropped findings: steward's keys audit uses its own `pyfo
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-doctor` DOCTOR-CAP-1 (the fast `doctor check` pre-flight, with its env-hygiene
-  detector) and NFR-4 (the five-second budget). No CAP is minted, and no `SPEC.md` text changes.
+  detector) and NFR-4 (the five-second budget). No CAP is minted, and no the initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1): it restores NFR-4's margin. The scope change is the
   operator's ruling.
 - **Origin.** `DW-doctor-44-1` (Story 44.1). `docs/dreams/pyforge-doctor.md` Realization log, 2026-10-12 (the
@@ -122,7 +121,7 @@ Nothing depends on the dropped findings: steward's keys audit uses its own `pyfo
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no `SPEC.md` text changes.
+- Parent Spec capability: `spec-pyforge-doctor` DOCTOR-CAP-1 and NFR-4. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (the env-hygiene scan stops growing with the
   test suite) entry.
 - Deferral closed: `DW-doctor-44-1`.
@@ -190,7 +189,7 @@ Verification:
 
 Residual risk: credential injection in test-only paths is intentionally not flagged (operator ruling).
 
-## Criteria from v6 epics.md (Story 46.1)
+## Criteria (Story 46.1)
 
 As the operator whose doctor check spends about 80% of its five-second budget under load, and more every week,
 I want the env-hygiene scan to resolve os aliases in its one walk and to stop scanning test code,
@@ -198,8 +197,7 @@ So that the check keeps its margin as the repo grows, and its findings are about
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-1 (the env-hygiene detector of the fast pre-flight) and NFR-4 (the five-second budget; Story 44.1's CPU measure) • closes `DW-doctor-44-1` • Dream 2026-10-12 (the env-hygiene scan stops growing with the test suite) • operator ruling 2026-10-12 "Single pass + skip tests (Recommended)"
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/checks/env_hygiene.py` (`_scan_file`, `_resolve_os_aliases`, `_CredentialInjectionVisitor`, `_discover_python_files`); `tests/unit/test_checks_env_hygiene.py`; `planning-artifacts/deferred-work-ledger.md` (`DW-doctor-44-1`)
-**Spec:** `planning-artifacts/specs/spec-46-1-the-env-hygiene-scan-walks-each-tree-once-and-skips-test-code.md`
+**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/checks/env_hygiene.py` (`_scan_file`, `_resolve_os_aliases`, `_CredentialInjectionVisitor`, `_discover_python_files`); `tests/unit/test_checks_env_hygiene.py`; `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` (`DW-doctor-44-1`)
 **Given** `09fd904b02`, where one scan of 2721 files costs 1.99 s of CPU: parse 0.67 s (178 files), visitor 0.69 s, a second alias walk 0.34 s, read and prefilter 0.29 s. 72 of the 178 parsed files are test code (0.71 s), and they yield two of the four findings
 **When** `doctor check` scans the repo root, or a fixture tree, or a fixtures directory directly
 **Then** each parsed tree is walked once, with aliases resolved in that walk; test code (`test_*.py`, `*_test.py`, `conftest.py`, `tests.py`, `tests/` or `test/` segments, relative to the target) is not scanned; the two conda-forge-expert findings remain unchanged; the median CPU of five runs falls by at least 25%

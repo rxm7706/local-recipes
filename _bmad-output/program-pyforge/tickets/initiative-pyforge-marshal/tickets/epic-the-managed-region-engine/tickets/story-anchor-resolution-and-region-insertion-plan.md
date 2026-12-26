@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: 'f19ba4d2e559bcb289f94a54b9804476b3b94fe0'
 final_revision: 'ad2608e4b5e475fa6b39ce4499b3e91f6d5bf776'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: []
 difficulty: 'heavy'
 ---
@@ -477,7 +476,7 @@ happens to use, which is the same "trust the file's own ambient convention, don'
 posture this module already takes everywhere else (never attempts CRLF/LF reconciliation across a
 whole file), not a new gap this fix introduces.
 
-## Criteria from v6 epics.md (Story 8.4)
+## Criteria (Story 8.4)
 
 As `marshal seed adopt`,
 I want to insert a region into a pre-existing file at a declared anchor,
@@ -503,6 +502,6 @@ veto placement before apply
 `already-present` (idempotence, AD-60)
 **And** insertion into an absent file creates it with only the region and a minimal header
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-133` (FR-111). Restored: `MARSHL-REQ-133` from `archive-v6/epics.md` line 2131 (Story 8.4's `**FR/AD:**` line: `FR-111`).
+The entry covers `MARSHL-REQ-133` (FR-111).

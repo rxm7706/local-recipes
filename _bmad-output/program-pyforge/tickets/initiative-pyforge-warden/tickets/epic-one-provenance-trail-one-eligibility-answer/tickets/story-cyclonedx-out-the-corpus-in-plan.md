@@ -73,15 +73,15 @@ discipline (deterministic when serial_number + timestamp are fixed), and land th
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 7.3)
+## Criteria (Story 7.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-7.2 • **FR/AD:** spec-package-inventory-eligibility CAP-3
 **Given** sbom.py's renderer + purl discipline **Then** output is deterministic CycloneDX,
 and FABRIC's 13-archetype × 6-format manifest corpus lands as fixtures (notices kept)
 exercising every adapter.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-15`. Restored on the evidence of `archive-v6/epics.md` line 607, the archived Story's `**FR/AD:**` field: spec-package-inventory-eligibility CAP-3. `docs/foundry/capability-id-map.yaml` lists that capability under `WARDEN-CAP-15` (`cited_as`).
+The entry covers `WARDEN-CAP-15`.
 
 Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-REQ-46` (FR-46). Restored: `WARDEN-REQ-46` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-46 (`prd-pyforge-warden-2026-07-14.md` line 1340) says it shipped by Epic 7 (Stories 7.1–7.3).

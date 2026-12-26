@@ -19,7 +19,6 @@ surface:
   - 'src/shared/packages/pyforge-herald/tests/**'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
 warnings: []
 deferred: []
@@ -83,7 +82,7 @@ Ledger key: `53-2-every-page-reads-at-phone-width-and-names-itself`.
 
 **Commands:** the Acceptance Criteria above, each read from its exit code.
 
-## Criteria from v6 epics.md (Story 53.2)
+## Criteria (Story 53.2)
 
 As a reader on a phone, or with a screen reader,
 I want the status tables to fit my screen and every page, frame and date to say what it is,
@@ -92,13 +91,12 @@ So that nothing on the site needs a sideways scroll or a guess.
 **Type:** fix • **Effort:** M • **Deps:** S-53.1 • **FR/AD:** spec-pyforge-herald HERALD-CAP-63; FR-15.2 ← HERALD-CAP-63; no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `docs-site/src/pages/**`, `docs-site/src/components/**`, `docs-site/src/lib/**`, `docs-site/src/styles/**`, `docs/**` (page titles and descriptions), `src/shared/packages/pyforge-herald/tests/**`
-**Spec:** `planning-artifacts/specs/spec-53-2-every-page-reads-at-phone-width-and-names-itself.md`
 **Given** the fleet board's table is 674 px wide in a 343 px column, snapshot times print as ISO strings, gallery frames have no `title`, 31 viewer pages have no `h1`, 172 pages have no description, and a sidebar label prints a story id
 **When** the site is built
 **Then** the status and CI pages fit a 375 px viewport, every `<time>` prints a readable date with the ISO form in `datetime`, every gallery `iframe` has a title, every viewer page an `h1`, every page a `meta name="description"`, and no sidebar label or status badge prints a story id
 **And** herald's live-tree half passes, with a test that fails by name for each
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-52` (FR-15.2). Restored on the evidence of `archive-v6/epics.md` line 2553, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-63; FR-15.2 ← CAP-63; no AD moves
+The entry covers `HERALD-REQ-52` (FR-15.2).

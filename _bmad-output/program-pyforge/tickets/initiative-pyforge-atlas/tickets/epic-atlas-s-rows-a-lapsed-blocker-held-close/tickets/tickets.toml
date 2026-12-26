@@ -1,10 +1,10 @@
-# One [[entry]] per `### Story 53.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The two live companions sit in the station Spec folder"
-description = "`tier-taxonomy.md` and `complete-export-contract.md` to sit beside `SPEC.md`"
+description = "`tier-taxonomy.md` and `complete-export-contract.md` to sit beside the initiative ticket"
 verify = "`git ls-files` lists both under `specs/spec-pyforge-atlas/` only, the Spec's `companions:` names them, CAP-43, CAP-54 and CAP-55 cite the new paths, and no tracked file outside `archive/` and the memlogs names either archive path"
 covers = ["ATLAS-CAP-43", "ATLAS-CAP-54", "ATLAS-CAP-55"]
 after = []

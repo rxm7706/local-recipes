@@ -10,7 +10,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/preserved-work-refs-2026-10-04-review.md
   - scripts/pre_push_preflight.sh
   - tests/scripts/test_lint_types_gate.py
@@ -109,7 +108,7 @@ Status: done
 
 **Residual risks:** Story 87.15 must set `PYFORGE_PREFLIGHT_PRESERVE_TAGS_PROOF=1` when pushing preserve tags through pre-commit; until then, pre-commit-form tag pushes still run the preflight (by design).
 
-## Criteria from v6 epics.md (Story 85.3)
+## Criteria (Story 85.3)
 
 As the operator whose preserve pushes, taken from failing worktrees, would run the full preflight and be refused,
 I want the pre-push gate to skip a push it can prove is tag-only under `preserve/` or `archive/`, journaled,
@@ -118,12 +117,11 @@ So that a preserve reaches origin when it matters, and no branch ever slips past
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38), STEWRD-CAP-156 (as amended), STEWRD-CAP-154; AD-8 •
 **Flag:** exempt, `detector-or-gate` (the pre-push preflight is a gate)
 **Surface:** `scripts/pre_push_preflight.sh`, `tests/scripts/test_lint_types_gate.py` (or a new hook test beside it)
-**Spec:** `planning-artifacts/specs/spec-85-3-the-pre-push-gate-skips-a-push-it-can-prove-carries-only-preserve-or-archive-tags.md`
 **Given** a bare-git push whose every stdin line names a `refs/tags/preserve/` or `refs/tags/archive/` remote ref
 **When** the hook runs
 **Then** it skips the preflight and journals the refs and shas
 **And** the same push with a branch ref added runs the preflight; in the pre-commit form, which sees only the first ref, it skips only on the pushing tool's proof; a red preflight still refuses a branch push
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5854, the archived Story 85.3's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38), CAP-156 (as amended), CAP-154; AD-8 •
+The entry covers `STEWRD-CAP-165`.

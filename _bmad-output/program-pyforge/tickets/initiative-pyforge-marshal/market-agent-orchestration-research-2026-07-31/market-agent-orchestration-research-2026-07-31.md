@@ -73,9 +73,6 @@ optimized).
 
 ## 4. Ecosystem strength (supply side)
 
-- BMAD-METHOD at **51,344 stars**, weekly activity, v6 current; roadmap names
-  "Dev Loop Automation" — convergence watch item on the §5.4 revisit list,
-  not a fork trigger.
 - bmad-loop cadence: 10 releases Jun 29 → Jul 21 (v0.7.6 → v0.9.0);
   predecessors retired cleanly (automator archived Jul 13 with a migration
   notice). **Brief A2 (upstream maintenance) strengthens.**

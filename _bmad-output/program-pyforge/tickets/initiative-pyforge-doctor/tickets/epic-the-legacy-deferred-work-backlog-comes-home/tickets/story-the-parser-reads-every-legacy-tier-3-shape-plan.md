@@ -135,13 +135,13 @@ writes — that's 8.2/8.3.
 
 ## Design Notes
 
-The epics.md AC text describes shape 4 as "a headed entry with more than
+The tickets.toml AC text describes shape 4 as "a headed entry with more than
 one `- source_spec:` bullet stacked under it." Live verification (this
 session, all 8 projects) found the real mechanics are narrower and
 different: the header itself (`IDENTIFIED_PLAIN`) has *zero* bulleted
 fields of its own, and the bug is that `_anonymous()`'s state machine
 attributes the *next unrelated* headerless bullet to it. Ground this
-story's fixtures in the verified live mechanics, not the epics.md
+story's fixtures in the verified live mechanics, not the tickets.toml
 paraphrase — the acceptance bar (DOCTOR-CAP-4: "classifies every entry correctly")
 is about real data, and no genuine one-header/multiple-related-bullets shape
 was found anywhere in the fleet's 8 Tier-3 files.
@@ -207,20 +207,11 @@ excerpts.
 **Manual checks (if no CLI):**
 - Confirm `pixi run -e local-recipes deferred-work-check` (or the doctor check equivalent) reports identical findings before and after this change -- this story must not alter existing detector output.
 
-## Criteria from v6 epics.md (Story 8.1)
+## Criteria (Story 8.1)
 
-**Given** a Tier-3 `deferred-work.md` carrying entries from before the DOCTOR-CAP-1 emitter fix
-**When** the deferred-work source parses it **Then** every entry is classified correctly
-across all four shapes proven to exist live — a headerless flat `- source_spec:`/`summary:`/
-`evidence:` bullet under a `bmad-dev-auto` step-04 marker comment (the retired 6.x name — a marker literal that parsers match, kept verbatim; atlas, 58 findings dating
-to July); the older `## Deferred from: code review of <spec> (<date>)` section-header
-convention predating any `DW-` id (warden); DOCTOR-CAP-1's current headed shape; and a headed entry
-with **more than one** `- source_spec:` bullet stacked under it (marshal/steward) — with zero
-false-orphan and zero false-owned misclassifications, pinned by a fixture built from real
-excerpts of each. These are the exact two shapes that broke two different hand-rolled
-attempts on 2026-08-15: a false-orphan duplication of already-headed content, and a 10x
-overcount that read a header's second bullet as a new orphan (231 spurious mints against a
-true count of 30 for marshal alone) (DOCTOR-CAP-4). **Deps:** —
+These are the exact two shapes that broke two different hand-rolled attempts on 2026-08-15: a false-orphan duplication
+of already-headed content, and a 10x overcount that read a header's second bullet as a new orphan (231 spurious mints
+against a true count of 30 for marshal alone) (DOCTOR-CAP-4). **Deps:** —
 
 **Status:** done
 

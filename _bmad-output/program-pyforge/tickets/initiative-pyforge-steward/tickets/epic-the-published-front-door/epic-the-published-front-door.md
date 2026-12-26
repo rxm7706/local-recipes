@@ -40,4 +40,3 @@ Wagtail at `/` supersedes the static console *as the front door*; removal of the
 
 ## Notes
 
-- Converted from v6 `## Epic 20` (ledger key `epic-20`: done).

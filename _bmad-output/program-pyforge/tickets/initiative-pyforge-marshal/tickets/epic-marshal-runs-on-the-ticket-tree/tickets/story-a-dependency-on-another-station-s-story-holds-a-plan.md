@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/spec_deps.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_fleet.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/drain_plan.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/tests/unit/", "src/shared/packages/pyforge-marshal/tests/meta/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-the-story-feed-and-the-story-key-come-from-the-t-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-a-landing-marks-the-plan-done-and-reads-no-feed-plan.md
   - _bmad/method/scripts/tickets.py
@@ -21,33 +20,6 @@ context:
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred:
-  - summary: >-
-      The drain's v6 ledger fallback stays: `_parse_sprint_ledger_statuses` is parked in `cli/land.py` only for
-      `cli/dispatch.py`'s import, and this Story's Then does not reach it.
-    evidence: |-
-      cli/dispatch.py:202 imports `_parse_sprint_ledger_statuses` from `cli/land.py`; `_station_ledger_statuses`
-      and `plan_station_cycle`'s else-branch read the v6 ledger when a station has no initiative. Story 139.6's
-      decision 3 named Story 139.5 the owner, but 139.5's Then (a `needs:` line holds a ticket) does not name the
-      fallback. 23 marshal test files name the v6 ledger (1,906 test functions at most), so its removal is a Story
-      of its own.
-      At the close, 2026-12-12 (the lead session): a marshal Story in Epic 139, after Story 139.18, retires the
-      fallback with `_parse_sprint_ledger_statuses` in `cli/land.py`; it is minted on the execution branch at the
-      wave's close. The import was on line 200 when this entry was written and is on line 202 at the close.
-    location: >-
-      src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:202
-    severity: low
-  - summary: >-
-      `pyforge.core.ticket_tree.TicketRow` carries no `notes`, so marshal reads each entry's notes itself.
-    evidence: |-
-      TicketRow (ticket_tree.py:66) is ref, title, type, v6_key, status, story, plan; the script's `status` and
-      `next` rows carry no notes either, and `find` costs about 10 s a ticket. `ticket_notes` in cli/dispatch.py
-      reads the breakdown files the script reads. A `notes` field on TicketRow would let both readers share one
-      parse; core is outside this Story's Surface.
-      At the close, 2026-12-12 (the lead session): a core Story that gives `TicketRow` its `notes` is queued for
-      the execution branch, so that marshal's `ticket_notes` can go.
-    location: >-
-      src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py:66
-    severity: low
   - summary: >-
       The strip of a note's surrounding whitespace in `is_needs_line` has no test: no case plants a `needs:` line
       with spaces before it.
@@ -65,9 +37,7 @@ deferred:
 
 **Problem:** an entry's `after` names tickets of its own initiative only; v7 has no form for a ticket of another
 initiative, so `tickets.py next` lists as ready a ticket that waits on another station's story, and the drain's
-narrowing (Story 139.4) reads `after` alone. The store conversion (steward Story 164.3) wrote each foreign id of a
-story's v6 `**Deps:**` field as one note line `needs: <station>:<epic>.<entry>` in the entry's `notes`, a key the
-script accepts and never interprets, so today such a dependency orders nothing.
+narrowing (Story 139.4) reads `after` alone.
 
 **Approach:** one grammar for the note line in `core/spec_deps.py`; the drain's ticket feed reads each ready ticket's
 `needs:` lines and the target initiative's statuses (`pyforge.core.ticket_tree.read_statuses`, no process) and holds a
@@ -79,11 +49,7 @@ S-139.4 (done), steward:S-164.3 (built; the conversion wrote the lines). Flag: n
 
 ### Readings this Story makes
 
-1. **The grammar.** A note is a `needs:` line when it starts with `needs:`; the rest is one
-   `<station>:<epic>.<entry>`, the station read by `identity.station_name` (its short or `pyforge-` form) and the
-   reference by `identity.normalize`. `<station>:<epic>.*` is read as every ticket of that epic: the conversion wrote
-   it from a whole-epic v6 Deps id (`S-139.*`, which marshal's Deps grammar already reads as a whole epic), and it is
-   met only when every ticket of the epic is `done`. Any other text after `needs:` is a line that names no ticket.
+1. Any other text after `needs:` is a line that names no ticket.
 2. **Where the lines are read.** The script's `status` and `next` rows carry no `notes` (measured on the tracked
    store: the row keys of both payloads), and `find` carries them at about ten seconds a ticket. The drain reads each
    ready ticket's entry from the breakdown file the script reads, `tickets/tickets.toml` of the epic folder the
@@ -101,9 +67,6 @@ S-139.4 (done), steward:S-164.3 (built; the conversion wrote the lines). Flag: n
 5. **`drain --plan`.** A held ticket's `tickets.held` row keeps `story` and `waiting_on` (each target written
    `<target> (<status>)`) and gains `needs`, one `{target, status}` per unmet line; the text form gains one `held`
    line per held ticket.
-6. **The v6 ledger fallback** (Story 139.6's decision 3 named this Story its owner): not retired here. The Then does
-   not name it, and retiring it rebuilds the drain tests that build a v6 ledger fixture. `_parse_sprint_ledger_statuses`
-   stays parked in `cli/land.py`, imported by `cli/dispatch.py`; a deferral below with the count.
 7. **Story 139.9's deferral 2** (carried here by the lead): the drain's `followup_pass_ran` wiring
    (`cli/drain_plan.py`) gains a test, red with the wiring removed.
 
@@ -121,7 +84,7 @@ S-139.4 (done), steward:S-164.3 (built; the conversion wrote the lines). Flag: n
   with `pyforge.testing_kit.ticket_store`.
 
 **Never:**
-- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, `SPEC.md`, memlog, ledger or Dream.
+- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
 - Never run the script's `mark`, or a real `marshal factory dispatch`, `drain`, `land`, `spin`, `refresh` or `preflight`.
 - Never touch Story 139.18's files (`cli/status.py`, `cli/watch.py`, `scripts/fleet_picture.py`,
   `scripts/worktree_sweep.py`, `core/layer_savings_sources.py`).
@@ -212,8 +175,6 @@ a reference inline; `e304b64416` renders it through `core/identity`) and `test_s
 `test_root_handoffs_are_declared_exactly`: "marshal_live: `src/shared/packages/pyforge-marshal/tests/unit/test_needs_holds_a_ticket.py`
 hands the repo root to the code under test and is not in ROOT_HANDOFF_INPUTS" (a root handoff for the lead, below).
 
-**Not built:** the drain's v6 ledger fallback stays (reading 6; first deferral). `contract.md` needs no change: it
-lists `MRS-DISP-070`, the code this Story's refusal carries.
 
 ### For the lead
 
@@ -236,8 +197,6 @@ lists `MRS-DISP-070`, the code this Story's refusal carries.
      epic, met when each is `done`? Recommended: yes; it is what the conversion wrote, and the build reads it so.
   2. Does the refusal reuse `MRS-DISP-070` rather than mint a code? Recommended: reuse; a new code needs
      `core/verdict.py`'s table, outside the Surface, and 070 already means "this ticket is not startable".
-  3. Who owns the v6 ledger fallback's retirement (first deferral)? Recommended: a Story of its own in Epic 139,
-     after 139.18, since it rebuilds the drain tests' v6 fixtures.
   4. Should `pyforge.core.ticket_tree.TicketRow` carry `notes` (second deferral)? Recommended: yes, in a core Story,
      so marshal's `ticket_notes` can go.
 
@@ -258,9 +217,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 1. The review agreed all six decisions the two builds recommended, four of them for this Story, and they stand as
    built: the whole-epic form `<station>:<epic>.*` counts as every ticket of that epic and is met when each is `done`;
    the refusal reuses `MRS-DISP-070` and no code is minted.
-2. The drain's v6 ledger fallback is not retired here (the first deferral). A marshal Story in Epic 139, after Story
-   139.18, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py`; it is minted on the execution branch at
-   the wave's close.
+2. A marshal Story in Epic 139, after Story 139.18, retires it with `_parse_sprint_ledger_statuses` in
+   `cli/land.py`; it is minted on the execution branch at the wave's close.
 3. `TicketRow` carries no `notes` (the second deferral). A core Story for it is queued the same way, so that marshal's
    `ticket_notes` can go.
 4. Story 139.9's second deferral, the drain's `followup_pass_ran` test, is met by the case in the table above: it
@@ -280,19 +238,17 @@ lead's note counts 43 + 41). On the wave's branch the test files of the two Stor
 meta test was red only from Story 139.18's landing (three pins above their counts, which the lead session lowered in
 `7f0af690d7`; 3 passed), and one skill-forge test was red before the landing.
 
-Stays open: three deferral entries in this plan, all low (the v6 ledger fallback, `TicketRow` without `notes`, the
-strip in `is_needs_line`); the MARSHL-CAP-308 sentence (the lead session's spec-text pass); the two queued Stories
-(marshal and core). No operator-run proof is owed.
+No operator-run proof is owed.
 
 ## Spec Change Log
 
-- 2026-12-12: written on branch `v7-w2-marshal-o` from the Story's text in the archived `epics.md`, released by
+- 2026-12-12: written on branch `v7-w2-marshal-o` from the Story's text in `tickets.toml`, released by
   ruling (cb), built with Story 139.22 in one session under ruling (ce). `draft`, then `ready-for-dev`, then
   `in-progress` as the tests were written red; `in-review` once the bar held on `e85b80cbcd`.
 - 2026-12-12: `done`, closed by the lead session after one separate review that passed it with no send-back
   (`review_loop_iteration` is 1). The Result's last part holds the review, the lead session's decisions and what
   stays open; one deferral is added and two gain the close's note, and the first one's line is corrected.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-258` (FR-258). Restored: `MARSHL-REQ-258` from `archive-v6/epics.md` line 12871 (Story 139.5's `**FR/AD:**` line: `FR-258`).
+The entry covers `MARSHL-REQ-258` (FR-258).

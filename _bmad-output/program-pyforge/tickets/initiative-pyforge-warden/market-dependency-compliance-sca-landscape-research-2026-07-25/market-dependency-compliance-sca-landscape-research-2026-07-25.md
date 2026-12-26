@@ -5,7 +5,6 @@ inputDocuments:
   - docs/dreams/pyforge-charter.md
   - docs/specs/pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
 research_type: 'market'
 research_topic: 'Dependency-compliance / Software Composition Analysis (SCA) landscape — Snyk, GitHub Dependabot, Renovate, OSV-Scanner, Trivy/Grype, pip-audit, deptry, FOSSA/ScanCode — as comparables for pyforge-warden'
 research_goals: 'Place Warden against its nearest analogues to verify — RETROSPECTIVELY, against the already-SHIPPED v1 (31/31 stories, PR #110, schema 1.1.0) — that its stated differentiators (never-false-green `indeterminate` state, conda+PyPI dual-ecosystem source-manifest bridge, the frozen exit-code contract, waivers-as-code, fleet scale) are real gaps in the comparable set, not assumed ones.'
@@ -54,7 +53,7 @@ pyforge-warden (Warden) shipped its complete v1 on 2026-07-25 (PR #110, "complet
 
 ### 5. FOSSA CLI & ScanCode Toolkit — the license-axis comparables
 
-`gh repo view fossas/fossa-cli`: 1,511 stars, v3.17.14 (2026-07-23), pushed 2026-07-24 — actively developed, "language-agnostic... 20+ build systems," but FOSSA's core product is commercial SaaS; the CLI is the OSS front-end to a paid backend. `aboutcode-org/scancode-toolkit` (formerly `nexB/scancode-toolkit`): 2,588 stars, v32.5.0 (2026-01-15), pushed 2026-07-09 — a genuinely deep, free/OSS license-and-copyright *source*-scanner, but its method is scanning actual source-file headers/copyrights, not the `about:license` metadata + `importlib.metadata` PEP 639/trove-classifier approach Warden's FR32 uses. Warden's license axis is intentionally lighter-weight than ScanCode's full-text scan (a metadata read, not a source scan) — this is a scope/depth tradeoff, not a superiority claim, and is worth stating honestly rather than implying Warden's license axis subsumes ScanCode's capability.
+Warden's license axis is intentionally lighter-weight than ScanCode's full-text scan (a metadata read, not a source scan) — this is a scope/depth tradeoff, not a superiority claim, and is worth stating honestly rather than implying Warden's license axis subsumes ScanCode's capability.
 
 ### 6. Renovate — confirms a genuine, freshly-verified differentiator: no expiring-waiver mechanism
 
@@ -112,7 +111,6 @@ pyforge-warden (Warden) shipped its complete v1 on 2026-07-25 (PR #110, "complet
 - `gh repo view dependabot/dependabot-core` (2026-07-25); [Configuring Dependabot security updates](https://docs.github.com/en/code-security/dependabot/dependabot-security-updates/configuring-dependabot-security-updates) (fetched 2026-07-25, partial/inconclusive on alert-dismissal expiry)
 - `gh repo view snyk/cli` (2026-07-25); Snyk's `.snyk` ignore-policy documentation could not be located this session (two 404'd URLs) — flagged as unverified
 - `gh repo view CycloneDX/specification` (2026-07-25) — confirms CycloneDX 1.7.1 shipped, consistent with Warden's FR27 SBOM axis
-- Internal: `docs/specs/pyforge-warden.md` (legacy Tier-1 spec, FR1-FR40), `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md` (pinned-engine-contracts frontmatter, the claims being re-verified), `.../epics.md` — Warden's own shipped design, read for comparison, not as external evidence
 
 ---
 

@@ -73,12 +73,10 @@ supersession (`spec-atlas-query-dashboards` → `shipped`; close DW-14-2-1 / DW-
 - `src/shared/packages/pyforge-atlas/tests/integration/dashboard/test_dashboard_e2e.py:180` --
   28 → 34.
 - `src/shared/packages/pyforge-atlas/AGENTS.md:83` -- remove `views/` from module layout list.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-query-dashboards/SPEC.md:3-5`
-  -- status → `shipped`.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md:1857-1892` --
   close DW-14-2-1, DW-14-3-2.
 - Planning docs with dotted import-path grep hits -- reword to path-based or past-tense references
-  (`spec-14-1`, `spec-14-2`, `epics.md:2037`, steward research batch, marshal coverage baseline).
+  (`spec-14-1`, `spec-14-2`, `tickets.toml:2037`, steward research batch, marshal coverage baseline).
 
 ## Tasks & Acceptance
 
@@ -92,7 +90,7 @@ supersession (`spec-atlas-query-dashboards` → `shipped`; close DW-14-2-1 / DW-
 - `spec-atlas-query-dashboards/SPEC.md` + `.memlog.md` -- shipped + dated entry -- supersession recorded.
 - `deferred-work-ledger.md` -- close DW-14-2-1, DW-14-3-2 -- moot with module deletion.
 - Grep-scrub planning docs -- zero dotted import-path hits -- AC grep gate.
-- Tier-3 `sprint-status.yaml` + `sprint-ledger-sync` -- ledger `done` -- status promotion.
+- Tier-3 `tickets.toml` + `sprint-ledger-sync` -- ledger `done` -- status promotion.
 
 **Acceptance Criteria:**
 - Given `views/` deleted and deps dropped, when `grep -rn "atlas\.views"` runs across the repo,
@@ -138,7 +136,7 @@ to `shipped`, closed DW-14-2-1 and DW-14-3-2, and promoted ledger key `25-1-…`
 **Residual risks:** PR will need `maintenance` label (changes outside `recipes/`). Tier-3 feed
 updated on primary checkout; worktree ledger synced manually to match promote output.
 
-## Criteria from v6 epics.md (Story 24.1)
+## Criteria (Story 24.1)
 
 **Type:** code • **Effort:** S • **Deps:** — • **FR/AD:** `spec-atlas-query-dashboards` CAP-1..CAP-4 (superseded) • decision batch § 2.3 C1 / row atlas-B1
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/views/` (delete), `src/shared/packages/pyforge-atlas/tests/unit/views/` (delete), `src/shared/packages/pyforge-atlas/tests/unit/catalog/test_no_inline_io.py` (the Story 14.3 ASGI-containment test and its positive control both name `views/asgi.py`), `src/shared/packages/pyforge-atlas/pyproject.toml` (`bokeh`/`tornado`/`starlette` run-deps, declared for `views/` only), `src/shared/packages/pyforge-atlas/pixi.toml` (the mirrored AUD-ATLAS-010 run-dependency lines)

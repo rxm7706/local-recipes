@@ -42,4 +42,3 @@ An operator installs one package and every portal looks like the estate.
 
 ## Notes
 
-- Converted from v6 `## Epic 18` (ledger key `epic-18`: done).

@@ -8,7 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-python-agent-platform/SPEC.md
   - src/shared/packages/django-warden/src/django_warden_fabric/tasks.py
   - pixi.toml
   - environment.yaml
@@ -88,8 +87,6 @@ Status: done
 - `pixi.lock` — lock updated for platform + platform-dev envs
 - `environment.yaml` — regenerated build-env export (ungated sync check)
 - `src/platform/tests/policy/test_warden_platform_env_import.py` — manifest, lock, and import oracle
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-48-11-*.md` — story spec
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — 48-11 → done
 
 **Review:** No patch findings; declared low-risk single-story scope.
 
@@ -101,7 +98,7 @@ Status: done
 
 **Residual risks:** PR opener must add the `maintenance` label (paths outside `recipes/`). Import subprocess test requires `python-agent-platform` env installed where policy tests run.
 
-## Criteria from v6 epics.md (Story 48.11)
+## Criteria (Story 48.11)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** warden readiness 2026-09-09, warden-B7 / warden-E4 • fleet readiness § 2.3 C7
 **Surface:** `pixi.toml` `[feature.python-agent-platform.dependencies]` (add `pyforge-warden = { path = … }`, the same shape as `pixi.toml:181`), `environment.yaml` (regenerated — this sync check is **ungated** by the `maintenance` label), a platform-env import test

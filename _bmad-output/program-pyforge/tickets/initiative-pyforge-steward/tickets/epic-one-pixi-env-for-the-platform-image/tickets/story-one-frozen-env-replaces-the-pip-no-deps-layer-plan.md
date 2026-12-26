@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-57-1-one-frozen-env-replaces-the-pip-no-deps-layer.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,18 +35,17 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | the extras lived in `[feature.platform-image-pip]` behind a `pip install --no-deps` Containerfile RUN | this story lands **Then** those extras (`django-structlog`, `uvicorn-worker`, etc.) are pinned on `[feature.python-agen… | those extras (`django-structlog`, `uvicorn-worker`, etc.) are pinned on `[feature.python-agent-platform.dependencies]` directly from conda-forge | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the image interpreter imports them with no pip layer RUN | n/a |
-| And-clause from epics.md | when the story lands | `platform-ci-test` stays its own separate conda solve (psycopg3 vs image psycopg2) | n/a |
+| And-clause from tickets.toml | when the story lands | the image interpreter imports them with no pip layer RUN | n/a |
+| And-clause from tickets.toml | when the story lands | `platform-ci-test` stays its own separate conda solve (psycopg3 vs image psycopg2) | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
-Surface: named on the story in epics.md
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: named on the story in tickets.toml
 Ledger key: `57-1-one-frozen-env-replaces-the-pip-no-deps-layer`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-57-1-one-frozen-env-replaces-the-pip-no-deps-layer.md`.
 
 ## Epic excerpt
 
@@ -80,7 +79,7 @@ directly from conda-forge
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 57.1)
+## Criteria (Story 57.1)
 
 As a platform operator,
 I want the platform image produced from a single `pixi install --frozen -e

@@ -27,14 +27,21 @@ Durability first; curation is owned follow-up work.
 
 ## DW-1-1-1 — Fresh bmad-loop worktrees can't `pixi run`/`pixi lock`/`pixi install` any brand-new or never-yet…
 
-- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-package-scaffold-for-pyforge-herald.md`
-  summary: Fresh bmad-loop worktrees can't `pixi run`/`pixi lock`/`pixi install` any brand-new or never-yet-locked environment (e.g. `pyforge-herald`) because the whole-workspace lock re-solve also touches the unrelated `bmad-ui` env, which needs the gitignored, worktree-unseeded `build_artifacts/linux64` local channel; `.bmad-loop/policy.toml`'s `[scm].worktree_seed` (literal-paths-only list) does not include it.
-  evidence: Reproduced live in this worktree — `pixi run -e pyforge-herald herald deck --help` and `pixi install -e pyforge-atlas` (an existing, unrelated env, unmodified by this story) both fail identically with "could not find subdir 'noarch' in channel 'file://.../build_artifacts/linux64/'"; `build_artifacts/` is gitignored (`.gitignore:674`) and absent from this worktree, but present and populated in the main checkout. Same root cause independently hit and deferred by pyforge-atlas Story A1 (`_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-a1-scaffold-the-kedro-pixi-project-via-nebi.md`, Task 4.4: "container limitation, workstation follow-up required") and reportedly two pyforge-warden stories — this is (at least) the third occurrence. Fix candidates for whoever picks this up: add `build_artifacts/linux64` to `[scm].worktree_seed` in `.bmad-loop/policy.toml` (symlink, not copy, given its size), or give `bmad-ui` a `no-default-feature` env that only solves when explicitly requested so an unrelated `pixi run -e <other-env>` never touches it.
-  status: done 2026-07-30
+- source_spec: `_bmad-output/implementation-artifacts/spec-1-1-package-scaffold-for-pyforge-herald.md` summary: Fresh
+  bmad-loop worktrees can't `pixi run`/`pixi lock`/`pixi install` any brand-new or never-yet-locked environment (e.g.
+  `pyforge-herald`) because the whole-workspace lock re-solve also touches the unrelated `bmad-ui` env, which needs
+  the gitignored, worktree-unseeded `build_artifacts/linux64` local channel; `.bmad-loop/policy.toml`'s
+  `[scm].worktree_seed` (literal-paths-only list) does not include it. evidence: Reproduced live in this worktree —
+  `pixi run -e pyforge-herald herald deck --help` and `pixi install -e pyforge-atlas` (an existing, unrelated env,
+  unmodified by this story) both fail identically with "could not find subdir 'noarch' in channel
+  'file://.../build_artifacts/linux64/'"; `build_artifacts/` is gitignored (`.gitignore:674`) and absent from this
+  worktree, but present and populated in the main checkout. Fix candidates for whoever picks this up: add
+  `build_artifacts/linux64` to `[scm].worktree_seed` in `.bmad-loop/policy.toml` (symlink, not copy, given its size),
+  or give `bmad-ui` a `no-default-feature` env that only solves when explicitly requested so an unrelated `pixi run -e
+  <other-env>` never touches it. status: done 2026-07-30
 
   verified: 2026-07-30 — RESOLVED AT THE ROOT — better than either fix candidate this entry proposed. The `bmad-ui` environment no longer HAS a local `./build_artifacts` channel: root `pixi.toml:1188` now reads `channels = ["conda-forge", "SelfExplainML"]`, and the comment at `:1177-1187` documents the removal while quoting this entry's exact failure string ("could not find subdir 'noarch' in channel 'file:///…/build_artifacts/linux64/'"). `pixi.lock` now contains ZERO `build_artifacts` references. Since the whole-workspace re-solve no longer touches a machine-local channel, seeding it into the worktree is moot. Third occurrence of the class (atlas A1, two warden stories, this) closed at source rather than worked around.
 
-  verified: 2026-09-02 — done — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: _bmad-output/implementation-artifacts/spec-1-1-package-scaffold-for-pyforge-herald.md, _bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-a1-scaffold-the-kedro-pixi-project-via-nebi.md); ledger status mapped to done; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ## DW-1-1-2 — The `/dist/` and `/dist-conda/` lines in the pixi-package `.gitignore` pattern (copied verbatim…
 
@@ -283,11 +290,11 @@ Durability first; curation is owned follow-up work.
 ## DW-1-1-9 — Story 1.1's spec was never promoted from the gitignored Tier-3 `implementation-artifacts/` into…
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-1-package-scaffold-for-pyforge-herald.md`
-  summary: Story 1.1's spec was never promoted from the gitignored Tier-3 `implementation-artifacts/` into the tracked `planning-artifacts/specs/`, so its intent contract exists in no clone. Story 1.2's spec was promoted in this pass; 1.1's was left because it is another story's artifact.
+  summary: Story 1.1's spec was never promoted from the gitignored Tier-3 `implementation-artifacts/` into the tracked `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`, so its intent contract exists in no clone. Story 1.2's spec was promoted in this pass; 1.1's was left because it is another story's artifact.
   evidence: CLAUDE.md's 2026-07-25 "story specs are durable (tracked), NOT Tier-3" convention requires promotion after a story merges, and 1.1 merged at `2f9c635f7b`. The file is still present at `_bmad-output/projects/pyforge-herald/implementation-artifacts/spec-1-1-package-scaffold-for-pyforge-herald.md` in the primary checkout (it lives outside the run worktree, so worktree teardown does not destroy it) — this is a durability gap, not an active loss, and the fix is a one-file copy plus a commit.
   status: done 2026-07-30
 
-  verified: 2026-07-30 — RESOLVED — the promotion happened. `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-1-1-package-scaffold-for-pyforge-herald.md` now exists and is tracked, alongside 1.2's. The durability gap is closed; the intent contract is in every clone.
+  verified: 2026-07-30 — RESOLVED — the promotion happened. `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-foundation-package-spine-transport/tickets/story-package-scaffold-for-pyforge-herald-plan.md` now exists and is tracked, alongside 1.2's. The durability gap is closed; the intent contract is in every clone.
 
 ---
 
@@ -301,8 +308,6 @@ Tier-3-only and would have died with the scratch dir. The fifth was the generic 
 
 ## DW-1-4-1 — Follow-up review still recommended for 1-4-bridge-core-skeleton-state-errors-determinism-boundar
 
-> Promoted 2026-07-31. bmad-loop wrote this as generic `DW-1`; renamed to the
-> `DW-<story>-<n>` convention so the next damped story cannot collide with it.
 
 origin: review-budget-followup
 source_spec: `spec-1-4-bridge-core-skeleton-state-errors-determinism-boundary.md`
@@ -778,7 +783,7 @@ deployment.
 
 ### DW-FU-15-1: No GitHub Actions workflow runs the pyforge-herald pytest suite at all.
 
-- source_spec: `planning-artifacts/specs/spec-15-1-template-parse-then-fill-produces-a-genuinely-editable-deck.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md`
   summary: No GitHub Actions workflow runs the pyforge-herald pytest suite at all.
   evidence: Surfaced incidentally by the verification-gap review while checking whether the round-trip test's `soffice` dependency is declared anywhere reviewable. Grepping .github/workflows/ turns up only herald-live-demo.yml, unrelated to the pytest suite; no workflow runs `pixi run -e pyforge-herald pyforge-herald-test`. Pre-existing -- every prior herald story's tests share the same gap, not introduced by this story.
   location: .github/workflows/
@@ -791,11 +796,11 @@ deployment.
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-  verified: 2026-09-09 — resolved — fleet-readiness pass (decision batch `fleet-readiness-decision-batch-2026-09-09.md`, row C11). The claim is false at HEAD `fe4025ea90`: `.github/workflows/pyforge-station-tests.yml` carries a `herald-test` job (lines 160-182) that runs `pixi run --frozen -e pyforge-herald pyforge-herald-test`, preceded by a browser-presence step for the render gate (`playwright install --with-deps chromium` fallback, line 177) and a `setup-uv` step for the standalone skf validator. That workflow's own header (lines 3-4) names herald's ledger — `DW-14-2-1`, this entry's sibling — as its motivation, so the gap was closed deliberately and this entry simply never caught up. **Note on the prior stamp:** the 2026-09-02 mechanical re-verification recorded "source_spec path absent at HEAD" and re-marked the entry still-open without reading it. The path is present — `source_spec` is recorded relative to the PROJECT (`planning-artifacts/specs/spec-15-1-…md`) and the file exists at `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-15-1-template-parse-then-fill-produces-a-genuinely-editable-deck.md`; the verifier resolved it from the repo root. Every ledger entry using the project-relative `source_spec` form is exposed to the same false stamp — routed to doctor's sweep as batch row D5/C8 (HIGH), not fixed here.
+  verified: 2026-09-09 — resolved — fleet-readiness pass (decision batch `fleet-readiness-decision-batch-2026-09-09.md`, row C11). The claim is false at HEAD `fe4025ea90`: `.github/workflows/pyforge-station-tests.yml` carries a `herald-test` job (lines 160-182) that runs `pixi run --frozen -e pyforge-herald pyforge-herald-test`, preceded by a browser-presence step for the render gate (`playwright install --with-deps chromium` fallback, line 177) and a `setup-uv` step for the standalone skf validator. That workflow's own header (lines 3-4) names herald's ledger — `DW-14-2-1`, this entry's sibling — as its motivation, so the gap was closed deliberately and this entry simply never caught up. **Note on the prior stamp:** the 2026-09-02 mechanical re-verification recorded "source_spec path absent at HEAD" and re-marked the entry still-open without reading it. The path is present — `source_spec` is recorded relative to the PROJECT (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md…md`) and the file exists at `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md`; the verifier resolved it from the repo root. Every ledger entry using the project-relative `source_spec` form is exposed to the same false stamp — routed to doctor's sweep as batch row D5/C8 (HIGH), not fixed here.
 
 ### DW-FU-15-1-2: _resolve_layout silently resolves a name-based layout reference to the first match when a template has two layouts sharing the same name.
 
-- source_spec: `planning-artifacts/specs/spec-15-1-template-parse-then-fill-produces-a-genuinely-editable-deck.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md`
   summary: _resolve_layout silently resolves a name-based layout reference to the first match when a template has two layouts sharing the same name.
   evidence: Edge-case-hunter finding. The bundled default template has no duplicate layout names (verified: 11 distinct names), so this is unreachable with the current own-template decision. No obviously correct disambiguation exists without a design decision (error out? require index instead?), so deferring rather than guessing.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_pipeline.py:_resolve_layout
@@ -814,9 +819,9 @@ deployment.
 
 ## DW-CANOPY-2026-08-24 — Canopy five-tier integration deferred to steward (Phase 5)
 
-- source: `docs/dreams/pyforge-unifying-strategy.md` Phase 5; `sprint-change-proposal-2026-08-24-canopy.md`; `epics.md` § Canopy obligations (2026-08-24)
+- source: `docs/dreams/pyforge-unifying-strategy.md` Phase 5; `sprint-change-proposal-2026-08-24-canopy.md`; `tickets.toml` § Canopy obligations (2026-08-24)
   summary: Herald Epics 1–15 are complete, but four of five Canopy tiers remain steward-owned under `spec-pyforge-unifying-strategy`. Herald must not mint Epics 16+ copying steward 18–30. Integration lands through steward **Epic 19** (portal at `/stations/herald/`, naming triple `django-herald` / `django_herald_<app>` / `herald_<app>`), **Epic 21** (`POST /stations/herald/mcp` on host ASGI + supervisor run state), **Epic 22** (`pyforge herald …` dispatch while `herald` CLI remains), and **Epic 29** (SKF skill compiled from `pyforge-herald` + Agent-Herald persona). Herald's static Moments dashboard stays framework-neutral (`spec-secure-live-dashboards` adopter; CAP-7 via `pyforge.steward.dashboard`; no Vizro). No second chrome, no extra public port, no `services/` FastAPI.
-  evidence: Phase-5 `bmad-correct-course` run 2026-08-24 (headless-express). Peer pattern: marshal/steward `## Canopy obligations (2026-08-24)` blocks. Live pre-Canopy surfaces: `webhook_host.py` supports throwaway demo only (DW-13-6-1 — no steward perimeter ASGI target yet); fleet MCP servers blocked on open question `mcp-runtime-base` (unifying-strategy realization log 2026-08-24). Herald SPEC non-goal at `:137` (no console ownership) unchanged.
+  evidence: Phase-5 `bmad-agent-po` run 2026-08-24 (headless-express). Peer pattern: marshal/steward `## Canopy obligations (2026-08-24)` blocks. Live pre-Canopy surfaces: `webhook_host.py` supports throwaway demo only (DW-13-6-1 — no steward perimeter ASGI target yet); fleet MCP servers blocked on open question `mcp-runtime-base` (unifying-strategy realization log 2026-08-24). Herald SPEC non-goal at `:137` (no console ownership) unchanged.
   status: open
   owner: pyforge-steward (Canopy build); pyforge-herald consumes at integration hooks only
   blocked_by:
@@ -975,7 +980,7 @@ deployment.
 
 ### DW-FU-18-1: Never-caught false-done risk: the ledger-direction detector that would flag a done-but-unmerged sprint-ledger flip is not wired into detectors/detectors-ci.
 
-- source_spec: `planning-artifacts/specs/spec-18-1-the-first-station-video-renders-from-heralds-studio.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md`
   summary: Never-caught false-done risk: the ledger-direction detector that would flag a done-but-unmerged sprint-ledger flip is not wired into detectors/detectors-ci.
   evidence: pyforge.doctor.sources.ledger::gather_direction exists and is unit-tested for exactly this shape (a tracked ledger done key with no matching merge subject and no Tier-3 feed), but scripts/detectors.py's _DOCTOR_SOURCE_TASKS omits it and no pixi task exposes it, so neither detectors nor detectors-ci ever runs it. Pre-existing gap, not introduced by this story; wiring it in is a repo-wide fix beyond this story's scope.
   location: scripts/detectors.py (_DOCTOR_SOURCE_TASKS)
@@ -990,7 +995,7 @@ deployment.
 
 ### DW-FU-18-3: Story 18.2 (sibling branch herald-r2a, not present in this branch's history) already rewrites the same "Utility skill routing (AD-2)" section this story appends to, into a numbered procedure -- landing both branches will need manual re-threading, not a mechanical git merge.
 
-- source_spec: `planning-artifacts/specs/spec-18-3-slides-generator-is-herald-wielded.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-slides-generator-is-herald-wielded-plan.md`
   summary: Story 18.2 (sibling branch herald-r2a, not present in this branch's history) already rewrites the same "Utility skill routing (AD-2)" section this story appends to, into a numbered procedure -- landing both branches will need manual re-threading, not a mechanical git merge.
   evidence: Confirmed via `git show --stat` / `git log` against `origin/bmad/adoption-readiness-2026-09-06-herald-r2a` commit de771710fa (Story 18.2), which is not an ancestor of this branch: it replaces the pre-existing one-line "Herald wields `bmad-os-changelog`..." sentence in `.claude/skills/bmad-agent-herald/SKILL.md` with a multi-paragraph explanation plus a 4-step numbered procedure. This story's diff instead appends its new `slides-generator` paragraph directly after that soon-to-be-replaced one-liner. Out of this dispatch's own explicit scope (instructed not to touch herald-r2a) -- the orchestrating session that merges both branches into the integration branch needs to manually re-thread the slides-generator paragraph into 18.2's rewritten section rather than relying on a mechanical merge/rebase.
   location: .claude/skills/bmad-agent-herald/SKILL.md (## Utility skill routing (AD-2) section)
@@ -1005,7 +1010,7 @@ deployment.
 
 ### DW-FU-20-2: Real `pytest --collect-only -q` output is never parsed under test; only the plumbing around the stubbed `tests_collected` seam is verified.
 
-- source_spec: `planning-artifacts/specs/spec-20-2-deck-facts-derives-a-per-deck-fact-ledger-and-checks-a-poster-against-it.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-deck-family-stays-current/tickets/story-deck-facts-derives-a-per-deck-fact-ledger-and-ch-plan.md`
   summary: Real `pytest --collect-only -q` output is never parsed under test; only the plumbing around the stubbed `tests_collected` seam is verified.
   evidence: The suite stubs `tests_collected` wholesale, so the regex `(\d+)(?:/\d+)? tests? collected` and the reversed-line scan run only against synthetic strings. The row is opt-in (`--with-tests`) and present in none of the ten committed ledgers. Settle with a stubbed-`subprocess.run` test over captured real tails (plural, singular `1 test collected`, rc≠0 "N errors") when the first `--with-tests` ledger is committed (Wave A).
   location: scripts/deck_facts.py:tests_collected
@@ -1015,21 +1020,6 @@ deployment.
   status: closed
   resolution: dcd6e4f5a8 (2026-09-14); record restored by Story 35.2
   verified: 2026-09-14 — Closed with three tests that run a **real** `pytest --collect-only -q` over a throwaway package and parse its actual stdout, rather than the synthetic strings the suite had been asserting against: the plain `N tests collected` form, the `N/M tests collected` deselected form (pinning that `(?:/\d+)?` captures the SELECTED count, not the total), and the reversed-line scan, which matters because real stdout lists every node id before the summary and a forward scan could match a digit in an id. Deliberately NOT routed through `tests_command()`'s `pixi run -e pyforge-<station>`: that needs a provisioned station env and would make the tests skip on most machines — which is the same "only the plumbing is verified" hole this entry names. Mutation-verified rather than assumed: swapping the regex to `(\d+) items? collected` fails all three, and restoring passes all three, so they bite on the thing they claim to. `scripts/deck_facts.py` is byte-unchanged; this is pure verification of shipped behaviour, which is why it needed no Dream. Suite 45 -> 48 passed. Pinned at `tests/scripts/test_deck_facts.py:1053`.
-
-### DW-21-7-1: `wasm-analytics-stack`'s standalone infographic poster is corrupted at the source and the corruption was already pushed to the live Claude Design project before it was discovered
-
-- source_spec: `_bmad-output/implementation-artifacts/spec-21-7-wasm-analytics-stack-rebuilt-to-the-standard.md`
-  summary: `presentations/wasm-analytics-stack/project/Wasm Analytics Stack Infographic standalone.html` (145188 B, committed `e483288d5` "Rebuild the four chain-deck posters from their fact ledgers", 2026-09-15) has, from character offset 6344 through ~142980 of 145174, a boilerplate paragraph ("The factory already runs a tracked fleet: stories 930 of 998...") repeated 72 times with every character space-separated ("T h e   f a c t o r y..."), replacing real distinct section content across most of the poster. `deck-facts wasm-analytics-stack --check` reports 0 unmarked / 0 mismatch throughout — it validates only `data-fact` span presence/values, never prose sanity, so it cannot catch this class of defect. Story 21.7's push task ran before the corruption was known: the file was compared against Design (stale, an old 18713 B July stub), pushed via `McpTransport.finalize_plan`/`write_files`, and read back byte-identical — proving the corrupted bytes now live on the shared Design project too (etag `1789639734959225`), not merely at risk of it. Sibling Story 21.9 (`presenton-pixi-image`, PR #1405) independently found the identical pattern at the identical byte offset from the same root commit and withheld its own push before propagating it — this story's push had already completed by the time the pattern was recognized.
-  evidence: Live measurement 2026-09-17: `text.count("T h e   f a c t o r y   a l r e a d y   r u n s") == 72` on both the local file and the Design-side `read_file` body at etag `1789639734959225`; first occurrence at char offset 6344 in both. The other 4 `project/` files (prototype, exec summary, infographic head, infographic deck) were checked for the same pattern and are clean. `git log --oneline -- <path>` confirms the corrupted content predates this story's session (introduced by `e483288d5`, before any push work started).
-  location: `presentations/wasm-analytics-stack/project/Wasm Analytics Stack Infographic standalone.html`; live Design project `45c841c6-e807-4fee-a92a-f8e89cb890b4` (same file, etag `1789639734959225`)
-  origin: found live during Story 21.7's push+read-back task, 2026-09-17
-  severity: high — a real (if non-recipe) content-authoring defect now live in a shared external system, not just the repo
-  promoted: 2026-09-17
-  note: 2026-11-10 — Repo copy re-read clean in the 2026-11-10 audit; Design-side read-back pending the operator.
-  resolution: 2026-11-28, herald Stories 67.2 and 67.3 (branch `herald-currency-2026-11-28`) - `wasm-analytics-stack` retired to `archive/presentations/` and is not kept current (operator ruling 2026-11-28); the Claude Design project is retired with the bridge, so there is no live copy to correct.
-  status: resolved
-
-  Follow-up needed (not done here — the fix is content-authoring work, out of a push-only story's scope, and per repo convention needs its own Dream/Spec/Story, not a freelance fix): (1) regenerate the standalone's corrupted sections from `facts.yaml` without the duplication-and-space-injection bug; (2) re-push the corrected file to Design to overwrite the contaminated copy at project `45c841c6-e807-4fee-a92a-f8e89cb890b4`; (3) check `deckcraft` (21.8) and `unity-data-stack` (21.6) standalone posters for the same root-commit damage before their own push stories complete; (4) consider whether `deck-facts --check` needs a prose-sanity/repeated-block detector so this class of defect cannot recur silently.
 
 ### DW-21-7-2: `McpTransport.list_files` cannot parse the live `claude-design` server's current `list_files` answer shape
 
@@ -1046,7 +1036,7 @@ deployment.
 
 ### DW-FU-21-10: presentations/presenton-pixi-image/README.md carries a garbled, truncated sentence fragment under its Provenance section, pre-existing and unrelated to the registry fix.
 
-- source_spec: `planning-artifacts/specs/spec-21-10-the-registry-sees-all-fourteen-decks.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-the-registry-sees-all-fourteen-decks-plan.md`
   summary: presentations/presenton-pixi-image/README.md carries a garbled, truncated sentence fragment under its Provenance section, pre-existing and unrelated to the registry fix.
   evidence: The line reads "**seeded 2026-07-25 via DesignSync (byte-exact localPath upload).dc.html`, `Infographic standalone.html`, - Infographic Deck.dc.html`). The `DesignSync` tool was not exposed..." -- a mangled sentence, present before this story touched the file and preserved verbatim under `### Provenance` per this story's own out-of-scope note (registry.read() never parses this span, so it does not block the registry fix). Confirmed unchanged by diffing against the pre-story revision.
   location: presentations/presenton-pixi-image/README.md:71
@@ -1059,7 +1049,7 @@ deployment.
 
 ### DW-FU-21-2: `deck-trio --deck` refuses four of the ten PyForge posters (atlas, marshal, unifying-strategy, herald) because they do not carry the `<div class="act">`/`.lbl` vocabulary the intent-contract expects
 
-- source_spec: `planning-artifacts/specs/spec-21-2-deck-trio-derives-the-infographic-deck-from-the-standalone.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deck-trio-derives-the-infographic-deck-from-the-plan.md`
   summary: `deck-trio --deck`, as the intent-contract specifies it, refuses four of the ten PyForge posters (atlas, marshal, unifying-strategy, herald) because they do not carry the `<div class="act">`/`.lbl` vocabulary the intent expects.
   evidence: Verified in the 2026-09-15 follow-up review pass by running the diff's own `_DeckStructure` plus `main()`'s refusal checks (read-only) over every `presentations/pyforge-*/project/*Infographic standalone.html`: doctor, genesis, mason, scribe, steward and warden derive cleanly (6 acts each, 22/27/22/22/22/31 sections, one-div wrapper chain); atlas parses 6 acts / 21 sections but every act label lives in `<span class="n">`/`<span class="t">` (all six `.lbl` empty, exit 2); marshal has 6 acts (`.n`/`.t`) and 0 `<section class="sec">` (its 19 sections are inline-styled); unifying-strategy has 7 acts (`.act-num`/`.act-title`) and 0 `.sec`; herald has 0 `.act` and 0 `.sec`. The refusals are the intent's own specified behavior (I/O rows "No act bands or no numbered sections" and "Empty act/section label" -> exit 2), so this is not a defect of the diff; it is pre-existing poster non-conformance relative to the vocabulary the intent chose. Note the standard's own tension: `infographic-standard.md`'s Authoring template instructs copying the reference markup, but these four posters predate that template's `.act`/`.lbl` convention.
   location: `scripts/deck_trio.py:_DeckStructure.handle_starttag` (cls == "act" / "sec" / "lbl") and `main()`'s four `--deck` refusals; `presentations/pyforge-{atlas,marshal,unifying-strategy,herald}/project/*Infographic standalone.html`
@@ -1072,7 +1062,7 @@ deployment.
 
 ### DW-FU-21-3: `check()`'s discovery-notes stderr print (an ambiguous-suffix-match warning) is only exercised through `--refresh`'s notes-printing loop, never through a plain `--check`-only invocation
 
-- source_spec: `planning-artifacts/specs/spec-21-3-deck-facts-refreshes-every-marked-surface-not-just-the-poster.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-deck-facts-refreshes-every-marked-surface-not-ju-plan.md`
   summary: `check()`'s new discovery-notes stderr print (an ambiguous-suffix-match warning) is only exercised through `--refresh`'s own notes-printing loop in `main()`, never through a plain `--check`-only invocation.
   evidence: Verified by the Verification Gap review pass: replacing the `for note in notes: print(note, file=sys.stderr)` block inside `check()` (`scripts/deck_facts.py`) with `pass` and running the full suite left all 60 tests (at review time) passing — every `--check`-only test captures stdout only (`_check_lines`), never stderr, and no test combines an ambiguous multi-file surface with a `--check`-only invocation. The underlying ambiguity condition (two files matching one suffix glob) does not occur anywhere in the live fleet today, and the note is diagnostic-only (exit code is unaffected either way).
   location: `scripts/deck_facts.py:check()` (the `for note in notes: print(..., file=sys.stderr)` block) and `tests/scripts/test_deck_facts.py`
@@ -1085,20 +1075,17 @@ deployment.
 
 ### DW-FU-23-1: sprint-status-ledger.yaml still reads `backlog` for this story's key even though implementation, verification and review are complete.
 
-- source_spec: `planning-artifacts/specs/spec-23-1-the-account-is-enumerated-and-reconciled-against-the-registry.md`
-  summary: sprint-status-ledger.yaml still reads `backlog` for this story's key even though implementation, verification and review are complete.
-  evidence: This workflow's own step files never touch sprint-status-ledger.yaml -- that sync is owned by dedicated ledger-sync tooling run separately, not a hand-edit inside bmad-build-auto. A stale `backlog` row left against a story whose spec already reads `done` has previously caused indefinite redispatch in this repo (auto-memory: "Merged story + backlog ledger row respawns forever").
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml (key 23-1-the-account-is-enumerated-and-reconciled-against-the-registry)
-  origin: spec-deferred 410df0b002cb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium
-  promoted: 2026-09-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: done 2026-09-18
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-account-is-enumerated-and-reconciled-against-plan.md`
+  summary: sprint-status-ledger.yaml still reads `backlog` for this story's key even though implementation,
+  verification and review are complete. evidence: This workflow's own step files never touch sprint-status-ledger.yaml
+  -- that sync is owned by dedicated ledger-sync tooling run separately, not a hand-edit inside bmad-agent-dev.
 
   verified: 2026-09-18 — RESOLVED by the landing itself. `marshal factory dispatch`'s land-finalize promoted the row (`7fd7a6f944 marshal: promote sprint-status ledger for 'pyforge-herald' (1 key(s) -> done)`, on origin/main 44 s after PR #1459 merged as `1dd017bc21 Merge pyforge-herald/23-1 into main`); the tracked ledger reads `done` for `23-1-the-account-is-enumerated-and-reconciled-against-the-registry`. The respawn the deferral feared did fire once inside that 44 s window (run pyforge-herald-20260918T151511146Z-3f6a3426, which correctly refused as already-merged) — a dispatch-supervisor race, not a ledger gap, and no work was duplicated.
 
 ### DW-FU-23-2: _windowed_read has no guard against a server that repeatedly returns a non-advancing last_line, which would loop forever.
 
-- source_spec: `planning-artifacts/specs/spec-23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-every-presentation-has-a-local-twin-design-syste-plan.md`
   summary: _windowed_read has no guard against a server that repeatedly returns a non-advancing last_line, which would loop forever.
   evidence: Edge Case Hunter review pass (2026-09-18): traced the pagination loop in src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py's _windowed_read -- it breaks only when window.last_line >= window.total_lines, with no check that last_line actually advanced between calls. Could not verify reachability: every live call against the real Design read_file MCP tool during this story paged forward correctly (confirmed pulling a 3377-line file and a 136293-byte file). What would settle it: observing the real API return a stalled/non-advancing window pair, which has never been seen.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:_windowed_read
@@ -1111,7 +1098,7 @@ deployment.
 
 ### DW-FU-23-5: No PR-gating CI lane runs docsite/build.py or site-check before merge, and this story's own mandated Verification command (pyforge-herald-test) has zero coverage of docsite/, so a regression in the family-page code (or the pre-existing dossier/gallery/artifact code) can merge to main with every gate green.
 
-- source_spec: `planning-artifacts/specs/spec-23-5-the-family-is-browsable-and-downloadable-on-pages.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-family-is-browsable-and-downloadable-on-page-plan.md`
   summary: No PR-gating CI lane runs docsite/build.py or site-check before merge, and this story's own mandated Verification command (pyforge-herald-test) has zero coverage of docsite/, so a regression in the family-page code (or the pre-existing dossier/gallery/artifact code) can merge to main with every gate green.
   evidence: Verified 2026-09-18: grepped every `pull_request`-triggered workflow and `pr-preflight`'s dependency list in pixi.toml — none reference `docsite` or `site-check`. `dashboard.yml`, the only workflow that runs the build, triggers on `push: branches: [main]` only. No `docsite/tests/` directory or any test file anywhere imports `docsite/build.py`. This is pre-existing for the whole docsite pipeline (dossier/gallery/artifact already had zero PR-gating CI and zero unit tests before this story) — not introduced by this diff, so it is out of this story's scope to fix.
   location: pixi.toml (pr-preflight, feature.site.tasks.site-check), .github/workflows/dashboard.yml
@@ -1126,7 +1113,7 @@ deployment.
 
 ### DW-FU-24-2-1: `pyforge-herald-test` still has zero unit-test coverage of `docsite/build.py` — the new `docsite-check.yml` CI lane catches a broken build (unrendered Jinja, missing/shrunk assets) but nothing exercises `docsite/`'s own logic (e.g. `collect_families`, `collect_infographics`, the `check()` predicates themselves) under `pytest`.
 
-- source_spec: `planning-artifacts/specs/spec-24-2-the-docsite-has-a-pr-gate.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-what-epic-23-s-four-landings-deferred/tickets/story-the-docsite-has-a-pr-gate-plan.md`
   summary: `pyforge-herald-test` still has zero unit-test coverage of `docsite/build.py` — the new `docsite-check.yml` CI lane catches a broken build (unrendered Jinja, missing/shrunk assets) but nothing exercises `docsite/`'s own logic (e.g. `collect_families`, `collect_infographics`, the `check()` predicates themselves) under `pytest`.
   evidence: Split off DW-FU-23-5 2026-09-18 (review pass on Story 24.2): that entry's own `summary` named this as a second, distinct problem which Story 24.2's CI-lane fix does not touch — `docsite/` has no `tests/` directory, and `pyforge-herald-test` (`pytest src/shared/packages/pyforge-herald/tests`) never imports `docsite/build.py`. Out of Story 24.2's own Surface (`.github/workflows/`, `pixi.toml`, `docs/how-to/presentation-deck.md`, this ledger) — a real test suite for `docsite/build.py` is a separate, larger scoping question (unit-test-only vs. also exercising the Jinja render pipeline) that this story did not decompose.
   location: docsite/build.py; src/shared/packages/pyforge-herald/tests/
@@ -1138,49 +1125,55 @@ deployment.
 
 ### DW-FU-23-6: The idempotency AC is proven over hand-written fakes and one live smoke test that only exercised the skipped path, never a real seeded deck's unchanged path.
 
-- source_spec: `planning-artifacts/specs/spec-23-6-one-command-idempotent-reported.md`
-  summary: The idempotency AC is proven over hand-written fakes and one live smoke test that only exercised the skipped path, never a real seeded deck's unchanged path.
-  evidence: No live Claude Design credentials are available in this or any other automated dispatch environment. If the gap is real it would be medium: a verification-depth gap, not a code defect. It would be settled by running `herald deck sync-all` twice against a deck with live Design credentials and real tracked state.
-  note: The proof command now exists (`HERALD_LIVE_SYNC_PROOF=1 pixi run -e pyforge-herald deck-sync-proof -- --slug <slug>`, Story 24.3). Still open -- no operator has run it and recorded the two reports yet; close this entry only when they have, citing the recorded run.
-  location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
-  origin: spec-deferred 9aa35103a2ee — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium (unverified)
-  promoted: 2026-09-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: done
-  verified: 2026-09-19 — resolved with a finding. The live proof ran twice on `pyforge-warden` (the only deck with pull etags; `pyforge-herald` has never been pulled and only reaches the skipped path). Record: `planning-artifacts/specs/spec-pyforge-herald/sync-proof-2026-09-19.md`. Both runs re-derived the stale deck, pushed both PPTX artifacts with identical read-back, and refused on the standalone HTML read-back — deterministically. The idempotent no-op path therefore stays unproven until DW-FU-23-6-1 is fixed; this entry's own gap (never run live) is closed.
+- If the gap is real it would be medium: a verification-depth gap, not a code defect. It would be settled by running
+  `herald deck sync-all` twice against a deck with live Design credentials and real tracked state. note: The proof
+  command now exists (`HERALD_LIVE_SYNC_PROOF=1 pixi run -e pyforge-herald deck-sync-proof -- --slug <slug>`, Story
+  24.3). Still open -- no operator has run it and recorded the two reports yet; close this entry only when they have,
+  citing the recorded run. location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py origin:
+  spec-deferred 9aa35103a2ee — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium (unverified) promoted: 2026-09-18 — ingested from spec frontmatter by
+  scripts/deferred_work_intake.py status: done verified: 2026-09-19 — resolved with a finding. The live proof ran
+  twice on `pyforge-warden` (the only deck with pull etags; `pyforge-herald` has never been pulled and only reaches
+  the skipped path). Record:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/sync-proof-2026-09-19.md`. Both runs re-derived the
+  stale deck, pushed both PPTX artifacts with identical read-back, and refused on the standalone HTML read-back —
+  deterministically. The idempotent no-op path therefore stays unproven until DW-FU-23-6-1 is fixed; this entry's own
+  gap (never run live) is closed.
 
 ### DW-FU-23-6-1: `deck sync-all` never publishes the standalone infographic HTML — the post-push read-back mismatches every time, so the push is refused (2/2 live runs, 2026-09-19)
 
-- source_spec: `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/sync-proof-2026-09-19.md`
-  summary: On `pyforge-warden` (the one deck with pull state) two consecutive live `deck sync-all` runs pushed both PPTX artifacts with byte-identical read-back but refused `pyforge-warden-infographic-standalone-2026-09-15.html` with "read-back after push did not match … refused rather than record an unproven push". Deterministic, so not a race: Claude Design most likely normalises HTML on write (whitespace, attribute order, injected support script), which a byte-equality read-back can never satisfy while `.pptx` does. Until fixed, sync-all can never reach the `unchanged` state for a deck with a standalone poster, and the poster is never re-published. Remedy candidates: a normalised comparison for HTML artifacts, or the Design-side content hash the API returns.
-  evidence: `.herald/sync-proof/pyforge-warden/report-20260919T201122485002Z-8ae6ca61.json` and `…201203451643Z-6b319b4d.json` (`labels: ['failed']`, same `error`); `presentations/pyforge-warden/README.md` push-and-prove ledger 2026-09-19.
-  location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
-  severity: medium
-  resolution: 2026-11-28, herald Story 67.3 (branch `herald-currency-2026-11-28`) - the Claude Design bridge retired (spec-pyforge-herald CAP-4): `herald deck sync-all` refreshes and derives only, with no push and no read-back, so the refused HTML push cannot recur.
-  status: resolved
-  note: Missing live proof — a `deck sync-all --slug pyforge-warden` run reaching `unchanged` after HTML read-back is fixed. Story 35.2 removed the tautological content-hash branch from `_readback_matches_pushed_body` (`src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:1863`); CRLF-only normalisation remains until byte evidence of Design's HTML mutation is captured or a server content hash is wired.
-  raised: 2026-09-19 — Owner: herald. Found by the DW-FU-23-6 live proof.
-  resolution: Story 35.1 (`35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals`) closed prematurely; reopened by Story 35.2.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/sync-proof-2026-09-19.md` summary: On
+  `pyforge-warden` (the one deck with pull state) two consecutive live `deck sync-all` runs pushed both PPTX artifacts
+  with byte-identical read-back but refused `pyforge-warden-infographic-standalone-2026-09-15.html` with "read-back
+  after push did not match … refused rather than record an unproven push". Until fixed, sync-all can never reach the
+  `unchanged` state for a deck with a standalone poster, and the poster is never re-published. Story 35.2 removed the
+  tautological content-hash branch from `_readback_matches_pushed_body`
+  (`src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:1863`); CRLF-only normalisation remains
+  until byte evidence of Design's HTML mutation is captured or a server content hash is wired. raised: 2026-09-19 —
+  Owner: herald. Found by the DW-FU-23-6 live proof. resolution: Story 35.1
+  (`35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals`) closed prematurely;
+  reopened by Story 35.2.
 
 ### DW-herald-59-6: `chain_currency_sweep_check` reds pyforge-herald's `spec→prd` feeds edge — a direct, unavoidable side effect of steward Story 59.6's mandated spec-surface memlog reconcile, not a real staleness
 
-- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-59-6-shape-hygiene-roster-s-n-n-commits-status-comments.md`
-  summary: `pixi run -e pyforge-guild detectors-ci` now reports `chain_currency_sweep_check` FAIL for pyforge-herald (`chain-audit-checkpoint-staleness`, `feeds` edge `spec→prd`, `staleBy: [{"stage":"spec","than":"prd","at":"2026-09-25T04:02","other":"2026-09-20"}]`). Cause: Story 59.6's own verification instructions required every co-governor `spec-surface` names for a governed-path edit to get a `.memlog.md` entry naming the path — `src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py` (STATIONS re-export from `pyforge.core.roster`) is one such co-governed file, so `.memlog.md` got a routine reconcile entry, which bumped its frontmatter `updated:` past the 2-day grace window against the PRD's `2026-09-20` date. Layers, coherence and orphan checkpoints all still pass; only staleness fails.
-  evidence: doctor-sources output — `pixi run -e pyforge-guild python -m pyforge.doctor.sources chain-completeness --layers --project pyforge-herald --json` — the single `feeds`/`spec`/`prd` entry under `staleBy`; `pr-preflight` re-run after the fix confirmed this was the only new finding beyond the two findings already present on `main` before this branch (a `pixi_version_check` `ModuleNotFoundError`, and an `ad_citation_check` bare-capability citation in pyforge-doctor's memlog).
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md; _bmad-output/projects/pyforge-herald/planning-artifacts/prd.md
-  origin: caused by steward Story 59.6's own mandatory spec-surface reconcile step, 2026-09-25
-  severity: low
-  status: done
-  resolution: Story 35.1 (`35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals`)
-  verified: 2026-10-03 — `pixi run -e pyforge-guild python scripts/chain_currency_sweep_check.py --project pyforge-herald` exit 0; currency reconciliation in `_bmad-output/projects/pyforge-herald/planning-artifacts/prds/prd-pyforge-herald-2026-08-01/prd.md` current as of 2026-10-03.
-  note: The proper remedy per `_bmad-output/projects/pyforge-doctor/CHAIN-CURRENCY-RUNBOOK.md` is a full per-station cascade (brief→PRD→arch→epics, one commit) — explicitly its own separate, event-driven workflow with its own dispatch discipline ("one agent per station cascade"), not a Story 59.6 concern ("Scoped to Story 59.6 ONLY, not sibling stories in Epic 59"). Left open for a dedicated chain-currency-sweep dispatch against pyforge-herald rather than faked/stamped here — the runbook itself forbids a stamp without a genuine reconcile.
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-name-one-job/tickets/story-shape-hygiene-roster-s-n-n-commits-status-commen-plan.md`
+  summary: `pixi run -e pyforge-guild detectors-ci` now reports `chain_currency_sweep_check` FAIL for pyforge-herald
+  (`chain-audit-checkpoint-staleness`, `feeds` edge `spec→prd`, `staleBy:
+  [{"stage":"spec","than":"prd","at":"2026-09-25T04:02","other":"2026-09-20"}]`). Cause: Story 59.6's own verification
+  instructions required every co-governor `spec-surface` names for a governed-path edit to get a `.memlog.md` entry
+  naming the path — `src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py` (STATIONS re-export from
+  `pyforge.core.roster`) is one such co-governed file, so `.memlog.md` got a routine reconcile entry, which bumped its
+  frontmatter `updated:` past the 2-day grace window against the PRD's `2026-09-20` date. Left open for a dedicated
+  chain-currency-sweep dispatch against pyforge-herald rather than faked/stamped here — the runbook itself forbids a
+  stamp without a genuine reconcile.
 
 ### DW-FRR-22-1: Follow-up review still recommended for story 22.1
 
-- source_spec: `planning-artifacts/specs/spec-22-1-the-dossier-is-the-source-and-pages-is-a-render.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-public-pages-root-is-one-dossier/tickets/story-the-dossier-is-the-source-and-pages-is-a-render-plan.md`
   summary: Story 22.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-22-1-the-dossier-is-the-source-and-pages-is-a-render.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-public-pages-root-is-one-dossier/tickets/story-the-dossier-is-the-source-and-pages-is-a-render-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1189,10 +1182,10 @@ deployment.
 
 ### DW-FRR-1-2: Follow-up review still recommended for story 1.2
 
-- source_spec: `planning-artifacts/specs/spec-1-2-transport-port-primary-mcp-client-adapter-the-transport-spike.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-foundation-package-spine-transport/tickets/story-transport-port-primary-mcp-client-adapter-the-tr-plan.md`
   summary: Story 1.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 1.2 landed on origin/main (Merge pull request #116 from rxm7706/build/pyforge-herald-1-2-hardening); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-1-2-transport-port-primary-mcp-client-adapter-the-transport-spike.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-foundation-package-spine-transport/tickets/story-transport-port-primary-mcp-client-adapter-the-tr-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1201,10 +1194,10 @@ deployment.
 
 ### DW-FRR-14-2: Follow-up review still recommended for story 14.2
 
-- source_spec: `planning-artifacts/specs/spec-14-2-headless-render-gate.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-proven-to-look-right/tickets/story-headless-render-gate-plan.md`
   summary: Story 14.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-14-2-headless-render-gate.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-proven-to-look-right/tickets/story-headless-render-gate-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1213,10 +1206,10 @@ deployment.
 
 ### DW-FRR-15-1: Follow-up review still recommended for story 15.1
 
-- source_spec: `planning-artifacts/specs/spec-15-1-template-parse-then-fill-produces-a-genuinely-editable-deck.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md`
   summary: Story 15.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 15.1 landed on origin/main (Merge remote-tracking branch 'origin/bmad-loop/20260822-170015-1aa9/15-2-dense-content-renders-as-shapes-that-fit' into loop/pyforge-herald); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-15-1-template-parse-then-fill-produces-a-genuinely-editable-deck.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-template-parse-then-fill-produces-a-genuinely-ed-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1224,10 +1217,10 @@ deployment.
 
 ### DW-FRR-15-2: Follow-up review still recommended for story 15.2
 
-- source_spec: `planning-artifacts/specs/spec-15-2-dense-content-renders-as-shapes-that-fit.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-dense-content-renders-as-shapes-that-fit-plan.md`
   summary: Story 15.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-15-2-dense-content-renders-as-shapes-that-fit.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-dense-content-renders-as-shapes-that-fit-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1236,10 +1229,10 @@ deployment.
 
 ### DW-FRR-18-1: Follow-up review still recommended for story 18.1
 
-- source_spec: `planning-artifacts/specs/spec-18-1-the-first-station-video-renders-from-heralds-studio.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md`
   summary: Story 18.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-18-1-the-first-station-video-renders-from-heralds-studio.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-renders-announces-and-slides-with-the-sui/tickets/story-the-first-station-video-renders-from-herald-s-st-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1248,10 +1241,10 @@ deployment.
 
 ### DW-FRR-2-1: Follow-up review still recommended for story 2.1
 
-- source_spec: `planning-artifacts/specs/spec-2-1-herald-deck-pull-slug-prototype-pull-with-etag-short-circuit.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-herald-deck-pull-slug-prototype-pull-with-etag-s-plan.md`
   summary: Story 2.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-2-1-herald-deck-pull-slug-prototype-pull-with-etag-short-circuit.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-herald-deck-pull-slug-prototype-pull-with-etag-s-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1260,10 +1253,10 @@ deployment.
 
 ### DW-FRR-2-2: Follow-up review still recommended for story 2.2
 
-- source_spec: `planning-artifacts/specs/spec-2-2-commit-opt-in.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-commit-opt-in-plan.md`
   summary: Story 2.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-2-2-commit-opt-in.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-commit-opt-in-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1272,10 +1265,10 @@ deployment.
 
 ### DW-FRR-2-3: Follow-up review still recommended for story 2.3
 
-- source_spec: `planning-artifacts/specs/spec-2-3-marp-source-pull.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-marp-source-pull-plan.md`
   summary: Story 2.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-2-3-marp-source-pull.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-marp-source-pull-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1284,10 +1277,10 @@ deployment.
 
 ### DW-FRR-2-4: Follow-up review still recommended for story 2.4
 
-- source_spec: `planning-artifacts/specs/spec-2-4-standalone-bundle-pull.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-standalone-bundle-pull-plan.md`
   summary: Story 2.4 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-2-4-standalone-bundle-pull.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-prototype-marp-bundle/tickets/story-standalone-bundle-pull-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1296,10 +1289,10 @@ deployment.
 
 ### DW-FRR-20-2: Follow-up review still recommended for story 20.2
 
-- source_spec: `planning-artifacts/specs/spec-20-2-deck-facts-derives-a-per-deck-fact-ledger-and-checks-a-poster-against-it.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-deck-family-stays-current/tickets/story-deck-facts-derives-a-per-deck-fact-ledger-and-ch-plan.md`
   summary: Story 20.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 20.2 landed on origin/main (Merge <slug>/<key> into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-20-2-deck-facts-derives-a-per-deck-fact-ledger-and-checks-a-poster-against-it.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-deck-family-stays-current/tickets/story-deck-facts-derives-a-per-deck-fact-ledger-and-ch-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1307,10 +1300,10 @@ deployment.
 
 ### DW-FRR-21-10: Follow-up review still recommended for story 21.10
 
-- source_spec: `planning-artifacts/specs/spec-21-10-the-registry-sees-all-fourteen-decks.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-the-registry-sees-all-fourteen-decks-plan.md`
   summary: Story 21.10 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-21-10-the-registry-sees-all-fourteen-decks.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-whole-deck-family-moves-together/tickets/story-the-registry-sees-all-fourteen-decks-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1319,10 +1312,10 @@ deployment.
 
 ### DW-FRR-23-1: Follow-up review still recommended for story 23.1
 
-- source_spec: `planning-artifacts/specs/spec-23-1-the-account-is-enumerated-and-reconciled-against-the-registry.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-account-is-enumerated-and-reconciled-against-plan.md`
   summary: Story 23.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 23.1 landed on origin/main (Merge pyforge-herald/23-1 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-23-1-the-account-is-enumerated-and-reconciled-against-the-registry.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-account-is-enumerated-and-reconciled-against-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1331,10 +1324,10 @@ deployment.
 
 ### DW-FRR-23-2: Follow-up review still recommended for story 23.2
 
-- source_spec: `planning-artifacts/specs/spec-23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-every-presentation-has-a-local-twin-design-syste-plan.md`
   summary: Story 23.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 23.2 landed on origin/main (Merge pyforge-herald/23-2 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-23-2-every-presentation-has-a-local-twin-design-systems-are-mirrored-as-libraries.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-every-presentation-has-a-local-twin-design-syste-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1343,10 +1336,10 @@ deployment.
 
 ### DW-FRR-23-5: Follow-up review still recommended for story 23.5
 
-- source_spec: `planning-artifacts/specs/spec-23-5-the-family-is-browsable-and-downloadable-on-pages.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-family-is-browsable-and-downloadable-on-page-plan.md`
   summary: Story 23.5 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 23.5 landed on origin/main (Merge pyforge-herald/23-5 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-23-5-the-family-is-browsable-and-downloadable-on-pages.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-the-family-is-browsable-and-downloadable-on-page-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1355,10 +1348,10 @@ deployment.
 
 ### DW-FRR-23-6: Follow-up review still recommended for story 23.6
 
-- source_spec: `planning-artifacts/specs/spec-23-6-one-command-idempotent-reported.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-one-command-idempotent-reported-plan.md`
   summary: Story 23.6 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 23.6 landed on origin/main (Merge pyforge-herald/23-6 into main); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-23-6-one-command-idempotent-reported.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-design-sync-loop-one-command-keeps-every-twi/tickets/story-one-command-idempotent-reported-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1367,10 +1360,10 @@ deployment.
 
 ### DW-FRR-3-1: Follow-up review still recommended for story 3.1
 
-- source_spec: `planning-artifacts/specs/spec-3-1-herald-deck-status-slug.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-status-stale-mirror-detection/tickets/story-herald-deck-status-slug-plan.md`
   summary: Story 3.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-3-1-herald-deck-status-slug.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-status-stale-mirror-detection/tickets/story-herald-deck-status-slug-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1379,10 +1372,10 @@ deployment.
 
 ### DW-FRR-3-2: Follow-up review still recommended for story 3.2
 
-- source_spec: `planning-artifacts/specs/spec-3-2-stale-hand-mirror-detection.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-status-stale-mirror-detection/tickets/story-stale-hand-mirror-detection-plan.md`
   summary: Story 3.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-3-2-stale-hand-mirror-detection.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-status-stale-mirror-detection/tickets/story-stale-hand-mirror-detection-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1391,10 +1384,10 @@ deployment.
 
 ### DW-FRR-4-1: Follow-up review still recommended for story 4.1
 
-- source_spec: `planning-artifacts/specs/spec-4-1-poll-loop-with-quiescence-debounce.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-watch-poll-backoff-halt/tickets/story-poll-loop-with-quiescence-debounce-plan.md`
   summary: Story 4.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-4-1-poll-loop-with-quiescence-debounce.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-watch-poll-backoff-halt/tickets/story-poll-loop-with-quiescence-debounce-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1403,10 +1396,10 @@ deployment.
 
 ### DW-FRR-4-2: Follow-up review still recommended for story 4.2
 
-- source_spec: `planning-artifacts/specs/spec-4-2-idle-backoff.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-watch-poll-backoff-halt/tickets/story-idle-backoff-plan.md`
   summary: Story 4.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-4-2-idle-backoff.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-watch-poll-backoff-halt/tickets/story-idle-backoff-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1415,10 +1408,10 @@ deployment.
 
 ### DW-FRR-5-1: Follow-up review still recommended for story 5.1
 
-- source_spec: `planning-artifacts/specs/spec-5-1-push-regenerated-exports-with-etag-guard.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-export-push-back/tickets/story-push-regenerated-exports-with-etag-guard-plan.md`
   summary: Story 5.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-5-1-push-regenerated-exports-with-etag-guard.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-export-push-back/tickets/story-push-regenerated-exports-with-etag-guard-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1427,10 +1420,10 @@ deployment.
 
 ### DW-FRR-5-2: Follow-up review still recommended for story 5.2
 
-- source_spec: `planning-artifacts/specs/spec-5-2-conflict-refusal-on-export-push.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-export-push-back/tickets/story-conflict-refusal-on-export-push-plan.md`
   summary: Story 5.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-5-2-conflict-refusal-on-export-push.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-export-push-back/tickets/story-conflict-refusal-on-export-push-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1439,10 +1432,10 @@ deployment.
 
 ### DW-FRR-6-3: Follow-up review still recommended for story 6.3
 
-- source_spec: `planning-artifacts/specs/spec-6-3-implement-cli-authentication-authorization.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-foundation-cli-architecture-shared-infrastructur/tickets/story-implement-cli-authentication-authorization-plan.md`
   summary: Story 6.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-6-3-implement-cli-authentication-authorization.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-foundation-cli-architecture-shared-infrastructur/tickets/story-implement-cli-authentication-authorization-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1451,10 +1444,10 @@ deployment.
 
 ### DW-FRR-8-1: Follow-up review still recommended for story 8.1
 
-- source_spec: `planning-artifacts/specs/spec-8-1-implement-progress-data-model-database-schema.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-data-model-database-schema-plan.md`
   summary: Story 8.1 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-8-1-implement-progress-data-model-database-schema.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-data-model-database-schema-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1463,10 +1456,10 @@ deployment.
 
 ### DW-FRR-8-2: Follow-up review still recommended for story 8.2
 
-- source_spec: `planning-artifacts/specs/spec-8-2-implement-on-ship-webhook-weekly-cron-automation.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-on-ship-webhook-weekly-cron-automation-plan.md`
   summary: Story 8.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-8-2-implement-on-ship-webhook-weekly-cron-automation.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-on-ship-webhook-weekly-cron-automation-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1475,10 +1468,10 @@ deployment.
 
 ### DW-FRR-8-3: Follow-up review still recommended for story 8.3
 
-- source_spec: `planning-artifacts/specs/spec-8-3-implement-progress-cli-herald-progress-subcommand.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-cli-plan.md`
   summary: Story 8.3 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-8-3-implement-progress-cli-herald-progress-subcommand.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-cli-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1487,10 +1480,10 @@ deployment.
 
 ### DW-FRR-8-4: Follow-up review still recommended for story 8.4
 
-- source_spec: `planning-artifacts/specs/spec-8-4-implement-progress-web-tab.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-web-tab-plan.md`
   summary: Story 8.4 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: bmad-loop wave landing — the loop's own follow-up budget governed the recommendation.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-8-4-implement-progress-web-tab.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-moment-2-progress-visibility/tickets/story-implement-progress-web-tab-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -1499,10 +1492,10 @@ deployment.
 
 ### DW-FRR-29-2: Follow-up review still recommended for story 29.2
 
-- source_spec: `planning-artifacts/specs/spec-29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-each-current-export-is-also-kept-in-object-stora/tickets/story-the-published-exports-are-listed-and-streamed-be-plan.md`
   summary: Story 29.2's review pass left `followup_review_recommended: true` on its `done` spec; marshal's `test_no_done_and_flagged_spec_is_uncarried_across_the_eight_projects` reds the PR's CI until a row carries it, and dispatch-land finalize only writes this row after the merge.
   evidence: runs pyforge-herald-20261007T233819056Z-d9c1131d and pyforge-herald-20261008T043732276Z-071a3953 (follow-up review runs; the second verified, its landing refused on the red marshal-test, PR #1912).
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-each-current-export-is-also-kept-in-object-stora/tickets/story-the-published-exports-are-listed-and-streamed-be-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-08 — operator, on the landing branch, so the follow-up review run can land and close it
@@ -1510,7 +1503,7 @@ deployment.
 
 ### DW-herald-29-2: Real ``deck_exports_json_runner`` subprocess argv and JSON validation are only mocked in platform refresh tests.
 
-- source_spec: `planning-artifacts/specs/spec-29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-each-current-export-is-also-kept-in-object-stora/tickets/story-the-published-exports-are-listed-and-streamed-be-plan.md`
   summary: Real ``deck_exports_json_runner`` subprocess argv and JSON validation are only mocked in platform refresh tests.
   evidence: Both refresh tests patch ``deck_exports_json_runner``; no test executes ``portal_runner.deck_exports_json_runner`` with a controlled subprocess.
   location: src/shared/packages/django-herald/src/django_herald_portal/portal_runner.py
@@ -1522,7 +1515,7 @@ deployment.
 
 ### DW-herald-29-2-2: ``refresh_deck_exports`` does not validate malformed manifest rows before ORM upsert.
 
-- source_spec: `planning-artifacts/specs/spec-29-2-the-published-exports-are-listed-and-streamed-behind-the-herald-role.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-each-current-export-is-also-kept-in-object-stora/tickets/story-the-published-exports-are-listed-and-streamed-be-plan.md`
   summary: ``refresh_deck_exports`` does not validate malformed manifest rows before ORM upsert.
   evidence: Missing keys or bad dates can raise ``KeyError``/``ValueError`` mid-slug; no structured command error or test pins the behavior.
   location: src/shared/packages/django-herald/src/django_herald_portal/deck_export_sync.py
@@ -1534,7 +1527,7 @@ deployment.
 
 ### DW-herald-19-1: Story 19.1 made the platform host import `pyforge.herald` unconditionally, so every env without herald cannot start the host.
 
-- source_spec: `planning-artifacts/specs/spec-19-1-the-webhook-routes-move-onto-the-station-api-seam.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-the-webhook-routes-move-onto-the-station-api-sea-plan.md`
   summary: Story 19.1 seeds herald v1 on the platform's station API seam at import time, and `_register_herald_v1` loads `pyforge.herald.station_api` by name with no guard. Only `platform-ci-test` carries `pyforge-herald`; the image env (`python-agent-platform`) and `platform-dev` do not, so `import config.asgi` stops with `ModuleNotFoundError: No module named 'pyforge.herald'` there.
   evidence: `src/platform/config/station_api.py:168` (`register_station_api("herald", 1)`) and `:122` (`importlib.import_module("pyforge.herald.station_api")`) at `2d90c634f3`; `pixi.toml:410` (herald in `[feature.platform-ci-test.dependencies]` only); `src/platform/Containerfile:90` (`pixi install --frozen -e python-agent-platform`). Reproduced 2026-10-10 in `platform-dev`: `config/asgi.py:55` → `station_api.py:168` → `:146` → `:138` → `:122`. 19.1's review rejected this finding as `[false]` because `platform-ci-test` carries herald (`spec-19-1-the-webhook-routes-move-onto-the-station-api-seam.md:93`), so no row was written at the time.
   location: src/platform/config/station_api.py
@@ -1547,7 +1540,7 @@ deployment.
 
 ### DW-herald-19-2-1: The django-herald portal imports `pyforge.herald` at module load, so the `platform-dev` host's Django URLconf fails: `manage.py migrate` stops in the URL check and `/`, `/stations/`, `/stations/herald/`, `/cms/` answer 500
 
-- source_spec: `planning-artifacts/specs/spec-19-2-one-real-ship-records-itself-against-a-persistent-store.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-one-real-ship-records-itself-against-a-persisten-plan.md`
   summary: Under `platform-dev` (no herald), the URLconf import chain `config/urls.py:40` -> `django_pyforge/urls.py` (portal discovery) -> `django_herald_portal/urls.py:3` -> `views.py:10` -> `deck_viewer.py:9` hits a module-level `from pyforge.herald.deck_twins import ...` (Story 30.2, `7cde96b702`) and raises `ModuleNotFoundError: No module named 'pyforge.herald'`. `manage.py migrate` exits 1 in the system check (with `--skip-checks` it applies 240 migrations, and `manage.py check` with every non-URL tag reports nothing else), and the host's Django pages answer 500. That breaks steward Story 87.1's "the host boots without herald" contract for every page Django serves; the webhook forward is unaffected because `config/asgi.py:135` routes it before Django resolves URLs.
   evidence: herald Story 19.2 implementer (2026-10-11) and independent review iteration 2 (2026-10-11, `766c746f73`): `migrate` rc 1 with the traceback above; `GET /`, `/stations/`, `/stations/herald/`, `/cms/` 500 on the platform-dev host; both webhook paths 201 through the forward.
   location: src/shared/packages/django-herald/src/django_herald_portal/deck_viewer.py
@@ -1560,7 +1553,7 @@ deployment.
 
 ### DW-herald-19-2-2: Story 19.2 how-to and runbook nits deferred at landing (leak-check ordering, conflicting crontab guidance, a stale Tier-3 path)
 
-- source_spec: `planning-artifacts/specs/spec-19-2-one-real-ship-records-itself-against-a-persistent-store.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-one-real-ship-records-itself-against-a-persisten-plan.md`
   summary: (1) `docs/how-to/run-herald-live-backend-locally.md:250-261` runs the secret-leak check before the AC5 transcription is written, and `git grep` searches tracked files only; re-run it after the transcription with `--untracked` (or after `git add`), and guard the `webhook.env`-missing case where `git grep -f` exits 128 yet the line still prints "no leak". Its "Known issue" note (`:31-35`) should also say the host's Django pages answer 500 under `platform-dev` (DW-herald-19-2-1). (2) herald `cli-runbooks.md:314-338` still tells cron to `cd` into the package dir, which uses a second, un-ignored store `src/shared/packages/pyforge-herald/.herald/herald.db` (`.gitignore:530` re-includes it); point it at the how-to's root-store line, use an absolute pixi path (cron's PATH lacks `~/.pixi/bin`), optionally `flock -n`. (3) `cli-runbooks.md:33` cites the Tier-3 path `_bmad-output/implementation-artifacts/deferred-work.md` (unchanged from main).
   evidence: herald Story 19.2 independent review iteration 2 (2026-10-11, `766c746f73`), minor findings 3 and 4 and info 6.
   location: docs/how-to/run-herald-live-backend-locally.md
@@ -1572,7 +1565,7 @@ deployment.
 
 ### DW-herald-102-3-1: The steward deck family still presents `steward deploy dashboard`, `deploy status` and the deleted tracked-ledger refusal as current
 
-- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-102-3-steward-pages-build-deploy-status-replaces-deploy-dashboard-and-deploy-status.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pages-deploy-workflow-is-steward-s-duct/tickets/story-steward-pages-build-deploy-status-replaces-deplo-plan.md`
   summary: steward Story 102.3 retired `steward deploy dashboard` / `deploy status` and deleted the tracked-ledger refusal; the steward deck family's current surfaces still name them as live. `presentations/pyforge-steward/project/PyForge Steward - Infographic Deck.dc.html:206,688,734,737,780,877,1018`, `…/PyForge Steward - Infographic.dc.html:193,631,671,674,716,812,942`, `…/PyForge Steward Infographic standalone.html:190,628,668,671,713,809,939`, `…/PyForge Steward.dc.html:140` and `presentations/pyforge-steward/src/slides/manifest.json:47` ("Publish the dashboard · `pyforge steward deploy dashboard`", "Kedro-Viz via steward deploy dashboard", the deleted dry-run / status / ledger-refusal tests). The dated Marp sources (`src/marp/pyforge-steward-deck-2026-09-15.md:104`, `…-narration-2026-07-31.md:35`) carry the same line.
   evidence: steward Story 102.3 independent review (2026-10-15, AC7 / S3); `git grep -n "deploy dashboard\|deploy status\|ledger refusal" -- presentations/pyforge-steward` lists the lines above. Not hand-edited: `docs/how-to/presentation-deck.md` puts deck content in the Design prototype and derives every export from it (edit in Design, `herald deck pull`, `npm run extract`, then `pixi run -e pyforge-guild deck-export pyforge-steward`); a hand edit would diverge from Design and be reverted by the next pull.
   location: presentations/pyforge-steward/
@@ -1585,7 +1578,7 @@ deployment.
 
 ### DW-herald-42-1-1: operator: set an absolute Lane 1 URL in `docs-site/src/content/site.yml` `lane1.href`
 
-- source_spec: `planning-artifacts/specs/spec-42-1-the-fleet-board-and-guild-status-pages-render-at-build.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pages-site-shows-the-fleet-and-the-guild-and/tickets/story-the-fleet-board-and-guild-status-pages-render-at-plan.md`
   summary: The fleet board (`/status/`) and the guild status page (`/status/ci/`) are build-time snapshots that link the live view on Lane 1 from `site.yml`'s `lane1.href`. That href is `/console/`, a root-absolute path: Lane 1 is served by the platform, not by Pages, so on the Pages origin it 404s. The Pages build resolves flags as `dev` (`pages.yml` sets no `PYFORGE_ENVIRONMENT`), where `pyforge.herald.status_pages` is on, so the pages publish when this chain lands. Until the operator names Lane 1's absolute URL, both pages leave the Lane 1 link out (`lane1Link` in `docs-site/src/lib/agent-surface.ts` since herald Story 43.7 ported `status_pages.lane1_link`; orchestrator ruling 2026-10-15); with an absolute `http(s)://` URL in `lane1.href` they render it with no other edit.
   evidence: herald 42.1 re-review (2026-10-15, `rereview-group1`, should-fix 2); `git grep -n PYFORGE_ENVIRONMENT -- .github/workflows` finds nothing; `src/platform/config/flag-overlays.json` dev `pyforge.herald.status_pages: on`; `test_status_pages_flag_states.py::test_ac3_lane1_is_linked_only_by_an_absolute_url` (Story 43.7 folded the two earlier tests, `test_ac3_a_root_absolute_lane1_href_carries_no_link` and `test_ac3_an_absolute_lane1_url_is_one_link_on_each_page`, into it); `docs-site/src/content/site.yml:20` cites this row.
   location: docs-site/src/content/site.yml (moved from `docsite/content/site.yml` by herald Story 43.7, 2026-10-15)
@@ -1598,7 +1591,7 @@ deployment.
 
 ### DW-herald-atlas-33-1-1: The atlas deck family still presents `pyforge atlas run --pipeline <name>` and a `catalog list` verb that does not exist
 
-- source_spec: `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-33-1-the-atlas-cli-reaches-the-verbs-its-contracts-name.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-atlas-cli-reaches-the-verbs-its-contracts-na/tickets/story-the-atlas-cli-reaches-the-verbs-its-contracts-na-plan.md`
   summary: atlas Story 33.1 made `pyforge atlas` Kedro's project command group (`run`, `ipython`, `package`), with `--pipelines` (kedro 1.6 deprecates `--pipeline`); there is no `catalog list` verb (datasets are listed through the MCP tool `list_atlas_datasets`). The atlas deck family's current surfaces still show the old grammar: `presentations/pyforge-atlas/project/PyForge Atlas - Infographic Deck.dc.html:113,348,431,482,649,705`, `…/PyForge Atlas - Infographic.dc.html:109,315,396,442,602,666` and `…/PyForge Atlas Infographic standalone.html:106,312,393,439,599,663` (e.g. "pyforge atlas run --pipeline <name> · catalog list · --version").
   evidence: atlas Story 33.1 independent review (2026-10-18, should-fix 6); `git grep -n -E "run --pipeline\b|catalog list" -- presentations/pyforge-atlas` lists the lines above. Not hand-edited: `docs/how-to/presentation-deck.md` puts deck content in the Design prototype and derives every export from it; a hand edit would diverge from Design and be reverted by the next pull (the `DW-herald-102-3-1` precedent).
   location: presentations/pyforge-atlas/
@@ -1611,9 +1604,9 @@ deployment.
 
 ### DW-herald-egm-2026-11-01-1: operator: republish the claude.ai dossier artifact on a scheduled routine, and refresh `ci-status.json` at each CI pause and resume
 
-- source_spec: `planning-artifacts/specs/spec-pyforge-herald/SPEC.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`
   summary: Two operator-owned acts keep the Pages site's two hand-carried copies current; neither is an agent act. (1) The claude.ai dossier artifact ("The PyForge Dossier", `site.yml`'s `artifact.url`) is republished from `docs-site/build/site/herald/artifact/dossier.html` by an operator-owned scheduled routine that CAP-47 names (the Dream's 2026-10-13 ask, "a scheduled routine once the stats are computed"; Story 43.5 computed the stats, and until this row nothing carried the refresh); the session-close line in `docs-site/README.md` (§ *The artifact build*) stays the manual fallback. (2) `docs-site/src/content/ci-status.json` (the snapshot CAP-59's tile and CAP-60's `/status/ci/` page both read) is refreshed by the operator running `pixi run -e pyforge-guild pyforge steward ci status --json` at each CI pause and resume and committing its stdout; no scheduled job refreshes it (CAP-59's open question, closed by the same ruling). On 2026-11-01 the snapshot's `fetched_at` is 2026-10-14 (last written in `fa6e11d4e4`), while #2247 resumed every CI surface on 2026-10-16, so the live dossier and `/status/ci/` show rows as stuck or paused that are live; the capture-time lines herald Story 42.4 pinned are what tell a reader so.
-  evidence: operator ruling 2026-11-01 (EGM fleet audit triage, marshal Story 113.7), `.memlog.md` decision entry of 2026-11-01; findings HER-K6 (HER-M-Z5, HER-M-D5), HER-M-Z5 and HER-K4 (HER-M-Z4, HER-M-D4) in `planning-artifacts/research/egm-audit-2026-11-01.md`; `git log -1 --format=%h -- docs-site/src/content/ci-status.json` names `fa6e11d4e4`.
+  evidence: operator ruling 2026-11-01 (EGM fleet audit triage, marshal Story 113.7), `.memlog.md` decision entry of 2026-11-01; findings HER-K6 (HER-M-Z5, HER-M-D5), HER-M-Z5 and HER-K4 (HER-M-Z4, HER-M-D4) in `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/egm-audit-2026-11-01.md`; `git log -1 --format=%h -- docs-site/src/content/ci-status.json` names `fa6e11d4e4`.
   location: docs-site/src/content/ci-status.json; docs-site/build/site/herald/artifact/dossier.html (the routine's input)
   origin: EGM fleet audit 2026-11-01 (marshal Story 113.7; HER-K6, HER-M-Z5, HER-K4), operator ruling 2026-11-01
   fix: (1) the operator sets up the scheduled routine that republishes the dossier artifact after a Pages build (outward and credential-bound: it writes to the operator's claude.ai account) and records it with `scribe capture --type project`; (2) the operator runs `pixi run -e pyforge-guild pyforge steward ci status --json > docs-site/src/content/ci-status.json` at each pause and resume and lands it through a PR, the next due now (every surface resumed 2026-10-16). The Pages duct inputs for `/changes/` and `/status/runs/` (EGM HER-K5) are steward's `DW-steward-43-6-1`, not this row.
@@ -1626,10 +1619,10 @@ deployment.
 
 ### DW-herald-50-1-3: 48 open rows of herald's deferred-work ledger carry no severity, so a sweep cannot rank them.
 
-- source_spec: `planning-artifacts/specs/spec-50-1-every-herald-capability-s-marker-and-text-say-what-is-true.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-every-herald-capability-s-marker-and-text-say-wh-plan.md`
   summary: 48 open rows of herald's deferred-work ledger carry no severity, so a sweep cannot rank them.
-  evidence: The 2026-11-10 cutover readiness audit (`planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`) counted 68 open rows of 113 (1 high, 3 medium, 16 low, 48 unlabelled); Story 50.1's build re-counted the same figures on 2026-11-11 (each `###`/`##` `DW-` row's last `status:` and first `severity:` field).
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
+  evidence: The 2026-11-10 cutover readiness audit (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md`) counted 68 open rows of 113 (1 high, 3 medium, 16 low, 48 unlabelled); Story 50.1's build re-counted the same figures on 2026-11-11 (each `###`/`##` `DW-` row's last `status:` and first `severity:` field).
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
   origin: spec-deferred 2ea5c4a063ba — written by hand at build by herald Story 50.1 (its planned deferral), with its story spec's `deferred:` entry
   fix: one `bmad-loop sweep` over herald's ledger, which labels each open row or closes it.
   severity: low
@@ -1638,9 +1631,9 @@ deployment.
 
 ### DW-herald-50-1-4: CAP-51's success clause that `deck-sync-proof`'s opt-in live run still passes is unproven
 
-- source_spec: `planning-artifacts/specs/spec-50-1-every-herald-capability-s-marker-and-text-say-what-is-true.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-every-herald-capability-s-marker-and-text-say-wh-plan.md`
   summary: CAP-51's success clause that `deck-sync-proof`'s opt-in live run still passes is unproven: Story 25.1 did not re-run the live proof after the Guild-env move, and the only live runs, on 2026-09-19, refused the standalone HTML read-back (DW-FU-23-6-1).
-  evidence: Story 25.1's spec (`planning-artifacts/specs/spec-25-1-the-deck-pipeline-runs-from-the-guild-env.md`) records the residual risk that the opt-in live run was not re-run there. The two live runs of 2026-09-19 (`planning-artifacts/specs/spec-pyforge-herald/sync-proof-2026-09-19.md`) both ended `failed` on the standalone HTML read-back. Found by Story 50.1's build, which marks spec-pyforge-herald CAP-51 `(shipped 2026-09-20; not met: …, DW-herald-50-1-4)` under the memlog decision of 2026-11-10 for an unproven success clause.
+  evidence: Story 25.1's spec (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-runs-from-the-guild-env/tickets/story-the-deck-pipeline-runs-from-the-guild-env-plan.md`) records the residual risk that the opt-in live run was not re-run there. The two live runs of 2026-09-19 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/sync-proof-2026-09-19.md`) both ended `failed` on the standalone HTML read-back. Found by Story 50.1's build, which marks spec-pyforge-herald CAP-51 `(shipped 2026-09-20; not met: …, DW-herald-50-1-4)` under the memlog decision of 2026-11-10 for an unproven success clause.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
   origin: spec-deferred cd08b963c8a3 — written by hand at build by herald Story 50.1 (an unproven success clause found while marking CAP-51 shipped), with its story spec's `deferred:` entry
   fix: once DW-FU-23-6-1 is fixed, the operator runs `HERALD_LIVE_SYNC_PROOF=1 pixi run -e pyforge-herald deck-sync-proof -- --slug pyforge-warden` twice and records both reports; close this row citing them. Live Design credentials make it operator-owned.
@@ -1651,9 +1644,9 @@ deployment.
 
 ### DW-herald-50-2-1: scripts/deck_facts.py names `-e local-recipes` though deck-facts and bmad-groundtruth are Guild tasks
 
-- source_spec: `planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-the-herald-spec-has-its-constraints-non-goals-an-plan.md`
   summary: scripts/deck_facts.py names `-e local-recipes` at :81, :124, :687 and :1177, though deck-facts and bmad-groundtruth are Guild tasks; two of the four strings are written into every deck's facts.yaml (a `source:` value and the header).
-  evidence: `grep -n 'local-recipes' scripts/deck_facts.py` lists lines 81 (the usage line), 124 (`GROUNDTRUTH_SOURCE`), 687 (the header written into each facts.yaml) and 1177 on 2026-11-12; `pixi.toml` declares both tasks under `[feature.guild-tasks.tasks]`. The 14 tracked `presentations/*/facts.yaml` carry the two written strings. The companion `planning-artifacts/specs/spec-pyforge-herald/facts-ledger.md` names `-e pyforge-guild` for its run command since Story 50.2 and keeps quoting the `source:` literal the script writes, with a note naming this row.
+  evidence: `grep -n 'local-recipes' scripts/deck_facts.py` lists lines 81 (the usage line), 124 (`GROUNDTRUTH_SOURCE`), 687 (the header written into each facts.yaml) and 1177 on 2026-11-12; `pixi.toml` declares both tasks under `[feature.guild-tasks.tasks]`. The 14 tracked `presentations/*/facts.yaml` carry the two written strings. The companion `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/facts-ledger.md` names `-e pyforge-guild` for its run command since Story 50.2 and keeps quoting the `source:` literal the script writes, with a note naming this row.
   location: scripts/deck_facts.py
   origin: spec-deferred cd650b27e723 — written by hand at build by herald Story 50.2 (its own planned deferral); its story spec's `deferred:` frontmatter is not written at build (the build rules forbid it), and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
   fix: with the next deck-family refresh that pushes to Design: change the four strings to `-e pyforge-guild`, re-derive the 14 facts ledgers and their posters with `deck-facts`, then push the posters so the Design mirror stays byte-equal (spec-pyforge-herald:CAP-17), and drop the note in facts-ledger.md. The push is credential-bound, so the refresh is the operator's.
@@ -1664,21 +1657,52 @@ deployment.
 
 ### DW-herald-50-2-2: 58 typed entries of the Specs folded into herald never entered its memlog
 
-- source_spec: `planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md`
-  summary: 58 constraint, non-goal and assumption entries in the archived memlogs of the Specs folded into spec-pyforge-herald never entered its memlog, so its re-derived Constraints, Non-goals and Assumptions cannot render them: 25 from the nine Specs the 2026-09-17 fold absorbed and 33 from spec-deckcraft and spec-design-code-bridge.
-  evidence: Counted 2026-11-12 in two parts. (1) Typed entries: `grep -cE '^- \((constraint|non-goal|assumption)( by \w+)?\)'` over `archive/_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-*/.memlog.md` finds 60 outside spec-herald-pitch and spec-herald-moments-2-4, whose entries the 2026-08-02 consolidation replayed into herald's memlog. 26 are in the nine Specs the 2026-09-17 fold absorbed (21 constraints in spec-deck-family-currency, spec-deck-family-lockstep, spec-design-sync-loop, spec-herald-moments-2-4-live-backend and spec-pyforge-pages; 5 assumptions in spec-deck-family-currency and spec-design-sync-loop), and 34 in spec-deckcraft (9 constraints, 9 non-goals, 3 assumptions) and spec-design-code-bridge (10 constraints, 3 assumptions). Two of the 60 are in herald's memlog: spec-design-code-bridge's Story 1.3 transport constraint, and spec-design-sync-loop's design-system home, restored by Story 50.2's review round 1. (2) SPEC text (added on Story 50.2's review round 3, by the integrator ruling of 2026-11-12): the fold stubbed the nine absorbed Specs' SPEC.md (each archived copy is 12 to 18 lines with no Constraints, Non-goals or Assumptions heading), so their SPEC-text items were lost with them. At `4251c42229^` (`git show 4251c42229^:<spec folder>/SPEC.md`, top-level `- ` bullets under `## Constraints`, `## Non-goals` and `## Assumptions`) the nine carried 89 bullets against those 26 typed entries; a bullet counts as deduplicated when a typed entry of the same Spec and type states its rule, whole or as one clause of a bundled entry. Per Spec, bullets (constraints/non-goals/assumptions), typed entries, and bullets no typed entry carries: spec-deck-family-currency 16 (9/5/2), 11, 5 (its 5 non-goals); spec-deck-family-lockstep 14 (8/6/0), 4, 7 (the constraint 'Design polish ends with a pull' and 6 non-goals; one typed entry bundles four constraints); spec-deck-visual-qa 11 (6/5/0), 0, 11 (among them 'report-only — the QA step never mutates deck sources and never rebuilds'); spec-design-sync-loop 14 (6/5/3), 8, 6 (the constraint 'Excluded projects are excluded by name, with a reason, in the registry' and 5 non-goals); spec-herald-moments-2-4-live-backend 15 (8/5/2), 2, 12 (5 constraints, 5 non-goals, 2 assumptions); spec-herald-moments-2-4-missing-surface 3 (0/3/0), 0, 3; spec-pptx-custom-shapes 1 (0/0/1), 0, 1; spec-pptx-deck-generation 0, 0, 0; spec-pyforge-pages 15 (8/5/2), 1, 9 ('New pixi feature only' and 'Foundry rebuilds, it does not copy comments', 5 non-goals and 2 assumptions; its one typed entry bundles six constraints). In all, 54 SPEC-text bullets no typed entry carries. The two pptx Specs also wrote their Constraints and Non-goals as prose, not bullets: 6 paragraphs no typed entry carries (spec-pptx-custom-shapes 2, spec-pptx-deck-generation 4). Herald's own SPEC.md at 4251c42229^ is accounted for and is not part of this row: Story 50.2's review rounds 2 and 3 render or retire, by dated change entries, each of its 12 Constraints and 10 Non-goals bullets (one was already struck in that text), and its § Residual dependencies renders as an Assumptions bullet. The archived SPEC.md of spec-deckcraft and spec-design-code-bridge still carry their three sections (the 2026-09-17 fold did not stub them), so only their typed entries are counted here.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/.memlog.md
-  origin: spec-deferred 612d0732d695 — written by herald's station closer, Story 50.2, from its own § Planned deferral (review round 2, 2026-11-12); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
-  fix: a herald story recovers both parts, each item with its provenance: (a) the nine absorbed Specs' SPEC-text items at 4251c42229^ that no typed entry carries (54 bullets and 6 prose paragraphs, listed per Spec in the evidence), each written into herald's memlog as a typed entry citing `git show 4251c42229^:<spec folder>/SPEC.md` and its line, and (b) the 58 archived typed entries, each replayed with its archived memlog path and line. Each item is restored, retired with a dated `(change) retires <type>:` entry where a shipped capability or a later ruling overtook it, or ruled outside herald (spec-deckcraft's entries govern the standalone deckcraft product, `apps/deckcraft/**`, of which spec-pyforge-herald:CAP-5 carries only the markdown-to-PPTX slice); then the three sections are re-derived once. A replay of the typed entries alone does not close this row. The retro's actions 3 (doctor) and 6 (herald) carry the prevention and this pass.
-  severity: medium
-  promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+- 26 are in the nine Specs the 2026-09-17 fold absorbed (21 constraints in spec-deck-family-currency,
+  spec-deck-family-lockstep, spec-design-sync-loop, spec-herald-moments-2-4-live-backend and spec-pyforge-pages; 5
+  assumptions in spec-deck-family-currency and spec-design-sync-loop), and 34 in spec-deckcraft (9 constraints, 9
+  non-goals, 3 assumptions) and spec-design-code-bridge (10 constraints, 3 assumptions). Two of the 60 are in herald's
+  memlog: spec-design-code-bridge's Story 1.3 transport constraint, and spec-design-sync-loop's design-system home,
+  restored by Story 50.2's review round 1. (2) SPEC text (added on Story 50.2's review round 3, by the integrator
+  ruling of 2026-11-12): the fold stubbed the nine absorbed Specs' the initiative ticket (each archived copy is 12 to
+  18 lines with no Constraints, Non-goals or Assumptions heading), so their SPEC-text items were lost with them. At
+  `4251c42229^` (`git show 4251c42229^:<spec folder>/SPEC.md`, top-level `- ` bullets under `## Constraints`, `##
+  Non-goals` and `## Assumptions`) the nine carried 89 bullets against those 26 typed entries; a bullet counts as
+  deduplicated when a typed entry of the same Spec and type states its rule, whole or as one clause of a bundled
+  entry. Per Spec, bullets (constraints/non-goals/assumptions), typed entries, and bullets no typed entry carries:
+  spec-deck-family-currency 16 (9/5/2), 11, 5 (its 5 non-goals); spec-deck-family-lockstep 14 (8/6/0), 4, 7 (the
+  constraint 'Design polish ends with a pull' and 6 non-goals; one typed entry bundles four constraints);
+  spec-deck-visual-qa 11 (6/5/0), 0, 11 (among them 'report-only — the QA step never mutates deck sources and never
+  rebuilds'); spec-design-sync-loop 14 (6/5/3), 8, 6 (the constraint 'Excluded projects are excluded by name, with a
+  reason, in the registry' and 5 non-goals); spec-herald-moments-2-4-live-backend 15 (8/5/2), 2, 12 (5 constraints, 5
+  non-goals, 2 assumptions); spec-herald-moments-2-4-missing-surface 3 (0/3/0), 0, 3; spec-pptx-custom-shapes 1
+  (0/0/1), 0, 1; spec-pptx-deck-generation 0, 0, 0; spec-pyforge-pages 15 (8/5/2), 1, 9 ('New pixi feature only' and
+  'Foundry rebuilds, it does not copy comments', 5 non-goals and 2 assumptions; its one typed entry bundles six
+  constraints). In all, 54 SPEC-text bullets no typed entry carries. The two pptx Specs also wrote their Constraints
+  and Non-goals as prose, not bullets: 6 paragraphs no typed entry carries (spec-pptx-custom-shapes 2,
+  spec-pptx-deck-generation 4). Herald's own the initiative ticket at 4251c42229^ is accounted for and is not part of
+  this row: Story 50.2's review rounds 2 and 3 render or retire, by dated change entries, each of its 12 Constraints
+  and 10 Non-goals bullets (one was already struck in that text), and its § Residual dependencies renders as an
+  Assumptions bullet. The archived the initiative ticket of spec-deckcraft and spec-design-code-bridge still carry
+  their three sections (the 2026-09-17 fold did not stub them), so only their typed entries are counted here.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md origin: spec-deferred
+  612d0732d695 — written by herald's station closer, Story 50.2, from its own § Planned deferral (review round 2,
+  2026-11-12); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location,
+  so a later frontmatter row dedupes against this one fix: a herald story recovers both parts, each item with its
+  provenance: (a) the nine absorbed Specs' SPEC-text items at 4251c42229^ that no typed entry carries (54 bullets and
+  6 prose paragraphs, listed per Spec in the evidence), each written into herald's memlog as a typed entry citing `git
+  show 4251c42229^:<spec folder>/SPEC.md` and its line, and (b) the 58 archived typed entries, each replayed with its
+  archived memlog path and line. Each item is restored, retired with a dated `(change) retires <type>:` entry where a
+  shipped capability or a later ruling overtook it, or ruled outside herald (spec-deckcraft's entries govern the
+  standalone deckcraft product, `apps/deckcraft/**`, of which spec-pyforge-herald:CAP-5 carries only the
+  markdown-to-PPTX slice); then the three sections are re-derived once. A replay of the typed entries alone does not
+  close this row. The retro's actions 3 (doctor) and 6 (herald) carry the prevention and this pass. severity: medium
+  promoted: 2026-11-12 — herald Story 50.2 (cutover readiness) status: open
 
 ### DW-herald-50-3-2: docs/how-to/presentation-deck.md documents 8 of herald's 12 deck verbs
 
-- source_spec: `planning-artifacts/specs/spec-50-3-herald-s-public-contract-is-one-companion-and-a-meta-test-holds-the-code-to-it.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-herald-s-public-contract-is-one-companion-and-a-plan.md`
   summary: docs/how-to/presentation-deck.md documents 8 of herald's 12 deck verbs; the four missing verbs (watch, exports, pptx-spec and pptx-native) are listed in contract.md.
-  evidence: Story 50.3's Planned deferral; `planning-artifacts/specs/spec-pyforge-herald/contract.md` § CLI verbs lists all 12 deck verbs (Story 50.3, 2026-11-11), and the how-to names no `herald deck watch`, `exports`, `pptx-spec` or `pptx-native` (re-read 2026-11-12).
+  evidence: Story 50.3's Planned deferral; `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/contract.md` § CLI verbs lists all 12 deck verbs (Story 50.3, 2026-11-11), and the how-to names no `herald deck watch`, `exports`, `pptx-spec` or `pptx-native` (re-read 2026-11-12).
   location: docs/how-to/presentation-deck.md
   origin: spec-deferred 1c5d9df5633d — written by herald's station closer, Story 50.2, from this spec's § Planned deferral (written at build); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
   fix: add the four verbs from contract.md to the how-to, with a Surface reconcile line on spec-pyforge-doctor's memlog, which governs docs/how-to/**.
@@ -1689,23 +1713,13 @@ deployment.
 
 ### DW-herald-50-4-1: Seven pre-fold capability citations stay in herald's source after Story 50.4's re-key
 
-- source_spec: `planning-artifacts/specs/spec-50-4-herald-s-source-comments-and-docstrings-cite-the-folded-spec-s-capability-ids.md`
-  summary: Seven pre-fold capability citations stay in herald's source after Story 50.4's re-key: registry.py:437 and :447, transport/base.py:117, transport/mcp_transport.py:129, state.py:4, watch.py:1 and watch.py:210.
-  evidence: Story 50.4's Planned deferral gives each site's reason (60 of 67 sites re-keyed, build commit 2bde9641e9). `registry.py:437` is code, not a comment: its f-string heading `(spec-design-sync-loop CAP-6)` is what the push-and-prove ledger writes into a deck README (`presentations/pyforge-warden/README.md` carries it, and herald's unit tests assert it), and `registry.py:447`'s docstring quotes that heading. `transport/base.py:117` and `transport/mcp_transport.py:129` are attribute docstrings that `scripts/coverage_gate.py` `ast_fingerprint` keeps as code, so re-keying them changes the syntax tree. `state.py:4`, `watch.py:1` and `watch.py:210` cite the bridge's `CAP-4`, which is already the folded Spec's id (spec-pyforge-herald:CAP-4, Design-Code-Bridge Framework).
-  location: src/shared/packages/pyforge-herald/src/pyforge/herald/
-  origin: spec-deferred a614f21e32cd — written by herald's station closer, Story 50.2, from this spec's § Planned deferral (written at build); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
-  fix: a feature story re-keys `registry.py:437`'s heading to spec-pyforge-herald:CAP-34 and migrates the README sections that carry it, moving `:447` with it; `base.py:117` and `mcp_transport.py:129` re-key when their module is next touched for code (CHAIN-STANDARD section 6); the three spec-pyforge-herald:CAP-4 sites close on review, since they already name the folded id.
-  severity: low
-  promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  resolution: 2026-11-28, herald Story 67.3 (branch `herald-currency-2026-11-28`) - transport/base.py, transport/mcp_transport.py, state.py and watch.py were deleted with the Claude Design bridge, and registry.py was rewritten to its .potx section alone; `git grep -n spec-design-sync-loop -- src/shared/packages/pyforge-herald/src` returns nothing.
-  status: resolved
 
 ### DW-herald-52-1-1: Herald has no oracle on B: no src/packages/pyforge-herald and no herald row in the case list
 
-- source_spec: `planning-artifacts/specs/spec-52-1-herald-s-live-tree-readers-carry-the-live-tree-marker.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-suite-and-package-stand-as-an-oracle-a/tickets/story-herald-s-live-tree-readers-carry-the-live-tree-m-plan.md`
   summary: Herald has no oracle on B: there is no src/packages/pyforge-herald there and no herald row in the case list. A side: seven package-half case rows are requested of control-plane (case-list.md). B side: it waits on the re-pin, because B is not re-pinned until the core, steward and marshal Specs pass a truth sweep (ruling 1 of 2026-11-10).
-  evidence: Story 52.1's Planned deferral; the cutover readiness audit of 2026-11-10 (`planning-artifacts/research/cutover-readiness-audit-2026-11-10.md`, MUST 4). The python-foundry repository is out of scope for every unit of this change.
-  location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/case-list.md
+  evidence: Story 52.1's Planned deferral; the cutover readiness audit of 2026-11-10 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/research/cutover-readiness-audit-2026-11-10.md`, MUST 4). The python-foundry repository is out of scope for every unit of this change.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-regenerate-not-fold/case-list.md
   origin: spec-deferred 243733f12a6d — written by herald's station closer, Story 50.2, from this spec's § Planned deferral (written at build); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
   fix: A side: control-plane adds herald's seven package-half case rows to case-list.md. B side: after the re-pin that follows the truth sweep, B rebuilds `src/packages/pyforge-herald` and its case rows.
   owner: pyforge-herald with pyforge-steward
@@ -1715,7 +1729,7 @@ deployment.
 
 ### DW-herald-52-1-2: Two herald test modules sit in the live-tree half because of two tests
 
-- source_spec: `planning-artifacts/specs/spec-52-1-herald-s-live-tree-readers-carry-the-live-tree-marker.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-suite-and-package-stand-as-an-oracle-a/tickets/story-herald-s-live-tree-readers-carry-the-live-tree-m-plan.md`
   summary: Two whole modules sit in the live-tree half because of two tests: 31 of the 32 tests in test_cli_epic6.py and 8 of the 9 in test_cli_watch.py are pure CLI-dispatcher tests that B's package half loses.
   evidence: Story 52.1's Planned deferral (added 2026-11-11 by the round 2 build review). The two tests that need the tree are `test_cli_epic6::test_json_flag_renders_error_as_json_on_stderr` and `test_cli_watch::test_deck_watch_success_returns_0_and_prints_nothing_to_stderr`: off the tree they fail on the 'no flag tree' WARN that `pyforge.core.flags` writes to stderr, because the flag tree is found by climbing to `src/platform/config/flags.json`.
   location: src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py
@@ -1729,7 +1743,7 @@ deployment.
 
 ### DW-herald-52-2-1: Herald names A's package layout or forge slug by literal outside Story 52.2's fix
 
-- source_spec: `planning-artifacts/specs/spec-52-2-herald-s-landing-record-names-this-checkout-s-forge-and-its-package-names-python-3-14.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-suite-and-package-stand-as-an-oracle-a/tickets/story-herald-s-landing-record-names-this-checkout-s-fo-plan.md`
   summary: Herald names A's package layout or forge slug by literal outside Story 52.2's fix; none of them is a rebuild input.
   evidence: Story 52.2's Planned deferral: `src/shared/packages` in docs-site/scripts/verify_claims.py:91 and scripts/deck_facts.py:302 and :616; `../../../../..` in web/package.json:8; PYTHONPATH in pixi.toml:3272; root pixi task shell-outs in deck_pipeline.py and sync_all.py; the forge slug in docs-site/scripts/pages.mts:50, docs-site/src/lib/shelf.mjs:54, docs-site/src/lib/marketplace.ts:24 and web/src/components/TabNav.jsx:4 (line numbers as of 2026-11-11). Steward Stories 44.4 and 44.5 (the fold to src/packages/) retired on 2026-11-10, so A has one layout and B rebuilds from Spec; the two docs-site slugs are fallbacks behind GITHUB_REPOSITORY, marketplace.ts is steward's capability (spec-pyforge-steward:CAP-171), and web/ is built by no workflow.
   location: src/shared/packages/pyforge-herald
@@ -1741,21 +1755,11 @@ deployment.
 
 ### DW-herald-cutover-2026-11-10-1: Two undated warden deck sources and three dated ones name the archived path docs/specs/pyforge-warden.md
 
-- source_spec: `planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md`
-  summary: Two undated warden deck sources and three dated ones name docs/specs/pyforge-warden.md, which moved to archive/docs/specs/ on 2026-09-18.
-  evidence: `git grep -n 'docs/specs/pyforge-warden.md' -- presentations/pyforge-warden` lists `project/Warden Deck.dc.html:584` and `src/slides/fragments/27-never-false-green.html:8` (undated), and `src/marp/pyforge-warden-deck-2026-09-15.md:407`, `src/marp/pyforge-warden-infographic-2026-09-15.md:366` and `src/marp/pyforge-warden-infographic-standalone-2026-09-15.html:1502` (dated records), on 2026-11-12. Requested of herald by the warden unit of the cutover-readiness plan (2026-11-10). Not hand-edited: deck sources mirror a Claude Design project, and an edit must be pushed there with credentials to stay byte-equal (the blocker of DW-herald-50-2-1).
-  location: presentations/pyforge-warden/
-  origin: the warden unit's shared request to herald in the cutover-readiness plan (2026-11-10), an integration row written by herald Story 50.2
-  fix: with the next credentialed deck-family refresh, repoint the two undated sources at `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/` in Design, pull, and re-derive; the three dated sources are records, kept or fixed in the same refresh.
-  owner: pyforge-herald
-  severity: low
-  promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: resolved
-  resolution: 2026-11-29 — already fixed: no deck still cites docs/specs/pyforge-warden.md. (deferral burn-down, Story 70.1)
+- Requested of herald by the warden unit of the cutover-readiness plan (2026-11-10).
 
 ### DW-herald-cutover-2026-11-10-2: presentations/pyforge-mason/facts.yaml and the posters citing it predate mason's 2026-11-10 mint
 
-- source_spec: `planning-artifacts/specs/spec-50-2-the-herald-spec-has-its-constraints-non-goals-and-assumptions-again-and-the-chain-closes-on-what-landed.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-herald-spec-says-what-is-true/tickets/story-the-herald-spec-has-its-constraints-non-goals-an-plan.md`
   summary: presentations/pyforge-mason/facts.yaml and the posters citing it predate mason's 2026-11-10 mint: spec_capabilities reads 35 and the epic and story totals predate Epics 37 to 39.
   evidence: `presentations/pyforge-mason/facts.yaml` was derived 2026-10-14 (`derived_at`); it shows `spec_capabilities` 35, `epics_done_total` 29/30 and `stories_done_total` 110/112, while `spec-pyforge-mason/SPEC.md` defines 37 capability lines on 2026-11-12 (spec-pyforge-mason:CAP-36 and spec-pyforge-mason:CAP-37 minted, spec-pyforge-mason:CAP-8..CAP-17 retired) and mason's ledger gained Epics 37 to 39. Requested of herald by the mason unit of the cutover-readiness plan (2026-11-10). Not regenerated here: re-deriving a deck's facts ledger re-derives its posters, and keeping the Design mirror byte-equal needs a credentialed push (DW-herald-50-2-1).
   location: presentations/pyforge-mason/facts.yaml
@@ -1769,7 +1773,7 @@ deployment.
 
 ### DW-herald-review-2026-11-24-1: `deck pull --commit` cannot commit, and three smaller CLI defects
 
-- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-61-1-the-shelf-the-front-doors-and-the-dossier-say-what-the-tree-does.md` (found by the review that story carries)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-documentation-says-what-the-tree-does/tickets/story-the-shelf-the-front-doors-and-the-dossier-say-wh-plan.md` (found by the review that story carries)
   summary: herald defects from the review. (1) The committer adds `.herald/bridge-state.json`, which `.gitignore` excludes, so `herald deck pull --commit` fails after the pull has recorded the new etag (lead confirmed the committed path and the ignore rule). Reviewer-reported: (2) the on-ship delivery upserts the day's progress record with omitted fields defaulted, resetting compute and token figures recorded earlier that day; (3) `success create --shipped-date` and `notice author --deadline` are stored unvalidated and a malformed date later crashes listing; (4) `progress --update` without a positional station writes nothing and exits 0; `deck exports` on an unknown slug exits 1 where the documented code is 2.
   evidence: `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:676-677,774`; `.gitignore:963`; `local_ship.py:155-157` against `webhook.py:684-694`; `claims.py:405,502`; `notices.py:572`; `cli.py:1155,1447-1454`.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:676
@@ -1784,7 +1788,7 @@ deployment.
 
 ### DW-herald-54-1-1: The compiled herald station skill still says `deck pull --commit` commits the bridge-state file
 
-- source_spec: `planning-artifacts/specs/spec-54-1-herald-deck-pull-commit-commits-and-three-cli-defects-are-closed.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-deck-pull-commit-commits-and-three-cli-defects-c/tickets/story-herald-deck-pull-commit-commits-and-three-cli-de-plan.md`
   summary: The compiled station skill still says `deck pull --commit` stages and commits the bridge-state file; after herald Story 54.1 it commits `presentations/<slug>/` alone.
   evidence: `.claude/skills/pyforge-herald/0.1.1/pyforge-herald/SKILL.md:90` (served as `active/`) and `.claude/skills/pyforge-herald/0.1.0/pyforge-herald/SKILL.md:86` read "`--commit`, which stages and commits `presentations/<slug>/` and the bridge-state file" on 2026-11-25. In the code the three pull functions hand the committer the deck directory alone (`src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py`), `.gitignore` excludes `/.herald/`, the etag is recorded after the commit, and a deck that already matches HEAD is reported as `(nothing to commit)`.
   location: .claude/skills/pyforge-herald/0.1.1/pyforge-herald/SKILL.md:90
@@ -1799,7 +1803,7 @@ deployment.
 
 ### DW-herald-67-5-1: `herald deck sync-all` gives each deck export a fixed 300 s cap, and a fleet run under load fails every deck yet exits 0
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-28.md`
   summary: `herald deck sync-all` gives each deck export a fixed 300 s cap, and a fleet run under load fails every deck yet exits 0.
   evidence: `sync_all.py` runs `deck-export` per deck with a 300 s timeout; on 2026-11-28, with another agent compiling a skill on the same machine, all eleven decks reported `failed` (deck-export exceeded 300.0s) and the run exited 0 as the fleet contract says. A re-run on an idle machine exported every deck.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
@@ -1812,7 +1816,7 @@ deployment.
 
 ### DW-herald-67-5-2: `herald deck sync-all --dry-run` reports a deck unchanged when only its facts would change
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-28.md`
   summary: `herald deck sync-all --dry-run` reports a deck unchanged when only its facts would change.
   evidence: the dry run asks each target's stamp whether its inputs moved; a ledger promotion moves a deck's marked counts (deck-facts --refresh would rewrite them), but no stamp records the ledgers, so the dry run said `unchanged` for every deck while the next real run rewrote twelve to sixteen counts per deck (herald Epic 67 retrospective, 2026-11-28).
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
@@ -1826,7 +1830,7 @@ deployment.
 
 ### DW-herald-67-5-3: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-28.md`
   summary: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round.
   evidence: each pptx stamp records the deriving script's content hash and `pyforge.herald.refresh`'s, so a change to either (even one that cannot move a pptx byte) makes every pptx stale; the 2026-11-28 branch re-exported the 22 pptx three times (107.6 MB across two commits before the operator ruled to squash).
   location: scripts/deck_export.py
@@ -1839,7 +1843,7 @@ deployment.
 
 ### DW-herald-67-4-1: The currency check misses a stamp that lacks an input the current code would record
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-28.md`
   summary: The currency check misses a stamp that lacks an input the current code would record.
   evidence: `deck_currency.py`'s input-hash rule re-hashes only the inputs a stamp records; after the 2026-11-28 change that added the bundled fonts to the trio, html and pptx inputs, `deck-currency` read `current` with two findings while `sync-all --dry-run` called every deck stale.
   location: scripts/deck_currency.py
@@ -1853,7 +1857,7 @@ deployment.
 
 ### DW-herald-68-1-1: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-29.md`
   summary: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes.
   evidence: the 2026-11-29 review found nine of ten `published.json` records naming bytes a later derive had replaced, by hand; `test_published_record_live.py`'s `record_problems` reads a url, a version id and whether the source exists, never the hash; `scripts/deck_currency.py` reads no `published.json`; `published.changes_since` diffs a fetched copy against the current source, so after a re-derive the diff mixes the tree's changes into the operator's edits (retro findings 1 and 4, action 4).
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/published.py
@@ -1866,7 +1870,7 @@ deployment.
 
 ### DW-herald-68-1-2: A fact-only move re-exports every pptx, so each refresh run adds about 41 MB of pptx history
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-29.md`
   summary: A fact-only move re-exports every pptx, so each refresh run adds about 41 MB of pptx history.
   evidence: facts carry the fleet story counts and the tree's commit date, so a derive after any merge moves every deck's facts and every pptx stamp; the branch's first commit wrote 20 pptx (41.1 MB) and its final derive wrote 20 more; the branch was squashed before push into `f60dbfa348` (retro finding 9, action 8). `DW-herald-67-5-3` covers stamp-code edits only.
   location: scripts/deck_export.py
@@ -1879,7 +1883,7 @@ deployment.
 
 ### DW-herald-69-1-1: Both history faces miss a version that only a merge commit holds, and their same-output rule is written twice with no shared cases
 
-- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/retros/retro-pyforge-herald-2026-11-29.md`
   summary: Both history faces miss a version that only a merge commit holds, and their same-output rule is written twice with no shared cases.
   evidence: a planted repository with a poster conflict resolved in a merge: `git log --follow`, which `history.py` and `docs-site/src/lib/poster-history.ts` both run, omits the merge, so `herald deck history` lists three versions and its newest is not HEAD's poster; no instance in the tree today (0 merges touch a deck output). `kind_of`/`series_key`/`same_output` in `history.py` and `outputKind`/`seriesKey`/`sameOutput` in `docs-site/src/lib/poster-history.ts` agree today, kept equal by comments (retro findings 5 and 6, actions 5 and 6).
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/history.py
@@ -1892,7 +1896,7 @@ deployment.
 
 ### DW-herald-audit-2026-11-29-1: The herald Dream entry ended with a stray line holding only a period
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The herald Dream entry ends with a line holding only '.', after 'Owner `spec-pyforge-herald`' wrapped onto the previous line (cosmetic wrap defect in the minted prose).
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The entry now ends 'Owner `spec-pyforge-herald`.' on its own line (1115); no line holding only '.' remains in the file. The audit's evidence: docs/dreams/pyforge-herald.md:1116-1117: '... no flag. Owner `spec-pyforge-herald`' then ' .'
   location: docs/dreams/pyforge-herald.md
@@ -1904,18 +1908,18 @@ deployment.
 
 ### DW-herald-audit-2026-11-29-2: DW-1 is closed but its two nested findings still read status open
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: DW-1 is closed as covering its nested findings, but the two nested blocks `## DW-1-5-1` (line 352) and `## DW-1-6-1` (line 363) still read `status: open` inside the closed row, so a reader or a status grep still counts two open items for code that is gone.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-1 (line 340) is 'status: closed', but the nested '## DW-1-5-1' (line 357) and '## DW-1-6-1' (line 368) blocks still read 'status: open'. The audit's evidence: grep -n '^## DW-1-5-1\|^## DW-1-6-1' and the `status: open` line under each.
-  location: _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
-  origin: the PR #2460 audit of 2026-11-29, MINOR finding 11 of 74 (row DW-1, `_bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md:352`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 11 of 74 (row DW-1, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md:352`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
   fix: Set both nested blocks to closed with the same resolution line.
   severity: low
   status: open
 
 ### DW-herald-audit-2026-11-29-3: The webhook if_absent=True path has no test with two interleaved deliveries
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The webhook half of the fix is untested: the row asked for 'one test with two interleaved deliveries' in test_webhook.py; test_webhook.py is untouched. The duplicate itself is prevented (and tested) by claims.create's in-transaction check, but nothing exercises attempt() passing if_absent=True.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): attempt() still passes if_absent=True at line 989 and test_webhook.py has no test with a competing create after a read_one miss (only the redelivery and committed-then-raised tests at lines 449-520). The audit's evidence: Deleted the `if_absent=True,` line in a scratch copy of webhook.py on PYTHONPATH and ran tests/unit/test_webhook.py -> 147 passed.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py
@@ -1926,7 +1930,7 @@ deployment.
 
 ### DW-herald-audit-2026-11-29-4: image_slot_gate records the raw slide id, not the disambiguated one, so renamed ids can collide
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: image_slot_gate's disambiguation adds the raw id to seen_ids, not the disambiguated one (render_gate adds the renamed id, deck_qa.py:329). Ids ['a','a','a-1'] give two findings with slide_id 'a-1'. Cosmetic, same class as the row.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): image_slot_gate still does seen_ids.add(raw_id) (line 450) after computing slide_id from raw_id, whereas render_gate adds the renamed id; ids a, a, a-1 still yield two findings with slide_id a-1. The audit's evidence: Read of lines 446-451 against 321-330.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py
@@ -1937,7 +1941,7 @@ deployment.
 
 ### DW-herald-audit-2026-11-29-5: The leak-check one-liner prints 'no leak' when webhook.env is missing or empty
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The leak-check guard does not guard. `test -s webhook.env && git grep ... && echo LEAK || echo "no leak"` falls through to `echo "no leak"` when webhook.env is missing or empty, which is the false green the row names ('line prints no leak' when the file is absent). The cron half (flock -n, absolute pixi path) and `--untracked` are right. Resolution line says 'the leak check is guarded'.
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Line 277 is unchanged: 'test -s .herald/webhook.env && git grep ... && echo LEAK || echo "no leak"', which prints 'no leak' when the file is missing or empty. The audit's evidence: Ran the line in a scratch git repo with no .herald/webhook.env -> prints `no leak`; with a secret present and a copy in an untracked file -> `LEAK`.
   location: docs/how-to/run-herald-live-backend-locally.md
@@ -1948,7 +1952,7 @@ deployment.
 
 ### DW-herald-audit-2026-11-29-6: The flag-tree setup sits above the docstring, turning the regression text into a bare string
 
-- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-rulings-and-the-lessons-reach-every-harness/tickets/story-the-audit-s-minors-and-reopened-rows-are-written-plan.md`
   summary: The new flag-tree setup was inserted above the docstring of test_json_flag_renders_error_as_json_on_stderr, so the 'Regression: a --json caller ...' text is now a bare string expression after two statements, not the test's docstring. The explanation of the regression is lost from pytest -v and help().
   evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_json_flag_renders_error_as_json_on_stderr still has flagd_tree(...) and monkeypatch.setenv(...) at lines 139-149 above the triple-quoted Regression text (line 150), so the text is a bare string expression, not the docstring. The audit's evidence: sed -n 138,155p the file: `tree = flagd_tree(...)`, `monkeypatch.setenv(...)`, then the triple-quoted text. On base the text is the docstring.
   location: src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py
@@ -1959,19 +1963,10 @@ deployment.
 
 ### DW-herald-phase3b-2026-12-02-1: the docs link validator reads an absolute https link ending in .md as a docs page
 
-- source_spec: `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md` (CAP-52, ruling D5)
-  summary: `docs-site/scripts/validate-doc-links.js`'s `LINK_REGEX` admits any href matching `[\w][^)\s]*\.md`, so `[text](https://github.com/<owner>/<repo>/blob/main/<path>.md)` is resolved as a page under `docs/` and reported "File not found anywhere"; links ending in `.py` or `.json` pass only because they do not end in `.md`.
-  evidence: the second Phase 3b full preflight at `1fd46c7777` (2026-12-02): `docs-site-validate-links` exit 1 on `reference/agents-md-on-trigger.md` -> `https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/run-state-one-publisher.md`; the page now names the path as a code span instead.
-  location: docs-site/scripts/validate-doc-links.js
-  origin: the Phase 3b PR close-out (coordinator, 2026-12-02), found while fixing the final integration review's H1
-  fix: skip hrefs with a URL scheme (`^[a-z][a-z0-9+.-]*:`) before resolving, with a case in the validator's tests for an https `.md` link.
-  owner: herald
-  severity: low
-  status: open
 
 ### DW-herald-72-1: test_one_generator.py::test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_planted_counts failed once on main's files, without the cache: the counted fixture's build showed the real repository's counts (2,105 / 618) instead of the planted 52 / 36.
 
-- source_spec: `planning-artifacts/specs/spec-72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-test-builds-stop-repeating-a-build-they/tickets/story-herald-s-test-builds-copy-a-build-already-made-f-plan.md`
   summary: test_one_generator.py::test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_planted_counts failed once on main's files, without the cache: the counted fixture's build showed the real repository's counts (2,105 / 618) instead of the planted 52 / 36.
   evidence: 2026-12-05, herald's live half alone on eight workers with main's test files (Story 72.1's same-day baseline). Not reproduced: a build without a root and then the fixture's build, in one copy, showed 52 / 36, and the three cache runs passed it. A build whose output depends on what ran before it in its copy (Story 61.1's cacheDir, node_modules/.astro-<hash>/, or a race) would, through Story 72.1's cache, reach every test sharing its key.
   location: src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py:509
@@ -1979,18 +1974,6 @@ deployment.
   severity: medium
   promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-
-### DW-herald-74-3: The deck-facts task's description in pixi.toml still names the v6 sources the deriver no longer reads
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-deck-facts-are-derived-from-the-ticket-tree-plan.md`
-  summary: The deck-facts task's description in pixi.toml still names the v6 sources the deriver no longer reads
-  evidence: `pixi.toml` line 1548 (1544 when this was written, before the file moved), the `deck-facts` description, names `sprint-status-ledger.yaml` via `fleet_scan.parse_sprint_status`, `spec-<slug>/SPEC.md` and `_bmad/_config/manifest.yaml`; `scripts/deck_facts.py` reads the ticket tree, the capability id map and `pixi.lock`
-  location: pixi.toml:1548
-  origin: spec-deferred 16042bfe07f7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: the task's description at pixi.toml:1550 now names the ticket tree (`ticket_tree.read_statuses`), the capability id map and `pixi.lock`, and none of `sprint-status-ledger.yaml`, `parse_sprint_status`, `SPEC.md` or `_bmad/_config/manifest.yaml` (read 2026-12-19: `sed -n 1550p pixi.toml | grep -o -E 'sprint-status-ledger|parse_sprint_status|SPEC\.md|_bmad/_config/manifest'` exit 1); the row's line 1548 is now 1550
 
 ### DW-herald-74-3-2: The refresh rewrote marked literals in each deck's Marp sources and poster, so each deck's four derived exports no longer match their stamps (40 input-hash findings of the currency check); the refresh run's export step re-derives them
 
@@ -2029,18 +2012,6 @@ deployment.
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
   resolution: 2026-12-19 — pinned (a test-only row; prove-rows judges no commit that changes only tests): a deck ledger's pin now holds on a `source:` line and on the header's catalog line only, and a store literal on any other line is named (src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py:60-69); `src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py::test_a_deck_ledger_naming_the_store_outside_a_source_line_is_named` fails against the old pin (exit 1, 6 failed) and passes with the tightened one (exit 0, 21 passed)
-
-### DW-herald-74-5: Two rows of herald's group in the v6-path guard's baseline are neither cleared nor reasoned
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-herald-s-contract-test-docs-sources-skill-and-pe-plan.md`
-  summary: Two rows of herald's group in the v6-path guard's baseline are neither cleared nor reasoned
-  evidence: `scripts/v6_planning_path_baseline.toml`: `.gitignore` (lines 18, 827, 832 and 947 to 992 name the v6 store and the skill links under the harness folders; steward's ignore rules) and `scripts/deck_facts.py` line 657 (a fallback read of the v6 `_bmad/_config/manifest.yaml`, herald Story 74.3's). Story 74.5's And wants herald's group to hold only Story 74.6's rows; these two are not herald 74.5's to rewrite. Found 2026-12-16 by the build session of lane herald-c.
-  location: scripts/deck_facts.py:657
-  origin: spec-deferred bb28338fafeb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — obsolete: the fallback read of the v6 manifest is gone: the core version is read from the lock alone (scripts/deck_facts.py:659-664, read 2026-12-19), and the v6 path guard's baseline holds no row for `scripts/deck_facts.py`, while its `.gitignore` row carries a reason (scripts/v6_planning_path_baseline.toml:482); neither row of herald's group is unreasoned now
 
 ### DW-herald-74-4: No test shows that the two store modules are loaded from the tree at `--root`
 
@@ -2114,29 +2085,9 @@ deployment.
   status: resolved
   resolution: 2026-12-19 — obsolete: the three pages no longer link the governance Spec page (`grep -n 'governance/spec-one-chain' docs/explanation/one-chain-lock-and-mop.md docs/how-to/driving-a-pyforge-station-backlog.md docs/how-to/one-chain-station-ops.md` exit 1; the chain standard is named as a source at docs/explanation/one-chain-lock-and-mop.md:3 and docs/how-to/one-chain-station-ops.md:3, read 2026-12-19), and `PYFORGE_STATUS_PAGES=1 pixi run --frozen -e site pages-check` exits 0 with the build input written as the Pages workflow writes it (.github/workflows/pages.yml:177-180), where the row's run exited 1 with 3 findings
 
-### DW-herald-74-1: The roadmap page's row in the docs map still names the v6 sources
-
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-the-roadmap-is-counted-from-the-ticket-tree-plan.md`
-  summary: The roadmap page's row in the docs map still names the v6 sources
-  evidence: `docs/map.yaml` row `reference/roadmap.md` lists `sources: [_bmad-output/projects, docs/governance]`, while `scripts/docs_roadmap.py` now reads the program store and `docs/foundry/capability-id-map.yaml`. At the close, 2026-12-12 (the lead session): the wave 2 integration change re-points the row to `[_bmad-output/program-pyforge, docs/foundry/capability-id-map.yaml]`. Read at the close: line 326 is `sources:` of that row, with the two old paths on lines 327 and 328.
-  location: docs/map.yaml:326
-  origin: spec-deferred 58e9d3679138 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: resolved
-  resolution: 2026-12-19 — corrected (a docs-map data change, no code: prove-rows judges no commit that changes only tests or docs): the roadmap page's row in the docs map now declares `sources` of the program store, the capability id map and the guild roster, the three paths the generator reads, in place of the two v6 folders (docs/map.yaml:322-325); `src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py::test_the_maps_row_for_the_page_declares_what_the_generator_reads` fails against the old row (exit 1) and passes with the new one (exit 0, 13 passed); the roster is a third source the row's own remedy did not name, since the generator reads it (scripts/docs_roadmap.py:76)
-
 ### DW-herald-74-1-2: The fold's marker repair finds a row's marker line by its position after the last `- id:` line
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-pages-facts-and-checks-read-the-ticket/tickets/story-the-roadmap-is-counted-from-the-ticket-tree-plan.md`
-  summary: The fold's marker repair finds a row's marker line by its position after the last `- id:` line
-  evidence: 2026-12-12, the separate review of Story 74.1's lane (the fold's marker fix, which this Story's equality Then waited on). `scripts/bmad_v7_fold.py` line 1542 takes a ` marker: ` line to belong to the nearest preceding ` - id: "..."` line. The review read this as safe while no new section with marker lines follows the capabilities block of the id map. The review named no owner.
-  location: scripts/bmad_v7_fold.py:1542
-  origin: spec-deferred 9251b26450cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low
-  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-  verified: 2026-12-19 — still-open — the fix is steward's code, so another station's: `scripts/bmad_v7_fold.py` is the fold script of steward Story 164.4 (docs/foundry/capability-id-map.yaml:13), its tests live in steward's package (src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py:441); read 2026-12-19: `repair_markers` still takes the nearest preceding `- id:` line for a marker line (scripts/bmad_v7_fold.py:1591-1592) and the id map still ends with its `capabilities:` block (docs/foundry/capability-id-map.yaml:210, the last of four top-level keys), so no marker line follows it and the repair is safe today; the fix, a top-level key ending the block, waits for steward
+- The review read this as safe while no new section with marker lines follows the capabilities block of the id map.
 
 ### DW-herald-74-2-3: The deck half of the store-literal check's count pin is taken from the tuple that builds it
 

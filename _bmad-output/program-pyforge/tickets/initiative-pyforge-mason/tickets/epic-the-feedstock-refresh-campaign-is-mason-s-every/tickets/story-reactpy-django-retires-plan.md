@@ -15,7 +15,7 @@ context:
 deferred:
   - id: reactpy-router-local-only-stale-record
     summary: "reactpy-router 3.0.0b1 is local-only with no feedstock, pins reactpy >=2.0.0b12, and its success record predates the identity mirror, so it cannot solve against reactpy 1.1.0. reactpy-utils lists it, so it was not retired with reactpy-django. Rebuild reactpy-utils, then decide whether the router stays."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-23-reactpy-django-retires.md:70
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-reactpy-django-retires-plan.md:70
     severity: low
 declared_low_risk: false
 ---
@@ -82,7 +82,7 @@ A separate reviewer found no high items and one medium: the Story's "so that" li
 
 - 2026-11-05: minted on the operator's ruling, "Retire reactpy-django".
 
-## Criteria from v6 epics.md (Story 25.23)
+## Criteria (Story 25.23)
 
 As the maintainer of the feedstock refresh campaign,
 I want the local-only `reactpy-django` recipe gone, with the patch that waited on that decision,
@@ -92,13 +92,11 @@ So that `reactpy-django`, whose `reactpy` pin can no longer solve, stops recordi
 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1); its spec records `flag-exempt: recipe-build`
 **Recipes:** `reactpy-django` retired; `reactpy` loses its v2 patch file
 **Surface:** `recipes/reactpy-django/`, `recipes/reactpy/`, and the CFE retro surface
-**Spec:** `planning-artifacts/specs/spec-25-23-reactpy-django-retires.md`
 **Given** the identity mirror replaced `reactpy` 2.0.0b13 with 1.1.0 and `reactpy-django` 6.0.0b1 pins `reactpy >=2.0.0b13`
 **When** the operator rules that `reactpy-django` retires
 **Then** `recipes/reactpy-django/` is removed, nothing in the repo depends on it, and `reactpy`'s v2 patch file goes with its reason
 **And** `reactpy-router` 3.0.0b1 stays with its state deferred, `DW-mason-25-22-3` closes, and no feedstock or upstream PR opens
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3520 (Story 25.23's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

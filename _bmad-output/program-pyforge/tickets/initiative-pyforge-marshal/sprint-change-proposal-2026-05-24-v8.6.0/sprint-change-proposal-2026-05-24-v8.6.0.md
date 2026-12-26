@@ -12,14 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-24
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
-  - _bmad-output/projects/local-recipes/planning-artifacts/sprint-change-proposal-2026-05-23-v8.5.3.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/deferred-work.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-appthreat-deep-signals-wave-a.md
@@ -105,7 +97,7 @@ Combined, the five corrections saved ~10-15 stories of implementation work that 
 |---|---|---|
 | `PRD.md` | `source_pin: 'conda-forge-expert v8.5.3'` → v8.6.0; §5 cf_atlas line "schema v22" + F2.1 "schema v22 with 14 tables" + F2.10 "19 public CLIs" stale; §9 DW14 partially-addressed status now fully closed for EPSS + CWE + withdrawn (still open for Medium/Low/yanked counts); DW15 superseded-by-v8.6.0 placeholder flips to SHIPPED-via-Waves-A+B; new DW18/DW19/DW20 rows from CFE retro follow-ups. | Pin bump + edit_history append; targeted prose updates to §5 + F2.1/F2.10; §9 row updates; version v1.4.2 → v1.4.3 (PATCH — additive, no FR/NFR scope shift). |
 | `architecture-cf-atlas.md` | `source_pin: v8.5.3` → v8.6.0; schema header "version 23" → "25" + "13 tables + 3 views" → "15 tables + 3 views"; new "v8.6.0 additions (schema v25, via v24 → v25 cleanup)" subsection; Phase G + G' table rows extended with EPSS + CWE overlay callout; v8.6.0 forward-flag paragraph in the v8.5.3 additions section needs to be marked SHIPPED; Public CLIs table gains 2 new catalog-fetcher rows + per-flag annotations. | Pin bump + schema header + new additions subsection + Phase row extension + forward-flag annotation. |
-| `epics.md` | `source_pin: v8.5.3` → v8.6.0; `sync_lineage` append v8.6.0 entry. | Pin bump + sync_lineage append. |
+| `tickets.toml` | `source_pin: v8.5.3` → v8.6.0; `sync_lineage` append v8.6.0 entry. | Pin bump + sync_lineage append. |
 | `index.md` | `source_pin: v8.5.3` → v8.6.0; opening-paragraph lineage prose append v8.5.3 → v8.6.0 step + remove "In-flight v8.6.0 spec intake-ready" callout (now shipped); Specs section: flip `atlas-appthreat-deep-signals.md` from "in-flight v8.6.0" to "shipped v8.6.0 (2026-05-24)"; new sprint-change-proposal entry; Document Set Stats pin. | Pin bump + lineage update + Specs row flip + new sprint-change-proposal row. |
 | `project-parts.json` | `source_pin: v8.5.3` → v8.6.0; cf-atlas description rewrite covering v8.6.0 (3 waves shipped + Wave C cancellation + schema v25); `schema_versions: 23` → 25; `cli_count: 19` → 21 (added `fetch-epss` + `fetch-cwe-catalog`); `in_flight_phases_for_v8_6_0: [T, U]` → removed (both cancelled); top-level `in_flight_spec` block → removed (spec shipped); conda-forge-expert `version_pin: v8.5.3` → v8.6.0. | Pin bump + description rewrite + count syncs + removal of `in_flight_spec` and `in_flight_phases_for_v8_6_0` blocks. |
 | `implementation-artifacts/deferred-work.md` | Already contains Wave C cancellation + withdrawn-filter correction + defensive-hardening row (added during Wave A review). Needs DW18 / DW19 / DW20 acknowledgements aligned with the CFE retro follow-ups. | Targeted appends + cross-references. |
@@ -204,7 +196,7 @@ Phase G / G' table rows extended: add EPSS + CWE overlay callout alongside the e
 
 Public CLIs table: append `fetch-cisa-kev` + `fetch-epss` + `fetch-cwe-catalog` as a separate "External-catalog fetchers (operator-invoked maintenance)" subsection — or extend the orchestration section with a row noting the three Path-C catalog fetchers; whichever fits the existing structure best. (Recommendation: add a 4th subsection so the CLI count cleanly increments from "17 query + 2 orchestration" to "17 query + 2 orchestration + 3 catalog fetchers" matching the shipping reality.)
 
-### 4.3 epics.md
+### 4.3 tickets.toml
 
 ```yaml
 OLD: source_pin: 'conda-forge-expert v8.5.3'
@@ -214,7 +206,6 @@ NEW: source_pin: 'conda-forge-expert v8.6.0'
 Append `sync_lineage`:
 
 ```yaml
-  - { date: '2026-05-24', via: 'bmad-correct-course', from: 'v8.5.3', to: 'v8.6.0', proposal: 'planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md', spec: 'docs/specs/atlas-appthreat-deep-signals.md', retro: 'implementation-artifacts/retro-appthreat-deep-signals-2026-05-24.md', note: '[AppThreat Deep Signals — 3 waves shipped (A+B+D) + Wave C cancelled pre-implementation. Schema v23 → v24 → v25 (round-trip cleanup after Wave C cancellation). +2 side tables (epss_scores, cwe_categories) + 4 packages columns (vuln_max_epss_score, vuln_max_epss_percentile, vuln_cwe_top, vuln_cwe_categories_json). 2 new fetcher CLIs (fetch-epss, fetch-cwe-catalog) + 4 new flags across existing CLIs (staleness-report --by-epss / --has-cwe; my-feedstocks --epss --cwe; cve-watcher --epss-threshold; detail-cf-atlas auto-renders Max-EPSS + Top-CWE). Persona profiles maintainer + admin auto-pull CISA KEV + EPSS + CWE; consumer skips all three (air-gap preserving). 5 parent-spec errors caught pre-implementation: MITRE CWE URL (2000 vs 1000), EPSS URL (Cyentia rebrand), blint PyPI name (404), withdrawn-filter assumption (vdb pre-filters at ingest), Phase U redundancy. Test suite 1,099 → 1,137 (+38). Live verification: 334,683 EPSS rows / 944 CWEs / 213 EPSS-scored + 216 CWE-classified actionable packages. MINOR bump (additive; no FR/NFR scope shift; no breaking CLI or MCP changes). Future-Epic-14-candidate flagged in v8.5.3 sync retired — work absorbed by Epic 8 extensions.]' }
 ```
 
 ### 4.4 project-parts.json
@@ -267,16 +258,14 @@ Pin-only updates (`source_pin: v8.5.3` → `v8.6.0`). architecture-conda-forge-e
 
 ## 5. Implementation Handoff
 
-**Scope classification:** Minor (MINOR-level documentation sync — direct implementation by `bmad-correct-course` skill, no developer agent handoff required because the code has already shipped).
+**Scope classification:** Minor (MINOR-level documentation sync — direct implementation by `bmad-agent-po` skill, no developer agent handoff required because the code has already shipped).
 
-**Handoff recipient for v8.6.0 artifact edits:** This `bmad-correct-course` skill invocation (in progress at proposal authorship time).
 
 **Success criteria:**
 
-- [x] Sprint Change Proposal written to `planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md` (this document)
 - [ ] PRD `source_pin` flipped to v8.6.0; edit_history entry appended; version v1.4.2 → v1.4.3; §5 cf_atlas reference + F2.1 + F2.10 + §9 DW14/DW15/DW18/DW19/DW20 rows updated
 - [ ] `architecture-cf-atlas.md` pin bumped; schema header v23 → v25 + "13 tables + 3 views" → "15 tables + 3 views"; new v8.6.0 additions subsection; Phase G + G' rows extended with EPSS+CWE callout; v8.6.0 forward-flag in v8.5.3 additions section annotated SHIPPED
-- [ ] `epics.md` pin bumped; sync_lineage appended
+- [ ] `tickets.toml` pin bumped; sync_lineage appended
 - [ ] `index.md` pin bumped (3 places); v8.5.3 → v8.6.0 lineage step added; in-flight callout removed; Specs row flipped; new sprint-change-proposal entry
 - [ ] `project-parts.json` pin bumped; cf-atlas description rewritten; schema_versions + cli_count synced; `in_flight_spec` + `in_flight_phases_for_v8_6_0` removed
 - [ ] `implementation-artifacts/deferred-work.md` cross-referenced to new PRD §9 DW18/DW19/DW20 rows
@@ -308,4 +297,4 @@ No full re-validation required — D2 / D7 / D9 / D10 spot-check passed (above).
 
 ---
 
-**Approval log:** Approved by `rxm7706` on `2026-05-24` in Batch mode via `bmad-correct-course` skill invocation. User explicitly requested batch-mode execution: "proceed to next steps" → this BMAD sync run.
+**Approval log:** Approved by `rxm7706` on `2026-05-24` in Batch mode via `bmad-agent-po` skill invocation. User explicitly requested batch-mode execution: "proceed to next steps" → this BMAD sync run.

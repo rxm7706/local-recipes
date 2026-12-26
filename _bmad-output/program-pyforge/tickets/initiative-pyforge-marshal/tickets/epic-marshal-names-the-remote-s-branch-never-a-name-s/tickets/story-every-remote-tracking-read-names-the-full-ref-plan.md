@@ -61,7 +61,7 @@ Type / Effort / Deps: fix / S / —.
 
 **Never:**
 - Do not change what is fetched, pushed or merged when no shadow exists.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or the initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -111,7 +111,7 @@ Verified closed by re-running review 1's probes: the publish with a branch or a 
 - `[nit]` `[patch]` `dispatch_land`'s comment still named `dispatch_verify` as the import; the heal-skipped message named the full ref — both fixed. Planning: "eight more" → ten, FR-216 names the push, the publish serves three promotions.
 - `[note]` `[→ DW-marshal-local-branch-short-names-2026-09-27]` Marshal reads its local landing branch as the short name `main`, which a tag named `main` shadows; `_valid_landing_base_branch` accepts `origin/main`. A separate class (local refs) with its own chain.
 
-## Criteria from v6 epics.md (Story 60.1)
+## Criteria (Story 60.1)
 
 As the operator whose dispatches, landings and refreshes read `origin/main`,
 I want marshal to ask git for `refs/remotes/origin/main` everywhere it means the remote,
@@ -128,6 +128,6 @@ So that a local branch or tag named `origin/main` can never stand in for what th
 **Then** each uses the remote-tracking tip, never the shadow's commit, and publishing the ledger onto the remote tip never pushes the shadow's commit
 **And** no call site outside `core/refs.py` spells `origin/<branch>` as a git ref; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-216` (FR-216). Restored: `MARSHL-REQ-216` from `archive-v6/epics.md` line 7346 (Story 60.1's `**FR/AD:**` line: `FR-216`).
+The entry covers `MARSHL-REQ-216` (FR-216).

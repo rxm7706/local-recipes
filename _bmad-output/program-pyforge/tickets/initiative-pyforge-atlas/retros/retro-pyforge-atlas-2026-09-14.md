@@ -9,8 +9,8 @@ scope: everything landed in src/shared/packages/pyforge-atlas since the last ret
   the fleet-consistency work that crossed this station
 basis: "git log --since=2026-08-26 -- src/shared/packages/pyforge-atlas;
   planning-artifacts/sprint-status-ledger.yaml (tracked twin, read-only);
-  planning-artifacts/epics.md (Epics 20-25);
-  planning-artifacts/specs/spec-pyforge-atlas/{SPEC.md,.memlog.md};
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml (Epics 20-25);
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md{the initiative ticket,.memlog.md};
   live source reads: src/pyforge/atlas/mcp/parity.py, tools/live_artifactory_transport.py,
   src/pyforge/atlas/dashboard/app.py, pyforge-core src/pyforge/core/dispatch.py:28-30;
   _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/research/fleet-readiness-decision-batch-2026-09-09.md"
@@ -56,10 +56,6 @@ that needs a human with credentials.
   Story 25.4 landed `tools/live_artifactory_transport.py` (`52ebe88a18`) —
   deliberately outside `src/pyforge/atlas/`, where `test_no_inline_io.py`'s
   `IO_DENYLIST` bans the HTTP imports it needs.
-- **Fleet-consistency work that crossed this station.** One test-suite
-  vocabulary across all eight stations (`aec4c74f6e`, `9080195184`), the 23
-  whole-branch diff-guard bodies consolidated onto `branch_diff_guard`
-  (`c9bcbaf516`), the project-context surface following BMAD 6.12 (`c0e4931e0c`
   + its follow-up review fix `cc5a85981f`), and `IdentityGistError` gaining the
   `PyforgeError` base under `pyforge-core`'s sole-ownership rule
   (`58ba8011f4`).

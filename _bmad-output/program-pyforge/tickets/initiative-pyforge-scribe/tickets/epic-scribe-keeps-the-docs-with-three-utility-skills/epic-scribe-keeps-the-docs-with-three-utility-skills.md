@@ -30,4 +30,3 @@ Spec binding.
 
 ## Notes
 
-- Converted from v6 `## Epic 7` (ledger key `epic-7`: done).

@@ -9,9 +9,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-token-economy/SPEC.md
   - docs/dreams/marshal-dependency-aware-dispatch.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -51,9 +49,7 @@ while keeping refusal when a session process is genuinely still live unchanged.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`
-literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger
-key `28-13-sanctioned-retry-after-an-operator-initiated-stop`.
+Ledger key `28-13-sanctioned-retry-after-an-operator-initiated-stop`.
 
 **Block If:** A change would auto-discard uncommitted work without operator acknowledgement,
 or weaken `MRS-DISP-011` when a live process is actually running.
@@ -74,13 +70,13 @@ today's semantics). Silent worktree reset on retry.
 
 **Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated
 (external-stop journal class, sanctioned `--stories` retry, diff surfacing, liveness split).
-Land this spec in `planning-artifacts/specs/`.
+Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 28.13 and spec-marshal-token-economy CAP-15. Deps: —. Motivating
+Bind to tickets.toml Story 28.13 and spec-marshal-token-economy CAP-15. Deps: —. Motivating
 incident: atlas 21.7 SIGTERM kill journaled as failed; marshal 28.2 worktree held 647
 uncommitted lines — see `docs/dreams/marshal-dependency-aware-dispatch.md`.
 
@@ -92,12 +88,12 @@ uncommitted lines — see `docs/dreams/marshal-dependency-aware-dispatch.md`.
 
 ## Spec Change Log
 
-- 2026-08-31: drafted from marshal-dependency-aware-dispatch fold-in (MARSHL-CAP-188; bmad-correct-course sprint-change-proposal-2026-08-31)
-- 2026-09-01: bmad-build-auto Cursor dispatch (dispatch-pyforge-marshal-28.13) — MARSHL-CAP-188 shipped: `stopped_externally` journal taxonomy, drain/`--stories` retry unblock, WIP diff surfacing (`MRS-DISP-036`), liveness split; 7344/7344 marshal tests pass
+- 2026-08-31: drafted from marshal-dependency-aware-dispatch fold-in (MARSHL-CAP-188; bmad-agent-po sprint-change-proposal-2026-08-31)
+- 2026-09-01: bmad-agent-dev Cursor dispatch (dispatch-pyforge-marshal-28.13) — MARSHL-CAP-188 shipped: `stopped_externally` journal taxonomy, drain/`--stories` retry unblock, WIP diff surfacing (`MRS-DISP-036`), liveness split; 7344/7344 marshal tests pass
 
 ## Review Triage Log
 
-### 2026-09-01 — Review pass (bmad-build-auto dispatch-pyforge-marshal-28.13)
+### 2026-09-01 — Review pass (bmad-agent-dev dispatch-pyforge-marshal-28.13)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 2: (medium 1, low 1)
@@ -145,7 +141,7 @@ shipped 2026-09-01** via this story (journal taxonomy + WIP surfacing + liveness
 split). SCP:
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-change-proposal-2026-09-01-dispatch-autonomy-hotfixes/sprint-change-proposal-2026-09-01-dispatch-autonomy-hotfixes.md`.
 
-## Criteria from v6 epics.md (Story 28.13)
+## Criteria (Story 28.13)
 
 As a marshal operator,
 I want an externally-stopped dispatch distinguished from a genuinely failed one, and a documented retry path for the former,
@@ -158,6 +154,6 @@ So that stopping a run to reprioritize never permanently blocks that story, and 
 **And** liveness detection (`MRS-DISP-011`) does not treat leftover uncommitted worktree changes alone as proof a session process is still alive
 **And** `MRS-DISP-011`'s refusal while a session process is genuinely still alive is unchanged
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-188`. Restored: `MARSHL-CAP-188` from `archive-v6/epics.md` line 4655 (Story 28.13's `**FR/AD:**` line: `token-economy CAP-15`).
+The entry covers `MARSHL-CAP-188`.

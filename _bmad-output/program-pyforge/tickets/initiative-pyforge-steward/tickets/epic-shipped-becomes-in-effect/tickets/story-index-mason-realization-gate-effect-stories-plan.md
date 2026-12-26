@@ -22,11 +22,11 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-49-12-index-mason-realization-gate-effect-stories.md` (CHAIN-STANDARD §5).
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -35,17 +35,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | the `pyforge-mason` recipe verb family is `done` and unreachable — `mason doctor` reports `unavailable_verbs: ('recipe',)` because `[feature.pyforge-mason.depe… | mason lands the dependency fix and one real invocation **Then** this row flips `done` | this row flips `done` | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the fix touches `pixi.toml`, which is steward-adjacent: if the dependency lines are added in a steward PR, that PR **regenerates `environment.yaml`** (ungated by the `maintenance` label) — named here… | n/a |
+| And-clause from tickets.toml | when the story lands | the fix touches `pixi.toml`, which is steward-adjacent: if the dependency lines are added in a steward PR, that PR **regenerates `environment.yaml`** (ungated by the `maintenance` label) — named here… | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: this file only (the index row). Mason's own artifacts are **named, never edited** by steward
 Ledger key: `49-12-index-mason-realization-gate-effect-stories`.
 Ledger status at mint (unchanged): `done`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-49-12-index-mason-realization-gate-effect-stories.md`.
 
 ## Epic excerpt
 
@@ -69,7 +68,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 49.12)
+## Criteria (Story 49.12)
 
 **Type:** index • **Effort:** S • **Deps:** S-49.2; cross-station: mason's effect epic (ledger `blocked` until it closes) • **FR/AD:** fleet readiness 2026-09-09 § 2.3 C6
 **Surface:** this file only (the index row). Mason's own artifacts are **named, never edited** by steward

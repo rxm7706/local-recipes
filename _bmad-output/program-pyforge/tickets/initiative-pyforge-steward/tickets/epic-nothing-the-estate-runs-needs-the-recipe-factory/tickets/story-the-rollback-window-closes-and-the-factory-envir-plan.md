@@ -18,10 +18,9 @@ surface:
   - 'docs/governance/guild-roster.json'
   - 'tests/scripts/test_pre_shell_hook.py'
   - 'docs/foundry/capability-ledger.yaml'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-the-rollback-window-closes-and-the-factory-envir-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -45,7 +44,7 @@ Ledger key: `159-6-the-rollback-window-closes-and-the-factory-environment-compos
 
 **Always:** `pixi.toml` keeps `local-recipes` and `[feature.local-recipes.dependencies]`; a change to `session_denials` lands with its matcher.
 
-**Never:** shrink or edit the lab's dependency table (the operator's, ruling 18); hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+**Never:** shrink or edit the lab's dependency table (the operator's, ruling 18); hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -75,7 +74,7 @@ Ledger key: `159-6-the-rollback-window-closes-and-the-factory-environment-compos
 - 2026-12-03: minted from Epic 159 and its amendment; the window never reached `main` (ruling 17).
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.6)
+## Criteria (Story 159.6)
 
 As an operator who ruled that `local-recipes` stays defined and nothing calls it,
 I want its rollback window closed once the solve-group has landed,
@@ -90,6 +89,6 @@ So that the environment is a definition and not a place any task can run.
 **And** shrinking the environment's dependencies is not in this Story: the operator rules on its purpose first (a rollback path, a personal lab or a reference list); the ledger row of STEWRD-CAP-187 is re-moded from `B-only` to `rebuild` (state `planned`, rule 10) in this change, the last Story that carries it
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-60` (FR-61). Restored on the evidence of `archive-v6/epics.md` line 11591, the archived Story 159.6's `**FR/AD:**` field: spec-pyforge-steward CAP-187 (the window); FR-61; no AD moves
+The entry covers `STEWRD-REQ-60` (FR-61).

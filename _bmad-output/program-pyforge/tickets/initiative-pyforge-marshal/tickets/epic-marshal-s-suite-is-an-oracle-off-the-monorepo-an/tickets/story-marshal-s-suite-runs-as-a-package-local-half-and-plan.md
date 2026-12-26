@@ -15,7 +15,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - src/shared/packages/pyforge-marshal/pyproject.toml
   - src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py
@@ -83,7 +82,6 @@ Ledger key: `116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-
 
 Parent: `spec-pyforge-marshal:MARSHL-CAP-305` (memlog 2026-11-10; rendered by Story 114.1); mechanism spec-pyforge-steward:STEWRD-CAP-175. FR-247 (written by Story 114.1).
 
-- Epic: Epic 116 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 116.2: Marshal's suite runs as a package-local half and a live-tree half`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -222,14 +220,14 @@ None is edited here. The closer (Story 116.5 / 58.4) or each file's owner can re
   live half. Story 114.2's AC6 command
   (`pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py -q`)
   still names the module and exits 0 (19 passed); the pytest call selects no marker.
-- Still resolve, half changed. Doctor's `SPEC.md` MARSHL-CAP-93 success (and `spec-pyforge-doctor/.memlog.md` and
+- Still resolve, half changed. Doctor's the initiative ticket MARSHL-CAP-93 success (and `spec-pyforge-doctor/.memlog.md` and
   `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`) cites
   `src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py` under
   `pyforge-marshal-test` as the guard-retention proof. The refusal tests stay in that module. It is marked
   `live_tree`, so once steward S-124.1 lands it runs under the live task, not `pyforge-marshal-test`'s package half.
-- Still resolve, path only. Steward `epics.md` (lines 3171, 3175, 3427) and
+- Still resolve, path only. Steward `tickets.toml` (lines 3171, 3175, 3427) and
   `specs/spec-48-1-the-ledger-syncer-guards-blocked-and-missing-keys.md` (lines 50, 58, 71, 89) cite the promote
-  module, with a stale `:55` line pin in places. Marshal `epics.md` (7102, 10247), `specs/spec-107-1-*.md`,
+  module, with a stale `:55` line pin in places. Marshal `tickets.toml` (7102, 10247), `specs/spec-107-1-*.md`,
   `specs/spec-54-1-*.md`, `test-architecture.md` (352) and `docs/governance/flag-inventory/pyforge-marshal.md`
   (MARSHL-CAP-132, MARSHL-CAP-134) cite it too. So do `scripts/.spec-surface-baseline.json` and the history in the steward
   research and proposal files. The module still exists at that path.
@@ -240,7 +238,7 @@ None is edited here. The closer (Story 116.5 / 58.4) or each file's owner can re
   That test is now in `unit/test_dispatch_verification_live_tree.py`.
 - Test name with the old module, not a node id. Marshal `specs/spec-28-14-*.md` (143, 155, 201),
   `specs/spec-53-1-*.md` (99, 104), `specs/spec-83-2-*.md` (143), `specs/spec-83-23-*.md` (104) and
-  `epics.md` (9962) name `test_evaluate_dispatch_verification_*` tests of `test_dispatch_verification.py` that now
+  `tickets.toml` (9962) name `test_evaluate_dispatch_verification_*` tests of `test_dispatch_verification.py` that now
   sit in its sibling. So do warden's `specs/spec-16-1-*.md` (583) and the append-only marshal memlog line 1668.
   `specs/spec-101-1-*.md` (307) names `test_101_1_ac5_steward_master_on_fixture`, now in
   `unit/test_landing_ci_pauses_live_tree.py`.
@@ -303,7 +301,7 @@ such runtime reads. No test changes in this story.
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
 ## Review findings (build, round 1, 2026-11-11)
 
@@ -329,7 +327,7 @@ An independent reviewer failed the first build. Each finding, then what this rou
    and hands them to Story 116.4. No test changed. The reviewer is right. The first copy imported `pyforge.marshal`
    from the worktree's editable install, which hid these reads.
 3. **Minor.** Where: `docs/dreams/pyforge-marshal.md:1481`, marshal `specs/spec-98-1-*.md` (44, 118), steward
-   `epics.md:3171` and `specs/spec-48-1-*.md`. Problem: they cite node ids or paths that moved, and the outside list
+   `tickets.toml:3171` and `specs/spec-48-1-*.md`. Problem: they cite node ids or paths that moved, and the outside list
    omitted them. Fixed: *Outside this story's files* now lists them, and a `git grep` of every moved test name
    across tracked files adds the rest. Each entry says whether it still resolves. With finding 1's fix, every
    citation of the promote module's path resolves again. The one node-id citation that no longer resolves is
@@ -338,7 +336,7 @@ An independent reviewer failed the first build. Each finding, then what this rou
 
 No acceptance command was changed. The reviewer named no fault in an oracle.
 
-## Criteria from v6 epics.md (Story 116.2)
+## Criteria (Story 116.2)
 
 As steward's trigger map and a second root,
 I want marshal's suite split into a package-local half and a live-tree half,
@@ -347,13 +345,12 @@ So that the package half is what a repository without the monorepo can run.
 **Type:** chore • **Effort:** L • **Deps:** S-114.2, S-114.3, S-115.1, S-115.2, S-115.3, S-115.4, S-116.1 • **FR/AD:** spec-pyforge-marshal:MARSHL-CAP-305 (FR-247, written by Story 114.1); mechanism spec-pyforge-steward:STEWRD-CAP-175; no AD moves
 **Flag:** none (`type: chore`: tests only, no runtime behaviour)
 **Surface:** `src/shared/packages/pyforge-marshal/tests/**/*.py`
-**Spec:** `planning-artifacts/specs/spec-116-2-marshal-s-suite-runs-as-a-package-local-half-and-a-live-tree-half.md`
 **Given** steward's `derive_reads` over marshal's job finds 35 candidate modules (1289 tests) with an outside read or a root hand-off, and steward's trigger map keeps marshal unsplit
 **When** a candidate with 20 tests or fewer is marked whole and a larger one moves only its reading tests to a `*_live_tree.py` sibling (`test_promote_sprint_status_regressions.py`, `test_landing_ci_pauses.py`, `test_repo_root.py`), the four largest left to Story 116.3
 **Then** the halves partition the suite, the live half is not empty, the package half keeps at least 90% of the collected tests, and no module of more than 20 tests is marked whole except the three whose every test reads the tree
 **And** no test is lost, both halves pass selected by marker, and the modules that hand the repository root to code under test are recorded in the story spec for steward's `ROOT_HANDOFF_INPUTS`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-247` (FR-247). Restored: `MARSHL-REQ-247` from `archive-v6/epics.md` line 11684 (Story 116.2's `**FR/AD:**` line: `FR-247`).
+The entry covers `MARSHL-REQ-247` (FR-247).

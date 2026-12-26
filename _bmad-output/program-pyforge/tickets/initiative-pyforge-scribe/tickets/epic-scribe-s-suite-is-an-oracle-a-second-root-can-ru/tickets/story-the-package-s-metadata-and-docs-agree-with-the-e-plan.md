@@ -19,7 +19,7 @@ surface:
   - src/shared/packages/pyforge-scribe/tests/unit/test_recall.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_capture.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_compile.py
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-33-2-the-package-s-metadata-and-docs-agree-with-the-estate.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-s-suite-is-an-oracle-a-second-root-can-ru/tickets/story-the-package-s-metadata-and-docs-agree-with-the-e-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -135,7 +135,7 @@ Ledger key: `33-2-the-package-s-metadata-and-docs-agree-with-the-estate`. Type /
     `--paths-file` naming the three modules against the same report, it passes: `compile.py` 90.35, `models.py` 98.1,
     `recall.py` 95.56. No unit test was added.
 
-## Criteria from v6 epics.md (Story 33.2)
+## Criteria (Story 33.2)
 
 As a second root that installs scribe from its own manifests,
 I want the package's extras, its Python floor, its README, its runbook and its docstrings to agree with what the estate pins and the code does,
@@ -144,7 +144,6 @@ So that a rebuild does not ask for a psycopg the estate forbids or teach a stale
 **Type:** fix • **Effort:** M • **Deps:** S-33.1 (it shares `pyproject.toml` and `test_compile.py`) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-28 (amended 2026-11-10), SCRIBE-CAP-11 and SCRIBE-CAP-26 (the staleness clock, docstrings only)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-scribe/pixi.toml`, `pyproject.toml`, `README.md`, `docs/cli-runbooks.md`, `src/pyforge/scribe/models.py`, `compile.py` and `recall.py` (comments and docstrings only), `tests/meta/test_package_metadata_matches_estate.py` (new), `tests/unit/test_recall.py`, `test_capture.py`, `test_compile.py` (only if a touched module falls under the coverage floor)
-**Spec:** `planning-artifacts/specs/spec-33-2-the-package-s-metadata-and-docs-agree-with-the-estate.md`
 **Given** the postgres extra asks for `psycopg>=3.3` past the estate cap, the conda manifest says `python >=3.12`, two docstrings state the staleness rule against `valid_from`, recall.py cites archive-era capability ids, the README carries a hand count of stories and the runbook routes guild tasks to `-e local-recipes`
 **When** this story lands
 **Then** each extra's floor equals the pin the root `pixi.toml` carries in `[feature.pyforge-scribe.dependencies]`, cap included; the package `pixi.toml` floor is `>=3.14`; the docstrings name `compiled_at` and the recall-time withhold; recall.py cites station ids; the README points at the ledger; the runbook routes guild tasks through `-e pyforge-guild`

@@ -8,8 +8,6 @@ status: done
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-run-state-one-publisher/SPEC.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-in-effect/tickets/story-cap-18-one-publisher-run-state-and-savings-telem-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-in-effect/tickets/story-cap-1-2-4-5-in-effect-held-runs-publisher-identi-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
@@ -54,7 +52,6 @@ declared_low_risk: true
 
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py:223` — reword the existing `# gather_story_status reads host state (~/.bmad-loops) -- preserve, don't redesign` comment to note the read now checks the published plane FIRST (marshal Story 33.12 re-pointed `sources/marshal.py`'s `_harness_tasks`/`gather_story_status`) and falls back to `~/.bmad-loops` only when the plane is unreachable — the retirement Unifying STEWRD-CAP-17 named has landed, not merely scheduled
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` — the memlog line recording this comment change (doctor's whole action here, ridden by this story per the standing correction already on record there)
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md` — no edit expected; Story 49.8's own text already names the corrected mechanism (verified 2026-09-12, no wording change needed)
 
 ## Tasks & Acceptance
 
@@ -116,7 +113,7 @@ now landed, so this story is no longer blocked and dispatches standalone.
   - `[false]` `[reject]` Task 1/4 lack evidence — recorded in Auto Run Result below with command outputs
   - `[false]` `[reject]` Empty Review Triage Log / Auto Run Result — filled by this pass
   - `[false]` `[reject]` Spec Change Log baseline_revision stale — frontmatter carries current baseline; no second changelog entry needed for dispatch baseline capture
-  - `[false]` `[reject]` epics.md not updated — Code Map explicitly says "no edit expected"
+  - `[false]` `[reject]` tickets.toml not updated — Code Map explicitly says "no edit expected"
   - `[false]` `[reject]` Doctor memlog uses past tense "landed" while in-progress — acceptable completion narrative at closeout; status now `done`
   - `[maybe-false]` `[defer]` No scoped --write-baseline stamp on memlog entries — comment-only surface touch; spec_surface_reconcile -core passed clean without baseline stamp
   - `[maybe-false]` `[defer]` Manual /runs/ live verification not in diff — operational check requires deployed namespace; structural coverage verified via existing test_front_door_queries_supervisor.py and marshal meta-tests; residual risk noted in Auto Run Result
@@ -136,8 +133,6 @@ Status: done
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py` — STEWRD-CAP-17 comment reword (comment-only)
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` — reconcile entry + timestamp
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` — cross-station surface touch
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml` — 49.8 → done
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-49-8-*.md` — status + run result
 
 **Review:** 0 patches applied; 4 deferred (pre-existing spec prose, manual /runs/ check, baseline stamp convention); 8 rejected as false; 1 low deferred.
 
@@ -177,9 +172,9 @@ correct (all three Epic 51 stories are independently `done`) and kept.
 - `python scripts/spec_surface_reconcile.py -core` — clean
 - `grep -n "STEWRD-CAP-17" src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py` — present at line 226
 
-## Criteria from v6 epics.md (Story 49.8)
+## Criteria (Story 49.8)
 
-**Type:** feat • **Effort:** M • **Deps:** S-49.1; cross-station: marshal Epic 33's Track story (ledger `blocked` until it exists — never a foreign-station `Deps:` token) • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-17 (`SPEC.md` success) • `spec-pyforge-steward STEWRD-CAP-54` (the Track, on `spec-intelligence-hub`) • token-economy STEWRD-CAP-7 (savings telemetry — whose five per-layer getters are stubs today, `harness_bmadloop.py:1875-1898`)
+**Type:** feat • **Effort:** M • **Deps:** S-49.1; cross-station: marshal Epic 33's Track story (ledger `blocked` until it exists — never a foreign-station `Deps:` token) • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-17 (the initiative ticket success) • `spec-pyforge-steward STEWRD-CAP-54` (the Track, on `spec-intelligence-hub`) • token-economy STEWRD-CAP-7 (savings telemetry — whose five per-layer getters are stubs today, `harness_bmadloop.py:1875-1898`)
 **Surface:** `pyforge-marshal` (a publisher toward `django_pyforge.supervisor` — the same seam as the Track and savings telemetry), `pyforge-doctor/sources/marshal.py:544`, `marshal/cli/init.py:331`
 **Given** the supervisor carries MCP-`start` runs only while marshal has zero imports of `django_pyforge` and reads `~/.bmad-loops` **When** marshal publishes bmad-loop run state through one publisher shared with Epic 33's Track **Then** the front door shows a live bmad-loop run in a deployed namespace with no operator-home access, a completed run's timing survives the workstation, and marshal and doctor no longer read `~/.bmad-loops`
 **And** it carries the one-line comment at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py:223` noting that the `~/.bmad-loops` read retires under Unifying STEWRD-CAP-17 — **doctor minted no separate story for it**, so that comment plus the memlog line on `spec-pyforge-doctor` is doctor's whole action here (fleet readiness 2026-09-09, § 2.3 C8)

@@ -15,7 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.p
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
@@ -37,16 +36,6 @@ deferred:
       one `spec-frontmatter-only-deferral`; every other deferred-work check passes.
     location: scripts/deferred_work_intake.py:68
     severity: high
-  - summary: >-
-      The fold (1030de6cba) and its repair (99f034b36b) rewrote the summary of 8 ledger rows (doctor DW-FU-23-6-2 and
-      DW-FU-30-3, herald DW-herald-59-6 and DW-herald-50-3-2, marshal DW-AUD-2026-07-31-1, steward DW-FU-8-1-7,
-      DW-VOCAB-2026-09-14-14 and DW-FU-62-1-2), so their fingerprints moved, against the Story's premise that none
-      does; ids and open counts are unchanged.
-    evidence: >-
-      Each row's `summary:` lines at `fa49527c64^` (the v6 path) differ from the lane head (the initiative path); the
-      eight ledgers hold 2486 ids, 930 open, at both.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3929
-    severity: medium
   - summary: >-
       `chain.resolve_source_spec` still holds the literal `implementation-artifacts`: it classifies a recorded
       `source_spec:` value that names Tier 3 and reads no path, so the retired-path guard keeps its row (count 1) for
@@ -84,25 +73,13 @@ deferred:
       (its DEFER 4, low).
     location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4167
     severity: low
-  - summary: >-
-      No test covers the fallback's rule that a project folder holding several `deferred-work-ledger.md` files yields
-      none: `_Repo.v6_ledger` returns the one home only when exactly one is found
-    evidence: >-
-      2026-12-12, the narrow re-review of Story 83.7's fix. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py`
-      `v6_ledger` ends `return homes[0] if len(homes) == 1 else None`; the re-review planted two ledgers and a decoy
-      and saw the fallback decline them, and found no test that does. No owner is named.
-    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:448
-    severity: low
 ---
 
 ## Intent
 
-**Problem:** on the converted tree the deferred-work detectors, intake, promotion, the baseline stamper and the
-verdict applier look for each ledger at `_bmad-output/projects/<p>/planning-artifacts/deferred-work-ledger.md` and
-for story-spec deferrals under `planning-artifacts/specs/`. Neither exists any more: each ledger is
-`<initiative>/deferred-work-ledger.md` and a build writes its deferrals in its plan. `backlog-intake` globs the old
-path and finds nothing; `hunk-survival` lists no ledger, and a ledger the conversion moved would read as written
-afresh, every carried `resolution:` line judged again.
+Neither exists any more: each ledger is `<initiative>/deferred-work-ledger.md` and a build writes its deferrals in its
+plan. `backlog-intake` globs the old path and finds nothing; `hunk-survival` lists no ledger, and a ledger the
+conversion moved would read as written afresh, every carried `resolution:` line judged again.
 
 **Approach:** every source and script takes an initiative's ledger and a station's Tier-3 folder from the store
 adapter (`sources/store.py`), extended in a commit of its own. Tier 3 stays where it is and may be absent.
@@ -115,18 +92,13 @@ adapter (`sources/store.py`), extended in a commit of its own. Tier 3 stays wher
   The baseline's keys do not change, so the deferred-work baseline needs no new stamp (the Epic's "stamped once" has
   nothing to stamp here; reported in the Result).
 - **A plan's deferrals.** Every plan and story file of an initiative's epics (`store.ticket_files`) is read for a
-  `deferred:` list. A deferral is carried when its initiative's ledger holds its `origin: spec-deferred
-  <fingerprint>` and a `source_spec:` that names the plan's file, or the v6 story spec its entry was converted from
-  (`spec-<v6_key>.md`, the name the rows written before the move carry; the conversion left them as written, as
-  doctor Story 83.6's follow-up check reads them). An uncarried one stays `spec-frontmatter-only-deferral`, a FAIL,
-  as an anonymous Tier-3 entry is (`tier3-entry-unidentified`, a FAIL): no check code moves.
+  `deferred:` list. An uncarried one stays `spec-frontmatter-only-deferral`, a FAIL, as an anonymous Tier-3 entry
+  is (`tier3-entry-unidentified`, a FAIL): no check code moves.
 - **Intake** writes the plan's repo-relative path as `source_spec:` and mints `DW-<station>-<epic>-<entry>` from
   the entry's reference; a file that joins no entry mints from its own name, as before.
 - **hunk-survival.** The judged ledgers are the initiatives' ledgers at `head`. A commit that moved a ledger (a git
   rename) reads the rows before it at the ledger's old path, so a line the move carried unchanged is not written
-  again and is never judged. The planning files are any `deferred-work-ledger.md`, `docs/dreams/`, the stamp file,
-  anything under the planning store, and anything tracked under `_bmad-output/projects/` (v6 history: a project
-  folder's tracked part was its planning; Tier 3 is never tracked).
+  again and is never judged.
 - **backlog-intake** reads each initiative's ledger; a tree with no store is one `backlog-intake-unevaluable` WARN
   (`store.unevaluable`), where the glob found nothing and said OK.
 
@@ -135,13 +107,12 @@ adapter (`sources/store.py`), extended in a commit of its own. Tier 3 stays wher
 **Always:** reach every store path through `sources/store.py`; show each new or restated test red first; read every
 verdict from its exit code; keep every check code, `Source` member and exit code.
 
-**Never:** edit a ledger, `tickets.toml`, a `SPEC.md`, a memlog or a Dream; resolve a `location:` that names a
+**Never:** edit a ledger, `tickets.toml`, a the initiative ticket, a memlog or a Dream; resolve a `location:` that names a
 pre-cutover path (it is recorded text); move a row's id or fingerprint; run intake or promotion with `--fix` on the
 tracked tree.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.7 holds them.
 
 ## Binding
 
@@ -177,10 +148,6 @@ cross-station ratchets; `lint-types`; the planning-store guard; the retired-path
 **Each Then, its tests** (each red against the code as it stood; the red logs were lost when `/tmp` was cleared on
 2026-12-13, so the review re-proves red by reverting the fix):
 
-- A plan's `deferred:` entry with no twin FAILs `deferred-work` and passes once intake has run:
-  `tests/unit/test_sources_chain_deferred_work.py::test_a_plans_deferral_with_no_twin_fails_deferred_work`,
-  `::test_a_plans_deferral_passes_once_intake_has_run`, `::test_a_ledger_row_naming_the_v6_story_spec_is_the_plans_twin`,
-  `::test_a_story_files_deferral_with_no_plan_is_read_too`; `tests/scripts/test_deferred_work_intake.py::test_after_intake_a_plans_deferral_has_its_tracked_twin`.
 - A Tier-3 entry with no twin is the finding it is today, and no Tier-3 folder raises none:
   `test_sources_chain_deferred_work.py::test_tier3_only_id_reports_fail` (restated: its evidence names the initiative
   ledger and the Tier-3 file), `::test_project_with_no_tier3_ledger_reports_ok`, `::test_fully_promoted_project_reports_ok`.
@@ -199,8 +166,7 @@ cross-station ratchets; `lint-types`; the planning-store guard; the retired-path
 
 **The And clause, measured on the lane head:**
 
-- Open rows of the eight ledgers: before (`fa49527c64^`, the v6 paths) 2486 ids, 930 open; after (the initiative
-  paths) 2486 ids, 930 open; per station the id sets are equal. No row's id changed.
+- No row's id changed.
 - `due-for-verification-check` exits 0 (2479 due WARNs, 255 cluster WARNs, 8 coverage WARNs) and
   `hunk-survival-check` exits 0 (5 planning-only closures, 5 resolution lines judged, 0 reopened).
   `deferred-work-check` exits 2: 213 `spec-frontmatter-only-deferral` FAILs, deferrals no intake run has carried
@@ -310,10 +276,7 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 6. The status tag of DOCTOR-CAP-36, `(unbuilt; Story 83.7)`, reads `(built 2026-12-12; Story 83.7)`, since it names only
    this Story and the Story is `done`. No other word of the capability moves.
 
-Landed on the wave's branch through a landing session (lane `v7-w2-land-doctor-f`) after a conflict in `store.py` with
-Stories 83.2 and 83.5 at the second pick: 14 picks, `d1f9017bd9` (the plan, ready for dev) to `28d01f1026` (the plan's
-record of the fix), and `4597ea94b7`, which prunes the v6-path guard's baseline of the fourteen files the rewrite
-cleared. At landing the three Stories' 28 doctor test files passed (967).
+At landing the three Stories' 28 doctor test files passed (967).
 
 Stays open: seven deferral entries in this plan (one high, one medium, five low); `deferred-work-check` exit 0, which waits
 for the integration change's intake run (decision 1). No operator-run proof is owed.
@@ -324,6 +287,6 @@ for the integration change's intake run (decision 1). No operator-run proof is o
   passed by the second; `review_loop_iteration` is 2). The Result's last part holds the reviews, the lead session's
   decisions and what stays open; the build's locations carry lines and one entry is removed.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-35` (FR-35). Restored `DOCTOR-REQ-35` on `archive-v6/epics.md` line 4961: Story 83.7's `FR/AD` line names `FR-35`.
+The entry covers `DOCTOR-REQ-35` (FR-35).

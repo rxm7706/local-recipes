@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - .claude/skills/conda-forge-expert/SKILL.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
@@ -132,8 +131,7 @@ feedstock's `main` (`8f2435b850`, 1.12.5). This story restores it into `recipes/
 The refresh to 1.12.5 stays Story 25.5's.
 
 **Other references to the five paths (read at mint).** `git grep` finds the five paths in three kinds of place only:
-- planning records: `epics.md`, the Epic 25 story specs, memlogs, and the Dream's realization log;
-- the verbatim archive `archive/docs/specs/langflow-conda-forge.md`, with five `blob/main/recipes/lfx*` links;
+- planning records: `tickets.toml`, the Epic 25 story specs, memlogs, and the Dream's realization log;
 - warden's validation corpus, `src/shared/packages/pyforge-warden/tests/fixtures/corpus/recipes/lfx*`. It is a frozen
   harvest snapshot that only warden re-harvests, and its hashes sit in `scripts/.spec-surface-baseline.json`.
 
@@ -211,15 +209,12 @@ Type / Effort / Deps: fix / M / —.
 
    ```bash
    git grep -nE 'recipes/(lfx|lfx-arxiv|lfx-docling|lfx-duckduckgo|lfx-ibm|dbt-core)([^-a-z0-9_.]|$)' -- . \
-     ':(exclude)archive/**' ':(exclude)docs/dreams/**' \
-     ':(exclude,glob)_bmad-output/projects/*/planning-artifacts/**' \
      ':(exclude)src/shared/packages/pyforge-warden/tests/fixtures/corpus/**' \
      ':(exclude)scripts/.spec-surface-baseline.json'
    ```
 
-   The exclusions are records, not references. Planning artifacts and the Dream are the dated decision record.
-   `archive/` stays verbatim (`archive/docs/README.md`). Warden's corpus is a frozen harvest snapshot under its own
-   path, and only warden re-harvests it. A gitignored refresh-wave manifest or report under
+   The exclusions are records, not references. Warden's corpus is a frozen harvest snapshot under its own path, and
+   only warden re-harvests it. A gitignored refresh-wave manifest or report under
    `.claude/data/conda-forge-expert/feedstock-update/` or `.claude/data/conda-forge-expert/refresh-waves/` that names
    a removed directory is listed in § *Run results*; it stays local.
 6. **The survivors validate and build.** Given `recipes/langflow` and `recipes/dbt` after the removal When these run
@@ -307,7 +302,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not build the duplicate-output guard. AC 9 files it.
 - Do not edit any CFE file outside the `retro(cfe):` commit. Do not touch `src/shared/packages/pyforge-mason/`,
   `pixi.toml`, `pixi.lock` or `environment.yaml`.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -458,7 +453,7 @@ the three adapters go to Story 25.16. The title changed; the ledger key and this
 - **Follow-up review:** `followup_review_recommended: false` — no patched review findings.
 - **Residual risk:** `recipes/langflow` linux-64 build still fails `pip_check` on `lfx` until refresh stories land; duplicate-output guard and staged-recipes PR closure deferred in frontmatter.
 
-## Criteria from v6 epics.md (Story 25.15)
+## Criteria (Story 25.15)
 
 As the maintainer of the local mirrors,
 I want each package built by one local recipe, the mirror of the feedstock that publishes it,
@@ -488,7 +483,6 @@ from `dbt-feedstock` (its spec's AC 11). The title changed; the ledger key keeps
 **Surface:** the six directories, removed in one `recipes: …` commit; `recipes/dbt/` for the restored patch file (in
 its own commit) and its build record; `recipes/langflow/` and `recipes/dbt/` for a fold, if one is needed; the story
 spec's run results and `deferred:` rows; the CFE retro surface, committed alone as `retro(cfe): …`.
-**Spec:** `planning-artifacts/specs/spec-25-15-five-duplicate-langflow-suite-directories-retire-into-recipes-langflow.md`
 **Given** the operator ruled "Retire in a fix story" on 2026-10-09, and later that day "Retire recipes/dbt-core", and
 the mint and the re-scope verified the six copies against the registry, the atlas and the feedstock repos
 **When** the story re-reads that ownership live, folds into each survivor anything a copy has and the survivor lacks
@@ -504,6 +498,5 @@ are filed as `deferred:` rows, not built or closed. Nothing leaves the local rep
 CFE `CHANGELOG.md` semver entry, and `pixi run --frozen -e pyforge-mason pyforge-mason-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3288 (Story 25.15's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

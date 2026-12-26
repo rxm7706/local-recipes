@@ -6,4 +6,4 @@ prescriptions. Consolidates the atlas health/watch CLIs and Warden's
 self-check. dist `pyforge-doctor` / module `pyforge.doctor` / CLI `doctor`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`).
+`architecture/`, `tickets.toml`, `specs/`).

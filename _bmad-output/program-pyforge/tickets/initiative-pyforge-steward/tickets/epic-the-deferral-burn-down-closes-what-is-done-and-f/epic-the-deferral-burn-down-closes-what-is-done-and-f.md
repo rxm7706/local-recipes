@@ -21,7 +21,7 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the deferral
 - A closure is confirmed in the file, line or commit its evidence names before the row moves. A claim that does not hold stays open.
 - A quick fix stays about 30 lines and carries a test that fails before the change when the fix is code. A fix that needs a ruling, a governance file, a Spec text change or an outward act stays open.
 - No flag: Story 154.1 is a chore and Story 154.2 is a fix (`spec-feature-flag-governance` Q1).
-- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+- No hand edit of the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Outcome
 
@@ -33,4 +33,3 @@ Minted 2026-11-29 from the station Dream's entry of the same date, "the deferral
 
 ## Notes
 
-- Converted from v6 `## Epic 154` (ledger key `epic-154`: done).

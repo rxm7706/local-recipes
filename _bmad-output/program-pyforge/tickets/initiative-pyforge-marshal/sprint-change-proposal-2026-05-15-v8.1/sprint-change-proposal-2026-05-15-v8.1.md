@@ -12,13 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-15
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-mcp-server.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-atlas-pypi-intelligence.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-intelligence-2026-05-15.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -40,7 +33,7 @@ created: '2026-05-15'
 
 ## 1. Issue Summary
 
-The `conda-forge-expert` skill shipped **v8.1.0** on 2026-05-15 via `bmad-quick-dev` against `docs/specs/atlas-pypi-intelligence.md`. All 8 spec open questions pre-resolved before BMAD intake; all 5 waves landed in 4 wave-commits + 1 closeout commit.
+The `conda-forge-expert` skill shipped **v8.1.0** on 2026-05-15 via `bmad-agent-dev` against `docs/specs/atlas-pypi-intelligence.md`. All 8 spec open questions pre-resolved before BMAD intake; all 5 waves landed in 4 wave-commits + 1 closeout commit.
 
 **MINOR bump trigger**: fully additive. No schema deletions, no existing-CLI changes, no breaking FR/NFR. New `pypi-intelligence` CLI and `pypi_intelligence` MCP tool are opt-in surfaces; existing `pypi-only-candidates` and all other CLIs continue to work unchanged.
 
@@ -75,7 +68,7 @@ Substantive deltas:
 - ✅ `PRD.md` — v1.2.0 → v1.3.0; source_pin → `conda-forge-expert v8.1.0`; edit-history entry for v8.1.0
 - ✅ `architecture-cf-atlas.md` — source_pin → v8.1.0 (schema v22 + 5 new phases documented in deeper edits, but pin bump is the minimum)
 - ✅ `architecture-conda-forge-expert.md` — skill version pin v8.0.0 → v8.1.0; Atlas Intelligence Layer heading; CHANGELOG release version reference
-- ✅ `epics.md` — sync_lineage entry for v8.1.0; source_pin bump
+- ✅ `tickets.toml` — sync_lineage entry for v8.1.0; source_pin bump
 - ✅ `project-parts.json` — skill version pin + cf-atlas description updated to mention schema v22 + 5 new phases + pypi-intelligence CLI
 - ✅ `index.md` — source pin bump; re-sync lineage extended; release pointer
 - ✅ `implementation-artifacts/spec-atlas-pypi-intelligence.md` — status `in-progress` → `done`

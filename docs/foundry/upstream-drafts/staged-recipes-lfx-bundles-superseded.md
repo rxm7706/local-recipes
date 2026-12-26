@@ -9,7 +9,6 @@ Close superseded staged-recipes PRs #33977 and #33978 (lfx-arxiv, lfx-docling bu
 ## Reproduce or evidence
 
 - mason Story 25.15 deferred row — five duplicate langflow-suite directories retire into `recipes/langflow`
-- `archive/docs/specs/langflow-conda-forge.md:155-156` — cites #33977 and #33978
 
 ## Local workaround
 

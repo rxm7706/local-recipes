@@ -6,7 +6,7 @@ wave: "0"
 title: Wave 0 — Legacy Translation via Skill Forge
 stories: 1
 date: 2026-07-25
-basis: reconstructed from tracked evidence (run log, epics.md, main commits)
+basis: reconstructed from tracked evidence (run log, tickets.toml, main commits)
 ---
 
 # Epic 1 · Wave 0 — Legacy Translation via Skill Forge

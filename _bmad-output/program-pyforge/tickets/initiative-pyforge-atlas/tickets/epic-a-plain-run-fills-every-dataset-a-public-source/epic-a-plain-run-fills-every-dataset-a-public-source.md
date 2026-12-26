@@ -46,4 +46,3 @@ Minted 2026-10-18 from the station Dream's entry of that date (atlas fills its o
 
 ## Notes
 
-- Converted from v6 `## Epic 34` (ledger key `epic-34`: done).

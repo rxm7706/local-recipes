@@ -57,7 +57,7 @@ Files:
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` — **6188 passed**, 12 deselected.
 Out of scope: Story 22.6 attach/resume (MARSHL-CAP-164).
 
-## Criteria from v6 epics.md (Story 22.5)
+## Criteria (Story 22.5)
 
 **Type:** feature • **Effort:** S • **Deps:** S-22.1, S-22.2 • **FR/AD:** FR-193 (spec-marshal-single-story-dispatch, MARSHL-CAP-163)
 **Given** dispatch requests **Then** a second dispatch onto a station whose in-flight story
@@ -67,6 +67,6 @@ different stations proceed concurrently (the cross-project plane
 clamp is untouched); and a detectable overlap between in-flight stories' declared frozen
 surfaces produces a loud advisory while trusting the operator to proceed.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-193` (FR-193). Restored: `MARSHL-REQ-193` from `archive-v6/epics.md` line 3609 (Story 22.5's `**FR/AD:**` line: `FR-193`).
+The entry covers `MARSHL-REQ-193` (FR-193).

@@ -9,7 +9,6 @@ spec: spec-pyforge-marshal
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-s-converted-history-passes-v7-s-rules/epic-marshal-s-converted-history-passes-v7-s-rules.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad/method/scripts/tickets.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ticket_trace.py
   - docs/dreams/pyforge-steward.md
@@ -23,7 +22,7 @@ context:
 
 **Approach:** the session path of ruling (dg) on lane branch `v7c-marshal`, with rulings (dj), (dq) and (dr) of 2026-12-18 (`docs/dreams/pyforge-steward.md`). No requirement line and no memlog entry changes in this Story (Story 140.1 did both); the ids `tickets.py trace` declares stay the same 602.
 
-- **Covers restored (ruling (dj)).** Each id that an archived Story's `**FR/AD:**` line names is covered by that Story's entry: the entry's `covers` in its epic's `tickets/tickets.toml`, the epic's `covers` in the initiative's `tickets/tickets.toml` and in its own file, the parent's current line in the epic file's `## Requirements` (the 51 epics that have the section; the done epics without one declare through `covers`), and a `## Covers (v7 ids)` section on the entry's plan that cites `archive-v6/epics.md` line and the words that name the id. The reader expands a range (`CAP-1..CAP-4`, `FR-66..FR-127`), resolves a satellite Spec's `spec-x CAP-n` through `docs/foundry/capability-id-map.yaml`'s `cited_as`, stops the FR/AD text at the Story's `**Surface:**` line, and takes a bare `CAP-n` only in a list a qualified one opened or where the Epic itself declares the id (Epics 79, 93, 126 and 128).
+- The reader expands a range (`CAP-1..CAP-4`, `FR-66..FR-127`), resolves a satellite Spec's `spec-x CAP-n` through `docs/foundry/capability-id-map.yaml`'s `cited_as`, stops the FR/AD text at the Story's `**Surface:**` line, and takes a bare `CAP-n` only in a list a qualified one opened or where the Epic itself declares the id (Epics 79, 93, 126 and 128).
 - **Ids left, ruled 2026-12-19 (rulings (dz) and (ea), recorded on `docs/dreams/pyforge-steward.md` by the lead).** The 89 ids without archived-Story proof were listed with proposals in `uncovered-proposals.md` (scratch `/home/rxm7706/.cache/pyforge-wave2-work/completion/marshal/uncovered-proposals.md`). (dz): group B, all 63, are covered as proposed, each on the entry of the Story that covers the id's PRD arrow (the entry's plan says 'Ruled' and names the arrow). (ea): `MARSHL-REQ-141` is covered by Epic 7 (Story 7.5); `MARSHL-CAP-93`, `MARSHL-CAP-94` and `MARSHL-CAP-95` (group C) are on one `Dropped:` Notes line of the initiative ticket and the 22 shipped capabilities of group D on one `Parked:` Notes line, each id named one by one. (eb): the seven covers of six ids restored on a bare `CAP-n` in an Epic that declares the id stay. The two Notes lines are not requirement lines and carry no memlog entry.
 - **Waits (rulings (dr)).** Each entry wait on a Story of another epic is declared on its epic in the initiative's `tickets/tickets.toml` (`after = [{ epic = n, needs = "..." }]`), and the epics that ran against their waits are put in dependency order, a dated `Decision:` line on each moved epic's Notes. For each mutual pair of done epics (2 and 4, 8 and 10, 114 and 116, 115 and 117) the earlier epic's wait on the later one leaves the machine-read `after` of its entries and stays as a note on the entry, with its archive line, as ruling (dr) says. One loop is not a pair: Epic 2 waits on Epic 3, Epic 3 on Epic 6, Epic 6 on Epic 2; its closing wait (Story 6.5 on Story 2.1) is kept as a note in the same way, by operator ruling (ec) of 2026-12-19, which extends (dr) to loops of done epics.
 - **Plans name ids and context.** Six done plans (139.2, 139.12, 139.25, 139.26, 139.28, 50.5) gain a line that names the ids their entry covers; this plan carries the six `context` paths its story file declares and names `STEWRD-CAP-200`.
@@ -32,7 +31,6 @@ context:
 
 **Always:** a restored cover cites its archived line; each plan keeps its `status` and `baseline_revision`; the ids `tickets.py trace` declares stay 602.
 
-**Never:** a change to a requirement line, the memlog, a plan's `status` or `baseline_revision`, `tickets.py`, doctor's source or its baseline, a Dream, an `archive/` or `archive-v6/` file, or marshal's code; a `Parked:` or `Dropped:` line.
 
 ## Acceptance Criteria
 
@@ -50,7 +48,7 @@ The story file's clauses (`story-the-plans-and-entries-of-marshal-s-initiative-p
 - `uv run --no-cache _bmad/method/scripts/tickets.py trace _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal` declares the same 602 ids and reports `clean: true`: `uncovered_ids` empty, 25 ids on the `Parked:` and `Dropped:` lines (`parked_ids`).
 - `tickets.py status` reports no `undeclared_after`, no `order_conflict` and the same ticket counts apart from Epic 140.
 - `pixi run --frozen -e pyforge-guild ticket-trace-check` reports no finding for `pyforge-marshal`.
-- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`, `chain-currency-sweep-check -- --project pyforge-marshal`, `memlog-fidelity-check`, `v6-planning-path-check` and scribe's `test_spec_not_behind_memlog.py` exit 0.
+- `pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test`, `chain-currency-sweep-check -- --project pyforge-marshal`, `memlog-fidelity-check`, `canonical-names-check` and scribe's `test_spec_not_behind_memlog.py` exit 0.
 - `spec_lint.py --fail-on-findings` over the files doctor's source hands for marshal exits 0.
 - `git diff e05a1a8692 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` is empty.
 
@@ -80,7 +78,7 @@ The story file's clauses (`story-the-plans-and-entries-of-marshal-s-initiative-p
 - **Plans:** six done plans name the ids their entry covers; this plan names `STEWRD-CAP-200` and carries the six context paths.
 - **Review fold, 2026-12-19 (the separate review's findings L6 to L8):** the list of plans without a `baseline_revision` (last section) gains the seven plans it lacked and its counts are restated (168 of the 415 plans changed, with the two plans of Stories 140.1 and 140.2; 166 of the 413 other plans); the `Decision:` line of Epic 13 no longer names an empty list of Epics and says that no Epic waits on it; the note of Story 6.5's entry names ruling (ec), which extends ruling (dr) to the loop of Epics 2, 3 and 6, and so does the table of entry waits above. No requirement line, no memlog entry, no plan `status` and no `baseline_revision` changes in this Story.
 
-**Checks (exit code of each, re-run 2026-12-19 after the rulings):** `tickets.py trace` `clean: true`; `ticket-trace-check` 0 (`ticket-trace: ok -- pyforge-marshal: 602 requirement ids declared, as many as the ticket's lines; the trace and the tree's order report no gap`); `spec-lint-check` 0 (`pyforge-marshal: no lint finding`); `spec_lint.py --fail-on-findings` over the 142 files 0; `chain-currency-sweep-check -- --project pyforge-marshal` 0; `memlog-fidelity-check` 0; `v6-planning-path-check` 0; `pyforge-marshal-test` 0; `pyforge-marshal-live-test` 0 (716 passed); `pyforge-deps-test` (`-e pyforge-ci`) 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `git diff e05a1a8692 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` empty; outside the initiative's folder the lane changed one file, `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` (Story 140.1).
+**Checks (exit code of each, re-run 2026-12-19 after the rulings):** `tickets.py trace` `clean: true`; `ticket-trace-check` 0 (`ticket-trace: ok -- pyforge-marshal: 602 requirement ids declared, as many as the ticket's lines; the trace and the tree's order report no gap`); `spec-lint-check` 0 (`pyforge-marshal: no lint finding`); `spec_lint.py --fail-on-findings` over the 142 files 0; `chain-currency-sweep-check -- --project pyforge-marshal` 0; `memlog-fidelity-check` 0; `canonical-names-check` 0; `pyforge-marshal-test` 0; `pyforge-marshal-live-test` 0 (716 passed); `pyforge-deps-test` (`-e pyforge-ci`) 0; scribe `test_spec_not_behind_memlog.py` 0 (26 passed); `git diff e05a1a8692 -- _bmad/method/scripts src/shared/packages/pyforge-doctor` empty; outside the initiative's folder the lane changed one file, `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` (Story 140.1).
 
 ### Covers, epics and entries (before and after)
 
@@ -610,12 +608,6 @@ Entry waits kept as notes by ruling (dr), Story 6.5's by ruling (ec) (entry, `af
 
 | Entry | Before | After | Note |
 | --- | --- | --- | --- |
-| 6.5 | ['6.2', '6.4', '2.1'] | ['6.2', '6.4'] | waited on 2.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:1757); kept as a note by ruling (ec) |
-| 2.7 | ['2.1', '4.1'] | ['2.1'] | waited on 4.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:607); kept as a note by ruling (dr) |
-| 8.5 | ['8.4', '10.2'] | ['8.4'] | waited on 10.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:2157); kept as a note by ruling (dr) |
-| 115.4 | ['115.1', '115.2', '117.2'] | ['115.1', '115.2'] | waited on 117.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11639); kept as a note by ruling (dr) |
-| 114.2 | ['114.1', '116.1'] | ['114.1'] | waited on 116.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11545); kept as a note by ruling (dr) |
-| 114.3 | ['115.3', '115.4', '116.1'] | ['115.3', '115.4'] | waited on 116.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:11561); kept as a note by ruling (dr) |
 
 ### Plans touched with no `baseline_revision` (none of them changed)
 
@@ -746,7 +738,6 @@ Entry waits kept as notes by ruling (dr), Story 6.5's by ruling (ec) (entry, `af
 - `story-every-marshal-capability-carries-a-marker-that-m-plan.md`
 - `story-marshal-s-public-contract-is-one-companion-and-a-plan.md`
 - `story-coverage-is-measured-on-all-eight-stations-befor-plan.md`
-- `story-dated-planning-artifacts-are-machine-classifiabl-plan.md`
 - `story-declared-python-floor-equals-the-tested-floor-plan.md`
 - `story-every-caller-and-ci-lane-follows-the-convergence-plan.md`
 - `story-no-artifact-survives-that-the-toolchain-no-longe-plan.md`

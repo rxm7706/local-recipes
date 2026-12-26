@@ -10,7 +10,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/convergence.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md
   - src/platform/tests/test_host_board_row_isolation.py
   - src/shared/packages/django-atlas/src/django_atlas_portal/board.py
 warnings: []
@@ -38,7 +37,7 @@ stays package-local (`dashboard-dryrun`, `:8050` serve) — out of STEWRD-CAP-11
 ## Boundaries & Constraints
 
 **Always:**
-- The dated ruling and both branches must be recorded where STEWRD-CAP-115 is graded (`SPEC.md`,
+- The dated ruling and both branches must be recorded where STEWRD-CAP-115 is graded (the initiative ticket,
   `convergence.md`, `spec-secure-live-dashboards`).
 - Existing host isolation tests must keep passing unchanged — the fixture is the deliverable, not a
   gap to remove.
@@ -65,7 +64,6 @@ stays package-local (`dashboard-dryrun`, `:8050` serve) — out of STEWRD-CAP-11
 
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:308-317` — STEWRD-CAP-115 intent/success/verified; `:779-783` Residual four-cap list
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-unifying-strategy/convergence.md:38` — secure-dashboard pattern row; `:129-131` Atlas adoption note
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-secure-live-dashboards/SPEC.md:190-216` — built-not-adopted grading + 49.4 decision block
 - `src/shared/packages/django-atlas/src/django_atlas_portal/board.py:17-36` — fixture imports + `_MASTER_ROWS`
 - `src/platform/tests/test_host_board_row_isolation.py:71-87` — two-user isolation oracle; `:213-229` — fixture-grade boundary test (Vizro absent by design)
 - `src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/app.py` — real Vizro board (package-local, zero steward imports; out of scope)
@@ -106,9 +104,9 @@ stays package-local (`dashboard-dryrun`, `:8050` serve) — out of STEWRD-CAP-11
   - `[medium]` `[patch]` Not-scope still said atlas never adopted secure-dashboard pattern — rewritten for fixture ruling
   - `[medium]` `[patch]` secure-live-dashboards "Built, not adopted" heading contradicted fixture ruling — retitled and consolidated
   - `[false]` `[reject]` stack.md Vizro/STEWRD-CAP-115 mapping stale — out of story scope (stack.md not in spec tasks)
-  - `[false]` `[reject]` epics.md unchanged — epic text is contract source; story spec records ruling
+  - `[false]` `[reject]` tickets.toml unchanged — epic text is contract source; story spec records ruling
   - `[false]` `[reject]` dreams tier stale — deferred; Tier-0 dreams not in story surface
-  - `[false]` `[reject]` memlog required for SPEC.md — policy noted; memlog append deferred to operator
+  - `[false]` `[reject]` memlog required for the initiative ticket — policy noted; memlog append deferred to operator
   - `[maybe-false]` `[defer]` brief addendum still says never adopted — downstream doc outside story tasks
   - `[maybe-false]` `[defer]` currency-review artifacts still name real board — historical planning record
 
@@ -127,9 +125,9 @@ Rationale: the host fixture at `/stations/atlas/board/` fully exercises per-tena
 via the secure-dashboard pattern with green two-user tests; mounting the 34-page Vizro board on
 the host is a separate cross-cutting integration effort properly owned by atlas, not steward Epic 49.
 
-## Criteria from v6 epics.md (Story 49.4)
+## Criteria (Story 49.4)
 
-**Type:** feat+decision • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-7 (`SPEC.md` success) • Epic 23
+**Type:** feat+decision • **Effort:** M • **Deps:** S-49.1 • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-7 (the initiative ticket success) • Epic 23
 **Surface:** `django-atlas/src/django_atlas_portal/board.py`, `pyforge/atlas/dashboard/`, `test_host_board_row_isolation.py`, `src/platform/config/settings/base.py` (`INSTALLED_APPS`), `src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/**` (adopter wiring), `convergence.md:38,:129`
 **Given** the isolation test runs against a 5-row in-process fixture and asserts the real Vizro/BSL board is not mounted **When** this story runs **Then** either Atlas's real board is reachable through the host under the isolation pattern with the same two-users test passing against it, or STEWRD-CAP-115's success criterion is rewritten to name the fixture as the deliverable with a dated ruling — one or the other
 **And** the **`secure-live-dashboards` adoption decision rides with it, as one decision, not two** (fleet readiness 2026-09-09, stB-B6 / § 2.3 C15): if the real board is mounted, this story **installs `pyforge.steward.dashboard` in `INSTALLED_APPS`** and routes the board's loads through `audit` + `export` — today the app is in no `INSTALLED_APPS` (`base.py` has zero `dashboard` matches), so `AuditEntry` (`models.py:43`, `migrations/0001_initial.py`) has no table anywhere and six of nine modules (`middleware`, `audit`, `views`, `navigation`, `models`, `export`) have zero consumers; if instead the criterion is rewritten to name the fixture, then `spec-secure-live-dashboards`' **Django half is rewritten as deferred in the same act**

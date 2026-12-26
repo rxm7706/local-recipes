@@ -43,4 +43,3 @@ A developer (human or agent) captures a decision once, at the moment it's made, 
 
 ## Notes
 
-- Converted from v6 `## Epic 1` (ledger key `epic-1`: done).

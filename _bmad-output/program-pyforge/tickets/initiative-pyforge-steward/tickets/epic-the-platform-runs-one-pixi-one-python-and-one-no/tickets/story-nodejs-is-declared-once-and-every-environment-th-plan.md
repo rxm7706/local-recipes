@@ -27,7 +27,6 @@ surface:
   - 'tests/packaging/test_bmad_suite_full_feature.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -86,7 +85,7 @@ Ledger key: `149-2-nodejs-is-declared-once-and-every-environment-that-carries-it
 - `target-version-check` reds a second nodejs declaration, an environment that locks nodejs without `node`, a lock on another nodejs, a docs-site file naming another, and an `actions/setup-node` step. Eight new cases hold these rules together with Story 149.3's pixi rule.
 - AC1: exit 0. AC2: 52 passed.
 
-## Criteria from v6 epics.md (Story 149.2)
+## Criteria (Story 149.2)
 
 As the operator of the estate,
 I want one nodejs declaration that every environment carrying nodejs composes,
@@ -95,7 +94,6 @@ So that the platform runs one nodejs, as it runs one Python.
 **Type:** chore • **Effort:** S • **Deps:** 149.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml`, `docs/governance/pin-policy.yaml`, `docs/reference/library-llms-full.md`, `docs-site/.nvmrc`, `docs-site/package.json`, `docs-site/package-lock.json`, `docs-site/README.md`, `.github/workflows/pyforge-station-tests.yml`, `scripts/target_version_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py`, `src/shared/packages/pyforge-herald/tests/meta/test_docs_site.py`, `tests/packaging/test_bmad_suite_full_feature.py`
-**Spec:** `planning-artifacts/specs/spec-149-2-nodejs-is-declared-once-and-every-environment-that-carries-it-locks-that-version.md`
 **Given** four features declare the range `>=24.19.0,<27.0,!=25.*`, six environments carry nodejs unpinned, the lock holds 24.21.0, 26.10.0 and 26.13.1, CI's atlas job sets Node 22 up, and `docs-site` names 24 and `>=24`
 **When** `[feature.node.dependencies] nodejs = "24.22.3.*"` is the one declaration, every environment that carries nodejs lists `node`, and `.nvmrc`, `engines` and the pin policy name 24.22.3
 **Then** every environment that carries nodejs locks 24.22.3 on every platform, and no workflow sets nodejs up

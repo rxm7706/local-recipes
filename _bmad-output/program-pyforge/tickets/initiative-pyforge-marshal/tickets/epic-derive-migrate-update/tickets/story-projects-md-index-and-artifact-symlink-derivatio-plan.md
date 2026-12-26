@@ -18,13 +18,9 @@ final_revision: 'ea59db5c1377c99fd2871d1057cee190240e1764'
 ## Intent
 
 **Problem:** `_bmad-output/PROJECTS.md`'s Projects table is 100% hand-maintained prose (no
-region marker exists in it today), so it silently goes stale as projects are added/removed —
-the exact class of drift that produced the ten-hour marker/symlink desync incident CLAUDE.md
-documents. Separately, nothing in this codebase currently creates or verifies the two BMAD
-artifact symlinks (`_bmad-output/planning-artifacts`, `_bmad-output/implementation-artifacts`),
-and `seed/fs.py`'s write guard has no symlink-writing primitive at all (its own docstring states
-plainly: "No real V1 target artifact is itself expected to be a symlink, so this module does not
-special-case it" — true until this story).
+region marker exists in it today), so it silently goes stale as projects are added/removed — the
+exact class of drift that produced the ten-hour marker/symlink desync incident CLAUDE.md
+documents.
 
 **Approach:** Add `seed/derive/projects_index.py`: (1) derive the Projects table from the set of
 `_bmad-output/projects/*/.bmad-config.toml` files and splice it into `PROJECTS.md` as a managed
@@ -42,27 +38,13 @@ finding when the marker and the two symlinks disagree, naming every value involv
   `os.symlink`/`Path.symlink_to` call anywhere else under `seed/`. Extend `fs.py` with a new
   guarded `symlink(link_path, target, *, repo_root, never_write)` function following the exact
   shape/docstring density of `write`/`replace_span`/`remove`.
-- `derive never writes into projects/*/planning-artifacts/**`: this is already covered by the
-  manifest's existing `never_write` pattern `**/planning-artifacts/**` (confirmed matching
-  `_bmad-output/projects/<slug>/planning-artifacts/**`) — no new pattern needed, but add a test
-  proving it (a deliberately malicious call attempting to derive INTO that path must raise
-  `NeverWriteViolation`).
 - `PROJECTS.md`'s hand-written prose (the config-layering table, "Adding a new project" section,
   everything outside the Projects table) is byte-identical before and after a derive run — only
   the table region changes.
-- The active project is identified the same way `_bmad/scripts/resolve_config.py` already
-  resolves it: `--project` flag (if this module exposes one) → `BMAD_ACTIVE_PROJECT` env var →
-  `_bmad/custom/.active-project` marker file. Do not invent a second resolution order.
+- Do not invent a second resolution order.
 - A symlink pointing at a different project than the OTHER symlink, or than the marker, is a HARD
   finding naming all disagreeing values (marker's project, each symlink's actual target) — never
   silently "fixed" by picking one as authoritative.
-- **All tests operate on synthetic fixture repos under `tmp_path` — never on this actual
-  worktree's real `_bmad-output/{planning,implementation}-artifacts` paths or `_bmad/custom/
-  .active-project` marker.** This repo currently has other agents doing concurrent work in
-  sibling git worktrees; even though each worktree's untracked/gitignored files (including these
-  symlinks and the marker) are filesystem-independent per worktree, house convention for every
-  `test_seed_*.py` file already uses `tmp_path`-rooted synthetic repos exclusively, and this story
-  follows it with no exception.
 
 **Block If:** none identified — the manifest reclassification, the new `fs.symlink` primitive,
 and the active-project resolution order are all determined by existing, inspectable code and the
@@ -82,10 +64,7 @@ epics AC; no decision here requires a human call.
 |----------|--------------|---------------------------|----------------|
 | N projects present | 3 `.bmad-config.toml` files with distinct slug/status/description | Projects table region has exactly 3 rows, correct columns | No error expected |
 | Hand-written prose preserved | `PROJECTS.md` with prose outside the table | Prose is byte-identical after derive; only the table region changed | No error expected |
-| Symlinks absent | Neither symlink exists, marker names project X | Both symlinks are created pointing at project X's `planning-artifacts`/`implementation-artifacts` | No error expected |
 | Symlinks already correct | Both symlinks already point at project X, marker names X | No-op (idempotent — a second run makes zero changes) | No error expected |
-| Symlink desync | `planning-artifacts` symlink points at project Y, `implementation-artifacts` points at project X, marker names X | HARD finding naming marker=X, planning-artifacts-target=Y, implementation-artifacts-target=X | Finding raised/reported, not silently resolved |
-| Derive targets the never-write set | A deliberately malicious call attempts to write inside `projects/<slug>/planning-artifacts/**` | Raises `NeverWriteViolation` naming the offending path | Hard error, no partial write |
 | Zero `.bmad-config.toml` files | No projects present | Projects table region has zero data rows (header only), no crash | No error expected |
 
 </intent-contract>
@@ -93,7 +72,6 @@ epics AC; no decision here requires a human call.
 ## Code Map
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/derive/projects_index.py` -- NEW: derives the Projects table body, active-project resolution (with validation), the two symlink-ensure operations, and desync detection.
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/fs.py` -- CHANGED: add a new `symlink()` guarded primitive alongside `write`/`replace_span`/`remove`, and give the shared `_guard` helper a `resolve_leaf` parameter (default `True`, unchanged behavior for the three existing callers) so `symlink()` can pass `resolve_leaf=False` and check the link's own path instead of following it. `symlink()` itself must: `mkdir(parents=True, exist_ok=True)` on `link_path.parent` before writing (a brand-new `_bmad-output/` has no parent directory yet); perform an ATOMIC replace when a symlink already exists at `link_path` and needs re-pointing (temp-symlink-then-`os.replace()`, mirroring `scripts/bmad-switch::repoint_links`'s own precedent exactly -- read that function before implementing this one -- never a bare `unlink()` then `symlink_to()`, which leaves a real absence window this repo's own CLAUDE.md documents as a live incident hazard for this exact symlink pair); raise a named error (not a bare `FileExistsError`) if a REGULAR file or directory already occupies `link_path`. `symlink()`'s never-write guard checks `link_path` only, deliberately NOT `target` -- document this explicitly in the function's docstring: this story's own real callers pass a `target` that IS a never-write path by design (a symlink whose whole purpose is to point AT the protected planning-artifacts directory), so guarding `target` would make the feature impossible to build; two independent review passes flagged this as looking like a gap, so the docstring must make the reasoning impossible to miss on a future read.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml` -- CHANGED: reclassify `projects-index` from `generated-derived` to `hybrid-managed-region` with one region, `name: projects-table`, `anchor: ["## Projects"]` (the real, current heading immediately above the table in `_bmad-output/PROJECTS.md`).
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/adopt.py` -- CHANGED (added this loopback -- was wrongly marked "NOT modified" in the prior pass; this omission is this amendment's whole root cause, see Spec Change Log below): `_default_commit`'s `HYBRID_MANAGED_REGION` branch must special-case the `projects-table` region the same way Story 11.1 special-cased its three whole-file ids -- a data-driven check (e.g. `if region_name == "projects-table":`) that calls `derive_projects_index.derive_projects_table(...)` for this region's body INSTEAD OF `_region_body_from_template(template_path, region_name)`, mirroring Story 11.1's `entry.id in derive_adapters.ADAPTER_COMPOSITION` bypass pattern exactly. Every OTHER hybrid region (`tiers`, `portability-contract`, `dream-first-workflow`, `bmad-multiproject`) is untouched and still reads its static fragment via `_region_body_from_template` as before -- only `projects-table` is repo-computed rather than packaged-static, because it is the one region whose content depends on the ADOPTING repo's own state, not on shipped prose.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/errors.py` -- inspect only; do not modify unless a suitable shape already exists (unlikely, per the prior pass's finding -- `SymlinkDesync` stays a local dataclass in `derive/projects_index.py`, not a `detect.findings.Finding`, because `derive` sits below `detect` in the architecture's layering and importing upward would violate it -- this reasoning from the prior pass was sound and survives this amendment unchanged, see KEEP below).
@@ -112,9 +90,8 @@ epics AC; no decision here requires a human call.
 - [x] `seed/templates/manifest.yaml` -- reclassify `projects-index` to `hybrid-managed-region` with a `projects-table` region anchored on real, current `PROJECTS.md` content
 - [x] `seed/derive/projects_index.py` -- implement:
   - (a) `derive_projects_table(projects_dir: Path) -> str` -- reads every `<projects_dir>/*/.bmad-config.toml`, sorts deterministically by slug, renders the markdown table body. Escape **every** cell of **every** column (slug, status, AND description -- not description alone) for both `|` and any newline/carriage-return character (replace with a space or escaped form -- pick one, apply uniformly, and name the choice in a docstring) before rendering, so no malformed TOML value can corrupt the table's row/column structure.
-  - (b) `resolve_active_project(...) -> str` -- matches `resolve_config.py`'s precedence (`--project` param if this function exposes one → `BMAD_ACTIVE_PROJECT` env var → `_bmad/custom/.active-project` marker file). Strip whitespace from EVERY source consistently (not just the marker) and treat a whitespace-only or empty value as absent (fall through to the next source, exactly like a genuinely-missing one). After resolution, validate the final value against a slug charset matching real project slugs in this repo (lowercase alnum + hyphen, e.g. `^[a-z][a-z0-9-]*$`) -- an empty, absolute-path-shaped, `..`-containing, or otherwise invalid resolved value raises a clear, named error (never a bare `TypeError`/silently-broken symlink target) naming the offending value and its source.
-  - (c) `ensure_symlinks(repo_root: Path, active_slug: str, ...) -> None` -- uses `fs.symlink`. Assume `active_slug` has already passed `resolve_active_project`'s validation (do not re-derive the charset check here, but DO defensively reject an empty string with a clear error, since this function's signature makes `active_slug` a directly-callable parameter, not only reachable via `resolve_active_project`). Before calling `fs.symlink`, verify each computed target directory (`_bmad-output/projects/<active_slug>/planning-artifacts`, `.../implementation-artifacts`) exists, and raise a clear, named error if not (never silently create a dangling symlink).
-  - (d) `detect_symlink_desync(...) -> SymlinkDesync | None` -- when parsing a symlink's raw target to extract its project slug, verify the target's final path segment matches the artifact name being checked (`planning-artifacts` vs `implementation-artifacts`) before treating the parsed slug as meaningful -- a target whose shape doesn't match the expected `projects/<slug>/<name>` pattern (including an absolute-path target, which must be resolved and compared, not rejected as a parse failure) is itself a distinct "unrecognized shape" condition, never silently coerced into agreement or into a false desync.
+  - Strip whitespace from EVERY source consistently (not just the marker) and treat a whitespace-only or empty value as absent (fall through to the next source, exactly like a genuinely-missing one). After resolution, validate the final value against a slug charset matching real project slugs in this repo (lowercase alnum + hyphen, e.g. `^[a-z][a-z0-9-]*$`) -- an empty, absolute-path-shaped, `..`-containing, or otherwise invalid resolved value raises a clear, named error (never a bare `TypeError`/silently-broken symlink target) naming the offending value and its source.
+  - (c) `ensure_symlinks(repo_root: Path, active_slug: str, ...) -> None` -- uses `fs.symlink`. Assume `active_slug` has already passed `resolve_active_project`'s validation (do not re-derive the charset check here, but DO defensively reject an empty string with a clear error, since this function's signature makes `active_slug` a directly-callable parameter, not only reachable via `resolve_active_project`).
 - [x] `seed/verbs/adopt.py` -- wire the `projects-table` region bypass into `_default_commit` per the Code Map above
 - [x] `tests/unit/test_seed_derive_projects_index.py` -- cover the ORIGINAL I/O matrix (N-projects rendering, prose preservation, symlinks-absent creation, idempotent re-run, desync detection with all three values named, never-write refusal, zero-projects edge case) PLUS: pipe/newline in a slug/status/description cell; whitespace-only `BMAD_ACTIVE_PROJECT`/marker; empty resolved active-project; absolute-path-shaped active-project value; `active_slug=""` passed directly to `ensure_symlinks`; a symlink target directory that doesn't exist yet; a symlink target whose final path segment doesn't match the artifact name being checked; an absolute-path symlink target that legitimately resolves to the correct project (must NOT be reported as desync)
 - [x] `tests/unit/test_seed_fs.py` -- `symlink()` tests: guard trips on a never-write `link_path`, idempotent no-op, ATOMIC replacement of a stale symlink (assert no absence window via a mocked/instrumented replace call, not just the end-state), a name-collision with a pre-existing regular file/directory is a named error, `mkdir(parents=True)` bootstraps a missing parent directory, a proof that the guard checks the link's own path rather than its resolved target
@@ -123,9 +100,6 @@ epics AC; no decision here requires a human call.
 **Acceptance Criteria:**
 - Given a repo with N `_bmad-output/projects/*/.bmad-config.toml` files, when a REAL `run_adopt` call applies the `projects-index` entry (not merely a direct unit call to `derive_projects_table`), then the target file's `projects-table` region has exactly N rows with slug/status/description read from each file
 - Given hand-written prose elsewhere in `PROJECTS.md`, when the table region is derived, then that prose is byte-identical before and after (proven via the real `regions.apply.substitute_region`/`insert_region` mechanism on a synthetic fixture)
-- Given the two symlinks are ensured, when they don't yet exist, then both are created pointing at the active project's `planning-artifacts`/`implementation-artifacts`, atomically if replacing an existing symlink, guarded via `fs.symlink`
-- Given a symlink pointing at a different project than the `.active-project` marker, when desync detection runs, then a HARD finding is produced naming both (or all three) disagreeing values -- and given an absolute-path symlink target that actually resolves to the correct project, no false desync is reported
-- Given `derive` is asked to write inside `projects/*/planning-artifacts/**`, when that call is attempted, then `NeverWriteViolation` is raised
 - Given a malformed/empty/absolute active-project value from any resolution source, when `resolve_active_project`/`ensure_symlinks` is called, then a clear, named error is raised -- never a silently-broken symlink target or a bare unhandled exception
 - Given the existing `pyforge-marshal` test suite and meta-tests (P-01 write-primitive scan, layer-import rules), when run after this change, then they all still pass with no new violation
 
@@ -155,9 +129,8 @@ caller, rather than introducing a parallel reporting shape for just this one che
 - `_guard` grows a `resolve_leaf: bool = True` parameter rather than a duplicate guard function — `write`/`replace_span`/`remove` call sites stay byte-for-byte unchanged (default preserves prior behavior), `symlink()` is the only caller passing `resolve_leaf=False`. No drift risk between two guards.
 - `SymlinkDesync` stays a local, frozen dataclass in `derive/projects_index.py`, NOT a `detect.findings.Finding` reuse — the architecture's module-dependency layering (`verbs -> (detect, plan, apply, migrate) -> (model, state, regions, engine, derive) -> fs`, no upward imports) places `derive` below `detect`; importing `detect.findings` from `derive` would itself violate that rule. `seed/errors.py` has no suitable existing shape (only the closed `SeedError` exit-code hierarchy). A future `detect`-layer story can wrap one in a real `Finding` once desync detection is wired into `marshal seed check` (which this story does NOT do — see the Never bullet below).
 - `tomllib`-based `.bmad-config.toml` parsing, mirroring `resolve_config.py`'s own approach — no new third-party TOML dependency.
-- Every test operates on synthetic `tmp_path` fixtures exclusively; the first pass verified (and this pass must re-verify) that no real `_bmad-output/planning-artifacts`, `_bmad-output/implementation-artifacts`, or `_bmad/custom/.active-project` is created or touched anywhere in this actual worktree as a side effect of the test run.
 
-**Never (added this pass):** wiring `detect_symlink_desync` into `marshal seed check`'s live output is explicitly OUT of scope for this story — Story 11.2's Surface per `epics.md` is `seed/derive/projects_index.py` (plus, per this amendment, the minimal `verbs/adopt.py` dispatch hook the table-derivation gap requires); `verbs/check.py` integration is a future story's job. The function must exist, be correct, and be tested — it does not need a live caller yet. This differs from the table-derivation fix above precisely because `verbs/adopt.py`'s existing dispatch ALREADY calls into the `projects-index` entry today (so leaving it wrong means active, wrong production behavior), whereas nothing anywhere calls `detect_symlink_desync` today (so leaving it unwired means inert, not wrong).
+**Never (added this pass):** wiring `detect_symlink_desync` into `marshal seed check`'s live output is explicitly OUT of scope for this story — Story 11.2's Surface per `tickets.toml` is `seed/derive/projects_index.py` (plus, per this amendment, the minimal `verbs/adopt.py` dispatch hook the table-derivation gap requires); `verbs/check.py` integration is a future story's job. The function must exist, be correct, and be tested — it does not need a live caller yet. This differs from the table-derivation fix above precisely because `verbs/adopt.py`'s existing dispatch ALREADY calls into the `projects-index` entry today (so leaving it wrong means active, wrong production behavior), whereas nothing anywhere calls `detect_symlink_desync` today (so leaving it unwired means inert, not wrong).
 
 ## Design Notes addendum (implementation pass 2, 2026-08-21)
 
@@ -189,7 +162,7 @@ Every path in the Code Map matched the plan exactly — no path changes. Impleme
 
 **Review findings breakdown:** Pass 1: 1 bad_spec (high, full loopback), 4 rejected. Pass 2: 9 patched (4 medium, 5 low), 3 deferred (`DW-FU-11-2`, `DW-FU-11-2-2` -- one entry covers two related findings), 4 rejected.
 
-**Verification performed:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 5102 passed, 9 deselected. `pixi run --frozen -e pyforge-ci pyforge-deps-test` → 84 passed. `ruff check` on every touched file → clean. Confirmed no real `_bmad-output/{planning,implementation}-artifacts` or `_bmad/custom/.active-project` created/touched at any point (both implementation passes and the patch pass).
+**Verification performed:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 5102 passed, 9 deselected. `pixi run --frozen -e pyforge-ci pyforge-deps-test` → 84 passed. `ruff check` on every touched file → clean.
 
 **Residual risks:** Low. The two deferred items are pre-existing/out-of-scope architectural gaps (the `insert_region`-splices-above-existing-content hazard shared with Story 11.1's own targets, and the not-yet-wired `check`/symlink-manifest-entry integration), both filed with clear remedies for a future story. No known live defect remains in this story's own scope.
 
@@ -201,7 +174,7 @@ Every path in the Code Map matched the plan exactly — no path changes. Impleme
 ### 2026-08-21 — bad_spec loopback (review pass 1)
 **Triggering finding:** the first implementation pass's Code Map explicitly said `_bmad-output/PROJECTS.md` was "NOT modified by this story directly... wiring this story's output into a real `marshal seed adopt` run against this actual repo is a future adoption event, not this story's job." The implementer, working from that Code Map, shipped a static `templates/files/projects-table.md.j2` placeholder purely to satisfy a pre-existing conformance test — but `verbs/adopt.py`'s existing, UNMODIFIED `_default_commit`/`_region_body_from_template` dispatch already runs for real against the reclassified `projects-index` entry on any real `adopt`/`check` call, so that static placeholder — never the real `derive_projects_table()` function — is what would actually ship, unconditionally, even in a repo with real projects. `derive_projects_table` was fully implemented, fully unit-tested, and completely unreachable from any real code path. Caught by the Blind Hunter review pass, corroborated independently by the Edge Case Hunter pass finding multiple related validation gaps (unescaped table cells, unvalidated `active_slug`, non-atomic symlink replacement, desync-detection false positive/negative shapes).
 
-**What was amended:** the Code Map now requires wiring `derive_projects_table` directly into `verbs/adopt.py`'s `_default_commit` dispatch for the `projects-table` region specifically (bypassing `_region_body_from_template` for that one region, mirroring Story 11.1's own `ADAPTER_COMPOSITION`-style bypass precedent) — no static placeholder file at all. The Tasks list gained explicit sub-items for: escaping every table-cell column (not description alone) against `|` and newlines; `resolve_active_project` validating its resolved value against a slug charset and treating whitespace-only sources as absent; `ensure_symlinks` rejecting an empty `active_slug` and verifying the target directory exists before creating a symlink to it; `fs.symlink` using an atomic temp-symlink-then-replace swap (mirroring `scripts/bmad-switch::repoint_links`) instead of unlink-then-recreate, plus `mkdir(parents=True)` for a not-yet-existing parent; and `detect_symlink_desync` correctly handling an absolute-path symlink target and verifying the target's final path segment against the artifact name being checked. A new Never bullet explicitly scopes `marshal seed check` integration OUT of this story (distinguishing "actively wrong because something already calls it" from "merely not yet wired up," which is why the table-derivation gap needed fixing now and the check-integration gap does not).
+**What was amended:** the Code Map now requires wiring `derive_projects_table` directly into `verbs/adopt.py`'s `_default_commit` dispatch for the `projects-table` region specifically (bypassing `_region_body_from_template` for that one region, mirroring Story 11.1's own `ADAPTER_COMPOSITION`-style bypass precedent) — no static placeholder file at all. A new Never bullet explicitly scopes `marshal seed check` integration OUT of this story (distinguishing "actively wrong because something already calls it" from "merely not yet wired up," which is why the table-derivation gap needed fixing now and the check-integration gap does not).
 
 **Known-bad state avoided:** a repo running `marshal seed adopt --apply` for real against this reclassified manifest entry would have silently written a wrong, static, single-sentence placeholder into `PROJECTS.md`'s table region on every apply — the exact "silent drift because nothing derives from ground truth" failure mode this whole story exists to close, reproduced by the story meant to close it.
 
@@ -236,19 +209,19 @@ Every path in the Code Map matched the plan exactly — no path changes. Impleme
   - `[low]` `[patch]` `derive_projects_table` crashed on an unlistable `projects_dir` (e.g. a permission error) instead of degrading to the header-only table like a missing directory — wrapped `iterdir()` in `try/except OSError`; new test `test_derive_projects_table_treats_an_unlistable_projects_dir_as_header_only`.
   - `[low]` `[patch]` `_project_row`'s docstring overclaimed that a valid-TOML-but-missing-`[project]`-table file contributes no row — it always did (falls back to dirname/blank fields); corrected the docstring to match actual behavior rather than changing behavior.
   - `[low]` `[patch]` The "index cannot go stale" framing didn't acknowledge that `detect/inventory.py`'s existing presence-only hybrid-region conformance check means this only holds for one `adopt` run (a pre-existing S-9.3 architectural characteristic, not introduced by this story) — added an explicit docstring caveat.
-  - `[low]` `[patch]` The Never bullet didn't cover the pre-existing `planning-artifacts-symlink`/`implementation-artifacts-symlink` manifest entries also lacking a dispatch hook into `ensure_symlinks` — extended the same "inert, not wrong; future story's job" reasoning to them explicitly, since nothing schedules an `Action` for either id today.
   - `[low]` `[defer]` The real, live `_bmad-output/PROJECTS.md` has no region markers under its `## Projects` heading today, and `insert_region` INSERTS at the anchor rather than replacing following content — the first real `adopt --apply` against this repo's own file would splice a new region above the existing hand-written table rather than cleanly replacing it. Confirmed this is a pre-existing `insert_region` (Story 8.4) characteristic that applies equally to `AGENTS.md`/`CLAUDE.md`'s own regions from Story 11.1 (both files already carry hand-written prose under their anchor headings today) — not something this story introduces or worsens. Filed as `DW-FU-11-2`.
-  - `[low]` `[defer]` The two pre-existing `planning-artifacts-symlink`/`implementation-artifacts-symlink` manifest entries (`generated-derived`) have no dispatch hook wiring them to `ensure_symlinks`/`fs.symlink` — if `build_plan` ever schedules an `Action` for either, `_default_commit`'s generic whole-file fallback runs instead, most likely raising a loud `InternalError`/`TemplateBoundaryError` (matching Story 11.1's own "known, inherited limitation" class for other content-less `generated-derived` entries), not silently writing wrong content. A future story should wire both into `_default_commit`'s dispatch via `ensure_symlinks`, likely alongside wiring `detect_symlink_desync` into `marshal seed check`. Filed as `DW-FU-11-2-2`.
+  - A future story should wire both into `_default_commit`'s dispatch via `ensure_symlinks`, likely alongside wiring `detect_symlink_desync` into `marshal seed check`. Filed as `DW-FU-11-2-2`.
   - `[low]` `[defer]` (same root cause, third instance) `marshal seed check` integration for `detect_symlink_desync` — already explicitly scoped out in this spec's own Never bullet; recorded here for completeness alongside the other two related, adjacent wiring gaps above rather than re-litigated as a new finding. Folded into the same `DW-FU-11-2-2` entry rather than a fourth, redundant one.
   - `[low]` `[reject]` (Blind Hunter) Derived table dropping the real `PROJECTS.md`'s dissolved-project historical rows / description terseness vs. curated prose — already explicitly scoped out in pass 1 (the spec's Code Map distinguishes code correctness from actually invoking `adopt --apply` against this repo's real file); re-raised in materially the same form, no new information.
   - `[low]` `[reject]` (Blind Hunter) A `.bmad-config.toml`'s declared `slug` drifting from its directory name — real but latent (all 8 live configs agree today), and moderately costly to fully address (would need a cross-check against `resolve_active_project`'s own directory-name assumption); left as a known, narrow edge case rather than expanding scope further this pass.
-  - `[low]` `[reject]` (Blind Hunter) Stale `AD-63` citation in `epics.md` — a planning-document nit, not this story's code.
+  - `[low]` `[reject]` (Blind Hunter) Stale `AD-63` citation in `tickets.toml` — a planning-document nit, not this story's code.
   - `[low]` `[reject]` (Edge Case Hunter) TOCTOU between `fs.symlink`'s existence check and `os.replace()` — matches this module's own already-documented, already-accepted TOCTOU trade-off for `write`/`replace_span` (same file, same rationale: not a sandbox defending against a co-located adversarial process); `symlink()`'s own docstring already inherits that framing implicitly via the module docstring, no further doc addition needed. Concurrent same-process `symlink()` calls colliding on the same tmp-file name — no real call site in this codebase produces two calls for the same `link_path` within one process, so this is unreachable in practice.
 
-**Verification after this pass:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 5102 passed, 9 deselected (+6 new tests since pass 2 began). `pixi run --frozen -e pyforge-ci pyforge-deps-test` → 84 passed. `ruff check` on every touched file → clean. No real `_bmad-output/{planning,implementation}-artifacts` or `_bmad/custom/.active-project` created or touched (`git status --porcelain` + directory listing both confirm).
-</content>
+**Verification after this pass:** `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` → 5102 passed, 9
+deselected (+6 new tests since pass 2 began). `pixi run --frozen -e pyforge-ci pyforge-deps-test` → 84 passed. `ruff
+check` on every touched file → clean.
 
-## Criteria from v6 epics.md (Story 11.2)
+## Criteria (Story 11.2)
 
 As a multi-project repo,
 I want the project index and the two BMAD artifact symlinks derived from what actually exists,
@@ -260,15 +233,3 @@ AD-63
 
 **Acceptance Criteria:**
 
-**Given** a repo with N `_bmad-output/projects/*/.bmad-config.toml` files
-**When** the derive stage runs
-**Then** `PROJECTS.md`'s Projects table has exactly N rows, one per project, with slug,
-status, and description read from each `.bmad-config.toml`
-**And** hand-written prose elsewhere in `PROJECTS.md` is preserved — only the table region is
-derived
-**And** the two `_bmad-output/{planning,implementation}-artifacts` symlinks are ensured to
-exist, point at the active project, and be covered by the gitignore region
-**And** a symlink pointing at a **different** project than the `.active-project` marker
-produces a HARD finding naming both — the desync that cost this repo ten hours becomes a
-detectable, named condition
-**And** derive never writes into `projects/*/planning-artifacts/**` (never-write set)

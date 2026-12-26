@@ -20,9 +20,7 @@ final_revision: 'd640b48aa0d738166eca369d398f72eab3275535'
 **Problem:** Genesis has no state. `seed/state/` is an empty package, so `detect/hashes.py`'s
 `check_managed_file(..., recorded_sha)` takes a value nobody can supply, `detect/inventory.py` and
 `plan/build.py` both document "no read of `.marshal/seed-state.yml`", and `StateInvalid` (exit 5)
-has no raise site. Without a tool-owned, schema-validated state file, the repo and Genesis's
-belief about it can silently disagree — the `bmad-switch` marker failure this architecture is
-written against (P-08, AR-6).
+has no raise site.
 
 **Approach:** Build `seed/state/schema.json` (Draft 2020-12, closed) and `seed/state/store.py`
 exposing a frozen `SeedState` plus `read_state()` (schema-validated on every read; every
@@ -399,12 +397,8 @@ board. That breadth of post-review behavioral change benefits from an independen
   whatever the installed distribution says — correct in the pixi env and in CI, but a source-path
   invocation without an install raises `InternalError` (exit 10) rather than guessing.
 
-## Criteria from v6 epics.md (Story 10.2)
+## Criteria (Story 10.2)
 
-As Genesis across runs,
-I want a schema-validated, tool-owned state file written last and atomically,
-So that the repo and its state can never disagree — the failure mode that cost this repo ten
-hours with the `bmad-switch` marker.
 
 **Type:** foundation • **Effort:** M • **Deps:** S-7.3 • **FR/AD/P:** FR-102, FR-103, FR-104, FR-105,
 FR-106, FR-107, AD-52, AD-58, P-08

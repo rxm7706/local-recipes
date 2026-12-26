@@ -146,8 +146,6 @@ fixed with a usage-error guard before dispatch.
 - `src/shared/packages/pyforge-doctor/src/pyforge/doctor/__main__.py` -- `--scope` flag, `_CATEGORY_SOURCE`, `_category_in_scope`, `_validate_scope_against_explicit_categories`, help-text updates.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_cli_check.py` -- 8 new tests (scope filtering, the new usage error, the matching/non-error path, non-JSON render).
 - `src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py` -- 5 new tests (`scope_for`, `degrade_on_exception`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md` -- Story 6.3 marked `done` with a dated Outcome note.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` -- promoted via `scripts/promote_sprint_status.py --project doctor` (never hand-edited).
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- 1 new entry (pre-existing `__all__` sort lint finding).
 
 **Review findings breakdown** (Blind Hunter + Edge Case Hunter, deduplicated,
@@ -176,7 +174,7 @@ none newly introduced.
 real call site until Story 6.5's `dashboard_drift` lands (accepted, mirrors
 Story 6.2's own accepted equivalent risk for its registry mechanism).
 
-## Criteria from v6 epics.md (Story 6.3)
+## Criteria (Story 6.3)
 
 **Type:** feature • **Effort:** S • **Deps:** S-6.2 • **FR/AD:** FR-15
 **Surface:** `sources/__init__.py`, `cli/check.py`
@@ -210,6 +208,6 @@ tests pass (10 new this story). One pre-existing `__all__`-sort lint finding
 (ruff RUF022, confirmed via `git show <baseline> | ruff check`) logged to
 `deferred-work.md`, not fixed here.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 657: Story 6.3's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

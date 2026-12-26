@@ -42,7 +42,7 @@ declared_low_risk: false
 - the fails-safe guard (`provider_declaring_model` mismatch drops the override) is exercised by a test where the flag names claude and the tier map names only a Cursor model
 
 **Never:**
-- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `epics.md` bind.
+- Do not make the supervisor trust a session's self-report, add a second gate, or re-attribute landed history — the Epic 50 HARD boundaries in `tickets.toml` bind.
 
 ## I/O & Edge-Case Matrix
 
@@ -57,7 +57,6 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-246`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` (the Story 28.11 walk-order block: tier-map harness leads unless an explicit `--harness` flag names a different profile), `.../core/tier_routing.py` (`resolve_tier_launch` takes the flag as an exclusion/override), `.../core/dispatch.py::resolve_tier_harness`, tests with herald's pre-#1458 `marshal-policy.toml` as a fixture.
 Ledger key: `50-3-harness-outranks-a-dead-tier-map-harness`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-50-3-harness-outranks-a-dead-tier-map-harness.md`.
 
 ## Verification
 
@@ -91,7 +90,6 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 **Files changed:**
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py` — walk-order gate skips the tier-map harness lead when an explicit `--harness` flag is present (~1839-1851); MRS-DISP-043 branch now resets `model`, `escalated`, `from_model`, `to_model` locals together, not just the `data` envelope (~1918-1934).
 - `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` — two new tests (explicit flag outranks the tier map; tier map still leads with no flag), the first extended with a journaled-entry assertion during review.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — `50-3-harness-outranks-a-dead-tier-map-harness` flipped `backlog` → `done`.
 - This spec file — status transitions, baseline revision, review triage log, deferred entry, this result.
 
 **Review findings breakdown:** 10 findings from 4 layers (Blind Hunter 5, Edge Case Hunter 2, Verification Gap Reviewer 1, Intent Alignment Auditor 2). Patched: 3 entries (2 `high` — the escalation-triple journal bug and the stale ledger; 1 `low` — the missing journaled-entry assertion). Deferred: 1 (`medium` — the pre-existing catalog-completeness limitation of the MRS-DISP-043 guard). Rejected: 5 `low` findings — the untested "model: sonnet" claim (×3, one per layer, same root cause; resolved via a direct manual-check code trace instead of a code change), the missing multi-profile `--harness` test (out of the intent-contract's single-row matrix), and the spec's own stale Binding-section file pointers (fix would edit the spec, excluded by rule).
@@ -106,7 +104,7 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 **Residual risks:** the deferred MRS-DISP-043 catalog-completeness gap (see `deferred` frontmatter); the named follow-up-review risk above (no downstream-caller sweep for the escalation-triple fix).
 
-## Criteria from v6 epics.md (Story 50.3)
+## Criteria (Story 50.3)
 
 As a fleet operator passing `--harness claude` because Cursor is out of usage this week,
 I want the explicit invocation flag to lead the harness walk over the tier map's inline-table harness for that
@@ -131,8 +129,8 @@ the resolution is byte-identical to today's (tier map leads)
 **And** the fails-safe guard (`provider_declaring_model` mismatch drops the override) is exercised by a test where
 the flag names claude and the tier map names only a Cursor model
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-78`. Restored: `MARSHL-CAP-78` from `archive-v6/epics.md` line 6607 (Story 50.3's `**FR/AD:**` line: `spec-cursor-native-tier-map CAP-1`).
+The entry covers `MARSHL-CAP-78`.
 
 Also added 2026-12-19 by marshal Story 140.2: the entry covers `MARSHL-REQ-198` (FR-198). Restored: `MARSHL-REQ-198` by operator ruling (dz) of 2026-12-19 (group B of `uncovered-proposals.md`, all 63 covered as proposed): the PRD's arrow ties it to `MARSHL-CAP-246`, which Story 50.3 covers.

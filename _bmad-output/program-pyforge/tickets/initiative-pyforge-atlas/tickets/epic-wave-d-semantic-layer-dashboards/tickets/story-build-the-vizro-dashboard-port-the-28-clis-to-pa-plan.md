@@ -4,25 +4,24 @@ type: feature
 ticket: 2
 status: done
 regenerated: '2026-07-25'
-source: 'epics.md (authoritative intent + acceptance criteria) + shipped code on main'
-original_spec: 'NEVER AUTHORED as a file — wave B9-H4 ran through the in-session agent loop, not bmad-create-story (which wrote files only for waves 0/A/B1-B8), confirmed by the migration session itself. Nothing was lost; there is no original to recover. Intent+ACs below are the real epics.md contract.'
+source: 'tickets.toml (authoritative intent + acceptance criteria) + shipped code on main'
 enriched: '2026-07-25 (merged PR #87 body + main commit log; dev narrative recovered, review-triage partial)'
 ---
 
 > **Contract-spec — no original ever existed (corrected 2026-07-25).** This story
 > (wave B9–H4) was built by the atlas migration's **in-session agent loop**, which —
-> unlike `bmad-create-story` (used only for waves 0/A/B1–B8) — never emitted a per-story
+> unlike `bmad-agent-po` (used only for waves 0/A/B1–B8) — never emitted a per-story
 > spec file. The atlas migration session (`01FYyQvBJuXwySiaMUUYCqBZ`) confirmed this
 > exhaustively: no such file exists in `implementation-artifacts/`, `.bmad-loop/runs/`
 > (which never existed for atlas), any git worktree, git history, or anywhere on disk.
 > **Nothing was lost — there is no original to recover.** This file carries the
 > load-bearing contract (Intent + Acceptance Criteria **verbatim** from the tracked
-> `planning-artifacts/epics.md`) plus a dev narrative reconstructed from the merged record
+> `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`) plus a dev narrative reconstructed from the merged record
 > (the "Dev narrative" section below). A fuller BMAD-story-format reconstruction (Dev
 > Agent Record + File List + Review Triage Log, built from the agent-loop transcripts) is
 > at `../../spec-archive/retro-story-files/5-2-d2.md` — the operator's web-session archive.
 
-## Contract (from epics.md — verbatim, authoritative)
+## Contract (from tickets.toml — verbatim, authoritative)
 
 ### Story D2 (5.2): Build the Vizro dashboard + port the 28 CLIs to pages
 
@@ -35,7 +34,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 **Given** the D1 BSL models and the CIS two-spine design specs
 **When** the Vizro app is built
 **Then** a Vizro dashboard serves the core KPIs currently locked in CLIs
-**And** a "factory status" page reads the BMAD artifact state (sprint-status.yaml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
+**And** a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 **And** each read-only legacy CLI question is answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — the bar covers all 28
 **And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
 **And** pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).
@@ -52,14 +51,14 @@ So that every read-only question is answerable from a page meeting the agent-leg
 *(Derived from the ACs — no original task breakdown was authored for this loop-run story.)*
 
 - [x] a Vizro dashboard serves the core KPIs currently locked in CLIs
-- [x] a "factory status" page reads the BMAD artifact state (sprint-status.yaml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
+- [x] a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 - [x] each read-only legacy CLI question is answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — the bar covers all 28
 - [x] the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
 - [x] pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).
 
 ## Dev Notes
 
-**Planning metadata (from `epics.md`):**
+**Planning metadata (from `tickets.toml`):**
 
 - **FRs:** FR-9.
 - **Invariants:** AD-8, AD-17 (authoring-feeding pages carry build timestamps).
@@ -99,7 +98,7 @@ with a deterministic layout. This is why the gate can introspect the built objec
 the dashboard is designed to be read by an agent, not only by a human eye.
 
 **The factory-status page carries a build stamp (AD-17)** in both a Card and row 0 of its
-table, and reads the real `sprint-status.yaml`. A consumer can therefore always tell how
+table, and reads the real `tickets.toml`. A consumer can therefore always tell how
 old the view is.
 
 **The gate builds the object and never runs it.** `dashboard-dryrun` constructs the Vizro
@@ -116,7 +115,6 @@ only. See the DW ledger section below.
 
 ### References
 
-- [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md#Story-D2]
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#§9-Story-D2]
 - [Architecture: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md]
 
@@ -161,7 +159,7 @@ only. See the DW ledger section below.
 
 ### Agent Model Used
 
-In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-dev-story` story-file run.
+In-session BMAD agent loop (draft → 2× adversarial review → 1× independent fresh-eyes review → real-gate verify), not a `bmad-agent-dev` story-file run.
 
 ### Completion Notes List
 
@@ -179,7 +177,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - are honest BSL-wired SHELLS (empty typed frame, never fabricated rows) flagged
   - DW-D2.
   - - dashboard/factory_status.py -- reads the live BMAD artifact state
-  - (sprint-status.yaml + epics/spec frontmatter) and renders ONE deterministic
+  - (tickets.toml + epics/spec frontmatter) and renders ONE deterministic
   - semantic table carrying an INJECTED build timestamp (AD-17; never
   - datetime.now() at import, so the gate is deterministic). Missing/malformed
   - artifacts degrade to a typed-empty frame, never crash the build.
@@ -188,14 +186,14 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - - dashboard-dryrun gate (tests/dashboard): the dashboard builds offline, each
   - page has a stable id+title (deterministic layout, NFR-8 agent-legibility),
   - loaders are proven BSL-driven vs an independent BSL query, factory-status
-  - reads the real sprint-status.yaml + carries its AD-17 stamp.
+  - reads the real tickets.toml + carries its AD-17 stamp.
   - - AD-1/AD-6 import-ban: only the dashboard/ subpackage imports vizro (AST guard
   - extended in tests/catalog/test_no_inline_io.py, beside the D1 BSL ban).
   - Scope: the FULL 28-page inventory + detailed page designs are CIS-two-spine
   - deferred (DESIGN.md + EXPERIENCE.md not yet produced); the DEV-AUTO visual
   - verification of the rendered UI is deferred (headless). Recorded in
   - deferred-work.md DW-D2-1/-2/-3.
-  - Reviewer-A + Reviewer-B fixes applied (S1: missing epics.md contributes zero rows, no fabricated "None" status; S2: a present-but-untyped Parquet degrades to the declared-column empty frame instead of raising). 550 passed (+19 new).
+  - Reviewer-A + Reviewer-B fixes applied (S1: missing tickets.toml contributes zero rows, no fabricated "None" status; S2: a present-but-untyped Parquet degrades to the declared-column empty frame instead of raising). 550 passed (+19 new).
 
 ## Review Triage Log
 
@@ -249,7 +247,7 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 - frontmatter `status` `shipped` → `done` (ledger row `5-2-build-the-vizro-dashboard-port-the-28-clis-to-pages: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.2)
+## Criteria (Story 5.2)
 
 - **Delivered 2026-07-18 — PR #87.** Full record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-d-semantic-layer-dashboards/tickets/story-build-the-vizro-dashboard-port-the-28-clis-to-pa-plan.md`.
 
@@ -262,7 +260,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 **Given** the D1 BSL models and the CIS two-spine design specs
 **When** the Vizro app is built
 **Then** a Vizro dashboard serves the core KPIs currently locked in CLIs
-**And** a "factory status" page reads the BMAD artifact state (sprint-status.yaml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
+**And** a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 **And** the live-confirmed consumer CLIs are answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — 8 dashboard pages + factory-status ship in v1; the full 28-CLI inventory port is deferred (`DW-D2-1`) *(corrected 2026-08-02, matching the PRD's 2026-08-01 ATLAS-CAP-8 correction, AUD-ATLAS-041 — this line previously claimed the bar covered all 28)*
 **And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
 **And** pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).

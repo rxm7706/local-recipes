@@ -13,8 +13,8 @@ surface:
   - src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py
   - src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py
   - src/platform/tests/test_warden_fleet_clone_boundary.py
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-sample-s-accepted-warden-findings-are-fixed/tickets/story-the-fleet-clone-and-solver-run-inside-a-stated-t-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -64,7 +64,7 @@ Ledger key: `35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary`
 - **Major, the solver still ran a build backend the manifest chose.** `--no-install` stopped sdist builds, but a `[package]` section, the `pixi-build` preview or a conda source dependency made pixi fetch and start a pixi-build backend during the lock. Fixed: `engines.pixi_build_refusal` refuses each shape before any pixi process starts (`PixiSourceBuildRefusedError`, recorded as a failed outcome with its reason), with a test per shape and five plain manifests that still lock. The fleet's dry-run scan never solves, so such a proposal still queues; its approve records `failed` and opens no PR.
 - **Major, AC1 against the code.** The clone received the whole environment. Fixed: the clone runs on an allowlist (PATH, HOME, USER, LOGNAME, LANG, TMPDIR, SSH_AUTH_SOCK, DBUS_SESSION_BUS_ADDRESS for gh's keyring, proxy and CA-bundle variables, the `LC_`, `XDG_`, `GH_`, `GIT_` prefixes and the four token variables); a test asserts a secret-shaped variable is absent and a token present. WARDEN-CAP-29 is amended again to state both.
 
-## Criteria from v6 epics.md (Story 35.1)
+## Criteria (Story 35.1)
 
 As an agent or operator relying on this station's contract,
 I want EGM sample finding(s) S56, S58 fixed,
@@ -73,7 +73,6 @@ So that the text and the code say what is true.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-29 (amended 2026-11-28); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/fleet.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py`, `src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py`, `src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py`, `src/platform/tests/test_warden_fleet_clone_boundary.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/contract.md`
-**Spec:** `planning-artifacts/specs/spec-35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary.md`
 **Given** warden clones other repositories with the whole environment and no hook, submodule or LFS limit, runs a solver on their manifests with every credential inherited, and measures one expiry setting as two unnamed clocks
 **When** the clone runs with hooks, submodules and LFS off and a credential only where git needs it, the solver runs with credentials scrubbed, and WARDEN-CAP-29 and `contract.md` name the boundary and both clocks
 **Then** offline tests fail when a clone or solver gets the full environment or a clone runs hooks

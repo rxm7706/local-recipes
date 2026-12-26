@@ -15,7 +15,6 @@ surface:
   - 'src/shared/packages/django-warden/src/django_warden_fabric/views.py'
   - 'src/platform/tests/test_warden_portal_upload_gate.py'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/dreams/pyforge-warden.md
 warnings: []
 deferred: []
@@ -77,7 +76,7 @@ Ledger key: `28-1-the-upload-and-the-job-views-answer-only-to-the-warden-role`.
 - 2026-11-24: minted from the station Dream's 2026-11-24 entry and the operator's rulings of the same date; implemented the same day and left `in-review`: implementation and review do not share a session.
 - 2026-11-24: closed. PR #2383 merged as b5019058e3 (`Merge pyforge-doctor/61-1 into main`) after its 43 CI checks passed and the full local `pr-preflight` exited 0; independent reviewers read the diff against this spec before the merge and their findings were applied.
 
-## Criteria from v6 epics.md (Story 28.1)
+## Criteria (Story 28.1)
 
 As the operator who runs the compliance web face for people who hold the warden role,
 I want the upload, the job status and the job report to refuse a caller without that role,
@@ -86,7 +85,6 @@ So that nobody without it can store a file, enqueue a scan or read a report.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-16 (realized, no text change); canopy:AD-15 (the switcher is not the gate); no warden FR
 **Flag:** `flag-exempt: detector-or-gate` (an access check is a gate; a gated gate is a silent green (roster list))
 **Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/views.py`, `src/platform/tests/test_warden_portal_upload_gate.py`
-**Spec:** `planning-artifacts/specs/spec-28-1-the-upload-and-the-job-views-answer-only-to-the-warden-role.md`
 **Given** `upload_manifest`, `job_status` and `job_report` carry no `require_station_role("warden")`, the upload is `csrf_exempt`, and no size is checked
 **When** the three views carry the role check, the upload drops its CSRF exemption, and a file over `COMPLIANCE_FACE_MAX_UPLOAD_BYTES` (default 20 MiB) is refused
 **Then** a caller with no token or another station's role gets 403 from all three and nothing is stored or enqueued, a warden-role upload returns 202 with its job id, and an oversized file gets 413 and never reaches the blob root (a body over the limit by more than the multipart allowance is refused before it is read)

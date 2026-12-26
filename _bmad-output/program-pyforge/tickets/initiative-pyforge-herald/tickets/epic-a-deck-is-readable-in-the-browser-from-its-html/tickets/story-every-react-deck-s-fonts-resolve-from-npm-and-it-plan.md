@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-a-deck-is-readable-in-the-browser-from-its-html/tickets/story-a-deck-s-html-twins-are-self-contained-and-publi-plan.md
   - presentations/pyforge-atlas/package.json
   - presentations/pyforge-atlas/src/main.jsx
@@ -107,7 +106,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-herald` HERALD-CAP-55 (FR-10.3; D5): a deck's HTML twins are self-contained and
   published. Story 30.1 vendored the 14 React decks' fonts and built the twin publisher; Story 30.2 shows a twin in
   the portal. This story fixes the dependency 30.1 declared and the locks it left behind. It mints no CAP and changes
-  no `SPEC.md`.
+  no the initiative ticket.
 - **Governance.** `scripts/.spec-surface-baseline.json` names `spec-pyforge-herald` and `spec-modernist-identity` as
   the governors of `presentations/*/package.json`, `package-lock.json`, `src/main.jsx` and `src/index.css`, and
   `spec-pyforge-herald` as the governor of the herald package's `tests/meta/`.
@@ -173,7 +172,7 @@ portal.
 - Never track `node_modules/`, `dist/`, a shim or a font binary.
 - Never hand-edit a `package-lock.json`; npm writes it.
 - Never change a deck's slides, fragments, weights, `index.html` or `vite.config.js`, or agentic-sdlc's sources.
-- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish`, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never touch `pixi.toml`, `pixi.lock`, the prover, the scan, `deck_publish`, a the initiative ticket or `sprint-status-ledger.yaml`.
 
 **Residual risk:**
 - The lock test proves the lock resolves the manifest, not that the registry still serves every entry; `npm ci` in
@@ -202,7 +201,7 @@ portal.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-herald` HERALD-CAP-55 (FR-10.3; D5), realized by Stories 30.1 and 30.2. No CAP is
-  minted, and no `SPEC.md` text changes.
+  minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-14 (archivo-expanded) entry.
 - Epic: Epic 30. It is `done`, and the operator's rule of 2026-10-04 puts a fix-forward story under the epic it belongs
   to, never a new one; `epic-30` re-opens `done → in-progress` with this not-done story (doctor Story 41.5's reopen
@@ -276,7 +275,7 @@ here. Verdict: accepted; status moved to done at landing, ledger row promoted by
   `846d8383f5`. `type: fix`, no flag, no CAP. Bound to `spec-pyforge-herald` HERALD-CAP-55 through Story 30.1. The chain and
   the code land in one change; review runs separately (AGENTS.md guideline 8).
 
-## Criteria from v6 epics.md (Story 30.3)
+## Criteria (Story 30.3)
 
 As an operator publishing decks for readers inside the airgap,
 I want every React deck to install from its lock and build from the registry alone, with Archivo Expanded served from a package npm publishes,
@@ -285,13 +284,12 @@ So that `herald deck pull` can prove a deck again and a bundle carries every fac
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-55 (FR-10.3; Story 30.1, `697c985d25`); AD-22; AD-4 (`dist/`, `node_modules/` and every font binary stay untracked) • Dream 2026-10-14 (archivo-expanded)
 **Flag:** none (a fix, spec-feature-flag-governance Q1; Story 30.1 vendored the deck sources' fonts outside `pyforge.herald.deck_viewer`, which gates only twin publishing)
 **Surface:** `presentations/<deck>/package.json`, `package-lock.json`, `src/main.jsx` and `src/index.css` for the 13 Archivo decks (deckcraft, presenton-pixi-image, pyforge-atlas, pyforge-doctor, pyforge-genesis, pyforge-herald, pyforge-marshal, pyforge-mason, pyforge-scribe, pyforge-steward, pyforge-warden, unity-data-stack, wasm-analytics-stack) and `presentations/agentic-sdlc/package-lock.json`; `src/shared/packages/pyforge-herald/tests/meta/test_deck_lockfiles_current.py` (new); `docs/how-to/presentation-deck.md` and `.claude/skills/pyforge-herald/active/SKILL.md` only where either names the phantom package (neither does at `846d8383f5`); the memlogs of every Spec `spec-surface-check` names, and `scripts/.spec-surface-baseline.json`.
-**Spec:** `planning-artifacts/specs/spec-30-3-every-react-deck-s-fonts-resolve-from-npm-and-its-lock-installs.md`
 **Given** `846d8383f5`. Thirteen decks declare `@fontsource/archivo-expanded`, which the registry does not hold (`npm view` and `npm install` answer E404), and none of the 14 `package-lock.json` files carries a `@fontsource` entry, so `npm ci` exits 1 in every deck (E404 in the 13, EUSAGE out-of-sync in agentic-sdlc) and a build in a `node_modules` that predates Story 30.1 fails with `Rollup failed to resolve import "@fontsource/archivo/400.css"`; `NpmLocalProver` cannot pass and no deck records a bridge etag
 **When** each Archivo deck depends on `@fontsource-variable/archivo` in place of the phantom package, drops the three `archivo-expanded` imports, declares `'Archivo Expanded'` once in `src/index.css` as the variable face at `font-stretch: 125%` (the declaration `docsite/assets/fonts/fonts.css` carries), and every lock is regenerated from the registry with no local shim
 **Then** `npm ci --no-audit --no-fund` and `npm run build` exit 0 in all 14 decks; a built bundle carries `archivo-latin-wdth-normal-*.woff2` and a `@font-face` for `Archivo Expanded` with `font-stretch:125%`, and `pyforge.herald.twins.scan_tree` finds no other origin in it; no `package.json` line other than the one dependency moves, and no deck's content, weights or `index.html` change
 **And** `tests/meta/test_deck_lockfiles_current.py` reads every `presentations/*/package.json` against its lock offline: a declared dependency with no `node_modules/<name>` lock entry, or a lock root that disagrees with the manifest, fails that deck's case (14/14 fail on `846d8383f5`'s locks and pass after); `pyforge-herald-test` is green, every Spec `spec-surface-check` names is reconciled and stamped scoped, and `dist/`, `node_modules/` and every font binary stay untracked
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-40` (FR-10.3). Restored on the evidence of `archive-v6/epics.md` line 1406, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-55 (FR-10.3; Story 30.1, `697c985d25`); AD-22; AD-4 (`dist/`, `node_modules/` and every font binary stay untracked) • Dream 2026-10-14 (archivo-expanded)
+The entry covers `HERALD-REQ-40` (FR-10.3).

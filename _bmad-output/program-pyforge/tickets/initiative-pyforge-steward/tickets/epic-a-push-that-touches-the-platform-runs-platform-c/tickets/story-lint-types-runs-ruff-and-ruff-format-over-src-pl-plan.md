@@ -13,7 +13,7 @@ surface:
   - pixi.toml
   - src/shared/packages/pyforge-steward/tests/**
   - AGENTS.md
-  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-push-that-touches-the-platform-runs-platform-c/tickets/story-lint-types-runs-ruff-and-ruff-format-over-src-pl-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -69,7 +69,7 @@ Ledger key: `153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform`. Type
 - 2026-11-29: implemented. The ruff legs run Platform CI's own `ruff check .` / `ruff format --check .` inside `src/platform` (`run_platform`); a `src/platform/pyproject.toml` with no `[tool.ruff]` is a could-not-run. The steward environment carries no ruff, so the three tests that run it skip there, naming it, and `steward-share-tree-test` (a lint-types job step and preflight lane, Guild environment, a skip fails) runs them by node id; `oracle-map.md`'s STEWRD-CAP-153 row names the new module.
 - 2026-11-29: done. An independent adversarial review read the branch's diff against the Spec (one blocker, four majors, four minors); the fixes landed, a verify pass by the same reviewer confirmed each, and the minors not fixed here are DW-steward-153-2-1 to -3. The full `pr-preflight` runs before the push.
 
-## Criteria from v6 epics.md (Story 153.1)
+## Criteria (Story 153.1)
 
 As an agent pushing a change under `src/platform/`,
 I want the lint and format slip Platform CI would catch to red my push in seconds,
@@ -78,7 +78,6 @@ So that a green local run never hides a red Platform CI ruff step.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-153 (amended 2026-11-29); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `scripts/lint_types.py`, `.github/workflows/lint-types.yml` (its `paths:` gains `src/platform/**`), `pixi.toml` (the `lint-types`, `ruff` and `ruff-format` descriptions), the steward tests of `lint_types.py`, `AGENTS.md` (the `lint-types` sentence), `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` if it pins the workflow's paths
-**Spec:** `planning-artifacts/specs/spec-153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform.md`
 **Given** `lint-types` runs ruff and ruff format over the ten `pyforge-*` packages, the nine `django-*` portals and `_bmad/scripts`, and leaves `src/platform` to Platform CI
 **When** its ruff and ruff-format legs also run over `src/platform`, read with `src/platform/pyproject.toml`'s own `[tool.ruff]`, and the lint-types workflow fires on `src/platform/**`
 **Then** a line in `src/platform/` longer than 88 columns, or a file ruff format would rewrite, makes `pixi run -e pyforge-guild lint-types` exit non-zero, naming the file

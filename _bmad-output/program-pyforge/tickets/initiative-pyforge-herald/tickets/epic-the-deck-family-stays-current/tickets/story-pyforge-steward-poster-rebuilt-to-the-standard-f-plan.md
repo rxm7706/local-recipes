@@ -56,8 +56,6 @@ ledger with the Design etag `PENDING-PUSH`.
 **Never:**
 - Never edit the Spec folder, `pixi.toml`, `docs/`, `scripts/`, the sprint ledgers or
   `scripts/.spec-surface-baseline.json` (operator reconciles).
-- Never run `scripts/bmad-switch`; never restrict size at authoring time; never invent a fact
-  row; never merge the PR.
 
 ## I/O & Edge-Case Matrix
 
@@ -73,10 +71,6 @@ ledger with the Design etag `PENDING-PUSH`.
 
 ## Tasks & Acceptance
 
-**Execution:** hand-authored 2026-09-13 in worktree `lr-wa-steward` on branch
-`herald/20-9-pyforge-steward-poster` from `origin/main` `fbefe6eea6` (Wave A, one of four
-parallel worktree agents; physical paths, no `bmad-switch`; repo scripts run with the main
-checkout's interpreters from the worktree root).
 
 **Acceptance Criteria:** poster meets every floor in `infographic-standard.md`; `--check`
 reports `0 unmarked, 0 mismatch`; full-page PNG reviewed with no clipped/overlapping/blank
@@ -125,7 +119,7 @@ PostgreSQL, Redis, MCP SDK, Liquibase), test counts (`--with-tests` not run), an
 `.herald/deck-qa/pyforge-steward/standalone.png` plus ten tiles reviewed; tag balance verified
 with `html.parser` (no errors, nothing unclosed); `spec-surface` verdict recorded in the PR body.
 
-## Criteria from v6 epics.md (Story 20.9)
+## Criteria (Story 20.9)
 
 **Type:** feature • **Effort:** M • **Deps:** S-20.1, S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-3, CAP-4 • Wave A
 **Surface:** `presentations/pyforge-steward/project/PyForge Steward Infographic standalone.html`, `presentations/pyforge-steward/facts.yaml`, `presentations/pyforge-steward/README.md` • Design project `573d6554-0095-4126-b13f-cd537279ff8a`

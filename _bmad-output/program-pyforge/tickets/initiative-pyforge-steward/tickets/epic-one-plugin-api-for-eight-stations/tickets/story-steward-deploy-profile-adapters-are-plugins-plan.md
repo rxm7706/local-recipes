@@ -26,7 +26,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Consume `pyforge.core.hooks` (`HookSpec`, `HookPlugin`, `PluginRegistry`, `publish_verdict`, `SecondVerdictError`, `ENTRY_POINT_GROUP`). Canonical group is `pyforge.core.hooks` only. Golden Path Pixi task remains `pyforge-steward-test` (do not rename). Write this spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` — never `scripts/bmad-switch`. Tachyon is a production LLM adapter plugin (`required_in_ci=False`).
+**Always:** Consume `pyforge.core.hooks` (`HookSpec`, `HookPlugin`, `PluginRegistry`, `publish_verdict`, `SecondVerdictError`, `ENTRY_POINT_GROUP`). Canonical group is `pyforge.core.hooks` only. Golden Path Pixi task remains `pyforge-steward-test` (do not rename). Tachyon is a production LLM adapter plugin (`required_in_ci=False`).
 
 **Block If:** S-32.1 symbols (`HookSpec`, `PluginRegistry`, `SecondVerdictError`, `publish_verdict`) are missing from installed `pyforge.core.hooks`.
 
@@ -120,7 +120,7 @@ Verification:
 
 Residual: `run_golden_path` is in-process register, not wheel entry-point load. Real vendor backends remain injectable stubs. Estate `DW-OM-2026-08-24` left open.
 
-## Criteria from v6 epics.md (Story 32.2)
+## Criteria (Story 32.2)
 
 As a platform operator,
 I want Harness, Splunk, StorageGRID, EPLX GHA, Tachyon, and Jira as deploy-profile plugins,
@@ -132,6 +132,6 @@ So that swapping a vendor does not fork the Golden Path.
 **And** Tachyon remains a production LLM **adapter** plugin — local/CI must not require it
 **And** none of these plugins publishes a PR quality-gate verdict
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-18`. Restored on the evidence of `archive-v6/epics.md` line 2248, the archived Story 32.2's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-18 / canopy:FR-45 • canopy:AD-21
+The entry covers `UNIFY-CAP-18`.

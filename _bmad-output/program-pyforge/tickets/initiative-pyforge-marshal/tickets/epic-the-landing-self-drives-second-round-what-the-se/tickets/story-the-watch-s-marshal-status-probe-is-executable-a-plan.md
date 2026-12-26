@@ -48,7 +48,7 @@ declared_low_risk: false
 Parent Spec capability: `spec-pyforge-marshal MARSHL-CAP-257`.
 Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py` (`_default_ports.marshal_home`, the new `_MARSHAL_STATUS_MODULE` constant), `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py` (argv assertions read the constant; new `test_marshal_status_module_is_executable_by_this_interpreter`).
 Ledger key: `51-10-the-watch-s-marshal-status-probe-is-executable-and-proven-against-the-real-interpreter`.
-Minted 2026-09-20 from `epics.md`; hand-driven in the mint's own PR (operator ruling 2026-09-20 00:40Z).
+Minted 2026-09-20 from `tickets.toml`; hand-driven in the mint's own PR (operator ruling 2026-09-20 00:40Z).
 
 ## Verification
 
@@ -77,7 +77,7 @@ Minted 2026-09-20 from `epics.md`; hand-driven in the mint's own PR (operator ru
 **Residual risks:** none from this change; the `finished`/`stopped` state shown for a run that halted with an uncommitted blocked spec is Story 51.11's (MARSHL-CAP-258).
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 51.10)
+## Criteria (Story 51.10)
 
 As a fleet operator asking `marshal watch --fleet` what is running,
 I want the probe that reads each station's marshal home to invoke a module this interpreter can actually execute, proven by a test that runs it,

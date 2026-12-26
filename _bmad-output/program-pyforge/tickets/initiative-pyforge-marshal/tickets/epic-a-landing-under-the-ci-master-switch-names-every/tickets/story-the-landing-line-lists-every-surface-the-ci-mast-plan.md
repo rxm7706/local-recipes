@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-landing-says-which-ci-gates-were-paused-when-i/tickets/story-a-landing-records-which-ci-surfaces-were-paused-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-steward-ci-status-reports-the-master-switch-and-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py
@@ -97,7 +96,7 @@ row).
 
 - **`spec-pyforge-marshal` MARSHL-CAP-292** (FR-239; Story 100.1, done): a dispatch landing records which CI surfaces were
   paused when it merged. This story makes the record complete under the master switch, as the Spec's open question
-  and the memlog's 2026-10-14 decision foresaw. It mints no CAP and changes no `SPEC.md` text.
+  and the memlog's 2026-10-14 decision foresaw. It mints no CAP and changes no the initiative ticket text.
 - **`pyforge-steward:STEWRD-CAP-166`** (steward Story 99.3, with Story 103.1's master row and `paused_by_master`): the
   envelope this reads. Always cite it qualified; marshal has its own MARSHL-CAP-166.
 - **AD-4:** the rule is a pure function in `core/`. **AD-8:** an unread envelope is still `unknown`, never `[]`.
@@ -197,7 +196,7 @@ row).
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-292 (FR-239), shipped by Story 100.1. No CAP is minted, and no
-  `SPEC.md` text changes. Reads `pyforge-steward:STEWRD-CAP-166` as steward Story 103.1 extends it.
+  the initiative ticket text changes. Reads `pyforge-steward:STEWRD-CAP-166` as steward Story 103.1 extends it.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-14 (the master switch's surfaces at merge)
   entry.
 - Epic: Epic 101 (new), minted with this story, because Epic 100 is `done`. `epic-101` and `epic-101-retrospective`
@@ -407,7 +406,7 @@ rows, the record test and the AC6 scan).
   `pixi run --frozen -e pyforge-guild python scripts/spec_surface_reconcile.py`: exit 0; `spec-surface-check`, last:
   exit 0.
 
-## Criteria from v6 epics.md (Story 101.1)
+## Criteria (Story 101.1)
 
 As the operator who reads `CI paused at merge: master:PAUSE_ALL_CI` on a landing and cannot tell which gates the master stopped,
 I want the landing record and its PR-body line to name every surface the master paused, read from steward's `paused_by_master`,
@@ -416,13 +415,12 @@ So that a landing made under the master shows each skipped gate, as one made und
 **Type:** fix • **Effort:** S • **Deps:** — (cross-station gate: steward `103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses`; minted `blocked`, the operator flips it once 103.1 is `done` on `main`) • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-292 (FR-239; Story 100.1, done); reads pyforge-steward:STEWRD-CAP-166 (steward Story 103.1's `paused_by_master`); AD-4, AD-8, AD-71 • Dream 2026-10-14 (the master switch's surfaces at merge) • operator ask 2026-10-14 "chain it here"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the steward read stays behind Story 100.1's `pyforge.marshal.landing_ci_pauses`)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/landing_ci_pauses.py` (`row_counts_as_paused_at_merge`); `src/shared/packages/pyforge-marshal/tests/unit/test_landing_ci_pauses.py`
-**Spec:** `planning-artifacts/specs/spec-101-1-the-landing-line-lists-every-surface-the-ci-master-switch-pauses.md`
 **Given** `22e5c19c28`, where `row_counts_as_paused_at_merge` (`core/landing_ci_pauses.py:28`) reads only a row's `id`, `declared_state` and `live_switch_value`, and steward Story 103.1 (merged `a6cf663539`) adds a `master:PAUSE_ALL_CI` row and a boolean `paused_by_master` on every row: true, while the master is on, for each surface whose jobs read it, the seven opt-in surfaces among them
 **When** a dispatch landing reads `pyforge steward ci status --json` while `PAUSE_ALL_CI` is `true`
 **Then** `ci_pauses_at_merge.surfaces` and the `CI paused at merge:` line name `master:PAUSE_ALL_CI` and every row whose `paused_by_master` is the JSON boolean `true`, except a row declared `opt-in-off` whose own switch is not `true`; every row Story 100.1's rule lists stays listed, sorted and once; an envelope with no `paused_by_master` gives exactly 100.1's list
 **And** each of these fails a named test (mutation): ignoring `paused_by_master`, listing an opt-in that is off, accepting the string `"true"` for the field, dropping an opt-in that is on; a marshal test fed steward's checked-in `ci_status_master_on.json` lists the master and every gated `paused` row; Story 100.1's tests pass unedited
 **Status:** done (landed 2026-10-17; steward 103.1 landed on `main` 2026-10-14, `a6cf663539`, PR #2223; flipped from `blocked` on the operator's 2026-10-15 approval "yes")
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-239` (FR-239). Restored: `MARSHL-REQ-239` from `archive-v6/epics.md` line 10224 (Story 101.1's `**FR/AD:**` line: `FR-239`).
+The entry covers `MARSHL-REQ-239` (FR-239).

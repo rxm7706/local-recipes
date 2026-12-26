@@ -38,9 +38,6 @@ include = [
 exclude = [
   "tests/**",
   "**/tests/**",
-  "archive/**",
-  "**/archive/**",
-  "**/archive-v6/**",
   "_bmad-output/**",
   "docs/**",
   "**/CHANGELOG.md",
@@ -95,14 +92,12 @@ path = ".agents/skills/bmad-loop-resolve/SKILL.md"
 touch = "inert"
 handling = "inert"
 entry = "bmad-loop-resolve skill"
-evidence = ".agents/skills/bmad-loop-resolve/SKILL.md:36 -- agent prose: JSON example spec_file (v6 top-level path) and :196 saved-patch folder; no code opens it"
 
 [[reader]]
 path = ".agents/skills/bmad-tea-test-design/steps-c/step-01-detect-mode.md"
 touch = "reads"
 handling = "degrades"
-entry = "bmad-testarch-test-design skill"
-evidence = ".agents/skills/bmad-tea-test-design/steps-c/step-01-detect-mode.md:75 -- agent prose: reads the v6 story-status feed under {output_folder}/implementation-artifacts only on v6; a missing file means System-Level Mode"
+entry = "bmad-tea-test-design skill"
 
 [[reader]]
 path = ".agents/skills/conda-forge-expert/SKILL.md"
@@ -123,7 +118,6 @@ path = ".agents/skills/multi-repo-git-ops/SKILL.md"
 touch = "reads"
 handling = "degrades"
 entry = "multi-repo-git-ops skill"
-evidence = ".agents/skills/multi-repo-git-ops/SKILL.md:41 -- agent prose: BMAD detected only if v6 top-level _bmad-output/implementation-artifacts/ exists; absent means non-BMAD (5 hits, all v6 path)"
 
 [[reader]]
 path = ".agents/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md"
@@ -207,7 +201,6 @@ path = ".marshal/seed-state.yml"
 touch = "inert"
 handling = "inert"
 entry = "marshal seed state"
-evidence = ".marshal/seed-state.yml:73 -- skips list names the v6 top-level _bmad-output/implementation-artifacts link; data only"
 
 [[reader]]
 path = "_bmad/config.toml"
@@ -311,7 +304,6 @@ evidence = "scripts/normalize_deferred_ledgers.py:21 -- docstring only; works on
 path = "scripts/promote_sprint_status.py"
 touch = "both"
 handling = "repaired"
-story = "marshal 139.6 (its deferral: the v6 script and its sprint-ledger-sync task retire as one unit once each caller has moved off them)"
 entry = "sprint-ledger-sync (also --feed-only via marshal refresh)"
 evidence = "scripts/promote_sprint_status.py:687 -- with every Tier-3 feed missing, as on a fresh clone, it prints NOTHING promoted and returns 1; a missing feed is skipped one by one (:586) and --feed-only makes the folder (:478)"
 
@@ -348,7 +340,6 @@ path = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf
 touch = "inert"
 handling = "inert"
 entry = "doctor source docs-shelf-occupancy"
-evidence = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py:74 -- comment about retired v6 switch links; no path opened"
 
 [[reader]]
 path = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py"
@@ -369,7 +360,6 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py"
 touch = "writes"
 handling = "creates"
 entry = "marshal adapters smoke"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1914 -- fs.ensure_dir(impl_dir) builds <throwaway home>/_bmad-output/implementation-artifacts (v6 shape); ensure_dir is mkdir(parents=True)"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/benchmark.py"
@@ -411,7 +401,6 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py"
 touch = "both"
 handling = "degrades"
 entry = "marshal init | homes | preflight | teardown"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:1711 -- preflight drift read: HarnessError on an absent v6 story-status feed -> empty (:1711), and dormant while LOOP_HOMES_PARKED (:1704); init creates folder (ensure_dir :838), abandonment journal mkdirs (:2290); homes states are facts, not errors"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py"
@@ -431,9 +420,7 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.p
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py"
 touch = "both"
 handling = "repaired"
-story = "marshal 139.7 (spin, attach and resume are parked and refuse before this read; the proof of factory spin in one home that ends the park re-judges it)"
-entry = "marshal factory spin | resume"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1862 -- a loop home without its Tier-3 backlink is an MRS-SPIN-002 error naming the path (resume :2585); dormant while core/status.py:701 parks the homes"
+story = "marshal 139.7 (spin, attach and resume are parked and refuse before this read"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py"
@@ -552,7 +539,7 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py"
 touch = "reads"
 handling = "degrades"
 entry = "marshal init (verify_scope)"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py:79 -- reads the v6 top-level link _bmad-output/implementation-artifacts, not the Tier-3 folder; absent/non-symlink -> UNRECOGNIZED token, which init allows for partial homes"
+evidence = "not the Tier-3 folder; absent/non-symlink -> UNRECOGNIZED token, which init allows for partial homes"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/fs.py"
@@ -600,7 +587,6 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templat
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py"
 touch = "both"
 handling = "degrades"
-entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory spin)"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir spin made"
 
 [[reader]]
@@ -632,8 +618,6 @@ entry = "python scripts/bmad_v7_cutover.py copy | verify | restore (the cutover 
 evidence = "scripts/bmad_v7_cutover.py:226 -- scan_folder returns None for an absent Tier-3 folder, which copy records as absent and verify compares as absent; restore makes the folder's parent before it writes (:480) and writes nothing for a folder the copy recorded as absent"
 
 [[reader]]
-path = "scripts/v6_planning_path_baseline.toml"
 touch = "inert"
 handling = "inert"
-entry = "read by scripts/v6_planning_path_check.py (pixi task v6-planning-path-check)"
-evidence = "scripts/v6_planning_path_baseline.toml -- a baseline entry's written reason names a Tier-3 path in prose; the guard reads the file as data and opens nothing under Tier 3"
+entry = "read by scripts/canonical_names_check.py (pixi task canonical-names-check)"

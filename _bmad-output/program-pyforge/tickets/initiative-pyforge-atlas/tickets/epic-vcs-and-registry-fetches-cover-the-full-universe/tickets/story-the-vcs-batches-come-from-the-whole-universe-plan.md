@@ -19,7 +19,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-vcs-and-registry-fetches-cover-the-full-universe/tickets/story-one-opt-in-switch-and-github-authenticates-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-vulnerability-stores-refresh-themselves-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/vcs_health/vcs_refresh_identifiers.py
   - .claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py
@@ -148,7 +147,7 @@ Type / Effort / Deps: feature / M / Story 34.3 (node_attrs), Story 34.7 (the abo
 
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-65 (FR-73), a feature.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its own data).
-- Epic 35 / Story 35.2 in `planning-artifacts/epics.md`.
+- Epic 35 / Story 35.2 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -180,7 +179,7 @@ Type / Effort / Deps: feature / M / Story 34.3 (node_attrs), Story 34.7 (the abo
 - 2026-10-18: written with the implementation (branch `atlas-35-2-universe-batches`, cut from `main` at `9b35deafc0`
   and stacked on Stories 35.1 and 34.7, which were in review).
 
-## Criteria from v6 epics.md (Story 35.2)
+## Criteria (Story 35.2)
 
 As the VCS-health pipeline,
 I want the GitHub, GitLab, Codeberg and registry batches built from the actionable conda-forge universe,
@@ -194,6 +193,6 @@ So that the fetches cover what legacy Phases K, L and N cover.
 **Then** the batches come from package enumeration joined with node_attrs' repo, dev and homepage URLs and registry names, upstream (K) separate from feedstock (E.5, N), and a population test proves identity no longer drives them
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-73` (FR-73). Restored on the evidence of `archive-v6/epics.md` line 2696: spec-pyforge-atlas CAP-65 (FR-73).
+The entry covers `ATLAS-REQ-73` (FR-73).

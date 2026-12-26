@@ -1,10 +1,10 @@
 # Design Thinking Session: pyforge-atlas — 19-Page Vizro Spine
 
 **Date:** 2026-08-28
-**Facilitator:** Maya (Design Thinking Maestro, CIS `bmad-cis-agent-design-thinking-coach`), workflow `bmad-cis-design-thinking`
+**Facilitator:** Maya (Design Thinking Maestro, CIS `bmad-creative-agent-director`), workflow `bmad-creative-agent-director`
 **Design Challenge:** Design the information architecture and UX for the 19 Vizro dashboard pages not yet in `dashboard/app.py::PAGE_INVENTORY`, so Story 20.5 has a technical + behavioral target to port against.
 
-**Mode:** autonomous-headless (no live human collaborator — this is a planning-story dispatch). Grounded in a prior divergent-ideation pass run by Carson (`bmad-cis-agent-brainstorming-coach` → its own menu dispatches to `bmad-brainstorming`) on 2026-08-28, recorded at `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/` — loaded here as EMPATHIZE/IDEATE input, not as a substitute for this workflow's own DEFINE/PROTOTYPE/TEST steps.
+**Mode:** autonomous-headless (no live human collaborator — this is a planning-story dispatch). Grounded in a prior divergent-ideation pass run by Carson (`bmad-creative-agent-director` → its own menu dispatches to `bmad-brainstorming`) on 2026-08-28, recorded at `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/` — loaded here as EMPATHIZE/IDEATE input, not as a substitute for this workflow's own DEFINE/PROTOTYPE/TEST steps.
 
 ---
 
@@ -131,7 +131,7 @@ Converged to 3 structural concepts that govern all 19 pages (rather than 2-3 ind
 
 ### Prototype Approach
 
-The "prototype" for a 19-page information-architecture spine is a full technical + behavioral page-by-page specification — low-fidelity in the sense that no pixel-level mockup or code exists, but complete in the sense that every page names its `PageDef` shape, its BSL model, its layout, and its persona/journey/edge cases, so Story 20.5 has nothing left to invent. This is captured in full in the companion documents `DESIGN.md` (technical/visual: BSL model, source dataset, layout, key columns, `kind`) and `EXPERIENCE.md` (behavioral: persona, POV, journey, interaction, edge cases, success metric) under this same `planning-artifacts/` directory — this workflow run is their authoring source; they are not a separate improvised substitute.
+The "prototype" for a 19-page information-architecture spine is a full technical + behavioral page-by-page specification — low-fidelity in the sense that no pixel-level mockup or code exists, but complete in the sense that every page names its `PageDef` shape, its BSL model, its layout, and its persona/journey/edge cases, so Story 20.5 has nothing left to invent.
 
 ### Prototype Description
 
@@ -195,7 +195,6 @@ Simulated walkthrough findings (persona-in-character, not fabricated real-user q
 
 ### Action Items
 
-- Land the corrected `DESIGN.md` + `EXPERIENCE.md` under `planning-artifacts/`, covering all 19 pages, with this workflow run as their cited source (Story 20.4, this session).
 - Close `DW-D2-1` citing both spine files and this workflow artifact.
 - Carry the already-recorded deferred item (19-vs-21 page-mapping re-verification) forward explicitly for Story 20.5, rather than letting DW-D2-1's closure imply the mapping is beyond question.
 
@@ -207,4 +206,4 @@ Simulated walkthrough findings (persona-in-character, not fabricated real-user q
 
 ---
 
-_Generated using BMAD Creative Intelligence Suite — Design Thinking Workflow (`bmad-cis-design-thinking`, persona: Maya)._
+_Generated using BMAD Creative Intelligence Suite — Design Thinking Workflow (`bmad-creative-agent-director`, persona: Maya)._

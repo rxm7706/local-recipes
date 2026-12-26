@@ -2,8 +2,6 @@
 stepsCompleted: [1, 2, 3, 4, 5]
 inputDocuments:
   - 'docs/specs/cfe-atlas-datapipeline-kedro-migration.md (v5.5)'
-  - '_bmad-output/projects/local-recipes/planning-artifacts/research/domain-cf-atlas-domain-triad-research-2026-07-16.md (supply-side/competitive baseline — not re-plowed)'
-  - '_bmad-output/projects/local-recipes/planning-artifacts/prfaq-cfe-atlas-kedro-migration.md (premise kill-test; customers + null alternative)'
 workflowType: 'research'
 lastStep: 5
 research_type: 'market'
@@ -193,4 +191,4 @@ No public active-maintainer counts (PyPI or conda-forge); no post-2022 conda/pip
 
 ### Analysis-phase status
 
-With this MR, the analysis instrument set for the Kedro-migration spec is complete: corpus gap analysis, domain research (triad), technical research, adversarial review (27 findings), PRFAQ kill-test (CONDITIONAL PASS), and market research (this document). The spec (v5.5) needs at most a small fold from this MR (one § 15 decision-log row discharging the MR-deferral trigger + the § 12.1 candidate signal); requirements are otherwise unchanged. Next phase: Tier-2 intake (bmad-prd with the spec + PRFAQ distillate).
+With this MR, the analysis instrument set for the Kedro-migration spec is complete: corpus gap analysis, domain research (triad), technical research, adversarial review (27 findings), PRFAQ kill-test (CONDITIONAL PASS), and market research (this document). The spec (v5.5) needs at most a small fold from this MR (one § 15 decision-log row discharging the MR-deferral trigger + the § 12.1 candidate signal); requirements are otherwise unchanged. Next phase: Tier-2 intake (bmad-agent-pm with the spec + PRFAQ distillate).

@@ -150,10 +150,7 @@ silently leaves incomplete.
     `_source_spec_cited_in` (used by both `frontmatter_deferral_in_tracked` and the new
     exemption), and the fingerprint check now requires both signals, exactly mirroring the
     pattern it claims to reuse.
-  - `[low]` `[patch]` `classify_tier3_entries(t3_path)` was called twice (once per lookup dict),
-    costing ~4% on the already-tight `test_doctor_check_completes_within_the_five_second_budget`
-    (5.37-5.54s before this diff → 5.61-5.70s after, measured across 3 iterations each side).
-    Fixed: parsed once, split into both dicts from the one result.
+  - Fixed: parsed once, split into both dicts from the one result.
   - `[low]` `[defer]` The normalized-summary exemption could in principle mask two genuinely
     distinct findings that happen to share byte-identical normalized text — acknowledged as the
     same accepted tradeoff the write-side `deferred_work_promote.py` guard it mirrors already
@@ -197,10 +194,7 @@ collision-abort redesign), not something this story silently leaves incomplete.
   (position-based) path sharing the same exemption.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/specs/spec-deferred-work-visibility/SPEC.md`
   — new DOCTOR-CAP-45.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md` — new Story 8.5.
 - This spec file (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml` — ledger
-  key added (dispatcher finalize, flipped to `done` alongside this file's own `status` field).
 
 **Review findings breakdown:** 3 `patch` (2 medium, 1 low) — the fingerprint regex bound, the
 missing `source_spec` cross-check, and the redundant parse; all fixed. 1 `defer` (low) — the
@@ -241,7 +235,7 @@ Landing (git commit beyond this session's working tree, the ledger flip for key
 **Commands:**
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 8.5)
+## Criteria (Story 8.5)
 
 **Type:** bug • **Effort:** S • **Deps:** S-8.1 • **FR/AD:** FR-15 (spec-deferred-work-visibility, DOCTOR-CAP-45)
 **Surface:** `pyforge-doctor` `sources/chain.py` (`_check_project_deferred_work` and two new

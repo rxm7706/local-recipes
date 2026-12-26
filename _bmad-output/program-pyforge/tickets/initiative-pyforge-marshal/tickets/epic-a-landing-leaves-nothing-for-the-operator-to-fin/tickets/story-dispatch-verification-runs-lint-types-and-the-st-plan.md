@@ -75,7 +75,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not edit any station's `verify_commands` list.
 - Do not change the `"22"`/`"28"` globs or remove those entries.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -173,7 +173,7 @@ Status: done
 - Not run: `pr-preflight` (a `dispatch/*` branch is supervisor-gated) and the coverage floors.
 - The `[epic_surfaces]` header still says the default for an undeclared epic is `()`, stale since Story 28.14 and outside this story's comment scope.
 
-## Criteria from v6 epics.md (Story 79.2)
+## Criteria (Story 79.2)
 
 As the operator whose `main` must stay green after every landing,
 I want a dispatch whose change fails `lint-types` refused before it merges,
@@ -194,6 +194,6 @@ station-wide surface is the convention every later epic declares, and their glob
 tests cover a station with and without its own `verify_commands`, a lint-types failure refusing, and the derived command
 appearing exactly once; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-261`. Restored: `MARSHL-CAP-261` from `archive-v6/epics.md` line 8312 (Story 79.2's `**FR/AD:**` line: `CAP-261 (a bare CAP-261 in an Epic whose Requirements declare MARSHL-CAP-261)`).
+The entry covers `MARSHL-CAP-261`.

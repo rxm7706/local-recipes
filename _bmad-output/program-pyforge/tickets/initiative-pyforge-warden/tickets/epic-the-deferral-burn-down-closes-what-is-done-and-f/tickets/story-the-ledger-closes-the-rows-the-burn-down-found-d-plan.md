@@ -8,8 +8,8 @@ difficulty: 'easy'
 story: 37-1-the-ledger-closes-the-rows-the-burn-down-found-done
 spec: spec-pyforge-warden
 surface:
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
-  - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-37-1-the-ledger-closes-the-rows-the-burn-down-found-done.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-deferral-burn-down-closes-what-is-done-and-f/tickets/story-the-ledger-closes-the-rows-the-burn-down-found-d-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -39,7 +39,7 @@ Ledger key: `37-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / E
 
 **Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
 
-**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+**Never:** hand-edit the initiative ticket or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
 
 </intent-contract>
 
@@ -60,7 +60,7 @@ Ledger key: `37-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / E
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: status done. The station's rows on this story are closed.
 
-## Criteria from v6 epics.md (Story 37.1)
+## Criteria (Story 37.1)
 
 As an operator reading warden's deferred-work ledger,
 I want the rows the burn-down found already fixed, obsolete or duplicate to say so,
@@ -69,7 +69,6 @@ So that the open list is only work that is still open.
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** the CAP named on each closed row (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-37-1-the-ledger-closes-the-rows-the-burn-down-found-done.md`
 **Given** the triage's close list for warden is empty (0 rows), and one of eight closures sampled across the fleet was wrong
 **When** the empty list is confirmed against the ledger and no row is moved on the list's word
 **Then** `warden`'s deferred-work ledger gains no closure from this story, `deferred-work-check` exits 0, and a row later shown to belong on the list is named in the story spec's Spec Change Log rather than closed unseen

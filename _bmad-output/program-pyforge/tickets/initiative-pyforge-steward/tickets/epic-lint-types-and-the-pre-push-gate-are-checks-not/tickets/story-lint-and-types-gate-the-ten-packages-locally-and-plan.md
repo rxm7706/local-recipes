@@ -10,7 +10,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - .github/workflows/platform-ci.yml
   - scripts/pixi_version_registry.py
 warnings: []
@@ -81,7 +80,7 @@ Ledger status (do not edit the ledger): `done`.
 **Residual risks:** a `.py` whose only change is an import is not measured by the floor (imports carry no behaviour); the mypy baseline is a ratchet — 110 module entries to tighten as modules are touched; E501 is off in favour of `ruff format`'s 120-column code width (290 legacy long strings/comments).
 **Follow-up review recommendation:** false
 
-## Criteria from v6 epics.md (Story 66.1)
+## Criteria (Story 66.1)
 
 As a contributor to any `pyforge-*` package,
 I want `ruff`, `ruff format --check` and `mypy` to run over all ten packages from one pixi task, in CI and in `pr-preflight`,

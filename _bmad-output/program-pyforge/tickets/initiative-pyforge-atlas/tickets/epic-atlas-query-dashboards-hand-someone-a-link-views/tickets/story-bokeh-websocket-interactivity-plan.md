@@ -102,10 +102,8 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
 - 2026-08-14: `tests/views/test_widgets.py::test_get_widget_grid_websocket_renderer_is_unset`
   (a Story 14.2 test) asserted `get_widget("grid").websocket_renderer is None` — its own
   docstring said "Story 14.3 fills this in," so filling the Code Map's `widgets.py` slot
-  necessarily makes that specific assertion false. Updated the one test (renamed to
-  `test_get_widget_grid_websocket_renderer_is_now_set_by_story_14_3`) to assert the new
-  factory shape instead of leaving a permanently-failing pin. No other 14.1/14.2 test file was
-  touched — this is the sole, foretold exception to "Story 14.1/14.2's unmodified tests" in the
+  necessarily makes that specific assertion false. No other 14.1/14.2 test file was touched —
+  this is the sole, foretold exception to "Story 14.1/14.2's unmodified tests" in the
   Acceptance Criteria.
 
 - 2026-08-14: The Acceptance Criteria's LIVE_SESSION_ROUND_TRIP bullet ("pull_session()
@@ -450,7 +448,7 @@ reverted rather than kept, and the hazard itself was filed as `DW-FU-14-3-2` ins
 review-pass-1 work was lost; `final_revision` below reflects pass 1's commit plus this pass's 2
 patches.
 
-## Criteria from v6 epics.md (Story 13.3)
+## Criteria (Story 13.3)
 
 **Effort:** M • **Deps:** S-14.2 • **Status:** done
 **Given** the ASGI host chosen in this story's spec (the contract is "any ASGI host" —
@@ -459,6 +457,6 @@ explicitly NOT contingent on DW-H3/Wagtail) **When** at least one catalog view r
 session **And** swapping the host touches mounting code only, never a view definition —
 the static mode (S-14.1) survives unchanged underneath.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-CAP-45`. Restored on the evidence of `archive-v6/epics.md` line 1549: Story 13.3 heading names CAP-2 of `spec-atlas-query-dashboards` (= ATLAS-CAP-45 in `docs/foundry/capability-id-map.yaml`).
+The entry covers `ATLAS-CAP-45`.

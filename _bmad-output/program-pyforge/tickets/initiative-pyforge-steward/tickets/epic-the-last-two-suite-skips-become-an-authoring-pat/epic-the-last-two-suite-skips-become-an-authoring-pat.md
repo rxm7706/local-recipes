@@ -35,4 +35,3 @@ Minted 2026-09-13 from `docs/dreams/suite-scaffold-and-mybmad-sidecar.md`.
 
 ## Notes
 
-- Converted from v6 `## Epic 52` (ledger key `epic-52`: done).

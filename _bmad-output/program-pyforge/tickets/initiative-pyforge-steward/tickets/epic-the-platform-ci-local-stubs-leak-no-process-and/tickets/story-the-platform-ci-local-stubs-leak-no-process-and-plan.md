@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-killed-platform-ci-local-run-never-blocks-the/tickets/story-a-killed-platform-ci-local-run-never-blocks-the-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-platform-ci-local-never-runs-a-stage-on-a-stale/tickets/story-platform-ci-local-never-runs-a-stage-on-a-stale-plan.md
   - scripts/platform-ci-local.sh
@@ -129,7 +128,7 @@ Type / Effort / Deps: fix / S / none.
   from `pyforge-guild` (Story 63.6). Story 63.7 serialised its runs with a machine-wide lock and gave them a stub root
   to test against. Story 89.1 made a killed run unable to block the next, and made a timed-out wait name its holders.
   Story 96.1 synced its envs. This story fixes the leak in 63.7's stubs and the cost of 89.1's holder listing. It mints
-  no CAP and changes no `SPEC.md`.
+  no CAP and changes no the initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` and the three test files are on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`). No other Spec governs them.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. It restores intended behaviour, and a flag
@@ -255,7 +254,7 @@ it started.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-152 (no station code assumes the `local-recipes` environment at
-  runtime), realized for this script by Stories 63.6, 63.7, 89.1 and 96.1. No CAP is minted, and no `SPEC.md` text
+  runtime), realized for this script by Stories 63.6, 63.7, 89.1 and 96.1. No CAP is minted, and no the initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (platform-ci-local stub leak) entry.
 - Epic: Epic 101 (new). Epics 63, 89 and 96, which shipped the script's lock, its kill safety and its env sync under
@@ -367,7 +366,7 @@ Verification after review 1 (2026-10-14, on `156e9a6004` plus the review fixes):
   named test, as listed in the Review table above. Every mutated file was restored and checked with `cmp`. The pids the
   mutations leaked that their marker could not reach were killed by pid, scoped to their own basetemp.
 
-## Criteria from v6 epics.md (Story 101.1)
+## Criteria (Story 101.1)
 
 As the operator whose host gathered 6,222 orphaned stub processes in a day of test runs,
 I want every `platform-ci-local` test to stop everything it starts, and a lock wait to name its holders in seconds at any process count,
@@ -376,7 +375,6 @@ So that the suite neither fills the host nor times out on its own leftovers.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-152 (Stories 63.7, 89.1, 96.1); AD-1 • Dream 2026-10-14 (platform-ci-local stub leak) • operator approval 2026-10-14 "the platform-ci-local test stubs leak processes, and the holder scan is slow"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` (`_prepare_stub_root`'s two service stand-ins about :83-:89 and :112-:118, `_run_platform_ci_local`, the SIGKILL test's env, a marker helper, an autouse leak fixture and a regression test), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py` (`_kill_and_follow`'s teardown, `lock_holder.sh`, the fixture import), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py` (the marker, the fixture import), `scripts/platform-ci-local.sh` (`acquire_run_lock` about :70-:74, `_report_lock_contention` about :83-:116, `_pids_holding_path` about :127-:143)
-**Spec:** `planning-artifacts/specs/spec-101-1-the-platform-ci-local-stubs-leak-no-process-and-the-holder-scan-takes-seconds.md`
 **Given** `e0ad43f18c`. The stub `pg_ctl` writes `$pgdata/postgres` as a bash script that runs `sleep 999999`, starts it with `setsid … &` and records `$!` in `postmaster.pid`; the stub `redis-server` does the same with `redis.pid`. `stop_services` kills the recorded wrapper and its `sleep` survives, so every stubbed run that starts services leaks two processes, and `lock_holder.sh` leaks a third. The two lock-wait tests (33.33 s and 2.89 s on a quiet host) left three. `_pids_holding_path` uses `fuser` when present (since `07fa34a20d`) and otherwise forks a `readlink` per descriptor of every process: 110.6 s at 6,549 processes, called twice per report. The waiter keeps fd 9 open while it scans, so it lists itself and its own helpers as holders
 **When** the steward suite runs the three `platform-ci-local` test modules, or a run waits past `PLATFORM_CI_LOCAL_LOCK_WAIT`
 **Then** each stub execs its long-running process (`exec -a "$0 $*" sleep 999999`), so the recorded pid is the process the stop path kills and its cmdline still passes `_is_our_postgres` / `_is_our_redis`; `lock_holder.sh` execs its `sleep`; the killed-run helper kills its holder's process group in teardown; every process a test starts carries `PLATFORM_CI_STUB_MARKER=<tmp_path>`, and an autouse fixture fails any test that leaves a process carrying that entry (killing only those); a named regression test runs one start/stop cycle and finds no marked process left

@@ -169,7 +169,7 @@ follow direct, already-established precedent in this same module.
 ### 2026-08-13 — Baseline metadata correction (dev-2 recovery)
 
 The first dev attempt stamped `baseline_revision` to `124a143a1e` (the commit it created
-mid-session to sync `planning-artifacts/epics.md`/`sprint-status-ledger.yaml` with main's Epic 8
+mid-session to sync `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml`/`sprint-status-ledger.yaml` with main's Epic 8
 correct-course, *before* recording the spec's baseline) instead of the true session-start commit
 `4e2418749b2b`. The orchestrator's baseline gate compares `baseline_revision` against its own
 recorded start commit and only tolerates the claimed value being an *older* ancestor (a
@@ -185,7 +185,7 @@ passes cleanly; `final_revision` (`85a60d06e6`) is unchanged.
 
 ### 2026-08-13 — Review pass
 
-Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`)
+Blind Hunter (`bmad-review`) and Edge Case Hunter (`bmad-review`)
 ran independently, no shared context, against the diff since `baseline_revision`. Every finding
 below was verified by hand against the actual worktree source before triage, not taken at face
 value from either reviewer's report.
@@ -276,7 +276,7 @@ before triage.
     populated-dict shape this change affects.
   - `[low]` `[defer]` (Blind Hunter) `sprint-change-proposal-2026-08-13.md` §2's stated rationale
     for why Story 8.5/8.6 needed no boundary amendment has the Jira↔GitHub write direction
-    backwards relative to both the original `epics.md` audit note and the actual shipped code
+    backwards relative to both the original `tickets.toml` audit note and the actual shipped code
     (verified against pre-story `sync.py` and `transition_jira_issue`'s existing hard-fail
     behavior). No functional impact -- the frozen intent-contract and shipped code both target
     the correct direction -- and the document's content is inherited verbatim from `main`'s
@@ -302,7 +302,7 @@ before triage.
     verified as matching the frozen "Never" boundary's explicit no-vocabulary-validation scope,
     same conclusion as the prior pass's reject; the `sprint-status-ledger.yaml` diff also flipping
     `9-6`/`9-7` from `backlog` to `done` with no proposal-document record (Blind Hunter) --
-    verified both stories are genuinely done (Tier-3 `sprint-status.yaml`'s own annotations, and
+    verified both stories are genuinely done (Tier-3 `tickets.toml`'s own annotations, and
     already-merged commits in this branch's ancestry), a pre-existing Tier-2/Tier-3 drift
     correctly closed as an incidental side-effect of the same-file correct-course cherry-pick, not
     a new or wrong decision; the new `target_value is None` bypass branch reported untested (Blind
@@ -425,16 +425,10 @@ single-field scope per its frozen intent-contract.
 
 ## Auto Run Result
 
-**Summary.** This second dev attempt recovered story 8.6's already-complete, already-reviewed
-implementation (STEWRD-CAP-5 "explicit status-vocabulary translation", FR-31) after an orchestrator
-auto-preserve/retry triggered by a baseline-metadata bug, not an implementation defect: the
-first attempt stamped `baseline_revision` to a commit it created mid-session (syncing
-`planning-artifacts` with main's Epic 8 correct-course) instead of the true session-start
-commit, so the orchestrator's baseline gate treated the deviation as a mismatch and rolled the
-worktree back to a clean baseline while preserving the completed commits to a rescue ref. This
-attempt restored those commits via a plain `git merge --ff-only` (zero code changes), corrected
-`baseline_revision`, re-verified both gates (632 tests + `spec_surface_reconcile.py`) green, then
-ran a full independent fresh review pass per this workflow's `status: done` re-entry rule.
+This attempt restored those commits via a plain `git merge --ff-only` (zero code changes),
+corrected `baseline_revision`, re-verified both gates (632 tests + `spec_surface_reconcile.py`)
+green, then ran a full independent fresh review pass per this workflow's `status: done` re-entry
+rule.
 
 **Files changed (this pass, on top of the restored implementation):**
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py` -- `reconcile`'s returned
@@ -475,7 +469,7 @@ preserved commits, once after this pass's patch). `python scripts/spec_surface_r
 (`DW-FU-8-6`, `DW-FU-8-6-2` from the prior pass; `DW-FU-8-6-3`, `DW-FU-8-6-4` from this pass) --
 none is a defect in this story's own delivered behavior.
 
-## Criteria from v6 epics.md (Story 8.6)
+## Criteria (Story 8.6)
 
 **FR/AD:** FR-31 (spec-pyforge-steward STEWRD-CAP-61) • **Effort:** S • **Deps:** S-8.1
 **Given** any status crossing the boundary **Then** it passes through a reviewable mapping;

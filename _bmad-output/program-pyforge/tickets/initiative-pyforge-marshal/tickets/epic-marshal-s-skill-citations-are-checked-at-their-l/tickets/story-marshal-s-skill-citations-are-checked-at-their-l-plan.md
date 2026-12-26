@@ -17,9 +17,9 @@ surface:
   - docs/reference/bmad-estate-llms-full.md
   - docs/map.yaml
   - .github/workflows/pyforge-station-tests.yml
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-131-1-marshal-s-skill-citations-are-checked-at-their-lines.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-s-skill-citations-are-checked-at-their-l/tickets/story-marshal-s-skill-citations-are-checked-at-their-l-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -71,7 +71,7 @@ Ledger key: `131-1-marshal-s-skill-citations-are-checked-at-their-lines`. Type /
 
 - Pass. Minors fixed: the surface list now names the files the rebuild touched (`docs/map.yaml`, and for marshal the moved pins in the station-tests workflow, `marshal-policy.toml` and scribe's parity test), and the Approach says the BMAD-estate page came out unchanged.
 
-## Criteria from v6 epics.md (Story 131.1)
+## Criteria (Story 131.1)
 
 As an agent reading the marshal station skill,
 I want its test to check each citation at its line, and the skill rebuilt where it drifted,
@@ -80,7 +80,6 @@ So that a cited line is the line the skill means.
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/skills/pyforge-marshal/**`, `src/shared/packages/pyforge-marshal/tests/meta/**`, the files that pin the skill's versioned path, `.claude/skills/.export-manifest.json`, the SKF block of `AGENTS.md`, `docs/reference/skills-catalog.md`, `docs/reference/bmad-estate-llms-full.md`
-**Spec:** `planning-artifacts/specs/spec-131-1-marshal-s-skill-citations-are-checked-at-their-lines.md`
 **Given** the skill test checks only that a provenance line is in range
 **When** it also checks each export name at its `source_line` and each `[AST:…]` anchor on a `def` or `class`, and the skill is rebuilt with `skf-update-skill` where that check finds drift
 **Then** the stricter test passes on the live skill

@@ -10,12 +10,11 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md
   - docs/dreams/pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
-  - .claude/skills/bmad-spec/assets/spec-template.md
-  - .claude/skills/bmad-build-auto/spec-template.md
+  - .claude/skills/bmad-agent-po/assets/spec-template.md
+  - .claude/skills/bmad-agent-dev/spec-template.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py
 ---
@@ -29,8 +28,8 @@ decomposes, and the reviewer roster, stage groups and standards exist only in co
 
 - `default_standards` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py:249-254`) gives mint,
   decompose and rules only `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`. A decompose reviewer reads
-  `epics.md`, the station Dream, `CHAIN-STANDARD.md` and a glossary when one exists, never the `SPEC.md` whose CAP range
-  the stories claim (EGM audit MAR-E2). Mint never receives the `bmad-spec` template, though MARSHL-CAP-299 names "the
+  `tickets.toml`, the station Dream, `CHAIN-STANDARD.md` and a glossary when one exists, never the the initiative ticket whose CAP range
+  the stories claim (EGM audit MAR-E2). Mint never receives the `bmad-agent-po` template, though MARSHL-CAP-299 names "the
   five-field shape" (MAR-M-C2, MAR-D-R1).
 - The code already exempts the target from the context rule (`context_violations`,
   `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py:238-255`), gives the repo-rules targets
@@ -45,12 +44,12 @@ decomposes, and the reviewer roster, stage groups and standards exist only in co
   append-only notes at mint (Stories 113.1 and 113.2); the code, re-derive and Dream steps of MAR-CL1 ride this story.
 
 **Approach:**
-- **The standards.** `default_standards("decompose")` returns `CHAIN-STANDARD.md` and the station `SPEC.md`
-  (`spec_path(root, slug)`); `default_standards("mint")` adds `.claude/skills/bmad-spec/assets/spec-template.md` (the
+- **The standards.** `default_standards("decompose")` returns `CHAIN-STANDARD.md` and the station the initiative ticket
+  (`spec_path(root, slug)`); `default_standards("mint")` adds `.claude/skills/bmad-agent-po/assets/spec-template.md` (the
   five-field shape), for mint only and never for decompose. Readiness keeps
-  `.claude/skills/bmad-build-auto/spec-template.md`, drift the station `SPEC.md`, rules `CHAIN-STANDARD.md`.
+  `.claude/skills/bmad-agent-dev/spec-template.md`, drift the station the initiative ticket, rules `CHAIN-STANDARD.md`.
 - **The contract follows the code.** The memlog events for every finding above are already on `spec-pyforge-marshal`
-  (commit `7dde4a0202`). Re-derive MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 with `bmad-spec` (`BMAD_ACTIVE_PROJECT=pyforge-marshal`,
+  (commit `7dde4a0202`). Re-derive MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 with `bmad-agent-po` (`BMAD_ACTIVE_PROJECT=pyforge-marshal`,
   `PYTHONPATH=$PWD/_bmad/scripts`):
   - MARSHL-CAP-298 lists five reviewer agents and no synthesizer, and names the orchestrator session as the report assembler.
   - MARSHL-CAP-299 gets a five-stage table (reviewers, standards) that cites `DEFAULT_REVIEWERS` and `default_standards` as
@@ -63,7 +62,7 @@ decomposes, and the reviewer roster, stage groups and standards exist only in co
   the orchestrator took its role (beside the 2026-11-01 audit entry; the operator's table at `:13766` untouched), and
   the goldfish-context bullet (`:13780-13785`) as built, the bullet's own text left as written.
 - Then the cascade re-stamp (`updated:` on `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`,
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md` and `epics.md`), `git add`, and
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md` and `tickets.toml`), `git add`, and
   `python scripts/spec_surface_check.py --write-baseline --spec pyforge-marshal/spec-pyforge-marshal` (plus each
   co-governor the detector names).
 - **`type: fix`, no flag** (`spec-feature-flag-governance` Q1); the verb stays behind `pyforge.marshal.egm_challenge`.
@@ -82,13 +81,13 @@ Type / Effort / Deps: fix / M / —.
 ## Acceptance Criteria
 
 - **AC1 — Decompose reads its Spec.** `default_standards(root, slug, "decompose")` returns `CHAIN-STANDARD.md` and
-  `spec_path(root, slug)`, and a decompose run's context carries the station `SPEC.md`
+  `spec_path(root, slug)`, and a decompose run's context carries the station the initiative ticket
   (`src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`).
 - **AC2 — Mint reads the template.** `default_standards(root, slug, "mint")` returns `CHAIN-STANDARD.md` and
-  `.claude/skills/bmad-spec/assets/spec-template.md`; decompose never carries the template.
+  `.claude/skills/bmad-agent-po/assets/spec-template.md`; decompose never carries the template.
 - **AC3 — The other stages are unchanged.** Readiness, drift and rules return what they return today; one test pins all
   five stages.
-- **AC4 — The contract.** MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 read as the Approach states, re-derived by `bmad-spec` (both
+- **AC4 — The contract.** MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 read as the Approach states, re-derived by `bmad-agent-po` (both
   self-validate passes logged); `spec-surface-check`, `chain-currency-sweep-check` and `chain-completeness-check` exit 0.
 - **AC5 — The Dream.** The Realization log carries the two dated lines; no existing Dream bullet or table changes;
   `dream-chain-check` and `dreams-hygiene-check` exit 0.
@@ -101,11 +100,11 @@ Type / Effort / Deps: fix / M / —.
 - Keep `DEFAULT_REVIEWERS` and `default_standards` as fallbacks a `[challenge]` block overrides.
 
 **Ask first:**
-- Any change to a stage's reviewer group, or passing the whole `SPEC.md` where a CAP-range slice would do (the selector
+- Any change to a stage's reviewer group, or passing the whole the initiative ticket where a CAP-range slice would do (the selector
   is Story 113.14's).
 
 **Never:**
-- Never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text as context; never hand-edit `SPEC.md`; never rewrite a
+- Never pass `AGENTS.md`, `CLAUDE.md`, a memlog or session text as context; never hand-edit the initiative ticket; never rewrite a
   Dream bullet.
 - A story that fails its independent review twice drops to `backlog` and the landing PR proceeds without it (operator
   ruling 2026-11-01).
@@ -125,7 +124,7 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-299 (a fix; no CAP minted)
 - Ledger key: `113-12-each-stage-names-its-standard-and-decompose-reads-its-spec-s-capability-range`.
 - Deps: —.
 - Surface: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`,
-  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, the re-derived `SPEC.md` and
+  `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, the re-derived the initiative ticket and
   `docs/dreams/pyforge-marshal.md` (Realization log lines only); within `marshal-policy.toml` `[epic_surfaces]."113"`.
 - Minted 2026-11-01 by the EGM fleet audit (marshal Story 113.7); implemented in the Story 113.7 landing PR.
 
@@ -144,32 +143,32 @@ Parent: `spec-pyforge-marshal` MARSHL-CAP-299 (a fix; no CAP minted)
 ## Auto Run Result
 
 Status: done (independent review passed 2026-11-01; see Review Triage Log)
-the `bmad-spec` re-derive of MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301, the cascade re-stamp and the scoped stamp are the session
+the `bmad-agent-po` re-derive of MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301, the cascade re-stamp and the scoped stamp are the session
 owner's. The memlog events the re-derive reads are on `spec-pyforge-marshal` (from commit `7dde4a0202`, plus the two
 this story appended).
 
 **What changed.**
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py`: new
-  `SPEC_TEMPLATE_RELPATH = ".claude/skills/bmad-spec/assets/spec-template.md"` (the five-field shape).
+  `SPEC_TEMPLATE_RELPATH = ".claude/skills/bmad-agent-po/assets/spec-template.md"` (the five-field shape).
   `default_standards` now gives each stage its own standard:
-  - mint: `CHAIN-STANDARD.md` and the bmad-spec template (mint only);
-  - decompose: `CHAIN-STANDARD.md` and `spec_path(root, slug)`, the station `SPEC.md`;
+  - mint: `CHAIN-STANDARD.md` and the bmad-agent-po template (mint only);
+  - decompose: `CHAIN-STANDARD.md` and `spec_path(root, slug)`, the station the initiative ticket;
   - readiness, drift and rules: unchanged.
-  It is still the fallback that a `[challenge]` `standards` entry overrides in `build_context`. The whole `SPEC.md` is
+  It is still the fallback that a `[challenge]` `standards` entry overrides in `build_context`. The whole the initiative ticket is
   passed because no CAP-range slicer exists; that selector is Story 113.14's.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py`: the `render_prompt` docstring said
   "the four context paths". It now says "the target and its context paths". This is a docstring change only; the
   prompt text is unchanged.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`:
-  - the `repo` fixture writes the bmad-spec template, since a missing standard refuses the run;
+  - the `repo` fixture writes the bmad-agent-po template, since a missing standard refuses the run;
   - `test_each_stage_names_its_own_default_standard` pins all five stages (AC1-AC3);
   - `test_a_decompose_run_reads_the_station_spec_and_never_the_mint_template` checks a decompose run's prompt: the
-    station `SPEC.md` is under `standard(s)` and the template is absent. A mint run's standards carry the template
+    station the initiative ticket is under `standard(s)` and the template is absent. A mint run's standards carry the template
     (AC1, AC2);
   - `test_a_challenge_block_standard_overrides_the_default` checks the fallback Boundary.
   - `test_a_partly_errored_audit_is_unevaluable` (Story 113.8) used to fail atlas's session by matching its
-    `SPEC.md` path. That path is now also decompose's standard, so the test matches atlas's `epics.md` (the decompose
+    the initiative ticket path. That path is now also decompose's standard, so the test matches atlas's `tickets.toml` (the decompose
     target alone) and expects the one `pyforge-atlas decompose` error. Its intent is unchanged.
 - `docs/dreams/pyforge-marshal.md`: two dated Realization-log lines were appended after the 2026-11-01 audit entry:
   "(the synthesizer)" and "(goldfish context as built)". No existing bullet or table changed (AC5).
@@ -200,13 +199,13 @@ this story appended).
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC4 is closed except for the `SPEC.md` render and the two self-validate passes that follow it. The
+Status: blocked. AC4 is closed except for the the initiative ticket render and the two self-validate passes that follow it. The
 same holds for Stories 113.8, 113.10 and 113.11. Earlier in this session the auto-mode classifier refused the
-script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix), and this round's brief forbids a `SPEC.md` write, so
+script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix), and this round's brief forbids a the initiative ticket write, so
 this round did not attempt it. The route needs the operator's go-ahead (the PR #1605 precedent). No code changed in
 this round.
 
-- **AC4, the re-derive (`bmad-spec`, headless).**
+- **AC4, the re-derive (`bmad-agent-po`, headless).**
   - The memlog decision is on `../../../.memlog.md`: `(decision) Re-derive 2026-11-01 (marshal Story
     113.12; EGM audit MAR-M-Z2, MAR-D-R4, MAR-E2 of cluster MAR-CL2 and MAR-D-R1, MAR-M-C2 of cluster MAR-CL1)`. It
     reads the Story 113.12 behaviour event and the Dream's two 2026-11-01 realization lines.
@@ -227,7 +226,7 @@ this round.
   - The kernel holds the table as one inline clause, so each capability field stays one line.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_12.py`.
-    It takes the `SPEC.md` path as its argument, and `--dry-run` checks without writing. It changes 5 lines: the
+    It takes the the initiative ticket path as its argument, and `--dry-run` checks without writing. It changes 5 lines: the
     frontmatter `updated:` note, the MARSHL-CAP-299 definition and success lines, and the MARSHL-CAP-301 definition and success
     lines.
   - The script asserts:
@@ -241,9 +240,9 @@ this round.
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/r11312/`:
     - the chain 8 → 10 → 11 reproduces 113.11's `chain.md` byte for byte;
     - this script's dry run, then its write, exit 0;
-    - a second run exits 1, and a run on the unrendered `SPEC.md` exits 1, both as expected;
-    - the live `SPEC.md` is untouched (`cmp`).
-  - **Not done:** writing `SPEC.md` and logging the two self-validate passes.
+    - a second run exits 1, and a run on the unrendered the initiative ticket exits 1, both as expected;
+    - the live the initiative ticket is untouched (`cmp`).
+  - **Not done:** writing the initiative ticket and logging the two self-validate passes.
 - **AC4, the cascade.**
   - PRD (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`): the FR-241 body says the context rule never binds the target,
     names the glossary when present and the Dream the target takes, and names the code defaults as fallbacks. The
@@ -251,7 +250,7 @@ this round.
     FR is added or renumbered, and no arrow moves.
   - Spine: § *Currency reconciliation — 2026-11-01 (Story 113.12)* records readings on AD-4, AD-10/AD-50 and AD-19,
     and the `updated:` note is prefixed. No AD is added, amended or removed.
-  - `epics.md`: the `updated:` note is prefixed; no epic or story moves.
+  - `tickets.toml`: the `updated:` note is prefixed; no epic or story moves.
   - None of the three is on marshal's spec surface (`spec-surface-check` 0), so no surface-reconcile event is needed.
 - **Dream.** The review's non-blocking note was that the "goldfish context as built" line made the repo-rules Dream
   look universal. That line, written by this story, now says the repo-rules Dream applies in the `--audit` sweep and
@@ -276,18 +275,18 @@ this round.
      `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`.
   2. Append the two self-validate events with `uv run _bmad/scripts/memlog.py append --workspace
      _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/spec-pyforge-marshal --type event --text "…"`:
-     - Pass 1 (coherence): "bmad-spec self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.12 re-derive of
+     - Pass 1 (coherence): "bmad-agent-po self-validate 2026-11-01, Pass 1 (coherence) on the Story 113.12 re-derive of
        MARSHL-CAP-299 and MARSHL-CAP-301: PASS. Both capabilities keep their id, title, intent and provenance, extended with the
        findings. MARSHL-CAP-299's success stays testable against the shipped tree: test_each_stage_names_its_own_default_standard
        pins the standards, DEFAULT_REVIEWERS states the reviewer groups, test_a_challenge_block_standard_overrides_the_default
        pins the fallback, and context_violations holds the target-versus-context rule. Its intent 'nothing about the
        challenger lives in code' holds, because the code carries only fallbacks a block overrides. MARSHL-CAP-301's success
        names the --project form that bmad-retrospective.toml passes. MARSHL-CAP-298 already reads as built after the Story
-       113.11 render. No CAP minted (303 definitions), no Constraint moved. SPEC.md script-rendered by
+       113.11 render. No CAP minted (303 definitions), no Constraint moved. the initiative ticket script-rendered by
        render_113_12.py (needles asserted once, undo byte-equal, 5 lines changed, 1388 lines)."
-     - Pass 2 (preservation): "bmad-spec self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.12
+     - Pass 2 (preservation): "bmad-agent-po self-validate 2026-11-01, Pass 2 (preservation) on the Story 113.12
        re-derive: PASS. Every load-bearing claim of the Story 113.12 behaviour event and of the Dream's 2026-11-01
-       (the synthesizer) and (goldfish context as built) lines landed in SPEC.md: the context rule binds the context
+       (the synthesizer) and (goldfish context as built) lines landed in the initiative ticket: the context rule binds the context
        and never the target; glossary.md when present; the Dream each target takes; the five stages' reviewer groups
        and standards as overridable fallbacks; --target optional with --epic and --audit; the drift form with
        --project. The Story 113.8, 113.10 and 113.11 renders' text is kept. Wrapper-only content dropped: the story
@@ -312,8 +311,8 @@ this round.
     - `core/challenge.py`: the `render_prompt` docstring.
     - The tests, the two Dream lines, and the existence of both template files.
   - AC1 holds. Decompose returns `CHAIN-STANDARD.md` and `spec_path(root, slug)`, and a decompose run's prompt lists
-    the station `SPEC.md` under its standards.
-  - AC2 holds. Mint returns `CHAIN-STANDARD.md` and `.claude/skills/bmad-spec/assets/spec-template.md`; decompose's
+    the station the initiative ticket under its standards.
+  - AC2 holds. Mint returns `CHAIN-STANDARD.md` and `.claude/skills/bmad-agent-po/assets/spec-template.md`; decompose's
     prompt never carries the template.
   - AC3 holds. `test_each_stage_names_its_own_default_standard` pins all five stages, and readiness, drift and rules
     are unchanged.
@@ -324,7 +323,7 @@ this round.
     `test_a_decompose_run_reads_the_station_spec_and_never_the_mint_template` failed.
   - AC7 holds. The suite is green (see the shared evidence).
   - The Boundaries hold: the defaults stay fallbacks (`test_a_challenge_block_standard_overrides_the_default`), and no
-    reviewer group changed. The whole `SPEC.md` is what AC1 prescribes, since no slicer exists before Story 113.14.
+    reviewer group changed. The whole the initiative ticket is what AC1 prescribes, since no slicer exists before Story 113.14.
   - Shared evidence (one run covers all five Epic 113 fix stories; every verdict read from `$?`):
     `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exit 0 (13666 passed, 15 skipped; 34 passed,
     4 skipped). The challenge, harness, status, watch and dispatch unit files exit 0 (730 passed). ruff check and
@@ -345,7 +344,7 @@ this round.
     `claude --version`. The only hits were the pre-existing `test_harness_bmadloop_probe.py` cases, which stub
     `subprocess.run`.
   - Failures:
-    1. AC4 is not met. MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 are not re-derived: `SPEC.md` has no diff, MARSHL-CAP-298 still lists
+    1. AC4 is not met. MARSHL-CAP-298, MARSHL-CAP-299 and MARSHL-CAP-301 are not re-derived: the initiative ticket has no diff, MARSHL-CAP-298 still lists
        `egm:egm-synthesizer`, no self-validate pass is logged for this story, and `chain-currency-sweep-check` exits 1.
        No code change is needed. A re-derive with both passes logged, then marshal's cascade re-stamp, closes it;
        return the story to `in-review` after that.
@@ -355,11 +354,11 @@ this round.
     word that precisely.
 
 - 2026-11-01 — reviewer: independent session, second review. I did not write this work. I judged the committed code
-  (`origin/main..HEAD`), the rendered `SPEC.md` and the Dream against this spec, not against the Auto Run Result or
+  (`origin/main..HEAD`), the rendered the initiative ticket and the Dream against this spec, not against the Auto Run Result or
   the fix rounds. **Verdict: pass**; status set to `done`.
   - AC1 holds. Decompose returns `CHAIN-STANDARD.md` and `spec_path(root, slug)`.
     `test_a_decompose_run_reads_the_station_spec_and_never_the_mint_template` passes.
-  - AC2 holds. Mint returns `CHAIN-STANDARD.md` and `.claude/skills/bmad-spec/assets/spec-template.md`, and
+  - AC2 holds. Mint returns `CHAIN-STANDARD.md` and `.claude/skills/bmad-agent-po/assets/spec-template.md`, and
     decompose never carries the template.
   - AC3 holds. `test_each_stage_names_its_own_default_standard` pins all five stages.
   - AC4 holds (this review's re-check of the first review's failure):
@@ -421,22 +420,21 @@ this round.
       `test_challenge_harness.py`) exits 0 (158 passed). Each mutant was restored, and `git status` shows the live
       package untouched.
 
-## Criteria from v6 epics.md (Story 113.12)
+## Criteria (Story 113.12)
 
-As a reviewer reading a Spec or an `epics.md` cold,
-I want the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-spec` template, and the Spec to name each stage's reviewers and standard and to separate target from context,
+As a reviewer reading a Spec or an `tickets.toml` cold,
+I want the decompose stage to receive the station Spec it decomposes and the mint stage the `bmad-agent-po` template, and the Spec to name each stage's reviewers and standard and to separate target from context,
 So that a decompose reviewer can check stories against the capabilities they claim, and the goldfish context rule says what the code does.
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-299 (FR-241); a fix, no new CAP; AD-19 • EGM audit 2026-11-01 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, cluster MAR-CL2: MAR-M-Z2, MAR-D-R4, MAR-E2; the code, re-derive and Dream steps of cluster MAR-CL1: MAR-M-Z1, MAR-D-C2, MAR-D-R1, MAR-M-C2) • operator ruling 2026-11-01: implemented in the Story 113.7 landing PR
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix; the verb stays behind Story 113.1's `pyforge.marshal.egm_challenge`)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`default_standards`), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-spec`, never by hand), `docs/dreams/pyforge-marshal.md` (§ Realization log, dated lines only)
-**Spec:** `planning-artifacts/specs/spec-113-12-each-stage-names-its-standard-and-decompose-reads-its-spec-s-capability-range.md`
-**Given** `03a7aff5d9`, where `default_standards` (`cli/challenge.py:249-254`) gives mint, decompose and rules only `CHAIN-STANDARD.md`, so decompose never receives the Spec it decomposes and mint never the `bmad-spec` template; the code already exempts the target from the context rule (`core/challenge.py:238-255`), gives the rules targets `docs/dreams/one-chain-per-station.md` and omits a missing `glossary.md`; and MARSHL-CAP-298 and MARSHL-CAP-299 still name `egm:egm-synthesizer`, "as the stage selects", "exactly four paths" and an unnamed "five-field shape"
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`default_standards`), `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` (re-derived by `bmad-agent-po`, never by hand), `docs/dreams/pyforge-marshal.md` (§ Realization log, dated lines only)
+**Given** `03a7aff5d9`, where `default_standards` (`cli/challenge.py:249-254`) gives mint, decompose and rules only `CHAIN-STANDARD.md`, so decompose never receives the Spec it decomposes and mint never the `bmad-agent-po` template; the code already exempts the target from the context rule (`core/challenge.py:238-255`), gives the rules targets `docs/dreams/one-chain-per-station.md` and omits a missing `glossary.md`; and MARSHL-CAP-298 and MARSHL-CAP-299 still name `egm:egm-synthesizer`, "as the stage selects", "exactly four paths" and an unnamed "five-field shape"
 **When** the story lands
-**Then** `default_standards("decompose")` returns `CHAIN-STANDARD.md` and the station `SPEC.md` (`spec_path(root, slug)`), and `default_standards("mint")` adds `.claude/skills/bmad-spec/assets/spec-template.md` (mint only, never decompose); a test in `test_factory_challenge.py` pins each of the five stages' default standards
-**And** MARSHL-CAP-298 and MARSHL-CAP-299 are re-derived by `bmad-spec`: five reviewer agents and no synthesizer, the orchestrator session assembles `report.json`, a five-stage table (reviewers from `DEFAULT_REVIEWERS`, standards from `default_standards`, both fallbacks a `[challenge]` block overrides, reconciled with MARSHL-CAP-299's intent "nothing about the challenger lives in code"), the context rule binds context and never the target, a rules target takes `docs/dreams/one-chain-per-station.md` plus marshal's glossary and a station `SKILL.md` its station Dream, the glossary is "`glossary.md` when present", `--target` is optional with `--epic` and `--audit`; MARSHL-CAP-301's drift success form gains `--project`; `docs/dreams/pyforge-marshal.md` § Realization log gains dated lines (the synthesizer dropped and the orchestrator assembling the report; the goldfish-context bullet as built, its text left as written); cascade re-stamp and scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
+**Then** `default_standards("decompose")` returns `CHAIN-STANDARD.md` and the station the initiative ticket (`spec_path(root, slug)`), and `default_standards("mint")` adds `.claude/skills/bmad-agent-po/assets/spec-template.md` (mint only, never decompose); a test in `test_factory_challenge.py` pins each of the five stages' default standards
+**And** MARSHL-CAP-298 and MARSHL-CAP-299 are re-derived by `bmad-agent-po`: five reviewer agents and no synthesizer, the orchestrator session assembles `report.json`, a five-stage table (reviewers from `DEFAULT_REVIEWERS`, standards from `default_standards`, both fallbacks a `[challenge]` block overrides, reconciled with MARSHL-CAP-299's intent "nothing about the challenger lives in code"), the context rule binds context and never the target, a rules target takes `docs/dreams/one-chain-per-station.md` plus marshal's glossary and a station `SKILL.md` its station Dream, the glossary is "`glossary.md` when present", `--target` is optional with `--epic` and `--audit`; MARSHL-CAP-301's drift success form gains `--project`; `docs/dreams/pyforge-marshal.md` § Realization log gains dated lines (the synthesizer dropped and the orchestrator assembling the report; the goldfish-context bullet as built, its text left as written); cascade re-stamp and scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-241` (FR-241). Restored: `MARSHL-REQ-241` from `archive-v6/epics.md` line 11383 (Story 113.12's `**FR/AD:**` line: `FR-241`).
+The entry covers `MARSHL-REQ-241` (FR-241).

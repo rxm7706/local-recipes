@@ -8,7 +8,6 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md'
 warnings: ['oversized']
 deferred:
   - summary: >-
@@ -55,7 +54,7 @@ deferred:
       background) calls marshal context bootstrap yet, so a bare cloud clone does not
       open already filled.
     evidence: |-
-      Review 2026-09-24 (Intent). The Surface of Story 46.1 (epics.md) names only the
+      Review 2026-09-24 (Intent). The Surface of Story 46.1 (tickets.toml) names only the
       publisher and the CLI. Wiring runner setup while the publisher is disabled would
       make every cloud session fail the fetch and pay a full local rebuild. Wire it once
       the substrate-nightly assets exist.
@@ -107,7 +106,7 @@ Living CAP: `spec-pyforge-marshal` MARSHL-CAP-192 (story slice MARSHL-CAP-192(a)
 ## Boundaries & Constraints
 
 **Always:**
-- Implement only the Surface named in epics.md. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
+- Implement only the Surface named in tickets.toml. Keep ACs machine-checkable. Physical `_bmad-output/projects/pyforge-marshal/` paths.
 - The substrate is three members, each with one sentinel: structure graph (`.codegraph/codegraph.db`), planning graph (`.claude/data/pyforge-scribe/graph.json`), derived-context distills (`.claude/data/pyforge-scribe/move-list.json`, plus `cocoindex-index.json` when present).
 - A published pack is a pair: `substrate-manifest.json` (per-file sha256 + size, source commit, archive sha256) and `substrate.tar.gz` (deterministic bytes).
 - Every network use is the explicit `bootstrap` verb, announced on stderr and recorded in the envelope. `--offline` and `--from <dir>` never touch the network.
@@ -117,7 +116,7 @@ Living CAP: `spec-pyforge-marshal` MARSHL-CAP-192 (story slice MARSHL-CAP-192(a)
 
 **Never:**
 - Do not mint a new story key or flip `sprint-status-ledger.yaml`.
-- Do not run `scripts/bmad-switch`; pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
+- Pin `BMAD_ACTIVE_PROJECT=pyforge-marshal` and physical paths.
 - Do not cite absorbed `spec-marshal-token-economy` CAP-19..24 as living numbers; use MARSHL-CAP-192..197.
 - Do not flip the parent Dream to `realized` (benchmark artifact is the realized-guard).
 - Never overwrite a member already present in the clone. Never `extractall`; never follow symlinks or write outside the member's own roots.
@@ -207,9 +206,9 @@ Living CAP: `spec-pyforge-marshal` MARSHL-CAP-192 (story slice MARSHL-CAP-192(a)
   - `[low]` `[reject]` D4 (Intent): the published substrate is not proven equal to what a real loop home builds — true beyond transport. After the fetch-depth patch, the remaining difference is environmental (tool versions), and a consumer still gets a valid substrate. Pinning a stronger identity means editing this build's spec's byte-identity definition.
   - `[false]` `[reject]` D5 (Intent): the digests give integrity, not authenticity — refuted as a defect. The AC asks bootstrap to verify digests, which it does, and the authenticity limit is documented. Digest pinning is Story 46.2 ("The canonical context bundle is digest-pinned").
   - `[medium]` `[defer]` D6 (Intent): bootstrap reports no freshness or staleness, and present members are never refreshed — true. Freshness is G4, owned by scribe, and never-touch-present is this slice's spec rule. Deferred with B5.
-  - `[medium]` `[defer]` D7 (Intent): no runner setup (Copilot `copilot-setup-steps.yml`, Devin, Cursor background) calls bootstrap, so a bare clone does not open already filled — true. The story's Surface names only the publisher and the CLI (`epics.md` Story 46.1). Wiring setup before the publisher is enabled would make every cloud session fail the fetch and pay a full rebuild.
+  - `[medium]` `[defer]` D7 (Intent): no runner setup (Copilot `copilot-setup-steps.yml`, Devin, Cursor background) calls bootstrap, so a bare clone does not open already filled — true. The story's Surface names only the publisher and the CLI (`tickets.toml` Story 46.1). Wiring setup before the publisher is enabled would make every cloud session fail the fetch and pay a full rebuild.
   - `[medium]` `[defer]` D8 (Intent): rebuild semantics and toolchain — the warn-versus-refuse part is refuted, because the AC asks for "rebuilds locally with a named finding", which MRS-CTX-003 WARN is. The producer/consumer toolchain split is real and pre-existing env composition. Deferred with B8.
-  - `[low]` `[reject]` D9 (Intent): SPEC MARSHL-CAP-191 still says Copier's fetch is the only network path — true in SPEC.md. The marshal memlog already records bootstrap as the second explicit path. SPEC.md is never hand-edited, and the next `bmad-spec` derive absorbs the memlog.
+  - `[low]` `[reject]` D9 (Intent): SPEC MARSHL-CAP-191 still says Copier's fetch is the only network path — true in the initiative ticket. The marshal memlog already records bootstrap as the second explicit path. the initiative ticket is never hand-edited, and the next `bmad-agent-po` derive absorbs the memlog.
   - `[false]` `[reject]` D10 (Intent): MRS-CTX-004/007 are built with `Severity.ERROR` yet classify UNEVALUABLE — refuted as an inconsistency. Existing UNEVALUABLE codes are built the same way (MRS-INIT-001/002, `cli/init.py:607,628`), because severity and verdict are separate axes.
   - `[medium]` `[patch]` E1 (Edge): `--from ""` (an unset shell variable) is falsy, so it falls through to the networked gh fetch — true. Fix applied: `elif args.from_dir is not None:`, plus a test showing that `--from ""` never calls gh.
   - `[low]` `[reject]` E2 (Edge): an OSError while installing the sentinel leaves an optional file behind — same root cause as B7, rejected with it.
@@ -225,7 +224,7 @@ Living CAP: `spec-pyforge-marshal` MARSHL-CAP-192 (story slice MARSHL-CAP-192(a)
 - **What "byte-identical" proves.** codegraph and scribe builds are not reproducible across runs, so identity is claimed between the producer's pack and the consumer's install: the manifest's per-file sha256 is written by `marshal context pack` from the producer's own files, and install refuses any byte that differs. The round-trip test is the oracle.
 - **Trust.** Digests prove integrity against the manifest, not authenticity: manifest and archive come from the same release. Recorded as a named limit, not a claim.
 - **Rebuild side effects.** `scribe index refresh` upserts into `graph.json`; identity is claimed only for fetched members.
-- **Air-gap.** SPEC MARSHL-CAP-191's "only network path is Copier's fetch" covers seed; bootstrap is a second explicit, announced path — recorded on the memlog, SPEC.md untouched.
+- **Air-gap.** SPEC MARSHL-CAP-191's "only network path is Copier's fetch" covers seed; bootstrap is a second explicit, announced path — recorded on the memlog, the initiative ticket untouched.
 
 ## Verification
 
@@ -326,7 +325,7 @@ Rejected (22):
 - B17, the story spec's frontmatter/body drift, is rejected, because every part of the fix edits this build's spec.
 - Intent D3 (distill identity) is rejected. The distills the story names are the cocoindex `compile_surface` outputs. The epic-context distills are agent-authored and cannot be built nightly in CI.
 - Intent D4 (loop-home identity) is rejected. The fix edits this spec's byte-identity definition, AC2 proves the round trip, and the fetch-depth patch removes the producer-side content loss.
-- Intent D9 (SPEC MARSHL-CAP-191's single-network-path wording) is rejected. The memlog, the sanctioned channel, already records the second path, and SPEC.md is never hand-edited.
+- Intent D9 (SPEC MARSHL-CAP-191's single-network-path wording) is rejected. The memlog, the sanctioned channel, already records the second path, and the initiative ticket is never hand-edited.
 - Edge E3 (staging-write failure labelled "archive unreadable") is rejected. The OSError text is carried into the reason.
 - Edge E5 (symlinked parent on the pack side) is rejected. It reads the member's own sentinel through a link the operator chose, and the install side already refuses symlinked parents.
 - Edge E6 (empty or dash-led `--tag`) is rejected. It gives a named fetch failure and then a rebuild; validation would add a guard.
@@ -383,7 +382,7 @@ Each time, `scripts/.spec-surface-baseline.json` was restored to its content at 
 
 **Post-push correction (2026-09-24, PR #1583 CI catch).** `.github/workflows/substrate-nightly.yml` as pushed called `scribe graph compile --nightly` directly to build the pair's planning-graph member -- this violates Epic 8's HARD boundary (`tests/scripts/test_scribe_nightly_trigger_docs.py`, caught by the `scripts-suite` CI lane) and is a genuine correctness bug the review pass above missed: a GitHub-hosted runner has none of the operator-local surfaces that compiler reads (checked-in `.claude/memory/`, session transcripts, the gitignored graph store), so it would have silently published an empty planning-graph. Fixed by removing that build step; the nightly pair now publishes only structure-graph and derived-context, and planning-graph is always locally rebuilt by the consumer via the existing MRS-CTX-003 fallback -- the only place it can be built correctly. This does not change the "publisher is inert" residual risk above (Actions are still disabled), but it means the *first* real run, whenever that is, does the right thing rather than the wrong one. `air-gapped-deployment.md` gained a clarifying note. Full re-verification: `tests/scripts/` 660 passed, `pyforge-marshal-test` 8600 passed.
 
-## Criteria from v6 epics.md (Story 46.1)
+## Criteria (Story 46.1)
 
 As an agent starting on a cloud runner (Devin, Copilot cloud, Cursor background),
 I want nightly-built substrate artifacts (codegraph, cocoindex distills,

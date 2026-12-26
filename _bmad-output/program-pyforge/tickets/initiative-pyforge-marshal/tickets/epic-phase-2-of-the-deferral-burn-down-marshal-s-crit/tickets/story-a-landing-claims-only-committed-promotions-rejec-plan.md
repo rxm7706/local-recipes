@@ -10,7 +10,6 @@ followup_review_recommended: false
 warnings: [oversized]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml
 deferred:
@@ -169,7 +168,7 @@ Paths are under `src/shared/packages/pyforge-marshal/` (`M/`) unless rooted. Lin
 
 ## Design Notes
 
-**D1 -- the stamp rule (fix 4).** Under the lock, for each distinct NAME in `--spec`, read `merged.get(NAME)`; if it is not a dict with a string `memlog`, stamp as today (no usable baseline). Otherwise a path is *reconciled* iff it is in `--accept`, or the contract hash moved (`base["memlog"] != current[NAME]["memlog"]`) AND the path occurs in NAME's current `.memlog.md` text (the file next to its `SPEC.md`; substring test, as Doctor does). A path *differs* when its baseline hash and current hash differ, or it is only on one side. If any differing path is not reconciled, write nothing, print to stderr one line per path (`NAME: PATH (changed|added|removed)`) plus the explicit form `python scripts/spec_surface_check.py --write-baseline --spec NAME --accept PATH` and "baseline untouched", and exit 1 (2 stays usage). Check every NAME before any write, so one refusal stamps none. `--accept` without `--write-baseline`, or without `--spec`, is a usage error (exit 2). Keep `_baseline_lock`, the atomic write and the unknown-spec exit 2. Why "moved AND named", not "named": a stale mention from an earlier reconcile would otherwise launder a fresh edit, which Doctor already reports as `drift`.
+**D1 -- the stamp rule (fix 4).** Under the lock, for each distinct NAME in `--spec`, read `merged.get(NAME)`; if it is not a dict with a string `memlog`, stamp as today (no usable baseline). Otherwise a path is *reconciled* iff it is in `--accept`, or the contract hash moved (`base["memlog"] != current[NAME]["memlog"]`) AND the path occurs in NAME's current `.memlog.md` text (the file next to its the initiative ticket; substring test, as Doctor does). A path *differs* when its baseline hash and current hash differ, or it is only on one side. If any differing path is not reconciled, write nothing, print to stderr one line per path (`NAME: PATH (changed|added|removed)`) plus the explicit form `python scripts/spec_surface_check.py --write-baseline --spec NAME --accept PATH` and "baseline untouched", and exit 1 (2 stays usage). Check every NAME before any write, so one refusal stamps none. `--accept` without `--write-baseline`, or without `--spec`, is a usage error (exit 2). Keep `_baseline_lock`, the atomic write and the unknown-spec exit 2. Why "moved AND named", not "named": a stale mention from an earlier reconcile would otherwise launder a fresh edit, which Doctor already reports as `drift`.
 
 **D2 -- the landing loop (fix 3).** Keep the first verdict read, the `MRS-DISP-047` degrade tier and the own/foreign split. Compute `changed` once (before any landing commit) and treat the memlog files the loop appends and `scripts/.spec-surface-baseline.json` as own too, so the loop's own writes never read as foreign on a re-read. Per pass: refuse on any foreign/no-baseline spec (unchanged); refuse `MRS-DISP-048` if an own spec was already reconciled in an earlier pass (its stamp did not settle); else append + commit each own spec's memlog (unchanged text, paths merged across passes only for the final report), run ONE stamp for the pass's specs with a `--accept` for every path in `changed`, then re-read the verdict. Stop when a pass has no own spec; commit the baseline and push once; the single `MRS-DISP-047` aggregates every pass. Each pass reconciles a spec no earlier pass did and every reconciled spec governs an own path, so the loop is bounded by the number of specs governing the branch's own paths. Why `--accept`: a spec's stamp absorbs ALL its drifted paths, including paths Doctor reports under a co-governor or hides behind a clean one; every such path is narrated on some memlog, and a path the branch did not touch is not accepted, so the stamp itself refuses hidden foreign drift. A re-read that raises after a stamp is `MRS-DISP-048` (the post-stamp state is unverified).
 
@@ -275,7 +274,7 @@ Status: done
 
 **Residual risks.** Not run: `pr-preflight` as a whole, the touched-module coverage floors, and the sprint ledger and its Tier-3 feed (this run does not write them). Doctor can still classify landing evidence against a malformed template that marshal ignores (deferred, unverified). A crashed post-stamp re-read reads as no drift, as the old single read did. A branch changing more than roughly 10,000 files could exceed the argv limit on the stamp and would then refuse.
 
-## Criteria from v6 epics.md (Story 82.3)
+## Criteria (Story 82.3)
 
 As the operator reading a landing's envelope and the spec-surface baseline after it,
 I want every reported promotion committed, a malformed merge template refused at composition, and every drifted
@@ -304,6 +303,6 @@ path is accepted explicitly; reverting each of the four fixes fails its new test
 DW-FU-53-2-3, DW-5-10-1 and DW-9-1-1 in `deferred-work-ledger.md` (status `closed`, a `resolved:` line naming this story);
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-36` (FR-186) and `MARSHL-REQ-37` (FR-187). Restored: `MARSHL-REQ-36` from `archive-v6/epics.md` line 8479 (Story 82.3's `**FR/AD:**` line: `FR-186`); `MARSHL-REQ-37` from `archive-v6/epics.md` line 8479 (Story 82.3's `**FR/AD:**` line: `FR-187`).
+The entry covers `MARSHL-REQ-36` (FR-186) and `MARSHL-REQ-37` (FR-187).

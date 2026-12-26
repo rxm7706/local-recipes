@@ -118,7 +118,7 @@ in `load_budget`, shared by every story that reads `.steward/budget.yaml`):
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As the repo maintainer,
 I want `steward budget set --cap <amount><currency>/<period>` to record a machine-readable ceiling to a tracked config file,
@@ -136,6 +136,6 @@ So that "the ceiling is $1500/month" stops being a sentence in a Dream file only
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-16` (FR-16). Restored on the evidence of `archive-v6/epics.md` line 109, the archived FR Coverage Map (ruling (dq)): FR-16: Epic 4 (Budget) - Story 4.1 - ceiling declaration
+The entry covers `STEWRD-REQ-16` (FR-16).

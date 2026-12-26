@@ -19,7 +19,7 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json'
   - 'src/shared/packages/pyforge-doctor/tests/unit/**'
   - 'src/shared/packages/pyforge-doctor/tests/meta/**'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md'
   - 'scripts/fleet_picture.py'
   - 'tests/scripts/test_fleet_picture_deck_currency.py'
   - 'tests/scripts/scripts-lib-test.txt'
@@ -28,12 +28,11 @@ surface:
   - '.claude/skills/conda-forge-expert/SKILL.md'
   - '.claude/skills/conda-forge-expert/MANIFEST.yaml'
   - '.claude/skills/conda-forge-expert/config/skill-config.yaml'
-  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-judges-whether-herald-s-outputs-are-curre/tickets/story-doctor-judges-whether-herald-outputs-are-current-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-one-registry-orders-the-whole-pages-site-and-a-s/tickets/story-a-pages-deploy-more-than-a-day-behind-its-inputs-plan.md
@@ -238,7 +237,7 @@ Deps: feature / M / herald Story 67.4 (cross-station; a reading order, not a led
 - 2026-11-28: in review (integration after wave 3). `_Unavailable` is rooted at `PyforgeError` (pyforge-core's exception-root guard; `contract.md`'s import closure names `pyforge.core.errors`). `pyforge-doctor-test` and `pyforge-doctor-live-test` exit 0, `tests/scripts/test_fleet_picture_deck_currency.py` and the CFE `test_fleet_picture_main_attention.py` exit 0, `docs-currency-check` and `story-status-check` exit 0, `lint-types` exits 0. DOCTOR-CAP-101's capability-ledger finding (`rebuild-never-built`, citing story not `done`) stays until the story lands.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 74.1)
+## Criteria (Story 74.1)
 
 As the operator who reads `fleet-picture` to see what needs attention,
 I want a Doctor source to run herald's deck currency check from Doctor's own checkout and say, beside the other probes, whether the decks and pages are current,
@@ -247,13 +246,12 @@ So that the hand that builds the decks is never the gate that judges them, and a
 **Type:** feature • **Effort:** M • **Deps:** herald:S-67.4 • **FR/AD:** FR-34 ← DOCTOR-CAP-101 (spec-pyforge-doctor); AD-2, AD-3, AD-5, AD-12, AD-15 • Dream 2026-11-28 (doctor judges whether herald's outputs are current) • operator rulings 2026-11-28
 **Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance`; the Story 48.2 precedent: a check that judges, and gating it off would bring back the silent-off surface it names)
 **Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/` (a new `deck_currency.py`; `__init__.py` `REGISTRY`; `__main__.py` `DISPATCH`), `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py` (`Source.DECK_CURRENCY`), `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`, their tests under `src/shared/packages/pyforge-doctor/tests/` (unit, and the meta tests that pin the sole subprocess site, source independence and the generator-trust pattern), `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`; `scripts/fleet_picture.py` (one ATTENTION probe) and its test under `tests/scripts/`
-**Spec:** `planning-artifacts/specs/spec-74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture.md`
 **Given** herald Story 67.4 ships the deck currency check script (`scripts/deck_currency.py`: standard library and PyYAML, `--json --root <path>`, one JSON report with a `current` or `drifted` verdict, exit 0 on either and 2 when it cannot run), and nothing in Doctor or `fleet-picture` reads its verdict
 **When** `python -m pyforge.doctor.sources deck-currency` or `fleet-picture` runs
 **Then** the source runs that script from Doctor's own checkout through `cli_bridge.run_argv` and yields one `deck-currency` OK row for a `current` report, one `deck-currency-drift` WARN naming the number of findings and the first by deck, surface and line for a `drifted` report, and one `deck-currency-unavailable` WARN with `unevaluable: true` on exit 2, any other exit, a traceback, a report it cannot read, an absent script or a timeout; every finding is the OK row or a WARN
 **And** fixture scripts under tmp_path each yield the stated verdict, the judged target's own copy of the script is never run, the module imports neither `pyforge.herald` nor `subprocess`, `fleet-picture` prints one line per WARN and `could not check deck currency` when the probe raises, `contract.md` names the source, its check codes and its inputs, `detectors-ci` and `doctor check --list` do not move, and `pyforge-doctor-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-101` and `DOCTOR-REQ-34` (FR-34). Restored `DOCTOR-CAP-101` on `archive-v6/epics.md` line 4540: Story 74.1's `FR/AD` line names `CAP-101`; `DOCTOR-REQ-34` on `archive-v6/epics.md` line 4540: Story 74.1's `FR/AD` line names `FR-34`.
+The entry covers `DOCTOR-CAP-101` and `DOCTOR-REQ-34` (FR-34).

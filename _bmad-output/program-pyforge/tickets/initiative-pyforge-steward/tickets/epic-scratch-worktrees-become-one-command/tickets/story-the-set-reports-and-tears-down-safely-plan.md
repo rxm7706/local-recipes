@@ -28,7 +28,7 @@ baseline_revision: 0c5002f42f705b43582e677a1b0db5f1f7915cc1
 
 ## Boundaries & Constraints
 
-**Never:** Re-implement 13.3 start. Never delete foreign worktrees. Never `scripts/bmad-switch`. Single-repo 13.1/13.2 contracts remain the substrate per member.
+**Never:** Re-implement 13.3 start. Never delete foreign worktrees. Single-repo 13.1/13.2 contracts remain the substrate per member.
 
 </intent-contract>
 
@@ -54,7 +54,7 @@ baseline_revision: 0c5002f42f705b43582e677a1b0db5f1f7915cc1
 - addressed_findings:
   - `[low]` `[patch]` Code Map said "status/remove verbs"; updated to status/clean routing that matches the shipped CLI surface.
 
-### 2026-08-23 — Review pass 2 (bmad-build-auto four-layer)
+### 2026-08-23 — Review pass 2 (bmad-agent-dev four-layer)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 3: (high 0, medium 2, low 1)
@@ -77,7 +77,7 @@ baseline_revision: 0c5002f42f705b43582e677a1b0db5f1f7915cc1
 
 - **Merge SHA (coordinator rescue):** `a6ad8c4125653efbe9562b6448a84ffb99a43c45` (PR #662)
 
-## Criteria from v6 epics.md (Story 13.4)
+## Criteria (Story 13.4)
 
 **Type:** feature • **Effort:** S • **Deps:** S-13.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-77
 **Given** an open workspace **Then** one command reports dirty/unpushed across the set,

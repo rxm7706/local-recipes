@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-fix-pr-actuator-finishes-the-fix-on-the-esta/tickets/story-the-actuator-resolves-the-lowest-osv-fixed-relea-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-the-fix-pr-actuator-finishes-the-fix-on-the-esta/tickets/story-the-actuator-edits-the-manifest-and-re-solves-th-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md
@@ -60,7 +59,7 @@ residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research
   `run_pixi_lock` stubbed, and an opt-in integration test runs the real `pixi lock` on a hermetic fixture repo.
   `DW-warden-14-1` closes.
 - A memlog decision on `spec-pyforge-warden` records the shared edit path, the cap, the budget and the configurable
-  timeout; WARDEN-CAP-24 success names the bound through a `bmad-spec` re-derive.
+  timeout; WARDEN-CAP-24 success names the bound through a `bmad-agent-po` re-derive.
 
 Ledger key: `14-4-the-default-solver-shares-the-manifest-edit-path-and-is-bounded`.
 Type / Effort / Deps: fix / M / —.
@@ -91,7 +90,7 @@ Type / Effort / Deps: fix / M / —.
   runs, Then the real `pixi lock` re-solves a hermetic fixture repo's copy at a candidate floor.
 - **AC7 — The records close.** `DW-warden-14-1` carries a `resolution:` naming this story and a `verified:` line citing
   the `path:line` of the new test; a memlog decision records the bound, and WARDEN-CAP-24 success names it through a
-  `bmad-spec` re-derive.
+  `bmad-agent-po` re-derive.
 - **AC8 — Green.** `pixi run --frozen -e pyforge-warden pyforge-warden-test` passes.
 
 ## Boundaries & Constraints
@@ -101,7 +100,7 @@ Type / Effort / Deps: fix / M / —.
 through `_engine_env()`.
 
 **Never:** add a second regex set for the probe; run a real `pixi lock` in the default test loop; widen the version
-range without a test against the installed pixi; hand-edit `SPEC.md`.
+range without a test against the installed pixi; hand-edit the initiative ticket.
 
 </intent-contract>
 
@@ -143,7 +142,7 @@ Status: done
 
 Summary: implemented 2026-11-01 in the EGM audit landing worktree (branch `egm-audit-2026-11`, uncommitted; the
 session owner commits). Every AC is met in code and tests; the WARDEN-CAP-24 success re-derive (AC7's last clause) is
-recorded as a memlog decision and waits for the session's `bmad-spec` re-derive phase.
+recorded as a memlog decision and waits for the session's `bmad-agent-po` re-derive phase.
 
 What changed:
 - `fix_solver.py` — `_probe_pixi_toml_floor` and its two regexes are gone. `default_pixi_lock_solver` copies the scan
@@ -213,11 +212,11 @@ Commands run (exit codes read from `$?`):
   - AC6: `pytest src/shared/packages/pyforge-warden/tests/integration/test_fix_solver_real_pixi.py -m slow` exit 0 (3 passed, real pixi 0.81.0); the root `pixi.lock` mtime and size were unchanged after it. The default loop excludes it (`-m "not slow"`).
   - Mutations: HEAD's `_edit_pixi_toml` turns 5 AC2 cases red (trailing-comment, final-newline, blank-line-after, literal-string, crlf; last-line-no-newline already passed under the old code); dropping the `[:max_candidates]` slice turns 2 red; dropping the `.pixi`/`.git` ignore turns 2 red; disabling the budget check turns 1 red.
   - AC5: the range admits 0.81.0 and the meta test reds a floor drift from `requires-pixi` (test route, not a registry entry, as the AC allows). AC7: `DW-warden-14-1` carries `resolution:` and `verified:` citing `test_fix_solver_real_pixi.py:73`, the test's `def` line.
-  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; `SPEC.md` is unchanged, as required, and the line waits for the session owner's `bmad-spec` re-derive.
+  - Carried forward, not held against the story: the CAP success-line change is recorded on `../../../.memlog.md`; the initiative ticket is unchanged, as required, and the line waits for the session owner's `bmad-agent-po` re-derive.
   - Observations for the session owner, not failures: (a) the probe walks every `pixi.toml` / `pyproject.toml` / `meta.yaml` / `recipe.yaml` in the copy and refuses a package declared in more than one, while `prepare_manifest_fix` decides from the scan's `manifest_locations`, so a second declaring manifest the scan does not attribute (a vendored or fixture directory) makes the solver refuse a fix the edit could make; (b) a recipe-only or pyproject-only repo with no pixi workspace still never gets `accepted` from the real `pixi lock` (AC1 holds with the lock stubbed, as written); (c) the copy has no `.git`, so a pixi path dependency whose version comes from VCS (setuptools-scm, hatch-vcs) cannot be locked there (the Approach mandates the ignore); (d) the 1800 s per-finding budget is above the fleet approve task's 240 s soft limit (Story 16.7), so on the fleet path the Celery limit is the effective bound.
   - Failures: none.
 
-## Criteria from v6 epics.md (Story 14.4)
+## Criteria (Story 14.4)
 
 As the operator who turns on the fix-PR actuator's real path,
 I want the default pixi-lock solver to probe each candidate through the same manifest edit the fix makes, under a candidate cap and a total budget, and under the workspace's own pixi,
@@ -226,14 +225,13 @@ So that a real `--open-fix-prs` run works on the estate's own manifests and can 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-24 (FR-41); a fix, no new CAP • EGM audit 2026-11-01 (WAR-D-C2, WAR-D-R1, WAR-M-D5; cluster WAR-CL-7) • closes DW-warden-14-1
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/fix_solver.py` (`resolve_fix_target`'s candidate loop, about :121-131 at `03a7aff5d9`; `_probe_pixi_toml_floor` and `default_pixi_lock_solver`, about :152-178), `src/shared/packages/pyforge-warden/src/pyforge/warden/manifest_edit.py` (`edit_requirement_to_floor`; `_edit_pixi_toml`'s last pattern, about :49-56), `src/shared/packages/pyforge-warden/src/pyforge/warden/manifest_fixup.py` (`prepare_manifest_fix`, the edit path the probe shares), `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (`PIXI_VERSION_RANGE` :174, `PIXI_LOCK_TIMEOUT_SECONDS` :177), `src/shared/packages/pyforge-warden/tests/unit/test_fix_solver_seam.py`, `src/shared/packages/pyforge-warden/tests/unit/test_manifest_edit.py`, `scripts/pixi_version_registry.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md` (DW-warden-14-1)
-**Spec:** `planning-artifacts/specs/spec-14-4-the-default-solver-shares-the-manifest-edit-path-and-is-bounded.md`
 **Given** fixture repos that declare the vulnerable package in `pixi.toml` as a bare key (`pkg = ">=1.0"`), with a trailing comment, and on a last line with no final newline, and in a `pyproject.toml` and a recipe, with `run_pixi_lock` stubbed
 **When** the default solver probes a candidate
 **Then** it edits its copy through `manifest_edit.edit_requirement_to_floor` (the path `prepare_manifest_fix` uses), so every form is probed rather than rejected; the edit keeps the quotes before a trailing comment and keeps the file's final newline, or its absence, and the result parses as TOML
 **And** the candidate list is capped and a total solve budget bounds the loop; an overrun is a `failed` outcome in `actuation`, never a rung or an exit code; `PIXI_LOCK_TIMEOUT_SECONDS` is configurable; the per-candidate copy skips `.pixi/` and `.git`
-**And** `PIXI_VERSION_RANGE` admits the workspace pixi (0.81.0 today, which `<0.81` excludes), and a test or a `scripts/pixi_version_registry.py` entry ties it to `pixi.toml`'s `requires-pixi` so it cannot drift silently; an opt-in integration test runs the real `pixi lock`; DW-warden-14-1 closes with a `resolution:` naming this story and a cited `verified:` line; a memlog decision on spec-pyforge-warden names the bound, and WARDEN-CAP-24 success names it through a `bmad-spec` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
+**And** `PIXI_VERSION_RANGE` admits the workspace pixi (0.81.0 today, which `<0.81` excludes), and a test or a `scripts/pixi_version_registry.py` entry ties it to `pixi.toml`'s `requires-pixi` so it cannot drift silently; an opt-in integration test runs the real `pixi lock`; DW-warden-14-1 closes with a `resolution:` naming this story and a cited `verified:` line; a memlog decision on spec-pyforge-warden names the bound, and WARDEN-CAP-24 success names it through a `bmad-agent-po` re-derive; `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-41` (FR-41). Restored on the evidence of `archive-v6/epics.md` line 935, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-24 (FR-41).
+The entry covers `WARDEN-REQ-41` (FR-41).

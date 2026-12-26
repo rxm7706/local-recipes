@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-a-vulnerability-feed-that-cannot-be-reached-keep-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-vizro-boards-read-what-the-pipelines-write-o/tickets/story-the-pages-vizro-export-builds-the-public-atlas-d-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md
   - docs/dreams/pyforge-atlas.md
   - .github/workflows/kedro-viz-publish.yml
@@ -38,18 +37,14 @@ Pages there is never a copy: an outage publishes the source's table empty under 
 bootstrap-index-health board reads `missing` (34.12's residual risk).
 
 **Approach:**
-1. After the disk is freed and before the build, the job restores the newest last-good cache entry with
-   `actions/cache/restore@v6` (the action `platform-ci.yml` already uses). The key is
-   `pyforge-atlas-last-good-${{ github.run_id }}-${{ github.run_attempt }}` and `restore-keys` is
+1. The key is `pyforge-atlas-last-good-${{ github.run_id }}-${{ github.run_attempt }}` and `restore-keys` is
    `pyforge-atlas-last-good-`. A run restores the entry that the newest earlier successful run (or attempt) saved;
    the workflow's `concurrency` group runs one at a time. A miss or an eviction leaves the fresh root of before.
-2. After the build (`pyforge-atlas-bootstrap`, then `catalog_index`) and before the export, the job saves with
-   `actions/cache/save@v6`, using the same paths and key. Both steps carry the build's gate,
-   `steps.vizro_flag.outputs.enabled == 'true'`, with no status function, so `success()` is implied. A failed build
-   fails the job and saves nothing, and the next run restores the last good save. A failed export after a good build
-   still keeps the build's copies. The build keeps the default shell (`bash -e`; no `shell:` on the step and no
-   `defaults.run.shell` on the job or workflow), so a failed bootstrap stops the step before `catalog_index` can turn
-   it green.
+2. Both steps carry the build's gate, `steps.vizro_flag.outputs.enabled == 'true'`, with no status function, so
+   `success()` is implied. A failed build fails the job and saves nothing, and the next run restores the last good
+   save. A failed export after a good build still keeps the build's copies. The build keeps the default shell (`bash
+   -e`; no `shell:` on the step and no `defaults.run.shell` on the job or workflow), so a failed bootstrap stops the
+   step before `catalog_index` can turn it green.
 3. What persists is what a dataset reads back as its own previous copy: `data/raw` and `data/stores/*` (except
    `data/stores/vdb`), and `data/primary/vulnerability_rollup_snapshots`. Every raw-layer catalog entry under the data
    root lies under the first two. In all but seven, the dataset keeps its own last-good copy and marker; a trigger node
@@ -103,7 +98,7 @@ Type / Effort / Deps: fix / S / 34.12.
 
 - `spec-pyforge-atlas` ATLAS-CAP-63 (amended 2026-10-19: the Pages producer builds the public data first) and ATLAS-CAP-64 (an
   unreachable endpoint keeps last-good and marks stale, AD-13). The job's fresh root voided ATLAS-CAP-64's promise on Pages.
-  This is a defect, so there is no new CAP and no `SPEC.md` text change. Epic 34's rule holds: a fix restores what was
+  This is a defect, so there is no new CAP and no the initiative ticket text change. Epic 34's rule holds: a fix restores what was
   meant to work and needs no new flag. The two steps sit behind Story 30.2's `pyforge.atlas.vizro_static_boards`, as
   every step of the job does.
 - AD-11 (public-only, operator ruling "Public-only Pages"); AD-13 (last-good under a marker); AD-17 (provenance comes
@@ -111,11 +106,8 @@ Type / Effort / Deps: fix / S / 34.12.
 
 ## Acceptance Criteria
 
-- **AC1 — Restore before the build.** The `vizro` job runs `actions/cache/restore@v6` after the flag and disk steps and
-  before `Build the public atlas data`, under the build's gate.
-- **AC2 — Save after a build that succeeds.** It runs `actions/cache/save@v6` after the build and before the export,
-  under the build's gate with no `always()`/`failure()`. Neither the build nor the save carries `continue-on-error`,
-  and the build keeps the default shell (no `shell:` on the step, no `defaults.run.shell` on the job or workflow).
+- Neither the build nor the save carries `continue-on-error`, and the build keeps the default shell (no `shell:` on
+  the step, no `defaults.run.shell` on the job or workflow).
 - **AC3 — Same entry.** The restore and the save name the same path list and the key
   `pyforge-atlas-last-good-${{ github.run_id }}-${{ github.run_attempt }}`. The restore's only fallback is the key's
   prefix, and it does not set `fail-on-cache-miss`.
@@ -212,7 +204,7 @@ Type / Effort / Deps: fix / S / 34.12.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-atlas` ATLAS-CAP-63 (amended 2026-10-19) and ATLAS-CAP-64. No CAP is minted and no
-  `SPEC.md` text changes; the memlog carries the decision and the operator's ruling.
+  the initiative ticket text changes; the memlog carries the decision and the operator's ruling.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-24 entry (on Pages, last-good has nothing to
   keep).
 - Epic: Epic 37 (done; this story reopened it, and it is done again on the branch before the merge).
@@ -299,7 +291,7 @@ Run 2026-10-24 in worktree `laughing-jackson-2bff14` (branch `claude/laughing-ja
     corrected by an event; "every run appends" now reads "each run whose rollup has rows" (Approach 3, the workflow
     comment, the test comment); the Binding line and the epics stamp say epic-37 is done again; the workflow comment
     counts the seven non-last-good raw entries, as the test does; `followup_review_recommended` is false.
-- 2026-10-24: promoted `done` on the branch (epics.md, the ledger key, this spec) before the merge; epic-37 back to
+- 2026-10-24: promoted `done` on the branch (tickets.toml, the ledger key, this spec) before the merge; epic-37 back to
   done.
 - 2026-10-24, review 4 (FAIL: 0 blockers, 2 should-fix, 3 nits), fixed on the same branch:
   - S1 (a failed vdb build republishes the previous diff as current, unmarked): a residual risk and
@@ -388,7 +380,7 @@ Run 2026-10-24 in worktree `laughing-jackson-2bff14` (branch `claude/laughing-ja
   - It ran `chain-completeness-check`, `dream-chain-check`, `story-status-check` and `spec-surface-check`: all exit 0.
   - The blocker went to the operator (Approach 6); every other finding was fixed on the branch (Spec Change Log).
 
-## Criteria from v6 epics.md (Story 37.12)
+## Criteria (Story 37.12)
 
 As a Pages reader,
 I want the Pages data build to start from the previous run's last good copies,
@@ -397,7 +389,6 @@ So that a public source that cannot be reached on build day shows its previous d
 **Type:** fix • **Effort:** S • **Deps:** 34.12 • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-63 amended 2026-10-19 (FR-71) and ATLAS-CAP-64 (FR-72; no new CAP) • AD-11, AD-13, AD-17
 **Flag:** none (a fix; the job's steps stay behind Story 30.2's `pyforge.atlas.vizro_static_boards`, as every step of the job is)
 **Surface:** `.github/workflows/kedro-viz-publish.yml` (the `vizro` job: a cache restore before the build, a cache save after it), `tests/unit/test_vizro_static_boards.py`
-**Spec:** `planning-artifacts/specs/spec-37-12-the-pages-data-build-keeps-its-last-good-copies-between-runs.md`
 **Given** the `vizro` job builds on a fresh data root every run, so Story 34.12's last-good fallback has no copy there and an outage publishes the feed's table empty (the bootstrap-index-health board reads `missing`)
 **When** the job runs after a run whose build succeeded
 **Then** it restores that run's `data/raw`, `data/stores/*` and vulnerability snapshot history (never `data/stores/vdb`, no other output-layer file) from the repository's Actions cache before the build and saves its own after a build that succeeds, so an unreachable public source serves the previous copy under its AD-13 marker (`stale`, with the reason) and the cve-watcher has an earlier snapshot to diff; the copies reach the weekly run once the operator raises the cache limit (operator ruling 2026-10-24, `DW-atlas-37-12-1`)

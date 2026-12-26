@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 29.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -59,4 +59,4 @@ after = ["121.2", "124.5"]
 hitl = false
 risk = "low"
 v6_key = "29-5-the-station-skills-carry-the-fixes-the-2026-11-05-audit-accepted"
-notes = ["waited on 122.4 (archived Deps, archive-v6/epics.md:2126); kept as a note by ruling (dr), because Story 122.5 waits on this Story"]
+notes = []

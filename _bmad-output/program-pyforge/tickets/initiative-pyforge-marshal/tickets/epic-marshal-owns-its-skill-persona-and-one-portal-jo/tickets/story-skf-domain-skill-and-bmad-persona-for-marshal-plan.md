@@ -9,7 +9,6 @@ baseline_revision: 865b95dc951c8a6de87d05bb10c8395a75da8008
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/sprint-change-proposal-2026-08-25-station-skill-portal/sprint-change-proposal-2026-08-25-station-skill-portal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-skf-domain-skills-from-station-packages-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-every-03-station-is-five-tiers/tickets/story-personas-act-only-through-grammar-and-mcp-plan.md
@@ -34,7 +33,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` literally. `BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`. Ledger key `27-1-skf-skill-and-persona-for-marshal`.
+Ledger key `27-1-skf-skill-and-persona-for-marshal`.
 
 **Block If:** A change would replace `conda-forge-expert`, add `pyforge.*` under `src/platform/`, or start the paired Wave story this spec does not own.
 
@@ -50,17 +49,17 @@ warnings: []
 
 ## Tasks & Acceptance
 
-**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `planning-artifacts/specs/`.
+**Execution:** Implement the Approach. Add station-owned tests that fail if ACs are violated. Land this spec in `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/`.
 
 **Acceptance Criteria:** Same as Intent Contract.
 
 ## Design Notes
 
-Bind to epics.md Story 27.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
+Bind to tickets.toml Story 27.1 and the 2026-08-25 station-skill-portal SCP. Follow steward 29.1/29.2 for SKF+persona shape. Wave A stories must not edit `CLAUDE.md` / `AGENTS.md` except steward 33.1 via `skf-export-skill` after rebase if required.
 
 ## Spec Change Log
 
-- 2026-08-25: drafted from epics.md for fleet drain preflight
+- 2026-08-25: drafted from tickets.toml for fleet drain preflight
 
 ## Review Triage Log
 
@@ -84,7 +83,7 @@ Files:
 - `.claude/skills/pyforge-marshal/` — SKF brief, versioned package, `active` pointer
 - `.claude/skills/bmad-agent-marshal/` — launcher SKILL.md, customize.toml, golden transcript
 - `tests/meta/test_skf_domain_skill.py` + `test_station_persona.py` — station AC gates
-- `planning-artifacts/specs/spec-27-1-….md` — tracked story spec
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md….md` — tracked story spec
 
 Review: 2 low patches applied; follow-up score 2 → false.
 
@@ -96,7 +95,7 @@ Verification: 19 passed (`test_skf_domain_skill` + `test_station_persona`).
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As an autonomous agent,
 I want a marshal SKF skill from `pyforge-marshal/` and a `bmad-agent-marshal` persona,
@@ -106,6 +105,6 @@ So that Path B uses MARSHL-CAP-5 grammar and MARSHL-CAP-4 MCP only.
 **Given** steward 29 proved the shape **When** this story completes **Then** SKF compiles from `src/shared/packages/pyforge-marshal/` if missing
 **And** the persona uses only `pyforge marshal …` and `POST /stations/marshal/mcp`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-64` (FR-37) and `MARSHL-REQ-65` (FR-38). Restored: `MARSHL-REQ-64` from `archive-v6/epics.md` line 4475 (Story 27.1's `**FR/AD:**` line: `FR-37`); `MARSHL-REQ-65` from `archive-v6/epics.md` line 4475 (Story 27.1's `**FR/AD:**` line: `FR-38`).
+The entry covers `MARSHL-REQ-64` (FR-37) and `MARSHL-REQ-65` (FR-38).

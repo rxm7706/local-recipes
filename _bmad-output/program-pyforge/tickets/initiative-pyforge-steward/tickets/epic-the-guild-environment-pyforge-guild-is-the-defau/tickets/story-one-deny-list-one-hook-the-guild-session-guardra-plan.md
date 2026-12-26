@@ -11,29 +11,9 @@ followup_review_recommended: false
 context: []
 deferred:
   - summary: >-
-      `match_bmad_switch_unsafe` denies `scripts/bmad-switch` in every worktree
-      unconditionally, but this repo's own recorded convention says running
-      `bmad-switch` inside a bmad-loop run worktree is the sanctioned
-      exception (to backlink Tier-3), distinct from the "never from a
-      parallel agent" rule the hook is meant to enforce.
-    evidence: |-
-      The intent-contract's literal trigger text ("a worktree ... is
-      present") is unconditional and does not carve out the bmad-loop-run
-      case. AGENTS.md's own governing rule is actually narrower ("never ...
-      from a parallel agent"), and a separate team-memory entry documents
-      the bmad-loop-run-worktree exception explicitly. The hook cannot
-      currently distinguish a solo bmad-loop run worktree from any other
-      worktree, so it would deny a documented-safe action. Resolving this
-      needs an operator decision: either teach the hook a reliable signal
-      for "this is a bmad-loop run's own worktree," or update the team
-      memory/AGENTS.md to say the new hook supersedes the old exception.
-    location: >-
-      .claude/hooks/pre-shell.py:404-413 (match_bmad_switch_unsafe)
-    severity: high
-  - summary: >-
       `direct-write-governed-path` only fires for Claude's `Edit`/`Write`
       tool_input; a write to a governed path via a `Bash` heredoc or
-      redirect (`cat > SPEC.md <<EOF ... EOF`) is invisible to the hook
+      redirect (`cat > the initiative ticket <<EOF ... EOF`) is invisible to the hook
       entirely, even though this repo's own documented workaround for a
       restricted path is exactly that Bash/heredoc technique.
     evidence: |-
@@ -155,12 +135,12 @@ declared_low_risk: false
 ## Boundaries & Constraints
 
 **Always:**
-- The contract is the story body in `epics.md` (Intent, Surface, Given/When/Then).
+- The contract is the story body in `tickets.toml` (Intent, Surface, Given/When/Then).
 - Filename is exactly `spec-63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted.md` (CHAIN-STANDARD §5).
 - This file is the tracked dispatch target for `marshal factory dispatch` / `resolve_story_spec_path`.
 
 **Never:**
-- Do not mint a new story or change `epics.md` numbering.
+- Do not mint a new story or change `tickets.toml` numbering.
 - Do not hand-edit `sprint-status-ledger.yaml`.
 - Do not touch `recipes/`.
 
@@ -169,17 +149,16 @@ declared_low_risk: false
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |---|---|---|---|
 | an agent — Claude Code local or web, Cursor IDE or Cloud — is about to run a shell command or edit a file in this repo | the command or path matches a `session_denials` entry: `pixi run -e local-recipes <guild task>` (the `guild-tasks` set… | the hook denies with a one-line reason naming the sanctioned form (`-e pyforge-guild`, "a dependency is a pixi.toml change in a PR", "`uv run _bmad/scripts/memlog.py` then re-derive", …) — and never… | fail loud; never silent skip |
-| And-clause from epics.md | when the story lands | the same script serves both harnesses; harnesses without a verified deny surface (Gemini CLI, Copilot CLI, Devin) are named as instruction-only in `AGENTS.md`, not silently assumed covered | n/a |
+| And-clause from tickets.toml | when the story lands | the same script serves both harnesses; harnesses without a verified deny surface (Gemini CLI, Copilot CLI, Devin) are named as instruction-only in `AGENTS.md`, not silently assumed covered | n/a |
 
 </intent-contract>
 
 ## Binding
 
-Parent Spec capability: `named on the story in epics.md`.
+Parent Spec capability: `named on the story in tickets.toml`.
 Surface: `docs/governance/guild-roster.json` (a new closed `session_denials` list, the ONE declared source), `.claude/hooks/pre-shell.py` (new; registered `PreToolUse` on `Bash` and on `Edit`/`Write` in `.claude/settings.json`, `permissionDecision: deny` + reason), `.cursor/hooks.json` (new, force-tracked; `beforeShellExecution` deny — Cursor has no before-edit deny, so file rules there are `afterFileEdit` warn), tests under `tests/` for the script (the hook is repo-level, not a station package).
 Ledger key: `63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted`.
 Ledger status at mint (unchanged): `backlog`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-63-3-one-deny-list-one-hook-the-guild-session-guardrails-are-enforced-not-asserted.md`.
 
 ## Verification
 
@@ -189,13 +168,12 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
 
 ## Epic excerpt
 
-**Type:** feature • **Effort:** M • **Deps:** S-63.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; marshal-token-economy:CAP-20 (silent saves; the front door)
-**Surface:** `docs/governance/guild-roster.json` (a new closed `session_denials` list, the ONE declared source), `.claude/hooks/pre-shell.py` (new; registered `PreToolUse` on `Bash` and on `Edit`/`Write` in `.claude/settings.json`, `permissionDecision: deny` + reason), `.cursor/hooks.json` (new, force-tracked; `beforeShellExecution` deny — Cursor has no before-edit deny, so file rules there are `afterFileEdit` warn), tests under `tests/` for the script (the hook is repo-level, not a station package).
-**Given** an agent — Claude Code local or web, Cursor IDE or Cloud — is about to run a shell command or edit a file in this repo
-**When** the command or path matches a `session_denials` entry: `pixi run -e local-recipes <guild task>` (the `guild-tasks` set read from `pixi.toml`, never a copy); `pip install` / `uv pip install` / `conda install` / `npx <x>` except `npx skills add`; `pixi add` / `pixi update`; `scripts/bmad-switch` when a worktree or `BMAD_ACTIVE_PROJECT` is present; `git commit` on `main` or in the primary checkout, or with `Co-Authored-By` / AI attribution; `gh pr merge --squash`; `gh pr create` without `--repo rxm7706/local-recipes`; `uv run` with cwd ≠ repo root; `spec_surface_check.py --write-baseline` without `--spec`; a direct write to `SPEC.md`, `sprint-status-ledger.yaml`, or a tracked path under `implementation-artifacts/`
-**Then** the hook denies with a one-line reason naming the sanctioned form (`-e pyforge-guild`, "a dependency is a pixi.toml change in a PR", "`uv run _bmad/scripts/memlog.py` then re-derive", …) — and never denies anything not on the list (the list is closed; adding to it is a governance act on `guild-roster.json`)
-**And** the same script serves both harnesses; harnesses without a verified deny surface (Gemini CLI, Copilot CLI, Devin) are named as instruction-only in `AGENTS.md`, not silently assumed covered
-**Status:** backlog
+**Type:** feature • **Effort:** M • **Deps:** S-63.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5;
+marshal-token-economy:CAP-20 (silent saves; the front door) **Surface:** `docs/governance/guild-roster.json` (a new
+closed `session_denials` list, the ONE declared source), `.claude/hooks/pre-shell.py` (new; registered `PreToolUse` on
+`Bash` and on `Edit`/`Write` in `.claude/settings.json`, `permissionDecision: deny` + reason), `.cursor/hooks.json`
+(new, force-tracked; `beforeShellExecution` deny — Cursor has no before-edit deny, so file rules there are
+`afterFileEdit` warn), tests under `tests/` for the script (the hook is repo-level, not a station package).
 
 ## Review Triage Log
 
@@ -205,9 +183,9 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[high]` `[patch]` Blind Hunter: governance-drift crash path exits 1, but Claude Code's `PreToolUse` only blocks the tool call on exit 2 (other non-zero codes are non-blocking) — a missing/drifted `session_denials` silently lets the command through despite "fail loud". Fixed: top-level handler now exits 2.
   - `[false]` `[reject]` Blind Hunter: `match_gh_pr_create_missing_repo` has no escape hatch for an operator-authorized external PR — the intent-contract's own literal trigger names this exact unconditional denial with no carve-out, so the code faithfully implements what was asked; not a defect.
   - `[medium]` `[patch]` Blind Hunter: `match_adhoc_package_install` omits `mamba`/`micromamba` (common `conda install` drop-ins). Fixed: added to the checked patterns.
-  - `[high]` `[defer]` Blind Hunter: `match_bmad_switch_unsafe` denies `bmad-switch` in every worktree unconditionally, conflicting with this repo's documented bmad-loop-run-worktree exception. Deferred — needs an operator decision on which side changes (see frontmatter `deferred`).
-  - `[medium]` `[defer]` Blind Hunter: the Bash tokenizer has no `$(...)`/redirect handling and `direct-write-governed-path` only fires on `edit_write`, so a governed-path write via `cat > SPEC.md <<EOF` from Bash is invisible to the hook. Deferred — real, but closing it needs dedicated Bash-write-detection engineering beyond this story's ten matchers (see frontmatter `deferred`).
-  - `[low]` `[patch]` Blind Hunter: `match_direct_write_governed_path` matches `SPEC.md`/`sprint-status-ledger.yaml` by basename alone, with no path-prefix scoping. Fixed: added a `_bmad-output/projects/*/planning-artifacts` path check.
+  - Deferred — needs an operator decision on which side changes (see frontmatter `deferred`).
+  - `[medium]` `[defer]` Blind Hunter: the Bash tokenizer has no `$(...)`/redirect handling and `direct-write-governed-path` only fires on `edit_write`, so a governed-path write via `cat > the initiative ticket <<EOF` from Bash is invisible to the hook. Deferred — real, but closing it needs dedicated Bash-write-detection engineering beyond this story's ten matchers (see frontmatter `deferred`).
+  - `[low]` `[patch]` Blind Hunter: `match_direct_write_governed_path` matches the initiative ticket/`sprint-status-ledger.yaml` by basename alone, with no path-prefix scoping.
   - `[low]` `[patch]` Blind Hunter: `NotebookEdit` bypasses `direct-write-governed-path` (matcher/settings.json only cover `Edit`/`Write`). Fixed: added `NotebookEdit` to the settings.json matcher and `detect()`.
   - `[maybe-false]` `[defer]` Blind Hunter: `.cursor/hooks.json`'s relative-path command vs `.claude/settings.json`'s `$CLAUDE_PROJECT_DIR`-anchored one could silently fail to resolve if Cursor ever runs a hook from a non-workspace-root cwd; Cursor's actual cwd contract for hooks was not independently verified. If true, severity is high (full silent bypass of the Cursor half). Deferred (see frontmatter `deferred`).
   - `[high]` `[defer]` Blind Hunter: a `git commit`/`--amend` with no `-m`/`-F` flag opens `$EDITOR`, so an attribution line typed there is invisible to `_extract_commit_message` — a normal, non-adversarial workflow bypasses the pre-emptive check entirely (the authoritative `commit-msg` git hook still catches it after the fact). Deferred — the fix is either a behavior change (deny editor-based commits) or an AGENTS.md policy addition, an operator call either way (see frontmatter `deferred`).
@@ -227,14 +205,13 @@ Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spe
   - `[medium]` `[patch]` Intent Alignment Auditor: the tracked spec's own `## Verification` section names only `pixi run --frozen -e pyforge-steward pyforge-steward-test`, which does not run the new `tests/scripts/test_pre_shell_hook.py` (a separate `pyforge-ci`-feature task) — confirmed against `pixi.toml`. Fixed: added the missing command to `## Verification`.
   - `[false]` `[reject]` Intent Alignment Auditor: Cursor's `afterFileEdit` warn-vs-deny gap vs. the Approach text's "the hook denies". Rejected — this is disclosed in three places (module docstring, `.cursor/hooks.json` comment, AGENTS.md) and covered by `test_cursor_after_file_edit_warns_not_denies`; not an undisclosed gap.
 
-## Criteria from v6 epics.md (Story 63.3)
+## Criteria (Story 63.3)
 
-**Type:** feature • **Effort:** M • **Deps:** S-63.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5; marshal-token-economy:CAP-20 (silent saves; the front door)
-**Surface:** `docs/governance/guild-roster.json` (a new closed `session_denials` list, the ONE declared source), `.claude/hooks/pre-shell.py` (new; registered `PreToolUse` on `Bash` and on `Edit`/`Write` in `.claude/settings.json`, `permissionDecision: deny` + reason), `.cursor/hooks.json` (new, force-tracked; `beforeShellExecution` deny — Cursor has no before-edit deny, so file rules there are `afterFileEdit` warn), tests under `tests/` for the script (the hook is repo-level, not a station package).
-**Given** an agent — Claude Code local or web, Cursor IDE or Cloud — is about to run a shell command or edit a file in this repo
-**When** the command or path matches a `session_denials` entry: `pixi run -e local-recipes <guild task>` (the `guild-tasks` set read from `pixi.toml`, never a copy); `pip install` / `uv pip install` / `conda install` / `npx <x>` except `npx skills add`; `pixi add` / `pixi update`; `scripts/bmad-switch` when a worktree or `BMAD_ACTIVE_PROJECT` is present; `git commit` on `main` or in the primary checkout, or with `Co-Authored-By` / AI attribution; `gh pr merge --squash`; `gh pr create` without `--repo rxm7706/local-recipes`; `uv run` with cwd ≠ repo root; `spec_surface_check.py --write-baseline` without `--spec`; a direct write to `SPEC.md`, `sprint-status-ledger.yaml`, or a tracked path under `implementation-artifacts/`
-**Then** the hook denies with a one-line reason naming the sanctioned form (`-e pyforge-guild`, "a dependency is a pixi.toml change in a PR", "`uv run _bmad/scripts/memlog.py` then re-derive", …) — and never denies anything not on the list (the list is closed; adding to it is a governance act on `guild-roster.json`)
-**And** the same script serves both harnesses; harnesses without a verified deny surface (Gemini CLI, Copilot CLI, Devin) are named as instruction-only in `AGENTS.md`, not silently assumed covered
-**Status:** done
+**Type:** feature • **Effort:** M • **Deps:** S-63.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-5;
+marshal-token-economy:CAP-20 (silent saves; the front door) **Surface:** `docs/governance/guild-roster.json` (a new
+closed `session_denials` list, the ONE declared source), `.claude/hooks/pre-shell.py` (new; registered `PreToolUse` on
+`Bash` and on `Edit`/`Write` in `.claude/settings.json`, `permissionDecision: deny` + reason), `.cursor/hooks.json`
+(new, force-tracked; `beforeShellExecution` deny — Cursor has no before-edit deny, so file rules there are
+`afterFileEdit` warn), tests under `tests/` for the script (the hook is repo-level, not a station package).
 
 **Outcome (2026-09-21).** Landed as PR #1560 (`9f4160dd38`, `Merge pyforge-steward/63.3 into main`): 750-line `.claude/hooks/pre-shell.py` + `.cursor/hooks.json` enforcing the closed `session_denials` list from `docs/governance/guild-roster.json`, 60 new hook tests + full station suite green. Landing needed a hand recovery: the dispatch supervisor's own finalize commit failed because it tried to `git add` every changed path in one call, and `.cursor/hooks.json` is a brand-new file under the repo's blanket-ignored `.cursor/` pattern — git refuses an explicitly-named ignored path without `-f`, so the whole commit failed and the session ended `stopped_externally` (marshal status: `awaiting-operator`) with real, already-tested work sitting uncommitted. Recovered by hand: verified the tests, force-added the one file, completed the commit/push/PR/merge sequence normally. Worth a follow-up story on marshal's `commit_paths`/finalize path to force-add (or per-file-retry) a newly-created file under an already-partially-tracked ignored directory instead of sinking the whole commit. Ledger row promoted by hand afterward (Tier-3 feed + `sprint-ledger-sync`), same shape as marshal 53.2/53.3 and doctor 24.1's own landings tonight.

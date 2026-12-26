@@ -27,7 +27,7 @@ deferred:
 
 **Problem:** BMAD-METHOD core upgrades are manual one-offs; there is no report-only pre-flight that lists what a target release would change before apply (`spec-bmad-method-core-upgrade` CAP-1).
 
-**Approach:** Add a steward report-only upgrade pre-flight command that, given installed `_bmad/_config/manifest.yaml` and a target bmad-method release, lists skill adds/removes/renames (shim disposition + `removals.txt` deletions), upstream-touched files the repo has locally modified, `_bmad/custom/**` overrides that stop applying (legacy-name unattended-halt trap), and new hard prerequisites. Fixture: pointed at the 6.10.0→6.11.0 pair, retrodicts the 2026-08-21 findings (failure-modes.md traps 1–4, 9, 11).
+Fixture: pointed at the 6.10.0→6.11.0 pair, retrodicts the 2026-08-21 findings (failure-modes.md traps 1–4, 9, 11).
 
 ## Acceptance Criteria
 
@@ -97,13 +97,5 @@ Verification: `pixi run --frozen -e pyforge-steward pytest src/shared/packages/p
 
 Residual risks: future releases need a new catalog YAML before `--target` works; trap-1 detection relies on repo-custom markers in touched paths rather than a full installer file inventory.
 
-## Criteria from v6 epics.md (Story 14.1)
+## Criteria (Story 14.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-9
-**Surface:** `src/shared/packages/pyforge-steward/` (new upgrade duty), steward CLI
-**Given** the installed `_bmad/_config/manifest.yaml` and a target bmad-method release
-**Then** a report-only command lists skill adds/removes/renames (shim disposition +
-`removals.txt` deletions), upstream-touched files the repo has locally modified,
-`_bmad/custom/**` overrides that stop applying (the legacy-name unattended-halt trap), and
-new hard prerequisites — and pointed at the 6.10.0→6.11.0 pair it retrodicts the 2026-08-21
-findings (failure-modes.md traps 1–4, 9, 11) as a fixture test.

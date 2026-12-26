@@ -9,7 +9,7 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - 'prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md'
   - 'architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md'
-  - 'epics.md'
+  - 'tickets.toml'
   - 'sprint-status-ledger.yaml'
 ---
 
@@ -24,8 +24,8 @@ addressed before further test-automation investment in this station.
 `_bmad/config*.toml` layers; see progress checkpoint step 1)
 **Status:** Architecture Review Pending
 **Project:** pyforge-herald
-**PRD Reference:** `planning-artifacts/prds/prd-pyforge-herald-2026-08-01/prd.md`
-**ADR Reference:** `planning-artifacts/architecture/architecture-pyforge-herald-2026-08-01/ARCHITECTURE-SPINE.md` (AD-1..AD-20 + 2026-08-26 Canopy/as-built reconciliation)
+**PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md`
+**ADR Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md` (AD-1..AD-20 + 2026-08-26 Canopy/as-built reconciliation)
 
 ---
 
@@ -34,7 +34,7 @@ addressed before further test-automation investment in this station.
 **Scope:** Herald's four Moments of Proclamation — Pitch (deck family, Epics 1–5, 14–17),
 Progress/Success/Operations (Moments 2–4, Epics 6–13), plus the not-yet-built Epic 18 relay
 to the bmad-suite-lifecycle studio/comms/slides capabilities. 18 epics, 50 stories per
-`epics.md`'s own frontmatter; 47 done (Epics 1–17), 3 cross-station-`blocked` (Epic 18).
+`tickets.toml`'s own frontmatter; 47 done (Epics 1–17), 3 cross-station-`blocked` (Epic 18).
 
 **Business Context** (from PRD): Herald is the factory's voice and visibility layer — a
 deck-authoring pipeline (Moment 1) plus a shipping-transparency/evidence/notice system

@@ -1,9 +1,9 @@
 # pyforge-atlas — DESIGN.md (technical/visual spine)
 
 **Produced by:** the CIS Carson/Maya planning pass (Story 20.4, ATLAS-CAP-7), closing `DW-D2-1`. Carson
-(`bmad-cis-agent-brainstorming-coach`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
+(`bmad-creative-agent-director`) ran the divergent EMPATHIZE/IDEATE pass (recorded at
 `_bmad-output/brainstorming/brainstorm-atlas-19-page-spine-2026-08-28/`); Maya
-(`bmad-cis-agent-design-thinking-coach`) then ran the full `bmad-cis-design-thinking` workflow —
+(`bmad-creative-agent-director`) then ran the full `bmad-creative-agent-director` workflow —
 EMPATHIZE through TEST — recorded verbatim at
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/design-thinking-atlas-19-pages-2026-08-28.md`,
 this document's authoring source.
@@ -20,14 +20,12 @@ stays untouched here. Everything below remains a design SPEC, not executable cod
 
 ## 0. How Carson and Maya derived "19"
 
-The epics.md arithmetic for this story is literal: **28-page target minus the 9 pages
+The tickets.toml arithmetic for this story is literal: **28-page target minus the 9 pages
 already in `PAGE_INVENTORY` = 19.** Carson's divergent pass took that literally and
 enumerated the full 28-CLI read surface first, before letting Maya converge it — because a
 spine built on a fuzzy count would fail the AC's "a partial spine that skips pages does not
 satisfy the AC" bar.
 
-**Divergent inventory (Carson).** The 28-CLI surface is three buckets (§ 3.3 of
-`archive/_bmad-output/projects/pyforge-atlas/spec-archive/ATLAS-BMAD-SPECS-CONSOLIDATED.md`):
 
 - **17 atlas read CLIs** (canonical scripts under `.claude/skills/conda-forge-expert/scripts/`):
   `detail_cf_atlas`, `staleness_report`, `feedstock_health`, `whodepends`, `behind_upstream`,
@@ -49,7 +47,7 @@ identity/bootstrap health pages, `factory-status`, …). **`PAGE_INVENTORY` leng
 `len(PAGE_INVENTORY)` at test time** — Story 27.4's planning gate reads the live tuple rather
 than a stale constant here.
 
-**Remaining CLI questions: 28 − 7 = 21.** To land the epics.md-mandated count of exactly 19
+**Remaining CLI questions: 28 − 7 = 21.** To land the tickets.toml-mandated count of exactly 19
 pages without dropping a single question (the PARTIAL_PAGE_COVERAGE edge case is explicit:
 "do not close DW-D2-1 on partial coverage"), Maya's convergent pass merges the three
 per-dimension download-breakdown CLIs — `platform_breakdown`, `pyver_breakdown`,

@@ -10,7 +10,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/live-sources.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-the-phase-c-mapping-fills-from-the-conda-forge-b-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-a-plain-run-fills-every-dataset-a-public-source/tickets/story-dependencies-feedstock-health-and-maintainers-re-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - src/shared/packages/pyforge-atlas/AGENTS.md
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/pypi_intelligence/nodes.py
@@ -178,7 +177,7 @@ Type / Effort / Deps: fix / M / Story 34.2 (parselmouth), Story 34.3 (node_attrs
 - Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-64 (FR-72), a feature.
 - Origin: `DW-atlas-34-10-1`; Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, 2026-10-18 (atlas fills its
   own data).
-- Epic 34 / Story 34.11 in `planning-artifacts/epics.md`.
+- Epic 34 / Story 34.11 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml`.
 
 ## Spec Change Log
 
@@ -213,9 +212,9 @@ Type / Effort / Deps: fix / M / Story 34.2 (parselmouth), Story 34.3 (node_attrs
     restated as 244; a degraded load reused for the hour is a residual risk; Story 36.1's Flag line names both flags.
 - 2026-10-18: independent review round 3 PASS (R2, R6, R12, R25 killed; planning detectors green). Promoted to done.
 - 2026-10-18: retyped `fix` (was `feature`) at landing, when `flag-gate-check` asked for a `flag:` block. The story repairs the mapping to the legacy oracle (`DW-atlas-34-10-1`, severity high), as Story 34.2 (`fix`) did on the same node; the mapping is pure and reads no flag, so a `flag:` block would claim a gate the code does not have, and no `flag-exempt:` value fits.
-- 2026-11-01: amended in place (append-only, EGM audit ATL-D-C5): the Living CAP citation above says the node_attrs and simple-index fetches are already behind `pyforge.atlas.live_public_sources`; they are not. `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py` (`CfGraphTarballDataset`, `PyPISimpleIndexDataset`) never reads that flag, so no flag gates this story or its reads. epics.md's Flag line for Story 34.11 carries the same dated note; nothing else in this spec moves.
+- 2026-11-01: amended in place (append-only, EGM audit ATL-D-C5): the Living CAP citation above says the node_attrs and simple-index fetches are already behind `pyforge.atlas.live_public_sources`; they are not. `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py` (`CfGraphTarballDataset`, `PyPISimpleIndexDataset`) never reads that flag, so no flag gates this story or its reads. tickets.toml's Flag line for Story 34.11 carries the same dated note; nothing else in this spec moves.
 
-## Criteria from v6 epics.md (Story 34.11)
+## Criteria (Story 34.11)
 
 As the PyPI-intelligence pipeline,
 I want the PyPI-to-conda mapping to fill the two tiers legacy fills after parselmouth,
@@ -229,6 +228,6 @@ So that Phase H, the vdb scan and everything keyed on a PyPI name cover legacy's
 **Then** `pypi_conda_mapping` carries `name_coincidence` and `recipe_source_url` rows, each only for a package the tier before left unmapped, and its PyPI names cover legacy Phase H's universe within the story's tolerance, measured the same day
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-72` (FR-72). Restored on the evidence of `archive-v6/epics.md` line 2596: spec-pyforge-atlas CAP-64 (FR-72).
+The entry covers `ATLAS-REQ-72` (FR-72).

@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py", "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py", "src/shared/packages/pyforge-marshal/tests/unit/", "src/shared/packages/pyforge-marshal/tests/integration/", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-marshal-runs-on-the-ticket-tree/tickets/story-one-resolver-and-one-reader-for-the-planning-sto.md
   - _bmad/method/scripts/tickets.py
   - _bmad/scripts/config_utils.py
@@ -82,7 +81,7 @@ under review, on this lane's provisional base `b04c01cc82`), steward:S-164.2 (do
    which passes `--project-root` on each call (Story 139.1); the dispatch path makes no such call into a worktree
    today (Story 139.2 adds `find` as the launch precondition, with the worktree as the root it passes). No code
    change here beyond the test that pins it.
-3. **The prompt.** `bmad-build-auto`'s prompt gains the line `Initiative (physical path): <worktree>/...` from
+3. **The prompt.** `bmad-agent-dev`'s prompt gains the line `Initiative (physical path): <worktree>/...` from
    `planning_store.initiative_dir(worktree, slug)`; every absolute path the prompt names is inside the worktree. The
    worktree is nested under the main checkout's folder, so "no path under the main checkout" reads as: no path into
    the main checkout outside the worktree.
@@ -111,8 +110,7 @@ under review, on this lane's provisional base `b04c01cc82`), steward:S-164.2 (do
 - Reach the store only through `pyforge.core.planning_store`.
 
 **Never:**
-- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, `SPEC.md`, memlog, ledger or Dream.
-- Never run `marshal factory spin`, `dispatch`, `drain`, `attach` or `resume` for real; never start a session.
+- Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
 - In `cli/init.py`, change only `run_preflight`'s hunk; touch none of the other marshal lane's files.
 
 ## Acceptance Criteria
@@ -234,12 +232,12 @@ review, all low (the gap of a checkout with no `_bmad/` of its own, the warning 
 
 ## Spec Change Log
 
-- 2026-12-12: written on branch `v7-w2-marshal-b` from the Story's text in the archived `epics.md`, released by
+- 2026-12-12: written on branch `v7-w2-marshal-b` from the Story's text in `tickets.toml`, released by
   ruling (cb), built after Story 139.4 in one session under ruling (ce). `draft`, then `ready-for-dev`, then
   `in-progress` as the tests were written red.
 - 2026-12-12: built (`4d46bb581f`, `740429a1f6`, `5acfa9f0f3`); `in-review` for the separate review.
 - 2026-12-12: the separate review passed (one review round, no send-back); three deferrals added from the review and the lead session's decision 3; closed `done` by the lead session's bookkeeping.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-261` (FR-261). Restored: `MARSHL-REQ-261` from `archive-v6/epics.md` line 12946 (Story 139.10's `**FR/AD:**` line: `FR-261`).
+The entry covers `MARSHL-REQ-261` (FR-261).

@@ -38,7 +38,7 @@ Atlas is "SHIPPED, 38/38 stories, 100% code-complete" (`docs/dreams/pyforge-atla
 
 ## 1. Debt inventory: what the 2026-07-30 verification campaign proves is still open
 
-The deferred-work ledger (`planning-artifacts/deferred-work-ledger.md`, 57 `DW-` entries) was per-entry verified against code on 2026-07-30: **51 open, 2 done** (the rest partially resolved/note-only). The open set is not 51 independent problems — it collapses into **five structural clusters**, which is the useful shape for planning:
+The deferred-work ledger (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md`, 57 `DW-` entries) was per-entry verified against code on 2026-07-30: **51 open, 2 done** (the rest partially resolved/note-only). The open set is not 51 independent problems — it collapses into **five structural clusters**, which is the useful shape for planning:
 
 ### Cluster A — the retirement chain (blocks everything downstream)
 `DW-B1-1(a)` → `DW-B4-3` (fixtures still stamped `shape-only-seed-B2-needs-B4-recapture` — a green `parity-diff` proves port==implementer-belief, **not** port==legacy) → `DW-B4-1` (credentialed parity run never happened) → `DW-B4-2` (`may_retire_legacy` returns `allowed=False`; nobody signed) → plus reconcile items parked on the run (`DW-B1-3`, `DW-B2-3`, `DW-B4-5`, the ~44-feedstock maintainer-universe delta). **One attended afternoon with the real `cf_atlas.db` unblocks the entire cluster.** Until then the fleet runs two parallel implementations of the same intelligence layer, and every new signal must be either double-implemented or consciously landed on only one side.

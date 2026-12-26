@@ -17,10 +17,9 @@ surface:
   - 'src/shared/packages/pyforge-*/tests/meta/test_skf_skill_and_persona.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py'
   - 'src/shared/packages/pyforge-*/tests/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -100,7 +99,7 @@ Ledger key: `136-4-the-eight-station-personas-cite-their-requirements-and-capabi
 - 2026-11-25: session lead: AC2 gains `--import-mode=importlib`, since pytest refuses four modules of one basename in one run otherwise; AC1's count is the verdict (`grep -c` exits 1 on a count of 0). The comment the story added to `test_steward_persona.py` named two of the ids bare and reddened steward's `test_cap_citations.py`; reworded, that module exits 0.
 - 2026-11-25: closed. Implemented, independently reviewed against this spec (a read-only reviewer over the whole diff), its findings applied; the deferred-work row or rows are closed in their ledgers by the session lead, and the full local `pr-preflight` gates the PR that lands it (branch `named-blocker-rows-2026-11-25`).
 
-## Criteria from v6 epics.md (Story 136.4)
+## Criteria (Story 136.4)
 
 As an agent that reads a station persona,
 I want each requirement and capability id the persona cites to name the chain it belongs to,
@@ -109,7 +108,6 @@ So that `FR-13` in a persona cannot be read as the station's own FR-13.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-16 (every station can be addressed as a persona) and UNIFY-CAP-15 (realized, no text change); CHAIN-STANDARD section 0 (the `canopy:` prefix); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: four ids take the prefix the chain standard already defines)
 **Surface:** `.claude/skills/bmad-agent-*/SKILL.md`, `.claude/skills/bmad-agent-*/customize.toml`, `src/shared/packages/pyforge-*/tests/meta/test_station_persona.py`, `src/shared/packages/pyforge-*/tests/meta/test_skf_skill_and_persona.py`, `src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py`, `src/shared/packages/pyforge-*/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-136-4-the-eight-station-personas-cite-their-requirements-and-capabilities-in-qualified-form.md`
 **Given** `DW-steward-cutover-2026-11-10-10` reports that all eight station personas cite `FR-13`, `FR-11`, `STEWRD-CAP-15` and `STEWRD-CAP-16` unqualified and that each suite's persona test pins the wording
 **When** the four ids are qualified in the eight personas, their `customize.toml` and the template, and each suite's persona test asserts the qualified form
 **Then** no persona `SKILL.md` or `customize.toml` cites one of the four ids bare, every persona contract test passes, and a test fails when a persona cites one bare again

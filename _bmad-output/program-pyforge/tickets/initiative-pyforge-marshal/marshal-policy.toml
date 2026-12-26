@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -26,7 +26,7 @@
 # class governs its own launch via `difficulty: <key>` in the frontmatter the
 # dispatch reads for the story (MARSHL-CAP-159 says which file that is)
 # -- authored, never derived from
-# `epics.md`'s separate PM-time `Effort:` field. An undeclared or declared-but-unmapped
+# `tickets.toml`'s separate PM-time `Effort:` field. An undeclared or declared-but-unmapped
 # difficulty resolves to "no override": the flat baseline stays unchanged
 # (`[adapter] model = "sonnet"`, `[adapter.review] model = "opus"`). Only the stages
 # present under the matched key get overridden -- an absent stage keeps its own
@@ -113,7 +113,6 @@ verify_commands = [
   # Widened 2026-08-31 for consistency with epic 28's station-wide surface and
   # atlas's own epic-21/22/23 convention -- see epic 28's comment for why.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -142,7 +141,6 @@ verify_commands = [
   # of what each landed story actually touched, not because the wildcard needs
   # narrowing.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -157,7 +155,6 @@ verify_commands = [
   # --project marshal`), and the owning spec's memlog is where a
   # spec-surface change is reconciled before its baseline is re-stamped.
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
-  "archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-marshal-token-economy/.memlog.md",
   # Self-referential: widening this file's own epic_surfaces entry is itself
   # a changed path under the OLD surface that didn't yet cover it.
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
@@ -236,7 +233,6 @@ verify_commands = [
 
 "29" = [  # single-story dispatch done-spec HALT (spec-marshal-single-story-dispatch CAP-11); entry added 2026-09-06 — was missing
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -248,7 +244,6 @@ verify_commands = [
 
 "30" = [  # BMAD 6.12 era round (spec-bmad-611-era-alignment CAP-8..12); entry added 2026-09-06 — was missing
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -260,7 +255,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py",
   "src/shared/packages/pyforge-doctor/tests/**",
@@ -273,7 +267,6 @@ verify_commands = [
 
 "31" = [  # TEA replaces the generator + estate readiness (spec-bmad-suite-lifecycle marshal relays), added 2026-09-06
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -290,13 +283,11 @@ verify_commands = [
 "33" = [  # token economy in effect — the enablement epic (spec-marshal-token-economy CAP-1..18,
           # spec-risk-tiered-review-depth, spec-adaptive-model-tiering CAP-2,
           # spec-marshal-parallel-dispatch-fanout CAP-6, the two Epic-20 watchdog specs,
-          # spec-bmad-switch-scope-enforcement), minted 2026-09-09 by
           # sprint-change-proposal-2026-09-09-token-economy-enablement.md. Copies the "31" list and
           # adds this epic's own globs: django-pyforge + pyforge-doctor for Story 33.4's single
           # CAP-18 publisher, policy-defaults for the [context] block, the Dream, the CFE SKILL.md
           # Story 33.10 derives the pin from, and scripts/** for 33.7's two watchdogs.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -312,10 +303,6 @@ verify_commands = [
   "src/shared/packages/pyforge-doctor/**",
   "_bmad-output/policy-defaults.toml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-*/marshal-policy.toml",
-  "archive/docs/dreams/marshal-token-economy.md",
-  "archive/docs/dreams/adaptive-model-tiering.md",
-  "archive/docs/dreams/risk-tiered-review-depth.md",
-  "archive/docs/dreams/marshal-parallel-dispatch-fanout.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/SYNC-RUNBOOK.md",
 ]
 
@@ -323,7 +310,6 @@ verify_commands = [
           # The default surface, restated because a declared entry replaces it outright, plus the repo-root
           # sync script whose source Marshal owns and the three documents that describe a bare sync.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -342,7 +328,6 @@ verify_commands = [
           # deferred-work ledgers, and spec-pyforge-atlas's memlog (the one Spec that governs a ledger, atlas's
           # own). Story 66.1 stays inside the default surface.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -357,7 +342,6 @@ verify_commands = [
           # The default surface, restated because a declared entry replaces it outright, plus the one
           # repo-root script whose source Marshal owns. Its tests live in the marshal package.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -371,7 +355,6 @@ verify_commands = [
           # outright, plus the station deferred-work ledger (70.2 closes DW-marshal-86-1 and notes DW-10-3-3) and every
           # Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -393,7 +376,6 @@ verify_commands = [
           # Hosted on marshal (Epics 14/52/63 precedent). The default surface, restated because a declared entry
           # replaces it outright, plus pyforge-core's front door and its unit test -- nothing else in pyforge-core.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -409,7 +391,6 @@ verify_commands = [
           # because a declared entry replaces it outright, plus the testing kit (the cross-station seam Marshal
           # owns, governed by spec-pyforge-testing-charter) and the four _bmad/custom/ overrides 74.3 writes.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -423,7 +404,7 @@ verify_commands = [
   # moves onto pyforge.core.process.PosixProcess.run and its exemption and leaf pin leave this one test.
   "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py",
   # 74.3: the mandate, carried as overrides (never an installer-owned SKILL.md)
-  "_bmad/custom/bmad-spec.toml",
+  "_bmad/custom/bmad-agent-po.toml",
   "_bmad/custom/bmad-agent-dev.toml",
   "_bmad/custom/bmad-tea.toml",
   # co-governor reconciles (spec-pyforge-testing-charter governs the kit)
@@ -440,7 +421,6 @@ verify_commands = [
   # The default surface, restated because a declared entry replaces it outright, plus every Spec memlog (the
   # adapter and the ports are co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -460,7 +440,6 @@ verify_commands = [
   # CAP-169 and CAP-229, no CAP; Story 89.1), added 2026-10-10. The default surface, restated because a declared entry
   # replaces it outright, plus every Spec memlog (the VcsPort read and its adapter are co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -481,7 +460,6 @@ verify_commands = [
   # replaces it outright, plus the deferred-work ledger (47.1 closes DW-marshal-47-1-intent-gap-2026-09-20) and every
   # Spec memlog (the scribe adapter and the argv renderer are co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
   ".gitignore",
@@ -503,7 +481,6 @@ verify_commands = [
   # because a declared entry replaces it outright, plus the deferred-work ledger (93.1 closes DW-marshal-47-2 and
   # DW-marshal-47-3) and every Spec memlog (marshal's src/ is co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
   ".gitignore",
@@ -525,7 +502,6 @@ verify_commands = [
   # pyforge-core's process port and its tests (if the session's process-group read lands on ProcessPort,
   # spec-pyforge-core co-governs it) and every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -547,7 +523,6 @@ verify_commands = [
   # added 2026-10-10. The default surface, restated because a declared entry replaces it outright (it already admits
   # environment.yaml and pixi.toml), plus every Spec memlog (core/gate.py is co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -570,7 +545,6 @@ verify_commands = [
   # scripts/fleet_picture.py (its stale-run ATTENTION line; the meta test lives in the marshal package) and every Spec
   # memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -593,7 +567,6 @@ verify_commands = [
   # 94.1, which fixes Story 89.1's blame read), added 2026-10-11. The default surface, restated because a declared entry
   # replaces it outright, plus every Spec memlog (the VcsPort read and its adapter are co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -618,7 +591,6 @@ verify_commands = [
   # re-locks and regenerates environment.yaml, and scripts/.spec-surface-baseline.json takes the scoped stamps of the
   # Specs that govern those three files.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -640,7 +612,6 @@ verify_commands = [
   # customization files that carry the new persistent fact (installed step files are never edited), and every Spec
   # memlog (each cleaned spec is recorded on its governing Spec's memlog; spec-pyforge-core co-governs station src/).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -664,12 +635,11 @@ verify_commands = [
   # seed/state/ and its schema.json, seed/detect/findings.py, seed/templates/manifest.yaml), its tests and the package
   # docs (docs/finding-remedy-reference.md, docs/adoption-guide.md, README.md). Plus: the tracked seed state (written
   # only by a seed verb such as `marshal seed accept --apply`, never by hand), the station skill's verb list, the PRD's
-  # Extraction Manifest tables and the chain-currency re-stamps they cascade to (spine, epics.md, test-architecture.md),
+  # Extraction Manifest tables and the chain-currency re-stamps they cascade to (spine, tickets.toml, test-architecture.md),
   # and every Spec memlog (marshal's src/ is co-governed by spec-pyforge-core). scripts/detectors.py,
   # docs/dreams/README.md and .github/workflows/detectors.yml are deliberately not admitted: the reclassification
   # changes the manifest's class, never those files.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -680,7 +650,6 @@ verify_commands = [
   ".agents/skills/pyforge-marshal/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -696,7 +665,6 @@ verify_commands = [
   # package glob already covers the three test files), plus every Spec memlog and the team-memory entry the story
   # corrects.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -718,7 +686,6 @@ verify_commands = [
   # replaces it outright; its package glob covers seed/detect/referenced_deps.py and its tests. Plus the tracked deferral
   # ledger (DW-marshal-98-1 closes) and every Spec memlog: marshal's src/ is co-governed by spec-pyforge-core.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -741,7 +708,6 @@ verify_commands = [
   # flagd tree the story's flag joins (pyforge.marshal.landing_ci_pauses) and every Spec memlog: marshal's src/ is
   # co-governed by spec-pyforge-core.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -765,7 +731,6 @@ verify_commands = [
   # is co-governed by spec-pyforge-core. No flagd path: the story adds no flag (it rides Story 100.1's), and steward's
   # checked-in fixture is read by a test, never written.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -787,7 +752,6 @@ verify_commands = [
   # builder, the land-only path, the supervisor and their tests. Plus every Spec memlog (marshal's src/ is co-governed
   # by spec-pyforge-core) and the four Pages stations' marshal-policy.toml, which opt in to the setting.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -815,7 +779,6 @@ verify_commands = [
   # usage) and the two texts that name today's failure: docs_station_cli.py's docstring example and the library
   # catalog's pyforge-marshal env row, which gains mcp.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -848,7 +811,6 @@ verify_commands = [
   # (already in the default) whose model-ignores region is re-rendered, the seed state that records the region's hash,
   # and every Spec memlog (marshal's src/ is co-governed by spec-pyforge-core).
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -870,11 +832,8 @@ verify_commands = [
   # the spine and epics re-stamps, the deferred-work ledger, the story spec and every Spec memlog.
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -892,7 +851,6 @@ verify_commands = [
   # hand sync, the refresh and the landing share, and every Spec memlog (marshal's src/ is co-governed by
   # spec-pyforge-core). The story touches no pixi file and no .gitignore.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "scripts/promote_sprint_status.py",
   "scripts/.spec-surface-baseline.json",
@@ -914,7 +872,6 @@ verify_commands = [
   # trigger 87.15 filters, team memory (87.11's scribe capture correction), and every Spec memlog. Widened 2026-10-25
   # (Story 87.19): pyforge-core's process seam, which gains a bytes stdin/stdout path for the batched gate read.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/preserve-manifests/**",
   ".gitignore",
@@ -950,7 +907,6 @@ verify_commands = [
   # The default surface, restated because a declared entry replaces it outright, plus what the bundles touch outside
   # the package: 86.2's adopted files, 86.5's scripts, 86.6's matrices and detectors, 86.7's docs and the CFE guard.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md",
   ".gitignore",
@@ -986,7 +942,6 @@ verify_commands = [
   # The default surface, restated because a declared entry replaces it outright, plus the flagd tree the story's flag
   # joins and every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1010,7 +965,6 @@ verify_commands = [
 "84" = [  # an operator-run refresh reads every harness's live model list (spec-pyforge-marshal CAP-285), added 2026-10-02
   # The default surface, restated because a declared entry replaces it outright, plus every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1030,7 +984,6 @@ verify_commands = [
   # The default surface, restated because a declared entry replaces it outright, plus pyforge-core's process module
   # and tests (Story 83.1's liveness fix), the station deferred-work ledger, and every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1054,7 +1007,6 @@ verify_commands = [
   # Story 82.3 fixes (its tests live in the marshal package), the station deferred-work ledger every story closes
   # its rows in, and every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1075,7 +1027,6 @@ verify_commands = [
 "80" = [  # a dispatch landing waits for its PR's checks (spec-pyforge-marshal CAP-284), added 2026-10-01
   # The default surface, restated because a declared entry replaces it outright, plus every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1094,7 +1045,6 @@ verify_commands = [
 "79" = [  # a landing leaves nothing for the operator to finish (deferral burn-down inflow), added 2026-10-01
   # The default surface, plus this file (79.2 corrects the "22"/"28" comments) and every Spec memlog.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
   ".gitignore",
@@ -1115,7 +1065,6 @@ verify_commands = [
           # surface, restated because a declared entry replaces it outright, plus every Spec memlog: the
           # co-governor reconcile writes `spec-pyforge-unifying-strategy`'s, which lives under pyforge-steward.
   "src/shared/packages/pyforge-marshal/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-marshal/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -1186,7 +1135,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/archive-v6/specs/spec-feature-flag-governance/**",
 ]
 "114" = [  # the marshal Spec says what is built (spec-pyforge-marshal:CAP-304; Spec-truth chores under spec-one-chain-per-station:CAP-6), added 2026-11-10.
   # The package, the station's planning files (the Spec folder, its research table, the PRD, the spine, this file, the
@@ -1240,7 +1188,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
   "docs/dreams/pyforge-marshal.md",
   "scripts/.spec-surface-baseline.json",
@@ -1255,7 +1202,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md",
   "docs/dreams/pyforge-marshal.md",
   "scripts/.spec-surface-baseline.json",
@@ -1263,8 +1209,6 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py",
 ]
 "121" = [  # teardown, the front door and the required-check read fail closed (spec-pyforge-marshal:CAP-287, CAP-304, CAP-210), added 2026-11-25.
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/forge_gh.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py",
@@ -1283,8 +1227,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-marshal.md",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py",
@@ -1373,7 +1315,6 @@ args = []
 #                                       # an [adapter] or [adapter.review] baseline a tier can still fall to (Story
 #                                       # 113.16), and a dispatch's launch model. So claude-fable-5-1 refuses on marshal
 #                                       # (its frontier tier) and renders on the seven others. drift also refuses a
-#                                       # model a marshal factory spin session can run on (Story 113.17), so this
 #                                       # example runs every stage but drift.
 #   reviewers.readiness = ["implementation-readiness"]   # optional; defaults per stage
 #   standards.mint = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md"]  # optional
@@ -1451,7 +1392,6 @@ cache_read_per_million = 0.50
 [model_cost_catalog.providers.anthropic]
 subscription_pool = "claude-max"
 
-# 2026-11-04 (Story 113.16): renamed from `sonnet-5`, which `claude --model` refuses (claude-code:unrecognized_model on
 # Claude Code 2.1.318); the rates are unchanged, Anthropic's first-party list rates for Claude Sonnet 5.5.
 [model_cost_catalog.providers.anthropic.models."claude-sonnet-5-5"]
 input_per_million = 2.00

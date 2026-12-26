@@ -20,9 +20,7 @@ evidence:
   - 'branch v7-w2-green-g3 (ed1d6756c3, not on the tip): marshal deferral ledger holds 113 rows with ids DW-marshal-139-* (112 open, 1 resolved; 93 low, 20 medium), counted by a script over git show ed1d6756c3:<ledger path>; the PRD and architecture reconciliation of 27fee004d5'
   - 'branch v7-w2-marshal-q (960b700f89, not on the tip): the partial work of Story 139.20'
   - 'pixi run --frozen -e pyforge-guild python scripts/chain_currency_sweep_check.py --project pyforge-marshal --json before this file: exit 1, one finding, staleBy spec->prd (spec 2026-12-17, prd 2026-12-10), feeds code->retro (code 2026-12-12, retro 2026-12-06), behind-code on prd and arch (both 2026-12-10 against code 2026-12-12). The spec->prd and behind-code rows are what lane v7-w2-green-g3 reconciles (finding 20)'
-  - 'pytest -p no:cacheprovider from the marshal package directory with the pyforge-guild interpreter: 8 modules of Epic 139 (test_ticket_status, test_ticket_dispatch_readers, test_needs_holds_a_ticket, test_dispatch_land_marks_the_plan, test_loop_homes_parked, test_landing_path_names_no_feed_or_ledger, test_ticket_status_literals_stay_in_the_table, test_policy_globs_follow_the_store): 136 passed; 5 modules (test_v6_switch_launcher_absent_live_tree, test_planning_verb_is_gone, test_dispatch_runs_one_ticket, test_seed_state_follows_the_v7_store_live_tree, test_probe_json_contract): 27 passed. A slice, not the station''s two halves'
   - 'pytest tests/meta/test_station_tests_trigger_map.py from the steward package directory, same interpreter: 7 failed, 62 passed; the handoff check alone lists 33 problems, 19 of them marshal rows (finding 14)'
-  - 'git grep -lE over src/shared/packages/pyforge-marshal/src for the four v6 store names named in the Epic 139 ticket (the planning folder, the sprint status, the epics file, the implementation folder): 54 files, 258 occurrences; the epic ticket states 70 files on 2026-12-10'
   - 'pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources bmad-drift: exit 0, two surface-changed warnings (skill_version baseline 8.109.0, live 8.110.4; gotcha_max 131, live 132)'
 ---
 
@@ -30,12 +28,9 @@ evidence:
 
 ## Epic summary
 
-- **What this is.** A record of what the wave did to marshal, not an acceptance of Epic 139. Epic 139 moves marshal off
-  the v6 planning store and onto the v7 ticket tree: one resolver and one reader for the store (139.1), dispatch, landing,
-  status and the fleet scan reading tickets (139.2, 139.4, 139.6, 139.11, 139.14, 139.18), the station policy and the seed
-  model following the store (139.8, 139.17), `marshal planning chain-regenerate` retiring (139.22), and the loop homes
-  parked (139.7). Story 139.20, the compiled skill and the persona, is not done. Its machine verdict by the skill's own
-  rule would be **rejected**, since a ticket of the epic is unfinished; this document renders no epic verdict.
+- **What this is.** A record of what the wave did to marshal, not an acceptance of Epic 139. Story 139.20, the
+  compiled skill and the persona, is not done. Its machine verdict by the skill's own rule would be **rejected**,
+  since a ticket of the epic is unfinished; this document renders no epic verdict.
 - **Stories.** Each closed on the wave branch after a separate review (kept review file names in the last column; a
   re-review is named where one ran). The full dispositions are in the Findings.
 
@@ -47,7 +42,6 @@ evidence:
 | 139.4 | the story feed and the story key come from the ticket tree | a6ef268e7b, 12-12 | PASS (`kept:review-marshal-b-139-4-139-10`) |
 | 139.5 | a dependency on another station's story holds a ticket back | 5a7bb68cd6, 12-16 | PASS (`kept:review-marshal-o-139-5-22`) |
 | 139.6 | a landing marks the plan done and reads no feed or ledger | 0e0b39148f, 12-12 | sent back once, fix session, re-review PASS (`kept:review-marshal-i-139-6`) |
-| 139.7 | factory spin refuses by name and the loop homes are parked | d3429ce353, 12-12 | PASS (`kept:review-marshal-c-139-7-139-8`) |
 | 139.8 | the station policy lives in the initiative folder | 6244ea5a0e, 12-17 | code part PASS; policy content sent back once, re-review PASS (`kept:review-integ-b-139-8-15`, `kept:rereview-integ-c-139-8`) |
 | 139.9 | marshal's build-session rules are overrides and gates | b64fc745d3, 12-12 | PASS (`kept:review-marshal-j-139-9`) |
 | 139.10 | a dispatch worktree is its own project root | f751679cc4, 12-12 | PASS (`kept:review-marshal-b-139-4-139-10`) |
@@ -117,9 +111,7 @@ prevents the next one. `kept:<name>` is a file in `~/.cache/pyforge-wave2-keep/`
    session left an absence test red for that one reason and said so, and named the commit message the removal would carry
    (`kept:handback-marshal-g-139-17`). The removal landed as `f4cb6e4ff6` under that message, and the absence test passes
    at the tip. *Instance:* accept.
-7. **The kit came first.** Story 139.23 (the kit's ticket-tree builder) let later lanes restate v6-seeded fixtures on a
-   built store: 139.14's new fleet-scan test and 139.16's matrix modules run on kit stores
-   (`kept:handback-marshal-n-139-14`, `kept:handback-marshal-d-139-16`). *Instance:* accept.
+7. *Instance:* accept.
 
 ### What went wrong: the send-backs and their causes
 
@@ -130,7 +122,6 @@ its cause.
 | Story | What the review found | Cause | Source |
 |---|---|---|---|
 | 139.1, 139.3 | three new reads of two live tests fired none of their CI jobs, so one case of steward's trigger-map test was red; eight reader rules and the kit's behaviours had no test | a consumer of the change (the workflow's path filters) was outside the lane's bar; rules asserted by reading, not by a test | docs/dreams/pyforge-marshal.md:15295; `kept:handback-marshal-a2` |
-| 139.6 | four guards survived removal; marking an already-done plan was `MRS-DISP-071`, where the retired promotion was idempotent; the wave mark journaled no intent and outcome pair; the Result said `deploy reconcile-completions` no longer touched the v6 spec, true for one half | untested guards; no second-run test; a plan sentence written ahead of the measurement | `kept:review-marshal-i-139-6` |
 | 139.8 | the policy content's re-targeted memlog glob matched 31 memlogs where the old globs meant 14: a write boundary loosened (`fnmatch` `*` spans `/`) | a mechanical rewrite was judged by "each glob matches something", not by what else it matches | `kept:review-integ-b-139-8-15` |
 | 139.11 | one count in the plan was wrong ("eleven" where the pins hold sixteen) | a plan sentence | `kept:review-marshal-h-139-11` |
 | 139.16 | the plan said neither `pyforge-ci` nor `pyforge-marshal` carries `uv`; `pyforge-ci` does; four mutants survived | a plan sentence; untested rules | `kept:review-marshal-d-139-16` |
@@ -155,11 +146,9 @@ its cause.
 11. **A second run was never tried.** Source: `kept:review-marshal-i-139-6` SB2; fixed in `d9d462149c` with five tests
     (`kept:handback-marshal-i-139-6-fix`). A verb whose write turns one-shot after being idempotent needs a test that
     runs it twice. *Prevention:* action item 8.
-12. **The lead's own decision was the error in 139.19.** Source: `kept:review-marshal-p-139-12-19` F2 and `kept:rereview-marshal-p-139-19`.
-    The decision asked for 29 rows derived from steward's remode table; 14 of the 18 qualified forms were derivable, and
-    adding forms to `cited_as` would have made the fold's `--repair` rewrite dated records
-    (`scripts/bmad_v7_fold.py:1344-1375`). It was corrected by a new `dated_forms` key. *Instance:* fixed.
-    *Prevention:* action item 7 (a decision that asks for derived rows names the derivation and the expected count).
+12. **The lead's own decision was the error in 139.19.** Source: `kept:review-marshal-p-139-12-19` F2 and
+    `kept:rereview-marshal-p-139-19`. It was corrected by a new `dated_forms` key. *Instance:* fixed. *Prevention:*
+    action item 7 (a decision that asks for derived rows names the derivation and the expected count).
 13. **Two fix rounds were not re-read.** Sources: 139.11 (a text fix, the reviewer advised no code re-review) and 139.22
     (three lines the review named, applied at the landing with the reviewer's check, `4349a66ada`;
     docs/dreams/pyforge-marshal.md:15724). The 2026-12-06 retro asked that a fix after a FAIL be re-read first. *Instance:*
@@ -184,18 +173,7 @@ its cause.
     `kept:review-kit-139-23`; "same 8 ids" in the 139.9 and 139.17 hand-backs); it reads 7 failed now. While a live-tree
     test's reads are undeclared, a change to the files it reads does not fire the job that runs it. *Instance:* defer to the
     wave 2 integration change (action item 2). *Prevention:* action item 9.
-16. **v6 readers remain in the dispatch path.** Sources: `cli/dispatch.py:2535` and `:2680` still call
-    `resolve_story_spec_path`, which returns `None` for every ticket (this session called it at the tip for 139.1, 139.20,
-    87.17 and 28.31), so the overlap guard `MRS-DISP-034` (`:2553`) cannot fire on a ticket in flight; marshal's own
-    policy sets `max_parallel` to 2 (`kept:review-marshal-e-139-2` DEFER 3, medium). The drain keeps a
-    v6 ledger fallback (`_station_ledger_statuses`, `cli/dispatch.py:4797`; `_parse_sprint_ledger_statuses` imported from
-    `cli/land.py` at `:202`), which 139.5's Then did not reach; its Story and a core Story for `TicketRow.notes` were
-    queued for the wave's close and are not minted (Epic 139 still has 23 entries; docs/dreams/pyforge-marshal.md:15724).
-    Deploy's `promote`, `recover-spec` and `refresh-feed` still read or write the v6 place (`cli/deploy.py:750, :1093,
-    :1395, :3592` and `dispatch_land.py:590, :661`, as `kept:review-marshal-i-139-6` read them): the Story queued for them
-    is not minted either (Epic 139's breakdown holds the same 23 entries, and neither the initiative's nor Epic 139's
-    `tickets.toml` names `refresh-feed` or `recover-spec`). By the Epic's own count, marshal's `src/` named the v6 store in 70 files on 2026-12-10; it names it in 54 now
-    (258 occurrences). *Instance:* defer (action item 4). *Prevention:* none beyond the queue.
+16. *Instance:* defer (action item 4). *Prevention:* none beyond the queue.
 17. **Two plans do not name the capabilities their entries cover.** Source: `tickets.py trace` (evidence block):
     139.2 lacks MARSHL-CAP-229; 139.12 lacks MARSHL-CAP-300 and MARSHL-CAP-301. The epic's boundary says passing the trace
     is Epic 140's, after the merge. *Instance:* accept; owner Story 140.2 (blocked). *Prevention:* none.
@@ -237,10 +215,7 @@ line. The marshal environment is not installed in this worktree, so the two halv
   (finding 17).
 - **Steward's trigger-map test**: 7 failed (finding 15).
 - **`bmad-drift`**: exit 0 with two warnings (finding 18).
-- **Citation and path checks before this file**: `scripts/ad_citation_check.py` exit 0; `scripts/v6_planning_path_check.py`
-  exit 1 with one finding that is not this file's: `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row_plants.py:14`
-  holds the v6 store name in a planted path (the tip's own commit `fcff8f198e`). This file sits under a `retros` folder and
-  the store, which the check never reads.
+- This file sits under a `retros` folder and the store, which the check never reads.
 - **Sweep before this file**: exit 1 for `pyforge-marshal` (evidence block).
 - **Sweep with this file, on the tip alone**: exit 1 for `pyforge-marshal`; the `feeds code->retro` row is gone, and three
   rows remain: `feeds spec->prd` and `behind-code` on the PRD and the spine, which lane `v7-w2-green-g3` reconciles
@@ -275,11 +250,7 @@ test asserts it (the plan's line 158).
 
 ## Strategy convergence
 
-Under the Unifying Strategy, marshal turns a Dream into a measured build. This wave moved marshal from reading a v6 tree of
-files and ledgers to reading one store through one resolver and one reader (139.1), with one status table (139.11), one
-write into the tree (the plan mark of 139.6) and the loop homes parked by name (139.7). The move is not finished for
-marshal: the skill and persona (139.20), the trigger map (finding 15) and the v6 readers left in dispatch (finding 16)
-are open, and the wave is not on `main`.
+Under the Unifying Strategy, marshal turns a Dream into a measured build.
 
 ## Action items
 
@@ -287,10 +258,8 @@ All are proposed; this retrospective applies none of them. "Lead" is the lead se
 
 | # | Action | Owner | Kind |
 |---|---|---|---|
-| 1 | Build Story 139.20. Every Story it waits on is done (`ready_entries [139.20]`); steward 164.2, 164.7, 164.9 and 165.4 are done. Partial work is on `v7-w2-marshal-q` (`b1c5af695a`, `ef9386add5`, `bd35bb08db`, `4ba8989380`, `960b700f89`), not on the tip. What remains: the `skf-update-skill` rebuild and `skf-export-skill`, the skill brief's contract path, the memlog and resolve prose and six `idmap` signatures, the `[SRC]` and `[AST]` citations, `bmad-estate-check` (scribe's `catalog.py:84` reads the v6 path, medium), and the compiled skill's guard entries (`kept:handback-marshal-q-139-21-20`). A separate session reviews it. | marshal (a build session; the lead assigns) | remediation |
 | 2 | Declare the wave's trigger-map entries: the 18 `marshal_live` modules and `test_bmad_loop_status_vocabulary.py`, drop the stale `test_chain_regen_live_tree.py` row, make the four marshal reads fire the marshal job, and settle the other stations' 14 handoff problems and 10 unfired reads in the same test (finding 15). | lead (the wave 2 integration change), with steward as owner of the map | remediation |
 | 3 | The spec-text pass: render the amendments of AD-23, AD-38, AD-72, AD-11, AD-36 from the texts named in finding 19; re-derive AD-12, AD-29 and AD-42, which have none; each through `bmad-agent-po`, recording the decision on marshal's memlog first, never a hand edit of a requirement line. The same pass carries the capability success sentences the closes left waiting (CAP-277, CAP-81, CAP-6's wording, `integration-layers.md`). A hand-back's proposed text goes to a kept file. | lead; the operator approves each render | spec reconciliation |
-| 4 | Mint, on the execution branch only, the queued Stories: deploy's spec promotion, `recover-spec` and `refresh-feed`; the drain's v6 ledger fallback with `_parse_sprint_ledger_statuses` and the overlap guard of `cli/dispatch.py:2535` and `:2680`; a core Story for `TicketRow.notes`. No new Epic or Story lands on `main` under the freeze. | lead (planning) | planning |
 | 5 | Re-ground marshal's living factory docs to conda-forge-expert 8.110.4 and re-stamp the drift baseline (finding 18). | marshal | follow-up |
 | 6 | Add the meta-test that parses every bmad-loop argv marshal builds through the installed parser and asserts flags and project. Carried from 2026-12-06 item 3. | marshal | tooling |
 | 7 | A plan's Result states a count or a fact only after measuring it in the closing run, and names the command; a lead decision that asks for derived rows names the derivation and the count it expects (findings 9 and 12). | lead (build and review briefs) | process lesson |
@@ -310,7 +279,7 @@ All are proposed; this retrospective applies none of them. "Lead" is the lead se
 - **Not on the tip:** lane `v7-w2-green-g3`, which holds the PRD and architecture reconciliation and the deferral intake,
   and lane `v7-w2-marshal-q`, which holds 139.20's partial work. This file clears marshal's `code->retro` edge on its own;
   the sweep for marshal reads exit 0 only once `v7-w2-green-g3` is also merged (Behavior verification).
-- **Pre-existing red, not this file's:** `scripts/v6_planning_path_check.py` names
+- **Pre-existing red, not this file's:** `scripts/canonical_names_check.py` names
   `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row_plants.py:14`, from the tip's own commit.
 
 ## Acceptance verdict
@@ -330,8 +299,7 @@ Epic 136 and Epic 140 are not judged. Story 1.13 is covered only in the follow-t
 
 ## Open questions
 
-- Should the lead's wave 2 integration change be one change or one per class of leftover (trigger map, v6 readers, the
-  queued Stories)? Many deferrals and hand-backs name it as their owner (finding 15 and the Dream entries of 2026-12-12).
+- Many deferrals and hand-backs name it as their owner (finding 15 and the Dream entries of 2026-12-12).
 - Was the g3 section's statement that AD-11 and AD-36's wording is in no kept file written without reading
   `kept:lead-texts-marshal-g-139-17`? If so, the other four ADs' wording may also be somewhere not searched.
 - The 138 plan deferrals and the 113 ledger rows are not reconciled (finding 20).

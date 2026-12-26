@@ -137,7 +137,7 @@ This closes the loop DOCTOR-CAP-6/DOCTOR-CAP-7 together describe as one operator
 guarantee ("`--fix` fully clears the fleet's findings, and running it twice
 is a no-op"), split across Stories 8.3 (the write) and 8.4 (the baseline)
 per the epic's own sequencing. Story 8.3's spec already corrected the
-epics.md claim that `--fix` alone clears `tier3-entry-unidentified` --
+tickets.toml claim that `--fix` alone clears `tier3-entry-unidentified` --
 this story is where that correction resolves: the combination of both
 stories is what the fleet-level success signal actually needs.
 
@@ -206,7 +206,7 @@ skip/promote redesign, a real future story's scope, not a patch to this one.
 
 **Residual risks:** `DW-FU-8-4` (the batch-abort design flaw) affects all 8 real fleet projects today -- a bare fleet-wide `--fix` run would currently abort everywhere rather than promoting anything, until that redesign lands. The already-known `_anonymous()` swallow-bug (`DW-FU-8-1`) means "promoted" and "grandfathered" are provably divergent definitions for a quantified slice of the fleet (marshal's 9 affected headers) -- unresolved, explicitly out of scope for both this story and Story 8.1.
 
-## Criteria from v6 epics.md (Story 8.4)
+## Criteria (Story 8.4)
 
 **Given** a completed `--fix` run **When** the grandfather baseline
 (`scripts/.deferred-work-baseline.json`, DOCTOR-CAP-3's own mechanism) is re-stamped **Then**

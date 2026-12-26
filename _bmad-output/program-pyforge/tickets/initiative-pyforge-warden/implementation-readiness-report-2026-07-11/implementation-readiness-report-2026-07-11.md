@@ -27,7 +27,6 @@ created: '2026-07-11'
 
 | Type | Status | File |
 |---|---|---|
-| **PRD** | ✅ present (whole, no duplicates) | `planning-artifacts/prd.md` (~601 lines, 83.8 KB) |
 | Architecture | ⚠️ not yet created | — |
 | Epics & Stories | ⚠️ not yet created | — |
 | UX Design | ⏭ N/A (non-interactive CI CLI; UX skipped in PRD) | — |
@@ -90,7 +89,7 @@ created: '2026-07-11'
 
 ## Epic Coverage Validation
 
-**Status: N/A — epics/stories not yet created** (the expected output of the `bmad-create-epics-and-stories` phase, which follows architecture).
+**Status: N/A — epics/stories not yet created** (the expected output of the `bmad-agent-po` phase, which follows architecture).
 
 ### Coverage Statistics
 - Total PRD FRs: **31**
@@ -117,7 +116,7 @@ None. Absence of a UX document is **not** a gap for this product type; flagging 
 
 ## Epic Quality Review
 
-**Status: N/A — epics/stories not yet created.** Cannot review artifacts that don't exist. Instead, three **forward-looking quality flags** for the `bmad-create-epics-and-stories` phase (derived from the PRD's structure — heed these to avoid the exact violations this step exists to catch):
+**Status: N/A — epics/stories not yet created.** Cannot review artifacts that don't exist. Instead, three **forward-looking quality flags** for the `bmad-agent-po` phase (derived from the PRD's structure — heed these to avoid the exact violations this step exists to catch):
 
 ### 🟠 Flag 1 — E1–E4 as pre-scoped are TECHNICAL layers, not user-value epics
 The PRD pre-scopes work as **E1 (manifest bridge) / E2–E3 (dual extraction) / E4 (report + gate)** — these are *horizontal architectural layers*, and this review step flags "technical epics with no user value" as a **critical** violation. When decomposing, **either** reframe to user outcomes **or** organize by **vertical slices** so each epic ships end-to-end value, e.g.:
@@ -147,7 +146,7 @@ Two-level verdict (this was a pre-architecture, PRD-only assessment):
 
 ### Critical Issues Requiring Action (before implementation — all are next-phase, none are PRD defects)
 
-1. **[BLOCKING for architecture] 3 open questions that gate E4 design** — resolve in `bmad-create-architecture` *before* building the report engine:
+1. **[BLOCKING for architecture] 3 open questions that gate E4 design** — resolve in `bmad-agent-architect` *before* building the report engine:
    - **Gap A — deptry-severity → verdict-lattice mapping** (the sharpest): whether a hygiene finding can reach `policy-violation`/exit-1 or is capped at `warn`. The two models yield different exit-code state machines; FR20/E4 sit on top of it. *Recommended default to confirm: hygiene = a separate `warn`-axis.*
    - **Gap B — ComplianceReport ↔ CycloneDX shared-inventory model** (the spine of E4; "BOM count == inventory count" implies a shared object never named).
    - **Gap C — osv name-only/range input contract + offline-DB provisioning/trust-anchor** (OD2, the #1 complexity hotspot).
@@ -156,9 +155,9 @@ Two-level verdict (this was a pre-architecture, PRD-only assessment):
 
 ### Recommended Next Steps
 
-1. **`bmad-create-architecture`** — start from the PRD's **§ Architecture Open Questions (consolidated)**; resolve the 3 blocking gaps (A/B/C) first, and assign FR30's stability owner.
-2. **`bmad-create-epics-and-stories`** — vertical-slice framing (per Epic-Quality flags); pre-map FR1–FR31 → stories.
-3. **Re-run `bmad-check-implementation-readiness`** once epics exist — then Steps 3 (epic coverage), 4 (UX, will stay N/A), and 5 (epic quality) have artifacts to assess and this becomes a full go/no-go.
+1. **`bmad-agent-architect`** — start from the PRD's **§ Architecture Open Questions (consolidated)**; resolve the 3 blocking gaps (A/B/C) first, and assign FR30's stability owner.
+2. **`bmad-agent-po`** — vertical-slice framing (per Epic-Quality flags); pre-map FR1–FR31 → stories.
+3. **Re-run `bmad-agent-po`** once epics exist — then Steps 3 (epic coverage), 4 (UX, will stay N/A), and 5 (epic quality) have artifacts to assess and this becomes a full go/no-go.
 4. **Commit** the completed PRD + this readiness report (both are tracked Tier-2 planning artifacts) on branch `claude/pyforge-warden`.
 
 ### Final Note
@@ -166,4 +165,4 @@ Two-level verdict (this was a pre-architecture, PRD-only assessment):
 This assessment found **0 PRD defects** and **7 forward-looking items** across 3 categories (3 architecture-blocking open questions, 1 requirement-ownership gap, 3 epic-decomposition flags) — none blocking the PRD itself, all owned by the next two phases. **The PRD is cleared to proceed to architecture.**
 
 ---
-**Assessor:** `bmad-check-implementation-readiness` (PRD-only scope) · **Date:** 2026-07-11 · **Verdict:** PRD READY → architecture; full implementation readiness pending architecture + epics.
+**Assessor:** `bmad-agent-po` (PRD-only scope) · **Date:** 2026-07-11 · **Verdict:** PRD READY → architecture; full implementation readiness pending architecture + epics.

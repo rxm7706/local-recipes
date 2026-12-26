@@ -17,10 +17,7 @@ risk: low
 Added 2026-07-27 by `sprint-change-proposal-2026-07-27.md`, after the migration
 shipped. An independent spec-to-code audit (a different model, run against main)
 raised 49 findings; the atlas-owned subset was re-verified claim by claim, and the
-survivors are closed here. The audit branch (PR #131) is abandoned and will never
-merge — `planning-artifacts/specs/spec-code-audit-remediation-2026-07-26.md` is the
-only record of what was incorporated, and its Incorporation record carries the
-disposition of all 49.
+survivors are closed here.
 
 Two conventions govern this epic:
 
@@ -51,5 +48,3 @@ Added 2026-07-27 by `sprint-change-proposal-2026-07-27.md`, after the migration 
 
 ## Notes
 
-- Converted from v6 `## Epic 10` (ledger key `epic-10`: done).
-- Parked: ATLAS-REQ-4, ATLAS-REQ-13, ATLAS-REQ-21 — this Epic claims no requirement of its own ("FRs covered: none new", `archive-v6/epics.md`, Epic List), none of its six entries covers them, and other epics cover them; operator ruling 2026-12-19 (du), 'Parked (Recommended)', recorded on `docs/dreams/pyforge-steward.md`.

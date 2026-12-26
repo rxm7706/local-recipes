@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 6.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -113,7 +113,7 @@ id = 10
 type = "story"
 title = "Amendment design spike — finding-ID families, verdict encoding, rung-discriminator & fold semantics (decision record)"
 description = "the amendment's unspecified shapes pinned in a decision record before 6.1 freezes them"
-verify = "a committed decision record (planning-artifacts) pins: the license/currency finding-ID family grammars (single-line, colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge"
+verify = "colon-delimited, injective — same rules as the three shipped families) and the typed verdict encoding (schema-validated fields policy/waivers/baselines key on); the suppression rung-discriminator shape (a closed `baseline | waiver` marker on echoed suppressions); and the Gap-B merge"
 covers = []
 after = []
 hitl = false

@@ -17,15 +17,14 @@ surface:
   - 'environment.yaml'
   - 'docs/reference/bmad-estate-llms-full.md'
   - 'docs/reference/library-llms-full.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/.memlog.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/.memlog.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-lifts-it.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-bmad-method-pin-is-capped-below-7-until-the-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - docs/governance/pin-policy.yaml
   - scripts/pin_policy_lib.py
@@ -171,9 +170,9 @@ Ledger key: `100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-li
   - **One behaviour changes with the row's kind, and is accepted.** `moved-hold` fires for `never-move` rows only, so a raised floor inside 6.x no longer reds the policy's diff check. The package stays excluded from `pixi upgrade`, so only a hand edit can raise it, and that edit is a reviewed change.
   - **This spec's `surface:`** now lists the four memlogs and the library page; steward's Dream entry no longer calls the whole entry a seed.
 - 2026-12-06: the same reviewer re-checked the fix commit `97d45e2857` and passed it with no blocker. Its own recompute over every baseline entry found no changed path that differs from a Spec's baseline and no memlog that differs from its stamped hash. It confirmed that the two entries absorbed on `spec-pyforge-unifying-strategy` are byte-identical to `origin/main` and were narrated there by Story 117.53, so nothing is laundered, and that the four memlog lines match the form the last four `pixi.toml` commits used. Its nit: this spec read `in-progress` on the commit handed to the re-check, where the ladder says `in-review`.
-- 2026-12-06: status `done`, the last change before the PR: the ledger key is promoted through the worktree's own Tier-3 feed and `sprint-ledger-sync`, the roll-up closes the epic key again, the epics.md Status line reads done, and the station's TEA matrix lists the story. Review history: failed on `4729c1dabc`, passed on `97d45e2857`.
+- 2026-12-06: status `done`, the last change before the PR: the ledger key is promoted through the worktree's own Tier-3 feed and `sprint-ledger-sync`, the roll-up closes the epic key again, the tickets.toml Status line reads done, and the station's TEA matrix lists the story. Review history: failed on `4729c1dabc`, passed on `97d45e2857`.
 
-## Criteria from v6 epics.md (Story 100.8)
+## Criteria (Story 100.8)
 
 As the operator who ordered the estate to BMAD v7 and ruled that the cap comes first,
 I want the `bmad-method` pin to carry a ceiling below 7, declared in the pin policy,
@@ -182,7 +181,6 @@ So that no solve outside the refresh path installs the v7 installer over a 6.x t
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (the pin policy declares the hold; realized with no text change); no AD moves • Dream 2026-12-06 (both entries of that date)
 **Flag:** none (a chore: a pin and its registry row)
 **Surface:** `pixi.toml` (two sites), `docs/governance/pin-policy.yaml`, `pixi.lock`, `environment.yaml`, `docs/reference/bmad-estate-llms-full.md` and any other derived surface a detector names, every Spec memlog the baseline names and `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-100-8-the-bmad-method-pin-is-capped-below-7-until-the-move-to-v7-lifts-it.md`
 **Given** conda-forge publishes `bmad-method` 7.x, `pixi.toml` floors the package at two sites with no ceiling, the pin policy holds it as `never-move` (operator ruling 2026-12-04), which keeps a library refresh from moving it and nothing else, and the operator ruled on 2026-12-06 "Cap first: <7 now, lifted by upgrade PR"
 **When** both sites read `>=6.12.2,<7`, the policy row becomes a `cap` hold with that clause, its two features, the ruling as its authority and the move as its `until`, and the lock, `environment.yaml` and the derived catalogs are regenerated
 **Then** `pin-policy-check` exits 0, and exits 1 (`moved-hold`) when the cap is added with the row left `never-move`; every environment still locks `bmad-method` 6.12.2 and no other package moves in the lock; `environment.yaml` carries the capped clause

@@ -90,7 +90,6 @@ Ledger key: `27-5-pr-preflight-runs-the-pages-build-check-only-when-docsite-chec
 Ledger status at mint: `blocked`, until steward Story 71.2 has landed; the operator flips it. Flipped `blocked` → `backlog` 2026-10-10 by the operator's ruling (71.2 `done`), through the Tier-3 feed and `sprint-ledger-sync --project herald --allow-regression`.
 Deps: S-27.2 (`pages-check` and `docsite-check.yml`'s docs path filters). Cross-station gate: steward Story 71.2 (`spec-pyforge-steward:STEWRD-CAP-159`).
 Kinship: `spec-pyforge-steward:STEWRD-CAP-159` / Story 71.2 owns the workflow-derived lane filter.
-Minted 2026-09-27 from `epics.md` so `marshal factory dispatch` can resolve this spec once the operator unblocks it.
 
 ## Epic excerpt
 
@@ -156,7 +155,7 @@ Skipped multi-layer subagent review (dispatch session); self-review found no pat
 
 - `docsite/README.md` still mentions `pr-preflight` running `site-check`; update in a docs pass if desired.
 
-## Criteria from v6 epics.md (Story 27.5)
+## Criteria (Story 27.5)
 
 As a contributor pushing a branch,
 I want `pr-preflight` to run the Pages build check (`pages-check`: `npm ci`, the Astro build, the dossier mount) only when my diff touches the paths that trigger `docsite-check.yml` in CI,
@@ -170,6 +169,6 @@ So that a change far from the docs does not pay for a site build, and the local 
 **And** `test_preflight_pages_lane.py` passes in `pyforge-herald-test`; `pr-preflight` never runs `site-check` and `pages-check` together
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-33` (FR-8.5). Restored on the evidence of `archive-v6/epics.md` line 1078, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.5; D8); AD-21 • cross-project gate: steward Story 71.2 (`spec-pyforge-steward:CAP-159`) must have landed first — the ledger key is minted `blocked` and the operator flips it, per AGENTS.md ...
+The entry covers `HERALD-REQ-33` (FR-8.5).

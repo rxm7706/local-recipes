@@ -15,5 +15,5 @@ later-caps:CAP-6–later-caps:CAP-13 hoisted. Prior note kept below.
 (pointer stub write-back, idempotent re-invocation) and `spec-1-5` (seed
 promotion — the story that closed Epic 1) were recovered the same day — no
 session transcript or worktree snapshot survived, so both are Tier-3
-`epics.md`-derived recoveries (contract only, plus their merged-PR Delivery
+`tickets.toml`-derived recoveries (contract only, plus their merged-PR Delivery
 Records) per the priority order in `CLAUDE.md`.

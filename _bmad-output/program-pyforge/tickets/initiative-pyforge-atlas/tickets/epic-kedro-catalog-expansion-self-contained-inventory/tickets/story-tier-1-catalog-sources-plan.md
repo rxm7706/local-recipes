@@ -8,8 +8,6 @@ review_loop_iteration: 0
 baseline_revision: '7b87803db5180c591211e2f97d539bff77bc61f7'
 followup_review_recommended: false
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/catalog-sources.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: ['oversized']
 deferred:
@@ -85,7 +83,7 @@ Python. None is declared; the existing `pypi_cross_channel_repodata_raw` (which
 SelfExplainML extends) is also under-hardened (single-subdir-per-channel, no
 documented repodata-filename fallback test coverage). Without these, `--live-catalog`
 inventory metrics cannot reproduce today's Basilisk/AOSS/Anaconda/cross-channel
-columns from Parquet alone (SPEC.md ATLAS-CAP-37 success), and two of the six sources
+columns from Parquet alone (the initiative ticket ATLAS-CAP-37 success), and two of the six sources
 (AOSS free, Anaconda Dist) have no committed strategy for air-gapped/offline
 operation.
 
@@ -170,7 +168,7 @@ make.
 - Do not add `discovery_about_maintainers_raw` or extend `org_audit_candidates`
   with curated-org sweeps — those are Tier 2 (catalog-sources.md's own table)
   and explicitly Story 21.5's scope ("Tier 2 sources: about, curated orgs,
-  Artifactory names", epic-21-context.md's story list). SPEC.md's Constraints
+  Artifactory names", epic-21-context.md's story list). the initiative ticket's Constraints
   section phrases its "Tier 1 split" sentence as "...Basilisk packages + AOSS
   + about + curated orgs → upstream_discovery", which reads as if "about" and
   "curated orgs" belong to this story too — they do not; that sentence is
@@ -452,7 +450,7 @@ make.
 ## Design Notes
 
 **Why Anaconda Dist resolves to `upstream_discovery`, not `core` (resolving
-the SPEC.md vs. catalog-sources.md ambiguity):** catalog-sources.md's own
+the the initiative ticket vs. catalog-sources.md ambiguity):** catalog-sources.md's own
 Tier 1 table lists Anaconda Dist's pipeline as "core or upstream_discovery" —
 genuinely undecided in that doc. `tests/catalog/test_conventions.py::test_names_are_snake_case_with_declared_domain_prefix`
 and `test_catalog_resolution.py::test_per_pipeline_counts_are_pinned` both
@@ -461,9 +459,9 @@ attribute a catalog entry to a pipeline PURELY by its declared name prefix
 actually wires its node. Since catalog-sources.md's own proposed name is
 `discovery_anaconda_dist_2026x_raw` (not `core_anaconda_dist_...`), the
 machine-enforced naming gate settles the ambiguity: `upstream_discovery`.
-SPEC.md's Constraints section ("Anaconda main/dist → core / pypi_intelligence")
+the initiative ticket's Constraints section ("Anaconda main/dist → core / pypi_intelligence")
 is read as applying cleanly to Anaconda MAIN (which does get a `core_`-prefixed
-name) while Anaconda DIST's own catalog-sources.md name overrides SPEC.md's
+name) while Anaconda DIST's own catalog-sources.md name overrides the initiative ticket's
 looser prose for this one entry.
 
 **Why AOSS free needs no refresh-trigger node but the other 3 do:** the 3
@@ -737,7 +735,7 @@ seed-path coverage.
 - A first-ever Basilisk walk against a flaky endpoint persists a small, visibly-stale partial that a later complete walk replaces; a later partial walk keeps (does not grow) it — the never-overwrite rule.
 - Anaconda main is sourced from the `conda.anaconda.org/anaconda` mirror (5,401) rather than `repo.anaconda.com/pkgs/main` (5,474); ~400 rows of headroom above the ≥5,000 floor.
 
-### 2026-10-08 — Follow-up review (bmad-build-auto, dispatch/pyforge-atlas/20.4)
+### 2026-10-08 — Follow-up review (bmad-agent-dev, dispatch/pyforge-atlas/20.4)
 
 **Summary.** Independent follow-up review of the landed Tier-1 catalog diff (`7b87803d..ee4d43222f`); two medium patches applied (Basilisk mid-walk empty-page partial staleness; explicit `NODE_TIMEOUTS` pin test for Story 21.4 ops). `followup_review_recommended` cleared; `DW-FRR-20-4` closed.
 
@@ -754,7 +752,7 @@ seed-path coverage.
 - `pytest` targeted: `test_packages_empty_followup_page_marks_partial_not_fresh`, `test_node_timeouts_covers_the_story_21_4_nodes` — 2 passed.
 - `python scripts/spec_surface_reconcile.py` — exit 0 (memlog on `spec-pyforge-atlas` for the three atlas paths above).
 
-## Criteria from v6 epics.md (Story 20.4)
+## Criteria (Story 20.4)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.3 • **Status:** done
 **Given** bootstrap **When** Tier 1 datasets fetch **Then** all Tier 1 entries in

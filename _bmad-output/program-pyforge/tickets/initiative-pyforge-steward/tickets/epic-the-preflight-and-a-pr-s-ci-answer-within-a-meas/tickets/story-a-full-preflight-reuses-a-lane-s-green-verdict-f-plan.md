@@ -12,10 +12,9 @@ flag-exempt: detector-or-gate   # the preflight is a check that judges; a gated 
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py", "scripts/preflight_receipt_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py", "tests/scripts/test_preflight_receipt_check.py", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md", "docs/how-to/run-and-read-pr-preflight.md"]
+surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py", "scripts/preflight_receipt_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py", "tests/scripts/test_preflight_receipt_check.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "docs/how-to/run-and-read-pr-preflight.md"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-preflight-and-a-pr-s-ci-answer-within-a-meas/tickets/story-a-push-reuses-the-green-verdict-its-tree-already-plan.md
 warnings: []
@@ -246,7 +245,7 @@ The always-run lanes hold more than nine tenths of the budgeted work, so a large
 test by test. That is the question Story 117.50 measures. A per-test-file derivation of reads past the tree is the
 path the replay names.
 
-## Criteria from v6 epics.md (Story 117.49)
+## Criteria (Story 117.49)
 
 As the operator who pushes a story's follow-up commits,
 I want a full preflight to reuse each lane's green verdict from the newest full run its commit descends from, when that run was green and CI's own rules would not run that lane for the change since,
@@ -255,13 +254,12 @@ So that a follow-up commit pays only for the lanes its change can reach, and the
 **Type:** feature • **Effort:** M • **Deps:** 117.17, 157.3 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-159 (amended 2026-12-04: a full run reuses a lane's verdict across commits, and the receipt counts the reused lanes) and STEWRD-CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** exempt, `detector-or-gate` (the preflight is a check that judges; a gated gate is a silent green). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` runs every lane
 **Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (lane reuse beside Story 117.17's tree reuse), `preflight_ci.py` (`select_lanes` read over a scratch git dir whose base ref names the source run's commit), `preflight_receipt.py` (the `reused <r>` count; `receipt post` checks each reused lane's source run), `scripts/preflight_receipt_check.py` (both shapes), steward's `tests/unit/test_preflight_lane_reuse.py` (new), `tests/meta/test_preflight_lanes_reading_past_the_tree.py` (new), `tests/meta/test_station_tests_trigger_map.py` and `tests/unit/test_preflight_receipt.py`, `tests/scripts/test_preflight_receipt_check.py`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md`, `docs/how-to/run-and-read-pr-preflight.md`
-**Spec:** `planning-artifacts/specs/spec-117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from.md`
 **Given** a follow-up commit runs the full preflight again over every lane its diff from `origin/main` selects, because Story 117.17 reuses a verdict only for the same tree; on PR #2495 the receipt step waited 324 s for that run; and a simulation over 20 past pairs of consecutive green full runs found at most 21% of the budgeted lane work in lanes CI's rules do not select for the diff between the two commits (84% for a one-path journal commit, none for a story's follow-ups inside one station), an upper bound before the lanes that read past the tree are taken out
 **When** `pr-preflight` at full scope starts on a clean tree whose commit descends from the newest journaled full run, that run was green on a clean tree the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, and `preflight_ci.select_lanes`, read over a scratch git dir whose base ref names that run's commit, says which lanes the diff since selects
 **Then** each lane this run selects that the diff since does not select, and that ran green in that run, is reused and not run; the journal records it as `reused` with its source run, which a whole-tree reuse (117.17) counts as passed; and the receipt reads `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 136 characters with three-digit counts
 **And** `preflight-prove-rows`, a lane whose reads reach past the tree (git refs or history, the home directory, GitHub; a derived set a meta-test holds), a lane with no CI counterpart, a lane the source run reused and a lane a later run ran red always run; a selection CI's rules cannot evaluate, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, a red or interrupted newest run and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing; the CI step accepts the 2026-11-30 shape and the new one; and `receipt post` exits 2 on a record whose reused lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-48` (FR-49). Restored on the evidence of `archive-v6/epics.md` line 8620, the archived Story 117.49's `**FR/AD:**` field: spec-pyforge-steward CAP-159 (amended 2026-12-04: a full run reuses a lane's verdict across commits, and the receipt counts the reused lane
+The entry covers `STEWRD-REQ-48` (FR-49).

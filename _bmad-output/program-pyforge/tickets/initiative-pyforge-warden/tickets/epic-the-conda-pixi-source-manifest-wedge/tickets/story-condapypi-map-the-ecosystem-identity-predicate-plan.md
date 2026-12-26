@@ -10,7 +10,7 @@ context: []
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript a6257624-efb4-49a7-8568-ad317e8a9ec5.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript a6257624-efb4-49a7-8568-ad317e8a9ec5.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -87,7 +87,7 @@ warnings: [oversized]
 - **Confidence trust threshold:** only `match_confidence=="verified"` (`parselmouth`/`recipe_source_url` sources) is trusted; `"likely"` (`name_coincidence`) is treated as unmapped for both vuln-matching and DEP001 — safer to under-claim than risk a wrong-package CVE match.
 - **DEP001 gate is scan-wide, not per-finding:** deptry's `module` field is an import name, not a distribution name, and can't be reliably correlated to one `Component` without Story 2.2's synthesized front-door (not yet built). `dep001_trusted` is one boolean per scan, false only when the inventory shows positive evidence of an ambiguous (not absent, not verified) mapping somewhere — the concrete "story-owned" reading of Gap-A's threshold decision.
 - **PEP-503 normalization already exists** (`inventory.canonical_name`, used by `_resolve_conda_pypi_identity` since 2.6) — no new normalization code needed; the once-open deferred-work concern about differently-spelled-but-equivalent packages closes once the real map ships through this existing path.
-- **`match_confidence` values are `verified`/`likely`/`n/a`** in the real atlas data (not the `parselmouth`/`name_coincidence`/`none` `match_source` vocabulary epics.md's AC text names) — the two are correlated 1:1 for the shipped sources; the JSON map's `match_confidence` field is the one production code actually reads.
+- **`match_confidence` values are `verified`/`likely`/`n/a`** in the real atlas data (not the `parselmouth`/`name_coincidence`/`none` `match_source` vocabulary tickets.toml's AC text names) — the two are correlated 1:1 for the shipped sources; the JSON map's `match_confidence` field is the one production code actually reads.
 
 ## Verification
 
@@ -111,7 +111,7 @@ warnings: [oversized]
 - frontmatter `status` `draft` → `done` (ledger row `2-1-conda-pypi-map-the-ecosystem-identity-predicate: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As a **conda/pixi maintainer**,
 I want my conda dependencies mapped to their PyPI identity (or honestly withheld),

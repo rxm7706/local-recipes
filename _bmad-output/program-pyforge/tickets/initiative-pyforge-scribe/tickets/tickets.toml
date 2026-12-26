@@ -1,4 +1,3 @@
-# One [[epic]] per `## Epic N:` of the archived v6 epics.md, in that order. Written by scripts/bmad_v7_convert.py.
 
 [[epic]]
 id = 1
@@ -210,20 +209,6 @@ description = "Minted 2026-10-26 from the station Dream's entry of the same date
 covers = ["SCRIBE-CAP-32"]
 
 [[epic]]
-id = 28
-slug = "epic-the-archived-scribe-dreams-live-in-one-archive-h"
-title = "The archived scribe Dreams live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-26 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`, capability spec-one-chain-per-station:CAP-11 (owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: a Dream is live in `docs/dreams/` or archived under `archive/docs/dreams/`, never both, and a folded satellite leaves the live tree only once its whole body sits verbatim in a dated section of its station Dream (CHAIN-STANDARD §11; doctor's `fold-complete` check, Story 36.1, proves it)."
-covers = []
-
-[[epic]]
-id = 30
-slug = "epic-the-absorbed-scribe-spec-folders-live-in-one-arc"
-title = "The absorbed scribe Spec folders live in one archive home (spec-one-chain-per-station:CAP-11)"
-description = "Minted 2026-10-27 from `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` (spec-one-chain-per-station:CAP-11; owner Dream `docs/dreams/one-chain-per-station.md`, `owner: guild`) and that Dream's entry of the same date: everything the fleet retires leaves the live tree for `archive/<original path>`, and after the archived Dreams (PR #2328) come the absorbed and archived Spec folders, each with its memlog and its companions (CHAIN-STANDARD §11 step 2)."
-covers = []
-
-[[epic]]
 id = 32
 slug = "epic-the-instruction-surface-team-memory-and-the-seed"
 title = "The instruction surface, team memory and the seed state the ruled cutover (spec-pyforge-scribe CAP-1, CAP-27, CAP-35)"
@@ -291,7 +276,7 @@ covers = []
 id = 40
 slug = "epic-the-sentinel-text-comes-home"
 title = "The Sentinel text comes home (spec-pyforge-scribe CAP-37; CAP-27 realized)"
-description = "Minted 2026-11-28 from the station Dream's entry of the same date, *The Sentinel text comes home before Claude Design closes*, on the operator's rulings of 2026-11-28 (\"repatriate the sentinel material into the repo\", then \"Land the text\")."
+description = "Minted 2026-11-28 from the station Dream's entry of the same date, on the operator's rulings of 2026-11-28 (\"repatriate the sentinel material into the repo\", then \"Land the text\")."
 covers = ["SCRIBE-CAP-27", "SCRIBE-CAP-37", "SCRIBE-REQ-23"]
 
 [[epic]]

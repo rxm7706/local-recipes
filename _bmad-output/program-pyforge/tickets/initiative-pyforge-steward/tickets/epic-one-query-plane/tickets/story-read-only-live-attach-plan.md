@@ -8,7 +8,6 @@ baseline_revision: 784ca512df6a9fba6b7b0fd1843003d53b23b33e
 updated: '2026-08-26'
 baseline_commit: 784ca512df6a9fba6b7b0fd1843003d53b23b33e
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - docs/dreams/pyforge-unifying-strategy.md
@@ -32,7 +31,7 @@ deferred: []
 
 ## Boundaries & Constraints
 
-**Always:** Write under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Ledger key `34-1-read-only-live-attach`. Host never imports `pyforge.*`.
+Ledger key `34-1-read-only-live-attach`. Host never imports `pyforge.*`.
 
 **Block If:** Implementation would add Mosaic `duckdb-server` as required, start 34.2–34.5, add `pgvector` to the fixture, pull OLTP through pandas, or put `django-lasuite` / Vault / a second `.duckdb` writer on the path.
 
@@ -85,18 +84,17 @@ deferred: []
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `27c4cc64b1` (2026-08-26, "Merge pull request #866 from rxm7706/steward/34-1-read-only-live-attach"). Ledger row `34-1-read-only-live-attach: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-query-plane/tickets/story-read-only-live-attach-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/duckdb_writer.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/live_attach.py`, `src/shared/packages/pyforge-atlas/tests/test_read_only_live_attach.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `27c4cc64b1` (2026-08-26, "Merge pull
+request #866 from rxm7706/steward/34-1-read-only-live-attach"). Ledger row `34-1-read-only-live-attach: done`.
+**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —
+see the landing commit(s) above. **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
 As an operator,
 I want DuckDB to attach a fixture multi-schema Postgres read-only,
@@ -107,6 +105,6 @@ So that Mode A answers without writing OLTP or installing `pgvector`.
 **And** the path is not pandas `SQLQueryDataSet`
 **And** consumer boot does not `INSTALL` extensions
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 2320, the archived Story 34.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-19 / canopy:FR-46 • canopy:AD-22
+The entry covers `UNIFY-CAP-19`.

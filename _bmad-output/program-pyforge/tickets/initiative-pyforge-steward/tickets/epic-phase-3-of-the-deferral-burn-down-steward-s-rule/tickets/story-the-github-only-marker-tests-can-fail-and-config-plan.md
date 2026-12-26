@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py
   - src/shared/packages/pyforge-steward/tests/unit/test_sync_github_only_marker.py
   - .steward/sync-config.example.yaml
@@ -86,7 +85,7 @@ Verification:
 - `pixi run --frozen -e pyforge-guild lint-types` — exit 0
 - `python scripts/spec_surface_reconcile.py` — OK
 
-## Criteria from v6 epics.md (Story 84.5)
+## Criteria (Story 84.5)
 
 As the operator who landed 84.4 with its follow-ups chained,
 I want 84.4's tests able to fail and its config to refuse half declarations,

@@ -41,5 +41,4 @@ Minted 2026-09-20 (evening) from the Dream entry of the same name: two `TODO:` l
 
 ## Notes
 
-- Converted from v6 `## Epic 66` (ledger key `epic-66`: done).
 - Decision: 2026-12-19 (steward Story 166.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories of this Epic wait on Stories of Epic 68, so this Epic declares each wait in `after` in the initiative's `tickets.toml` and its table moves after theirs: the build order puts the Epics a Story waits on first. No id changes.

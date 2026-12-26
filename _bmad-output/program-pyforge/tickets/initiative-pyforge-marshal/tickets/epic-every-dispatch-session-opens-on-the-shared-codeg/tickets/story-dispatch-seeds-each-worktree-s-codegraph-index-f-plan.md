@@ -13,8 +13,7 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/context_bootstrap.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/benchmarks/structure-graph-dispatch-28-31.json
-  - archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-28-34-dispatch-structure-graph-shared-index-provisioning.md
-  - .claude/skills/bmad-build-auto/step-01-clarify-and-route.md
+  - .claude/skills/bmad-agent-dev/step-01-clarify-and-route.md
   - _bmad-output/policy-defaults.toml
   - pixi.toml
 warnings:
@@ -53,7 +52,7 @@ of them worked:
   - The primary checkout has no `.codegraph/`.
   - `cli/dispatch.py` names codegraph only in a docstring.
 
-  `bmad-build-auto`'s `step-01-clarify-and-route.md` already prefers `.codegraph/codegraph.db` when it exists in the
+  `bmad-agent-dev`'s `step-01-clarify-and-route.md` already prefers `.codegraph/codegraph.db` when it exists in the
   worktree (Story 28.33), so a dispatch session never gets the navigation savings the layer exists for.
 
 Story 28.31's spike measured the choice (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/benchmarks/structure-graph-dispatch-28-31.json`, recommendation
@@ -141,9 +140,9 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Do not write any file in the primary checkout from `dispatch_once` (Story 64.1).
 - Do not commit an index. `.codegraph/` stays gitignored, which it already is (`**/.codegraph/`).
-- Do not change `bmad-build-auto`'s skill files or the harness profiles.
+- Do not change `bmad-agent-dev`'s skill files or the harness profiles.
 - Do not add a `pixi.toml` channel pin: the packages are on conda-forge.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -259,7 +258,7 @@ Implemented 2026-09-29 by dispatch `pyforge-marshal/77.1`. Everything below was 
   - `[low]` `[reject]` BH11a: `mode` is a bare `str` with three module constants. Not worth fixing: exact-payload tests fail on a typo, and a `StrEnum` adds a new public type.
   - `[false]` `[reject]` BH11b: the layer-off default `mode: "skipped"` is not distinguishable from a real skip. Refuted: the intent's `mode` vocabulary is `sync|init|skipped` and the layer-off criterion asks only for `applied: false`; `reason: null` with `seconds: 0.0` is the documented off shape, as `WireWrap`'s is.
   - `[false]` `[reject]` BH11c: nothing consumes `structure_graph`. Refuted: the story asks for a recorded fact on the journal entry, not a consumer; no criterion or constraint names one.
-  - `[false]` `[reject]` BH11d: `marshal factory spin` worktrees get no seeding. Refuted: the Approach names `dispatch_once` only, the drain hands stories to `dispatch_once`, and a spin run's index comes from the loop-home kit (`seed/verbs/kit.py::_apply_codegraph_index`, Story 28.3).
+  - Refuted: the Approach names `dispatch_once` only, the drain hands stories to `dispatch_once`, and a spin run's index comes from the loop-home kit (`seed/verbs/kit.py::_apply_codegraph_index`, Story 28.3).
   - `[low]` `[reject]` BH12a: `_seed_dispatch_structure_graph` is long and `stale` doubles as verb and final mode. No named harm: the verb last run is exactly what the mode and the "exited 0 but ... does not exist" message report, and 30 unit plus 4 real-binary tests pin the ladder; a restructure is churn.
   - `[low]` `[reject]` BH12b: worst case is 300 s of sync plus 900 s of init. Not worth fixing: the ceilings are the kit's constants the intent names, a sync timeout never falls back to init (tested), and a stacked worst case needs a sync that runs to just under its ceiling and then fails.
   - `[low]` `[patch]` BH12c: `_timeout(verb, ceiling)` never uses `verb`. Fix applied: the parameter is dropped and the three call sites updated.
@@ -351,7 +350,7 @@ Every verdict below was read from an exit code, on the patched tree, by me and n
 - Codegraph telemetry is on by default (`CODEGRAPH_TELEMETRY=0` turns it off). `ProcessPort.run` takes no environment, so the seed leaves it; that is the operator's call.
 - `init` and `sync` run synchronously before the session launches, up to the kit's 900 s and 300 s ceilings; a first dispatch with no base pays about 19 s.
 
-## Criteria from v6 epics.md (Story 77.1)
+## Criteria (Story 77.1)
 
 As the operator running a fleet drain,
 I want every dispatch session to open on a synced codegraph index,
@@ -378,6 +377,6 @@ proceeds in every case.
 `seconds`) beside `wire`; the primary checkout's files are unchanged by a dispatch;
 `pixi run -e pyforge-guild codegraph --version` resolves; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-229` (FR-229). Restored: `MARSHL-REQ-229` from `archive-v6/epics.md` line 8218 (Story 77.1's `**FR/AD:**` line: `FR-229`).
+The entry covers `MARSHL-REQ-229` (FR-229).

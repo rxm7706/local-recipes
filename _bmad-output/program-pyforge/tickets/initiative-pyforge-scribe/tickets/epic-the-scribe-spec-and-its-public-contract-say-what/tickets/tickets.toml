@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 31.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -29,7 +29,7 @@ id = 3
 type = "story"
 title = "The scribe planning chain follows the Spec"
 description = "the brief, PRD, spine and epics re-stamped in order after the Spec's re-derive, with the retro and the deferred rows this change leaves"
-verify = "the four read on or after 2026-11-10, in that order, none older than the package manifest's last commit; FR-14 names five command groups; the spine's Stack row reads `python >=3.14`; both of Epic 4's requirement cites read `canopy:FR-45`; `inputDocuments` names `archive/docs/specs/claude-team-memory.md`; a retro covers Epics 31 to 33; the deferred-work ledger gains the seven rows the rulings leave"
+verify = "the four read on or after 2026-11-10, in that order, none older than the package manifest's last commit; FR-14 names five command groups; the spine's Stack row reads `python >=3.14`; both of Epic 4's requirement cites read `canopy:FR-45`; a retro covers Epics 31 to 33; the deferred-work ledger gains the seven rows the rulings leave"
 covers = ["SCRIBE-CAP-4", "SCRIBE-CAP-27", "SCRIBE-CAP-33", "SCRIBE-CAP-34", "SCRIBE-REQ-18", "SCRIBE-REQ-19", "SCRIBE-REQ-21"]
 after = ["31.2"]
 hitl = false

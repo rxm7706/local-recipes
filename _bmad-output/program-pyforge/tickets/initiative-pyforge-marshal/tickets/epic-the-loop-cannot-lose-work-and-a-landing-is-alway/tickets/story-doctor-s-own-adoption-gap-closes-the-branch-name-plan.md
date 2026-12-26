@@ -9,8 +9,6 @@ baseline_revision: 6f2ae94e5d1e0be7e9186c6db07bfad2cbca7c9d
 review_loop_iteration: 0
 followup_review_recommended: true
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-landing-evidence-grammar/SPEC.md
 warnings: []
 deferred:
   - summary: >-
@@ -231,12 +229,8 @@ design property (Route 4's lack of adjacency requirement, deferred with reasonin
   tests (6 initial + 3 from the review-pass suffix fix): the branch-name fallback (positive +
   negative), Route 4 (positive + 2 negatives: wrong station, longer/shorter key), and the
   suffix-correctness trio (bare-vs-suffixed both directions + exact-suffix positive case).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-landing-evidence-grammar/SPEC.md`
   — new MARSHL-CAP-129.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md` — new Story 20.11.
 - This spec file (new).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml` — ledger
-  key added (dispatcher finalize, flipped to `done` alongside this file's own `status` field).
 
 **Review findings breakdown:** 2 review layers run in parallel. 1 `patch` (medium) — the
 suffix-dropping regex bug, corrected with 3 new regression tests. 1 `defer` (low) — Route 4's
@@ -279,7 +273,7 @@ dispatcher's, matching every other story landed this session.
 - `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 - `pixi run --frozen -e pyforge-ci pyforge-deps-test` — expected: pass (this station's own verify suite; backfilled generically, no per-story claim).
 
-## Criteria from v6 epics.md (Story 20.11)
+## Criteria (Story 20.11)
 
 **Type:** bug • **Effort:** S • **Deps:** S-20.9, S-20.10 • **FR/AD:** FR-191 (spec-landing-evidence-grammar, MARSHL-CAP-129)
 **Surface:** `pyforge-doctor` `sources/marshal.py` (`_keys_from_merge_subjects`, `_keys_from_main_commits`, two new local helpers), `tests/unit/test_sources_marshal_story_status.py`
@@ -295,6 +289,6 @@ shorter one, e.g. "11.10" vs "11-1") still fails exactly as today, and neither
 `pyforge.core.landing_evidence` nor `pyforge.marshal.core.promotion` changes — the fix is entirely
 local to doctor's own port, scoped to an advisory finding.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-129` and `MARSHL-REQ-41` (FR-191). Restored: `MARSHL-CAP-129` from `archive-v6/epics.md` line 3421 (Story 20.11's `**FR/AD:**` line: `spec-landing-evidence-grammar, CAP-4`); `MARSHL-REQ-41` from `archive-v6/epics.md` line 3421 (Story 20.11's `**FR/AD:**` line: `FR-191`).
+The entry covers `MARSHL-CAP-129` and `MARSHL-REQ-41` (FR-191).

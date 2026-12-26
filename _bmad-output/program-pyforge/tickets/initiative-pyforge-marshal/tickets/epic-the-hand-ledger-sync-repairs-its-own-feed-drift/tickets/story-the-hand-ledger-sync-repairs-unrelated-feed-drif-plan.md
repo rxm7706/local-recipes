@@ -10,7 +10,6 @@ followup_review_recommended: false
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - scripts/promote_sprint_status.py
 warnings: []
 deferred: []
@@ -56,14 +55,13 @@ Type / Effort / Deps: feature / S / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 54.1. The repair is exactly `repair_feed`'s one-directional pull of the tracked twin's values into the feed; only keys the feed is behind on are touched. Name every repaired key. Keep `--allow-regression` the one way to move a key out of `done`. Physical `_bmad-output/projects/<slug>/` paths.
+**Always:** Implement only the Surface named in `tickets.toml` Story 54.1. The repair is exactly `repair_feed`'s one-directional pull of the tracked twin's values into the feed; only keys the feed is behind on are touched. Name every repaired key. Keep `--allow-regression` the one way to move a key out of `done`. Physical `_bmad-output/projects/<slug>/` paths.
 
 **Never:**
 - Do not change `dispatch_land_finalize`, `cli/land.py` or any marshal landing code; the automated promotion is out of scope (MARSHL-CAP-277 owns its failure).
 - Do not change `regressions()` (MARSHL-CAP-234's detection), the `--rekey` path, the empty-feed refusal or the ledger lock.
 - Do not write a key away from `done`, or rewrite a key the feed advances, without `--allow-regression`.
-- Do not mint a new story key or flip `sprint-status-ledger.yaml` by hand; do not run `scripts/bmad-switch`.
-- Do not hand-edit `SPEC.md`.
+- Do not hand-edit the initiative ticket.
 
 Co-governing Specs of `scripts/promote_sprint_status.py` in the spec-surface baseline: `spec-pyforge-marshal` (owner) and `spec-quick-dev-reconciliation` (absorbed into it) — reconcile each one the detector names. AGENTS.md is the cross-tool contract: keep its `sprint-ledger-sync` line one sentence, pointing, not copying (`spec-pyforge-scribe` SCRIBE-CAP-27's parity meta-test).
 
@@ -131,7 +129,7 @@ Verification:
 
 Follow-up review recommendation: false
 
-## Criteria from v6 epics.md (Story 54.1)
+## Criteria (Story 54.1)
 
 As an operator promoting a landed story by hand with `sprint-ledger-sync -- --project <station>`,
 I want the sync to pull the tracked twin's values forward into a stale Tier-3 feed itself and tell me which keys it repaired,
@@ -163,6 +161,6 @@ feed moving a `done` key to `backlog` writes the regression and names it; a key 
 twin-`blocked` key the feed reads `backlog` is restored to `blocked` in the feed; the `--rekey` path and the empty-feed
 refusal are unchanged; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-211` (FR-211). Restored: `MARSHL-REQ-211` from `archive-v6/epics.md` line 7163 (Story 54.1's `**FR/AD:**` line: `FR-211`).
+The entry covers `MARSHL-REQ-211` (FR-211).

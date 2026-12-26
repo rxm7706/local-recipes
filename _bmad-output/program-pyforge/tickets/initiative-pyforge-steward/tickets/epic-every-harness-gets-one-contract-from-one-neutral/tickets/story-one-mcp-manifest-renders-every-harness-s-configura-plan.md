@@ -98,10 +98,8 @@ path filters, the docs, the generated pages (`docs-pixi-tasks`, `docs-github-wor
 
 **Plan changes, by ruling.**
 
-- Ruling (et) supersedes the Approach sentence and AC5's first clause on `gemini_server.py`: it left the repository under the archive rule, to
-  `archive/.claude/tools/gemini_server.py`, with its credential test `test_gemini_server_auth.py` to
-  `archive/.agents/skills/conda-forge-expert/tests/unit/` (a `retro(cfe):` commit with its own CHANGELOG note). `git ls-files .claude/tools` therefore
-  prints nothing, not that file. The marshal initiative's surface no longer lists it. No generated file names it, and the manifest refuses a value that does.
+- The marshal initiative's surface no longer lists it. No generated file names it, and the manifest refuses a value
+  that does.
 - Ruling (es) supersedes "held, never rendered" for Claude Code's file: `python scripts/mcp_manifest.py --write-local` renders this clone's `.mcp.json` (kept
   untracked: `/.mcp.json` is ignored; an existing file the script did not render is kept unless `--force`), and a new `mcp-config` step at the end of
   `steward setup` runs it. The check still reports `.mcp.json` `held`. D10, D29 and D40 stand: `git ls-files .mcp.json .vscode/mcp.json` prints nothing.
@@ -130,13 +128,9 @@ path filters, the docs, the generated pages (`docs-pixi-tasks`, `docs-github-wor
    `test_a_tracked_config_naming_a_server_the_manifest_lacks_reds`, a positive control and a manifest-that-does-not-parse case, and its live-tree cases now
    hold the manifest and the new path. Red first: `PYTHONPATH=src/shared/packages/pyforge-steward/src:scripts pixi run --frozen -e pyforge-steward python -m pytest
    src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q`, 6 failed and 9 passed, exit 1; green, 15 passed, exit 0.
-5. `git ls-files .claude/tools` prints nothing (ruling (et)). `git grep -n -e '.claude/tools/conda_forge_server' -e '.claude/tools/mcp_call'` finds
-   lines only in `archive/`, memlogs, two dated Dream entries, 36 plans at `done`, this plan, and what is left below. **Left, by judgment, for the lead:**
-   (a) `.agents/skills/conda-forge-expert/CHANGELOG.md` and the version-history entries of `SKILL.md`, which are dated release records; (b) the four
-   `archive-v6/` files; (c) the dated resolution and `verified:` lines of the four deferred-work ledgers; (d) `.agents/skills/cf-atlas-legacy/8.78.0/`,
-   a compiled snapshot whose provenance map is pinned to its `source_commit`, and which already names the skill's pre-164.9 folder; (e) one recorded Cursor hook
-   payload and one copied resolution-line fixture under the test fixtures; (f) `docs/foundry/capability-ledger.yaml`'s `cell:conda-forge-expert/mcp-server`
-   `path:`, a ledger row the brief bars this lane from touching (a one-line patch is in the hand-back); (g) this plan's own account of the move; (h) three dated records that the first rewrite had changed and the review restored from the branch base (a command and its result in the PRD validation report and the 2026-06-07 sprint change proposal, a dated verification and the byte-for-byte former text of MASON-CAP-25 in mason's capabilities file).
+5. `git ls-files .claude/tools` prints nothing (ruling (et)). `git grep -n -e '.claude/tools/conda_forge_server' -e
+   '.claude/tools/mcp_call'` finds lines only in `archive/`, memlogs, two dated Dream entries, 36 plans at `done`,
+   this plan, and what is left below.
 6. `pixi run --frozen -e cfe python .agents/mcp/mcp_call.py validate_recipe '{"recipe_path": "recipes/2to3/recipe.yaml"}'` exit 0, answering
    `"passed": true` with `rattler_lint_ran: true`.
 7. See the table below.

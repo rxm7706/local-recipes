@@ -22,7 +22,7 @@ no CAP is minted and no flag is added. It is a new epic because the concern is t
 capability epic.
 **HARD boundaries:**
 - Only the eleven approved arrows change; no FR title, body or number moves.
-- No `SPEC.md` change and no detector rule change.
+- No the initiative ticket change and no detector rule change.
 
 ## Outcome
 
@@ -34,4 +34,3 @@ Minted 2026-10-25 from the station Dream's entry of the same date (the PRD's FR 
 
 ## Notes
 
-- Converted from v6 `## Epic 46` (ledger key `epic-46`: done).

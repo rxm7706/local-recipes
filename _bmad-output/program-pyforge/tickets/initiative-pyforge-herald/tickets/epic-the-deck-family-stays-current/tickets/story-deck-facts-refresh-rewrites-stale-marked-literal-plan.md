@@ -159,13 +159,13 @@ output byte-identical with these four files reverted — no new gating finding.
 caught only by `unshown` or a mark; `--with-tests` needs the station's own pixi env, so a refresh
 that keeps a `tests_collected` row must pass that flag or the row reports `no row`.
 
-## Criteria from v6 epics.md (Story 20.14)
+## Criteria (Story 20.14)
 
 **Type:** feature • **Effort:** S • **Deps:** S-20.2 • **FR/AD:** `spec-deck-family-currency` CAP-6 (minted 2026-09-13 from the Wave A round-1 landing)
 **Surface:** `scripts/deck_facts.py` (`--refresh`), `tests/scripts/test_deck_facts.py`, `docs/how-to/presentation-deck.md` (one line in the poster sub-step)
 **Given** the four round-1 posters landed and their own landings moved the fleet and station counts they print (`848/878` → `852/878`, herald `69/81` → `73/81`), so `deck-facts <slug> --check` reads `mismatch` on those marks the moment the reconcile merged — detected by HERALD-CAP-18, repairable only by hand — **When** `deck-facts <slug> --refresh` re-derives the ledger and rewrites each `data-fact` mark whose text differs from its row, choosing the replacement by the old literal's shape (the row's `value`, or the `shown_as` variant at the same index, keeping a leading `v`) — **Then** the poster is byte-identical outside the rewritten spans, `--check` reports 0 `mismatch` for every rewritten mark, each rewrite is printed as `refreshed  <id>  "<old>" -> "<new>"`, nested marks and marks with no row are printed as `skipped` with the reason, and the exit code is 0
 **And** the verb never touches prose, unmarked tokens, `facts.yaml` rows it did not derive, or any other file; a `--with-tests` flag combines as for derive so a poster that prints `tests_collected` keeps its row
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-19`. Restored on the evidence of `archive-v6/epics.md` line 742, the archived Story's `**FR/AD:**` field, which reads: `spec-deck-family-currency` CAP-6 (minted 2026-09-13 from the Wave A round-1 landing). `spec-deck-family-currency` CAP-6 is `HERALD-CAP-19` (`cited_as`).
+The entry covers `HERALD-CAP-19`.

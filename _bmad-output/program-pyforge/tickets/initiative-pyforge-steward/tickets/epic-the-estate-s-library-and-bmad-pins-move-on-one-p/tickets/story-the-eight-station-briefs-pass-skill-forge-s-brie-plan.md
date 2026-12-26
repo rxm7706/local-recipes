@@ -13,12 +13,11 @@ declared_low_risk: true
 surface:
   - '.claude/skills/pyforge-*/skill-brief.yaml'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-and-name-the-active-version.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-the-eight-station-briefs-pass-skill-forge-s-brie-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-s-library-and-bmad-pins-move-on-one-p/tickets/story-skill-forge-moves-to-12-0-0-with-the-core-throug-plan.md
   - docs/dreams/pyforge-steward.md
   - _bmad/skf/shared/scripts/skf-validate-brief-schema.py
@@ -155,7 +154,7 @@ Ledger key: `100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-
 - 2026-12-06: the full local `pr-preflight` at `16c64739b5` passed every lane but `preflight-prove-rows`, which exited 2. The lane proves a `fixed` row at the commit that wrote its `fixed:` line, and this branch wrote the lines in record commits after the commits that fixed the code, so the lane read a record commit as the fix (`ba46c08744`) and could not judge the row. The operator, shown this, ruled "Already fixed (Recommended)": the row reads `already fixed`, naming the Story and its commit, and the by-hand fail-first run the how-to describes (`docs/how-to/run-a-deferral-burn-down.md`, step 2) is recorded here.
   - **`DW-steward-100-10-3`, by hand.** A scratch tree with the steward tests, `_bmad/skf/shared` and the eight station skill folders of the branch's head (`git archive`, outside the checkout), run in `pyforge-steward`. With the eight briefs as the parent of commit `10fbb39902` held them, `test_every_station_brief_passes_the_brief_validator_and_names_its_active_version` exits 1: the validator answers `"valid": false` for all eight. With the briefs of the branch's head: exit 0, 1 passed. In the lane the same node read "pytest exited 4": it ran at the record commit's tree, a state this run does not reproduce.
 
-## Criteria from v6 epics.md (Story 100.11)
+## Criteria (Story 100.11)
 
 As the operator who will have each station skill rebuilt on Skill Forge 12,
 I want every station brief to pass the brief validator and to carry the version its skill is at,
@@ -164,7 +163,6 @@ So that the next rebuild of a station skill does not halt on its own brief or bu
 **Type:** chore • **Effort:** S • **Deps:** S-100.10 • **FR/AD:** spec-pyforge-unifying-strategy:UNIFY-CAP-15 (every station teaches an agent its own work), realized with no text change; no AD moves • Dream 2026-12-06 (the third entry of that date)
 **Flag:** none (a chore: two lines in each of eight briefs)
 **Surface:** the eight `.claude/skills/pyforge-<station>/skill-brief.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`, the memlog of each Spec the baseline names and `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-100-11-the-eight-station-briefs-pass-skill-forge-s-brief-validator-and-name-the-active-version.md`
 **Given** each of the eight station briefs reads `target_version: 0.1.0` beside a later `version`, Skill Forge's brief validator requires the two equal and exits 1 on each brief under the 2.x, 3.0.0 and 12.0.0 releases alike, `skf-create-skill` validates a brief when it loads it, six briefs carry a version behind their skill's active version, and the operator ruled on 2026-12-06 "Align to active (Recommended)"
 **When** each brief's `version` is set to the version of its skill's active package and its `target_version` line is removed
 **Then** the installed 12.0.0 brief validator exits 0 on each of the eight briefs, each brief's `version` equals the version in its active package's `metadata.json`, and no other line of any brief changes

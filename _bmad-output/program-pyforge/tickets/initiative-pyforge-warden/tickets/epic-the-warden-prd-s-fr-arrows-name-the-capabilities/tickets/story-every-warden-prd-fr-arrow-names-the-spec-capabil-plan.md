@@ -11,7 +11,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/initiative-pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/dreams/pyforge-warden.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
@@ -55,7 +54,7 @@ Type / Effort / Deps: chore / XS / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes warden's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-warden` CAP is minted, and no `SPEC.md` text changes.
+- No `spec-pyforge-warden` CAP is minted, and no the initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-warden.md` Realization log, the 2026-10-25 (the PRD's FR arrows were mapped by subsection, not traced) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -73,7 +72,7 @@ Type / Effort / Deps: chore / XS / —.
 - Keep FR33 and FR35 spelled without the hyphen; renaming them needs an operator ruling.
 
 **Never:**
-- Never change an FR's number, title or body, `SPEC.md`, or a detector.
+- Never change an FR's number, title or body, the initiative ticket, or a detector.
 
 ## I/O & Edge-Case Matrix
 
@@ -90,7 +89,7 @@ Type / Effort / Deps: chore / XS / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no `SPEC.md` text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-warden.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were mapped by subsection, not traced) entry.
 - Epic: Epic 19 (new), minted with this story. `epic-19` and `epic-19-retrospective` are minted with it.
 - Ledger key: `19-1-every-warden-prd-fr-arrow-names-the-spec-capability-that-realizes-it`.
@@ -121,7 +120,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
 - 2026-10-25: implemented in the chain PR; moved to `in-review`.
 - 2026-10-25: round-1 review amendments applied on the operator's ruling "Apply all (Recommended)": FR-34 and FR-36 read
   WARDEN-CAP-4, WARDEN-CAP-11, FR35 reads WARDEN-CAP-5, WARDEN-CAP-11; six bullets.
-- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `epics.md` Status line and its ledger keys.
+- 2026-10-25: promoted to `done` in the chain PR after the independent review and its round-1 amendments: this spec, its `tickets.toml` Status line and its ledger keys.
 
 ## Review Triage Log
 
@@ -132,7 +131,7 @@ Implementation: the PRD FR arrows rewritten from the memlog table; PRD and spine
   freshness precondition), optionally FR-34 also WARDEN-CAP-11; the PRD section should say the bold span moved; the spec's
   effort read S against the epics' XS. All applied on the operator's ruling "Apply all (Recommended)"; six bullets.
 
-## Criteria from v6 epics.md (Story 19.1)
+## Criteria (Story 19.1)
 
 As the operator reading the warden PRD to learn which capability a requirement serves,
 I want every FR arrow to name the capability the Spec actually carries,
@@ -140,8 +139,7 @@ So that a requirement traces to its contract instead of to the subsection the fo
 
 **Type:** chore • **Effort:** XS • **Deps:** — • **FR/AD:** spec-one-chain-per-station CHNSTN-CAP-5 (FRs derive from CAPs) and CHNSTN-CAP-3 (the station fold procedure) • Dream 2026-10-25 (the PRD's FR arrows were mapped by subsection, not traced) • operator ruling 2026-10-25
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore)
-**Surface:** `planning-artifacts/prds/prd-pyforge-warden-2026-07-14/prd.md` (six FR bullets and a currency-reconciliation section); the spine and epics `updated:` re-stamps
-**Spec:** `planning-artifacts/specs/spec-19-1-every-warden-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`
+**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/prd-pyforge-warden-2026-07-14/prd-pyforge-warden-2026-07-14.md` (six FR bullets and a currency-reconciliation section); the spine and epics `updated:` re-stamps
 **Given** `fd06415e4d`, where the fold commit `548e907247` gave FR-11 and FR-12 `← WARDEN-CAP-4` and skipped FR33 and FR35
 **When** the story lands
 **Then** each of the six bullets carries the arrow in the spec-pyforge-warden memlog's 2026-10-25 table as amended after review, and every cited CAP exists

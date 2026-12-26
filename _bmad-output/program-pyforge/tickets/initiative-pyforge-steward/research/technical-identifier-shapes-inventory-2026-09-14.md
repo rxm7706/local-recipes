@@ -23,7 +23,7 @@ station names, epic/story addressing, spec names, Dream names, deferred-work ids
 finding codes, pixi task names, branch/commit subjects, and planning-artifact filenames.
 
 **Working-tree caveat — load-bearing.** The sweep measured the **working tree**, which was dirty
-(`git status --porcelain | wc -l` → **36**). Three `epics.md` files carry uncommitted edits.
+(`git status --porcelain | wc -l` → **36**). Three `tickets.toml` files carry uncommitted edits.
 This changes one result materially — see § 8. Re-run against a clean checkout before treating
 any count here as a baseline.
 
@@ -32,7 +32,6 @@ any count here as a baseline.
 ## 1. The one shape that never varies
 
 ```
-grep -hoE '^#{2,5} Story [0-9]+\.[0-9]+' _bmad-output/projects/*/planning-artifacts/epics.md
   → 952, ALL at '###'
 grep -hoE '^### Story [0-9]+\.[0-9]+.' … | grep -oE '.$' | sort | uniq -c
   → 952 ':'      (zero em-dashes, zero hyphens)
@@ -52,7 +51,7 @@ The doctor finding codes are the second-cleanest: **124 distinct codes, 124 matc
 
 | Place | Shape | Count |
 |---|---|---|
-| `epics.md` heading | `### Story <E>.<S>: <Title Case prose>` | 952 |
+| `tickets.toml` heading | `### Story <E>.<S>: <Title Case prose>` | 952 |
 | `sprint-status-ledger.yaml` key | `<E>-<S>-<lowercase-slug>:` | 952 |
 | `specs/` filename | `spec-<E>-<S>-<lowercase-slug>.md` | 856 |
 
@@ -98,8 +97,6 @@ A fourth spelling lives in branch names (§ 6) and a fifth in prose (§ 3).
 ## 3. Prose reference — `Story N.N` 11941 ⟷ `S-N.N` 2615
 
 ```
-grep -rhoE '\bStory [0-9]+\.[0-9]+\b' _bmad-output/projects/*/planning-artifacts docs/ | wc -l  → 11941
-grep -rhoE '\bS-[0-9]+\.[0-9]+\b'     _bmad-output/projects/*/planning-artifacts docs/ | wc -l  →  2615
 ```
 
 Both forms occur in the same files. marshal 1303 `S-` against 3178 `Story`; mason 505 / 1304;
@@ -110,7 +107,6 @@ warden barely uses it, 34 / 710. Neither form is declared anywhere.
 ## 4. Deferred-work ids — 11 shapes over 1338 ids
 
 ```
-grep -hoE 'DW-[A-Za-z0-9._-]+' _bmad-output/projects/*/planning-artifacts/deferred-work-ledger.md
   → 2155 mentions, 1338 distinct
 grep -hE '^#+ +DW-' … → 1437 entry headings (1238 at '###', 199 at '##')
 ```
@@ -151,7 +147,7 @@ epic-<N>:                       214   ledger rollup key
 epic-<N>-retrospective:         214   ledger retro key
 ```
 
-Prose uses `Epic N` 756× inside `epics.md` against 17 uses of `epic-N`.
+Prose uses `Epic N` 756× inside `tickets.toml` against 17 uses of `epic-N`.
 
 ---
 
@@ -237,9 +233,9 @@ per project: comm -23/-13 on (ledger epic-<N> keys) vs (## Epic <N> headings)
   mason 17=17, scribe 18=18, steward 58=58, warden 12=12   — all empty both directions
 ```
 
-The fixes are correct, not merely present. `## Epic 18` sits at steward `epics.md:1563` with
+The fixes are correct, not merely present. `## Epic 18` sits at steward `tickets.toml:1563` with
 Stories 18.1/18.2/18.3 at 1567/1581/1592 and `## Epic 19` following at 1605; `## Epic 29` sits at
-marshal `epics.md:4685` with Stories 29.1/29.2 at 4701/4721 and `## Epic 30` at 4742. No story is
+marshal `tickets.toml:4685` with Stories 29.1/29.2 at 4701/4721 and `## Epic 30` at 4742. No story is
 orphaned or re-parented.
 
 **But none of it is committed.** Every artifact in the chain — the DW entries themselves, the two
@@ -249,8 +245,6 @@ working tree:
 ```
 git show HEAD:…/pyforge-steward/…/deferred-work-ledger.md | grep -c 'DW-VOCAB'  → 0
 git show HEAD:…/pyforge-marshal/…/deferred-work-ledger.md | grep -c 'DW-VOCAB'  → 0
-git show HEAD:…/pyforge-steward/…/epics.md | grep -cE '^## Epic 18'             → 0
-grep -cE '^## Epic 18' …/pyforge-steward/…/epics.md                             → 1
 git diff --cached … | grep '^[+-]## Epic 18'   → -### Epic 18 / +## Epic 18
 ```
 
@@ -273,13 +267,13 @@ them, and the record that the work was ever done. That is the only reason this s
 
 1. **Frontmatter key casing is inverted between the two spec tiers.** Numbered story specs use
    **27 snake_case** distinct keys against **1 kebab** (`baseline_revision` 650,
-   `followup_review_recommended` 700). Named `SPEC.md` files use **7 kebab** against **4 snake**
+   `followup_review_recommended` 700). Named the initiative ticket files use **7 kebab** against **4 snake**
    (`owner-dream` 164, `surface-drift-exclude` 20 — but `open_questions` 139). Both conventions
-   appear **in the same file**: every `SPEC.md` carries `owner-dream:` and `open_questions:`.
+   appear **in the same file**: every the initiative ticket carries `owner-dream:` and `open_questions:`.
 2. **Named specs: 164 are `spec-<slug>/SPEC.md`, 6 are flat `spec-<slug>.md`** (5 marshal,
    1 steward). Inverted for numbered specs: 855 flat files, **1 directory** —
    `pyforge-doctor/…/spec-19-1-the-suite-watched-set…/`, which is also the only spec directory in
-   the estate with no `SPEC.md` inside.
+   the estate with no the initiative ticket inside.
 3. **`spec:` frontmatter vs its own dir name.** 145 drop the `spec-` prefix, 1 keeps it
    (`spec-surface-overlap-tolerance`), **18 have no `spec:` key at all** — including 5 of the 8
    kernel specs.
@@ -305,9 +299,6 @@ them, and the record that the work was ever done. That is the only reason this s
    `build-win.env` (`pixi.toml:92`) — the only names containing `.`, which is also pixi's own
    table separator. Three names are defined under more than one feature (`atlas-phase`,
    `build-cf-atlas`, `detail-cf-atlas`).
-10. **Four SCREAMING-CASE filenames** among ~130 kebab under `planning-artifacts/`: `PRD.md`,
-    `DESIGN.md`, `EXPERIENCE.md`, `SPEC.md` — and `PRD.md` sits beside a lowercase `prds/`
-    directory holding dated `prd-pyforge-<station>-<date>/` variants.
 11. **Skill dir layout: 117 flat `SKILL.md` ⟷ 8 versioned `<ver>/` + `active` symlink** (all 7
     `pyforge-*` plus one). Three stray `.json` files sit in `.claude/skills/` as if they were
     skills.

@@ -9,7 +9,6 @@ review_loop_iteration: 1
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - docsite/content/site.yml
   - docsite/templates/shell_page.html.j2
@@ -198,7 +197,7 @@ prefix plus the mount on the herald side), so the menus resolve on the public ho
   7. nit: a `href="#"` menu link passed. **Fixed**: an empty or fragment-only href is refused.
   The menu check now runs after the cross-origin check, so a page with a cross-origin load still reports that first.
 
-## Criteria from v6 epics.md (Story 40.1)
+## Criteria (Story 40.1)
 
 As a reader who lands on the Pages root,
 I want a Herald group in the docs left menu and one top menu on every docs and herald page,
@@ -207,13 +206,12 @@ So that I can reach the dossier, the infographics, the decks and the Kedro-Viz p
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-herald HERALD-CAP-58 (FR-8.6; AD-21 amended), on HERALD-CAP-52 (the docs site) and HERALD-CAP-56 (the second host) • Dream 2026-10-12 (the docs home leads to the herald pages) • operator rulings 2026-10-12
 **Flag:** none — `flag-exempt: docs-only` (`spec-feature-flag-governance` Q2): the documentation site's own navigation, with no station CLI verb, portal or runtime path
 **Surface:** `docsite/content/site.yml` (a Docs entry); `docsite/templates/shell_page.html.j2` (Docs first); `docs-site/scripts/sidebar_from_map.py` and its generated `docs-site/src/sidebar.generated.json` (the Herald group after the quadrants); `docs-site/astro.config.mjs` and a Starlight `Header` override under `docs-site/src/components/` (the top menu); `docsite/tools/assemble_pages.py` or its check (every menu href resolves); their tests
-**Spec:** `planning-artifacts/specs/spec-40-1-the-docs-home-links-the-herald-pages-from-its-left-menu-and-a-shared-top-menu.md`
 **Given** the live site on 2026-10-12, where the docs root's left menu has four groups (Tutorials, How-to, Reference, Explanation), its header has no navigation, and among herald pages it links only two how-tos; herald's top menu (`docsite/content/site.yml`: Overview, Dossier, Infographics, Decks, with Kedro-Viz as a neighbour) has no link to the docs
 **When** a reader opens any docs page or any herald page, on the public host or a second host
 **Then** the docs left menu lists Tutorials, How-to, Reference, Explanation, Herald, with Herald holding Overview, Dossier, Infographics, Decks and Kedro-Viz; every docs and herald page shows the top menu Docs, Overview, Dossier, Infographics, Decks, Kedro-Viz; every href resolves to a file in the artifact under the configured base path
 **And** a new entry in `site.yml`'s list appears in both menus with no other edit, and `pages-check` exits 1 when a menu link does not resolve (mutation: a broken href, the Herald group dropped, a hardcoded `/local-recipes/` base under a fixture second-host base)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-34` (FR-8.6). Restored on the evidence of `archive-v6/epics.md` line 1907, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-58 (FR-8.6; AD-21 amended), on CAP-52 (the docs site) and CAP-56 (the second host) • Dream 2026-10-12 (the docs home leads to the herald pages) • operator rulings 2026-10-12
+The entry covers `HERALD-REQ-34` (FR-8.6).

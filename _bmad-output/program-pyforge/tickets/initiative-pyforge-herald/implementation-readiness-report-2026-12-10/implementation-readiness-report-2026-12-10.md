@@ -11,7 +11,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 
 **Ledger:** 210 story rows. 6 blocked, 204 done.
 
-**Verdict:** Epic 74 (epics.md, minted 2026-12-06) is herald's part of the move to the v7 ticket tree. Stories 74.1–74.6 are ledger blocked and have no story spec. This report does not flip a key.
+**Verdict:** Epic 74 (tickets.toml, minted 2026-12-06) is herald's part of the move to the v7 ticket tree. Stories 74.1–74.6 are ledger blocked and have no story spec. This report does not flip a key.
 
 ## Not done
 
@@ -24,4 +24,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 74-5-herald-s-contract-test-docs-sources-skill-and-persona-follow-the-store | blocked | no |
 | 74-6-the-dossier-the-decks-and-herald-s-docs-pages-state-the-v7-present | blocked | no |
 
-No `SPEC.md` and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

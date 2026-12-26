@@ -13,7 +13,7 @@ created: '2026-08-31'
 ## 1. Issue Summary
 
 **Trigger.** This session, sequencing `pyforge-atlas`'s 18-story backlog required
-hand-deriving a topological order from `epics.md`'s `Deps:` lines by hand, because
+hand-deriving a topological order from `tickets.toml`'s `Deps:` lines by hand, because
 `marshal factory drain --mode drain_to_zero` (no `--stories`) walks the tracked
 `sprint-status-ledger.yaml` in raw ledger order, which has no relationship to the
 dependency graph. It got the first story right by luck of ledger order, not by
@@ -111,7 +111,7 @@ id/status/companions/sources: unchanged except `sources:` gains
 `../../../../../../docs/dreams/marshal-dependency-aware-dispatch.md`.
 ```
 
-### 4.2 `epics.md` — Epic 28 header + two new stories
+### 4.2 `tickets.toml` — Epic 28 header + two new stories
 
 ```
 OLD (Epic 28 header, "Decomposes" line):
@@ -180,7 +180,7 @@ No other epic, story, or ledger key is touched.
 
 **Scope classification: Minor.** Both stories are self-contained additions to an
 existing epic/spec/ledger with no cross-artifact ripple beyond the three files
-above. Route to: Developer agent (`bmad-build` / `bmad-build-auto`) for direct
+above. Route to: Developer agent (`bmad-agent-dev` / `bmad-agent-dev`) for direct
 implementation once dispatched — no PM/Architect replan needed.
 
 **Success criteria:** `factory drain` (no `--stories`) on a station with a

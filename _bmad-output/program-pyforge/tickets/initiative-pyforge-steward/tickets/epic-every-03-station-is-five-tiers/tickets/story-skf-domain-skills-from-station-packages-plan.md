@@ -6,7 +6,6 @@ created: '2026-08-25'
 status: done
 updated: '2026-08-25'
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - .claude/skills/skf-create-skill/SKILL.md
   - .claude/skills/skf-export-skill/SKILL.md
@@ -33,7 +32,7 @@ warnings: []
 
 ## Boundaries & Constraints
 
-**Always:** Write specs under `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/` literally. `BMAD_ACTIVE_PROJECT=pyforge-steward` only — never `scripts/bmad-switch`. Source is `src/shared/packages/pyforge-scribe/` (CLI package). Portal (`django-scribe/`) is out of this proof unless the skill claims portal coverage — it does not.
+Source is `src/shared/packages/pyforge-scribe/` (CLI package). Portal (`django-scribe/`) is out of this proof unless the skill claims portal coverage — it does not.
 
 **Block If:** A second skill compiler is added; `conda-forge-expert` is regenerated or moved into SKF version layout; personas (`bmad-agent-*` station launchers) are authored; `pyforge.*` is imported under `src/platform/`.
 
@@ -97,19 +96,20 @@ Personas (STEWRD-CAP-16) consult this content skill later; they are BMAD launche
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `ddafd7c6d8` (2026-08-25, "Merge pull request #796 from rxm7706/steward/29-1-ledger-finalize"); also `3069aed1ea` (2026-08-25, "Merge pull request #795 from rxm7706/steward/29-1-skf-domain-skills-from-station-packages"). Ledger row `29-1-skf-domain-skills-from-station-packages: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.cursor/pyforge-fleet-drain/queues.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `ddafd7c6d8` (2026-08-25, "Merge pull
+request #796 from rxm7706/steward/29-1-ledger-finalize"); also `3069aed1ea` (2026-08-25, "Merge pull request #795 from
+rxm7706/steward/29-1-skf-domain-skills-from-station-packages"). Ledger row
+`29-1-skf-domain-skills-from-station-packages: done`. **Verification:** the station's `verify_commands` ran in the
+landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - frontmatter `status` `ready` → `done` (ledger row `29-1-skf-domain-skills-from-station-packages: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 29.1)
+## Criteria (Story 29.1)
 
 As an autonomous agent,
 I want a version-pinned skill compiled from `pyforge-<station>/`,
@@ -120,8 +120,8 @@ So that I follow how the station actually works.
 **And** output is agentskills.io-compliant with provenance; `skf-export-skill` is the only write into `CLAUDE.md` / `AGENTS.md`
 **And** `conda-forge-expert` is not replaced
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `UNIFY-CAP-15`. Restored on the evidence of `archive-v6/epics.md` line 2078, the archived Story 29.1's `**FR/AD:**` field: spec-pyforge-unifying-strategy CAP-15 / canopy:FR-37 • canopy:AD-17
+The entry covers `UNIFY-CAP-15`.
 
 Also named 2026-12-19 by steward Story 166.2: the plan names `STEWRD-REQ-37` (FR-37), which its entry covers. The entry's `covers` carries it since the conversion.

@@ -272,7 +272,6 @@ already-reviewed fix into this branch so its own verify gate passes, without tou
 story's `<intent-contract>` or any mason file.
 
 **Files changed (this session, commit `f003a34c2f`):**
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-django-accelerator-framework/.memlog.md` (new) -- reconciliation memlog naming the governed surface, byte-identical to the already-merged upstream fix.
 - `scripts/.spec-surface-baseline.json` -- scoped baseline stamp for `pyforge-mason/spec-django-accelerator-framework` only (`--spec`-scoped `--write-baseline`, never a full unscoped stamp).
 
 No mason source file (`cli.py`, `environment.py`, `models.py`, test files) was touched in this
@@ -291,7 +290,7 @@ duplicate a finding the 2026-08-14 pass already triaged and rejected with matchi
 
 **Residual risks:** None identified for this story's own scope. The `spec-django-accelerator-framework` baseline stamp is a mechanical hash-of-current-disk-state operation (same mechanism used throughout this repo's spec-surface governance); it does not and cannot itself verify that the governed `src/platform/**`/dashboard trees are semantically correct, only that they now have a tracked baseline to drift-check against going forward -- this matches the already-accepted precedent from PR #507 exactly and is out of this story's scope to further verify.
 
-## Criteria from v6 epics.md (Story 4.3)
+## Criteria (Story 4.3)
 
 As a **user with mixed conda and pip dependencies**,
 I want **one lockfile covering both**,
@@ -321,6 +320,6 @@ So that **my environment is reproducible without maintaining two files**.
 
 *Effort: M. Realizes FR-25, FR-27; AD-6.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-25` (FR-25) and `MASON-REQ-27` (FR-27).

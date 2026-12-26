@@ -11,4 +11,3 @@ When fd 2 is closed at start-up `sys.stderr` is None and `print(..., file=sys.st
 
 **How to apply:** Route every diagnostic through one guarded helper.
 
-**Source:** archive/.claude/memory/feedback/traps-met-renaming-and-then-removing-a-cli-spelling-2026-11.md item (2)

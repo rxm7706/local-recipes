@@ -12,14 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-06-07
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/index.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-overview.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/source-tree-analysis.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/sprint-change-proposal-2026-05-24-v8.6.0.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-conda-forge-expert-v8.10-2026-05-26.md
   - _bmad-output/projects/local-recipes/project-context.md
   - .claude/skills/conda-forge-expert/CHANGELOG.md
@@ -83,7 +75,7 @@ The retro for v8.10.0 had already noted (item 1): "v8.9.1's grayskull-style inte
 | Recipes touched but pattern unchanged | Many `cf <pkg>` commits between 2026-05-26 and 2026-06-07 (wagtail-*, ag-ui-*, sema4ai-actions, django-lasuite + 46 SUITENUMERIQUE recipes, mindroom + 5 deps, boring-semantic-layer, xorq-dasher, xorq-datafusion, ag-ui-langgraph, bmalph, "pixi 0.70.1"). All are recipe outputs — PRD NG1 explicitly excludes them. |
 | Auto-memory already in sync | the operator's auto-memory note on the npm recipe pattern, updated to the v8.11.0 pattern (re-checked 2026-06-07). |
 | project-context.md last_synced_skill_version stale | Line 11: `last_synced_skill_version: 'conda-forge-expert v8.10.0'` — needs bump to v8.11.1. |
-| Planning-artifact source_pins stale | architecture-*.md, project-overview.md, integration-architecture.md, development-guide.md, deployment-guide.md, source-tree-analysis.md, index.md, architecture.md, epics.md all pinned to `v8.10.0`. |
+| Planning-artifact source_pins stale | architecture-*.md, project-overview.md, integration-architecture.md, development-guide.md, deployment-guide.md, source-tree-analysis.md, index.md, architecture.md, tickets.toml all pinned to `v8.10.0`. |
 
 ### Specific impact areas
 
@@ -110,7 +102,7 @@ All cosmetic / count refreshes:
 - **architecture-conda-forge-expert.md** — source_pin v8.10.0 → v8.11.1; the document is silent on the npm-specific template body so no body changes are required.
 - **architecture.md** — same.
 - **architecture-cf-atlas.md / architecture-mcp-server.md / architecture-bmad-infra.md / integration-architecture.md** — source_pin bump only; the npm-generator changes don't touch the atlas pipeline, MCP server tools, or BMAD infrastructure surfaces.
-- **project-overview.md / development-guide.md / deployment-guide.md / source-tree-analysis.md / index.md / epics.md** — source_pin bump only.
+- **project-overview.md / development-guide.md / deployment-guide.md / source-tree-analysis.md / index.md / tickets.toml** — source_pin bump only.
 - **project-context.md** — `last_synced_skill_version` v8.10.0 → v8.11.1; the "Recipe Format Rules" section already references v8.10.0 for the literal URL convention and stays correct as-is.
 
 ### Technical Impact
@@ -127,14 +119,13 @@ Risk: **Low.** No new FR/NFR. No new stories. No epic re-scoping. The only struc
 
 Timeline impact: zero. This is post-ship documentation sync; the code is already on `origin/main` and has been live for 5 days.
 
-### Why not `bmad-edit-prd`?
-For a bundle this small (single frontmatter edit + source_pin bump), `bmad-correct-course` is the right tool: it generates the change proposal that names exactly what changed and why, and feeds straight into the PRD `edit_history` field. `bmad-edit-prd` would be the right tool if a section body had to be reworked (it didn't); for a frontmatter-only sync, the proposal IS the artifact.
+### Why not `bmad-agent-pm`?
+For a bundle this small (single frontmatter edit + source_pin bump), `bmad-agent-po` is the right tool: it generates the change proposal that names exactly what changed and why, and feeds straight into the PRD `edit_history` field. `bmad-agent-pm` would be the right tool if a section body had to be reworked (it didn't); for a frontmatter-only sync, the proposal IS the artifact.
 
 ## 4. Detailed Change Proposals
 
 ### Change 4.1 — PRD frontmatter: source_pin + edit_history bump
 
-**File:** `_bmad-output/projects/local-recipes/planning-artifacts/PRD.md`
 
 **OLD (line 5-9):**
 ```yaml
@@ -160,19 +151,17 @@ re_validated: 2026-06-07
 
 **OLD (end of edit_history list):**
 ```yaml
-  - { date: '2026-05-26', via: 'bmad-document-project audit', delta: 'v8.6.0 → v8.10.0 bundled sync ...' }
 ```
 
 **NEW: append a new entry:**
 ```yaml
-  - { date: '2026-06-07', via: 'bmad-correct-course', delta: 'v8.10.0 → v8.11.1 bundled sync covering 2 PATCH + 1 MINOR npm-generator releases (v8.10.1 source.url version templating + ${PKG_VERSION} build.sh + quoted ${PREFIX} 2026-06-02; v8.11.0 npm generator default flipped from noarch:generic + standalone build.sh to per-platform inline build using build.script: + if: unix / then / else branches matching openspec PR #32368 + bmalph PR #33557 attempt-2 pattern 2026-06-02; v8.11.1 legacy --no-inline-build path + dead code + 2 tests deleted + recipe_editor.py yaml.width = 4096 line-fold fix 2026-06-02). All three releases are corrective/additive (no FR/NFR scope shift; no breaking CLI changes — v8.11.1 deletion of --no-inline-build was the only CLI removal, justified by zero real users on a known-broken path). Skill atlas surface (phase count 22, schema version v25, query CLI count 19, MCP tool count 37) unchanged in this range. Recipe template count unchanged at 41 (nodejs/npm-recipe.yaml rewritten in place, not added/removed). PRD PATCH bump only (v1.4.4 → v1.4.5). project-context.md re-synced separately (last_synced_skill_version: v8.11.1 as of 2026-06-07). 10 planning-artifact source_pins re-synced from v8.10.0 to v8.11.1 in this audit (architecture-{cf-atlas, conda-forge-expert, mcp-server, bmad-infra}.md + integration-architecture.md + project-overview.md + development-guide.md + deployment-guide.md + source-tree-analysis.md + index.md + architecture.md + epics.md + PRD.md). Auto-memory canonical_npm_recipe_pattern.md was already updated to the v8.11.0 pattern (independent session) — no cross-skill memory delta required. Driver: bmalph PR #33557 CI feedback (the first attempt failed both legs of the noarch:generic flaw — symlink portability + missing build.bat — confirming openspec PR #32368\'s per-platform inline pattern is the canonical 2026 npm shape). Forcing function: a single concrete recipe submission, not a planned spec wave. Companion v8.10.0 retro at implementation-artifacts/retro-conda-forge-expert-v8.10-2026-05-26.md; no v8.11.x retro yet — recommended as a follow-up under CLAUDE.md Rule 2 (the npm-pattern flip is large enough to warrant its own CFE-skill retro covering "when to retire a canonical recipe pattern" as a process question).' }
+  - { date: '2026-06-07', via: 'bmad-agent-po', delta: 'v8.10.0 → v8.11.1 bundled sync covering 2 PATCH + 1 MINOR npm-generator releases (v8.10.1 source.url version templating + ${PKG_VERSION} build.sh + quoted ${PREFIX} 2026-06-02; v8.11.0 npm generator default flipped from noarch:generic + standalone build.sh to per-platform inline build using build.script: + if: unix / then / else branches matching openspec PR #32368 + bmalph PR #33557 attempt-2 pattern 2026-06-02; v8.11.1 legacy --no-inline-build path + dead code + 2 tests deleted + recipe_editor.py yaml.width = 4096 line-fold fix 2026-06-02). All three releases are corrective/additive (no FR/NFR scope shift; no breaking CLI changes — v8.11.1 deletion of --no-inline-build was the only CLI removal, justified by zero real users on a known-broken path). Skill atlas surface (phase count 22, schema version v25, query CLI count 19, MCP tool count 37) unchanged in this range. Recipe template count unchanged at 41 (nodejs/npm-recipe.yaml rewritten in place, not added/removed). PRD PATCH bump only (v1.4.4 → v1.4.5). project-context.md re-synced separately (last_synced_skill_version: v8.11.1 as of 2026-06-07). 10 planning-artifact source_pins re-synced from v8.10.0 to v8.11.1 in this audit (architecture-{cf-atlas, conda-forge-expert, mcp-server, bmad-infra}.md + integration-architecture.md + project-overview.md + development-guide.md + deployment-guide.md + source-tree-analysis.md + index.md + architecture.md + tickets.toml + PRD.md). Auto-memory canonical_npm_recipe_pattern.md was already updated to the v8.11.0 pattern (independent session) — no cross-skill memory delta required. Driver: bmalph PR #33557 CI feedback (the first attempt failed both legs of the noarch:generic flaw — symlink portability + missing build.bat — confirming openspec PR #32368\'s per-platform inline pattern is the canonical 2026 npm shape). Forcing function: a single concrete recipe submission, not a planned spec wave. Companion v8.10.0 retro at implementation-artifacts/retro-conda-forge-expert-v8.10-2026-05-26.md; no v8.11.x retro yet — recommended as a follow-up under CLAUDE.md Rule 2 (the npm-pattern flip is large enough to warrant its own CFE-skill retro covering "when to retire a canonical recipe pattern" as a process question).' }
 ```
 
 **Rationale:** Brings the PRD's source pin into sync with the live skill version. Records all three releases in a single entry (matching the v8.6.0 sync style where Waves A+B+D were one entry). Notes the v8.11.x retro as outstanding follow-up per CLAUDE.md Rule 2.
 
 ### Change 4.2 — Planning-artifact source_pin re-sync
 
-For each of the following 10 files under `_bmad-output/projects/local-recipes/planning-artifacts/`, replace the `source_pin:` frontmatter line:
 
 ```
 - architecture.md
@@ -186,7 +175,7 @@ For each of the following 10 files under `_bmad-output/projects/local-recipes/pl
 - deployment-guide.md
 - source-tree-analysis.md
 - index.md
-- epics.md
+- tickets.toml
 ```
 
 (That's 12 files — counted as 10 in the PRD edit_history above because PRD.md and architecture.md are listed separately; the 12-file count is the actual physical edit.)
@@ -221,7 +210,6 @@ The "Recipe Format Rules" section (line 46) currently references v8.10.0 for the
 
 ### Change 4.4 — Validation report append
 
-**File:** `_bmad-output/projects/local-recipes/planning-artifacts/validation-report-PRD.md`
 
 Append a new section at the end:
 
@@ -259,10 +247,8 @@ Append a new section at the end:
 2. Apply Change 4.2 (10 planning-artifact source_pin bumps in parallel; all are mechanical replacements).
 3. Apply Change 4.3 (project-context.md frontmatter).
 4. Apply Change 4.4 (validation report append).
-5. Verify with `grep -l "v8.10.0" _bmad-output/projects/local-recipes/planning-artifacts/*.md _bmad-output/projects/local-recipes/project-context.md` → expect zero hits (the literal-URL convention reference at project-context.md line 46 is a v8.10.0 attribution, not a pin; it's correctly preserved).
 
 **Success criteria:**
-- `grep -c "v8.11.1" _bmad-output/projects/local-recipes/planning-artifacts/*.md` shows source_pin updates in all 12 planning-artifact files.
 - PRD `edit_history` ends with the 2026-06-07 entry.
 - `last_synced_skill_version` in project-context.md is v8.11.1.
 - `re_validated` in PRD frontmatter is 2026-06-07.

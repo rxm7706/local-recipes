@@ -111,7 +111,7 @@ Type / Effort / Deps: feature / L / —.
   local build ends each recipe).
 - Do not touch `src/shared/packages/pyforge-mason/`, `pixi.toml`, `pixi.lock` or `environment.yaml`.
 - Do not touch a co-maintained recipe: that set is Story 25.2's.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -227,7 +227,7 @@ build-clean-test-blocked; `html-to-markdown` needs manual GH-numbering verificat
 
 - 2026-11-05: dated note added (EGM audit MAS-D-F3, marshal Story 113.18): CFE diff-apply and platform expansion left MASON-CAP-35 on 2026-11-01 and were never run.
 
-## Criteria from v6 epics.md (Story 25.1)
+## Criteria (Story 25.1)
 
 As the maintainer of the sole-maintainer feedstocks,
 I want every local recipe behind one of them at its feedstock's published version,
@@ -249,6 +249,5 @@ pyforge-mason-test` green
 **Note 2026-11-05 (EGM audit MAS-D-F3):** CFE diff-apply and platform expansion left MASON-CAP-35 by the operator's ruling of 2026-11-01 and were never run; the When above is history.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 2771 (Story 25.1's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

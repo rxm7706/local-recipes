@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 8.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -59,4 +59,4 @@ after = ["8.4"]
 hitl = false
 risk = "low"
 v6_key = "8-5-marker-deletion-as-a-sanctioned-opt-out"
-notes = ["waited on 10.2 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:2157); kept as a note by ruling (dr)"]
+notes = []

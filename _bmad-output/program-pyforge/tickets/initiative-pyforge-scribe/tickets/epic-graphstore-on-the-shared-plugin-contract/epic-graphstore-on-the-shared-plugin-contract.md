@@ -26,4 +26,3 @@ canopy:FR-45.
 
 ## Notes
 
-- Converted from v6 `## Epic 4` (ledger key `epic-4`: done).

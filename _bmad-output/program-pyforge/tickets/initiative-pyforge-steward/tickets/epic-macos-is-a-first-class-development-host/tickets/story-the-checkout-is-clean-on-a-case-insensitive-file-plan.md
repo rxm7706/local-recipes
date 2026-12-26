@@ -17,7 +17,6 @@ surface:
   - 'scripts/.spec-surface-baseline.json'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -45,7 +44,7 @@ Ledger key: `126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem`.
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a the initiative ticket, a generated page or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -78,7 +77,7 @@ Ledger key: `126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem`.
 
 - 2026-11-18: minted from the station Dream's 2026-11-18 entry and the operator's rulings of the same date.
 
-## Criteria from v6 epics.md (Story 126.1)
+## Criteria (Story 126.1)
 
 As the operator who develops on a macOS laptop and merges one PR,
 I want the uppercase directory and its warden corpus twin are removed and the warden Spec is reconciled and stamped,
@@ -87,7 +86,6 @@ So that `DW-doctor-59-1-1`'s case-collision half closes in this change.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 and STEWRD-CAP-5 (realized, no text change); FR-49 ← STEWRD-CAP-175; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `recipes/CTranslate2/**`, `src/shared/packages/pyforge-warden/tests/fixtures/corpus/recipes/CTranslate2/**`, `scripts/.spec-surface-baseline.json`
-**Spec:** `planning-artifacts/specs/spec-126-1-the-checkout-is-clean-on-a-case-insensitive-filesystem.md`
 **Given** `recipes/ctranslate2/` (4.8.0) and `recipes/CTranslate2/` (4.6.0) are both tracked, so a macOS checkout always shows one modified, `git rebase` refuses, and a baseline stamped there recorded the wrong file's hash (the `cfe-meta` failure on PR #2373)
 **When** the uppercase directory and its warden corpus twin are removed and the warden Spec is reconciled and stamped
 **Then** `git status` is clean after a fresh checkout on macOS, `spec-surface-check` exits 0 on Linux and macOS, and warden's corpus regression still passes

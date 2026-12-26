@@ -37,4 +37,3 @@ Deliver `doctor monitor --fleet` end-to-end: an atlas gather filter with the MCP
 
 ## Notes
 
-- Converted from v6 `## Epic 2` (ledger key `epic-2`: done).

@@ -11,7 +11,6 @@ followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .github/workflows/platform-ci.yml
   - .github/actions/platform-test-setup/action.yml
@@ -178,7 +177,7 @@ browser cache exists, and the Playwright CDN download ran). The suite read `1346
   not launch. The reviewer ran the step under `bash -e` with a stub `python` (both branches, both failure exits) and
   confirmed every figure against the Actions API.
 
-## Criteria from v6 epics.md (Story 112.1)
+## Criteria (Story 112.1)
 
 As the operator reading Platform CI on a PR or on `main`,
 I want the `test` job to skip an apt download its runner image does not need and to carry a budget sized from what it does,
@@ -187,15 +186,14 @@ So that a slow apt mirror or runner reads as a slower green run, not a cancellat
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** FR-48 ← STEWRD-CAP-174; AD-1 (Playwright's own installer, no hand-kept apt list) • Dream 2026-10-26 (the Platform CI test job's budget is sized for a fast mirror)
 **Flag:** none — a fix (`spec-feature-flag-governance` Q1); the story spec records `flag-exempt: detector-or-gate`
 **Surface:** `.github/workflows/platform-ci.yml` (the `test` job's Chromium step and its `timeout-minutes`)
-**Spec:** `planning-artifacts/specs/spec-112-1-the-platform-ci-test-job-installs-only-what-its-runner-image-lacks-and-its-budget-covers-a-slow-mirror.md`
 **Given** the `test` job at `timeout-minutes: 15` running `python -m playwright install --with-deps chromium`, which took 636–668 s on runs 39925508594, 40306113110 and 40351088193 (attempt 1) while every other step summed to 365 s at worst over 178 green jobs
 **When** the job runs on a PR or on `main`
 **Then** it runs `python -m playwright install chromium`, launches the browser once, and runs `python -m playwright install-deps chromium` only when that launch fails, after a `::warning::` naming the fallback, then launches it again and exits the step after an `::error::` if it still does not launch; `timeout-minutes` is 25 and the comment beside it names 668 s, 365 s and 1,033 s
 **And** the PR's own Platform CI `test` run, which installs the browser from scratch, completes inside 25 minutes with `test_playwright_records_zero_foreign_origin_requests` PASSED and no apt download in its log; `ci_surface_gates.py --check` and `detectors-ci` exit 0
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-47` (FR-48). Restored on the evidence of `archive-v6/epics.md` line 7586, the archived Story 112.1's `**FR/AD:**` field: FR-48 ← CAP-174; AD-1 (Playwright's own installer, no hand-kept apt list) • Dream 2026-10-26 (the Platform CI test job's budget is sized fo
+The entry covers `STEWRD-REQ-47` (FR-48).
 
-Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-CAP-174`. Restored on the evidence of `archive-v6/epics.md` line 7586, the archived Story 112.1's `**FR/AD:**` field: FR-48 ← CAP-174; AD-1 (Playwright's own installer, no hand-kept apt list) • Dream 2026-10-26 (the Platform CI test job's budget is sized fo
+Also added 2026-12-19 by steward Story 166.2: the entry covers `STEWRD-CAP-174`.

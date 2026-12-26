@@ -8,7 +8,6 @@ review_loop_iteration: 1
 followup_review_recommended: true
 baseline_revision: f71b388ab783f9b584f9e90f2d6d6c67d96c2ba8
 context:
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/specs/spec-atlas-kedro-catalog-expansion/SPEC.md'
   - '{project-root}/_bmad-output/projects/pyforge-atlas/implementation-artifacts/epic-21-context.md'
 warnings: ['oversized']
 deferred:
@@ -494,7 +493,7 @@ empty-identifier-batch path. Independently spot-checked `kedro-catalog-check` an
 populate real data until Story 21.6 wires an identity mapping in; this is intent-authorized
 scope (`identity-contract.md` explicitly excluded from 21.2), not a defect.
 
-## Criteria from v6 epics.md (Story 20.2)
+## Criteria (Story 20.2)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.1 • **Status:** done
 **Given** no `CF_ATLAS_DB` on the Kedro path **When** production datasets load **Then** no

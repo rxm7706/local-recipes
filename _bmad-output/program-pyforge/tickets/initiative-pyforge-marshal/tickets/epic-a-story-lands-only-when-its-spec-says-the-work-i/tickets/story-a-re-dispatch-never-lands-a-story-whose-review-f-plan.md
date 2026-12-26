@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-harness-halt-of-done-ends-the-session-not-the/tickets/story-harness-done-is-cap-4-only-never-another-session-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-phase-2-landing-defects-dispatch-liveness-whole/tickets/story-a-re-dispatch-after-a-refused-landing-lands-the-plan.md
@@ -24,7 +23,7 @@ context:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py
-  - .claude/skills/bmad-build-auto/step-04-review.md
+  - .claude/skills/bmad-agent-dev/step-04-review.md
 declared_low_risk: false
 ---
 
@@ -82,7 +81,7 @@ Otherwise it refuses by name and tells the operator how to go on.
   up to the next `## ` heading. It records a failed review when its heading holds the word `FAIL` in capitals, or the
   phrase `sent back` in any case. Both forms are in tracked specs today ("Review 1 — … — FAIL (1 high, 2 medium)",
   "Landing review (operator session) — sent back").
-  - A `[patch]` tag alone is not read as an open finding. `bmad-build-auto` writes the same tag on patches it has
+  - A `[patch]` tag alone is not read as an open finding. `bmad-agent-dev` writes the same tag on patches it has
     already applied (`step-04-review.md`, the entry format and its "action taken for patches"), so only the
     heading's verdict counts.
   - `send-back` alone is not read as a verdict either: passing entries use it ("Review pass (send-back guard)").
@@ -134,7 +133,7 @@ Type / Effort / Deps: fix / M / none.
   29.2's land-only path for a session-terminal story, extended by Story 83.7 (a refused landing), Story 83.10 (a
   verification refusal on a moved head) and Story 83.18 (a held landing). The finalize half is MARSHL-CAP-229 (promotion
   runs on landing), realized for the tracked spec by Story 79.1. This story fixes their realization, so it mints no
-  CAP and changes no `SPEC.md`.
+  CAP and changes no the initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (a failed review landed). Operator ruling
@@ -288,7 +287,7 @@ Verification: `pyforge-marshal-test` (12204 passed), `pyforge-deps-test` (130 pa
 
 Review: no patch/defer/intent findings. `followup_review_recommended: false`.
 
-## Criteria from v6 epics.md (Story 89.1)
+## Criteria (Story 89.1)
 
 As the operator whose re-dispatch of steward 87.3 merged a branch an independent review had just failed,
 I want the land-only path to land only a story whose spec says it is finished and whose latest review did not fail,
@@ -297,7 +296,6 @@ So that sending a story back can never turn into landing it.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-169 (← spec-marshal-single-story-dispatch CAP-11; Story 29.2's land-only path, extended by Stories 83.7, 83.10 and 83.18), with MARSHL-CAP-229 (Story 79.1's tracked-spec promotion); AD-8, AD-32, AD-33, AD-75 • Dream 2026-10-10 (a failed review landed) • operator ruling 2026-10-10 "Yes, mint it (Recommended)"
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_harness_done.py` (a new pure gate beside `should_take_harness_done_land_only` :192-:213 and `should_take_verification_refusal_land_only` :216-:251), `cli/dispatch.py` (the land-only block :3153-:3244), `cli/drain_plan.py` (its land-only decision :306-:339), `dispatch_land_finalize/__main__.py` (`_promote_tracked_spec` :750-:846), `ports/vcs.py` and `adapters/vcs_git.py` (a read of the order git added a file's lines), `core/findings.py` and `core/verdict.py` (`MRS-DISP-063`); their unit tests
-**Spec:** `planning-artifacts/specs/spec-89-1-a-re-dispatch-never-lands-a-story-whose-review-failed.md`
 **Given** `a8eae09dce`, after steward 87.3's run `pyforge-steward-20261010T154144466Z-88c00f58` ended `failed` (a verification refusal at `MRS-GATE-015`, then `MRS-DISP-059` on the fix turn) and the operator recorded on the branch an independent review headed "2026-10-10 — Independent review, iteration 1: FAIL (3 high, 3 medium)" with the spec back at `in-progress`. The re-dispatch took Story 83.10's land-only path because the head had moved and `in-progress` is a land-only status. It re-verified green, merged `85e70dedf5`, and finalize promoted the spec to `done` (`a8eae09dce`)
 **When** a single-story dispatch, or `marshal factory drain --plan`, would take the land-only path
 **Then** it refuses with `MRS-DISP-063` (ERROR, exit non-zero) unless the worktree's tracked spec reads `in-review` or `done` and the latest `## Review Triage Log` entry records no failed review (a heading with `FAIL` or `sent back`; latest by the order git added the headings, an uncommitted heading newest, a tie failed if any member is). The message names the status, the failed heading and both ways on: `ready-for-dev` to resume, `in-review` to land finished work. Nothing is verified, pushed, merged or finalized, no session launches, and the refusal is journaled in the latest run dir as a `dispatch-blocked` pair, never as `dispatch-land`

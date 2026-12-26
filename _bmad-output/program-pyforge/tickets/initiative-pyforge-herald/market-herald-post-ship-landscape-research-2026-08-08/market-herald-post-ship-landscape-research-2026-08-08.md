@@ -98,9 +98,6 @@ Post-ship scoring:
 - The "Four Moments as continuous framework, Moment 1 sets the pattern" thesis —
   vindicated; Moments 2–4 did reuse the CLI/dispatcher/error-boundary pattern
   Epics 1–5 established.
-- The dependency analysis's risk flags aged well: "Claude Design MCP availability"
-  is exactly why four live proofs are still deferred (retro A5 — `/design-login`
-  never available in the working session).
 
 **What is now wrong or should be treated as non-authoritative (superseded):**
 1. **Status rows.** Moments 2–4 listed as "Planned Tier 2 feature" — they are

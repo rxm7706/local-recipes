@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-session-hook-refuses-deleting-protected-bran-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-protected-refs-are-declared-once-and-no-sess/tickets/story-the-hook-denies-every-protected-ref-deletion-and-plan.md
   - docs/governance/guild-roster.json
@@ -82,7 +81,7 @@ Type / Effort / Deps: fix / S / —.
 - **STEWRD-CAP-165's wording.** STEWRD-CAP-165's intent says the reachability denial names "`marshal preserve tag` and the sweeper's
   `--retire`". Those are its marshal twin's forms (spec-pyforge-marshal:MARSHL-CAP-287, Stories 87.1 and 87.3); this story
   reads that clause as binding once they resolve, and records the reading in the Spec memlog's mint entry, not as a
-  `SPEC.md` change.
+  the initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag; the hook is a session guardrail
   (`detector-or-gate`).
 - **Origin.** Found on 2026-10-06 while an abandoned scratch workspace was cleaned up: the hook's advice named a flag
@@ -145,7 +144,7 @@ Type / Effort / Deps: fix / S / —.
 - Ledger key: `85-6-every-command-a-session-denial-names-as-the-sanctioned-form-exists`.
 - Ledger status at mint: `backlog`.
 - Deps: —.
-- Spec: `../../../.memlog.md` records the mint and the reading of STEWRD-CAP-165's naming clause; `SPEC.md`
+- Spec: `../../../.memlog.md` records the mint and the reading of STEWRD-CAP-165's naming clause; the initiative ticket
   untouched.
 - Governance: reason text only; the `session_denials` list (ids, triggers, `applies_to`) is unchanged.
 - Cross-station: marshal Stories 87.1 and 87.3 may restore their forms in these reasons when they ship; this story's
@@ -197,7 +196,7 @@ Verification:
 
 Residual risk: when marshal Stories 87.1 and 87.3 land, reasons may name their CLI forms again; the new test will admit them once parsers accept those verbs.
 
-## Criteria from v6 epics.md (Story 85.6)
+## Criteria (Story 85.6)
 
 As the agent the session hook stopped from deleting a branch and sent to `python scripts/worktree_sweep.py --retire <branch>`, which the sweeper rejects,
 I want every `session_denials` reason to name only commands that exist, with a test over the roster that proves it,
@@ -206,13 +205,12 @@ So that following the hook's own advice never fails.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-165 (FR-38; the reasons Stories 85.1 and 85.4 wrote), STEWRD-CAP-5 (Story 63.3: "a one-line reason naming the sanctioned form") • Dream 2026-10-07 (tooling gaps)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `docs/governance/guild-roster.json` (`session_denials`: the `protected-ref-deletion` reason, about :390, and the `unreachable-ref-deletion` reasons, about :397; reason text only), `tests/scripts/test_pre_shell_hook.py` (the reason assertions about :608, :709 and :754), `tests/scripts/test_session_denial_forms.py` (new)
-**Spec:** `planning-artifacts/specs/spec-85-6-every-command-a-session-denial-names-as-the-sanctioned-form-exists.md`
 **Given** the roster on `b364823896`: the `protected-ref-deletion` and `unreachable-ref-deletion` reasons name `python scripts/worktree_sweep.py --retire <branch>`, which exits 2 ("unrecognized arguments: --retire"), and the second also names `pyforge marshal preserve tag`, which no CLI registers; both forms belong to marshal Stories 87.1 and 87.3, `backlog`
 **When** the new test reads every `session_denials` reason, every string of a reason object included
 **Then** every repo-owned command a reason names in backticks resolves: a `python scripts/<x>.py` or `uv run _bmad/scripts/<x>.py` path exists and its parser accepts every flag the reason names; a `pixi run -e <env> <task>` names an environment and a task `pixi.toml` declares; a `pyforge <station> …` form names a verb path that station's parser accepts; a placeholder (`<branch>`, `{task}`) stands for an argument; a command the test cannot classify fails it, so a new reason cannot slip past; and the two reasons name what exists today (until marshal 87.1 and 87.3 ship their forms, the operator act: hand the operator the command)
 **And** only reason text changes: the ids, triggers, `applies_to`, the hook's `MATCHERS` and their parity check are untouched, so no denial is added or removed; third-party commands (`git`, `gh`, `pixi lock`, `npx skills add`) are outside the test; no reason prints a tag-minting remedy (marshal Story 87.2's rule); the hook tests that pinned `--retire` assert the new text; marshal 87.1 and 87.3 may name their forms again once they resolve, and the same test then admits them; putting `--retire` back into a reason fails the new test (mutation)
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-CAP-165`. Restored on the evidence of `archive-v6/epics.md` line 5900, the archived Story 85.6's `**FR/AD:**` field: spec-pyforge-steward CAP-165 (FR-38; the reasons Stories 85.1 and 85.4 wrote), CAP-5 (Story 63.3: "a one-line reason naming the sanctioned 
+The entry covers `STEWRD-CAP-165`.

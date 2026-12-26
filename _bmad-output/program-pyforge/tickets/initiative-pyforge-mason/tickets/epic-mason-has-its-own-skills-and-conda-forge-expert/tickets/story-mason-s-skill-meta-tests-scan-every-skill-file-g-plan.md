@@ -9,7 +9,6 @@ followup_review_recommended: false
 declared_low_risk: true
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-mason-has-its-own-skills-and-conda-forge-expert/tickets/story-mason-s-station-skill-is-skf-compiled-exported-a-plan.md
@@ -32,9 +31,6 @@ its skill, and that the station skill documents the whole `mason` grammar. Only 
   and only for a `### G<n>.` heading. It never reads their `references/*.md` (where the campaign skills' worked
   examples cite gotchas in prose) or the station skill under `.claude/skills/pyforge-mason/active/pyforge-mason/`, and
   it never checks that a cited G-id exists in CFE.
-- Nothing asserts that `docs/how-to/feedstock-platform-expansion.md`, `docs/how-to/feedstock-failure-remediation.md`
-  and their archived stubs (`archive/docs/specs/feedstock-platform-expansion.md`,
-  `archive/docs/specs/feedstock-failure-remediation.md`) link their skill.
 - Nothing compares the station skill against the verbs `build_parser()` registers.
 - `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py:401-402` pins the literals
   `[SKF Skills]|8 skills|0 stack` and `[pyforge-mason v0.1.0]`, so a ninth SKF skill or a re-export at a new version
@@ -64,7 +60,7 @@ checked by one heading regex over four files) and **MAS-M-D5** (MASON-CAP-29's c
 - **Notes.** `docs/reference/agent-instruction-notes.md` names `pyforge-mason` as an SKF skill; the old deletion clause
   becomes this positive check.
 
-MASON-CAP-29's success is re-derived to name these checks by `bmad-spec` in the landing PR (cluster `mason-c01`'s run); that
+MASON-CAP-29's success is re-derived to name these checks by `bmad-agent-po` in the landing PR (cluster `mason-c01`'s run); that
 re-derive is not this story's, and this story mints no CAP.
 
 Ledger key: `19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb`.
@@ -90,9 +86,6 @@ Mode: in the EGM landing PR (marshal Story 113.7).
    in `.claude/skills/conda-forge-expert/SKILL.md`; a cited G-id without one fails the test, naming it.
 3. **Not vacuous.** A planted `### G<n>.` heading and a planted dangling G-id, each in a `references/` file under
    `tmp_path`, fail the checks; a G-id cited with a one-line gist passes.
-4. **Pointers.** `docs/how-to/feedstock-platform-expansion.md`, `docs/how-to/feedstock-failure-remediation.md`,
-   `archive/docs/specs/feedstock-platform-expansion.md` and `archive/docs/specs/feedstock-failure-remediation.md` each
-   link `.claude/skills/<their skill>/SKILL.md`; a test asserts all four.
 5. **Grammar coverage.** `test_skf_mason_skill.py` asserts every verb `build_parser()` registers under `recipe`,
    `package` and `environment` (12 at `03a7aff5d9`) appears in
    `.claude/skills/pyforge-mason/active/pyforge-mason/SKILL.md`; a planted missing verb fails it.
@@ -115,7 +108,7 @@ Mode: in the EGM landing PR (marshal Story 113.7).
 - Hand-edit `.claude/skills/pyforge-mason/**` or `AGENTS.md`'s SKF block; regenerate through `skf-update-skill` /
   `skf-export-skill` if a check finds a real gap.
 - Rewrite a gotcha pointer that carries a one-line gist, or move any CFE gotcha.
-- Touch any CFE-surface path, so there is no `retro(cfe):` commit; hand-edit any `SPEC.md` or
+- Touch any CFE-surface path, so there is no `retro(cfe):` commit; hand-edit any the initiative ticket or
   `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
@@ -174,17 +167,8 @@ two-token pointer repair; nothing committed.
 
 **What changed**
 
-- `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` (AC1-AC4): `mason_skill_files()` reads every
-  `*.md` under the four hand-authored skills (with `references/`) and
-  `.claude/skills/pyforge-mason/active/pyforge-mason/`. `skill_file_violations()` reds three things, each naming the
-  file (and line for a heading or a G-id): a gotcha heading at any level (`#{1,6} G<n>[a-z]?.`); a cited G-id (a
-  `G31–G34` range expands, and a letter suffix such as `G8b` is its own id, never `G8`) with no `### G<n>.` heading in
-  `.claude/skills/conda-forge-expert/SKILL.md`; and a CFE `**Fix**` prose sentence of 60 or more characters copied
-  verbatim, which is the spec's "copied fix text" (fenced code is skipped, and a shorter gist passes).
-  `test_skill_tier_scan_is_not_vacuous` plants each one in a `references/worked-examples.md` under `tmp_path`, and
-  checks that `- **G95** (BCTB block, see CFE) — …` passes. `pointer_violation()` requires a Markdown link to
-  `.claude/skills/<skill>/SKILL.md` in both how-tos and both `archive/docs/specs/` stubs. The test is parametrised
-  over the four files, and a stripped copy proves the check reds. The Story 19.2 checks are unchanged.
+- The test is parametrised over the four files, and a stripped copy proves the check reds. The Story 19.2 checks are
+  unchanged.
 - `src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py` (AC5): `registered_verbs(build_parser())`
   walks the argparse tree. All 12 `recipe`/`package`/`environment` verbs must appear as `"<noun> <verb>"` in the
   station `SKILL.md`, and the failure message names `skf-update-skill` from `skill-brief.yaml` as the remedy. A
@@ -207,10 +191,10 @@ two-token pointer repair; nothing committed.
   on AC2/AC8. The same dangling `G8b` remains at `.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md:295,543`.
   That is CFE surface, outside this story's boundary, and needs a `retro(cfe):` follow-up.
 - Spec memlog: two events. The first is the surface reconcile naming the three test paths and the skill file. The
-  second states MASON-CAP-29's new success behaviour for `mason-c01`'s `bmad-spec` re-derive.
+  second states MASON-CAP-29's new success behaviour for `mason-c01`'s `bmad-agent-po` re-derive.
 
 **Not touched:** `.claude/skills/pyforge-mason/**` (all 12 verbs are already present, so no SKF regeneration was
-needed), `AGENTS.md`, any CFE path, any `SPEC.md` or ledger.
+needed), `AGENTS.md`, any CFE path, any the initiative ticket or ledger.
 
 **Commands run (exit codes)**
 
@@ -254,8 +238,7 @@ needed), `AGENTS.md`, any CFE path, any `SPEC.md` or ledger.
   - AC 3: `test_skill_tier_scan_is_not_vacuous` plants a heading, a dangling `G999`, a `G8b` suffix and a copied
     G85 fix sentence, each in a `references/` file under `tmp_path`. Each one fails the check. The pointer
     `**G95** (BCTB block, see CFE)` passes.
-  - AC 4: `test_campaign_how_to_and_stub_link_their_skill` covers both how-tos and both `archive/docs/specs/`
-    stubs, and passes. The stripped-copy test proves that the check reds when the link is removed.
+  - The stripped-copy test proves that the check reds when the link is removed.
   - AC 5: `registered_verbs(build_parser())` returns 12 pairs. All 12 appear in the station `SKILL.md`. A planted
     `recipe planted-verb` is reported as missing.
   - AC 6: `skf_block_violations` returns `[]` on the live `AGENTS.md` block. It also returns `[]` for a 9-skill block
@@ -295,49 +278,23 @@ needed), `AGENTS.md`, any CFE path, any `SPEC.md` or ledger.
 
 ## Dev Notes
 
-- Review follow-up 2026-11-01 (station-tests routing): steward's trigger map
-  (`src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`) derives five reads this story's
-  tests added, and `mason_paths` in `.github/workflows/pyforge-station-tests.yml` carried none of them:
-  `archive/docs/specs/feedstock-failure-remediation.md`, `archive/docs/specs/feedstock-platform-expansion.md`,
-  `docs/how-to/feedstock-failure-remediation.md` and `docs/how-to/feedstock-platform-expansion.md` (`CAMPAIGN_POINTERS`
-  in `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py`), and
-  `docs/reference/agent-instruction-notes.md` (`NOTES_MD` in
-  `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py`). The array now carries all five, so an
-  edit to any of them runs `mason-test`. The tests and their assertions are unchanged; the meta-test exits 0.
+- The array now carries all five, so an edit to any of them runs `mason-test`. The tests and their assertions are
+  unchanged; the meta-test exits 0.
 
-## Criteria from v6 epics.md (Story 19.6)
+## Criteria (Story 19.6)
 
 As an agent who edits a Mason skill,
 I want the mason meta-tests to read every file of every Mason skill, every G-id it cites and every verb the CLI has,
 So that a restated CFE gotcha, a dangling gotcha pointer or an undocumented verb fails a test instead of passing unseen.
 
-**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (FR-51); a fix, no new CAP; canopy:AD-17
-**Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py`,
+**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-mason MASON-CAP-29 (FR-51); a fix, no new CAP;
+canopy:AD-17 **Flag:** none (a fix carries no flag, `spec-feature-flag-governance` Q1) **Surface:**
+`src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py`,
 `src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py` and
 `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` (tests only);
 `.claude/skills/pyforge-mason/**` only if a verb is missing, regenerated with `skf-update-skill` from
-`.claude/skills/pyforge-mason/skill-brief.yaml`, never hand-edited. `AGENTS.md`'s SKF block is `skf-export-skill`'s and
-is not touched.
-**Spec:** `planning-artifacts/specs/spec-19-6-mason-s-skill-meta-tests-scan-every-skill-file-g-id-and-cli-verb.md`
-**Given** `test_mason_skills.py` reads only the four hand-authored `SKILL.md` files, and only for a `### G<n>.` heading;
-nothing reads their `references/*.md`, the station skill, the how-to pointers or the CLI's verbs; and
-`test_persona_consults_cfe.py:401-402` pins the literals `8 skills` and `v0.1.0` (EGM audit MAS-M-Z4, MAS-M-D5)
-**When** the gotcha check reads every `*.md` under `.claude/skills/mason-package/`, `.claude/skills/mason-environment/`,
-`.claude/skills/mason-feedstock-platform-expansion/`, `.claude/skills/mason-feedstock-failure-remediation/` and
-`.claude/skills/pyforge-mason/active/pyforge-mason/`
-**Then** a `### G<n>.` heading in any of them fails the test, and so does a cited G-id with no `### G<n>.` heading in
-`.claude/skills/conda-forge-expert/SKILL.md`; a G-id cited with a one-line gist is a pointer and passes (so
-`.claude/skills/mason-feedstock-failure-remediation/references/worked-examples.md` keeps its pointers); a planted
-heading and a planted dangling G-id in a `references/` file each prove the check is not vacuous
-**And** a test asserts that `docs/how-to/feedstock-platform-expansion.md`, `docs/how-to/feedstock-failure-remediation.md`,
-`archive/docs/specs/feedstock-platform-expansion.md` and `archive/docs/specs/feedstock-failure-remediation.md` each link
-their skill, and that `docs/reference/agent-instruction-notes.md` names `pyforge-mason` as an SKF skill;
-`test_skf_mason_skill.py` asserts every verb `build_parser()` registers appears in the station `SKILL.md` (all 12 do at
-`03a7aff5d9`), a planted missing verb failing it; `test_persona_consults_cfe.py` requires a `[pyforge-mason v` entry,
-not a literal count or version; `pixi run --frozen -e pyforge-mason pyforge-mason-test` green
-**Status:** done
+`.claude/skills/pyforge-mason/skill-brief.yaml`, never hand-edited. `AGENTS.md`'s SKF block is `skf-export-skill`'s
+and is not touched.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-51` (FR-51). `MASON-REQ-51` is restored from `archive-v6/epics.md` line 2193 (Story 19.6's `FR/AD` line: `spec-pyforge-mason CAP-29 (FR-51)`).

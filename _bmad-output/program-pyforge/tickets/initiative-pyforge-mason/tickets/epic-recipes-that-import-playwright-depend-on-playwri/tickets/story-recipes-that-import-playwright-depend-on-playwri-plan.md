@@ -70,7 +70,7 @@ requires the PyPI distribution `playwright`, which only `playwright-python` inst
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-18 (the local mirror as source of truth) and MASON-CAP-23 (recipe
-  lifecycle machinery), as for Story 29.1. No CAP is minted, and no `SPEC.md` text changes.
+  lifecycle machinery), as for Story 29.1. No CAP is minted, and no the initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, the 2026-10-12 (later) entry. Operator ask 2026-10-12:
   "Do this task here: Audit 16 recipes that depend on conda playwright".
@@ -212,7 +212,7 @@ Independent adversarial review, 2026-10-13: 2 medium, 8 low, no high.
   driver. Out of scope (never touch `recipes/playwright-python`; the durable fix is a feedstock change). Noted in
   G107 and deferred (`playwright-python-driver-unpinned`).
 
-## Criteria from v6 epics.md (Story 30.1)
+## Criteria (Story 30.1)
 
 As the operator who installs these recipes from the local channel,
 I want every recipe whose package imports `playwright` to depend on the bindings, not on the Node CLI alone,
@@ -223,7 +223,6 @@ carries no flag, `spec-feature-flag-governance` Q1); AD-1; AD-15; CFE Rule 1 + R
 **Surface:** `recipes/{botright,cuga,dataframe_image,install-playwright,markdown_convert,mcp-docs,md2pdf-mermaid,mermaid-cli,open-webui,openhands-ai,playwright-mcp,playwright-mcp-server,pytest-playwright-asyncio,universal-document-mcp,xync-client}/recipe.yaml`,
 `recipes/md2pdf-mermaid/LICENSE` (new), `recipes/openhands-ai/conda-forge.yml`,
 and the CFE retro surface (`.claude/skills/conda-forge-expert/**`) in `retro(cfe):` commits.
-**Spec:** `planning-artifacts/specs/spec-30-1-recipes-that-import-playwright-depend-on-playwright-python.md`
 **Given** conda-forge `playwright` is the Node CLI with no Python module, and `playwright-python` is the bindings and
 depends on it; the 15 named upstreams list PyPI `playwright` in `requires_dist`; and Story 29.1's
 `test_split_distribution_run_deps.py` declares the pair without linting it

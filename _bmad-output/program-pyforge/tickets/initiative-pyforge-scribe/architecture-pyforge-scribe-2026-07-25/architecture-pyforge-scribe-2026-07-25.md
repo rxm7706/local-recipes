@@ -15,7 +15,6 @@ sources:
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/brief-pyforge-scribe-2026-07-25/brief-pyforge-scribe-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/market-agent-team-memory-research-2026-07-25/market-agent-team-memory-research-2026-07-25.md'
   - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/domain-team-knowledge-graph-domain-research-2026-07-25/domain-team-knowledge-graph-domain-research-2026-07-25.md'
-  - 'archive/docs/specs/claude-team-memory.md (legacy — adopted as Wave 1 scope)'
   - 'src/shared/packages/pyforge-warden/ (shipped sibling package — packaging precedent)'
 companions: []
 title: "Architecture Spine — pyforge-scribe"
@@ -36,7 +35,7 @@ is the **read path**: it queries the compiled projection only, never the raw
 capture log directly, keeping query logic decoupled from capture format.
 
 This is not a borrowed abstraction — it is the shape this repo's own
-`bmad-spec` `.memlog.md` discipline already proves out (append-only log,
+`bmad-agent-po` `.memlog.md` discipline already proves out (append-only log,
 derived artifacts re-rendered from it on demand), and it is the
 storage-engine-agnostic version of Graphiti's bi-temporal fact-supersession
 pattern the domain research flagged as the one piece of prior art worth
@@ -248,7 +247,7 @@ brief, research reports, and the shipped `pyforge-warden` precedent already
 settled.
 
 1. **Paradigm, packaging convention, and the `GraphStore` port are `[ADOPTED]`/derived**, not invented — the PRD's D-1 supersession decision settled that Scribe is a real package; `pyforge-warden`'s shipped `pyproject.toml`/`pixi.toml` shape is the only in-repo precedent and is followed exactly rather than re-derived.
-2. **Altitude = feature**: this spine keeps Wave 1 and Wave 2 (the PRD's two features-worth of scope) coherent; per-story detail belongs to `bmad-create-epics-and-stories`. `[ASSUMPTION]`
+2. **Altitude = feature**: this spine keeps Wave 1 and Wave 2 (the PRD's two features-worth of scope) coherent; per-story detail belongs to `bmad-agent-po`. `[ASSUMPTION]`
 3. **Stack verification** was performed against the live root `pixi.toml` and the shipped `pyforge-warden` package (2026-07-25) rather than fresh web lookups for already-in-env dependencies (`typer`, `gitpython`, `duckdb`) — consistent with the atlas spine's precedent that the in-repo conda-forge-resolved environment is ground truth over upstream declarations. `pydantic`'s exact version was **not** verified (commented out in the intake `pixi.toml` at two feature blocks) — flagged, not assumed.
 4. **Graph storage engine is deliberately left open** (AD-5, Deferred) — this is a direct, explicit carry-forward of the PRD's Open Question 1 and the domain research's KuzuDB-archival finding; the spine's job was to fix the *port*, not force a premature engine choice.
 5. **`scribe recall`'s LLM-optionality (AD-6, PRD Open Question 3)** is resolved here only to the extent of "must not be required" — the concrete decision (pure retrieval+citation vs. optional local-LLM synthesis) is Deferred to epics/implementation.
@@ -447,9 +446,8 @@ Each change upstream was checked against every AD:
 - *The suite split (Story 33.1).* The `live_tree` and `postgres` markers split the tests; the `PostgresGraphStore`
   driver stays behind the port (AD-5), and its tests fail, never skip, without the server.
 
-No port, adapter, store or package boundary moves, and no scribe module imports `src/platform/`. **Content
-changed:** AD-3's rule and AD-9's rule (wording), the Naming row, the Stack row, `sources:` (the legacy spec
-re-pointed to `archive/docs/specs/claude-team-memory.md`) and this section. No AD added, removed or renumbered.
+No port, adapter, store or package boundary moves, and no scribe module imports `src/platform/`. No AD added,
+removed or renumbered.
 
 ## Currency reconciliation — 2026-11-28 (two-tier team memory)
 
@@ -507,19 +505,15 @@ boundary of scribe, so no decision moves.
 ## Currency reconciliation — 2026-12-06 (scribe's part of the move to BMAD v7)
 
 *Chain-currency cascade (PRD -> arch), Epic 44.* FR-57, FR-58 and FR-59 are registered and FR-16 is amended in place
-(the PRD's section of this date). No decision moves. The compile still rebuilds a derived read-model from named
-surfaces (AD-1): the planning surfaces change where they are read from, the v7 ticket tree in place of the v6 planning
-folders, and the read goes through the one store-path resolver and ticket-tree reader of `pyforge-core`, a package
-scribe already depends on, so no port, adapter or store is added and the `GraphStore` port does not move (AD-5). The
-resolver and the reader are local, so the compile and recall still make no network call (AD-6). Recall still returns
-a cited answer or "no grounded answer found" (AD-8), and a scope still filters by citation prefix. The estate catalog
-changes its sources and not its shape: it still derives and never decides. The team-memory test reads
-`.claude/memory/` and writes nothing. Re-pointing or archiving a record is a human-confirmed edit under git, outside
-Scribe's write path: capture stays the tool's only mutation path and stays append-only (AD-1), and the promotion
-boundary does not move (AD-2). The instruction files, the invariants card and the curated links touch no port,
-adapter, store or package boundary of scribe. Cross-station: the resolver is marshal's (Story 139.1), and the store
-conversion and the fold are steward's (Stories 164.3 and 164.4); neither is decided here.
-**Content changed:** this section and `updated:`. No AD added, removed or renumbered.
+(the PRD's section of this date). No decision moves. The resolver and the reader are local, so the compile and recall
+still make no network call (AD-6). Recall still returns a cited answer or "no grounded answer found" (AD-8), and a
+scope still filters by citation prefix. The estate catalog changes its sources and not its shape: it still derives and
+never decides. The team-memory test reads `.claude/memory/` and writes nothing. Re-pointing or archiving a record is a
+human-confirmed edit under git, outside Scribe's write path: capture stays the tool's only mutation path and stays
+append-only (AD-1), and the promotion boundary does not move (AD-2). The instruction files, the invariants card and
+the curated links touch no port, adapter, store or package boundary of scribe. Cross-station: the resolver is
+marshal's (Story 139.1), and the store conversion and the fold are steward's (Stories 164.3 and 164.4); neither is
+decided here. **Content changed:** this section and `updated:`. No AD added, removed or renumbered.
 
 ## Currency reconciliation — 2026-12-07 (the hand-edit rule is ruled)
 

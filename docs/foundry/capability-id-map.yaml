@@ -5907,7 +5907,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-68"
     cited_as: ["spec-pyforge-marshal CAP-68", "spec-pyforge-marshal:CAP-68", "pyforge-marshal:CAP-68", "spec-bmad-output-hygiene CAP-2"]
-    handle: "hollow `sprint-status.yaml` archival"
+    handle: "hollow `tickets.toml` archival"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-bmad-output-hygiene CAP-2"
   - id: "MARSHL-CAP-69"
@@ -6330,7 +6330,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-115"
     cited_as: ["spec-pyforge-marshal CAP-115", "spec-pyforge-marshal:CAP-115", "pyforge-marshal:CAP-115", "spec-genesis-installer-name-retirement CAP-1"]
-    handle: "One combined epics.md (Epic 1-12), no separate epics-genesis-installer.md"
+    handle: "One combined tickets.toml (Epic 1-12), no separate epics-genesis-installer.md"
     marker: "(shipped 2026-09-16)"
     provenance: "spec-genesis-installer-name-retirement CAP-1"
   - id: "MARSHL-CAP-116"

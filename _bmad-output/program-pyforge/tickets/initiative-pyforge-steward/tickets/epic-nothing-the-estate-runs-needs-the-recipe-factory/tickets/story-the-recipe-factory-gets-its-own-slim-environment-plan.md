@@ -27,10 +27,9 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/meta/test_refresh_wave_wiring.py'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_pixi_task_names_one_per_environment.py'
   - 'docs/foundry/sbom-gaps.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-nothing-the-estate-runs-needs-the-recipe-factory/tickets/story-the-recipe-factory-gets-its-own-slim-environment-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - .claude/skills/conda-forge-expert/SKILL.md
 warnings: []
@@ -61,7 +60,7 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 **Never:**
 - Never carry `conda-smithy`, `google-cloud-bigquery`, `appthreat-vulnerability-db`, `dagster`, `transformers`, `llama.cpp` or `wagtail` in `cfe`.
 - Never lower a pin or add a hold to make the solve pass.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -93,7 +92,7 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 - 2026-12-03, the independent review: it read `cfe` at about 2,041 MiB with `du -sm` (allocated blocks); `du -sb` reads 2,000,693,090 bytes (1.86 GiB) after the suites ran in it. Both are under the 2.5 GiB bound.
 - 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
 
-## Criteria from v6 epics.md (Story 159.2)
+## Criteria (Story 159.2)
 
 As a maintainer who builds and lints conda-forge recipes,
 I want one slim environment, composed by feature name, that carries the factory and its regression net,
@@ -108,6 +107,6 @@ So that a recipe task, the full CFE net and the recipe MCP server run without th
 **And** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; `pixi.toml`, `pixi.lock` and `environment.yaml` move in one change; `cfe` joins no solve-group in this Story
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-60` (FR-61), `STEWRD-REQ-61` (FR-62) and `STEWRD-REQ-63` (FR-64). Restored on the evidence of `archive-v6/epics.md` line 11531, the archived Story 159.2's `**FR/AD:**` field: spec-pyforge-steward CAP-188 (the environment and its tasks), spec-pyforge-steward CAP-190 (the pinning) and spec-pyforge-steward CAP-187 (
+The entry covers `STEWRD-REQ-60` (FR-61), `STEWRD-REQ-61` (FR-62) and `STEWRD-REQ-63` (FR-64).

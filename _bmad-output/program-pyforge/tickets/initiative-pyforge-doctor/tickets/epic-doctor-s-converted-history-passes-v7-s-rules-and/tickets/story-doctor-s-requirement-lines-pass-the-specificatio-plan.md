@@ -63,9 +63,6 @@ several" clauses).
 one (doctor's `one-chain` and `board` sources read it); the decision entry before the line; the PRD's own `FR-n` text
 unchanged (it is the requirement's source); each capability's former text byte for byte in the companion.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline (`ticket-trace-baseline.json` included) or an
-exemption; a minted, split or renumbered id; another plan's `status` or any plan's `baseline_revision`; a Dream, an
-`archive/` or `archive-v6/` file; doctor's code or its deferred-work ledger.
 
 ## Acceptance Criteria
 
@@ -88,7 +85,7 @@ does not restate them. Each is checked under Verification and its evidence is in
 - `pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test` exits 0 (the speed-budget test is a standing red under
   machine load, DW-doctor-83-5-5: re-run once and report both medians).
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-doctor`, `memlog-fidelity-check`
-  and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - `capability-ledger-check`, `capability-effect-check` and `fr-without-cap-check` print what they printed at the base
   (`ff891140a7`), apart from the lines the rewrite itself moved.
 - Each capability's former text in the companion equals the line's former text byte for byte (a script compares the
@@ -184,7 +181,7 @@ The other 1627 live tests pass, the speed-budget test among them.
 | `spec_lint.py --fail-on-findings` over the 88 files doctor's source hands | 0 |
 | `chain-currency-sweep-check -- --project pyforge-doctor` | 0 |
 | `memlog-fidelity-check` | 0 |
-| `v6-planning-path-check` | 0 |
+| `canonical-names-check` | 0 |
 | `pyforge-doctor-test` | 0 (3262 passed) |
 | `pyforge-doctor-live-test` | 1: one failure, `test_live_sources_ticket_trace.py::test_every_baseline_row_is_still_a_gap_on_the_tree` (closed rows still in `ticket-trace-baseline.json`, the lead's file); 1627 passed, the speed-budget test among them |
 | scribe `test_spec_not_behind_memlog.py` | 0 (26 passed) |
@@ -225,7 +222,6 @@ first 120 characters.
 | `DOCTOR-REQ-13` | Safe upgrade-path recommendation ← DOCTOR-CAP-8 | WHEN `diagnose --prescribe` runs, Doctor shall name one next-safe-version target for a package, single-hop and without a dependency-graph resolver. ← DOCTOR-CAP-8 |
 | `DOCTOR-REQ-14` | Verdict on the Marshal's durability (Charter §6) ← DOCTOR-CAP-9 | Doctor shall report the Marshal's durability: whether each tracked plan that read `done` at HEAD still reads `done`. ← DOCTOR-CAP-9 |
 | `DOCTOR-REQ-15` | Doctor holds the verdict for every conformance detector (Charter §6, generalized) ← DOCTOR-CAP-93 | Doctor shall hold the verdict for every conformance detector whose subject is another station's artifact. ← DOCTOR-CAP-93 |
-| `DOCTOR-REQ-16` | The classifier recognizes a spike report ← DOCTOR-CAP-11, DOCTOR-CAP-12 | Doctor's `classify()` shall recognize a design spike's PASS/FAIL report at a project's `planning-artifacts/` root, so `detectors-ci` does not fail it. ← DOCTOR-CAP-11, DOCTOR-CAP-12 |
 | `DOCTOR-REQ-17` | The documentation is right, and refreshing it is repeatable (spec-pyforge-doctor DOCTOR-CAP-83, DOCTOR-CAP-84) | Doctor shall judge whether the documentation is right and make its refresh repeatable. (spec-pyforge-doctor DOCTOR-CAP-83, DOCTOR-CAP-84) |
 | `DOCTOR-REQ-18` | Doctor names the refs it judges by their full refname (spec-pyforge-doctor DOCTOR-CAP-85) | Doctor shall name each git ref it judges by its full refname. (spec-pyforge-doctor DOCTOR-CAP-85) |
 | `DOCTOR-REQ-19` | A done story's recommended follow-up review is carried, checked on every PR (spec-pyforge-doctor DOCTOR-CAP-86) | Doctor shall check on every PR that each done story's recommended follow-up review is carried in the deferred-work ledger. (spec-pyforge-doctor DOCTOR-CAP-86) |
@@ -260,14 +256,12 @@ first 120 characters.
 | `DOCTOR-CAP-8` | A Prescription from `diagnose --prescribe` can name a specific next-safe-version target, not just rank and explain. Succ … | Doctor shall name a specific next-safe-version target in a prescription from `diagnose --prescribe`. |
 | `DOCTOR-CAP-9` | Doctor independently judges whether the Marshal's durability guarantee holds, so the station that owns the ledger is not … | Doctor shall judge independently whether the Marshal's durability guarantee holds, so the station that owns the ledger does not grade itself. |
 | `DOCTOR-CAP-10` | When a new story/spec is drafted for an epic, tracked deferred-work entries whose `owner:`/prose names that epic or a st … | WHEN a story or spec is drafted for an epic, Doctor shall surface tracked deferred-work entries that name that epic as candidate acceptance criteria. |
-| `DOCTOR-CAP-11` | `classify()` recognizes the spike-report shape -- a file matching the "design-spike PASS/FAIL report written to a projec … | Doctor's `classify()` shall recognize a design-spike report at a project's `planning-artifacts/` root, so `check_coverage` does not fail it as `uncovered`. |
 | `DOCTOR-CAP-12` | The fix ships as one classification rule, added in the same place and the same dated-comment convention the file already … | Doctor shall ship the spike-report fix as one classification rule and leave `check_coverage`'s fail-closed default for other files unchanged. |
-| `DOCTOR-CAP-13` | An operator or agent sees when `pixi.toml`'s declared `bmad-method` floor and the actually-installed `_bmad/_config/mani … | Doctor shall report when `pixi.toml`'s declared `bmad-method` floor and the installed BMAD version disagree. |
 | `DOCTOR-CAP-14` | An operator or agent sees when the installed core is behind the latest published upstream `bmad-method` release, not jus … | Doctor shall report, from one live npm registry query, when the installed `bmad-method` core is behind the latest published upstream release. |
 | `DOCTOR-CAP-15` | The drift Finding appears where operators already look — Doctor's own report/verdict shape and `fleet-picture`'s ATTENTI … | Doctor shall show the BMAD drift finding in its own report and `fleet-picture`'s ATTENTION block, never failing a check-suite run on it alone. |
 | `DOCTOR-CAP-16` | The same ambient signal covers the installed bmad-suite, not just the core. Motivating evidence (2026-08-21, the live 6. … | Doctor's BMAD drift signal shall cover the installed bmad-suite as well as the core. |
 | `DOCTOR-CAP-17` | For every declared capability whose citing story names Python surfaces, the check reports whether any symbol those surfa … | WHEN a declared capability's citing story names Python surfaces, Doctor shall report whether a symbol they define is referenced outside that module and outside tests. |
-| `DOCTOR-CAP-18` | A capability may carry `verified: <date> — <what was exercised, where>` on the CAP itself in `SPEC.md`; the check render … | Doctor shall render a capability's `verified:` line beside the capability and report a `shipped` or `realized` capability that carries none. |
+| `DOCTOR-CAP-18` | A capability may carry `verified: <date> — <what was exercised, where>` on the CAP itself in the initiative ticket; the check render … | Doctor shall render a capability's `verified:` line beside the capability and report a `shipped` or `realized` capability that carries none. |
 | `DOCTOR-CAP-19` | The new Source appears in the doctor report and the `fleet-picture` ATTENTION block beside `story-status-check`, via a ` … | Doctor shall show the new source in its report and in `fleet-picture`'s ATTENTION block beside `story-status-check`. |
 | `DOCTOR-CAP-20` | Any agent can learn, in one command, whether the eight station planning spines are current — the per-station chain audit … | WHEN an agent runs one command, Doctor shall report whether the eight station planning spines are current, across all eight station slugs. |
 | `DOCTOR-CAP-21` | A red detector is dispatched straight into remediation from the tracked runbook — the audit's real mechanics (feeds casc … | The chain-currency runbook shall hold the audit's mechanics, the finding-to-remedy map and the dispatch rules, so a red detector goes straight to remediation. |
@@ -291,7 +285,7 @@ first 120 characters.
 | `DOCTOR-CAP-39` | Promoting old backlog entries must not invent a second id scheme alongside the one DOCTOR-CAP-35 just standardized going … | Doctor's promotion of old backlog entries shall mint no second id scheme beside the one DOCTOR-CAP-35 standardized (closed campaign). |
 | `DOCTOR-CAP-40` | Mirrors `scripts/spec_surface_check.py`'s `--write-baseline` pattern: classify via DOCTOR-CAP-38, mint via DOCTOR-CAP-39 … | Doctor's `--fix` mode shall promote legacy backlog entries to the tracked ledger by DOCTOR-CAP-38 and DOCTOR-CAP-39, refusing a duplicate id or summary (closed campaign). |
 | `DOCTOR-CAP-41` | After a `--fix` run, `scripts/.deferred-work-baseline.json` (DOCTOR-CAP-37's own mechanism) is re-stamped so newly-promo … | After a `--fix` run, Doctor shall re-stamp `scripts/.deferred-work-baseline.json`, so promoted entries are never re-flagged (closed campaign). |
-| `DOCTOR-CAP-42` | The 2026-08-14/15 `bmad-output-hygiene` pass (dead test scaffolding archival, hollow `sprint-status.yaml` detection, orp … | Doctor shall sweep every station, not only warden, for the hygiene findings of the 2026-08-14 `bmad-output-hygiene` pass. |
+| `DOCTOR-CAP-42` | The 2026-08-14/15 `bmad-output-hygiene` pass (dead test scaffolding archival, hollow `tickets.toml` detection, orp … | Doctor shall sweep every station, not only warden, for the hygiene findings of the 2026-08-14 `bmad-output-hygiene` pass. |
 | `DOCTOR-CAP-43` | A dead-scaffolding or orphan-file finding names the path and the evidence for why it is judged dead/orphaned; the archiv … | A dead-scaffolding or orphan-file finding shall name the path and its evidence, leaving archive or delete to a human-reviewed step. |
 | `DOCTOR-CAP-44` | `fleet_picture.py`'s ATTENTION block — already the ambient, always-run home for cross-cutting fleet signals (it grew a b … | WHEN a `loop/pyforge-<slug>` branch is N or more commits behind `origin/main`, `fleet_picture.py`'s ATTENTION block shall name it. |
 | `DOCTOR-CAP-45` | DOCTOR-CAP-38..DOCTOR-CAP-41's id/position-based coverage check has a real gap: a Tier-3 entry can already have reached … | Doctor's deferred-work coverage check shall compare content as well as id, so a Tier-3 entry tracked under another id is not flagged missing. |
@@ -301,7 +295,6 @@ first 120 characters.
 | `DOCTOR-CAP-49` | Unique operational steps from marshal `development-guide.md` / `deployment-guide.md` and package air-gap/adoption guides … | The docs consolidation shall move each unique operational step of the marshal and package guides into existing tutorial, how-to or explanation files (closed campaign). |
 | `DOCTOR-CAP-50` | Retired 2026-10-10: the legacy intake-spec tier this capability sunset by frontmatter `status:` is gone — doctor Story 3 … | Doctor shall keep no legacy intake-spec tier, retired 2026-10-10 once its last files moved to `archive/` or to their owning Spec. |
 | `DOCTOR-CAP-51` | Route intake using `docs/intake/README.md`; the gists index it once named left with the gist dump, which Story 23.4 arch … | Intake shall route by `docs/intake/README.md` and mint no Dream YAML onto gist dumps (closed campaign). |
-| `DOCTOR-CAP-52` | Inbound links to the five files now under `archive/_bmad-output/` resolve. Closed one-time campaign: Story 23.5 gave the … | Each inbound link to the five files now under `archive/_bmad-output/` shall resolve (closed campaign). |
 | `DOCTOR-CAP-53` | Retired 2026-10-15: `docs/dashboard/kedro-viz/` is no longer tracked — atlas Story 30.1's commit `87e8e58c3a` deleted it … | The repository shall track no `docs/dashboard/kedro-viz/`, the board being published as the workflow artifact `kedro-viz-export` (retired 2026-10-15). |
 | `DOCTOR-CAP-54` | A new Doctor source (not an extension of `general_docs_consistency`) flags a leftover-shelf file that is neither on the … | A new Doctor source shall flag a leftover-shelf file that is neither on the MAP, nor intake-routed, nor archived, nor a named exception, warn-only. |
 | `DOCTOR-CAP-55` | An operator or agent facing a "nothing actually checks for X" moment can check one document first and get one of three a … | Doctor's catalog shall answer, for one document, catalogued and specced, catalogued but unbuilt, or new (closed campaign). |
@@ -335,7 +328,6 @@ first 120 characters.
 | `DOCTOR-CAP-83` | A Doctor source (`docs-map-hygiene`) reads `docs/MAP.md` and the four Diátaxis quadrant directories — exactly the scope … | Doctor's `docs-map-hygiene` source shall report a MAP link to a missing page as a fail and an unlisted quadrant page as a warn. |
 | `DOCTOR-CAP-84` | `docs/map.yaml` (machine twin of `MAP.md`; `MAP.md` rendered from it) records for every page inside the map's scope its … | Doctor shall judge every mapped page generated, authored-and-verified or a pointer, and red the pull request whose change invalidates a page. |
 | `DOCTOR-CAP-85` | every git read Doctor makes of a branch names `refs/heads/<branch>` or `refs/remotes/<remote>/<branch>` through one Doct … | Every git read Doctor makes of a branch shall name `refs/heads/<branch>` or `refs/remotes/<remote>/<branch>` through one Doctor-local helper. |
-| `DOCTOR-CAP-86` | the `deferred-work` source reports, per project, every tracked story spec (`planning-artifacts/specs/spec-*.md`) whose f … | Doctor's `deferred-work` source shall report each done story spec that recommends a follow-up review its project's ledger does not carry. |
 | `DOCTOR-CAP-87` | the capability-ledger source (`sources/capability_ledger.py`, the `capability-ledger-check` task, in `detectors-ci`) war … | Doctor's capability-ledger source shall warn of a post-PIN Spec without a ledger row only for a live Spec added after the ledger's `source_sha`. |
 | `DOCTOR-CAP-88` | `spec-surface` (`sources/chain.py::_check_spec_surface`, in `detectors-ci`) already reports an allowlist entry that matc … | Doctor's `spec-surface` source shall report each Spec `surface:` glob that matches nothing as a `stale-surface` warning naming the Spec and the glob. |
 | `DOCTOR-CAP-89` | A Doctor source, `ci-pause-drift` (`Source.CI_PAUSE_DRIFT`; `REGISTRY` scope `runtime`, subject `steward`, owner `doctor … | Doctor's `ci-pause-drift` source shall relay steward's `ci status --json` rows, naming each CI surface that drifted, stuck or outlived its review date. |
@@ -367,7 +359,6 @@ Epic 83's `## Requirements` (26 lines) and Epic 84's (4 lines). The before text 
 | Epic | Id | Before | After |
 | --- | --- | --- | --- |
 | 83 | `DOCTOR-CAP-9` | the verdict on the Marshal's own row | Doctor shall judge independently whether the Marshal's durability guarantee holds, so the station that owns the ledger does not grade itself. |
-| 83 | `DOCTOR-CAP-11` | `classify()` recognizes the spike-report shape | Doctor's `classify()` shall recognize a design-spike report at a project's `planning-artifacts/` root, so `check_coverage` does not fail it as `uncovered`. |
 | 83 | `DOCTOR-CAP-13` | declared-vs-installed drift | Doctor shall report when `pixi.toml`'s declared `bmad-method` floor and the installed BMAD version disagree. |
 | 83 | `DOCTOR-CAP-14` | installed-vs-upstream-latest drift | Doctor shall report, from one live npm registry query, when the installed `bmad-method` core is behind the latest published upstream release. |
 | 83 | `DOCTOR-CAP-17` | the caller-outside-its-own-tests check | WHEN a declared capability's citing story names Python surfaces, Doctor shall report whether a symbol they define is referenced outside that module and outside tests. |

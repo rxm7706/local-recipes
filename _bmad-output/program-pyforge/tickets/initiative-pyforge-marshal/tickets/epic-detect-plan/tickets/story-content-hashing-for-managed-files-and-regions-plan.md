@@ -8,8 +8,7 @@ review_loop_iteration: 0
 followup_review_recommended: false
 baseline_revision: '8a2fcdb7971c2b48be886f3c92e2d40405205e99'
 final_revision: '1d078897800b6d6346363148b17d290997cd1f84'
-context:
-  - '{project-root}/_bmad-output/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+context: []
 warnings: ['oversized']
 ---
 
@@ -385,7 +384,7 @@ P-07 meta-test's only real-code coverage today is `seed/apply/__init__.py` (empt
 exercise a genuine violation until `apply/` gains real modules, by design (a forward-declared guard
 ahead of the code it will police).
 
-## Criteria from v6 epics.md (Story 9.3)
+## Criteria (Story 9.3)
 
 As the update path,
 I want a precise signal that a tool-owned artifact was hand-edited,

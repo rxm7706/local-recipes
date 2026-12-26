@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-contracts-and-the-document/tickets/story-station-api-contract-and-the-api-v1-collision-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-in-effect/tickets/story-the-webhook-routes-move-onto-the-station-api-sea-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md
@@ -104,7 +103,7 @@ Type / Effort / Deps: fix / S / —.
 
 - **Shipped behaviour:** `spec-pyforge-unifying-strategy` UNIFY-CAP-10, "Failure is contained": a failing dependency degrades
   its caller instead of cascading. An optional station whose package is absent takes the whole host down today. The
-  seam is STEWRD-CAP-6's versioned station API (Story 43.2). This story mints no CAP and changes no `SPEC.md` text.
+  seam is STEWRD-CAP-6's versioned station API (Story 43.2). This story mints no CAP and changes no the initiative ticket text.
 - **pap:AD-2** (the host never imports `pyforge.*`): the helper takes module names as strings. The import-linter
   contract (`src/platform/pyproject.toml` `[tool.importlinter]`) reads import statements, so a string is outside its
   scope, as Story 19.1's load already is.
@@ -170,7 +169,7 @@ Type / Effort / Deps: fix / S / —.
 - Never answer 200 from a herald route when herald is absent.
 - Never change the unknown-station 404 body.
 - Never catch a bare `ImportError` or `Exception` around the load.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -202,7 +201,7 @@ Type / Effort / Deps: fix / S / —.
   conflict above). Had it landed, the image and `platform-dev` would carry herald and this story's skip would not fire
   there. It still guards every env or image that lacks herald.
 - Spec: the `spec-pyforge-unifying-strategy` and `spec-pyforge-steward` memlogs record the ruling, the evidence and the
-  mint. `SPEC.md` is untouched and no CAP is minted.
+  mint. the initiative ticket is untouched and no CAP is minted.
 - Surface: Epic 87's `[epic_surfaces]` entry holds `src/platform/config/**`, `src/platform/tests/**` and herald's
   `deferred-work-ledger.md`.
 
@@ -257,7 +256,7 @@ Surface memlogs (paths named):
 - `spec-pyforge-unifying-strategy`: `src/platform/config/optional_components.py`, `src/platform/config/station_api.py`, `src/platform/config/asgi.py`, `src/platform/tests/test_host_boots_without_herald.py`
 - `spec-pyforge-steward`: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md`
 
-## Criteria from v6 epics.md (Story 87.1)
+## Criteria (Story 87.1)
 
 As the operator running the platform host from an env that does not carry `pyforge-herald` (the image, `platform-dev`),
 I want the host to start without herald's routes and say why,
@@ -266,7 +265,6 @@ So that an optional station's absence no longer stops the whole host at import.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** `spec-pyforge-unifying-strategy` UNIFY-CAP-10 (failure is contained) over Story 43.2's station API seam (STEWRD-CAP-6); pap:AD-2 • heals herald Story 19.1 (`DW-herald-19-1`) • Dream 2026-10-10 (herald absent)
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/platform/config/station_api.py` (`_register_herald_v1` `:113`-`:123`, `_build_station_app` `:126`-`:139`, the import-time seed `:166`-`:168`), `src/platform/config/asgi.py` (the station-API 404 branch `:134`-`:145`), `src/platform/config/optional_components.py` (new; the one helper both Epic 87 stories use), `src/platform/tests/test_host_boots_without_herald.py` (new), herald's `deferred-work-ledger.md` (the `DW-herald-19-1` row's closure only).
-**Spec:** `planning-artifacts/specs/spec-87-1-the-platform-host-boots-without-herald-and-says-why.md`
 **Given** `2d90c634f3`, where `config.station_api` registers herald v1 at import (`:168`) and `_register_herald_v1` calls `importlib.import_module("pyforge.herald.station_api")` with no guard (`:122`), so `import config.asgi` stops with `ModuleNotFoundError: No module named 'pyforge.herald'` in every env without `pyforge-herald` (reproduced in `platform-dev`)
 **When** the host imports in an env where `pyforge.herald` is not installed
 **Then** `import config.asgi` succeeds, and herald v1 is not registered (`iter_station_apps()` lists no herald entry). One WARNING record names herald, the missing module and the remedy. `GET /stations/herald/api/v1/health`, `GET …/openapi.json` and `POST …/webhooks/on-ship` each return 404 with a JSON `detail` that says herald is not installed on this host. An unknown station keeps its exact `{"detail": "Not Found"}` body, and warden v1's health still returns 200.

@@ -8,11 +8,10 @@ story: 167-1-a-capability-minted-after-the-fold-gets-its-id-map-row
 spec: spec-pyforge-steward
 difficulty: 'medium'
 flag-exempt: planning-ledger-only   # a mode of the fold script that writes the capability id map, a planning ledger, and nothing else; no runtime path a flag could switch (roster list)
-surface: ["scripts/bmad_v7_fold.py", "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py", "docs/foundry/capability-id-map.yaml", "docs/foundry/capability-ledger.yaml", "docs/how-to/one-chain-station-ops.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/epic-the-fold-script-writes-a-new-capability-s-id-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/story-a-capability-minted-after-the-fold-gets-its-id-map-row-plan.md", "docs/governance/bmad-v7-conversion-judgments.toml", "docs/reference/roadmap.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
+surface: ["docs/foundry/capability-id-map.yaml", "docs/foundry/capability-ledger.yaml", "docs/how-to/one-chain-station-ops.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/capabilities-pyforge-steward/capabilities-pyforge-steward.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/epic-the-fold-script-writes-a-new-capability-s-id-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/tickets.toml", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-fold-script-writes-a-new-capability-s-id-map/tickets/story-a-capability-minted-after-the-fold-gets-its-id-map-row-plan.md", "docs/reference/roadmap.md", "scripts/.spec-surface-baseline.json", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md"]
 context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - scripts/bmad_v7_fold.py
   - docs/foundry/capability-id-map.yaml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cutover_ledger_check.py
@@ -24,15 +23,13 @@ warnings: []
 
 ## Intent
 
-**Problem:** `docs/foundry/capability-id-map.yaml` has one row per capability, and its one writer is `write_map` in
-`scripts/bmad_v7_fold.py`, which `run()` calls after folding a Spec folder still present under an initiative (and
-`scripts/bmad_v7_fold_guild.py` after the guild fold). Every station's Specs are folded, so a run says "nothing to
-fold"; `--repair` rewrites citations and markers, never rows; `pyforge steward cutover plan` writes the capability
-ledger, never the map. A capability minted after the fold therefore has no row, steward's `cutover plan --check`
-reports it `unmapped-capability`, and the session hook refuses a hand edit of the map, naming the fold script as its
-writer. Doctor's two capabilities minted after the fold needed this writer for their rows: chain-completeness reading
-an initiative's `Parked:` and `Dropped:` lines (DOCTOR-CAP-108), and the exemption of verbatim folded Dream text from
-status-body-consistency (DOCTOR-CAP-109). Their Stories merged into this branch and the writer has run for both (Result).
+Every station's Specs are folded, so a run says "nothing to fold"; `--repair` rewrites citations and markers, never
+rows; `pyforge steward cutover plan` writes the capability ledger, never the map. A capability minted after the fold
+therefore has no row, steward's `cutover plan --check` reports it `unmapped-capability`, and the session hook refuses
+a hand edit of the map, naming the fold script as its writer. Doctor's two capabilities minted after the fold needed
+this writer for their rows: chain-completeness reading an initiative's `Parked:` and `Dropped:` lines
+(DOCTOR-CAP-108), and the exemption of verbatim folded Dream text from status-body-consistency (DOCTOR-CAP-109). Their
+Stories merged into this branch and the writer has run for both (Result).
 
 **Approach:** operator ruling 2026-12-19 (ej), 'Build a row writer (Recommended)', on the steward Dream's entry of that
 day. A new mode of the fold script, `--append-row <PREFIX>-CAP-<n>` (repeatable), reads each id's capability line,
@@ -68,9 +65,6 @@ STEWRD-CAP-195 (every capability keeps an id that resolves through the fold).
 
 ## Acceptance Criteria
 
-1. `python scripts/bmad_v7_fold.py --root . --append-row <PREFIX>-CAP-<n>` appends one row for a capability line of
-   the prefix's initiative ticket that has no row, after the last row of its prefix, in the fold's row form; every
-   other byte of the map is unchanged.
 2. Each refusal (an id with a row, an id with no line, an id of another form, a prefix the table lacks) exits 1 with
    the reason on stderr, and the map is byte-identical to before.
 3. STEWRD-CAP-201's row in the tracked map is the one the mode writes.
@@ -84,7 +78,6 @@ STEWRD-CAP-195 (every capability keeps an id that resolves through the fold).
 ## Verification
 
 **Commands:**
-- `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py -q` -- expected: exit 0
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` -- expected: exit 0
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` -- expected: exit 0
 - `pixi run --frozen -e pyforge-steward pyforge steward cutover plan --check` -- expected: exit 0
@@ -105,18 +98,10 @@ Built 2026-12-19 on branch `id-map-row-writer-2026-12-19` (cut from `origin/main
 built, because an explicit id keeps a typo'd line from minting a row silently and lets each refusal name the id it
 judged. `--append-row` with `--check`, `--repair` or `--station` is a usage error (exit 2).
 
-**Test first.** Ten new cases in `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py`, committed
-alone in `057a299d02` and run against the unchanged script:
-`pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py -q -k "append_row or appended_row or one_refused_id"`
-exited 1, `10 failed, 74 deselected`: in every case the script exited 2 on `unrecognized arguments: --append-row`,
-where a case wants 0 (a row written), 1 (a refusal) or 2 with `--append-row: not allowed with` (a usage error). After `e22f0eb7ea` the same command exited 0, `10 passed`; the two fold test files
-whole exit 0, `105 passed`. The fold judgments' `line` numbers in `docs/governance/bmad-v7-conversion-judgments.toml`
-moved with the script (the judgments test holds them).
+After `e22f0eb7ea` the same command exited 0, `10 passed`; the two fold test files whole exit 0, `105 passed`.
 
-**STEWRD-CAP-201's own row** (`e779705987`): `pixi run --frozen -e pyforge-steward python scripts/bmad_v7_fold.py
---root . --append-row STEWRD-CAP-201` exited 0; `git diff` of the map shows the one nine-line row after
-STEWRD-CAP-200 and nothing else. A rerun exited 1, `refused: STEWRD-CAP-201 already has a row in
-docs/foundry/capability-id-map.yaml`, the map byte-identical.
+A rerun exited 1, `refused: STEWRD-CAP-201 already has a row in docs/foundry/capability-id-map.yaml`, the map
+byte-identical.
 
 **Ledger** (`524b7d3246`): `pyforge steward cutover plan --append` exited 0, `1 added` (`defaulted-row
 STEWRD-CAP-201`); its mode set to `B-only` with a note, like STEWRD-CAP-195 (the lead's reading), and its `state` and

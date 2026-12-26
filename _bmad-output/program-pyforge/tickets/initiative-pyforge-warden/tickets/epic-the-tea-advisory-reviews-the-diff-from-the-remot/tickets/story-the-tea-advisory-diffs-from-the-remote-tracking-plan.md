@@ -74,18 +74,17 @@ Ledger status at mint: `backlog`.
 
 ## Spec Change Log
 
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 13.1 Surface line now names `engines.py` (`_TEA_DEFAULT_BASE_REF`), where Story 11.3 moved the constant from `tea_advisory.py`, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R5, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 13.1 Surface line now names `engines.py` (`_TEA_DEFAULT_BASE_REF`), where Story 11.3 moved the constant from `tea_advisory.py`, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R5, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-23 • pyforge-steward:STEWRD-CAP-158 (the pixi task's half)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py` (`_TEA_DEFAULT_BASE_REF`, in `run_tea_test_review_engine`'s argv), `src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py`. (amended 2026-11-01 in place: Story 11.3 moved the constant to `engines.py` as `_TEA_DEFAULT_BASE_REF` (`87cd4ecb5a` added it, `04d05c5d9f` removed it from `tea_advisory.py`); the line was minted naming `tea_advisory.py` (`_DEFAULT_BASE_REF`), EGM audit WAR-D-C3, WAR-D-R5)
-**Spec:** `planning-artifacts/specs/spec-13-1-the-tea-advisory-diffs-from-the-remote-tracking-ref.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** the default runner about to shell out to `tea-test-review`
 **When** it builds the command line
 **Then** it passes `--base refs/remotes/origin/main`, so TEA's `<base>...HEAD` diff reads the remote past a local branch or tag named `origin/main`
 **And** the fail-open (binary absent or erroring) and fail-closed (roster lacks `tea`) paths are unchanged, and `pixi run --frozen -e pyforge-warden pyforge-warden-test` is green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-50` (FR-50). Restored: `WARDEN-REQ-50` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: the PRD's FR-50 (`prd-pyforge-warden-2026-07-14.md` line 1369) says it shipped by Epic 13 (Stories 13.1–13.2).
+The entry covers `WARDEN-REQ-50` (FR-50).

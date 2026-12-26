@@ -54,7 +54,7 @@ Merge: PR #700 admin-merged at `84d6fb3ad3174a76cab0c27fbad270b643f48add` (featu
 Verification:
 - `pixi run -e pyforge-steward pyforge-steward-test` → 884 passed, 1 skipped
 
-## Criteria from v6 epics.md (Story 17.2)
+## Criteria (Story 17.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-17.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-48
 **Given** a passing `init` **Then** `setup` clones + pixi-installs + wires hooks and
@@ -65,4 +65,4 @@ container, zero improvised steps.
 
 # Chain: `spec-pyforge-unifying-strategy` (Epics 18–30)
 
-Headless/express 2026-08-24. Steward ledger already occupies Epics 1–17; this chain **appends**. Cite **parent AD-n** (python-agent-platform) vs **canopy AD-n** (unifying-strategy spine). Packaging FRs are **blocked on the operator** (canopy:AD-16) — not sized as recipe stories. Phase 5 (`bmad-correct-course` × 8, Marshal retires `spec-factory-console`) is **not** an epic. Open question `lane1-serves-dw-h3` stayed out of stories and was **answered no** 2026-08-25.
+Headless/express 2026-08-24. Steward ledger already occupies Epics 1–17; this chain **appends**. Cite **parent AD-n** (python-agent-platform) vs **canopy AD-n** (unifying-strategy spine). Packaging FRs are **blocked on the operator** (canopy:AD-16) — not sized as recipe stories. Open question `lane1-serves-dw-h3` stayed out of stories and was **answered no** 2026-08-25.

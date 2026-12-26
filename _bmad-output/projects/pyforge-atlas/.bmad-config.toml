@@ -8,7 +8,7 @@ status = "active"
 [tea]
 # Story 31.1 (spec-bmad-suite-lifecycle CAP-4, AD-9 "one path pinned"):
 # test-architecture.md's canonical writer for this station. TEA's
-# bmad-testarch-test-design ran for real (system-level) 2026-09-07 and its
+# bmad-tea-test-design ran for real (system-level) 2026-09-07 and its
 # equivalence against the generator's Story Coverage Matrix narrowed --
 # TEA's risk-tiered template names 0 of 91 story ids verbatim (it maps
 # risks to epics/gates instead, not an exhaustive per-story matrix).

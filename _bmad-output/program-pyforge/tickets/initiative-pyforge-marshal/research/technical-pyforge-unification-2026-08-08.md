@@ -192,12 +192,6 @@ its own evidence.
 Layered accounting, from the survey of `pixi.toml` + `docs/specs/
 bmad-loop-adoption.md` + the 07-31 upstream verification:
 
-- **Upstream consumed as-is:** `bmad-method >=6.10.0,<7` (conda-forge,
-  51 skills installed; v6 current, no v7; roadmap names *Dev Loop
-  Automation* — the standing convergence watch), plus the module set (BMB
-  2.1.0, TEA 1.19.1, CIS 0.2.1, manticore, labs/utility/wds/template),
-  every one consumed as a conda package, several via this repo's own
-  staged-recipes PRs (#33123/#33124/#33126/#33127/#33129/#33292/#33513).
 - **Upstream, self-packaged:** `bmad-loop = ">=0.9.0"` is now a plain conda
   dep built from `recipes/bmad-loop/recipe.yaml` — the spec-era git pin
   (`v0.8.1`, `tui` extra) is history. **16 `recipes/bmad-*` directories**:
@@ -205,13 +199,7 @@ bmad-loop-adoption.md` + the 07-31 upstream verification:
   moat (07-31 market finding: no competitor has a package-manager-native
   story) and a standing maintenance duty (every upstream release needs a
   recipe bump — Mason/CFE work, on the tiered-packaging path).
-- **This repo's own extensions — the real fork surface:** the multi-project
-  machinery (`scripts/bmad-switch`, the six-layer config merge, the custom
-  layers in `_bmad/scripts/resolve_config.py`) is *repo-custom code layered
-  onto installer-regenerated files* — and the risk already materialized
-  once: the 6.10 installer **dropped the custom multi-project layers**
-  during W1 and they were restored by hand (`bmad-loop-adoption.md`).
-  Second instance of the same class: Marshal's vendored 115-line
+- Second instance of the same class: Marshal's vendored 115-line
   `_POLICY_TEMPLATE` reproducing bmad-loop's policy schema (rot-on-bump —
   marshal technical doc § 3.2). Third: `bmad-dashboard 1.2.2.dev0` +
   `mybmad-dashboard` consumed as locally-built mirrors of an *unmerged*

@@ -40,7 +40,6 @@ declared_low_risk: false
 - Do not write `title:` or `sidebar:` frontmatter into any page. Five `map.yaml` pages are `kind: generated` by doctor- and steward-owned scripts, and docs-currency compares their regeneration byte for byte.
 - Do not edit `docs/map.yaml`, its schema, or anything under `src/shared/packages/pyforge-doctor/` (Kinship: doctor 30.2).
 - Do not include `docs/{dreams,specs,governance,intake,foundry,dashboard}/` in the content collection.
-- Do not run a live `pixi add` (the pre-shell hook refuses it), `scripts/bmad-switch`, or a bare `--write-baseline`.
 - Do not touch `.github/workflows/` (Story 27.2).
 
 ## I/O & Edge-Case Matrix
@@ -64,7 +63,6 @@ Architecture: AD-21 (content read in place; built outputs gitignored, beside AD-
 Ledger key: `27-1-the-docs-shelf-builds-as-a-starlight-site-in-place`.
 Ledger status at mint: `backlog`.
 Deps: none. Stories 27.2 and 27.3 depend on this one.
-Minted 2026-09-27 from `epics.md` so `marshal factory dispatch` can resolve this spec.
 
 ## Epic excerpt
 
@@ -127,9 +125,9 @@ Review: Self-review (build draft fix, production `draft: false` on loader entrie
 - verdicts: 2 findings — high 0, medium 0, low 1, false 0, maybe-false 1
 - findings:
   - `[low]` `[patch]` Starlight i18n collection empty warning at build — harmless; optional follow-up adds `src/content/i18n` JSON in a later story.
-  - `[maybe-false]` `[defer]` Hand-edited `../../../initiative-pyforge-herald.md` surface lines — memlog decision recorded; operator should re-derive with bmad-spec when convenient — `location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`
+  - `[maybe-false]` `[defer]` Hand-edited `../../../initiative-pyforge-herald.md` surface lines — memlog decision recorded; operator should re-derive with bmad-agent-po when convenient — `location: _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md`
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As an operator who wants to read the docs shelf outside the repo,
 I want `docs/` to build as a BMAD-METHOD-shaped Astro + Starlight site without moving or editing a page,
@@ -143,6 +141,6 @@ So that upstream's docs tooling applies here and the shelf is readable somewhere
 **And** `git diff --stat origin/main -- docs/` lists only `docs/index.md` and `docs/404.md` as added; `pixi project export conda-environment -e build` leaves `environment.yaml` byte-identical; `test_docs_site.py` passes in `pyforge-herald-test`
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-REQ-29` (FR-8.1). Restored on the evidence of `archive-v6/epics.md` line 1022, the archived Story's `**FR/AD:**` field, which reads: spec-pyforge-herald CAP-52 (FR-8.1; D3, D4, D6); AD-21, AD-4
+The entry covers `HERALD-REQ-29` (FR-8.1).

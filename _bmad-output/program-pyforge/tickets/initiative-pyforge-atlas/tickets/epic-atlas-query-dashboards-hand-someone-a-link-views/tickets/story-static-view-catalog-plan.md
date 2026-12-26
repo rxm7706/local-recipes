@@ -110,7 +110,7 @@ one of the 5 parameter-requiring CLIs.
   - `[low]` `[patch]` `registry.py` misattributed `behind-upstream`'s dropped `_priority` column to mimicking the CLI's `main()`, when it's actually `render_rows`'s own column-whitelist projection. Fixed the comment.
   - `[low]` `[patch]` `load_cli_module` raised a raw, unclear error when the resolved script path didn't exist. Added an explicit `path.is_file()` check raising the existing clear `ImportError` message.
   - `[low]` `[patch]` `View` was `frozen=True` but its `query_kwargs` field was a plain mutable `dict`, undermining immutability/hashability. Wrapped it in `MappingProxyType` via `__post_init__`.
-  - Rejected as noise/out-of-scope for this diff (not re-listed individually): defensive guards for CLI return shapes already verified-impossible for the 6 in-scope CLIs (empty-tuple/`None`/non-dict rows); the `sys.modules`/`sys.path` global-mutation collision risk (mirrors pre-existing, spec-directed precedent, no concurrent callers exist yet); the epic-level `SPEC.md`'s "DuckDB" wording for `cf_atlas.db` (a different, already-`status: ready` artifact outside this diff, and this story's own Design Notes already correct the record for its own purposes); the new module coexisting with the existing Vizro `dashboard/` staleness page (explicitly mandated by the Epic 14 Spec's own Non-goals); bokeh's transitive dependency footprint (inherent to the epic-mandated rendering primitive); and two tests reaching into real ambient CLI source for signature/column-parity contract checks (correct test design, not a hermeticity bug).
+  - Rejected as noise/out-of-scope for this diff (not re-listed individually): defensive guards for CLI return shapes already verified-impossible for the 6 in-scope CLIs (empty-tuple/`None`/non-dict rows); the `sys.modules`/`sys.path` global-mutation collision risk (mirrors pre-existing, spec-directed precedent, no concurrent callers exist yet); the epic-level the initiative ticket's "DuckDB" wording for `cf_atlas.db` (a different, already-`status: ready` artifact outside this diff, and this story's own Design Notes already correct the record for its own purposes); the new module coexisting with the existing Vizro `dashboard/` staleness page (explicitly mandated by the Epic 14 Spec's own Non-goals); bokeh's transitive dependency footprint (inherent to the epic-mandated rendering primitive); and two tests reaching into real ambient CLI source for signature/column-parity contract checks (correct test design, not a hermeticity bug).
 
  (all 11 skill CLIs do
 `sqlite3.connect(DB_PATH)`; the F1 gate's own docstring calls it "the legacy hand-rolled
@@ -167,7 +167,7 @@ interactive layer, Story 14.3).
 
 **Residual risks:** none blocking. Noted-but-rejected: the `sys.modules`/`sys.path` global-mutation pattern (inherited from an existing repo precedent, no concurrent callers today — worth revisiting if Story 14.3's WebSocket layer adds concurrent view loads); the epic-level `spec-atlas-query-dashboards/SPEC.md` still narratively calls `cf_atlas.db` "DuckDB" even though it's SQLite — this story's own Design Notes correct the record for implementation purposes, but the epic Spec artifact itself is unchanged (out of this diff's scope).
 
-## Criteria from v6 epics.md (Story 13.1)
+## Criteria (Story 13.1)
 
 **Effort:** M • **Deps:** — • **Status:** done
 **Given** the live `cf_atlas.db` **When** a curated catalog view mirroring one of the 11

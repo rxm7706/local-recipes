@@ -49,4 +49,3 @@ Minted 2026-09-28 (later) from marshal 64.1's landing, operator direction.
 
 ## Notes
 
-- Converted from v6 `## Epic 68` (ledger key `epic-68`: done).

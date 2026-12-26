@@ -80,9 +80,22 @@ _Market maturity:_ packaging = mature-and-modernizing; orchestration = consolida
 
 ### Market Structure and Segmentation
 
-**Packaging**: community core (conda-forge: 24-member elected core team; QuantCo maintaining 1,000+ feedstocks and driving the regulatory workstream) + two commercial poles — Anaconda Inc. (distribution CDN + paid licensing >200-employee orgs; pivoting to AI platform via Outerbounds (Apr 2026) and Kilo Code (Jul 15, 2026) acquisitions) and prefix.dev (pixi/rattler-build/parselmouth OSS + channel hosting GA Apr 2026). _Sources: https://conda-forge.org/community/governance/ ; https://tech.quantco.com/blog/conda-regulation-support/ ; https://www.anaconda.com/blog/anaconda-acquires-kilo-code ; https://prefix.dev/_
-**Orchestration**: consolidation wave — **Prefect acquired Dagster Labs (announced 2026-07-13**; combined company under the Prefect name from Aug 2026; Dagster founder departs to advisor role; public commitments: Dagster keeps its name, Apache-2.0 license, and roadmap); Fivetran+Tobiko+dbt Labs merged (2025); Astronomer took a ~48% down-round ($775M, May 2025). Foundation-governed components (Kedro → LF AI & Data **Graduate** since Dec 2024; DuckDB → DuckDB Foundation, no VC; Hamilton → ASF) are the stability pole. _Sources: https://www.prefect.io/prefect-acquires-dagster ; https://dagster.io/blog/prefect-is-acquiring-dagster ; https://lfaidata.foundation/projects/kedro/ ; https://www.astronomer.io/press-releases/astronomer-secures-93-million-series-d-funding/_
-**Supply-chain security**: PE consolidation of legacy SCA (Black Duck sold by Synopsys for $2.1B, Oct 2024; Snyk IPO stalled, exploring buyout — MEDIUM) vs mega-funded "safe source"/AI-code challengers (Chainguard, Socket, Endor); the free-feed commons (OSV, GHSA, KEV, EPSS, Vulnrichment) sits underneath all of them. _Sources: https://www.franciscopartners.com/media/clearlake-and-francisco-partners-complete-acquisition-of-black-duck-software-formerly-known-as-synopsys-software-integrity-group ; https://www.theinformation.com/articles/cybersecurity-startup-snyk-considers-buyout-interest-ipo-plans-stall_
+**Packaging**: community core (conda-forge: 24-member elected core team; QuantCo maintaining 1,000+ feedstocks and
+driving the regulatory workstream) + two commercial poles — Anaconda Inc. (distribution CDN + paid licensing
+>200-employee orgs; pivoting to AI platform via Outerbounds (Apr 2026) and Kilo Code (Jul 15, 2026) acquisitions) and
+prefix.dev (pixi/rattler-build/parselmouth OSS + channel hosting GA Apr 2026). _Sources:
+https://conda-forge.org/community/governance/ ; https://tech.quantco.com/blog/conda-regulation-support/ ;
+https://www.anaconda.com/blog/anaconda-acquires-kilo-code ; https://prefix.dev/_ **Orchestration**: consolidation wave
+— **Prefect acquired Dagster Labs (announced 2026-07-13**; combined company under the Prefect name from Aug 2026;
+Dagster founder departs to advisor role; public commitments: Dagster keeps its name, Apache-2.0 license, and roadmap);
+Fivetran+Tobiko+dbt Labs merged (2025); Astronomer took a ~48% down-round ($775M, May 2025). Foundation-governed
+components (Kedro → LF AI & Data **Graduate** since Dec 2024; DuckDB → DuckDB Foundation, no VC; Hamilton → ASF) are
+the stability pole. _Sources: https://www.prefect.io/prefect-acquires-dagster ;
+https://dagster.io/blog/prefect-is-acquiring-dagster ; https://lfaidata.foundation/projects/kedro/ ;
+https://www.astronomer.io/press-releases/astronomer-secures-93-million-series-d-funding/_ **Supply-chain security**:
+PE consolidation of legacy SCA (Black Duck sold by Synopsys for $2.1B, Oct 2024; Snyk IPO stalled, exploring buyout —
+MEDIUM) vs mega-funded "safe source"/AI-code challengers (Chainguard, Socket, Endor); the free-feed commons (OSV,
+GHSA, KEV, EPSS, Vulnrichment) sits underneath all of them.
 
 ### Industry Trends and Evolution
 

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 46.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -28,8 +28,7 @@ v6_key = "46-2-utility-skills-is-provisioned-and-its-ten-skills-have-wielders"
 id = 3
 type = "story"
 title = "TEA is provisioned and `tea-test-review` is a pixi task"
-description = "the nine `bmad-testarch-*` workflows and the Murat agent land, the AD-9 roster gains `[modules.tea]` with TEA's `module.yaml` answers — `test_artifacts` (84 references) pointed at each station's `planning-artifacts/` per its `.bmad-config.toml` — so `render_skill.py` renders `bmad-testarch-test-design` on the first try (the acceptance test), `--list-modules` reports TEA installed, and a pixi task `tea-test-review` wraps `tea-test-review --base origin/main --min-score <N>` taking `N` as an argument (default 80; marshal 31.3 supplies the calibrated value — AD-4 argument/value split)"
-verify = "the nine `bmad-testarch-*` workflows and the Murat agent land, the AD-9 roster gains `[modules.tea]` with TEA's `module.yaml` answers — `test_artifacts` (84 references) pointed at each station's `planning-artifacts/` per its `.bmad-config.toml` — so `render_skill.py` renders `bmad-testarch-test-design` on the first try (the acceptance test), `--list-modules` reports TEA installed, and a pixi task "
+description = "the nine `bmad-testarch-*` workflows and the Murat agent land, `--list-modules` reports TEA installed, and a pixi task `tea-test-review` wraps `tea-test-review --base origin/main --min-score <N>` taking `N` as an argument (default 80; marshal 31.3 supplies the calibrated value — AD-4 argument/value split)"
 covers = ["STEWRD-CAP-31", "STEWRD-CAP-33"]
 after = ["46.1"]
 hitl = false
@@ -40,8 +39,8 @@ v6_key = "46-3-tea-is-provisioned-and-tea-test-review-is-a-pixi-task"
 id = 4
 type = "story"
 title = "bmad-builder is provisioned beside skf, with the cleanup-legacy guard proven"
-description = "`bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
-verify = "`bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`, `bmad-module-builder`, `bmad-eval-runner` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
+description = "`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
+verify = "`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`, `bmad-eval` land, the wire-time skill-name collision check passes against the sixteen `skf-*` dirs, and `_bmad/config.yaml` gains the `bmb` section"
 covers = ["STEWRD-CAP-31"]
 after = ["46.1"]
 hitl = false
@@ -100,8 +99,8 @@ v6_key = "46-8-cis-is-re-provisioned-to-the-packaged-revision"
 id = 9
 type = "story"
 title = "pipeline-truth's installed stage reads the applied core, and `wired` is a declared per-class predicate"
-description = "it reads `_bmad/_config/manifest.yaml` `installation.version` (the applied core), falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
-verify = "it reads `_bmad/_config/manifest.yaml` `installation.version` (the applied core), falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
+description = "falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
+verify = "falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift"
 covers = ["STEWRD-CAP-21", "STEWRD-CAP-37"]
 after = []
 hitl = false

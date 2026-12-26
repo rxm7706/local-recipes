@@ -43,4 +43,3 @@ Minted 2026-10-14 from the station Dream's entries of 2026-10-12 (ci pauses at m
 
 ## Notes
 
-- Converted from v6 `## Epic 100` (ledger key `epic-100`: done).

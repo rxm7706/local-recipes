@@ -19,7 +19,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
   - docs/reference/story-spec-flag-block.md
   - src/shared/packages/pyforge-marshal/tests/conftest.py
@@ -97,7 +96,6 @@ Ledger key: `116-4-a-package-half-test-that-opens-a-repository-file-outside-the-
 
 Parent: `spec-pyforge-marshal:MARSHL-CAP-305` (memlog 2026-11-10; rendered by Story 114.1). FR-247 (written by Story 114.1).
 
-- Epic: Epic 116 (`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md`, `### Story 116.4: A package-half test that opens a repository file outside the package fails, wherever the package half runs`).
 - Dream: `docs/dreams/pyforge-marshal.md`, 2026-11-10 — The Spec says what marshal is, and its roots come from one place.
 - Rulings: `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda.
 
@@ -303,9 +301,9 @@ An independent review failed the first build. Its findings, as received:
 
 ## Spec Change Log
 
-- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; `SPEC.md` is rendered by Story 114.1.
+- 2026-11-10: minted at `backlog` by the cutover-readiness mint (operator 2026-11-10, "Accept all, run mint"; `docs/dreams/pyforge-unifying-strategy.md`, Realization log, the 2026-11-10 entry and its two addenda). The Dream entry (`docs/dreams/pyforge-marshal.md`, 2026-11-10) and the memlog entries of `spec-pyforge-marshal` came first; the initiative ticket is rendered by Story 114.1.
 
-## Criteria from v6 epics.md (Story 116.4)
+## Criteria (Story 116.4)
 
 As a reader judging a rebuild with marshal's tests,
 I want a package-half test that opens a repository file outside the package to fail where it runs,
@@ -314,13 +312,12 @@ So that a runtime read the static derivation misses cannot hide in the package h
 **Type:** feature • **Effort:** M • **Deps:** S-116.3 • **FR/AD:** realizes spec-pyforge-marshal:MARSHL-CAP-305's guard clause (FR-247, written by Story 114.1); no AD moves
 **Flag:** none — `flag-exempt: detector-or-gate` (roster `flag_exemptions`): a check that judges; nothing a user reaches at runtime
 **Surface:** `src/shared/packages/pyforge-marshal/tests/conftest.py`, `tests/_support/tree_read_guard.py` (new), `tests/meta/test_tree_read_guard.py` (new), `src/shared/packages/pyforge-marshal/tests/**/*.py`
-**Spec:** `planning-artifacts/specs/spec-116-4-a-package-half-test-that-opens-a-repository-file-outside-the-package-fails-wherever-the-package-half-runs.md`
 **Given** steward's derivation is static and misses code under test that falls back to the checkout at runtime
 **When** `tests/_support/tree_read_guard.py` installs one `sys.addaudithook` per process and `tests/conftest.py` arms it around each package-half test's setup, call and teardown
 **Then** a package-half `open`, `os.listdir`, `os.scandir` or `glob.glob` of a repository path outside the package fails the test naming each path; reads under the package, a tmp dir, `.pixi/`, `.steward/coverage/` or the installed pyforge-core and pyforge-testing-kit sources do not; a `live_tree` test is never armed; with no repository around the package the guard is inert
 **And** `pyforge-marshal-test` passes with the guard armed (its header names `tree-read guard: armed`), CI `marshal-test` and the pr-preflight marshal lane run it, and the off-tree copy run is recorded once in the story spec
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-247` (FR-247). Restored: `MARSHL-REQ-247` from `archive-v6/epics.md` line 11716 (Story 116.4's `**FR/AD:**` line: `FR-247`).
+The entry covers `MARSHL-REQ-247` (FR-247).

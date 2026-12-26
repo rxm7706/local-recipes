@@ -25,12 +25,11 @@ surface:
   - 'src/platform/deploy/charts/platform/templates/mcp-host-networkpolicy.yaml'
   - 'docs/how-to/reach-a-station-mcp-endpoint.md'
   - 'src/platform/tests/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -159,7 +158,7 @@ Ledger key: `133-4-the-front-door-streams-its-child-the-diff-guards-read-the-mer
 - 2026-11-25: the story is implemented and in review. Not run in this pass: AC5's full `platform-ci-local -- --test` and AC6's `pyforge-station-tests` (other stations are mid-edit in the shared worktree); the named platform tests, core's and the kit's package halves and steward's package half pass.
 - 2026-11-25: closed. PR #2385 merged as 080f89c4df (`Merge pyforge-steward/133-1 into main`) after its 51 CI checks passed and the full local `pr-preflight` exited 0 on 48 lanes; an independent reviewer read the diff against this spec before the merge, its findings were applied and re-reviewed.
 
-## Criteria from v6 epics.md (Story 133.4)
+## Criteria (Story 133.4)
 
 As an operator and an agent who reach the stations through `pyforge <station>`, the portals and the MCP sidecar,
 I want the front door to behave as the station's own CLI does, the branch guards to judge only my branch's changes, and each portal and the sidecar to act for the caller production identifies,
@@ -168,7 +167,6 @@ So that a streaming verb streams, a branch behind `main` is not red for commits 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-unifying-strategy UNIFY-CAP-5, UNIFY-CAP-6, UNIFY-CAP-12, UNIFY-CAP-4 and UNIFY-CAP-3 (realized, no text change); reads `spec-pyforge-core:CORE-CAP-11`, `spec-pyforge-marshal:MARSHL-CAP-272` and `spec-pyforge-testing-charter:TEST-CAP-3` (no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: the one command grammar reaches each station CLI unchanged, the guards judge the branch's own diff, and portal and sidecar calls carry the caller's identity and roles)
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py`, `src/shared/packages/pyforge-core/src/pyforge/core/process.py`, `src/shared/packages/pyforge-core/tests/**`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/branch_diff_guard.py`, `src/shared/packages/pyforge-testing-kit/tests/unit/test_branch_diff_guard.py`, `src/shared/packages/django-marshal/src/django_marshal_portal/views.py`, `src/shared/packages/django-herald/src/django_herald_portal/deck_export_routes.py`, `src/shared/packages/django-atlas/src/django_atlas_portal/board.py`, `src/platform/mcp_host/app.py`, `src/platform/mcp_host/settings.py`, `src/platform/deploy/charts/platform/templates/_helpers.tpl`, `src/platform/deploy/charts/platform/templates/mcp-host-networkpolicy.yaml`, `docs/how-to/reach-a-station-mcp-endpoint.md`, `src/platform/tests/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md`
-**Spec:** `planning-artifacts/specs/spec-133-4-the-front-door-streams-its-child-the-diff-guards-read-the-merge-base-and-the-portals-read-the-caller-s-identity.md`
 **Given** `DW-steward-review-2026-11-24-5` reports that `pyforge <station> ...` captures all child output, gives the child no stdin, resolves its script by bare name and shows a traceback on a bad `PYFORGE_ENVIRONMENT`; that the testing kit's guards diff against the tip of the base and break on paths with spaces; that `django-marshal` reads `request.idp_sub`, which nothing sets; that `django-herald`'s deck-export routes read roles from the session and skip the live re-read; that the MCP sidecar does not call `authorize_station_scope`; and that `django-atlas/board.py` imports `pyforge.steward.dashboard` at module level
 **When** each of the first five is first reproduced by a test that fails on the unchanged tree, the sixth is checked against its carve-out, and then the front door hands its child the caller's stdio and resolves the script beside the running interpreter, the guards diff against the merge base, the marshal portal reads the subject through the host's claims reader, the deck-export routes resolve roles through the configured claims getter, and the sidecar verifies the station scope, with the how-to and the chart comments that said it ran no check corrected
 **Then** a front-door child's output arrives as it is written and its stdin is the caller's, a bad `PYFORGE_ENVIRONMENT` is one line and the usage code, a branch behind its base is judged on its own changes and a path with a space is read whole, two callers of the marshal portal carry two subjects, a revoked role is refused on the deck-export routes at the next request, and a sidecar call outside the caller's station scope is refused

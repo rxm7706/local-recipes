@@ -45,4 +45,3 @@ Minted 2026-09-19 at the review of PR #1507 (a parallel session): the session ha
 
 ## Notes
 
-- Converted from v6 `## Epic 65` (ledger key `epic-65`: done).

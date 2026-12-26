@@ -14,7 +14,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/dreams/feature-flag-governance.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-every-capability-ships-behind-a-flag-the-rule-th/tickets/story-the-flag-gate-ships-in-scripts-outside-every-sta-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_verify.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py
@@ -88,7 +87,6 @@ Type / Effort / Deps: feature / S / — (cross-project gate: doctor Story 34.2).
 - Do not import `scripts/` or any doctor module; the gate is a process.
 - Do not add a policy key that turns the consult off: the gate is the Guild's (Charter §6), and CI reds regardless.
 - Do not start before doctor Story 34.2 has landed; do not flip this story's ledger key.
-- Do not edit `SPEC.md` or `sprint-status-ledger.yaml`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -170,7 +168,7 @@ Policy: `marshal-policy.toml` `[epic_surfaces]` `"74"`.
 
 ## Review Triage Log
 
-## Criteria from v6 epics.md (Story 74.2)
+## Criteria (Story 74.2)
 
 As the operator dispatching a story,
 I want dispatch to ask the Guild's flag gate about the story's spec before it launches anything,

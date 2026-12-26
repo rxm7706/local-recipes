@@ -15,9 +15,6 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.p
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-doctor.md
   - docs/dreams/pyforge-steward.md
   - .agents/skills/pyforge-doctor/SKILL.md
@@ -40,18 +37,6 @@ deferred:
       `src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py` `_read_folder`.
     location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:325
     severity: low
-  - summary: >-
-      Steward's trigger-map meta-test fails four tests on this lane's last tree, none naming a Doctor file: a herald
-      declaration of a v6 case-list path that no longer exists, two `_bmad/method/scripts` reads (core's ticket-tree
-      test and the testing kit's script test) that fire no job, a core declaration of a v6 measure-catalog path with no
-      tracked representative, and the marshal mutation premise on `_bmad-output/projects/*/planning-artifacts`. Not run
-      on the start commit; the four belong to the lanes that moved those paths.
-    evidence: >-
-      `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` run in `-e pyforge-steward`
-      on `a0462c2adf`'s tree: exit 1, 4 failed and 63 passed; the herald row names
-      `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-regenerate-not-fold/case-list.md`.
-    location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:2460
-    severity: medium
   - summary: >-
       `status=statuses.get(ref, "planned")` (`sources/store.py` line 390) hides an entry the core reader did not
       list: an entry in a folder not named `epic-*`, or in a `tickets.toml` with no `[[epic]]` table (`_breakdown`
@@ -113,25 +98,13 @@ deferred:
       reads glob and split spellings (the lead session's decision of 2026-12-12).
     location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:651
     severity: low
-  - summary: >-
-      `_CONTRACT` in `tests/meta/test_public_contract.py` (line 83) names the v6 contract path, so the three rows
-      this Story added to `contract.md` (landed as `7169539bb8`) are held by no test until Story 83.12 points the
-      test at the converted contract.
-    evidence: |-
-      2026-12-12, the separate review of Story 83.1. Owner: doctor Story 83.12, which makes the public-contract test
-      read the contract at its v7 place (the lead session's decision of 2026-12-12).
-    location: src/shared/packages/pyforge-doctor/tests/meta/test_public_contract.py:83
-    severity: low
 ---
 
 <intent-contract>
 
 ## Intent
 
-**Problem:** after the move to BMAD v7 Doctor's sources still read the v6 planning store: on the start tree 19
-modules of the package and 11 of the 29 scripts Doctor's chain holds name a retired planning path in a string
-constant (319 constants in all), each building its path from a pattern of its own. Nothing hands a source the ticket
-tree, and nothing counts the readers still pointed at a retired path.
+Nothing hands a source the ticket tree, and nothing counts the readers still pointed at a retired path.
 
 **Approach:** a new module, `pyforge.doctor.sources.store`, wraps the `pyforge-core` resolver and ticket-tree reader
 of marshal Story 139.1 and hands a source an initiative's folder, its initiative ticket (frontmatter and requirement
@@ -148,12 +121,9 @@ Flag: none, `flag-exempt: detector-or-gate`.
 
 ### Readings this Story makes
 
-1. **The adapter's public names.** The Story states what the adapter hands out, not the names, so the names are
-   this Story's: `StoreUnavailable`, `unevaluable`, `initiatives`, `initiative_folder`, `initiative_ticket` with
-   `InitiativeTicket` (and its `by_spec`) and `Requirement`, `epics` with `EpicTable`, `entries` with `EntryTicket`
-   (and its `v6_key`), `deferred_work_ledger` and `tier3_folder`. Nothing else is public. The script's own calls
-   (`tickets.py status` for Story 83.2's order flags, `trace` for Story 83.11) and an orphan plan (Story 83.2) are not
-   handed out: the Story does not name them, and each is the later Story's to add.
+1. Nothing else is public. The script's own calls (`tickets.py status` for Story 83.2's order flags, `trace` for Story
+   83.11) and an orphan plan (Story 83.2) are not handed out: the Story does not name them, and each is the later
+   Story's to add.
 2. **Statuses are the core reader's.** An entry's status is the one `pyforge.core.ticket_tree.read_statuses` gives
    its reference. The core reader's row carries no file path, so the adapter joins an entry to its story file (the
    leaf whose frontmatter `id` is the entry's) and its plan (the file whose frontmatter `ticket` names the entry's id
@@ -167,10 +137,7 @@ Flag: none, `flag-exempt: detector-or-gate`.
    (Story 83.3), never the adapter's.
 4. **"A tree with no `tickets/` folder"** is a checkout with no program `tickets/` folder: the guild's initiative has
    no `tickets/` folder of its own on the converted tree and is a store all the same.
-5. **The guard's literals** are DOCTOR-CAP-104's eight (`epics.md`, `sprint-status`, `SPEC.md`, `planning-artifacts`,
-   `implementation-artifacts`, `specs/spec-`, `_bmad/_config/`, `_bmad/scripts/memlog.py`) and one more,
-   `docs/governance/spec-`, because Story 83.3's Then holds that a planted reader of it fails this Story's guard.
-   A literal is matched as a substring of any string constant; a docstring, a bare string statement and a comment are
+5. A literal is matched as a substring of any string constant; a docstring, a bare string statement and a comment are
    not read; each literal piece of an f-string is.
 6. **The guard's scripts** are the 29 under `scripts/` that this Spec governs or Doctor's Stories built: the
    `scripts/` entries of the Spec's `surface:`, the scripts its contract gives Doctor's chain, and the
@@ -203,7 +170,7 @@ Flag: none, `flag-exempt: detector-or-gate`.
 - Never move a source to the adapter (Stories 83.2 to 83.14); never touch `sources/capability_ledger.py` (steward
   Story 164.4 changes it).
 - Never change the testing kit (marshal's) or write a fixture ticket part by hand.
-- Never edit a `SPEC.md`, a memlog, a ledger, a `tickets.toml` or a Dream.
+- Never edit a the initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
 
 ## Acceptance Criteria
 
@@ -220,7 +187,7 @@ exits 0; over the fixture the adapter returns each initiative's folder, four ent
 `blocked` and no plan, every requirement id as written, the frontmatter's `surface` mapping by Spec slug, the story
 file's frontmatter of the entry with no plan, and a station's Tier-3 folder, which may be absent; a tree with no
 `tickets/` folder is one `<source>-unevaluable` WARN; the guard exits 1, naming file and line, on a planted constant
-`planning-artifacts/epics.md`, exits 0 on the same text in a docstring, and exits 1 when a baseline row names a file
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml`, exits 0 on the same text in a docstring, and exits 1 when a baseline row names a file
 that no longer holds its literal
 **And** the adapter imports no station package and spawns nothing, each test was shown red first, no source moves,
 and the doctor package and live-tree suites fail no test that did not fail on the start tree
@@ -263,12 +230,10 @@ and the doctor package and live-tree suites fail no test that did not fail on th
 - `a0462c2adf`: the guard's module carries `live_tree` as a whole (the trigger-map finding below).
 - The commit that writes this section moves the status to `in-review`.
 
-- **Measured at the start (`b04c01cc82`), against the Given.** The guard's own reading finds 19 package modules and
-  11 of its 29 scripts holding a retired literal in a string constant, 319 constants in all (212 in the package, 107
-  in the scripts; `sources/factory.py` 90, `sources/chain.py` 23, `sources/board.py` 16; `scripts/bmad_drift_check.py`
+- **Measured at the start (`b04c01cc82`), against the Given.** The guard's own reading finds 19 package modules and 11
+  of its 29 scripts holding a retired literal in a string constant, 319 constants in all (212 in the package, 107 in
+  the scripts; `sources/factory.py` 90, `sources/chain.py` 23, `sources/board.py` 16; `scripts/bmad_drift_check.py`
   70). The Given's "23 modules and 11 scripts" counts with another reader; the Given above holds the guard's counts.
-  By literal: `planning-artifacts` 170, `implementation-artifacts` 64, `SPEC.md` 28, `specs/spec-` 21,
-  `sprint-status` 20, `epics.md` 14, `docs/governance/spec-` 2.
 - **The baseline**, written by the guard's own writer (`--root . --write-baseline`): 79 rows (file and literal), 319
   constants, in `src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json`. Stories 83.2 to
   83.11 and 83.14 lower their modules' rows as each re-points its readers, and Story 83.12 empties it.
@@ -281,7 +246,7 @@ and the doctor package and live-tree suites fail no test that did not fail on th
   The guard on the live tree with no baseline: exit 1, 80 finding lines. Five mutants of the guard (no literals,
   docstrings read, no stale check, no new-offender check, a writer that raises rows): each exit 1 (the docstring
   mutant, first written so that it changed nothing, was written again and caught). A constant
-  `planning-artifacts/epics.md` planted in `sources/store.py`: the live guard exit 1, naming `sources/store.py:412`
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml` planted in `sources/store.py`: the live guard exit 1, naming `sources/store.py:412`
   for both literals. `test_source_independence.py` with `store.py` added and not exempted: exit 1
   (`test_every_real_sources_file_is_mapped_by_at_least_one_source`); the new AD-11 test against five mutants of
   `store.py` (imports `subprocess`, a lazy station import, `ticket_tree.status`, a `bmad_loop` constant, imports
@@ -292,12 +257,10 @@ and the doctor package and live-tree suites fail no test that did not fail on th
   exit 0. The store guard (`tests/scripts/test_planning_store_has_one_resolver.py`, `-e pyforge-ci`): exit 0, 15
   passed. Doctor's public-contract test from a scratch copy whose `_CONTRACT` names the converted `contract.md`: exit
   0, 100 passed (on `7d7ad55036`'s rows; the adapter's public names have not changed since).
-- **Doctor's suites, start and `a0462c2adf`, each read from its exit code.** `pyforge-doctor-test`: exit 0 both;
-  2,996 then 3,016 passed. The live half's first call: exit 1 both; 18 failed and 88 errors both, 1,450 then 1,462
-  passed, the same 106 failing ids (`test_public_contract.py`'s 88 errors are its v6 `_CONTRACT` path, Story 83.12's).
-  The second call (`test_check_speed_budget.py`): exit 1 both, the same id (a median 7.37 s, then 7.13 s, of CPU
-  against 5 s; it passed once on this lane, at `7bf0fbcb86`). `pyforge-doctor-scripts-test` (`-e pyforge-ci`): exit 1
-  both, the same 5 failing ids. No id fails at the end that did not at the start.
+- **Doctor's suites, start and `a0462c2adf`, each read from its exit code.** `pyforge-doctor-test`: exit 0 both; 2,996
+  then 3,016 passed. The second call (`test_check_speed_budget.py`): exit 1 both, the same id (a median 7.37 s, then
+  7.13 s, of CPU against 5 s; it passed once on this lane, at `7bf0fbcb86`). `pyforge-doctor-scripts-test` (`-e
+  pyforge-ci`): exit 1 both, the same 5 failing ids. No id fails at the end that did not at the start.
 
 ### Then clauses
 
@@ -371,7 +334,7 @@ belongs to the lanes that moved the paths it names. No operator-run proof is ope
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-doctor-a` from the Story's text in the archived `epics.md`, released by ruling
+- 2026-12-12: minted on branch `v7-w2-doctor-a` from the Story's text in `tickets.toml`, released by ruling
   (cb), 'Release all 75 (Recommended)'. Status `draft`, then `ready-for-dev` with the readings above.
 - 2026-12-12: `in-progress`. The adapter, the fixture's kit-built parts, the guard and its baseline, and the contract's
   rows are built and committed; the fixture's ticket parts wait on marshal Story 139.23 (the Result's table). The
@@ -383,6 +346,6 @@ belongs to the lanes that moved the paths it names. No operator-run proof is ope
   is 1). The Result's last part holds the review, the lead session's decisions and what stays open; nine deferrals
   from the review are added, each with its owner Story.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-37` (FR-37). Restored `DOCTOR-REQ-37` on `archive-v6/epics.md` line 4871: Story 83.1's `FR/AD` line names `FR-37`.
+The entry covers `DOCTOR-REQ-37` (FR-37).

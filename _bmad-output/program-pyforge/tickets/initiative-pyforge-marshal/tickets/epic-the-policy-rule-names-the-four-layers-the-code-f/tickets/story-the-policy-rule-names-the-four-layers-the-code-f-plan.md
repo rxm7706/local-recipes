@@ -9,16 +9,15 @@ story: 133-1-the-policy-rule-names-the-four-layers-the-code-folds
 spec: spec-pyforge-marshal
 surface:
   - docs/dreams/pyforge-marshal.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/tickets.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/policy-defaults.toml
   - scripts/.spec-surface-baseline.json
-  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-133-1-the-policy-rule-names-the-four-layers-the-code-folds.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-policy-rule-names-the-four-layers-the-code-f/tickets/story-the-policy-rule-names-the-four-layers-the-code-f-plan.md
 review_loop_iteration: 0
 followup_review_recommended: false
 context:
@@ -38,9 +37,9 @@ declared_low_risk: true
 
 **Approach:** the written rule follows the code (operator ruling 2026-11-28, "Four layers"). Text only; no behaviour moves.
 
-- The Spec's Constraint (memlog constraint entry, then an anchored render of SPEC.md): four layers, no fifth, no per-key reordering; the 2026-07-31 amendment reads "four-layer".
+- The Spec's Constraint (memlog constraint entry, then an anchored render of the initiative ticket): four layers, no fifth, no per-key reordering; the 2026-07-31 amendment reads "four-layer".
 - FR-49's layer list and Q-13's resolution in the PRD; AD-16 and AD-44 in the spine; each gains a dated amendment marker, and the PRD and the spine each gain a § Currency reconciliation — 2026-11-28 section and re-stamp `updated:`.
-- Story 1.3's acceptance in `epics.md` keeps its text and gains a dated amendment note.
+- Story 1.3's acceptance in `tickets.toml` keeps its text and gains a dated amendment note.
 - `core/policy.py`'s module docstring says "all 4 layers"; `policy-defaults.toml`'s header comment stops saying `compose()` "will accept" the layer.
 
 Ledger key: `133-1-the-policy-rule-names-the-four-layers-the-code-folds`. Type / Effort / Deps: fix / XS / none.
@@ -55,7 +54,7 @@ Ledger key: `133-1-the-policy-rule-names-the-four-layers-the-code-folds`. Type /
 
 **Always:**
 - Keep last wins, no per-key reordering, pure composition, per-key provenance and install-time materialization into the defaults layer; a fifth runtime layer stays forbidden.
-- Render SPEC.md only by the anchored script under the operator's batched approval, each anchor asserted once, with the two self-validate events.
+- Render the initiative ticket only by the anchored script under the operator's batched approval, each anchor asserted once, with the two self-validate events.
 - Append the surface reconcile to the memlog of every Spec that governs a moved file, then stamp each scoped, from a clean tree, after `git add`.
 
 **Never:**
@@ -88,7 +87,7 @@ Ledger key: `133-1-the-policy-rule-names-the-four-layers-the-code-folds`. Type /
 - 2026-11-28: minted from the station Dream's entry "policy composes in the four layers the code folds" and the operator's rulings of the same date.
 - 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.
 
-## Criteria from v6 epics.md (Story 133.1)
+## Criteria (Story 133.1)
 
 As an operator asking why a policy value is what it is,
 I want the Spec, the requirement and the decisions to name the four layers marshal actually folds,
@@ -96,7 +95,7 @@ So that `marshal config`'s `repo_defaults` layer is the documented rule, not a c
 
 **Type:** fix • **Effort:** XS • **Deps:** — • **FR/AD:** FR-49 (amended), AD-16 and AD-44 (amended); the Spec's policy-composition Constraint (amended 2026-11-28); MARSHL-CAP-7 (no text moves)
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `docs/dreams/pyforge-marshal.md`, the Spec's `.memlog.md` and `SPEC.md` (rendered), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`, `epics.md`, `sprint-status-ledger.yaml` (through the feed), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (a docstring), `_bmad-output/policy-defaults.toml` (a comment), `scripts/.spec-surface-baseline.json` (the scoped stamps), the story spec
+**Surface:** `docs/dreams/pyforge-marshal.md`, the Spec's `.memlog.md` and the initiative ticket (rendered), `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`, `tickets.toml`, `sprint-status-ledger.yaml` (through the feed), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` (a docstring), `_bmad-output/policy-defaults.toml` (a comment), `scripts/.spec-surface-baseline.json` (the scoped stamps), the story spec
 
 **Acceptance Criteria:**
 
@@ -110,6 +109,6 @@ So that `marshal config`'s `repo_defaults` layer is the documented rule, not a c
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-78` (FR-49). Restored: `MARSHL-REQ-78` from `archive-v6/epics.md` line 12375 (Story 133.1's `**FR/AD:**` line: `FR-49`).
+The entry covers `MARSHL-REQ-78` (FR-49).

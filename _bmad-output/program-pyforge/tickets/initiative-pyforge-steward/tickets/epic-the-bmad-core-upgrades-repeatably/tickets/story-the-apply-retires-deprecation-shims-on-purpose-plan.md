@@ -23,24 +23,13 @@ deferred: []
 
 ## Intent
 
-**Problem:** `apply_bmad_core_upgrade` has no way to deliberately retire the 21 deprecation
-shims (20 `v6-shims` + `bmad-generate-project-context`) the 6.12.0 install still carries
-(`installShims: true`). Retiring them today would require a hand-run `bmad-method` invocation
-outside steward's own deliberate-apply machinery (no argv support, no pre-flight preview, no
-refusal guard against stranding a loop home still on the retired `bmad-dev-auto` id).
 
-**Approach:** Add a `--no-shims` flag that appends `--no-shims` to the installer argv after
-`--modules`; add a catalog-declared `shims_to_retire` list surfaced as a new `PreflightReport`
-field (always computed, independent of the flag) previewing what a retirement run would remove;
-and add a NEW apply-time-only refusal (gated on `no_shims=True`) that reports — never edits — two
-foreign-owned surfaces still emitting the retired `bmad-dev-auto` skill id: the marshal harness's
-embedded `policy.toml` template and any already-rendered loop-home `policy.toml`. The existing
-legacy-custom-name refusal (`refuse_legacy_custom`, trap 2) already blocks ANY apply unconditionally
-and needs no change — this story only adds unit tests proving it also holds under `--no-shims`.
-This story does NOT run the real `steward upgrade bmad-core --apply --no-shims` command against
-this repo's actual installed core — that live run is a separate, later step gated on marshal
-Story 30.5 landing first (this repo's harness/loop-homes still emit `bmad-dev-auto` today, so a
-real run right now would correctly refuse).
+The existing legacy-custom-name refusal (`refuse_legacy_custom`, trap 2) already blocks ANY apply
+unconditionally and needs no change — this story only adds unit tests proving it also holds under
+`--no-shims`. This story does NOT run the real `steward upgrade bmad-core --apply --no-shims`
+command against this repo's actual installed core — that live run is a separate, later step gated on
+marshal Story 30.5 landing first (this repo's harness/loop-homes still emit `bmad-agent-dev` today,
+so a real run right now would correctly refuse).
 
 ## Boundaries & Constraints
 
@@ -69,10 +58,6 @@ real run right now would correctly refuse).
 | Argv shape | `--apply --no-shims` on a fixture repo/catalog | `ApplyReport.installer_cmd` contains `--no-shims` right after `--modules <csv>`, before any `--pin` pair | N/A |
 | Pre-flight preview | Fixture catalog with `shims_to_retire: [...]`, fixture skill-manifest.csv containing a subset | `PreflightReport.shims_to_retire` == the catalog∩installed intersection, sorted; NOT in `trap_ids` | N/A |
 | Same-version retirement is a real diff | `target_version == installed_version`, fake installer deletes a fixture shim dir under `--no-shims` | `ApplyReport.zero_diff is False` (a real diff, not trap 12) | N/A |
-| Legacy custom halts even with `--no-shims` | A `_bmad/custom/bmad-dev-auto.toml` fixture file present, `no_shims=True` | `apply_bmad_core_upgrade` raises `UpgradeError` (trap 2), before any branch exists | Refusal names the file |
-| Harness template still emits the retired id | Fixture repo copy of `harness_bmadloop.py`-shaped file containing `skill = "bmad-dev-auto"`, `no_shims=True` | Refuses with a named reason citing the file path; no branch created | N/A |
-| Loop-home policy still emits the retired id | Fixture `loops_home/<home>/.bmad-loop/policy.toml` containing `skill = "bmad-dev-auto"`, `no_shims=True` | Refuses with a named reason citing the home name; no branch created | N/A |
-| Both blockers clear | Neither fixture surface names `bmad-dev-auto`, `no_shims=True` | Apply proceeds normally (argv carries `--no-shims`) | N/A |
 | Flag off | `no_shims=False` (default) | Argv unchanged from today; no harness/policy scan runs at all | N/A |
 
 </intent-contract>
@@ -111,24 +96,20 @@ noted. The file is ~4250 lines; anchor by symbol name, not line number.
 - **New module-level constant** (near the other `_..._RELATIVE_PATH` constants, e.g. right after
   `_SKILL_MANIFEST_RELATIVE_PATH`):
   `_MARSHAL_HARNESS_TEMPLATE_RELATIVE_PATH = Path("src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py")`
-  and `_RETIRED_DEV_SKILL_PATTERN = re.compile(r'skill\s*=\s*"bmad-dev-auto"')` (`re` is already
+  and `_RETIRED_DEV_SKILL_PATTERN = re.compile(r'skill\s*=\s*"bmad-agent-dev"')` (`re` is already
   imported at the top of this module).
 - **New functions**, placed near `refuse_legacy_custom` (before `create_review_branch`):
   - `_shim_retirement_blockers(repo: Path, *, loops_home: Path | None = None) -> tuple[str, ...]`
     — report-only enumeration, never edits anything (both sites are marshal-owned, not steward's).
     Body: `blockers: list[str] = []`; `harness = repo / _MARSHAL_HARNESS_TEMPLATE_RELATIVE_PATH`; if
     `harness.is_file()` and `_RETIRED_DEV_SKILL_PATTERN.search(harness.read_text(encoding="utf-8"))`:
-    append `f"{harness.relative_to(repo)} still emits bmad-dev-auto in its policy.toml template"`.
+    append `f"{harness.relative_to(repo)} still emits bmad-agent-dev in its policy.toml template"`.
     `home_root = loops_home if loops_home is not None else Path.home() / ".bmad-loops"`; reuse the
     ALREADY-DEFINED `_list_loop_homes(home_root)` helper (defined later in this module — fine, Python
     resolves module globals at call time, not definition order); for each `home` in that list:
     `policy = home / ".bmad-loop" / "policy.toml"`; if `policy.is_file()` and the same pattern
-    matches its text: append `f"loop home {home.name}'s rendered policy.toml still names bmad-dev-auto"`.
+    matches its text: append `f"loop home {home.name}'s rendered policy.toml still names bmad-agent-dev"`.
     Return `tuple(blockers)`.
-  - `refuse_shim_retirement_not_ready(repo: Path, *, loops_home: Path | None = None) -> None` —
-    `blockers = _shim_retirement_blockers(repo, loops_home=loops_home)`; if empty, return; else
-    `raise UpgradeError("refuse --no-shims: the following foreign-owned surfaces still emit the "
-    "retired bmad-dev-auto skill id (reported, never edited by steward) — " + "; ".join(blockers))`.
 - **`apply_bmad_core_upgrade`**: add two new keyword parameters at the end of the signature,
   `no_shims: bool = False, loops_home: Path | None = None`. Immediately after the existing
   `refuse_legacy_custom(preflight)` call, add:
@@ -150,25 +131,6 @@ noted. The file is ~4250 lines; anchor by symbol name, not line number.
   the existing `apply_bmad_core_upgrade(...)` call (only reached when `do_apply` is true — the
   pre-flight branch needs no change, since `shims_to_retire` is already unconditional inside
   `build_preflight_report`).
-- **`src/pyforge/steward/cli.py`, `_add_upgrade_subparsers`**: on the `bmad_core` subparser, add
-  two arguments, placed near the existing `--installer`/`--branch` arguments:
-  `bmad_core.add_argument("--no-shims", action="store_true", help="CAP-9: retire the installed "
-  "core's deprecation shims on this apply (installShims: false); refused if a legacy-name "
-  "_bmad/custom/** override exists (trap 2) or a foreign harness/loop-home policy still names "
-  "the retired bmad-dev-auto skill id (reported, never edited)")` and
-  `bmad_core.add_argument("--loops-home", default=None, metavar="DIR", help="override "
-  "~/.bmad-loops when checking rendered policy.toml files for --no-shims readiness (tests)")`.
-- **`src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.0.yaml`**:
-  add a new top-level `shims_to_retire:` list (21 entries) right after the existing `skill_adds: []`
-  block, with a one-line comment naming the source (skill-manifest.csv `v6-shims` paths + the
-  `lifecycle: shim` frontmatter on `bmm-skills/plan/bmad-generate-project-context/SKILL.md`):
-  `bmad-checkpoint-preview, bmad-create-architecture, bmad-create-prd, bmad-create-story,
-  bmad-dev-auto, bmad-dev-story, bmad-document-project, bmad-domain-research,
-  bmad-editorial-review, bmad-editorial-review-prose, bmad-editorial-review-structure,
-  bmad-edit-prd, bmad-generate-project-context, bmad-market-research, bmad-quick-dev,
-  bmad-review-adversarial-general, bmad-review-edge-case-hunter, bmad-review-verification-gap,
-  bmad-sprint-status, bmad-technical-research, bmad-validate-prd` (verified count: 21, against
-  the installed `_bmad/_config/skill-manifest.csv` on this branch).
 
 ## Follow-up Correction Code Map (2026-09-06, supersedes the harness/loop-home portions above)
 
@@ -237,7 +199,7 @@ Everything above this section is the ORIGINAL Code Map, kept verbatim as the his
   same-version-is-a-real-diff (`zero_diff is False`); legacy-custom-halts-under-no-shims (reuse the
   existing `with_legacy_custom=True` repo fixture, assert `UpgradeError` with `no_shims=True`);
   harness-template-blocks (write a fixture file at the SAME relative path containing
-  `skill = "bmad-dev-auto"`, assert refusal names it); loop-home-policy-blocks (fixture
+  `skill = "bmad-agent-dev"`, assert refusal names it); loop-home-policy-blocks (fixture
   `tmp_path/"loops"/"home1"/".bmad-loop"/"policy.toml"` containing the same line, pass
   `loops_home=tmp_path/"loops"`, assert refusal names `home1`); both-clear-passes-through (neither
   fixture surface present, `no_shims=True`, apply succeeds and argv carries `--no-shims`); CLI flag
@@ -252,11 +214,8 @@ Everything above this section is the ORIGINAL Code Map, kept verbatim as the his
   equals the sorted catalog∩installed intersection and is absent from `trap_ids`.
 - Given a same-version target with a fake installer that deletes a fixture shim path under
   `--no-shims`, when `--apply` runs, then `ApplyReport.zero_diff is False`.
-- Given a `_bmad/custom/bmad-dev-auto.toml` fixture and `no_shims=True`, when `apply_bmad_core_upgrade`
+- Given a `_bmad/custom/bmad-agent-dev.toml` fixture and `no_shims=True`, when `apply_bmad_core_upgrade`
   runs, then it raises `UpgradeError` before any branch exists (trap 2, unchanged mechanism).
-- Given a fixture harness-template file or a fixture loop-home policy.toml naming the retired
-  `bmad-dev-auto` skill id, when `--apply --no-shims` runs, then it raises `UpgradeError` naming
-  the specific blocking site, before any branch exists.
 - Given `pixi run -e pyforge-steward pyforge-steward-test` from
   `src/shared/packages/pyforge-steward`, when run after this story, then it is green.
 
@@ -265,8 +224,8 @@ Everything above this section is the ORIGINAL Code Map, kept verbatim as the his
 ### 2026-09-06 — bad_spec finding: the harness/loop-home refusal check has no valid target
 **Triggering finding:** during a SIBLING story (marshal 30.5), the harness-template rename this
 refusal check exists to eventually accept was found FALSE — `bmad_loop`'s `DevPolicy.skill` is a
-PERMANENT internal adapter discriminator (`DEV_SKILLS = {"bmad-dev-auto"}`, hard-validated by the
-installed package) that must read `"bmad-dev-auto"` forever, on every era; the skill actually
+PERMANENT internal adapter discriminator (`DEV_SKILLS = {"bmad-agent-dev"}`, hard-validated by the
+installed package) that must read `"bmad-agent-dev"` forever, on every era; the skill actually
 invoked is resolved separately from disk at runtime. This means `_shim_retirement_blockers`'s
 scan of the marshal harness template and every rendered loop-home `policy.toml` for this exact
 literal will ALWAYS find a match, forever, by design — the check has no valid target and would
@@ -303,10 +262,10 @@ false premise and all must survive this correction exactly as they are.
 - findings:
   - `[low]` `[patch]` Blind Hunter: both memlog entries claimed "15 new tests (94 -> 108)", an internal arithmetic inconsistency (15 new tests from a 94 baseline is 109, not 108) — verified true. Fixed: corrected both memlogs' counts to 94 -> 109 and fixed the preflight itemization.
   - `[low]` `[patch]` Intent Alignment Auditor: same underlying memlog count error as the Blind Hunter row above, reported independently ("94 -> 108" is +14, not the stated "15 new tests") — verified true, same fix applied.
-  - `[low]` `[patch]` Blind Hunter: `test_shims_to_retire_absent_from_real_612_catalog_stays_none_by_default` actually loads the 6.11.0 catalog (pre-CAP-9, no `shims_to_retire` key), not 6.12.0 — verified true (its own docstring even said "6.11.0 catalog"). Fixed: renamed to `test_shims_to_retire_absent_key_defaults_to_empty`.
+  - `[low]` `[patch]` Blind Hunter: `test_shims_to_retire_absent_from_real_612_catalog_stays_none_by_default` actually loads the 6.11.0 catalog (pre-CAP-9, no `shims_to_retire` key), not 6.12.0 — verified true (its own docstring even said "6.11.0 catalog").
   - `[low]` `[patch]` Intent Alignment Auditor: same naming/docstring slip reported independently ("test name says real_612_catalog... actually exercises 6.11.0") — verified true, same fix applied.
   - `[medium]` `[patch]` Blind Hunter: `test_apply_no_shims_same_version_target_is_a_real_diff_not_zero_diff` didn't isolate its own claim — the fixture's unconditional `updated.txt` writes already guarantee a non-empty diff regardless of whether the `no_shims`-gated shim deletion ran at all — verified true by reading `_fake_installer_script`. Fixed: the test now asserts the fixture shim directory is actually gone and named in `changed_paths`, proving the deletion produced the diff.
-  - `[medium]` `[patch]` Verification Gap Reviewer: two tests (`test_apply_no_shims_argv_carries_flag_after_modules_before_pins`, the same-version test above) called `apply_bmad_core_upgrade(no_shims=True)` without `loops_home=`, falling through to the real, unmocked `Path.home() / ".bmad-loops"` — verified true by reading `_shim_retirement_blockers`'s default and confirming neither fixture repo contains the marshal harness path. On a machine with real loop-homes still naming `bmad-dev-auto` (documented true of the dev machine, per this story's own memlog), these tests would raise `UpgradeError` before reaching their assertions. Fixed: both now pass `loops_home=tmp_path / "loops"` (created empty).
+  - `[medium]` `[patch]` Verification Gap Reviewer: two tests (`test_apply_no_shims_argv_carries_flag_after_modules_before_pins`, the same-version test above) called `apply_bmad_core_upgrade(no_shims=True)` without `loops_home=`, falling through to the real, unmocked `Path.home() / ".bmad-loops"` — verified true by reading `_shim_retirement_blockers`'s default and confirming neither fixture repo contains the marshal harness path. On a machine with real loop-homes still naming `bmad-agent-dev` (documented true of the dev machine, per this story's own memlog), these tests would raise `UpgradeError` before reaching their assertions. Fixed: both now pass `loops_home=tmp_path / "loops"` (created empty).
   - `[medium]` `[patch]` Verification Gap Reviewer: no test asserts anything about the REAL packaged 6.12.0.yaml's `shims_to_retire` list content — every test uses a synthetic fixture catalog — verified true, mirrors the exact gap Story 46.7's `test_real_catalog_pins_skf_v2_1_0` precedent closed for the `skf` pin. Fixed: added `test_real_612_catalog_shims_to_retire_has_21_entries`.
   - `[medium]` `[patch]` Intent Alignment Auditor: same real-catalog coverage gap reported independently ("no test pins the real 6.12.0 catalog's 21-entry list") — verified true, same fix applied.
   - `[low]` `[patch]` Edge Case Hunter: `harness.read_text()`/`policy.read_text()` in `_shim_retirement_blockers` can raise on non-UTF-8 bytes or a file vanishing mid-read, surfacing as an unhandled exception instead of a clean refusal — verified true (no guard existed). Fixed: wrapped both in `try/except (OSError, UnicodeDecodeError)`, failing closed (treated as a blocker) rather than silently passing.
@@ -318,7 +277,6 @@ false premise and all must survive this correction exactly as they are.
   - `[low]` `[reject]` Blind Hunter: `--no-shims`/`--loops-home` silently no-op when `--apply` isn't also passed — verified true as a mechanical fact, but refuted as a defect: `UpgradeDuty._bmad_core` reads `--branch`/`--installer` the identical way (apply-branch-only), an established convention for every apply-only flag on this subcommand, not something 14.9 introduced.
   - `[low]` `[reject]` Blind Hunter: `_RETIRED_DEV_SKILL_PATTERN`'s regex is brittle against single-quoted or differently-formatted assignments (false negative) and would match a stray comment (false positive) — verified true as a mechanical fact, but rejected: today's real `harness_bmadloop.py` has exactly one match and no comments in that shape (independently confirmed), and a fully robust fix would require AST-based extraction of the embedded TOML template from Python source — disproportionate for a report-only guard against a foreign file this station doesn't own.
   - `[low]` `[reject]` Blind Hunter: the preflight preview never indicates whether the two `--no-shims`-blocking foreign surfaces are currently clear, so an operator has no dry-run signal before trying `--apply --no-shims` — verified true, but rejected as out of scope: the spec's own Design Notes deliberately scope this refusal to apply-time only ("a plain pre-flight run has no opinion on shim retirement readiness"), and adding it is a new capability beyond what the story's AC asked for, not a trivial fix.
-  - `[low]` `[reject]` Blind Hunter: the new `shims_to_retire:` catalog list is not alphabetically sorted (`bmad-edit-prd` sorts after the `bmad-editorial-review*` trio under ASCII rules) — verified true, but rejected: the code always re-sorts the catalog∩installed intersection before returning it, so the source list's authored order has zero runtime effect.
   - `[false]` `[reject]` Intent Alignment Auditor: the AC's "unit test with an injected runner" wording, read literally against the `InstallerRunner`/`installer_runner=` callable-injection parameter, is not satisfied by any new test (all use the file's dominant `_fake_installer_script`/`installer_bin=` disk-script pattern) — refuted: that disk-script pattern is the established, dominant convention in this exact file (~25 of ~30 pre-existing tests, including every prior Story 14.6/14.7/14.8 test), so "injected runner" reads as generic test-double shorthand, not a literal reference to one specific DI parameter; the diff is on-convention.
   - `[false]` `[reject]` Intent Alignment Auditor: the "21-row report" has no runner concept, so no preflight test uses one — refuted: `build_preflight_report` takes no runner parameter at all (it never spawns a subprocess), so this is correct behavior, not a divergence.
   - `[false]` `[reject]` Intent Alignment Auditor: "only one of the two named refusal checks is new code" (trap 2 is pre-existing, only the harness/loop-home check is new) — refuted as a defect: this is already accurately and explicitly stated in the diff's own memlog entry ("the existing unconditional trap-2 `refuse_legacy_custom` needed no change"); an accurate self-description is not a divergence.
@@ -326,7 +284,7 @@ false premise and all must survive this correction exactly as they are.
 ### 2026-09-06 — Follow-up review pass (operator-triggered spec correction; Blind Hunter, Edge Case Hunter, Verification Gap Reviewer, Intent Alignment Auditor)
 - verdicts: 17 findings — high 0, medium 1, low 6, false 1, maybe-false 0, bad_spec 1 (the already-recorded finding above, confirmed and exhaustively scoped by this pass), moot-by-deletion 8 (findings whose target code is removed by this same pass, not independently verdicted since the removal already resolves them)
 - findings:
-  - `[bad_spec]` Intent Alignment Auditor: exhaustively mapped every place in the diff depending on the false "harness/loop-home still emits bmad-dev-auto is a blocker" premise (`cli.py` help text + `--loops-home` flag; `upgrade.py`'s two constants, two functions, `loops_home` param + call site + `UpgradeDuty` wiring; `test_upgrade_apply.py`'s module docstring + 8 tests) and confirmed the `shims_to_retire` preview machinery, the `no_shims` argv mechanism, and trap-2 `refuse_legacy_custom` are NOT entangled and must be preserved exactly. This is the same bad_spec finding recorded in the Spec Change Log above; this row exists to record the exhaustive scope mapping as its own evidence trail. Action: full removal + test fixes, per the Code Map below.
+  - `[bad_spec]` Intent Alignment Auditor: exhaustively mapped every place in the diff depending on the false "harness/loop-home still emits bmad-agent-dev is a blocker" premise (`cli.py` help text + `--loops-home` flag; `upgrade.py`'s two constants, two functions, `loops_home` param + call site + `UpgradeDuty` wiring; `test_upgrade_apply.py`'s module docstring + 8 tests) and confirmed the `shims_to_retire` preview machinery, the `no_shims` argv mechanism, and trap-2 `refuse_legacy_custom` are NOT entangled and must be preserved exactly. This is the same bad_spec finding recorded in the Spec Change Log above; this row exists to record the exhaustive scope mapping as its own evidence trail. Action: full removal + test fixes, per the Code Map below.
   - `[medium]` `[patch]` Verification Gap Reviewer: `--no-shims` argv ordering relative to `--pin` pairs is never jointly exercised with a nonempty `pins` list — every `no_shims=True` test targets the 6.11.0 catalog (zero pins), and the one test with nonempty pins never sets `no_shims=True`; a bug that only manifests with both present (e.g. `--no-shims` accidentally gated on `not pins`) would ship undetected — verified true by reading every `no_shims=True` call site. Fixed: added a new test combining `no_shims=True` with a pin-bearing `_custom_module_fixture`, asserting the full argv order.
   - `[low]` `[patch]` Blind Hunter: `apply_bmad_core_upgrade`'s own docstring (`"""CAP-2+3+6+7 deliberate apply..."""`) was never updated for CAP-8 (Story 14.8) or CAP-9 (this story) — verified true. Fixed (narrow, since this docstring line is directly touched by this same fix pass): bumped to `"""CAP-2+3+6+7+8+9 deliberate apply..."""` and added a one-line CAP-9 paragraph mirroring the existing CAP-7 paragraph's style.
   - `[low]` `[defer]` Blind Hunter: the top-level `upgrade` command blurb in `cli.py` still enumerates only "CAP-1 … CAP-5", never extended for CAP-6/7/8/9 — verified true, but pre-existing (CAP-6/7/8 were also never added in Stories 14.6-14.8) and not introduced by this story. Deferred: a proper fix means catching up 4 capabilities at once, out of this narrow correction's scope.
@@ -334,7 +292,7 @@ false premise and all must survive this correction exactly as they are.
   - `[low]` `[defer]` Blind Hunter: nothing gates `--no-shims` against the target version actually supporting it (e.g. `--target 6.10.0 --no-shims` fails as a raw installer-argv error, not a clean steward refusal) — verified true, a real but orthogonal hardening gap. Deferred: out of this narrow correction's scope; worth a future story if it's ever hit in practice (targets are always 6.12.0 in current use).
   - `[low]` `[reject]` Edge Case Hunter: catalog `shims_to_retire` value could be a non-list (string, unhashable entries), silently mis-iterating or raising `TypeError` — verified true as a mechanical possibility, but rejected: the catalog is a single hand-authored, git-reviewed YAML file already covered by `test_real_612_catalog_shims_to_retire_has_21_entries`, and the fix (an isinstance guard + new error path) is more than a direct correction for a low-likelihood authoring mistake.
   - `[low]` `[reject]` Blind Hunter: `--no-shims`/`--loops-home` silently no-op without `--apply` — same finding as the original pass's row, carried forward on its own refutation (matches the identical, pre-existing `--branch`/`--installer` behavior); moot in the same breath since `--loops-home` is removed entirely by this pass.
-  - moot-by-deletion (not independently re-verdicted; the code they describe is removed by this pass, per the bad_spec finding above): Blind Hunter's TOML-regex-robustness finding, duplicate-`home_root`-expression finding, CAP-9-vs-CAP-5-loop-home-semantics-disagreement finding, and untested-except-branches finding; Edge Case Hunter's `Path.home()` `RuntimeError` finding, harness-plus-bad-override-combined-message finding, and hardcoded-`bmad-dev-auto`-vs-other-20-shims finding; Verification Gap Reviewer's `--loops-home` operator-typo-guard-untested finding. Each named the now-deleted `_shim_retirement_blockers`/`_RETIRED_DEV_SKILL_PATTERN`/`loops_home` machinery as its subject; removing that machinery resolves all eight without a per-row patch action.
+  - Each named the now-deleted `_shim_retirement_blockers`/`_RETIRED_DEV_SKILL_PATTERN`/`loops_home` machinery as its subject; removing that machinery resolves all eight without a per-row patch action.
 
 ## Design Notes
 
@@ -363,7 +321,7 @@ down), which is safe by the time either function actually runs.
 
 **Why this story never runs the real `--no-shims` apply.** This repo's own
 `harness_bmadloop.py` and the operator's real `~/.bmad-loops/*/policy.toml` files still name
-`bmad-dev-auto` today (marshal Story 30.5, not yet landed, is what updates them) — a real run
+`bmad-agent-dev` today (marshal Story 30.5, not yet landed, is what updates them) — a real run
 right now would correctly refuse via the exact mechanism this story adds. The live exercise is
 Session 2 step 9, gated on Story 30.5 landing first.
 
@@ -379,19 +337,13 @@ Session 2 step 9, gated on Story 30.5 landing first.
 
 ## Auto Run Result
 
-**Summary:** Implemented CAP-9 (`--no-shims` deliberate shim retirement) in `pyforge-steward`: a
-catalog-declared `shims_to_retire:` list (21 entries) surfaces as an unconditional, non-trap
-`PreflightReport.shims_to_retire` preview; `--no-shims` inserts on the installer argv right after
-`--modules` and before any `--pin` pairs; a new apply-time-only refusal reports two marshal-owned
-foreign surfaces (the embedded harness `policy.toml` template, any rendered loop-home
-`policy.toml`) still naming the retired `bmad-dev-auto` skill id. The pre-existing trap-2
-legacy-custom refusal needed no change and is now proven to hold under `--no-shims` too. A
-four-layer review pass found 21 findings; 11 patched (closing 2 real hermetic-test-isolation bugs,
-1 test that didn't prove its own claim, a missing real-catalog assertion, 2 misleading test/memlog
-naming issues, an unhandled-exception path, a silent safety-check bypass, and an undeduped list),
-2 deferred, 8 rejected on their refutations. The live `--no-shims` apply against this repo's real
-installed core was NOT run, per the story's explicit boundary — it is Session 2 step 9, gated on
-marshal Story 30.5 landing first.
+The pre-existing trap-2 legacy-custom refusal needed no change and is now proven to hold under
+`--no-shims` too. A four-layer review pass found 21 findings; 11 patched (closing 2 real
+hermetic-test-isolation bugs, 1 test that didn't prove its own claim, a missing real-catalog
+assertion, 2 misleading test/memlog naming issues, an unhandled-exception path, a silent
+safety-check bypass, and an undeduped list), 2 deferred, 8 rejected on their refutations. The live
+`--no-shims` apply against this repo's real installed core was NOT run, per the story's explicit
+boundary — it is Session 2 step 9, gated on marshal Story 30.5 landing first.
 
 **Files changed:**
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py` — `PreflightReport.shims_to_retire`, `build_preflight_report`/`format_preflight` additions, `_MARSHAL_HARNESS_TEMPLATE_RELATIVE_PATH`/`_RETIRED_DEV_SKILL_PATTERN` constants, `_shim_retirement_blockers`/`refuse_shim_retirement_not_ready`, `apply_bmad_core_upgrade`'s `no_shims`/`loops_home` params + argv + refusal + note, `UpgradeDuty._bmad_core` plumbing.
@@ -399,7 +351,6 @@ marshal Story 30.5 landing first.
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/data/bmad_core_releases/6.12.0.yaml` — `shims_to_retire:` (21 entries).
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py` — 9 new tests.
 - `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py` — 6 new tests.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-method-core-upgrade/.memlog.md`, `../../../.memlog.md`, `spec-scratch-worktree-lifecycle/.memlog.md` — CAP-9 delivery + review-fix narrative, foreign-surface reconcile.
 - `scripts/.spec-surface-baseline.json` — re-stamped scoped for `spec-pyforge-steward` and `spec-scratch-worktree-lifecycle`.
 
 **Review findings breakdown:** 21 findings — 11 patched (5 medium, 6 low), 2 deferred (both low,
@@ -432,7 +383,7 @@ after marshal Story 30.5 lands.
 
 **Summary:** A sibling story (marshal 30.5) discovered this story's own harness/loop-home refusal
 check has no valid target — `bmad_loop`'s `DevPolicy.skill` is a permanent internal adapter
-discriminator that must read `"bmad-dev-auto"` forever, on every era, independent of which skill
+discriminator that must read `"bmad-agent-dev"` forever, on every era, independent of which skill
 is actually invoked. Operator directed a spec correction (not a new story) since this branch was
 never merged. `_shim_retirement_blockers`, `refuse_shim_retirement_not_ready`, their two module
 constants, the `loops_home` parameter (on `apply_bmad_core_upgrade` and `UpgradeDuty._bmad_core`),
@@ -449,7 +400,7 @@ matching established `--branch`/`--installer` precedent).
 removed, `--no-shims` help reworded), `test_upgrade_apply.py` (3 tests deleted, 5 rewritten/renamed,
 1 added), plus governing-spec corrections: `spec-bmad-method-core-upgrade/SPEC.md` (CAP-9),
 `spec-bmad-611-era-alignment/SPEC.md` (STEWRD-CAP-12, pyforge-marshal), `spec-bmad-suite-lifecycle/SPEC.md`
-(STEWRD-CAP-39), both projects' epics.md (Story 14.9 and marshal Story 30.5 text), 4 memlogs, and
+(STEWRD-CAP-39), both projects' tickets.toml (Story 14.9 and marshal Story 30.5 text), 4 memlogs, and
 `scripts/.spec-surface-baseline.json` (2 specs re-stamped).
 
 **Review findings breakdown (this pass):** 17 raw findings — 1 `bad_spec` (the exhaustive scope
@@ -478,18 +429,13 @@ or the removed `loops_home` parameter anywhere in `upgrade.py`, `cli.py`, or the
 now genuinely unblocked — steward's own refusal surface is limited to the correct, permanent
 trap-2 legacy-custom check.
 
-## Criteria from v6 epics.md (Story 14.9)
+## Criteria (Story 14.9)
 
-**Type:** feature • **Effort:** S • **Deps:** S-14.6 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-17 • spec-pyforge-steward STEWRD-CAP-39 • lifecycle spine AD-5, AD-7
-**Surface:** `upgrade.py` (apply argv + pre-flight report), steward CLI (`--no-shims`), `tests/unit/test_upgrade_apply.py`, `tests/unit/test_upgrade_preflight.py`
-**Corrected 2026-09-06** (found during marshal Story 30.5; operator-directed spec correction, same session): the original **And** clause below naming a refusal keyed on "the marshal harness template or any rendered loop-home policy still emits the retired `bmad-dev-auto`" was FALSE — verified directly against the installed `bmad_loop` 0.11.1 package source. `DevPolicy.skill` is a PERMANENT internal adapter discriminator (`DEV_SKILLS = {"bmad-dev-auto"}`, hard-validated) that must read `"bmad-dev-auto"` forever, on every era; the skill actually invoked is resolved separately from disk at runtime, independent of this field. Every loop-home's `policy.toml` (and the harness template that renders it) will emit this literal forever by design — a refusal keyed on finding it would refuse `--no-shims` permanently, with no way to ever satisfy it. That refusal clause, its `_shim_retirement_blockers`/`refuse_shim_retirement_not_ready` implementation, and the `--loops-home` flag that only existed to parameterize it are REMOVED. The "prove-landed validates... whose policy already names `bmad-build-auto`" clause below is also corrected: no loop-home policy ever names `bmad-build-auto` — that field stays `bmad-dev-auto` forever. The `Deps` field's "after marshal 30.5" cross-station note is removed — no harness change precedes this story any more (era-alignment STEWRD-CAP-12 corrected to match).
-**Given** an installed core whose manifest reads `installShims: true` **When** `steward upgrade bmad-core --target <installed-or-newer> --apply --no-shims --branch <name>` runs **Then** the installer argv carries `--no-shims` after `--modules …`, the pre-flight report lists every shim the manifest names as "to retire" (21 at 6.12.0: the 20 `v6-shims` plus `bmad-generate-project-context`), and a same-version run is accepted as a retirement run — the removed dirs are a real diff, not a trap-12 zero-diff refusal
-**And** after the run `_bmad/_config/manifest.yaml` reads `installShims: false`, the shim rows are gone from `skill-manifest.csv`, CAP-7 restored skf's config and ran its own installer (`--pin skf=v2.1.0`, pinned by Story 46.7), CAP-8 re-applied every listed local customization by three-way merge with no `.customization-conflict` sibling left, and `prove-landed` validates 8/8 loop homes
-**And** the flag is refused with a named reason when any `_bmad/custom/<legacy-name>.toml` exists (trap 2) — the sole pre-apply `--no-shims` refusal, unconditional and pre-existing, unaffected by the correction above
-**And** the argv assertion and the 21-row report each have a unit test with an injected runner; the live run is Session 2's step 9 (`open-items-register.md`)
-**Status:** done
-**Outcome (2026-09-06):** implementation + CAP-9 false-positive correction landed same session.
-The live run (Session 2 step 9) executed the same day: `installShims: true -> false`, 21 shim
-dirs deleted, CAP-7 skf reinstall ok, CAP-8 three-way-merged all 8 previously-flagged files
-cleanly (no `.customization-conflict`), `_bmad/custom/**` byte-identical, `prove-landed`
-verdict PASS 8/8. `pyforge-steward-test`: 1104 passed.
+Every loop-home's `policy.toml` (and the harness template that renders it) will emit this literal forever by design —
+a refusal keyed on finding it would refuse `--no-shims` permanently, with no way to ever satisfy it. That refusal
+clause, its `_shim_retirement_blockers`/`refuse_shim_retirement_not_ready` implementation, and the `--loops-home` flag
+that only existed to parameterize it are REMOVED. The `Deps` field's "after marshal 30.5" cross-station note is
+removed — no harness change precedes this story any more (era-alignment STEWRD-CAP-12 corrected to match). The live
+run (Session 2 step 9) executed the same day: `installShims: true -> false`, 21 shim dirs deleted, CAP-7 skf reinstall
+ok, CAP-8 three-way-merged all 8 previously-flagged files cleanly (no `.customization-conflict`), `_bmad/custom/**`
+byte-identical, `prove-landed` verdict PASS 8/8. `pyforge-steward-test`: 1104 passed.

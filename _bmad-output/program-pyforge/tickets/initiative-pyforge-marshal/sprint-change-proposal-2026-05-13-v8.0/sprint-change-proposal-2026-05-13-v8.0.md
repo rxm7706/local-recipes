@@ -12,14 +12,6 @@ status: approved
 approved_by: rxm7706
 approved_date: 2026-05-13
 input_docs:
-  - _bmad-output/projects/local-recipes/planning-artifacts/PRD.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-cf-atlas.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-conda-forge-expert.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/architecture-mcp-server.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/epics.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/source-tree-analysis.md
-  - _bmad-output/projects/local-recipes/planning-artifacts/project-parts.json
   - _bmad-output/projects/local-recipes/implementation-artifacts/spec-conda-forge-expert-v8.0.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-conda-forge-expert-v8.0-2026-05-13.md
   - _bmad-output/projects/local-recipes/implementation-artifacts/retro-atlas-pypi-universe-split-2026-05-13.md
@@ -42,7 +34,7 @@ created: '2026-05-13'
 
 ## 1. Issue Summary
 
-The `conda-forge-expert` skill shipped **v8.0.0** on 2026-05-13, closing 3 of the 4 deferred v7.9.0 follow-ups via `docs/specs/conda-forge-expert-v8.0.md` (driven by `bmad-quick-dev`). Wave C (drop `vuln_total`) was deferred mid-implementation after consumer audit found 4 actual consumers; the original v7.9.0 retro has been corrected.
+Wave C (drop `vuln_total`) was deferred mid-implementation after consumer audit found 4 actual consumers; the original v7.9.0 retro has been corrected.
 
 **MAJOR bump trigger**: `bootstrap-data --profile maintainer` is the new documented default. No invocations break (legacy no-flag runs print an end-of-run advisory recommending the profile flag; suppress via `BUILD_CF_ATLAS_QUIET=1`).
 
@@ -78,7 +70,7 @@ Substantive deltas:
 - ✅ `PRD.md` — v1.1.1 → v1.2.0; source_pin → `conda-forge-expert v8.0.0`; edit-history line; R1 updated.
 - ✅ `architecture-cf-atlas.md` — schema v21 documented; Phase H serial-gate behavior; `v_actionable_packages` view; vuln_total Wave C deferral note.
 - ✅ `architecture-conda-forge-expert.md` — skill version pin v7.9.0 → v8.0.0; `bootstrap-data --profile` flag noted.
-- ✅ `epics.md` — release ticker; sprint history entry.
+- ✅ `tickets.toml` — release ticker; sprint history entry.
 - ✅ `project-parts.json` — skill version pin v7.9.0 → v8.0.0.
 - ✅ `index.md` — release pointer (if present).
 - ⚪ `architecture.md` — incidental v7.x mentions left; the architecture itself is unchanged at the doc level.

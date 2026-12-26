@@ -25,7 +25,7 @@ companion that a meta-test holds the code to (HERALD-CAP-62, FR-14.1). Story 50.
 folded Spec's ids. Story 50.2 closes the chain once the code stories are done. One of the eight station chains of the
 2026-11-10 single-PR cutover readiness change (branch `cutover-readiness-2026-11-10`).
 **HARD boundaries:**
-- `SPEC.md` is never hand-edited: memlog entry first, then the anchored script render, both self-validate passes
+- the initiative ticket is never hand-edited: memlog entry first, then the anchored script render, both self-validate passes
   logged (operator approval of 2026-11-10 for this PR). At build only Story 50.1 and then Story 50.2 write the Spec.
 - A capability marker reads `(ready <date>)`, `(shipped <date>)` or `(retired <date>[: <reason>])`, with a qualifier
   after a semicolon: `not met: <clause>, DW-<id>`, `operator act open, DW-<id>`, `superseded by CAP-n` (ruling 2 of
@@ -55,7 +55,6 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 - HERALD-CAP-21: Herald shall refresh every marked surface of a deck together with `deck-facts <slug> --refresh`, so one ledger move updates all of them.
 - HERALD-CAP-22: Herald shall keep the Standard export set current in every format, regenerating both PPTX only when an input hash changed.
 - HERALD-CAP-23: Herald shall count the deck family from what `presentations/` holds, where it is shown, and never type it.
-- HERALD-CAP-24: Herald shall put at least one deck through a visual pass in Claude Design and return it through a byte-exact pull (retired 2026-11-28).
 - HERALD-CAP-25: The `mcp_transport` module shall import the streamable-HTTP client symbol that the pinned `mcp` SDK exports, with herald's `mcp` floor matching the pin (retired 2026-11-28).
 - HERALD-CAP-26: Herald shall provide a headless-render-to-PNG step, callable after any deck build, that screenshots every slide at its native 1920×1080 frame.
 - HERALD-CAP-27: Herald shall flag slides that ship with unfilled image slots, catching both the `<image-slot>` source and the dashed `.image-slot` spellings.
@@ -103,5 +102,4 @@ Minted 2026-11-10 from the station Dream's entry of the same date (cutover readi
 
 ## Notes
 
-- Converted from v6 `## Epic 50` (ledger key `epic-50`: done).
 - Decision: 2026-12-19 (herald Story 75.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories 50.2, 50.3 and 50.4 wait on Stories 51.1, 51.2, 52.1 and 52.2, so this Epic waits on Epics 51 and 52 in the initiative's `tickets.toml`, and its table moves after theirs: the build order now puts the Epics a Story waits on first. No id changes.

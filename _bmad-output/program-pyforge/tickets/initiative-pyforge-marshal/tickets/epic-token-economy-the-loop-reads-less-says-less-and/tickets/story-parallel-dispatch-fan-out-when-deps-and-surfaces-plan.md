@@ -8,11 +8,8 @@ review_loop_iteration: 0
 followup_review_recommended: false
 difficulty: medium
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-parallel-dispatch-fanout/SPEC.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-parallel-dispatch-fanout/wave-scheduler.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-token-economy-the-loop-reads-less-says-less-and/tickets/story-dependency-derived-dispatch-ordering-plan.md
   - docs/dreams/marshal-parallel-dispatch-fanout.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 warnings: []
 ---
 
@@ -54,9 +51,6 @@ observability. Preserve **22.2** per-story LIVE semantics unchanged.
 
 ## Boundaries & Constraints
 
-**Always:** Write artifacts under
-`_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` literally.
-`BMAD_ACTIVE_PROJECT=pyforge-marshal` only — never `scripts/bmad-switch`.
 Ledger key `28-16-parallel-dispatch-fanout-when-deps-and-surfaces-are-disjoint`.
 
 **Block If:** A change weakens `judge_dispatch_completion()` LIVE semantics,
@@ -86,7 +80,7 @@ unrelated-B allowed, asymmetric wave terminalization.
 
 ## Design Notes
 
-Bind to epics.md Story 28.16 and spec-marshal-parallel-dispatch-fanout CAP-1..5.
+Bind to tickets.toml Story 28.16 and spec-marshal-parallel-dispatch-fanout CAP-1..5.
 **Deps:** 28.12 (ready-set / topo hook — ship first or land shared library in
 same PR tranche). Motivating incident: `docs/dreams/marshal-parallel-dispatch-fanout.md`
 (2026-09-01 Epic 28 + atlas drain). Sibling to 28.12 — not scope creep on
@@ -100,8 +94,8 @@ ordering.
 
 ## Spec Change Log
 
-- 2026-09-01: drafted via `bmad-spec` from `docs/dreams/marshal-parallel-dispatch-fanout.md` (decomposition: Story 28.16, sibling to 28.12)
-- 2026-09-01: implemented via `bmad-build-auto` — wave scheduler, narrowed in-flight guard (parallel mode only), dispatch-wave journal, status overlay, `--max-in-flight` CLI + supervisor threading
+- 2026-09-01: drafted via `bmad-agent-po` from `docs/dreams/marshal-parallel-dispatch-fanout.md` (decomposition: Story 28.16, sibling to 28.12)
+- 2026-09-01: implemented via `bmad-agent-dev` — wave scheduler, narrowed in-flight guard (parallel mode only), dispatch-wave journal, status overlay, `--max-in-flight` CLI + supervisor threading
 - 2026-09-01: verification pass — AD-23 guard fix in `spec_deps.py`, AD-27-aware overlap test fix, MARSHL-CAP-150 status tests (`test_dispatch_wave_status.py`)
 
 ## Review Triage Log
@@ -156,7 +150,7 @@ wave batches from deps-ready backlog with pairwise-disjoint effective surfaces; 
 **Residual risks:** End-to-end two-member wave fixture against real harness not added;
 asymmetric wave terminalization relies on existing per-story gate ladder (unchanged by design).
 
-## Criteria from v6 epics.md (Story 28.16)
+## Criteria (Story 28.16)
 
 As a marshal operator,
 I want factory drain to launch more than one story per wave on a single station when dependencies are satisfied and effective surfaces are provably disjoint,
@@ -178,6 +172,6 @@ This story ships the real mechanism to replace that stopgap.
 Stories 28.18–28.23 were added by
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/sprint-change-proposal-2026-09-01-drain-self-resolution/sprint-change-proposal-2026-09-01-drain-self-resolution.md` (Dream addendum F).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-148`, `MARSHL-CAP-149`, `MARSHL-CAP-150` and `MARSHL-CAP-151`. Restored: `MARSHL-CAP-148` from `archive-v6/epics.md` line 4704 (Story 28.16's `**FR/AD:**` line: `CAP-1..5`); `MARSHL-CAP-149` from `archive-v6/epics.md` line 4704 (Story 28.16's `**FR/AD:**` line: `CAP-1..5`); `MARSHL-CAP-150` from `archive-v6/epics.md` line 4704 (Story 28.16's `**FR/AD:**` line: `CAP-1..5`); `MARSHL-CAP-151` from `archive-v6/epics.md` line 4704 (Story 28.16's `**FR/AD:**` line: `CAP-1..5`).
+The entry covers `MARSHL-CAP-148`, `MARSHL-CAP-149`, `MARSHL-CAP-150` and `MARSHL-CAP-151`.

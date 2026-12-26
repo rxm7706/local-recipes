@@ -116,10 +116,10 @@ listings:
   requires: []
   install:
     targets: [.agents/skills/, .claude/skills/]       # 10 skills: bmad-cis-* (6 agents, 4 workflows)
-    expands_to: [bmad-cis-design-thinking, bmad-cis-problem-solving, bmad-cis-innovation-strategy,
-                 bmad-cis-storytelling, bmad-cis-agent-brainstorming-coach, bmad-cis-agent-creative-problem-solver,
-                 bmad-cis-agent-design-thinking-coach, bmad-cis-agent-innovation-strategist,
-                 bmad-cis-agent-presentation-master, bmad-cis-agent-storyteller]
+    expands_to: [bmad-creative-agent-director, bmad-creative-agent-director, bmad-creative-agent-director,
+                 bmad-creative-agent-director, bmad-creative-agent-director, bmad-creative-agent-director,
+                 bmad-creative-agent-director, bmad-creative-agent-director,
+                 bmad-creative-agent-director, bmad-creative-agent-director]
   sources:
     github:
       upstream: https://github.com/bmad-code-org/bmad-module-creative-intelligence-suite/archive/refs/tags/v0.3.2.tar.gz

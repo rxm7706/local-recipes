@@ -173,20 +173,19 @@ Status: done
 
 
 - 2026-11-05: two supersession notes added (EGM audit WAR-D-F3, marshal Story 113.18): Story 16.9 owns license and currency on a non-Python lockfile.
-- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `epics.md` Story 16.4 Surface line now names `native_lockfiles.py`, `interfaces.py`, `report.py`, `cli.py` and `models.py`, where the scan landed (merge `de5a1331f9`), notes that `routing.py` and `engines.py` hold none of it and that `go.sum` is read through the sibling `go.mod` parser, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
+- 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): the `tickets.toml` Story 16.4 Surface line now names `native_lockfiles.py`, `interfaces.py`, `report.py`, `cli.py` and `models.py`, where the scan landed (merge `de5a1331f9`), notes that `routing.py` and `engines.py` hold none of it and that `go.sum` is read through the sibling `go.mod` parser, with every path in full, and a **Spec:** line links this file (EGM audit WAR-D-C3, WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`.
 
-## Criteria from v6 epics.md (Story 16.4)
+## Criteria (Story 16.4)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden WARDEN-CAP-26 (FR-43) — the lifted *Non-Python osv-scanner ecosystems* Non-goal
 **Flag:** `pyforge.warden.non_python_ecosystems` (OFF: non-Python lockfiles are not discovered, as today)
 **Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py` (discover `package-lock.json`, `go.sum` (read through the sibling `go.mod` parser), `Cargo.lock` and the other lockfiles osv-scanner parses natively), a new `src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py` (the lockfile kinds, the per-ecosystem offline-database check and the `osv-scanner scan --offline -L` call: hand them to osv-scanner's own parser, the way PyPI inputs are delegated), `src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/inventory.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/sbom.py` (source-registry-correct purls), `src/shared/packages/pyforge-warden/src/pyforge/warden/interfaces.py` (the native-lockfile skip in the derived findings), `src/shared/packages/pyforge-warden/src/pyforge/warden/report.py` (the per-axis coverage rows), `src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/models.py`, `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py`, `src/platform/config/flags.json` (amended 2026-11-01 in place: the scan landed in `native_lockfiles.py`, with `interfaces.py`, `report.py`, `cli.py` and `models.py` (merge `de5a1331f9`); `routing.py` and `engines.py`, named at mint, hold none of it; `go.sum` has no dedicated osv-scanner parser and is read through the sibling `go.mod` (`native_lockfiles.py:73`); every path written in full, EGM audit WAR-D-C3)
-**Spec:** `planning-artifacts/specs/spec-16-4-non-python-lockfiles-scan-through-osv-scanner-s-own-parsers.md` (amended 2026-11-01 in place: the story spec linked, EGM audit WAR-D-R2)
 **Given** a fixture repo whose `package-lock.json` pins a known-vulnerable npm version, and the offline database for that ecosystem
 **When** `warden scan` runs with the flag ON
 **Then** the security axis reports a `vuln:` finding for it through osv-scanner's own lockfile parser, and hygiene, license and currency are honestly `not-applicable` for that component
 **And** the extractor imports no execution primitive (the AST-denylist meta-test stays green), the `ComplianceReport` validates at 1.1.0, and container and artifact scanning stay out of scope
 **And** a missing or stale database for the ecosystem routes to `indeterminate`, never `clean`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1036, the archived Story's `**FR/AD:**` field: spec-pyforge-warden CAP-26 (FR-43).
+The entry covers `WARDEN-REQ-43` (FR-43).

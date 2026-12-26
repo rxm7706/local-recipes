@@ -14,8 +14,6 @@ workflowType: 'testarch-test-design'
 inputDocuments:
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md"
-  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md"
   - "src/shared/packages/pyforge-mason/tests/"
 ---
@@ -28,11 +26,11 @@ guard's next slice (Epic 12/Story 12.8) or before `mason environment check` is a
 blocking CI gate — see companion doc `test-design-qa.md` for the execution recipe.
 
 **Date:** 2026-09-07
-**Author:** Rxm7706 (via TEA `bmad-testarch-test-design`, system-level mode)
+**Author:** Rxm7706 (via TEA `bmad-tea-test-design`, system-level mode)
 **Status:** Retrospective + forward review (station is largely `done`; see Scope)
 **Project:** pyforge-mason
-**PRD Reference:** `planning-artifacts/prds/prd-pyforge-mason-2026-07-25/prd.md`
-**ADR Reference:** `planning-artifacts/architecture/architecture-pyforge-mason-2026-07-25/ARCHITECTURE-SPINE.md`
+**PRD Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md`
+**ADR Reference:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md`
 
 ---
 

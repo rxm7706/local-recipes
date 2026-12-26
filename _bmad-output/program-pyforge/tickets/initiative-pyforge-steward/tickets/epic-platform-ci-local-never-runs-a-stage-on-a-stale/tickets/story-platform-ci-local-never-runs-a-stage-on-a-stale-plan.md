@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-a-killed-platform-ci-local-run-never-blocks-the/tickets/story-a-killed-platform-ci-local-run-never-blocks-the-plan.md
   - scripts/platform-ci-local.sh
@@ -140,7 +139,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-152: `platform-ci-local` is a task a station shells to, reachable
   from `pyforge-guild` (Story 63.6), and it provisions the platform envs it uses (marshal's `CROSS_SURFACE_VERIFY_COMMAND`
   comment, Story 46.12). Stories 63.7 and 89.1 made overlapping and killed runs safe. This story makes the provisioning
-  follow `pixi.lock`. It fixes the realization of shipped behaviour, so it mints no CAP and changes no `SPEC.md`.
+  follow `pixi.lock`. It fixes the realization of shipped behaviour, so it mints no CAP and changes no the initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` and both existing test files are on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`); no other Spec governs them. The new test file sits in the same package tree.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
@@ -264,7 +263,7 @@ podman. The stub root has no `pixi.toml`.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-152 (no station code assumes the `local-recipes` environment at
-  runtime), realized for this script by Stories 63.6, 63.7 and 89.1. No CAP is minted, and no `SPEC.md` text changes.
+  runtime), realized for this script by Stories 63.6, 63.7 and 89.1. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (platform-ci-local syncs a stale env)
   entry.
 - Epic: Epic 96 (new). Epics 63 and 89, which shipped the script's lock and its kill safety under STEWRD-CAP-152, are `done`,
@@ -310,7 +309,7 @@ Verification (2026-10-11, worktree `dispatch/pyforge-steward/96.1`, baseline `b4
 
 Review: cavecrew-reviewer — no blockers; tightened argv assertions and added container-stage env matrix test.
 
-## Criteria from v6 epics.md (Story 96.1)
+## Criteria (Story 96.1)
 
 As the operator whose story verifications run `platform-ci-local` in worktrees that merge `main` while the story is in flight,
 I want every run to sync each env its stages use to the checkout's `pixi.lock` before anything starts,
@@ -319,7 +318,6 @@ So that a verdict is never about an env the lock has left behind.
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-152 (Stories 63.6, 63.7, 89.1); AD-1; AD-5 • Dream 2026-10-11 (platform-ci-local syncs a stale env) • operator ask 2026-10-11 "Do this task here: Make platform-ci-local sync a stale env"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `scripts/platform-ci-local.sh` (`ensure_envs` about :244-:250, the main body about :382-:386, the header's tools sentence about :30-:32), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py` (only `_prepare_stub_root`: a recording `pixi` stand-in in the stub `bin/`), `src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py` (new)
-**Spec:** `planning-artifacts/specs/spec-96-1-platform-ci-local-never-runs-a-stage-on-a-stale-env.md`
 **Given** `485d325d56`, where `ensure_envs` runs `pixi install --frozen -e <env>` for `platform-ci-test`, `platform-dev` and `pyforge-warden` only when `.pixi/envs/<env>/bin/python` is missing, whatever stages run, and `pixi run -e pyforge-guild` syncs only the Guild's env. On 2026-10-11 steward 91.1's worktree created `platform-ci-test` at 18:53 and merged `main` at 20:22 (`548b976af3`, carrying warden 16.1's `pyforge-warden` dependency for that env). Its next `platform-ci-local -- --test` failed 15 tests in `test_warden_fleet_inventory.py` with "No module named 'pyforge.warden'" until a hand-run `pixi install --frozen -e platform-ci-test`
 **When** a run starts, with any set of stages
 **Then** after it takes the lock and before any service or stage starts, it runs `pixi install --frozen --manifest-path "$ROOT/pixi.toml" -e <env>` once for each env its stages use (`test`: `platform-ci-test`, `platform-dev`; `images`: none; `container`: `platform-dev`; `promotion`: `platform-ci-test`, `pyforge-warden`), with the lock's descriptor closed and each install's output in a log under the work dir. For each env it prints `env <name>: installed`, `synced` or `current`, judged from pixi's own `conda-meta/pixi` record before and after, and adds the same as an `INFO` row to the summary

@@ -13,8 +13,8 @@ surface:
   - .claude/memory/MEMORY.md
   - .claude/memory/project/**
   - src/shared/packages/pyforge-scribe/tests/meta/data/spec_behind_memlog_known.json
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/.memlog.md
-  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-31-4-scribe-s-part-of-the-cutover-readiness-change-closes-at-the-integration-head.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-scribe-spec-and-its-public-contract-say-what/tickets/story-scribe-s-part-of-the-cutover-readiness-change-cl-plan.md
   - AGENTS.md
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -143,9 +143,9 @@ Type / Effort / Deps: chore / M / 31.1, 31.2, 31.3, 32.1, 32.2, 32.3, 33.1, 33.2
   head after every manifest edit of this PR. The plan's first spec-surface check (its check 6, any finding naming a
   scribe-governed path) is replaced by AC6's drift-row filter on `spec-pyforge-scribe` (its check 11), because the
   later form, written for the integration head after doctor:S-58.4's scoped stamp, supersedes it.
-- 2026-11-10 (mint fix pass, third review round): the fleet forward-dependency policy applies. The Deps in `epics.md`
+- 2026-11-10 (mint fix pass, third review round): the fleet forward-dependency policy applies. The Deps in `tickets.toml`
   read `S-31.1, S-31.2, S-31.3, S-32.1, S-32.2, S-32.3, S-33.1, S-33.2`, the grammar `forward-dependency-check`
-  parses, and the key is `blocked` (feed, synced ledger, this spec's status, the `epics.md` Status line) until
+  parses, and the key is `blocked` (feed, synced ledger, this spec's status, the `tickets.toml` Status line) until
   Epics 32 and 33 are done; the dated blockquote above says so. The Notes clause that `capability-ledger-check`
   exits 2 until steward:S-121.7 is corrected: the mint wrote scribe's SCRIBE-CAP-33..SCRIBE-CAP-35 rows and the check exits 0.
 
@@ -194,7 +194,7 @@ Build facts the reviewer needs:
 - No capture text from another unit was found in the branch's story specs or shared requests; the one
   `scribe capture --type project` carries scribe's close only.
 
-## Criteria from v6 epics.md (Story 31.4)
+## Criteria (Story 31.4)
 
 As the operator landing the single cutover-readiness PR,
 I want the catalogs scribe owns, the team-memory close, the known-rows file and the Spec surface made true once every unit has built,
@@ -203,7 +203,6 @@ So that the PR lands with no scribe-owned artifact behind the tree it ships.
 **Type:** chore • **Effort:** M • **Deps:** S-31.1, S-31.2, S-31.3, S-32.1, S-32.2, S-32.3, S-33.1, S-33.2 (the cross-station order is in its spec) • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-32 (the estate catalog), SCRIBE-CAP-1 (team memory), SCRIBE-CAP-35 (the known-rows file), SCRIBE-CAP-27 (`AGENTS.md`); no CAP moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `docs/reference/bmad-estate-llms-full.md`, `docs/reference/library-llms-full.md` (each regenerated only if its check is red), `.claude/memory/MEMORY.md`, `.claude/memory/project/**` (one capture), `src/shared/packages/pyforge-scribe/tests/meta/data/spec_behind_memlog_known.json` (re-measured), `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md` (one `Surface reconcile` event), `AGENTS.md` (the one late edit: the SKF block re-export, Pre-PR item 1 and the lint paragraph, the `src/platform` import-guard pitfall, and § Session guardrails' rule count and denial list)
-**Spec:** `planning-artifacts/specs/spec-31-4-scribe-s-part-of-the-cutover-readiness-change-closes-at-the-integration-head.md`
 **Given** every other unit's stories are built on the integration branch, `pixi.lock` is regenerated once, and the other units' capture texts and `AGENTS.md` requests are in hand
 **When** this story runs at the integration head
 **Then** `scribe catalog bmad-estate --check` and `llms-full-check` exit 0; the known-rows file is re-measured with full history and no row is scribe's; one `Surface reconcile` event names every scribe-governed path the change moved; one `scribe capture --type project` records the close, after Story 32.2's `MEMORY.md` edit; `AGENTS.md` names the chain-write denial and no stale rule count

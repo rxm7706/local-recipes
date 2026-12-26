@@ -25,7 +25,7 @@ not own. Without an explicit correct-course pass, implementers could (a) mint ma
 copying steward 18–30, (b) introduce MinIO/boto3 boot reconciliation, or (c) treat SKF-compiled
 `pyforge-mason` as a replacement for the hand-authored `conda-forge-expert` operating skill.
 
-**Evidence:** Steward `epics.md` already binds FR-9/11/17/37–39 to Epics 19/21/24/29; Story 25.4
+**Evidence:** Steward `tickets.toml` already binds FR-9/11/17/37–39 to Epics 19/21/24/29; Story 25.4
 names mason operators and forbids MinIO reconcile; canopy:AD-17 preserves hand-authored CFE.
 Mason's last epic is **9** (`External integration seams`); Epics 1–8 cover the CLI factory.
 
@@ -48,7 +48,7 @@ Mason's last epic is **9** (`External integration seams`); Epics 1–8 cover the
 
 ### Artifact conflicts
 
-- **`epics.md`:** append `## Canopy obligations (2026-08-24)` — authoritative mason-side record.
+- **`tickets.toml`:** append `## Canopy obligations (2026-08-24)` — authoritative mason-side record.
 - **`deferred-work-ledger.md`:** append `DW-CANOPY-2026-08-24` — tracks steward-owned work.
 - **PRD / architecture spine:** no edits required; mason ADs remain CLI-factory scoped.
 - **Liquibase / OpenFeature / cachebox packaging:** explicitly **out of mason chain**
@@ -77,7 +77,7 @@ are steward-delivered extensions.
 
 ## 4. Detailed Change Proposals
 
-### `epics.md` — append `## Canopy obligations (2026-08-24)`
+### `tickets.toml` — append `## Canopy obligations (2026-08-24)`
 
 Records: five-tier table (CLI exists; portal/MCP/skill/persona steward-owned); MinIO forbidden;
 CFE hand-authored; event backbone participation rules; explicit non-goals (no Epic 10+, no
@@ -101,7 +101,7 @@ mason station continues Epics 1–9 CLI factory work unchanged.
 
 **Success criteria:**
 
-1. Mason `epics.md` carries `## Canopy obligations (2026-08-24)`.
+1. Mason `tickets.toml` carries `## Canopy obligations (2026-08-24)`.
 2. `DW-CANOPY-2026-08-24` is the durable deferred-work pointer.
 3. No mason epic numbered ≥10 appears in mason planning artifacts.
 4. Any future mason boot-reconcile design cites PostgreSQL (+ RWX files), never MinIO.

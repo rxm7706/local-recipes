@@ -349,14 +349,14 @@ three-part `_engine_env` seam hand-off) and **Story 2.4** (stale-DB verdict
 degrade via `max_age_ok`). It **does NOT gate Story 1.3** (deptry has no OSV
 surface). Secondary hand-offs: **1.7** (pin application + version guard), **3.1**
 (`--db-path` flag), **5.1** (distribution + air-gap docs), and a
-**`bmad-correct-course` on `architecture.md`** (next section).
+**`bmad-agent-po` on `architecture.md`** (next section).
 
 ---
 
 ## Architecture reconciliation required (correct-course inputs)
 
 Two decisions settled here **override** statements still standing in
-`architecture.md`; a `bmad-correct-course` should update the architecture so the
+`architecture.md`; a `bmad-agent-po` should update the architecture so the
 two tracked planning artifacts agree (this spike does **not** edit
 `architecture.md`):
 
@@ -382,7 +382,7 @@ two tracked planning artifacts agree (this spike does **not** edit
   → indeterminate`. This record follows the Gap-C line (`128 → indeterminate`);
   the correct-course should resolve the architecture's own two conflicting lines.
 
-**APPLIED 2026-07-14** via `bmad-correct-course`: all four items reconciled into
+**APPLIED 2026-07-14** via `bmad-agent-po`: all four items reconciled into
 `architecture.md` (frontmatter exitCodes, the pinned-engine-contracts line, Gap-C
 osv-exit-codes + withhold-reason temp-name, the Offline-DB content-pre-flight
 invariant, and the security-invariants temp-name line — each carries a

@@ -42,10 +42,8 @@ baseline_revision: '1a0857aa9be731c5868e3f1f76bcb2b46d621a43'
 
 ## Binding
 
-Parent Spec capability: `spec-work-passports-dated-extracts CAP-1`.
-Surface: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-work-passports-dated-extracts/transports-and-vendors.md; the existing Postgres app / a steward load duty..
-Ledger key: `61-1-corridor-transports-upload-default`.
-Minted 2026-09-16 from `epics.md` so `marshal factory dispatch` can resolve `spec-61-1-corridor-transports-upload-default.md`.
+Parent Spec capability: `spec-work-passports-dated-extracts CAP-1`. Ledger key:
+`61-1-corridor-transports-upload-default`.
 
 ## Code Map
 
@@ -266,17 +264,11 @@ Blocking condition: none
 
 **Residual risks.**
 - The follow-up-review risk named above (the four medium patches, particularly the reordered `load_extract` flow, unseen by a fresh review layer).
-- No ledger/PR mechanics were run: `sprint-status-ledger.yaml` still reads `backlog` for `61-1-corridor-transports-upload-default` (ledger promotion via `sprint-ledger-sync` and any PR/label mechanics are a separate step, per AGENTS.md, from this single-story `bmad-build-auto` dispatch); no `pr-preflight`/shared-surface station suite was run since this branch touches only `pyforge-steward`'s own tree and no `pixi.toml`/`pyforge-core` shared surface.
 - `corridor.yaml`'s `shared-folder`/`email` rows remain inert declarations with zero runtime behavior, exactly as scoped — a later story enabling either would need to add real ingestion behavior, not just flip `state: on`.
 - `_MAX_WAYBILL_LENGTH` is enforced only in `LoadDuty.run` (the CLI boundary), not inside `load_extract` itself — a future direct caller of `load_extract` bypassing the CLI would not get this guard; acceptable for now since the CLI is the only caller today.
 
-## Criteria from v6 epics.md (Story 61.1)
+## Criteria (Story 61.1)
 
-**Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-139
-**Surface:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-work-passports-dated-extracts/transports-and-vendors.md`;
-the existing Postgres app / a steward load duty.
-**Given** vendor and estate lists have no idempotent drop path
-**When** this story lands
-**Then** inbound and outbound files load by batch sha + waybill
-**And** default transport is app upload; email and share-folder are plugins
+**Given** vendor and estate lists have no idempotent drop path **When** this story lands **Then** inbound and outbound
+files load by batch sha + waybill **And** default transport is app upload; email and share-folder are plugins
 **Status:** done

@@ -42,4 +42,3 @@ Minted 2026-09-28 from the station Dream's entry of the same name — steward's 
 
 ## Notes
 
-- Converted from v6 `## Epic 72` (ledger key `epic-72`: done).

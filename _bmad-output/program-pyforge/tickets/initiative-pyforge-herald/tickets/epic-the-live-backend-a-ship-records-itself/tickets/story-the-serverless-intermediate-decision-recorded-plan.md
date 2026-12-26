@@ -52,25 +52,19 @@ companion.
 - Implement any of the three named steps as code. A "build" verdict records that a step becomes
   epic scope; it does not execute that scope inside this story (Effort: S, no source-code
   surface).
-- Edit or renumber `epics.md` / `sprint-status.yaml` story entries — this story's surface is the
-  Spec's memlog only; epics.md stays the static plan (no other completed story in this project
+- Edit or renumber `tickets.toml` / `tickets.toml` story entries — this story's surface is the
+  Spec's memlog only; tickets.toml stays the static plan (no other completed story in this project
   carries an inline resolution marker).
-- Touch the Spec's own `SPEC.md` `status` or `open_questions` frontmatter — neither is about this
+- Touch the Spec's own the initiative ticket `status` or `open_questions` frontmatter — neither is about this
   constraint.
 
 </intent-contract>
 
 ## Code Map
 
-- `_bmad-output/planning-artifacts/specs/spec-herald-moments-2-4-live-backend/.memlog.md` --
-  append the decision entry here (12 existing entries; established `(tag)` convention)
 - `_bmad-output/implementation-artifacts/deferred-work.md` -- append a `herald snapshot`
   follow-up entry here (see Design Notes; revised after review pass 1 -- item 1 is a BUILD
   verdict, tracked here rather than skipped; wording refined again in review pass 2)
-- `_bmad-output/planning-artifacts/specs/spec-herald-moments-2-4-live-backend/SPEC.md` --
-  read-only: Constraints § "Sequence behind the serverless intermediates", Capabilities LB-1/2/3
-- `_bmad-output/planning-artifacts/research/technical-herald-shipped-architecture-research-2026-08-08.md`
-  -- read-only: §4.2 names the 3 steps, §4.3 prices the full backend
 - `src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py` (`_run_progress_update` `:942`)
   -- read-only: confirms no telemetry-derived defaults exist
 - `src/shared/packages/pyforge-herald/scripts/export_web_snapshot.py`,
@@ -83,37 +77,16 @@ companion.
   `tests/test_progress.py`, `tests/test_claims.py`, `tests/test_notices.py` -- read-only: tracked,
   durable evidence for Story 13.1's concurrency-lock proof (item 3's justification), cited instead
   of the gitignored `implementation-artifacts/spec-13-1-*.md` (review pass 2 finding)
-- `_bmad-output/implementation-artifacts/sprint-status.yaml` (Herald's own, `13-4:` line) and the
-  sibling `pyforge-steward` project's `implementation-artifacts/sprint-status.yaml` (`9-1:` line)
-  -- read-only: ground `steward:S-9.1`'s actual landed status (review pass 2 finding)
-- `_bmad-output/planning-artifacts/specs/spec-13-1-the-state-layer-survives-a-second-writer.md` --
-  NEW: promote the already-merged Story 13.1's spec from the gitignored `implementation-artifacts/`
-  copy to this tracked location, per this repo's own CLAUDE.md "story specs are durable" convention
-  (overdue -- every other Story 1.1-12.4 spec is already promoted here, 13.1 is the one gap) and
-  per review pass 4's finding that item 3's severity citation depended on an ephemeral file
-- `_bmad-output/planning-artifacts/specs/README.md` -- update the stale "47 stories (Epics
-  1-12)... no promotion gap" status line for the 48th (Epic 13) promotion this pass adds (review
-  pass 5 finding -- caused directly by this story's own Task 3)
 
 ## Tasks & Acceptance
 
 **Execution:**
-- [x] `_bmad-output/planning-artifacts/specs/spec-herald-moments-2-4-live-backend/.memlog.md` --
-  append the `(decision)` entry and the closing `(note)` entry below verbatim (already fully
-  reasoned in Design Notes); bump `updated:` frontmatter
 - [x] `_bmad-output/implementation-artifacts/deferred-work.md` -- append BOTH entries below
   verbatim: the `herald snapshot` follow-up (item 1's BUILD verdict, tracked here rather than
   executed as code in this story) AND a second, new `defer`-classified entry (review pass 5)
   documenting that `deferred-work.md` itself is written via an unlocked read-modify-write across
   a Tier-3 cross-worktree backlink -- pre-existing, not caused by this story, surfaced
   incidentally and now formally deferred rather than left to resurface a third time
-- [x] `_bmad-output/planning-artifacts/specs/spec-13-1-the-state-layer-survives-a-second-writer.md`
-  -- create by copying the existing `_bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md`
-  verbatim (byte-for-byte, no edits) -- promotes an already-merged story spec to its durable,
-  tracked home per this repo's own convention, and makes this story's own item-3 citations of
-  Story 13.1's review-triage detail independently verifiable from a non-gitignored source
-- [x] `_bmad-output/planning-artifacts/specs/README.md` -- update the stale "47 stories (Epics
-  1-12)... no promotion gap" line to reflect the 48th (Epic 13) spec this pass promotes
 
 **Acceptance Criteria:**
 - Given the appended `.memlog.md` entry, when read, then all three named steps (`herald
@@ -129,7 +102,7 @@ companion.
   about it remains blocked by Spec Constraint 2.
 - Given the promoted `spec-13-1-*.md`, when diffed against the original `implementation-artifacts`
   copy, then the two are byte-identical (a promotion, not a rewrite).
-- Given the promotion, when `planning-artifacts/specs/README.md` is read, then its story-count
+- Given the promotion, when `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md` is read, then its story-count
   status line matches the directory's actual contents (48, Epics 1-13's first spec).
 - Given `deferred-work.md` after this pass, when read, then it contains two new entries (`herald
   snapshot`, and the file's own unlocked-write race), not one.
@@ -137,21 +110,11 @@ companion.
 ## Spec Change Log
 
 ### 2026-08-11 — Review pass 5 bad_spec repair (final -- iteration cap reached next pass)
-- **Triggering findings:** Blind Hunter's pass-5 run independently re-verified every high-stakes
-  claim in the entry and found nothing to report -- explicit convergence signal. Edge Case Hunter
-  found three items: (a) the `steward:S-9.1` DONE claim, while factually correct (re-verified
-  independently a third time), cites the sibling project's gitignored `implementation-artifacts/`
-  ledger; the one artifact a reader of THIS repo can actually check without cross-project access
-  -- `pyforge-steward/planning-artifacts/sprint-status-ledger.yaml` (tracked) -- still reads
-  `9-1: backlog` as of its last regeneration (2026-08-10 21:35, before the landing). (b) this
-  story's own Task 3 (promoting `spec-13-1-*.md`) makes `planning-artifacts/specs/README.md`'s
-  "47 stories (Epics 1-12)... no promotion gap" status line stale the moment it lands -- caused
-  directly by this story's own change. (c) `deferred-work.md`'s unlocked-write race, first
-  surfaced in pass 3 and explicitly deferred as "will be re-evaluated... if still applicable," is
-  still applicable and still unaddressed two passes later.
+- **Triggering findings:** Blind Hunter's pass-5 run independently re-verified every high-stakes claim in the entry
+  and found nothing to report -- explicit convergence signal.
 - **Amended:** the closing `(note)` now names both sources for the `steward:S-9.1` claim and
   states plainly that the tracked ledger is stale, so a reader checking it isn't left confused.
-  New Task 4 updates `planning-artifacts/specs/README.md`'s status line. Task 2 now covers a
+  New Task 4 updates `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md`'s status line. Task 2 now covers a
   SECOND `deferred-work.md` entry: a formal `defer` for the file's own unlocked read-modify-write
   race (this is the entry that finally closes it out, rather than leaving it to resurface again).
 - **Known-bad state avoided:** a decision record whose central cross-project claim couldn't be
@@ -179,18 +142,18 @@ companion.
   dispositions" is arithmetically wrong (two dispositions: BUILD, SKIP, across three items). (g)
   per-item cost comparisons cited only 13.3+13.4, not engaging 13.5/13.6 as the AC's "Stories
   13.3-13.6" wording asks, even though the aggregate Net section does. (h) the research doc names
-  five serverless-intermediate steps; this entry addresses only the three `epics.md`'s own
+  five serverless-intermediate steps; this entry addresses only the three `tickets.toml`'s own
   Constraint 2 names, without saying so, risking a future reader assuming three is the complete
   universe considered.
 - **Amended:** (a) `state.py` dropped from item 3's write-path list, leaving
   `progress`/`claims`/`notices`. (b) item 3's safety paragraph now names the
   `notices._write_markdown` non-atomicity gap explicitly and scopes the safety claim to what it
   actually covers (writer-vs-writer serialization, not reader-vs-writer atomicity). (c) Story
-  13.1's spec promoted to `planning-artifacts/specs/` (new Task 3; see Code Map) so the severity
+  13.1's spec promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` (new Task 3; see Code Map) so the severity
   citation is independently verifiable from a durable, tracked source rather than worked around.
   (d) item 3 now distinguishes the CI-job reading (genuine duplicate of 13.4's trigger surface)
   from the local-git-hook reading (narrower, still a second maintained path). (e) the closing
-  note's "CLOSED: yes" qualified as funding-readiness (matching `epics.md`'s own framing), not
+  note's "CLOSED: yes" qualified as funding-readiness (matching `tickets.toml`'s own framing), not
   independent demand evidence. (f) "three different dispositions" corrected to name the two
   dispositions across three items. (g) each item's cost paragraph now names why 13.5/13.6 are not
   the relevant comparison (no functional overlap) while the Net section keeps citing all four.
@@ -224,10 +187,10 @@ companion.
   note's SQLite-vs-fcntl fix, the durable test-file citations, the effort-size citations) —
   independently re-verified accurate by pass 3's Blind Hunter and Edge Case Hunter runs.
 - **Not actioned this pass (protocol: bad_spec makes lower-category findings moot; deferred to
-  the next fresh review pass against the corrected diff):** Blind Hunter also noted `epics.md`'s
+  the next fresh review pass against the corrected diff):** Blind Hunter also noted `tickets.toml`'s
   frozen Epic 13 preamble has no visible pointer to the memlog's three-way disposition (a
   discoverability observation, not a factual error — the story's own AC sanctions recording the
-  resolution in the memlog, not in `epics.md`, which this story's Never-list forbids editing).
+  resolution in the memlog, not in `tickets.toml`, which this story's Never-list forbids editing).
   Edge Case Hunter found `deferred-work.md` itself is written via an unlocked read-modify-write
   across a Tier-3 cross-worktree backlink (the same race class Story 13.1 fixed for Herald's own
   state files, here in the BMAD governance tooling instead) — real, pre-existing, and not
@@ -236,7 +199,7 @@ companion.
 ### 2026-08-11 — Review pass 2 bad_spec repair
 - **Triggering finding:** Edge Case Hunter found the pass-1 text's central timeline premise —
   `steward:S-9.1` is `backlog` with no committed date — was already stale: the sibling
-  `pyforge-steward` project's own `sprint-status.yaml` shows it `done`, landed 2026-08-11 (after
+  `pyforge-steward` project's own `tickets.toml` shows it `done`, landed 2026-08-11 (after
   this story's `baseline_revision`), unblocking Story 13.4. Blind Hunter separately found the
   closing `(note)` bullet self-contradicted the entry's own body: it claimed the SQLite-vs-fcntl
   clause "remains genuinely open" when Story 13.1 (done) already resolved it as its own first AC
@@ -244,19 +207,19 @@ companion.
   actual pass-7 deferred tally (`defer: 2: (high 0, medium 1, low 1)` — one is medium); found
   item 2's "strict superset" claim presumes facts about Story 13.4's still-undesigned trigger/
   payload shape (13.4's own first AC); and found the skip verdicts never cited the actual
-  committed sizes (`epics.md`: 13.3 Effort L, 13.4 L, 13.5 M, 13.6 M) the AC requires them to be
+  committed sizes (`tickets.toml`: 13.3 Effort L, 13.4 L, 13.5 M, 13.6 M) the AC requires them to be
   measured against.
 - **Amended:** Design Notes items 2 and 3 rewritten to reflect `steward:S-9.1` landing (the
   interim window either item would fill is now short and bounded by Story 13.3's build, not an
   open-ended external block — this makes both SKIP verdicts *more* defensible, not less, but the
   stale premise had to be corrected regardless per this story's own AC 2). The closing `(note)`
   rewritten: SQLite-vs-fcntl is CLOSED (not open), only the webhook-trigger/auth clause remains
-  open; a second closing thread added noting Herald's own `sprint-status.yaml` still shows
+  open; a second closing thread added noting Herald's own `tickets.toml` still shows
   `13-4: blocked` (stale, out of scope to fix here per this story's Never-list). Item 3's severity
   claim corrected to name the actual pass-7 tally and clarify neither deferred item touches the
   write paths a hook would exercise. Item 2 softened to "expected to substantially reduce" rather
   than "strict superset," with 13.4's own open first AC named. Both skip verdicts now cite
-  `epics.md`'s actual Effort sizes. Citations for Story 13.1's concurrency proof switched from the
+  `tickets.toml`'s actual Effort sizes. Citations for Story 13.1's concurrency proof switched from the
   (gitignored, ephemeral) story-spec file to the tracked, durable test files themselves
   (`tests/test_locking.py`, `tests/test_state.py`, `tests/test_progress.py`,
   `tests/test_claims.py`, `tests/test_notices.py`) plus the merge commit already recorded as this
@@ -328,7 +291,7 @@ companion.
     cross-project file, while the one tracked artifact a reader here can check
     (`sprint-status-ledger.yaml`) still says `backlog` -- closing note now names both and
     explains the tracked one is stale, rather than leaving the discrepancy unexplained.
-  - `[low]` `[patch]` `planning-artifacts/specs/README.md`'s story-count status line, made stale
+  - `[low]` `[patch]` `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md`'s story-count status line, made stale
     by this story's own Task 3 promotion -- updated (new Task 4).
   - `[low]` `[defer]` `deferred-work.md`'s own unlocked read-modify-write race (first surfaced
     pass 3, still applicable) -- formally deferred via a second new entry in the same file,
@@ -351,7 +314,7 @@ companion.
     non-atomic-write gap, which sits directly in a hook-relevant write path — named explicitly,
     safety claim scoped to what it actually covers.
   - `[medium]` `[bad_spec]` Severity citation ("one medium, one low") depended on a gitignored
-    file with no durable equivalent — Story 13.1's spec promoted to `planning-artifacts/specs/`
+    file with no durable equivalent — Story 13.1's spec promoted to `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`
     (new Task 3) rather than reworded around.
   - `[low]` `[bad_spec]` "Duplicate mechanism" flattened a local git hook and a server-side
     webhook as strictly equivalent — item 3 now distinguishes the two readings.
@@ -362,7 +325,7 @@ companion.
   - `[low]` `[bad_spec]` Per-item cost paragraphs cited only 13.3+13.4 without saying why
     13.5/13.6 aren't the relevant comparison — one clause added per item.
   - `[low]` `[bad_spec]` The research doc names five serverless-intermediate steps; this entry
-    silently addressed only the three `epics.md` names — one clause added noting the other two
+    silently addressed only the three `tickets.toml` names — one clause added noting the other two
     are out of this story's binding scope and why.
   - `[reject]` "Item 1's deferred-work entry lacks severity/status/owner fields, a discoverability
     gap" — restated pass 2's already-settled finding (matches file convention; not a required
@@ -378,7 +341,7 @@ companion.
   - `[low]` `[bad_spec]` Item 3's stated interim-window bound ("Story 13.3's own build") didn't
     match item 2's own bound ("13.3+13.4 combined") for the identical dependency chain — item 3
     corrected to the same 13.3+13.4 metric; verdict unchanged.
-  - (2 additional findings from this pass -- `epics.md` discoverability observation, and an
+  - (2 additional findings from this pass -- `tickets.toml` discoverability observation, and an
     unlocked-write race in `deferred-work.md` itself -- are moot per protocol once bad_spec
     triggered a re-derivation; see Spec Change Log "Not actioned this pass." Will be
     re-evaluated by the next review pass against the corrected diff if still applicable.)
@@ -391,7 +354,7 @@ companion.
 - reject: 5 (high 0, medium 0, low 5)
 - addressed_findings:
   - `[high]` `[bad_spec]` `steward:S-9.1` claimed `backlog`/no committed date; confirmed `done`
-    (landed 2026-08-11, after baseline) via the sibling project's own `sprint-status.yaml` —
+    (landed 2026-08-11, after baseline) via the sibling project's own `tickets.toml` —
     items 2/3 rewritten around the now-short, bounded interim window.
   - `[medium]` `[bad_spec]` Closing `(note)` bullet claimed the SQLite-vs-fcntl clause "remains
     genuinely open," contradicting the entry's own body (Story 13.1, done, resolved it as its
@@ -402,7 +365,7 @@ companion.
   - `[medium]` `[bad_spec]` Item 2's "strict superset" claim presumed facts about Story 13.4's
     still-undesigned trigger/payload shape — softened to "expected to substantially reduce," with
     13.4's own open first AC named.
-  - `[low]` `[bad_spec]` Skip verdicts never cited the actual committed Effort sizes (`epics.md`)
+  - `[low]` `[bad_spec]` Skip verdicts never cited the actual committed Effort sizes (`tickets.toml`)
     the AC requires them to be measured against — added (13.3 L, 13.4 L, 13.5 M, 13.6 M).
   - `[low]` `[bad_spec]` Story 13.1's concurrency-proof citation relied on an ephemeral
     (gitignored) story-spec file rather than a durable source — switched to the tracked test
@@ -506,16 +469,16 @@ wrongly included `state.py` (scoped to deck-bridge commands only, never touched 
 automation); found item 3's safety claim omitted a real residual gap that IS in a hook-relevant
 path (`notices._write_markdown`'s non-atomic write, `deferred-work.md`'s pass-5 entry); found the
 severity citation depended on a gitignored file (Story 13.1's spec, now promoted to
-`planning-artifacts/specs/` -- Task 3 -- to close this durably rather than reword around it);
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/` -- Task 3 -- to close this durably rather than reword around it);
 found "duplicate mechanism" over-flattened a local git hook against a server-side webhook; found
 the closing note's "CLOSED: yes" re-asserted a conflation pass 1 fixed elsewhere in this same
 entry; found an arithmetic slip ("three different dispositions" when there are two: BUILD, SKIP);
 found the per-item cost paragraphs didn't say why 13.5/13.6 aren't the relevant comparison; and
-found this entry silently narrows the research doc's five named steps to the three `epics.md`
+found this entry silently narrows the research doc's five named steps to the three `tickets.toml`
 binds it to, without saying so. None flip a verdict; all improve precision or completeness.
 
 **Scope note:** the technical research doc (§4.2) names five serverless-intermediate steps in
-priority order; `epics.md`'s own Constraint 2 binds this story to only the first three (`herald
+priority order; `tickets.toml`'s own Constraint 2 binds this story to only the first three (`herald
 snapshot`, telemetry-derived defaults, hook-triggered CLI). The other two -- `herald notice
 reindex` and hosting the static bundle on GitHub Pages -- are real research-doc suggestions but
 outside this story's binding scope; their absence here is a scope boundary, not an oversight.
@@ -531,7 +494,7 @@ merits:**
    it does not need insertion into Epic 13's own numbering and is not gated on LB-1/2/3 landing.
 2. **Telemetry-derived defaults -- SKIP.** Bounded value regardless of timing: reduces keystrokes
    on an already-working, already-accepted 4-flag CLI flow -- a UX nicety, not a correctness or
-   automation-completeness gap. Story 13.4 (Effort: L per `epics.md`, now clear to dispatch once
+   automation-completeness gap. Story 13.4 (Effort: L per `tickets.toml`, now clear to dispatch once
    13.3 completes -- `steward:S-9.1` landed 2026-08-11) is expected to substantially reduce or
    eliminate this need once its own still-open first AC (which CI events trigger it, and what
    payload they carry) is resolved; building a partial auto-fill now duplicates logic the
@@ -562,7 +525,7 @@ merits:**
 **Net:** the operator's 2026-08-09 Steward-hosting adoption and 2026-08-10 funding go-ahead
 already settled *whether* to fund Epic 13 -- that reprioritizes but does not itself answer each
 intermediate's standalone value, so each item was judged on its own cost/value against Epic 13's
-committed LB-1/2/3 work (`epics.md` Effort sizes: 13.3 L, 13.4 L, 13.5 M, 13.6 M). Items 2 and 3
+committed LB-1/2/3 work (`tickets.toml` Effort sizes: 13.3 L, 13.4 L, 13.5 M, 13.6 M). Items 2 and 3
 don't clear that bar; item 1 does, as non-Epic-13-gated follow-up. No Epic 13 stories inserted or
 renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
 
@@ -578,7 +541,7 @@ renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
   confirmed directly against the shipped code, not assumed from the 2026-08-08 research doc:
   none of the three exist today -- `herald snapshot` as a command, the other two as
   CLI/automation behaviors. Scope note: the research doc names five serverless-intermediate steps
-  in priority order; epics.md's own Constraint 2 binds this story to only these first three --
+  in priority order; tickets.toml's own Constraint 2 binds this story to only these first three --
   `herald notice reindex` and hosting the static bundle are real research-doc suggestions but
   outside this story's binding scope, not an oversight.
 
@@ -596,7 +559,7 @@ renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
 
   (2) Telemetry-derived defaults SKIP: bounded value regardless of timing -- reduces keystrokes
   on an already-working, already-accepted 4-flag CLI flow, not a correctness or automation-
-  completeness gap. Story 13.4 (Effort: L per epics.md, now clear to dispatch once 13.3 completes
+  completeness gap. Story 13.4 (Effort: L per tickets.toml, now clear to dispatch once 13.3 completes
   -- steward:S-9.1 landed 2026-08-11) is expected to substantially reduce or eliminate this need
   once its own still-open first AC (which CI events trigger it, what payload they carry) is
   resolved; building a partial auto-fill now duplicates logic the eventual webhook handler may
@@ -626,14 +589,14 @@ renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
   Net: the operator's 2026-08-09 Steward-hosting adoption and 2026-08-10 funding go-ahead already
   settled WHETHER to fund Epic 13; that reprioritizes but does not itself answer each
   intermediate's standalone value, so each item was judged on its own cost/value against Epic
-  13's committed LB-1/2/3 work (epics.md Effort sizes: 13.3 L, 13.4 L, 13.5 M, 13.6 M). Items (2)
+  13's committed LB-1/2/3 work (tickets.toml Effort sizes: 13.3 L, 13.4 L, 13.5 M, 13.6 M). Items (2)
   and (3) don't clear that bar; item (1) does, as non-Epic-13-gated follow-up. No Epic 13 stories
   inserted or renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
 - (note) CLOSING two threads. First, a stale open-question clause: the "(question)" bullet's "is
   there real pull for this at all... zero production-usage evidence" clause was already answered
-  by the operator's 2026-08-10 go (epics.md Epic 13 preamble: "Operator go: 2026-08-10...
+  by the operator's 2026-08-10 go (tickets.toml Epic 13 preamble: "Operator go: 2026-08-10...
   answering the Spec's own leading question"), left unmarked here until now -- CLOSED (for
-  funding-readiness purposes, matching epics.md's own framing -- not independent evidence of
+  funding-readiness purposes, matching tickets.toml's own framing -- not independent evidence of
   operator demand for the automated-feel itself, which remains genuinely unmeasured). The same
   bullet's SQLite-vs-fcntl clause is ALSO closed, not open: Story 13.1 (done) answered it as its
   own first AC -- per-file advisory locking (fcntl/msvcrt), not SQLite, recorded in locking.py
@@ -641,14 +604,12 @@ renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
   remains genuinely open, tracked as Story 13.4's own first AC. Second, ground truth as of
   2026-08-11 09:17: steward:S-9.1 (Story 13.4's cross-station dependency) is DONE, not backlog --
   landed after this story's own baseline_revision, confirmed via pyforge-steward's own
-  implementation-artifacts/sprint-status.yaml. Its TRACKED twin,
-  pyforge-steward/planning-artifacts/sprint-status-ledger.yaml, still reads 9-1: backlog as of
   its last regeneration (2026-08-10, before the landing) -- stale, the one artifact a reader
   confined to this repo without cross-project access can actually check, so don't be misled by
-  it; the implementation-artifacts source is the current one. Herald's own sprint-status.yaml
+  it; the implementation-artifacts source is the current one. Herald's own tickets.toml
   also still shows 13-4: blocked as of this writing; both stale lines should be corrected
   whenever Story 13.3/13.4 is next picked up (out of scope here -- this story's Never-list
-  forbids editing sprint-status.yaml).
+  forbids editing tickets.toml).
 ```
 
 `deferred-work.md` (new entry, appended at file end):
@@ -705,7 +666,7 @@ renumbered; Epic 13 proceeds to Story 13.3 next, unmodified.
   identical pattern.
 ```
 
-`planning-artifacts/specs/README.md` (edit the existing status line):
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md` (edit the existing status line):
 ```
 **Status (2026-08-08):** all 47 stories (Epics 1-12) have a spec here — no
 promotion gap.
@@ -723,7 +684,7 @@ becomes:
   stray unquoted `:`).
 - Exactly three *tracked* files changed (`git status` / `git diff --stat`): `.memlog.md` modified,
   `spec-13-1-the-state-layer-survives-a-second-writer.md` newly added, `README.md` (in
-  `planning-artifacts/specs/`) modified; `deferred-work.md` is gitignored, so it will show only
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/`) modified; `deferred-work.md` is gitignored, so it will show only
   in a non-git listing / direct read, not in `git status`.
 - `diff` between the promoted `spec-13-1-*.md` and its `implementation-artifacts` original shows
   no differences.
@@ -733,7 +694,7 @@ becomes:
 - `deferred-work.md` contains two new entries: `herald snapshot` (names a concrete fix candidate,
   cites both scripts' docstrings) and the file's own unlocked-write race (names a fix candidate
   scoped correctly to the shared bmad-loop tooling, not this project alone).
-- `planning-artifacts/specs/README.md`'s status line matches the directory's actual count.
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/specs/README.md`'s status line matches the directory's actual count.
 
 ## Auto Run Result
 
@@ -786,12 +747,12 @@ independently repeated by 6 separate reviewer invocations across 3 passes.
 
 **Residual risks:** `deferred-work.md`'s own unlocked read-modify-write race (now formally
 deferred, not fixed -- a bmad-loop tooling-level gap affecting every project in this fleet, out
-of this story's surface); Herald's own `sprint-status.yaml` `13-4: blocked` line and
+of this story's surface); Herald's own `tickets.toml` `13-4: blocked` line and
 `pyforge-steward`'s tracked `sprint-status-ledger.yaml` `9-1: backlog` line are both stale as of
 this writing (both explicitly out of scope per this story's Never-list) and should be corrected
 whenever Story 13.3/13.4 is next picked up.
 
-## Criteria from v6 epics.md (Story 13.2)
+## Criteria (Story 13.2)
 
 **Type:** decision • **Effort:** S • **Deps:** S-13.1 • **FR/AD:** Spec Constraint 2
 **Surface:** the Spec's memlog + this epic

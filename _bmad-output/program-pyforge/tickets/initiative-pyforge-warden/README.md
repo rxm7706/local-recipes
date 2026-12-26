@@ -6,4 +6,4 @@ manifests, one schema-validated `ComplianceReport` behind one exit code.
 dist `pyforge-warden` / module `pyforge.warden` / CLI `warden`.
 
 BMAD Tier-2 output for this project (`research/`, `briefs/`, `prds/`,
-`architecture/`, `epics.md`, `specs/`, `retros/`).
+`architecture/`, `tickets.toml`, `specs/`, `retros/`).

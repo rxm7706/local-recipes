@@ -8,9 +8,9 @@ updated: "2026-10-15"
 scope: "everything atlas landed since retro-pyforge-atlas-2026-09-20 — Epics 25, 26, 27, 28, 29 and 31 (all done), the Story 20.4 and 27.1 follow-up reviews, the four 2026-10-04 hotfixes, and Epic 30 (minted 2026-10-14, backlog, not reviewed here)"
 basis: "git log --first-parent --since=2026-09-20 origin/main -- src/shared/packages/pyforge-atlas _bmad-output/projects/pyforge-atlas, at 17ca13adaa;
   gh pr list (merged atlas PRs since 2026-09-20);
-  planning-artifacts/sprint-status-ledger.yaml (tracked twin); planning-artifacts/epics.md (Epics 24-31);
+  planning-artifacts/sprint-status-ledger.yaml (tracked twin); _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/tickets.toml (Epics 24-31);
   the tracked story specs spec-25-1 through spec-31-1 (Review Triage Log, Spec Change Log, Auto Run Result);
-  planning-artifacts/deferred-work-ledger.md;
+  _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md;
   steward spec-103-5 (its review, nit 5); steward spec-98-1;
   live source reads: tests/integration/dashboard/test_dashboard_e2e.py, scripts/lint_types.py, pyforge-steward preflight.py,
   .github/workflows/pyforge-station-tests.yml, pyforge-marshal cli/dispatch.py, both marshal-policy.toml files"
@@ -27,7 +27,7 @@ two test-harness fixes, and a type gate run against the libraries atlas ships wi
 
 **Method.** Written by hand in the shape of the 2026-09-14 station retro, not by `bmad-retrospective -H`. That skill
 reviews one epic, writes into Tier-3 `implementation-artifacts/` and marks its own retro key with `sprint_status.py`.
-This retro covers six epics, lands tracked under `planning-artifacts/retros/` (see this directory's README), and
+This retro covers six epics, lands tracked under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/retros/` (see this directory's README), and
 moves ledger keys through the Tier-3 feed and `sprint-ledger-sync`. It keeps the skill's rules: every finding names its
 source, and each epic gets a verdict in the skill's spelling.
 
@@ -84,7 +84,7 @@ Basilisk walk read an empty page after the first as a complete catalog; `DW-FRR-
 
    The two gaps behind the first three are still open at `17ca13adaa`. First, `pyforge-deps-test` runs in no workflow
    (no `.github/workflows/*.yml` step names it), in no `pr-preflight` lane (`pixi.toml:1639`), and not in atlas's
-   `verify_commands` (`planning-artifacts/marshal-policy.toml:51`-`:54`). Only marshal's own policy runs it. It passes on
+   `verify_commands` (`_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/marshal-policy.toml:51`-`:54`). Only marshal's own policy runs it. It passes on
    main today (130 passed, 3 skipped). → `DW-atlas-retro-2026-10-15-4`. Second, steward Story 98.1 (#2159) derives each
    suite's triggers from what its tests read, but `steward_paths` (`pyforge-station-tests.yml:367`-`:406`) still names no
    station's `src/`. The guild-env test reads every `pyforge-*/src`

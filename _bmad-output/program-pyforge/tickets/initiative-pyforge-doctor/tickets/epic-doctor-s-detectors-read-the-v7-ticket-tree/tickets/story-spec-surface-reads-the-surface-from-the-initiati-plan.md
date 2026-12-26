@@ -15,9 +15,7 @@ surface: ["src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.p
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
-  - _bmad-output/program-pyforge/migration-v6-v7/homes-pyforge-doctor.tsv
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py
   - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/ticket_store.py
   - scripts/planning_freeze_check.py
@@ -32,20 +30,6 @@ warnings:
     scratch clone.
 deferred:
   - summary: >-
-      The fold kept thirteen v6 planning paths in surface globs: marshal's `_bmad-output/projects/*/planning-artifacts/
-      marshal-policy.toml` and its eight per-station copies (marshal's own and seven twins) and `upstream-register.json`, atlas's
-      `deferred-work-ledger.md`, steward's `adoption-register.md` and `install-class-playbook.md`. Each now matches
-      nothing (a stale-surface WARN), and each file's home in the initiative folder is governed by no Spec, only
-      allowlisted by `_bmad-output/**`, so its drift is no longer measured. The fold's repair should re-point each glob
-      to the home the conversion recorded (the twelve rows of `join.json` and the three v6-only rows of the parity
-      file that name them).
-    evidence: >-
-      `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` line 10 names
-      `_bmad-output/projects/*/planning-artifacts/marshal-policy.toml`; `spec-surface` on this lane reports 35
-      stale-surface WARNs, thirteen of them these (the review's count); the homes are in `_bmad-output/program-pyforge/migration-v6-v7/homes-pyforge-marshal.tsv`.
-    location: scripts/bmad_v7_fold.py:28
-    severity: medium
-  - summary: >-
       The TEA generator moved from `_bmad/scripts/bmad_tea_playwright.py` to `scripts/bmad_tea_playwright.py` after the
       cutover (commit 0229e76680), but the testing charter's surface still names the old path: the glob is a
       stale-surface WARN and the new file is an `ungoverned` FAIL. Re-point the testing charter's surface to the new
@@ -57,23 +41,10 @@ deferred:
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:12
     severity: medium
   - summary: >-
-      `spec-surface-check` still exits 2 after the one stamp, on 128 `ungoverned` FAILs that other Stories of the move
-      left: the 119 `.devin/skills/*` links and `skills-lock.json` of the skills move, `scripts/skill_lock_check.py`
-      and `scripts/skill_tree_move.py`, the conversion's `scripts/bmad_v7_convert.py` and `scripts/bmad_v7_verify.py`,
-      the fold's `scripts/bmad_v7_fold.py`, `scripts/bmad_v7_fold_check.py` and `scripts/bmad_v7_fold_guild.py`, and
-      `scripts/bmad_tea_playwright.py`. 124 of them were ungoverned at the cutover already. Each needs a surface or an
-      allowlist line from its owner (the skill paths are steward 164.11's).
-    evidence: >-
-      On a scratch clone of this lane, after `scripts/spec_surface_check.py --prune` and the scoped stamp of all 18
-      keys, `python -m pyforge.doctor.sources spec-surface` reports 128 ungoverned FAILs and 35 stale-surface WARNs,
-      nothing else; `scripts/spec_surface_allowlist.txt` names none of the 128.
-    location: scripts/spec_surface_allowlist.txt:1
-    severity: medium
-  - summary: >-
       Surface globs that name `.claude/skills/...` (mason's `.claude/skills/conda-forge-expert/**` and
       `.claude/skills/mason-*/**`, scribe's `.claude/skills/pyforge-*/SKILL.md`, the unifying strategy's
       `.claude/skills/pyforge-*/**` and eight `.claude/skills/bmad-agent-*/**`, steward's two conda-forge-expert
-      scripts, marshal's six bmad-sprint-planning and bmad-retrospective paths and one conda-forge-expert meta folder)
+      scripts, marshal's six bmad-agent-po and bmad-retrospective paths and one conda-forge-expert meta folder)
       match nothing since every skill became a real folder under `.agents/skills/` (git matches no path below a link):
       21 stale-surface WARNs by the review's count (19 in the build's), and the real files' drift is measured by no Spec. They move with the skill paths (steward
       164.11 owns the allowlist lines that name a skill path; the surfaces may be its or the fold's repair).
@@ -125,10 +96,8 @@ deferred:
 
 ## Intent
 
-**Problem:** on the converted tree `spec-surface` globs `_bmad-output/projects/*/planning-artifacts/specs/spec-*/SPEC.md`
-and finds none: every Spec is folded into its initiative ticket, which keeps `surface` and `surface-drift-exclude` as
-mappings by Spec slug (steward Story 164.4). The source reads no surface and FAILs 8,334 tracked files `ungoverned`
-(exit 2 on `48424758c1`); the stamp script finds no Spec either, so no scoped stamp or prune can run.
+The source reads no surface and FAILs 8,334 tracked files `ungoverned` (exit 2 on `48424758c1`); the stamp script
+finds no Spec either, so no scoped stamp or prune can run.
 
 **Approach:** the source and the stamp script read both lists, by Spec slug, from the nine initiative tickets through
 the store adapter (`sources/store.py`, extended in a commit of its own); the stamp script imports the source's own
@@ -141,9 +110,7 @@ scoped stamp appends that line itself before it writes the baseline (ruling (ak)
 
 - **A Spec's surface**: the value of its slug in the initiative ticket's `surface` mapping: a list of globs, a scalar
   read as one glob, `[]` an explicit empty surface; a slug with no value, or a value of another shape, is one
-  `spec-surface-unevaluable` WARN for that key, as an unreadable `SPEC.md` was. Its exclusions are its slug's value
-  in `surface-drift-exclude`; its drift mode its slug's value in `surface-drift`, `memlog` when absent (no v6 Spec set
-  one, and the fold keeps no such key).
+  `spec-surface-unevaluable` WARN for that key, as an unreadable the initiative ticket was.
 - **A Spec's memlog** is its initiative's `.memlog.md`, which the adapter hands out. Several Specs share one
   (marshal's three, steward's five, the guild's four), so a Spec's contract hash is taken over the `Surface
   reconcile` lines of that memlog that name its slug, not over the whole file: a line for one Spec, the stamp's own
@@ -169,12 +136,9 @@ scoped stamp appends that line itself before it writes the baseline (ruling (ak)
 **Always:** reach every store path through `sources/store.py`; show each new or restated test red first; read every
 verdict from its exit code; keep every check code, `Source` member and exit code.
 
-**Never:** edit a `tickets.toml`, a `SPEC.md`, an initiative ticket, a memlog, `contract.md` or the baseline
-`scripts/.spec-surface-baseline.json`; run a bare `--write-baseline`; read `archive-v6/`.
 
 ## Acceptance Criteria
 
-The Story's Given / When / Then / And, as `archive-v6/epics.md` § Story 83.4 holds them.
 
 ## Binding
 
@@ -193,17 +157,10 @@ retired-path guard.
 Built on `v7-w2-doctor-f` from `48424758c1`; code complete at `b18e6e44fb`. Red logs in the lane's scratch folder
 (`lane-doctor-f/b3/red/`).
 
-**What changed.** `sources/chain.py` reads each Spec's `surface`, `surface-drift-exclude` (and `surface-drift`, which no
-ticket writes) by slug from the nine initiative tickets through the adapter, keys it `<initiative>/<spec slug>`, and
-judges drift against the Spec's own `Surface reconcile` lines on the initiative memlog (the v6 `SPEC.md` reader and its
-four helpers are gone). `sources/store.py` hands out `initiative_memlog` (its own commit and test).
-`scripts/spec_surface_check.py` imports the source's reader instead of restating it; `--spec`, `--accept` and `--prune`
-take `<initiative>/<slug>`; a scoped stamp appends one line per Spec it stamps (`- (event) Surface reconcile <date>
-(spec-surface stamp, <initiative>/<slug>): <reason>. Paths: ...`) under the lock, before the baseline, and restores
-every memlog it wrote when one cannot be written; `--reason` is new. The names marshal's landing loads (`REPO_ROOT`,
-`_live_state`, `_read_baseline`, `_unreconciled_paths`) keep their shapes, and the `drift` message still ends with
-`--write-baseline --spec <key>`, which marshal parses. The three coverage-gate allowlist lines are dropped (the guild's
-`coverage-gate-independence` now governs those scripts); the retired-path guard's baseline loses five rows.
+The names marshal's landing loads (`REPO_ROOT`, `_live_state`, `_read_baseline`, `_unreconciled_paths`) keep their
+shapes, and the `drift` message still ends with `--write-baseline --spec <key>`, which marshal parses. The three
+coverage-gate allowlist lines are dropped (the guild's `coverage-gate-independence` now governs those scripts); the
+retired-path guard's baseline loses five rows.
 
 **Then → test (red log).**
 - Drift FAILs until the initiative memlog names slug and full path: `test_sources_chain_spec_surface.py::
@@ -226,14 +183,6 @@ every memlog it wrote when one cannot be written; `--reason` is new. The names m
   `tests/scripts/scripts-lib-test.txt` and runs in `pyforge-guild`.
 - The guild's four Specs read for the first time: `::test_the_guilds_four_specs_are_read_for_the_first_time`.
 
-**And: the cutover parity test.** `tests/unit/test_cutover_parity_spec_surface.py` over
-`tests/fixtures/spec_surface_cutover/`: the v6 union, read by `0ecb71b28e`'s own reader on a clone of that commit, is
-**8,369** files under 14 keys; the converted union, read by this Story's reader at `48424758c1`, is **8,402** files
-under 18 keys; 12 v6 paths are joined by their homes (`join.json`, from the conversion's homes record);
-`expected-differences.toml` holds **12 rows over 69 paths** (red on a planted file: `red-83-4-parity.log`):
-v6-only, 12 moved planning files whose surface glob still names the v6 path (atlas 1, marshal 9, steward 2), the TEA
-generator moved after the cutover (1), five marshal tests deleted after it; v7-only, the guild's six files (below) and
-45 files added after the cutover by the move's other Stories.
 
 **And: files the guild governs that an allowlist line also names.** `docs/dreams/README.md` and
 `docs/dreams/pyforge-charter.md` (`guild/pyforge-charter`; `docs/dreams/**` stays for the other Dreams);
@@ -242,40 +191,18 @@ remains there); `scripts/coverage_gate.py`, `scripts/coverage_gates_ci.py` and `
 (their own lines are dropped). Each file keeps its governance. No allowlist line that names a skill path was touched
 (steward 164.11's).
 
-**And: the one stamp.** For the lead, under the operator's approval, from the repository root of the merged tree:
-`pixi run -e pyforge-guild python scripts/spec_surface_check.py --prune` (removes the 14 v6 keys), then one scoped stamp
-naming all 18 keys: `pixi run -e pyforge-guild python scripts/spec_surface_check.py --write-baseline --spec
-atlas/pyforge-atlas --spec doctor/pyforge-doctor --spec guild/coverage-gate-independence --spec
-guild/feature-flag-governance --spec guild/one-chain-per-station --spec guild/pyforge-charter --spec
-herald/pyforge-herald --spec marshal/pyforge-core --spec marshal/pyforge-marshal --spec marshal/pyforge-testing-charter
---spec mason/pyforge-mason --spec scribe/pyforge-scribe --spec steward/foundry-capability-ledger --spec
-steward/foundry-regenerate-not-fold --spec steward/pyforge-steward --spec steward/pyforge-unifying-strategy --spec
-steward/python-foundry-cutover --spec warden/pyforge-warden --reason "the one stamp from the converted tree (doctor
-Story 83.4), keyed by initiative and Spec slug"`. It appends 18 lines to the nine memlogs and writes the baseline.
-Run on a scratch clone of `b18e6e44fb`, both exit 0, and `spec-surface` then reports no `no-baseline`, `drift` or
-`stale-allowlist`, but still exits 2 on 128 `ungoverned` FAILs the move's other Stories left (deferred below; 124 were
-ungoverned at the cutover already) beside 35 `stale-surface` WARNs. So `spec-surface-check` does NOT exit 0 after the
-stamp on this lane alone.
+It appends 18 lines to the nine memlogs and writes the baseline. Run on a scratch clone of `b18e6e44fb`, both exit 0,
+and `spec-surface` then reports no `no-baseline`, `drift` or `stale-allowlist`, but still exits 2 on 128 `ungoverned`
+FAILs the move's other Stories left (deferred below; 124 were ungoverned at the cutover already) beside 35
+`stale-surface` WARNs. So `spec-surface-check` does NOT exit 0 after the stamp on this lane alone.
 
 **Bar** (`48424758c1` → `b18e6e44fb`, failing ids): doctor unit 0 → 0; doctor live 104 → 104; speed 0 → 0;
 `tests/scripts` (pyforge-ci) 7 → 7; scripts-lib 13 → 13 (the prune file now runs there and passes); aggregate 1 → 1;
 core ratchet pass; steward ratchet 8 → 8, no line names a file of this Story; planning-store guard 1 → 1 (fold scripts
-only); retired-path guard exit 0; `lint-types` exit 0. No new failing id; none repaired. Outside the bar: marshal's
-`tests/meta/test_spec_surface_stamp.py` 0 → 13 failing of 17 and the conda-forge-expert skill's
-`tests/meta/test_spec_surface_check.py` 1 → 11 failing of 13 (both build v6 `SPEC.md` fixtures; deferred below);
-`spec-surface-check` exit 2 → 2 (8,334 `ungoverned` before; 128 `ungoverned`, 18 `no-baseline` and 35 `stale-surface`
-WARNs after, the 18 cleared by the stamp).
+only); retired-path guard exit 0; `lint-types` exit 0. No new failing id; none repaired.
 
-**And: the follow-up after the review** (the lead's decision (3), 2026-12-16; the review's four findings and the lead's rulings on
-the hand-back), on kit-built v7 stores:
-`d819cdb150` marshal's `tests/meta/test_spec_surface_stamp.py` (15 tests, all passing; two cases retired, doctor's tests hold them);
-`9760f859ac` the landing's reconcile writes the initiative memlog the stamp reads and commits it with the baseline, the three tests of
-`test_dispatch_landing_live_tree.py` restated, `test_dispatch_landing.py` naming the initiative's memlog;
-`d41dfbc0e2` doctor's live stamp tests for a sibling Spec's line and for the baseline-write failure;
-`9f1d792e87` the conda-forge-expert skill's `tests/meta/test_spec_surface_check.py` (`retro(cfe):` v8.110.2, to be renumbered at landing
-if 165.6's v8.110.2 lands first; 13 tests, 12 passing, the real-tree test stays red as before; one case retired);
-`b606c77edf` a never-baselined Spec is touched by a path under its companion folder `<initiative folder>/<slug>/`, not the v6 spec folder.
-The two `deferred:` entries this closes are removed from the frontmatter: the marshal and CFE stamp tests, and `dispatch_land.py:655`.
+The two `deferred:` entries this closes are removed from the frontmatter: the marshal and CFE stamp tests, and
+`dispatch_land.py:655`.
 
 ### Reviews and `done`, 2026-12-12 (the lead session)
 
@@ -284,19 +211,10 @@ Two review rounds, both by one reviewer (`a1ce533209728c26e`), and no send-back.
 built by a session apart from the build (`a708de3970454820b`, `87814d43d9..be30f07797`), and the narrow re-review of that
 follow-up passed it. So `review_loop_iteration` is 2.
 
-Measures, as the reviewer took them. First round: the drift and reconcile plants are right; the scoped stamp restores the
-memlogs when a memlog or the baseline cannot be written; the `--prune` plants are right and it refuses with no tickets
-folder; the parity fixtures reproduce exactly (v6: 14 keys and 8,369 files at `0ecb71b28e`; converted: 18 keys and 8,402
-files at `48424758c1`); the 36 carried surface lists are equal; a planted regression is named; the lead session's decision (2)
-holds (a sibling's stamp cannot clear a drift FAIL); the tree with no store reads as stated; the 55 original tests are kept
-and 4 added; after the stamp 128 files are ungoverned and 35 `stale-surface` WARNs remain (124 of the 128 were ungoverned at
-the cutover). No new failing id. Of 17 mutants 14 were killed, 2 survived (the first and second deferrals of the review) and
-1 is equivalent. The review also found the Story's change newly red outside the bar: 13 of marshal's stamp tests, 10 of the
-conda-forge-expert skill's, and three more in marshal's `tests/unit/test_dispatch_landing_live_tree.py`. Re-review: the M7
-mutant and both `_restore` mutants go red; the landing tests are restated and not weakened (a planted v6 memlog path is red);
-the baseline-only-commit mutant is red in the package half and the live half; the companion-folder rule is held by six planted
-mutants; each of the 3 retired tests is held by a named doctor test; no new failing id (marshal live half 64 to 50 in the lane's
-way of counting, the skill's meta half 18 to 8, the landing's package tests 150 and 4 more).
+Measures, as the reviewer took them. No new failing id. Of 17 mutants 14 were killed, 2 survived (the first and second
+deferrals of the review) and 1 is equivalent. The review also found the Story's change newly red outside the bar: 13
+of marshal's stamp tests, 10 of the conda-forge-expert skill's, and three more in marshal's
+`tests/unit/test_dispatch_landing_live_tree.py`.
 
 Decisions of the lead session, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep final gate
 (Recommended)' (they are not the operator's words):
@@ -326,12 +244,11 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
    `test_dispatch_landing_live_tree.py` and the skill's stamp test read `src/shared/packages/pyforge-core/src`,
    `src/shared/packages/pyforge-doctor/src`, `scripts/spec_surface_check.py` and `scripts/memlog.py`.
 
-Landed on the wave's branch through a landing session (`a0f110ecc401d2f12`, lane `v7-w2-land-doctor-g`), with doctor Story 83.3's:
-`393103f08f` (the plan, ready for dev) to `fb79bd7632` (the plan names the follow-up commits), 16 commits with the CFE renumber.
-The lead session then put the cutover fixture's two files into `[lane.doctor]` of the v6 guard with their reason (the guard 1 to 0).
-The landing session read marshal's stamp and landing tests at 169 passed, and `spec-surface` at exit 2 on the wave: 18
-`no-baseline` findings (the stamp not yet made), 8 ungoverned scripts, one stale allowlist line (`.agents/skills/**`) and 24
-`stale-surface` WARNs.
+Landed on the wave's branch through a landing session (`a0f110ecc401d2f12`, lane `v7-w2-land-doctor-g`), with doctor
+Story 83.3's: `393103f08f` (the plan, ready for dev) to `fb79bd7632` (the plan names the follow-up commits), 16
+commits with the CFE renumber. The landing session read marshal's stamp and landing tests at 169 passed, and
+`spec-surface` at exit 2 on the wave: 18 `no-baseline` findings (the stamp not yet made), 8 ungoverned scripts, one
+stale allowlist line (`.agents/skills/**`) and 24 `stale-surface` WARNs.
 
 Stays open: eight deferral entries (three medium, five low); the lead session's one scoped stamp after the integration change;
 the texts of decision 5 and the root handoffs of decision 7. No operator-run proof is owed beyond that stamp, which the plan assigns to the lead

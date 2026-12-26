@@ -70,7 +70,7 @@ baseline_revision: '4d5218a9c73431b99903af8d6e09a0c6c48a77c4'
 - [x] `deferred-work.md` — log any scope narrowed during implementation. *(None narrowed — see Spec Change Log for the adaptations made instead.)*
 
 **Acceptance Criteria:**
-*(Story 4.3's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.3's ACs from `tickets.toml`, preserved as the contract of record.)*
 - [x] Given a named story branch that is sound but did not converge in review, when the review-cap landing command runs, then it re-runs the full gate — verify commands plus scope check — and lands only on a green result (FR-27)
 - [x] And the merge uses the conventional subject rendered from policy; the operator never hand-types it
 - [x] And the manual landing and its justification are journaled
@@ -155,18 +155,18 @@ baseline_revision: '4d5218a9c73431b99903af8d6e09a0c6c48a77c4'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `9c048a9c2d` (2026-08-06, "Merge pull request #275 from rxm7706/marshal/4-3-merge-subject-conformance-review-cap"). Ledger row `4-3-merge-subject-conformance-and-review-cap-landing: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `9c048a9c2d` (2026-08-06, "Merge pull
+request #275 from rxm7706/marshal/4-3-merge-subject-conformance-review-cap"). Ledger row
+`4-3-merge-subject-conformance-and-review-cap-landing: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.3)
+## Criteria (Story 4.3)
 
 As the operator,
 I want to land a sound-but-unconverged story under the same gates, without hand-typing a magic string,
@@ -185,6 +185,6 @@ So that the manual landing path is as governed as the automatic one.
 **And** deploy reports any merge in the wave whose subject does not conform, using the **same parser** that renders it — not a second regex (AD-24)
 **And** the subject template lives in policy, not as a literal in code
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-50` (FR-27) and `MARSHL-REQ-56` (FR-32). Restored: `MARSHL-REQ-50` from `archive-v6/epics.md` line 1063 (Story 4.3's `**FR/AD:**` line: `FR-27`); `MARSHL-REQ-56` from `archive-v6/epics.md` line 1063 (Story 4.3's `**FR/AD:**` line: `FR-32`).
+The entry covers `MARSHL-REQ-50` (FR-27) and `MARSHL-REQ-56` (FR-32).

@@ -87,7 +87,6 @@ Versions/dates: `https://pypi.org/pypi/<name>/json`. Stars/last push: `https://a
 | Project (owner) | Latest, date | Stars | Exposes | Status |
 |---|---|---|---|---|
 | core `kedro[server]` (kedro-org) | 1.9.0, 2026-12-07 | 11092 | REST run/health/snapshot | Active, experimental |
-| kedro-graphql (cellsignal, formerly opensean) | 1.5.1, 2026-03-31 | 6 | GraphQL, run persistence (MongoDB), Celery workers, event/log subscriptions, RBAC, experimental Panel UI | Active, but pins `kedro==0.19.11`, Python <3.12 |
 | kedro-boot (takikadiri) | 0.3.0, 2025-11-16 | 44 | FastAPI server, multi-run SDK, data injection | Slowing; Kedro 1.x |
 | kedro-mcp (kedro-org, official) | 0.1.2, 2025-11-06 | 3 | Local stdio MCP: guidance prompts (notebook conversion, migration, usage) | Slowing; last commit 2025-11-06 |
 | kedro-skills (kedro-org) | 0.3.0, 2026-11-12 | 8 | AI-assistant skill files | Active |

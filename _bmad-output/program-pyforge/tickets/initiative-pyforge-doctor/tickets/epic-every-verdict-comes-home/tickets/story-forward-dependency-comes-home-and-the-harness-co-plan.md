@@ -141,18 +141,19 @@ lazily, and as a string constant. S-6.10 generalises that shape across every sou
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `2e24406414` (2026-08-09, "doctor 6.7: forward_dependency comes home, and the harness coupling is decided"); also `451ba02272` (2026-08-07, "marshal: Story 6.7 — Entry-file family drift check, detect-only"). Ledger row `6-7-forward_dependency-comes-home-and-the-harness-coupling-is-decided: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `.claude/skills/conda-forge-expert/tests/fixtures/error_logs/unmatched.log`, `.claude/skills/conda-forge-expert/tests/meta/test_actionable_statuses_conformance.py`, `.gitignore`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-conda-forge-expert-rebuild/.memlog.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/spec-packaging-factory/.memlog.md`, `docs/dashboard/data.js`, `scripts/.spec-surface-baseline.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/data/report-schema.json`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py` (+5 more)
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `2e24406414` (2026-08-09, "doctor 6.7:
+forward_dependency comes home, and the harness coupling is decided"); also `451ba02272` (2026-08-07, "marshal: Story
+6.7 — Entry-file family drift check, detect-only"). Ledger row
+`6-7-forward_dependency-comes-home-and-the-harness-coupling-is-decided: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.7)
+## Criteria (Story 6.7)
 
 **Type:** change • **Effort:** M • **Deps:** S-6.6 • **FR/AD:** FR-15
 **Surface:** `sources/deps.py`, `pixi.toml`, `tests/`
@@ -173,6 +174,6 @@ installed library — the invariant is preserved by a different mechanism, not d
 
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 729: Story 6.7's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - docs/dreams/pyforge-marshal.md
 warnings: []
 deferred: []
@@ -44,14 +43,13 @@ Type / Effort / Deps: fix / XS / —.
 
 ## Boundaries & Constraints
 
-**Always:** Implement only the Surface named in `epics.md` Story 67.1. Read the landing through `_landing_succeeded` / `landing_journal_indicates_complete`, the one rule already in use; never a second predicate.
+**Always:** Implement only the Surface named in `tickets.toml` Story 67.1. Read the landing through `_landing_succeeded` / `landing_journal_indicates_complete`, the one rule already in use; never a second predicate.
 
 **Never:**
 - Do not change `gather_dispatch_git_facts`, `_MERGE_INTO` or any repository-fact read.
 - Do not write a repository fact from the journal (AD-33).
 - Do not change the LIVE-branch land site or the loop's land trigger, the stuck-land retry, `supervisor_should_exit`, finalize or the resync.
 - Do not rewrite historical completions.
-- Do not hand-edit `sprint-status-ledger.yaml` or `SPEC.md`; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -158,7 +156,7 @@ Blocking condition: none
 - A transient `FsError` while journaling the land OUTCOME still leaves a landed run reading `stopped_externally`; pre-existing, outside this contract's one-predicate rule (see the Review Triage Log).
 - An `already_landed` outcome journaled `ok` is not something the supervisor writes itself (`ok = verdict == LANDED`); that row is pinned through a test shim, not through the supervisor's own journaling.
 
-## Criteria from v6 epics.md (Story 67.1)
+## Criteria (Story 67.1)
 
 As a fleet operator whose primary checkout is sometimes dirty or off `main` while a drain lands stories,
 I want the dispatch supervisor to read the landing it journaled before it judges the session from repository facts,
@@ -180,6 +178,6 @@ resolves from repository facts exactly as today; `test_supervisor_finalizes_veri
 `completed`; `test_supervisor_lands_from_the_live_branch_then_completes` is unchanged;
 `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-222` (FR-222). Restored: `MARSHL-REQ-222` from `archive-v6/epics.md` line 7611 (Story 67.1's `**FR/AD:**` line: `FR-222`).
+The entry covers `MARSHL-REQ-222` (FR-222).

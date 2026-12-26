@@ -235,7 +235,7 @@ acceptable since `ship_pypi()` has no CFE-related branching regardless of `repos
 5.2 (governance/commit-range test) and 5.3 (delegation-fidelity test) remain separate, unstarted
 stories in this epic.
 
-## Criteria from v6 epics.md (Story 5.1)
+## Criteria (Story 5.1)
 
 As a **maintainer**,
 I want **automated proof that two of three verb families work without CFE**,
@@ -269,6 +269,6 @@ the filesystem
 
 *Effort: S. Realizes FR-44; AD-6.*
 
-## Covers (v7 ids)
+## Covers
 
 Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-44` (FR-44).

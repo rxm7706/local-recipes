@@ -4,8 +4,6 @@ type: story
 parent: epic-every-pre-rule-marshal-runtime-capability-sits-b
 after: ['110.1']
 hitl: false
-v6_type: feature
-v6_status: backlog
 created: '2026-10-26'
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -54,7 +52,6 @@ context:
   - src/platform/config/flag-overlays.json
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md
   - docs/reference/story-spec-flag-block.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
 id: 38
 ---
 

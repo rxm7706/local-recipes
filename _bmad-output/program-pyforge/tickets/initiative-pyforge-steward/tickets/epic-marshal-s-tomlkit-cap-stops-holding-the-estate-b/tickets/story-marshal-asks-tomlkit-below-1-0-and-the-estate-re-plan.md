@@ -16,13 +16,12 @@ surface:
   - 'pixi.lock'
   - 'pixi.toml'
   - 'docs/reference/library-llms-full.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md'
-  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/retros/retro-pyforge-marshal-2026-12-04.md'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/retros/retro-pyforge-marshal-2026-12-04.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-marshal-s-tomlkit-cap-stops-holding-the-estate-b/tickets/story-marshal-asks-tomlkit-below-1-0-and-the-estate-re-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
 warnings: []
 deferred: []
@@ -117,7 +116,7 @@ since 2026-11-26, this story included. It was written by a separate agent, headl
 header comment dates the old range, and this spec's `surface:` names marshal's PRD and the retro.
 `chain_currency_sweep_check.py --project pyforge-marshal` reads `{"findings": [], "errors": []}`.
 
-## Criteria from v6 epics.md (Story 162.1)
+## Criteria (Story 162.1)
 
 As the operator refreshing the estate,
 I want no package of ours to cap a library tighter than the code needs,
@@ -126,7 +125,6 @@ So that a refresh can move a library such as headroom-ai as far as its upstream 
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward STEWRD-CAP-167 (realized; no text change); no AD moves
 **Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
 **Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml`, `src/shared/packages/pyforge-marshal/pixi.toml`, `pixi.lock`, `pixi.toml` (comments), `docs/reference/library-llms-full.md`, marshal's architecture spine Stack table, a marshal retro
-**Spec:** `planning-artifacts/specs/spec-162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2.md`
 **Given** pyforge-marshal asks `tomlkit >=0.13,<0.13.3` and every `estate` environment resolves tomlkit 0.13.2
 **When** marshal asks `tomlkit >=0.13,!=0.13.3,<1` in its `pyproject.toml` and package `pixi.toml`, and `pixi update tomlkit` re-solves the lock
 **Then** every environment that held tomlkit 0.13.2 resolves 0.15.2, no other package version moves, and `pixi lock --check` passes

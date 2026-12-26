@@ -27,7 +27,7 @@ declared_low_risk: false
 - the lane is path-filtered so a `recipes/`-only or station-only PR never runs it, and Kedro-Viz stays at `/kedro-viz/`
 
 **Never:**
-- Do not re-mint a verb, build or command that exists — bind to it; do not add a second Pages deployment or a second PR gate; a live proof stays opt-in and operator-run (the Epic 24 HARD boundaries in `epics.md`).
+- Do not re-mint a verb, build or command that exists — bind to it; do not add a second Pages deployment or a second PR gate; a live proof stays opt-in and operator-run (the Epic 24 HARD boundaries in `tickets.toml`).
 
 ## I/O & Edge-Case Matrix
 
@@ -40,9 +40,8 @@ declared_low_risk: false
 ## Binding
 
 Parent Spec capability: `spec-pyforge-herald HERALD-CAP-49`.
-Surface: `.github/workflows/` (one new `pull_request` lane, path-filtered to `docsite/**`, `docs/dashboard/**` render inputs and the workflow itself, running `docsite/build.py --check` and `site-check`), `pixi.toml` (`pr-preflight` gains the same leg; `site-check` task reused, not re-minted), `docs/how-to/presentation-deck.md` § verify checklist (names the lane), `planning-artifacts/deferred-work-ledger.md` (DW-FU-23-5 → done citing the lane's first green run).
+Surface: `.github/workflows/` (one new `pull_request` lane, path-filtered to `docsite/**`, `docs/dashboard/**` render inputs and the workflow itself, running `docsite/build.py --check` and `site-check`), `pixi.toml` (`pr-preflight` gains the same leg; `site-check` task reused, not re-minted), `docs/how-to/presentation-deck.md` § verify checklist (names the lane), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (DW-FU-23-5 → done citing the lane's first green run).
 Ledger key: `24-2-the-docsite-has-a-pr-gate`.
-Minted 2026-09-18 from `epics.md` so `marshal factory dispatch` can resolve `spec-24-2-the-docsite-has-a-pr-gate.md`.
 
 ## Verification
 
@@ -69,7 +68,7 @@ Status: implemented, verified locally and in CI; PR #1472 open and green, not ye
 **Cross-cutting fix required to unblock verification (found live, not this story's own drift):** `pixi run -e local-recipes test-ci` and `pixi run -e pyforge-guild detectors-ci` both initially reported a real, blocking `spec-surface` FAIL — `pyforge-marshal/spec-pyforge-core: src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py changed but the spec's memlog did not move`. Traced to this branch (`baseline_revision: f9f95c6036`) predating PR #1470 ("marshal: co-governor memlog note for herald 24.1's deck_pipeline change; scoped re-stamp", merged 2026-09-18T19:52:17Z, commit `301d4c19b5`), which already reconciles exactly this drift on `origin/main`. Fixed by merging `origin/main` into this branch (merge commit, `ort` strategy, zero conflicts — none of origin/main's new commits touched this story's four changed files); `test_spec_surface_check_green` and the `spec-surface` detector both went from FAIL/1-gating-finding to clean afterward. Not a code change to this story's own surface.
 
 **Review findings breakdown:** Four independent layers (Blind Hunter, Edge Case Hunter, Verification Gap Reviewer, Intent Alignment Auditor) reviewed the story-scoped diff — 14 findings total, high 0, medium 3, low 7, false 4, maybe-false 0. See `## Review Triage Log` above for every finding, its verdict, and evidence.
-- **Patched (8 entries: medium 2, low 6):** DW-FU-23-5 over-closure (split into a scoped closure + new `DW-FU-24-2-1`); `docsite-check.yml` header overclaim about `verify_claims.py` parity; unconditional `cancel-in-progress` (now PR-only, matching `platform-ci.yml`); path filter missing `presentations/**` (the actual source `collect_families` reads — closes a real gap where a broken deck asset could merge ungated); path filter missing `pixi.toml`; spec's self-contradicting `Status:` line; spec's "Files changed" list omitting `SPEC.md`; `docsite/README.md` not mentioning the new lane.
+- **Patched (8 entries: medium 2, low 6):** DW-FU-23-5 over-closure (split into a scoped closure + new `DW-FU-24-2-1`); `docsite-check.yml` header overclaim about `verify_claims.py` parity; unconditional `cancel-in-progress` (now PR-only, matching `platform-ci.yml`); path filter missing `presentations/**` (the actual source `collect_families` reads — closes a real gap where a broken deck asset could merge ungated); path filter missing `pixi.toml`; spec's self-contradicting `Status:` line; spec's "Files changed" list omitting the initiative ticket; `docsite/README.md` not mentioning the new lane.
 - **Rejected as low (1):** `pr-preflight`'s `site-check` leg doesn't byte-for-byte mirror CI's separate pip-installed-deps step — no demonstrated version drift, and matching the two provisioning paths exactly would add disproportionate complexity.
 - **Rejected as false (4):** composite `pr-preflight` "never verified end-to-end" — ran it myself; it fails at a pre-existing, unrelated `detectors-ci` leg (tornado doc drift, a `PYTHONSAFEPATH=1` artifact, other stations' ledger-direction findings), never reaching the new leg, which independently passed. Two Intent Alignment divergences (fixture-as-prose vs. durable test; autonomous PR-open vs. "operator-run") — both resolved by the spec's own pre-existing `**Manual checks:**` section, which explicitly frames this as a manual check requiring a real PR's first green run. One Intent Alignment divergence (no proof the check is a required, merge-blocking status check) — `gh api .../branches/main/protection` returns 404; `main` has no branch protection repo-wide, true of every existing CI lane, not something this diff changed.
 
@@ -120,13 +119,13 @@ Status: implemented, verified locally and in CI; PR #1472 open and green, not ye
   - `false` `[reject]` (Intent Alignment) "a live proof stays opt-in and operator-run" could be read as barring the implementing session from pushing a branch and opening PR #1472. Refutation: the same spec's `**Manual checks:**` section requires citing "the lane's first green run" to close DW-FU-23-5, which is unobtainable without a real PR; only the terminal action (merge) was withheld, matching this repo's own standing convention (auto-memory `feedback_open_landing_prs_proactively`: verify + open a PR immediately once ready, merge stays a separate deliberate step).
   - `false` `[reject]` (Intent Alignment) Nothing in the diff confirms `Docsite check` is a required, merge-blocking GitHub status check rather than merely advisory. Refutation: `gh api repos/rxm7706/local-recipes/branches/main/protection` returns 404 "Branch not protected" — `main` has no branch protection repo-wide, so every existing CI lane in this repo already gates purely by operator-observed status, not GitHub enforcement; this diff changes nothing about that pre-existing, repo-wide model.
 
-## Criteria from v6 epics.md (Story 24.2)
+## Criteria (Story 24.2)
 
 **Type:** feature • **Effort:** M • **Deps:** — • **FR/AD:** `spec-pyforge-herald` HERALD-CAP-49 • closes DW-FU-23-5 • `spec-pyforge-pages` CAP-1 (bound, not re-minted)
-**Surface:** `.github/workflows/` (one new `pull_request` lane, path-filtered to `docsite/**`, `docs/dashboard/**` render inputs and the workflow itself, running `docsite/build.py --check` and `site-check`), `pixi.toml` (`pr-preflight` gains the same leg; `site-check` task reused, not re-minted), `docs/how-to/presentation-deck.md` § verify checklist (names the lane), `planning-artifacts/deferred-work-ledger.md` (DW-FU-23-5 → done citing the lane's first green run).
+**Surface:** `.github/workflows/` (one new `pull_request` lane, path-filtered to `docsite/**`, `docs/dashboard/**` render inputs and the workflow itself, running `docsite/build.py --check` and `site-check`), `pixi.toml` (`pr-preflight` gains the same leg; `site-check` task reused, not re-minted), `docs/how-to/presentation-deck.md` § verify checklist (names the lane), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/deferred-work-ledger.md` (DW-FU-23-5 → done citing the lane's first green run).
 **Given** no `pull_request`-triggered workflow and no `pr-preflight` leg references `docsite` or `site-check` (verified 2026-09-18: `dashboard.yml` runs the build on `push: branches: [main]` only, and `pyforge-herald-test` has zero coverage of `docsite/`), so 23.5's 296-line family-page change merged with every gate green **When** a PR that touches the docsite runs `build.py --check` + `site-check` before merge, locally and in CI **Then** a fixture regression (a family-page template with an unrendered Jinja tag) reds the lane and `main` is green, `pr-preflight` predicts the lane, and `dashboard.yml` is still the only `deploy-pages` caller
 **And** the lane is path-filtered so a `recipes/`-only or station-only PR never runs it, and Kedro-Viz stays at `/kedro-viz/`
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by herald Story 75.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `HERALD-CAP-49`. Restored on the evidence of `archive-v6/epics.md` line 960, the archived Story's `**FR/AD:**` field, which reads: `spec-pyforge-herald` CAP-49 • closes DW-FU-23-5 • `spec-pyforge-pages` CAP-1 (bound, not re-minted)
+The entry covers `HERALD-CAP-49`.

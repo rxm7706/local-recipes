@@ -11,4 +11,3 @@ A checkout's pixi-build cache is `.pixi/bld` (25 GB on 2026-11-27, with its own 
 
 **How to apply:** Clear disk from those paths only; never delete the channel directories.
 
-**Source:** archive/.claude/memory/feedback/traps-met-holding-the-platform-to-one-pixi-one-python-and-on.md item (7)

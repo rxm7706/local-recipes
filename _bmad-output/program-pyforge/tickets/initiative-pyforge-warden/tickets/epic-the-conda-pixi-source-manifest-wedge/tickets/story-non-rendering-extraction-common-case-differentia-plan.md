@@ -10,12 +10,11 @@ review_loop_iteration: 0
 followup_review_recommended: true
 context:
   - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/architecture.md'
-  - '{project-root}/_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md'
   - '{project-root}/_bmad-output/projects/pyforge-warden/implementation-artifacts/epic-2-context.md'
 warnings: [oversized]
 ---
 
-<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-2-2-non-rendering-extraction-common-case-differential-oracle.md); this is the ORIGINAL spec, not an epics.md regeneration. Promoted to tracked planning-artifacts/specs/ for durability. -->
+<!-- RECOVERED 2026-07-25 from a surviving bmad-loop run worktree (.bmad-loop/runs/20260718-101504-2c07/worktrees/6-2-license-axis-producer-gate-flags/_bmad-output/implementation-artifacts/spec-2-2-non-rendering-extraction-common-case-differential-oracle.md); this is the ORIGINAL spec, not an tickets.toml regeneration. Promoted to tracked _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/ for durability. -->
 
 <intent-contract>
 
@@ -94,7 +93,7 @@ warnings: [oversized]
 - [x] `pixi.toml` -- add `py-rattler-build`/`conda-build` test-only deps, re-resolve -- required by the oracle AC. (`pixi.toml` edited; the re-resolve itself could NOT run in this sandbox — same UNRELATED `bmad-ui` local-channel issue Story 2.6 hit; verified instead via the root `local-recipes` env.)
 - [x] fixtures (4 new dirs) + 4 new unit test files + discovery/engine test additions + `test_extraction_oracle.py` -- cover the I/O matrix + the oracle AC.
 
-**Acceptance Criteria** *(from `epics.md`, preserved verbatim):*
+**Acceptance Criteria** *(from `tickets.toml`, preserved verbatim):*
 
 **Given** a common-case `recipe.yaml`/`meta.yaml`/`environment.yml`/`pixi.toml`, **When** extracted, **Then** it is **parse-as-data, never rendered** — the extract module imports no execution primitive and no `jinja2` (S1 AST-denylist) — and its deps land in the inventory (**FR3**). **And** pixi extraction covers the `[feature.*]` and `[target.*]` tables (provenance-tagged) beyond the base sections. **And** `run_constrained:`/`run_constraints:` entries are **constraints, not dependencies** — excluded from vuln matching + SBOM counts. **And** the C0c socket-deny gate holds (extraction performs no egress). **And** with adjacent Python source present, deptry consumes the synthesized front-door so **hygiene findings surface for the conda-sourced project too**. **And** extraction is **line-bounded with a per-line byte cap + a total manifest-size cap**, and no compiled pattern carries nested unbounded quantifiers (NFR-S5).
 
@@ -277,7 +276,6 @@ Status: `done`
 - `extract/recipe_v1.py` — float context values dropped (uses degrade `NAME_ONLY`, ints kept); strict loader; `best_effort_name` returns `None` when the marker abuts the name token; bounded stringify for non-string entries.
 - `extract/meta_v0.py` — numeric `{% set %}` RHS captured as jinja itself renders it (`str(int/float)`, plain-decimal shapes only); strict loader (duplicate-key branches now fail closed instead of silently dropping one).
 - `extract/environment_yml.py` — strict loader; bounded stringify; "exactly one pip entry" docstring corrected to the real every-entry behavior.
-- `hygiene.py` — the Fix-6 finding's reason segment renamed to the distinct `unsafe-identity-hygiene` so `DefaultPolicy`'s id-keyed dedupe can never drop one axis's record (`interfaces.py` untouched, per the frozen-file gate).
 - `engines.py` — `_deptry_requirements_sources`: the re-append list is deptry's EFFECTIVE source list (`[tool.deptry].requirements_files` when declared, else the `requirements.txt` default), with stat-honest existence checks replacing the `is_file()` OSError-swallow.
 - Tests: `test_identity.py`, `test_recipe_v1_extractor.py`, `test_meta_v0_extractor.py`, `test_environment_yml_extractor.py`, `test_hygiene.py`, `test_engine_env_deptry.py`, `test_scan_harness.py` (incl. a new real-deptry config-declared-requirements conformance test) — 23 new regression tests; 2 existing id assertions updated.
 
@@ -291,7 +289,7 @@ Status: `done`
 
 **Follow-up recommendation:** `true` — smaller than the second pass (9 vs 15 findings, 2 vs 6 high) but this pass again introduced genuinely new, security-adjacent logic that no independent reviewer has seen: a new YAML parse path (the strict loader) now in front of every YAML manifest, new config-file parsing feeding subprocess argv (`_deptry_requirements_sources`), and a finding-id-family change at the policy-dedupe seam. Same bar as before: new load-bearing logic ⇒ one more independent look.
 
-## Criteria from v6 epics.md (Story 2.2)
+## Criteria (Story 2.2)
 
 As a **conda/pixi maintainer**,
 I want my source manifests' common-case dependency set extracted without a resolved environment, validated against a real render,
@@ -303,6 +301,6 @@ So that I can scan my source recipe pre-build with confidence it isn't silently 
 
 **Given** the **differential-oracle**, **When** it runs on the fixture corpus, **Then** the non-rendering dep-set ⊇ the rattler-build/conda-build render (modulo name-only-marked), with 0 uncaught exceptions. **And** the oracle is **skip-if-renderer-unavailable** (fixture scale here; matured to corpus scale in 5.2) so 2.2 never hard-blocks on renderer provisioning.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-3` (FR-3). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-3` (FR-3).

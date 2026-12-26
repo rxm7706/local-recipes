@@ -16,7 +16,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-pages-deploy-workflow-is-steward-s-duct/tickets/story-one-pages-workflow-in-upstream-shape-builds-on-e-plan.md
   - docs/dreams/pyforge-steward.md
   - docs/dreams/pyforge-herald.md
@@ -144,7 +143,7 @@ tree is deleted); herald Story 42.2 (STEWRD-CAP-60, the Kedro-Viz mount tolerate
   `vizro-static-export` is atlas 30.2's consumer step, which 30.2's review moved into this workflow. Both are
   recorded in the Spec Change Log.)*
 - Do not fail the build on absence.
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -319,7 +318,7 @@ with and one without the artifact are recorded
     2026-11-01).
   - **Surface.** `scripts/pages_artifact_download.py` and `docsite/README.md` are on Epic 102's surface
     (`marshal-policy.toml`, widened in 102.3's review). The script's place on spec-pyforge-steward's own surface comes
-    with the chain's `bmad-spec` re-derive, beside `scripts/pages_fleet_status.py`.
+    with the chain's `bmad-agent-po` re-derive, beside `scripts/pages_fleet_status.py`.
   - **Nits.** The `build` job's permissions are `contents: read`, `pages: read`, `actions: read` (`configure-pages`
     reads the site; `pages: write` and `id-token: write` belong to `deploy`); the chain PR's run confirms
     `configure-pages` under it. An exit-0 `gh` answer of the wrong shape (a run list that is not a list, an artifacts
@@ -374,10 +373,10 @@ with and one without the artifact are recorded
     and dropped the mount. Tests: `test_ac1_a_live_artifact_without_a_readable_run_is_a_wrong_shape_never_a_skip`,
     `test_a_live_artifact_without_a_readable_run_fails_naming_the_listing`.
   - **AC1 is annotated in place** with the selection-by-artifact rule (the AC is the oracle), and so is steward
-    `epics.md`'s Story 102.4 When line.
+    `tickets.toml`'s Story 102.4 When line.
 - 2026-10-17 (AC7 recorded): both dispatched records are filled in § AC7 records: `present` `39020410506`, `absent` `38831558913`. `DW-steward-102-4-1` is closed. The producer had been `paused-manually` until the operator resumed every CI surface (#2247); its first run then failed on stale stub credentials, which atlas Story 32.1 (#2248) fixed.
 
-## Criteria from v6 epics.md (Story 102.4)
+## Criteria (Story 102.4)
 
 As the reader of `/dashboard/kedro-viz/` whose export has been frozen in git since 2026-08-15,
 I want the Pages build to pull atlas's newest `kedro-viz-export` artifact into the mount and carry on when there is
@@ -387,7 +386,6 @@ So that no DAG bytes live in git, the graph is as fresh as atlas's last run, and
 **Type:** feature • **Effort:** S • **Deps:** S-102.2; atlas Story 30.1 (the producer uploads `kedro-viz-export` and deletes `docs/dashboard/kedro-viz/`); herald Story 42.2 (STEWRD-CAP-60, the Kedro-Viz mount tolerates absence) (the assembler skips an absent mount and hides the tile; the coordinator fills the key) • **FR/AD:** spec-pyforge-steward STEWRD-CAP-168 (FR-41); AD-1, AD-8; herald herald:AD-21 (the mount's URL) • Dream 2026-10-13 (the Pages duct) • operator ruling 2026-10-13 (skipped, never failed)
 **Flag:** `pyforge.steward.pages_duty` (Story 102.2's; off, no artifact is downloaded)
 **Surface:** `.github/workflows/pages.yml` (the download step before `pages-check`, `actions: read` on `build`, the `KEDRO_VIZ_EXPORT*` env, `docs/dashboard/**` leaving both `paths:` lists), `src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py` (`newest_export_run`), `tests/unit/test_pages_export.py` and `test_pages_export_flag_states.py` (new), `.gitignore` (`docs/dashboard/kedro-viz/`), `docs/dashboard/README.md` (where the export comes from)
-**Spec:** `planning-artifacts/specs/spec-102-4-the-pages-build-mounts-atlas-s-kedro-viz-export-from-a-workflow-artifact-and-tolerates-its-absence.md`
 **Given** an assembler that copies `docs/dashboard/` into the artifact and exits 1 when `dashboard/kedro-viz/index.html` is missing, a producer that commits the export to `main`, and a `Kedro-Viz` tile in herald's `site.yml`
 **When** the `build` job, with `actions: read`, selects atlas's newest successful run whose `kedro-viz-export` artifact is unexpired (`newest_export_run` over `gh` JSON; amended 2026-10-15 by the story's re-review: chosen from the artifact listing by name, not a window of recent runs — see the story spec's AC1), downloads it into `docs/dashboard/kedro-viz/` before `pages-check`, exports `KEDRO_VIZ_EXPORT=present|absent`, `KEDRO_VIZ_EXPORT_RUN` and `KEDRO_VIZ_EXPORT_AT`, and exits 0 on absence; and `docs/dashboard/**` leaves the filter once `git ls-files docs/dashboard/kedro-viz` is empty
 **Then** `newest_export_run` on recorded JSON picks the newest success with an unexpired artifact and returns `None` for none, failed runs or an expired one; a fake `gh` run with an artifact records the download argv and exports `present`; one without exports `absent` and no download; a `gh` API error fails the step naming the argv, never `absent`; a workflow test finds `actions: read` on `build` only and the step before `pages-check`

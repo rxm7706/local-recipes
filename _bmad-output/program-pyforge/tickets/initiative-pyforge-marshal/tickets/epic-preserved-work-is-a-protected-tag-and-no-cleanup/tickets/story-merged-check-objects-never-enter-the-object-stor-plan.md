@@ -108,7 +108,7 @@ Verification:
 
 Residual risk: preview alternates persist if a preview worktree is removed without `GitVcs.remove_worktree` (same class of leak as orphan worktrees pre-story).
 
-## Criteria from v6 epics.md (Story 87.10)
+## Criteria (Story 87.10)
 
 As the operator whose object store gained 19,412 synthetic "not a real commit" objects in five days,
 I want the merged check and the merge-tree preview to leave the object store unchanged,
@@ -116,7 +116,6 @@ So that `fsck` stays fast and no detector mistakes marshal's scratch for lost wo
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** AD-47, AD-81 • **Flag:** none (operator ruling 2026-10-04)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py` (merged check, merge-tree preview); marshal tests
-**Spec:** `planning-artifacts/specs/spec-87-10-merged-check-objects-never-enter-the-object-store.md`
 **Given** `is_branch_merged` on an unmerged, squash-equivalent branch, and the merge-tree preview
 **When** each runs
 **Then** its verdict is unchanged and `git count-objects -v` (loose and packed) is identical before and after

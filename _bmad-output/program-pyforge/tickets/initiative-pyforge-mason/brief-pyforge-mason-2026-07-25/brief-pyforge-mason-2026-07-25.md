@@ -6,13 +6,12 @@ updated: "2026-11-25"   # RE-STAMPED 2026-11-25 (chain-currency spec->brief afte
 project: pyforge-mason
 currency_review: "Reviewed 2026-11-11 — against the cutover readiness audit of 2026-11-10 (_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/cutover-readiness-audit-2026-11-10.md) and spec-pyforge-mason as Story 37.1 re-derived it on 2026-11-11. The problem stands: a proven packaging capability trapped in one repository, and no tool that ships one library to both PyPI and conda-forge. The users stand: the individual maintainer or small team already on pixi (A-3). The audit read CAP-1..CAP-7, the CLI this brief pitched, as matching their code. Three facts had moved and are corrected by dated notes, not rewritten: the Dream, the adopted kernel and the crew charter live at new paths; OQ-5's floor is >=3.14 (decision D6 of the cutover readiness plan); the Presenton satellite is retired, never built (operator ruling 'Retire both', 2026-11-10). See § Currency reconciliation — 2026-11-11 (Story 37.2)."
 dream: archive/docs/dreams/packaging-factory.md
-adopted_kernel: archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md
+adopted_kernel: archive/_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
 inputs:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/domain-packaging-automation-tooling-research-2026-07-25/domain-packaging-automation-tooling-research-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/technical-mason-cli-seam-research-2026-07-25/technical-mason-cli-seam-research-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/market-mason-packaging-automation-2026-08-08.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/cutover-readiness-audit-2026-11-10.md
-  - docs/dreams/pyforge-charter.md (§ 5 Mason; renamed from ecosystem-crew.md)
 type: brief
 ---
 
@@ -20,10 +19,6 @@ type: brief
 
 **dist** `pyforge-mason` · **module** `pyforge.mason` · **CLI** `mason`
 
-> **Consolidated 2026-08-02** — see
-> `archive/_bmad-output/projects/pyforge-mason/planning-artifacts/prds/prd-presenton-pixi-image-2026-05-01/`
-> / `archive/_bmad-output/projects/pyforge-mason/planning-artifacts/briefs/brief-presenton-pixi-image-2026-07-25/`
-> for the original standalone documents.
 
 ## Executive Summary
 
@@ -439,10 +434,6 @@ No success criterion moves. Capabilities minted since (MASON-CAP-36, the native 
 sockets) extend the station under the Spec, as the scope growth recorded in § Currency reconciliation — 2026-08-26 did.
 
 **What was corrected.** Three facts, each by a dated note beside the original text:
-- `dream:` and `adopted_kernel:` name `archive/docs/dreams/packaging-factory.md` and
-  `archive/_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-packaging-factory/SPEC.md`, where both
-  moved with the one archive home (`spec-one-chain-per-station:CHNSTN-CAP-11`); the crew-charter input and A-1 name
-  `docs/dreams/pyforge-charter.md`, the Dream `ecosystem-crew.md` was renamed to.
 - OQ-5's floor is `>=3.14`; PRD D-6 and NFR-11 are amended in the same story.
 - The Presenton satellite is retired, never built; its text stays as history.
 

@@ -180,25 +180,17 @@ architecture amendment.
 - addressed_findings:
   - none
 
-**Intent-gap finding (blocking, root cause inside `<intent-contract>`):** the Boundaries &
-Constraints bullet "Any path also matching the manifest's `never_write` globs is rejected even if
-otherwise allow-listed" is self-contradictory against already-shipped, already-tested manifest
-data (Story 7.5, `seed/templates/manifest.yaml`), not a hypothetical: at least two real,
-`copied-seeded`-class entries collide directly with a `never_write` glob —
-`starter-dream` (`docs/dreams/{{ slug }}.md`) collides with `never_write`'s `docs/dreams/*.md`,
-and `specs-readme` (`_bmad-output/projects/{{ slug }}/planning-artifacts/specs/README.md`)
-collides with `never_write`'s `**/planning-artifacts/**`. Under the rule as literally written,
-`materialize()` can never successfully stage either artifact — making it impossible to satisfy
-FR-74 ("`docs/dreams/<slug>.md` is seeded... it is the only Dream written"), a requirement from
-elsewhere in the same architecture chain this story is gated on. The rule's own docstring
-rationale for `copied-seeded` ("materialized once, then repo-owned forever") implies
-`never_write`'s actual purpose is protecting content from being clobbered on *later* runs, not
-vetoing the manifest's own one-time, explicitly-declared seeding — i.e. an allow-listed
-(manifest-declared) path should be exempt from the `never_write` veto; `never_write` should only
-catch paths the manifest itself does *not* declare. This reading is the only one consistent with
-the shipped manifest and FR-74, but the fix changes normative Boundaries text inside
-`<intent-contract>`, which this workflow may not silently amend — hence intent_gap, not bad_spec
-or patch, per the root-cause-location test in `step-04-review.md`.
+Under the rule as literally written, `materialize()` can never successfully stage either artifact
+— making it impossible to satisfy FR-74 ("`docs/dreams/<slug>.md` is seeded... it is the only
+Dream written"), a requirement from elsewhere in the same architecture chain this story is gated
+on. The rule's own docstring rationale for `copied-seeded` ("materialized once, then repo-owned
+forever") implies `never_write`'s actual purpose is protecting content from being clobbered on
+*later* runs, not vetoing the manifest's own one-time, explicitly-declared seeding — i.e. an
+allow-listed (manifest-declared) path should be exempt from the `never_write` veto; `never_write`
+should only catch paths the manifest itself does *not* declare. This reading is the only one
+consistent with the shipped manifest and FR-74, but the fix changes normative Boundaries text
+inside `<intent-contract>`, which this workflow may not silently amend — hence intent_gap, not
+bad_spec or patch, per the root-cause-location test in `step-04-review.md`.
 
 A full, real-Copier-tested implementation was built and reviewed in this pass before this
 contradiction surfaced (`seed/engine/copier.py` + two test files, `3646 passed` on the full
@@ -271,19 +263,12 @@ Reconciled 2026-09-20: the `blocked` verdict below is the session's own record a
 
 Blocking condition: `intent gap in intent contract`
 
-**What happened:** implementation was completed in full (`seed/engine/copier.py`, two test
-files, `pyproject.toml`/`pixi.toml`/`pixi.lock` updates) and passed the entire `pyforge-marshal`
-suite (3646 passed) plus both parallel reviews (Blind Hunter adversarial + Edge Case Hunter).
-Triage of the combined findings surfaced one **intent_gap**: the `<intent-contract>` Boundaries
-bullet "Any path also matching the manifest's `never_write` globs is rejected even if otherwise
-allow-listed" directly contradicts two already-shipped manifest entries (`starter-dream` at
-`docs/dreams/{{ slug }}.md`, `specs-readme` at
-`_bmad-output/projects/{{ slug }}/planning-artifacts/specs/README.md`, both `copied-seeded`
-class) — under the rule as written, `materialize()` can never successfully stage either, which
-would make FR-74's Dream-seeding requirement permanently unsatisfiable. Full detail, including
-the recommended fix (allow-listed/manifest-declared paths should be exempt from the `never_write`
-veto — `never_write` should only catch paths the manifest does *not* declare), is in the Review
-Triage Log above.
+**What happened:** implementation was completed in full (`seed/engine/copier.py`, two test files,
+`pyproject.toml`/`pixi.toml`/`pixi.lock` updates) and passed the entire `pyforge-marshal` suite
+(3646 passed) plus both parallel reviews (Blind Hunter adversarial + Edge Case Hunter). Full
+detail, including the recommended fix (allow-listed/manifest-declared paths should be exempt from
+the `never_write` veto — `never_write` should only catch paths the manifest does *not* declare),
+is in the Review Triage Log above.
 
 Per the intent_gap protocol, all code changes were reverted (working tree confirmed clean,
 matching `baseline_revision`); nothing was committed. No `deferred-work.md` entries were written
@@ -293,10 +278,10 @@ informational only, not yet promoted).
 **Recommended resolution path:** run `bmad-loop-resolve` (or a human edit) to amend the
 `<intent-contract>` Boundaries bullet along the lines of "a path matching the manifest's
 `never_write` globs is rejected UNLESS the manifest itself declares that path as a materialized
-entry" — then re-run `bmad-dev-auto` on this spec (status `blocked` with a recognized frontmatter
+entry" — then re-run `bmad-agent-dev` on this spec (status `blocked` with a recognized frontmatter
 `status` routes back through `step-01`'s intent check, but `blocked` currently routes to an
 immediate HALT per `step-01-clarify-and-route.md`'s intent check table — the resolving human/
-process should set `status: draft` after amending, so the next `bmad-dev-auto` invocation re-plans
+process should set `status: draft` after amending, so the next `bmad-agent-dev` invocation re-plans
 against the corrected contract). The reverted implementation in this run's transcript
 (`/home/rxm7706/.bmad-loops/pyforge-marshal/.bmad-loop/runs/20260813-094919-bfcb/`) is a working
 reference — re-implementing from scratch should not be necessary; the design (ephemeral staging,
@@ -321,7 +306,7 @@ diff embedded) contained the complete tracked-file diff plus full content of eve
 byte-identical to what the session actually produced and tested (3646 passed at review time; 4181
 passed after landing on top of intervening stories). Landed by hand via a `land/marshal-10-1-
 recovery` PR, mirroring the established recovery pattern for this run's earlier stuck-baseline
-incidents. `status` set to `done` here (not re-driven through `bmad-dev-auto`) since the recovered
+incidents. `status` set to `done` here (not re-driven through `bmad-agent-dev`) since the recovered
 code is the same, real, already-reviewed work — a fresh drive would duplicate it. This gap (no
 preserved artifact on an intent-gap revert) is tracked as its own Dream:
 `docs/dreams/bmad-loop-intent-gap-work-preservation.md`.
@@ -330,7 +315,7 @@ preserved artifact on an intent-gap revert) is tracked as its own Dream:
 
 - Auto Run Result `Status: blocked` → `done` (see the reconcile line under it).
 
-## Criteria from v6 epics.md (Story 10.1)
+## Criteria (Story 10.1)
 
 As the Genesis architecture,
 I want exactly one module that knows Copier exists,

@@ -28,7 +28,7 @@ deferred:
       edit scribe's specs nor exempt them. Scribe adds a `flag:` block, or a `flag-exempt:` value from the roster's
       closed list, to both specs before this story lands.
     location: >-
-      _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-24-1-the-bmad-estate-catalog-is-generated-not-written.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-reads-one-derived-picture-of-the-b/tickets/story-the-bmad-estate-catalog-is-generated-not-written-plan.md
     severity: high
   - summary: >-
       Scribe Story 24.2 is a post-rule `type: feature` story spec that carries neither a `flag:` block nor a
@@ -37,7 +37,7 @@ deferred:
       Same cause and same fix as Story 24.1 above: merged in PR #1672 after the baseline, reported to its owning Smith,
       not exempted by this story.
     location: >-
-      _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-24-2-the-catalog-cannot-drift-silently.md
+      _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-session-reads-one-derived-picture-of-the-b/tickets/story-the-catalog-cannot-drift-silently-plan.md
     severity: high
 declared_low_risk: false
 ---
@@ -53,10 +53,9 @@ Smiths, so under Charter §6 it cannot ship inside any of them — Doctor's incl
 advisory (the coverage-gate-independence resolution: `scripts/coverage_gate.py`, Story 24.1, pinned by Story 24.2's
 meta-test). Marshal Story 74.2 will consult this gate at dispatch, so the gate also needs a one-spec interface.
 
-**Approach:** `scripts/flag_gate_check.py` declares `DETECTOR = {"scope": "repo"}`, so `scripts/detectors.py` discovers it
-and `detectors-ci` runs it; the `flag-gate-check` pixi task (guild tasks) invokes it. It reuses Story 34.1's
-`scripts/flag_rule.py` for classification and the baseline, and reads the tree as JSON. Tree mode walks every tracked
-`_bmad-output/projects/*/planning-artifacts/specs/spec-<E>-<S>-*.md` and the tree:
+**Approach:** `scripts/flag_gate_check.py` declares `DETECTOR = {"scope": "repo"}`, so `scripts/detectors.py`
+discovers it and `detectors-ci` runs it; the `flag-gate-check` pixi task (guild tasks) invokes it. It reuses Story
+34.1's `scripts/flag_rule.py` for classification and the baseline, and reads the tree as JSON.
 - **FAIL** (exit 1): a post-rule `type: feature` spec that is `neither`; a `flag-exempt:` value not on the roster; a spec
   whose frontmatter `status` is `done` and whose `flag.key` is not a key of the tree (a story still in backlog has not
   added its key yet, so only a landed one is judged); a tree key that no tracked file under `src/` or `scripts/` reads,
@@ -111,7 +110,6 @@ Type / Effort / Deps: feature / M / S-34.1.
 - Do not import `pyforge.doctor` or any station's internals from the gate.
 - Do not read `.steward/flags.json`: steward Story 76.3 folds that second tree into the one tree.
 - Do not add a second PR verdict: the gate is one row of `detectors-ci`.
-- Do not edit `SPEC.md`, `sprint-status-ledger.yaml` or the roster's list; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -215,9 +213,9 @@ Built and verified (measured 2026-09-29, exit codes read directly):
 
 Not run: adversarial review (step 4), because verification failed. Open for the reviewer once unblocked: `marshal-policy.toml` `[epic_surfaces]` `"34"` does not admit the doctor deferred-work ledger, `docs/reference/detectors.md` or `docs/how-to/pixi-tasks.md`, and admits a core file named `test_flag_gate_stays_outside_every_station.py` where this spec names `test_flag_gate_ci_trigger_companion.py`; the spec's name was followed.
 
-## Criteria from v6 epics.md (Story 34.2)
+## Criteria (Story 34.2)
 
-**Type:** feature • **Effort:** M • **Deps:** S-34.1 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-2 (`SPEC.md` success:
+**Type:** feature • **Effort:** M • **Deps:** S-34.1 • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-2 (the initiative ticket success:
 `detectors-ci` runs the gate from the rule date; no `pyforge.<station>` module hosts it, and a meta-test or import-linter
 contract pins that) • marshal Story 74.2 (Kinship: consults this gate's `--spec` interface at dispatch) •
 `flag-exempt: detector-or-gate`

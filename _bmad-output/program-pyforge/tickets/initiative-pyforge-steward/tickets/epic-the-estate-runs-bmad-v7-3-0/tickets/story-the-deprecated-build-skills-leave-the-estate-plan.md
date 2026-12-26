@@ -15,8 +15,6 @@ surface: ["docs/governance/bmad-module-set.toml", "docs/governance/estate-skills
 
 ## Intent
 
-Close the operator's 2026-12-23 ruling that no legacy skill stays: drop `bmad-build` and
-`bmad-build-auto` from the estate though the v7.3.0 method module still ships them.
 
 ## Tasks
 
@@ -24,7 +22,7 @@ Close the operator's 2026-12-23 ruling that no legacy skill stays: drop `bmad-bu
    skill dir or `_bmad/custom`; run it red first.
 2. Remove both from the method source's `skills` list in `docs/governance/bmad-module-set.toml`.
 3. Remove both lock rows from `skills-lock.json`.
-4. Delete the real trees (`.agents/skills/bmad-build`, `.agents/skills/bmad-build-auto`), their
+4. Delete the real trees (`.agents/skills/bmad-agent-dev`, `.agents/skills/bmad-agent-dev`), their
    `.claude/skills` and `.devin/skills` links, their `.cursor/rules/*.mdc`, and their
    `_bmad/custom/*.toml`.
 5. Regenerate the lock-derived pages (`docs-skills-catalog`, `bmad-estate-check`, `llms-full-check`).

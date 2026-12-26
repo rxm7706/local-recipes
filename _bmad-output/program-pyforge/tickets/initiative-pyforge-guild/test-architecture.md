@@ -70,7 +70,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 3.7 | doctor Story 34.5: The flag gate reds a landed flagged story whose test does ... | none observed |
 | 3.8 | marshal Story 74.1: The testing kit runs a story in both flag states through ... | none observed |
 | 3.9 | marshal Story 74.2: Dispatch refuses a story the flag gate would red, before ... | none observed |
-| 3.10 | marshal Story 74.3: bmad-spec, bmad-build and bmad-tea carry the flag mandate... | none observed |
+| 3.10 | marshal Story 74.3: bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate... | none observed |
 | 3.11 | steward Story 76.1: The one flag tree carries per-environment values, so off ... | none observed |
 | 3.12 | steward Story 76.2: Every flag in the tree carries its owner, story and clean... | none observed |
 | 3.13 | steward Story 76.3: The ledger query's flags fold into the one tree and evalu... | none observed |

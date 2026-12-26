@@ -1,6 +1,6 @@
 # Glossary — Mason
 
-Companion to `SPEC.md`. Downstream artifacts use these terms **verbatim**; synonyms are a
+Companion to the initiative ticket. Downstream artifacts use these terms **verbatim**; synonyms are a
 discipline violation.
 
 ## Product identity
@@ -71,7 +71,7 @@ restated here.
 
 - **`A-only`** — a cutover mode: `AGENTS.md` § Policy (the modes bullet, and Mason's dated skill exception); MASON-CAP-29's row is `pyforge-mason:MASON-CAP-29` in `docs/foundry/capability-ledger.yaml`.
 - **`pyforge.cutover_root`** — the cutover flag: declared in `src/platform/config/flags.json`, read by `src/shared/packages/pyforge-core/src/pyforge/core/cutover_root.py`; what its flip to `foundry` means, `AGENTS.md` § *local-recipes (PyForge)*.
-- **SKF content skill, hand-authored skill** — the two skill kinds in MASON-CAP-29: canopy:AD-17 in `_bmad-output/projects/pyforge-steward/planning-artifacts/architecture/architecture-pyforge-steward-2026-07-25/ARCHITECTURE-SPINE.md`; the version-nested layout, `_bmad/skf/knowledge/version-paths.md`; which Mason skill is which, MASON-CAP-29.
+- **SKF content skill, hand-authored skill** — the two skill kinds in MASON-CAP-29: canopy:AD-17 in `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/architecture-pyforge-steward-2026-07-25/architecture-pyforge-steward-2026-07-25.md`; the version-nested layout, `_bmad/skf/knowledge/version-paths.md`; which Mason skill is which, MASON-CAP-29.
 - **G53** — `.claude/skills/conda-forge-expert/SKILL.md`, heading `### G53.`
 - **G95** — `.claude/skills/conda-forge-expert/SKILL.md`, heading `### G95.`
 - **G96** — `.claude/skills/conda-forge-expert/SKILL.md`, heading `### G96.`

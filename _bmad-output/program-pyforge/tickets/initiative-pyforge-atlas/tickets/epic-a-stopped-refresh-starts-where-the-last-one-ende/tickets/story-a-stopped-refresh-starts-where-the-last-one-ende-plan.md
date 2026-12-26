@@ -16,7 +16,6 @@ surface:
   - 'src/shared/packages/pyforge-atlas/tests/unit/datasets/test_stalest_first.py'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
 deferred: []
@@ -100,7 +99,7 @@ repeats. A `Retry-After` given as a date is logged with its spaces removed. The 
 thing the host said and the stop's reason the last. mypy does not run in atlas's environment: `lint-types` is its
 check.
 
-## Criteria from v6 epics.md (Story 51.1)
+## Criteria (Story 51.1)
 
 As the operator who reads the weekly public data build,
 I want a refresh that a host stops to start next time with the rows it did not reach, and the log to say what the host said about its limit,
@@ -109,7 +108,6 @@ So that stopped runs cover every identifier between them and the cause of a 429 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-64, ATLAS-CAP-65 (realized, no text change); FR-72 ← ATLAS-CAP-64; FR-73 ← ATLAS-CAP-65; AD-13 (no AD moves)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/rate_limit.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_stalest_first.py`
-**Spec:** `planning-artifacts/specs/spec-51-1-a-stopped-refresh-starts-where-the-last-one-ended.md`
 **Given** run 45019765201 stopped GitLab's refresh at 105 of 406 on HTTP 429, every run asks the same list in the same order, and the log does not carry what the host said about its limit
 **When** a host or registry refresh runs
 **Then** it asks the identifiers never asked first, then the rest longest since asked first (asked in the same second: a row with a version before one without, then the order given); every identifier it asks is marked with the time, in a column `load` never returns, and a mark writes over no last-good value; a row it did not reach keeps its old time; and a 429's rate-limit headers are logged once a run and added to the reason of a stop that a 429 caused, which the staleness marker records

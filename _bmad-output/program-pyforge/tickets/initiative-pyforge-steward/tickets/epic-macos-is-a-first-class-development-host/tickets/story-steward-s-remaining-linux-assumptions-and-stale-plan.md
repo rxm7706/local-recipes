@@ -16,12 +16,11 @@ surface:
   - 'scripts/platform-ci-local.sh'
   - 'pixi.toml'
   - 'docs/reference/sync-jira-github-workflow-templates/**'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md'
   - 'docs/how-to/run-and-read-pr-preflight.md'
   - 'docs/how-to/move-vendor-extracts-through-the-corridor.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/deferred-work-ledger.md
   - docs/dreams/pyforge-steward.md
 warnings: []
@@ -49,7 +48,7 @@ Ledger key: `126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a `SPEC.md`, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a the initiative ticket, a generated page or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -82,7 +81,7 @@ Ledger key: `126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text
 
 - 2026-11-18: minted from the station Dream's 2026-11-18 entry and the operator's rulings of the same date.
 
-## Criteria from v6 epics.md (Story 126.3)
+## Criteria (Story 126.3)
 
 As the operator who develops on a macOS laptop and merges one PR,
 I want each is corrected at its source and the studio joins the preflight how-to's prerequisites,
@@ -91,7 +90,6 @@ So that `DW-steward-125-1-1`, the rest of `DW-steward-125-1-2`, and steward's it
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-175 and STEWRD-CAP-5 (realized, no text change); FR-49 ← STEWRD-CAP-175; no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (tests, a gate's own module and the scripts a gate runs; a gated gate is a silent green (roster list))
 **Surface:** `src/shared/packages/pyforge-steward/**`, `scripts/platform-ci-local.sh`, `pixi.toml`, `docs/reference/sync-jira-github-workflow-templates/**`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md`, `docs/how-to/run-and-read-pr-preflight.md`, `docs/how-to/move-vendor-extracts-through-the-corridor.md`
-**Spec:** `planning-artifacts/specs/spec-126-3-steward-s-remaining-linux-assumptions-and-stale-operator-text-are-corrected.md`
 **Given** `shell-init` completes 13 of 31 duties; `restore` names a runbook path that moved; `stage_container` and `export_context` use `ss` and GNU `tar`; the leak guard reads `/proc` only; the `pr-preflight`, `governance-currency` and pixi-floor texts in `pixi.toml` say what is no longer true; `bmad-preflight` runs a script that does not exist; the sync templates install on Python 3.12; the adoption register cites a redirect stub and does not say the studio is a per-machine prerequisite; nobody knows which environment gives the corridor duties a Django project
 **When** each is corrected at its source and the studio joins the preflight how-to's prerequisites
 **Then** `shell-init` completes every duty the parser has (a test derives the list); the named texts match the code; the two stages have portable fallbacks; the corridor how-to names a working environment or says plainly that none exists

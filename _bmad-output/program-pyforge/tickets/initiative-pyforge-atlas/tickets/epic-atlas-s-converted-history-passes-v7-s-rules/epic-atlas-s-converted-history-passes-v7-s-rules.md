@@ -21,7 +21,7 @@ This plan reads the four rulings as follows; the reading is the plan's, not the 
 Where the rewrite starts for atlas, read at `0c3827120e` on 2026-12-07 (each count is taken again when its Story is built):
 
 - `spec-pyforge-atlas` holds 73 capability lines, numbered 1 to 73. 71 of them name a Spec after `←`: 40 name `spec-pyforge-atlas` itself and 31 name one of seven absorbed Specs, each with that Spec's own number.
-- `epics.md` holds 56 Epics and 180 Stories before this Epic (57 and 182 with it), and 181 story-spec files stand under `planning-artifacts/specs/` (Story 10.5 has two). Six Epic headings name a capability of another Spec, and this Epic's is a seventh.
+- `tickets.toml` holds 56 Epics and 180 Stories before this Epic (57 and 182 with it), and 181 story-spec files stand under `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/` (Story 10.5 has two). Six Epic headings name a capability of another Spec, and this Epic's is a seventh.
 - No rehearsal converted atlas, so atlas has no count of findings yet. On warden, the one station the rehearsals converted, the linter found something on every one of the ticket's 69 requirement lines, and the trace found 17 ids with no cover and 25 of 101 plans that did not name an id their entry covers (warden's Epic 39 holds the figures).
 - The linter reads a requirement line as one clause: one `shall`, at most 25 words, no vague qualifier, no actorless passive. It skips a file whose status is `done` or `dropped`, a plan and a memlog.
 
@@ -52,6 +52,5 @@ Minted 2026-12-07 from the station Dream's entry of the same date, "atlas's conv
 
 ## Notes
 
-- Converted from v6 `## Epic 58` (ledger key `epic-58`: backlog).
 - Decision: 2026-12-19 (atlas Story 58.2, the separate review's finding L6) — the initiative's `tickets/tickets.toml` declares the `after` of 17 epics (12 to 16, 18 to 21, 27, 35 to 38, 41, 47 and 48; 21 epic pairs, each naming the entries that wait) and lists the epics in dependency order (17 to 12 and 22 to 18 reversed, 46 before 41, 48 before 47), commit `c7a6ad0bbb`; the loop-closing waits of Epic 22 on 21 and of Epic 48 on 47 stay as notes on entries 22.3, 22.4, 22.8 and 48.4 by operator ruling 2026-12-18 (dr), so those two epics declare no `after` on the other.
 - Validation 2026-12-19 (chain-currency cascade, arch -> epics, atlas Story 58.1, review finding): the tree was checked against the PRD and the architecture re-stamped the same day; neither moves a requirement, an epic's `covers` or an order, and `tickets.py trace` declares the same 151 ids as before.

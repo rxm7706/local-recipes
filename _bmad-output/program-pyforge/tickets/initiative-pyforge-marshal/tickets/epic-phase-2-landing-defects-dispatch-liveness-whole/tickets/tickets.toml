@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 83.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -87,8 +87,8 @@ v6_key = "83-7-a-re-dispatch-after-a-refused-landing-lands-the-existing-branch-w
 [[entry]]
 id = 8
 type = "story"
-title = "Dispatch hands a session a story status bmad-build-auto recognizes"
-description = "dispatch to hand the session a status bmad-build-auto routes on"
+title = "Dispatch hands a session a story status bmad-agent-dev recognizes"
+description = "dispatch to hand the session a status bmad-agent-dev routes on"
 verify = "the worktree copy reads `ready-for-dev` and the launch journal records the rewrite"
 covers = []
 after = []

@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 2.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -83,7 +83,7 @@ after = ["2.1"]
 hitl = false
 risk = "low"
 v6_key = "2-7-a-gate-binds-to-the-specs-success-signal"
-notes = ["waited on 4.1 (archived Deps, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md:607); kept as a note by ruling (dr)"]
+notes = []
 
 [[entry]]
 id = 8

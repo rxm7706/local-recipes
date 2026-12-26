@@ -1,6 +1,6 @@
 # Glossary — Marshal
 
-Companion to `SPEC.md`. The chain is Glossary-first by design so every downstream
+Companion to the initiative ticket. The chain is Glossary-first by design so every downstream
 artifact inherits exact vocabulary; these terms are part of the contract.
 
 ## Product identity
@@ -55,7 +55,7 @@ artifact inherits exact vocabulary; these terms are part of the contract.
   inside its declared surface).
 - **Frozen surface** — a set of files declared contractually stable; later stories must
   not modify them. *(Who may declare one mid-run is review blocker F-5 — see
-  `SPEC.md` § Open Questions.)*
+  the initiative ticket § Open Questions.)*
 - **Gate mode** — the run-level approval policy, and the autonomy declaration itself.
 
 | Gate mode | Autonomy level | Meaning |
@@ -177,8 +177,6 @@ Added 2026-11-01 from EGM audit MAR-M-C6 (cluster MAR-CL11) for MARSHL-CAP-298..
 
 ## Artifact tiers
 
-- **Tier-2** — tracked planning artifacts (`planning-artifacts/`), durable, in every
-  clone.
 - **Tier-3** — gitignored execution output (`implementation-artifacts/`), local-only and
   destroyed with the worktree. A story spec written only into Tier-3 does not survive;
   that is the failure MARSHL-CAP-4's promotion capability exists to make impossible.

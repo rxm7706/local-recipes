@@ -39,4 +39,3 @@ Minted 2026-10-10 from the station Dream's entry of the same date (ignored-direc
 
 ## Notes
 
-- Converted from v6 `## Epic 88` (ledger key `epic-88`: done).

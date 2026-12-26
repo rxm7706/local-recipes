@@ -24,26 +24,6 @@ structurally exempt from AD-29's promotion-reachability predicate (AD-37) and
 leaves no residue, reporting `pass | fail | unavailable` with the failing
 stage named.
 
-**Approach:** `HarnessPort` (`ports/harness.py`) gains one new value type,
-`SmokeRunResult` (mirroring `AdapterProbe`/`UsageSnapshot`'s own "facts the
-caller could not have known in advance" convention), and one new method,
-`run_smoke(project, *, adapter_name, story, timeout_s, log_path) ->
-SmokeRunResult` -- reusing the EXISTING `_get_profile` seam (raises
-`HarnessError` for an unknown adapter or an unimportable `bmad_loop`,
-identical to `adapter_probe`/`adapter_binary`), then a SINGLE bounded
-`bmad-loop run --story <story> --max-stories 1` subprocess call (the SAME
-`_run_argv` builder `spin`/`run_foreground` already share), redirected to
-`log_path` and bounded by `timeout_s` (there is no Marshal supervisor
-watching an unattended ephemeral run, unlike `marshal factory spin`'s own
-sidecar) -- an absent binary short-circuits to no subprocess at all
-(`binary_present=False`), mirroring `adapter_probe`'s identical "an absent
-binary is not an error" convention. `render_policy_toml`/`write_policy_toml`
-(Story 1.10, already shipped) gain one new keyword parameter, `adapter: str |
-None = None` -- when given, sets `[adapter].name` in the rendered policy
-(today hardcoded `"claude"` in `_POLICY_TEMPLATE`, confirmed live: no
-existing seam lets a caller choose a DIFFERENT configured adapter at all, an
-ungapped fact this story is the first to need), mirroring the EXISTING
-`difficulty` parameter's own "additive, backward-compatible keyword" shape.
 
 `core/conformance.py` (already this epic's home for adapter-facts status
 vocabulary) gains a THIRD, independent closed status pair --
@@ -64,56 +44,6 @@ package wraps), so the classifier infers the failing stage from the
 OBSERVABLE boundary facts a git worktree and a known target file expose,
 never from adapter-internal introspection.
 
-`cli/adapters.py` gains the new standalone action `marshal adapters smoke
---adapter <name> [--timeout-seconds N] [--format]` (the `smoke`... action
-this file's own module docstring reserves the CONCEPT of via "later Epic-6
-stories' own additions to this SAME nested parser" -- `run_adapters_smoke`
-takes NO project slug, unlike `sync`/`conform`/`probe`: FR-44's own "it works
-here" is a MACHINE-and-adapter fact, independent of any one project, exactly
-the framing AD-37's own machine-scoped write target already establishes for
-probe records). `run_adapters_smoke`: `--adapter` non-blank
-(`MRS-SMOKE-005`, checked before any I/O) -> resolve `repo_root`
-(`VcsPort.repo_common_root`) -> provision a FRESH, randomly-suffixed
-ephemeral home (`_smoke-<adapter>-<8 hex chars>`, under the SAME
-`_loop_home_root()` `cli/init.py` already exports) via `VcsPort.add_worktree`
-off `main` -> write a NEW sibling marker file, `<home>/.marshal-ephemeral`
-(AD-37's "a flag only this command may set" -- no other command in this
-package's own source tree ever writes this filename; see Design Notes for
-why it is a SIBLING marker file, never a new field folded into the
-BMAD-owned `.active-project` marker `cli/init.py::run_init` already
-manages) -> materialize a self-contained synthetic BMAD scaffold ENTIRELY
-INSIDE the ephemeral home (a real `_bmad-output/implementation-artifacts`
-directory -- never a symlink, mirroring `tests/integration/
-test_init_worktree.py::_seed_bmad_config_and_sprint_status`'s own established
-fixture shape for the identical "marshal init deliberately does not create
-the top-level compatibility symlink" gap -- carrying a one-story
-`sprint-status.yaml` and a Marshal-authored, adapter-agnostic
-`spec-1-1-marshal-conformance-smoke.md`, plus an empty `_bmad-output/
-planning-artifacts` directory) -> render+write `.bmad-loop/policy.toml` with
-`[adapter].name` forced to the requested `--adapter` (the new
-`write_policy_toml(..., adapter=adapter_name)` parameter) -> read
-`VcsPort.worktree_head_sha` (Story 4.4, already shipped) as the PRE-run
-baseline -> `harness.run_smoke(...)`, bounded by `--timeout-seconds`
-(default 900s) -> gather post-run facts (`SMOKE.md`'s content changed;
-`worktree_head_sha` advanced past the baseline) -> `core.conformance.
-evaluate_smoke` -> `MRS-SMOKE-003` (ERROR, naming the failing stage) if and
-only if `status == "fail"` -- `"unavailable"` registers NO finding and exits
-0, mirroring `adapters probe`'s own AD-31 "read-only reporting surface, never
-a run precondition" precedent -> write the smoke's own RESULT RECORD (never
-the ephemeral home itself, which is about to be deleted) to AD-37's single
-declared machine-scoped path, a SECOND filename alongside
-`adapter-probes.json`/`adapter-acknowledgements.json`
-(`adapter-smoke.json`, same "one file, one collection, keyed by adapter
-name" shape, same `acquire_advisory_lock`/`release_advisory_lock` guard
-Story 6.4's own review pass added for the identical concurrent-write hazard)
--> teardown, ALWAYS attempted in a `finally` regardless of the smoke's own
-outcome: unconditional `VcsPort.remove_worktree(..., force=True)` +
-`delete_branch(..., force=True)` -- see Design Notes for why this is a
-DELIBERATELY simpler, unconditional path, never a call into `cli/init.py::
-run_teardown` -- any cleanup failure registers `MRS-SMOKE-004` (WARN, never
-overriding the smoke's own already-computed pass/fail/unavailable verdict --
-AD-31's "the context lives in the code": a cleanup failure is a different
-fact from the smoke's own result).
 
 ## Boundaries & Constraints
 
@@ -272,7 +202,7 @@ fact from the smoke's own result).
   Marshal-authored canonical smoke story's frontmatter-free markdown body
   (a module constant, adapter-agnostic: "append a fixed marker line to
   SMOKE.md, verify it is present via `grep`, commit"), and the synthetic
-  `sprint-status.yaml` content (one story, key `1-1-marshal-conformance-
+  `tickets.toml` content (one story, key `1-1-marshal-conformance-
   smoke`, status `ready-for-dev`). New `add_adapters_subparser` nested
   action `smoke` (`marshal adapters smoke --adapter <name> [--timeout-
   seconds N] [--format]` -- no `slug` positional, unlike `sync`/`conform`/
@@ -373,17 +303,9 @@ fact from the smoke's own result).
   return. AD-37 already resolves the correct posture: an ephemeral home
   "produces no promotable artifact by construction" -- unconditional force
   removal is the direct expression of that, not a workaround for it.
-- **Why the ephemeral marker is a sibling file, not a new field on the
-  BMAD-owned `.active-project` marker.** The smoke's own scaffold is NOT a
-  real BMAD project registered under `_bmad-output/projects/<slug>/` in the
-  main checkout at all (unlike every `marshal init`-provisioned home) --
-  writing an `ephemeral` field into `.active-project` would imply this is an
-  ordinary BMAD active-project marker with one extra property, when
-  structurally it is a wholly separate, self-contained scaffold `cli/init.
-  py::run_init`'s own marker/symlink/backlink convergence logic never
-  touches. A sibling file at the home's own root keeps the two concepts
-  visibly distinct and keeps `cli/init.py` genuinely untouched by this
-  story (this story's own Surface line).
+- A sibling file at the home's own root keeps the two concepts visibly
+  distinct and keeps `cli/init.py` genuinely untouched by this story (this
+  story's own Surface line).
 - **Why the smoke story's spec/feed live INSIDE the ephemeral worktree
   itself, never under this repo's own `_bmad-output/projects/`.** Two
   options were considered (per this story's own research prompt): a tracked
@@ -391,7 +313,7 @@ fact from the smoke's own result).
   synthetic scaffold materialized fresh at ephemeral-home-creation time.
   The tracked-fixture route was rejected: `_bmad-output/projects/*/
   implementation-artifacts` is UNCONDITIONALLY gitignored (verified live,
-  `.gitignore`), so a story's own `sprint-status.yaml` for any reserved
+  `.gitignore`), so a story's own `tickets.toml` for any reserved
   slug could never be a tracked, reviewable artifact anyway -- the smoke's
   own canonical story CONTENT is instead a plain Marshal-owned Python
   constant in `cli/adapters.py` (reviewable in the exact same PR diff a
@@ -424,15 +346,6 @@ fact from the smoke's own result).
   `difficulty` parameter's own precedent exactly (additive, optional,
   backward-compatible; every existing caller that never passes it is
   byte-identically unaffected).
-- **Why the smoke's own result record is written to the MACHINE-scoped
-  path, never the tracked conformance matrix.** AD-37's own text is
-  explicit: "Raw probe records stay machine-scoped -- they are transient
-  host facts, not a claim." A single smoke RUN is exactly that class of
-  transient host fact (Story 6.6's own later scope, "accumulated probe and
-  smoke results," is what turns repeated observations into the TRACKED,
-  per-host matrix `planning-artifacts/conformance/matrix/<hostname>.md` --
-  this story writes one of the raw ingredients that later accumulation
-  reads, never the tracked artifact itself).
 
 ## Verification
 
@@ -462,7 +375,7 @@ A parallel adversarial review was run against this story's diff after all, dispa
 
 - **Worktree leak on provisioning timeout (Blind Hunter).** `GitVcs.add_worktree`'s own docstring documents that a `TimeoutExpired` can leave a REGISTERED, partial worktree/branch behind even though it raises `VcsCommandError` -- ordinarily left as-is by design for an operator to inspect (the general `git worktree`-touching convention elsewhere in this codebase), but an ephemeral smoke home specifically promises to leave NO residue (AD-37). `_add_smoke_worktree`'s own docstring claimed "if THIS raises, no worktree/branch was ever created" -- true for an ordinary failure, false for the timeout path. Fixed: `_add_smoke_worktree` now calls `_teardown_smoke_home` best-effort before re-raising `_SmokeProvisionError`, restoring the "nothing created" invariant on every failure path, not just the ordinary one. New test: `test_smoke_add_worktree_failure_attempts_best_effort_teardown`.
 - **False-FAIL on a transient pre-run `worktree_head_sha` failure (Edge Case Hunter).** A single transient read failure of the pre-run HEAD sha used to permanently pin `pre_sha` to `None` for the rest of the run, which makes `commit_made` unconditionally `False` below regardless of what the harness actually did -- misreporting a genuine PASS as FAIL. Fixed: the pre-run read is now retried once before degrading to the existing WARN-and-continue behavior. New test: `test_smoke_transient_pre_sha_read_failure_is_retried_and_still_detects_a_commit`.
-- **PASS misclassification ignoring `returncode`/`file_changed` (Edge Case Hunter).** `evaluate_smoke` treated `commit_made` alone as sufficient for `STATUS_SMOKE_PASS` -- a non-zero `bmad-loop` exit code alongside a commit that still landed, OR a commit that never touched the smoke's own target file (`SMOKE.md`), both misreported PASS. Fixed: PASS now requires `commit_made` AND `file_changed` AND a clean `returncode` (`0`/`None`) together; a commit lacking that full corroboration reports FAIL at a new `STAGE_COMMIT` failing stage instead of silently passing. New tests: `test_evaluate_smoke_nonzero_returncode_with_commit_is_not_a_pass` (renamed from the old `..._folds_into_detail_on_pass`, which encoded the buggy behavior), `test_evaluate_smoke_commit_without_file_change_is_not_a_pass`. Six pre-existing CLI-level tests that asserted a `pass` verdict from a `FakeFs()` with no seeded `SMOKE.md` content (relying on the same bug) were updated to seed the marker file via a new `_pass_fs(tmp_path)` helper, matching genuine full-corroboration PASS semantics rather than changing their assertions to `fail`.
+- **PASS misclassification ignoring `returncode`/`file_changed` (Edge Case Hunter).** `evaluate_smoke` treated `commit_made` alone as sufficient for `STATUS_SMOKE_PASS` -- a non-zero `bmad-loop` exit code alongside a commit that still landed, OR a commit that never touched the smoke's own target file (`SMOKE.md`), both misreported PASS. Fixed: PASS now requires `commit_made` AND `file_changed` AND a clean `returncode` (`0`/`None`) together; a commit lacking that full corroboration reports FAIL at a new `STAGE_COMMIT` failing stage instead of silently passing. Six pre-existing CLI-level tests that asserted a `pass` verdict from a `FakeFs()` with no seeded `SMOKE.md` content (relying on the same bug) were updated to seed the marker file via a new `_pass_fs(tmp_path)` helper, matching genuine full-corroboration PASS semantics rather than changing their assertions to `fail`.
 
 **Re-verification (2026-08-07, after all three patches):** `pixi run --frozen -e pyforge-marshal python3 -m pytest src/shared/packages/pyforge-marshal/tests -q` (full suite, including `@pytest.mark.slow`) -- **2952 passed** (2949 baseline + 3 net new: 2 new regression tests in `test_adapters_cli.py`, 1 new + 1 renamed in `test_conformance.py`).
 
@@ -483,7 +396,7 @@ A parallel adversarial review was run against this story's diff after all, dispa
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 6.5)
+## Criteria (Story 6.5)
 
 As the operator,
 I want to drive a canonical smoke story end to end on a named adapter,
@@ -502,6 +415,6 @@ So that "it works here" is something I ran, not something I assumed.
 **And** the ephemeral home leaves no residue afterwards
 **And** an adapter absent from the host reports `unavailable` without failing the command
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-73` (FR-44). Restored: `MARSHL-REQ-73` from `archive-v6/epics.md` line 1757 (Story 6.5's `**FR/AD:**` line: `FR-44`).
+The entry covers `MARSHL-REQ-73` (FR-44).

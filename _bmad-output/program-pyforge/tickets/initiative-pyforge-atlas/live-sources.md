@@ -1,6 +1,6 @@
 # Live sources — what fills each dataset, and how it is judged (ATLAS-CAP-64..ATLAS-CAP-68)
 
-Companion to `SPEC.md` (minted 2026-10-18; amended 2026-11-01 by the EGM fleet audit, marshal Story 113.7). One row
+Companion to the initiative ticket (minted 2026-10-18; amended 2026-11-01 by the EGM fleet audit, marshal Story 113.7). One row
 per external source a plain or opted-in run reaches. **Parity measure** is the legacy `cf_atlas.db` figure the row
 compares against on the same day; the legacy phase letters are `conda_forge_atlas.py`'s phases, which `signals.md`
 maps to their nodes. The legacy admin refresh of 2026-10-18 00:27 read nothing for Phases E, J and M (the R1 break);

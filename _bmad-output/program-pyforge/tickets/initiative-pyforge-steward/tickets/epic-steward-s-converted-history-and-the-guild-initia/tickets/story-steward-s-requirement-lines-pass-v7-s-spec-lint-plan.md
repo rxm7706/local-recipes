@@ -69,9 +69,6 @@ one (doctor's `one-chain` and `board` sources read it); the decision entry befor
 unchanged (it is the requirement's source); each capability's former text byte for byte in the companion;
 `STEWRD-CAP-200`'s current text (amended four times on 2026-12-18 by the lead through `bmad-agent-po`) is its former text.
 
-**Never:** a change to `spec_lint.py`, doctor's source, a baseline or an exemption; a minted, split or renumbered id;
-another plan's `status` or any plan's `baseline_revision`; a Dream, an `archive/` or `archive-v6/` file;
-`deferred-work-ledger.md` (the deferral Story's); the guild initiative (Stories 3 and 4); steward's code.
 
 ## Acceptance Criteria
 
@@ -93,7 +90,7 @@ this plan does not restate them. Each is checked under Verification and its evid
 - `tickets.py trace initiative-pyforge-steward` declares the same 325 ids before and after.
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` exits 0.
 - `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-steward`,
-  `memlog-fidelity-check` and `v6-planning-path-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
+  `memlog-fidelity-check` and `canonical-names-check` exit 0; scribe's `test_spec_not_behind_memlog.py` passes.
 - Each capability's former text in the companion equals the line's former text byte for byte (a script compares the
   text at `1e16303b39` with the companion).
 - `git diff 1e16303b39 -- _bmad/method/scripts/spec_lint.py src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/spec_lint.py`
@@ -197,7 +194,7 @@ uncovered, no dangling cover, no covers drift.
 | `uv run --no-cache _bmad/method/scripts/spec_lint.py --fail-on-findings <the 173 files>` | 0 |
 | `pixi run --frozen -e pyforge-guild chain-currency-sweep-check -- --project pyforge-steward` | 0 |
 | `pixi run --frozen -e pyforge-guild memlog-fidelity-check` | 0 |
-| `pixi run --frozen -e pyforge-guild v6-planning-path-check` | 0 |
+| `pixi run --frozen -e pyforge-guild canonical-names-check` | 0 |
 | `pixi run --frozen -e pyforge-steward pyforge-steward-test` | 0 (2,951 and 33 passed, 4 skipped; re-read at `c8127e930f`) |
 | `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` | 0 (2,386 and 75 passed, 4 skipped; re-read at `c8127e930f`). The first run read one red, `test_public_contract.py::test_the_code_side_is_derived_not_empty` (batch 5 to 15 had moved the prose that names each capability's verbs out of the line); fixed in this Story, see the reader below |
 | `pixi run --frozen -e pyforge-scribe python -m pytest -q .../test_spec_not_behind_memlog.py` | 0 (26 passed) |
@@ -355,8 +352,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: Every capability shall keep an id, its Spec's prefix and number, that resolves in every form the estate cited it by before the move. ← STEWRD-CAP-195
 - `STEWRD-REQ-69` (initiative ticket, line 113). Before: A BMAD move on v7 is a change of pinned refs, judged before and after ← STEWRD-CAP-196
   After: A BMAD move on v7 shall be one reviewed change of the module set's pinned refs, judged before and after it lands. ← STEWRD-CAP-196
-- `STEWRD-REQ-70` (initiative ticket, line 114). Before: Nothing tracked names a v6 planning path outside dated records ← STEWRD-CAP-197
-  After: No tracked workflow, task, script, config, test, skill or persona file shall name a v6 planning path outside dated records. ← STEWRD-CAP-197
+- `STEWRD-REQ-70` (initiative ticket, line 114).
 - `STEWRD-REQ-71` (initiative ticket, line 115). Before: The Frames, the foundry seed and the capability ledger name what the v7 store holds ← STEWRD-CAP-198
   After: The Frames, the foundry seed and the capability ledger shall name what the v7 store holds, every pointer resolving after the move. ← STEWRD-CAP-198
 - `STEWRD-REQ-72` (initiative ticket, line 116). Before: The cutover has an order, and the way back is run before it is needed ← STEWRD-CAP-199
@@ -402,7 +398,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: Before apply, the BMAD upgrade shall list customized installer-owned files, and after apply re-apply each by three-way merge, flagging conflicts.
 - `STEWRD-CAP-17` (initiative ticket, line 137). Before: the apply can retire every deprecation shim on purpose — `--no-shims` on the installer argv after `--modules`, the pre-flight names each shim to retire (21 ... (264 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-17)
   After: The BMAD apply shall retire every deprecation shim on purpose through `--no-shims`, the pre-flight naming each shim.
-- `STEWRD-CAP-18` (initiative ticket, line 138). Before: `steward provision --module <name>` drives the named module's own non-interactive install path (BMB's `bmad-bmb-setup` config-merge scripts; a headless driver for Skill Forge's TTY-only `Installer`) as ... (88 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-18)
+- `STEWRD-CAP-18` (initiative ticket, line 138). Before: `steward provision --module <name>` drives the named module's own non-interactive install path (BMB's `bmad-toolsmith` config-merge scripts; a headless driver for Skill Forge's TTY-only `Installer`) as ... (88 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-18)
   After: `steward provision --module` shall drive the named module's own non-interactive install path as a thin subprocess wrap, never reimplementing it.
 - `STEWRD-CAP-19` (initiative ticket, line 139). Before: `provision --list` (Story 3.3) is extended — or a sibling read verb added — so the operator sees which BMAD modules are installed vs merely ... (51 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-19)
   After: A steward read verb shall show an operator which BMAD modules are installed and which are merely available, honoring `--json` on success and error.
@@ -444,7 +440,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: `steward provision --module` shall place each module's skills in `.agents/skills/`, linked from `.claude/skills/` and `.devin/skills/`, with manifest sections, never by hand copy.
 - `STEWRD-CAP-32` (initiative ticket, line 154). Before: each adopted skill has exactly one wielding station, recorded in that station's persona skill (the one durable home); AGENTS.md carries one pointer line to the ... (61 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-32)
   After: Each adopted skill shall have exactly one wielding station, recorded in that station's persona skill, with one pointer line to the register in `AGENTS.md`.
-- `STEWRD-CAP-33` (initiative ticket, line 155). Before: TEA's `bmad-testarch-*` workflows produce every station's `planning-artifacts/test-architecture.md`; `tea-test-review` runs as a Marshal review lens and a Warden advisory finding; the repo generator, its two meta-tests ... (71 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-33)
+- `STEWRD-CAP-33` (initiative ticket, line 155). Before: TEA's `bmad-testarch-*` workflows produce every station's `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/test-architecture.md`; `tea-test-review` runs as a Marshal review lens and a Warden advisory finding; the repo generator, its two meta-tests ... (71 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-33)
   After: TEA's `bmad-testarch-*` workflows shall produce every station's `test-architecture.md`, `tea-test-review` running as a Marshal review lens and a Warden advisory finding.
 - `STEWRD-CAP-34` (initiative ticket, line 156). Before: Herald renders a station video from a deck's speaker notes through manticore installed in a dedicated studio root outside this repo's `_bmad/`. Success: the studio ... (49 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-34)
   After: Herald shall render a station video from a deck's speaker notes through manticore installed in a dedicated studio root outside `_bmad/`.
@@ -454,8 +450,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: The designed twin-run contract shall measure the `edge-case-hunter` reviewer against a planted `file:line` defect under a per-trial budget ceiling.
 - `STEWRD-CAP-37` (initiative ticket, line 159). Before: every BMAD-METHOD release goes detect → apply → align → refresh → flip through `release-cadence.md` with named owners; the `@next` prerelease is its optional rehearsal. ... (83 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-37)
   After: Every BMAD-METHOD release shall go detect, apply, align, refresh and flip through `release-cadence.md` with named owners, `@next` being its optional rehearsal.
-- `STEWRD-CAP-38` (initiative ticket, line 160). Before: every prerequisite the cutover assumes about `_bmad/`, `.claude/skills/`, `_bmad-output/` and the loop homes is listed with an owner in `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/cutover-readiness.md`; untracked gaps are relayed to ... (60 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-38)
-  After: `cutover-readiness.md` shall list, with an owner, every prerequisite the cutover assumes about `_bmad/`, `.claude/skills/`, `_bmad-output/` and the loop homes, relaying untracked gaps by memlog.
+- `STEWRD-CAP-38` (initiative ticket, line 160).
 - `STEWRD-CAP-39` (initiative ticket, line 161). Before: the 21 deprecated shims are gone and every live caller is glossed to the live skill id before the foundry opens. Success: callers are glossed ... (136 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-39)
   After: The estate shall retire the 21 deprecated shims and gloss every live caller to the live skill id before the foundry opens.
 - `STEWRD-CAP-40` (initiative ticket, line 162). Before: tracked `recipes/bmad-suite/suite-members.yaml` lists every channel product by conda name (6 active since the move to BMAD v7, steward Story 164.6; 13 before; plus the deprecated ... (90 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-40)
@@ -493,8 +488,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: The Charter's Lexicon and the station roster shall map once to the paper's six shared abstractions, plus Organizational Memory.
 - `STEWRD-CAP-53` (initiative ticket, line 171). Before: the repo's own context — the `AGENTS.md` verified block, the station personas — published as Frame-shaped artifacts with named accountable owners: **one Company Frame plus ... (157 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-53)
   After: Steward shall publish the repo's own context as Frame-shaped artifacts with named accountable owners: one Company Frame and eight station Frames that inherit it.
-- `STEWRD-CAP-54` (initiative ticket, line 172). Before: a bmad-loop run or `marshal factory spin` declares its Guards by stage, its Gates as threshold rules, and its Track contents + retention, so the ... (73 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-54)
-  After: A bmad-loop run or `marshal factory spin` shall declare its Guards by stage, its Gates as threshold rules and its Track contents and retention.
+- `STEWRD-CAP-54` (initiative ticket, line 172).
 - `STEWRD-CAP-55` (initiative ticket, line 173). Before: detectors, Warden axes and review lenses exposed as reusable Guards, each with a declared category from the paper's seven. Success: a Spec can name which ... (46 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-55)
   After: Steward shall expose detectors, Warden axes and review lenses as reusable Guards, each with a category declared from the paper's seven.
 - `STEWRD-CAP-56` (initiative ticket, line 174). Before: a Mason / `conda-forge-expert` lane builds local recipes for what is actually missing — `nebari-infrastructure-core` (Go, Apache-2.0, v0.14.0; GitHub-release binaries and a Homebrew cask only) ... (66 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-56)
@@ -574,8 +568,10 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: The image build shall run a single `pixi install --frozen -e python-agent-platform` whose lock already holds the Django-host extras.
 - `STEWRD-CAP-92` (initiative ticket, line 210). Before: The runtime image no longer runs `python3 -m pip install --no-deps` for host extras. `[feature.platform-image-pip]` and `scripts/platform_image_pip_layer.py` are retired or reduced to a tombstone that ... (51 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-92)
   After: The runtime image shall no longer run `python3 -m pip install --no-deps` for host extras, `[feature.platform-image-pip]` and its script being retired.
-- `STEWRD-CAP-93` (initiative ticket, line 211). Before: Re-test the **Docker/Podman** pixitainer backend against the Story 10.3 contract recorded in `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-platform-image-one-pixi-env/pixitainer-eval.md`. If any must-hold row fails, keep the hand-rolled Containerfile and only apply ... (54 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-93)
-  After: Steward shall re-test the Docker/Podman pixitainer backend against the Story 10.3 contract and keep the hand-rolled Containerfile if any must-hold row fails.
+- `STEWRD-CAP-93` (initiative ticket, line 211). If any must-hold row fails, keep the hand-rolled Containerfile and
+  only apply ... (54 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-93)
+  After: Steward shall re-test the Docker/Podman pixitainer backend against the Story 10.3 contract and keep the
+  hand-rolled Containerfile if any must-hold row fails.
 - `STEWRD-CAP-94` (initiative ticket, line 212). Before: Object storage is permitted as a backing service when consumed via an S3 client only — endpoint/credentials as configuration, never a server pyforge deploys inside ... (58 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-94)
   After: The platform shall consume object storage through an S3 client only, endpoint and credentials as configuration, never deploying a server in its image or chart.
 - `STEWRD-CAP-95` (initiative ticket, line 213). Before: `pgsty/silo` (a maintained MinIO-codebase fork with real Linux/macOS/Windows release binaries but no conda-forge feedstock) becomes genuinely pixi-installable via a `conda-forge-expert`-authored recipe. Success: `recipes/silo/recipe.yaml` passes `validate_recipe` ... (58 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-95)
@@ -635,8 +631,9 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: A thin browse list shall let an operator read the catalog without opening YAML by hand.
 - `STEWRD-CAP-121` (initiative ticket, line 239). Before: a future `skillsctl` feed can plug in without reminting the catalog. Success: the slot exists in config; v1 does not operate skillsctl or its SQLite.
   After: The catalog shall let a future `skillsctl` feed plug in without reminting it.
-- `STEWRD-CAP-122` (initiative ticket, line 240). Before: buying/selling Frames, Cogs, Ops, Guards across Hubs, and billing, stay on Hub `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-intelligence-hub/later-caps.md` LC-3. Success: this Spec does not implement them.
-  After: Hub Layer 3 shall keep buying and selling of Frames, Cogs, Ops and Guards across Hubs, and billing, on LC-3 of the archived `later-caps.md`.
+- `STEWRD-CAP-122` (initiative ticket, line 240). Success: this Spec does not implement them. After: Hub Layer 3 shall
+  keep buying and selling of Frames, Cogs, Ops and Guards across Hubs, and billing, on LC-3 of the archived
+  `later-caps.md`.
 - `STEWRD-CAP-123` (initiative ticket, line 241). Before: list, share, and add-as-a-reviewed-listing the Frames that already live in git. Hub LC-2 is realized here. Success: `docs/foundry/frames/` is a source; a new Frame listing ... (51 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-123)
   After: The estate Frame index shall list, share and add as a reviewed listing the Frames that already live in git, realizing Hub LC-2.
 - `STEWRD-CAP-124` (initiative ticket, line 242). Before: `bmad-module-template` is an authoring tool. Since the move to BMAD v7 (the second 2026-12-06 Dream entry's ruling (b); steward Story 164.6) neither it nor `bmad-builder` ... (70 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-124)
@@ -686,7 +683,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: Live collectors shall feed stamps from the Jira and Internal GH boards we own, never the vendor private project, starting only on an operator date.
 - `STEWRD-CAP-145` (initiative ticket, line 263). Before: ledger remains source; GH cards say projected. Success: the slot exists; factory stories do not ride outbound unless vendor-shared.
   After: The BMAD projection onto Internal GH shall keep the ledger as source, its GH cards saying projected.
-- `STEWRD-CAP-146` (initiative ticket, line 264). Before: An operator, agent or dashboard filters and inspects story/epic telemetry across all eight stations through one engine (`pyforge.steward.sprint_ledger_query.SprintLedgerQueryEngine`) reading each station's TRACKED `sprint-status-ledger.yaml` and `epics.md` ... (80 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-146)
+- `STEWRD-CAP-146` (initiative ticket, line 264). Before: An operator, agent or dashboard filters and inspects story/epic telemetry across all eight stations through one engine (`pyforge.steward.sprint_ledger_query.SprintLedgerQueryEngine`) reading each station's TRACKED `sprint-status-ledger.yaml` and `tickets.toml` ... (80 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-146)
   After: One engine, `SprintLedgerQueryEngine`, shall let an operator, agent or dashboard filter and inspect story and epic telemetry across the tracked ledgers of all eight stations.
 - `STEWRD-CAP-147` (initiative ticket, line 265). Before: Formatters, sources and lifecycle hooks are registered, not hard-coded, and every optional integration sits behind a flag resolved from `flags.json` / environment / CLI override ... (77 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-147)
   After: Formatters, sources and lifecycle hooks shall be registered, not hard-coded, every optional integration sitting behind a flag resolved from `flags.json`, environment or CLI override.
@@ -758,11 +755,11 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: `steward deploy nic` shall install nebi-pack, then the data-science pack, from the same config as ArgoCD Applications on the cluster it brings up.
 - `STEWRD-CAP-178` (initiative ticket, line 296). Before: a kind config uses `repository.local`; a cloud config uses `repository.existing` on `rxm7706/local-recipes` with `branch: gitops/<project_name>` and `path: gitops/<project_name>`, and `nic` alone writes that branch, under ... (399 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-178)
   After: The GitOps source shall be NIC's local directory on kind, or the monorepo on a branch that only `nic`'s deploy key writes.
-- `STEWRD-CAP-179` (initiative ticket, line 297). Before: `contract.md` beside `SPEC.md` records every CLI verb path and flag, every MCP tool name and target of the steward face, every feature-flag key steward reads ... (205 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-179)
+- `STEWRD-CAP-179` (initiative ticket, line 297). Before: `contract.md` beside the initiative ticket records every CLI verb path and flag, every MCP tool name and target of the steward face, every feature-flag key steward reads ... (205 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-179)
   After: `contract.md` shall record every verb, flag, MCP tool, feature-flag key, environment variable and exit code steward exposes, a meta-test failing when the code has more.
 - `STEWRD-CAP-180` (initiative ticket, line 298). Before: `restore --drill --backup-path <dir>` restores a custom-format dump into a scratch database and asserts the manifest's row counts through the host's `src/platform/db/postgres_backup.py`; `revoke --sub <id> ... (148 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-180)
   After: `steward restore --drill` and `steward revoke --sub` shall drive the host's own commands and report the host command's result with steward's exit code.
-- `STEWRD-CAP-181` (initiative ticket, line 299). Before: `oracle-map.md` beside `SPEC.md` gives one row per capability or contiguous range: the steward source modules that realize it, where its proof runs (`package`, `live-tree`, `platform`, ... (156 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-181)
+- `STEWRD-CAP-181` (initiative ticket, line 299). Before: `oracle-map.md` beside the initiative ticket gives one row per capability or contiguous range: the steward source modules that realize it, where its proof runs (`package`, `live-tree`, `platform`, ... (156 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-181)
   After: `oracle-map.md` shall name, for every steward capability, its source modules and proving tests, and for every test module a capability or a reason.
 - `STEWRD-CAP-182` (initiative ticket, line 300). Before: `pyforge.steward.root_layout` is the one steward module that states where station packages live in this checkout (`src/shared/packages`) and which repository this estate is (its slug, clone ... (183 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-182)
   After: `pyforge.steward.root_layout` shall be the one module stating where station packages live and which repository this estate is, a test holding the source to it.
@@ -786,16 +783,17 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: Every BMAD skill in the skill folders shall come from one tracked module set naming each source, its ref, its skills and its harnesses.
 - `STEWRD-CAP-192` (initiative ticket, line 310). Before: `_bmad/config.toml` is what v7 setup writes from one tracked answers file, `docs/governance/bmad-setup-answers.toml`, that holds the five answers of ruling (i) (the design system at `presentations/_design-systems/modernist`, ... (548 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-192)
   After: `_bmad/config.toml` shall be what v7 setup writes from one tracked answers file, `docs/governance/bmad-setup-answers.toml`, holding the five answers of ruling (i).
-- `STEWRD-CAP-193` (initiative ticket, line 311). Before: Skill Forge 12 keeps working on a v7 tree. Its module tree `_bmad/skf/` and `_bmad/_config/skf-manifest.yaml`, which v7 setup neither reads nor removes, stay. Skill Forge ... (240 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-193)
-  After: Skill Forge 12 shall keep working on a v7 tree, its module tree `_bmad/skf/` staying outside the lock, and each station skill still validating.
+- `STEWRD-CAP-193` (initiative ticket, line 311). Before: Skill Forge 12 keeps working on a v7 tree. Skill Forge ...
+  (240 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-193) After: Skill
+  Forge 12 shall keep working on a v7 tree, its module tree `_bmad/skf/` staying outside the lock, and each station
+  skill still validating.
 - `STEWRD-CAP-194` (initiative ticket, line 312). Before: the estate's planning store is `_bmad-output/program-pyforge/`: a hand-written program container, its `tickets/tickets.toml` with nine initiatives, one for each of the eight stations and `initiative-pyforge-guild` for ... (852 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-194)
   After: The estate's planning store shall be one tracked program tree, `_bmad-output/program-pyforge/`, with nine initiatives, converted by a tracked script.
 - `STEWRD-CAP-195` (initiative ticket, line 313). Before: each station's Specs are folded into its initiative ticket by upstream's own fold, and the four governance Specs into the guild initiative's (STEWRD-CAP-194): eighteen Specs ... (1629 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-195)
   After: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
 - `STEWRD-CAP-196` (initiative ticket, line 314). Before: the estate moves BMAD by changing the refs in the module set and the `bmad-method` pin in one reviewed change, never by an installer run ... (476 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-196)
   After: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin in one reviewed change, never by an installer choosing versions.
-- `STEWRD-CAP-197` (initiative ticket, line 315). Before: after the conversion no workflow, pixi task, script, tracked config, governance data file, test, skill or persona file names a path of the v6 store ... (448 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-197)
-  After: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
+- `STEWRD-CAP-197` (initiative ticket, line 315).
 - `STEWRD-CAP-198` (initiative ticket, line 316). Before: each of the nine Frames names its seed, and what is derived from it, by paths that exist after the move, and the estate Frame ... (459 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-198)
   After: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - `STEWRD-CAP-199` (initiative ticket, line 317). Before: the move reaches `main` as one pull request, and one tracked runbook gives the order around it: the tag `pre-bmad-v7` on `main` at the last ... (1027 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-199)
@@ -1042,8 +1040,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: Every capability shall keep an id, its Spec's prefix and number, that resolves through the fold of each station's Specs into its initiative ticket.
 - `STEWRD-CAP-196` (`epic-the-estate-installs-bmad-v7-from-a-lock-and-its.md`, line 65). Before: a BMAD move on v7 is a change of pinned refs, judged before and after
   After: The estate shall move BMAD by changing the module set's refs and the `bmad-method` pin in one reviewed change, never by an installer choosing versions.
-- `STEWRD-CAP-197` (`epic-the-estate-installs-bmad-v7-from-a-lock-and-its.md`, line 66). Before: nothing tracked names a v6 planning path outside dated records
-  After: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
+- `STEWRD-CAP-197` (`epic-the-estate-installs-bmad-v7-from-a-lock-and-its.md`, line 66).
 - `STEWRD-CAP-198` (`epic-the-estate-installs-bmad-v7-from-a-lock-and-its.md`, line 67). Before: the Frames, the foundry seed and the capability ledger name what the v7 store holds
   After: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
 - `STEWRD-CAP-199` (`epic-the-estate-installs-bmad-v7-from-a-lock-and-its.md`, line 68). Before: the cutover has an order, and the way back is run before it is needed

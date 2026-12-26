@@ -96,9 +96,7 @@ cost — the unsolved residue of the original domain:
    exactly what the manual runbook sampled — pane content + log mtime
    (`core/supervise.py::evaluate_idle`, nudge → stop-and-retry → defer at
    the 25-minute threshold) — so a *marshal-spun* run now catches this
-   class. The residual gap: runs launched outside `factory spin` (bare
-   `bmad-loop run`) still have no witness, and the memory entry should gain
-   a "superseded when supervised" note.
+   class.
 4. **Forward-dependency blindness** (`bmad-loop-forward-dependency-blindness.md`,
    realized): the detector shipped and Story 8-5 sits correctly `blocked` on
    S-10.2 in the ledger — but the *engine* still has no `depends_on`; the

@@ -77,7 +77,7 @@ deferred:
       paths, then the stamp), the same shape as commit b513e29aee did for
       marshal Story 11.4 on this branch.
     location: >-
-      scripts/.spec-surface-baseline.json + _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-scribe-mines-raw-session-transcripts/.memlog.md
+      scripts/.spec-surface-baseline.json + _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
     severity: low
   - summary: >-
       `recall.answer()` ranks candidates by token overlap and tie-breaks on
@@ -251,24 +251,25 @@ _Corrected 2026-08-22 (review pass 3):_ this note previously claimed the scheme 
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `edf4470ad2` (2026-08-22, "herald 15.2 / scribe 3.2 finalize: promote specs, flip ledgers"); also `71d524a90e` (2026-08-07, "herald: Story 3.2 — stale hand-mirror detection"); also `6c63b86534` (2026-08-07, "steward: Story 3.2 — a bmad-loop runner and its environment materialize together"). Ledger row `3-2-transcripts-join-the-compile-sources: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-editable-decks-the-powerpoint-native-pipeline/tickets/story-dense-content-renders-as-shapes-that-fit-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/sprint-status-ledger.yaml`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-scribe-reaches-the-raw-transcripts/tickets/story-transcripts-join-the-compile-sources-plan.md`, `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `edf4470ad2` (2026-08-22, "herald 15.2 /
+scribe 3.2 finalize: promote specs, flip ledgers"); also `71d524a90e` (2026-08-07, "herald: Story 3.2 — stale
+hand-mirror detection"); also `6c63b86534` (2026-08-07, "steward: Story 3.2 — a bmad-loop runner and its environment
+materialize together"). Ledger row `3-2-transcripts-join-the-compile-sources: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 3.2)
+## Criteria (Story 3.2)
 
 **Type:** feature • **Effort:** S • **Deps:** S-3.1 • **FR/AD:** spec-scribe-mines-raw-session-transcripts CAP-2
 **Given** Epic 2's knowledge-graph compile source list **Then** raw transcripts register
 alongside git history/memlogs/retros/CHANGELOGs/dreams with the same provenance
 discipline — the next Scribe layer cannot re-miss them.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-18`. Restored on the evidence of `archive-v6/epics.md` line 283, the archived Story's `**FR/AD:**` field: spec-scribe-mines-raw-session-transcripts CAP-2. `docs/foundry/capability-id-map.yaml` lists that capability under `SCRIBE-CAP-18` (`cited_as`).
+The entry covers `SCRIBE-CAP-18`.

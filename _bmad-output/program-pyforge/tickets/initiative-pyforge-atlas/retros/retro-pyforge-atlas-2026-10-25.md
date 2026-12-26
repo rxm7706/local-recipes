@@ -10,7 +10,7 @@ evidence:
   - "git log --merges --since=2026-10-15 origin/main (grepped for atlas) and gh pr list --state merged, at b0753539a3"
   - "git diff --shortstat 66e6189f8e b0753539a3 -- src/shared/packages/pyforge-atlas"
   - "the tracked story specs spec-27-6 and spec-30-1 through spec-38-1 (Review Triage Log, Spec Change Log, Run results, Auto Run Result)"
-  - "planning-artifacts/deferred-work-ledger.md (the DW-atlas-retro-2026-10-15 rows and every row promoted since)"
+  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/deferred-work-ledger.md (the DW-atlas-retro-2026-10-15 rows and every row promoted since)"
   - "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md, entries of 2026-10-15 through 2026-10-25"
   - "pyforge-marshal specs/spec-103-1 (Spec Change Log, Review Triage Log; dev pass 4) and merge 67a4ae014c (pyproject.toml, pixi.toml, pixi.lock)"
   - ".claude/memory/project/ 2026-10-18-operator-rulings-atlas-fills-its-own-data-spec-py, 2026-10-19-operator-rulings-atlas-vizro-boards-spec-pyforge, 2026-10-21-operator-ruling-atlas-story-37-2-spec-pyforge-atl, 2026-10-23-operator-ruling-atlas-story-37-6-spec-pyforge-atl"
@@ -129,7 +129,7 @@ epic and writes Tier 3.
 | 1 | steward (lane), atlas (call) | Add `{ task = "pyforge-deps-test", environment = "pyforge-ci" }` to `pr-preflight-lanes` (`pixi.toml:1680`) and a CI step, so hand-landed atlas branches run it; `verify_commands` reaches dispatched stories only | `DW-atlas-retro-2026-10-15-4` (recurred) |
 | 2 | atlas | Declare `brotli>=1.2`; the row asks for it beside the next retro, since it moves the code stage | `DW-atlas-34-5-1` |
 | 3 | atlas, steward | Show a red `kedro-viz-publish` run on main to the next landing, or run the vizro build on PRs touching `pipelines/` | Finding 2 |
-| 4 | atlas | Amend AD-3 to name the twelve pipelines (`bmad-architecture`) | Finding 7 |
+| 4 | atlas | Amend AD-3 to name the twelve pipelines (`bmad-agent-architect`) | Finding 7 |
 | 5 | atlas | Reword `mcp/tools.py:88`–`:92`, `:246` and `test_audit_mapping.py:8`–`:9` to "the MCP-triggerable pipelines" | Finding 7 |
 | 6 | atlas (Spec owner) | A memlog correction: 103.1's "no `pixi.lock` change" is wrong | Finding 2 |
 

@@ -17,7 +17,6 @@ surface:
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/prd-pyforge-doctor-2026-07-25/prd-pyforge-doctor-2026-07-25.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/architecture-pyforge-doctor-2026-07-25/architecture-pyforge-doctor-2026-07-25.md
   - docs/dreams/pyforge-doctor.md
@@ -50,7 +49,7 @@ Type / Effort / Deps: chore / M / —.
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit a generated page, the generated section of `docs/MAP.md`, a compiled station skill, a the initiative ticket or `sprint-status-ledger.yaml`.
 - Never run a bare `spec_surface_check.py --write-baseline`; Story 59.8 stamps each governing Spec scoped, once, last.
 - Never move a station's code, CLI or capability to make a page true: fix the page.
 
@@ -107,7 +106,7 @@ Type / Effort / Deps: chore / M / —.
 
 - 2026-11-17: minted from the station Dream's 2026-11-17 entry (the full documentation refresh) and the operator's ruling of 2026-11-17.
 
-## Criteria from v6 epics.md (Story 59.5)
+## Criteria (Story 59.5)
 
 As the operator who has a task and a station CLI,
 I want a how-to for atlas, for doctor, for warden, and for the steward duties an operator runs,
@@ -116,7 +115,6 @@ So that the cheat sheet is not the only page that names them.
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-doctor DOCTOR-CAP-84 (amended 2026-11-17); FR-17 ← DOCTOR-CAP-84; AD-1
 **Flag:** `flag-exempt: docs-only` (documentation pages only; no runtime path (roster list))
 **Surface:** `docs/how-to/**`, `docs/map.yaml`
-**Spec:** `planning-artifacts/specs/spec-59-5-atlas-doctor-warden-and-the-steward-operator-duties-each-have-a-how-to.md`
 **Given** no how-to or tutorial names `pyforge atlas`, `pyforge doctor` or `pyforge warden`, and about twenty steward duties appear only in the generated cheat sheet
 **When** new how-to pages are written from each CLI's `--help` and its contract, grouped by task, each stamped with the CLI module it documents as its source
 **Then** each of the three stations and the steward duties an operator runs are named in a how-to; a duty that is operator-consent only says an agent runs its plan form; a duty left to the cheat sheet is listed with its reason in the PR body

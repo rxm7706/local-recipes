@@ -190,9 +190,9 @@ ambiguous choice that needs human sign-off.
   - `[low]` `[patch]` No test exercised the human-readable `--list` print loop
     for the new section, only the private `_doctor_sources()` helper. Added a
     subprocess-based smoke test asserting the section and its fields appear.
-  - `[low]` `[patch]` `epics.md` still showed Story 6.2 as `backlog` with no
+  - `[low]` `[patch]` `tickets.toml` still showed Story 6.2 as `backlog` with no
     outcome, unlike Story 6.1's dated Outcome note in the same file, and
-    `sprint-status.yaml` still had `6-2-a-source-registry-doctor-owns: backlog`.
+    `tickets.toml` still had `6-2-a-source-registry-doctor-owns: backlog`.
     Updated both to `done` once verification passed.
   - `[medium]` `[defer]` `Source.BEHIND_UPSTREAM` has no backing `gather()`
     implementation anywhere in `pyforge.doctor` — `atlas.py`'s `_VALID_AXES` is
@@ -290,11 +290,6 @@ workflow, neither of which installs `pyforge-doctor`.
   `_doctor_sources()` branches plus both `--list` output modes end-to-end.
 - `pixi.toml` — new `pyforge-doctor-scripts-test` task under `feature.pyforge-ci`
   (stdlib-only, mirrors `pyforge-deps-test`'s precedent for `tests/packaging`).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/epics.md` — Story
-  6.2 marked `done` with a dated Outcome note (mirrors Story 6.1's shape).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`
-  — promoted via `scripts/promote_sprint_status.py --project doctor` (never
-  hand-edited directly; the file is generated).
 
 **Review findings breakdown** (Blind Hunter + Edge Case Hunter, deduplicated):
 0 intent_gap, 0 bad_spec, 8 patch (0 high / 3 medium / 5 low — all applied),
@@ -324,7 +319,7 @@ anywhere in `pyforge.doctor` (pre-existing Epic 2 gap, logged to
 `deferred-work.md`, not fixed here). Stories 6.4–6.9 still own all the actual
 detector migrations — this story is the registry mechanism only, by design.
 
-## Criteria from v6 epics.md (Story 6.2)
+## Criteria (Story 6.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-6.1 • **FR/AD:** FR-15
 **Surface:** `sources/__init__.py`, `models.py` (`Source`), `scripts/detectors.py`
@@ -357,6 +352,6 @@ work, not fixed here (outside this story's surface). 435 doctor tests pass
 (`pyforge-doctor-test`), plus 4 new stdlib-only tests under the lean `pyforge-ci` env
 (`pyforge-doctor-scripts-test`, new task).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15). The entry's `covers` already holds it; `archive-v6/epics.md` line 624: Story 6.2's `FR/AD` line names `FR-15` and the Epic's `FRs covered` line (line 175) names FR-15 and FR-16.
+Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-15` (FR-15).

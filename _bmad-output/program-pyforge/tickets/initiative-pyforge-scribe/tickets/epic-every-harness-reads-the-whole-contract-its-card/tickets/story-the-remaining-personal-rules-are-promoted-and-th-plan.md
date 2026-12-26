@@ -15,10 +15,9 @@ surface:
   - '.claude/memory/project/'
   - '.claude/memory/reference/'
   - '.claude/memory/hubs/'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted.md'
+  - '_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-every-harness-reads-the-whole-contract-its-card/tickets/story-the-remaining-personal-rules-are-promoted-and-th-plan.md'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - AGENTS.md
   - .claude/memory/README.md
@@ -36,7 +35,7 @@ deferred: []
 - The 181 non-project entries are the same set: no entry added, none gone.
 - 11 carry `promoted: true`, all from Story 42.1. Eight are T entries, so **85 T entries remain to promote**:
   - the eight already promoted: `a_green_build_does_not_license_a_recipe_fix`, `exit_zero_is_not_a_verdict`, `negative_claims_need_the_systems_own_listing`, `parallel_adversarial_review_validated`, `pre_push_hook_stashes_dirty_tree`, `reviewer_in_a_shared_worktree_commit_first`, `verify_the_detector_not_just_the_artifact`, `your_own_prior_claim_is_not_evidence`.
-  - The other three are in Part 3's stale list (`merge_own_prs_when_green`, `open_landing_prs_proactively`, `check_open_prs_every_event`). Part 3 called them stale only because they conflicted with a team record. Rulings D2 and D2a then upheld them, and Story 42.1 promoted them. SCRIBE-CAP-1 says a promoted source "becomes a `promoted: true` pointer stub, never deleted" (SPEC.md:86). So **16 stale entries are to delete, not 19**.
+  - The other three are in Part 3's stale list (`merge_own_prs_when_green`, `open_landing_prs_proactively`, `check_open_prs_every_event`). Part 3 called them stale only because they conflicted with a team record. Rulings D2 and D2a then upheld them, and Story 42.1 promoted them. SCRIBE-CAP-1 says a promoted source "becomes a `promoted: true` pointer stub, never deleted" (the initiative ticket:86). So **16 stale entries are to delete, not 19**.
 - Part 2 names three operator-only open items that no team record and no ledger holds: the GitHub Support purge of commits served by SHA and the tag that republishes a third-party key; the herald routine and the local backup branch; the ranked list of 2026-11-10. AGENTS.md § *Team memory* says such an item is written with `scribe capture --type project`, never left in one agent's auto-memory.
 
 **Approach:** One pass, the shape Story 42.1 used. Three facts about `--promote` shape it (review C16):
@@ -61,7 +60,6 @@ The 16, each with its ground from the classification of 2026-11-29 (`04-memory-c
 
 | File | Ground (2026-11-29) |
 |---|---|
-| `feedback_bmad_dev_auto_for_hand_driven_sequences` | names the retired 6.x `bmad-dev-auto`; `marshal factory dispatch` is the front door (AGENTS.md Dream-first item 3) |
 | `feedback_cfe_retro_merge_repoints_rebuild_guard` | self-marked SUPERSEDED 2026-09-04 (PR #1043) |
 | `feedback_chain_currency_cascade_idle_station_ledger_gap` | self-marked RESOLVED 2026-09-04 (PR #1043) |
 | `feedback_check_convergence_before_new_fr` | superseded by the FR ← CAP rule (PR #2322, CHAIN-STANDARD § 12); names a script that no longer exists |
@@ -71,11 +69,7 @@ The 16, each with its ground from the classification of 2026-11-29 (`04-memory-c
 | `feedback_dream_level_only_consolidation` | completed by the one-chain consolidation and archive mop (2026-10-26/27) |
 | `feedback_emit_full_contract_or_nothing` | the dashboard generator it names no longer exists |
 | `feedback_factory_spin_does_not_serialize` | guard shipped: `cli/spin.py:1886` refuses a second spin against a live loop home |
-| `feedback_infographic_full_depth_acts` | the Claude Design round trip retired 2026-11-28 |
 | `feedback_marshal_dispatch_completion_false_positive` | self-marked FIXED 2026-08-28 (PR #900, Story 22.10) |
-| `feedback_warden_standalone_is_infographic_exemplar` | a Claude Design exemplar; Design retired 2026-11-28 |
-| `reference_design_repo_desync_agentic_sdlc` | Claude Design retired 2026-11-28 |
-| `reference_design_write_files_local_path` | Claude Design's write tools; Design retired 2026-11-28 |
 | `session_2026-08-02_dashboard_clarity_and_artifact_commit` | a session log of 2026-08-02; the generator it names is gone |
 
 Ledger key: `43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted`. Type / Effort / Deps: chore / M / —. Flag: none (`type: chore`, `spec-feature-flag-governance` Q1).
@@ -100,7 +94,7 @@ Ledger key: `43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-d
 - Never delete a promoted pointer stub (SCRIBE-CAP-1), and never delete a team record; prune a team record only to the archive.
 - Never promote an O entry (operator-personal or Claude-specific).
 - Never write a secret value, a token or a key into a record, the Part 2 purge item included.
-- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+- Never hand-edit the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
@@ -181,10 +175,9 @@ Ledger key: `43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-d
 - not-promoted: feedback_bmad_verifies_spec_cost_claims, feedback_channel_pin_when_conda_forge_shadows_an_estate_build, feedback_dispatch_phantom_live_run_pid_reuse, feedback_followup_review_commits_orphan_after_merge, feedback_hand_land_needs_finalize, feedback_memlog_touch_alone_trips_chain_currency, feedback_memlog_without_frontmatter_append_by_hand, feedback_nkp_packs_on_rootless_kind_traps, feedback_policy_composition_four_layer_chain, feedback_pre_authored_specs_need_verification_commands, feedback_reverify_scope_before_reconciling, feedback_specs_cross_sync, feedback_station_prefixed_branch_name_poisons_story_key, feedback_story_prefix_commit_subject_poisons_dispatch, feedback_story_status_check_route3_false_positives, feedback_suite_member_conda_names_carry_bmad_prefix, reference_live_model_list_sources
 - kept-stale: none
 - Not promoted, contradicted (8): `dispatch_phantom_live_run_pid_reuse`, liveness checks the pid's start time and process group (marshal `dispatch_verify.py:1311-1343`, Stories 83.1, 92.1); `followup_review_commits_orphan_after_merge`, a follow-up review is its own dispatched run that lands itself (`core/dispatch_harness_done.py:255-258`, Stories 66.1, 73.1), and its diff3 item is carried into a promoted record; `memlog_without_frontmatter_append_by_hand`, the scoped stamp refuses unless the memlog moved and names the path (`scripts/spec_surface_check.py:486-505`); `pre_authored_specs_need_verification_commands`, dispatch refuses an unbindable spec before launch, MRS-DISP-050 (`cli/dispatch.py:3238-3248`, Story 65.2); `specs_cross_sync`, `docs/specs/` was sunset (Story 23.3) and `bmad_drift_check.py` has no `--specs`; `station_prefixed_branch_name_poisons_story_key`, a bare station branch counts only with a `status: done` spec on origin/main (`core/promotion.py:256-330`, Story 51.7); `story_prefix_commit_subject_poisons_dispatch`, `landing_evidence.py:333-360` refuses a `Story N.M:` subject with no corroborating branch (Story 50.4); `story_status_check_route3_false_positives`, Route 3 was rewritten (commit e880dcd8c7; doctor `sources/marshal.py:875-900`).
-- Not promoted, covered (9): `bmad_verifies_spec_cost_claims`, conda-forge-expert SKILL.md principle 6; `channel_pin_when_conda_forge_shadows_an_estate_build`, conda-forge-expert G118 and G119; `hand_land_needs_finalize`, team `merge-a-story-pr-with-the-marshal-subject-gh-pr-merge-merge.md`; `memlog_touch_alone_trips_chain_currency`, team `word-bookkeeping-memlog-lines-as-surface-reconcile.md`; `nkp_packs_on_rootless_kind_traps`, `docs/how-to/host-nebari.md` and two team records; `policy_composition_four_layer_chain`, marshal SPEC.md (Story 133.1) and `_bmad-output/policy-defaults.toml`; `reverify_scope_before_reconciling`, team `your-own-prior-claim-is-not-evidence.md` and AGENTS.md pre-PR item 5; `suite_member_conda_names_carry_bmad_prefix`, `docs/dreams/pyforge-steward.md` decisions of 2026-09-05; `live_model_list_sources`, marshal spec-84-1 and `marshal adapters models`.
-- Stale, moved (16), each ground re-verified 2026-12-02: `bmad_dev_auto_for_hand_driven_sequences`, AGENTS.md makes `marshal factory dispatch`/`spin` the measured default, and `bmad-dev-auto` is the retired 6.x name; `cfe_retro_merge_repoints_rebuild_guard`, self-marked superseded, the guard walks `--no-merges` (`scripts/cfe_rebuild_guard_check.py`); `chain_currency_cascade_idle_station_ledger_gap`, self-marked resolved, `scripts/fleet_scan.py` excludes the epics-to-sprint edge; `check_convergence_before_new_fr`, `scripts/dream_chain_check.py` is gone and the FR-to-CAP rule is CHAIN-STANDARD § 12; `coverage_gates_scribe_needs_postgres_service`, `.github/workflows/coverage-gates.yml` is gone and AGENTS.md carries the Postgres rule; `dispatch_branch_wrong_upstream_blocks_landing`, self-marked fixed, commit c39e24e02f is an ancestor and `adapters/vcs_git.py` passes `--no-track`; `dispatch_merges_past_nonrequired_red_checks`, marshal 80.1 (87374d063c) waits for every check run; `dream_level_only_consolidation`, done (eight station Dreams, 166 archived); `emit_full_contract_or_nothing`, `docs/dashboard/generate.py` is gone; `factory_spin_does_not_serialize`, marshal `cli/spin.py` refuses a second spin against a live loop home; `infographic_full_depth_acts`, `warden_standalone_is_infographic_exemplar`, `design_repo_desync_agentic_sdlc` and `design_write_files_local_path`, the Claude Design round trip is retired (herald Story 67.3); `marshal_dispatch_completion_false_positive`, self-marked fixed, PR #900's merge 6159cee79b is an ancestor; `session_2026-08-02_dashboard_clarity_and_artifact_commit`, a session log, and `docs/dashboard/generate.py` is gone.
+- Not promoted, covered (9): `bmad_verifies_spec_cost_claims`, conda-forge-expert SKILL.md principle 6; `channel_pin_when_conda_forge_shadows_an_estate_build`, conda-forge-expert G118 and G119; `hand_land_needs_finalize`, team `merge-a-story-pr-with-the-marshal-subject-gh-pr-merge-merge.md`; `memlog_touch_alone_trips_chain_currency`, team `word-bookkeeping-memlog-lines-as-surface-reconcile.md`; `nkp_packs_on_rootless_kind_traps`, `docs/how-to/host-nebari.md` and two team records; `policy_composition_four_layer_chain`, marshal the initiative ticket (Story 133.1) and `_bmad-output/policy-defaults.toml`; `reverify_scope_before_reconciling`, team `your-own-prior-claim-is-not-evidence.md` and AGENTS.md pre-PR item 5; `suite_member_conda_names_carry_bmad_prefix`, `docs/dreams/pyforge-steward.md` decisions of 2026-09-05; `live_model_list_sources`, marshal spec-84-1 and `marshal adapters models`.
 
-## Criteria from v6 epics.md (Story 43.5)
+## Criteria (Story 43.5)
 
 As an agent on any harness,
 I want the rules one operator learned in team memory I can read,
@@ -193,7 +186,6 @@ So that a lesson does not live only on one machine.
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-1 (realized, no text change); SCRIBE-CAP-36 (the hubs, realized); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.claude/memory/feedback/`, `.claude/memory/project/`, `.claude/memory/reference/`, `.claude/memory/hubs/`
-**Spec:** `planning-artifacts/specs/spec-43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted.md`
 **Given** 85 team-relevant rules and three operator-only open items live only in the operator's personal memory, and 16 personal entries are stale
 **When** the personal memory is backed up, and one `scribe capture --promote --source <scratch>` pass, confirmed once by the operator for both the promotion and the stub write-back, writes each as a team record with a description of at most 120 characters (its scratch file's `description:`) and a topic-hub line, and each of the 16 stale files, re-verified with its ground recorded, is deleted (or moved) on the operator's yes in the session
 **Then** the team-memory index meta-test passes with every new record linked from exactly one hub, `scribe recall` on a compiled store cites a record this Story added, the added-record count equals the recorded tally, and no new record names a home-directory path

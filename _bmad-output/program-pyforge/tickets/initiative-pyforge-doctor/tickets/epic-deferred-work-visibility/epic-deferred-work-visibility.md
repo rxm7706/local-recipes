@@ -17,8 +17,7 @@ risk: low
 > **CONFIRMED by the operator, 2026-08-10 (in-session)** — the Phase-3 hold is lifted:
 > `spec-deferred-work-visibility` is de-registered from `DEFERRED_SPECS` (its landed
 > decomposition is this epic; 6-9's sequencing dependency landed as PR #394; the four
-> questions closed at PR #396). Stories dispatch in order 7.1 → 7.2 → 7.3 → 7.4 on the
-> next `marshal factory spin pyforge-doctor`.
+> questions closed at PR #396).
 
 **Value delivered.** `deferred_work_check`'s guarantee becomes real: every deferral carries
 identity from birth, anonymous Tier-3 entries are seen, and the 470-entry blind backlog is
@@ -38,4 +37,3 @@ the fleet audit's Phase 3 (2026-08-10) per the operator-approved decomposition q
 
 ## Notes
 
-- Converted from v6 `## Epic 7` (ledger key `epic-7`: done).

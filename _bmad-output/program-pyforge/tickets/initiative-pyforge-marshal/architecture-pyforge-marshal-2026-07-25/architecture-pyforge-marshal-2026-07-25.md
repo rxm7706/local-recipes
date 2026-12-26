@@ -4,7 +4,7 @@ type: architecture-spine
 purpose: build-substrate
 altitude: feature
 paradigm: hexagonal (ports & adapters) around a pure decision core, with an out-of-process supervisor sidecar
-scope: The `marshal` CLI — loop-home provisioning, run supervision, gate evaluation, landing, fleet status, adapter portability, policy composition, the seed installer, dispatch, and the station's estate faces. Governs everything built from PRD FR-1..FR-191 / NFR-1..NFR-14 (epics.md additionally cites FR-192..FR-195 — registered in the PRD's § 18, architectural record in Part IV).
+scope: The `marshal` CLI — loop-home provisioning, run supervision, gate evaluation, landing, fleet status, adapter portability, policy composition, the seed installer, dispatch, and the station's estate faces. Governs everything built from PRD FR-1..FR-191 / NFR-1..NFR-14 (tickets.toml additionally cites FR-192..FR-195 — registered in the PRD's § 18, architectural record in Part IV).
 status: final
 created: 2026-07-25
 updated: "2026-12-25"   # AMENDED 2026-12-25 (MARSHL-CAP-315; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior "2026-12-24"   # RE-STAMPED 2026-12-24 (behind-code and the PRD's section of this date; markdown-it-py joins the Stack table; AD-37's place amended by marshal bug 139.31). Prior 2026-12-22 (the PRD's section of that date)
@@ -22,12 +22,9 @@ binds:
   - FR-1..FR-191  # extended 2026-08-26 from FR-1..FR-65; Part II binds FR-66..FR-127, Part III FR-128..FR-163, Part IV the FR-164..FR-195 record
   - NFR-1..NFR-14
 sources:
-  - planning-artifacts/prd.md
-  - planning-artifacts/briefs/brief-pyforge-marshal-2026-07-25/brief.md
-  - planning-artifacts/research/market-agent-orchestration-research-2026-07-25.md
-  - planning-artifacts/research/domain-agent-portability-and-governance-research-2026-07-25.md
-  - archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-bmad-loop-governance/SPEC.md
-  - archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-multi-loop-isolation/SPEC.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/brief-pyforge-marshal-2026-07-25/brief-pyforge-marshal-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/market-agent-orchestration-research-2026-07-25/market-agent-orchestration-research-2026-07-25.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/domain-agent-portability-and-governance-research-2026-07-25/domain-agent-portability-and-governance-research-2026-07-25.md
 companions: []
 title: "2026-12-02  # AMENDED 2026-12-02, latest (operator ruling D79, 'Keep trust write too', on the operator's agy 1.5.22 smoke and hook probe of that day; rendered at the Phase 3b close, ruling D83): AD-11 target (e) drops agy 1.1.19's trusted-folder premise (the trust write is kept by ruling D34, D38 and D79, not the condition for the hook to load), its residual risk no longer says a lost entry blocks the agy session on a trust dialog, and dispatch checks the hook through the profile's hook listing (CAP-306); no AD added or removed; see § Currency reconciliation — 2026-11-30. Prior: AMENDED 2026-11-30 (the fourth look at af667ccc03, its Medium \"136.7: residual races\"; fix-now, no ruling): AD-42's dated paragraph says release removes only the file it holds, riding one primitive is not sharing one lock (deploy reconcile-completions moves onto the ledger file land and sprint-ledger-sync lock, DW-marshal-phase3-review-2026-11-30-2), acquire refuses where fcntl does not exist (DW-FU-4-9), and the mixed-version window is accepted residual risk; no AD added or removed; see § Currency reconciliation — 2026-11-30. Prior: AMENDED 2026-11-30 (the third look at 61b3b08a40, finding T3; operator ruling D50): AD-42 states the advisory lock's release and acquire order, so it admits one holder at a time however many contend (Story 136.7); AD-11 target (e)'s no-loss sentence holds only with Story 136.7 and its residual risk names every unlocked writer; the 2026-11-30 currency section marks D34's \"under a loop home\" wording superseded; no AD added or removed; see § Currency reconciliation — 2026-11-30. Prior: AMENDED 2026-11-30, later again (the re-review of the fix commit ee376d331d, finding R4; operator ruling D47): AD-11 target (e) is written under the settings file's advisory lock, re-checked right before the launch, and names the harness's own unlocked writes as accepted residual risk; a prefix is a path-component ancestor; no AD added or removed; see § Currency reconciliation — 2026-11-30. Earlier: AMENDED 2026-11-30, later (the Fable planning review of 5018d3cb6f; operator rulings D37-D40): AD-11 target (e) restated for D38 (exactly the path dispatch_worktree_path() returns, fail closed with MRS-DISP-003), AD-36's identity rule reads a link's SKILL.md name, AD-43's tracked-file clause moves to Story 136.5 (D40) and its user-scoped-write sentence is corrected; no AD added or removed; see § Currency reconciliation — 2026-11-30. Earlier the same day: AMENDED 2026-11-30 (Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked files; marshal Epic 136): chain-currency cascade (PRD -> arch) for FR-256 (<- spec-pyforge-core:CAP-15) and the FR-41, FR-42, FR-134 and FR-255 amendments; AD-11 (write target (e), operator ruling D34), AD-36 (layout follows the tree's live state) and AD-43 (a tracked .mcp.json is merged and kept clean by skip-worktree) amended in place; lands on AD-19, AD-27, AD-66, AD-67 and AD-68 as written; no AD added or removed; see § Currency reconciliation — 2026-11-30. Prior \"2026-11-29\"   # RE-STAMPED 2026-11-29 (an unattended dispatch waits for a live-verified hook; marshal Epic 135): chain-currency cascade (PRD -> arch) for FR-255 (<- CAP-306); no AD added, amended or removed; see § Currency reconciliation — 2026-11-29. Prior \"2026-11-28\"   # AMENDED 2026-11-28 (policy composes in the four layers the code folds; marshal Story 133.1): chain-currency cascade (PRD -> arch); AD-16, AD-44 and AD-50's Binds amended in place to the four layers compose() folds; no AD added or removed. Prior \"2026-11-26\"   # RE-STAMPED 2026-11-26 (the tag rule reaches station source): chain-currency cascade (PRD -> arch); no AD added, amended or removed. Prior 2026-11-13: RE-STAMPED 2026-11-13 (cutover readiness, marshal Story 116.5, the chain close (CHAIN-STANDARD § 3 step 7)): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-13 (Story 116.5); no AD is added, removed or amended, and no AD id moves. See § Currency reconciliation — 2026-11-13 (Story 116.5). Prior \"2026-11-11\"   # RE-STAMPED 2026-11-11 (marshal Story 114.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (Story 114.1) and its core-kit section (FR-246..FR-254, the FR-59, FR-126, FR-136 and FR-155 bodies); AD-7 gains one sentence (the seed verb group keeps its own closed exit taxonomy); no AD added or removed. See § Currency reconciliation — 2026-11-11 (Story 114.1). Prior \"2026-11-05\"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior \"2026-11-04\"   # RE-STAMPED 2026-11-04 (Story 113.17): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-04 (Story 113.17) (the FR-243 body); no AD added, amended or removed. Earlier the same day: RE-STAMPED 2026-11-04 (Stories 113.15 and 113.16): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-04 (Stories 113.15 and 113.16) (the FR-241 body); no AD added, amended or removed. See § Currency reconciliation — 2026-11-04 (Stories 113.15 and 113.16). Prior \"2026-11-04\"   # RE-STAMPED 2026-11-04: chain-currency cascade (prd -> arch) (the PRD's § Currency reconciliation — 2026-11-04); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04."
 ---
@@ -47,7 +44,6 @@ The supervisor is deliberately *not* a thread inside the run — it is a separat
 ```mermaid
 graph TD
   subgraph CLI["cli/ — argument parsing, exit codes, rendering"]
-    C1[init] --> C2[factory spin]
     C2 --> C3[gate evaluate]
     C3 --> C4[deploy]
     C4 --> C5[status]
@@ -160,9 +156,8 @@ graph TD
 
 - **Binds:** FR-1, FR-2, FR-3, FR-4, FR-6, FR-7, FR-255 (target (e), amended 2026-11-30), C-3, C-4
 - **Prevents:** cross-project state bleed, and Marshal mutating shared files that other projects or the operator own.
-- **Rule:** Marshal writes only to (a) the loop home, (b) the canonical Tier-3 store reached through the home's backlink, (c) explicitly-named promotion targets under the active project's tracked planning artifacts — **the real path `_bmad-output/projects/<slug>/planning-artifacts/…`, never the gitignored `_bmad-output/planning-artifacts/…` symlink** — and (d) the single declared machine-scoped path for host-and-adapter facts (AD-37).
 
-  **The promotion target is the real path, named (F-26, amended 2026-07-30).** In a loop home there are two paths that both look like "the tracked specs archive": the gitignored **symlink** `_bmad-output/planning-artifacts/specs/` and the real `_bmad-output/projects/<slug>/planning-artifacts/specs/`. Writing through the symlink and then running `git add` on that path fails (`pathspec … is beyond a symbolic link`) or no-ops on the ignore rule — **promotion silently produces nothing, and AD-29's reachability predicate then correctly reports the spec unpromoted forever.** This repository has a documented near-miss on exactly this pair. Marshal resolves the real path itself and never writes a promotion through the symlink. It never writes outside those four, never checks out `main` in a second tree, and never edits another project's artifacts or any shared repo-level file. Active-project marker and planning symlinks are per-home and must always agree; disagreement is a blocking finding.
+  Writing through the symlink and then running `git add` on that path fails (`pathspec … is beyond a symbolic link`) or no-ops on the ignore rule — **promotion silently produces nothing, and AD-29's reachability predicate then correctly reports the spec unpromoted forever.** This repository has a documented near-miss on exactly this pair. Marshal resolves the real path itself and never writes a promotion through the symlink. It never writes outside those four, never checks out `main` in a second tree, and never edits another project's artifacts or any shared repo-level file. Active-project marker and planning symlinks are per-home and must always agree; disagreement is a blocking finding.
 
   **Preserved-work refs are a declared write target (amended 2026-10-04, AD-81).** Beside the four targets above, Marshal writes annotated tags under `refs/tags/preserve/` and `refs/tags/archive/` in the shared repository, and pushes them to `origin` one refspec per tag through AD-81's content gate. It writes no other ref outside the loop home's own branches.
 
@@ -402,7 +397,7 @@ graph TD
 
 - **Binds:** FR-44, FR-45, AD-11, AD-13, C-3
 - **Prevents:** two contradictions at once — a conformance matrix that is a *machine and adapter* fact having no legal home under AD-11's three targets (producing N divergent per-project matrices, each claiming portability, against FR-45's "the only place Marshal makes a portability claim"); and AD-13 requiring promotion from a throwaway conformance home that FR-44 requires to leave no residue.
-- **Rule:** AD-11's write boundary gains exactly one further target: a **single declared machine-scoped path** for **probe records** — raw, per-host, per-adapter observations. It is enumerated, not open-ended. **The conformance matrix is NOT there: it is a tracked artifact, keyed by host**, at `conformance/matrix/<hostname>.md` in the station's initiative folder of the planning store. *(Amended 2026-12-24, marshal bug 139.31: the place was `planning-artifacts/conformance/matrix/<hostname>.md` in the project's folder, which is the store BMAD v6 used. The move to v7 took that store away, a run made the folder again, and STEWRD-CAP-197 says that no workflow, task, script, config, test, skill or persona file names a path of it (DW-steward-165-9-7). The snapshots of `adapters models --write` go to `model-lists/` in the same folder, beside the matrix. Neither command reads or moves a file in the old place: a matrix or a snapshot written there before this change stays where it is, and the next `adapters models` run does not compare with it. `guild` names the guild's initiative. A slug that is neither a station's nor `guild` has no initiative: there `adapters matrix` and `adapters models --write` write no file and end in a finding.)* Separately, a loop home provisioned `ephemeral: true` — a flag only `adapters conform` may set — is exempt from **AD-29's** promotion-reachability predicate and produces no promotable artifact by construction.
+- **Rule:** AD-11's write boundary gains exactly one further target: a **single declared machine-scoped path** for **probe records** — raw, per-host, per-adapter observations. It is enumerated, not open-ended. **The conformance matrix is NOT there: it is a tracked artifact, keyed by host**, at `conformance/matrix/<hostname>.md` in the station's initiative folder of the planning store. The move to v7 took that store away, a run made the folder again, and STEWRD-CAP-197 says that no workflow, task, script, config, test, skill or persona file names a path of it (DW-steward-165-9-7). The snapshots of `adapters models --write` go to `model-lists/` in the same folder, beside the matrix. Neither command reads or moves a file in the old place: a matrix or a snapshot written there before this change stays where it is, and the next `adapters models` run does not compare with it. `guild` names the guild's initiative. A slug that is neither a station's nor `guild` has no initiative: there `adapters matrix` and `adapters models --write` write no file and end in a finding.)* Separately, a loop home provisioned `ephemeral: true` — a flag only `adapters conform` may set — is exempt from **AD-29's** promotion-reachability predicate and produces no promotable artifact by construction.
 
   **The matrix is tracked, per host (F-7, amended 2026-07-30 — operator decision).** Routing the matrix to a machine-scoped path outside git contradicted three things at once: **FR-45** ("accumulate into a dated, **tracked** artifact"), **NFR-8** (self-owned durable evidence), and **a sentence in this document's own Operational envelope** that was never updated ("The tracked spec archive and the conformance matrix live in tracked planning artifacts"). Epics S-6.4/S-6.6 had propagated the machine-scoped form. The consequences of that reading were severe for an artifact **SM-6 measures the product on**: not in any clone, not reviewable in a PR, readable only by the operator of one machine — while FR-45 designates it "the only place Marshal makes a portability claim". The premise was also overstated: AD-11 target (c) accommodates it unchanged once the file is keyed by hostname. N machines still produce N files, but the divergence is now **visible in git** rather than invisible outside it. Raw probe records stay machine-scoped — they are transient host facts, not a claim.
 
@@ -529,7 +524,6 @@ shipped stories, not all strictly independent of later epics' groundwork).
 | Concern | Convention |
 | --- | --- |
 | **Package / module naming** | dist `pyforge-marshal`; import root `pyforge.marshal`; console script `marshal`. Modules are lowercase, singular nouns for domains (`policy`, `gate`, `journal`), `<domain>_<impl>` for adapters (`harness_bmadloop`, `vcs_git`). |
-| **Command naming** | verb-first, matching the crew charter: `init`, `factory spin`, `gate evaluate`, `deploy`, `status`, `adapters <sub>`, `config`. Subcommands are verbs (`adapters sync|probe|conform|matrix|check`). |
 | **Value types** | frozen dataclasses in `core/model.py`. No dicts cross a module boundary inside `core`. Ports exchange these types, never raw JSON. |
 | **Identifiers** | story key `<epic>.<seq>` with an optional ordered suffix, normalized on read (AD-23, AD-38). **Run id is minted by Marshal** (AD-25); the harness's id is a foreign correlation field, never a key. Loop-home slug is the BMAD project slug. Adapter name is the profile's `name`. |
 | **Dates & times** | UTC, ISO-8601 with explicit `Z`. **Millisecond precision in journal records** (AD-28/AD-30 order by `(ts, writer_id, counter)`); second precision elsewhere. Durations in whole seconds. Local time appears only in human rendering. |
@@ -619,7 +613,6 @@ src/shared/packages/pyforge-marshal/
 
 ```mermaid
 graph LR
-  OP([operator]) -->|marshal spin| CLI[marshal CLI]
   CLI -->|detached spawn| SUP[marshal supervisor<br/>separate process]
   CLI -->|via HarnessPort| BL[bmad-loop run]
   BL -->|spawns| MUX[multiplexer session]
@@ -691,25 +684,15 @@ The supervisor's **inputs** are observation-only — it never asks the session h
 
 ## Part II — The seed installer (`marshal seed`)
 
-**Integrated 2026-08-08.** This was a satellite — *"Satellite: Genesis Installer
-Architecture"* — from its 2026-08-02 consolidation until now. It is no longer a separate
-sub-product: its decisions are Marshal's own, its requirements cite Marshal's own FR
-sequence, and the name `genesis` is retired. *(Naming re-issued 2026-08-10, correct-course:
-every BINDING name is the marshal-seed form — package `pyforge.marshal.seed` inside the
-existing `pyforge-marshal` member, CLI `marshal seed <verb>`, state `.marshal/seed-state.yml`,
-templates as package data. Narrative prose in this Part may still call the capability
-"Genesis", its satellite-era name; that word binds nothing.)* The original standalone document remains at
-`archive/_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-genesis-installer-2026-07-25/architecture.md`.
+**Integrated 2026-08-08.** This was a satellite — *"Satellite: Genesis Installer Architecture"* — from its 2026-08-02
+consolidation until now. It is no longer a separate sub-product: its decisions are Marshal's own, its requirements
+cite Marshal's own FR sequence, and the name `genesis` is retired.
 
 **Namespaces, after integration.** `AD-01`..`AD-15` were already renumbered `AD-51`..`AD-65`
 in the 2026-08-02 pass, continuing this document's own sequence past `AD-50` — unchanged
-today. Completed 2026-08-08: the requirement citations below, which were still the
-satellite's bare-digit `FR1`..`FR62`, now read **`FR-66`..`FR-127`** (61 references
-rewritten), and the open questions each `AD-5x` resolves, formerly `OQ-1`..`OQ-9`, now read
-**`Q-17`..`Q-25`** (22 references) — continuing this document's own `Q-1`..`Q-16` rather than
-sitting beside it as a second sequence. The remaining local namespaces — `A-01`..`A-05`
-(architectural style), `L-01`..`L-10` (locked decisions), `P-01`..`P-12` (patterns) — collide
-with no prefix this document uses and are left exactly as authored.
+today. The remaining local namespaces — `A-01`..`A-05` (architectural style), `L-01`..`L-10`
+(locked decisions), `P-01`..`P-12` (patterns) — collide with no prefix this document uses and
+are left exactly as authored.
 
 **Two decisions this section previously deferred are now made** — see AD-51 and AD-54 below.
 Both were flagged in `spec-pyforge-marshal` as `⚠ CONTRADICTION … not resolved here` and are
@@ -747,16 +730,13 @@ updated: "2026-07-25"
 project_slug: "pyforge-genesis"
 altitude: "product / initiative"
 inputs:
-  - "planning-artifacts/prd.md (FR-66–FR-127, NFR-R/A/P/C/S/M/O, Q-17..Q-25)"
-  - "planning-artifacts/product-brief-pyforge-genesis.md"
-  - "planning-artifacts/research/domain-research-scaffolder-landscape.md"
-  - "planning-artifacts/research/technical-research-installer-implementation.md"
+  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/domain-research-scaffolder-landscape.md"
+  - "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/technical-research-installer-implementation.md"
   - "{project-root}/src/shared/packages/pyforge-warden/{pyproject,pixi}.toml (packaging exemplar)"
   - "{project-root}/scripts/bmad_drift_check.py (detector reuse assessment)"
   - "{project-root}/pixi.toml (workspace root)"
 ```
 
-**Part II body — the seed installer (integrated; formerly the pyforge-genesis satellite — binding names re-issued 2026-08-10 to the marshal-seed form)**
 
 ### 1. Context
 
@@ -786,7 +766,6 @@ argparse tree (AD-70); no separate package, no second binary.
 | L-07 | **Never-write path set** enforced at the lowest write primitive | FR-71, FR-100, NFR-R4 |
 | L-08 | pixi workspace member cloning `pyforge-warden`'s shape; lean env, `no-default-feature = true` | brief § Technical Approach; NFR-C4 |
 | L-09 | Python `>=3.12` | NFR-C1 |
-| L-10 | Genesis **installs** the multi-project machinery; **Marshal operates it**. Marshal owns the source of `bmad-switch` / `bmad-loop-worktree`; Genesis owns delivery and never forks them | PRD § Boundaries |
 
 #### Environment state (what already exists in this repo)
 
@@ -838,9 +817,7 @@ separate implementation. That is why FR-88 (check never writes) is cheap to guar
 #### A-02 — Manifest as data, engine as mechanism
 
 The model is a declarative manifest; the engine knows only the five classes. Adding a
-model artifact must never require editing engine code (NFR-M1). The engine has no
-knowledge of `AGENTS.md`, `bmad-switch`, or tiers — only of classes, paths, regions, and
-anchors.
+model artifact must never require editing engine code (NFR-M1).
 
 #### A-03 — Layered, with a hard write boundary at the bottom
 
@@ -895,7 +872,6 @@ These bind independently-built stories. Violations are bugs, and each has a test
 | **P-05** | Every `Action` in a `Plan` names its artifact id, class, current state, target state, and rationale. | opaque plans |
 | **P-06** | Managed-region substitution never parses markdown semantically — it is byte-span replacement between markers. | merge corruption (NFR-R3) |
 | **P-07** | Hash guards are checked in **detect**, never in apply. Apply trusts the plan. | TOCTOU; double-checking drift |
-| **P-08** | State is written **last**, after all file writes succeed, in one atomic replace. | state/repo desync (the `bmad-switch` marker lesson, applied) |
 | **P-09** | No network I/O anywhere in the package except behind an explicit `--template <url>`. | air-gap violation (NFR-A1) |
 | **P-10** | Every finding type is a member of one enum with a documented remedy string — implements the Spec Constraint of that name for CAP-13 (typed, stable findings, documented exits); since 2026-10-26 FR-126 cites CAP-13 and this pattern carries the Constraint. | ad-hoc error strings; undocumented failures |
 | **P-11** | Manifest entries are addressed by stable **artifact id**, never by path (paths are per-repo). | manifest churn breaking state |
@@ -1113,13 +1089,10 @@ orchestrator construction, then frozen). Every write resolves its path to an abs
 symlink-resolved form and matches it against the set **before** opening anything. A match
 raises `NeverWriteViolation` (a hard error, distinct exit code). A meta-test enumerates the
 package's AST for write calls outside `fs` (P-01) so the guard cannot be routed around.
-Symlink resolution matters concretely here: `_bmad-output/planning-artifacts` is a symlink
-into `projects/<slug>/planning-artifacts`, so an unresolved match would miss it.
 
 **Corrected 2026-08-21 (real defect, found live by Story 10.7's own implementation work):**
 the extraction manifest's own `never_write` rationale (`extraction-manifest.md`) always named
 specific per-artifact exceptions — `docs/dreams/*.md` *except the one seed at `init`*
-(`starter-dream`/`dreams-readme`), `**/planning-artifacts/**` *except the seeded
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/specs/README.md` at `init`* (`specs-readme`) — but this rule as originally written carried no
 mechanism to express them, so the guard's own set construction must additionally SUBTRACT the
 resolved path of every manifest entry whose `class` is `copied-managed`/`copied-seeded` and
@@ -1284,8 +1257,6 @@ bespoke materializer, so this gates rather than accompanies the build.
 | AR-3 | Manifest and reality diverge | AD-60 + SC-02 oracle in Genesis's own CI (NFR-M2) — drift in `local-recipes` fails Genesis's build |
 | AR-4 | A write escapes the guard | AD-61 symlink-resolved matching + P-01 AST meta-test |
 | AR-5 | Stale plan applied to a changed repo | AD-57 `repo_fingerprint` refusal |
-| AR-6 | State/repo desync | P-08 state written last, atomically — the `bmad-switch` marker lesson encoded |
-| AR-7 | Genesis and Marshal both claim `bmad-switch` | L-10: Marshal owns source, Genesis owns delivery; Genesis never forks. Needs Marshal's PRD to agree (PRD assumption 8) |
 | AR-8 | In-package templates couple model releases to package releases | accepted; `--template` (FR-119) is the escape valve and the V2 seam |
 
 ---
@@ -1305,7 +1276,7 @@ API fit (AR-2). Spike-0 addresses the second before story breakdown hardens; the
 mitigated by build order (regions are component 3 of 14) and by being the most heavily
 tested unit in the package.
 
-**Ready for `bmad-create-epics-and-stories`.**
+**Ready for `bmad-agent-po`.**
 
 ---
 
@@ -1403,7 +1374,7 @@ test is *is this the build line, or the ground it stands on?* Concretely:
 - **Setup routes by kind:** judgment stays with the owning station, install mechanics go to
   Steward, the front door is Marshal's.
 
-#### AD-72 — `epics.md` is the single canonical story source per station (binds FR-148..FR-152)
+#### AD-72 — `tickets.toml` is the single canonical story source per station (binds FR-148..FR-152)
 
 **Binds:** the chain-completeness checks. **Prevents:** two live epics documents feeding one
 ledger; a merge that injects phantom stories.
@@ -1428,7 +1399,7 @@ respectively.
 from the 2026-08-15/08-21 epic additions; the Spec's memlog carries era-alignment motion
 through 2026-08-22. Marshal is the one station whose PRD outran its architecture, so this
 Part is a re-derivation, not a stamp: every decision below **already shipped** — made in a
-story spec under `planning-artifacts/specs/` and enforced in the tree — and is promoted here
+story spec under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` and enforced in the tree — and is promoted here
 into the spine so the architecture once again governs everything the PRD binds. Numbering
 continues; nothing above is renumbered or weakened. Where a story spec and this Part differ
 in detail, the story spec is the contract (repo convention, 2026-07-25); this Part carries
@@ -1460,7 +1431,6 @@ the invariant.
   parks an `attempt-preserve/*` ref or `changes.patch` **before** any revert, a missing
   preserve is its own watchdog finding (20.4/20.5), and the verify-scope primitive plus both
   guards hard-fail on drift (20.6/20.7); a cross-project write resolves to the slug the
-  caller asked for (FR-190, closing the `bmad-switch` scope hole); the upstream filing is
   gated and recorded on the FR-58 register (20.3). Work an upstream defect touched is
   recoverable by construction, and the recovery is visible, not archaeological.
   *(Amended 2026-10-04:)* since AD-81 the preserve step means a `refs/tags/preserve/` tag; the
@@ -1473,7 +1443,7 @@ the invariant.
 - **Prevents:** the single-story dispatch method living as operator memory (the 2026-08-21
   origin session), and a landing accepted on an agent's self-report.
 - **Rule:** `marshal factory dispatch` launches **one** governed, isolated, detached
-  `bmad-build-auto` story session per invocation. Completion is judged from **git and
+  `bmad-agent-dev` story session per invocation. Completion is judged from **git and
   process facts** — never the session's claim — and a zombie is never re-dispatched (22.2);
   **verification is the product: no landing on a self-report** (22.3); a verified story
   lands through the existing landing machinery, classified marshal-native (22.4); **one
@@ -1666,7 +1636,7 @@ deltas:
    annotated (14 → 18).
 5. **Not changed, deliberately**: the Structural Seed and Part II/III bodies stay as the
    dated design record — the code owns the live shape, per the Stack section's own preamble
-   — and `epics.md` is untouched (within the audit's grace window; the FR-193
+   — and `tickets.toml` is untouched (within the audit's grace window; the FR-193
    double-assignment and FR-148..152/FR-192 overlap are recorded in the PRD's § 18 for the
    next INV-A pass, not repaired here).
 
@@ -2003,7 +1973,6 @@ built, as Story 57.1's refresh push does, so the port's contract widens without 
 or decision boundary.*
 
 *Extended in the evening for FR-224 / MARSHL-CAP-278 (Epic 69, the switch script runs where it is documented
-to run). `scripts/bmad-switch` is a repo-root script whose source Marshal owns, outside the
 hexagon, so no port or adapter moves. It lands on AD-8 as written: a primitive that cannot load is a
 non-zero exit naming why, never a traceback and never a pass. The re-execution runs the same
 `verify_scope` (MARSHL-CAP-75..77), so the one primitive stays one.*
@@ -2095,8 +2064,8 @@ not the judge of its own stories. No port or adapter is added.
 (Part III, the shared floor), governed by `spec-pyforge-testing-charter`; a fifth mock family adds nothing inside the
 hexagon.
 
-*CAP-6 (Story 74.3): bmad-spec, bmad-build and bmad-tea carry the flag mandate in their overrides.* `_bmad/custom/*.toml`
-is BMAD's override layer, outside the hexagon, as Story 46.7's bmad-build-auto fact already is; no port, adapter or
+*CAP-6 (Story 74.3): bmad-agent-po, bmad-agent-dev and bmad-tea carry the flag mandate in their overrides.* `_bmad/custom/*.toml`
+is BMAD's override layer, outside the hexagon, as Story 46.7's bmad-agent-dev fact already is; no port, adapter or
 decision boundary moves.
 
 **Content changed:** this section only. `updated:` bumped. No AD added, amended or removed.
@@ -2231,8 +2200,8 @@ helper (AD-4, AD-19, AD-20). No dependency direction moved. The three new storie
 
 - **22.15** (a landing matches the epics status even when the spec is already done) changes only the order of steps
   in `dispatch_land_finalize`. AD-4 holds: the epics rewrite stays the pure `core/promotion.py` helper Story 22.13
-  added, and finalize keeps the I/O. AD-12 holds: `epics.md` is canonical planning text, rewritten in one line by a
-  landing that already owns that write, never regenerated. AD-8 holds: a missing `epics.md` or heading stays a coded
+  added, and finalize keeps the I/O. AD-12 holds: `tickets.toml` is canonical planning text, rewritten in one line by a
+  landing that already owns that write, never regenerated. AD-8 holds: a missing `tickets.toml` or heading stays a coded
   `MRS-DISP-047` WARN (AD-15), and the landing is not failed for it.
 - **22.16** (a launch without the env on PATH never wastes a finished session) lands on AD-8: a verify command whose
   executable cannot be found must be refused before the work, or made runnable, never discovered after a session's
@@ -2440,7 +2409,7 @@ or removed; the six capabilities land on the spine as written:
 - **canopy:AD-11:** the six `pyforge.marshal.egm_*` kill switches read through `pyforge.core.flags`, one tree, no
   second reader; all default off.
 - **Read-only over the tree:** the retro drift stage (FR-243) and the audit (FR-244) write only under Tier 3; the
-  resolve bridge (FR-245) writes only `.memlog.md` and the report, never a ledger, a `SPEC.md` or a story spec's
+  resolve bridge (FR-245) writes only `.memlog.md` and the report, never a ledger, a the initiative ticket or a story spec's
   `status`; no landing verdict moves.
 
 ## Currency reconciliation — 2026-11-01 (Story 113.8: an unevaluable challenge exits 1)
@@ -2534,7 +2503,6 @@ leaves to the profile and the policy block.
 ## Currency reconciliation — 2026-11-04 (Story 113.17)
 
 `prd→arch` edge after the PRD's § Currency reconciliation — 2026-11-04 (Story 113.17). No AD is added, amended or removed.
-The refused set grows for one stage: `drift` also refuses a model a `marshal factory spin` session can author with. That is
 the same decision under AD-10, AD-35 and AD-50, that the render refuses the author's own model, read from spin's own render.
 
 ## Currency reconciliation — 2026-11-05
@@ -2677,8 +2645,7 @@ Epic is held for the v7 execution branch. The decisions the move will change are
 changes each one amends it in its own render:
 
 - **AD-23 and AD-38** (story identity; a resolved feed reports its own completeness): a story is its station and
-  its ticket reference, the old key is the entry's `v6_key`, and the feed is the ticket tree (Story 139.4).
-- **AD-72** (`epics.md` is the single canonical story source per station): the canonical source becomes the
+- **AD-72** (`tickets.toml` is the single canonical story source per station): the canonical source becomes the
   station's initiative in the ticket tree (Story 139.14).
 - **AD-29 and AD-42** (promotion is durable off the disposable ref; shared writes serialize at the integration
   boundary): the promotion becomes one `tickets.py mark`, and the ledger union retires (Story 139.6).
@@ -2758,7 +2725,6 @@ stays held"; they are dated record and keep their words.
   the separate review's correction) each propose their amended text and hand it to the lead session, and the Dream's entry of
   2026-12-12 leaves it to the lead session's spec-text pass, so this section writes none. What the tree shows: `core/identity.py:420`
   and `:455` (the key is `<station>:<epic>.<entry>` and has one parser), `core/dispatch_fleet.py:1252` (`M` counted from
-  the reader's rows before any key is parsed), `archive-v6/epics.md` (the read-only epics document) and `sources/board.py:382`
   (the one reader of `epics_role` that remains). FR-148, FR-149, FR-151 and FR-152 retired with Story 139.22, as the section
   of 2026-12-10 said they would when the Story landed. These three stay open for the lead session.
 - **Part IV**: the row for FR-192 named the `marshal planning` group, and is amended now, as the section of 2026-12-10
@@ -2773,11 +2739,9 @@ stays held"; they are dated record and keep their words.
 - **AD-11, AD-12, AD-29, AD-36 and AD-42** are touched by Stories 139.6, 139.10, 139.17 and 139.21 and are not amended
   here: the plans' Results say the builders' amendment texts were handed back and are in no kept file, and the Dream's
   entries of 2026-12-12 leave them to the lead session's spec-text pass, so this section writes none. What reads false in
-  them against the tree: AD-11's target (c), which names `_bmad-output/projects/<slug>/planning-artifacts/…`, and its
   sentence that the active-project marker and the planning symlinks are per-home and must agree (a dispatch writes no
   marker and no top-level link, `c8fa891c45`, and the switch launcher is removed, `f4cb6e4ff6`; the sentence is restated in
   the dated section of 2026-09-27 (late night), which keeps its day's words); AD-29's spec promotion and AD-42's feed
-  regeneration and ledger union, since a landing marks the plan done and publishes no ledger or v6 story spec
   (`dispatch_land.py:1291`); and AD-36's layout paragraph, which does not say that a tree the repository tracks whole gets no
   link (`cli/adapters.py:1086` and `:1394`). These five stay open for the lead session.
 

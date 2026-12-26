@@ -33,9 +33,9 @@ genuine gap in the plan (no story owned workbook retirement).
 | Claim | Verdict | Evidence |
 |---|---|---|
 | 21.3's help text overclaims workbook independence | **Refuted** | PR #941's `--live-catalog-only` help: "Require --live-catalog and all three of its required datasets present, readable, and above their scale floors … exit 2 otherwise." Matches `verification-matrix.md`'s CLI contract ("fail if any required dataset missing/stale") exactly. |
-| 21.3 met its contract | **Confirmed** | `stories.yaml` 21.3: `invoke_dev_with: "Thin metrics.py only; no Tier 1 fetches"`; epics.md AC: "verification BOOLs read Parquet only; scale gates pass". 16/16 tests; three adversarial passes; live run 34,098/880,710/21,761 rows. |
+| 21.3 met its contract | **Confirmed** | `stories.yaml` 21.3: `invoke_dev_with: "Thin metrics.py only; no Tier 1 fetches"`; tickets.toml AC: "verification BOOLs read Parquet only; scale gates pass". 16/16 tests; three adversarial passes; live run 34,098/880,710/21,761 rows. |
 | The workbook is a hard, untracked dependency | **Confirmed — severe** | `--analysis-xlsx` is `required=True` (exit 2 if missing); `git ls-files docs/*.xlsx` is empty; the file is 11 MB local-only. A fresh clone or CI runner cannot produce deliverable A at all. |
-| No story owns the metrics-side universe cutover | **Confirmed** | Grep of epics.md/stories.yaml/all 23 story specs: 23.4 ports *row logic* to Kedro; 23.7 asserts "no workbook touched" for the **bootstrap** run and reads the scripts' thin paths; its only script-side workbook action is an *optional* `INVENTORY_USE_LEGACY_SCRIPTS` refuse-flag. |
+| No story owns the metrics-side universe cutover | **Confirmed** | Grep of tickets.toml/stories.yaml/all 23 story specs: 23.4 ports *row logic* to Kedro; 23.7 asserts "no workbook touched" for the **bootstrap** run and reads the scripts' thin paths; its only script-side workbook action is an *optional* `INVENTORY_USE_LEGACY_SCRIPTS` refuse-flag. |
 | 23.4's row grain is wrong | **Confirmed** | `spec-23-4` inputs name `identity_packages_primary` (identity-contract grain: one row per OT-universe package, ~7.5k) but deliverable A is the `verified-all-packages` union — **38,372 rows** on 2026-08-12. A parity test against `metrics.py` would fail on row count alone. |
 | Nothing removes the workbook code | **Confirmed** | `openpyxl`/`load_workbook` in identity.py (L45, L893, L917), priority.py (L31, L600, L731–805 write-back), dashboards.py (L14, L187, L270); `XlsxReader` + `--analysis-xlsx` in metrics.py. 21.7's *Never* explicitly keeps `write_xlsx_tab`. |
 | `MRS-GATE-007` would refuse later landings | **Confirmed** | PR #942's first cut listed only 21.3's diff paths; 21.7 (identity.py), 21.10 (`kedro-viz-publish.yml`), 22.1 (priority.py), 22.6 all land outside it. Widened before merge (PR #942, second commit). |
@@ -61,7 +61,7 @@ genuine gap in the plan (no story owned workbook retirement).
 | **23.9 (new)** | *Quartet workbook retirement* — identity/priority/dashboards/metrics become thin actuators over the Epic 23 exports; every workbook flag refuses with a pointer; `grep openpyxl\|load_workbook\|XlsxReader scripts/` empty. Deps `S-23.4, S-23.5, S-23.6, S-23.8, S-22.1`. Effort L. |
 
 ### Artifact conflicts (all resolved in this PR)
-- `SPEC.md` — ATLAS-CAP-8 gains a *workbook retirement* success line; Non-goal "Excel workbook
+- the initiative ticket — ATLAS-CAP-8 gains a *workbook retirement* success line; Non-goal "Excel workbook
   ingest or mirror" clarified (Kedro never reads it; retiring the quartet's inputs IS in
   scope; `10kClosed` is reported, not seeded).
 - `complete-export-contract.md` — §6 epic map still said 18/19/20 (pre-2026-08-29
@@ -70,8 +70,8 @@ genuine gap in the plan (no story owned workbook retirement).
   2026-08-12 row counts).
 - `verification-matrix.md` — "Excel workbook tabs" moved from *stays outside* to
   *retired by 23.8/23.9*.
-- `epics.md`, `stories.yaml`, tracked `sprint-status-ledger.yaml` (+ Tier-3 feed) —
-  updated as above; dated course-correction note appended to epics.md.
+- `tickets.toml`, `stories.yaml`, tracked `sprint-status-ledger.yaml` (+ Tier-3 feed) —
+  updated as above; dated course-correction note appended to tickets.toml.
 - `docs/reference/…_replay.md` — 21.3's scope paragraph added on the PR branch before
   merge (states the workbook is still required until 23.8/23.9).
 - PRD / architecture / UX — **no conflict**: the PRD's only `.xlsx` mentions are an unrelated
@@ -110,20 +110,20 @@ Rejected — 23.9 would delete it again and 23.4 would still lack a full-grain r
 
 All applied in this PR; before/after in the diff. Summary of each edit:
 
-1. **epics.md 21.3** — `Status: backlog → done`; italic scope note. *Rationale:* record what
+1. **tickets.toml 21.3** — `Status: backlog → done`; italic scope note. *Rationale:* record what
    actually shipped so the ledger, the spec (`status: done` via PR #941), and the epic agree.
-2. **epics.md 23.4** — Deps `+ S-23.8`; Given-clause names `inventory_universe` as the row
+2. **tickets.toml 23.4** — Deps `+ S-23.8`; Given-clause names `inventory_universe` as the row
    grain "(~38k rows), not the OT-universe grain". *Rationale:* evidence row 5.
-3. **epics.md 23.7** — Deps `+ S-23.8, S-23.9`; Given-clause "by the bootstrap **and** by the
+3. **tickets.toml 23.7** — Deps `+ S-23.8, S-23.9`; Given-clause "by the bootstrap **and** by the
    quartet (`openpyxl` absent from `scripts/`)". *Rationale:* the gate must gate the thing
    the operator asked for.
-4. **epics.md 23.8 / 23.9 (new)** — full Given/When/Then; Effort L each. Contract specs:
+4. **tickets.toml 23.8 / 23.9 (new)** — full Given/When/Then; Effort L each. Contract specs:
    `specs/spec-23-8-workbook-free-metrics-universe.md`,
    `specs/spec-23-9-quartet-workbook-retirement.md` (each carries the sheet→dataset map,
    boundaries, I/O matrix, code map with line anchors, ACs, and a `Block If` on its deps).
 5. **stories.yaml** — 23.4 `depends_on + "23.8"`; 23.7 `depends_on + "23.8","23.9"`,
    `done_checkpoint` mentions the quartet; 23.8/23.9 entries added.
-6. **SPEC.md / complete-export-contract.md / verification-matrix.md** — as in § 2.
+6. **the initiative ticket / complete-export-contract.md / verification-matrix.md** — as in § 2.
 7. **spec-23-4** — Spec Change Log entry (row grain + deps).
 8. **Ledger** — Tier-3 feed + tracked twin: `21-3 → done`; `23-8-workbook-free-metrics-universe`,
    `23-9-quartet-workbook-retirement` added as `backlog` (via `sprint-ledger-sync --project atlas`).

@@ -15,11 +15,10 @@ risk: low
 ## Description
 
 > **CONFIRMED by the operator, 2026-08-15 (in-session)** — decomposes DOCTOR-CAP-38..7 of
-> `spec-deferred-work-visibility`, added to that Spec the same day. Operator answered the
-> Spec's Q5 (re-validate vs. decompose directly) with **decompose directly**: DOCTOR-CAP-35..3 are
-> shipped and untouched, `ready` is already the status that means "decompose me", and
-> flipping the whole Spec back to `draft` would assert the shipped half is unbuilt. Stories
-> dispatch in order 8.1 → 8.2 → 8.3 → 8.4 on the next `marshal factory spin pyforge-doctor`.
+> `spec-deferred-work-visibility`, added to that Spec the same day. Operator answered the Spec's
+> Q5 (re-validate vs. decompose directly) with **decompose directly**: DOCTOR-CAP-35..3 are
+> shipped and untouched, `ready` is already the status that means "decompose me", and flipping the
+> whole Spec back to `draft` would assert the shipped half is unbuilt.
 
 **Value delivered.** Epic 7 stopped the bleeding — the emitter mints ids at defer time, the
 detector sees anonymous entries, the pre-existing backlog is grandfathered. It did not clear
@@ -41,4 +40,3 @@ shrinking, not an ongoing leak — everything still anonymous predates PR #396.
 
 ## Notes
 
-- Converted from v6 `## Epic 8` (ledger key `epic-8`: done).

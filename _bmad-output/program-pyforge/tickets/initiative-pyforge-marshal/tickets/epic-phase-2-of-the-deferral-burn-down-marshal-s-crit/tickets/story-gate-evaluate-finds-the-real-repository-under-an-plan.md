@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/deferred-work-ledger.md
 warnings: [oversized]
 deferred:
@@ -180,7 +179,7 @@ Status: done
 
 **Residual risks.** The installed-layout answer depends on the invocation directory by design; a cwd inside a git repository that lacks the project's policy still reports `MRS-GATE-004` (the genuine unconfigured case, `data["root"]` names where it looked). `dispatch_land_finalize` and the three sibling loaders are not relayed or fixed here (see the deferred item).
 
-## Criteria from v6 epics.md (Story 82.1)
+## Criteria (Story 82.1)
 
 As the operator or CI running `marshal gate evaluate` from an installed `pyforge-marshal`,
 I want the gate to find the repository it is gating, or say that it cannot,
@@ -205,6 +204,6 @@ them
 `parents[8]` fails the new installed-layout test (mutation); the story closes DW-FU-2-1-7 in `deferred-work-ledger.md`
 (status `closed`, a `resolved:` line naming this story); `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` green
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-42` (FR-19), `MARSHL-REQ-43` (FR-20) and `MARSHL-REQ-44` (FR-21). Restored: `MARSHL-REQ-42` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-19`); `MARSHL-REQ-43` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-20`); `MARSHL-REQ-44` from `archive-v6/epics.md` line 8430 (Story 82.1's `**FR/AD:**` line: `FR-21`).
+The entry covers `MARSHL-REQ-42` (FR-19), `MARSHL-REQ-43` (FR-20) and `MARSHL-REQ-44` (FR-21).

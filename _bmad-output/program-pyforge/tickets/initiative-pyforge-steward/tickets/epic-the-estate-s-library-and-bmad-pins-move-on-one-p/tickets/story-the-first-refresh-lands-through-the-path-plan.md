@@ -9,7 +9,6 @@ review_loop_iteration: 0
 followup_review_recommended: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/intake/estate-refresh/PLAN-2026-10-13.md
   - docs/how-to/refresh-the-estate.md
   - docs/governance/pin-policy.yaml
@@ -211,7 +210,7 @@ Blocking condition: `pin_policy_restore` refuses after `estate refresh` — `pix
 2. Confirm `pin_policy_check.py --diff origin/main` exit 0 and land one PR with `maintenance`, lock-solved ×3, and marshal merge subject per Q14.
 3. Scoped `--write-baseline --spec …` for any new governed paths after the real batch (never a bare global stamp).
 
-## Criteria from v6 epics.md (Story 100.7)
+## Criteria (Story 100.7)
 
 As the operator with a 2026-10-13 hand batch sitting uncommitted on `main`,
 I want the first refresh to run through the path and land as one PR with its journal,

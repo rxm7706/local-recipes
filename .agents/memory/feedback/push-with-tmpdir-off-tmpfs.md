@@ -11,4 +11,3 @@ The preflight puts each lane's TMPDIR under a scratch folder made in the shell's
 
 **How to apply:** Set TMPDIR to a disk folder in the shell that pushes.
 
-**Source:** archive/.claude/memory/feedback/traps-met-rebalancing-the-live-halves-ci-shards-and-cutting.md item (6)

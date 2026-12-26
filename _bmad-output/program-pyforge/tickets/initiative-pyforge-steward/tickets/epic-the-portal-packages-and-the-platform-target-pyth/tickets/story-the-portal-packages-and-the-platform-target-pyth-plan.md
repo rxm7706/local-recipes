@@ -10,7 +10,6 @@ flag-exempt: detector-or-gate   # the story changes target-version-check; a gate
 review_loop_iteration: 0
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-lint-types-and-the-pre-push-gate-are-checks-not/tickets/story-lint-and-types-gate-the-ten-packages-locally-and-plan.md
   - scripts/target_version_check.py
   - scripts/lint_types.py
@@ -253,7 +252,7 @@ Type / Effort / Deps: feature / M / S-93.1.
   nothing does today.
 - Moving annotation-only imports under `TYPE_CHECKING` relies on 3.14's lazy annotations. A library that evaluates
   annotations at runtime would raise `NameError`; the platform suite is the proof that none does on these ten sites.
-- `STEWRD-CAP-153`'s `SPEC.md` text keeps saying "the ten `pyforge-*` packages" until a later `bmad-spec` pass folds a dated
+- `STEWRD-CAP-153`'s the initiative ticket text keeps saying "the ten `pyforge-*` packages" until a later `bmad-agent-po` pass folds a dated
   clause, as after 93.1.
 
 ## I/O & Edge-Case Matrix
@@ -276,7 +275,7 @@ Type / Effort / Deps: feature / M / S-93.1.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1 and extended by Story 93.1; pap:PLTFRM-CAP-5
-  for the platform environment. No CAP is minted, and no `SPEC.md` text changes.
+  for the platform environment. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (Python 3.14 floor for the portal packages
   and the platform) entry.
 - Epic: Epic 95 (new). Epic 66, which built the check, is `done`, so this story opens its own epic. `epic-95` and
@@ -392,7 +391,7 @@ Residual risk: `requires-python = ">=3.14"` documents minor-only floor; runtime 
   Python 3.12 on purpose: targeting 3.14 makes ruff". `type: feature`, `flag-exempt: detector-or-gate`, no CAP; bound
   to `spec-pyforge-steward` STEWRD-CAP-153 through Stories 66.1 and 93.1; Deps S-93.1.
 
-## Criteria from v6 epics.md (Story 95.1)
+## Criteria (Story 95.1)
 
 As the operator whose estate runs one interpreter, Python 3.14,
 I want the portal packages to require 3.14 and the portal packages and the platform to lint and type-check as 3.14, read from the one pixi pin,
@@ -401,7 +400,6 @@ So that the tools hold the code to the interpreter it runs on, and a target that
 **Type:** feature • **Effort:** M • **Deps:** S-93.1 • **FR/AD:** `spec-pyforge-steward` STEWRD-CAP-153 (Story 66.1's `target-version-check`; Story 93.1's tables); pap:PLTFRM-CAP-5, pap:AD-8 (the 3.12 era it retires) • Dream 2026-10-11 (Python 3.14 floor for the portal packages and the platform) • operator ask 2026-10-11 "can we add a story to update to python 3.14 - configuration targets Python 3.12 on purpose: targeting 3.14 makes ruff"
 **Flag:** exempt, `detector-or-gate` (the story changes `target-version-check`)
 **Surface:** the nine `src/shared/packages/django-*/pyproject.toml` (`requires-python`, `[tool.ruff] target-version`), nine `django-*` source files (13 `except` rewrites), `src/platform/pyproject.toml` (ruff and mypy targets), the `src/platform` files ruff changes at `py314` (four tests, `platformapp/front_door/celery_task_backend.py`, ten annotation-only imports), `src/platform/.python-version`, `src/platform/.pre-commit-config.yaml`, `src/platform/.readthedocs.yml`, `src/platform/ingest/github_projects/README.md`, `scripts/target_version_check.py`, `scripts/lint_types.py` (its py312 comment, if 93.1 wrote one), steward's tests, `pixi.toml` (the `target-version-check` description), `docs/how-to/pixi-tasks.md` and `docs/map.yaml` (through `docs-pixi-tasks`), `environment.yaml` (regenerated, expected unchanged), `AGENTS.md` (the *Lint and types* line)
-**Spec:** `planning-artifacts/specs/spec-95-1-the-portal-packages-and-the-platform-target-python-3-14.md`
 **Given** `e4ab638bb6` plus Story 93.1, where all 36 environments in `pixi.lock` resolve Python 3.14.7, the nine portal packages declare `requires-python = ">=3.12"` and carry 93.1's ruff tables at `py312`, `src/platform` targets ruff `py312` and mypy `3.12`, and `target_version_check.py` reads only the ten `pyforge-*` packages
 **When** `pixi run -e pyforge-guild lint-types` and `platform-ci-local -- --test` run
 **Then** the nine portal packages require `>=3.14` and their tables target `py314`; `src/platform` targets ruff `py314` and mypy `3.14`; `target-version-check` derives `py314` / `3.14` from the pixi pin and checks the ten `pyforge-*` packages as today plus every `requires-python` floor, the nine portal packages' ruff target and `src/platform`'s ruff and mypy targets, with too few packages or no `src/platform/pyproject.toml` as could-not-run; `src/platform` carries what ruff writes at `py314` (four PEP 758 rewrites, one UP035 fix, ten TC001-TC003 imports moved under `TYPE_CHECKING`); the portal packages carry only their 13 PEP 758 rewrites, and `NOT_YET_CLEAN` is unchanged

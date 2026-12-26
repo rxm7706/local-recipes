@@ -36,11 +36,7 @@ doctor 33.1 and marshal 66.1-73.2), so a date alone cannot draw the line.
 - `docs/governance/guild-roster.json` gains `flag_exemptions` — exactly `flag-infrastructure`, `docs-only`,
   `recipe-build`, `planning-ledger-only`, `detector-or-gate` — and a `$comment_flag_exemptions` that names a change to the
   list a governance act, in the `fold_exemptions` shape beside it.
-- `docs/governance/flag-rule-baseline.json` is the pre-rule population: every tracked
-  `_bmad-output/projects/*/planning-artifacts/specs/spec-<E>-<S>-*.md` at the merge SHA of the PR that took the Spec to
-  `ready` (PR #1654; record the SHA in the file). `scripts/flag_rule_baseline.py` stamps it (`--snapshot` once;
-  `--prune` only removes a path that no longer exists), the `scripts/chain_sprawl_baseline.py` shape. A spec is post-rule
-  exactly when it is absent from the baseline.
+- A spec is post-rule exactly when it is absent from the baseline.
 - `scripts/flag_rule.py` is pure: `classify(path)` reads one story spec's frontmatter and returns `flag`, `exempt` or
   `neither` with its reasons. `flag` needs all six fields of the block (`key`, `provider`, `default`, `scope`,
   `fallback`, `cleanup`); `exempt` needs a `flag-exempt:` value on the roster's list; anything else is `neither`, with one
@@ -49,7 +45,7 @@ doctor 33.1 and marshal 66.1-73.2), so a date alone cannot draw the line.
 - `docs/reference/story-spec-flag-block.md` writes the block's one shape (the six fields, the rule date, the exemption
   values by pointer to the roster, a flagged and an exempt example, and the Q3 rule for an OFF CLI verb), registered in
   `docs/map.yaml`, and `docs/reference/station-verify-commands.md` — the page Marshal's spec gates send a story author
-  to — gains one pointer line. bmad-build's copy is marshal Story 74.3's `_bmad/custom/` persistent fact, which points
+  to — gains one pointer line. bmad-agent-dev's copy is marshal Story 74.3's `_bmad/custom/` persistent fact, which points
   here.
 
 Ledger key: `34-1-the-flag-rule-has-a-closed-exemption-list-a-rule-date-baseline-and-one-block-shape`.
@@ -58,9 +54,9 @@ Type / Effort / Deps: feature / S / —.
 
 ### Living CAP citations
 
-- `spec-feature-flag-governance` FTFLAG-CAP-1 (the Guild's Spec; doctor's `epics.md` Epic 34 and the Spec's `.memlog.md`
+- `spec-feature-flag-governance` FTFLAG-CAP-1 (the Guild's Spec; doctor's `tickets.toml` Epic 34 and the Spec's `.memlog.md`
   enumerate its stories — the doctor Epic 24/25/32 relay; no doctor CAP or FR).
-- Kinship: marshal Story 74.3 (bmad-build's copy of the shape); doctor Story 34.2 (the gate that reads all of this).
+- Kinship: marshal Story 74.3 (bmad-agent-dev's copy of the shape); doctor Story 34.2 (the gate that reads all of this).
 
 ## Acceptance Criteria
 
@@ -84,13 +80,12 @@ Type / Effort / Deps: feature / S / —.
 - Add one reason-tagged line per new script to `scripts/spec_surface_allowlist.txt`, in the `scripts/coverage_gate.py`
   shape (the owning Spec is guild-owned under `docs/governance/`, so it cannot declare a surface that detector reads).
 - Record the new paths in the Guild Spec's `.memlog.md` with `uv run _bmad/scripts/memlog.py append` (the surface
-  declaration in its `SPEC.md` is re-rendered later through the approved route, never hand-edited).
+  declaration in its the initiative ticket is re-rendered later through the approved route, never hand-edited).
 
 **Never:**
 - Do not add a value to the exemption list, or rename one; that is a governance act.
 - Do not import any `pyforge.<station>` module from `scripts/flag_rule.py`.
 - Do not judge any spec yet (no finding, no exit code): that is Story 34.2's gate.
-- Do not edit `SPEC.md`, `sprint-status-ledger.yaml` or an installer-owned skill file; do not run `scripts/bmad-switch`.
 
 ## I/O & Edge-Case Matrix
 
@@ -143,9 +138,9 @@ Type / Effort / Deps: feature / S / —.
 
 ## Spec Change Log
 
-- 2026-09-29 -- planned by bmad-build-auto: status `backlog` -> `draft` -> `ready-for-dev`; Code Map, Tasks and Design Notes added; the intent contract is unchanged.
-- 2026-09-29 -- implemented by bmad-build-auto: status `in-progress` -> `in-review`; all eight tasks done; the intent contract is unchanged.
-- 2026-09-29 -- review pass by bmad-build-auto: 14 review rows patched (test, docstring and page edits plus one `_frontmatter` fix), none touched the intent contract. The Design Notes line saying the suite skips in `pyforge-ci` is superseded: `pixi.lock` carries `pyyaml` in that env, so the suite runs in the `scripts-suite` lane, and the test docstring now says so.
+- 2026-09-29 -- planned by bmad-agent-dev: status `backlog` -> `draft` -> `ready-for-dev`; Code Map, Tasks and Design Notes added; the intent contract is unchanged.
+- 2026-09-29 -- implemented by bmad-agent-dev: status `in-progress` -> `in-review`; all eight tasks done; the intent contract is unchanged.
+- 2026-09-29 -- review pass by bmad-agent-dev: 14 review rows patched (test, docstring and page edits plus one `_frontmatter` fix), none touched the intent contract. The Design Notes line saying the suite skips in `pyforge-ci` is superseded: `pixi.lock` carries `pyyaml` in that env, so the suite runs in the `scripts-suite` lane, and the test docstring now says so.
 
 ## Source
 
@@ -219,7 +214,7 @@ Policy: `marshal-policy.toml` `[epic_surfaces]` `"34"` admits the `scripts/`, `d
     - `[low]` `[patch]` `is_post_rule` reads a legacy-named pre-rule spec as post-rule — same root as the population finding above; patched together with it.
     - `[low]` `[reject]` `in_scope` is False for an unreadable frontmatter or a `type` variant — same root as the first row; an unparseable spec already returns `neither` from `classify` with its own reason.
     - `[low]` `[reject]` `--prune` on a sparse or older checkout drops entries — same root as the rename row. The new baseline-vs-ruling-tree test fails in a full clone if such a prune ever lands.
-    - `[low]` `[reject]` `repo_relative` on a cwd-relative path, the `_bmad-output/planning-artifacts` symlink alias or another worktree — same root as the outside-the-repo row. An absolute alias path already resolves through `Path.resolve()`.
+    - An absolute alias path already resolves through `Path.resolve()`.
     - `[low]` `[reject]` `read_baseline` accepts `specs: []` — verified true, but the failure is loud (every spec reads post-rule and the gate reds them all), a truncated file fails JSON parse with the named error, and an empty list is the legitimate end state of a baseline that only shrinks.
     - `[low]` `[reject]` `_write` unguarded — same root as the stamper row above.
     - `[low]` `[reject]` the stamper imports `flag_rule`, which imports `yaml` — the stamper runs once, in `pyforge-guild`, where PyYAML is present; the `chain_sprawl_baseline.py` precedent imports a station package.
@@ -273,36 +268,15 @@ Status: done
 - `in_scope` is False for a spec whose frontmatter cannot be read; Story 34.2 should surface an unparseable post-rule spec from `classify`'s reason rather than rely on `in_scope`.
 - The test file has no dedicated pixi leg; it runs in `pyforge-doctor-scripts-test` (transitive PyYAML), as `test_docs_*` do.
 
-## Criteria from v6 epics.md (Story 34.1)
+## Criteria (Story 34.1)
 
-**Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** spec-feature-flag-governance FTFLAG-CAP-1 (`SPEC.md` success: the
-roster carries `flag_exemptions` with a governance-act `$comment`; the block's shape is documented where `bmad-build` and
-Marshal read story specs; a machine can identify a post-rule-date `type: feature` spec that carries neither) • marshal
-Story 74.3 (Kinship: bmad-build's copy of the shape, a `_bmad/custom/` persistent fact that points here) •
-`flag-exempt: flag-infrastructure`
-**difficulty:** low
-**Surface:** `docs/governance/guild-roster.json` (`flag_exemptions`, exactly the five values, and a
-`$comment_flag_exemptions` naming a change a governance act — the `fold_exemptions` shape), `docs/governance/flag-rule-baseline.json`
-(the pre-rule population: every tracked `_bmad-output/projects/*/planning-artifacts/specs/spec-<E>-<S>-*.md` at the merge
-SHA of the PR that took the Spec to `ready`, PR #1654 — the `chain-sprawl-baseline.json` shape; it only ever shrinks),
-`scripts/flag_rule_baseline.py` (mutation-only stamper, `--snapshot` once and `--prune` only removes — the
-`scripts/chain_sprawl_baseline.py` shape), `scripts/flag_rule.py` (pure: classify one story spec's frontmatter as `flag`,
-`exempt` or `neither`, with a reason per missing field or unknown value; stdlib and PyYAML only, no `pyforge.<station>`
-import), `scripts/spec_surface_allowlist.txt` (one reason-tagged line per new script, the `scripts/coverage_gate.py`
-shape), `docs/reference/story-spec-flag-block.md` (the block's one written shape: its six fields, the rule date, the
-exemption values by pointer to the roster, one flagged and one exempt example) and its `docs/map.yaml` row,
-`docs/reference/station-verify-commands.md` (one pointer line — the page a story author reads for Marshal's spec gates),
-`tests/scripts/test_flag_rule.py`.
-**Given** the Spec reached `ready` on 2026-09-28 and no roster key, story spec or document names a flag
-**When** the roster gains `flag_exemptions`, the baseline is snapshotted at the rule SHA, and `scripts/flag_rule.py`
-classifies a story spec
-**Then** a spec whose frontmatter carries a `flag:` block with `key`, `provider`, `default`, `scope`, `fallback` and
-`cleanup` is `flag`; one whose `flag-exempt:` value is on the roster's list is `exempt`; any other is `neither`, naming each
-missing field and each unknown value as its own reason
-**And** a spec is post-rule exactly when it is absent from `docs/governance/flag-rule-baseline.json`; a `type:` other than
-`feature` is out of scope (Q1); the five values live in the roster, never in code (a value hard-coded in
-`scripts/flag_rule.py` fails a test — the Story 25.1 rule)
-**And** `docs/reference/story-spec-flag-block.md` states the block and the list as the Spec's DOCTOR-CAP-1 does, `docs-currency`
-stays green with its `docs/map.yaml` row, and `station-verify-commands.md` points to it; `pixi run --frozen -e
-pyforge-doctor pyforge-doctor-test` green
-**Status:** done
+**Given** the Spec reached `ready` on 2026-09-28 and no roster key, story spec or document names a flag **When** the
+roster gains `flag_exemptions`, the baseline is snapshotted at the rule SHA, and `scripts/flag_rule.py` classifies a
+story spec **Then** a spec whose frontmatter carries a `flag:` block with `key`, `provider`, `default`, `scope`,
+`fallback` and `cleanup` is `flag`; one whose `flag-exempt:` value is on the roster's list is `exempt`; any other is
+`neither`, naming each missing field and each unknown value as its own reason **And** a spec is post-rule exactly when
+it is absent from `docs/governance/flag-rule-baseline.json`; a `type:` other than `feature` is out of scope (Q1); the
+five values live in the roster, never in code (a value hard-coded in `scripts/flag_rule.py` fails a test — the Story
+25.1 rule) **And** `docs/reference/story-spec-flag-block.md` states the block and the list as the Spec's DOCTOR-CAP-1
+does, `docs-currency` stays green with its `docs/map.yaml` row, and `station-verify-commands.md` points to it; `pixi
+run --frozen -e pyforge-doctor pyforge-doctor-test` green **Status:** done

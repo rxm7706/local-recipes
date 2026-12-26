@@ -13,7 +13,6 @@ review_loop_iteration: 0
 declared_low_risk: false
 surface: ["src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py", "src/shared/packages/pyforge-herald/tests/meta/pages_astro.py", "src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py", "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py", "src/shared/packages/pyforge-herald/tests/conftest.py", "src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py"]
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/archive-v6/epics.md
   - docs/dreams/pyforge-herald.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-site-builds-run-side-by-side-each-worke/tickets/story-herald-s-site-builds-run-side-by-side-each-worke-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-herald-s-test-builds-keep-the-docs-pages-they-al/tickets/story-herald-s-test-builds-keep-the-docs-pages-they-al-plan.md
@@ -217,7 +216,7 @@ between two builds would get a stale hit; no test does); N7, the real-build test
 and the cross-copy identity is the one-off experiment recorded above; N8, the marshal landing line in the herald
 memlog names the refused run, as marshal wrote it.
 
-## Criteria from v6 epics.md (Story 72.1)
+## Criteria (Story 72.1)
 
 As the operator whose PR waits on herald's live half,
 I want a test build whose inputs match a build already made in the run to copy that build instead of making it again,
@@ -225,8 +224,7 @@ So that herald's live half stops spending most of its CPU on repeated Astro buil
 
 **Type:** chore • **Effort:** M • **Deps:** herald 59.1, herald 61.1 • **FR/AD:** spec-pyforge-steward:STEWRD-CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` (the build cache beside `astro_build` and `build_site_dir`), `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` (its own `_astro` call goes through the cache), `src/shared/packages/pyforge-herald/tests/conftest.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py` (its `public/` reader holds on a hit), `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` (new), `planning-artifacts/test-architecture.md` (regenerated)
-**Spec:** `planning-artifacts/specs/spec-72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs.md`
+**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` (the build cache beside `astro_build` and `build_site_dir`), `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` (its own `_astro` call goes through the cache), `src/shared/packages/pyforge-herald/tests/conftest.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py` (its `public/` reader holds on a hit), `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` (new), `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/test-architecture.md` (regenerated)
 **Given** a profile of `pyforge-herald-live-test` alone on `52e5953e03`: 49 Astro builds, 18 distinct by their build variables and a digest of their inputs directory (one made 12 times, one 9 times, one 7 times), the builds taking 797 to 825 CPU-seconds and the steps they run 250 more, of the run's 1,510
 **When** a test build's key — the child's environment less a named ignore list, each value keyed literally except the named path inputs (`HERALD_PAGES_REPO_ROOT`, `PAGES_BUILD_INPUTS_DIR`, the `NODE_OPTIONS` `--import` file), which are keyed by a digest of their contents and never by their per-test paths, its argv less the output path, and a digest of the build tree it reads less the `public/` and `build/` directories builds write, with the worker copy's root a placeholder throughout — matches a build already made in the run, in any module and any xdist worker
 **Then** the build is copied from the cached output into the test's own output directory, the worker copy's `public/` and `build/` are restored as the build left them, the cached exit code and output are returned, and Astro does not run; the first build under a key holds a lock the others wait on; and a run with the docs-site install present makes no more builds than it has distinct keys, counted from the cache's log

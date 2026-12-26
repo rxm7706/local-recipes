@@ -15,7 +15,7 @@ risk: low
 ## Description
 
 Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and
-a stale site tells on itself), via `bmad-spec` (DOCTOR-CAP-90 / FR-23, DOCTOR-CAP-91 / FR-24; AD-14 added), after herald's chain for
+a stale site tells on itself), via `bmad-agent-po` (DOCTOR-CAP-90 / FR-23, DOCTOR-CAP-91 / FR-24; AD-14 added), after herald's chain for
 the Pages redesign (DOCTOR-CAP-60 / DOCTOR-CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the
 Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`). Measured then:
 `docs/map.yaml` orders the four quadrants and herald's `site.yml` orders the herald menu, one generator reading both; the
@@ -36,7 +36,7 @@ makes the generator read `sections:` and retires `site.yml`'s nav. **HARD bounda
 
 ## Outcome
 
-Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and a stale site tells on itself), via `bmad-spec` (DOCTOR-CAP-90 / FR-23, DOCTOR-CAP-91 / FR-24; AD-14 added), after herald's chain for the Pages redesign (DOCTOR-CAP-60 / DOCTOR-CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`).
+Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (one registry orders the whole site, and a stale site tells on itself), via `bmad-agent-po` (DOCTOR-CAP-90 / FR-23, DOCTOR-CAP-91 / FR-24; AD-14 added), after herald's chain for the Pages redesign (DOCTOR-CAP-60 / DOCTOR-CAP-61, Epics 42 and 43) was minted the same day from the herald Dream's lead entry *the Pages deployment, redesigned* and the operator rulings of 2026-10-13 (`brainstorm-intent.md`).
 
 ## Requirements
 
@@ -55,4 +55,3 @@ Minted 2026-10-14 from the station Dream's Realization log entry of 2026-10-13 (
 
 ## Notes
 
-- Converted from v6 `## Epic 48` (ledger key `epic-48`: done).

@@ -1,11 +1,11 @@
-# One [[entry]] per `### Story 120.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
 type = "story"
 title = "The cutover Spec and its decisions name one writer, no fold and a self-hosted Launch"
 description = "`spec-python-foundry-cutover`, `cutover.md`, a new `launch-slice.md` and the spine's cutover satellite to say one writer, no fold and a self-hosted Launch"
-verify = "SPEC.md, `cutover.md` and `launch-slice.md` name no `move`, `moved` or `moving` and no `apply --phase`; all 15 CAP headings carry a dated marker; SPEC.md (once), `cutover.md` (twice) and the satellite (fnd:AD-17 and fnd:AD-22) state the flip rule, by hand, with no loop running, once the Launch slice is proven, and none calls the trigger open or names `after 44.5 today`"
+verify = "the initiative ticket, `cutover.md` and `launch-slice.md` name no `move`, `moved` or `moving` and no `apply --phase`; all 15 CAP headings carry a dated marker; the initiative ticket (once), `cutover.md` (twice) and the satellite (fnd:AD-17 and fnd:AD-22) state the flip rule, by hand, with no loop running, once the Launch slice is proven, and none calls the trigger open or names `after 44.5 today`"
 covers = ["CUTOVR-CAP-11"]
 after = []
 hitl = false

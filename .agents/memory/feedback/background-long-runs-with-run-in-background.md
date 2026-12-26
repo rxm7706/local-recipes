@@ -11,4 +11,3 @@ A process started with `&` inside a foreground Bash call is not tracked, and no 
 
 **How to apply:** Use the tool's background option for preflights and builds.
 
-**Source:** archive/.claude/memory/feedback/traps-met-bringing-bmad-scripts-under-the-lint-gate-2026-11.md item (7)

@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -217,7 +217,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/archive-v6/specs/spec-feature-flag-governance/**",
 ]
 "31" = [  # the scribe Spec and its public contract say what the code does (spec-pyforge-scribe CAP-4, CAP-33, CAP-34; the 2026-11-10 cutover-readiness mint), added 2026-11-10.
   # The default surface, restated because a declared entry replaces it outright, plus the planning chain 31.3
@@ -248,7 +247,6 @@ verify_commands = [
   "AGENTS.md",
   "docs/reference/agent-instruction-notes.md",
   ".agents/memory/**",
-  "archive/.claude/memory/**",
 ]
 "33" = [  # scribe's suite is an oracle a second root can run (spec-pyforge-scribe CAP-28, CAP-31; relay of spec-pyforge-steward:CAP-175), added 2026-11-10.
   "src/shared/packages/pyforge-scribe/**",
@@ -269,7 +267,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/test-architecture.md",
   "docs/dreams/pyforge-scribe.md",
   "scripts/.spec-surface-baseline.json",
@@ -277,7 +274,6 @@ verify_commands = [
 ]
 "35" = [  # the stale guard fires on every store, and refresh, the DSN and the CLI's errors follow the contract (spec-pyforge-scribe CAP-26, CAP-33, CAP-9, CAP-3, CAP-4), added 2026-11-25
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py",
   "src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py",
@@ -327,7 +323,6 @@ verify_commands = [
   "src/shared/packages/pyforge-scribe/tests/meta/**",
   ".github/workflows/pyforge-station-tests.yml",
   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py",
-  "scripts/v6_planning_path_baseline.toml",
   ".agents/memory/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md",
   "docs/reference/agents-md-on-trigger.md",
@@ -390,7 +385,6 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "_bmad/custom/config.toml",
   "AGENTS.md",
-  "scripts/v6_planning_path_baseline.toml",
   ".agents/skills/.export-manifest.json",
   ".agents/skills/pyforge-*/*/pyforge-*/context-snippet.md",
 ]
@@ -453,7 +447,6 @@ verify_commands = [
   "docs/reference/cfe-upstream-agent-card.md",
   "docs/reference/README.md",
   "docs/how-to/configure-your-coding-agent.md",
-  "scripts/v6_planning_path_baseline.toml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
 ]
 

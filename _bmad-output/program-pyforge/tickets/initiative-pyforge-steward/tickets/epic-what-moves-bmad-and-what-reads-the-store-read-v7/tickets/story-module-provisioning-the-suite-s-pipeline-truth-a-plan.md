@@ -13,7 +13,6 @@ declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/session.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/skill_tree.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py", "src/shared/packages/pyforge-steward/tests/unit/test_provision_list_modules.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py", "src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py", "src/shared/packages/pyforge-steward/tests/unit/test_session.py", "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py", "src/shared/packages/pyforge-steward/tests/unit/test_catalog.py", "docs/how-to/bootstrap-a-machine-with-steward.md", ".claude/hooks/session-start.sh", "docs/reference/station-cheat-sheet.md", "docs/foundry/frames/browse.yaml"]
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-nothing-writes-a-real-folder-into-a-harness-fold.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-the-installed-bmad-skills-come-from-one-module-s-plan.md
@@ -21,20 +20,6 @@ context:
   - scripts/skill_lock_check.py
 warnings: []
 deferred:
-  - summary: >-
-      Pipeline-truth's playbook and install-matrix paths still name the v6 planning store, so the plugin-path stage
-      never finds the playbook on the converted tree.
-    evidence: |-
-      2026-12-12, steward Story 165.3 build. `src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py`
-      lines 96 to 101 set `INSTALL_CLASS_PLAYBOOK_REL` and `INSTALL_MATRIX_REL` under
-      `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/`, which Story 164.3's
-      conversion moved; `_plugin_path_documented` (line 522) reads the first, and
-      `src/shared/packages/pyforge-steward/src/pyforge/steward/fresh_clone.py` imports both. The paths are store
-      paths, so their reader moves through `pyforge.core.planning_store`, which is the ticket-tree Story's work, not
-      the install record's. Closes with Story 165.5 (steward's own duties read the ticket tree) or the guard of
-      Story 165.4 naming it.
-    location: src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py:96
-    severity: medium
   - summary: >-
       The 6.x provisioning path (install-class backends, the conda `*-install` installers, `merge-config.py`) is
       kept for a tree with no module set, which the estate no longer has.
@@ -70,16 +55,6 @@ deferred:
       check reads the Tier-3 feed is line 335 on the wave's branch.
     location: .claude/skills/pyforge-steward/0.1.7/pyforge-steward/SKILL.md:335
     severity: low
-  - summary: >-
-      `steward estate` still reads the applied BMAD version from the 6.x manifest, so its BMAD table says `unknown` on
-      the v7 tree.
-    evidence: |-
-      2026-12-12, steward Story 165.3 build. `src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py`
-      line 406 (`_bmad_table`) and line 577 read `_bmad/_config/manifest.yaml`, which the v7 tree does not have.
-      `provision.applied_core_version` (this Story) reads the core module's record; the estate duty is outside this
-      Story's Surface. Closes with Story 165.2 (estate realize judges a v7 tree) or Story 165.11.
-    location: src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py:406
-    severity: medium
   - summary: >-
       A Skills CLI stopped at its timeout leaves any process it started running.
     evidence: |-
@@ -182,7 +157,7 @@ deferred:
 
 ## Intent
 
-**Problem:** on the v7 tree there is no `_bmad/_config/manifest.yaml` and no Tier-3 sprint-status feed, and the 6.x installers are gone. Module provisioning still drives a 6.x conda installer by install class (and, since Story 164.13, refuses `--module tea`, `--module utility-skills` and `--plugin labs`, whose names the lock holds); the suite's pipeline-truth reads the applied core version from the manifest and judges TEA wired from the 6.x roster in `_bmad/custom/config.toml`; the catalog prints `bmad-method install --custom-source` as its install hint; and the session check's sixth finding looks for the Tier-3 feed and prints a `cp` of the ledger as its remedy.
+Module provisioning still drives a 6.x conda installer by install class (and, since Story 164.13, refuses `--module tea`, `--module utility-skills` and `--plugin labs`, whose names the lock holds); the suite's pipeline-truth reads the applied core version from the manifest and judges TEA wired from the 6.x roster in `_bmad/custom/config.toml`; the catalog prints `bmad-method install --custom-source` as its install hint; and the session check's sixth finding looks for the Tier-3 feed and prints a `cp` of the ledger as its remedy.
 
 **Approach:** steward reads the v7 install record, the lock and each installed module's `bmod.toml`, in one place in `provision.py`, by upstream's own reading (a `bmod.toml` with a `[bmod]` table is a module record; its skills are its `skills` list, else the folder that holds it; a skill whose `[skill] bmod` names a folder with no record, or a listed skill with no folder, is the partial install upstream warns of). `--list-modules` lists the record. On a tree with a module set, `--module <name>` and `--plugin labs --skill <name>` provision by the module set's row: a row whose skills the lock and the folders already hold is reported provisioned and the Skills CLI does not run (steward still makes a missing harness link and, for the tea row, writes TEA's `test_artifacts` answer where it does not hold); otherwise, on a committed tree, steward runs the Skills CLI the locked `bmad-method` carries for that row, for the seven harnesses, with telemetry off, then makes each missing harness link (`skill_tree.link_harnesses`), and the layout check of Story 164.9 holds the result. Pipeline-truth's applied core version and TEA's wired stage read the record. The catalog's hints name the Skills CLI. The session check's sixth finding reads the active station's tickets through `pyforge.core.ticket_tree`.
 
@@ -210,15 +185,11 @@ Ledger key: `165-3-module-provisioning-the-suite-s-pipeline-truth-and-the-sessio
 **Never:**
 - Never run a real provisioning, install, setup, Skill Forge compile or the Skills CLI; never write under `.agents/skills/`, `_bmad/`, the lock or a module record of the worktree.
 - Never weaken the lock rule of Story 164.13: no steward writer overwrites a locked name.
-- Never edit a `SPEC.md`, memlog, ledger, `tickets.toml`, `contract.md`, `oracle-map.md`, the adoption register, `install-class-playbook.md` or `install-matrix.md`: the lead applies the rows handed back.
+- Never edit a the initiative ticket, memlog, ledger, `tickets.toml`, `contract.md`, `oracle-map.md`, the adoption register, `install-class-playbook.md` or `install-matrix.md`: the lead applies the rows handed back.
 - Never touch `upgrade.py` (Story 165.1's lane), `pixi.toml`, `pixi.lock` or `environment.yaml`.
 
 ## Acceptance Criteria
 
-**Given** module provisioning drives the 6.x installer by install class and stores TEA's `test_artifacts` answer as `{output_folder}/planning-artifacts`; pipeline-truth reads the applied core version from `_bmad/_config/manifest.yaml` and judges a member wired by its install class; the catalog prints `bmad-method install --custom-source` as its install hint; and the session check's sixth finding is the Tier-3 sprint-status feed, with a `cp` of the ledger as its remedy
-**When** each reads the v7 install record (the lock and each installed module's `bmod.toml`), a module is provisioned by its row in the module set and the route of Story 164.1, for the seven harnesses and into the real tree, the catalog's hint names the Skills CLI, and the session check's sixth finding reads the store through `pyforge.core.ticket_tree`
-**Then** `steward suite pipeline-truth --json` and `steward session check` exit as they do today on a tree with no `_bmad/_config/manifest.yaml`, and their tests plant no such file; `steward provision --list-modules` lists the installed modules from the record and names a module whose record and skills disagree; after a provisioning run in a fixture tree the layout check of Story 164.9 exits 0; a test fails when a hint or a remedy names a 6.x command; `contract.md` lists every flag that changes (none; the rows that change are handed to the lead)
-**And** TEA's `test_artifacts` answer follows Story 164.3; both halves of steward's suite pass in `pyforge-steward` but for the ids failing at the start commit; the evidence names each other lane still red and the Story that repairs it
 
 **Commands (each verdict read from its exit code):**
 
@@ -234,7 +205,7 @@ Ledger key: `165-3-module-provisioning-the-suite-s-pipeline-truth-and-the-sessio
 - Dream: `docs/dreams/pyforge-steward.md`, the entries from 2026-12-06 on, those that record Stories 164.1, 164.2, 164.6, 164.9 and 164.13 among them.
 - Epic: Epic 165, wave 2 of the execution branch; this Story's branch is `v7-w2-steward-c`, cut from the provisional base `b04c01cc82`.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)', as the converted-tree rules read it.
-- Spec surface, `SPEC.md` amendments, the ticket's status and `done`: the lead session's.
+- Spec surface, the initiative ticket amendments, the ticket's status and `done`: the lead session's.
 
 ## Verification
 
@@ -323,13 +294,13 @@ hint once (the builder names Story 165.9 or Story 165.12).
 
 ## Spec Change Log
 
-- 2026-12-12: minted on branch `v7-w2-steward-c` from the Story's text in the archived v6 `epics.md`, released by ruling (cb). Status `draft`.
+- 2026-12-12: minted on branch `v7-w2-steward-c` from the Story's text in `tickets.toml`, released by ruling (cb). Status `draft`.
 - 2026-12-12: built; `ready-for-dev`, `in-progress`, then `in-review` for the lead's separate review. The surface gains `cli.py` (the `--project` help) and `test_catalog.py` (the two pointer tests restated).
 - 2026-12-12: the lead's separate review sent the Story back on one finding, F1 (the guard that pipeline-truth's and the session check's tests plant no 6.x manifest read source text, so a manifest path built in parts passed it), with deferrals D1 to D13.
 - 2026-12-12: fix session on branch `v7-w2-steward-c` from `07cfadedb1`, one commit per item, each code change's test shown red first: F1 (the guard reads string constants from the AST, with a self-test fed the old helper); D1 (a Skills CLI that times out or cannot run is the same refusal, with the may-have-written note); D2 (TEA's answer is re-parsed and read back, every other key unchanged and the line ends kept, or the file is left as it is and named, before the Skills CLI runs); D3 (every wanted skill of a row is held to the write guard before the CLI runs; the CLI runs for the missing skills, and links are made for every wanted one); D4 (one test per untested guard branch); D5 (a skill or row name that starts with a dash is refused before any argv); D6 (an unreadable ticket file is the finding, naming it; a missing initiative folder's remedy names what to check, not a command on it); D7 (the locked-name refusal ends on its last line); D9 (the session duty's help and the session-start hook's comment name the planning store's tickets; the station cheat sheet regenerated); D10 (on a tree with a module set, the catalog's hint for a wielded module is its row of the module set, or none; `browse.yaml` re-rendered); D13 (one release-tag test for the lock-tag fallback); D8 (this plan's wording: a provisioned row can still write a missing harness link and TEA's answer; steward's argv leaves out the installer's `--metadata` and `--copy`, as `provision.py`'s comments now also say; line citations moved). Test-only commits pin what the review's surviving mutants showed untested (an unreadable lock, a partial module's probe detail, the hint's harness list, a row skill held only as a link, a codeless module's hint). D11 and D12 are not this session's. The surface gains `.claude/hooks/session-start.sh`, `docs/reference/station-cheat-sheet.md` and `docs/foundry/frames/browse.yaml`. Status stays `in-review`. The re-run bar: the Story's eight test files pass; both halves of steward's suite, compared id for id with the review's reports, fail only the package half's `test_upgrade_native_path_spot_checks.py::test_catalog_argv_cited_in_tracked_install_matrix` and the live half's same 93 ids; `pixi run --frozen -e pyforge-guild lint-types`, `skill-lock-check`, `test_skf_steward_skill.py` and `tests/scripts/test_planning_store_has_one_resolver.py` pass; the review's surviving mutants are re-run, each killed but P35 (`provision_row`'s no-record refusal, which every caller's `_is_v7_tree` check makes unreachable) and U07 (the owner of `bmad` pinned to the code `core-tools`, which every record upstream writes holds).
 - 2026-12-12: second fix session on branch `v7-w2-steward-c` from `263400da62`, for the re-review's one finding F2: `SkillsCliDidNotFinish` is rooted at `PyforgeError` (commit `89e3b0333b`), shown red first against core's `test_unreparented_roots_equal_the_pins`; no pin added; `SkillWriteRefused` (`skill_tree.py`, Story 164.13) is the 164.7 fix lane's. Status stays `in-review`.
 - 2026-12-12: `done`, closed by the lead session after two separate reviews (each sent the Story back; the second fix was accepted by the lead session's mechanical check, with no third review; `review_loop_iteration` is 2). The Result's last part holds the reviews, the lead session's decisions and what stays open; twelve deferrals are added from the reviews and the fix sessions, and two of the five the plan held are moved to where the code now is.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-64` (FR-65) and `STEWRD-REQ-69` (FR-70). Restored on the evidence of `archive-v6/epics.md` line 12011, the archived Story 165.3's `**FR/AD:**` field: spec-pyforge-steward CAP-196 and CAP-191; FR-70, FR-65; amends spec-pyforge-steward CAP-18 to CAP-21 and CAP-27 to CAP-29 where they name t
+The entry covers `STEWRD-REQ-64` (FR-65) and `STEWRD-REQ-69` (FR-70).

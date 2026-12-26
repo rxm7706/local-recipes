@@ -11,4 +11,3 @@ A `workflow_dispatch` checkout of a branch holds only that branch: `refs/remotes
 
 **How to apply:** Give any step that needs a merge base this fetch-and-deepen loop.
 
-**Source:** archive/.claude/memory/feedback/traps-met-making-the-guild-image-s-secret-scans-pass-and-run.md item (5)

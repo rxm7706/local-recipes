@@ -26,5 +26,4 @@ Steward Epic 29 proved the SKF+persona *shape* and the five-tier reporter.
 
 ## Notes
 
-- Converted from v6 `## Epic 33` (ledger key `epic-33`: done).
 - Decision: 2026-12-19 (steward Story 166.2, `tickets.py status` `undeclared_after` and `order_conflict`): Stories of this Epic wait on Stories of Epics 19, 29, 32, so this Epic declares each wait in `after` in the initiative's `tickets.toml` and its table moves after theirs: the build order puts the Epics a Story waits on first. No id changes.

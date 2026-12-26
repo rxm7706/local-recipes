@@ -62,7 +62,7 @@ the foundry epoch (`6e0607b`); a zero-commit range is exit 2.
 4. Rule-2 CFE retro lands on the skill CHANGELOG.
 5. Ledger key `44-6-cfe-comes-home` is the only 44.x key this Story may mark `done`.
 
-## Criteria from v6 epics.md (Story 44.6)
+## Criteria (Story 44.6)
 
 > **Retired 2026-11-10 — never dispatch.** Operator ruling 2 of 2026-11-10
 > (`docs/dreams/pyforge-unifying-strategy.md` § Realization log): the cell is not moved; a foundry
@@ -81,6 +81,6 @@ So that no `MASON_CFE_ROOT` resolves to `local-recipes` and retros land in the l
 **Parked 2026-09-13 (regenerate-not-fold):** do **not** dispatch as a cell move. Foundry CFE is rebuilt from Specs; local-recipes is the oracle. Ledger stays `backlog`.
 **Status:** blocked (retired 2026-11-10, never dispatched)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `CUTOVR-CAP-3`. Restored on the evidence of `archive-v6/epics.md` line 2841, the archived Story 44.6's `**FR/AD:**` field: fnd:CAP-3 • fnd:AD-4, fnd:AD-5, fnd:AD-13, fnd:AD-16 • CLAUDE.md Rule 1 / Rule 2 (Mason)
+The entry covers `CUTOVR-CAP-3`.

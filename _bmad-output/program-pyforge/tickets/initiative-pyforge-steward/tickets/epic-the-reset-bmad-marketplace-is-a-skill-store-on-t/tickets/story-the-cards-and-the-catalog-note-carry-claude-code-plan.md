@@ -24,7 +24,7 @@ declared_low_risk: false
 ## Intent
 
 **Problem:** Round 0's Claude Code leg (Story 109.5, recorded in
-`planning-artifacts/design-thinking-bmad-marketplace-2026-10-20/round0-desk-test-2026-10-29.md`) found that Claude
+`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/design-thinking-bmad-marketplace-2026-10-20/round0-desk-test-2026-10-29.md`) found that Claude
 Code 2.1.311 does not read `.agents/skills/`, and that a plugin install from `docs/foundry/marketplace` exposes the
 skill as `<scope>-<slug>:<scope>-<slug>`. PR #2336 moved the README and the tool matrix. The generated text did not
 move: each skill card's Install section says the tool matrix marks Claude Code reading `.agents/skills/` as uncertain,
@@ -119,7 +119,7 @@ the `claude plugin` CLI at local scope, not in an interactive session". The card
 `site/` regenerated; 285 passed. Row 2 is `DW-steward-109-6-1`. No further loop: the row-1 change is a pinned clause in
 three sentences. 109.6 is `done` for the landing.
 
-## Criteria from v6 epics.md (Story 109.6)
+## Criteria (Story 109.6)
 
 As a teammate reading a skill card or the catalog pointers,
 I want the Install text to say what Round 0 found for Claude Code,
@@ -128,13 +128,12 @@ So that I copy into both directories and know the plugin install works, instead 
 **Type:** fix • **Effort:** S • **Deps:** 109.3, 109.5 (Round 0 Claude Code leg) • **FR/AD:** FR-44 ← STEWRD-CAP-171 • Dream 2026-10-29 (Round 0 reaches the cards)
 **Flag:** none — `type: fix` (`spec-feature-flag-governance` Q1); the cards render only while `pyforge.steward.marketplace_pages` is on
 **Surface:** `src/pyforge/steward/marketplace_pages.py` (the card's Install section); `src/pyforge/steward/catalog.py` (the `github_note` of `pointers`); `docs/foundry/marketplace/site/skills/` (regenerated cards); `tests/unit/test_marketplace_pages.py`; `tests/unit/test_catalog.py`
-**Spec:** `planning-artifacts/specs/spec-109-6-the-cards-and-the-catalog-note-carry-claude-codes-round-0-result.md`
 **Given** Round 0 found Claude Code 2.1.311 does not read `.agents/skills/`, and a plugin install from `docs/foundry/marketplace` lists the skill as `<scope>-<slug>:<scope>-<slug>`
 **When** `write_site` renders a skill card, or `steward catalog pointers` prints its notes
 **Then** the card's Install section says Claude Code does not read `.agents/skills/`, names the two plugin commands and the `<scope>-<slug>:<scope>-<slug>` listing, and says to use the plugin or the folder copy in one project, not both; the `github_note` says the same of the Claude marketplace file
 **And** neither calls Claude Code's `.agents/skills/` support uncertain or waits on "Round 0 confirms"; the Codex manifest stays a discovery pointer; the committed `site/` cards match a fresh render
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by steward Story 166.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `STEWRD-REQ-44` (FR-44). Restored on the evidence of `archive-v6/epics.md` line 7475, the archived Story 109.6's `**FR/AD:**` field: FR-44 ← CAP-171 • Dream 2026-10-29 (Round 0 reaches the cards)
+The entry covers `STEWRD-REQ-44` (FR-44).

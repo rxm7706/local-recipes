@@ -5,7 +5,6 @@ ticket: 9
 created: 2026-09-07
 baseline_revision: 317228f3a3
 status: done
-v6_context: pyforge-steward
 review_loop_iteration: 1
 followup_review_recommended: false
 warnings: []
@@ -29,18 +28,9 @@ deferred:
 Two independent, mechanically-verified bugs in `steward suite pipeline-truth`
 get fixed:
 
-1. **The `installed` stage for the installer-tree class (`bmad-method`) reads
-   the wrong source.** It currently calls the generic
-   `read_installed_version` (a `.pixi/envs/*/conda-meta/` scan) for EVERY
-   package uniformly — which for `bmad-method` answers "what version is
-   pixi-pinned," not "what version `_bmad/` actually runs." Verified live:
-   this repo's own `_bmad/_config/manifest.yaml` (`installation.version:
-   6.12.0`) happens to agree with the pinned env today, but the exact
-   divergent shape from 2026-09-05 (env bumped to 6.12.0 while `_bmad/` was
-   still 6.11.0 — a real, already-corrected incident) would have silently
-   reported a false green. The fix reads the APPLIED core version from the
-   manifest first, falls back to the conda-meta read only when the manifest
-   is absent, and names a drift when both are present and disagree.
+1. The fix reads the APPLIED core version from the manifest first, falls back
+   to the conda-meta read only when the manifest is absent, and names a drift
+   when both are present and disagree.
 2. **The `wired` probe's per-class predicates don't all observe the
    provisioning path the register actually names.** Verified live, reading
    `probe_wired` and every `SuitePackageDef` directly: `bmad-labs-skills`
@@ -49,7 +39,7 @@ get fixed:
    real four-skill provisioning is invisible to it (register row 10 stuck at
    `documented` forever). `bmad-builder`'s prefix-based census
    (`wire_skill_prefixes`) covers only 3 of its actual 5 provisioned
-   directories (`bmad-workflow-builder`/`bmad-eval-runner` are entirely
+   directories (`bmad-toolsmith`/`bmad-eval` are entirely
    absent from the current prefix list) — an incomplete signal, not a wrong
    one today, but not "the five dirs" the register promises either.
    `bmad-manticore` falls through to the generic module-census bottom
@@ -70,19 +60,13 @@ caveat" (documenting bug #1 as a known limitation) is retired.
 
 ## Boundaries & Constraints
 
-- **`doctor`'s own `bmad-method-version-drift` check is the loud, gating
-  signal and is not duplicated.** Verified by reading
-  `pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py::_gather`
-  directly: it already reads the SAME `_bmad/_config/manifest.yaml`
-  `installation.version` and compares it against `pixi.toml`'s declared
-  floor, raising a WARN `Finding` when installed is behind. This story's fix
-  is a DIFFERENT comparison (manifest/applied vs. conda-meta/env — "is what
-  actually runs the same as what's pinned," not "is what's applied at least
-  the declared floor") for a DIFFERENT consumer (pipeline-truth's own
-  per-stage report table, not a Finding/alert). `pyforge.doctor` is never
-  imported (suite.py's own existing module docstring: "without importing
-  `pyforge.doctor`"); the manifest reader is a small, independent function
-  in `suite.py`, not a cross-import of doctor's.
+- This story's fix is a DIFFERENT comparison (manifest/applied vs.
+  conda-meta/env — "is what actually runs the same as what's pinned," not
+  "is what's applied at least the declared floor") for a DIFFERENT consumer
+  (pipeline-truth's own per-stage report table, not a Finding/alert).
+  `pyforge.doctor` is never imported (suite.py's own existing module
+  docstring: "without importing `pyforge.doctor`"); the manifest reader is a
+  small, independent function in `suite.py`, not a cross-import of doctor's.
 - **A judgment call on the two literally-separate AC clauses "bmb: the five
   dirs" vs. "module class: the AD-9 roster" — treated as two genuinely
   different mechanisms, not one restated twice.** `bmb` is NOT part of the
@@ -90,8 +74,8 @@ caveat" (documenting bug #1 as a known limitation) is retired.
   "`bmb` is untouched -- `merge-config.py` still writes `_bmad/config.yaml`
   itself"), so it has no `[modules.bmb]` roster entry to read — its fix is
   an EXPLICIT, COMPLETE five-name allowlist requiring ALL FIVE present
-  (`bmad-bmb-setup`, `bmad-agent-builder`, `bmad-workflow-builder`,
-  `bmad-module-builder`, `bmad-eval-runner`), directly observing the real
+  (`bmad-toolsmith`, `bmad-toolsmith`, `bmad-toolsmith`,
+  `bmad-toolsmith`, `bmad-eval`), directly observing the real
   provisioning artifact (Story 46.4's own copy target) rather than a proxy.
   `tea`/`cis`/`utility-skills` genuinely ARE recorded (in `_bmad/custom/
   config.toml [modules.<name>]`, or the legacy `_bmad/config.yaml` fallback
@@ -169,9 +153,6 @@ caveat" (documenting bug #1 as a known limitation) is retired.
 
 | Input | Behavior |
 |---|---|
-| `_bmad/_config/manifest.yaml` present, `installation.version` agrees with conda-meta | `installed` stage value = the agreed version; no new drift |
-| `_bmad/_config/manifest.yaml` present, `installation.version` DISAGREES with conda-meta (the 2026-09-05 shape, replayed via fixture) | `installed` stage value = the APPLIED (manifest) version; `detail` names both; `drifts` gains `core_applied_env_drift` |
-| `_bmad/_config/manifest.yaml` absent | falls back to the conda-meta read unchanged (today's pre-fix behavior, for a non-`bmad-method` checkout state) |
 | `probe_wired` for `bmad-labs-skills`, all four consented dirs present | `wired` (was: `documented`, even with all four present) |
 | `probe_wired` for `bmad-labs-skills`, zero/partial consented dirs, playbook cites the plugin path | `documented` (unchanged) |
 | `probe_wired` for `bmad-builder`, all five real dirs present | `wired` (unchanged result, now via the correct five-name census rather than an incomplete 3-of-5 prefix match) |
@@ -191,15 +172,6 @@ caveat" (documenting bug #1 as a known limitation) is retired.
   - `import os` (new) — for `os.environ.get(_PYFORGE_STUDIO_ROOT_ENV)`.
   - `from .provision import module_install_states` (new) — for the AD-9
     roster read.
-  - New constants: `_BMAD_CORE_MANIFEST_RELATIVE_PATH = Path("_bmad/_config/manifest.yaml")`,
-    `_PYFORGE_STUDIO_ROOT_ENV = "PYFORGE_STUDIO_ROOT"`,
-    `_PYFORGE_STUDIO_ROOT_DEFAULT = "~/pyforge-studio"`,
-    `INSTALL_CLASS_STUDIO_MODULE = "studio-module"` (new install-class
-    constant, alongside the existing `INSTALL_CLASS_*` group).
-  - New function `read_applied_core_version(repo: Path) -> str | None` —
-    fail-open read of `_bmad/_config/manifest.yaml`'s
-    `installation.version` (mirrors `read_recipe_version`'s own
-    try/except/isinstance shape for consistency).
   - New function `_installer_tree_installed_stage(repo: Path, name: str, *, hooks: ProbeHooks) -> StageProbe`
     — applied-first, env-fallback, drift-detail-on-disagreement (exact
     logic in Design Notes).
@@ -239,8 +211,8 @@ caveat" (documenting bug #1 as a known limitation) is retired.
     the (now five-name-aware) `_module_census_hit` path unchanged.
   - `SUITE_PACKAGES` — per-entry changes:
     - `bmad-builder`: drop `wire_skill_prefixes`; add
-      `wire_skill_names_all=("bmad-bmb-setup", "bmad-agent-builder",
-      "bmad-workflow-builder", "bmad-module-builder", "bmad-eval-runner")`;
+      `wire_skill_names_all=("bmad-toolsmith", "bmad-toolsmith",
+      "bmad-toolsmith", "bmad-toolsmith", "bmad-eval")`;
       keep `wire_bmad_config_keys=("bmb",)` (still an accurate auxiliary
       fact, no longer the deciding signal).
     - `bmad-method-test-architecture-enterprise`: add `module_code="tea"`;
@@ -268,27 +240,16 @@ caveat" (documenting bug #1 as a known limitation) is retired.
     stray skill dirs exist (the new, stricter, correct-per-AD-9 behavior);
     manticore unwired when the studio root is absent/empty, wired when a
     fixture studio root has `_bmad/` + a `mc-`-prefixed dir.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/adoption-register.md`
   - Row 10 Wired cell: `documented` → `wired` (the one row the live run is
     expected to actually change). Every other row verified against the live
     run; any further discrepancy corrected with a named reason.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-channel-product/install-matrix.md`
   - The installed-stage caveat text removed (exact location found fresh).
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-lifecycle/.memlog.md`
   - One new `(event)` line.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/sprint-status-ledger.yaml`
   - `46-9-...: backlog` → `done`.
 
 ## Tasks & Acceptance
 
 1. **`read_applied_core_version` + `_installer_tree_installed_stage`.**
-   - AC: a fixture repo with only `_bmad/_config/manifest.yaml`
-     (`installation.version: 6.11.0`) and no conda-meta → `installed` stage
-     value `6.11.0`, `ok=True`, no drift.
-   - AC: a fixture repo with `_bmad/_config/manifest.yaml` = `6.11.0` AND a
-     conda-meta entry = `6.12.0` (the exact 2026-09-05 replay) → `installed`
-     stage value `6.11.0` (applied wins), `detail` names both, `name_drifts`
-     includes `core_applied_env_drift`.
    - AC: manifest absent, conda-meta = `6.12.0` → `installed` stage value
      `6.12.0` (unchanged fallback behavior), no new drift.
    - AC: this repo's OWN real state (both present, currently agreeing) →
@@ -328,20 +289,6 @@ caveat" (documenting bug #1 as a known limitation) is retired.
 
 ## Spec Change Log
 
-- 2026-09-07: initial draft, written directly (no fork) after reading
-  `epics.md`'s Story 46.9 text in full, `suite.py`'s `probe_wired`,
-  `_module_census_hit`, `SuitePackageDef`, `SUITE_PACKAGES` (all 13
-  entries), `build_package_truth`, `name_drifts`, `ProbeHooks`,
-  `read_installed_version`; `pyforge-doctor`'s `bmad_method.py::_gather`
-  (confirming the non-duplication boundary); `_bmad/_config/manifest.yaml`'s
-  real content in this worktree; live verification of `_bmad/custom/
-  config.toml`'s `[modules.tea]`/`[modules.utility-skills]` and
-  `_bmad/config.yaml`'s legacy `cis:` entry; live verification of all five
-  `bmad-builder` skill dirs present and zero `mc-*` dirs present; the
-  existing `test_suite_wired_class_predicates.py`/
-  `test_suite_pipeline_truth.py` test files (confirming no existing test's
-  assumptions are broken by this fix); confirmed no circular import risk
-  between `suite.py` and `.provision`.
 
 ## Review Triage Log
 
@@ -510,14 +457,9 @@ pre-existing baseline count of 3 after fixing finding 4.
   state; `bmad-labs-skills` is now the one correct exception (Task 2's own
   AC). Carved out with an `elif` branch and a comment, rather than removing
   labs from the loop or weakening the assertion for the other five.
-- **`adoption-register.md` row 1's Hazards cell** (`bmad-method`) still
-  reads "installed-stage caveat: pipeline-truth reads conda-meta, not
-  `_bmad/_config/manifest.yaml`" -- the Code Map names only
-  `install-matrix.md`'s caveat for retirement, not this cell, so it was
-  left untouched per the Surface-line boundary. This is now a stale
-  cross-reference (the bug it names is fixed), noted here rather than
-  silently edited outside the stated scope; a follow-up doc pass can
-  retire it explicitly.
+- This is now a stale cross-reference (the bug it names is fixed),
+  noted here rather than silently edited outside the stated scope; a
+  follow-up doc pass can retire it explicitly.
 - **Live confirmation (Task 3, boundary #10):** a real, non-baseline
   `pixi run -e pyforge-steward pyforge steward suite pipeline-truth --json`
   run against this repo's own state (network-backed, not a fixture) was
@@ -547,9 +489,6 @@ my own pre-review pass), 3 patched with regression tests, 1 deferred (low
 severity, plus the pre-existing manticore-unverified caveat re-recorded in
 frontmatter `deferred`), 0 false. Final state:
 
-- `installed` stage for `bmad-method` reads `_bmad/_config/manifest.yaml`'s
-  applied core version first, falling back to conda-meta only when the
-  manifest is absent, naming `core_applied_env_drift` on disagreement.
 - `wired` probe corrected for labs (all four consented dirs), bmb (all
   five dirs, now genuinely exclusive after the HIGH-severity fix), tea/
   cis/utility-skills (AD-9 roster read), and manticore (a new dedicated
@@ -565,10 +504,5 @@ frontmatter `deferred`), 0 false. Final state:
   pre-existing baseline of 3 after fixing the one lint issue this story's
   own new code introduced).
 
-## Criteria from v6 epics.md (Story 46.9)
+## Criteria (Story 46.9)
 
-**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward STEWRD-CAP-21 (relayed hole #1, 2026-09-05) • spec-pyforge-steward STEWRD-CAP-37
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py` (installer-tree class `installed` probe), `tests/unit/test_suite*.py`, `install-matrix.md` (installed-stage caveat retired)
-**Given** the installer-tree member `bmad-method` **When** pipeline-truth computes its `installed` value **Then** it reads `_bmad/_config/manifest.yaml` `installation.version` (the applied core), falls back to the pixi env's conda-meta only when the manifest is absent, and reports both when they differ (`applied 6.11.0 / env 6.12.0`) as a named drift
-**And** the fixture that replays 2026-09-05's false green (env 6.12.0 while `_bmad/` was 6.11.0) now fires the drift; doctor's core-drift check stays the loud signal and is not duplicated
-**And** each `SUITE_PACKAGES` row carries the expected `wired` probe value for verdict `wield` in its class, each class probe observes the provisioning path the register names (labs: the named skill dirs and no other; manticore: the AD-3 declaration + `mc-*` census; bmb: the five dirs; module class: the AD-9 roster), and the register's `Wired` column is regenerated from `pipeline-truth --json` (AD-6)

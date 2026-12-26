@@ -32,7 +32,7 @@ baseline_revision: 5991574f8bfc6c91a10eb39ae4489aca44ab1caa
 
 **Block If:** A change would reopen STEWRD-CAP-29's five (`bmb`, `tea`, `cis`, `utility-skills`, `manticore`) or the WDS skip.
 
-**Never:** `steward provision --module skf`. Implement 31.3 (fresh-clone proof). Put `pyforge.*` under `src/platform/`. Run `scripts/bmad-switch`. Replace Epic 15's channel pipeline / advance command.
+**Never:** `steward provision --module skf`. Implement 31.3 (fresh-clone proof). Put `pyforge.*` under `src/platform/`. Replace Epic 15's channel pipeline / advance command.
 
 ## I/O & Edge-Case Matrix
 
@@ -51,7 +51,6 @@ baseline_revision: 5991574f8bfc6c91a10eb39ae4489aca44ab1caa
 ## Code Map
 
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/suite.py` — `SuitePackageDef.install_class`, `probe_wired` class dispatch, `PackageTruth.install_class`, text/JSON report names class. Keep `--baseline` replay.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-bmad-suite-install-class-wiring/install-class-playbook.md` — STEWRD-CAP-28 predicates (read-only).
 - `src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py` — `_SUPPORTED_MODULES` / `_SKIPPED_MODULES` read-only.
 - `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` — 15.1 baseline still green.
 - `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` — STEWRD-CAP-28: template never wired; non-modules not scored by module-only census.
@@ -105,7 +104,6 @@ Residual: live HTTP stages still the 15.1 deferred probe gap; `--baseline` still
 
 Class tokens match the playbook's rightmost column, not `_SUPPORTED_MODULES`:
 
-- method → `installer-tree` (`_bmad/core` + `bmm`)
 - loop → `runner-home` (`scripts/bmad-loop-worktree` present ⇒ provisionable)
 - skf → `own-installer` (`_bmad/skf` or `skf-*` skills)
 - labs → `plugin-path` (playbook or install-matrix cites `bmad-labs/skills`; never skill-census `wired`)
@@ -119,7 +117,7 @@ Class tokens match the playbook's rightmost column, not `_SUPPORTED_MODULES`:
 **Commands:**
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` — expected: pass (station policy verify command; reconciled 2026-08-30 after policy drifted from this spec's original declaration).
 
-## Criteria from v6 epics.md (Story 31.2)
+## Criteria (Story 31.2)
 
 **Type:** feature • **Effort:** M • **Deps:** S-15.1 • **FR/AD:** spec-pyforge-steward STEWRD-CAP-28
 **Surface:** pipeline-truth report (parent STEWRD-CAP-27)

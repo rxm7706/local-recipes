@@ -108,18 +108,18 @@ baseline_revision: '8f8c22376765aeef9c6ff592ae797c06a59478dc'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `3195f8c292` (2026-08-07, "Merge pull request #287 from rxm7706/marshal/5-5-durability-fleet-status-dimension"). Ledger row `5-5-durability-as-a-reported-fleet-status-dimension: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_status.py`
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `3195f8c292` (2026-08-07, "Merge pull
+request #287 from rxm7706/marshal/5-5-durability-fleet-status-dimension"). Ledger row
+`5-5-durability-as-a-reported-fleet-status-dimension: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 5.5)
+## Criteria (Story 5.5)
 
 As the operator,
 I want unpushed work reported on the owning row in `marshal status`, not only in a separate detector's output,
@@ -138,6 +138,6 @@ So that "is the fleet's work saved?" never again needs a second command.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-68` (FR-62). Restored: `MARSHL-REQ-68` from `archive-v6/epics.md` line 1432 (Story 5.5's `**FR/AD:**` line: `FR-62`).
+The entry covers `MARSHL-REQ-68` (FR-62).

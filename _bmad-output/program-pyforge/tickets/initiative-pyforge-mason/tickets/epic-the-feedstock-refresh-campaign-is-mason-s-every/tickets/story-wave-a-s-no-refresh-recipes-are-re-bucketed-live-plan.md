@@ -11,7 +11,6 @@ declared_low_risk: false
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md
   - docs/dreams/pyforge-mason.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md
@@ -21,7 +20,7 @@ context:
 deferred:
   - id: epic-25-refreshed-mirrors-behind-again
     summary: "55 of the 99 co-maintained feedstocks that Epic 25 stories had already refreshed or re-mirrored (25.2 pilots, 25.5-25.12, 25.13, 25.14, 25.16) are behind their published version again on the 2026-11-01 atlas snapshot (the otel family at 1.45.1/0.66b1 vs 1.45.2/0.66b2, selectolax 0.4.13 vs 1.0.2, django-allauth, tox, sentry-sdk, graphifyy, bmad-method, cachetools, fastmcp and more). Story 25.18 was bounded to Wave A's no-refresh set and did not refresh them; the run record lists every one with its feedstock, local and published version."
-    location: _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas.md:200
+    location: _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/tickets/epic-the-feedstock-refresh-campaign-is-mason-s-every/tickets/story-wave-a-s-no-refresh-recipes-are-re-bucketed-live-plan.md:200
     severity: medium
 ---
 
@@ -104,7 +103,7 @@ Type / Effort / Deps: fix / M / —.
 
 - Bucket a package by its `recipes/<name>/` directory name alone.
 - Refresh a recipe outside Wave A's no-refresh buckets; Story 25.17 owns the build records of Epic 25's built recipes.
-- Hand-write a `cfe-local-build-*` field, or hand-edit any `SPEC.md` or `sprint-status-ledger.yaml`.
+- Hand-write a `cfe-local-build-*` field, or hand-edit any the initiative ticket or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 
@@ -684,7 +683,7 @@ Summary (2026-11-01, landed in one PR with marshal 113.14, mason 25.17 and stewa
 - 2026-11-01 — re-review 2: every fix verified by blob sha, record field and `deferred-work-check`; nits taken: the 55-versus-54 difference named (`dbt`), driver exit codes stated as recorded or not, `skranger` and `timelib` build numbers synced and rebuilt, `prophecy-build-tool`'s `failed` record replaced by a real green build (`b8`).
 - 2026-11-04 — review 3 of that last round (separate agent, read-only): `build.number`, `prophecy-build-tool`'s run list and every record checked against `meta.yaml` and the newest report rows; all hold. One nit taken: `b3` and `b2`'s red builds named beside `b1` and `b5`.
 
-## Criteria from v6 epics.md (Story 25.18)
+## Criteria (Story 25.18)
 
 As the maintainer of the co-maintained mirrors,
 I want the recipes Wave A bucketed as needing no refresh re-derived live from the atlas, by feedstock and by each
@@ -702,7 +701,6 @@ committed, so the names are re-derived live, not replayed.
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md` (`DW-mason-25-14` closed with a cited
 `verified:` line); the CFE retro surface (`.claude/skills/conda-forge-expert/CHANGELOG.md` and its version carriers),
 committed alone as `retro(cfe): …`, shared with Story 25.17 if both land together.
-**Spec:** `planning-artifacts/specs/spec-25-18-wave-a-s-no-refresh-recipes-are-re-bucketed-live-from-the-atlas.md`
 **Given** Wave A (Story 25.2) bucketed each co-maintained package by a `recipes/<name>/` match and the first version line,
 misread the four `lfx-*` bundles as `v1-ahead` that way, and Story 25.14 re-checked only its 22 names, so 168 recipes
 stand unverified (EGM audit MAS-D-C4)
@@ -718,6 +716,5 @@ the `retro(cfe):` commit lands a CFE `CHANGELOG.md` semver entry (shared with St
 **Note 2026-11-05 (EGM audit MAS-D-F2):** landed 2026-11-04 (`c806b74707`); the Parked paragraph above is history.
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by mason Story 52.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MASON-REQ-57` (FR-57). `MASON-REQ-57` is restored from `archive-v6/epics.md` line 3420 (Story 25.18's `FR/AD` line: `spec-pyforge-mason CAP-35 (FR-57)`).

@@ -27,7 +27,6 @@ created: '2026-07-16'
 
 | Finding | Evidence source | Landed as |
 |---|---|---|
-| § 2 execution stack fiction: spec said "BMAD v6.8.0 + BAD module"; adopted reality = bmad-method 6.10.0 (core+bmm, 46 skills) + bmad-loop v0.8.1 + bmad-dev-auto; `bmad-create-prd`/`-architecture` deprecated | `bmad-loop-adoption.md` W1–W4; `library-llms-full.md` | v5.1 § 2.2/2.5/§ 14 rewrite |
 | FR-18 exit-code collision: shipped `inventory-match --policy` uses 0=pass/**2=policy/1=error** — inverted vs pyforge-warden's frozen enum FR-18 targets | `cyclonedx-universe-inventory.md` (reconciliation note); `pyforge-warden.md` (frozen lattice) | v5.1 FR-18 reconciliation obligation + `INVENTORY_MATCH_LEGACY_EXIT` window |
 | `ComplianceReport` is four-axis (hygiene+security+license+currency, per-axis `gating`; D12 re-baseline 2026-07-16) — spec described two axes | `pyforge-warden.md` D12 | v5.1 FR-16/FR-18/F4 update |
 | Phase P misdescribed: BigQuery is the only implemented source (ClickHouse = documented fallback, not code); opt-in `PHASE_P_ENABLED=1`, admin-only | `cfe-shipped-releases.md` Phase-P release notes | v5.1 § 3.3/§ 5.4/B2 |

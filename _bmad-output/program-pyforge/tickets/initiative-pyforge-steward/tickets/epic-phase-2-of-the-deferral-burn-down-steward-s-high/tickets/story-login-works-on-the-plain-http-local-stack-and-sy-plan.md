@@ -88,7 +88,7 @@ Type / Effort / Deps: fix / M / —.
 - Do not make `SESSION_COOKIE_SECURE` / `CSRF_COOKIE_SECURE` plain environment toggles a deployed process can switch off.
 - Do not retry a 4xx other than 429 and the rate-limited 403, and never retry without a bound.
 - Do not add a CLI flag to `sync reconcile` (the per-candidate lines are the fix).
-- Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
+- Do not hand-edit `sprint-status-ledger.yaml` or any initiative ticket.
 
 </intent-contract>
 
@@ -216,7 +216,7 @@ Status: done
 - `DJANGO_INSECURE_LOCAL_COOKIES=True` on a process that is not `COMPONENT_RUNTIME=local` is silently ignored (Secure cookies compose), by design.
 - The Code Map above names the seven call sites loosely ("Jira user lookup"); the list in this Summary is the accurate one.
 
-## Criteria from v6 epics.md (Story 83.2)
+## Criteria (Story 83.2)
 
 As the operator bringing up the local compose stack and running `steward sync reconcile --schedule`,
 I want login and CSRF-protected forms to work over the stack's plain HTTP, and sync to ride out a rate limit and name

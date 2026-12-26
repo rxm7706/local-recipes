@@ -137,7 +137,7 @@ final_revision: 'b43674a83d16fa024d4aa1def3b14d4fe43f0e16'
 - addressed_findings:
   - `[low]` `[patch]` `kedro viz build`'s own `LocalDeployer` never clears its output directory first (confirmed by reading the installed source: only `mkdir(parents=True, exist_ok=True)`, no `rmtree`) — a node/dataset removed from a real DAG change would leave its old file behind in `build/` across repeated LOCAL invocations (moot for CI, which always starts from a fresh checkout, but a real hygiene gap otherwise). Fixed: `viz-build`'s `cmd` now `rm -rf build && kedro viz build`.
   - `[low]` `[patch]` `_strip_anchor`'s floor was asymmetric with `_normalize_timestamp`'s: zero anchor matches would silently "succeed" (0 changed, re-scan trivially finds 0 leftover) rather than raise, exactly the silent-no-op class both fixes are supposed to prevent. Fixed: `_assert_anchor_handled` now raises if `files_changed == 0`, verified via a standalone check that it actually does.
-  - `[low]` `[patch]` `PLACEHOLDER = "<REPO_ROOT>"` misnamed what it actually anchors (the atlas package root, not the repo root — verified: the real value is `<repo_root>/src/shared/packages/pyforge-atlas`). Fixed: renamed to `<PYFORGE_ATLAS_ROOT>`.
+  - `[low]` `[patch]` `PLACEHOLDER = "<REPO_ROOT>"` misnamed what it actually anchors (the atlas package root, not the repo root — verified: the real value is `<repo_root>/src/shared/packages/pyforge-atlas`).
   - `[low]` `[patch]` `repo_root()`'s two-condition marker (`pixi.toml` AND `recipes/`) was more fragile in principle than necessary, given `pyforge-steward`'s own already-proven single-file marker exists in this exact repo. Verified this does NOT currently misfire (walked every ancestor from the script to the true repo root; only the true root satisfies both conditions before it) but simplified anyway for consistency and to remove the theoretical risk. Fixed: now mirrors `deploy.py::repo_root()` exactly, keyed on `pyforge.doctor.sources.fleet_scan`.
   - `[low]` `[patch]` The anchor-strip was scoped only to `build/api/`, based on a one-time manual observation that nothing else leaked — not an enforced guarantee against a future kedro-viz version leaking the same anchor elsewhere (e.g. `build/assets/*.js`). Fixed: widened the scan to the whole `build/` tree; re-verified the fix still produces 53 files changed (unchanged) and a clean re-scan.
 - Also directly resolved rather than deferred: pass 3's "the core cross-checkout claim is still unverified" finding (the only prior evidence was grepping for the ALREADY-KNOWN anchor string plus a same-directory rebuild — structurally similar to what let the pass-2 bug through). Performed a genuine cross-checkout test: copied the atlas package to `/tmp/atlas-realcopy` (confirmed via the pre-normalization leaked path that this was a truly different location, not a symlink resolving back — a symlink attempt first was found unsuitable, since kedro's own path resolution follows symlinks to the real path), built there for real, normalized with the same logic, and diffed against the actual staged output — byte-identical. This is now empirically confirmed, not merely argued from construction.
@@ -151,19 +151,14 @@ covered by passes 1–3). The bmad-loop deterministic gate (`pixi run --frozen -
 kedro-test`) failed post-implementation on 2 tests, both outside this story's Code Map
 (`tests/dashboard/`), per `.bmad-loop/runs/20260809-034342-8683/feedback/12-2-publish-the-real-dag-continuously-1.md`.
 
-Root-caused before reviewing: (1) `test_dashboard_e2e_navigation_and_rendering` failed because AG
-Grid infers a column's `cellDataType` from row 0 alone — the factory-status page's "status" column
-has an ISO build-stamp in row 0 and plain status words elsewhere, so auto-inference misread the
-column as a date and blanked every non-date-parseable status. (2) `test_factory_status_reads_the_
-real_sprint_status` asserted `d1-`/`d2-` sprint-status.yaml keys that PR #322 (2026-08-08, unrelated)
-had already renamed to `5-1-`/`5-2-` fleet-wide. Confirmed both are pre-existing and unrelated to
-this story: `git diff --stat` from `baseline_revision` to the pre-repair `final_revision` touches
-neither `tests/dashboard/` nor `dashboard/app.py`/`factory_status.py`.
+Confirmed both are pre-existing and unrelated to this story: `git diff --stat` from
+`baseline_revision` to the pre-repair `final_revision` touches neither `tests/dashboard/` nor
+`dashboard/app.py`/`factory_status.py`.
 
 Discovered that sibling story 12-1 (`bmad-loop/20260809-034342-8683/12-1-kedro-skills-audit-then-
 adopt`, forked from this story's same `baseline_revision`) independently hit and fixed the identical
-`kedro-test` failure via commit `f0bb93fc0e`, already reviewed there (bmad-review-adversarial-general
-+ bmad-review-edge-case-hunter, triage log in `spec-12-1-kedro-skills-audit-then-adopt.md`). Adopted
+`kedro-test` failure via commit `f0bb93fc0e`, already reviewed there (bmad-review
++ bmad-review, triage log in `spec-12-1-kedro-skills-audit-then-adopt.md`). Adopted
 via `git cherry-pick f0bb93fc0e` rather than re-deriving an equivalent fix, then amended the commit
 message (only) to reference this story instead of 12-1, then re-reviewed the resulting diff fresh
 against this tree (findings below).
@@ -182,11 +177,11 @@ against this tree (findings below).
     of this repair, breaking the "spec is the contract" convention for anyone auditing 12-2 through
     its own spec. Fixed: this Review pass 4 entry + the `## Auto Run Result` update below.
 
-**Deferred** (`deferred-work.md`): the live `sprint-status.yaml`'s `story_meta.depends_on` lists
+**Deferred** (`deferred-work.md`): the live `tickets.toml`'s `story_meta.depends_on` lists
 still reference the retired `d1-`/`d2-` spelling for Epic 5 (3 occurrences) even though PR #322
 renamed the matching `development_status` keys to `5-1-`/`5-2-` — inert today (no shipped code reads
 `depends_on` from this file), same underlying issue already deferred on story 12-1's behalf,
-re-flagged here since 12-2 independently hit the same gate failure and `sprint-status.yaml` sits
+re-flagged here since 12-2 independently hit the same gate failure and `tickets.toml` sits
 outside both stories' Code Maps.
 
 **Rejected** (9 findings — either the same tradeoffs already deliberated and accepted during 12-1's
@@ -253,8 +248,6 @@ original review of this identical diff, refuted by the code, or documentation-on
 - Open `docs/dashboard/kedro-viz/index.html` locally in a browser; confirm it renders the real 7-pipeline / ~70-node Atlas DAG (not the 77-stub-node prototype's shape, which is coincidentally similar in count but a different — MemoryDataset stub — graph)
 
 
-
-
 ## Auto Run Result
 
 Status: `done`
@@ -275,13 +268,13 @@ the result fresh against this tree (Review pass 4).
   misreading the mixed-content "status" column as a date and blanking non-date rows.
 - `src/shared/packages/pyforge-atlas/tests/dashboard/test_dashboard_dryrun.py` — added a fast offline
   regression test for the above; updated `test_factory_status_reads_the_real_sprint_status`'s
-  assertions from the retired `d1-`/`d2-` sprint-status.yaml key spelling to a suffix-match that
+  assertions from the retired `d1-`/`d2-` tickets.toml key spelling to a suffix-match that
   survives the current `5-1-`/`5-2-` convention (PR #322) and any future rename.
 - (commit-message-only amend, no diff change) adapted the cherry-picked commit's message to
   reference this story instead of 12-1.
 
 **Review findings breakdown:** 2 patches applied (both low — commit-message context mismatch, spec
-left undocumented), 1 deferred (low — `sprint-status.yaml` `depends_on` still spells the retired
+left undocumented), 1 deferred (low — `tickets.toml` `depends_on` still spells the retired
 `d1-`/`d2-` keys, inert today, re-flagged from this story's side of the same shared gate), 9 rejected
 (the same tradeoffs already deliberated and accepted during 12-1's original review of this identical
 diff, one refuted by the code, and documentation-only nits — see Review pass 4 for each).
@@ -319,13 +312,13 @@ recommendation is the more significant outstanding item — see that pass's own 
 
 - frontmatter `status` `shipped` → `done` (ledger row `11-2-publish-the-real-dag-continuously-fr-62: done`).
 
-## Criteria from v6 epics.md (Story 11.2)
+## Criteria (Story 11.2)
 
 **Effort:** S • **Deps:** Steward S-2.1 (`deploy dashboard`) • **Status:** done
 **Given** a push touching the pipelines tree **Then** CI builds Kedro-Viz from the **real**
 package, never the stub-mirror, and publishes **through `steward deploy dashboard`** —
 Atlas owns the outcome, Steward owns the mechanism.
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by atlas Story 58.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `ATLAS-REQ-62` (FR-62). Restored on the evidence of `archive-v6/epics.md` line 1473: Story 11.2 heading names FR-62.
+The entry covers `ATLAS-REQ-62` (FR-62).

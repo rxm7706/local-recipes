@@ -17,7 +17,6 @@ surface:
   - 'src/shared/packages/pyforge-atlas/conf/base/catalog.yml'
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/initiative-pyforge-atlas.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/archive-v6/epics.md
   - docs/dreams/pyforge-atlas.md
 warnings: []
 deferred: []
@@ -97,7 +96,7 @@ a request that answers in the end costs nothing. The budget is passed as an argu
 all (no read for longer than its timeout is still bounded by the timeout; a DNS lookup is not) can outlast it; the
 time the rate limiter waits is charged on the release-then-tag path only.
 
-## Criteria from v6 epics.md (Story 50.1)
+## Criteria (Story 50.1)
 
 As the operator who reads the weekly public data build,
 I want a host that fails every request to cost the run minutes, with a line saying why,
@@ -106,7 +105,6 @@ So that the build finishes, the boards publish, and the log names the cause.
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-atlas ATLAS-CAP-64, ATLAS-CAP-65 (realized, no text change); FR-72 ← ATLAS-CAP-64; FR-73 ← ATLAS-CAP-65; AD-13 (no AD moves)
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/rate_limit.py`, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/vcs_sources.py`, `src/shared/packages/pyforge-atlas/conf/base/catalog.yml`, `src/shared/packages/pyforge-atlas/tests/unit/datasets/test_failure_budget.py`
-**Spec:** `planning-artifacts/specs/spec-50-1-a-host-that-keeps-failing-costs-a-run-a-bounded-time.md`
 **Given** the public data build ran into its 240-minute limit on five runs, silent inside `vcs_gitlab_api_raw`'s refresh, because a host that fails every request for a transient cause costs two URLs times four attempts times up to 60 s a project with no limit and no line logged
 **When** a host or registry refresh spends 300 s on requests that failed after their retries, or five such requests fail in a row, or the run passes 1800 s
 **Then** the host is not asked again in that run; what the run got is persisted, the rows it never reached keep their last-good values, the store is marked stale with the reason, and the log names the host, how many were asked and why it stopped; a refusal uses none of the budget, a host that recovers is asked to the end, and each run starts with a fresh budget

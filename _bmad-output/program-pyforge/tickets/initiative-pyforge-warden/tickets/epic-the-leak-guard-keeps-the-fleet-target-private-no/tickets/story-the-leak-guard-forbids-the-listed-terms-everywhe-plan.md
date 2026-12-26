@@ -13,7 +13,6 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-warden-inventories-an-operator-designated-github-plan.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/epic-warden-scans-the-enterprise-fleet-one-verdict-pe/tickets/story-warden-inventories-the-items-of-the-operator-des-plan.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/archive-v6/epics.md
   - docs/dreams/pyforge-warden.md
   - src/platform/tests/test_warden_fleet_inventory.py
   - src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py
@@ -118,7 +117,7 @@ Type / Effort / Deps: fix / S / S-16.5.
 ### Living CAP citations
 
 - `spec-pyforge-warden` WARDEN-CAP-26 (FR-43): Story 16.1's AC9 and Story 16.5's changed-files scan. This story fixes how
-  they guard the target's names. It changes no behaviour WARDEN-CAP-26 names, so no CAP is minted and `SPEC.md` does not
+  they guard the target's names. It changes no behaviour WARDEN-CAP-26 names, so no CAP is minted and the initiative ticket does not
   change. The Spec memlog's 2026-10-11 decisions (the target is never named in a tracked file) govern it, as they do
   16.1 and 16.5.
 - No flag: under `spec-feature-flag-governance` Q1 a `fix` needs no flag, and this one changes only a test and the
@@ -132,9 +131,6 @@ fixture config is written under `tmp_path` and named through `WARDEN_FLEET_TARGE
 test.
 
 - **AC1 — The organisation in a non-warden file passes.**
-  - **Given** tracked files that name `Example-Org` (mixed case) and do not name warden: `docs/dreams/other.md`,
-    `src/platform/tests/test_other.py`, `.claude/memory/project/old-note.md`, a line of `.claude/memory/MEMORY.md`, and
-    a line of `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/archive-v6/specs/spec-x/.memlog.md`.
   - **And** an unchanged tracked file outside every class that names warden on one line and the organisation on
     another.
   - **When** the guard scans, **Then** it reports no path.
@@ -253,7 +249,7 @@ test.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-26 (FR-43), through Story 16.1's AC9 and Story 16.5's
-  changed-files scan. No CAP is minted, and no `SPEC.md` text changes.
+  changed-files scan. No CAP is minted, and no the initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-warden.md` § *Realization log*, the *2026-10-11 (leak guard terms)* entry.
 - Epic: Epic 18 (new), minted with `epic-18` (`backlog`) and `epic-18-retrospective` (`optional`). Epic 16 holds the
   fleet features and closes when Story 16.5 lands; this fix builds on 16.5 and does not reopen it.
@@ -316,9 +312,7 @@ identifiers are used; nothing under `.warden/` was read; no network, no `gh`.
   - `test_leak_guard_live_test_reports_errors_without_values` (`:1408`): a scan raising an error that carries a term
     fails with `RuntimeError during the leak-guard scan` alone. A config with no terms fails with the key and the
     path, never the organisation.
-- N2 fixed: AC2's sample for `_bmad-output/projects/pyforge-warden/**` is now nested and hidden
-  (`.../planning-artifacts/specs/spec-pyforge-warden/.memlog.md`, `:1159`). It replaces the one-level `note.txt`, so
-  each entry keeps exactly one sample and a widened entry still fails.
+- It replaces the one-level `note.txt`, so each entry keeps exactly one sample and a widened entry still fails.
 - N3 fixed: `test_leak_guard_reads_the_configured_target` (`:1066`) lists a term padded with spaces and a tab, and
   asserts the stripped value.
 - N4 fixed:
@@ -385,7 +379,7 @@ are used; nothing under `.warden/` was read; no network, no `gh`.
   `FleetTargetConfigError` message (key and path, no value), or for any other error its type alone. The frames that
   held the organisation and the terms have returned before the test fails.
 - F7 fixed: `_refuse_missing_leak_guard_terms` is annotated `NoReturn` (`fleet_inventory.py:141`).
-- F8 deferred: `DW-warden-18-1` in `planning-artifacts/deferred-work-ledger.md`.
+- F8 deferred: `DW-warden-18-1` in `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/deferred-work-ledger.md`.
 
 Mutations. Each was applied in place, the named tests run, and the files restored. Because this pass is uncommitted,
 each restore was proved three ways: byte-identical to the pre-mutation copy, HEAD unmoved, and `git diff HEAD`
@@ -457,7 +451,7 @@ Status: done
 
 **Residual risks:** AC8 live guard against operator config remains for orchestrator before merge. Whole-tree scan cost unchanged order-of-magnitude per spec.
 
-## Criteria from v6 epics.md (Story 18.1)
+## Criteria (Story 18.1)
 
 As the operator whose public repository must never say which organisation warden inventories, or which of its
 repositories and projects,
@@ -468,13 +462,12 @@ So that the guard can scan the whole tree without failing on my own earlier, pub
 **Type:** fix • **Effort:** S • **Deps:** S-16.5 • **FR/AD:** `spec-pyforge-warden` WARDEN-CAP-26 (FR-43; Story 16.1 AC9, Story 16.5's changed-files scan) • Dream 2026-10-11 (leak guard terms) • operator ruling 2026-10-11 "Drop org from terms (Recommended)"
 **Flag:** none (a fix, spec-feature-flag-governance Q1)
 **Surface:** `src/platform/tests/test_warden_fleet_inventory.py` (`_LEAK_SCAN_ROOTS`, `_leak_guard_terms()`, `_tracked_files()`, `_leak_hits()` and the `test_leak_guard_*` tests; about :107-:123 and :798-:970 at the Story 16.5 branch tip `b4e89a7930`), `src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py` (`load_leak_guard_terms`, about :136-:153)
-**Spec:** `planning-artifacts/specs/spec-18-1-the-leak-guard-forbids-the-listed-terms-everywhere-and-the-organisation-s-name-in-warden-s-files.md`
 **Given** Story 16.5's guard, which forbids the organisation's name and every `leak_guard_terms` entry in the tracked files under fixed roots and in every file the branch changes, and an organisation whose name appears in 31 operator-authored tracked files that predate warden
 **When** the leak guard runs with a configuration present
 **Then** each `leak_guard_terms` entry is forbidden in every tracked file and in every file the branch changes; the organisation's name is forbidden only in warden's own files (the declared warden-owned paths, a team-memory entry that names warden, and a line that names warden in the memory index, in another Spec's memlog or in another changed file); a failure prints paths only
 **And** a fixture organisation named in a non-warden file passes while the same name in a warden file fails; an empty `leak_guard_terms` is refused unless `allow_empty_leak_guard_terms = true`; re-adding the organisation to the global terms, or dropping the warden-scoped check, turns a test red (mutations, reverted); `pixi run --frozen -e pyforge-warden pyforge-warden-test` and `platform-ci-local -- --test` are green, the orchestrator's live run against the real configuration passes, and the `spec-pyforge-unifying-strategy` memlog reconciles both files before one scoped stamp
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-CAP-26` and `WARDEN-REQ-43` (FR-43). Restored on the evidence of `archive-v6/epics.md` line 1191, the archived Story's `**FR/AD:**` field: `spec-pyforge-warden` CAP-26 (FR-43; ...).
+The entry covers `WARDEN-CAP-26` and `WARDEN-REQ-43` (FR-43).

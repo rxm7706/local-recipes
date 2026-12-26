@@ -2,7 +2,7 @@
 #
 # The MIDDLE layer of AD-16's fixed precedence: Marshal defaults -> THIS FILE ->
 # invocation flags, last wins. Found by convention at
-# `planning-artifacts/marshal-policy.toml`; `marshal config --project-policy PATH`
+# `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/marshal-policy.toml`; `marshal config --project-policy PATH`
 # still overrides the lookup.
 #
 # WHY THIS FILE IS TRACKED WHILE THE RENDERED ONE IS NOT. Story 1.10 correctly made
@@ -53,7 +53,6 @@ verify_commands = [
 [epic_surfaces]
 "1" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -63,7 +62,6 @@ verify_commands = [
 ]
 "2" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -73,7 +71,6 @@ verify_commands = [
 ]
 "3" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -83,7 +80,6 @@ verify_commands = [
 ]
 "4" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -93,7 +89,6 @@ verify_commands = [
 ]
 "5" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -103,7 +98,6 @@ verify_commands = [
 ]
 "6" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -113,7 +107,6 @@ verify_commands = [
 ]
 "7" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -123,7 +116,6 @@ verify_commands = [
 ]
 "8" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -133,7 +125,6 @@ verify_commands = [
 ]
 "9" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -143,7 +134,6 @@ verify_commands = [
 ]
 "10" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -153,7 +143,6 @@ verify_commands = [
 ]
 "11" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -163,7 +152,6 @@ verify_commands = [
 ]
 "12" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -183,7 +171,6 @@ verify_commands = [
 # per the epic body -- not a wildcard.
 "13" = [
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "recipes/**",
   ".agents/skills/conda-forge-expert/**",
@@ -199,7 +186,6 @@ verify_commands = [
 
 "14" = [  # bmad-eval-quality __win variant (spec-bmad-suite-lifecycle mason relay), added 2026-09-06
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -208,10 +194,8 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "recipes/**",
   ".agents/skills/conda-forge-expert/**",
-  "archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-channel-product/**",
   # Every story writes its own status here at completion, so an epic that omits
   # it re-fires MRS-GATE-012 on its own bookkeeping (steward 43.6, 2026-09-03).
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
 ]
 
 "25" = [  # The feedstock refresh campaign is Mason's (spec-pyforge-mason CAP-35), added 2026-10-09 with Story 25.3.
@@ -231,7 +215,6 @@ verify_commands = [
   # - Every story: the station ledger and every Spec memlog a surface reconcile names (spec-fleet-stewardship governs
   #   recipes/**; spec-packaging-factory and spec-conda-forge-expert-rebuild govern the CFE surface).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -241,7 +224,6 @@ verify_commands = [
   "recipes/**",
   ".agents/skills/conda-forge-expert/**",
   ".agents/scripts/conda-forge-expert/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -259,7 +241,6 @@ verify_commands = [
   # CFE surface), and the station ledger each story writes its own status to. Story 26.2 (2026-10-22) writes inside
   # the same surface: the stub module, a vendored schema under tests/fixtures/, and the regression test.
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -275,17 +256,15 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
 ]
 
 "27" = [  # Phase 4+5 of the deferral burn-down: mason's open medium and low deferrals (fix stories, no CAP), added 2026-10-03.
   # The station default, restated because a declared entry replaces it outright, plus what the two stories touch:
   # 27.1 the CFE-rebuild guard and its test, the installer-owned skf scripts and their tests, tests/packaging (a review),
   # and django-mason's portal (DW-16-3-1, only if red); 27.2 the CFE surface (one retro(cfe) commit), the failure-catalog
-  # check and its test, marshal's sync baseline (re-stamped after the CFE bump), epics.md's SM-4 record; both the
+  # check and its test, marshal's sync baseline (re-stamped after the CFE bump), tickets.toml's SM-4 record; both the
   # deferred-work rows they close, the station ledger, and every Spec memlog a surface reconcile names.
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -293,8 +272,6 @@ verify_commands = [
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md",
   "src/shared/packages/django-mason/**",
   "scripts/cfe_rebuild_guard_check.py",
   "scripts/failure_catalog_check.py",
@@ -320,7 +297,6 @@ verify_commands = [
   # guard script and its test (repo tooling, not the CFE surface, so no retro(cfe) commit), the station ledger, and
   # every Spec memlog a surface reconcile names (no Spec's surface lists either file at mint).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
@@ -329,7 +305,6 @@ verify_commands = [
   "scripts/.spec-surface-baseline.json",
   "scripts/cfe_rebuild_guard_check.py",
   "tests/scripts/test_cfe_rebuild_guard_check.py",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
@@ -345,10 +320,8 @@ verify_commands = [
   # retro(cfe) commit, and every Spec memlog a surface reconcile names (spec-fleet-stewardship governs recipes/**,
   # spec-packaging-factory the CFE surface).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "recipes/pwntools/**",
   "recipes/pwndbg/**",
   "recipes/niche-elf/**",
@@ -366,10 +339,8 @@ verify_commands = [
 "30" = [  # Recipes that import playwright depend on playwright-python (fix under spec-pyforge-mason CAP-18 and CAP-23), added 2026-10-12
   # The station's planning and package paths, plus the 15 recipes Story 30.1 corrects and its retro(cfe) commits.
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "recipes/botright/**",
   "recipes/cuga/**",
   "recipes/dataframe_image/**",
@@ -400,10 +371,8 @@ verify_commands = [
   # test and the CFE version carriers) and every Spec memlog a surface reconcile names (spec-packaging-factory and
   # spec-conda-forge-expert-rebuild govern the CFE surface; spec-pyforge-marshal co-governs the test).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   ".agents/skills/conda-forge-expert/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -420,10 +389,8 @@ verify_commands = [
   # docs, and the CFE version carriers) and every Spec memlog a surface reconcile names (spec-packaging-factory and
   # spec-conda-forge-expert-rebuild govern the CFE surface).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   ".agents/skills/conda-forge-expert/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
@@ -441,16 +408,13 @@ verify_commands = [
   # pixi.toml, README and one new unit test; 37.4 the retro, the deferred-work ledger, Story 5.4's first spec, the
   # memlog's surface reconcile and the Dream's closing line. No CFE file, recipes/** or pixi.lock.
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/brief-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-*/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-*/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/implementation-readiness-report-*.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/retros/**",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "docs/dreams/pyforge-mason.md",
 ]
 
@@ -459,18 +423,14 @@ verify_commands = [
   # package pyproject.toml, tests/conftest.py, a meta-test and the live_tree marks; 38.3 one meta-test. No root
   # pixi.toml, workflow or CFE file (steward's requests).
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
 ]
 
 "39" = [  # Mason's cutover seam: the native factory-island build is a capability (spec-pyforge-mason CAP-36), added 2026-11-10
   # The station's planning and package paths: 39.1 changes resolve.py and its factory-island unit test; 39.2 is minted
   # blocked and builds nothing in this change.
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
 ]
 "40" = [  # The conda-forge-expert scripts read the pixi configuration pixi reads (spec-pyforge-mason CAP-1), added 2026-11-18.
   ".agents/scripts/conda-forge-expert/**",
@@ -479,8 +439,6 @@ verify_commands = [
   "docs/reference/pixi-config-jfrog.example.toml",
 ]
 "41" = [  # The pypi-test rehearsal asks the index it uploads to (spec-pyforge-mason CAP-3, CAP-5), added 2026-11-25
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py",
   "src/shared/packages/pyforge-mason/src/pyforge/mason/package.py",
@@ -494,8 +452,6 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/architecture-pyforge-mason-2026-07-25/architecture-pyforge-mason-2026-07-25.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/deferred-work-ledger.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   "scripts/.spec-surface-baseline.json",
   "src/platform/tests/test_station_cli.py",
   "src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py",
@@ -505,14 +461,12 @@ verify_commands = [
 
 "19" = [  # Mason has its own skills, and conda-forge-expert is one of them (spec-pyforge-mason CAP-29), added 2026-09-28
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   ".gitignore",
   "pixi.toml",
   "pixi.lock",
   "environment.yaml",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   # 19.1: the SKF station skill, its export records, the persona, the AGENTS.md SKF block (skf-export-skill only)
   ".agents/skills/pyforge-mason/**",
   ".agents/skills/.export-manifest.json",
@@ -547,11 +501,9 @@ verify_commands = [
 
 "20" = [  # No station or environment caps pixi (spec-pyforge-mason CAP-30), added 2026-09-28
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "pixi.lock",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   # 20.1: the pixi-pin detector, its registry and its test
   "scripts/pixi_version_registry.py",
   "scripts/pixi_version_check.py",
@@ -569,10 +521,8 @@ verify_commands = [
 
 "21" = [  # Mason packages the intake toolchain (spec-pyforge-mason CAP-31), added 2026-09-28
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   # 21.1-21.5: one new recipe each; 21.5 also moves its sibling pptxgenjs-plus to the version the JSX package pins
   "recipes/git-pkgs/**",
   "recipes/forge/**",
@@ -595,10 +545,8 @@ verify_commands = [
 
 "22" = [  # Twelve recipes lose conda-recipe-manager's leaked sentinel key; CFE's validation refuses the next one (spec-pyforge-mason CAP-32), added 2026-09-28 (night)
   "src/shared/packages/pyforge-mason/**",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/specs/**",
   "_bmad-output/projects/pyforge-mason/implementation-artifacts/**",
   "scripts/.spec-surface-baseline.json",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/sprint-status-ledger.yaml",
   # 22.1: the twelve recipe.yaml files (meta.yaml stays untouched beside each)
   "recipes/semgrep/recipe.yaml",
   "recipes/boost/recipe.yaml",
@@ -614,12 +562,11 @@ verify_commands = [
   "recipes/shodan/recipe.yaml",
   # 2026-10-09 landing (operator ruling: 22.1 lands for eleven, 22.3 split out): the files the gates needed beside the
   # recipe.yaml repairs (StringZilla's stale CBC removed per G94, lerc's feedstock build scripts added for its build, bld.bat under the v1 name build.bat),
-  # and the 22.3 chain (Dream entry, epics.md, PRD/spine currency re-stamps, regenerated test-architecture).
+  # and the 22.3 chain (Dream entry, tickets.toml, PRD/spine currency re-stamps, regenerated test-architecture).
   "recipes/StringZilla/conda_build_config.yaml",
   "recipes/lerc/build.sh",
   "recipes/lerc/build.bat",
   "docs/dreams/pyforge-mason.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/archive-v6/epics.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/marshal-policy.toml",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/test-architecture.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/prd-pyforge-mason-2026-07-25/prd-pyforge-mason-2026-07-25.md",

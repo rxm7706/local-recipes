@@ -116,18 +116,18 @@ The MCP path mirrors `pyforge-herald`'s proven `mcp_transport.py` pattern (Story
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `095a5087c5` (2026-08-07, "Merge pull request #290 from rxm7706/doctor/2-1-atlas-gather-filter-staleness-axis"). Ledger row `2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback-fr-5-ad-6: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/archive-v6/sprint-status-ledger.yaml`, `pixi.lock`, `pixi.toml`, `src/shared/packages/pyforge-doctor/pyproject.toml`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/cli_bridge.py`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/atlas.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_atlas_sole_mcp_import.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_cli_bridge_sole_subprocess.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_cli_bridge.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_atlas.py`
-**Residual risks:** none recorded — no run record survived to carry them.
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `095a5087c5` (2026-08-07, "Merge pull
+request #290 from rxm7706/doctor/2-1-atlas-gather-filter-staleness-axis"). Ledger row
+`2-1-atlas-gather-filter-staleness-axis-mcp-first-with-cli-fallback-fr-5-ad-6: done`. **Verification:** the station's
+`verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
 **Follow-up review recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 2.1)
+## Criteria (Story 2.1)
 
 As an **operator or an MCP-capable agent (Marshal)**,
 I want `doctor monitor --fleet --watch staleness` to query cf_atlas's `staleness_report` signal via whichever access path is available,
@@ -141,6 +141,6 @@ So that the same command works identically whether I'm a human at a terminal or 
 
 **Given** the repo, **When** a meta-test runs, **Then** it asserts `doctor.cli_bridge` is the only module in `pyforge-doctor` containing a `subprocess` call (AD-5's sole-subprocess-site guard, mirroring Story 1.2's AD-1 guard).
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-REQ-5` (FR-5). Restored `DOCTOR-REQ-5` on `archive-v6/epics.md` line 277: Story 2.1's heading names `FR-5`.
+The entry covers `DOCTOR-REQ-5` (FR-5).

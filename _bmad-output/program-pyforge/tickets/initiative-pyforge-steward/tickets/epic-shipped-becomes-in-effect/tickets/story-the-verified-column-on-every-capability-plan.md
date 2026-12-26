@@ -43,7 +43,7 @@ live tests and source.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| All nineteen CAPs | SPEC.md § Capabilities before edit | Each STEWRD-CAP-1..19 block gains exactly one `**verified:**` line after `**success:**` | N/A |
+| All nineteen CAPs | the initiative ticket § Capabilities before edit | Each STEWRD-CAP-1..19 block gains exactly one `**verified:**` line after `**success:**` | N/A |
 | Partial CAPs | Currency review §1.4 six gaps | Verified line names the unexercised clause with file:line | N/A |
 | Fully verified CAPs | Eleven CAPs per Residual | Verified line names live exercise with file:line; fixture-only if any sub-clause untested | N/A |
 
@@ -89,7 +89,7 @@ live tests and source.
 - `pixi run -e local-recipes chain-completeness-check` — expected: exit 0
 
 **Manual checks (if no CLI):**
-- Each CAP block in SPEC.md § Capabilities has `**verified:**` immediately after its `**success:**` paragraph and before the next CAP or section break.
+- Each CAP block in the initiative ticket § Capabilities has `**verified:**` immediately after its `**success:**` paragraph and before the next CAP or section break.
 
 ## Review Triage Log
 
@@ -102,7 +102,7 @@ live tests and source.
   - `[low]` `[reject]` Code Map omitted STEWRD-CAP-16 — added persona meta-test path
   - `[low]` `[reject]` STEWRD-CAP-9 self-reference `:310-314 above` — replaced with descriptive CRC documentary note
   - `[false]` `[reject]` Verification-gap layer reported no gaps — accepted
-  - `[false]` `[reject]` Intent-alignment: adding story spec file is expected bmad-build-auto scaffolding
+  - `[false]` `[reject]` Intent-alignment: adding story spec file is expected bmad-agent-dev scaffolding
   - `[medium]` `[defer]` Eleven/six grading not encoded as machine-readable tokens — prose column matches currency review; Story 49.2 owns parsing
   - `[low]` `[defer]` CAP lines note sub-clause gaps on otherwise-verified CAPs — honest per-story-49.1 contract
 
@@ -128,7 +128,7 @@ Verification:
 
 Residual risks: verified lines are prose, not a structured schema — Story 49.2 (`capability-effect-check`) may need tolerant parsing; six partial CAPs (4, 7, 11, 12, 14, 17) remain for Epic 49 effect stories.
 
-## Criteria from v6 epics.md (Story 49.1)
+## Criteria (Story 49.1)
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** Spec Constraints (2026-09-09) • review § 1.4
 **Surface:** `../../../initiative-pyforge-steward.md` § Capabilities (STEWRD-CAP-1..19)

@@ -10,7 +10,7 @@ context: []
 warnings: ['oversized']
 ---
 
-<!-- RECOVERED 2026-07-25 from Claude Code session transcript fb0d0487-80ac-47c7-9584-793ce42525fa.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an epics.md regeneration. -->
+<!-- RECOVERED 2026-07-25 from Claude Code session transcript fb0d0487-80ac-47c7-9584-793ce42525fa.jsonl (~/.claude/projects); this is the ORIGINAL spec incl. its dev/review narrative, not an tickets.toml regeneration. -->
 
 <intent-contract>
 
@@ -113,7 +113,7 @@ warnings: ['oversized']
 - frontmatter `status` `draft` → `done` (ledger row `4-1-cyclonedx-sbom-emission: done`).
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.1)
+## Criteria (Story 4.1)
 
 As a **CI pipeline / SBOM consumer**,
 I want an honest CycloneDX SBOM of the resolved inventory,
@@ -129,8 +129,8 @@ So that I can feed downstream supply-chain tooling.
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-27` (FR-27). The text above names them in their v6 form (`FRn`); the v7 trace reads these ids.
+Added 2026-12-18 by warden Story 39.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `WARDEN-REQ-27` (FR-27).
 
-Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-7`. Restored: `WARDEN-CAP-7` by operator ruling 2026-12-18 (dq), 'Accept, CAP-10 to Epic 5 (Recommended)', on the proposal's evidence: this entry covers `WARDEN-REQ-27`, whose line's arrow names `WARDEN-CAP-7`, and `archive-v6/epics.md` line 100 (`### FR Coverage Map`) gives those FRs to Epic 4.
+Also added 2026-12-18 by warden Story 39.2: the entry covers `WARDEN-CAP-7`.

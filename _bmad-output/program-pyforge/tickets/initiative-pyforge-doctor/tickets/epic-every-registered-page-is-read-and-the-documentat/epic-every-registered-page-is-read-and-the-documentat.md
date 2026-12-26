@@ -41,5 +41,4 @@ Minted 2026-11-17 from the station Dream's entry of the same date, *the full doc
 
 ## Notes
 
-- Converted from v6 `## Epic 59` (ledger key `epic-59`: done).
 - Decision: 2026-12-20: Story 59.9 (DOCTOR-CAP-113, DOCTOR-REQ-42) joins this epic, the epic of the documentation-currency checks, as a fix-forward Story of a done epic (operator ruling 2026-10-04); the epic reads in-progress until Story 59.9 reads done, and its CAP-84 line is restated from the initiative's own text so the linter, which skipped it while done, passes it.

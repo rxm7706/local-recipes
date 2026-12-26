@@ -13,7 +13,6 @@ context:
   - .claude/memory/MEMORY.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/initiative-pyforge-scribe.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/archive-v6/epics.md
   - docs/dreams/pyforge-scribe.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md
@@ -105,7 +104,7 @@ Implementation: the two AGENTS.md bullets; the block's pointer, pitfall and prov
 
 - 2026-10-26: the independent reviews of 2026-10-26 (planning tables: FAIL then PASS on the amendments; detector diff: FAIL then PASS on round 2), every finding applied in the chain PR; no blocker open at promotion.
 
-## Criteria from v6 epics.md (Story 27.1)
+## Criteria (Story 27.1)
 
 As every harness that reads AGENTS.md before writing or reviewing a PRD requirement,
 I want the requirement-arrow rule and the multi-station-PR shape stated once in AGENTS.md as pointers, the incident behind them in the notes file, and the ruling in team memory,
@@ -114,13 +113,12 @@ So that an agent on any harness traces arrows instead of counting them, and the 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-scribe SCRIBE-CAP-27 (one AGENTS.md, pointers elsewhere) and SCRIBE-CAP-29 (the duplicate-section collapse); spec-one-chain-per-station CHNSTN-CAP-5 (amended 2026-10-26); CHAIN-STANDARD § 12
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `AGENTS.md` outside the `bmad:context` block (Pre-PR checklist item 6: the requirement-arrow bullet; item 7: the multi-station-PR bullet — both verbatim from the 2026-10-25 audit's proposed text); inside the block, through `bmad-project-context` (record): the CHAIN-STANDARD pointer on the Governance line under *Where things are*, the shared-Postgres preflight pitfall under *Known pitfalls*, the provenance line re-verified against `92fa3edbbd`; `docs/reference/agent-instruction-notes.md` § *Moved from AGENTS.md* (the FR-arrow incident behind items 6 and 7); `.claude/memory/` (two `scribe capture` entries: feedback 'trace, never count', project 'the 2026-10-26 ruling'; `MEMORY.md` index)
-**Spec:** `planning-artifacts/specs/spec-27-1-the-instruction-surface-carries-the-requirement-arrow-rule.md`
 **Given** at `92fa3edbbd` AGENTS.md's Pre-PR checklist items 6 and 7 say nothing about arrows or multi-station PRs, the `bmad:context` block's Governance line does not name CHAIN-STANDARD, no pitfall records the shared scribe Postgres that failed #2319's parallel preflight, and team memory holds neither the rule nor the ruling
 **When** the operator asks on 2026-10-26 that the rule be encoded so agents stay aligned
 **Then** items 6 and 7 carry the two bullets, the block carries the pointer and the pitfall with its provenance line at 2026-10-26 / `92fa3edbbd`, the notes file carries the incident, and `.claude/memory/` carries the two captures with `MEMORY.md` lines
 **And** the scribe parity meta-test (`test_instruction_surface_parity.py`) and `governance-currency` stay green; no section is duplicated into a per-tool file; `pyforge-scribe-test` passes
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-18 by scribe Story 45.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `SCRIBE-CAP-29`. Restored on the evidence of `archive-v6/epics.md` line 1050, the archived Story's `**FR/AD:**` field: spec-pyforge-scribe CAP-27 (one AGENTS.md, pointers elsewhere) and CAP-29 (the duplicate-section collapse); spec-one-chain-per-station CAP-5 (amended 2026-10-26); CHAIN-STANDARD § 12.
+The entry covers `SCRIBE-CAP-29`.

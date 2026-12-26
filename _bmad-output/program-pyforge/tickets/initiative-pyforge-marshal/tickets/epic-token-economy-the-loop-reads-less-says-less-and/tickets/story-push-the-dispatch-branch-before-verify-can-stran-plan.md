@@ -10,7 +10,6 @@ followup_review_recommended: false
 difficulty: small
 baseline_revision: 20e88e8b0fd1ccd2cc38101691ac72aeb8df71cc
 context:
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/specs/spec-marshal-drain-self-resolution/SPEC.md
   - docs/dreams/marshal-dependency-aware-dispatch.md
 warnings: []
 deferred: []
@@ -37,7 +36,7 @@ a reachable ref.
 
 ## Boundaries & Constraints
 
-**Never:** Force-push `main`. Skip verify. `scripts/bmad-switch`.
+**Never:** Force-push `main`.
 
 Ledger key: `28-21-push-the-dispatch-branch-before-verify-can-strand-it`.
 
@@ -55,7 +54,7 @@ Ledger key: `28-21-push-the-dispatch-branch-before-verify-can-strand-it`.
 
 ## Review Triage Log
 
-### 2026-09-01 — Review pass (bmad-build-auto)
+### 2026-09-01 — Review pass (bmad-agent-dev)
 - intent_gap: 0
 - bad_spec: 0
 - patch: 0
@@ -83,7 +82,7 @@ Status: done
 
 **Residual risks:** Push failure is WARN-only; work remains local until a later successful push or land. Story 28.23 will surface unpushed refs in ATTENTION.
 
-## Criteria from v6 epics.md (Story 28.21)
+## Criteria (Story 28.21)
 
 As a marshal operator,
 I want `origin/dispatch/<slug>/<story>` to exist as soon as the session has a commitable result,
@@ -94,6 +93,6 @@ So that a verify refuse cannot leave finished work only in a local worktree.
 **And** "next steps: open a PR" in a session log is not an acceptable substitute
 **Status:** done
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-CAP-138`. Restored: `MARSHL-CAP-138` from `archive-v6/epics.md` line 4762 (Story 28.21's `**FR/AD:**` line: `spec-marshal-drain-self-resolution CAP-4`).
+The entry covers `MARSHL-CAP-138`.

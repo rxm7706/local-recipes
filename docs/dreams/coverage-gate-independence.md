@@ -31,11 +31,7 @@ Measured 2026-09-14, not remembered:
   `coverage_thresholds.toml` even ships the override shape as a comment
   (`# [stations.scribe] / unit = 80.0`). No Doctor verdict is involved. That is the object Charter
   §6 names: *"the Marshal may not weaken, re-threshold or disable a check that judges the Marshal."*
-- **The obvious remedy does not work.** `pyforge-core` and `pyforge-testing-kit` — the two natural
-  new homes — are **both governed by `pyforge-marshal`'s planning tree**
-  (`.../pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/`,
-  `.../spec-pyforge-testing-charter/`). Relocating there moves the violation one package over
-  rather than ending it.
+- Relocating there moves the violation one package over rather than ending it.
 - **`pyforge.marshal.coverage_gate` is named in an AD-3/AD-4 import-linter contract**
   (`tests/meta/test_ad3_ad4_import_linter.py:75`), so the move changes a declared layering contract,
   not just an import path.
@@ -126,19 +122,17 @@ Measured 2026-09-14, not remembered:
 - **2026-09-14 (later the same day)** — **Ruled and `specified`.** The operator answered all five
   questions with one decision: the narrow Charter §5 amendment (`owner: guild` widens to "a gate
   that judges all eight Smiths"; the test is structural — no Smith *can* be accountable, not merely
-  none is). This Dream is re-owned from doctor to `guild`, `guild_dreams` in `guild-roster.json`
-  enumerates it, and the Spec moves from `pyforge-doctor/planning-artifacts/specs/` to
-  `docs/governance/spec-coverage-gate-independence/` at `ready`. Doctor remains the Smith for the
-  **mechanism** (§5's outcome/mechanism rule): its stories move `coverage_gate.py` and
-  `coverage_thresholds.toml` under the governance Spec's surface, amend the AD-3/AD-4 contract
-  deliberately, and add the CAP-3 import-linter rule — recorded in doctor's `epics.md`, not
-  executed here, per "Spec → Story before code". The two rejected shapes are recorded in the
-  questions above so they are not re-proposed: a `pyforge-gates` package (a Smith-less ninth
-  package is `owner: crew` again) and the data-only split (protects one of §6's three verbs).
-  The archived `pyforge-testing-charter` Dream is untouched — test *architecture* is marshal's
-  build work; only the fleet-wide *gate* changes hands. In the same pass the force-ratio
-  non-goal was ruled separately (`DW-VOCAB-2026-09-14-16`): `ledger-regression` is now a scoped
-  blocking step in `detectors.yml`, so the judge's verdict on Marshal has force.
+  none is). Doctor remains the Smith for the **mechanism** (§5's outcome/mechanism rule): its
+  stories move `coverage_gate.py` and `coverage_thresholds.toml` under the governance Spec's
+  surface, amend the AD-3/AD-4 contract deliberately, and add the CAP-3 import-linter rule —
+  recorded in doctor's `tickets.toml`, not executed here, per "Spec → Story before code". The two
+  rejected shapes are recorded in the questions above so they are not re-proposed: a
+  `pyforge-gates` package (a Smith-less ninth package is `owner: crew` again) and the data-only
+  split (protects one of §6's three verbs). The archived `pyforge-testing-charter` Dream is
+  untouched — test *architecture* is marshal's build work; only the fleet-wide *gate* changes
+  hands. In the same pass the force-ratio non-goal was ruled separately (`DW-VOCAB-2026-09-14-16`):
+  `ledger-regression` is now a scoped blocking step in `detectors.yml`, so the judge's verdict on
+  Marshal has force.
 - **2026-09-14** — Seeded. A read-only investigation into whether marshal self-grades **cleared** the
   suspected surface (the verdict lattice) and found this instead. Operator ruled Charter §6 broad the
   same day, making it a named violation rather than an open question; the remedy was deliberately not

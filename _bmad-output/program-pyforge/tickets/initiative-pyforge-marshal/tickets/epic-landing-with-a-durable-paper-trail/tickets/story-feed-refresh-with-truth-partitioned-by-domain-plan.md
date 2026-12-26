@@ -68,7 +68,7 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
 - [x] `deferred-work.md` — log any scope narrowed during implementation.
 
 **Acceptance Criteria:**
-*(Story 4.5's ACs from `epics.md`, preserved as the contract of record.)*
+*(Story 4.5's ACs from `tickets.toml`, preserved as the contract of record.)*
 - Given a landed wave, when feed refresh runs, then git is the sole authority for repository facts (merged/not, tree revision, branch existence, commit subject) and the journal is the sole authority for process facts (transitions, verdicts, escalations, consumption) (AD-33)
 - And no derived artifact sources a repository fact from the journal or a process fact from git; each derived field declares its canonical domain
 - And a journal claim about a repository fact is stored as `claimed_*` and is only ever an input to a reconciliation finding, never a rendered value
@@ -148,18 +148,18 @@ baseline_revision: '7ce11b7fb508867eeb30876e6368e029d577a181'
 
 ## Auto Run Result
 
-**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no run record survived in this tracked spec.
-**Summary:** landed on `main` as `565bd99fbe` (2026-08-06, "Merge pull request #278 from rxm7706/marshal/4-5-feed-refresh-truth-partitioned-by-domain"). Ledger row `4-5-feed-refresh-with-truth-partitioned-by-domain: done`.
-**Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only — see the landing commit(s) above.
-**Files changed:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/archive-v6/sprint-status-ledger.yaml`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/config.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/verdict.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_cli.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_findings.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` (+1 more)
-**Residual risks:** none recorded — no run record survived to carry them.
-**Follow-up review recommendation:** false
+**Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
+run record survived in this tracked spec. **Summary:** landed on `main` as `565bd99fbe` (2026-08-06, "Merge pull
+request #278 from rxm7706/marshal/4-5-feed-refresh-truth-partitioned-by-domain"). Ledger row
+`4-5-feed-refresh-with-truth-partitioned-by-domain: done`. **Verification:** the station's `verify_commands` ran in
+the landing session; the durable record here is git only — see the landing commit(s) above. **Follow-up review
+recommendation:** false
 
 ## Status reconcile 2026-09-20
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.5)
+## Criteria (Story 4.5)
 
 As the operator,
 I want derived status surfaces refreshed from the right authority,
@@ -179,6 +179,6 @@ So that deploy does not write something status immediately flags as wrong.
 **And** discrepancies are **reported, never silently resolved**
 **And** regenerating a derived artifact when nothing changed is a **provable no-op** (AD-12)
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by marshal Story 140.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `MARSHL-REQ-57` (FR-33). Restored: `MARSHL-REQ-57` from `archive-v6/epics.md` line 1104 (Story 4.5's `**FR/AD:**` line: `FR-33`).
+The entry covers `MARSHL-REQ-57` (FR-33).

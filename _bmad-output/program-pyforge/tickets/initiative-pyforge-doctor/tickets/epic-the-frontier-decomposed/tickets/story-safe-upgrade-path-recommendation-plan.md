@@ -13,7 +13,7 @@ context: [
   '{project-root}/_bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-3-2-rank-the-actionable-partition.md',
 ]
 warnings: [
-  'The architecture spine (AD-10) names this field `next_safe_version`; the epics.md Story 4.4 AC text (identical wording repeated in the task brief that drove this implementation pass) names it `safe_upgrade_target`. This story follows epics.md''s literal AC wording as the more specific, story-level authority -- see Design Notes for the full reasoning and the deviation record.',
+  'The architecture spine (AD-10) names this field `next_safe_version`; the tickets.toml Story 4.4 AC text (identical wording repeated in the task brief that drove this implementation pass) names it `safe_upgrade_target`. This story follows tickets.toml''s literal AC wording as the more specific, story-level authority -- see Design Notes for the full reasoning and the deviation record.',
   'No current Source producer''s evidence carries an `upstream_version`/`pypi_current_version` field (same gap `_classify_blast_radius`, Story 3.2, already documented) -- this resolves to `(None, ...)` for every Finding gathered by today''s live axes. Directly testable with synthetic evidence; not a bug.',
 ]
 ---
@@ -65,7 +65,7 @@ warnings: [
 
 ## Design Notes
 
-**The field-name deviation (the one genuinely non-obvious call in this story):** the architecture spine's AD-10 text (written 2026-08-02, before Stories 4.1-4.4 were fleshed out into full ACs) says the field is `next_safe_version`. The subsequently-authored epics.md Story 4.4 AC text -- the more specific, story-level decomposition, and the exact wording repeated verbatim in the task brief driving this implementation pass -- says `safe_upgrade_target`. These two authoritative-looking sources disagree on a bare naming choice (the SEMANTICS are identical in both). Resolved by following epics.md/the task brief (`safe_upgrade_target`) as the more specific and more recently-authored authority for a story-level implementation detail, treating AD-10's `next_safe_version` as an early placeholder name superseded by the story's own AC text -- the architecture spine itself explicitly defers "exact member naming" to "epics/stories" for its OTHER Epic 4 additions (AD-9's Source member name, AD-8's exact CLI surface), so treating AD-10's field name the same way is consistent with the spine's own stated deferral pattern, not an unreviewed departure from it. Flagged explicitly in this spec's `warnings` for visibility.
+**The field-name deviation (the one genuinely non-obvious call in this story):** the architecture spine's AD-10 text (written 2026-08-02, before Stories 4.1-4.4 were fleshed out into full ACs) says the field is `next_safe_version`. The subsequently-authored tickets.toml Story 4.4 AC text -- the more specific, story-level decomposition, and the exact wording repeated verbatim in the task brief driving this implementation pass -- says `safe_upgrade_target`. These two authoritative-looking sources disagree on a bare naming choice (the SEMANTICS are identical in both). Resolved by following tickets.toml/the task brief (`safe_upgrade_target`) as the more specific and more recently-authored authority for a story-level implementation detail, treating AD-10's `next_safe_version` as an early placeholder name superseded by the story's own AC text -- the architecture spine itself explicitly defers "exact member naming" to "epics/stories" for its OTHER Epic 4 additions (AD-9's Source member name, AD-8's exact CLI surface), so treating AD-10's field name the same way is consistent with the spine's own stated deferral pattern, not an unreviewed departure from it. Flagged explicitly in this spec's `warnings` for visibility.
 
 **Why `recommend_safe_upgrade` reuses `_classify_blast_radius` rather than a second heuristic:** Story 3.2 already built and tested a patch/minor/major/unknown/current classifier over the exact same evidence shape this story needs. AC2's "spans multiple major-version jumps" scenario maps directly onto `_classify_blast_radius`'s own `"major"` label -- reusing it keeps ONE version-comparison heuristic in the module instead of two subtly-different ones that could drift apart.
 
@@ -85,7 +85,6 @@ warnings: [
 - bad_spec: 0
 - patch: 0
 - defer: 0
-- reject: 1 (the AD-10/epics.md field-name conflict -- resolved per Design Notes above, not deferred, but recorded here since it is a genuine documentation inconsistency the next architecture-doc sync pass should reconcile: either AD-10 should be updated to `safe_upgrade_target`, or a note added cross-referencing the story-level override)
 
 Checked specifically for: exception handling (`recommend_safe_upgrade` has zero exception surface -- pure `dict.get`/string comparisons over already-validated `Finding.evidence`, delegates version parsing entirely to the already-reviewed `_classify_blast_radius`/`_leading_numeric_release`, which themselves return `None`/`"unknown"` rather than raising on unparseable input); silent drops (N/A -- this function has no collection to iterate, it's a per-Finding computation); docstring-vs-behavior drift (re-read the docstring's own three-condition "confidently known" list against the code -- matches: concrete target present, no breaking_change signal, blast_label in {patch, minor}); AD-4 purity (confirmed via `git diff prescribe.py` -- zero new import lines; `test_prescribe_pure_function.py`'s sanctioned-set assertion passes unchanged, proving no accidental import crept in); backward compatibility (confirmed every pre-Epic-4 `Prescription(...)` construction site in the existing test suite -- `test_prescribe_partition.py`/`test_prescribe_rank.py`/`test_prescribe_root_cause.py` never construct `Prescription` directly, only `test_models.py` and `__main__.py` do, both updated).
 
@@ -106,7 +105,7 @@ Checked specifically for: exception handling (`recommend_safe_upgrade` has zero 
 
 - `## Auto Run Result` reconstructed from git (none survived).
 
-## Criteria from v6 epics.md (Story 4.4)
+## Criteria (Story 4.4)
 
 As an **operator**,
 I want a Prescription to name a specific next-safe-version target when one is confidently known,
@@ -124,6 +123,6 @@ So that "update to X.Y.Z" replaces "here's a ranked problem" as the last mile of
 
 ---
 
-## Covers (v7 ids)
+## Covers
 
-Added 2026-12-19 by doctor Story 84.2 (spec-pyforge-steward:STEWRD-CAP-200): the entry covers `DOCTOR-CAP-8` and `DOCTOR-REQ-13` (FR-13). Restored `DOCTOR-CAP-8` through the PRD arrow `FR-13 ← DOCTOR-CAP-8` and the coverage map row of `archive-v6/epics.md` line 147 (`FR-13` -> this Epic); `DOCTOR-REQ-13` on `archive-v6/epics.md` line 435: Story 4.4's heading names `FR-13`.
+The entry covers `DOCTOR-CAP-8` and `DOCTOR-REQ-13` (FR-13).

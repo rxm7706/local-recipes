@@ -9,10 +9,10 @@ stepsCompleted:
 documentsIncluded:
   prd: planning-artifacts/prd.md
   architecture: planning-artifacts/architecture.md
-  epics: planning-artifacts/epics.md
+  epics: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml
   ux: null (N/A by design — non-interactive CI CLI)
 assessmentScope: full go/no-go (PRD + architecture + epics; re-run of the 2026-07-11 PRD-only pass)
-priorReport: planning-artifacts/implementation-readiness-report-2026-07-11.md (preserved)
+priorReport: _bmad-output/program-pyforge/tickets/initiative-pyforge-warden/implementation-readiness-report-2026-07-11/implementation-readiness-report-2026-07-11.md (preserved)
 date: 2026-07-12
 type: implementation-readiness
 title: "Implementation Readiness Assessment Report"
@@ -28,9 +28,7 @@ created: '2026-07-12'
 
 | Type | Status | File |
 |---|---|---|
-| **PRD** | ✅ present (whole, no duplicates) | `planning-artifacts/prd.md` (92.5 KB, 2026-07-12 — post-architecture + Phase-0-review reconciliation callouts) |
-| **Architecture** | ✅ present (whole, no duplicates) | `planning-artifacts/architecture.md` (36.4 KB, 2026-07-12 — status: complete; 7→4 exit projection) |
-| **Epics & Stories** | ✅ present (whole, no duplicates) | `planning-artifacts/epics.md` (39.8 KB, 2026-07-12 — 5 vertical-slice epics / 20 stories, post-Tier-1 corrections) |
+| **Epics & Stories** | ✅ present (whole, no duplicates) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/tickets/tickets.toml` (39.8 KB, 2026-07-12 — 5 vertical-slice epics / 20 stories, post-Tier-1 corrections) |
 | UX Design | ⏭ N/A by design (non-interactive CI CLI; confirmed by the 2026-07-11 report) | — |
 
 **Supplementary context:** the prior PRD-only report (`implementation-readiness-report-2026-07-11.md`, preserved) and the Tier-1-reconciled intake spec (`docs/specs/pyforge-warden.md`, 2026-07-12) are used as cross-artifact alignment references. Phase-0 deep-review context: gist `326be5f25e702e0fcce343046c70a6b2`; Tier-1 fixes landed as `33010ac0af`.
@@ -92,7 +90,7 @@ created: '2026-07-12'
 
 ## Epic Coverage Validation
 
-*Method: mechanical per-story FR-tag extraction from `epics.md` (regex over the 20 story bodies — not the file-wide inventory sections, which mask story-level gaps).*
+*Method: mechanical per-story FR-tag extraction from `tickets.toml` (regex over the 20 story bodies — not the file-wide inventory sections, which mask story-level gaps).*
 
 ### Coverage Matrix (FR → owning story, by explicit AC tag)
 
@@ -202,7 +200,7 @@ Dependencies are strictly backward: E1 → E2 → E3/E4 → E5. **No epic requir
 
 ### Remediation Guidance
 
-All findings are **AC-text additions to `epics.md`** (+ one architecture module-tree line for the lockfile extractor) — roughly 10 surgical edits, no restructuring. Majors 1–3 should land **before their owning stories are implemented** (Major 2 before Story 1.1a — i.e., first); minors can ride along in the same edit pass.
+All findings are **AC-text additions to `tickets.toml`** (+ one architecture module-tree line for the lockfile extractor) — roughly 10 surgical edits, no restructuring. Majors 1–3 should land **before their owning stories are implemented** (Major 2 before Story 1.1a — i.e., first); minors can ride along in the same edit pass.
 
 ## Summary and Recommendations
 
@@ -220,8 +218,8 @@ All findings are **AC-text additions to `epics.md`** (+ one architecture module-
 
 ### Recommended Next Steps
 
-1. **One surgical `epics.md` edit pass (~10 edits)** landing the 3 majors + 6 minors (FR3/FR28 tags, 1.1b discovery-stub note, run_constraints, 4.1 SBOM conventions, 5.2 dogfood/adversarial-corpus/hardware, 1.2 DEP005 + 2.2a pixi tables) + one architecture module-tree line. Commit as the Tier-2/4 completion of the Phase-0 review.
-2. **Begin implementation at Story 1.1a** (`bmad-quick-dev`), following the recorded wedge-first build order.
+1. **One surgical `tickets.toml` edit pass (~10 edits)** landing the 3 majors + 6 minors (FR3/FR28 tags, 1.1b discovery-stub note, run_constraints, 4.1 SBOM conventions, 5.2 dogfood/adversarial-corpus/hardware, 1.2 DEP005 + 2.2a pixi tables) + one architecture module-tree line. Commit as the Tier-2/4 completion of the Phase-0 review.
+2. **Begin implementation at Story 1.1a** (`bmad-agent-dev`), following the recorded wedge-first build order.
 3. At the E1→E2 boundary, re-verify majors 2–3 landed before starting 2.1/2.2a.
 
 ### Final Note
@@ -229,4 +227,4 @@ All findings are **AC-text additions to `epics.md`** (+ one architecture module-
 This assessment identified **11 issues across 3 categories** (3 major AC-gaps, 6 minor AC/tag concerns, 2 traceability tag defects — zero critical, zero structural). The prior PRD-only report's 7 forward-looking items are all discharged or superseded: the 3 architecture-blocking gaps were resolved (Gaps A/B/C), FR30's stability owner was assigned (the ConfigLoader), and all 3 epic-decomposition flags were heeded (vertical slices, seams-first, per-story cross-cutting gates). The plan is cleared for implementation; address Major 1 before the first story rather than before the first commit.
 
 ---
-**Assessor:** `bmad-check-implementation-readiness` (full go/no-go scope: PRD + architecture + epics; UX N/A) · **Date:** 2026-07-12 · **Verdict:** READY — implementation may begin at Story 1.1a once its freeze-scope ACs are completed (Major 1).
+**Assessor:** `bmad-agent-po` (full go/no-go scope: PRD + architecture + epics; UX N/A) · **Date:** 2026-07-12 · **Verdict:** READY — implementation may begin at Story 1.1a once its freeze-scope ACs are completed (Major 1).

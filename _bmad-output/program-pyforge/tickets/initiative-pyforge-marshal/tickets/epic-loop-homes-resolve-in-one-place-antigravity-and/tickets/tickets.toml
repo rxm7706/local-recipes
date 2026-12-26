@@ -1,4 +1,4 @@
-# One [[entry]] per `### Story 136.M` of the archived v6 epics.md, in the order written.
+# One [[entry]] per Story of this epic, in the order written.
 
 [[entry]]
 id = 1
@@ -23,7 +23,7 @@ after = ["136.1", "136.7", "136.4"]
 hitl = false
 risk = "low"
 v6_key = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
-notes = ["needs: scribe:43.3", "needs: steward:158.2", "needs: doctor:78.3", "v6 Deps names 158.2, which is no story of this station"]
+notes = ["needs: scribe:43.3", "needs: steward:158.2", "needs: doctor:78.3"]
 
 [[entry]]
 id = 3
@@ -36,7 +36,7 @@ after = ["136.2"]
 hitl = false
 risk = "low"
 v6_key = "136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified"
-notes = ["needs: scribe:43.3", "needs: steward:158.3", "v6 Deps names 158.3, which is no story of this station"]
+notes = ["needs: scribe:43.3", "needs: steward:158.3"]
 
 [[entry]]
 id = 4
@@ -73,7 +73,7 @@ after = ["136.2"]
 hitl = false
 risk = "low"
 v6_key = "136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli"
-notes = ["needs: steward:158.5", "needs: steward:158.5", "v6 Deps names 158.5, which is no story of this station"]
+notes = ["needs: steward:158.5", "needs: steward:158.5"]
 
 [[entry]]
 id = 7
