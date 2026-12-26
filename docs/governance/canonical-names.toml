@@ -77,6 +77,10 @@ records = [
     "*-evidence.md",
     "*epics-regenerable-factory.md",
     "*/test-architecture.md",
+    "*capabilities-pyforge-*.md",
+    "*test-design*",
+    "*design-thinking-*",
+    "*/specs/*-draft.txt",
 ]
 
 # A dated record inside a state document: from a heading that starts with `heading` to the next heading of its
@@ -85,6 +89,11 @@ records = [
 glob = "*"
 heading = "## Currency reconciliation"
 reason = "a dated log of a stage's re-stamps, kept inside a PRD, an architecture document or a brief"
+
+[[check.record_section]]
+glob = "*"
+heading = "## Fold provenance"
+reason = "a dated note of which documents a fold brought together"
 
 [[check.record_section]]
 path = ".agents/skills/conda-forge-expert/SKILL.md"
