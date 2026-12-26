@@ -112,7 +112,7 @@ The whole chain of a station is rebased to one current state across all four BMA
 
 ## CHNSTN-CAP-4
 
-Retired 2026-12-26: never built. `memlog.py` has `init`, `append` and `set`, and each initiative holds one memlog.
+Retired 2026-12-26: never built. `memlog.py` has `init`, `append` and `set`, and each initiative holds one memlog. Success: not measured: the shard set was never built, so no tree can show a re-derive that reads less than the whole log with the entry count preserved across the shard.
 
 ## CHNSTN-CAP-5
 
@@ -148,4 +148,4 @@ Any agent keeps one chain per station by three verbs: **lock** (Dream-append-fir
 
 ## CHNSTN-CAP-11
 
-Retired 2026-12-26: the folds are complete and no archive is kept. CHAIN-STANDARD § 11 is the rule: the tree holds the present, and git holds the past.
+Retired 2026-12-26: the folds are complete and no archive is kept. CHAIN-STANDARD § 11 is the rule: the tree holds the present, and git holds the past. Success: not measured since 2026-12-26: the archive home and the doctor check of each archived Dream's paragraphs are gone. What stands of it: CHAIN-STANDARD § 7 item 4 requires the verbatim fold, no Dream in `docs/dreams/` reads `status: archived`, and `docs/intake/` holds only its README.
