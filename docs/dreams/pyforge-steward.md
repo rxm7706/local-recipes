@@ -12886,7 +12886,7 @@ So:
 - **The word `pyforge` alone is taken on PyPI.** The lead session of the first product found on 2026-12-25 that `pyforge` on PyPI is another author's package.
 - **Each product's Dream cites this entry** for the rule, and records its own name.
 
-Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
+Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; where a product's packages are published, which stays open until its first release.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 

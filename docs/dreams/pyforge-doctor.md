@@ -1324,7 +1324,7 @@ Dream's direct precedent for "new read-only Source, same Finding shape").
 
 ### The Dream
 
-The fleet's ledgers say 737 of 775 stories are `done`, and the fleet is not switched on.
+The fleet's ledgers say that nearly every story is `done`, and the fleet is not switched on.
 The 2026-09-09 readiness pass found **eighteen** capabilities of one identical shape: a
 `done` epic, merged code, a green suite — and a named success criterion that has never
 been exercised in the running estate. `risk-tiered-review-depth` is `shipped` with zero
@@ -3440,7 +3440,7 @@ One readiness pass, 2026-09-09, found **six** documents where it does not — an
 them is exotic:
 
 - `docs/dreams/pyforge-scribe.md` reads `status: realized` while its own body says
-  "3 of 9 stories complete overall" (`:69`); its Spec repeats the same stale figure.
+  that a third of its stories are complete (`:69`); its Spec repeats the same stale figure.
 - `docs/dreams/pyforge-herald.md` and `spec-pyforge-herald` both describe a mid-build
   station under `realized`/`shipped`.
 - `docs/governance/spec-pyforge-charter/SPEC.md` declares `open_questions: []` (`:16`)
@@ -3479,7 +3479,7 @@ silent across the rest of the tier. A signal that cannot demonstrate both is not
 
 - One more ambient row in the doctor report and the fleet-picture ATTENTION block,
   beside `dream-vocab` and `spec-status-missing`: *"`pyforge-scribe.md` reads `realized`
-  but its body says 3 of 9 stories complete (`:69`)."*
+  but its body says that a third of its stories are complete (`:69`)."*
 - The finding names the **line** it read, never a verdict on the document. A reader
   disagrees with the check by fixing the prose or the status — never by arguing with a
   score.

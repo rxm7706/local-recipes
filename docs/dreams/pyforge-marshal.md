@@ -11127,7 +11127,7 @@ But rendering is not acting. `resolve_wire_wrap` is imported in exactly one
 place, `adapters/harness_bmadbuild.py`. Layers 3 and 4 are epic-context
 compile, which is bmad-agent-dev's step 01. So the honest matrix is:
 
-| Layer | Instrument | `factory spin` | `factory dispatch` / build-auto |
+| Layer | Instrument | a bmad-loop run | `factory dispatch` |
 |---|---|---|---|
 | output | caveman | yes | yes |
 | structure-graph | codegraph | yes | yes |
@@ -11137,7 +11137,7 @@ compile, which is bmad-agent-dev's step 01. So the honest matrix is:
 
 Wire compression now acts on both engines when the configured bmad-loop adapter
 has a marshal harness ``[wrapper]`` and headroom resolves (Story 33.3). Layers 3
-and 4 remain build-auto-only (epic-context compile is bmad-agent-dev step 01).
+and 4 remain dispatch-only (epic-context compile is bmad-agent-dev step 01).
 Cost-sensitive derived/planning work still belongs on ``factory dispatch``; wire
 is no longer spin-exclusive.
 
