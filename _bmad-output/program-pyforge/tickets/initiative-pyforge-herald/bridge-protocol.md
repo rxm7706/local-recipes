@@ -1,8 +1,8 @@
 # Bridge protocol — the proven loop the herald CLI wraps
 
-> The loop below no longer runs: the repository is the only source of every deck (HERALD-CAP-1, HERALD-CAP-30), and an
+> The loop below does not run: the repository is the only source of every deck (HERALD-CAP-1, HERALD-CAP-30), and an
 > edit made on a published Claude Artifact reaches it by the refresh run's hand merge (HERALD-CAP-66). The verbs,
-> `transport/` and `bridge.py` leave the tree with herald Story 67.3. This file is kept as the record of the retired
+> `transport/` and `bridge.py` are not in the tree. This file is the record of that
 > loop; the Standing note below is the 2026-11-12 check of it.
 
 Companion to the initiative ticket (SPEC-design-code-bridge). This is the HOW-evidence: the exact

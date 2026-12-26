@@ -3,9 +3,9 @@
 Companion to the initiative ticket (HERALD-CAP-15, HERALD-CAP-18). One file per deck, tracked in git, re-derived on demand.
 The poster is authored *from* this file; the advisory check reads the poster *against* it.
 
-> **Standing:** amended 2026-11-28 (spec-pyforge-herald HERALD-CAP-15 as amended and HERALD-CAP-66 as minted that day; Epic 67).
-> Each ledger gains the structural rows HERALD-CAP-66's currency check judges, the `dream_log_<date>` rows are dropped, and
-> a date row is shown only marked, under the poster's "as of" stamp, and never moves a verdict.
+> **Standing:** each ledger carries the structural rows HERALD-CAP-66's currency check judges and no `dream_log_<date>` row, and
+> a date row is shown only marked, under the poster's "as of" stamp, and never moves a verdict (spec-pyforge-herald
+> HERALD-CAP-15, HERALD-CAP-66).
 
 ## Shape
 
@@ -52,7 +52,7 @@ not guessed.
 
 A **structural** row names something a reader acts on: the roster, a station's verbs or duties, the capabilities by
 marker, a command, flag or path. HERALD-CAP-66's currency check (`scripts/deck_currency.py`, the `deck-currency` task) moves its
-verdict only when a structural row, or a citation it backs, no longer matches the tree. A **volatile** row is a count
+verdict only when a structural row, or a citation it backs, differs from the tree. A **volatile** row is a count
 that moves with every merge (stories, epics, tests, lines): it is re-derived and reported, and never changes the
 verdict.
 
@@ -63,9 +63,9 @@ verdict.
 one pixi task, no CFE three-place rule since it is not a conda-forge-expert script).
 
 **Surface walk (`spec-deck-family-lockstep` CAP-2, Story 21.3 — not this spec's own HERALD-CAP-2).**
-`--check` and `--refresh` no longer read the poster alone —
-both walk every **marked surface** of the deck: the poster (always, whether marked or not, exactly
-as before), plus `project/<Persona> - Infographic.dc.html` (the head, which retires with herald Story 67.7, HERALD-CAP-20 as amended 2026-11-28), `project/<Persona> -
+`--check` and `--refresh`
+both walk every **marked surface** of the deck: the poster (always, whether marked or not),
+plus `project/<Persona> -
 Infographic Deck.dc.html`, `project/<Persona> - Executive Summary.dc.html`, and the three
 Standard-export-set marp sources (`src/marp/<slug>-{deck,executive-summary,infographic}-<date>.md`
 — the newest dated file per kind, never a `-narration-` sibling). A surface enters the walk only

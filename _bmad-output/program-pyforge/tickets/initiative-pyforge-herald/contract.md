@@ -8,7 +8,7 @@ exit codes. A second root that rebuilds herald from its Spec reproduces this sur
 This file is written by hand from the code; nothing generates it. The meta-test
 `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py` derives each surface from the code and fails
 in both directions: on a surface the code has and this file does not list, and on a row this file lists and the code
-no longer has. A change to any surface edits the code and this file in the same change.
+does not have. A change to any surface edits the code and this file in the same change.
 
 Reading the tables: the first column of each row names one item, in backticks, and the test reads that column. In
 the CLI verb table, `<name>` is a required positional argument, `[name]` an optional one, `<name>...` one or more, and
