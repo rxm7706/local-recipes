@@ -105,7 +105,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("MARSHL-CAP-19", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
     ("MARSHL-CAP-20", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
     ("MARSHL-CAP-39", "project-context.md", "the eight per-station rulebooks this capability refreshed, since retired"),
-    ("MARSHL-CAP-40", "removals.txt", "bmad-method's own removals list, an upstream file"),
     ("MARSHL-CAP-41", "project-context.md", "the per-station rulebooks this capability retired"),
     ("MARSHL-CAP-42", "llms-full.txt", "bmad-method's discontinued upstream documentation file"),
     ("MARSHL-CAP-42", "llms.txt", "bmad-method's discontinued upstream documentation file"),
@@ -150,10 +149,8 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
         "codex.toml",
         "the Codex dispatch profile marshal Story 136.3 creates, blocked until codex installs",
     ),
-    ("MARSHL-CAP-60", "tickets.toml", "the ticket tree's table file, one for each container"),
     ("MARSHL-CAP-298", "tickets.toml", "the ticket tree's table file, one for each container"),
     ("MARSHL-CAP-307", "tickets.toml", "the ticket tree's table file, one for each container"),
-    ("MARSHL-CAP-309", ".bmad-loop/policy.toml", "a loop home's rendered bmad-loop policy, gitignored"),
     ("MARSHL-CAP-311", "*.user.toml", "BMAD's personal config files, gitignored by design"),
     (
         "MARSHL-CAP-74",
