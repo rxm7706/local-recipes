@@ -147,7 +147,7 @@ Type / Effort / Deps: fix / M / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-21** (← `spec-agent-tool-surface` CAP-1, FR-153, one governed surface) and **MARSHL-CAP-22**
   (← `spec-agent-tool-surface` CAP-2, FR-154, the surface survives a clone): marshal's tools are reachable through the
   registered server. The PRD's § 16.7 headings still carry the pre-fold arrows `← MARSHL-CAP-111` / `← MARSHL-CAP-112`; the Spec's
-  own ids are cited here. This story mints no CAP and changes no the initiative ticket text.
+  own ids are cited here. This story mints no CAP and changes no initiative ticket text.
 - **AD-43:** the tool surface is policy-declared and home-rendered, and the user-scoped registry is never read or
   written; the probe reads only the home's rendered `.mcp.json`. **AD-4:** the decision is pure in `core/`; the
   process lives in an adapter. **AD-34:** the new port is classified non-egress, and the stderr tail is redacted.
@@ -238,7 +238,7 @@ Type / Effort / Deps: fix / M / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-1 (FR-5), MARSHL-CAP-21 (FR-153) and MARSHL-CAP-22 (FR-154). No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (marshal's own MCP server has never
   started) entry.
 - Epic: Epic 103 (new), minted with this story, because Epics 6 and 18 are done. `epic-103` and

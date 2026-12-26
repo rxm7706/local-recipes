@@ -241,7 +241,7 @@ covers = ["MARSHL-CAP-79", "MARSHL-CAP-87", "MARSHL-CAP-180", "MARSHL-CAP-182", 
 id = 34
 slug = "epic-launch-environment-integrity-no-silent-success-f"
 title = "Launch-environment integrity — no silent-success failure and no orphaned worktree"
-description = "Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`"
+description = "Goal: every finding from `docs/dreams/marshal-launch-environment-integrity.md`'s 2026-09-10 recovery session that is NOT already closed by that Dream's four environment-integrity fixes (`fix/marshal-harness-preference-4-stations`, `fix/marshal-tmux-dependency`, `feat/marshal-sprint-status-sync-and-drift-detection`, and the in-progress `spec-sprint-status-promotion-regression-guard` fix) or by [`marshal-parallel-dispatch-fanout.md`](../../../../docs/dreams/marshal-parallel-dispatch-fanout.md)'s own 2026-09-10 addendum (`factory loop`'s missing station-in-flight guard)."
 covers = []
 
 [[epic]]

@@ -168,7 +168,7 @@ command needs (`upstream_cli.add_upstream_subparser(subparsers)`, mirroring
   `gap`/`workaround` prose is drawn from the PRD's own surrounding
   sections (§6 Wrap-vs-fork decision table, §7.1 FR-2, §7.2 FR-12, §7.7
   FR-51, §7.14 Q-6) and this codebase's own real, already-shipped
-  mechanisms (`core/supervise.py`, `cli/spin.py`'s model-tier composition,
+  mechanisms (`core/supervise.py`, `cli/loop_run.py`'s model-tier composition,
   `cli/init.py`'s marker/symlink convergence, `adapters/harness_
   bmadloop.py`'s single wrap seam, `cli/init.py`'s multiplexer preflight
   check) -- not fabricated.

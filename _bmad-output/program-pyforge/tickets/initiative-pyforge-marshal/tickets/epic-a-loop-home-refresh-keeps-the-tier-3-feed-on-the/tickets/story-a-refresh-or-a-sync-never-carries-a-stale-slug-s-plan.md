@@ -42,8 +42,11 @@ numbers are at `48445a6b8d`.
   10-25-2026 04:22`, the date `_sync_status_step` passes (`:177`). They held 550 such keys: marshal 213, steward 122,
   doctor 83, mason 36, herald 33, warden 30, atlas 27, scribe 6 (548 at `backlog`, 2 at `done`). Replaying `generate`
   on the cleaned herald feed re-adds 34. The 14 steward duplicates found on 2026-09-25 had the same shape.
-- PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics back to `in-progress`
-  (reverted; nothing committed).
+- **What a duplicate does.** `marshal factory loop` and `bmad-loop` read the feed for actionable stories, so a
+  `backlog` duplicate of a `done` story is work to them. `scripts/promote_sprint_status.py::main` (`:341`) promotes
+  every feed key the twin lacks: MARSHL-CAP-265's repair (`repair_feed`, `:278`) adds twin keys the feed lacks but never drops
+  a feed key the twin lacks. PR #2319's post-merge sync copied all of them into six tracked ledgers and rolled 179 epics
+  back to `in-progress` (reverted; nothing committed).
 - **A second wart in the same output.** `_print_repaired_keys` (`:323`) prints a `done` key the feed lacks twice: it
   sits in both `lost` (`regressions` reports it `<absent>`) and `missing`.
 
@@ -96,7 +99,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-132** (← `spec-loop-home-fleet-refresh` CAP-1, FR-133) and **MARSHL-CAP-134** (← CAP-3,
   FR-135): the fleet refresh and its checked steps; `sync_status` stays a checked step reporting `done | skipped |
   failed` (AD-21).
-- This story mints no CAP and changes no the initiative ticket text.
+- This story mints no CAP and changes no initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry; the operator's direction of 2026-10-25.
 
@@ -177,7 +180,7 @@ Type / Effort / Deps: fix / S / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-265, MARSHL-CAP-132 (FR-133) and MARSHL-CAP-134 (FR-135); AD-21. No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry.
 - Epic: Epic 107 (new), minted with this story, because Epics 15 and 54 are done. `epic-107` and

@@ -102,7 +102,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-steward` STEWRD-CAP-87** (telemetry, absorbed from `spec-platform-fifteen-factors`; Story 16.3 built the
   platform's structlog configuration). The leak makes later tests log outside that configuration, so tests of it pass
   or fail by test order. This story restores and guards it. It changes no behaviour STEWRD-CAP-87 names, so it needs no new
-  CAP and no the initiative ticket change. The two files it changes are on `spec-pyforge-unifying-strategy`'s surface.
+  CAP and no initiative ticket change. The two files it changes are on `spec-pyforge-unifying-strategy`'s surface.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only test harness
   code.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-11 (structlog configuration leak). The

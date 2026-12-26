@@ -96,7 +96,7 @@ Type / Effort / Deps: fix / S / none.
   commit contains only promotion paths"), which this fix keeps. The finalize that failed is Story 28.24
   (`spec-marshal-drain-self-resolution` CAP-7). The idle checkpoint is Story 34.2, the landing heal is Story 59.1
   (`spec-pyforge-marshal` MARSHL-CAP-269), and the rename and staged-deletion handling is Story 83.16. This story fixes the
-  realization of shipped behaviour, so it needs no new CAP and no the initiative ticket change.
+  realization of shipped behaviour, so it needs no new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the bug reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (ignored-directory commit). Operator

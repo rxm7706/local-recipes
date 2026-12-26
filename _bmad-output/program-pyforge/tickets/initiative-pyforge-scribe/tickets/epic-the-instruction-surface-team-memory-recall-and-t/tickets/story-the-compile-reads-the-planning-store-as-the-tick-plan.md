@@ -100,7 +100,7 @@ Ledger key: `44-1-the-compile-reads-the-planning-store-as-the-ticket-tree`. Type
 
 **Never:**
 - Never change `pyforge-core` or `pyforge-testing-kit`; never hand-write a `tickets.toml`, an initiative, epic, story or plan file in a test.
-- Never run a compile that writes a tracked file or the shared Postgres cluster; never edit a the initiative ticket, a memlog, a ledger or a Dream.
+- Never run a compile that writes a tracked file or the shared Postgres cluster; never edit an initiative ticket, a memlog, a ledger or a Dream.
 - Never touch `catalog.py`, `recall.py` (Story 44.2) or another lane's file.
 
 ## Acceptance Criteria

@@ -64,7 +64,7 @@ Root for all paths: `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recip
 - **S6 Memlog fidelity, 15 Spec folders.** Every one has a memlog, frontmatter, exactly one `updated:`, and memlog ≥ SPEC.
   - SPEC behind its memlog: herald 4, marshal 1, scribe 1, steward 8, cutover 4, regenerate-not-fold 1 (all `event`); capability-ledger 2 (one decision, one change).
   - `spec-pyforge-core` and `spec-pyforge-testing-charter` SPECs have no `updated:`; core has 29 events after its SPEC's last commit.
-  - Doctor's `spec-19-1-…` folder has a memlog and no the initiative ticket.
+  - Doctor's `spec-19-1-…` folder has a memlog and no initiative ticket.
   - Story 44.13 is `done`. Its tool, `scripts/memlog_fidelity_check.py`, checks presence and a scratch diff, not `updated:` or SPEC-behind.
 - **S7 Team memory.** `MEMORY.md` is 143 lines against the 200 cap; 119 links match 119 files. Superseded and never linked: 4 CI-pause entries (registry shows 0 paused), 18 of 19 session-close entries, 16 "landed in dispatch worktree" entries, the 2026-09-19 operator inbox, and "PR #1607 not merged".
 - **S8 Stale citations in the Spec.** The Non-goal "Not SCRIBE-CAP-14" cites line ranges that have all moved and `pg16` (CI is pg17). Eight `later-caps:CAP-n` cites resolve only in the archive.

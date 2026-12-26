@@ -152,7 +152,7 @@ Type / Effort / Deps: fix / S / none.
   bmad-suite floors from the batch (Story 103.2). `spec-pyforge-steward` STEWRD-CAP-166 (FR-39): `steward ci status` judges
   every CI surface (Story 99.3) and marks the ones the master switch pauses (Story 103.1). This story makes the first
   run the generator it names and say when one fails, and the second hold 103.1's retired-row rule. It mints no CAP
-  and changes no the initiative ticket.
+  and changes no initiative ticket.
 - **Governance.** `estate_reconcile.py` and `ci.py` are on `spec-pyforge-steward`'s surface and on
   `spec-pyforge-core`'s (every station's `src/`); `scripts/pixi_env_matrix.py` and the two test files on
   `spec-pyforge-steward`'s.
@@ -274,7 +274,7 @@ the real `run_status` with a fake `gh` runner over a fixture registry and workfl
 ## Binding
 
 - Parent Spec capabilities: fixes under `spec-pyforge-steward` STEWRD-CAP-167 (`estate reconcile`) and STEWRD-CAP-166
-  (`steward ci status`). No CAP is minted, and no the initiative ticket text changes.
+  (`steward ci status`). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-17 (reconcile's env matrix never
   regenerates, and a retired row reads paused by the master) entry.
 - Epic: Epic 108 (new), Story 108.1; `epic-108` and `epic-108-retrospective` are minted with it. A new epic because

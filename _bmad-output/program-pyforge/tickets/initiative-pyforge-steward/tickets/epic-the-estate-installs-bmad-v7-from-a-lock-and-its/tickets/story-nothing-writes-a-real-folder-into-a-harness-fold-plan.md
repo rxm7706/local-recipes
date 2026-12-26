@@ -149,7 +149,7 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 
 **Never:**
 - Never run the real upgrade duty, a real provisioning run or a network step; never change the real skill tree.
-- Never edit a Skill Forge file by hand, a the initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline or a Dream.
+- Never edit a Skill Forge file by hand, an initiative ticket, a memlog, a ledger, `tickets.toml`, the spec-surface baseline or a Dream.
 - Never change marshal's seed kit or a file Story 164.12 owns.
 
 ## Acceptance Criteria
@@ -174,7 +174,7 @@ Ledger key: `164-13-nothing-writes-a-real-folder-into-a-harness-folder`. Type / 
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-12-07 entries that record ruling (bd) and the rehearsal's one-tree report.
 - Epic: Epic 164, wave 2 of the execution branch (`bmad-v7-wave-2-2026-12-12`); this Story's branch is `v7-w2-s164-13`, cut from the wave's branch at `57b8643cb3`.
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)': both halves of steward's suite and the writers' test, with each other lane left red named beside the Story that repairs it.
-- Spec surface, the the initiative ticket amendments, ledger key, `tickets.toml` Status line and `done`: the lead session's.
+- Spec surface, the initiative ticket amendments, ledger key, `tickets.toml` Status line and `done`: the lead session's.
 
 ## Verification
 

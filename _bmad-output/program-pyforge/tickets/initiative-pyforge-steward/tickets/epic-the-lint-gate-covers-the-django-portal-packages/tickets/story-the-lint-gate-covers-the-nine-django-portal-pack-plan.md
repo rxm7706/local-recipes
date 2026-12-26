@@ -233,7 +233,7 @@ Type / Effort / Deps: feature / M / none.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1. No CAP is minted, and no the initiative ticket
+- Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1. No CAP is minted, and no initiative ticket
   text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (django portal packages under
   lint-types) entry.

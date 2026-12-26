@@ -254,7 +254,7 @@ Type / Effort / Deps: fix / M / —.
 **Never:**
 - Never land on a session's self-report, and never reuse a refused verdict.
 - Never edit `dispatch_land.py`'s check wait or `MRS-DISP-056`, and never skip the CI wait.
-- Never add a flag, a CAP or a the initiative ticket text change; never edit `AGENTS.md` or `flags.json` (steward 103.6 owns
+- Never add a flag, a CAP or an initiative ticket text change; never edit `AGENTS.md` or `flags.json` (steward 103.6 owns
   them).
 - Never write git state from the decision: every git call it makes is a read (`merge-tree --write-tree` writes only
   unreferenced objects, as the landing's own merge preview does).
@@ -299,7 +299,7 @@ Type / Effort / Deps: fix / M / —.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3, FR-193). No
-  CAP is minted, and no the initiative ticket text changes.
+  CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-15 (a landing re-verifies when only main
   moved) entry.
 - Epic: Epic 102 (new), minted with this story, because Epic 101 is a different concern and still `backlog`.

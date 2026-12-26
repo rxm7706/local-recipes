@@ -23,7 +23,7 @@ because the concern is the PRD's traceability, not any capability epic.
 **HARD boundaries:**
 - Only the 71 approved arrows change; no FR title, body or number moves.
 - FR-144..FR-147 keep their arrows until the operator decides their source capability.
-- No the initiative ticket change and no detector rule change.
+- No initiative ticket change and no detector rule change.
 
 ## Outcome
 

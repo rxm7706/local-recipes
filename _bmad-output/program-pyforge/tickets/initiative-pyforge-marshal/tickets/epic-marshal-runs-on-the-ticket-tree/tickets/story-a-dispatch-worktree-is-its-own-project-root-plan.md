@@ -111,6 +111,7 @@ under review, on this lane's provisional base `b04c01cc82`), steward:S-164.2 (do
 
 **Never:**
 - Never commit under `_bmad-output/` except this plan; never edit a `tickets.toml`, the initiative ticket, memlog, ledger or Dream.
+- Never run `marshal factory loop`, `dispatch`, `drain`, `attach` or `resume` for real; never start a session.
 - In `cli/init.py`, change only `run_preflight`'s hunk; touch none of the other marshal lane's files.
 
 ## Acceptance Criteria

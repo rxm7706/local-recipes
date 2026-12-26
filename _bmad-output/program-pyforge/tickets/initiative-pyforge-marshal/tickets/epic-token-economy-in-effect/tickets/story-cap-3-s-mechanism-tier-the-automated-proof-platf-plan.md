@@ -162,7 +162,7 @@ Stories 33.4/33.12/49.8):
   operator, after this story and Story 33.14 both land.
 - Story 33.14's MARSHL-CAP-228 deployed-profile login work — unrelated capability, separate story.
 - The `overlays/ocp/chart/` Route chart — untouched.
-- Rewriting CAP-3's or CAP-17's `verified:` line in any the initiative ticket — that rides the actual attended
+- Rewriting CAP-3's or CAP-17's `verified:` line in any initiative ticket — that rides the actual attended
   exercise's own memlog entry, not this story's mechanism-tier landing.
 
 ## Spec Change Log

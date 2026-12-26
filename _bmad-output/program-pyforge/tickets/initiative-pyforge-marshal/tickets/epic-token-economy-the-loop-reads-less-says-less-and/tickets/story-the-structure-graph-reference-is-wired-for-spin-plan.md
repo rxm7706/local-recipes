@@ -46,7 +46,7 @@ declared_low_risk: true
 - `step-01-clarify-and-route.md` — one new bullet — feature
 
 **Acceptance Criteria:**
-- Given a spin session in a loop home with `[context."structure-graph"].enabled = true` and a present `.codegraph/codegraph.db`, when step-01's "Load context" item runs, then the agent is told to query the index instead of unbounded file reads
+- Given a loop session in a loop home with `[context."structure-graph"].enabled = true` and a present `.codegraph/codegraph.db`, when step-01's "Load context" item runs, then the agent is told to query the index instead of unbounded file reads
 - Given a loop home with the layer off, or no index present, when step-01 runs, then nothing new happens
 - Given the existing context sources, when this bullet is added, then they are unchanged — this is additive only
 
@@ -79,11 +79,11 @@ Status: done
 
 As a marshal operator,
 I want `bmad-agent-dev`'s `step-01-clarify-and-route.md` to reference the loop-home `.codegraph/codegraph.db` index the same way it already references `planning-graph`/`derived-context`/`output`,
-So that a spin session's already-provisioned codegraph index (built since Story 28.3) stops sitting unused and starts saving the file-navigation tokens it exists to save.
+So that a loop session's already-provisioned codegraph index (built since Story 28.3) stops sitting unused and starts saving the file-navigation tokens it exists to save.
 
 **Type:** feature • **Effort:** S • **Deps:** — • **FR/AD:** token-economy MARSHL-CAP-3 (structure-graph half, spin only)
 **Note:** The mirror-image gap to 28.30's own finding: Story 28.3 already builds `.codegraph/codegraph.db` for any loop home with `[context."structure-graph"]` enabled (confirmed live 2026-09-10: `marshal preflight pyforge-marshal` produced a real 229MB index), but `step-01-clarify-and-route.md` has zero reference to codegraph at all — the same reference gap `output` had before 28.30, just never closed for this layer. Unlike 28.31 (the dispatch-side spike), this half needs no cost question answered: the index already exists, was already paid for, and the only missing piece is telling the agent to query it. Scoped to the `codegraph context <task...>`/`codegraph explore <query...>` CLI verbs (`codegraph --help`, live-checked) — the same "Load context" moment `step-01`'s existing item 1 already owns, so this is a new bullet inside that item, not a new top-level section (unlike 28.30's `output`, which is a session-wide behavior and correctly sits before the intent check).
-**Given** a spin session in a loop home with `[context."structure-graph"].enabled = true` and a present `.codegraph/codegraph.db` **When** step-01's "Load context" item runs **Then** the agent is told to query the index (`codegraph context <task>` / `codegraph explore <query>`) instead of unbounded file reads for that same context-gathering step
+**Given** a loop session in a loop home with `[context."structure-graph"].enabled = true` and a present `.codegraph/codegraph.db` **When** step-01's "Load context" item runs **Then** the agent is told to query the index (`codegraph context <task>` / `codegraph explore <query>`) instead of unbounded file reads for that same context-gathering step
 **And** a loop home with the layer off, or with no index present (dispatch worktrees, until 28.31 ships), reads nothing new — the reference is conditioned on the index's own presence, not on which engine launched the session
 **And** the existing epic-context/planning-graph/derived-context context sources are unchanged — this is an additional navigation aid, not a replacement for any of them
 

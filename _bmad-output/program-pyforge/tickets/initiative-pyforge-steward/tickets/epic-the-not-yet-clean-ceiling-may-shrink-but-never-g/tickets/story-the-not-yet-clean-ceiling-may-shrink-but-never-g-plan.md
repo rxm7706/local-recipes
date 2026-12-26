@@ -74,7 +74,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-steward` STEWRD-CAP-153** (lint and types gate the ten `pyforge-*` packages, locally and on the runners).
   Story 66.1 built it and Story 93.1 extended the same gate to the nine django portal packages, with a ceiling that
   "only shrinks" (93.1 AC4). This story makes the ceiling test match that AC. It changes no behaviour STEWRD-CAP-153 names, so
-  it needs no new CAP and no the initiative ticket change.
+  it needs no new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-12 (the not-yet-clean ceiling may shrink).
   Authority: the operator's standing direction, "keep going, merge and dispatch when green", with failures fixed at
@@ -147,7 +147,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-153, as built by Story 66.1 and extended by Story 93.1 (whose AC4
-  this restores). No CAP is minted, and no the initiative ticket text changes.
+  this restores). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-12 (the not-yet-clean ceiling may shrink)
   entry.
 - Epic: Epic 97 (new). Epic 93, which shipped the ceiling and its test, is `done`, so the fix opens its own epic.

@@ -124,7 +124,7 @@ digest reads that it did not (it exports `PYFORGE_PREFLIGHT_SCOPE`, already out)
 - Never change the reuse window, the clean-tree, `HEAD`, base or day conditions, `reusable_run`, `tree_state` (but for the
   `repo_root` it hands the digest), the base selection or the receipt (Story 71.15 builds in the same file at the same time).
 - Never add a flag, an environment variable, an exit code or a capability.
-- Never edit a the initiative ticket, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
+- Never edit an initiative ticket, a `.memlog.md`, a Dream, a `tickets.toml` or a deferred-work ledger from this build.
 
 ## Acceptance Criteria
 

@@ -33,7 +33,7 @@ indexed at `docs/reference/bmad-v7-field-guides.md`, and the field guides beat b
 | Research, brief, business case | Mary (`bmad-agent-analyst`), `bmad-deep-recon`, `bmad-brainstorming`, `bmad-forge-idea` |
 | Condense whole sources into cited notes | `bmad-distill`. `bmad-shard-pro` makes one long document easy to load in parts |
 | Find the next ready story | `uv run _bmad/method/scripts/tickets.py next [dir]`, or ask Sofia "what's next?" |
-| Build one story unattended | `bmad-agent-dev` in auto mode, through `marshal factory dispatch`. Run bare, the words `Halt after planning.` in the prompt stop it at `ready-for-dev`; a dispatch has no such switch |
+| Build one story unattended | `bmad-agent-dev` in auto mode, through `marshal factory dispatch`; `marshal factory loop` is parked (section 4.4). Run bare, the words `Halt after planning.` in the prompt stop it at `ready-for-dev`; a dispatch has no such switch |
 | Read a build's result | The frontmatter of the Story's plan, or of the result file beside its ticket (`<stem>-result.md`): `status`, `blocked_reason`, `review`, `baseline_revision` |
 | Accept a built story | `tickets.py mark <ref> done`, or tell Sofia. The build skill never writes `done` |
 | Review code | `bmad-code-review` (default level `medium`). It never changes a status |
@@ -295,7 +295,23 @@ The unattended contract (`.agents/skills/bmad-agent-dev/references/factory-contr
   or to the plan that exists.
 - Every checkpoint, blocked stop and completion ends with one fenced `json` summary.
 
-### 4.4 Review and retrospective
+### 4.4 How marshal runs these builds
+
+| Verb | What runs | State |
+|---|---|---|
+| `marshal factory dispatch` | One Story, one `bmad-agent-dev` session in auto mode, in a fresh worktree. `marshal factory drain` launches several, one after another | The measured front door |
+| `marshal factory loop <station>` | The bmad-loop engine over a station's Stories, in its loop home `~/.bmad-loops/<station>`. `marshal factory attach` follows a run and `marshal factory resume` continues one | Parked: all three refuse before any launch, with one `MRS-LOOP-019` line and exit 2 |
+
+- The park ends after a released bmad-loop passes marshal's check: its ticket mode is verified against marshal's harness
+  range, and it drives `bmad-agent-dev`. The installed bmad-loop, 0.13.2, takes its Stories from two sources only, a
+  sprint status feed or a typed story list in a spec folder (`[stories] source` in `.bmad-loop/policy.toml`). The ticket
+  tree is neither.
+- A ticket mode is upstream work that no release carries. It reads the tree through the project's `tickets.py`, needs the
+  repository store, and refuses a workspace of several repositories **[upstream]**.
+- Each loop home is a git worktree. One that has its own `_bmad/` uses it (section 3.3).
+- The loop homes also sit behind the flag `pyforge.marshal.loop_homes`, which is on.
+
+### 4.5 Review and retrospective
 
 - `bmad-code-review` takes a branch, a pull request, a diff, files or a result file, at level `low`, `medium` or `high`.
   It appends a dated `## Code Review` block and never changes a status. `workflow.fixes` says whether it applies its
@@ -347,8 +363,8 @@ retrospective verdicts cite them.
    installs.
 8. **A script without inline dependencies starts a stray `.venv`** when `uv run` runs from a package directory. Run it
    from the repository root.
-9. **bmad-loop reads the tree only through the project's `tickets.py`** and needs the repository store. Marshal's loop
-   homes are parked until a released bmad-loop drives this tree.
+9. **The released bmad-loop cannot read this ticket tree**, so marshal's loop homes are parked (section 4.4). Report a
+   parked home as parked, never as broken or idle.
 
 ## 7. Refreshing this page
 

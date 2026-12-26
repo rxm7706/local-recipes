@@ -129,7 +129,7 @@ Type / Effort / Deps: fix / M / S-87.1.
 - **canopy:AD-16** (local-first, pixi-provisioned): the env change stays in `pixi.toml`.
 - **The estate's PostgreSQL 17** (fnd:CUTOVR-CAP-12, AGENTS.md § Policy): no `postgresql` or `libpq` pin to 18, and no
   psycopg, psycopg2 or pgvector cap lifted.
-- This story mints no CAP and changes no the initiative ticket text. fnd:CUTOVR-CAP-12's success sentence names `platform-dev` and
+- This story mints no CAP and changes no initiative ticket text. fnd:CUTOVR-CAP-12's success sentence names `platform-dev` and
   `platform-object-storage` as the layer. The cutover memlog records that `platform-ci-test` joins them, for the next
   `bmad-agent-po` pass.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag.

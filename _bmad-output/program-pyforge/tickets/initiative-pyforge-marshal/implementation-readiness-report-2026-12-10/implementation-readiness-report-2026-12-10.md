@@ -44,4 +44,4 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-9-marshal-s-build-session-rules-are-overrides-and-gates | blocked | no |
 | 33-11-attribution-becomes-unforgeable-before-the-track-serves-a-second-principal | blocked | yes |
 
-No the initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.
+No initiative ticket and no `sprint-status-ledger.yaml` is edited. No `blocked` key is flipped.

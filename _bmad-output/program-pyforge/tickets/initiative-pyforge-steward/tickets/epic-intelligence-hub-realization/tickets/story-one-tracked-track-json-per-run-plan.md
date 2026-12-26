@@ -41,14 +41,24 @@ declared_low_risk: false
 
 ## Binding
 
-Parent Spec capability: `named on the story in tickets.toml`. Ledger status
-at mint (unchanged): `done`.
+Parent Spec capability: `named on the story in tickets.toml`.
+Surface: one tracked `track.json` per bmad-loop / `marshal factory loop` run;
+Ledger key: `53-3-one-tracked-track-json-per-run`.
+Ledger status at mint (unchanged): `done`.
 
 ## Epic excerpt
 
 **Type:** feature • **Effort:** M • **Deps:** 53.1 • **FR/AD:** spec-intelligence-hub
-STEWRD-CAP-54 (B8) **Note:** Relay — marshal supplies Track field enumeration. Do not
-implement marshal code in this steward story unless a one-line pointer is required.
+STEWRD-CAP-54 (B8)
+**Note:** Relay — marshal supplies Track field enumeration. Do not implement
+marshal code in this steward story unless a one-line pointer is required.
+**Surface:** one tracked `track.json` per bmad-loop / `marshal factory loop` run;
+retention: Track indefinite, raw payload 90 days
+**Given** a run emits split gitignored evidence today **When** this story lands
+**Then** one structured Track record lists Guards, Gates, enumerated fields,
+and the stated retention
+**And** Guards/Gates are readable from the record, not inferred from policy TOML
+**Status:** done
 
 ## Auto Run Result
 
@@ -65,6 +75,13 @@ see the landing commit(s) above. **Follow-up review recommendation:** false
 ## Criteria (Story 53.3)
 
 **Type:** feature • **Effort:** M • **Deps:** 53.1 • **FR/AD:** spec-pyforge-steward
-STEWRD-CAP-54 (B8) **Note:** Relay — marshal supplies Track field enumeration. Do
-not implement marshal code in this steward story unless a one-line pointer is
-required.
+STEWRD-CAP-54 (B8)
+**Note:** Relay — marshal supplies Track field enumeration. Do not implement
+marshal code in this steward story unless a one-line pointer is required.
+**Surface:** one tracked `track.json` per bmad-loop / `marshal factory loop` run;
+retention: Track indefinite, raw payload 90 days
+**Given** a run emits split gitignored evidence today **When** this story lands
+**Then** one structured Track record lists Guards, Gates, enumerated fields,
+and the stated retention
+**And** Guards/Gates are readable from the record, not inferred from policy TOML
+**Status:** done

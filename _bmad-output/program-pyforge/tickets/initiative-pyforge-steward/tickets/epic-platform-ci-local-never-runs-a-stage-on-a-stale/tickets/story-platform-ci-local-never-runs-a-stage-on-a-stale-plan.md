@@ -139,7 +139,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-152: `platform-ci-local` is a task a station shells to, reachable
   from `pyforge-guild` (Story 63.6), and it provisions the platform envs it uses (marshal's `CROSS_SURFACE_VERIFY_COMMAND`
   comment, Story 46.12). Stories 63.7 and 89.1 made overlapping and killed runs safe. This story makes the provisioning
-  follow `pixi.lock`. It fixes the realization of shipped behaviour, so it mints no CAP and changes no the initiative ticket.
+  follow `pixi.lock`. It fixes the realization of shipped behaviour, so it mints no CAP and changes no initiative ticket.
 - **Governance.** `scripts/platform-ci-local.sh` and both existing test files are on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`); no other Spec governs them. The new test file sits in the same package tree.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag: it restores intended behaviour, and a
@@ -263,7 +263,7 @@ podman. The stub root has no `pixi.toml`.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-152 (no station code assumes the `local-recipes` environment at
-  runtime), realized for this script by Stories 63.6, 63.7 and 89.1. No CAP is minted, and no the initiative ticket text changes.
+  runtime), realized for this script by Stories 63.6, 63.7 and 89.1. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (platform-ci-local syncs a stale env)
   entry.
 - Epic: Epic 96 (new). Epics 63 and 89, which shipped the script's lock and its kill safety under STEWRD-CAP-152, are `done`,

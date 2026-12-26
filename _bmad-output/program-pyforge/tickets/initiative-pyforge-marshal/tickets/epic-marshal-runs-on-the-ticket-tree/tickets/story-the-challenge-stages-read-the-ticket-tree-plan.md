@@ -93,7 +93,7 @@ MARSHL-CAP-303's amended clauses.
 ## Binding
 
 - Capability: MARSHL-CAP-298 (amended 2026-12-06 and 2026-12-07) and MARSHL-CAP-303 (amended 2026-12-07);
-  MARSHL-CAP-299 to MARSHL-CAP-302 re-derived where their text names a the initiative ticket, `tickets.toml`, a story spec or a memlog
+  MARSHL-CAP-299 to MARSHL-CAP-302 re-derived where their text names an initiative ticket, `tickets.toml`, a story spec or a memlog
   (the lead's render); no AD moves.
 - Dream: `docs/dreams/pyforge-marshal.md` (2026-12-06, 2026-12-07, 2026-12-12); released by ruling (cb).
 - Bar: operator ruling 2026-12-06 (p), 'One bar (Recommended)', read as the converted-tree rules read it.

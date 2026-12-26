@@ -139,7 +139,7 @@ Closes DW-marshal-139-6-4.
 - 2026-12-17 (review 1, send-back): (1, blocking) doctor's
   `tests/meta/test_bmad_drift_tier3_marshal_shapes.py` cited `cli/deploy.py`'s `-recovered.md` token as the writer of a
   Tier-3 story spec, which only `deploy recover-spec` wrote, so `test_writer_tokens_still_present_in_cited_sources`
-  failed in doctor's live half; the row now cites `cli/spin.py`'s `stem = f"spec-{render_filename_slug(key)}"` and drops
+  failed in doctor's live half; the row now cites `cli/loop_run.py`'s `stem = f"spec-{render_filename_slug(key)}"` and drops
   the recovered-copy shape (red on the previous commit, green after; the lead authorized the out-of-Surface edit).
   (2) `test_land.py::test_an_already_landed_wave_runs_no_feed_resync` covers the already-landed exit (red with the
   surviving mutant M16, `data["resynced"]` planted back there). (3) `schemas/policy.json`'s `landing_resync` text says it

@@ -128,7 +128,7 @@ Type / Effort / Deps: fix / S / none.
   `MRS-GATE-015` on MARSHL-CAP-161's independent verification (← `spec-marshal-single-story-dispatch` CAP-3; Story 22.3).
   MARSHL-CAP-286's intent already covers a refusal at any verification gate, and Story 85.1 already admits
   `CROSS_SURFACE_GATE_CODE` in the extraction. This story fixes the realization of shipped behaviour, so it needs no
-  new CAP and no the initiative ticket change.
+  new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. The behaviour rides
   `pyforge.marshal.verify_fix_loop` unchanged (ON in dev and staging, OFF in production, Story 85.3). With the flag
   off, neither gate gets a turn and the OUTCOME keeps `main`'s keys.

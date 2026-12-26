@@ -22,7 +22,7 @@ per-loop-home hand-configuration, which marshal's policy discipline exists to fo
 
 **Approach:** Add a `[context]` block to `EffectivePolicy` (composition, provenance,
 validation — the existing layered-policy machinery, one composition site) and render it into
-every launch surface identically for both engines (bmad-loop spin's `policy.toml` render and
+every launch surface identically for both engines (bmad-loop loop's `policy.toml` render and
 factory dispatch's launch env/profile resolution). Absent block = every layer off.
 
 ## Acceptance Criteria
@@ -54,7 +54,7 @@ verdicts. No `conda-forge-expert` replacement.
 
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` — `EffectivePolicy`, `render_policy_toml`, DEFAULT_POLICY
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json`
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` + `cli/dispatch.py` (render/launch consumers)
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` + `cli/dispatch.py` (render/launch consumers)
 
 ## Tasks & Acceptance
 

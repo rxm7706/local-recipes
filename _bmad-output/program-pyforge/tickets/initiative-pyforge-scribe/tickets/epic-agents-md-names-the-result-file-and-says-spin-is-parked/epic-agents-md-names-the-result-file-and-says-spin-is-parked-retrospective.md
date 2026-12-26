@@ -6,7 +6,7 @@ criteria: declared
 headless: true
 ---
 
-# Retrospective: scribe Epic 49, `AGENTS.md` names the result file and says `spin` is parked
+# Retrospective: scribe Epic 49, `AGENTS.md` names the result file and says `loop` is parked
 
 ## Epic summary
 
@@ -29,6 +29,7 @@ Ranked. Each is proposed; none is applied in this run.
 
 - `.agents/memory/feedback/a-fix-forward-story-joins-its-done-epic.md:12` still says to "write its plan"; the second review noted it.
 - `AGENTS.md:27`, a line of the `bmad:context` block, names only a plan. No ruling covered it (result file line 174); `bmad-project-context` owns the block.
+- Two of the second review's minor findings no longer hold on the tree: `pyforge-marshal/README.md:44` lists `factory loop` as parked, and the on-trigger page names the result file as a source of record (`47a8a443`).
 
 ## Verdict
 

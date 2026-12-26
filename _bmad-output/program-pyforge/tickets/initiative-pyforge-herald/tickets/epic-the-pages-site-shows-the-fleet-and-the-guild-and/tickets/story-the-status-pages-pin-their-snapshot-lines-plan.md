@@ -98,7 +98,7 @@ generator is edited only if a pinned line turns out not to render as stated. Ope
   keeps them green.
 - No flag, no new pixi task, no new dependency; the `site` env gains no pyforge package; no herald module or test
   imports `pyforge.steward` (herald:AD-21, the HERALD-CAP-59 boundary).
-- No the initiative ticket, PRD, Dream or memlog text is edited by this story: the HERALD-CAP-59 / HERALD-CAP-60 re-derive (HER-K1's cascade)
+- No initiative ticket, PRD, Dream or memlog text is edited by this story: the HERALD-CAP-59 / HERALD-CAP-60 re-derive (HER-K1's cascade)
   is the Spec's.
 
 ## Binding

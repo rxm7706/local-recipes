@@ -42,6 +42,7 @@ evidence:
 | 139.4 | the story feed and the story key come from the ticket tree | a6ef268e7b, 12-12 | PASS (`kept:review-marshal-b-139-4-139-10`) |
 | 139.5 | a dependency on another station's story holds a ticket back | 5a7bb68cd6, 12-16 | PASS (`kept:review-marshal-o-139-5-22`) |
 | 139.6 | a landing marks the plan done and reads no feed or ledger | 0e0b39148f, 12-12 | sent back once, fix session, re-review PASS (`kept:review-marshal-i-139-6`) |
+| 139.7 | factory loop refuses by name and the loop homes are parked | d3429ce353, 12-12 | PASS (`kept:review-marshal-c-139-7-139-8`) |
 | 139.8 | the station policy lives in the initiative folder | 6244ea5a0e, 12-17 | code part PASS; policy content sent back once, re-review PASS (`kept:review-integ-b-139-8-15`, `kept:rereview-integ-c-139-8`) |
 | 139.9 | marshal's build-session rules are overrides and gates | b64fc745d3, 12-12 | PASS (`kept:review-marshal-j-139-9`) |
 | 139.10 | a dispatch worktree is its own project root | f751679cc4, 12-12 | PASS (`kept:review-marshal-b-139-4-139-10`) |

@@ -94,7 +94,7 @@ Each station reads its shared rules from one initiative of the program.
 - **Evergreen and portable.** Written once, applied to both roots — `rxm7706/local-recipes` (A) now, `rxm7706/python-foundry` (B) on cutover; A writes the chain until the flip. B inherits Dream-append- first, the exemption vocabulary, the seam rule, and FR ← CAP as its starting discipline (CHNSTN-CAP-7 records the standard, not just the eight Specs).
 - The earlier claim that mason was already one Spec is stale (lesson 30): mason had twelve Spec folders and took a full CHNSTN-CAP-3 rebase (`spec-pyforge-mason` MASON-CAP-1..27; PR #1411). CHNSTN-CAP-1/2 landed before marshal's fold so it did not refill while underway. The six-station wave landed as PRs #1409–#1414.
 - **Re-key, never regress.** `ledger-regression-check` and `story-status-check` must stay green through a renumbering; the re-key map is what makes that true. Merged-story proof stays `git merge-base`, never the key.
-- Never hand-edit a the initiative ticket; a fold is memlog appends plus re-derive.
+- Never hand-edit an initiative ticket; a fold is memlog appends plus re-derive.
 - The decision **record** is never deleted — memlogs and git history survive every fold. Folders archive and point; their bodies need not.
 - The PRD stays a BMAD artifact — derived, not retired (operator, 2026-09-16).
 - Eight station chains plus the Guild's; never one fleet chain.

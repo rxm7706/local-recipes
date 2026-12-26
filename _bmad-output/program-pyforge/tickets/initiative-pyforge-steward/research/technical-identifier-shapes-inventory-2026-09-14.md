@@ -269,11 +269,11 @@ them, and the record that the work was ever done. That is the only reason this s
    **27 snake_case** distinct keys against **1 kebab** (`baseline_revision` 650,
    `followup_review_recommended` 700). Named the initiative ticket files use **7 kebab** against **4 snake**
    (`owner-dream` 164, `surface-drift-exclude` 20 — but `open_questions` 139). Both conventions
-   appear **in the same file**: every the initiative ticket carries `owner-dream:` and `open_questions:`.
+   appear **in the same file**: every initiative ticket carries `owner-dream:` and `open_questions:`.
 2. **Named specs: 164 are `spec-<slug>/SPEC.md`, 6 are flat `spec-<slug>.md`** (5 marshal,
    1 steward). Inverted for numbered specs: 855 flat files, **1 directory** —
    `pyforge-doctor/…/spec-19-1-the-suite-watched-set…/`, which is also the only spec directory in
-   the estate with no the initiative ticket inside.
+   the estate with no initiative ticket inside.
 3. **`spec:` frontmatter vs its own dir name.** 145 drop the `spec-` prefix, 1 keeps it
    (`spec-surface-overlap-tolerance`), **18 have no `spec:` key at all** — including 5 of the 8
    kernel specs.

@@ -136,7 +136,7 @@ All paths under `src/shared/packages/pyforge-marshal/` (`PKG`); `M` = `PKG/src/p
 - `M/dispatch_supervisor/__main__.py:1090` and `M/core/journal.py:150` -- the landing outcome payload gains the
   `landing_checks` record; the new field joins `offload_fields` beside `land_findings`.
 - Read-only: `M/cli/land.py::_evaluate_required_checks` (`marshal land`'s single poll), `landing_rules`,
-  `M/dispatch_land_heal.py` (see the deferred entry), `sprint-status-ledger.yaml`, every the initiative ticket.
+  `M/dispatch_land_heal.py` (see the deferred entry), `sprint-status-ledger.yaml`, every initiative ticket.
 - Tests: `T/unit/test_landing_checks.py` NEW; `T/unit/test_dispatch_landing.py` (`FakeForge` at `:150` gains a green
   `check_runs`; every other `execute_dispatch_land` fake follows); `T/unit/test_forge_gh.py` (adapter on a recorded
   response); `T/unit/test_policy.py` (`:654` pins `{"max_parallel": 2}`); `T/unit/test_findings.py`, `test_verdict.py`,
@@ -409,7 +409,7 @@ Under `src/shared/packages/pyforge-marshal/`.
 - `src/pyforge/marshal/core/findings.py`, `core/verdict.py` -- `MRS-DISP-056` / `057` (ERROR).
 - `src/pyforge/marshal/core/journal.py`, `cli/dispatch.py` -- the field, the sidecar read-back, the CLI record pass-through.
 - Tests under `tests/unit/`: `test_landing_checks.py` (new), `test_dispatch_landing.py`, `test_dispatch_land_heal.py`, `test_dispatch_supervisor_spec_block.py`, `test_dispatch_supervisor_main_loop.py`, `test_forge_gh.py`, `test_findings.py`, `test_policy.py`, `test_dispatch.py`, `test_dispatch_stop_retry.py`; fixture `tests/fixtures/check_runs_main_2026-10-01.json` (a real GitHub response for `main` at `68b35f7e1c`).
-- Tracked planning: this story spec; the `.memlog.md` of `spec-pyforge-marshal` (three surface-reconcile events) and `spec-pyforge-core` (two, the co-governor the detector named). No baseline was stamped; the ledger and every the initiative ticket are untouched.
+- Tracked planning: this story spec; the `.memlog.md` of `spec-pyforge-marshal` (three surface-reconcile events) and `spec-pyforge-core` (two, the co-governor the detector named). No baseline was stamped; the ledger and every initiative ticket are untouched.
 
 ### Review findings breakdown
 

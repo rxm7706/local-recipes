@@ -96,7 +96,7 @@ row).
 
 - **`spec-pyforge-marshal` MARSHL-CAP-292** (FR-239; Story 100.1, done): a dispatch landing records which CI surfaces were
   paused when it merged. This story makes the record complete under the master switch, as the Spec's open question
-  and the memlog's 2026-10-14 decision foresaw. It mints no CAP and changes no the initiative ticket text.
+  and the memlog's 2026-10-14 decision foresaw. It mints no CAP and changes no initiative ticket text.
 - **`pyforge-steward:STEWRD-CAP-166`** (steward Story 99.3, with Story 103.1's master row and `paused_by_master`): the
   envelope this reads. Always cite it qualified; marshal has its own MARSHL-CAP-166.
 - **AD-4:** the rule is a pure function in `core/`. **AD-8:** an unread envelope is still `unknown`, never `[]`.

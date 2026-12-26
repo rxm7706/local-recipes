@@ -118,7 +118,7 @@ deferred:
       `run_preflight` still composes policy without the repo-defaults layer; only the
       `[context]` block was routed around it.
     evidence: |-
-      The pre-existing asymmetry Story 28.2 deferred on `cli/spin.py` is the same one
+      The pre-existing asymmetry Story 28.2 deferred on `cli/loop_run.py` is the same one
       here. This story avoids inheriting it for the kit by resolving `[context]` from
       the HOME's own policy files (`seed_cli.resolve_context_layers`), so preflight
       and `marshal seed kit --repo-root <home>` agree — but the other 30 policy keys
@@ -140,6 +140,20 @@ deferred:
       `--force`: the kit vocabulary has no `managed-file-modified` equivalent. Adding
       one means deciding whether a loop home's skill is operator-editable at all, which
       is a policy question this story did not settle.
+    location: >-
+      src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
+    severity: medium
+  - summary: >-
+      Kit provisioning takes no lock, so concurrent writers can race one loop home.
+    evidence: |-
+      `run_kit` acquires nothing, although `FsPort.acquire_advisory_lock` exists and is
+      used elsewhere in this package. `marshal preflight` (during dispatch) and an
+      operator's `marshal seed kit --apply` can run against the same home at once, as
+      can two supervisors — `marshal factory loop` is already known not to serialize, so
+      a second loop launches a concurrent supervisor. Two `codegraph init` runs against
+      one `.codegraph/` or two writers on one `SKILL.md` is the failure. Unreached today
+      because the layers ship disabled; the fix is an advisory lock on the home, whose
+      scope (per-home vs per-item) is a design choice.
     location: >-
       src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py
     severity: medium

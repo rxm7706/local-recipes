@@ -9512,7 +9512,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-installs-bmad-v7-from-a-lock-and-its/tickets/story-each-station-s-specs-fold-into-its-initiative-th.md`
   summary: references to a folded Spec's folder whose files went to two places, and globs over one, are listed, not rewritten
-  evidence: `--repair` (judgment F18) rewrites the stale references the fold leaves: on a clone of the folded store, 1,132 lines (653 naming a memlog, 281 a the initiative ticket, 202 a folder or companion; 354 of them plan and story `context:` entries, 9 `marshal-policy.toml` lines). It lists 50 references to a folder whose files went to two places (`spec-pyforge-unifying-strategy/` among them) and 6 globs (`docs/governance/spec-feature-flag-governance/**` in three `marshal-policy.toml` files); the right new value for each is a reader's call.
+  evidence: `--repair` (judgment F18) rewrites the stale references the fold leaves: on a clone of the folded store, 1,132 lines (653 naming a memlog, 281 an initiative ticket, 202 a folder or companion; 354 of them plan and story `context:` entries, 9 `marshal-policy.toml` lines). It lists 50 references to a folder whose files went to two places (`spec-pyforge-unifying-strategy/` among them) and 6 globs (`docs/governance/spec-feature-flag-governance/**` in three `marshal-policy.toml` files); the right new value for each is a reader's call.
   origin: spec-deferred ffecfeb0bf0f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
@@ -9852,7 +9852,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete: core's public-contract test no longer globs a the initiative ticket: its citation check reads every initiative ticket of the program store, `_live_ticket_files()` (src/shared/packages/pyforge-core/tests/meta/test_public_contract.py:443 read 2026-12-18), called at :456
+  resolution: 2026-12-18 — obsolete: core's public-contract test no longer globs an initiative ticket: its citation check reads every initiative ticket of the program store, `_live_ticket_files()` (src/shared/packages/pyforge-core/tests/meta/test_public_contract.py:443 read 2026-12-18), called at :456
 
 ### DW-steward-164-10-3: the tests of the named readers build their own docs/governance/spec-* fixtures
 
@@ -10970,10 +10970,10 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: open
   verified: 2026-12-18 — still-open — `_carry_followup_review_on_branch_before_push` is still there and still called before the push (src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py:1419 and :1821, read 2026-12-18); marshal's code, not this lane's
 
-### DW-steward-165-9-14: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or a the initiative ticket out
+### DW-steward-165-9-14: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or an initiative ticket out
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-cutover-has-an-order-and-the-way-back-is-run-plan.md`
-  summary: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or a the initiative ticket out
+  summary: `_FLAG_GATE_SUBJECT_RE` accepts any `story-`/`spike-`/`bug-` Markdown under the store, and no negative case holds a memlog, an epic file or an initiative ticket out
   location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:669
   origin: spec-deferred 0081fdd9d310 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -10981,17 +10981,17 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   status: open
   verified: 2026-12-18 — still-open — `_FLAG_GATE_SUBJECT_RE` still accepts any `story-`, `spike-` or `bug-` Markdown under a `/tickets/` folder (src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:669, read 2026-12-18); marshal's code, not this lane's
 
-### DW-steward-165-9-15: `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+### DW-steward-165-9-15: `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-cutover-has-an-order-and-the-way-back-is-run-plan.md`
-  summary: `test_challenge_harness.py`'s deny-glob table lost its case that a the initiative ticket is readable when lane M re-pointed it
+  summary: `test_challenge_harness.py`'s deny-glob table lost its case that an initiative ticket is readable when lane M re-pointed it
   evidence: 2026-12-18, the separate review of steward Story 165.9: the "not forbidden" the initiative ticket case became an initiative ticket path (line 155), while the commit said no assertion changed.
   location: src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py:155
   origin: spec-deferred 065cfd7ccb5f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-12-18 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-  verified: 2026-12-18 — still-open — the deny-glob table still has no case that a the initiative ticket is readable (`grep -n the initiative ticket src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` exits 1, 2026-12-18); marshal's code, not this lane's
+  verified: 2026-12-18 — still-open — the deny-glob table still has no case that an initiative ticket is readable (`grep -n the initiative ticket src/shared/packages/pyforge-marshal/tests/unit/test_challenge_harness.py` exits 1, 2026-12-18); marshal's code, not this lane's
 
 ### DW-steward-165-9-16: The guard's docstring says a short-ended spelling is not read, but in a file that is already a candidate it is reported (an over-report, harmless)
 

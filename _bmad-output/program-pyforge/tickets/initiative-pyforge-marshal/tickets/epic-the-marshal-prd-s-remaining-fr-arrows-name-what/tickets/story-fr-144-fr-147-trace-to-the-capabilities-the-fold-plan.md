@@ -56,7 +56,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-293..MARSHL-CAP-296** (restored by this story): the capabilities FR-144..FR-147 derive from.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs) and **CHNSTN-CAP-8** (the marshal pilot): the fold that
   dropped them.
-- No the initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
+- No initiative ticket text changes except the capabilities this story restores, rendered from the memlog decision.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (FR-144..FR-147's capabilities were dropped by the fold) entry; the operator's ruling of 2026-10-25 "Restore 4 marshal CAPs (Recommended)" on DW-marshal-105-1.
 
 ## Acceptance Criteria

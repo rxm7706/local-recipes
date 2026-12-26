@@ -40,7 +40,7 @@ surface this touches.
   `DW-2-10-2` deferred-work entry's own stated resolution path.
 - Every fix ships with a regression test; the skill's own test suite (unit + meta) must show zero
   regressions against a same-repo pre-change baseline, not merely "the new tests pass."
-- Any governed spec (`surface:` in its the initiative ticket) whose files this touches gets its drift named in
+- Any governed spec (`surface:` in its initiative ticket) whose files this touches gets its drift named in
   its own `.memlog.md` per that spec's established reconciliation convention, before the surface
   baseline is restamped for it.
 - Bump `SKILL.md`/`MANIFEST.yaml`/`config/skill-config.yaml` version together (semver MINOR: new

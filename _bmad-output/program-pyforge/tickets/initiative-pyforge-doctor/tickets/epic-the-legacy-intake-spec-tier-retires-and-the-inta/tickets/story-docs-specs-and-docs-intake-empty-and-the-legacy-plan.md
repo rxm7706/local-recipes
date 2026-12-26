@@ -164,7 +164,7 @@ five files and `docs/intake/` the same two items besides its README. The text be
 **Always:**
 - Move with `git mv`; never delete a file.
 - Read every verdict from the exit code, never through a pipe.
-- Render a the initiative ticket change by script after its memlog entry; never edit a the initiative ticket by hand.
+- Render an initiative ticket change by script after its memlog entry; never edit an initiative ticket by hand.
 
 **Never:**
 - Do not rewrite history: `.memlog.md` entries, `CHANGELOG.md` entries, dated sections and `archive/` stay as written.

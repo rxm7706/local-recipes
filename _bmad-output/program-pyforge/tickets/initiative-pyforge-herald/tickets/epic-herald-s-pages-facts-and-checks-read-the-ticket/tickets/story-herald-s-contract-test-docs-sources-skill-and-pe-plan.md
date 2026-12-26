@@ -36,7 +36,7 @@ other station personas do since steward Story 164.2.
 - The compiled skill's rebuild (`skf-update-skill`, `skf-export-skill`) and the `AGENTS.md` SKF block are the
   operator's attended act; the tracked version folders are not edited. This Story prepares the brief and names what
   waits on the rebuild.
-- No workflow, no the initiative ticket, memlog, initiative requirement line or id map edit; `webhook.py`'s dated comment stays.
+- No workflow, no initiative ticket, memlog, initiative requirement line or id map edit; `webhook.py`'s dated comment stays.
 - Fixture stores are built with `pyforge.testing_kit.ticket_store`, never by hand.
 
 ## Acceptance Criteria

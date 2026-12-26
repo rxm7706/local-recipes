@@ -159,7 +159,7 @@ PRD loaded and read completely: `../prd-pyforge-marshal-2026-07-25/prd-pyforge-m
 - FR-57: Version and capability reporting (Marshal + harness).
 - FR-58: Upstream contribution register. *(Updated 2026-08-01: non-POSIX-multiplexer entry closed as delivered — upstream v0.9.0 shipped a Windows psmux backend.)*
 
-**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per the initiative ticket's CAP-N discipline).
+**Total FRs: 60** (FR-1..FR-58 + FR-59, FR-60; no gaps, no reused numbers, IDs stable per initiative ticket's CAP-N discipline).
 
 ### Non-Functional Requirements Extracted
 
@@ -314,8 +314,15 @@ under the physical `pyforge-marshal` path).
 
 ### Is UX implied?
 
-The brief's "explicit non-user" section names IDE-chat users out of scope for
-exactly this reason.
+**No.** Marshal is a deterministic CLI, stated explicitly and repeatedly in its
+own contract: NFR-1 (no model call anywhere in Marshal's own code), NFR-12
+(machine-readable everything — every human-facing output is CLI text plus a
+versioned schema, not a rendered UI), and the §8 Non-Goals list "no IDE
+extension, no chat participant, no marketplace artifact" and "no HTTP proxy."
+Every feature (§7.1–7.8) is an operator-invoked command; the SPEC's own UJ
+journeys (`marshal init`, `factory loop`, `gate evaluate`, `land`) are terminal
+sessions, not screens. The brief's "explicit non-user" section names IDE-chat
+users out of scope for exactly this reason.
 
 ### Alignment Issues
 

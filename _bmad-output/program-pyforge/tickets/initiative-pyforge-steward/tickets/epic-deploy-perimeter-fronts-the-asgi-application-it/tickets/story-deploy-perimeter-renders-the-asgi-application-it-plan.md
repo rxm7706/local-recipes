@@ -76,7 +76,7 @@ Type / Effort / Deps: fix / S / —.
 - **Shipped behaviour:** `spec-pyforge-steward` STEWRD-CAP-114, "the deployment perimeter ships with the pattern" (from
   `spec-secure-live-dashboards` CAP-6; Story 9.5 built `deploy perimeter`). An adopter receives a production-shaped
   runtime rather than assembling one. A placeholder the adopter re-edits after every render falls short of that for any
-  application but steward's own dashboard. This story mints no CAP and changes no the initiative ticket text.
+  application but steward's own dashboard. This story mints no CAP and changes no initiative ticket text.
 - **AD-1** (wrap, never reimplement): the unit still runs `daphne`; the flag only names its target. **AD-8**: the duty
   returns a `DutyResult`, never exits.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. The new option is opt-in and its absence

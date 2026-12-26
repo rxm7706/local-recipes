@@ -119,7 +119,7 @@ Type / Effort / Deps: fix / S / —.
 - **Shipped behaviour:** `spec-python-foundry-cutover` fnd:CUTOVR-CAP-13, the gap list (`docs/foundry/sbom-gaps.md`) and its
   `upstream` disposition, which an operator files outward. Its `feature:crm` row is correct; the `pixi.toml` comments
   and the catalog that describe the same gap are not. Story 67.4's `sbom-crm-click-cap` seed is where the open ask
-  lives. This story mints no CAP and changes no the initiative ticket text.
+  lives. This story mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. Nothing runtime changes.
 - **Epic.** Epic 67 is `in-progress` (Story 67.4 is `backlog`), so the fix joins it; no new epic.
 - **Ownership.** One steward story, not a mason one. `recipes/` is in no Spec surface, and Rule 1 and Rule 2 bind the

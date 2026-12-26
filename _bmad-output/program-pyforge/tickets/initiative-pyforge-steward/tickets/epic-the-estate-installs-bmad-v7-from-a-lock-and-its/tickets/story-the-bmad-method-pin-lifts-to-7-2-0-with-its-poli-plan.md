@@ -117,7 +117,7 @@ Ledger key: `164-5-the-bmad-method-pin-lifts-to-7-2-0-with-its-policy-row-the-lo
 - Never run `steward estate realize`, a BMAD install, the Skills CLI or setup (Stories 164.1 and 164.2).
 - Never change a file under `_bmad/`, `.claude/skills/`, `.agents/` or `recipes/`: the suite recipe's generated block is Story 164.6's.
 - Never weaken a test of another lane that fails because the tree is 6.x while the pin is 7.x; name the lane and the Story that repairs it.
-- Never edit a ledger, `tickets.toml`, a the initiative ticket, a memlog or the spec-surface baseline: the lead session reconciles those for the wave.
+- Never edit a ledger, `tickets.toml`, an initiative ticket, a memlog or the spec-surface baseline: the lead session reconciles those for the wave.
 
 ## Acceptance Criteria
 

@@ -20,7 +20,7 @@ context:
 warnings: []
 deferred:
   - summary: >-
-      capability_effect keeps a the initiative ticket reader no source reaches: `parse_spec_capability_verified_rows` with
+      capability_effect keeps an initiative ticket reader no source reaches: `parse_spec_capability_verified_rows` with
       `_parse_spec_frontmatter_status`, `_capabilities_section_body` and `_parse_cap_blocks`; only its own tests call
       it since doctor Story 83.3 moved the verified-line read to the initiative ticket.
     evidence: >-

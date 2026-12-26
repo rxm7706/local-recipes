@@ -57,7 +57,7 @@ Every v7 form a proposal relies on was read in the tree and is named beside it i
 **Phase 2 (applied 2026-12-17, ruling (cv) 'Pre-approve as classified (Recommended)', with the lead session's decisions).**
 Tiers A and B only (26 records), plus the record that v7 is not installed. The lead's decisions: the Tier-3 feed records and
 `feed-reports-intent-run-reports-fact` are held as written; `spec-md-renders-need-operator-approval-in-session` is archived
-(v7 has no the initiative ticket; the lead rendered two status tags into `initiative-pyforge-steward.md` by an anchored script on
+(v7 has no initiative ticket; the lead rendered two status tags into `initiative-pyforge-steward.md` by an anchored script on
 2026-12-17, commit `490870de55`, with no refusal); the amendment record is rewritten in place; the not-installed record is
 archived. Tier C is not edited (a `deferred:` entry names a follow-up Story).
 
@@ -117,7 +117,7 @@ The kept list falls from 19 files to 7: `MEMORY.md`, `hubs/chain-planning.md`, `
 - `agents-md-on-trigger.md:461` and `test_spec_not_behind_memlog.py:268`: the v7 test is `test_live_tree_no_initiative_ticket_is_behind_its_memlog`, and `scripts/memlog.py append --workspace` is still the v7 append route (the phase 1 table's 'memlog.py retires' reading for two tier C records was wrong; their deferred entry says so). `chain_currency_sweep_check.py` still judges a feeds edge whose two ends are files of their own, which the recaptured record says.
 - `upgrade.py:1-30, 561, 646` and `.agents/skills/pyforge-steward/SKILL.md:112-119, 426`: the steward duty is `pixi run -e pyforge-guild pyforge steward upgrade bmad-core --target <ref>`; the apply still lays Skill Forge's `skf-*` folders and `shared`, `knowledge` from the package `pixi.lock` pins (`SKILL_FORGE_MODULE`).
 
-No capability text moves; no the initiative ticket, memlog, Dream, ledger, `tickets.toml` or generated page is touched.
+No capability text moves; no initiative ticket, memlog, Dream, ledger, `tickets.toml` or generated page is touched.
 
 **Decisions for the lead.** (1) Two newly captured records carry the slugs the CLI derives from their text (`a-memlog-event-line-that-begins-surface-reconcile-or-story-n`), long but unique; rename is a `git mv` plus a hub-line edit if wanted. (2) The `landing-ledger.md` hub keeps its title and `MEMORY.md` line 19 unchanged, because the held feed records still live there. (3) The follow-up Story for tier C should start by re-reading the two memlog rows. (4) The docs page's `verified:` date was not moved; `docs-currency-check` is the lead's to run.
 

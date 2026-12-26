@@ -202,7 +202,7 @@ Commands (exit codes):
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC5 is closed. AC6 is closed except for the the initiative ticket render: the auto-mode classifier refused the
+Status: blocked. AC5 is closed. AC6 is closed except for the initiative ticket render: the auto-mode classifier refused the
 render script for this session (`[Auto-Mode Bypass]`), and it was not retried. No code changed in this round.
 
 - **AC5, closed.** `DW-marshal-113-3-1` in
@@ -214,7 +214,7 @@ render script for this session (`[Auto-Mode Bypass]`), and it was not retried. N
   Constraint *The challenger never gates* now names an unevaluable session or sweep (exit 1) beside the refusals,
   never a finding. The anchor-asserting render script is
   `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_8.py`
-  (argument: the the initiative ticket path). It makes 8 substitutions: the frontmatter `updated:` note, the three CAP provenance
+  (argument: the initiative ticket path). It makes 8 substitutions: the frontmatter `updated:` note, the three CAP provenance
   arrows, the MARSHL-CAP-298, MARSHL-CAP-300 and MARSHL-CAP-302 success clauses, and the Constraint. It asserts every needle once,
   undo-to-original byte for byte, an unchanged CAP definition count (303) and an unchanged line count (1388). A dry
   run on a scratch copy exits 0. **Not done:** writing the initiative ticket and logging the two self-validate passes. That step is

@@ -6,7 +6,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 1. **No work without a Dream + Spec**: a dated entry on `docs/dreams/pyforge-<station>.md`, distilled by `bmad-agent-po`.
 2. **Keep status current**: a Spec moves `draft → ready → shipped`; a story spec as § Behavioural guidelines item 6 says.
-3. **The measured front door**: run a story with `marshal factory dispatch` or `spin`; bare `bmad-agent-dev` is unmeasured.
+3. **The measured front door**: run a story with `marshal factory dispatch` or `loop`; bare `bmad-agent-dev` is unmeasured.
 4. **Gap-closure is not exempt**: it starts with a Dream seed and `bmad-agent-po`, never with story specs.
 5. **Spec → Story before code**: a numbered Story in `tickets.toml` and its ledger row come first.
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>`; never switch.
@@ -23,7 +23,7 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, Specs and ledg
 - A writes every Dream, Frame, Spec and capability-ledger row until `pyforge.cutover_root` flips to `foundry`; B reads A at a pinned SHA.
 - A capability crosses to B by its mode in the mode table, `docs/foundry/capability-ledger.yaml`.
 - Never mix `meta.yaml` and `recipe.yaml` recipes in one build run.
-- Never hand-edit a the initiative ticket; append to its `.memlog.md` and re-derive with `bmad-agent-po`.
+- Never hand-edit an initiative ticket; append to its `.memlog.md` and re-derive with `bmad-agent-po`.
 - Never hand-edit `sprint-status-ledger.yaml`; write the Tier-3 feed, then run `sprint-ledger-sync`.
 - Never track anything under `implementation-artifacts/`.
 - Never run a bare `spec_surface_check.py --write-baseline`.

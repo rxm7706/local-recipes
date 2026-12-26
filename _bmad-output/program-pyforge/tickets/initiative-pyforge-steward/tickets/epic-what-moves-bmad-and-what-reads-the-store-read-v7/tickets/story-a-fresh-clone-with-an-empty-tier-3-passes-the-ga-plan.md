@@ -20,6 +20,17 @@ context:
 warnings: []
 deferred:
   - summary: >-
+      factory loop refuses a loop home whose Tier-3 backlink is missing (MRS-LOOP-002); dormant while the homes are
+      parked, it is the one reader that fails on an absent Tier-3 path.
+    evidence: |-
+      2026-12-16, steward Story 165.12 build: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py`
+      reads the home's Tier-3 backlink and returns MRS-LOOP-002 naming the path when it cannot (line 1855; resume
+      near line 2585); `core/status.py` parks the homes (marshal Story 139.7), so loop refuses before the read. The
+      proof of `factory loop` in one home that ends the park must create or link the backlink; listed as `repaired`
+      in `docs/foundry/tier3-readers.toml`.
+    location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1855
+    severity: low
+  - summary: >-
       The proof's readiness test judges its flags with `all`, and a mutant that reads `any` instead is not killed by a test
     evidence: >-
       2026-12-12, the narrow re-review of the fixes of Story 165.12. `readiness_challenge_on` in
@@ -106,7 +117,9 @@ Flag: none (`type: chore`).
 - The clone lives in the lane's clones folder on disk and is deleted before the hand-back.
 
 **Never:**
-- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, a the initiative ticket,
+- Edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, a settings or permission file, an initiative ticket,
+- Run `marshal factory loop`, `attach`, `resume`, `dispatch` or `drain` for real, touch a loop home or start a model
+  session; change marshal's dispatch, landing or mark (a failure on an empty Tier 3 is listed for marshal's lane).
   a memlog, an archive or a ledger; build Story 165.9's full gates or its way back.
 
 ## Acceptance Criteria

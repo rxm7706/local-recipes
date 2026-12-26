@@ -56,7 +56,7 @@ Ledger key: `113-18-the-first-automated-audit-lands-its-residue`. Type / Effort 
 - RUL-A-F3 is accepted and not applied. Its line sits in the `bmad:context` block, which only a refresh may change, and a refresh re-verifies the whole block.
 
 **Never:**
-- Never hand-edit a the initiative ticket; never write a ledger directly; never accept a finding without the operator's word; never recompile a skill here; never move Story 118.3's status; never write a `cfe-local-build-*` field by hand.
+- Never hand-edit an initiative ticket; never write a ledger directly; never accept a finding without the operator's word; never recompile a skill here; never move Story 118.3's status; never write a `cfe-local-build-*` field by hand.
 
 </intent-contract>
 

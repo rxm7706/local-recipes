@@ -122,7 +122,7 @@ Type / Effort / Deps: fix / M / none.
   22.12 and 22.14, the cross-surface gate that runs each touched shared surface's own check. This story adds the rule
   for `environment.yaml` and `pixi.toml`. With it, MARSHL-CAP-161 (← `spec-marshal-single-story-dispatch` CAP-3, Story 22.3:
   verification before any landing), under which Stories 83.9 and 83.15 apply their pre-verify ruff step, the pattern
-  the regeneration step follows. It fixes their realization, so it mints no CAP and changes no the initiative ticket.
+  the regeneration step follows. It fixes their realization, so it mints no CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour (a
   derived file equals its generator's output), and a flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (a corrupt environment.yaml landed).

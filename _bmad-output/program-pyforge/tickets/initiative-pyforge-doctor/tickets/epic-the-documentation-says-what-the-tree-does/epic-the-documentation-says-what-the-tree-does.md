@@ -18,7 +18,7 @@ Minted 2026-11-24 from the station Dream's entry of the same date on the operato
 **HARD boundaries:**
 - Documentation only: no detector, generator, station code or CLI changes in this epic.
 - A finding is re-verified against the tree before its page moves; a finding the tree does not support leaves the page alone.
-- A the initiative ticket moves only by its memlog and re-derive, a generated page by its generator, a `bmad:context` block by its skill.
+- An initiative ticket moves only by its memlog and re-derive, a generated page by its generator, a `bmad:context` block by its skill.
 
 ## Outcome
 

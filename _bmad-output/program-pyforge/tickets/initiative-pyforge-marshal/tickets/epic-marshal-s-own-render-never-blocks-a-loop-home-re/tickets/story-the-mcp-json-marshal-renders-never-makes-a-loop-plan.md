@@ -99,7 +99,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-14 / MARSHL-CAP-15** (seed init and seed update): the `.gitignore` model region carries the
   rule to every repo the seed installs or updates.
 - **AD-43:** the tool surface is policy-declared and home-rendered; the render is unchanged. This story mints no CAP and
-  changes no the initiative ticket text.
+  changes no initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the marshal home is dirty with
   marshal's own file) entry; the operator's direction of 2026-10-25.
 
@@ -158,7 +158,7 @@ Type / Effort / Deps: fix / S / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-133 (FR-134), MARSHL-CAP-1 (FR-5), MARSHL-CAP-14 and MARSHL-CAP-15. No CAP is minted,
-  and no the initiative ticket text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the marshal home is dirty with
   marshal's own file) entry.
 - Epic: Epic 104 (new), minted with this story, because Epics 6, 15 and 18 are done and Epic 103 is a different

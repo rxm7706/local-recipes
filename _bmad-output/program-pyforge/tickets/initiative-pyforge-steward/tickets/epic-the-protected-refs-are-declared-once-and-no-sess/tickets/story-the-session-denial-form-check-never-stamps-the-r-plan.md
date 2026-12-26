@@ -88,7 +88,7 @@ Type / Effort / Deps: fix / S / —.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-165 (FR-38) and STEWRD-CAP-5 (Story 63.3: "a one-line reason naming the
   sanctioned form"): Story 85.6's check proves that every command a denial names exists. Proving it must not perform
   it: a guardrail test that runs a scoped stamp does the write AGENTS.md § Pre-PR item 5 keeps for a reconcile. A
-  fix of 85.6's check; it mints no CAP and changes no the initiative ticket text.
+  fix of 85.6's check; it mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag; the change is test code only.
 - **Origin.** Found on 2026-10-08 during marshal Story 69.1's fix; re-measured on `488837c504` (above).
 

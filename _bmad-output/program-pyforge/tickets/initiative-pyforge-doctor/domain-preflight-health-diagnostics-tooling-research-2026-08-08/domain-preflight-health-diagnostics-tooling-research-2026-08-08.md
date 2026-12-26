@@ -101,15 +101,17 @@ of `brew`/`flutter`/`npm`/`conda doctor` probe their environment directly):
 
 ## 4. Is the domain problem actually solved?
 
-The original problem statement — "five instruments, reconciled by hand, no single bedside
-manner" — is structurally solved: one CLI, three verbs, one schema-versioned
-`DoctorReport`, `--json` everywhere, and the operator habit the PRD aimed for ("run
-`doctor check` first") is now mechanically cheap (5-second budget, NFR-4, with a
+The original problem statement — "five instruments, reconciled by hand, no single
+bedside manner" — is structurally solved: one CLI, three verbs, one schema-versioned
+`DoctorReport`, `--json` everywhere, and the operator habit the PRD aimed for
+("run `doctor check` first") is now mechanically cheap (5-second budget, NFR-4, with a
 review-hardened benchmark that asserts a minimum findings count so "broken-and-therefore-
-fast" cannot pass — retro §went-well). Until that lands, Doctor is a shipped instrument
-awaiting its institutional habit — the domain survey's own warning applies (a pre-flight
-tool only pays off when it is invoked by default, as `brew doctor` is by Homebrew's own
-CI).
+fast" cannot pass — retro §went-well). What is *not yet* demonstrated is the
+adoption half of the domain claim: Marshal running `doctor check` unprompted before every
+factory run (PRD §1's success criterion) is wiring that lives outside Doctor's own
+16 stories. Until that lands, Doctor is a shipped instrument awaiting its institutional
+habit — the domain survey's own warning applies (a pre-flight tool only pays off when it
+is invoked by default, as `brew doctor` is by Homebrew's own CI).
 
 ## Assumptions
 

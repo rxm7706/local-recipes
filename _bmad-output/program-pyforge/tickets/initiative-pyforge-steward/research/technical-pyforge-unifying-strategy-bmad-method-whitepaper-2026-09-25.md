@@ -67,7 +67,7 @@ claim in § 3 re-verifies it against the installed skill first.
 
 1. **Three execution modes are already the estate's modes.** `bmad-agent-dev` (interactive) is the
    session path; `bmad-agent-dev` (worker) is what `marshal factory dispatch` runs; `bmad-loop`
-   (orchestrator) is `spin` / the drains. The paper supplies outside names, not new mechanism.
+   (orchestrator) is `loop` / the drains. The paper supplies outside names, not new mechanism.
 2. **"Deterministic infrastructure over model persuasion"** is the estate's own direction
    (the `pre-shell.py` deny hook, `pr-preflight`, the detectors). The 2026-09-25 drain stop
    showed where it is still missing: the shared BMAD marker (`MRS-DISP-041`) and a landing

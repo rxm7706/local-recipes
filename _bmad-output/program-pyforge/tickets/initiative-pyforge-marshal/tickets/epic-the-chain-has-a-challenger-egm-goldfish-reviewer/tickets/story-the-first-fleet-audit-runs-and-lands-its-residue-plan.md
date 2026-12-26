@@ -23,7 +23,7 @@ context:
 - With Story 113.5 done and `pyforge.marshal.egm_audit` on in `dev`, run `marshal factory challenge --audit` once over the fleet (Tier-3 reports only).
 - Triage every finding with the operator: accept or reject, with a reason. Accepted findings become memlog events on their owning Spec through Story 113.6's bridge (or `memlog.py` by hand when 113.6 is not yet on), each followed by its Spec's `bmad-agent-po` re-derive in the same change where the finding changes the contract.
 - Record the run's date and headline counts in the marshal Dream's Realization log.
-- The research file and the memlog lines land in one PR so `chain-currency` reads them together; no the initiative ticket, ledger or story spec `status` moves from the audit alone.
+- The research file and the memlog lines land in one PR so `chain-currency` reads them together; no initiative ticket, ledger or story spec `status` moves from the audit alone.
 - **Amended 2026-11-01 (the run).** The audit ran by hand on 2026-11-01, before the verb existed in a form that could review whole files; its Tier-3 reports are under `_bmad-output/projects/pyforge-marshal/implementation-artifacts/egm/audit-2026-11-01/`, with the triage in `triage-2026-11-01.md`. The operator ruled (2026-11-01) that this hand run counts as AC1, not journaled through the verb; the first automated `marshal factory challenge --audit` runs after Story 113.14 (EGM audit MAR-D-R2).
 - **Amended 2026-11-01 (scope, operator ruling).** The landing PR also carries the fix stories the audit produced, implemented in this PR: marshal 113.8–113.13, atlas 34.14, 34.15 (minted 2026-11-01 from 34.14's network-refused AC, session-owner ruling) and 35.5, doctor 45.4, 48.3 and 50.2, herald 42.4, mason 4.5 and 19.6, scribe 19.4, 22.2, 23.2 and 25.2, steward 118.6 and 29.4, warden 13.2, 14.4, 15.2 and 16.6–16.10; parked at backlog: marshal 113.14, mason 25.17 and 25.18, steward 118.7 and 118.8. Each fix story moves by its own implementation and independent review, never by 113.7; a fix story that fails its review twice drops to `backlog` and the PR proceeds.
 
@@ -41,7 +41,7 @@ Type / Effort / Deps: docs / M / 113.5.
 - **AC2 — The residue.** Eight `research/egm-audit-2026-11.md` files, one per station, each with every finding, its accept/reject and reason, and the headline counts. (Amended 2026-11-01: the file name is `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-01.md`, a full date per AGENTS.md § Dates; the rules stage and the fleet totals live in marshal's file.)
 - **AC3 — The memlogs.** One memlog event per accepted finding on its owning Spec, through `memlog.py`; a re-derive where the contract changed. (Amended 2026-11-01: 226 findings accepted, 41 rejected, 2 deferred; the events and the operator's decisions are already on the owning memlogs; the re-derives ride the fix stories that change each contract.)
 - **AC4 — The Dream.** `docs/dreams/pyforge-marshal.md` § Realization log names the run's date and headline counts.
-- **AC5 — Green.** `chain-currency-sweep-check`, `chain-completeness-check`, `dream-chain-check`, `spec-surface-check` and `detectors-ci` are green on the PR; no the initiative ticket, ledger or story spec `status` moved from the audit alone.
+- **AC5 — Green.** `chain-currency-sweep-check`, `chain-completeness-check`, `dream-chain-check`, `spec-surface-check` and `detectors-ci` are green on the PR; no initiative ticket, ledger or story spec `status` moved from the audit alone.
 
 ## Boundaries & Constraints
 
@@ -49,7 +49,7 @@ Type / Effort / Deps: docs / M / 113.5.
 - Land the research files and the memlog lines in one PR; re-derive a Spec whose contract a finding changes.
 
 **Never:**
-- Never hand-edit a the initiative ticket; never write a ledger; never accept a finding without the operator's word; never run `egm-bootstrap`.
+- Never hand-edit an initiative ticket; never write a ledger; never accept a finding without the operator's word; never run `egm-bootstrap`.
 
 </intent-contract>
 
@@ -131,7 +131,7 @@ Summary:
     pre-existing story spec keeps its status (their edits are append-only notes, plus 118.3's dated Deps amendment);
     every new `done` story spec has an independent review whose last verdict is pass (113.8–113.13, 48.3, 50.2, 19.4,
     23.2 and 118.6 failed once and passed a second review; none failed twice).
-  - **Boundaries — pass.** No hand edit of a the initiative ticket is visible: each diff is backed by memlog entries and the
+  - **Boundaries — pass.** No hand edit of an initiative ticket is visible: each diff is backed by memlog entries and the
     Self-validate events record the script render (the operator-approved route). Ledgers: each station's Tier-3 feed
     equals its tracked ledger on every story key (the only differences are three epic roll-up rows unchanged from
     `main`), so the ledgers moved by feed and `sprint-ledger-sync`. No `egm-bootstrap` run: no README or other

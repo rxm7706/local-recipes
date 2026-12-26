@@ -74,7 +74,7 @@ Ledger key: `44-8-a-meta-test-holds-team-memory-to-the-retired-name-rule`. Type 
 
 **Never:**
 - Never move, archive, re-point or edit a team-memory record or a hub line (Story 44.9).
-- Never edit a the initiative ticket, a memlog, `tickets.toml`, a ledger or a Dream.
+- Never edit an initiative ticket, a memlog, `tickets.toml`, a ledger or a Dream.
 
 ## Acceptance Criteria
 

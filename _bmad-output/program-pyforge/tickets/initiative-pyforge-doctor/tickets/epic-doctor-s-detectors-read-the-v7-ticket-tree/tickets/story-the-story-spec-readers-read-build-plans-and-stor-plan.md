@@ -99,7 +99,7 @@ Flag: none, `flag-exempt: detector-or-gate`.
 `pyforge.testing_kit.ticket_store`; show each new or restated test red first; read every verdict from its exit code.
 
 **Never:** move a source another Story of Epic 83 owns (the rest of `deferred-work` is Story 83.7's; Doctor's
-capability join is Stories 83.2, 83.3 and 83.14's); edit a the initiative ticket, a memlog, a ledger, a `tickets.toml` or a
+capability join is Stories 83.2, 83.3 and 83.14's); edit an initiative ticket, a memlog, a ledger, a `tickets.toml` or a
 Dream; touch the adapter's own join of story file and plan (Story 83.2).
 
 ## Acceptance Criteria

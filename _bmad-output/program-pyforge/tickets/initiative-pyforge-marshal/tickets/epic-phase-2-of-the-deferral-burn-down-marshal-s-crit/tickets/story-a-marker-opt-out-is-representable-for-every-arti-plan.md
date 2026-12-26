@@ -18,7 +18,7 @@ deferred:
     evidence: |-
       Read at ARCHITECTURE-SPINE.md (AD-58, `id`, `path`, `class`, `body_sha`, and `inserted_region_span` where
       applicable), tickets.toml (the managed[] field list in the state story) and the initiative ticket (AD-58). A spine edit ripples the
-      planning chain (spine, then epics currency), a the initiative ticket is never hand-edited (re-derive with bmad-agent-po after a
+      planning chain (spine, then epics currency), an initiative ticket is never hand-edited (re-derive with bmad-agent-po after a
       memlog entry), and the tickets.toml Story 82.13 body predates the plan-side scope this story grew into. Recorded in
       review passes 1, 2 and 3.
     location: >-

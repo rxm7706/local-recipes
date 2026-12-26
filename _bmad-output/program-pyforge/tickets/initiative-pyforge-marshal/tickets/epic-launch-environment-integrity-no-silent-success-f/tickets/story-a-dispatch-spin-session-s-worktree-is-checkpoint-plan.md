@@ -1,5 +1,5 @@
 ---
-title: "A dispatch/spin session's worktree is checkpointed before it can be lost to a crash"
+title: "A dispatch/loop session's worktree is checkpointed before it can be lost to a crash"
 type: feature
 ticket: 2
 created: '2026-09-10'
@@ -17,7 +17,7 @@ declared_low_risk: false
 
 ## Intent
 
-**Problem:** A dispatch or spin session that crashes (terminal/IDE crash, not a code failure)
+**Problem:** A dispatch or loop session that crashes (terminal/IDE crash, not a code failure)
 loses every uncommitted change in its worktree unless the operator notices and manually
 `git add -A && git commit`s a recovery checkpoint before relaunching. Hit four separate times in
 one session (doctor 21.1 twice, herald 19.1, steward 48.6 twice) across two terminal crashes —
@@ -52,7 +52,7 @@ on demand.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Live reproduction (the motivating case) | A dispatch/spin session crashes mid-story with real uncommitted progress in its worktree | A prior auto-checkpoint commit exists, so the crash loses at most the checkpoint interval's worth of work | n/a |
+| Live reproduction (the motivating case) | A dispatch/loop session crashes mid-story with real uncommitted progress in its worktree | A prior auto-checkpoint commit exists, so the crash loses at most the checkpoint interval's worth of work | n/a |
 | Clean worktree | Session idle past threshold, nothing uncommitted | No-op, no empty commit | n/a |
 | Explicit trigger | Operator calls `factory checkpoint <slug>` | Checkpoints immediately regardless of idle threshold | n/a |
 | Active session | Session still actively writing (not idle past threshold) | No checkpoint fires, avoiding a race with in-flight writes | n/a |
@@ -114,7 +114,7 @@ on demand.
   - `dispatch_supervisor/__main__.py` — idle session-log checkpoint in poll loop
   - `supervisor/__main__.py` — NUDGE-idle checkpoint in spin poll loop
   - `cli/checkpoint.py` — explicit factory checkpoint command
-  - `cli/spin.py` — register checkpoint subcommand
+  - `cli/loop_run.py` — register checkpoint subcommand
   - `tests/unit/test_worktree_checkpoint.py` — unit + crash-recovery fixture
   - `tests/unit/test_supervisor.py` — FakeVcs checkpoint stubs for Story 34.2
 - **Review:** One patch applied (FakeVcs); supervisor integration tests and CLI tests deferred; five low/false findings rejected as out of scope or acceptable v1 tradeoffs.

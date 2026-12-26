@@ -341,7 +341,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   `lint-types` job and `pr-preflight` both run the existing `mypy` task in `pyforge-foundry-full`, so the same drift
   reds the next PR that adds it instead of waiting for the laptop gate.
   **Constraints:**
-  - A `fix` story: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), and no the initiative ticket change.
+  - A `fix` story: no CAP, no FR, no flag (`spec-feature-flag-governance` Q1), and no initiative ticket change.
   - Typed call sites first. An override only where mypy cannot type the call, per module and per error code (the
     2026-09-20 baseline rule), never `ignore_errors`. No inline `# type: ignore`: with `warn_unused_ignores` on, one that
     `pyforge-foundry-full` needs is an `unused-ignore` error in `pyforge-guild`.
@@ -686,7 +686,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   Spec constraint. They keep their arrows until the operator picks a source.
   **Constraints:**
   - a chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure),
-    with no CAP, no flag, no the initiative ticket change and no detector change;
+    with no CAP, no flag, no initiative ticket change and no detector change;
   - only arrow text moves: no FR number, title or body;
   - the Unity and Wasm satellite FRs, whose ids collide with the kernel's, are a separate decision (a renumbering, as
     Story 39.2, only on an operator ruling).

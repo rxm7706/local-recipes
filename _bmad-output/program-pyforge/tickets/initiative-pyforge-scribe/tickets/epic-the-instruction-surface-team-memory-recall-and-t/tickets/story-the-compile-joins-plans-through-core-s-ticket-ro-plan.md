@@ -112,7 +112,7 @@ The CLI compile of the real tree (`pixi run --frozen -e pyforge-scribe scribe gr
 - Write each new test red first, its log in the lane's scratch folder, and show each red again with its fix reverted.
 
 **Never:**
-- Never change `pyforge-core` or `pyforge-testing-kit`; never edit a `tickets.toml`, a the initiative ticket, a memlog, a ledger or a Dream.
+- Never change `pyforge-core` or `pyforge-testing-kit`; never edit a `tickets.toml`, an initiative ticket, a memlog, a ledger or a Dream.
 - Never run a compile that writes a tracked file or the shared Postgres cluster.
 
 ## Acceptance Criteria

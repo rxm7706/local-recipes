@@ -107,7 +107,7 @@ treadmill.** This Dream is the rule first, the fold second.
 - **Eventual consistency.** One station PR at a time; folded and unfolded
   stations both pass every detector throughout; the sprawl check baselines
   from a dated snapshot. No flag day.
-- Never hand-edit a the initiative ticket; every fold is memlog appends + re-derive.
+- Never hand-edit an initiative ticket; every fold is memlog appends + re-derive.
 - The decision *record* is never deleted — memlogs and git survive every
   fold. Folders archive and point; their bodies are disposable.
 - The PRD stays a BMAD artifact. It is derived, not retired.
@@ -263,7 +263,7 @@ sync, surface stamps, and this Spec's derive path. Do not load
 `local-recipes` unless the change actually needs Mason's recipe factory.
 `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` when rendering BMAD
 skills. `uv run _bmad/scripts/memlog.py` then `bmad-agent-po` — never
-hand-edit a the initiative ticket.
+hand-edit an initiative ticket.
 
 ## 2026-09-29 — One archive home
 
@@ -463,7 +463,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
    its readers follow it there. The archive holds retired things only.
    This is a recorded deviation from §11 step 2's "every companion": a
    live companion leaves its absorbed folder before the folder moves.
-3. **The the initiative ticket lines are script-rendered.** Lines that name a moved
+3. **The initiative ticket lines are script-rendered.** Lines that name a moved
    folder or a carried companion are rendered by the memlog-first,
    anchor-asserting script this Spec's CAP-3 fold procedure uses, with
    both self-validate passes logged.
@@ -528,7 +528,7 @@ the diff found four gaps. They are fixed in the same PR.
   links. It also mechanically re-pointed three marshal `index.md` rows into
   the wrong station. These now resolve.
 - **Wrong claims.** The carried spine is the pap host spine, not the canopy
-  spine. A dated note in the spine says its the initiative ticket is the archived
+  spine. A dated note in the spine says its initiative ticket is the archived
   python-agent-platform Spec. Three edits break the "moved text is
   unchanged" claim:
   - A carried companion's relative links and paths were re-pointed inside

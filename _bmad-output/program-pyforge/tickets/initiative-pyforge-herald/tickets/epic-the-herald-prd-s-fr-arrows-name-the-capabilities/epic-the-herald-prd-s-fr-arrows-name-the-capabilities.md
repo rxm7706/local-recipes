@@ -22,7 +22,7 @@ no CAP is minted and no flag is added. It is a new epic because the concern is t
 capability epic.
 **HARD boundaries:**
 - Only the eleven approved arrows change; no FR title, body or number moves.
-- No the initiative ticket change and no detector rule change.
+- No initiative ticket change and no detector rule change.
 
 ## Outcome
 

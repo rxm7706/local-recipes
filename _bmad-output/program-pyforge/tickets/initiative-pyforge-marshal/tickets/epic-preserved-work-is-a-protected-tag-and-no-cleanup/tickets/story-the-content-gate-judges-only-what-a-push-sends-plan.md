@@ -207,7 +207,7 @@ All tests use real git with a bare remote.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234; AD-81). No CAP is minted, and no the initiative ticket text
+- Parent Spec capability: `spec-pyforge-marshal` MARSHL-CAP-287 (FR-234; AD-81). No CAP is minted, and no initiative ticket text
   changes.
 - Co-governors: `spec-pyforge-core` and `spec-pyforge-unifying-strategy` govern `preserve_refs.py`, `process.py` and
   their tests with `spec-pyforge-marshal`. Each memlog takes the surface reconcile when the code lands, with one scoped

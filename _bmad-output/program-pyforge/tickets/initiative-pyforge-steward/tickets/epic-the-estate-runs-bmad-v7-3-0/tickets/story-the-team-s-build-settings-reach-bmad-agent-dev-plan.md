@@ -38,4 +38,4 @@ Give the skill that builds under v7.3.0 the settings the team wrote for the two 
 
 ## Review
 
-Since steward Story 170.5 the two Build override files this Result calls unchanged are gone, and their rows of the dispositions table name `bmad-agent-dev.toml`. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).
+Reviewed on 2026-12-23 by an independent session (pull request 12): one major finding, the front-door fact said `factory loop` launches this skill while `loop` is parked; fixed there. Since steward Story 170.5 the two Build override files this Result calls unchanged are gone, and their rows of the dispositions table name `bmad-agent-dev.toml`. Marked `done` through `tickets.py mark` on 2026-12-23, after the landing (merge `506a2822a9`).

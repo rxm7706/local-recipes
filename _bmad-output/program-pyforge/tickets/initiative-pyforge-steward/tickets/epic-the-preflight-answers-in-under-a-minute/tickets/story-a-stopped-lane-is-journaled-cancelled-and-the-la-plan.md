@@ -83,7 +83,7 @@ Type / Effort / Deps: fix / S / S-71.9.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32): the preflight "runs them concurrently", and "a red lane still
   refuses the push". Story 71.3 built the run-and-cancel contract quoted above, citing STEWRD-CAP-159 (FR-32), and this
-  fix makes the code match that AC. It mints no CAP and changes no the initiative ticket text.
+  fix makes the code match that AC. It mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.9, and through it 71.8. 71.8 moves each lane's scratch and 71.9 makes `_subprocess_lane` run
   segments; both edit the runner this story edits, so it lands after them. At `ad6f0428ff`, `preflight.py` is

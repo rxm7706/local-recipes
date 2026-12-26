@@ -210,6 +210,11 @@ threshold; once decided, the validation above is fully specified.
 
 ## Project Team (Optional)
 
+Roles are not individually named in the PRD/architecture beyond "doctor dev" and
+"architecture" (this is a single-operator internal tool with agent-driven
+implementation via `marshal factory loop pyforge-doctor` or direct `bmad-agent-dev`/
+`bmad-agent-dev`, not a named human team) — omitted per template guidance rather than
+invented.
 
 ---
 
@@ -335,6 +340,9 @@ recurring theme — R-1/R-5's class of concern).
   debugging.
 - Excludes ongoing maintenance of the existing 61-file suite (already maintained as
   part of each shipped story's own definition of done).
+- No dedicated QA role exists on this project — implementation and test authorship are
+  the same `doctor dev` actor (bmad-agent-dev/bmad-agent-dev or a `marshal factory loop`
+  dispatch), consistent with every prior epic's own pattern.
 
 **Dependencies from other teams:**
 

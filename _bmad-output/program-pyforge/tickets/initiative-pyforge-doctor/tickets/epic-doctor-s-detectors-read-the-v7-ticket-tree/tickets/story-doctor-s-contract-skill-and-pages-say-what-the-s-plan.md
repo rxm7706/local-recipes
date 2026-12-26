@@ -61,7 +61,7 @@ deferred:
 
 **Always:** show each new or restated test red first; read every verdict from its exit code; keep every check code.
 
-**Never:** regenerate a generated page; edit a the initiative ticket, a memlog, a ledger, a Dream, the capability id map or an
+**Never:** regenerate a generated page; edit an initiative ticket, a memlog, a ledger, a Dream, the capability id map or an
 initiative ticket's requirement lines; stamp the spec-surface baseline; run the fold with `--root .`; rebuild the
 compiled skill (the operator's Skill Forge act).
 

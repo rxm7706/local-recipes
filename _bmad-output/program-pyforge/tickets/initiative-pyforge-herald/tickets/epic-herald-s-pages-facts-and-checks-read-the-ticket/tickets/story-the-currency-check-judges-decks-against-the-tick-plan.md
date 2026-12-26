@@ -73,7 +73,7 @@ library and PyYAML.
 - The verdict still moves on structural drift only; a count never moves it. `herald deck currency`'s argv does not
   move, so `src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py` is untouched. Doctor's source is not
   touched.
-- No edit to the ticket tree, the id map, a the initiative ticket, a memlog or the architecture spine: herald:AD-24's new clause
+- No edit to the ticket tree, the id map, an initiative ticket, a memlog or the architecture spine: herald:AD-24's new clause
   goes to the lead as an exact text.
 - The fixture ticket tree is built with `pyforge.testing_kit.ticket_store`, never by hand; its stations are roster
   stations the resolver addresses (atlas and warden stand where the fixture's alpha and beta stood).

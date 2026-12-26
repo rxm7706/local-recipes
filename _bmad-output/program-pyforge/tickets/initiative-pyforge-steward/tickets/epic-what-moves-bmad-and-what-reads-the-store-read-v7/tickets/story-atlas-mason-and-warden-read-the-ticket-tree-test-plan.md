@@ -75,7 +75,7 @@ chore / L / S-165.4, S-164.7, S-164.9, marshal:S-139.1. Flag: none (`type: chore
 - Reach the store through `pyforge.core.planning_store`; no store literal in a package file.
 
 **Never:**
-- Never edit a the initiative ticket, memlog, initiative ticket, ledger, `tickets.toml`, the capability id map, another lane's
+- Never edit an initiative ticket, memlog, initiative ticket, ledger, `tickets.toml`, the capability id map, another lane's
   baseline group, `test_station_tests_trigger_map.py` or another station's file.
 - Never hand-edit Skill Forge output or the `bmad:context` block; never skip, xfail or delete a test.
 

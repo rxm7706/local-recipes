@@ -164,7 +164,7 @@ Decomposed for traceability:
   `session.log`.
 - **repo-defaults wiring scope:** `compose()` + the `marshal config` and
   `factory dispatch` boundaries. Deferred (recorded, not silent): the remaining
-  `compose()` call sites (`spin`, `gate`, `land`, `deploy`, `init`, `retire`,
+  `compose()` call sites (`loop`, `gate`, `land`, `deploy`, `init`, `retire`,
   `adapters`, `dispatch_verify`) still compose without the repo layer — inert today
   because `policy-defaults.toml` carries only values equal to code defaults; wiring them
   is follow-up hygiene, not a behavior gap for this story's two engines.

@@ -29,7 +29,7 @@ Ranked. Each is proposed; none is applied in this run.
 ## Optional code follow-ups
 
 - DW-doctor-2026-12-23-1: `spec-surface` hashes raw worktree bytes, so a worktree with CRLF files can pass locally and fail in CI. It was found on the landing of this epic's work.
-- `AGENTS.md` still says a plan holds a Story's only status and offers `spin`. That is held by the epic minted on 2026-12-24, "`AGENTS.md` names the result file, and says `spin` is parked", and is not part of this one.
+- `AGENTS.md` still says a plan holds a Story's only status and offers `loop`. That is held by the epic minted on 2026-12-24, "`AGENTS.md` names the result file, and says `loop` is parked", and is not part of this one.
 
 ## Verdict
 

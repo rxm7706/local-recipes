@@ -56,7 +56,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes herald's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-herald` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-herald` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-herald.md` Realization log, the 2026-10-25 (the PRD's FR arrows were mapped by
   section, not traced) entry; the operator's rulings of 2026-10-25.
 
@@ -94,7 +94,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were mapped by
   section, not traced) entry.
 - Epic: Epic 46 (new), minted with this story. `epic-46` and `epic-46-retrospective` are minted with it.

@@ -12,7 +12,7 @@ context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-chain-has-a-challenger-egm-goldfish-reviewer/tickets/story-drift-refuses-a-model-a-spin-session-can-run-on-plan.md
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py
-  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py
 deferred: []
 declared_low_risk: false
 ---
@@ -21,9 +21,12 @@ declared_low_risk: false
 
 ## Intent
 
-The fail-safe asks only the catalog who owns a model, so it is silent on those stations, although every one of those
-tier stages names `harness = "cursor"`. On marshal the catalog catches it, but the run journal still records the
-Cursor model in `resolved_models` while the session runs on `sonnet`.
+**Problem:** On the seven stations with no `model_cost_catalog`, a `marshal factory loop` launch with a declared difficulty
+writes a Cursor model under the `claude` adapter: 21 of the 33 renders of the live policies, `composer-2.5-fast` or
+`composer-2.5` in `[adapter.dev]` or `[adapter.review]`. bmad-loop has no Cursor adapter, and `claude --model composer-2.5-fast`
+exits 1 with `unrecognized_model`, so the session cannot start. The fail-safe asks only the catalog who owns a model, so it is
+silent on those stations, although every one of those tier stages names `harness = "cursor"`. On marshal the catalog catches
+it, but the run journal still records the Cursor model in `resolved_models` while the session runs on `sonnet`.
 
 **Approach:** Availability belongs to the resolver. `resolve_tier_launch` already takes a `check_profile` predicate that no
 caller passed. `resolve_bmadloop_tier_launch` passes one: a harness with no entry in `BMADLOOP_ADAPTER_BY_PROFILE` is
@@ -87,13 +90,16 @@ pixi run --frozen -e pyforge-marshal pyforge-marshal-test
 
 ## Criteria (Story 33.16)
 
+As the operator who declared Cursor tiers on every station,
+I want a `marshal factory loop` launch to run only models its adapter can start,
+So that a declared difficulty runs its session instead of failing at launch, and the journal names what ran.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-79 and MARSHL-CAP-87 re-derived; a fix, no new CAP • the operator's ask of 2026-11-04
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py` (`resolve_bmadloop_tier_launch`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`render_policy_toml`'s fallback), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` (`_resolve_model_tiering`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`spin_models`), `src/shared/packages/pyforge-marshal/tests/unit/test_tier_routing.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/tier_routing.py` (`resolve_bmadloop_tier_launch`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py` (`render_policy_toml`'s fallback), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` (`_resolve_model_tiering`), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py` (`spin_models`), `src/shared/packages/pyforge-marshal/tests/unit/test_tier_routing.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_spin.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_factory_challenge.py`
 **difficulty:** medium
 **Given** the seven stations with no `model_cost_catalog`, where every Cursor tier stage names `harness = "cursor"`, bmad-loop has no Cursor adapter, the fail-safe asks only the catalog who owns a model, and so 21 of the 33 live renders write `composer-2.5-fast` or `composer-2.5` under the `claude` adapter, which `claude --model` refuses with `unrecognized_model`
 **When** the story lands
-**Then** a launch bmad-loop runs resolves through `resolve_bmadloop_tier_launch`, where a harness with no bmad-loop adapter is unavailable, so a `dev` stage falls through to its next launchable candidate, a stage left with none keeps the `[adapter]` baseline, and spin's journaled `resolved_models` names no model on such a harness
+**Then** a launch bmad-loop runs resolves through `resolve_bmadloop_tier_launch`, where a harness with no bmad-loop adapter is unavailable, so a `dev` stage falls through to its next launchable candidate, a stage left with none keeps the `[adapter]` baseline, and loop's journaled `resolved_models` names no model on such a harness
 **And** all eight live policies render no Cursor model for any tier, with or without a catalog; marshal's `frontier` tier still renders `claude-fable-5-1`; `marshal factory dispatch` still resolves the Cursor model; MARSHL-CAP-79 and MARSHL-CAP-87 are re-derived; scoped stamp; `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` exits 0
 **Status:** done

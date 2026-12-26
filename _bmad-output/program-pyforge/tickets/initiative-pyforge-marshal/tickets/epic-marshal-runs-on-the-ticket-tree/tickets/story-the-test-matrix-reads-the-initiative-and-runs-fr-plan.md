@@ -164,7 +164,7 @@ S-139.1 and S-139.3 (built, under review; in the provisional base `b04c01cc82`),
 - Read every verdict from its exit code, never through a pipe.
 
 **Never:**
-- Never edit a the initiative ticket, a memlog, a ledger, a `tickets.toml`, `tickets.toml`, a Dream or the spec-surface baseline;
+- Never edit an initiative ticket, a memlog, a ledger, a `tickets.toml`, `tickets.toml`, a Dream or the spec-surface baseline;
   never commit a file under `_bmad-output/` but this plan.
 - Never change `pyforge-core`, the testing kit, the `core_paths` and `testing_kit_live_paths` lists of the station
   workflow or their trigger-map declarations (Story 139.1's fix lane and Story 139.23).

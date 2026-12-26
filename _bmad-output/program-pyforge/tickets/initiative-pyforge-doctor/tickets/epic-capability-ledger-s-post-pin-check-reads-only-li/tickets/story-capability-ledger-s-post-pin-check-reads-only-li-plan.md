@@ -26,7 +26,7 @@ declared_low_risk: false
 `detectors-ci`; Story 55.2, `fcl:CAPBLT-CAP-2`) inventories only live Specs. `iter_live_specs` extracts CAPs from the initiative ticket files
 whose frontmatter `status` is in `_LIVE_STATUSES = {"ready", "in-progress"}` (line 36, applied at line 150), as steward's
 `spec-foundry-capability-ledger/extract.md` contract says. `_gather`'s second post-PIN loop (lines ~339-353) reads no
-status, though. It walks every the initiative ticket added after the ledger's `source_sha` and warns
+status, though. It walks every initiative ticket added after the ledger's `source_sha` and warns
 `post-PIN Spec without a ledger row --append` unless a row names the path or an extracted CAP lives in it. A non-live
 Spec has no extracted CAP, so it always warns. It also has no extract to classify, so the warning can never be cleared.
 

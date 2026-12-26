@@ -110,7 +110,7 @@ Type / Effort / Deps: fix / S / none.
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-167 (Story 100.3, `estate reconcile`): every derived surface
   regenerates by its own generator, the `bmad-suite` metapackage by `generate-bmad-suite` when a `bmad-*` floor moved,
   and the run is journaled. Story 100.7 ran it first and found the floors network-dependent. This story makes the
-  generator's reconcile run deterministic and journaled. It mints no CAP and changes no the initiative ticket.
+  generator's reconcile run deterministic and journaled. It mints no CAP and changes no initiative ticket.
 - **conda-forge-expert.** `bmad_suite_metapackage.py` and its tests are conda-forge-expert's. AGENTS.md § *Where
   things are*: invoke the `conda-forge-expert` skill before any edit there, and close the effort with a retro that
   edits the skill's `SKILL.md` and `CHANGELOG.md` with a semver bump; the effort is not done until it lands.
@@ -219,7 +219,7 @@ steward test runs reconcile against a fake runner and a tmp tree.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-167 (Story 100.3's `estate reconcile`, first run by Story 100.7).
-  No CAP is minted, and no the initiative ticket text changes.
+  No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, item 2.
 - Epic: Epic 103 (new). Epic 100, which shipped STEWRD-CAP-167, is `done`.
 - Ledger key: `103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network`.

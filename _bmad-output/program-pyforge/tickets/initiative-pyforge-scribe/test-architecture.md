@@ -78,7 +78,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 46: Every rule an agent learns reaches every harness (SCRIBE-CAP-39 to SCRIBE-CAP-43)
 - Epic 47: Every harness finds current BMAD v7 knowledge (SCRIBE-CAP-44)
 - Epic 48: Every harness finds current conda-forge facts (SCRIBE-CAP-45)
-- Epic 49: `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
+- Epic 49: `AGENTS.md` names the result file, and says `loop` is parked (SCRIBE-REQ-29)
 - Epic 53: `AGENTS.md` reaches Claude Code in every folder (SCRIBE-REQ-33, SCRIBE-REQ-34)
 - Epic 69: Prove the thin path (pyforge-knowledge-packs Keep; KNWPCK-CAP-1, KNWPCK-CAP-2, KNWPCK-CAP-4, KNWPCK-CAP-5)
 - Epic 56: Install the product and prepare a repository (pyforge-knowledge-packs E01; KNWPCK-CAP-1)
@@ -277,7 +277,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 47.3 | live BMAD surfaces read only 7.3.0 | none observed |
 | 48.1 | every harness finds current conda-forge facts | none observed |
 | 48.2 | the snapshot's versions are held against the estate's pins | none observed |
-| 49.1 | `AGENTS.md` names the result file beside the plan, and says `spin` is parked | none observed |
+| 49.1 | `AGENTS.md` names the result file beside the plan, and says `loop` is parked | none observed |
 | 50.1 | one pack proves the form: Kedro's three snapshots are a skill | none observed |
 | 50.2 | the other four packs, and `.claude/docs/` is empty | none observed |
 | 51.1 | the registry and the check hold every pack to the tree | none observed |

@@ -25,7 +25,7 @@ baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
 
 ## Boundaries & Constraints
 
-**Always:** Reuse Story 6.1/3.11/3.12 tier resolution and `evaluate_retry_escalation`'s `>= max_dev_attempts` threshold semantics — never re-implement spin's on-disk policy.toml write path on dispatch (dispatch has no loop-home policy file). Floor-raise only, never downgrade. `model_tier_map` must remain the last tables in each marshal-policy.toml.
+**Always:** Reuse Story 6.1/3.11/3.12 tier resolution and `evaluate_retry_escalation`'s `>= max_dev_attempts` threshold semantics — never re-implement loop's on-disk policy.toml write path on dispatch (dispatch has no loop-home policy file). Floor-raise only, never downgrade. `model_tier_map` must remain the last tables in each marshal-policy.toml.
 
 **Never:** Change vendored bmad_loop, rewrite `render_policy_toml` tier batching, or add per-story mid-run model switching.
 
@@ -48,7 +48,7 @@ baseline_revision: '78fc2be72b980c64725efdb6764e1f74e57d7e32'
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_retry.py` — add pure `apply_dispatch_retry_floor_raise` + `should_dispatch_retry_escalate`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py:220-232` — extend launch model resolution with optional escalation inputs
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:536-547,1390-1402,1685-1695` — count prior failures, apply escalation, journal payload
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1898-2022` — read-only reference for spin parity
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1898-2022` — read-only reference for spin parity
 - `tests/unit/test_dispatch.py` — dispatch escalation integration tests
 - `tests/unit/test_dispatch_retry.py` — pure escalation unit tests (new or extend)
 

@@ -82,7 +82,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-unifying-strategy` UNIFY-CAP-11** (Queue and cache cannot evict each other). Story 49.5 exercised its
   success clause, "Filling the cache to its eviction limit provably loses no queued task", with the split test, and
   proved that test is not vacuous with the guard. This story makes the guard reliable. It changes no behaviour STEWRD-CAP-11
-  names, so it needs no new CAP and no the initiative ticket change.
+  names, so it needs no new CAP and no initiative ticket change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test.
 - **Origin.** `docs/dreams/pyforge-steward.md` Realization log, 2026-10-11 (eviction guard flake). Operator ruling
   2026-10-11, verbatim label "Mint steward fix story (Recommended)": "Steward fix story: make the regression guard
@@ -163,7 +163,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-unifying-strategy` UNIFY-CAP-11 (Queue and cache cannot evict each other), the CAP
-  Story 49.5 bound. No CAP is minted, and no the initiative ticket text changes.
+  Story 49.5 bound. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-11 (eviction guard flake) entry.
 - Epic: Epic 92 (new). Epic 49, which shipped the guard, is `done`, so the fix opens its own epic. `epic-92` and
   `epic-92-retrospective` are minted with it.

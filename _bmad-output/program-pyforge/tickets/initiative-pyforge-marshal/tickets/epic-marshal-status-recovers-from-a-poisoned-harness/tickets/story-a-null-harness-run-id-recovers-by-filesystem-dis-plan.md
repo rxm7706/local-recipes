@@ -28,6 +28,7 @@ Type / Effort / Deps: bugfix / S / —.
 
 ## Acceptance Criteria
 
+- Given a poll timeout (`MRS-LOOP-004`) journals `harness_run_id: null` permanently into the launch OUTCOME entry, and the only fallback re-read the same poisoned field When this story lands Then a timestamp-correlated `.bmad-loop/runs/` scan recovers the real id, the same discovery `cli/loop_run.py::_latest_run_dir` already did And status reports real state (`running`/`idle`/`stopped`) instead of `unknown`
 
 ## Boundaries & Constraints
 
@@ -41,6 +42,7 @@ Type / Effort / Deps: bugfix / S / —.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
+| a poll timeout (`MRS-LOOP-004`) journals `harness_run_id: null` permanently into | this story lands | a timestamp-correlated `.bmad-loop/runs/` scan recovers the real id, the same di | named finding / refuse |
 
 </intent-contract>
 
@@ -68,7 +70,18 @@ I want `marshal status` to recover the real run id from `.bmad-loop/runs/` when 
 field is null,
 So that a spin-time poll timeout cannot permanently blind status to a healthy run.
 
-*(The Spec cites this function at two different line numbers, `:659` and `:700` — both are drifted; cite
+**Type:** bugfix • **Effort:** S • **Deps:** — • **FR/AD:** spec-marshal-status-harness-run-id-poisoning CAP-1
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py`
+**Given** a poll timeout (`MRS-LOOP-004`) journals `harness_run_id: null` permanently into
+the launch OUTCOME entry, and the only fallback re-read the same poisoned field **When**
+this story lands **Then** a timestamp-correlated `.bmad-loop/runs/` scan recovers the real
+id, the same discovery `cli/loop_run.py::_latest_run_dir` already did
+**And** status reports real state (`running`/`idle`/`stopped`) instead of `unknown`
+**Status:** done — shipped `e7039b9ee6` (2026-08-15); reproduced against the live case
+(`pyforge-doctor` story 9.1's spin, a healthy ~40-minute run that `marshal status`,
+`fleet-picture` and `dashboard-gen`'s in-flight card had all been blind to).
+`test_poisoned_harness_run_id_recovers_via_filesystem_discovery` passes. *(The Spec cites
+this function at two different line numbers, `:659` and `:700` — both are drifted; cite
 neither as current.)*
 
 ## Covers

@@ -94,7 +94,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.1, the CI surfaces registry and its offline gate;
   Story 99.6 added the canary case). This story changes how the gate's tests build their cases, not what the gate
-  checks. It mints no CAP and changes no the initiative ticket.
+  checks. It mints no CAP and changes no initiative ticket.
 - **Governance.** `tests/scripts/test_ci_surface_gates.py` is on `spec-pyforge-steward`'s surface
   (`scripts/.spec-surface-baseline.json`). The fixture files are on no Spec's baseline.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
@@ -183,7 +183,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.1's offline gate and its tests; Story 99.6's canary
-  case). No CAP is minted, and no the initiative ticket text changes.
+  case). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-steward.md` § *Realization log*, the 2026-10-14 (CI and estate follow-ups) entry, its
   "Added the same day (ci-surface-gates fixture writes)" addition.
 - Epic: Epic 103, beside Stories 103.1-103.3. Epic 99, which shipped STEWRD-CAP-166, is `done`.

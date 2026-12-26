@@ -49,7 +49,7 @@ Ledger key: `60-3-the-shelf-follows-its-own-style-guide-and-the-manticore-and-an
 - Close the deferred-work row this story names with the commit that resolves it.
 
 **Never:**
-- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, a the initiative ticket, a generated page or `sprint-status-ledger.yaml`.
+- Never weaken an assertion that holds on Linux, hand-edit a compiled skill, an initiative ticket, a generated page or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 

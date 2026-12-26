@@ -71,7 +71,7 @@ violate `spec-adaptive-model-tiering`'s shipped floor-raise-only constraint.
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` — `evaluate_compression_ladder`, `ACTION_PRECEDENCE`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` — tick integration, sidecar load, journaling
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` — `escalation_threshold` in `[context]`
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` — writes `compression-ladder.json` at supervisor spawn
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` — writes `compression-ladder.json` at supervisor spawn
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py` — wire aggressiveness env mapping
 
 ## Tasks & Acceptance
@@ -220,7 +220,7 @@ Files changed (since `baseline_revision`):
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/supervise.py` — `evaluate_compression_ladder`, `CompressionEscalationDecision`, `ACTION_PRECEDENCE`
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py` — sidecar load, `_maybe_escalate_compression`, tick ordering
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py` — `resolve_compression_escalation_threshold`, schema docs
-- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py` — `compression-ladder.json` sidecar at supervisor spawn
+- `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py` — `compression-ladder.json` sidecar at supervisor spawn
 - `src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/policy.json` — `escalation_threshold` documented
 - `src/shared/packages/pyforge-marshal/tests/unit/test_supervise.py` — pure ladder + ordering tests
 - `src/shared/packages/pyforge-marshal/tests/unit/test_supervisor.py` — same-tick compression-before-budget-stop integration test

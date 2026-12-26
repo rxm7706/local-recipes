@@ -448,7 +448,7 @@ absorption). Four `drift-presumed` warns predate today (`spec-packaging-factory`
 scoped stamp.
 
 **Phase 2 — sequential re-derive through `bmad-agent-po` (one switch user at a time).** 78 Spec
-folders: doctor 9 (2 new the initiative ticket) → warden 4 → herald 5 → scribe 2 → Charter 1 → mason 9 →
+folders: doctor 9 (2 new initiative ticket) → warden 4 → herald 5 → scribe 2 → Charter 1 → mason 9 →
 atlas 8 → steward 16 (Unifying SPEC skipped: hand-edit exception) → marshal 24 (+ herald and atlas
 station Specs re-rendered once more). Zero reverts; every CAP id preserved; `spec-intelligence-hub`
 reads **`ready`**; `spec-django-accelerator-framework` reads **`absorbed`** with its full prior

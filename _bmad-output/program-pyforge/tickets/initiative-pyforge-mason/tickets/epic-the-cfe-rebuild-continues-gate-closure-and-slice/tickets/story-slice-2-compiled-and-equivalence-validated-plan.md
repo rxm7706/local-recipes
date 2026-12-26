@@ -121,7 +121,7 @@ BLOCKED-then-retry precedent.
   or `.claude/tools/conda_forge_server.py` (CFE surface) as part of *compiling the
   replacement* — `skf-create-skill` writes to a new, sibling skill directory (e.g. alongside
   `.claude/skills/cfe-recipe-generation/`), never back into the live CFE tree; mason consults
-  CFE, never edits it (mason-cfe-surface-check gate). Per the initiative ticket's own **Open Question 5**
+  CFE, never edits it (mason-cfe-surface-check gate). Per initiative ticket's own **Open Question 5**
   ("does a mid-campaign Rule-2 retro edit the legacy SKILL.md, the successor slice's skill, or
   both during the overlap window? — the first slice's retro sets the precedent"), where this
   story's closing retro actually lands is genuinely undecided by this spec; if it requires an

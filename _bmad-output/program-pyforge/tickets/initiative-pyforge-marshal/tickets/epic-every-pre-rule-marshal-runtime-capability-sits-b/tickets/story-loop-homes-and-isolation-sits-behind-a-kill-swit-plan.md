@@ -12,7 +12,7 @@ flag:
   provider: openfeature-file
   default: {production: on, staging: on, dev: on}
   scope: global
-  fallback: "`marshal factory spin` is listed disabled and refuses with usage code 2"
+  fallback: "`marshal factory loop` is listed disabled and refuses with usage code 2"
   cleanup: "90 days after ON in every environment (Q4): 2027-01-24, Story 110.38"
 context:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
@@ -27,10 +27,11 @@ context:
 
 ## Intent
 
-Doctor's flag inventory (`docs/governance/flag-inventory/pyforge-marshal.md`) does not read it as `runtime`: no landed citing story's `Surface:` names the entry point it is reached through, so it sits outside the population R1 measured. It is a pre-rule runtime capability all the same, so it takes the same kill switch (recorded on the Guild Spec's memlog, 2026-10-26). The operator ruled on 2026-09-28 that every capability sits behind a flag, with one retrofit flag per capability defaulting ON (Q6), and on 2026-10-26 approved the retrofit sheet as recommended (R1–R8): this row is a verb switch.
+**Problem:** `spec-pyforge-marshal` MARSHL-CAP-1 (loop homes and isolation) was minted before the rule date of 2026-09-28 and reaches a user at runtime through `marshal factory loop`. Doctor's flag inventory (`docs/governance/flag-inventory/pyforge-marshal.md`) does not read it as `runtime`: no landed citing story's `Surface:` names the entry point it is reached through, so it sits outside the population R1 measured. It is a pre-rule runtime capability all the same, so it takes the same kill switch (recorded on the Guild Spec's memlog, 2026-10-26). The operator ruled on 2026-09-28 that every capability sits behind a flag, with one retrofit flag per capability defaulting ON (Q6), and on 2026-10-26 approved the retrofit sheet as recommended (R1–R8): this row is a verb switch.
 
 **Approach:**
 - The key `pyforge.marshal.loop_homes` joins the one tree ON in every environment, with the five flagd metadata fields (steward Story 76.2); the clock runs from 2026-10-26 and Story 110.38 owns its retirement on 2027-01-24.
+- Read site: `marshal factory loop`. With the key OFF: `marshal factory loop` is listed disabled and refuses with usage code 2.
 - The verb stays listed in `--help` marked disabled and refuses with the station's usage code (Q3); no new exit code.
 
 Ledger key: `110-2-loop-homes-and-isolation-sits-behind-a-kill-switch`.
@@ -44,6 +45,8 @@ Type / Effort / Deps: feature / XS / none.
 ## Acceptance Criteria
 
 - **AC1 — The key.** `pyforge.marshal.loop_homes` is in `src/platform/config/flags.json` (`defaultVariant: on`) and in every environment of `flag-overlays.json` (`on`), with `owner`, `story`, `created` 2026-10-26, `on_everywhere` 2026-10-26 and `cleanup_by` 2027-01-24; `_SHIPPED_CLOCKS`, `per_environment` and `_SHIPPED_BOOLEANS` carry it.
+- **AC2 — ON.** The key is read at `marshal factory loop`, spelled literally, through `pyforge.core.flags` (or `django_pyforge.flags` on the host); ON keeps today's behaviour byte-identical.
+- **AC3 — OFF.** `marshal factory loop` is listed disabled and refuses with usage code 2.
 - **AC4 — Both states.** One test runs the key ON and OFF (`src/shared/packages/pyforge-marshal/tests/unit/test_retrofit_flags.py`).
 - **AC5 — The domain.** The station's frozen exit-code domain is unchanged: a refusal is the usage code 2.
 
@@ -96,4 +99,15 @@ Summary: built and reviewed in the MARSHL-CAP-7 retrofit PR (2026-10-26).
 
 ## Criteria (Story 110.2)
 
+As the operator who can turn any capability off without a redeploy,
+I want spec-pyforge-marshal MARSHL-CAP-1 (loop homes and isolation) behind one flag that defaults ON,
+So that the capability keeps today's behaviour until the switch is turned, and turning it reads as `marshal factory loop` is listed disabled and refuses with usage code 2.
 
+**Type:** feature • **Effort:** XS • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-1 (minted before the rule date; the flag inventory's runtime row); the Guild flag rule's retrofit (spec-feature-flag-governance, Q3, Q4, Q6; operator rulings R1–R3 of 2026-10-26)
+**Flag:** `pyforge.marshal.loop_homes` (default ON in dev, staging and production: a kill switch; a verb switch)
+**Surface:** `src/platform/config/flags.json`, `src/platform/config/flag-overlays.json`, `src/shared/packages/pyforge-marshal/tests/unit/test_retrofit_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/platform/tests/test_openfeature_file_flags.py`, `docs/governance/flag-inventory/pyforge-marshal.md` (regenerated)
+**Given** the capability reaches a user through `marshal factory loop` though the inventory's join does not read it as `runtime` (outside R1's measured population)
+**When** the retrofit lands
+**Then** `pyforge.marshal.loop_homes` is in the tree ON everywhere with its owner, story, created, `on_everywhere` and `cleanup_by` metadata; the key is read at `marshal factory loop` through `pyforge.core.flags`; OFF: `marshal factory loop` is listed disabled and refuses with usage code 2
+**And** one test runs both states; the station's exit-code domain is unchanged (a refusal is the usage code 2, never a new code)
+**Status:** done

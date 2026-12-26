@@ -73,7 +73,7 @@ Type / Effort / Deps: fix / S / none.
 - **`spec-pyforge-atlas` ATLAS-CAP-6** (one engine for compute, graph and vector). The read-only `ATTACH` joins a Postgres
   into the one DuckDB plane and never mints a second writable file (AD-4); these two tests prove that join and the
   refused write. This story makes their fixture start reliably. It changes no behaviour ATLAS-CAP-6 names, so it needs no new
-  CAP and no the initiative ticket change.
+  CAP and no initiative ticket change.
 - **`spec-pyforge-unifying-strategy` UNIFY-CAP-19** (canopy:FR-46, read-only live attach). Steward Story 34.1 shipped the
   test under it; its `verified:` line cites this file. The CAP's text does not change.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag, and this one changes only a test fixture.

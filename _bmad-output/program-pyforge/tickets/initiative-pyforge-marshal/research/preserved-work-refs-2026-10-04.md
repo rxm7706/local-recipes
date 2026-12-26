@@ -12,9 +12,14 @@ measured_at: "origin/main 33a7af0cb5 (2026-10-04), live `git ls-remote origin`, 
 # Preserved-work refs: inventory, root cause, and one standard
 
 > **Operator ask (2026-10-04).** The repo keeps work under many ref names, made by different
-> processes at different times. Standardize them correctly. **Status: research draft.** Nothing here
-> is decided. No tracked file changed outside this folder. The Dream entry, Spec delta, AD amendment
-> and stories are drafted in the companion `preserved-work-refs-2026-10-04-drafts.md`.
+> processes at different times. Standardize them correctly. Cover every execution mode: the
+> bmad-loop engine, `marshal factory loop`, `marshal factory dispatch` on every harness,
+> `marshal factory drain`, `bmad-agent-dev`, `bmad-agent-dev` (bare and dispatched), and hand-driven
+> sessions (`land/*` rebuilds, `steward workspace`, Claude Code and Cursor agent worktrees).
+>
+> **Status: research draft.** Nothing here is decided. No tracked file changed outside this folder.
+> The Dream entry, Spec delta, AD amendment and stories are drafted in the companion
+> `preserved-work-refs-2026-10-04-drafts.md`.
 
 ## 0. Verdict up front
 
@@ -141,6 +146,8 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | `refs/attempt-preserve-dirty/<run>-<base8>-<n>[-rN]`, `…-<head8>-orphan` | upstream bmad-loop | `BL/recovery_flow.py:1673-1738`, `BL/workspace.py:104-114, 253` | Uncommitted state before a rollback reset; an orphaned mount before reclaim | local only |
 | `bmad-loop/<run>/<story>` | upstream bmad-loop | `BL/workspace.py:87-101` | Each story under `isolation = "worktree"` | local; **pushed by marshal's stage pusher** (`M/supervisor/__main__.py:1803-1813`) |
 | `<run_dir>/failed/<story>/changes.patch` (spin) | upstream bmad-loop | `BL/workspace.py:529-590` | Failed unit (with `keep_failed`, the worktree and branch also stay) | gitignored file in the loop home (`.gitignore:812`) |
+| `attempt-preserve/<run>-<head8>` (marshal) | marshal loop supervisor, Story 20.4 | `M/supervisor/intent_gap_preserve.py:136-139`, with `git branch -f` at `:291-295`; called from `M/supervisor/__main__.py:3137-3158` | Intent-gap escalation where bmad-loop left `preserve_ref` empty | local only. **Not pushed**: the stage push covers only `loop/<slug>` and `task.branch` (`:1798-1813`) |
+| `<bmad_run_dir>/failed/<story>/changes.patch` (marshal) | marshal loop supervisor | `M/supervisor/intent_gap_preserve.py:160-169` | Same, uncommitted-only or as an overlay | gitignored file |
 | `<dispatch-runs>/<run>/failed/<story>/changes.patch` | marshal dispatch supervisor | `M/core/dispatch_preserve.py:19-21`; writer `M/dispatch_supervisor/__main__.py:287-347` | **Only** when the verdict is `FAILED` and there is git progress (`:2735-2746`). Untracked files are not captured (`M/adapters/vcs_git.py:815-848`) | gitignored Tier-3 (`.gitignore:798`). 120 such files on disk today |
 | `wip: <story> (auto-checkpoint)` commits | marshal | `M/core/worktree_checkpoint.py:11-66`; dispatch tick `M/dispatch_supervisor/__main__.py:2340-2355`; spin `M/supervisor/__main__.py:2652-2665` | Dirty and idle ≥ 60 s | on the working branch (dispatch pushes pre-verify, `:1898-1980`) |
 | synthetic `…(not a real commit)` objects | marshal `VcsPort` | `M/adapters/vcs_git.py:490-512` (merged-check), `:1347-1375` (merge-tree preview) | Every `is_branch_merged` call, including the dispatch supervisor tick (`M/dispatch_supervisor/__main__.py:443`) | dangling local objects. **19,412 today** |
@@ -239,6 +246,7 @@ from them was re-checked at its cited line before use here. Path abbreviations:
 | Mode | Failure | Abandon / stop | Re-arm / re-drive | Send-back | Success | Read back by | Retired by | Durable? |
 |---|---|---|---|---|---|---|---|---|
 | **bmad-loop engine** (bare, or under spin) | `attempt-preserve/*` + `refs/attempt-preserve-dirty/*` before the reset; kept-failed unit worktree + `bmad-loop/<run>/<story>` + `failed/…/changes.patch` under the run dir | `discard_worktree` force-deletes the unit branch on resume (preceded by the reclaim park) | Re-mount parks the old tip under `attempt-preserve/*`; the resolve re-drive restores only in-place runs | n/a | Squash-merge into `loop/<slug>`; unit branch deleted | `state.json` `preserve_ref`; defer notice | **bmad-loop prune at the next run start**; `run_retention` tarring | **No**. Local refs and gitignored files |
+| **`marshal factory loop`** | Adds the intent-gap `attempt-preserve/*` (`git branch -f`) or a patch; stage pushes `loop/<slug>` and `bmad-loop/<run>/<story>` | `marshal teardown` removes the home (and every gitignored run artifact), then `-D loop/<slug>` | as engine | n/a | `marshal land` merges the `loop/<slug>` PR and deletes `loop/<slug>` on origin by default | status `failed_patches`, `escalated_preserve_ref`; `missing-preserve-check`; `baseline-drift-check` | teardown, land, bmad-loop prune; `marshal retire` for unit branches | **Partly**: pushed unit branches until someone deletes them; the intent-gap ref and the patches are not |
 | **`marshal factory dispatch`** (same on `claude`, `cursor`, `copilot`, `gemini`, `devin`; no harness branching in preserve code, `M/data/harness_profiles/*.toml`, default preference `M/core/policy.py:639`) | `FAILED` + progress writes `dispatch-runs/<run>/failed/<story>/changes.patch` and a `dispatch-preserve` journal pair. The branch is already pushed pre-verify | `stopped_externally` / `blocked`: **nothing preserved** beyond what the branch already holds (no writer, `M/dispatch_supervisor/__main__.py:2735`) | Re-dispatch reuses the worktree and branch; new baseline = HEAD; `MRS-DISP-036` warns (`M/cli/dispatch.py:441-479, 2912-2945`) | New session on the same worktree and branch (`M/core/dispatch_harness_done.py:140-200`) | PR merged with `--delete-branch`; local `-D` in heal | status `dispatch_preserve_ref` (`M/cli/dispatch.py:1437-1441`); `missing-preserve-check` dispatch plane | **Worktree never removed by marshal**; the patch is never retired | **Partly**: committed work pushed pre-verify; uncommitted work only in the local patch |
 | **`marshal factory drain`** (`--stories`, `--campaign`, `--max-in-flight`; `M/cli/dispatch.py:3727, 3766, 3791`) | Per story, as dispatch (`run_fleet_drain` `M/cli/dispatch.py:5572` → `dispatch_once` `:2480`) | Campaign journals only (`fleet-drain-runs/<run>`, `M/core/dispatch_fleet.py:35, 52-53`; wave journals) | as dispatch | as dispatch | as dispatch | campaign journal | n/a | as dispatch; **the campaign records no preserve fact** |
 | **`bmad-agent-dev` bare** | intent_gap: unnamed patch in `implementation-artifacts`, then revert (`step-04-review.md:71`) | — | bad_spec: revert, keeping only notes (`:72`) | — | Local commit, "Do not push" (`:115-116`) | `bmad-loop-resolve` `restore_patch` | never | **No** |
@@ -370,7 +378,8 @@ from them was re-checked at its cited line before use here. Path abbreviations:
    Only the server ruleset and in-code checks reach them.
 
 **Live producers today:**
-- upstream bmad-loop (both families, unit branches, failed patches) on every spin run;
+- upstream bmad-loop (both families, unit branches, failed patches) on every loop run;
+- marshal loop (intent-gap `attempt-preserve/*`, patches);
 - marshal dispatch (dispatch patches, synthetic objects every 60 s);
 - the unpushed-work remedy (whenever a session follows it);
 - `bmad-agent-dev` (unnamed patch);
@@ -412,7 +421,7 @@ meaning; only protection lists name them.
    only clone that holds them. This is recoverable today and not after the next gc past the 2-week
    window.
 3. **bmad-loop's prune can delete protected work.** Any local `refs/heads/attempt-preserve/*` beyond
-   the newest 20 is deleted at the next spin run start, whatever its name. That includes marshal's
+   the newest 20 is deleted at the next loop run start, whatever its name. That includes marshal's
    intent-gap refs and hand-named ones. No local `attempt-preserve/*` exist today only because the
    incident removed them.
 4. **Story 87.1's `--retire` cannot pass on GitHub.** Ruleset 24451573 blocks deleting
@@ -625,6 +634,7 @@ refs/tags/archive/<original ref path without refs/heads/ or refs/tags/>        (
 | Producer | Meaning |
 |---|---|
 | `bmad-loop` | promoted upstream scratch: rollback, re-mount, orphan, kept-failed unit |
+| `intent-gap` | marshal loop Story 20.4 |
 | `dispatch` | dispatch supervisor |
 | `build` | `bmad-agent-dev` / `bmad-agent-dev` before a revert |
 | `sweep` | `worktree_sweep.py` |

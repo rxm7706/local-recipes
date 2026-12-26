@@ -64,7 +64,7 @@ baseline_revision: '98a32785e3877cd9bf23cf70737233be1ab8b5af'
 
 ## Code Map
 
-- `src/pyforge/marshal/cli/retire.py` — NEW. `add_retire_subparser`, `run_retire(args, *, vcs=None, fs=None, harness=None) -> int`, `_render_text_retire`. Reuses `cli/deploy.py`'s `_latest_run_dir`/`_resolve_harness_run_id_for_resume` (imported from `cli/spin.py`, mirroring `_gather_claimed_commits`'s own established local-import convention) and `_home_path` (from `cli/init.py`).
+- `src/pyforge/marshal/cli/retire.py` — NEW. `add_retire_subparser`, `run_retire(args, *, vcs=None, fs=None, harness=None) -> int`, `_render_text_retire`. Reuses `cli/deploy.py`'s `_latest_run_dir`/`_resolve_harness_run_id_for_resume` (imported from `cli/loop_run.py`, mirroring `_gather_claimed_commits`'s own established local-import convention) and `_home_path` (from `cli/init.py`).
 - `src/pyforge/marshal/core/retire.py` — NEW. Pure evidence-classification: `RetirementCandidate` (frozen dataclass: `slug`, `branch`, `story_key`), `RetirementProposal`/`InsufficientEvidence` result shapes, `classify_retirement(candidate, *, merged_by_patch_id, run_concluded, recorded_merge_sha) -> RetirementProposal | InsufficientEvidence` (pure, AD-4), `is_structurally_excluded(branch: str) -> bool` (the `loop/*` prefix check).
 - `src/pyforge/marshal/core/findings.py` / `core/verdict.py` — EDIT. Register + classify `MRS-RETIRE-001`..`MRS-RETIRE-00N` (malformed `--project` slug, a `VcsCommandError` during evidence gathering, a `delete_branch` failure under `--execute`).
 - `src/pyforge/marshal/cli/main.py` — EDIT. Wire `retire_cli.add_retire_subparser(subparsers)`.

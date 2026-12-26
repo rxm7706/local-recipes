@@ -77,7 +77,7 @@ page's kind.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-atlas` ATLAS-CAP-63, ATLAS-CAP-69. No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capabilities: `spec-pyforge-atlas` ATLAS-CAP-63, ATLAS-CAP-69. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-22 entry (filled boards still read "Data gap").
 - Epic: Epic 37 (in progress). Story 37.11 is minted `done`.
 - Ledger key: `37-11-a-board-s-note-reads-data-gap-only-where-data-is-missing`; status at mint `done`.

@@ -105,7 +105,7 @@ and knows the ticket tree's shapes by dated rules, each naming its writer. No so
 **Always:** reach the store through `sources/store.py`; show each new or restated test red first; read every verdict
 from its exit code; keep every check code other readers parse.
 
-**Never:** edit a the initiative ticket, a memlog, a ledger, a `tickets.toml`, the conda-forge-expert test or a Dream; edit any
+**Never:** edit an initiative ticket, a memlog, a ledger, a `tickets.toml`, the conda-forge-expert test or a Dream; edit any
 file under `_bmad-output/` but this plan; reach the network.
 
 ## Acceptance Criteria
