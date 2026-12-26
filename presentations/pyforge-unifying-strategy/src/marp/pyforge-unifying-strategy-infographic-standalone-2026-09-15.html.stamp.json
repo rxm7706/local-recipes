@@ -10,7 +10,7 @@
     "presentations/pyforge-unifying-strategy/src/marp/pyforge-unifying-strategy-infographic-2026-09-15.md": "32080510700a7a694cdc9c10d4d07300785f63dc8ffdc6da946919d5e657634f"
   },
   "tools": {
-    "deck_export.py": "296ae8743f186f5b",
+    "deck_export.py": "46265b1ec835e742",
     "marp-cli": "4.2.3",
     "playwright-chromium-headless-shell": "156.0.8078.4",
     "pyforge.herald.refresh": "debc30fad0a0cba9",
