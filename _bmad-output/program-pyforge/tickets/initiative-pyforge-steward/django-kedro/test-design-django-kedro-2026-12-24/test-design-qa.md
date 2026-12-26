@@ -435,8 +435,8 @@ changed since the commit that was looked at.
 two-machine lanes by hand on the released commit, on the machines that rulings 77 to 79 allow. For release Run that is
 Story 178.14: one command, `pixi run gates`, runs or reads each gate at that commit and writes
 `evidence/<commit>/gates.json`, with pass or fail for each. The scans and the coverage figure of `QG-007` come with
-Story 174.31. A row of the two trials counts for `QG-008` only while no path that it rests on has changed since; a row
-that has gone stale is run again by hand. Each record of a walk, a trial, a review or a session is also held to the release, as Story 178.14 says: its commit is an ancestor of the release with the product's source and lock unchanged, or a dated waiver says why. A red job of the product's CI stops the merge of its change.
+Story 174.31. A row of the two trials counts for `QG-008` only while no path that it rests on has changed since, or while a
+dated waiver names it (ruling 121); without one, a row that has gone stale is run again by hand. Each record of a walk, a trial, a review or a session is also held to the release, as Story 178.14 says: its commit is an ancestor of the release with the product's source and lock unchanged, or a dated waiver says why. A red job of the product's CI stops the merge of its change.
 
 | Gate | Stage | Passes when |
 | --- | --- | --- |
@@ -475,7 +475,7 @@ fails, and the last column says which Story of release Run has it.
 | A trial's row reads "not run there" on every host | `check-record --rows` fails it | 174.33 |
 | A record looked at a commit that the release does not hold, or names no path | `check-record` refuses it | 174.33 |
 | A record names fewer paths than it rests on | `pixi run gates` compares the whole of the product's source and lock, whatever paths a record names, and wants a dated waiver where they differ | 178.14 |
-| A result belongs to another commit, or the paths of a trial's row have changed since | It does not count | 174.33, 178.14 |
+| A result belongs to another commit, or the paths of a trial's row have changed since | It does not count; for a trial's row a dated waiver may stand instead (ruling 121) | 174.33, 178.14 |
 | A test passes with its change taken out | Each Story shows its test failing first, and the review of the Story reads that. No command checks it: a named exception to the shared page, in the operator's approval | None |
 | An agent session on the operator's machine commits a record under the operator's name | **Nothing stops it.** The check asks for the author of a commit and cannot tell the two apart; this is the stated limit of ruling 113. The operator reads the list of 178.14 before the rehearsal | None |
 

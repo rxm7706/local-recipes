@@ -40,7 +40,7 @@ look, layout or keyboard behaviour was checked.
 | F-UX-13 | Minor | A run that could not start offers an act that no Story builds. | Fixed: "Change and run". |
 | F-UX-14 | Minor | A sign-in about to end must warn, and no Story builds that. | Fixed: a sign-in lasts 24 hours in release Run (`django-kedro:AD-43`), and WCAG asks for a warning only below 20, so none is built (proposed; the architect confirms the length). |
 | F-UX-15 | Minor | The set-up row promises a sample run that no Story builds. | Fixed: set-up ends at the empty list of projects. |
-| F-UX-16 | Minor | The rendered page is older than ruling 109. | Fixed by one sentence in the page. The whole page is rendered again from version 1.5.0 when the change lands; until then `ux-system-django-kedro.md` says that it shows 1.4.0. |
+| F-UX-16 | Minor | The rendered page is older than ruling 109. | Fixed by one sentence in the page. The whole page was rendered again from version 1.5.0 on 2026-12-26. |
 
 Added after the review: beside "Import a file" stands the warning of ruling 112, that no personal data may be put in. Its words
 are proposed.

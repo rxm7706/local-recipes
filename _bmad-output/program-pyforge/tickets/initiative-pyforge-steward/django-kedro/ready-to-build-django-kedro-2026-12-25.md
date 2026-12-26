@@ -20,7 +20,7 @@ publication, on GitHub alone (ruling 110). Something new goes to a later release
 **The operator approved the Stories of release Run at commit `________`.** Not filled in: no approval is given yet.
 Whoever records it writes the commit here, and the operator's words as a ruling in the product's Dream.
 
-Releases after Run are not approved, and each is revisited first. Before a session dispatches, it reads the seven lines
+Releases after Run are not approved, and each is revisited first. Before a session dispatches, it reads the lines
 of the page's level 1 again. A Story whose wording has moved since that commit needs a new approval, except where only
 its Unknown line was cleared or its `refined` mark was set.
 

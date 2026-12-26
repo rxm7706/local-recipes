@@ -62,9 +62,9 @@ folder that holds this plan.
 **For** the people who will design this, slice it into tickets and build it. It builds on five documents:
 
 - the Dream, [Every Kedro run can be watched, repeated and proved](../../../../../../docs/dreams/django-kedro.md). Its
-  114 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
+  121 [operator rulings](../../../../../../docs/dreams/django-kedro.md#operator-rulings-2026-12-23) are settled, and
   "ruling 11" here means number 11 there. Rulings 27 to 38 were given on 2026-12-24, after the review of this document,
-  rulings 39 to 42 on the same day, after the review of the spine, and rulings 43 to 114 on 2026-12-25;
+  rulings 39 to 42 on the same day, after the review of the spine, rulings 43 to 114 on 2026-12-25, and rulings 115 to 121 on 2026-12-26;
 - the [architecture spine](../arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md), whose
   architecture decisions (AD) are cited as `django-kedro:AD-n`, because a bare `AD-n` in this initiative is steward's
   own;

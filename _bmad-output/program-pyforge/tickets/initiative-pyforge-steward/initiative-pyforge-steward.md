@@ -699,7 +699,7 @@ pyforge-steward, converted from its v6 planning folder.
 - companion — foundry-capability-ledger/modes.md
 - companion — foundry-capability-ledger/extract.md
 - companion — foundry-capability-ledger/remode-2026-11-10.md
-- dream — docs/dreams/django-kedro.md, its operator rulings 1 to 114 and its constraints
+- dream — docs/dreams/django-kedro.md, its operator rulings 1 to 121 and its constraints
 - companion — django-kedro/prd-django-kedro-2026-12-23/prd-django-kedro-2026-12-23.md, version 1.15.0, sections Invariants, Capabilities Matrix and Epic map
 - companion — django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md, version 1.7.0, sections Invariants and decisions, What must be proved first and Capability map
 - companion — django-kedro/ux-system-django-kedro-2026-12-23/ux-system-django-kedro.md, with `DESIGN.md` and `EXPERIENCE.md` beside it

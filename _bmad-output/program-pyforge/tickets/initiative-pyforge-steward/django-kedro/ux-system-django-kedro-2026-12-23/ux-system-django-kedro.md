@@ -157,7 +157,7 @@ each. The eighth waits with the Parts page.
 
 | File | What it shows |
 |---|---|
-| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.4.0 |
+| [ux-system-django-kedro.html](ux-system-django-kedro.html) | This document and both companions as one page to explore, rendered from version 1.5.0 |
 | [mockups/run-form.html](mockups/run-form.html) | Fill in a typed form, 10 states |
 | [mockups/watch.html](mockups/watch.html) | Watch the graph and the log, 15 states; one of them plays |
 | [mockups/receipt.html](mockups/receipt.html) | Read a finished run as a receipt, 10 states |
