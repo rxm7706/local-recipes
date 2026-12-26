@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the command line and the pages"
 template: ux-system
 label: "System UX Design"
-version: 1.1.0
+version: 1.2.0
 category: ux-product
 status: draft
 created: "2026-12-25"
@@ -32,6 +32,7 @@ built. Where this document names a command, a flag or a message, a builder follo
 - [Messages](#messages)
 - [JSON](#json)
 - [Pages](#pages)
+- [Later releases](#later-releases)
 - [Voice](#voice)
 - [Accessibility floor](#accessibility-floor)
 - [Key flows](#key-flows)
@@ -285,6 +286,61 @@ From release Show. Plain Markdown, no front matter the repository did not ask fo
   body unchanged. Where `publish-snapshots = false`, there is none.
 
 "No date" means no date of generation: a record's `captured` is printed.
+
+## Later releases
+
+These add codes and lines; none of release Keep's changes (knowledge-packs:AD-22).
+
+### Coverage (Show)
+
+`check` does not judge coverage. `pages` writes it into the catalog, and prints:
+
+| Code | Level | Sentence |
+|---|---|---|
+| `package-not-used` | note | a pack names `<package>` (`<ecosystem>`), which this repository does not use. |
+
+A tool with no pack reads "none" in its row. There is no line for it: it is a gap, not a fault.
+
+### Proof (Prove)
+
+```text
+$ pyforge-knowledge-packs prove kedro-knowledge --harness claude-code --scratch ~/tmp/proof --ask "Imre asked, 2027-03-02"
+kedro-knowledge  claude-code 2.1.0  10 questions: 9 with, 3 without, 0 set aside.
+wrote docs/governance/knowledge-proofs.toml
+results: ~/tmp/proof/kedro-knowledge-results.json (not in the repository)
+```
+
+Before the sessions it says which harness it will start, how many sessions, and where. It asks for no confirmation: the
+ask on the call is the confirmation. `prove --grade <dir>` prints the same summary line.
+
+| Code | Level | Sentence |
+|---|---|---|
+| `proof-no-gain` | note | `<with>` with the pack and `<without>` without: no gain. |
+| `read-outside` | note | question `<n>` set aside: a session read `<path>` outside its copy. |
+
+### Watch (Prove)
+
+```text
+$ pyforge-knowledge-packs watch --ask "weekly look, 2027-03-02"
+note  release-newer  kedro-knowledge/kedro-knowledge-base.md/kedro: verified 1.9.0, upstream has 2.0.0. Changes: <address>.
+watch: 4 upstream lists read, 1 newer release. Exit 0.
+```
+
+| Code | Level | Sentence |
+|---|---|---|
+| `release-newer` | note | verified `<recorded>`, upstream has `<newest>`. Changes: `<address or none named>`. |
+| `upstream-unreadable` | cannot | `<list>` could not be read: `<why>`. |
+
+The last line of `watch` counts the lists read and the newer releases, and says "incomplete" where any was unreadable.
+
+### Taking a pack (Share)
+
+```text
+$ pyforge-knowledge-packs adopt vizro-knowledge --origin "skills add, team data-platform"
+wrote knowledge-packs.toml
+wrote .claude/skills/vizro-knowledge (link)
+FINDING  pin-unmapped  vizro-knowledge/vizro-knowledge-base.md/vizro: no reader says where this repository holds it. Next: fill reader, file and lookup, or set held = false
+```
 
 ## Voice
 

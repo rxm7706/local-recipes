@@ -2,7 +2,7 @@
 title: "Knowledge packs a repository can make, keep current and prove"
 template: prd
 label: "Initiative PRD"
-version: 1.5.0
+version: 1.6.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -58,10 +58,10 @@ planning folder. The verbs after the command, such as `check`, are placeholders 
 **For** the people who will design this, slice it into tickets and build it. It builds on four things:
 
 - the Dream, [Any repository gives its agents current knowledge of the tools it uses](../../../../../../docs/dreams/knowledge-packs.md).
-  Its twenty-eight [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
+  Its twenty-nine [operator rulings](../../../../../../docs/dreams/knowledge-packs.md#operator-rulings-2026-12-25)
   are settled, and "ruling 9" here means number 9 there. Rulings 17 to 21 answer the five questions that version
   1.2.0 of this document carried to the operator, rulings 22 to 25 came after the naming study and the press
-  release, and rulings 26 to 28 while the design system and the test design were written;
+  release, and rulings 26 to 29 while the design system, the test design and the tickets were written;
 - the pattern for products, in [steward's Dream](../../../../../../docs/dreams/pyforge-steward.md), entry of 2026-12-25,
   *A product is built here, stands alone and moves as it is*. It binds this product, and
   [What the pattern fixes](#what-the-pattern-fixes) lists what it settles;
@@ -254,8 +254,11 @@ The pattern is steward's to state and this document's to keep. For this product 
 - a Story that builds the product carries `flag-exempt: standalone-product`, and the unit's rows in the capability
   ledger get their paragraph in the mode rules when they are minted.
 
-**Stories are cut for all four releases** (ruling 26, "All four releases"). Later releases' Stories may be rewritten
-after the first teaches us.
+**The whole product is planned, all four releases** (rulings 26 and 29). The operator's words: "I want to reach a point
+where the entire product and all releases are planning complete - we can always edit and enhance as we progress and
+check / refine with every release - e.g revisit at run ready". So every release has its decisions, its messages, its
+tests and its Stories now, and **before the first Story of a release is built, its plan is revisited** against what the
+earlier releases taught. This document reads "revisit at run ready" as that step; the reading is this document's.
 
 **Four releases.** What release Keep holds is ruled (ruling 19, "Keep: E01 to E07 (Recommended)"). The names, what
 the three later releases hold, and their order are *proposed*.

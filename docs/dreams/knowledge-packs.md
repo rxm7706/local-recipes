@@ -206,6 +206,12 @@ Rulings 26 to 28 were given on 2026-12-25, while the product's design system and
     not help in the proof, stop presenting packs as helpful knowledge (offer the check alone, or withdraw). Of two
     offered: "Accept both (Recommended)".
 
+Ruling 29 is the operator's own words, given while the tickets were written.
+
+29. **Planning depth.** "All of it - I want to reach a point where the entire product and all releases are planning
+    complete - we can always edit and enhance as we progress and check / refine with every release - e.g revisit at
+    run ready".
+
 ## What it looks like when real
 
 These are outcomes. Where a sentence names a part, such as a registry or a catalog, the part is AD-10's, which

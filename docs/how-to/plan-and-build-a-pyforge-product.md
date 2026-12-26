@@ -35,6 +35,9 @@ persona writes it. A fresh session reviews it before the operator is asked to ap
 | 8 | Test design | Risks, levels, coverage by line and invariant, gates |
 | 9 | Tickets | Capability lines, epics, Stories; then a fresh review; then the operator approves the wording |
 
+Plan all releases before the first is built, and **revisit a release's plan before its first Story is built**, against
+what the earlier releases taught (operator, 2026-12-25).
+
 Ask the operator's choices as short multiple-choice questions that stand alone. Record an answer word for word, with
 the line of the option chosen; label your own reading as yours.
 
@@ -58,7 +61,7 @@ the line of the option chosen; label your own reading as yours.
 
 - **Every lane runs from the installed packages**: build, install into a clean environment, run there, and fail when a
   module of the product was loaded from the source folder.
-- A test names the line it covers (`E05.1`) or the invariant (`INV-7`). A gate finds a passing test or a signed record
+- A test names the line it covers (`E05-L01`) or the invariant (`INV-7`). A gate finds a passing test or a signed record
   for every numbered line in scope and every invariant.
 - Each gate is a command that exits 0, or a signed record a command checks: a person's walk or session with its commit,
   date, steps and result.

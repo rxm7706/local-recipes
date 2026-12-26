@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: the spine under E01 to E13"
 template: arch-spine
 label: "Architecture Spine"
-version: 1.3.0
+version: 1.4.0
 category: delivery
 status: draft
 created: "2026-12-25"
@@ -48,8 +48,8 @@ document, and nobody has read this version.
 - the [gates before a release](#gates-before-a-release).
 
 Each decision names the epics that it binds. The [capability map](#capability-map) lists the decisions of each epic.
-The decisions for [later releases](#decisions-for-later-releases) are thin on purpose: they fix what Keep must not
-block, and leave the rest to the epic that builds it.
+The decisions for [later releases](#decisions-for-later-releases) are written as far as is known today (ruling 29 of
+the Dream). Each release's plan is revisited before it is built.
 
 `[ADOPTED]` marks a decision whose title names a choice that a ruling or the pattern for products settled; the rest of
 its rule is this document's. *Proposed* marks a value that is this document's and that nobody has ruled. *Reported*
@@ -622,63 +622,119 @@ calls one or reads what one wrote. No command writes a pack's content with a mod
 
 ## Decisions for later releases
 
-Each fixes only what release Keep must not block. The epic that builds it may add to it.
+Written as far as is known today, so that no release starts unplanned. Each release is revisited before it is built
+(PRD, *Scope*), and the epic that builds it may add to these.
 
 ### knowledge-packs:AD-16 — Pages are a pure function of four inputs (Show)
 
 - **Binds:** E08. **Keeps:** INV-11.
 - **Rule:** `pages` writes `index.md` (the catalog), `<pack>.md` (the card) and `<pack>--<snapshot>.md` into the pages
-  folder, from the config, the packs, the list of tools and, from `E10` on, the proof rows, and from nothing else. It skips a draft
-  (INV-15). Where the settings say `publish-snapshots = false` it writes no snapshot page (PRD `E08`, line 4). Packs
-  and rows are written in the order of their names. No page holds a date of generation, or anything that changes when
-  only a version in a version file moves. `--check` compares and writes nothing; each page that differs is the finding `page-stale`, and
-  `pages` without a `pages-folder` refuses.
+  folder, from the config, the packs, the list of tools and, from `E10` on, the proof rows, and from nothing else. It
+  skips a draft (INV-15). Where the settings say `publish-snapshots = false` it writes no snapshot page (PRD `E08`,
+  line 4). Packs and rows are written in the order of their names. No page holds a date of generation, or anything that
+  changes when only a version in a version file moves.
+- **What it owns:** a file in the pages folder that carries the generator's first line is its own. `pages` rewrites it,
+  and removes it when nothing produces it any more; every other file there it leaves. `--check` compares and writes
+  nothing: a page that differs, is missing, or is its own and no longer produced, is the finding `page-stale`.
+- **Refusals:** `pages` without a `pages-folder`, or with one that leaves the repository's root.
+- **Test:** two runs compare equal; a fixture lock refresh changes nothing; a removed pack's pages go; a hand-written
+  file stays.
 
 ### knowledge-packs:AD-17 — Coverage reads declared names through the same readers (Show)
 
 - **Binds:** E09.
-- **Rule:** the tools a repository uses are the names of the **declared** sightings of manifest readers, which this
-  epic adds for the files that `manifests` lists (`pixi-toml`, `pyproject`, `package-json`; *proposed*), or the names
-  in the list file that `tools-list` names: one name to a line, a line that starts with `#` ignored, and a line in
-  square brackets naming a group. A name is matched with a pack's `[[package]]` of the same ecosystem. A package that
-  a pack names and no such source holds is a note, not a finding (PRD `E09`, line 2).
+- **Rule:** the tools a repository uses are the names of the **declared**, direct dependencies of the files that
+  `manifests` lists, or the names in the list file that `tools-list` names.
+
+  | Reader | Reads | Ecosystem |
+  |---|---|---|
+  | `pixi-toml` | `dependencies` and `pypi-dependencies`, of the workspace and of each feature and target | `conda`, `pypi` |
+  | `pyproject` | `project.dependencies`, `project.optional-dependencies` and `dependency-groups` (PEP 735) | `pypi` |
+  | `package-json` | `dependencies` and `devDependencies` | `npm` |
+
+  Names compare as PEP 503 has them for `pypi`, and exactly otherwise. A name is listed once per ecosystem, however
+  many groups hold it.
+- **The list file:** one name to a line; a line that starts with `#` is ignored; a line in square brackets names the
+  group of the names after it. A name with no group stands first.
+- **Matching:** a name is covered by a pack whose `[[package]]` has the same ecosystem and name; a list-file name, which
+  has no ecosystem, by a `[[package]]` or a `tools` entry of the same name. A package a pack names that no source holds
+  is the note `package-not-used`, never a finding (PRD `E09`, line 2). `[[wanted]]` rows are printed as written.
+- **Test:** one fixture for each reader and one for the list file, each with its whole answer.
 
 ### knowledge-packs:AD-18 — The harness table gains evidence, as files (Prove)
 
 - **Binds:** E12.
-- **Rule:** the table of knowledge-packs:AD-11 gains, for each harness, a level and the file that is its evidence: a
-  note of a person's sighting with the harness's version and the day, or the proof rows. A row with no file stands at
-  "documented". A row whose vendor page was read more than 90 days ago, counted on the day a release is built, is marked as old
-  (PRD `E12`, line 2).
+- **Rule:** the table of knowledge-packs:AD-11 is one TOML file in the package: for each harness its name, folder,
+  vendor page and the day it was read, and the evidence files of this release. An **evidence file** is a Markdown file
+  in the product's folder whose frontmatter holds `harness`, `version`, `date`, `by` and `level` (`seen`). A
+  **measured** row names proof rows instead. A harness with no file stands at `documented`. A row's level is computed
+  from what it names, never written by hand. A row whose vendor page was read more than 90 days ago, counted on the day
+  a release is built, is marked as old (PRD `E12`, line 2); the release build fails on an evidence file that does not
+  parse.
+- **Test:** the level of each fixture row, and a build on a row 91 days old.
 
 ### knowledge-packs:AD-19 — The proof drives a harness through one small adapter (Prove)
 
 - **Binds:** E10. **Keeps:** INV-3.
-- **Rule:** for each harness it knows, an adapter says three things: how to start one session with one question in a
-  given folder, how to limit the session to tools that read and search files, and how to read from the session's
-  transcript which files it opened. A harness for which the second or the third cannot be said has no adapter, and is
-  proved by hand from transcripts a person captures (PRD `E10`, lines 3 and 5). The first adapter is for Claude Code.
-- **The scratch copies** are made under a folder the person names, from the repository's tracked files. Neither holds
-  the pack's questions file. The second holds no file of the pack: not its folder, its entries in the link folders
-  or its pages (PRD `E10`, line 2). A question on which a transcript shows a read outside the session's copy counts
-  for neither side (PRD `E10`, line 8).
+- **Rule:** an adapter has three functions: start one session with one question in a given folder and return its
+  transcript; say which flags limit the session to reading and searching files; and name the files the transcript shows
+  it opened. A harness for which the second or third cannot be written has no adapter, and is proved by hand
+  (PRD `E10`, lines 3 and 5). The first adapter is for Claude Code.
+- **The scratch copies** are made under the `--scratch` folder, which must lie outside the repository, from the
+  repository's tracked files (`git ls-files`, allowed here because this step needs an ask). Neither holds the pack's
+  questions file. The second holds no file of the pack: not its folder, its entries in the link folders or its pages
+  (PRD `E10`, line 2). A question on which a transcript shows a read outside the session's copy counts for neither side
+  (PRD `E10`, line 8).
+- **A transcript for grading** is one JSON file for each question and arm: `pack`, `question`, `arm` (`with` or
+  `without`), `answer`, and `opened` where the capture can tell. A person who captures by hand writes these files.
+- **The row**, appended to the `proofs-file` as TOML: `pack`, `date`, `harness`, `version`, `model` where named,
+  `questions`, `with`, `without`, `set_aside`, `how` (`adapter` or `hand`) and `limited` (whether the tools were). The
+  answers go to a results file under `--scratch`, never into the tree. A pack whose `with` is not above `without` is
+  noted `proof-no-gain`; a set-aside question is noted `read-outside`.
+- **Exit:** 0 when a row was made, 2 otherwise; never 1. `prove --grade` needs no ask.
 - **Not fixed here:** the flags of any harness. T4 read them on one day, and the epic reads them again.
 
 ### knowledge-packs:AD-20 — The watch asks public release lists, and nothing else (Prove)
 
 - **Binds:** E11. **Keeps:** INV-3.
-- **Rule:** `watch` asks only the places that the packs' `pack.toml` files name, with the standard library alone,
-  sends nothing of the repository, and is tested on recorded answers. It is a report and no check: its items are
-  notes or `cannot-judge`, never a `finding`, so it exits 0 or 2 (PRD `E11`, line 1). An answer that is refused or
-  limited is "could not read", never "nothing newer".
+- **Rule:** `watch` asks only the places that the packs' `pack.toml` files name, with the standard library alone, and
+  sends nothing of the repository, and reads no token or credential. An `[[upstream]]` has a `kind`: `github-tags`
+  (`repo`) or `pypi` (`name`); a `pin`; a `pattern` with one group that finds a version in a tag; and `docs` and
+  `changes` where there are any. A release is newer when its version is above the record's as PEP 440 orders them; for
+  a commit pin the newest matching tag's commit is compared (PRD `E11`, line 3).
+- **What it reports:** `release-newer` (note) for each pack and pin with a newer release; `upstream-unreadable`
+  (`cannot-judge`) where an answer is refused, limited, not parseable or does not come; never "nothing newer" for what
+  it did not read. It redirects only to the host it asked.
+- **Exit:** 0 or 2 (PRD `E11`, line 1). **Test:** recorded answers for each kind, a refused and a limited answer, a
+  tag that does not match, and a cut network.
 
 ### knowledge-packs:AD-21 — Taking a pack adds a block, and maps its pins (Share)
 
 - **Binds:** E13.
-- **Rule:** `adopt <pack>` reads a pack that is already under the skills root, adds its `[[pack]]` block to the
-  config with the `origin` the person gives (PRD `E13`, line 3), and writes one `[[pack.snapshot.pin]]` for each pin
+- **Rule:** `adopt <pack>` reads a marked pack that is already under the skills root. It refuses, with nothing written,
+  when the card does not parse, when the contract number is not read, or when a block of that name exists. It adds the
+  `[[pack]]` block with the `origin` the person gives (PRD `E13`, line 3), and one `[[pack.snapshot.pin]]` for each pin
   of each record with no reader, file or lookup. Such a pin is the finding `pin-unmapped` until a person fills it or
-  sets `held` to `false`. It downloads nothing.
+  sets `held` to `false`. It makes the pack's entries in the link folders. It downloads nothing.
+- **What travels:** the pack's records, questions and `pack.toml`; never the other repository's registry, gaps or
+  wanted tools.
+- **Test:** a pack made in a `pixi.lock` repository, adopted into a `uv.lock` one, right both ways after mapping.
+
+### knowledge-packs:AD-22 — A later release adds codes and never changes one
+
+- **Binds:** E08, E09, E10, E11, E13.
+- **Rule:** the codes of release Keep keep their meaning and level for ever. Later releases add these, each with one
+  level:
+
+  | Release | Code | Level |
+  |---|---|---|
+  | Show | `page-stale` | `finding` |
+  | Show | `package-not-used` | `note` |
+  | Prove | `proof-no-gain`, `read-outside` | `note` |
+  | Prove | `release-newer` | `note` |
+  | Prove | `upstream-unreadable` | `cannot-judge` |
+
+  Share adds none: `pin-unmapped` and `no-held-pin` are Keep's.
 
 ## Alternatives considered
 
@@ -798,7 +854,10 @@ epic that needs the contract, so that no epic waits for a later one.
 | The pack, version 1: card, `pack.toml`, record, questions | E02 | Every epic; scribe's recall (the estate's Story 52.1), which reads packs without importing the product |
 | A finding, the list of codes, and the JSON output, schema 1 | The thin path, then E02 | E05, E06, E08, E09, E13; a repository's own tools |
 | A sighting | The thin path, then E04 | E05, E09, E11, E13 |
-| The proof row | E10 | E10, whose pages show it |
+| The proof row and the grading transcript | E10 | E10, whose pages show it |
+| The list file of tools | E09 | E09, and the estate's code that writes it |
+| The evidence file of a harness | E12 | E12 |
+| `[[upstream]]` in `pack.toml` | E02, which judges `pack.toml` | E11 |
 
 ## Capability map
 
@@ -814,12 +873,12 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 | E05 The currency check | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-7, knowledge-packs:AD-8, knowledge-packs:AD-12 |
 | E06 The refresh procedure | knowledge-packs:AD-5, knowledge-packs:AD-8, knowledge-packs:AD-12 |
 | E07 The skill | knowledge-packs:AD-5, knowledge-packs:AD-9, knowledge-packs:AD-13 |
-| E08 Pages | knowledge-packs:AD-5, knowledge-packs:AD-8, knowledge-packs:AD-9, knowledge-packs:AD-16 |
-| E09 Coverage | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-8, knowledge-packs:AD-17 |
-| E10 The proof | knowledge-packs:AD-5, knowledge-packs:AD-9, knowledge-packs:AD-19 |
-| E11 The upstream watch | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-7, knowledge-packs:AD-20 |
+| E08 Pages | knowledge-packs:AD-5, knowledge-packs:AD-8, knowledge-packs:AD-9, knowledge-packs:AD-16, knowledge-packs:AD-22 |
+| E09 Coverage | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-8, knowledge-packs:AD-17, knowledge-packs:AD-22 |
+| E10 The proof | knowledge-packs:AD-5, knowledge-packs:AD-9, knowledge-packs:AD-19, knowledge-packs:AD-22 |
+| E11 The upstream watch | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-7, knowledge-packs:AD-20, knowledge-packs:AD-22 |
 | E12 Harness evidence | knowledge-packs:AD-5, knowledge-packs:AD-11, knowledge-packs:AD-18 |
-| E13 Taking a pack | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-8, knowledge-packs:AD-9, knowledge-packs:AD-21 |
+| E13 Taking a pack | knowledge-packs:AD-5, knowledge-packs:AD-6, knowledge-packs:AD-8, knowledge-packs:AD-9, knowledge-packs:AD-21, knowledge-packs:AD-22 |
 
 ## Where this document and the PRD differ
 
@@ -837,9 +896,9 @@ knowledge-packs:AD-4 and knowledge-packs:AD-15 bind every epic and are left out 
 | The floor of each dependency | The first Story | It needs a solve on three systems |
 | Whether pixi reads the folder's workspace from `pyproject.toml` | The first Story (knowledge-packs:AD-1) | From memory only |
 | The sandbox tool of knowledge-packs:AD-3, and what stands in for it on macOS and Windows | The first Story | It depends on what the runners offer |
-| Conda and npm range grammars for `floor` | Release Show, with the manifest readers | No pin of the estate needs one |
+| Conda and npm range grammars for `floor` | When a repository needs one | No pin of the estate needs one; coverage needs names, not ranges |
 | The flags of each harness | `E10` | They change, and T4 read them on one day |
-| Which release lists the watch can ask, beyond a tag list and PyPI | `E11` | No epic of Keep needs it |
+| Release lists beyond GitHub tags and PyPI | When a pack needs one | Two kinds cover what is known |
 | A third rule for a pin | After three months of the estate's use | The PRD's OKR-3 measures the need |
 | How the estate's local gate learns of the product's lanes | Steward | The first product left the same question open |
 

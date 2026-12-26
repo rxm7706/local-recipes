@@ -2,7 +2,7 @@
 title: "pyforge-knowledge-packs: test design"
 template: test-design
 label: "System Test Design"
-version: 1.1.0
+version: 1.2.0
 status: draft
 created: "2026-12-25"
 updated: "2026-12-25"
@@ -21,7 +21,8 @@ One document, not two: the product is one command-line process with no service, 
 architecture document to hold that the [spine](../arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md)
 does not. The [PRD](../prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md)'s invariants are INV-1 to
 INV-18; its epics are `E01` to `E13`, all of which get Stories (ruling 26). Release Keep (`E01` to `E07`) is planned in
-full here; later releases by epic, in less depth, and each is deepened when its release starts. Nothing is built, so nothing here has run. Every number is *proposed* unless it names its source.
+full here; later releases by epic, as far as is known today (ruling 29 of the Dream); each release's plan is revisited before it is
+built. Nothing is built, so nothing here has run. Every number is *proposed* unless it names its source.
 
 ## Summary
 
@@ -68,6 +69,8 @@ Probability and impact 1 to 3; score is the product; 6 and above is high.
 | R-12 | A noisy check makes people loosen pins | Business | 2 | 2 | 4 | Not a test: the PRD's OKR-3 measures it | Product |
 | R-13 | A harness changes how it loads skills | Business | 3 | 2 | **6** | Dated harness table; a watched session, on a person's ask | E07, E12 |
 | R-14 | A proof session reads the answers or the repository | Data | 3 | 2 | **6** | Listings of both copies; transcript with an outside read is set aside | E10 |
+| R-15 | The watch reads nothing and reports nothing newer | Data | 2 | 3 | **6** | Refused, limited, unparseable and cut answers each exit 2 | E11 |
+| R-16 | A proof result is read as proof of real help | Business | 3 | 2 | **6** | The report and the catalog say what was measured | E10, E08 |
 
 ## Test levels
 
@@ -168,14 +171,19 @@ goes from red to green with the refresh page alone (`E06`, a signed record).
 
 ### Later releases, by epic
 
-| Epic | P0 | Cannot be automated |
-|---|---|---|
-| E08 Pages | Equal pages across two runs; a lock refresh changes none; drafts have none; `page-stale` | A person reads the pages |
-| E09 Coverage | Declared names read; "not used here"; wanted rows untouched | Nothing |
-| E10 The proof | Both scratch copies listed; a read outside sets the question aside; grading on recorded transcripts | A real proof run, on a person's ask |
-| E11 The watch | Recorded answers; a cut network is exit 2; it exits 0 or 2 | A real upstream, on a person's ask |
-| E12 Harness evidence | No row above its evidence; the 90-day mark | A person's sighting in a harness |
-| E13 Taking a pack | A pack made with `pixi.lock`, adopted with `uv.lock`, right both ways | Nothing |
+Priority as above. Each row is a scenario group; the epic's Stories name their tests.
+
+| Epic | P0 | P1 | P2 | Cannot be automated |
+|---|---|---|---|---|
+| E08 Pages | Equal bytes across two runs; a lock refresh changes none; drafts have none; `page-stale` for a differing, missing or orphaned page | `publish-snapshots = false`; links into `references/` rewritten; a hand-written file stays | Catalog order; "no gain" shown | A person reads the pages |
+| E09 Coverage | Each manifest reader's whole answer; a package not used is a note; wanted rows untouched | The list file with groups and comments; PEP 503 matching | A name in two ecosystems | Nothing |
+| E10 The proof | Both copies listed and hold no answer; scratch outside the root; no `--ask`, no session; a read outside sets the question aside | Recorded transcripts graded; the row's fields; `proof-no-gain` | A harness with no adapter refused with the hand route | One real run, on a person's ask |
+| E11 The watch | No `--ask`, no connection; refused, limited and cut are exit 2, never "nothing newer"; exit never 1 | Both list kinds; commit pins; a tag that does not match | A redirect to another host refused | A real upstream, on a person's ask |
+| E12 Harness evidence | No level above its evidence; a broken evidence file fails the build | The 90-day mark at 90 and 91 days | `init` proposes from the same table | A person's sighting in each harness |
+| E13 Taking a pack | Both ways across `pixi.lock` and `uv.lock`; refusals write nothing | `pin-unmapped` until filled; `held = false`; origin kept | A pack of another contract version refused | Nothing |
+
+Risks of later releases, added to the register: **R-15** a watch reads nothing and says nothing newer (2 x 3 = 6, E11);
+**R-16** a proof result is read as proof of real help (3 x 2 = 6, the report says what it measured, E10).
 
 ## Fixtures
 
