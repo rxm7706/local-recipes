@@ -74,6 +74,10 @@ deferred:
       No owner is named.
     location: src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py:73
     severity: low
+  - summary: "Marshal's `init` makes a loop home's `_bmad-output/implementation-artifacts` link, which doctor's shelf check names as a stray."
+    evidence: "`cli/init.py` lines 2668 to 2687 make the link in a loop home, relative, to `projects/<slug>/implementation-artifacts`, because the released bmad-loop reads its Tier-3 folder there. `docs-shelf-occupancy` lists the names it allows at the root of `_bmad-output/` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py` line 39) and the link's name is not one, so the check warns when it runs in a loop home. Fix: allow the name when it is a link into `projects/`, or make no link once the homes un-park on a release that needs none."
+    location: "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py:39"
+    severity: low
 ---
 
 <intent-contract>

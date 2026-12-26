@@ -72,6 +72,10 @@ deferred:
       `pyforge.core.ticket_tree` (line 445), and nothing binds `core` itself. No owner is named.
     location: src/shared/packages/pyforge-doctor/tests/meta/test_source_independence.py:427
     severity: low
+  - summary: "Doctor's initiative ticket still holds an Assumption about `DEFERRED_SPECS`, a list no code holds."
+    evidence: "`_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md` line 242 says `spec-pyforge-charter` is registered in `DEFERRED_SPECS`; `git grep DEFERRED_SPECS -- src scripts` prints nothing. The task descriptions this row also named read the ticket tree now. Fix: drop the Assumption through `bmad-agent-po`, with its decision line on doctor's memlog."
+    location: "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md:242"
+    severity: low
 ---
 
 <intent-contract>

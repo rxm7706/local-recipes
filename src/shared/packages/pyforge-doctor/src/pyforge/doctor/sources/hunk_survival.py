@@ -67,7 +67,8 @@ that still stands on a row resolved at ``head`` (operator ruling D69: a line the
 corrected, written by the first commit in the range that wrote that exact text; the survival pass above keeps reading
 every line the range wrote) is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
 commit that wrote it is on or after ``chain.RESOLUTION_EVIDENCE_CUTOFF``; every other line is counted as
-grandfathered, so a later move of a cited file never reds a line already on ``main``. ``chain.resolution_line_citations``
+grandfathered, so a later move of a cited file never reds a line already on ``main``. A line the row held word for word
+at the merge base is such a line, also when the branch took it out and put it back. ``chain.resolution_line_citations``
 reads its citations (77.1's patterns; a URL, a host-prefixed token, an all-digit run id and a dotted module name are
 not judged). A path resolves when ``head``'s tree holds it, or a path that ends in its file name and holds its
 directories in order; ``:n`` (``:n-m``) needs a file of at least ``n`` (``m``) lines, ``::symbol`` one that names the
@@ -593,6 +594,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
     writes: dict[tuple[str, str], list[tuple[str, list[str]]]] = {}
     fixers: dict[str, dict[tuple[str, str], list[str]]] = {}
     heads: dict[str, dict[str, _Row]] = {}
+    bases: dict[str, dict[str, _Row]] = {}
     for ledger in sorted(path for path in listing.split("\n") if path in ledgers):
         touching = repo.git(
             "rev-list", "--reverse", "--topo-order", "--no-merges", "--full-history",
@@ -613,6 +615,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                     fixers.setdefault(commit, {})[(ledger, ident)] = _location_paths(row.locations)
         if any(key[0] == ledger for key in writes):
             heads[ledger] = _rows(repo.show(rng.head_sha, ledger) or "")
+            bases[ledger] = _rows(repo.show(rng.merge_base, ledger) or "")
 
     # Pass 2: each row resolved at `head` is judged by its latest fix commit.
     judged: list[_Judged] = []
@@ -639,8 +642,10 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                 if owned:
                     candidates[fix] = owned
         # Ruling D69: the citation pass judges the lines that stand on the row at head, each written by the first
-        # commit in the range that wrote that exact text, so a line this branch corrected is judged as corrected.
-        seen: set[str] = set()
+        # commit in the range that wrote that exact text, so a line this branch corrected is judged as corrected. A line
+        # the row held word for word at the merge base is `base`'s, whatever took it out and put it back on the way.
+        at_base = bases[ledger].get(ident)
+        seen: set[str] = set(at_base.resolutions) if at_base is not None else set()
         standing: list[tuple[str, list[str]]] = []
         for commit, values in written:
             kept: list[str] = []

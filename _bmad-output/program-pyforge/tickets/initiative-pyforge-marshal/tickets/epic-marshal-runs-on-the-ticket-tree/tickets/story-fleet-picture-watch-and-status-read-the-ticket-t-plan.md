@@ -51,6 +51,10 @@ deferred:
     evidence: "2026-12-12, the separate re-review of Story 139.18 (16 of 18 mutants killed; N05 is equivalent)."
     location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:1900"
     severity: low
+  - summary: "The flag `marshal status --reconcile-ledger` names a ledger, and it reconciles each plan that reads `done` against the merges on main."
+    evidence: "`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py` line 531 declares the flag. The lead session kept the name when Story 139.18 moved the read to plans, because renaming a flag changes the contract `contract.md` lists. Fix: a contract Story that renames it, or a decision that the name stays."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:531"
+    severity: low
 ---
 
 <intent-contract>

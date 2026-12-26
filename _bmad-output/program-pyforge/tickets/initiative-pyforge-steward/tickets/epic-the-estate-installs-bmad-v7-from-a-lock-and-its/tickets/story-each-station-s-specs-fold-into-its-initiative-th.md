@@ -49,6 +49,10 @@ deferred:
     evidence: "2026-12-12, the lead session's note on the fix pass of Story 164.4 (running note of the correction `3d8d37d3bf`): the listing is conservative. The post-fold spec-text pass may read them `MARSHL-CAP-13` and `MARSHL-CAP-17`; the same holds for the four tokens of the plan of the cap-1-2-4-5 story at lines 70, 274, 398 and 400."
     location: "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-a-seed-adopted-repo-edits-its-own-files-and-keep/tickets/story-seed-accept-records-an-intended-edit-and-repo-ow-plan.md:128"
     severity: low
+  - summary: "The foundry ledger's extract page shows a prefixed id as its example of the unprefixed heading form."
+    evidence: "`_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md` line 58 gives `- **CAPBLT-CAP-1 — Tracked ledger.**` as the example of `**CAP-n — title**`. Fix: write the example with a bare `CAP-1`, or drop the form if no reader takes it any longer."
+    location: "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md:58"
+    severity: low
 id: 4
 ---
 

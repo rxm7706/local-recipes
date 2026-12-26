@@ -54,7 +54,7 @@ deferred:
       `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122` reads, under (m)'s label, "a Story built
       alone has its own worktree and one session, and a group of one station's related Stories has one worktree and
       one build session". The build session changed the line so that the page does not contradict itself, and it
-      quotes no ruling text. CAP-199 in steward's the initiative ticket still gives (m) as each Story in its own worktree, built
+      quotes no ruling text. CAP-199 in steward's initiative ticket still gives (m) as each Story in its own worktree, built
       by one session, and gives the group to (ce). Closes when the (m) line says what (m) ruled, with a pointer to
       (ce) for the group, and the (ce) line alone carries the group clause.
     location: docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md:122

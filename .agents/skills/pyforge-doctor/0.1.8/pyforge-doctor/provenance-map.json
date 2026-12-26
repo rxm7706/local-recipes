@@ -3,12 +3,12 @@
   "skill_name": "pyforge-doctor",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-doctor",
-  "source_commit": "f6e8add376331b959635c7951220fcbc6e0da48d",
+  "source_commit": "9d57a5a903a83515c0f31c2445ee8b6cd634e11c",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
     "date": "2026-12-26",
-    "commit_short": "f6e8add376",
+    "commit_short": "9d57a5a903",
     "station": "doctor",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-agent-behaviour-rules-are-checked-at-the-merge/tickets/story-an-id-two-branches-mint-with-different-text-fails-plan.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"

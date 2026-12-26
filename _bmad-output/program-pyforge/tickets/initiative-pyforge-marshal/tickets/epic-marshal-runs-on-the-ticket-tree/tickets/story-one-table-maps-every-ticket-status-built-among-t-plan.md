@@ -77,6 +77,10 @@ deferred:
       statuses. Owner: marshal Story 139.6.
     location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py:834
     severity: low
+  - summary: "Marshal's status table reads four words no plan holds, `review`, `drafted`, `contexted` and `ready`, and two of them widen what a landing moves to `done`."
+    evidence: "`ALIASES` reads `drafted` as `draft` and `contexted` as `ready-for-dev`, both rows a landing advances (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py` lines 58 to 63). No plan of the store holds any of the four. Fix: drop the four words, or end `drafted` and `contexted` as rows a landing advances."
+    location: "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/ticket_status.py:62"
+    severity: low
 ---
 
 <intent-contract>
