@@ -98,7 +98,7 @@ decision is required.
 | Unsupported dataset type (e.g. `json.JSONDataset`) | `read_dataset("sbom_normalized_bom_entry")` | `provenance_kind="unavailable"`; `build_stamp=null`; `reason` names the dataset's type | No error expected |
 | Unknown dataset name | `read_dataset("no_such_ds")` | No envelope constructed | Propagates `catalog.load`'s exception unchanged |
 | Dashboard grounded/bsl-shell page, backing Parquet present | `build_dashboard(data_root=<dir with a real file>)` | That page's Card text contains the file's mtime (ISO-8601) + `AD-17` | No error expected |
-| Dashboard bsl-shell page, composed store not yet materialized (today's default state) | `build_dashboard()` (default `data_root`) | `staleness-report`/`query-atlas`/`detail-cf-atlas` Cards state "unavailable" + `AD-17`; page still renders with an empty grid | No error expected |
+| Dashboard bsl-shell page, composed store not yet materialized (today's default state) | `build_dashboard()` (default `data_root`) | `staleness-report`/`query-atlas`/`detail-conda-forge-atlas` Cards state "unavailable" + `AD-17`; page still renders with an empty grid | No error expected |
 | Dashboard no-bsl-shell page | `behind-upstream` / `whodepends` | Card states no data function is registered + `AD-17` | No error expected |
 
 </intent-contract>
@@ -332,7 +332,7 @@ does not mistake it for a spec deviation.
 resolvable via existing `dashboard/data.py` constants — no new path logic
 needed): `feedstock-health` → `_data.FEEDSTOCK_HEALTH_PARQUET`; `my-feedstocks`
 → `_data.PACKAGE_MAINTAINERS_PARQUET`; `staleness-report` / `query-atlas` /
-`detail-cf-atlas` → `_data.PACKAGES_PARQUET` (today typically absent — the
+`detail-conda-forge-atlas` → `_data.PACKAGES_PARQUET` (today typically absent — the
 composed store is DW-D2-deferred, so these 3 pages report `unavailable` until
 that store lands, which is honest and correct, not a bug); `behind-upstream` /
 `whodepends` → no file, always `unavailable`.

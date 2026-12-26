@@ -1,4 +1,4 @@
-# Validation Report — cf_atlas Kedro/Dagster/DuckDB Migration PRD
+# Validation Report — conda_forge_atlas Kedro/Dagster/DuckDB Migration PRD
 
 - **Rubric:** `.claude/skills/bmad-agent-pm/assets/prd-validation-checklist.md`
 - **Run at:** 2026-07-17T02:15:00Z (headless; browser-open skipped)

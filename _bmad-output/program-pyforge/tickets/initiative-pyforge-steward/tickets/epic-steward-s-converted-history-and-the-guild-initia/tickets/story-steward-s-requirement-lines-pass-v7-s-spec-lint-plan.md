@@ -477,7 +477,7 @@ The check that reads the companion against the base: `checkcompanion.py` (scratc
   After: `steward init`, `shell-init`, `setup` and `initrepo` shall take a fresh machine to validate-fast green.
 - `STEWRD-CAP-49` (initiative ticket, line 175). Before: every outbound HTTP call goes through one chokepoint (`_http.py`) that resolves trust (truststore) and auth (JFrog / GitHub / `.netrc` chain) from environment variables at ... (51 words; the whole text, byte for byte, is at `capabilities-pyforge-steward.md` § STEWRD-CAP-49)
   After: Every outbound HTTP call shall go through `_http.py`, which resolves trust and auth from environment variables at call time, with no enterprise endpoint tracked.
-- `STEWRD-CAP-50` (initiative ticket, line 176). Before: all atlas read-side CLIs answer from local state (cf_atlas.db, caches) with no network dependency. Success: read commands succeed with networking disabled.
+- `STEWRD-CAP-50` (initiative ticket, line 176). Before: all atlas read-side CLIs answer from local state (conda_forge_atlas.db, caches) with no network dependency. Success: read commands succeed with networking disabled.
   After: All atlas read-side CLIs shall answer from local state, with no network dependency.
 
 **Text of each id before and after, batch 7:**

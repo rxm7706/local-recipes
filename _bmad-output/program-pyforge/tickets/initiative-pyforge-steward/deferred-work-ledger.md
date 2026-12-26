@@ -10106,15 +10106,6 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 ### DW-steward-165-4-5: No entry of the baseline carries a written reason that names herald Story 74.6, though herald's `webhook.py` entry is held only for the dated comment of the first deferral and that Story is its owner
 
 
-### DW-steward-165-6-3: The compiled station skills pyforge-atlas, pyforge-mason and pyforge-warden (and cf-atlas-legacy) still cite the station contract or the CFE scripts by their old paths, and the root AGENTS.md SKF block rows name the harness link; each moves only by an attended Skill Forge rebuild and skf-export-skill.
-
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-atlas-mason-and-warden-read-the-ticket-tree-test-plan.md`
-  summary: The compiled station skills pyforge-atlas, pyforge-mason and pyforge-warden (and cf-atlas-legacy) still
-  cite the station contract or the CFE scripts by their old paths, and the root AGENTS.md SKF block rows name the
-  harness link; each moves only by an attended Skill Forge rebuild and skf-export-skill. evidence: 2026-12-16, steward
-  Story 165.6 build.
-
 ### DW-steward-165-6-4: Atlas's planning-record test reads the ticket tree and the git history from the repository root, a root handoff that the atlas live job's path filter does not name; the derivation of the filter is blind to a `planning_store.initiative_dir` read, so the filter's rows for the three initiatives are kept by hand
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-atlas-mason-and-warden-read-the-ticket-tree-test-plan.md`
@@ -10614,7 +10605,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-what-moves-bmad-and-what-reads-the-store-read-v7/tickets/story-the-upgrade-duty-moves-bmad-by-pinned-refs-its-p-plan.md`
   summary: docs/explanation/enterprise-deployment.md is stale on four conda-forge-expert scripts touched on 2026-12-12 before this Story, and now on cli.py too; it was not re-verified here.
-  evidence: docs-currency at the lane head names it with 5 stale sources: _http.py, detail_cf_atlas.py, vulnerability_scanner.py and cve_manager.py (last touched 2026-12-12 before the lane base) and cli.py (this Story). Re-verifying the page means reading it against the four scripts, which this Story did not do.
+  evidence: docs-currency at the lane head names it with 5 stale sources: _http.py, detail_conda_forge_atlas.py, vulnerability_scanner.py and cve_manager.py (last touched 2026-12-12 before the lane base) and cli.py (this Story). Re-verifying the page means reading it against the four scripts, which this Story did not do.
   location: docs/explanation/enterprise-deployment.md:15 (the frontmatter's `verified:` line; `sources:` at line 2)
   origin: spec-deferred 901ad9b0facb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low

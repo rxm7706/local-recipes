@@ -26,7 +26,7 @@ single provable claim.
 **Approach:** No new data sources, pipelines, datasets, ranking rules, or verification rules —
 this is Epic 23's (and the whole dream's) closing verification-plus-documentation story, the exact
 shape of `spec-21-8-end-to-end-verification-gate.md` one epic level up. Run the full bootstrap
-chain on a genuinely empty data root with no `CF_ATLAS_DB` and no Excel workbook touched; confirm
+chain on a genuinely empty data root with no `CONDA_FORGE_ATLAS_DB` and no Excel workbook touched; confirm
 `identity_complete_export.parquet` and `inventory_verified_packages.parquet` exist with the
 contracted schema; re-run the identity/priority parity tests against their frozen corpora; confirm
 Story 23.6's BSL gist markdown still matches the legacy scripts on the same fixture; confirm Epic
@@ -43,7 +43,7 @@ state. Item-by-item mapping to §7 below.
   modified by this story — Epic 23's data-plane work (23.1-23.6) is proven read-only here, never
   extended, mirroring `spec-21-8`'s identical constraint one epic up.
 - The bootstrap run uses a genuinely empty `PYFORGE_ATLAS_DATA_ROOT` (never an already-populated
-  local dev data dir) with `CF_ATLAS_DB` unset AND no Excel workbook (`docs/Analysis_Dataset-
+  local dev data dir) with `CONDA_FORGE_ATLAS_DB` unset AND no Excel workbook (`docs/Analysis_Dataset-
   2026-08-12.xlsx` or any successor) read at any point in the run.
 - Each of `complete-export-contract.md` §7's seven numbered conditions is re-verified fresh by
   THIS story's own run, not cited from an earlier story's narrower-state Verification section (the
@@ -85,7 +85,7 @@ story's own `stories.yaml` row — see Design Notes.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|----------------|----------------------------|-----------------|
-| Fresh clone, no `CF_ATLAS_DB`, no workbook, empty data root | `PYFORGE_ATLAS_DATA_ROOT` unset or empty dir; `CF_ATLAS_DB` unset; no `.xlsx` read anywhere in the run | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` materializes Tier 0-3 + `enterprise_jfrog_consumption`/`enterprise_conda_maintainers` (§7 item 1) | Any non-zero exit or workbook touch is a story blocker |
+| Fresh clone, no `CONDA_FORGE_ATLAS_DB`, no workbook, empty data root | `PYFORGE_ATLAS_DATA_ROOT` unset or empty dir; `CONDA_FORGE_ATLAS_DB` unset; no `.xlsx` read anywhere in the run | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` materializes Tier 0-3 + `enterprise_jfrog_consumption`/`enterprise_conda_maintainers` (§7 item 1) | Any non-zero exit or workbook touch is a story blocker |
 | Post-bootstrap schema check | Bootstrap complete | `identity_complete_export.parquet` exists with the full 63-column set from `spec-23-5`'s table, including the 35 `GIST_SCHEMA` names + the OT-handoff columns (§7 item 2) | A missing column is a story blocker, not a deferred finding |
 | Deliverable A fixture check | Frozen `tests/fixtures/inventory_identity/` corpus | `inventory_verified_packages.parquet` matches the 14-column deliverable A shape (`complete-export-contract.md` §2) on the fixture (§7 item 3) | A mismatch is a story blocker |
 | Identity + priority parity | Frozen fixture corpora for both `..._ot_identity.py` and `..._priority.py` | Both parity test suites (21.6's identity parity, 23.3's priority parity) pass against the fully-built Kedro surface, re-run fresh (§7 item 4) | A regression here means an earlier 21.x/23.x story broke parity — fix upstream, do not weaken this story's AC |
@@ -142,7 +142,7 @@ story's own `stories.yaml` row — see Design Notes.
   spec's frontmatter or `fleet-picture`) before dispatching this story's implementation — the
   transitive set is larger than this story's own two-item `depends_on` (see Design Notes).
 - **Item 1:** run `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` on a genuinely empty
-  `PYFORGE_ATLAS_DATA_ROOT` with `CF_ATLAS_DB` unset; confirm Tier 0-3 sources AND
+  `PYFORGE_ATLAS_DATA_ROOT` with `CONDA_FORGE_ATLAS_DB` unset; confirm Tier 0-3 sources AND
   `enterprise_jfrog_consumption.parquet`/`enterprise_conda_maintainers.parquet` all materialize;
   confirm no `.xlsx` file is read anywhere in the run (grep the bootstrap + pipeline code paths
   for `load_workbook`/`openpyxl` reachable from the default `kedro run`, or instrument and check).
@@ -185,7 +185,7 @@ story's own `stories.yaml` row — see Design Notes.
   in this story's own Verification / Auto Run Result section when dispatched.
 
 **Acceptance Criteria (one per `complete-export-contract.md` §7 item):**
-1. Given no `CF_ATLAS_DB` and no Excel workbook touched, when `pixi run -e pyforge-atlas
+1. Given no `CONDA_FORGE_ATLAS_DB` and no Excel workbook touched, when `pixi run -e pyforge-atlas
    pyforge-atlas-bootstrap` runs on an empty `PYFORGE_ATLAS_DATA_ROOT`, then Tier 0-3 sources and
    `enterprise_jfrog_consumption.parquet`/`enterprise_conda_maintainers.parquet` all materialize.
 2. Given the bootstrapped root, when `identity_complete_export.parquet`'s schema is diffed against
@@ -279,7 +279,7 @@ IDs in the frontmatter-adjacent story metadata).
 
 **Commands (run once the full transitive dependency set above is done and this story dispatches):**
 - `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` on an empty `PYFORGE_ATLAS_DATA_ROOT`, no
-  `CF_ATLAS_DB` — expected: exit 0, Tier 0-3 + enterprise consumption all materialize, no `.xlsx`
+  `CONDA_FORGE_ATLAS_DB` — expected: exit 0, Tier 0-3 + enterprise consumption all materialize, no `.xlsx`
   touched.
 - Schema diff of `identity_complete_export.parquet` against `spec-23-5`'s 63-column table —
   expected: exact match.
@@ -318,7 +318,7 @@ asserting upstream suites for §7 items 2–5 remain on disk.
 
 | Item | Result | Notes |
 |------|--------|-------|
-| 1 Bootstrap | **operator-run** | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` on empty `PYFORGE_ATLAS_DATA_ROOT`, `CF_ATLAS_DB` unset |
+| 1 Bootstrap | **operator-run** | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` on empty `PYFORGE_ATLAS_DATA_ROOT`, `CONDA_FORGE_ATLAS_DB` unset |
 | 2 Schema 63-col | **matched (upstream)** | `test_identity_complete_export.py` |
 | 3 Deliverable A | **matched (upstream)** | `test_inventory_verified_packages.py` |
 | 4 Identity+priority parity | **matched (upstream)** | `test_identity_parity_fixtures.py` + `test_inventory_priority_assignments.py` |
@@ -345,7 +345,7 @@ pixi run -e pyforge-atlas pyforge-atlas-test -- \
   src/shared/packages/pyforge-atlas/tests/dashboard/test_identity_gist_markdown.py -q
 pixi run -e local-recipes dashboard-dryrun
 # Item 1 (attended, empty data root):
-#   export PYFORGE_ATLAS_DATA_ROOT=$(mktemp -d) && unset CF_ATLAS_DB
+#   export PYFORGE_ATLAS_DATA_ROOT=$(mktemp -d) && unset CONDA_FORGE_ATLAS_DB
 #   pixi run -e pyforge-atlas pyforge-atlas-bootstrap
 ```
 

@@ -139,7 +139,7 @@ Type / Effort / Deps: feature / M / none.
   fetched 117 months, with no marker. Warm re-run (listing only): 12 s, peak RSS 2.65 GB.
   - **Before:** 0 rows in all five tables.
   - **`core_downloads`:** 35,032 packages, every one `s3-parquet`, none with a null `downloads_30d`.
-  - **Against legacy** (`cf_atlas.db`, read-only; the review re-derived every atlas row with an independent DuckDB
+  - **Against legacy** (`conda_forge_atlas.db`, read-only; the review re-derived every atlas row with an independent DuckDB
     query over legacy's own month cache, and they match exactly):
     - **The Epic's tolerance figure:** legacy holds 31,041 nonzero `s3-parquet` rows refreshed 2026-10-18. 30,907 of
       them equal atlas exactly. The other 134 are legacy's separator merge, where legacy's value is the sum over the

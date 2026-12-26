@@ -161,7 +161,7 @@ as scope approval (unattended build-auto); recipe batches follow.
 
 | Metric | Count (post–Phase H refresh) |
 |--------|------:|
-| Sole-maintainer feedstocks (cf_atlas) | 584 |
+| Sole-maintainer feedstocks (conda_forge_atlas) | 584 |
 | **Wave H remainder** (H1 C1 + H1 C2 + H2 + v1-refresh) | **90** |
 | H1 C1 (v0 feedstock, meta-only, version-current) | 0 |
 | H1 C2 (v1 feedstock, meta-only, version-current) | 0 |
@@ -172,7 +172,7 @@ as scope approval (unattended build-auto); recipe batches follow.
 
 **Atlas:** `pixi run -e local-recipes bootstrap-data -- --profile maintainer --no-vdb
 --no-cve-db --no-mapping -y` started 2026-10-09; Phase H (pypi-json) completed (~734s).
-`cf_atlas.db` age **&lt;1 day** after refresh (meets 3-day gate). Phase F (downloads) may
+`conda_forge_atlas.db` age **&lt;1 day** after refresh (meets 3-day gate). Phase F (downloads) may
 still be running in background; version legs used for rebaseline are post–Phase H.
 
 **Pre-refresh snapshot (stale atlas):** remainder was 33 v1-refresh — counts below are

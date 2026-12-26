@@ -38,7 +38,7 @@ that needs a human with credentials.
   pass, matching Story 25.1's stated target.
 - **Epic 21 — Kedro catalog expansion: `done`, 10/10.** The data plane became
   self-contained: data defaults relocated plus `pyforge-atlas-bootstrap`
-  (`c4aeaace30`), `cf_atlas.db` seeds removed from production datasets
+  (`c4aeaace30`), `conda_forge_atlas.db` seeds removed from production datasets
   (`f20492af73`), Tier 0/1/2 catalog sources (`ee4d43222f`, `d13fb96d4a`), the
   identity join and export Parquet, the quartet thin-out, and an end-to-end
   verification gate closing the epic (`40d75846de`).

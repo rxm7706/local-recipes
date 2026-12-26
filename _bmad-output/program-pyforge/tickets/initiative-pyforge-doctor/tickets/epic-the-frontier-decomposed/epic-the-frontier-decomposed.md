@@ -28,7 +28,7 @@ Four extensions to the walking skeleton, each a pure synthesis/wiring layer over
 - DOCTOR-REQ-13 (FR-13): Safe upgrade-path recommendation ← DOCTOR-CAP-8
 - DOCTOR-CAP-5: Doctor shall show a composite health grade from A to F for each dependency, aggregated from its already-gathered findings, with no new scanning engine.
 - DOCTOR-CAP-6: Doctor shall show the fleet's health as a tracked, at-a-glance surface, not a point-in-time `monitor --fleet` snapshot.
-- DOCTOR-CAP-7: WHEN an operator adds `adoption` to `monitor --fleet`'s `--watch` set, Doctor shall return cf_atlas's adoption-stage and version-downloads signals in the standard finding shape.
+- DOCTOR-CAP-7: WHEN an operator adds `adoption` to `monitor --fleet`'s `--watch` set, Doctor shall return conda_forge_atlas's adoption-stage and version-downloads signals in the standard finding shape.
 - DOCTOR-CAP-8: Doctor shall name a specific next-safe-version target in a prescription from `diagnose --prescribe`.
 
 ## Done when

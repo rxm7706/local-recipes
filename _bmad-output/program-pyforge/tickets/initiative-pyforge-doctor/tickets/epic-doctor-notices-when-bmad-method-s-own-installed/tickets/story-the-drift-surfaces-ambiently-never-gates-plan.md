@@ -71,7 +71,7 @@ unattended-unsafe decision remains beyond the NFR-4 placement call already resol
 - Never changes `bmad_method.py`'s own `gather`/`_gather`/`_fetch_latest_upstream_version` --
   Story 10.1/10.2's own territory, already shipped and reviewed; this story only adds CALLERS.
 - Never adds `--bmad-core` to `doctor monitor`'s `--watch` axis system -- that system
-  (`sources/atlas.py`) is architecturally scoped to fleet/maintainer-wide cf_atlas signals
+  (`sources/atlas.py`) is architecturally scoped to fleet/maintainer-wide conda_forge_atlas signals
   dispatched through ONE module (`atlas.gather(axis, ...)`); `BMAD_METHOD_VERSION_DRIFT` is a
   single-repo-scoped fact with no maintainer/package dimension, the same reason
   `MARSHAL_DURABILITY` (its closest precedent) is a `check` category, not a `monitor` axis.

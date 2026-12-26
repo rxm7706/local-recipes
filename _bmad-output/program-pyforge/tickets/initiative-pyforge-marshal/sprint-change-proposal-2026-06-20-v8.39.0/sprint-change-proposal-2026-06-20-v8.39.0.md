@@ -33,7 +33,7 @@ report's "12 XL vs 0 XL remaining" contradiction.
 
 ## Section 2 — Impact Analysis
 
-- **PRD impact** — FR set is missing the cf_atlas PyPI-intelligence layer, the security-signals
+- **PRD impact** — FR set is missing the conda_forge_atlas PyPI-intelligence layer, the security-signals
   cluster, 7 MCP tools, the 9th pixi env, and the full gotcha range; several FRs cite stale counts
   (schema v25, 17 phases, 37 tools, 8 envs, G1-G6).
 - **Epic impact** — no epic covers phases O/P/Q/R/S, the schema v20→v28 migration chain + new
@@ -48,7 +48,7 @@ report's "12 XL vs 0 XL remaining" contradiction.
 
 ## Section 3 — Recommended Approach
 
-**Direct Adjustment + scoped replan.** Add **one new epic (Epic 14: cf_atlas PyPI-Intelligence +
+**Direct Adjustment + scoped replan.** Add **one new epic (Epic 14: conda_forge_atlas PyPI-Intelligence +
 Security-Signals Layer)** in Wave 3 and retrofit stories into existing epics, rather than rewriting
 the plan. Rationale: the rebuild plan's shape is sound; the gap is additive (post-pin capabilities),
 so it maps cleanly onto a new epic + targeted story inserts. A pure number-swap was rejected — it

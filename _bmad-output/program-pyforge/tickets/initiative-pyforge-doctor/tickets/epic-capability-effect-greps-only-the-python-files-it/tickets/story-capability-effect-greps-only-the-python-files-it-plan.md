@@ -31,7 +31,7 @@ deferred: []
 
 - **The command.** `capability-effect`'s `_git_grep_symbol_lines` runs `git grep -n -w -I --untracked --no-exclude-standard -- <symbol>` with only exclusion pathspecs (`deferred-work-ledger.md` and the `_PRUNED_DIR_NAMES` directories). So it reads every tracked, untracked and ignored file.
 - **The parallelism.** `_prefetch_symbol_greps` (Story 68.1) runs up to eight of these greps at once.
-- **The file.** The worktree held a copied, gitignored `.claude/data/conda-forge-expert/vdb/data.vdb6` (10 GB), plus `data.index.vdb6` (1.2 GB) and `cf_atlas.db` (1.1 GB). `git grep` loads an untracked file whole before `-I` can skip it as binary.
+- **The file.** The worktree held a copied, gitignored `.claude/data/conda-forge-expert/vdb/data.vdb6` (10 GB), plus `data.index.vdb6` (1.2 GB) and `conda_forge_atlas.db` (1.1 GB). `git grep` loads an untracked file whole before `-I` can skip it as binary.
 - **The waste.** The detector counts a hit only in a `.py` file (`_is_code_reference_path`), so every other file a grep opens is read in full and then its hits are dropped.
 - **CI.** CI's checkout has no `.claude/data/` and never sees this. The host crash while landing marshal Story 137.1 (PR #2466) fits the same cause.
 

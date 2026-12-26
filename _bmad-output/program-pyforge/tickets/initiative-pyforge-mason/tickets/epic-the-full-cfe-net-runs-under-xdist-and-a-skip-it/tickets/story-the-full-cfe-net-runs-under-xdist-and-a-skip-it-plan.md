@@ -37,7 +37,7 @@ deferred: []
 
 **Problem:** the full CFE net, `test-ci`, is one pytest process. Steward Epic 159 moved it into `cfe` and removed the disk step, so the `cfe-regression-net` job fell from 594 s (run 47082094341) to 140 to 165 s, but 97 to 129 s of that is the serial suite. The move also showed a gap: when an environment loses a tool, the tests that need it skip, and a skip does not fail the job.
 
-**Approach:** pass `-n auto --dist loadgroup` in the `test-ci` task (the `cfe` environment already has `pytest-xdist`), and set `CFE_NET_SKIP_GUARD=1` in the task's environment. A small pytest plugin, `tests/_skip_guard.py`, loaded from the suite's conftest, reads every skip report on the controlling process (xdist forwards test and collection skips there) and, under that variable, fails the session when a skip's reason matches none of the net's expected reasons: the absent `cf_atlas.db`, a script without `--help`, the absent dashboard page, and a worktree with no `.git/info/exclude`.
+**Approach:** pass `-n auto --dist loadgroup` in the `test-ci` task (the `cfe` environment already has `pytest-xdist`), and set `CFE_NET_SKIP_GUARD=1` in the task's environment. A small pytest plugin, `tests/_skip_guard.py`, loaded from the suite's conftest, reads every skip report on the controlling process (xdist forwards test and collection skips there) and, under that variable, fails the session when a skip's reason matches none of the net's expected reasons: the absent `conda_forge_atlas.db`, a script without `--help`, the absent dashboard page, and a worktree with no `.git/info/exclude`.
 
 Ledger key: `51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it`.
 
@@ -84,11 +84,11 @@ Ledger key: `51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expec
 
 ## Spec Change Log (2026-12-04)
 
-Added to the surface during implementation: `scripts/conda_forge_atlas.py` and `tests/unit/test_conda_forge_atlas_build.py`. Two test files wrote the real `.claude/data/conda-forge-expert/cf_atlas.db` and `cf_atlas_meta.json`, because `open_db(path=DB_PATH)` bound its default at import and the build tests left `META_PATH` alone. Under xdist that is one database file shared by workers. `open_db()` now reads `DB_PATH` when called; `test_build_writes_only_the_patched_paths` fails without the fix.
+Added to the surface during implementation: `scripts/conda_forge_atlas.py` and `tests/unit/test_conda_forge_atlas_build.py`. Two test files wrote the real `.claude/data/conda-forge-expert/conda_forge_atlas.db` and `conda_forge_atlas_meta.json`, because `open_db(path=DB_PATH)` bound its default at import and the build tests left `META_PATH` alone. Under xdist that is one database file shared by workers. `open_db()` now reads `DB_PATH` when called; `test_build_writes_only_the_patched_paths` fails without the fix.
 
 ## Evidence (2026-12-04)
 
-Main `e82256c05f`, a 16-thread machine, the `cfe` environment: serial 153.7 s, `-n 4 --dist loadgroup` 54.7 s, `-n auto --dist loadgroup` 35.8 s, each `9689 passed, 30 skipped, 1 xpassed`. The slowest tests serially: `test_all_recipe_yaml_parse` 15.0 s, `test_30_requests_at_3rps_takes_at_least_10s` 6.7 s, `test_hard_timeout_raises_when_runner_blocks` 5.5 s; none sets the wall under xdist. CI's 29 skips (run 47227835580): 13 and 11 for the absent `cf_atlas.db`, 4 scripts without `--help`, 1 absent dashboard page.
+Main `e82256c05f`, a 16-thread machine, the `cfe` environment: serial 153.7 s, `-n 4 --dist loadgroup` 54.7 s, `-n auto --dist loadgroup` 35.8 s, each `9689 passed, 30 skipped, 1 xpassed`. The slowest tests serially: `test_all_recipe_yaml_parse` 15.0 s, `test_30_requests_at_3rps_takes_at_least_10s` 6.7 s, `test_hard_timeout_raises_when_runner_blocks` 5.5 s; none sets the wall under xdist. CI's 29 skips (run 47227835580): 13 and 11 for the absent `conda_forge_atlas.db`, 4 scripts without `--help`, 1 absent dashboard page.
 
 ## CI run and worker count (2026-12-04)
 
@@ -102,7 +102,7 @@ AC1 (`pixi run --frozen -e cfe test-ci`) exits 0 in the worktree, and AC2 (the g
 
 ## Review round (2026-12-04)
 
-An independent review at 28dfc3f00e found no blocking or should-fix defect and six nits. Four are fixed: the guard records skips from its own report hooks (it no longer needs the terminal reporter, and an xfail never counts); the local atlas skip "cf_atlas.db has no dependency edges" is expected; the guard tests add a fixture-setup skip, a run without the terminal reporter, and a quiet xdist run (xfail, xpass, an expected skipif, a deselected skip); and the atlas build test checks the real atlas files are untouched, in place of an assert that could not fail. Two are recorded as limits in the guard docstring: the summary line still counts passes when the guard fires, and a test that returns early or calls `pytest.xfail` is not a skip. The reviewer also confirmed the task turns the guard on (a probe through `pixi run -e cfe test-ci` exited 1), a four-worker full run green with the data directory untouched, and the PR lane green in pyforge-guild.
+An independent review at 28dfc3f00e found no blocking or should-fix defect and six nits. Four are fixed: the guard records skips from its own report hooks (it no longer needs the terminal reporter, and an xfail never counts); the local atlas skip "conda_forge_atlas.db has no dependency edges" is expected; the guard tests add a fixture-setup skip, a run without the terminal reporter, and a quiet xdist run (xfail, xpass, an expected skipif, a deselected skip); and the atlas build test checks the real atlas files are untouched, in place of an assert that could not fail. Two are recorded as limits in the guard docstring: the summary line still counts passes when the guard fires, and a test that returns early or calls `pytest.xfail` is not a skip. The reviewer also confirmed the task turns the guard on (a probe through `pixi run -e cfe test-ci` exited 1), a four-worker full run green with the data directory untouched, and the PR lane green in pyforge-guild.
 
 ## Criteria (Story 51.1)
 

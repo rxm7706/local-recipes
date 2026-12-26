@@ -109,7 +109,7 @@ Re-validated against the live tree on branch `research/pyforge-comprehensive-ref
   AD-5). Three weeks post-ship, the migrated pipeline is **not yet the production data path** —
   legacy retirement is gated on the unrun credentialed parity chain (DW-B4-1/2), so the freshness
   signals operators actually consume today (`staleness-report`, `behind-upstream`) still come from
-  the legacy `cf_atlas.db` TTL machinery. The comparison holds either way (the legacy layer's TTLs
+  the legacy `conda_forge_atlas.db` TTL machinery. The comparison holds either way (the legacy layer's TTLs
   are also queryable), but the *migrated* freshness contract is unexercised in production — and one
   piece is contractually incomplete: the AD-13 staleness marker has **zero consumers** in
   `pipelines/` (DW-B5-4), so the migrated path can currently render an air-gapped empty vuln store

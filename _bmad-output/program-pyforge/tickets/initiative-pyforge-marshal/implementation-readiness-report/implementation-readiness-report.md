@@ -8,7 +8,7 @@ artifacts_under_review:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md (v1.6.0, approved, pin v8.79.0)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md (v1.0.0, draft, pin v8.79.0)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md (pin v8.79.0)
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-cf-atlas/architecture-cf-atlas.md (pin v8.79.0)
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md (pin v8.79.0)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md (pin v8.79.0)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md (pin v8.79.0)
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md (pin v8.79.0)
@@ -94,7 +94,7 @@ This report applies the BMAD `bmad-agent-po` 6-step framework (Path 3 hybrid —
 | PRD | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md` | ✅ v1.6.0, **approved**, re_validated 2026-06-20 | v8.41.0 |
 | Architecture (unified) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md` | ✅ v1.0.0, draft, consolidates 5 docs | v8.41.0 |
 | Architecture (CFE / Part 1) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md` | ✅ | v8.41.0 |
-| Architecture (cf_atlas / Part 2) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-cf-atlas/architecture-cf-atlas.md` | ✅ schema v28, 22 phases, 21 tables + 4 views | v8.41.0 |
+| Architecture (conda_forge_atlas / Part 2) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md` | ✅ schema v28, 22 phases, 21 tables + 4 views | v8.41.0 |
 | Architecture (MCP / Part 3) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md` | ✅ 42 tools across 3 surfaces | v8.41.0 |
 | Architecture (BMAD / Part 4) | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md` | ✅ | v8.41.0 |
 | Integration architecture | `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md` | ✅ parts_integrated 4 | v8.41.0 |
@@ -121,8 +121,8 @@ The prior gate predated four capability clusters that have since shipped and bee
 
 | New FR | PRD §5 capability | Architecture corroboration |
 |---|---|---|
-| **F2.13** | PyPI-intelligence layer — phases O/P/Q/R/S + `pypi_universe` / `pypi_intelligence` side tables + `conda_forge_readiness` (0-100) + `recommended_template` | architecture-cf-atlas.md § "The 22 Phases" (O–S rows) + § schema (21 tables incl. `pypi_intelligence`, `pypi_universe`, snapshots) |
-| **F2.14** | Security-signals overlays — `cisa_kev` / `epss_scores` / `cwe_categories` + `fetch-cisa-kev` / `fetch-epss` / `fetch-cwe-catalog` CLIs; Phase G/G' rollup | architecture-cf-atlas.md Phase G/G' rows (KEV+EPSS+CWE overlay loops, `_aggregate_v8_6_0_overlays`) + schema overlay tables |
+| **F2.13** | PyPI-intelligence layer — phases O/P/Q/R/S + `pypi_universe` / `pypi_intelligence` side tables + `conda_forge_readiness` (0-100) + `recommended_template` | architecture-conda-forge-atlas.md § "The 22 Phases" (O–S rows) + § schema (21 tables incl. `pypi_intelligence`, `pypi_universe`, snapshots) |
+| **F2.14** | Security-signals overlays — `cisa_kev` / `epss_scores` / `cwe_categories` + `fetch-cisa-kev` / `fetch-epss` / `fetch-cwe-catalog` CLIs; Phase G/G' rollup | architecture-conda-forge-atlas.md Phase G/G' rows (KEV+EPSS+CWE overlay loops, `_aggregate_v8_6_0_overlays`) + schema overlay tables |
 | **F3.9** | 7 net-new MCP tools — `pypi_intelligence`, `pypi_only_candidates`, `platform_breakdown`, `pyver_breakdown`, `channel_split`, `download_pr_artifacts`, `env_inspect` | architecture-mcp-server.md § "The 42 Tools by Surface" (all 7 enumerated by surface; total verified 42 via `grep -c "@mcp.tool"`) |
 | **F1.16 / FX.8** (v1.5.0) | Local-Only SPA packaging (Feature G45) / AI Provenance Tracking Hook | architecture-conda-forge-expert.md (G45 template) / integration + bmad-infra hook surface |
 
@@ -193,7 +193,7 @@ This is an **infrastructure rebuild** with no user-facing UI. User surfaces are 
 - ✅ All 232 stories carry ID + title + scope + AC + complexity (S/M/L).
 - ✅ **0 XL stories remaining** — every former XL was split into right-sized stories (defect D-FIX-2 reconciled). The epics doc states this in the frontmatter (`xl_stories_remaining: 0`) and in six per-epic/wave closeouts.
 - ✅ Stories organized into 5 dependency-ordered waves; per-wave + per-epic totals sum cleanly to 232.
-- ✅ Epic 14 placed in Wave 3 (cf_atlas work) with an explicit dependency on Epic 7 (`init_schema()` + additive-migration invariant) called out in E14.S1.
+- ✅ Epic 14 placed in Wave 3 (conda_forge_atlas work) with an explicit dependency on Epic 7 (`init_schema()` + additive-migration invariant) called out in E14.S1.
 - ✅ Epic 14's one **non-additive** migration (v24 → v25 cleanup round-trip) is flagged as "the documented exception to the additive-only invariant — gated + tested" (E14.S3). Good discipline — the deviation is explicit, not silent.
 
 ### Findings
@@ -251,7 +251,7 @@ Unchanged from the prior gate and **strengthened** (all 7 open questions confirm
 ```
 Wave 1 (Foundation):      E1 (11) + E2 (11) + E3 (9)          = 31 stories
 Wave 2 (Part 1 skill):    E4 (23) + E5 (8) + E6 (40)          = 71 stories
-Wave 3 (cf_atlas):        E7 (17) + E8 (17) + E9 (29) + E14 (13) = 76 stories   ← apply SF1 before E14
+Wave 3 (conda_forge_atlas):        E7 (17) + E8 (17) + E9 (29) + E14 (13) = 76 stories   ← apply SF1 before E14
 Wave 4 (Parts 3+4):       E10 (18) + E11 (10)                 = 28 stories
 Wave 5 (Hardening):       E12 (10) + E13 (16)                 = 26 stories
                                                        Total  = 232 stories
@@ -267,7 +267,7 @@ This regenerated gate found **0 blocking gaps** and **3 non-blocking should-fix 
 
 - [PRD.md](../PRD.md) — v1.6.0, approved, pin v8.41.0 (57 features; 27 DW rows; 7 Q-PRD confirmed)
 - [architecture.md](../architecture-pyforge-marshal/architecture-pyforge-marshal.md) — unified architecture (consolidates 5 docs), pin v8.41.0
-- [architecture-cf-atlas.md](../architecture-cf-atlas/architecture-cf-atlas.md) — Part 2: schema v28, 22 phases, 21 tables + 4 views
+- [architecture-conda-forge-atlas.md](../architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) — Part 2: schema v28, 22 phases, 21 tables + 4 views
 - [architecture-mcp-server.md](../architecture-mcp-server/architecture-mcp-server.md) — Part 3: 42 tools across 3 surfaces
 - [validation-report-PRD.md](../validation-report-PRD.md) — PRD-internal validation
 - [project-context.md](../project-context.md) — last_synced_skill_version v8.41.0, 63 rules

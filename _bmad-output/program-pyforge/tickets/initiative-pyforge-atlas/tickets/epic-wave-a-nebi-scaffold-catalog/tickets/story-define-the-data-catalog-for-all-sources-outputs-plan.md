@@ -21,18 +21,14 @@ review_loop_iteration: 0
 
 <!-- Primary key: frozen spec ID **A2** (tickets.toml D-2 — the Epic.Story alias "2.2" is
      informational only). Sprint key: a2-define-the-data-catalog-for-all-sources-outputs.
-     Epic 2 / Wave A — `nebi` Scaffold & Catalog.
-     EXECUTION MODE: **DEV-AUTO** (bmad-agent-dev inline single-story implementation,
-     spec § 2.5 — harness-building; NOT loop-driven, NOT worktree-isolated; runs in the
-     main checkout). Q-gate: none. Depends on: A1 (DONE, closed 2026-07-17, commit
-     188c6ef → merge eeb2750). Drafted unattended 2026-07-17 by bmad-agent-po.
-     Legacy grounding: the cf-atlas-legacy provenance skill
-     (.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/, commit b18cbb5,
-     CFE v8.78.0, schema v29) — used as the primary WHAT-to-catalog reference per its
-     Oracle contract; load-bearing claims spot-verified against the live tree (AD-17).
-     CFE Rule 1: the conda-forge-expert skill WAS invoked in the drafting session before
-     analyzing atlas tooling; the implementation session must invoke it again before
-     reading .claude/skills/conda-forge-expert/scripts/* for spot-verification. -->
+     Epic 2 / Wave A — `nebi` Scaffold & Catalog. EXECUTION MODE: **DEV-AUTO**
+     (bmad-agent-dev inline single-story implementation, spec § 2.5 — harness-building;
+     NOT loop-driven, NOT worktree-isolated; runs in the main checkout). Q-gate: none.
+     Depends on: A1 (DONE, closed 2026-07-17, commit 188c6ef → merge eeb2750). Drafted
+     unattended 2026-07-17 by bmad-agent-po. CFE Rule 1: the conda-forge-expert skill WAS
+     invoked in the drafting session before analyzing atlas tooling; the implementation
+     session must invoke it again before reading
+     .claude/skills/conda-forge-expert/scripts/* for spot-verification. -->
 
 ## Story
 
@@ -49,17 +45,10 @@ verbatim-or-tighter — never weaker). Spec § 9 Goal: *"Declare every API sourc
 
 1. **(spec, verbatim)** All current `_http.py` / `init_schema()` data access is
    represented declaratively in `catalog.yml`.
-   - *Tightened:* "all current" = the spec § 3.3 live surface as modeled by
-     **cf-atlas-legacy at commit b18cbb5** (schema v29; 23 cataloged phases; 19
-     `resolve_*_urls` helpers; 6 write paths) **plus** the three § 3.4 in-scope
-     external-refresh stores (vdb, offline-OSV, mapping cache — declared as external
-     input datasets NOW; B5 wraps their refresh as assets later) **plus** the § 3.4
-     declared-input classes that the pipeline reads (git-tracked seeds; user-supplied
-     intake as entry-scoped datasets). The Dev Notes inventory below is the drafting
-     target; the implemented catalog's final entry count is recorded in the Dev Agent
-     Record and pinned by the `kedro-catalog-check` coverage assertions (AC-3).
-     Conditional Phase T surface re-checked 2026-07-17: NOT shipped (v29, no
-     `github_trending_repos`) — excluded.
+   - The Dev Notes inventory below is the drafting target; the implemented catalog's
+     final entry count is recorded in the Dev Agent Record and pinned by the
+     `kedro-catalog-check` coverage assertions (AC-3). Conditional Phase T surface
+     re-checked 2026-07-17: NOT shipped (v29, no `github_trending_repos`) — excluded.
 2. **(spec, verbatim)** No data-access logic remains inline in (future) node functions.
    - *Tightened:* enforced structurally, not by convention: `kedro-catalog-check`
      ships a **no-inline-IO meta-test** over `src/pyforge/atlas/{pipelines,datasets,
@@ -113,13 +102,8 @@ verbatim-or-tighter — never weaker). Spec § 9 Goal: *"Declare every API sourc
         provisioning" section (the two-layer override convention this story turns
         into dataset config).
 - [x] Task 1 — Derive + verify the catalog inventory (AC: 1)
-  - [x] 1.1 Walk the cf-atlas-legacy skill (SKILL.md Phase Registry +
-        `references/http-and-migration-boundary.md` + `references/phases.md` +
-        `references/write-paths-and-checkpoints.md`) and produce the working
-        inventory: every external source feed (per § 13.1 **Current** rows), every
-        persisted output surface (per the § 3.3 write paths + schema v29 tables),
-        every § 3.4 in-scope store and declared-input class. The Dev Notes
-        "Catalog inventory" table below is the drafting-time target — start from it.
+  - The Dev Notes "Catalog inventory" table below is the drafting-time target —
+    start from it.
   - [x] 1.2 Spot-verify the load-bearing counts against the LIVE tree (AD-17):
         19 `resolve_*_urls` defs in `_http.py`; `SCHEMA_VERSION = 29`; the
         `_TTL_GATED` map in `atlas_phase.py` (F/G/G'/H/K/L keys); Phase F's
@@ -250,15 +234,10 @@ verbatim-or-tighter — never weaker). Spec § 9 Goal: *"Declare every API sourc
 
 ### Catalog inventory — the full source/output surface to declare (AC-1)
 
-Grounded in: cf-atlas-legacy SKILL.md Phase Registry + `references/
-http-and-migration-boundary.md` (the verified 19-resolver table + § 3.4 boundary
-model), spec § 3.3 (live-surface snapshot), § 3.4 (migration boundary), § 13.1
-(source/feed slot matrix — **Current** rows only; Candidate/Conditional/Excluded rows
-are NOT cataloged), spine AD-3 (seven pipelines; producer owns dataset; consumers
-reference by name). Naming: `<domain>_<entity>` snake_case; layer tags
-raw/intermediate/primary/derived in catalog metadata; join keys per the spine
-(`conda_name` / `pypi_name` / `(conda_name, advisory_id)`; purls never join keys);
-timestamps epoch-seconds at ingest.
+Naming: `<domain>_<entity>` snake_case; layer tags raw/intermediate/primary/derived
+in catalog metadata; join keys per the spine (`conda_name` / `pypi_name` /
+`(conda_name, advisory_id)`; purls never join keys); timestamps epoch-seconds at
+ingest.
 
 **Domain-prefix rule (binding for gate check d):** each dataset's `<domain>` prefix
 maps 1:1 to exactly one of the seven § 5.2 pipelines. The names below use short
@@ -309,7 +288,7 @@ anaconda_channel, s3_parquet — **+ `BASILISK_BASE_URL` reserved = 20**. Phase 
 `ANACONDA_API_BASE_URL` is an ADDITIONAL env override that is NOT one of the 19
 helpers (v7.8.0-era direct env; gap A2-G2) — it must also survive in
 `core_anaconda_downloads_raw`'s config, asserted separately in the gate.
-`ANACONDA_API_BASE` (detail-cf-atlas build-matrix chain) is READ-surface (Wave D),
+`ANACONDA_API_BASE` (detail-conda-forge-atlas build-matrix chain) is READ-surface (Wave D),
 not cataloged here — recorded, out of A2 scope.
 
 **Persisted output datasets (Parquet; layers intermediate/primary/derived) — ~42
@@ -470,10 +449,6 @@ read exactly these parameters — the flip list is part of this story's handoff.
   (config-loader args if needed), `tests/catalog/*` (new suite), root `pixi.toml`
   (one new task), `.bmad-loop/policy.toml` ([verify] += kedro-catalog-check), member
   `README.md`, possibly member `pyproject.toml` (+ `docs/library-llms-full.md`).
-- Untouched surfaces (verify clean at Task 6.2): `src/shared/packages/
-  pyforge-warden/**`, `.claude/skills/conda-forge-expert/**`,
-  `.claude/skills/cf-atlas-legacy/**` (read-only oracle), `recipes/**`, `_bmad/**`,
-  `pixi.lock` (no solve is possible in-container; do not fabricate lock entries).
 - PR-per-wave: Wave A ships as one PR at wave end (AD-18); no push/PR mid-wave.
 
 ### Drafting assumptions + gaps found (unattended, recorded per protocol)
@@ -505,18 +480,15 @@ read exactly these parameters — the flip list is part of this story's handoff.
   dependency change → Task 5.2 llms-full-check obligation. Member pixi run-deps
   already carry kedro-datasets (A1 Task 3.2) — no env-level change expected; no new
   PyPI exceptions.
-- **A2-G1 (GAP, count phrasing):** spec § 3.3 phrases the endpoint surface as "19
-  helpers … plus `S3_PARQUET_BASE_URL` and `ENDOFLIFE_BASE_URL`", but the VERIFIED
-  19 (cf-atlas-legacy, b18cbb5) already INCLUDE `resolve_endoflife_urls` +
-  `resolve_s3_parquet_urls`. The authoritative accounting for AC-4 is: 19 live
-  helpers + reserved `BASILISK_BASE_URL` = 20. Flagged for the effort-closeout retro
-  (spec § 3.3 wording cleanup candidate).
+- The authoritative accounting for AC-4 is: 19 live helpers + reserved
+  `BASILISK_BASE_URL` = 20. Flagged for the effort-closeout retro (spec § 3.3
+  wording cleanup candidate).
 - **A2-G2 (GAP, extra override):** Phase F's `ANACONDA_API_BASE_URL` (v7.8.0-era
   direct env override on the anaconda-api download path) is NOT one of the 19
   helpers but IS current data access — it must survive in
   `core_anaconda_downloads_raw` config, asserted separately (outside the 20-count).
   Spot-verify its exact name/behavior in the live tree before encoding.
-  `ANACONDA_API_BASE` (detail-cf-atlas) is read-surface — Wave D, out of scope.
+  `ANACONDA_API_BASE` (detail-conda-forge-atlas) is read-surface — Wave D, out of scope.
 - **A2-G3 (GAP, minor):** Phase Q's per-channel bulk repodata uses a dynamic
   `{CHANNEL}_BASE_URL` pattern — one parameterized catalog entry covers it; the gate
   counts it as ONE override point (the `resolve_anaconda_channel_urls` helper), not
@@ -537,10 +509,6 @@ read exactly these parameters — the flip list is part of this story's handoff.
   boundary; 3 in-scope stores; declared-input classes), § 13.1 (source/feed matrix),
   FR-1 (declarative access + per-host credentials), FR-3 (per-dataset TTLs), § 2.5
   (verify-first; kedro-catalog-check named at A2).
-- Legacy oracle (primary WHAT-to-catalog reference):
-  `.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/` — SKILL.md (Phase
-  Registry, 6 write paths, `_TTL_GATED`, views), `references/
-  http-and-migration-boundary.md` (the 19-resolver table with def lines; auth chain
   + JFrog defect; § 3.4 boundary model), `references/phases.md`,
   `references/write-paths-and-checkpoints.md`. Grounding commit b18cbb5; advisory
   snapshot — spot-verify load-bearing claims live (AD-17).
@@ -593,10 +561,7 @@ patch-round section; no commit/push).
 
 ### Completion Notes List
 
-- Story context created by bmad-agent-po (unattended draft, 2026-07-17). Ultimate
-  context engine analysis completed — comprehensive developer guide created; the
-  catalog inventory is pre-derived from the cf-atlas-legacy oracle + spec §§ 3.3/3.4/
-  13.1 so DEV-AUTO starts from a grounded target instead of re-deriving it.
+- Story context created by bmad-agent-po (unattended draft, 2026-07-17).
 - **Final catalog: 73 entries = 35 sources + 38 outputs** (drafting target ~77;
   delta recorded below). Per pipeline: core 16 (6+10), pypi_intelligence 15
   (7+8), vulnerability 12 (6+6), vcs_health 17 (11+6), universal_sbom 3 (1+2),

@@ -113,8 +113,6 @@ pyforge-scribe: .claude link 19 lanes, .devin link 19 lanes, equal: True
 - No workflow run on GitHub. The filters were read by `preflight_ci.filter_matches` and by `git ls-files`.
 - `test_skill_path_filters.py` reads `on.<event>.paths`, `paths-ignore` and `<name>_paths=(` arrays. A pathspec
   written inline in a `git diff` command is not read by it.
-- A `.claude/skills` link with no `.devin/skills` link of its name is not compared (`cf-atlas-legacy` and
-  `.export-manifest.json`, by `diff` of the two `git ls-files` listings).
 - A removed link was not tried.
 
 ## Review

@@ -40,7 +40,7 @@ actionable target of a real testability/risk review, since it is the one place a
 pre-implementation gate still has leverage.
 
 **Business Context** (from PRD §1 Vision): Doctor gives the PyForge factory one bedside
-manner over health signal already scattered across `pyforge-warden` and `cf_atlas` — a
+manner over health signal already scattered across `pyforge-warden` and `conda_forge_atlas` — a
 single `doctor` CLI (`check` / `monitor` / `diagnose`) that replaces "run five tools and
 reconcile by hand" with one habit. It is an internal, single-operator/single-agent-consumer
 tool (Marshal is the primary machine caller) — there is no external revenue or customer
@@ -50,7 +50,7 @@ cross-station sequencing, not revenue.
 **Architecture** (from the Spine): **Facade over existing instruments**, pipes-and-filters
 (gather → normalize → partition/rank), with exactly one narrow, typed subprocess exception
 (`doctor.cli_bridge`, AD-5/AD-12). Doctor's own code is coordination and ranking — it never
-spawns a scan engine or database query that warden or cf_atlas doesn't already own. Its
+spawns a scan engine or database query that warden or conda_forge_atlas doesn't already own. Its
 `sources/` package has grown into the fleet's conformance-verdict home (15 modules,
 14+ addressable dispatcher entries) under Charter §6's rule: **the station that owns an
 artifact never grades it** — enforced structurally (AST-based non-import meta-tests), not
@@ -157,7 +157,7 @@ these block Epic 20's dispatch on their own.
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | R-1 | TECH | AD-13's `ACTIONABLE_STATUSES` conformance test cannot run in CI (no `bmad_loop` installed there) — divergence is caught only at `pixi run … test` time, not push time | 2 | 2 | 4 | Already accepted/documented as a named "missing observation plane"; re-run the check at every `bmad-loop` version bump, don't let the gap silently widen | doctor dev |
 | R-2 | TECH | Carried debt: the AST alias-resolution helper used by non-import meta-tests (`test_no_warden_import.py`, `test_sources_warden_no_subprocess.py`, `test_cli_bridge_sole_subprocess.py`) is duplicated rather than shared — a fix to alias-detection logic must land 3 times | 2 | 2 | 4 | Extract a shared helper into `pyforge-testing-kit` (already the home for shared mock families per the spine's own note) while Epic 20 is touching `sources/` anyway | doctor dev |
-| R-3 | TECH | Carried debt: `doctor.sources.atlas`'s coupling to cf_atlas's MCP tool label/JSON shape is guarded by convention, not a label-subset smoke assertion — a renamed atlas label fails at call time, not at review time | 1 | 2 | **2→4*** | Add one label-subset smoke assertion per gather filter (existing + Epic 20's new ones). *Raised past the raw 1×2 product because Epic 20 adds 3 more remote-shape-coupled sources, raising recurrence probability. | doctor dev |
+| R-3 | TECH | Carried debt: `doctor.sources.atlas`'s coupling to conda_forge_atlas's MCP tool label/JSON shape is guarded by convention, not a label-subset smoke assertion — a renamed atlas label fails at call time, not at review time | 1 | 2 | **2→4*** | Add one label-subset smoke assertion per gather filter (existing + Epic 20's new ones). *Raised past the raw 1×2 product because Epic 20 adds 3 more remote-shape-coupled sources, raising recurrence probability. | doctor dev |
 | R-5 | OPS/PERF | Epic 20 adds 3 new network-touching sources (suite-drift roster resolution, render-HALT config read, frozen-path ledger read) on top of NFR-4's already-tight 5-second `doctor check` budget; no Epic 20 story explicitly re-profiles it | 2 | 2 | 4 | Re-run the Story 6.1 speed-budget benchmark (`tests/unit/test_check_speed_budget.py`) after Epic 20 lands; the benchmark's own minimum-findings-count assertion already guards against "broken-and-therefore-fast" | doctor dev |
 | R-6 | OPS | Story 20.3's fail-open rule ("absent ledger → ok, pre-cutover") risks over-generalizing to "any unreadable ledger → ok", masking a genuinely malformed `docs/foundry/manifest.*` | 2 | 2 | 4 | Fixture both cases separately: absent path (ok) vs. present-but-unparseable path (warn, names the parse error) — never conflate the two | doctor dev |
 | R-9 | DATA | `DoctorReport.schema_version` bump policy is still an open question (PRD §8 Q4) while Epic 20 is about to add 3 new finding/evidence shapes under the existing `schema_version=1` | 2 | 2 | 4 | Decide once, in Epic 20's first story: additive shapes stay under `1` (documented precedent — every `sources/` addition since Epic 6 has done this); a breaking shape change bumps to `2` with a consumer-compat test | doctor dev / architecture |
@@ -238,12 +238,12 @@ one of AD-1 through AD-13. The gaps below are real but non-blocking improvements
      changes.
 
 2. **Atlas label/JSON-shape coupling by convention only (R-3)**
-   - **Current problem**: `doctor.sources.atlas` assumes cf_atlas's MCP tool response
+   - **Current problem**: `doctor.sources.atlas` assumes conda_forge_atlas's MCP tool response
      labels/shapes are stable; nothing asserts it.
    - **Required change**: one label-subset smoke assertion per gather filter (existing
      `staleness`/`cve`/`abandonment`/`adoption` axes, plus Epic 20's new suite-roster
      probe).
-   - **Impact if not fixed**: a cf_atlas-side rename surfaces as a runtime `KeyError`/
+   - **Impact if not fixed**: a conda_forge_atlas-side rename surfaces as a runtime `KeyError`/
      silent misparse instead of a reviewable test failure.
    - **Owner**: doctor dev. **Timeline**: opportunistic.
 

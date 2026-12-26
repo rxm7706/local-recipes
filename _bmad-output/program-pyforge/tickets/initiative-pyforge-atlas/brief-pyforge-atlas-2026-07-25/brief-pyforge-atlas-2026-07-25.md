@@ -45,7 +45,7 @@ grounds *why the bet was worth making*, not whether to make it.
 
 ## The Problem (as it stood before the migration)
 
-The legacy `cf_atlas` orchestrator worked — it shipped real signal for years — but its
+The legacy `conda_forge_atlas` orchestrator worked — it shipped real signal for years — but its
 cost was **chronic, not acute**: every new phase hand-rolled its own checkpointing, TTL
 gating, and backoff; data lineage lived in one developer's head; execution was
 observable only via stdout; and ad-hoc questions required hand-written SQL against a
@@ -240,7 +240,7 @@ this section records what is genuinely new.
 **The production data path is still the legacy orchestrator — by design, and now on
 the record.** The 08-08 post-ship research established that every daily-use read
 surface (the 17 atlas CLIs, `conda_forge_server.py`'s MCP tools, Doctor's watch
-axes) runs against `cf_atlas.db` built by the legacy `conda_forge_atlas.py`; the
+axes) runs against `conda_forge_atlas.db` built by the legacy `conda_forge_atlas.py`; the
 migrated Kedro package is code-complete and contract-tested but not yet the system
 of record, because the retirement chain (fixture recapture → credentialed parity →
 human sign-off → retirement, Cluster A) is a sequence of attended events none of
@@ -607,7 +607,7 @@ Consolidated from both research reports; ordered by decision urgency.
 | **OQ-D1** | Current OCP version / Kubernetes baseline / EUS lifecycle? (`docs.redhat.com` returned 403) | Architecture | Verify before pinning |
 | **OQ-D2** | Does `osv-scanner` cover `pylock.toml` / `pixi.lock` / conda? | Architecture | Verify at Warden integration |
 | **OQ-M1** | Is the comparable set complete? Web-search discovery was unavailable | Research | Re-run when budget allows |
-| **OQ-M2** | Does *every* mandated component exist on conda-forge, on every target platform? | Research | Bulk `cf_atlas` query when available |
+| **OQ-M2** | Does *every* mandated component exist on conda-forge, on every target platform? | Research | Bulk `conda_forge_atlas` query when available |
 | **OQ-M3** | Express the role matrix as a spec-kit *bundle*? | Architecture | Trade-off study |
 | **OQ-M6** | Independent 2025/26 innersource adoption data to ground the value claim? | Research | Follow-up |
 

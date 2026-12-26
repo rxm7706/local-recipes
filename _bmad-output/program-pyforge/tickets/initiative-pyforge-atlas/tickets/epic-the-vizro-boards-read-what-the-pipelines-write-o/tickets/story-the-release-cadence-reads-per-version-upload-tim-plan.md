@@ -199,7 +199,7 @@ after review 3's fixes.
   - a second load is 0.8 s: every subdir answers 304, and the frame is identical;
   - the node runs in 0.3 s over all 34,720 enumerated packages. 5,192 released in the last 30 days, 9,011 in 90 and
     16,273 in 365; a package has a median of 4 versions (numpy 113, python 179);
-  - **against legacy:** the primary checkout's `cf_atlas.db` holds 442,267 per-version `upload_unix` values from
+  - **against legacy:** the primary checkout's `conda_forge_atlas.db` holds 442,267 per-version `upload_unix` values from
     anaconda.org's files API. 425,904 of them match a timed version here, a median of 54 s earlier than legacy's (the
     build timestamp precedes the upload); 98.7% are within an hour, and 99.2% within a day.
 
@@ -289,7 +289,7 @@ after review 3's fixes.
   and 6 nits, all addressed (Spec Change Log).
   - The parser matches `json.loads` exactly on a live noarch body: 387,070 records at three chunk sizes.
   - A live conditional GET answered 304.
-  - Against legacy's `cf_atlas.db`:
+  - Against legacy's `conda_forge_atlas.db`:
     - 425,904 versions match, with a median difference of −54 s (the build timestamp precedes the upload);
     - on 31,041 recently refreshed packages, the cadence counts agree for 93–94%, and the trend for 96.5%.
   - Every Run-results number reproduces. The 515 MB is the whole process's peak; the imports alone are about 186 MB.

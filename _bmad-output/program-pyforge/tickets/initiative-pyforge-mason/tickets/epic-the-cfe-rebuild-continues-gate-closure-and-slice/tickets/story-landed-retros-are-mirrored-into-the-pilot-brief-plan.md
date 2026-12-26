@@ -111,13 +111,8 @@ authored here.
 
   — slice `slice-1-recipe-generation`'s `brief_mirrored_through: null` (line 293) → set to
   `565ef7d194b1ccd740951250aa6535b65bdfc7b6` once mirrored.
-- Slice 1's brief target,
-  `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data/cfe-recipe-generation/skill-brief.yaml`
-  (campaign-state.yaml line 292) — CONFIRMED ABSENT in this worktree: `forge-data/` here
-  contains only `cf-atlas-legacy/` and `.gitkeep`, no `cfe-recipe-generation/` subdirectory.
-  This is gitignored Tier-3, per-worktree state (the same class of gap as GATHERED GAPS #1's
-  `forge-tier.yaml`) — locating or reconstructing it is this story's first real task, not an
-  assumed-solved precondition.
+- This is gitignored Tier-3, per-worktree state (the same class of gap as GATHERED GAPS #1's `forge-tier.yaml`) —
+  locating or reconstructing it is this story's first real task, not an assumed-solved precondition.
 - `scripts/cfe_rebuild_guard_check.py` — read-only; defines clause (b)'s exact detection
   mechanics (`retro_commits_since()`, `DEFAULT_SINCE = "806cb630469688d596cac00a53573f01f39386e2"`)
   — ground truth for what "qualifying" means. Do not edit its logic (that is Story 12.4's
@@ -130,18 +125,13 @@ authored here.
 ## Tasks & Acceptance
 
 **Execution (2026-08-27):**
-- [x] Locate/reconstruct the brief target — CONFIRMED ABSENT in this worktree AND the main
-  tree (`forge-data/` holds only `cf-atlas-legacy/` + `.gitkeep`); the authoring worktree
-  (`.claude/worktrees/agent-a00a0f6206d94a499`, per the compiled package's
-  `metadata.json:source_repo`) is torn down. RECONSTRUCTED verbatim from the authoring
-  session's transcripts (full path, resolved at review:
+- RECONSTRUCTED verbatim from the authoring session's transcripts (full path, resolved at review:
   `~/.claude/projects/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/bb1777ca-2cee-49f5-861c-a25229c850c0/subagents/agent-a13bf77a53f12f805.jsonl`):
-  the initial `skf-write-skill-brief.py` draft was recovered from a Read tool-result, and the
-  two 2026-08-21 amendment scripts (`add_skip_amendments.py` — 24 headless auth-doc skip
-  amendments from the surviving candidates JSON `tool-results/bljugy7rw.txt`;
-  `add_runtime_dep_amendment.py` — `_cfy_template.py` + 7 templates scope expansion) were
-  replayed exactly. Byte-verified against both recorded `skf-atomic-write` receipts:
-  8370 bytes after amendment 1, 11634 bytes final — exact match on both checkpoints.
+  the initial `skf-write-skill-brief.py` draft was recovered from a Read tool-result, and the two 2026-08-21 amendment
+  scripts (`add_skip_amendments.py` — 24 headless auth-doc skip amendments from the surviving candidates JSON
+  `tool-results/bljugy7rw.txt`; `add_runtime_dep_amendment.py` — `_cfy_template.py` + 7 templates scope expansion)
+  were replayed exactly. Byte-verified against both recorded `skf-atomic-write` receipts: 8370 bytes after amendment
+  1, 11634 bytes final — exact match on both checkpoints.
 - [x] Read all 4 qualifying commits' real diffs (`git show`/`diff-tree`/`--numstat`, never
   the subject line): they are two substantive CFE deltas, each landing twice (feat + merge) —
   CFE v8.83.0 = `6ace3fd6`/`2d276ecb` (PR #606: SKILL.md +G109/+G110, cheatsheet

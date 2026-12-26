@@ -36,7 +36,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 **Then** a Vizro dashboard serves the core KPIs currently locked in CLIs
 **And** a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 **And** each read-only legacy CLI question is answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — the bar covers all 28
-**And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
+**And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-conda-forge-atlas`, `staleness-report`
 **And** pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).
 
 - **FRs:** FR-9.
@@ -53,7 +53,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 - [x] a Vizro dashboard serves the core KPIs currently locked in CLIs
 - [x] a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 - [x] each read-only legacy CLI question is answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — the bar covers all 28
-- [x] the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
+- [x] the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-conda-forge-atlas`, `staleness-report`
 - [x] pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).
 
 ## Dev Notes
@@ -78,7 +78,7 @@ its `PageDef`, introspected by the `dashboard-dryrun` gate:
 | kind | Meaning |
 |---|---|
 | `grounded-data` | A real BSL query over a migrated dataset (feedstock-health, my-feedstocks) |
-| `bsl-shell` | Wired to the correct D1 model, but its composed store is not materialized — renders **empty**, never fabricated (staleness-report, query-atlas, detail-cf-atlas) |
+| `bsl-shell` | Wired to the correct D1 model, but its composed store is not materialized — renders **empty**, never fabricated (staleness-report, query-atlas, detail-conda-forge-atlas) |
 | `no-bsl-shell` | No D1 BSL model exists yet — a Card **stating the gap**, with no data function at all (behind-upstream, whodepends) |
 | `factory` | The factory-status page (see below) |
 
@@ -167,7 +167,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - Ships the buildable core of the read surface: a Vizro app assembled from the D1
   - semantic models (AD-8 — the single metric-translation interface), the AC's
   - live-confirmed-first pages (behind-upstream, query-atlas, whodepends,
-  - feedstock-health, my-feedstocks, detail-cf-atlas, staleness-report), and the
+  - feedstock-health, my-feedstocks, detail-conda-forge-atlas, staleness-report), and the
   - factory-status page.
   - - dashboard/data.py -- every page loader is a PURE BSL query
   - (model.query(dimensions=..., measures=...).execute()); NO re-implemented
@@ -214,10 +214,10 @@ No separate review-fix commit; findings (if any) folded into the impl commit. Fu
 
 ### DW-D2-1 — the full 28-page Vizro inventory is CIS-two-spine deferred
 - source_spec: `d2-build-the-vizro-dashboard-port-the-28-clis.md`
-  summary: D2 shipped the buildable core — the BSL-driven Vizro app framework, the AC's live-confirmed-first pages (behind-upstream / query-atlas / whodepends / feedstock-health / my-feedstocks / detail-cf-atlas / staleness-report), and the fully-specified factory-status page — all routed through the D1 semantic models (AD-8). The FULL 28-page inventory + each page's detailed design is blocked on the **CIS two-spine specs** (`DESIGN.md` + `EXPERIENCE.md`, § 84) which are NOT yet produced (Spine-Deferred). Producing them (the CIS Carson/Maya planning pass) is the precondition; the remaining pages port against them. Do NOT expand the page set past the live-confirmed core without the CIS spine.
+  summary: D2 shipped the buildable core — the BSL-driven Vizro app framework, the AC's live-confirmed-first pages (behind-upstream / query-atlas / whodepends / feedstock-health / my-feedstocks / detail-conda-forge-atlas / staleness-report), and the fully-specified factory-status page — all routed through the D1 semantic models (AD-8). The FULL 28-page inventory + each page's detailed design is blocked on the **CIS two-spine specs** (`DESIGN.md` + `EXPERIENCE.md`, § 84) which are NOT yet produced (Spine-Deferred). Producing them (the CIS Carson/Maya planning pass) is the precondition; the remaining pages port against them. Do NOT expand the page set past the live-confirmed core without the CIS spine.
   evidence: D2 AC "Given the D1 BSL models AND the CIS two-spine design specs"; verify-gate note "D2 page inventory detail resolves in the CIS specs (Spine Deferred)". The dashboard-dryrun gate asserts the shipped pages build offline + are BSL-driven; it does not assert 28-page completeness.
 
-### DW-D2-2 — shell pages await their composed-store materialization (staleness / query-atlas / detail-cf-atlas / behind-upstream / whodepends)
+### DW-D2-2 — shell pages await their composed-store materialization (staleness / query-atlas / detail-conda-forge-atlas / behind-upstream / whodepends)
 - source_spec: `d2-build-the-vizro-dashboard-port-the-28-clis.md`
   summary: Several core pages are BSL-WIRED SHELLS: the loader queries the correct D1 semantic model, but the composed Parquet store that model binds to (e.g. a `semantic_packages` primary output joining the per-metric columns) is not materialized as a single dataset yet, so the page renders empty against the live catalog until that store lands. The loaders are honest (empty BSL query, never fabricated rows). Materializing the composed store (a small kedro node emitting the semantic-input Parquet) wires the live data. Pages backed by an existing single dataset (feedstock-health → core_feedstock_health; my-feedstocks → vcs_package_maintainers) are already live.
   evidence: `dashboard/data.py` shell loaders are grouped under a "BSL-wired SHELL pages (composed store not yet materialized — DW-D2)" banner; each returns an empty typed frame via `_bsl_query_or_empty` when the store is absent.
@@ -262,7 +262,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 **Then** a Vizro dashboard serves the core KPIs currently locked in CLIs
 **And** a "factory status" page reads the BMAD artifact state (tickets.toml, epics frontmatter, `bmad-drift-check --specs` JSON) — agent-readable per § 13.2
 **And** the live-confirmed consumer CLIs are answerable from a Vizro page, where for the three FR-9 exceptions (`add-handoff`, `inventory-match`, `library-futures`) "answerable" means the latest-report artifact is surfaced read-only — 8 dashboard pages + factory-status ship in v1; the full 28-CLI inventory port is deferred (`DW-D2-1`) *(corrected 2026-08-02, matching the PRD's 2026-08-01 ATLAS-CAP-8 correction, AUD-ATLAS-041 — this line previously claimed the bar covered all 28)*
-**And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`
+**And** the live-confirmed consumer set ports first: `behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-conda-forge-atlas`, `staleness-report`
 **And** pages meet the § 2.1 agent-legibility bar (semantic HTML, ARIA, deterministic layouts; NFR-8) and public-facing breadth stays at the factory-status page (SM-C4).
 
 - **FRs:** FR-9.

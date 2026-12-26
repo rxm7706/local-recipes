@@ -336,9 +336,6 @@ recorded); `pixi.toml` gains the `[feature.pyforge-atlas]` wiring mirroring ward
 - pixi in-container: conda-pkg install, `export PATH="$HOME/.pixi/bin:$PATH"`.
 - Hooks trust prompt is per-machine (workstation-deferred from 0.1) — irrelevant to
   DEV-AUTO (no loop session), noted for A3.
-- `.claude/skills/cf-atlas-legacy/` (0.1's artifact, commit 6658049, grounded v8.78.0 /
-  schema v29) is available for provenance queries — not needed by A1 (no legacy code is
-  ported here) but its existence is A1's dependency edge.
 
 ### AD bindings
 

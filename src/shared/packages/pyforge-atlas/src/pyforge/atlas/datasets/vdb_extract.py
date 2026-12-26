@@ -20,7 +20,7 @@ Two commands:
   CFA:6808, which scores every version with download history).
 
 Legacy reference: Phase G (``phase_g_vdb_summary``, CFA:3771) queries the same purls per
-package through ``detail_cf_atlas.fetch_vdb_data`` (DCA:499): ``pkg:pypi/<name>``,
+package through ``detail_conda_forge_atlas.fetch_vdb_data`` (DCA:499): ``pkg:pypi/<name>``,
 ``pkg:conda/<name>`` and ``pkg:npm/<name>``, each unpinned and pinned at the current version,
 and ``pkg:github/<owner>/<repo>`` unpinned.
 """

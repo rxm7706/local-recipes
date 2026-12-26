@@ -157,7 +157,7 @@ Two coverage paths, by where the dependencies are sourced:
 ### Business Success
 
 - **3-month:** gate on local-recipes CI + N pilot Python projects (PyPI- and conda-sourced). Metric: ≥ 98% of the repo's own conda recipes scan without an `error` status.
-- **12-month:** promoted into cf_atlas (FR-16/FR-18); default fleet gate. False-positive rate low enough teams don't disable it.
+- **12-month:** promoted into conda_forge_atlas (FR-16/FR-18); default fleet gate. False-positive rate low enough teams don't disable it.
 - **Anti-metric:** gate-disabled events (false-green / false-red storm) → **target 0**. *(Not in-tool-measurable — telemetry is out of scope; tracked via measurable **proxies**: false-green = 0 (C0/Measurable Outcomes), a warn-only on-ramp exists (FR23), and an auditable expiring bypass exists (FR24). The chain prevents disablement; the proxies are how we evidence it.)*
 
 ### Technical Success
@@ -187,7 +187,7 @@ Two coverage paths, by where the dependencies are sourced:
 
 ### Growth Features (Post-MVP)
 
-*(= the spec's **v1.x** bucket as re-baselined 2026-07-16, D12 — the axis gates, EPSS, baseline ratchet, and fix PRs moved INTO v1.)* Public PyPI + conda-forge publish · channel/index-provenance axis (must read pixi config layers, not just locks) · **SARIF output** · **vendor-support backlog** · **registry perimeter** (JFrog block/allow + quarantine) · engine-swappability (`fawltydeps`, `pip-check-reqs` via `--engine`; pluggable vuln backends) · client provisioner (perimeter-scoped) · `vers` ranges · more osv-native lockfiles · better conda↔PyPI name reconciliation *(the v1 axes already run in parallel — NFR-P4; cf_atlas promotion lives in the post-v1 backlog per the spec's § Future/backlog; waivers already cover vuln findings in v1 — FR24/J4)*.
+*(= the spec's **v1.x** bucket as re-baselined 2026-07-16, D12 — the axis gates, EPSS, baseline ratchet, and fix PRs moved INTO v1.)* Public PyPI + conda-forge publish · channel/index-provenance axis (must read pixi config layers, not just locks) · **SARIF output** · **vendor-support backlog** · **registry perimeter** (JFrog block/allow + quarantine) · engine-swappability (`fawltydeps`, `pip-check-reqs` via `--engine`; pluggable vuln backends) · client provisioner (perimeter-scoped) · `vers` ranges · more osv-native lockfiles · better conda↔PyPI name reconciliation *(the v1 axes already run in parallel — NFR-P4; conda_forge_atlas promotion lives in the post-v1 backlog per the spec's § Future/backlog; waivers already cover vuln findings in v1 — FR24/J4)*.
 
 ### Vision (Future)
 
@@ -208,7 +208,7 @@ Axes 5–6 (Sigstore/SLSA provenance; OpenSSF Scorecard maintenance) · maliciou
 | **P6** | Durable-evidence consumer / auditor | **Enterprise / post-v1** | Historical SBOM+report as audit evidence (sole human justification for the durability property; v1 *emits* the artifacts, retention is the CI system's job) |
 | **P7** | Schema / release owner (the CFE-skill owner here) | Maintainer | Owns report `schema_version`, severity mapping, pinned engine versions; the person "one exit code you can trust" actually depends on |
 | **P8** | Local developer at a terminal (workstation mode) | **Secondary consumer (v1, added 2026-07-12)** | Pre-push testing, waiver authoring (the `--bypass`→commit flow is local-only by design), environment debugging — same gate, zero prompts |
-| **M1** | The CI pipeline / cf_atlas | Machine consumer | A stable, self-describing data contract (schema report + SBOM) |
+| **M1** | The CI pipeline / conda_forge_atlas | Machine consumer | A stable, self-describing data contract (schema report + SBOM) |
 
 *Cut from the roster (this is the gap where a "P5" would sit):* a standalone **risk-approver/EM** persona — in the beachhead a solo maintainer triages, authorizes, and audits one waiver in a single motion; the authorization *moment* is captured as a **waiver-schema field (`authorized_by` / `signed`)**, not a distinct person. The J4 authorization beat still proves the tool works whether those roles collapse to one human (beachhead) or split across three (enterprise). *Logged as a dependency risk, not a persona:* the upstream deptry/osv maintainers, whose output formats the tool's parsing contract is hostage to (absorbed by J3's engine-drift handling + FR10).
 
@@ -275,7 +275,7 @@ Every one of these is **exit 2, explicitly not clean** — the absence of an exp
 - **Self-declaring partial SBOM.** A partial BOM carries a BOM-level `extraction:complete=false`; an SBOM that can't tell you it's incomplete is worse than none for a downstream consumer.
 - **Source-registry purls.** A component's purl reflects the **source registry of the manifest it came from** — `pkg:pypi/…` vs `pkg:conda/…?channel=` — never a guess (conda name ≠ PyPI name; the mapping is unreliable). An unresolved registry-of-truth is **marked, not guessed** into a purl.
 
-**Resolution.** The exit code gates the build today; the schema'd report + honest SBOM make the tool a first-class data source for cf_atlas (FR-16/FR-18, post-v1) tomorrow — `schema_version` lets old and new reports coexist without a breaking rewrite.
+**Resolution.** The exit code gates the build today; the schema'd report + honest SBOM make the tool a first-class data source for conda_forge_atlas (FR-16/FR-18, post-v1) tomorrow — `schema_version` lets old and new reports coexist without a breaking rewrite.
 
 *Reveals:* E4 schema + `schema_version`; FR8 CycloneDX SBOM; empty-extraction guard; partial-SBOM self-declaration; source-registry purls. *Implies FR-22 (no-meaningful-scan guard).*
 
@@ -373,7 +373,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 
 ### Integration Requirements
 - **KEV gate tier — deferral REVERSED 2026-07-15 (D3 → FR36, story 6.4).** osv-scanner does **not** natively supply CISA KEV, so we join it ourselves: a cached CISA KEV feed (US-gov public domain; offline default, opt-in online never silent) enriches each finding (`kev`, `kev_date`) and **gates in v1** (`--fail-on-kev`, in the FR18 default). The second-data-source/staleness costs the original deferral cited are owned by story 6.4 (cache lifecycle + max-age) and FR36's feed-absence semantics (absent/stale under a KEV policy → `indeterminate`, never a silent no-op). *(EPSS: **v1** per D12 — FIRST.org cached feed, `--min-epss`, story 6.7.)*
-- **cf_atlas ingestion** (FR-16 / FR-18, post-v1) — schema report + SBOM as an atlas signal.
+- **conda_forge_atlas ingestion** (FR-16 / FR-18, post-v1) — schema report + SBOM as an atlas signal.
 - **Downstream SBOM consumers** — the CycloneDX BOM is consumable by Dependency-Track-class tooling.
 
 ### Risk Mitigations (domain risk posture)
@@ -422,7 +422,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 
 ## CLI Tool Specific Requirements
 
-*Project type: `cli_tool` — a **single-command, strictly non-interactive CI/CD gate**. CSV-guided (`command_structure` / `output_formats` / `config_schema` / `scripting_support`; `visual_design` / `ux_principles` / `touch_interactions` skipped — N/A). Hardened via advanced-elicitation (ADR + red-team + interface-consistency) and a party-mode roundtable (Architect / Dev / PM); the consensus reframe: the CLI surface is **a public contract consumed by a 20k-repo fleet + cf_atlas**, so it is **under-taxonomized, not over-built** — inputs, outputs, and the exit-code enum evolve by different rules.*
+*Project type: `cli_tool` — a **single-command, strictly non-interactive CI/CD gate**. CSV-guided (`command_structure` / `output_formats` / `config_schema` / `scripting_support`; `visual_design` / `ux_principles` / `touch_interactions` skipped — N/A). Hardened via advanced-elicitation (ADR + red-team + interface-consistency) and a party-mode roundtable (Architect / Dev / PM); the consensus reframe: the CLI surface is **a public contract consumed by a 20k-repo fleet + conda_forge_atlas**, so it is **under-taxonomized, not over-built** — inputs, outputs, and the exit-code enum evolve by different rules.*
 
 ### Project-Type Overview
 `pyforge-warden scan <path>` (default `.`) + global `--version` / `--help` (part of the frozen contract — CI provenance + M1 discovery). One verb; no interactive subcommands; **no prompts ever** (even `--bypass` takes `--reason` inline). Room for `report` / `explain` subcommands post-v1.
@@ -439,7 +439,7 @@ The journeys resolve into these capability clusters, mapped to epics + the requi
 ### Output Formats
 - **Human (default, stdout):** findings by severity, per-manifest split coverage (hygiene/vuln), waiver notices, verdict line, **and a self-selling on-ramp nudge** when non-enforcing — e.g. `23 findings (18 waivable). Currently --warn-only — set --fail-on=high to enforce.` (adoption is a UX problem, tied to the `gate-disabled=0` anti-metric).
 - **Machine (`--format json`):** **stdout is a valid `ComplianceReport` document OR empty — never partial/non-JSON.** On an early fatal error (bad flag, config-parse, nonexistent path) stdout is empty and the error is on stderr. Tested via chatty-engine + pseudo-TTY (`pty`) fixtures.
-- **SBOM (`--sbom-output`):** CycloneDX **1.6**, self-declaring partiality, emitted **`experimental`** (schema not frozen) until cf_atlas actually ingests it.
+- **SBOM (`--sbom-output`):** CycloneDX **1.6**, self-declaring partiality, emitted **`experimental`** (schema not frozen) until conda_forge_atlas actually ingests it.
 - **Streams discipline:** report → **stdout**; all progress/diagnostics/warnings → **stderr**; text output + stderr are **explicitly unstable** (may change any release — declaring non-contract is itself a stability statement).
 - **Engine invocation environment normalization (load-bearing — a single `_engine_env()` helper every engine call goes through):** force each engine's machine output to a **temp file** (deptry `--json-output`, osv `--format json --output`) and read the file (sidesteps "warning prepended to JSON"); `NO_COLOR=1` in the child env unconditionally; `stdin=DEVNULL` (no engine can block on a prompt); capture engine stdout/stderr to a system-temp diagnostics sink (never the scanned tree, NFR3); explicit `encoding="utf-8"` decode → undecodable engine output maps to a typed `error_kind` (FR10/FR-21), never a raw traceback. *Built in the first engine-integration slice — cheap now, ruinous to retrofit.*
 
@@ -475,7 +475,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 
 ### Deferred to post-v1
 - **SARIF output** (GitHub code-scanning / P3 fleet integration) — **reserve the `--format` value space now** so `--format sarif` is additive, not a breaking widening.
-- Deprecation lifecycle machinery; SBOM schema freeze (emit `experimental` until cf_atlas consumes).
+- Deprecation lifecycle machinery; SBOM schema freeze (emit `experimental` until conda_forge_atlas consumes).
 
 ### Architecture open questions (from this step)
 1. The exact **"expected-a-manifest" heuristic** for the fail-closed no-manifest guard (D2).
@@ -503,7 +503,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 - **CLI contract:** single `scan` verb; frozen exit enum `{0,1,2,130}`; dual-TOML config (`pyproject.toml` + `pixi.toml`, per-key precedence); stability-as-behavior (3 contract families); `--version` / `--help`.
 - **Offline-first vuln data** + mandatory DB provenance/staleness; **corpus-conformance test** (J8, ratcheted unparseable-rate, NFR3 twice-run).
 
-**Nice-to-Have / Deferred to post-v1** *(as re-tiered by D12 — KEV, EPSS, the axis gates, baseline & grandfathering, and fix PRs moved INTO v1 and left this list):* SARIF output (`--format` value-space reserved) · cf_atlas promotion (FR-16/18) · P6 + J7 compliance-audit retrieval (enterprise) · waiver-at-scale / renewal · per-section (dev/test) severity policy · coverage-floor *default* policy (the `--fail-under-coverage` knob ships v1, default off) · deprecation lifecycle machinery · SBOM schema freeze · alternate hygiene backends (fawltydeps) · fleet/multi-manifest parallelism (engines are parallel in v1) · better conda↔PyPI reconciliation.
+**Nice-to-Have / Deferred to post-v1** *(as re-tiered by D12 — KEV, EPSS, the axis gates, baseline & grandfathering, and fix PRs moved INTO v1 and left this list):* SARIF output (`--format` value-space reserved) · conda_forge_atlas promotion (FR-16/18) · P6 + J7 compliance-audit retrieval (enterprise) · waiver-at-scale / renewal · per-section (dev/test) severity policy · coverage-floor *default* policy (the `--fail-under-coverage` knob ships v1, default off) · deprecation lifecycle machinery · SBOM schema freeze · alternate hygiene backends (fawltydeps) · fleet/multi-manifest parallelism (engines are parallel in v1) · better conda↔PyPI reconciliation.
 
 **Vision (future):** non-Python osv ecosystems · container/artifact scanning · default fleet supply-chain gate · optional external distribution (OD5).
 
@@ -530,7 +530,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 > | FR-K1 / FR-L1 / FR-L2 / FR-C1 / FR-C2 *(spec working labels, 2026-07-15)* | KEV+EPSS enrichment+gates / license axis / license gate / currency axis / currency gate | **FR36 / FR32 / FR-33 / FR34 / FR-35** |
 > | FR-B1 / FR-A1 *(spec working labels, 2026-07-16 — D12)* | baseline & grandfathering / fix-PR actuator | **FR39 / FR40** |
 >
-> **NFR IDs:** the intake-spec `NFR3` = **NFR-R3.1** (no-mutation) + **NFR-R3.2** (determinism); `NFR5` = **NFR-R2**; `NFR1/NFR2` = **NFR-P2..P4** (the intake `NFR-P1` "stdlib-only" label was retired on 2026-07-15 into NFR-S1); `NFR4` = **C0 / NFR-R1**. **`cf_atlas FR-16/FR-18`** (post-v1 atlas promotion) refer to the **atlas's own** requirements — **not** this PRD's FR16 (qualified verdict) / FR18 (severity gate).
+> **NFR IDs:** the intake-spec `NFR3` = **NFR-R3.1** (no-mutation) + **NFR-R3.2** (determinism); `NFR5` = **NFR-R2**; `NFR1/NFR2` = **NFR-P2..P4** (the intake `NFR-P1` "stdlib-only" label was retired on 2026-07-15 into NFR-S1); `NFR4` = **C0 / NFR-R1**. **`conda_forge_atlas FR-16/FR-18`** (post-v1 atlas promotion) refer to the **atlas's own** requirements — **not** this PRD's FR16 (qualified verdict) / FR18 (severity gate).
 
 ### A. Manifest Discovery, Ingestion & Extraction
 - **FR-1** ← WARDEN-CAP-2: Given a target path, the tool can **discover and classify** candidate manifests (`recipe.yaml` / `meta.yaml` / `environment.yml` / `pixi.toml` / `pyproject.toml`), apply a **deterministic selection/precedence policy** across coexisting manifests, and report the **resolved scan set** (the coverage denominator).
@@ -599,7 +599,7 @@ The tool is a stable fleet gate as a **behavioral** commitment, not a governance
 ### Traceability & boundary notes
 - **J3 (fleet ops) is satisfied by composition** — N invocations of FR29, with cross-repo aggregation delegated to the CI system — a by-design non-capability, **not** a fleet-aggregation FR.
 - **FR9-was-KEV — cut REVERSED 2026-07-15 (D3 → FR36):** the original cut ("a KEV annotation with no gate delivers no decision value while pulling in the deferred CISA-KEV data source") is answered on **both** clauses: v1 ships the annotation **with a gate** (`--fail-on-kev`, in the FR18 default) **and** the data-source cost is owned (feed provisioning/cache/max-age = story 6.4; absence semantics in FR36 — an absent feed under a KEV policy is `indeterminate`, never a silent no-op).
-- **Requirements deferred to post-v1 (not v1 FRs — all tiered v1.x or vision in the spec's release map):** SARIF output (v1.x) · cf_atlas promotion (FR-16/18) · compliance-audit retrieval (P6/J7) · waiver-at-scale renewal · per-section severity policy · coverage-floor *default* tuning (the `--fail-under-coverage` / `--require-full-coverage` flags ship v1, off) · alternate hygiene backends (v1.x). *(Removed from this list by D12, 2026-07-16 — pulled into v1: the baseline & grandfathering ratchet (FR39), EPSS (FR36), the axis gates (FR-33/FR-35), automated fix PRs (FR40); KEV was pulled in 2026-07-15.)*
+- **Requirements deferred to post-v1 (not v1 FRs — all tiered v1.x or vision in the spec's release map):** SARIF output (v1.x) · conda_forge_atlas promotion (FR-16/18) · compliance-audit retrieval (P6/J7) · waiver-at-scale renewal · per-section severity policy · coverage-floor *default* tuning (the `--fail-under-coverage` / `--require-full-coverage` flags ship v1, off) · alternate hygiene backends (v1.x). *(Removed from this list by D12, 2026-07-16 — pulled into v1: the baseline & grandfathering ratchet (FR39), EPSS (FR36), the axis gates (FR-33/FR-35), automated fix PRs (FR40); KEV was pulled in 2026-07-15.)*
 
 ### → NFR handoffs (Step 10 will formalize these as non-functional requirements)
 Offline-operation *property* (mechanism behind FR11) · noise-free machine-output stream · interface stability / forward-compatibility of the report + SBOM schemas · the "code-review-is-the-integrity-boundary" waiver security assumption (rationale behind FR26) · corpus robustness (**0 uncaught exceptions across ~1,950 recipe files**, ratcheted unparseable rate — proves the E1-cluster / typed-error / no-meaningful-scan FRs across the real distribution, J8) · no-mutation (NFR-R3.1) + two-tier determinism (NFR-R3.2) · lightweight fleet-scale footprint.
@@ -752,7 +752,7 @@ retrofitted into the FR text above:**
 **Growth/Vision bookkeeping — no silent scope creep the other way.** SARIF output,
 public PyPI/conda-forge publish, engine-swappability via `--engine`, and axes 5–6
 (Sigstore/SLSA provenance; OpenSSF Scorecard maintenance) remain **unbuilt** and stay
-in Growth/Vision. The "cf_atlas promotion" consumption seam is now complemented (not
+in Growth/Vision. The "conda_forge_atlas promotion" consumption seam is now complemented (not
 replaced) by the portal + MCP faces.
 
 **Upstream watch folded from the 2026-08-08 technical research:** osv-scanner v2.5.0

@@ -69,10 +69,12 @@ so that I can trigger a named pipeline and read a resulting dataset via MCP with
 
 ### The 23-atlas-tool audit (WHAT to re-expose)
 
-Reference: `.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/mcp-tools.md` + the LIVE `.claude/tools/conda_forge_server.py` (46 `@mcp.tool()`, **23 atlas-relevant**, READ-ONLY). The 23 atlas-relevant legacy tools:
-`staleness_report, platform_breakdown, pyver_breakdown, channel_split, feedstock_health, whodepends, behind_upstream, cve_watcher, version_downloads, release_cadence, find_alternative, adoption_stage, pypi_only_candidates, export_purls, universe_sbom, inventory_match, recommend_2027, pypi_intelligence, package_health, query_atlas, my_feedstocks, env_inspect, scan_project`.
+The 23 atlas-relevant legacy tools: `staleness_report, platform_breakdown, pyver_breakdown, channel_split,
+feedstock_health, whodepends, behind_upstream, cve_watcher, version_downloads, release_cadence, find_alternative,
+adoption_stage, pypi_only_candidates, export_purls, universe_sbom, inventory_match, recommend_2027, pypi_intelligence,
+package_health, query_atlas, my_feedstocks, env_inspect, scan_project`.
 
-**Audit verdict for B3 (AD-7-compliant):** these legacy tools each **compute a metric/health-card** from `cf_atlas.db`. Under AD-7 the migrated MCP surface must NOT re-host that logic in a tool body — the logic lives in nodes/views (legacy CLIs/views until D1; BSL after). So the B3 re-exposure is **structural, not a 23-function re-port**:
+**Audit verdict for B3 (AD-7-compliant):** these legacy tools each **compute a metric/health-card** from `conda_forge_atlas.db`. Under AD-7 the migrated MCP surface must NOT re-host that logic in a tool body — the logic lives in nodes/views (legacy CLIs/views until D1; BSL after). So the B3 re-exposure is **structural, not a 23-function re-port**:
 - The migrated data these tools read is a **catalog dataset** → served by the generic `read_dataset(<backing dataset>)` passthrough (e.g. `staleness_report`/`feedstock_health` ← `core_feedstock_health`; `version_downloads` ← `core_version_download_history`; `cve_watcher` ← `vulnerability_package_version_vulns`; `pypi_intelligence` ← `pypi_intelligence_scored`).
 - The **new** capability B3 adds is the **pipeline trigger** (`run_<pipeline>_pipeline`) — refresh the data, then read it.
 - Metric-shaped tools whose semantics are not yet a plain dataset (composite health cards, `query_atlas` free-SELECT, `scan_project`) are `deferred-to-BSL(D1)` — recorded in `audit.py`, NOT re-implemented in a B3 tool body.
@@ -111,7 +113,6 @@ Fixture-based, offline, non-credentialed (AD-11). Trigger tested via a `KedroSes
 
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#5.5 MCP Surface / §4.5 / FR-7 / §9 Story B3] — author over Kedro APIs, kedro-mcp wrapped-never-load-bearing.
 - [Source: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md#AD-7,AD-23,AD-1,AD-17 + Structural Seed line 261 (mcp/) + FR-7 traceability row].
-- [Source: .claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/mcp-tools.md] — the 23 atlas-relevant tools + the CLI-only exclusions.
 - [Source: src/shared/packages/pyforge-atlas/tests/catalog/test_no_inline_io.py] — whole-package IO + AD-1 import-direction scan the new mcp/ dir must survive.
 - [Source: src/shared/packages/pyforge-atlas/tests/parity/harness.py + PARITY_NOTES.md] — 26-node NODE_REGISTRY the B3 completeness assertion pins.
 - [Source: _bmad-output/projects/pyforge-atlas/implementation-artifacts/deferred-work.md#DW-B2-4] — BigQuery routing decision (leave to B4).

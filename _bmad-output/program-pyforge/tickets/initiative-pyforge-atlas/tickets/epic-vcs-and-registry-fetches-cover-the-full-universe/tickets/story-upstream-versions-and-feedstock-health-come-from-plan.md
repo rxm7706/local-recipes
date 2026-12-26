@@ -122,7 +122,7 @@ Type / Effort / Deps: feature / L / Story 35.1 (the switch, bearer auth), Story 
   - `--pipelines vcs_health --nodes refresh_vcs_github_store,detect_archived_feedstocks,track_upstream_versions,fetch_live_health`
     exit 0 in 2 h 27 min, before Phase N ran side by side (Approach 9). Two batches answered 502 four times and were
     halved and answered. The store: 57,280 rows (26,983 `upstream`, 29,395 `feedstock`, 902 `archived`).
-  - Against legacy `cf_atlas.db` (`upstream_versions` with `source='github'`, and `packages`), fetched the same day:
+  - Against legacy `conda_forge_atlas.db` (`upstream_versions` with `source='github'`, and `packages`), fetched the same day:
     - **Phase K:** of legacy's 23,578 GitHub packages with a version, 23,551 asked (99.89%); of those both hold,
       23,255 the same version (98.74%), above the 95% tolerance; the differences sampled are releases after legacy's
       fetch (litellm 1.107.0-rc.1 against 1.103.5). Atlas rows without a version: 1,859 "no tags", 434 not found.

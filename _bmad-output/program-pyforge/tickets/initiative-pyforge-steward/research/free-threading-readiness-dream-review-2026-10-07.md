@@ -147,8 +147,8 @@ free-threading howto gives 1 % (macOS aarch64) to 8 % (x86-64 Linux) on pyperfor
   `depends` (`pyforge-atlas/.../datasets/core_sources.py:95-116`), reads only
   `current_repodata.json` (`:351`), and its Python-version filter `^\d+\.\d+$`
   (`pipelines/core/nodes.py:24`) rejects `3.14t`.
-- Legacy cf_atlas aggregates to one row per package (`conda_forge_atlas.py:1267`);
-  `detail_cf_atlas.py:164` keeps builds but reduces to the latest per subdir; `cf_atlas.db` has no
+- Legacy conda_forge_atlas aggregates to one row per package (`conda_forge_atlas.py:1267`);
+  `detail_conda_forge_atlas.py:164` keeps builds but reduces to the latest per subdir; `conda_forge_atlas.db` has no
   build column (73 columns, only `conda_subdirs` and `python_min` are related).
 - rattler is used once, host-only (`inventory_match.py:730-750`); atlas deliberately avoided the
   sharded protocol.

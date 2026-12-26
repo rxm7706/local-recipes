@@ -23,7 +23,7 @@ warnings: [
 
 ## Intent
 
-**Problem:** `monitor --fleet --watch staleness,cve` misses genuine abandonment signals a package can exhibit despite looking fine on commit history alone -- cf_atlas's own `adoption-stage`/`version-downloads` classifiers were named as candidate sources in Doctor's original Dream but never wired into `sources.atlas`.
+**Problem:** `monitor --fleet --watch staleness,cve` misses genuine abandonment signals a package can exhibit despite looking fine on commit history alone -- conda_forge_atlas's own `adoption-stage`/`version-downloads` classifiers were named as candidate sources in Doctor's original Dream but never wired into `sources.atlas`.
 
 **Approach:** Extend `sources/atlas.py`'s existing MCP-first/CLI-fallback machinery (Story 2.1's exact pattern) with a fourth axis, `"adoption"` -- a COMPOSITE of `adoption_stage` (fleet/maintainer-scoped, always attempted) and `version_downloads` (per-package only, attempted when `target` is given), both normalized under a single new `Source.ADOPTION` enum member. Opt-in only via `--watch adoption`; `monitor --fleet`'s default axis set (`staleness`,`cve`) is unchanged.
 
@@ -112,7 +112,7 @@ Checked specifically for: exception handling (`_gather_adoption` follows `_gathe
 ## Criteria (Story 4.3)
 
 As an **operator**,
-I want `--watch adoption` to normalize cf_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes,
+I want `--watch adoption` to normalize conda_forge_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes,
 So that I catch abandonment signals the staleness/cve axes alone would miss (a package can be un-abandoned-looking by commit history but genuinely losing adoption).
 
 **Acceptance Criteria:**

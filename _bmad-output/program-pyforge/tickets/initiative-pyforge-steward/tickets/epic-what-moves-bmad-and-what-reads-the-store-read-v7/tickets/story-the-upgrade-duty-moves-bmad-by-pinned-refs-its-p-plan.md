@@ -40,7 +40,7 @@ deferred:
       docs/explanation/enterprise-deployment.md is stale on four conda-forge-expert scripts touched on 2026-12-12
       before this Story, and now on cli.py too; it was not re-verified here.
     evidence: |-
-      docs-currency at the lane head names it with 5 stale sources: _http.py, detail_cf_atlas.py,
+      docs-currency at the lane head names it with 5 stale sources: _http.py, detail_conda_forge_atlas.py,
       vulnerability_scanner.py and cve_manager.py (last touched 2026-12-12 before the lane base) and cli.py
       (this Story). Re-verifying the page means reading it against the four scripts, which this Story did not do.
     location: docs/explanation/enterprise-deployment.md:15 (the frontmatter's `verified:` line; `sources:` at line 2)

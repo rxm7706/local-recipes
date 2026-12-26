@@ -86,7 +86,7 @@
 
 **How both comply.** The architecture assigns `gating` to the schema (6.1) and the flip to "a policy-table flip" (6.5) but never states the single source the report field is rendered FROM. A reading "the axis's gating flips true" (6.2 AC3 — phrased as a property *of the axis*) plumbs it via the producer; B reading "policy-table change only" puts truth in `config.py`. Both are quotes.
 
-**How they diverge.** Producer-carried `gating` and table-carried escalation update independently: a config-file (non-CLI) policy activation flips B's table but not A's producer-carried bool → the report prints `gating: false` while the run exits 1 on that axis (or the inverse). The machine contract lies about its own gate — downstream fleet tooling (the cf_atlas consumer) keys dashboards on that field.
+**How they diverge.** Producer-carried `gating` and table-carried escalation update independently: a config-file (non-CLI) policy activation flips B's table but not A's producer-carried bool → the report prints `gating: false` while the run exits 1 on that axis (or the inverse). The machine contract lies about its own gate — downstream fleet tooling (the conda_forge_atlas consumer) keys dashboards on that field.
 
 **Closing rule.** One sentence in § Multi-axis reconciliation: *"`gating` is computed only by the FR30 ConfigLoader (flag/config resolution) and injected into `report.py` at assembly; producers never see or emit it."* Plus a conformance fixture asserting report-`gating` ⇔ escalation behavior on the same run (config-file-activated, no CLI flag — the path most likely to desync).
 

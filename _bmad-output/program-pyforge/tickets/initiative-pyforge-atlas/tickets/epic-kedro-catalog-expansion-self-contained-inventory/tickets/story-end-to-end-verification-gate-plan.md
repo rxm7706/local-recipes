@@ -44,7 +44,7 @@ deferred:
       hardcoded pattern to commit `9ce95912dc5` (2026-07-17, Wave A1/A2 scaffold),
       predating Epic 21 by six weeks -- pre-existing and unrelated. Reproduced live: a
       Story 21.8 end-to-end bootstrap run with `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8`
-      (a genuinely empty dir, `CF_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet`
+      (a genuinely empty dir, `CONDA_FORGE_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet`
       / `pypi_universe.parquet` / `pypi_conda_mapping.parquet` / `inventory_universe.parquet`
       / `identity_export_parquet` all landed under `src/shared/packages/pyforge-atlas/data/`
       instead of the override root -- confirmed by
@@ -161,7 +161,7 @@ single upstream story — Stories 21.1-21.7 each verify only their own local sli
 smoke on an empty root, SQLite-seed removal, Tier 0/1/2 catalog completeness, the identity
 join, quartet thin-out) but nothing runs the FULL chain end-to-end on a genuinely fresh clone
 and checks that the whole self-contained data plane (ATLAS-CAP-36 through ATLAS-CAP-39 together) actually
-holds: no `CF_ATLAS_DB` anywhere, `--live-catalog` reproducing every `verification-matrix.md`
+holds: no `CONDA_FORGE_ATLAS_DB` anywhere, `--live-catalog` reproducing every `verification-matrix.md`
 field from Parquet alone, `parity-diff` and `bsl-metric-check` staying green against the fully
 populated catalog (not the partial fixture states those gates saw story-by-story), and the
 operator env block documenting every variable an operator needs across the whole bootstrap —
@@ -169,7 +169,7 @@ not only Story 21.1's ATLAS-CAP-36 subset.
 
 **Approach:** No new data sources, pipelines, datasets, or catalog entries. This story is pure
 verification plus documentation: (1) run `pyforge-atlas-bootstrap` on a genuinely empty data
-root with no `CF_ATLAS_DB` set and confirm exit 0 across all seven pipelines the task names
+root with no `CONDA_FORGE_ATLAS_DB` set and confirm exit 0 across all seven pipelines the task names
 (including `seed_gaps` — this story cannot carve it out as Story 21.2 did, see Design Notes);
 (2) run the inventory metrics CLI's `--live-catalog` mode (Story 21.3's CLI contract, per
 `verification-matrix.md`) against the bootstrapped root and diff every listed field against the
@@ -185,7 +185,7 @@ flag itself), so it is complete for the whole epic rather than only the ATLAS-CA
 - No dataset, pipeline, node, or catalog entry is added or modified by this story — ATLAS-CAP-36
   through ATLAS-CAP-39 are proven read-only here, never extended.
 - The bootstrap run uses a genuinely empty `PYFORGE_ATLAS_DATA_ROOT` (never an already-populated
-  local dev data dir) with `CF_ATLAS_DB` unset.
+  local dev data dir) with `CONDA_FORGE_ATLAS_DB` unset.
 - `--live-catalog` output is diffed field-by-field against the same fixed corpus's legacy-mode
   output per `verification-matrix.md`'s table — a "looks plausible" spot check does not satisfy
   this story; every listed field must match or the story is not done.
@@ -217,7 +217,7 @@ dispatched until all five are done — see Design Notes.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Fresh clone, no `CF_ATLAS_DB`, empty data root | `PYFORGE_ATLAS_DATA_ROOT` unset or an empty dir; `CF_ATLAS_DB` unset | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` exits 0 across all seven pipelines named in the task (`core`, `pypi_intelligence`, `vulnerability`, `vcs_health`, `upstream_discovery`, `derived_artifacts`, `seed_gaps`) | Any non-zero exit is a story blocker, not a deferred finding |
+| Fresh clone, no `CONDA_FORGE_ATLAS_DB`, empty data root | `PYFORGE_ATLAS_DATA_ROOT` unset or an empty dir; `CONDA_FORGE_ATLAS_DB` unset | `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` exits 0 across all seven pipelines named in the task (`core`, `pypi_intelligence`, `vulnerability`, `vcs_health`, `upstream_discovery`, `derived_artifacts`, `seed_gaps`) | Any non-zero exit is a story blocker, not a deferred finding |
 | `--live-catalog` against the bootstrapped root | Bootstrap complete; metrics CLI invoked with `--live-catalog` (Story 21.3 contract) | Every `verification-matrix.md` field (`PyPI_Verified`, `CondaForge_Verified`, `Source_Repository_URL`, Basilisk/AOSS/Anaconda membership, cross-channel BOOLs, `identity_source`/`primary_purl`/`conda_purl`) matches the legacy/Excel-mode value on the same fixed corpus | A mismatched field fails the story; a still-missing field (dataset not actually wired despite the upstream story claiming done) is a real gap, escalate, do not paper over |
 | `--live-catalog-only` strict mode | A required dataset is deliberately made missing/stale | Command fails loudly, non-zero exit | Never a silent pass |
 | Re-run `parity-diff` / `bsl-metric-check` post-bootstrap | Full catalog populated (not the earlier per-story fixture-only state) | Both pixi tasks green | A regression here means an earlier 21.x story broke semantic parity — fix upstream, do not weaken this story's AC to route around it |
@@ -259,7 +259,7 @@ dispatched until all five are done — see Design Notes.
   the whole-epic gate).
 - `_bmad-output/.../specs/spec-atlas-kedro-catalog-expansion/SPEC.md` § "Success signal"
   (~L169-177) — the literal target this story's Acceptance Criteria restate as verifiable checks.
-- `spec-21-2-remove-cf-atlas-db-seeds-from-production-datasets.md` frontmatter `deferred` — the
+- `spec-21-2-remove-conda-forge-atlas-db-seeds-from-production-datasets.md` frontmatter `deferred` — the
   `seed_gaps` `seed_root` path-resolution bug (resolves relative to the Kedro member dir instead
   of `REPO_ROOT`); this story's bootstrap AC requires it resolved (or re-verified resolved) since
   21.8 runs the LITERAL `pyforge-atlas-bootstrap` task (all seven pipelines), not the
@@ -271,7 +271,7 @@ dispatched until all five are done — see Design Notes.
 - Pre-flight: confirm Stories 21.3, 21.4, 21.5, 21.6, and 21.7 are `status: done` (check each
   spec's frontmatter or `fleet-picture`) before dispatching this story's implementation.
 - Run `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` on a genuinely empty
-  `PYFORGE_ATLAS_DATA_ROOT` (a fresh temp dir or clean worktree) with `CF_ATLAS_DB` unset; capture
+  `PYFORGE_ATLAS_DATA_ROOT` (a fresh temp dir or clean worktree) with `CONDA_FORGE_ATLAS_DB` unset; capture
   the exit code and per-pipeline pass/fail, including `seed_gaps`.
 - If `seed_gaps` still fails on the Story 21.2 `seed_root` bug, this story cannot claim the
   bootstrap AC as-is: either an upstream 21.x story already fixed it (re-verify against live code,
@@ -294,7 +294,7 @@ dispatched until all five are done — see Design Notes.
 
 **Acceptance Criteria:**
 - Given a fresh clone with `PYFORGE_ATLAS_DATA_ROOT` pointed at an empty directory and no
-  `CF_ATLAS_DB` set, when `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` runs, then it exits
+  `CONDA_FORGE_ATLAS_DB` set, when `pixi run -e pyforge-atlas pyforge-atlas-bootstrap` runs, then it exits
   0 across all seven pipelines named in the task's `cmd` — no pipeline-specific carve-out.
 - Given the bootstrapped data root, when the inventory metrics CLI runs with `--live-catalog`,
   then every field in `verification-matrix.md`'s table matches the legacy-mode value on the same
@@ -386,7 +386,7 @@ for 21.3-21.7's live status first, the same way any dependent story in this file
 
 **Commands (actually run 2026-08-31):**
 - `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8 pixi run -e pyforge-atlas pyforge-atlas-bootstrap`
-  (no `CF_ATLAS_DB` set, a genuinely empty temp dir) — **run 1** (before the `seed_root` fix):
+  (no `CONDA_FORGE_ATLAS_DB` set, a genuinely empty temp dir) — **run 1** (before the `seed_root` fix):
   failed at task 42/62 with `DatasetError: seed_cwe_categories: ... No such file or directory`,
   reproducing DW-FU-21-2 exactly. **run 2** (after the fix, fresh empty temp dir again): **62/62
   tasks complete, exit 0, in 198.7s** — all eight pipelines named in the live `cmd`.
@@ -570,7 +570,7 @@ Finalize scoring rule (no high-severity patch was needed).
 - Independently re-run by the reviewing session BEFORE the patch cycle (validating the
   implementation subagent's own reported numbers): a fresh end-to-end
   `pyforge-atlas-bootstrap` on a genuinely empty temp `PYFORGE_ATLAS_DATA_ROOT` with no
-  `CF_ATLAS_DB` — **exit 0**, 62/62 tasks; `--live-catalog-only` against a deliberately
+  `CONDA_FORGE_ATLAS_DB` — **exit 0**, 62/62 tasks; `--live-catalog-only` against a deliberately
   incomplete root — **exit 2**, loud, three per-dataset "missing at ..." messages; the offline
   field-parity fixture suite
   (`scripts/tests/test_conda_forge_packaging_inventory_operations_metrics.py`) — **31 passed**;

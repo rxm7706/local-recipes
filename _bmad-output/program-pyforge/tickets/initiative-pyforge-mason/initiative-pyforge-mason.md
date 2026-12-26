@@ -115,7 +115,7 @@ It's 11pm in a SCIF.
 - MASON-CAP-21: `failure-catalog.yaml` shall derive from SKILL.md gotchas with greppable signatures and `enforced_by:` pointers.
 - MASON-CAP-22: Every non-null pointer shall resolve against the live check surface, so catalog-to-SKILL.md drift fails CI.
 - MASON-CAP-23: conda-forge-expert shall run the autonomous recipe lifecycle loop that its SKILL.md specifies.
-- MASON-CAP-24: `cf_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
+- MASON-CAP-24: `conda_forge_atlas.db` shall answer what to work on, whether it is safe, and what depends on it.
 - MASON-CAP-25: `conda_forge_server.py` shall expose recipe-authoring, atlas and scanning tools to agent sessions.
 - MASON-CAP-26: Every conda-forge effort shall end with a Rule-2 retro that lands skill edits plus a CHANGELOG semver entry.
 - MASON-CAP-27: Every estate Containerfile shall follow one pixi base-layer convention.

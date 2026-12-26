@@ -16,7 +16,7 @@ source_pin: 'conda-forge-expert v8.109.0'
 > `src/sentinel/knowledge/` and the generated `src/prototype/`). The prior revision did not mention `src/` at all.
 > Also newly mapped: `presentations/` (14 decks), `docs/dreams/` (Tier 0), `docs/dashboard/` (the **Guildhall**
 > console), `.bmad-loop/`, `conf/`, `helm/`, `archive/`, `_skf-learn/`, `.agents/memory/`, `.claude/hooks/`.
-> **Re-verified UNCHANGED** (do not "fix" these): cf_atlas schema **v29**, **46 MCP tools**, gotchas **G1–G107**, **22
+> **Re-verified UNCHANGED** (do not "fix" these): conda_forge_atlas schema **v29**, **46 MCP tools**, gotchas **G1–G107**, **22
 > executable atlas phases** (23 cataloged — `reference/atlas-phases-overview.md` also carries a runner-less conceptual
 > Phase I), CFE `reference/` 15 / `guides/` 9 / `quickref/` 2. See § *Counts* refresh notes.
 
@@ -121,7 +121,6 @@ local-recipes/                               # pixi monorepo root, default-env=l
 │
 ├── docs/                                    # internal Claude-Code notes — currently just bmad-method-llms-full.txt (offline BMAD copy)
 │
-├── skills/                                  # 93 dirs = 89 real skills + 4 non-skill support dirs (cf-atlas-legacy, data, knowledge, shared — none has a SKILL.md)
 │   │                                        # real split: 51 bmad-*, 16 skf-*, 21 engineering-practice, 1 conda-forge-expert
 │   │
 │   ├── conda-forge-expert/                  # ★★ Part 1 canonical source
@@ -186,13 +185,13 @@ local-recipes/                               # pixi monorepo root, default-env=l
 │   │   │   ├── name_resolver.py                  # PyPI→conda name resolution engine
 │   │   │   ├── _cfy_template.py                  # shared conda-forge.yml pre-seed renderer (v8.61.0; emitted by every generator path)
 │   │   │   │
-│   │   │   ├── # ── cf_atlas pipeline (Part 2 core) ──
+│   │   │   ├── # ── conda_forge_atlas pipeline (Part 2 core) ──
 │   │   │   ├── conda_forge_atlas.py              # ★ orchestrator, 8,902 LOC: `PHASES` = 22 executable phases, `SCHEMA_VERSION = 29`, run_single_phase
 │   │   │   ├── _cf_graph_versions.py             # Phase H cf-graph offline backend (v7.7.0)
 │   │   │   ├── _parquet_cache.py                 # Phase F S3 parquet cache layer (v7.6.0)
 │   │   │   ├── atlas_phase.py                    # single-phase CLI entrypoint
-│   │   │   ├── bootstrap_data.py                 # full-pipeline orchestrator: mapping + CVE + vdb + cf_atlas + Phase N
-│   │   │   ├── detail_cf_atlas.py                # query helpers: detail-cf-atlas CLI
+│   │   │   ├── bootstrap_data.py                 # full-pipeline orchestrator: mapping + CVE + vdb + conda_forge_atlas + Phase N
+│   │   │   ├── detail_conda_forge_atlas.py                # query helpers: detail-conda-forge-atlas CLI
 │   │   │   ├── inventory_channel.py              # channel inventory cache
 │   │   │   ├── cisa_kev_fetcher.py               # CISA KEV overlay loader (v8.5.3)
 │   │   │   ├── epss_fetcher.py                   # FIRST.org EPSS daily-CSV overlay (v8.6.0)
@@ -307,7 +306,6 @@ local-recipes/                               # pixi monorepo root, default-env=l
 │   │                                        # learning corpus for these lives at repo root in _skf-learn/
 │   │
 │   ├── # ── Non-skill support dirs (4; no SKILL.md — excluded from the 89 real skills) ──
-│   ├── cf-atlas-legacy/ · data/ · knowledge/ · shared/
 │   │
 │   └── # ── Engineering practice skills (21) ──
 │   │   ├── api-and-interface-design/        # cross-language API design patterns
@@ -340,10 +338,10 @@ local-recipes/                               # pixi monorepo root, default-env=l
     │                                        # ⚠ ABSENT in this checkout — the atlas has never been built here.
     │                                        #   The layout below is the DOCUMENTED shape (what bootstrap_data creates), not a live listing.
     └── conda-forge-expert/
-        ├── cf_atlas.db                           # ★ Part 2 primary artifact (SQLite, schema v29; `packages` + `pypi_universe` + `pypi_intelligence` + cisa_kev/epss_scores/cwe_categories overlays + ~15 supporting tables)
-        ├── cf_atlas.db-shm                       # SQLite shared memory (WAL mode)
-        ├── cf_atlas.db-wal                       # SQLite write-ahead log
-        ├── cf_atlas_meta.json                    # atlas run metadata
+        ├── conda_forge_atlas.db                           # ★ Part 2 primary artifact (SQLite, schema v29; `packages` + `pypi_universe` + `pypi_intelligence` + cisa_kev/epss_scores/cwe_categories overlays + ~15 supporting tables)
+        ├── conda_forge_atlas.db-shm                       # SQLite shared memory (WAL mode)
+        ├── conda_forge_atlas.db-wal                       # SQLite write-ahead log
+        ├── conda_forge_atlas_meta.json                    # atlas run metadata
         ├── cf-graph-countyfair.tar.gz            # cf-graph offline snapshot (Phases E, H, M)
         ├── pypi_conda_map.json                   # PyPI→conda name cache (refreshed by update_mapping_cache)
         ├── vdb/                                  # AppThreat vulnerability DB (populated in vuln-db env)
@@ -357,9 +355,9 @@ local-recipes/                               # pixi monorepo root, default-env=l
 
 ---
 
-## Part 2: cf_atlas artifacts under `.claude/data/`
+## Part 2: conda_forge_atlas artifacts under `.claude/data/`
 
-See `architecture-cf-atlas.md` for the full pipeline + schema. The data subtree above shows the artifacts at rest — *not built in this checkout*, so nothing below was read from a live DB; it is sourced from `conda_forge_atlas.py` itself.
+See `architecture-conda-forge-atlas.md` for the full pipeline + schema. The data subtree above shows the artifacts at rest — *not built in this checkout*, so nothing below was read from a live DB; it is sourced from `conda_forge_atlas.py` itself.
 
 **Key entry points:**
 - **Orchestrator:** `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py` — `PHASES` registry + `run_single_phase()` + `bootstrap_data()` chain
@@ -477,7 +475,7 @@ src/
 │   │   └── dist/ + dist-conda/              # build outputs
 │   │
 │   ├── pyforge-atlas/                       # module pyforge.atlas · py≥3.14 · console script `pyforge-atlas`
-│   │   ├── src/pyforge/atlas/               # 14,461 LOC / 78 .py — Kedro/Dagster reimplementation of cf_atlas
+│   │   ├── src/pyforge/atlas/               # 14,461 LOC / 78 .py — Kedro/Dagster reimplementation of conda_forge_atlas
 │   │   │   ├── settings.py · pipeline_registry.py · hooks.py · __main__.py
 │   │   │   ├── observability.py 478 · validation.py 359
 │   │   │   ├── pipelines/                   # 7 Kedro pipelines: core, pypi_intelligence, vulnerability,
@@ -730,7 +728,7 @@ Every row below was re-measured against the live checkout on 2026-07-25 — none
 | Recipe-Authoring Gotchas | **G1–G107** |
 | Skill version (source_pin) | **conda-forge-expert v8.80.0** |
 
-**Part 2 — cf_atlas**
+**Part 2 — conda_forge_atlas**
 
 | Asset | Count |
 |---|---|
@@ -749,7 +747,6 @@ Every row below was re-measured against the live checkout on 2026-07-25 — none
 
 | Asset | Count |
 |---|---|
-| `.claude/skills/` dirs | **93** = **89 real skills** + 4 non-skill support dirs (`cf-atlas-legacy`, `data`, `knowledge`, `shared` — none has a `SKILL.md`) |
 | Real-skill split | **51** `bmad-*` · **16** `skf-*` · **21** engineering-practice · **1** `conda-forge-expert` |
 | BMAD multi-projects | **14** (deckcraft, local-recipes, presenton-pixi-image, unity-data-stack, wasm-analytics-stack + 9 `pyforge-*`) |
 | `.agents/memory/` | 5 tracked (MEMORY.md, README.md + 3 `.gitkeep` buckets) |
@@ -792,7 +789,7 @@ Every row below was re-measured against the live checkout on 2026-07-25 — none
 **Refresh notes (2026-07-25 vs. prior 2026-06-20 / 2026-07-06 syncs):**
 - **Structural: a fifth part.** `src/` (the `pyforge` family) did not exist in the prior revision's map at all. Also newly mapped: `presentations/`, `docs/dreams/`, `docs/dashboard/` (the Guildhall), `docs/intake/`, `.bmad-loop/`, `.agents/memory/`, `.claude/hooks/`, `conf/`, `helm/`, `archive/`, `_skf-learn/`, `.scripts/`, `AGENTS.md`, `GEMINI.md`.
 - **Growth:** recipes 1,602 → 1,664 (`recipe.yaml` 718 → 933 as v0→v1 migration advances); CFE scripts 54 → 66; wrappers 46 → 60; skill tests 82 files → 100 files / 1,186 `def test_`; skills 65 dirs → 93; pixi envs 9 → 15, tasks ~80 → 152; BMAD projects 3 → 14; `docs/specs/` 12 → 19 (now **legacy** — Tier 2 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` holds the 8 active Specs).
-- **Re-verified UNCHANGED:** cf_atlas schema **v29**; **46 MCP tools**; **22 executable / 23 cataloged** atlas phases; gotchas **G1–G107**; `reference/` 15, `guides/` 9, `quickref/` 2; templates 41 across 13 ecosystems.
-- **Sibling artifact in agreement:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json` was reconciled in the same 2026-07-25 pass — it now declares **5** parts (`conda-forge-expert`, `cf-atlas`, `mcp-server`, `bmad-infra`, **`pyforge-packages`**) at `source_pin` v8.79.1, matching this document's frontmatter and § *Part 5*. It entered this pass declaring 4 parts at v8.79.0.
+- **Re-verified UNCHANGED:** conda_forge_atlas schema **v29**; **46 MCP tools**; **22 executable / 23 cataloged** atlas phases; gotchas **G1–G107**; `reference/` 15, `guides/` 9, `quickref/` 2; templates 41 across 13 ecosystems.
+- **Sibling artifact in agreement:** `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json` was reconciled in the same 2026-07-25 pass — it now declares **5** parts (`conda-forge-expert`, `conda-forge-atlas`, `mcp-server`, `bmad-infra`, **`pyforge-packages`**) at `source_pin` v8.79.1, matching this document's frontmatter and § *Part 5*. It entered this pass declaring 4 parts at v8.79.0.
 - **Verified defect recorded, not fixed:** `src/sentinel/knowledge/` — 14 `wiki-*` pixi tasks reference 9 crew modules, 8 of which do not exist; `crews/` has no `__init__.py`; the one existing module has no `__main__` guard, so even `wiki-compile` is a no-op.
 - Earlier per-sync refresh notes (2026-06-20 through 2026-07-06) recorded incremental skill-version spans with no source-tree structural change; they have been collapsed into this entry, since several of their counts were superseded or were wrong at the time.

@@ -41,13 +41,13 @@ A naive `*prd*.md` / `*architecture*.md` glob over
 files that are **not pyforge-marshal documents**:
 
 `PRD.md`, `architecture.md`, `architecture-bmad-infra.md`,
-`architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`,
+`architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`,
 `architecture-mcp-server.md`, `integration-architecture.md`,
 `validation-report-PRD.md`
 
 Frontmatter on every one reads `project_name: local-recipes` — these are the
 **repo-level `local-recipes` BMAD chain** (PRD v1.7.0, architecture v1.1.0, the
-4-part architecture shards, the CFE/cf_atlas/MCP integration doc), physically
+4-part architecture shards, the CFE/conda_forge_atlas/MCP integration doc), physically
 stranded inside `pyforge-marshal`'s tree. No `_bmad-output/projects/local-recipes/`
 directory exists, confirming these are not a legitimate second copy of anything
 — they are orphaned from a past symlink desync (the same class of near-miss

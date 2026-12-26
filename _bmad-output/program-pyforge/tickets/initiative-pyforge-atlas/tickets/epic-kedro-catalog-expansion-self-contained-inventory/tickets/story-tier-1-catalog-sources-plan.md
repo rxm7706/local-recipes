@@ -536,7 +536,7 @@ here to research items instead of pins).
 - `pixi run -e pyforge-atlas parity-diff` — expected: stays green, including
   the updated `flag_cross_channel` fixture.
 - `kedro run --pipelines core,pypi_intelligence,upstream_discovery` (offline,
-  no `CF_ATLAS_DB`, no live network) — expected: exit 0; the 3 new
+  no `CONDA_FORGE_ATLAS_DB`, no live network) — expected: exit 0; the 3 new
   external-refresh entries mark stale (no fetcher wired offline);
   `core_anaconda_main_packages` and `discovery_aoss_free_python_raw` both
   materialize with real (non-network) data.

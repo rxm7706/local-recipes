@@ -10456,60 +10456,57 @@ question. None is a ruling.
   station's own `CAP-9`, which the prefix ends. A handle kept after the id as `— handle:` or `(handle)` is not counted
   by lint's word limit unless the handle itself holds a colon or a parenthesis. `STEWARD` and `MARSHAL` are one
   character too long to be a prefix. Not rehearsed: citations outside plans, the other seven stations, and a prefixed
-  repair of an initiative that has both several Specs and epics. *One real tree ((bd)), rehearsed after the ruling.*
-  On the layout clone every entry of `.claude/skills/` (112 skills, the three folders `shared`, `knowledge` and
-  `cf-atlas-legacy`, and one loose file) was moved under `.agents/skills/`, with a relative link left in
-  `.claude/skills/` for each and in `.devin/skills/` for each skill; the result was committed and cloned (report
-  `out-onetree/REPORT.md`). The layout holds on a fresh clone: 157 and 153 links, every one resolving, the lock's 41
-  hashes matching. It needs `.gitignore`'s `/.agents/` rule changed first (unchanged, `git add -A` stages 2,288
-  deletions and no skill content), and seven other ignore lines and two `.dockerignore` lines name a `.claude/skills/`
-  path: after the move three generated caches are no longer ignored and one tracked fixture becomes ignored. Three
-  breaks are larger than the layout rehearsal showed. First, silent: git matches no path below a link, so every filter
-  keyed on `.claude/skills` stops seeing a change to a skill's content (`git diff --quiet HEAD -- .claude/skills`
-  exits 0 on a real change): seven of the eight stations' live-path arrays in `pyforge-station-tests.yml`, the
-  `paths:` of `cfe-regression-net.yml` and `pyforge-pip-install.yml`, six matchers of the conda-forge-expert surface
-  (marshal's gate and dispatch, the testing kit, two detectors and the commit-message hook) and 99 lines of the eight
-  `marshal-policy.toml` files; the scoped local preflight reads the same workflow filters. Second, loud: spec-surface
-  goes from exit 0 to exit 2 (569 drift failures and 154 ungoverned files), since five Specs' surfaces and 673
-  baseline lines name `.claude/skills` while scribe's surface `.agents/skills/**` then takes all 2,923 skill files.
-  Third, silent: the conda-forge-expert scripts no longer agree on their data directory (13 of 31 resolve
-  `.claude/data/…`, 18 `.agents/data/…`), because some resolve `__file__` and some do not. Also: four writers put a
-  real folder back into `.claude/skills/` (steward's upgrade lay step and module provisioning, marshal's seed kit,
-  Skill Forge's output folder); five constants name `.claude/skills` as the canonical tree; the recipe build's copy
-  step excludes `.claude` but not `.agents`, and then fails on the first of 27 recipe files among the skill fixtures;
-  and 4,452 markdown lines in 922 files name the old path. The one thing that can destroy work: `skills add` replaces
-  `.agents/skills/<name>` by name alone (`rm -r`, then a copy), with no check of the lock and no prompt under `-y`,
-  and after the move the estate's 116 own entries sit in that folder, 57 of them named `bmad-*`; no name collides with
-  the lock's 41 today, and a re-run of one module on the moved tree changed nothing else. A frozen install and an
-  update act on the lock's names only (read from the CLI's source; the session hook denies running them). One link for
-  the whole folder (`.claude/skills` itself a link) was probed on a scratch tree only: Python's walkers then work and
-  every write lands in the real tree, and git still sees no path below it. Seen in passing: this Claude Code session
-  listed skills that exist under the clone's `.claude/skills/` only as links. Not rehearsed: any estate gate or suite
-  on the moved tree, a harness other than Claude Code loading a skill through a link, Skill Forge writing into the
-  moved tree, and a checkout without symbolic links. **What the rehearsal makes necessary (the session's reading; not
-  ruled):** by rulings (g), (j) and (k) the repair restores what the fold drops, so the fold's Story prepares each
-  Spec (file name, heading, capability line), refuses to fold when the capabilities the fold reads are fewer than the
-  Spec holds, folds one Spec at a time in a fixed order, and afterwards carries the handles, the dated rulings and the
-  unnamed sections into the ticket or its memlog and repairs the `sources` paths, each checked by count. Two choices
-  the rehearsal opened were the operator's, and (bd) and (be) answer them. By (bd) and (be) two more things had no
-  rehearsal; in the sense of (ba) the session ran both before any Story was written (the last two paragraphs of
-  *Rehearsed*). From them: the repair writes the prefix in every place that carries an id, not on the requirement
-  lines alone, and reads a bare number in a plan through the Spec's own provenance markers before it calls it the
-  station's; the 40 requirements derived from a PRD keep `R<n>` and are then the only ids without a prefix. The move
-  of the estate's own skills is not one Story's work: beside the move and its check, the filters, the surfaces, the
-  conda-forge-expert scripts, the four writers and the constants each change, most of them in another lane's files.
-  This plan takes the Skills CLI's own shape, one link per skill, since it is what the rehearsal ran whole and what
-  upstream writes for its own 41; one link for the whole folder stays a probe. And because `skills add` replaces a
-  folder by its name, the plan holds the estate's names apart from the locked modules' names by a check, and runs the
-  CLI only where git can show what it changed. **For steward:** not distilled. By (ba) the rehearsal ran before any
-  capability text, Story or ledger row of this change was written; the Stories are written from what it found and from
-  (bd), (be) and (bf). Marshal, doctor, scribe and herald each take their own entry when their part is distilled.
-  Owner `spec-pyforge-steward`. **Later, on 2026-12-10, one more answer.** Placing the 25 marshal source files that no
-  Story of Epic 139 named, marshal's lane found that `marshal planning chain-regenerate` runs a station's planning
-  chain through six skills, five of which v7 removes (`core/chain_regen.py:52-57` and `:561-567`; the table of removed
-  skills in `.claude/docs/bmad-v7-knowledge-base.md`), and minted Story 139.22 to park the verb. The session checked
-  that nothing in `.github/`, `pixi.toml` or `scripts/` calls it, and put one question. (bg) "Marshal's `marshal
-  planning chain-regenerate` runs a station's planning chain through six skills: bmad-agent-po, bmad-deep-recon,
+  repair of an initiative that has both several Specs and epics. The layout holds on a fresh clone: 157 and 153 links,
+  every one resolving, the lock's 41 hashes matching. It needs `.gitignore`'s `/.agents/` rule changed first
+  (unchanged, `git add -A` stages 2,288 deletions and no skill content), and seven other ignore lines and two
+  `.dockerignore` lines name a `.claude/skills/` path: after the move three generated caches are no longer ignored and
+  one tracked fixture becomes ignored. Three breaks are larger than the layout rehearsal showed. First, silent: git
+  matches no path below a link, so every filter keyed on `.claude/skills` stops seeing a change to a skill's content
+  (`git diff --quiet HEAD -- .claude/skills` exits 0 on a real change): seven of the eight stations' live-path arrays
+  in `pyforge-station-tests.yml`, the `paths:` of `cfe-regression-net.yml` and `pyforge-pip-install.yml`, six matchers
+  of the conda-forge-expert surface (marshal's gate and dispatch, the testing kit, two detectors and the
+  commit-message hook) and 99 lines of the eight `marshal-policy.toml` files; the scoped local preflight reads the
+  same workflow filters. Second, loud: spec-surface goes from exit 0 to exit 2 (569 drift failures and 154 ungoverned
+  files), since five Specs' surfaces and 673 baseline lines name `.claude/skills` while scribe's surface
+  `.agents/skills/**` then takes all 2,923 skill files. Third, silent: the conda-forge-expert scripts no longer agree
+  on their data directory (13 of 31 resolve `.claude/data/…`, 18 `.agents/data/…`), because some resolve `__file__`
+  and some do not. Also: four writers put a real folder back into `.claude/skills/` (steward's upgrade lay step and
+  module provisioning, marshal's seed kit, Skill Forge's output folder); five constants name `.claude/skills` as the
+  canonical tree; the recipe build's copy step excludes `.claude` but not `.agents`, and then fails on the first of 27
+  recipe files among the skill fixtures; and 4,452 markdown lines in 922 files name the old path. The one thing that
+  can destroy work: `skills add` replaces `.agents/skills/<name>` by name alone (`rm -r`, then a copy), with no check
+  of the lock and no prompt under `-y`, and after the move the estate's 116 own entries sit in that folder, 57 of them
+  named `bmad-*`; no name collides with the lock's 41 today, and a re-run of one module on the moved tree changed
+  nothing else. A frozen install and an update act on the lock's names only (read from the CLI's source; the session
+  hook denies running them). One link for the whole folder (`.claude/skills` itself a link) was probed on a scratch
+  tree only: Python's walkers then work and every write lands in the real tree, and git still sees no path below it.
+  Seen in passing: this Claude Code session listed skills that exist under the clone's `.claude/skills/` only as
+  links. Not rehearsed: any estate gate or suite on the moved tree, a harness other than Claude Code loading a skill
+  through a link, Skill Forge writing into the moved tree, and a checkout without symbolic links. **What the rehearsal
+  makes necessary (the session's reading; not ruled):** by rulings (g), (j) and (k) the repair restores what the fold
+  drops, so the fold's Story prepares each Spec (file name, heading, capability line), refuses to fold when the
+  capabilities the fold reads are fewer than the Spec holds, folds one Spec at a time in a fixed order, and afterwards
+  carries the handles, the dated rulings and the unnamed sections into the ticket or its memlog and repairs the
+  `sources` paths, each checked by count. Two choices the rehearsal opened were the operator's, and (bd) and (be)
+  answer them. By (bd) and (be) two more things had no rehearsal; in the sense of (ba) the session ran both before any
+  Story was written (the last two paragraphs of *Rehearsed*). From them: the repair writes the prefix in every place
+  that carries an id, not on the requirement lines alone, and reads a bare number in a plan through the Spec's own
+  provenance markers before it calls it the station's; the 40 requirements derived from a PRD keep `R<n>` and are then
+  the only ids without a prefix. The move of the estate's own skills is not one Story's work: beside the move and its
+  check, the filters, the surfaces, the conda-forge-expert scripts, the four writers and the constants each change,
+  most of them in another lane's files. This plan takes the Skills CLI's own shape, one link per skill, since it is
+  what the rehearsal ran whole and what upstream writes for its own 41; one link for the whole folder stays a probe.
+  And because `skills add` replaces a folder by its name, the plan holds the estate's names apart from the locked
+  modules' names by a check, and runs the CLI only where git can show what it changed. **For steward:** not distilled.
+  By (ba) the rehearsal ran before any capability text, Story or ledger row of this change was written; the Stories
+  are written from what it found and from (bd), (be) and (bf). Marshal, doctor, scribe and herald each take their own
+  entry when their part is distilled. Owner `spec-pyforge-steward`. **Later, on 2026-12-10, one more answer.** Placing
+  the 25 marshal source files that no Story of Epic 139 named, marshal's lane found that `marshal planning
+  chain-regenerate` runs a station's planning chain through six skills, five of which v7 removes
+  (`core/chain_regen.py:52-57` and `:561-567`; the table of removed skills in
+  `.claude/docs/bmad-v7-knowledge-base.md`), and minted Story 139.22 to park the verb. The session checked that
+  nothing in `.github/`, `pixi.toml` or `scripts/` calls it, and put one question. (bg) "Marshal's `marshal planning
+  chain-regenerate` runs a station's planning chain through six skills: bmad-agent-po, bmad-deep-recon,
   bmad-agent-analyst, bmad-agent-pm, bmad-agent-architect, bmad-agent-po. v7 removes five of them; only
   bmad-deep-recon stays. Nothing in the workflows, pixi tasks or scripts calls it. New Story 139.22 parks it for now
   (it refuses by name; its modules stay). What happens to it after the move?", from "Retire it (Recommended)",
@@ -12811,7 +12808,7 @@ A fresh closure check runs before the epic closes. If it finds a gap that is not
 
 - Corrected, STEWRD-CAP-165: the live rulesets had been compared with the declared ones before, and a run of `protected-refs-ruleset-check` on 2026-12-25 finds them equal. The three harness hooks stay open.
 - Corrected, STEWRD-CAP-195: 287 live citations name a Spec in a form neither script reads, and the id map gives the new id of 282 of them (DW-steward-164-21-3).
-- Corrected, STEWRD-CAP-197: at least 30 of the 583 files wait on something, not about 22. Eight of them wait for the operator to rebuild two skills, `pyforge-doctor` and `cf-atlas-legacy`.
+- Corrected, STEWRD-CAP-197: at least 30 of the 583 files wait on something, not about 22.
 - Added, STEWRD-CAP-199: the tag `pre-bmad-v7` is no longer on GitHub, since the repository was created again on 2026-12-20 (DW-steward-164-21-6).
 - Added, STEWRD-CAP-195: 876 mentions stand inside Python strings, 525 citations in files the tool sets aside on purpose, and 39 the tool cannot place.
 - Added, STEWRD-CAP-175: the time limits of a single-station run and of the CI runs were not measured.

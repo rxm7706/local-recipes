@@ -100,7 +100,7 @@ Parquet verification) — the xlsx path is retired by Story 23.9, not here.
 
 **Block If:** Stories 21.4 (Tier 1 raw datasets) and 21.5 (`enterprise_jfrog_names`,
 `enterprise_conda_maintainers`) are not both `status: done` — the node's inputs do not
-exist before them. Do NOT fabricate a substitute universe from `cf_atlas.db`, the
+exist before them. Do NOT fabricate a substitute universe from `conda_forge_atlas.db`, the
 workbook, or a hand-written seed.
 
 **Never:**

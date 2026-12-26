@@ -95,7 +95,7 @@ Parent: `spec-pyforge-mason` MASON-CAP-35
 
 ### AC1: scope
 
-Named query: the feedstocks that list `rxm7706` as a maintainer in `cf_atlas.db`, joined `package_maintainers` to `maintainers`, each package mapped through `packages.feedstock_name`. One maintainer is Track A, more than one is Track B. The atlas was rebuilt for this story and is dated `2026-11-05T17:50:14Z`.
+Named query: the feedstocks that list `rxm7706` as a maintainer in `conda_forge_atlas.db`, joined `package_maintainers` to `maintainers`, each package mapped through `packages.feedstock_name`. One maintainer is Track A, more than one is Track B. The atlas was rebuilt for this story and is dated `2026-11-05T17:50:14Z`.
 
 | Set | Count |
 |---|---|

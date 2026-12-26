@@ -262,7 +262,7 @@ pypi_simple_index_raw:
 # (${paths.data_root}/raw/pypi_json_raw — the refresh_pypi_json_store trigger node,
 # pipelines/pypi_intelligence/pipeline.py, is the single writer); `mapping_filepath:`
 # points at the SAME `pypi_conda_map_store` file the candidate `pypi_name` universe
-# is sourced from (no cf_atlas.db seed, never a second fetch).
+# is sourced from (no conda_forge_atlas.db seed, never a second fetch).
 pypi_json_raw:
   type: pyforge.atlas.datasets.PyPIJsonFanOutDataset
   url: ${globals:endpoint_bases.PYPI_JSON_BASE_URL}

@@ -118,7 +118,7 @@ Type / Effort / Deps: feature / M / Story 37.6.
 **Never:** change a core output, or `vcs_archived_feedstocks` (it is on the legacy parity surface).
 
 **Residual risk:**
-- The boards that read `semantic_packages` change their output: adoption-stage, staleness and detail-cf-atlas.
+- The boards that read `semantic_packages` change their output: adoption-stage, staleness and detail-conda-forge-atlas.
   Find-alternative's recency and stage do too. The Run results record the counts before and after.
 - A package that a live feedstock builds but attribution ties to an archived one now reads archived in every view
   (DW-atlas-37-7-3).
@@ -183,7 +183,7 @@ time) over Story 37.2's data root (34,720 enumerated packages) and the cf-graph 
 - After: 34,495 packages with an upload time and an age (median 270 days); 828 archived. Adoption stage: mature 13,988,
   declining 8,602, silent 7,055, stable 4,139, bleeding-edge 936. The 225 packages whose latest version's newest build
   has no timed file read `silent`, legacy's `age or 99999` rule.
-- Against legacy `cf_atlas.db` (read-only), 34,669 packages matched:
+- Against legacy `conda_forge_atlas.db` (read-only), 34,669 packages matched:
   - `latest_conda_upload`: of 34,430 set in both, 95.7% exact (95.1% before review 1, when the newest file stood for
     the newest build). The other 1,493 are newer here, and legacy's own age accounts for them: 1,228 have a newer
     latest version here, and the other 265 were rebuilt after legacy's newest record (2026-10-18).

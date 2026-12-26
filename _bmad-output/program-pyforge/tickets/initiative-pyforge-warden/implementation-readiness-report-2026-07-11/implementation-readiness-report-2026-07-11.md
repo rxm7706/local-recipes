@@ -81,7 +81,7 @@ created: '2026-07-11'
 ### Additional Requirements & Constraints
 - **Hard constraints:** stdlib-only extraction (`tomllib` + `re`, AST-enforced); NFR3 never-writes-repo; offline-first vuln data; single-release v1 (epics E1–E4).
 - **Config:** dual TOML `[tool.pyforge-warden]`; waiver file `.warden-waivers.yaml` (read-only by scan; `--bypass` stanza emitted for the human to commit).
-- **Deferred backlog (Growth):** KEV gate tier · new-findings-only baseline ratchet · SARIF · cf_atlas promotion · P6/J7 audit retrieval · per-section severity · EPSS.
+- **Deferred backlog (Growth):** KEV gate tier · new-findings-only baseline ratchet · SARIF · conda_forge_atlas promotion · P6/J7 audit retrieval · per-section severity · EPSS.
 - **10 consolidated Architecture Open Questions** (in the PRD): 3 blocking — deptry-severity→verdict-lattice mapping (Gap A), ComplianceReport↔CycloneDX shared-inventory model (Gap B), osv name-only-input contract + offline-DB provisioning/trust-anchor (Gap C).
 
 ### PRD Completeness Assessment (initial)

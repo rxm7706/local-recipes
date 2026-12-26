@@ -1,4 +1,4 @@
-# Agents & Skills Lineup — cf_atlas Kedro-Migration Planning Phase
+# Agents & Skills Lineup — conda_forge_atlas Kedro-Migration Planning Phase
 
 **Project:** `pyforge-atlas` · **Date:** 2026-07-17
 **Intake spec:** `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` (v5 reset, v5.6 analysis-complete, `spec_updated: 2026-07-17`)

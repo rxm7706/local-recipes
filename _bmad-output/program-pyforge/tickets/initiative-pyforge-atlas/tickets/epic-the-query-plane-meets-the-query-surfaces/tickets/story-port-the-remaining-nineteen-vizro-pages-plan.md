@@ -151,7 +151,7 @@ deferred:
 
 **Problem:** `dashboard/app.py::PAGE_INVENTORY` ships only 9 of the 28 target pages today
 (`feedstock-health`, `my-feedstocks`, `estate-cache`, `staleness-report`, `query-atlas`,
-`detail-cf-atlas`, `behind-upstream`, `whodepends`, `factory-status`) — the live-confirmed core
+`detail-conda-forge-atlas`, `behind-upstream`, `whodepends`, `factory-status`) — the live-confirmed core
 plus factory-status. The remaining 19 are CIS-two-spine-deferred (DW-D2-1). Separately, DW-D2-3
 records that no one has ever visually/structurally verified the rendered dashboard's
 semantic-HTML/ARIA properties in a browser — the `dashboard-dryrun` gate only builds the

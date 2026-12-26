@@ -127,7 +127,7 @@ Type / Effort / Deps: fix / M / Story 34.2 (parselmouth), Story 34.3 (node_attrs
       - parselmouth 10,966;
       - `recipe_source_url` 7,701 (relabelled coincidences included);
       - `name_coincidence` 3,661.
-    - **Against legacy `cf_atlas.db`:**
+    - **Against legacy `conda_forge_atlas.db`:**
       - Legacy's 20,938 names: 20,923 are mapped here (99.93%), 15 are not.
       - Atlas maps 370 names legacy does not.
       - Of the 21,838 conda packages both map, 21,828 agree (99.95%).

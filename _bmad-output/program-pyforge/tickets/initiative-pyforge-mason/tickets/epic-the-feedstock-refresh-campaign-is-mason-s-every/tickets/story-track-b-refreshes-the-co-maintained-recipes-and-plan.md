@@ -211,7 +211,7 @@ Story 25.1); recipe batches did not start — blocked on bulk driver (see `defer
 | other-non-pep440 | 2 |
 | no-local-recipe (upper bound) | 20 |
 
-**Atlas:** `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.claude/data/conda-forge-expert/cf_atlas.db`
+**Atlas:** `/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.claude/data/conda-forge-expert/conda_forge_atlas.db`
 built ~0.09 days before Wave A (under the 3-day gate). Maintainer lists snapshotted per feedstock in
 `track_b_baseline.json` (`deployed_maintainers` on each detail row).
 

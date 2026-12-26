@@ -87,7 +87,7 @@ the current working directory (it takes no target), which the `*-check` pixi tas
 |---|---|
 | `doctor` | the program; `--version` only, every other option belongs to a verb |
 | `doctor check` | pre-flight: warden's engine self-check, env hygiene, and the opt-in categories (DOCTOR-CAP-1, DOCTOR-CAP-4) |
-| `doctor monitor` | fleet pulse over cf_atlas's Watch axes (DOCTOR-CAP-2, DOCTOR-CAP-6, DOCTOR-CAP-7) |
+| `doctor monitor` | fleet pulse over conda_forge_atlas's Watch axes (DOCTOR-CAP-2, DOCTOR-CAP-6, DOCTOR-CAP-7) |
 | `doctor diagnose` | one target: gather, grade, and with `--prescribe` partition, rank and name a root cause (DOCTOR-CAP-3, DOCTOR-CAP-5, DOCTOR-CAP-8) |
 | `doctor backlog-intake` | tracked deferred-work entries that name one epic or story, fleet wide (DOCTOR-CAP-10) |
 | `doctor flags` | the feature-flag actuator group; its one verb is below |
@@ -410,7 +410,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |
 | `prometheus_client` | optional, guarded | `actuators/flag_kill_switch.py` | the `pyforge_doctor_flag_kill_switch_total{flag, reason}` counter |
-| `mcp` | required, function-local | `sources/atlas.py` | `ClientSession`: cf_atlas over MCP first (AD-6) |
+| `mcp` | required, function-local | `sources/atlas.py` | `ClientSession`: conda_forge_atlas over MCP first (AD-6) |
 | `mcp.client.stdio` | required, function-local | `sources/atlas.py` | `stdio_client` to `.agents/mcp/conda_forge_server.py` |
 | `jsonschema` | required | `__main__.py`, `sources/docs_currency.py`, `sources/docs_map_hygiene.py` | `data/report-schema.json` and `data/docs-map-schema.json` |
 | `yaml` | required | `sources/bmad_method.py`, `sources/capability_ledger.py`, `sources/chain.py`, `sources/docs_currency.py`, `sources/factory.py`, `sources/frontmatter_duplicate_keys.py`, `sources/frozen_path.py`, `sources/hygiene.py` | frontmatter, ledgers and manifests |
@@ -438,14 +438,14 @@ paths; the planning store is read through the store adapter, `sources/store.py`)
 | Source | Reads |
 |---|---|
 | `warden-doctor` | `pyforge.warden.engines.run_doctor_checks(target)`: the engines installed in the environment |
-| `staleness-report` | cf_atlas over MCP or `staleness_report.py --json` |
-| `cve-watcher` | cf_atlas over MCP or `cve_watcher.py --json --severity C` |
-| `behind-upstream` | cf_atlas over MCP or `behind_upstream.py --json` |
-| `feedstock-health` | cf_atlas over MCP or `feedstock_health.py --json --filter stuck` and `--filter bad` |
-| `release-cadence` | cf_atlas over MCP or `release_cadence.py --json` |
+| `staleness-report` | conda_forge_atlas over MCP or `staleness_report.py --json` |
+| `cve-watcher` | conda_forge_atlas over MCP or `cve_watcher.py --json --severity C` |
+| `behind-upstream` | conda_forge_atlas over MCP or `behind_upstream.py --json` |
+| `feedstock-health` | conda_forge_atlas over MCP or `feedstock_health.py --json --filter stuck` and `--filter bad` |
+| `release-cadence` | conda_forge_atlas over MCP or `release_cadence.py --json` |
 | `env-hygiene` | every `*.py` under the target, parsed (never executed), less git-ignored and test paths |
 | `marshal-durability` | each plan's frontmatter `status` at `HEAD` and in the working tree, one `git grep` each, and the initiatives and epic ids through the store adapter (doctor Story 83.5) |
-| `adoption` | cf_atlas over MCP or `adoption_stage.py --json` and `version_downloads.py --json` |
+| `adoption` | conda_forge_atlas over MCP or `adoption_stage.py --json` and `version_downloads.py --json` |
 | `ledger-regression` | each plan's frontmatter `status` and `story` at the base and head refs, one `git grep` each; the rekey maps `rekey-*.md` beside each initiative's ticket; the initiatives and epic ids through the store adapter (doctor Story 83.5) |
 | `ledger-direction` | each initiative's entries and their plans' statuses through the store adapter against the git history of `refs/remotes/origin/main` (bare and templated merges); the plans at the base ref; each initiative's `marshal-policy.toml`; the rekey maps at the base ref and `HEAD` (doctor Story 83.5) |
 | `story-status` | the entries whose plan reads `done`, and each initiative's entries for bare-merge corroboration, through the store adapter (doctor Story 83.5); each initiative's `marshal-policy.toml`; loop run state (`.bmad-loop/runs/*/state.json`, the published loop) and merge history |

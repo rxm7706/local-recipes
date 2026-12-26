@@ -12,7 +12,7 @@
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[bootstrap-index-health]": 0.11,
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[cve-watcher]": 0.14,
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[cwe-seed-gap]": 0.11,
-    "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[detail-cf-atlas]": 0.14,
+    "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[detail-conda-forge-atlas]": 0.14,
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[distribution-breakdown]": 0.11,
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[env-inspect]": 0.14,
     "tests/integration/dashboard/test_dashboard_provenance.py::test_each_page_stamps_its_own_parquet_file[estate-cache]": 0.11,

@@ -7,7 +7,7 @@ source_pin: 'conda-forge-expert v8.109.0'
 
 # Development Guide
 
-> **Re-grounded 2026-07-25** (source_pin → v8.79.1). **Headline correction: the repo has 18 pixi environments and 17 features, not 9** — a factory family of 9 (`linux`, `osx`, `win`, `build`, `grayskull`, `conda-smithy`, `local-recipes`, `vuln-db`, `gcloud`) plus 6 `no-default-feature` **product** envs (`pyforge-warden`, `pyforge-atlas`, `pyforge-doctor`, `pyforge-scribe`, `pyforge-herald`, `bmad-ui`). Everything downstream of that changed: the **Pixi Tasks Cheatsheet was rebuilt from the live 111-task `local-recipes` surface** (106 own + 5 inherited from `grayskull`/`conda-smithy`), § *Project layout* now carries `src/shared/packages/` and the five PyForge workspace packages, § *Testing* now covers **all three** suites (top-level `tests/`, the skill suite, the five product suites) plus the mandatory `--frozen` rule inside loop worktrees, § *BMAD Workflows* was rewritten against the live skill set and the Dream → Spec flow, and a new § *PR CI gates* documents the two always-on staged-recipes-linter gates. Re-verified **unchanged**: cf_atlas schema **v29**, **46 MCP tools**, **23 cataloged atlas phases** (22 executable), gotchas through **G106**, the three-place rule for new scripts, and the no-mock-the-network test convention. Live detector output: `pixi run --frozen -e local-recipes bmad-groundtruth`.
+> **Re-grounded 2026-07-25** (source_pin → v8.79.1). **Headline correction: the repo has 18 pixi environments and 17 features, not 9** — a factory family of 9 (`linux`, `osx`, `win`, `build`, `grayskull`, `conda-smithy`, `local-recipes`, `vuln-db`, `gcloud`) plus 6 `no-default-feature` **product** envs (`pyforge-warden`, `pyforge-atlas`, `pyforge-doctor`, `pyforge-scribe`, `pyforge-herald`, `bmad-ui`). Everything downstream of that changed: the **Pixi Tasks Cheatsheet was rebuilt from the live 111-task `local-recipes` surface** (106 own + 5 inherited from `grayskull`/`conda-smithy`), § *Project layout* now carries `src/shared/packages/` and the five PyForge workspace packages, § *Testing* now covers **all three** suites (top-level `tests/`, the skill suite, the five product suites) plus the mandatory `--frozen` rule inside loop worktrees, § *BMAD Workflows* was rewritten against the live skill set and the Dream → Spec flow, and a new § *PR CI gates* documents the two always-on staged-recipes-linter gates. Re-verified **unchanged**: conda_forge_atlas schema **v29**, **46 MCP tools**, **23 cataloged atlas phases** (22 executable), gotchas through **G106**, the three-place rule for new scripts, and the no-mock-the-network test convention. Live detector output: `pixi run --frozen -e local-recipes bmad-groundtruth`.
 
 > **Re-grounded 2026-09-05** (`source_pin` v8.81.0 → **conda-forge-expert v8.86.1**; hand pass per SYNC-RUNBOOK row 84 after the `bmad-drift` `pin-behind` warn). No structural change to this document's subject in the window — the deltas are CFE-internal retro findings and hardening. CFE releases in the window: v8.82.0–v8.82.3 (`scripts/_paths.py` shared data-dir/repo-root helper; `_http.py` JFrog credential host-gate + public-host floor + credential-kind gating; G108), v8.83.0 (G109/G110; SelfExplainML publish flow in the cheatsheet), v8.84.0 (`github_updater.py --head` HEAD-advance), v8.84.1 (`bmad_suite_metapackage.py` marker-splice fix + test), v8.85.0 (3.11 floor; 438 recipes lost a redundant `context.python_min`, 47 unparseable recipes repaired; `tests/meta/test_dashboard_renders.py` retired), v8.85.1 (G82 / CI-provider table correction), v8.85.2 (`_paths.get_repo_root` marker walk; both compiled slices back in equivalence), v8.86.0 (G111–G113; HEAD mode increments `build.number`; `config/failure-catalog.yaml` regenerated), v8.86.1 (`tests/meta/test_recipe_maintainers_nonempty.py`; the G26 marker-split extension re-landed from orphaned commit `74bc80fe61`). live `bmad-groundtruth` 2026-09-05: schema **v29**, MCP tools **46**, atlas phases **22 executable / 23 cataloged** — all three unchanged since the 2026-07-29 pass; gotchas now **G1–G113** (v8.82.0 G108 `sys.executable` for internal subprocess calls; v8.83.0 G109 upstream can renumber past a dev snapshot, G110 npm bin maps are release-mutable; v8.86.0 G111 `noarch_platforms` is required for selector-carrying noarch recipes, G112 npm-from-commit-archive build with a clean prod reinstall, G113 same-version content changes bump `build.number`); pixi **28 envs / 31 features / 236 tasks (146 in `local-recipes`)** counted from `pixi.toml` (`[environments]` keys / distinct `[feature.<x>…]` names / `[feature.<x>.tasks.<t>]` headers); SKILL.md **4,287 lines**; **71 `.py` files under `scripts/`** (including the `_`-prefixed shared helpers) and **63 entries in `.agents/scripts/conda-forge-expert/`**; conda-forge's Python floor is **3.11** since 2026-09-02 (v8.85.0 — the generator now reads it from the installed pinning). Body figures below that predate this pass (18 / 20 / 26 envs, 17 features, 152 / 106 tasks, G1–G107 / G1–G110, 3,887 lines, 66 canonical scripts) are historical — read them against the live numbers here.
 
@@ -43,7 +43,7 @@ Two families. Task counts are live (`pixi task list --environment <e> --machine-
 | Env | Features | Tasks | Role |
 |---|---|---|---|
 | `local-recipes` | python, build, grayskull, conda-smithy, local-recipes | **111** | **The default env.** Everything below plus 106 of its own tasks. |
-| `vuln-db` | python, vuln-db | 7 | AppThreat vdb + `scan-project` + `inventory-channel` + `detail-cf-atlas-vdb`. |
+| `vuln-db` | python, vuln-db | 7 | AppThreat vdb + `scan-project` + `inventory-channel` + `detail-conda-forge-atlas-vdb`. |
 | `grayskull` | python, grayskull | 4 | `cran`, `cran-v0`, `pypi`, `pypi-v0` (inherited by `local-recipes`). |
 | `conda-smithy` | python, conda-smithy, shellcheck | 1 | `lint` (inherited by `local-recipes`). |
 | `linux` / `osx` / `win` | + python (+ build for osx/win) | 1 each | `build-linux` / `build-osx` / `build-win` via `build-locally.py`. |
@@ -87,8 +87,8 @@ See `source-tree-analysis.md` for the full tree. Quick map:
 - **`.claude/skills/conda-forge-expert/`** — Part 1: 66 canonical scripts (~41k LOC), references, guides, quickref, templates, tests
 - **`.agents/scripts/conda-forge-expert/`** — Part 1 Tier 2: the public CLI entrypoint layer, 60 entries (57 thin `.py` wrappers + `cross-build.sh` + `native-build.sh` + `README.md`)
 - **`.claude/tools/`** — Part 3: `conda_forge_server.py` (46 MCP tools), `gemini_server.py`, `mcp_call.py`
-- **`.claude/data/conda-forge-expert/`** — runtime state (gitignored): `cf_atlas.db`, `vdb/`, `cve/`, mappings, caches
-- **`.claude/skills/`** — 93 dirs, **89 real skills** (each with a `SKILL.md`): 51 `bmad-*`, 16 `skf-*`, 21 engineering-practice, 1 repo-specific (`conda-forge-expert`). The 4 non-skill dirs are shared payload: `cf-atlas-legacy/`, `data/`, `knowledge/`, `shared/`
+- **`.claude/data/conda-forge-expert/`** — runtime state (gitignored): `conda_forge_atlas.db`, `vdb/`, `cve/`, mappings, caches
+- **`.claude/skills/`** — 93 dirs, **89 real skills** (each with a `SKILL.md`): 51 `bmad-*`, 16 `skf-*`, 21 engineering-practice, 1 repo-specific (`conda-forge-expert`).
 - **`src/`** — the PyForge product source tree, **new since this guide was last grounded**:
   - `src/shared/packages/` — five pixi workspace packages, one per Smith, each with its own `pyproject.toml`, `tests/`, and a matching `no-default-feature` pixi env: `pyforge-warden`, `pyforge-atlas`, `pyforge-doctor`, `pyforge-scribe`, `pyforge-herald`. They are wired in as **path dependencies** from `[feature.<name>.dependencies]` (there is no `[workspace] members` key)
   - `src/sentinel/` — the wiki/knowledge agent behind the 14 `wiki-*` tasks
@@ -110,7 +110,7 @@ See `source-tree-analysis.md` for the full tree. Quick map:
 To pass args: `pixi run <task> -- <args>`.
 
 > **Not every task you'll want is in `local-recipes`.** `scan-project`, `inventory-channel`,
-> `detail-cf-atlas-vdb`, and `vdb-refresh` live **only** in `vuln-db` and need `-e vuln-db`.
+> `detail-conda-forge-atlas-vdb`, and `vdb-refresh` live **only** in `vuln-db` and need `-e vuln-db`.
 > Per-product test/build tasks live only in their product env. Regenerate this list any time with
 > `pixi task list --environment <e> --machine-readable`.
 
@@ -166,11 +166,11 @@ The 106 own tasks group as follows.
 | `pixi run atlas-phase -- <ID>` | Run a single phase. **22 executable phases** — B / B.5 / B.6 / C / C.5 / D / O / P / Q / R / S / E / E.5 / F / G / G' / H / J / K / L / M / N (23 cataloged) |
 | `pixi run atlas-phase -- --list` | Enumerate known phases |
 | `pixi run atlas-phase -- F --reset-ttl` | NULL TTL column, then run Phase F |
-| `pixi run build-cf-atlas` | Pipeline phases only (skips mapping + CVE + vdb) |
-| `pixi run query-cf-atlas -- <sql>` | Direct SQL query against cf_atlas.db (schema **v29**) |
-| `pixi run stats-cf-atlas` | High-level atlas statistics summary |
-| `pixi run detail-cf-atlas -- <conda-name>` | All atlas data for one package |
-| `pixi run -e vuln-db detail-cf-atlas-vdb -- <conda-name>` | Same, plus vdb data. **`vuln-db` env only** |
+| `pixi run build-conda-forge-atlas` | Pipeline phases only (skips mapping + CVE + vdb) |
+| `pixi run query-conda-forge-atlas -- <sql>` | Direct SQL query against conda_forge_atlas.db (schema **v29**) |
+| `pixi run stats-conda-forge-atlas` | High-level atlas statistics summary |
+| `pixi run detail-conda-forge-atlas -- <conda-name>` | All atlas data for one package |
+| `pixi run -e vuln-db detail-conda-forge-atlas-vdb -- <conda-name>` | Same, plus vdb data. **`vuln-db` env only** |
 | `pixi run -e vuln-db inventory-channel` | Refresh channel inventory cache. **`vuln-db` env only** — `pixi run inventory-channel` fails |
 
 ### Atlas-intelligence queries
@@ -212,7 +212,7 @@ The 106 own tasks group as follows.
 |---|---|
 | `pixi run scan-vulnerabilities -- recipes/<pkg>` | OSV-based scan (use `-e vuln-db` for full AppThreat) |
 | `pixi run update-cve-db` | Refresh the CVE database |
-| `pixi run fetch-cisa-kev` | Refresh the CISA Known Exploited Vulnerabilities table in cf_atlas.db (~2 MB JSON from cisa.gov) |
+| `pixi run fetch-cisa-kev` | Refresh the CISA Known Exploited Vulnerabilities table in conda_forge_atlas.db (~2 MB JSON from cisa.gov) |
 | `pixi run fetch-epss` | Refresh FIRST.org EPSS scores (~3 MB gzipped CSV) |
 | `pixi run fetch-cwe-catalog` | Refresh the MITRE CWE Research Concepts table (~640 KB zip) |
 | `pixi run cwe-seed-gap` / `spdx-schema-gap` / `license-map-gap` | Read-only suggesters over the hand-curated seed maps — they propose, git review decides |
@@ -415,7 +415,7 @@ python .agents/mcp/mcp_call.py query_atlas '{"conda_name": "numpy"}'
 pixi run validate -- recipes/numpy
 ```
 
-The MCP server runs in the pixi env that launched Claude Code (or `mcp_call.py`). For atlas-intelligence tools that need cf_atlas.db, that's `local-recipes`. For Phase G / Phase G' / `scan_for_vulnerabilities` against AppThreat vdb, that's `vuln-db`.
+The MCP server runs in the pixi env that launched Claude Code (or `mcp_call.py`). For atlas-intelligence tools that need conda_forge_atlas.db, that's `local-recipes`. For Phase G / Phase G' / `scan_for_vulnerabilities` against AppThreat vdb, that's `vuln-db`.
 
 ---
 
@@ -578,7 +578,7 @@ The server hasn't registered. Check:
 ### "pixi run X: command not found"
 
 The task doesn't exist or is in a different feature. With 18 envs and 17 features this is the most
-common false alarm — `scan-project`, `inventory-channel`, `detail-cf-atlas-vdb`, `vdb-refresh`, and
+common false alarm — `scan-project`, `inventory-channel`, `detail-conda-forge-atlas-vdb`, `vdb-refresh`, and
 all 33 product tasks are **not** in `local-recipes`. Check:
 
 ```bash
@@ -592,7 +592,7 @@ pixi run -e <env> X -- <args>                          # specify env explicitly
 Expected. The task's command is `bash scripts/ensure-bmad-preflight.sh` and that script does not
 exist in the repo. Use `pixi run verify-env` + `pixi run --frozen -e local-recipes bmad-groundtruth`.
 
-### "cf_atlas.db missing schema_version"
+### "conda_forge_atlas.db missing schema_version"
 
 The DB is older than v17. Run `bootstrap-data --fresh` or `pixi run atlas-phase B` to trigger a clean rebuild + migration. Migrations are additive and idempotent; running them twice is safe.
 
@@ -633,7 +633,7 @@ For changes to **conda-forge-expert** (the skill itself):
 4. Bump skill version per semver
 5. If the change affects project-context.md drift contract (MINOR or higher), re-verify and re-sync project-context.md
 
-For changes to **cf_atlas pipeline**:
+For changes to **conda_forge_atlas pipeline**:
 1. Schema changes go in `conda_forge_atlas.py:init_schema()` — additive only
 2. Bump `SCHEMA_VERSION` constant
 3. Add a migration test to confirm idempotency

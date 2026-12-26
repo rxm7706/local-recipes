@@ -175,8 +175,8 @@ No action needed — recorded so nobody expects an unattended full run to work y
 ## DW-B4-1 — the credentialed full parity run (ATTENDED, AD-19) — DEFERRED to the wave-boundary event
 
 B4 built the credentialed-parity comparator (`tests/parity/parity_runner.py`), but the actual
-run against a REAL operator `cf_atlas.db` cannot happen in-loop (no credentialed DB; AD-11
-credentialed-runs-attended-only). At the event: supply the real `cf_atlas.db` + a
+run against a REAL operator `conda_forge_atlas.db` cannot happen in-loop (no credentialed DB; AD-11
+credentialed-runs-attended-only). At the event: supply the real `conda_forge_atlas.db` + a
 `kedro_frame_provider` that composes each legacy-surface view from its Parquet datasets
 (the per-view composition — join keys + the actionable filter — is finalized against the real
 schema then), run `run_parity(legacy_db=..., kedro_frame_provider=...)`, and record the
@@ -184,7 +184,7 @@ resulting `ParityEvidenceRecord`s per `PARITY_EVIDENCE_TEMPLATE.md`. Owner: B4 a
 
   status: open
 
-  verified: 2026-07-30 — This is an ATTENDED wave-boundary event, so verification asks whether the event happened — it has not. `parity/evidence.py:51` still declares `human_sign_off: str | None = None` and `:64` still gates `may_retire_legacy` on `bool(self.human_sign_off)`, so no credentialed evidence was ever recorded. The comparator (`tests/parity/parity_runner.py`) exists and is ready; the run against a real operator `cf_atlas.db` has not occurred.
+  verified: 2026-07-30 — This is an ATTENDED wave-boundary event, so verification asks whether the event happened — it has not. `parity/evidence.py:51` still declares `human_sign_off: str | None = None` and `:64` still gates `may_retire_legacy` on `bool(self.human_sign_off)`, so no credentialed evidence was ever recorded. The comparator (`tests/parity/parity_runner.py`) exists and is ready; the run against a real operator `conda_forge_atlas.db` has not occurred.
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): no source_spec; cited paths 0/1 present (absent: tests/parity/parity_runner.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -204,7 +204,7 @@ separate attended action gated on `allowed=True`. Do NOT mark retirement until t
 ## DW-B4-3 — fixture recapture from a real legacy run (DW-B1-1 part a) — tool SHIPPED, recapture DEFERRED
 
 `tests/parity/capture_fixtures.py` is the recapture tool. At the event, back a
-`LegacyCaptureSource` with the credentialed `cf_atlas.db` and run `capture_legacy_fixtures`
+`LegacyCaptureSource` with the credentialed `conda_forge_atlas.db` and run `capture_legacy_fixtures`
 to replace the B1/B2 shape-only seeds (stamped `credentialed-legacy-capture-<date>`). Until
 then the seeds stay flagged `shape-only-seed-...` and a green `parity-diff` is NOT legacy parity.
 
@@ -244,7 +244,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 ## DW-B4-6 — credentialed-mode read-path hardening (attended event) — DEFERRED
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-b-pipeline-node-porting-mcp-integration/tickets/story-verify-dataset-parity-against-the-legacy-orchest-plan.md`
-  summary: `parity_runner.run_parity` CREDENTIALED mode does not yet harden the real-DB read path — a view missing from the legacy `cf_atlas.db`, a nonexistent `legacy_db` file, a URI-special-char path, or a `kedro_frame_provider` that raises/returns non-DataFrame currently propagate an uncaught error mid-run instead of a per-view "missing/errored" evidence record.
+  summary: `parity_runner.run_parity` CREDENTIALED mode does not yet harden the real-DB read path — a view missing from the legacy `conda_forge_atlas.db`, a nonexistent `legacy_db` file, a URI-special-char path, or a `kedro_frame_provider` that raises/returns non-DataFrame currently propagate an uncaught error mid-run instead of a per-view "missing/errored" evidence record.
   evidence: Edge-case review (2026-07-17). The credentialed path is ATTENDED-only and exercised in-loop only via a synthetic on-disk/in-memory SQLite fixture + a synthetic provider (fixture mode is the shipped gate), so these are event-time robustness items, not in-loop correctness holes. Harden them alongside DW-B4-1 when the per-view Kedro composition is finalized against the real schema; wrap each per-view read in try/except emitting an errored `ParityEvidenceRecord` (material_drift=True) so one bad view doesn't abort the whole credentialed run.
 
   status: open
@@ -429,7 +429,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 ## DW-D2-1 — the full 28-page Vizro inventory is CIS-two-spine deferred
 
 - source_spec: `d2-build-the-vizro-dashboard-port-the-28-clis.md`
-  summary: D2 shipped the buildable core — the BSL-driven Vizro app framework, the AC's live-confirmed-first pages (behind-upstream / query-atlas / whodepends / feedstock-health / my-feedstocks / detail-cf-atlas / staleness-report), and the fully-specified factory-status page — all routed through the D1 semantic models (AD-8). The FULL 28-page inventory + each page's detailed design is blocked on the **CIS two-spine specs** (`DESIGN.md` + `EXPERIENCE.md`, § 84) which are NOT yet produced (Spine-Deferred). Producing them (the CIS Carson/Maya planning pass) is the precondition; the remaining pages port against them. Do NOT expand the page set past the live-confirmed core without the CIS spine.
+  summary: D2 shipped the buildable core — the BSL-driven Vizro app framework, the AC's live-confirmed-first pages (behind-upstream / query-atlas / whodepends / feedstock-health / my-feedstocks / detail-conda-forge-atlas / staleness-report), and the fully-specified factory-status page — all routed through the D1 semantic models (AD-8). The FULL 28-page inventory + each page's detailed design is blocked on the **CIS two-spine specs** (`DESIGN.md` + `EXPERIENCE.md`, § 84) which are NOT yet produced (Spine-Deferred). Producing them (the CIS Carson/Maya planning pass) is the precondition; the remaining pages port against them. Do NOT expand the page set past the live-confirmed core without the CIS spine.
   evidence: D2 AC "Given the D1 BSL models AND the CIS two-spine design specs"; verify-gate note "D2 page inventory detail resolves in the CIS specs (Spine Deferred)". The dashboard-dryrun gate asserts the shipped pages build offline + are BSL-driven; it does not assert 28-page completeness.
 
   verified: 2026-07-30 — CONFIRMED STILL OPEN — the precondition never arrived. The CIS two-spine specs (`DESIGN.md` + `EXPERIENCE.md`) were not produced, so the full 28-page inventory stays blocked and the page set correctly was not expanded past the live-confirmed core.
@@ -465,7 +465,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 
   verified: 2026-09-02 — closed — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 4/4 present; ledger status mapped to closed; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
-## DW-D2-2 — shell pages await their composed-store materialization (staleness / query-atlas / detail-cf-atlas; behind-upstream / whodepends stay open under DW-D2-1)
+## DW-D2-2 — shell pages await their composed-store materialization (staleness / query-atlas / detail-conda-forge-atlas; behind-upstream / whodepends stay open under DW-D2-1)
 
 - source_spec: `d2-build-the-vizro-dashboard-port-the-28-clis.md`
   summary: Several core pages are BSL-WIRED SHELLS: the loader queries the correct D1 semantic model, but the composed Parquet store that model binds to (e.g. a `semantic_packages` primary output joining the per-metric columns) is not materialized as a single dataset yet, so the page renders empty against the live catalog until that store lands. The loaders are honest (empty BSL query, never fabricated rows). Materializing the composed store (a small kedro node emitting the semantic-input Parquet) wires the live data. Pages backed by an existing single dataset (feedstock-health → core_feedstock_health; my-feedstocks → vcs_package_maintainers) are already live.
@@ -581,7 +581,7 @@ vs legacy CFA:3854), plus the Phase E ~44-feedstock maintainer-universe delta (P
 ## DW-E1-1 — the live cross-process A2A wire (a running fasta2a server / broker) — DEFERRED
 
 - source_spec: `cfe-atlas-datapipeline-kedro-migration.md` (Story E1, FR-11)
-  summary: E1 shipped the load-bearing, buildable-now half of the A2A surface — the `a2a/` module as the SINGLE payload schema source (AD-20: one discriminated family for both insights and alerts, no second dialect), the AD-17-stamped builders (`build_insight_payload` referencing a BSL metric by `semantic.METRIC_PROVENANCE` id per AD-8 / `build_alert_payload`), the exact payload↔`a2a.types.Message` serialize/deserialize round-trip (canonical JSON inside a real a2a-sdk DataPart — protobuf Struct would floatify ints, so JSON preserves the payload EXACTLY), and the resolved transport: **direct in-process message-passing** (`hand_off` → `AuthoringInbox`) proving the cf_atlas-analytical → conda-forge-expert-authoring direction offline + deterministically. The genuine cross-process wire — standing up a live `fasta2a` (FastAPI-style A2A) server or an A2A broker between two OS processes so the two agents exchange messages over a bound socket — is DEFERRED: it needs a bound socket + a second process, neither of which comes up offline in-container, and faking a broker would be dishonest (mirrors the DW-C1-1 live-Dagster-schedule and DW-D3-1 live-LLM-backend attended bring-ups). Because the message ENVELOPE is already the real a2a-sdk `Message`, the follow-up is a delivery-substrate swap (`inbox.receive(msg)` → an HTTP/broker `send`), not a schema change. Do NOT weaken the offline round-trip/hand-off gate to unattended-execute a live server.
+  summary: E1 shipped the load-bearing, buildable-now half of the A2A surface — the `a2a/` module as the SINGLE payload schema source (AD-20: one discriminated family for both insights and alerts, no second dialect), the AD-17-stamped builders (`build_insight_payload` referencing a BSL metric by `semantic.METRIC_PROVENANCE` id per AD-8 / `build_alert_payload`), the exact payload↔`a2a.types.Message` serialize/deserialize round-trip (canonical JSON inside a real a2a-sdk DataPart — protobuf Struct would floatify ints, so JSON preserves the payload EXACTLY), and the resolved transport: **direct in-process message-passing** (`hand_off` → `AuthoringInbox`) proving the conda_forge_atlas-analytical → conda-forge-expert-authoring direction offline + deterministically. The genuine cross-process wire — standing up a live `fasta2a` (FastAPI-style A2A) server or an A2A broker between two OS processes so the two agents exchange messages over a bound socket — is DEFERRED: it needs a bound socket + a second process, neither of which comes up offline in-container, and faking a broker would be dishonest (mirrors the DW-C1-1 live-Dagster-schedule and DW-D3-1 live-LLM-backend attended bring-ups). Because the message ENVELOPE is already the real a2a-sdk `Message`, the follow-up is a delivery-substrate swap (`inbox.receive(msg)` → an HTTP/broker `send`), not a schema change. Do NOT weaken the offline round-trip/hand-off gate to unattended-execute a live server.
   evidence: `tests/a2a_surface/test_a2a_payloads.py` drives the whole surface against the in-process hand-off — `test_insight_round_trip_is_exact` / `test_alert_round_trip_is_exact` (exact incl. AD-17 stamp, no int→float drift, unicode), `test_analytical_to_authoring_hand_off` (ordered exact delivery to the authoring inbox), the AD-20 single-schema-source scans (`test_ad20_no_competing_payload_schema_outside_a2a`, `test_ad20_only_a2a_schema_subclasses_the_base`) + `tests/catalog/test_no_inline_io.py::test_a2a_sdk_only_in_a2a_layer` (only `a2a/` imports the a2a SDK), AD-17 (`test_ad17_stamp_required_and_injected`, `test_ad17_stamp_on_the_wire_envelope`), AD-8 (`test_ad8_insight_metric_must_be_a_bsl_identifier`), and the degrade-not-crash edges (unknown kind / malformed JSON / non-JSON-native field / missing payload part). No socket is bound and no second process is spawned in any test (AD-11 / offline).
 
   status: open
@@ -1333,7 +1333,6 @@ story_location: _bmad-output/implementation-artifacts
 development_status:
   # ---- Epic 1 / Wave 0 — Legacy Translation via Skill Forge ----
   epic-1: done  # story 0.1 signed off 2026-07-17 (attended) — Wave 0 complete
-  0-1-generate-legacy-contextual-skill: done  # attended sign-off 2026-07-17; artifact .claude/skills/cf-atlas-legacy@8.78.0 (commit 6658049)
   epic-1-retrospective: optional
 
   # ---- Epic 2 / Wave A — nebi Scaffold & Catalog ----
@@ -1795,8 +1794,6 @@ evidence rather than specs. Listed here with paths; read them in place.
 | review-version-verification.md | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/reviews/review-version-verification.md` | 14,668 |
 | .memlog.md | `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/.memlog.md` | 10,262 |
 
-Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` contextual skill) under the implementation-artifacts dir.
-
 
 ## DW-FU-13-3 — 13.3 finalized on a spent follow-up-review budget (LOW) — DEFERRED
 
@@ -1854,7 +1851,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 ### DW-14-3-2: Bokeh 3.9.2's `patch_curdoc()` context manager has no exception safety — a callback that raises corrupts `curdoc()` for the rest of the pytest process
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-atlas-query-dashboards-hand-someone-a-link-views/tickets/story-bokeh-websocket-interactivity-plan.md`
   summary: `bokeh/io/doc.py::patch_curdoc` pushes a `weakref.ref(doc)` onto the module-global `_PATCHED_CURDOCS` list, `yield`s with no `try/finally`, then pops — so any callback invoked while curdoc is patched that raises leaves the stale weakref on the stack permanently; once that `Document` is later garbage-collected, every subsequent `curdoc()` call in the SAME process raises `RuntimeError: Patched curdoc has been previously destroyed`, corrupting unrelated later tests.
-  evidence: Reproduced directly while attempting to close a review-pass-2 finding (the "propagates on any later re-query" docstring claim was untested): a test that set a live session's maintainer `TextInput.value` after deleting the backing `cf_atlas.db` (to assert `CfAtlasDbUnavailableError` propagates out of the `on_change` callback) reliably poisoned the process — `tests/views/test_widgets.py::test_get_widget_grid_static_renderer_produces_a_valid_static_fragment` (and, nondeterministically, several `tests/views/test_render.py` tests) started failing with `RuntimeError: Patched curdoc has been previously destroyed` from `bokeh/io/doc.py:59`, reproducibly across 5/5 runs with the offending test present and 0/5 without it (and 3/3 clean on the unpatched pre-review commit). Root-caused by reading `bokeh/io/doc.py`: `patch_curdoc()` is a bare `@contextmanager` — `_PATCHED_CURDOCS.append(weakref.ref(doc)); del doc; yield; _PATCHED_CURDOCS.pop()` — with no `try/finally`, so an exception during `yield` skips the `pop()` forever. The offending test was reverted rather than kept — this story's own `_grid_websocket_renderer`/`_on_maintainer_change` code has no try/except and does propagate the error correctly by direct code inspection; only the TEST's mechanism was unsafe, not the shipped code. This is a genuine upstream Bokeh hazard, not this story's problem to fix (Bokeh internals, not `pyforge` code), but load-bearing knowledge for whoever next tests a live-session error path in this package: raising inside a live `on_change` callback will poison the rest of the test process.
+  evidence: Reproduced directly while attempting to close a review-pass-2 finding (the "propagates on any later re-query" docstring claim was untested): a test that set a live session's maintainer `TextInput.value` after deleting the backing `conda_forge_atlas.db` (to assert `CfAtlasDbUnavailableError` propagates out of the `on_change` callback) reliably poisoned the process — `tests/views/test_widgets.py::test_get_widget_grid_static_renderer_produces_a_valid_static_fragment` (and, nondeterministically, several `tests/views/test_render.py` tests) started failing with `RuntimeError: Patched curdoc has been previously destroyed` from `bokeh/io/doc.py:59`, reproducibly across 5/5 runs with the offending test present and 0/5 without it (and 3/3 clean on the unpatched pre-review commit). Root-caused by reading `bokeh/io/doc.py`: `patch_curdoc()` is a bare `@contextmanager` — `_PATCHED_CURDOCS.append(weakref.ref(doc)); del doc; yield; _PATCHED_CURDOCS.pop()` — with no `try/finally`, so an exception during `yield` skips the `pop()` forever. The offending test was reverted rather than kept — this story's own `_grid_websocket_renderer`/`_on_maintainer_change` code has no try/except and does propagate the error correctly by direct code inspection; only the TEST's mechanism was unsafe, not the shipped code. This is a genuine upstream Bokeh hazard, not this story's problem to fix (Bokeh internals, not `pyforge` code), but load-bearing knowledge for whoever next tests a live-session error path in this package: raising inside a live `on_change` callback will poison the rest of the test process.
   status: closed
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-14-3-2` there) during the pre-shutdown deferred-work audit.
 
@@ -1968,9 +1965,13 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-A3-3: One-tick TTL boundary parity is UNVERIFIED against the legacy gate. Legacy `atlas_phase` treated a row as stale when `ag
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-implement-incrementalparquetdataset-for-ttl-gati-plan.md` (review-pass, TTL-parity, 2026-07-17)
-  summary: One-tick TTL boundary parity is UNVERIFIED against the legacy gate. Legacy `atlas_phase` treated a row as stale when `age >= ttl` (stale at EXACTLY ttl); the new `stale_mask` uses `fetched_at < now - ttl_seconds`, i.e. a row stamped exactly `now - ttl` is FRESH (the current unit test pins boundary=fresh). Whether the off-by-one-tick difference matters is a B1 verification item — B1 (first phase-port that writes these datasets) should confirm the intended edge against legacy parity evidence and adjust the comparison (`<=` vs `<`) if parity requires it.
-  evidence: `test_stale_mask_gates_old_stale_recent_fresh` asserts `now - ttl` → fresh; legacy `_TTL_GATED` semantics (cf-atlas-legacy `write-paths-and-checkpoints.md`) gate on `>= ttl`. Non-blocking for A3 (the dataset owns a self-consistent, tested boundary); flagged so B1 makes the parity call deliberately.
+- source_spec:
+  `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-a-nebi-scaffold-catalog/tickets/story-implement-incrementalparquetdataset-for-ttl-gati-plan.md`
+  (review-pass, TTL-parity, 2026-07-17) summary: One-tick TTL boundary parity is UNVERIFIED against the legacy gate.
+  Legacy `atlas_phase` treated a row as stale when `age >= ttl` (stale at EXACTLY ttl); the new `stale_mask` uses
+  `fetched_at < now - ttl_seconds`, i.e. a row stamped exactly `now - ttl` is FRESH (the current unit test pins
+  boundary=fresh). Non-blocking for A3 (the dataset owns a self-consistent, tested boundary); flagged so B1 makes the
+  parity call deliberately.
 
   status: resolved
   resolution: 2026-11-29 — already fixed: stale_mask keeps the strict less-than from the legacy SQL (deferral burn-down, Story 56.1)
@@ -3395,7 +3396,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2: pyforge-atlas-bootstrap pixi task fails on seed_gaps: seed_root resolves relative to the Kedro member dir (src/shared/packages/pyforge-atlas) instead of REPO_ROOT, so cwe_categories_seed.json is not found.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: pyforge-atlas-bootstrap pixi task fails on seed_gaps: seed_root resolves relative to the Kedro member dir (src/shared/packages/pyforge-atlas) instead of REPO_ROOT, so cwe_categories_seed.json is not found.
   evidence: Reproduces identically on baseline_revision f71b388ab783f9b584f9e90f2d6d6c67d96c2ba8 with none of this story's changes applied -- pre-existing, unrelated to the 3 target files (core_sources.py, request_datasets.py, vcs_sources.py).
   location: src/shared/packages/pyforge-atlas (seed_gaps pipeline / kedro-catalog-check path-containment assertion, likely a Story 21.1 gap)
@@ -3418,7 +3419,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
     `REPO_ROOT` overall. Verified: `kedro-catalog-check` (61 passed) and full `kedro-test`
     (1595 passed, 24 skipped, 0 failures) green after the fix; a live end-to-end
     `pyforge-atlas-bootstrap` run on a genuinely empty `PYFORGE_ATLAS_DATA_ROOT` with no
-    `CF_ATLAS_DB` completed all 62/62 tasks, exit 0, in ~199s (previously failed at task
+    `CONDA_FORGE_ATLAS_DB` completed all 62/62 tasks, exit 0, in ~199s (previously failed at task
     42/62 on this exact bug, reproduced first to confirm the diagnosis before patching).
 
   status: closed
@@ -3427,7 +3428,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-2: 11 of 13 new catalog entries (GitHub, GitLab, Codeberg, 8 registries) have their refresh- trigger nodes wired into the DAG correctly, but call their fetch methods with an empty identifier batch by design -- no real data flows until a conda_name -> upstream-identity mapping is wired in.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: 11 of 13 new catalog entries (GitHub, GitLab, Codeberg, 8 registries) have their refresh- trigger nodes wired into the DAG correctly, but call their fetch methods with an empty identifier batch by design -- no real data flows until a conda_name -> upstream-identity mapping is wired in.
   evidence: Confirmed by the Intent Alignment auditor (pass 2): `enrich_maintainers(core_cf_graph_raw)` in the same pipelines/vcs_health/nodes.py already reads identifier-bearing data one node up, but none of the 3 new trigger nodes take it as input. Explicitly out of THIS story's scope per the verbatim intent ("Checklist in identity-contract.md not in scope") -- identifier resolution is Story 21.6's ("upstream_discovery identity join") territory.
   location: src/pyforge/atlas/pipelines/vcs_health/nodes.py (refresh_vcs_github_store, refresh_vcs_host_stores, refresh_vcs_registry_stores); owning follow-up: Story 21.6
@@ -3444,7 +3445,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-3: _ttl_cadence has no validation/clamping for a zero or negative configured cadence value in params:ttls, which could cause excessive live-fetch frequency once real identifiers are wired (Story 21.6).
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: _ttl_cadence has no validation/clamping for a zero or negative configured cadence value in params:ttls, which could cause excessive live-fetch frequency once real identifiers are wired (Story 21.6).
   evidence: Not exercised today since every current trigger call uses an empty identifier batch (see the identifier-source-gap entry above); becomes live risk only once that gap is closed.
   location: src/pyforge/atlas/pipelines/vcs_health/nodes.py (_ttl_cadence)
@@ -3461,7 +3462,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-4: A batch containing at least one fetch success overwrites the ENTIRE persisted store with only that batch's rows, rather than merging onto existing rows for names/identifiers outside the batch -- a latent data-loss gap in the AD-13 persistence model this story introduced.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: A batch containing at least one fetch success overwrites the ENTIRE persisted store with only that batch's rows, rather than merging onto existing rows for names/identifiers outside the batch -- a latent data-loss gap in the AD-13 persistence model this story introduced.
   evidence: Not reachable today (every current caller passes an empty batch), but will matter as soon as Story 21.6 wires a real, possibly-partial identifier batch per refresh cycle.
   location: src/pyforge/atlas/datasets/vcs_sources.py (_ParquetRefreshStore._persist), src/pyforge/atlas/datasets/request_datasets.py (GitHubRequestDataset.fetch_repo_health persistence)
@@ -3478,7 +3479,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-5: fetch_one's retry-with-scheduler-and-backoff logic is still duplicated near-verbatim between VcsHostSeedDataset and RegistryUpstreamDataset -- only the persistence/staleness plumbing was hoisted into the shared _ParquetRefreshStore mixin.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: fetch_one's retry-with-scheduler-and-backoff logic is still duplicated near-verbatim between VcsHostSeedDataset and RegistryUpstreamDataset -- only the persistence/staleness plumbing was hoisted into the shared _ParquetRefreshStore mixin.
   evidence: Confirmed by 2 independent reviewers on the pass-2 diff; non-blocking code-organization nit, not a correctness issue.
   location: src/pyforge/atlas/datasets/vcs_sources.py
@@ -3495,7 +3496,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-6: _ParquetRefreshStore (the shared AD-13 persistence mixin) is defined in vcs_sources.py but imported cross-module into request_datasets.py -- arguably belongs in refresh.py alongside StalenessMarker/RefreshRequest instead.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: _ParquetRefreshStore (the shared AD-13 persistence mixin) is defined in vcs_sources.py but imported cross-module into request_datasets.py -- arguably belongs in refresh.py alongside StalenessMarker/RefreshRequest instead.
   evidence: Code-organization suggestion from the Blind Hunter review; not a correctness issue.
   location: src/pyforge/atlas/datasets/vcs_sources.py, src/pyforge/atlas/datasets/request_datasets.py
@@ -3512,7 +3513,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-7: No credentials: wired for GitLab/Codeberg/registries in catalog.yml -- for registries with meaningful anonymous rate limits (npm, crates.io, RubyGems, NuGet) there is no path to raise the ceiling via an API token without further catalog changes.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: No credentials: wired for GitLab/Codeberg/registries in catalog.yml -- for registries with meaningful anonymous rate limits (npm, crates.io, RubyGems, NuGet) there is no path to raise the ceiling via an API token without further catalog changes.
   evidence: Reviewer itself notes this may be deliberate for a v1; flagging so it is a documented choice, not a silent gap.
   location: src/shared/packages/pyforge-atlas/conf/base/catalog.yml (vcs_gitlab_api_raw, vcs_codeberg_api_raw, vcs_registry_*_raw)
@@ -3529,9 +3530,9 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FU-21-2-8: PyPIJsonFanOutDataset's candidate selection is sorted(names)[:limit] every run -- with a bounded default limit against a ~20k-package universe, packages later in the alphabet are never live-fetched, indefinitely, with no rotation/offset state between refresh cycles.
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: PyPIJsonFanOutDataset's candidate selection is sorted(names)[:limit] every run -- with a bounded default limit against a ~20k-package universe, packages later in the alphabet are never live-fetched, indefinitely, with no rotation/offset state between refresh cycles.
-  evidence: Real data-quality concern flagged by Blind Hunter; not required by this story's AC (no cf_atlas.db default, safe degrade) and adds meaningful stateful-rotation complexity beyond this story's scope.
+  evidence: Real data-quality concern flagged by Blind Hunter; not required by this story's AC (no conda_forge_atlas.db default, safe degrade) and adds meaningful stateful-rotation complexity beyond this story's scope.
   location: src/pyforge/atlas/datasets/request_datasets.py (PyPIJsonFanOutDataset.load)
   origin: spec-deferred 1b65e2207963 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
@@ -4024,7 +4025,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-end-to-end-verification-gate-plan.md`
   summary: PYFORGE_ATLAS_DATA_ROOT does not control the majority of pipeline outputs -- 53 of 96 `catalog.yml` `filepath:` entries (every intermediate/primary/derived-layer entry, e.g. `core_packages_enumerated`, `pypi_universe`, `pypi_conda_mapping`, `inventory_universe`, `identity_export_parquet`) hardcode a literal `data/...` string instead of `${globals:paths.data_root}/...`, so Kedro always resolves them under the member dir (`src/shared/packages/pyforge-atlas/data/`) regardless of the env override; only the 3 legacy external-refresh stores plus ~27 raw-layer entries (mostly Story 21.3-21.6 additions) actually honor it.
-  evidence: `git blame` on `catalog.yml`'s `core_packages_enumerated` filepath line dates the hardcoded pattern to commit `9ce95912dc5` (2026-07-17, Wave A1/A2 scaffold), predating Epic 21 by six weeks -- pre-existing and unrelated. Reproduced live: a Story 21.8 end-to-end bootstrap run with `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8` (a genuinely empty dir, `CF_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet` / `pypi_universe.parquet` / `pypi_conda_mapping.parquet` / `inventory_universe.parquet` / `identity_export_parquet` all landed under `src/shared/packages/pyforge-atlas/data/` instead of the override root -- confirmed by `grep -c '^\s*filepath:\s*\${globals:paths\.data_root}'` (27) vs. `grep -cE '^\s*filepath:\s*data/'` (53) over `catalog.yml`, and by direct `find` over both directories after the run. Does not block this story's bootstrap-exit-0 AC (both locations start empty on a genuinely fresh clone), but materially contradicts the README/globals.yml claim that "every store/output path resolves under" `PYFORGE_ATLAS_DATA_ROOT` for an operator who explicitly relies on the override to relocate ALL data (e.g. a CI job with a scratch data root, or two concurrent local runs). Not fixed here -- 53 catalog `filepath:` edits is far beyond a narrow surgical fix and CAP-1 is proven read-only by this story, not extended.
+  evidence: `git blame` on `catalog.yml`'s `core_packages_enumerated` filepath line dates the hardcoded pattern to commit `9ce95912dc5` (2026-07-17, Wave A1/A2 scaffold), predating Epic 21 by six weeks -- pre-existing and unrelated. Reproduced live: a Story 21.8 end-to-end bootstrap run with `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8` (a genuinely empty dir, `CONDA_FORGE_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet` / `pypi_universe.parquet` / `pypi_conda_mapping.parquet` / `inventory_universe.parquet` / `identity_export_parquet` all landed under `src/shared/packages/pyforge-atlas/data/` instead of the override root -- confirmed by `grep -c '^\s*filepath:\s*\${globals:paths\.data_root}'` (27) vs. `grep -cE '^\s*filepath:\s*data/'` (53) over `catalog.yml`, and by direct `find` over both directories after the run. Does not block this story's bootstrap-exit-0 AC (both locations start empty on a genuinely fresh clone), but materially contradicts the README/globals.yml claim that "every store/output path resolves under" `PYFORGE_ATLAS_DATA_ROOT` for an operator who explicitly relies on the override to relocate ALL data (e.g. a CI job with a scratch data root, or two concurrent local runs). Not fixed here -- 53 catalog `filepath:` edits is far beyond a narrow surgical fix and CAP-1 is proven read-only by this story, not extended.
   location: src/shared/packages/pyforge-atlas/conf/base/catalog.yml (53 filepath: entries, layer: intermediate|primary|derived)
   origin: spec-deferred b48252c51686 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
@@ -4513,7 +4514,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-end-to-end-verification-gate-plan.md`
   summary: PYFORGE_ATLAS_DATA_ROOT does not control the majority of pipeline outputs -- 53 of 96 `catalog.yml` `filepath:` entries (every intermediate/primary/derived-layer entry, e.g. `core_packages_enumerated`, `pypi_universe`, `pypi_conda_mapping`, `inventory_universe`, `identity_export_parquet`) hardcode a literal `data/...` string instead of `${globals:paths.data_root}/...`, so Kedro always resolves them under the member dir (`src/shared/packages/pyforge-atlas/data/`) regardless of the env override; o... [truncated, 621 chars total]
-  evidence: `git blame` on `catalog.yml`'s `core_packages_enumerated` filepath line dates the hardcoded pattern to commit `9ce95912dc5` (2026-07-17, Wave A1/A2 scaffold), predating Epic 21 by six weeks -- pre-existing and unrelated. Reproduced live: a Story 21.8 end-to-end bootstrap run with `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8` (a genuinely empty dir, `CF_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet` / `pypi_universe.parquet` / `pypi_conda_mapping.parquet` / `inventory_universe.parquet` / `identity_export_parquet` all landed under `src/shared/packages/pyforge-atlas/data/` instead of the override root -- confirmed by `grep -c '^\s*filepath:\s*\${globals:paths\.data_root}'` (27) vs. `grep -cE '^\s*filepath:\s*data/'` (53) over `catalog.yml`, and by direct `find` over both directories after the run. Does not block this story's bootstrap-exit-0 AC (both locations start empty on a genuinely fresh clone), but materially contradicts the README/globals.yml claim that "every store/output path resolves under" `PYFORGE_ATLAS_DATA_ROOT` for an operator who explicitly relies on the override to relocate ALL data (e.g. a CI job with a scratch data root, or two concurrent local runs). Not fixed here -- 53 catalog `filepath:` edits is far beyond a narrow surgical fix and CAP-1 is proven read-only by this story, not extended.
+  evidence: `git blame` on `catalog.yml`'s `core_packages_enumerated` filepath line dates the hardcoded pattern to commit `9ce95912dc5` (2026-07-17, Wave A1/A2 scaffold), predating Epic 21 by six weeks -- pre-existing and unrelated. Reproduced live: a Story 21.8 end-to-end bootstrap run with `PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-e2e-verify-21.8` (a genuinely empty dir, `CONDA_FORGE_ATLAS_DB` unset) exited 0, but `core_packages_enumerated.parquet` / `pypi_universe.parquet` / `pypi_conda_mapping.parquet` / `inventory_universe.parquet` / `identity_export_parquet` all landed under `src/shared/packages/pyforge-atlas/data/` instead of the override root -- confirmed by `grep -c '^\s*filepath:\s*\${globals:paths\.data_root}'` (27) vs. `grep -cE '^\s*filepath:\s*data/'` (53) over `catalog.yml`, and by direct `find` over both directories after the run. Does not block this story's bootstrap-exit-0 AC (both locations start empty on a genuinely fresh clone), but materially contradicts the README/globals.yml claim that "every store/output path resolves under" `PYFORGE_ATLAS_DATA_ROOT` for an operator who explicitly relies on the override to relocate ALL data (e.g. a CI job with a scratch data root, or two concurrent local runs). Not fixed here -- 53 catalog `filepath:` edits is far beyond a narrow surgical fix and CAP-1 is proven read-only by this story, not extended.
   location: src/shared/packages/pyforge-atlas/conf/base/catalog.yml (53 filepath: entries, layer: intermediate|primary|derived)
   origin: spec-deferred de771c22f707 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
@@ -4687,10 +4688,10 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 
 ### DW-FRR-20-2: Follow-up review still recommended for story 20.2
 
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md`
   summary: Story 20.2 landed with `followup_review_recommended: true`; the recommended independent follow-up review has not run and nothing else carries the recommendation.
   evidence: Story 20.2 landed on origin/main (Merge pull request #929 from rxm7706/pyforge-atlas/sprint-ledger-sync-epic-20-21-23); Story 66.2 backfill carried the recommended follow-up review.
-  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-cf-atlas-db-seeds-from-production-dataset-plan.md
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-remove-conda-forge-atlas-db-seeds-from-production-dataset-plan.md
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
@@ -5341,7 +5342,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   reason: deferred as a Dream-sized effort: a per-row check of about 145 rows against the tree.
   status: open
 
-### DW-atlas-46-1-3: Atlas still reads A's conda-forge-expert tree and, in attended parity, the legacy cf_atlas.db.
+### DW-atlas-46-1-3: Atlas still reads A's conda-forge-expert tree and, in attended parity, the legacy conda_forge_atlas.db.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/cutover-readiness-audit-2026-11-10.md`
   summary: `paths.seed_root` defaults to .claude/skills/conda-forge-expert/data (three catalog seeds); `dashboard/scan_submit.py` and `datasets/refresh.py` shell to the vuln-db env and to .claude/scripts/conda-forge-expert/env_inspect.py; `parity/legacy_surface.py` reads the real legacy database. Stories 46.2 and 47.1 record each read in the Spec and in contract.md; Story 48.3 removes the views read.
@@ -5370,7 +5371,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   resolution: 2026-11-25, steward Story 136.8 (branch `named-blocker-rows-2026-11-25`; operator ruling 2026-11-25 "All 22 rows") - all seven tasks resolve in -e pyforge-atlas and moved to feature.pyforge-atlas unchanged but for one description; gate-contract.md, its meta-test and the callers name the new environment. No dependency moved and pixi.lock is unchanged.
   status: resolved
 
-### DW-atlas-46-1-5: The attended floors of CAP-64 and CAP-65 can only be measured where the legacy cf_atlas.db exists.
+### DW-atlas-46-1-5: The attended floors of CAP-64 and CAP-65 can only be measured where the legacy conda_forge_atlas.db exists.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/research/cutover-readiness-audit-2026-11-10.md`
   summary: Each live-sources.md row is held to the legacy figure of the same day (operator ruling 2026-11-01). A second root has no legacy database, so it cannot re-measure the attended floors of CAP-64 and CAP-65.

@@ -80,8 +80,8 @@ in both (`comm` on the two sorted slug lists, per project):
 | **total** | **952** | **856** | **800** | **53 / 842** |
 
 Drift examples: atlas 21.4 ledger `tier-1-catalog-sources-selfexplainml-anaconda-basilisk-aoss`
-vs spec `tier-1-catalog-sources`; atlas 21.2 ledger `remove-cf_atlas-db-seeds-…` vs spec
-`remove-cf-atlas-db-seeds-…` (underscore normalized on one side only); atlas 10.5 spec carries a
+vs spec `tier-1-catalog-sources`; atlas 21.2 ledger `remove-conda_forge_atlas-db-seeds-…` vs spec
+`remove-conda-forge-atlas-db-seeds-…` (underscore normalized on one side only); atlas 10.5 spec carries a
 `-2` suffix the ledger lacks.
 
 **The slugify is not closed over its own alphabet.** 14 of 952 ledger keys fail
@@ -298,7 +298,7 @@ them, and the record that the work was ever done. That is the only reason this s
 9. **Pixi tasks: 276 of 278 kebab.** Breakers are `build-osx.env` (`pixi.toml:81`) and
    `build-win.env` (`pixi.toml:92`) — the only names containing `.`, which is also pixi's own
    table separator. Three names are defined under more than one feature (`atlas-phase`,
-   `build-cf-atlas`, `detail-cf-atlas`).
+   `build-conda-forge-atlas`, `detail-conda-forge-atlas`).
 11. **Skill dir layout: 117 flat `SKILL.md` ⟷ 8 versioned `<ver>/` + `active` symlink** (all 7
     `pyforge-*` plus one). Three stray `.json` files sit in `.claude/skills/` as if they were
     skills.

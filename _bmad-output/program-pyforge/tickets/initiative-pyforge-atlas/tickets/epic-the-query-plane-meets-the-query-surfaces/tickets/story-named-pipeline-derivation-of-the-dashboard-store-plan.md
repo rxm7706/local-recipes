@@ -59,7 +59,7 @@ deferred:
 ## Intent
 
 **Problem:** two dashboard data gaps are open and both trace to un-materialized stores. (1)
-DW-D2-2: `dashboard/data.py`'s `staleness-report`/`query-atlas`/`detail-cf-atlas` pages are
+DW-D2-2: `dashboard/data.py`'s `staleness-report`/`query-atlas`/`detail-conda-forge-atlas` pages are
 "BSL-wired SHELL pages (packages composed store not yet materialized — DW-D2)" — they bind to
 `build_packages_model` over `PACKAGES_PARQUET =
 "primary/semantic_packages/semantic_packages.parquet"`, which no pipeline writes today

@@ -70,7 +70,7 @@ against (a) the library face (a `connect_reader`/`connect_writer` handle) and (b
 seeded-divergence negative test (mutate one face's fixture row; the gate must fail and name the
 divergence). This is a NEW, narrowly-scoped test suite — it must not be confused with, or added
 into, the pre-existing `tests/parity/` package, which covers a different kind of parity
-(legacy-`cf_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19) entirely unrelated to the
+(legacy-`conda_forge_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19) entirely unrelated to the
 ATLAS-CAP-19 query plane's two faces.
 
 ## Acceptance Criteria
@@ -126,7 +126,7 @@ B1/B4), a different concept the reviewer must not conflate with face parity; imp
   mirror (a single focused test module proving one named property, not a general framework).
 - `src/shared/packages/pyforge-atlas/tests/parity/` (`harness.py`, `parity_runner.py`,
   `PARITY_NOTES.md`, `fixtures/`) — EXISTING but a DIFFERENT kind of "parity"
-  (legacy-`cf_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19). Cited here ONLY as a
+  (legacy-`conda_forge_atlas.db`-vs-migrated-pipeline-output, Story B1/B4/AD-19). Cited here ONLY as a
   naming-collision warning: this story's face-parity gate must NOT live in, or be confused
   with, this directory. A new test home is needed — no existing `tests/query_plane/` or similar
   directory exists yet (confirmed by directory listing); create one, e.g.

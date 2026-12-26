@@ -21,9 +21,7 @@ import statements and packaging**, with the relationship fixed as
 Discovery context: the architecture spine had *deliberately deferred*
 "physical scaffold naming (scaffold root dir, Python package name)" to the
 A1 story spec — so this change fills a designated open slot before its
-owner story starts. No shipped code is affected (the only Wave-0 code
-artifact, `cf-atlas-legacy`, is execution scaffolding outside the product
-package).
+owner story starts.
 
 ## 2. Impact Analysis
 

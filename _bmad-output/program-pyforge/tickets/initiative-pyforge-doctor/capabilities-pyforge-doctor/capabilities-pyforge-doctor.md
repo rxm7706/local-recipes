@@ -18,7 +18,7 @@ An operator or Marshal can run `doctor check --env --engines` for a fast, tri-st
 
 ## DOCTOR-CAP-2
 
-An operator can run `doctor monitor --fleet --watch <axis>[,<axis>...]` to get one normalized, source-tagged fleet-pulse view over cf_atlas's staleness/cve/abandonment signals instead of reconciling five separate CLIs by hand. Success: Findings are equivalent to the underlying atlas CLI/MCP call for the same scope, each tagged and filterable by its originating Source; omitting `--watch` runs a documented default axis set (`staleness`, `cve`) rather than every axis unconditionally.
+An operator can run `doctor monitor --fleet --watch <axis>[,<axis>...]` to get one normalized, source-tagged fleet-pulse view over conda_forge_atlas's staleness/cve/abandonment signals instead of reconciling five separate CLIs by hand. Success: Findings are equivalent to the underlying atlas CLI/MCP call for the same scope, each tagged and filterable by its originating Source; omitting `--watch` runs a documented default axis set (`staleness`, `cve`) rather than every axis unconditionally.
 
 ## DOCTOR-CAP-3
 
@@ -38,7 +38,7 @@ An operator can see the fleet's health condition as a tracked, at-a-glance surfa
 
 ## DOCTOR-CAP-7
 
-An operator can add `adoption` to `monitor --fleet`'s `--watch` set and get cf_atlas's `adoption-stage` and `version-downloads` signals normalized into the same Finding shape as the existing staleness/cve/abandonment axes. Success: Follows AD-6 exactly (MCP-first, CLI-fallback via `cli_bridge`, both paths normalize identically); `adoption` is **not** in the default `--watch` set (DOCTOR-CAP-2's default stays `staleness`+`cve` unless explicitly widened); a new `Source` enum member is added for it (AD-3's closed-taxonomy pattern extended, never an open/stringly-typed source).
+An operator can add `adoption` to `monitor --fleet`'s `--watch` set and get conda_forge_atlas's `adoption-stage` and `version-downloads` signals normalized into the same Finding shape as the existing staleness/cve/abandonment axes. Success: Follows AD-6 exactly (MCP-first, CLI-fallback via `cli_bridge`, both paths normalize identically); `adoption` is **not** in the default `--watch` set (DOCTOR-CAP-2's default stays `staleness`+`cve` unless explicitly widened); a new `Source` enum member is added for it (AD-3's closed-taxonomy pattern extended, never an open/stringly-typed source).
 
 ## DOCTOR-CAP-8
 

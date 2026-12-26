@@ -1,4 +1,4 @@
-# Adversarial Review — PRD: cf_atlas Kedro/Dagster/DuckDB Migration
+# Adversarial Review — PRD: conda_forge_atlas Kedro/Dagster/DuckDB Migration
 
 - **Reviewed**: `prd.md` + `addendum.md` (2026-07-17, headless intake)
 - **Cross-checked against**: `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` v5.6 (the declared authoritative contract), plus `intake-groundtruth-2026-07-17.md`

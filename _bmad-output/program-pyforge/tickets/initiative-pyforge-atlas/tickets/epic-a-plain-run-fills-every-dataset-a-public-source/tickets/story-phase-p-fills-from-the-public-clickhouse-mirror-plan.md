@@ -38,7 +38,7 @@ declared_low_risk: false
 - **Legacy reference:** legacy Phase P's default source is ClickHouse's public PyPI mirror, clickpy
   (`_phase_p_clickhouse`, CFA:7399). It is one query for the top 1,000 projects by downloads over
   `[today - 90, today)`, with PEP 503 names. On 2026-10-18 it wrote 1,000 rows; 39 older rows from 2026-08-29
-  remain in `cf_atlas.db`.
+  remain in `conda_forge_atlas.db`.
 - **The mirror's limits**, measured 2026-10-18:
   - The `play` user caps every result at 1,000 rows (`max_result_rows = 1000`, `result_overflow_mode = break`).
   - It is read-only, so it answers queries over GET.
@@ -146,7 +146,7 @@ Type / Effort / Deps: feature / S / Story 34.2 (done), Story 34.4 (`public_sourc
   - **After review round 1, with `PHASE_P_ENABLED=1` exported:** exit 0, 4.5 s, the same 3,000 rows, no marker.
   - **`pypi_downloads_monthly`:** 0 → 3,000 rows, 1,000 projects × `2026-07`, `2026-08` and `2026-09`, all
     `clickhouse-clickpy`.
-  - **Against legacy `cf_atlas.db`:**
+  - **Against legacy `conda_forge_atlas.db`:**
     - Legacy fetched 1,000 rows on 2026-10-18, and atlas holds the same 1,000 projects. Legacy's 39 other rows
       date from 2026-08-29.
     - Atlas's three-month sum to legacy's rolling `downloads_90d`, per project: median 1.063, range 0.73–1.78.

@@ -80,7 +80,7 @@ epic and writes Tier 3.
 4. **Live runs against legacy found what fixtures could not.** 34.7's first live scan lacked the PyPI names and
    minted 34.11; 34.10's parity check found two missing legacy mapping tiers (`DW-atlas-34-10-1`, high, closed by
    34.11); measuring found 34.3's `pr_json` repo and 34.2's Cause 3; legacy Phases E, J and M had read 0 rows since
-   conda-forge split the bot's repos (memory 2026-10-18). 38.1's parity with legacy `cf_atlas.db`: 95.7% of upload
+   conda-forge split the bot's repos (memory 2026-10-18). 38.1's parity with legacy `conda_forge_atlas.db`: 95.7% of upload
    times exact, 99.99% of archived flags agree.
 5. **Stacked branches and the shared Tier-3 feed leaked state; reviews caught it, not tooling.** 34.4–34.6 and 34.8,
    35.3–35.4 were cut from earlier stories' branches; 34.8's third blocker was red gates inherited from 34.6's;

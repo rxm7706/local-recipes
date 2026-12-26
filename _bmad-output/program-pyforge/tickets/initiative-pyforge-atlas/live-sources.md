@@ -1,7 +1,7 @@
 # Live sources — what fills each dataset, and how it is judged (ATLAS-CAP-64..ATLAS-CAP-68)
 
 Companion to the initiative ticket (minted 2026-10-18; amended 2026-11-01 by the EGM fleet audit, marshal Story 113.7). One row
-per external source a plain or opted-in run reaches. **Parity measure** is the legacy `cf_atlas.db` figure the row
+per external source a plain or opted-in run reaches. **Parity measure** is the legacy `conda_forge_atlas.db` figure the row
 compares against on the same day; the legacy phase letters are `conda_forge_atlas.py`'s phases, which `signals.md`
 maps to their nodes. The legacy admin refresh of 2026-10-18 00:27 read nothing for Phases E, J and M (the R1 break);
 since mason Story 34.1 (2026-10-26) the legacy reader fills them again, so those rows compare like for like. **Floor**
@@ -11,7 +11,7 @@ is what the row is held to: the story-close measurement against the same-day leg
 capability whose success counts the row: ATLAS-CAP-64's success counts only its own rows. A root with no legacy database
 has the story-close figures this table records, and only those: ATLAS-CAP-64 and ATLAS-CAP-65 hold to them and it re-measures
 nothing (operator ruling 4 of the 2026-11-10 second addendum; Story 46.2), because the same-day legacy measure can be
-taken only on A, where `cf_atlas.db` lives.
+taken only on A, where `conda_forge_atlas.db` lives.
 
 | Source | Atlas datasets it fills | Legacy phase | Parity measure | Floor | Credential | CAP | Story |
 |---|---|---|---|---|---|---|---|

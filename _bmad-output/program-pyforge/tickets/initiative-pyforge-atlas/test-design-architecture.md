@@ -35,7 +35,7 @@ is retired and before further automated coverage is committed to the Dagster dae
 
 ## Executive Summary
 
-**Scope:** The Kedro/Dagster/DuckDB migration of the legacy `cf_atlas` orchestrator: 10 as-built
+**Scope:** The Kedro/Dagster/DuckDB migration of the legacy `conda_forge_atlas` orchestrator: 10 as-built
 pipeline packages (the sealed seven — core, pypi_intelligence, vulnerability, vcs_health,
 universal_sbom, seed_gaps, derived_artifacts — plus `upstream_discovery`, `artifactory_downloads`,
 `query_plane_cache`), a BSL/Ibis semantic layer, a Vizro dashboard + WASM read surface, MCP/A2A agent

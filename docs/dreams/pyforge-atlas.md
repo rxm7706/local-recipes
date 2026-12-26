@@ -9,7 +9,7 @@ status: specified
 ## The Dream
 
 Chart the dependencies, map the world, define the floor — and make the map
-maintainable by agents, not heroes. The legacy `cf_atlas` orchestrator was a
+maintainable by agents, not heroes. The legacy `conda_forge_atlas` orchestrator was a
 ~10,000-line hand-rolled monolith: 23 phases whose data lineage lived in one
 developer's head, each hand-rolling its own checkpointing and backoff, a
 coarse 1800-second timeout able to silently drop a phase and still score the
@@ -70,7 +70,7 @@ dashboard.
 ## The estate Atlas hosts
 
 Atlas's project directory (`_bmad-output/projects/pyforge-atlas/`) is also the planning home for three
-separate, substantial initiatives. None is a capability of Atlas's own `cf_atlas` pipeline —
+separate, substantial initiatives. None is a capability of Atlas's own `conda_forge_atlas` pipeline —
 `spec-pyforge-atlas`'s own CAP-1..CAP-17 (the shipped migration) are untouched by any of the three.
 Upstream-discovery, the third initiative below, remains genuinely untouched.
 
@@ -466,7 +466,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   `core_dependencies`, `pypi_conda_mapping`, `pypi_current_versions`, every `vcs_*` primary, every vulnerability
   rollup and `identity_packages_primary`. The filled ones are package enumeration (34,666), the PyPI universe
   (916,440), EPSS (390,724), KEV, CWE and cross-channel flags. The legacy admin refresh the same night filled the same
-  tables in `cf_atlas.db`. Root causes, read in code:
+  tables in `conda_forge_atlas.db`. Root causes, read in code:
   - **R1, the cf-graph source moved.** `regro/cf-graph-countyfair` now redirects to `conda-forge/conda-forge-bot-data`,
     whose tarball has no `node_attrs/`, `pr_info/` or `version_pr_info/`; cf-scripts' settings put them in
     `conda-forge/conda-forge-bot-data-node_attrs`, `-pr_info` and `-version_pr_info`, sharded five directories deep
@@ -488,7 +488,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
     `github_token` dict cannot authenticate `APIDataset`; Phase P ports only BigQuery, which the operator ruled off.
   **What it looks like when real:** on a fresh data root, `pyforge-atlas-bootstrap` followed by `pyforge atlas run`
   fills every dataset a public endpoint serves, and each one's row count sits within a stated tolerance of the legacy
-  `cf_atlas.db` table it ports (recorded per story); with the operator's credentialed opt-in, the GitHub-backed VCS
+  `conda_forge_atlas.db` table it ports (recorded per story); with the operator's credentialed opt-in, the GitHub-backed VCS
   health, upstream versions, OT identity sources and the Basilisk population fill too. An unreachable endpoint
   still keeps last-good and marks stale (AD-13). The Vizro boards read populated stores.
   **Constraints:**
@@ -774,7 +774,7 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   atlas:** one capability is minted, CAP-73, the public contract (`contract.md` beside the Spec, and a meta-test that
   holds the code to it; FR-78). The markers and text of the rest are amended so each says what is built, open or
   retired, in the marker grammar CHAIN-STANDARD § 4 gains (steward Story 120.3). The legacy reads (conda-forge-expert's
-  seeds and scripts, `cf_atlas.db`, the `vuln-db` env) are stated as they are, not re-plumbed, and atlas adopts
+  seeds and scripts, `conda_forge_atlas.db`, the `vuln-db` env) are stated as they are, not re-plumbed, and atlas adopts
   steward's `live_tree` marker (a relay of spec-pyforge-steward:CAP-175). Chains it binds: spec-pyforge-atlas, as Epic
   46 (the Spec says what is built, open or retired; Stories 46.1 and 46.2), Epic 47 (the public contract is written
   and held to the code; Stories 47.1 and 47.2) and Epic 48 (the package and its suite stand apart from A's tree and from
@@ -1074,8 +1074,8 @@ The dream has **four closure tracks**:
 
 2. **Kedro self-containment (Epic 21)** — pyforge-atlas can run its **own** bootstrap chain
    (external-refresh stores + seven pipelines) on a **dedicated data root**, without
-   requiring a prior legacy `bootstrap-data` run or reading `cf_atlas.db` at
-   dataset load time. Legacy `cf_atlas` and conda-forge-expert **keep working in
+   requiring a prior legacy `bootstrap-data` run or reading `conda_forge_atlas.db` at
+   dataset load time. Legacy `conda_forge_atlas` and conda-forge-expert **keep working in
    parallel** — this dream does not retire them; it removes the *dependency* so
    Kedro is not a passenger on the legacy store.
 
@@ -1102,11 +1102,11 @@ Today’s Kedro coupling (documented after the bootstrap session):
 
 | Training wheel | What it does today | Steady-state replacement |
 |----------------|-------------------|-------------------------|
-| `cf_atlas.db` seeds | `pypi_json_raw`, GitHub/VCS/registry datasets read SQLite at `load()` when live fetch is off | Upstream Parquet from prior pipeline outputs, or live fetch in the dataset |
+| `conda_forge_atlas.db` seeds | `pypi_json_raw`, GitHub/VCS/registry datasets read SQLite at `load()` when live fetch is off | Upstream Parquet from prior pipeline outputs, or live fetch in the dataset |
 | `globals.yml` defaults | `vdb_store`, `osv_offline_store`, `pypi_conda_map` default to `.claude/data/conda-forge-expert/…` | `${paths.data_root}/stores/…` under `PYFORGE_ATLAS_DATA_ROOT` |
 | Legacy bootstrap prerequisite | Operators run `bootstrap-data` before Kedro chain | Kedro bootstrap runs B5 external-refresh + pipelines on its own data root |
 
-Legacy `bootstrap-data`, `cf_atlas.db`, and conda-forge-expert atlas CLIs **remain
+Legacy `bootstrap-data`, `conda_forge_atlas.db`, and conda-forge-expert atlas CLIs **remain
 valid** — they are out of scope for this dream.
 
 ### The unified Kedro data plane
@@ -1143,7 +1143,7 @@ recipe work — Kedro simply does not *require* it.
 
 #### Phase B — Replace SQLite seeds (core)
 
-For each `seed_*_from_cf_atlas()` / `_cf_atlas_db_path()` call site, pick one:
+For each `seed_*_from_conda_forge_atlas()` / `_conda_forge_atlas_db_path()` call site, pick one:
 
 - **Upstream Parquet** — read a catalog dataset another pipeline already wrote.
 - **Live fetch** — dataset-owned HTTP (KEV/EPSS/CWE pattern).
@@ -1152,7 +1152,7 @@ For each `seed_*_from_cf_atlas()` / `_cf_atlas_db_path()` call site, pick one:
 
 Degrade per AD-13 (last-good + staleness marker), never silent fallback to SQLite.
 Add a catalog gate: production dataset code must not default to
-`.claude/data/conda-forge-expert/cf_atlas.db`.
+`.claude/data/conda-forge-expert/conda_forge_atlas.db`.
 
 #### Phase C — Catalog expansion (Tier 1–3 below)
 
@@ -1217,7 +1217,7 @@ outputs only** (no spreadsheet tabs as index sources).
   new-signal datasets follow AD-14 (explicit parity scope for additive signals).
 - **A fresh clone** runs the documented Kedro bootstrap, materializes Tier-1 +
   core pipeline outputs under `PYFORGE_ATLAS_DATA_ROOT`, and passes
-  `parity-diff` / `bsl-metric-check` **without** `CF_ATLAS_DB` set.
+  `parity-diff` / `bsl-metric-check` **without** `CONDA_FORGE_ATLAS_DB` set.
 
 ### Sources to catalog (priority order)
 
@@ -1310,7 +1310,7 @@ order-of-magnitude floors per index.
 
 ### SQLite seeds to replace (explicit checklist for spec)
 
-Dataset modules that must lose `_cf_atlas_db_path()` / `seed_*_from_cf_atlas`
+Dataset modules that must lose `_conda_forge_atlas_db_path()` / `seed_*_from_conda_forge_atlas`
 defaults for Kedro self-containment:
 
 - `pypi_json_raw` / `PyPIJsonFanOutDataset`
@@ -1335,7 +1335,7 @@ Each entry in `catalog.yml` documents: **live fetch** | **upstream Parquet** |
 - **One Kedro data root** — `PYFORGE_ATLAS_DATA_ROOT` owns Parquet **and** external
   stores (vdb, OSV, mapping); no hardcoded `.claude/data/` defaults in shipped
   catalog paths after Phase A.
-- **Legacy coexistence** — `bootstrap-data` and `cf_atlas.db` are **not** in scope
+- **Legacy coexistence** — `bootstrap-data` and `conda_forge_atlas.db` are **not** in scope
   for removal; this dream only removes Kedro's *requirement* on them.
 - **Do not fold inventory ranking during Epic 21** — Epic **23.3** ports `priority.py` rules.
 - **Do not duplicate enterprise consumption fields during Epic 21** — Epic **23.2** owns
@@ -1348,7 +1348,7 @@ Each entry in `catalog.yml` documents: **live fetch** | **upstream Parquet** |
 - Replacing the inventory-operations quartet with Kedro nodes in one PR.
 - Re-implementing OT **issue creation** (`--create-issues`) inside Atlas —
   board ingest yes; gh issue create + project add stays inventory until asked.
-- Retiring legacy `cf_atlas`, `bootstrap-data`, or conda-forge-expert atlas CLIs.
+- Retiring legacy `conda_forge_atlas`, `bootstrap-data`, or conda-forge-expert atlas CLIs.
 - Running `universal_sbom` in the default bootstrap chain (entry-scoped; requires
   `sbom_intake_path`).
 - Ingesting or mirroring the inventory **Excel workbook** as a catalog source.
@@ -1453,7 +1453,7 @@ packaging-factory · enterprise-airgap · developer-machine-bootstrap
 (or documented Kedro bootstrap) materializes Tier-0/1 live indexes; inventory
 `conda-forge-packaging-inventory-operations_metrics.py --live-catalog` produces
 matching verification columns from Parquet alone. Phase D identity export passes
-associator/board join parity. No `CF_ATLAS_DB` on the Kedro path;
+associator/board join parity. No `CONDA_FORGE_ATLAS_DB` on the Kedro path;
 `parity-diff` / `bsl-metric-check` pass.
 
 **Epic 23 (dream fully closed):** additionally `enterprise_jfrog_consumption.parquet`
@@ -1491,7 +1491,7 @@ no verification/ranking merge logic. Excel workbook never required.
 
 ### The Dream
 
-`cf_atlas.db` (DuckDB) already holds 16 schema versions' worth of real analytical data —
+`conda_forge_atlas.db` (DuckDB) already holds 16 schema versions' worth of real analytical data —
 staleness, feedstock health, PyPI intelligence, universe SBOM inventory — queryable today only
 through CLI tools (`staleness-report`, `feedstock-health`, `whodepends`, etc.) or hand-written SQL
 against the database file directly. This Dream is the gap between "I can query it" and "I can
@@ -1502,7 +1502,7 @@ Django; Herald's Guildhall board is vanilla JS).
 
 ### What it looks like when real
 
-- A DuckDB query against `cf_atlas.db` renders as a Tabulator grid, a chart, or a pivot table —
+- A DuckDB query against `conda_forge_atlas.db` renders as a Tabulator grid, a chart, or a pivot table —
   static queries as HTML fragments needing no WebSocket; genuinely interactive ones (filter,
   drill, re-sort live) running Bokeh's WebSocket protocol through whatever ASGI host is already in
   play, the same server-driven shape `data-visualization-dashboards`'s WF source describes for
@@ -1516,9 +1516,9 @@ Django; Herald's Guildhall board is vanilla JS).
 
 ### What is real
 
-`cf_atlas.db` (DuckDB `>=1.5.5`, per `pyforge-atlas`'s own `pixi.toml`) is real, live, and already
+`conda_forge_atlas.db` (DuckDB `>=1.5.5`, per `pyforge-atlas`'s own `pixi.toml`) is real, live, and already
 the target of the 11 CLI query tools listed in this repo's own skill reference
-(`detail-cf-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`,
+(`detail-conda-forge-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`,
 `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`,
 `scan-project`) — every one of them is, structurally, "a DuckDB query rendered as text"; this
 Dream is the same queries rendered as an interactive widget instead. ~~Nothing
@@ -1527,7 +1527,7 @@ not a port of anything already built.~~ *(Written 2026-08-14; **superseded 2026-
 readiness pass. Bokeh-shaped code DID come to exist: Epic 14 built `pyforge/atlas/views/`, a
 complete static-fragment + Bokeh-WebSocket runtime over six of these CLIs, and all four of its
 stories read `done`. **Nothing ever called it** — no CLI verb, no pixi task, no ASGI mount, no
-importer outside its own unit tests — and it reached `cf_atlas.db` through a bridge whose own
+importer outside its own unit tests — and it reached `conda_forge_atlas.db` through a bridge whose own
 docstring records that its dynamic-import shape keeps the DuckDB-singularity gate green while the
 loaded script imports `sqlite3` (`views/cli_bridge.py:11-17`). The operator retired it on
 2026-09-09 (decision batch § 2.3 C1; atlas Story 25.1 deletes the package). The struck sentence is
@@ -1546,7 +1546,7 @@ CMS.
 
 ### Constraints
 
-- **Query `cf_atlas.db` directly — no second data layer.** This Dream visualizes what atlas
+- **Query `conda_forge_atlas.db` directly — no second data layer.** This Dream visualizes what atlas
   already computes; it does not compute anything new or maintain a parallel query surface.
 - **No SPA framework.** Server-rendered/WebSocket-driven only, matching this repo's established
   convention across every existing dashboard surface.
@@ -1566,7 +1566,7 @@ Every capability the source dream names, and this Dream's disposition on each:
 
 | Source feature | Disposition | Why |
 |---|---|---|
-| SQL Explorer query → Panel/Bokeh widget | **Reframed** | No SQL Explorer dependency exists here to abstract; the equivalent query surface is `cf_atlas.db` directly, already queried by 11 existing CLI tools. |
+| SQL Explorer query → Panel/Bokeh widget | **Reframed** | No SQL Explorer dependency exists here to abstract; the equivalent query surface is `conda_forge_atlas.db` directly, already queried by 11 existing CLI tools. |
 | Static query → HTML fragment (no WebSocket) | **Included** | Directly transferable — the simplest, lowest-risk rendering mode. |
 | Interactive Panel app → Bokeh WebSocket via Channels, same OIDC session | **Included, host-agnostic** | The WebSocket-driven interactivity is kept; "via Django Channels specifically" is loosened to "via whatever ASGI host is in play," since this repo has no existing Django+Channels deployment this Dream should presuppose (unlike the WF source, which already has one). |
 | JWT-based WebSocket session auth bridged to Django cookies | **Omitted, no target session system** | This repo has no existing web-session auth system a dashboard would bridge into yet — Steward's own dashboard (Story 9.1+) has its own, narrower identity-at-the-boundary model; if this Dream is ever realized against that surface, session bridging is a Spec-time decision, not assumed here. |
@@ -1576,7 +1576,7 @@ Every capability the source dream names, and this Dream's disposition on each:
 
 ### Kinships
 
-[[pyforge-atlas]] (the estate; `cf_atlas.db` is the data source) · enterprise-airgap (the
+[[pyforge-atlas]] (the estate; `conda_forge_atlas.db` is the data source) · enterprise-airgap (the
 CDN-rewriting concern is directly relevant to this repo's own already-real air-gap posture) ·
 artifactory-download-intelligence (a sibling atlas Dream captured in the same investigation;
 its output could plausibly become one of this Dream's dashboards, not a dependency) ·
@@ -1590,7 +1590,7 @@ realized, not a dependency)
   Reframed from "Django+Channels+SQL-Explorer" (the source's own stack) to "no SPA, host-agnostic"
   since this repo has neither Django+Channels nor SQL Explorer deployed anywhere yet — the actual
   transferable idea is "server-rendered interactive widgets over an existing query surface," and
-  `cf_atlas.db` is that surface. Investigation surfaced a larger, unrelated finding along the way:
+  `conda_forge_atlas.db` is that surface. Investigation surfaced a larger, unrelated finding along the way:
   atlas already has a tested client (`factory/lasuite.py`) for an external Wagtail CMS, with the
   server-side bring-up explicitly deferred as `DW-H3` — real, not speculative, and directly
   relevant to re-scoping wagtail-corporate-brain far more favorably than this batch's
@@ -1602,7 +1602,7 @@ realized, not a dependency)
   `DESIGN.md`/`EXPERIENCE.md` exist; DW-D2-1 and DW-D2-2 are closed. But CAP-1..4's own runtime,
   `src/shared/packages/pyforge-atlas/src/pyforge/atlas/views/`, has **no importer outside its own
   unit tests** — no CLI verb, no pixi task, no ASGI mount, even though `views/__init__.py:10-13`
-  describes `asgi.py::app` as a mount target. It also reads the legacy SQLite `cf_atlas.db`
+  describes `asgi.py::app` as a mount target. It also reads the legacy SQLite `conda_forge_atlas.db`
   through `views/cli_bridge.py`, whose docstring (`:11-17`) records that its dynamic-import shape
   keeps the F1 DuckDB-singularity gate green while the loaded script imports `sqlite3` — a
   private, non-BSL read against the Unifying ruling "no private DuckDB … BSL is the
@@ -2118,7 +2118,7 @@ PyForge-native subject has been identified yet that needs it:
   full change history (`django-simple-history`-style audit trail) and served as a REST API, this
   Dream is where that pattern's design notes would live — three-tier raw/conformed/curated
   staging, JSON:API response shape, group-based domain permissions.
-- The closest current PyForge candidate is atlas's own `cf_atlas.db` — already multi-source
+- The closest current PyForge candidate is atlas's own `conda_forge_atlas.db` — already multi-source
   (PyPI, conda-forge, CVE feeds, GitHub), already normalized into one queryable shape — but atlas
   solves this today with DuckDB + Kedro pipelines, not Django + DRF, and nothing currently asks
   for a REST API surface over it. atlas-query-dashboards is the nearer, better-evidenced need
@@ -2346,7 +2346,7 @@ sweep, tiered by demand, packaged in waves.
 that wanted to be an engine: discovery of packaging gaps at upstream scale. It
 folded into upstream-discovery as **Track B** of the trendshift effort
 (`docs/specs/trendshift-conda-forge.md` — the June 2026 org audit, ~10–14
-recipes across 3 waves), where Track A builds the cf_atlas **Phase T** trending
+recipes across 3 waves), where Track A builds the conda_forge_atlas **Phase T** trending
 discovery engine that generalizes it. The scope survives; only the org-specific
 framing retired.
 
@@ -2373,7 +2373,7 @@ would have executed it) · [[pyforge-atlas]] (the discovery engine).
 > the cold-start claim"); air-gap capability → already implemented repo-wide via the
 > `<HOST>_BASE_URL` redirect pattern documented in `project-context.md`. Its own
 > "Acceptance" criteria ("all 15 phases ported," "schema v29→v30 migration tested,"
-> "dashboards consuming cf_atlas data live") describe work that is already done — Atlas is
+> "dashboards consuming conda_forge_atlas data live") describe work that is already done — Atlas is
 > 100% code-complete (38/38 stories, 930 real tests, retro delivered). Created 2026-08-02
 > in the same bulk commit already found this session to contain fabricated content (a false
 > migration note, boilerplate test-architecture docs, and two other duplicate dreams —
@@ -2402,7 +2402,7 @@ would have executed it) · [[pyforge-atlas]] (the discovery engine).
 
 1. **Discovery Engine** — Trending-candidate classifier with 8 signals (GitHub trends, PyPI velocity, conda adoption, maintenance age, community size, license stance, platform coverage, ecosystem maturity). One query → ranked recommendations.
 
-2. **Schema Evolution Layer** — 16 versions of the cf_atlas schema, each with backward-compatible views. Phase outputs declare their schema; validation happens on ingest. No silent schema mismatches.
+2. **Schema Evolution Layer** — 16 versions of the conda_forge_atlas schema, each with backward-compatible views. Phase outputs declare their schema; validation happens on ingest. No silent schema mismatches.
 
 3. **Phase Orchestrator** — Kedro/Dagster combo: Kedro for task graphs (deterministic, cached, reproducible), Dagster for scheduling and observability. Every phase produces a catalog entry; every output is versioned and validated.
 
@@ -2412,7 +2412,7 @@ would have executed it) · [[pyforge-atlas]] (the discovery engine).
 
 ### Success Criteria
 
-- ✅ **Completeness**: Every phase in the original cf_atlas pipeline ported to Kedro nodes
+- ✅ **Completeness**: Every phase in the original conda_forge_atlas pipeline ported to Kedro nodes
 - ✅ **Velocity**: Phase runs complete in <5 min (single-box) or <30 min (multi-worker)
 - ✅ **Reliability**: 99.9% uptime for the discovery engine; 0 silent schema mismatches
 - ✅ **Observability**: Every decision logged, every phase run recorded, every finding attributed
@@ -2425,7 +2425,7 @@ Atlas is done when:
 1. All 15 phases ported and passing locally
 2. Schema v29 → v30 migration tested end-to-end
 3. Discovery engine deployed to staging and ranking real packages
-4. Dashboards consuming cf_atlas data live and accurate
+4. Dashboards consuming conda_forge_atlas data live and accurate
 5. Air-gap deployment tested in isolated network (no internet access)
 
 ## 2026-10-26 — Unity Data Stack — the enterprise innersource platform (folded from unity-data-stack)
@@ -2434,7 +2434,7 @@ Atlas is done when:
 
 > **Superseded and fully consolidated.** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas hosts*, which names Unity Data Stack as a
-> separate, substantial initiative that Atlas's project tree hosts — **not** a capability of Atlas's own `cf_atlas`
+> separate, substantial initiative that Atlas's project tree hosts — **not** a capability of Atlas's own `conda_forge_atlas`
 > pipeline (`spec-pyforge-atlas`'s own CAP-1..CAP-17 are untouched) and **not** a duplicate of anything Atlas already
 > builds. This started 2026-08-02 as a dream-level-only consolidation, then was **upgraded the same day to a full
 > chain consolidation by explicit user decision**, overriding this repo's default dream-level-only convention: Unity's
@@ -2492,7 +2492,7 @@ enterprise-airgap (the deployment posture) · packaging-factory
 > **Superseded (narrative only).** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas
 > hosts*, which names Upstream Discovery as a separate initiative that
-> Atlas's project tree hosts — **not** a capability of Atlas's own `cf_atlas`
+> Atlas's project tree hosts — **not** a capability of Atlas's own `conda_forge_atlas`
 > pipeline (`spec-pyforge-atlas`'s Capabilities are untouched) and **not** a
 > duplicate of anything Atlas already builds (it is a candidate-sourcing
 > layer that would feed packaging-factory, distinct from Atlas's
@@ -2519,7 +2519,7 @@ out, recipes drafted while the hype is still warm.
 
 ### What it looks like when real
 
-- **cf_atlas Phase T**: the GitHub-trending discovery engine (schema v29→v30),
+- **conda_forge_atlas Phase T**: the GitHub-trending discovery engine (schema v29→v30),
   a tiered packaging classifier, and the `trending-candidates` CLI/MCP tool.
 - **Org audit track**: systematic sweeps of high-yield orgs (the June 2026
   `github.com/microsoft/*` audit: ~10–14 recipes across 3 waves).
@@ -2678,7 +2678,7 @@ code before drafting" discipline)
 > **Superseded and fully consolidated.** This Dream's narrative now lives in
 > [`docs/dreams/pyforge-atlas.md`](pyforge-atlas.md) § *The estate Atlas hosts*, which names the Wasm Analytics Stack
 > as a separate, substantial initiative that Atlas's project tree hosts — **not** a capability of Atlas's own
-> `cf_atlas` pipeline (`spec-pyforge-atlas`'s own CAP-1..CAP-17 are untouched) and **not** a duplicate of anything
+> `conda_forge_atlas` pipeline (`spec-pyforge-atlas`'s own CAP-1..CAP-17 are untouched) and **not** a duplicate of anything
 > Atlas already builds (Atlas's own G1 Pyodide/DuckDB-WASM compilation is a kinship this project reuses for its own
 > out-of-scope v2 dashboard, not the same project). This started 2026-08-02 as a dream-level-only consolidation, then
 > was **upgraded the same day to a full chain consolidation by explicit user decision**, overriding this repo's

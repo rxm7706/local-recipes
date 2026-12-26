@@ -307,7 +307,7 @@ gist read `identity_complete_export.parquet` only.
 
 ## 7. Success signal (dream fully closed)
 
-On a machine with no `CF_ATLAS_DB`, no workbook ingest, no quartet merge:
+On a machine with no `CONDA_FORGE_ATLAS_DB`, no workbook ingest, no quartet merge:
 
 1. `pixi run pyforge-atlas-bootstrap` materializes Tier 0–3 + enterprise consumption.
 2. `identity_complete_export.parquet` exists with full GIST_SCHEMA + handoff columns.

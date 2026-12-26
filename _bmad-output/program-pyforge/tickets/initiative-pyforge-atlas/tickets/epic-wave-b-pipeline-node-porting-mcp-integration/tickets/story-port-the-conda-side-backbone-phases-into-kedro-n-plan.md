@@ -134,7 +134,7 @@ If any AC or convenience tempts an inline `requests`/`urllib` call in a node, **
 
 ### AD-10 contract-preservation list (the 11 phases' binding contracts)
 
-Full detail: `cf-atlas-legacy` skill `references/engineering-contracts.md` (the shipped *how* behind each phase, all citations at `b18cbb5`). The B1-relevant subset:
+The B1-relevant subset:
 
 - **Phase K scheduler** — `_RateLimitedScheduler` single-worker 3.0-RPS default (~3× safety margin, CFA:1333); host-agnostic (GitHub/GitLab/Codeberg); `PHASE_K_AGGRESSIVE=1` → `ThreadPoolExecutor(max_workers=8)`, non-"1" values do NOT re-arm burst (CFA:5114–5115); 403 → `upstream_versions.last_error`, re-pick via TTL bypass; `_parse_retry_after` (CFA:2668) — note it is **in CFA, not `_http.py`**.
 - **Phase F provenance discipline** — `downloads_source` ∈ {`anaconda-api`,`s3-parquet`,`merged`} correlated-but-distinct (CFA:188); breakdown tables (`package_platform_downloads`/`package_python_downloads`/`package_channel_downloads`) written **only on the s3-parquet path** (CFA:538/549/572); DELETE-by-scope-key+INSERT one transaction, chunked ≤500 (CFA:3423–3450) → **replace-by-scope-key** in Parquet; `downloads_30d` = latest calendar month not rolling (CFA:3162); one consolidated pyarrow sweep; `pkg_python` regex-filtered before aggregation.
@@ -183,8 +183,6 @@ If the keystone proves too large for one clean LOOP-S story, the implementing se
 
 - [Source: docs/specs/cfe-atlas-datapipeline-kedro-migration.md#9 Story B1] — binding ACs; #3.3 Live-Surface Snapshot (the authoritative phase registry + per-phase engineering contracts, spec:250–286); #5.2 modular pipelines; #5.3 checkpointing/idempotency; FR-2 (spec:590).
 - [Source: ARCHITECTURE-SPINE.md#AD-3] producer-owns-dataset / 7 snake_case pipelines; #AD-10 legacy-contract list; #AD-4 Parquet canonical; #AD-5 no node-local checkpointing; #AD-13 offline degradation; Consistency Conventions (naming, join keys, timestamps=epoch seconds); Structural Seed (core/vcs_health phase→pipeline mermaid).
-- [Source: .claude/skills/cf-atlas-legacy/8.78.0/cf-atlas-legacy/provenance-map.json] — every phase function's `file:line` (`conda_forge_atlas.py` @ b18cbb5).
-- [Source: .claude/skills/cf-atlas-legacy/8.78.0/cf-atlas-legacy/references/engineering-contracts.md] — the binding per-phase contract detail + code anchors + D1/D2 divergences.
 - [Source: src/shared/packages/pyforge-atlas/conf/base/catalog.yml] — every Core/VCS dataset name + the `FLIP(B1)`/FLIP markers (A2).
 - [Source: src/shared/packages/pyforge-atlas/conf/base/parameters.yml] — the `ttls:` the flipped datasets consume.
 - [Source: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py] — the `fetched_at`/`stale_mask` contract B1 nodes satisfy (AD-5).
@@ -195,7 +193,6 @@ If the keystone proves too large for one clean LOOP-S story, the implementing se
 
 ### Context Reference
 
-- Rule 1 (CLAUDE.md): the `conda-forge-expert` skill + the `cf-atlas-legacy` provenance skill are the authoritative references for the legacy behavioral contracts; a BMAD story instruction never overrides an AD-10 contract (AD-10, CLAUDE.md Rule 1 authority).
 - Rule 2 (CLAUDE.md): this effort ends with a CFE Rule-2 retro at Wave-B/effort closeout (attended, non-deferrable, AD-18) — not this story.
 
 ### Agent Model Used

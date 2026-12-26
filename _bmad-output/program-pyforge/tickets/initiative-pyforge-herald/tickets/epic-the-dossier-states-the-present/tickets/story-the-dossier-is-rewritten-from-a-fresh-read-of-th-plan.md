@@ -82,7 +82,7 @@ Ledger key: `55-1-the-dossier-is-rewritten-from-a-fresh-read-of-the-source-to-on
 
 Ten read-only passes, one per station, one for `pyforge-core` and `pyforge-testing-kit`, one across the fleet. Each audited the existing section claim by claim and returned current facts with a path for each. Parsers were read, not run (marshal's was enumerated by importing it in memory). What the read corrected, beyond removing history:
 
-- **Atlas:** all twelve pipelines are registered (the page said three were not); no Atlas code reads `cf_atlas.db` (the page said the dashboard did); the dashboard's status page reads Atlas's own Tier-3 feed.
+- **Atlas:** all twelve pipelines are registered (the page said three were not); no Atlas code reads `conda_forge_atlas.db` (the page said the dashboard did); the dashboard's status page reads Atlas's own Tier-3 feed.
 - **Doctor:** the quoted description was a misquote; `check` also runs durability by default; many more than six modules judge Marshal; package-watch data comes through the conda-forge-expert tooling, not `pyforge.atlas`.
 - **Herald:** not every write handler passes the role gate (no `deck` verb does); the portal has more than a status page.
 - **Marshal:** the MCP server is on the official `mcp` SDK, not FastMCP; "six dedicated modules" matched nothing in source; no standalone Marshal dossier exists.

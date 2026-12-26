@@ -237,7 +237,7 @@ covers = []
 id = 34
 slug = "epic-the-atlas-s-dependency-graph-and-bot-health-read"
 title = "The atlas's dependency graph and bot health read the conda-forge bot's split repos (fix under spec-pyforge-mason CAP-24)"
-description = "Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in every local `cf_atlas.db`."
+description = "Minted 2026-10-26 from the station Dream's entry of the same date, on a `pr-preflight` failure two worktrees hit that day: `test_atlas_clis_smoke.py::test_whodepends_reverse_json` found no row, because the `dependencies` table was empty in every local `conda_forge_atlas.db`."
 covers = ["MASON-CAP-24"]
 
 [[epic]]

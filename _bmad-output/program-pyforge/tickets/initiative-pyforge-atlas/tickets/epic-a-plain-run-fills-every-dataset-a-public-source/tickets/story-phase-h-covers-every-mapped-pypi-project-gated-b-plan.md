@@ -151,7 +151,7 @@ Type / Effort / Deps: feature / M / Story 34.2 (the Phase C candidates), Story 3
     - **First warm run:** 82 eligible (the 80 misses plus 2 moved serials), 24.6 s. All 80 404s were recorded.
     - **Second warm run:** 0 eligible, 10.6 s, clean.
     - `pypi_current_versions` holds 10,875 rows, and no row's current serial is below its stamp.
-  - **Against legacy `cf_atlas.db`** (`v_actionable_packages`, PEP 503 keys):
+  - **Against legacy `conda_forge_atlas.db`** (`v_actionable_packages`, PEP 503 keys):
     - (a) 10,875 of 10,955 candidates are fetched: 99.3%.
     - (b) Of the 10,873 shared names, 10,827 have equal versions: 99.58%. The rest released since legacy's fetch.
     - (c) Legacy's parselmouth-mapped set is 10,953 distinct names (10,965 rows). One is not among atlas's

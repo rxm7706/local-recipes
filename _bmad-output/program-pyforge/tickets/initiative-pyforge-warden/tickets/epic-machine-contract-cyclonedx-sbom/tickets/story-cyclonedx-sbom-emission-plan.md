@@ -16,7 +16,7 @@ warnings: ['oversized']
 
 ## Intent
 
-**Problem:** pyforge-warden resolves a full dependency inventory but has no machine-readable, standards-conformant artifact for downstream supply-chain tooling — CI/`cf_atlas` can only consume the pass/fail exit code and JSON report, never an SBOM.
+**Problem:** pyforge-warden resolves a full dependency inventory but has no machine-readable, standards-conformant artifact for downstream supply-chain tooling — CI/`conda_forge_atlas` can only consume the pass/fail exit code and JSON report, never an SBOM.
 
 **Approach:** add a new `sbom.py` read-only projection module that renders the already-resolved, frozen `ResolvedInventory` into a schema-valid CycloneDX 1.6 BOM via `cyclonedx-python-lib`, emitted to `--sbom-output <file>` as an independent sibling artifact alongside the existing report — never mutating or re-deriving inventory state.
 

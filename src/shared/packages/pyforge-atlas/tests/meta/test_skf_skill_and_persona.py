@@ -265,7 +265,7 @@ def test_conda_forge_expert_not_replaced():
     )
 
 
-def test_does_not_replace_cf_atlas_legacy():
+def test_does_not_replace_conda_forge_atlas_legacy():
     root = _repo_root()
     assert (root / ".agents" / "skills" / "cf-atlas-legacy").is_dir()
     assert SKILL_NAME != "cf-atlas-legacy"

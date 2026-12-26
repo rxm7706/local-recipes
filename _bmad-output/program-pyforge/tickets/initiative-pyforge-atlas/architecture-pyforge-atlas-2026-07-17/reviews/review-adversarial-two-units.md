@@ -4,7 +4,7 @@
 letter yet still build incompatibly. Every pair found is a hole to close with a new or
 tightened AD.
 
-**Target**: `ARCHITECTURE-SPINE.md` (cf_atlas Kedro/Dagster/DuckDB migration, draft 2026-07-17)
+**Target**: `ARCHITECTURE-SPINE.md` (conda_forge_atlas Kedro/Dagster/DuckDB migration, draft 2026-07-17)
 **Grounding**: spec `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` v5.6 (§ 5.2, § 9, § 10, § 11)
 **Reviewer**: adversarial-two-units lens, Reviewer Gate
 **Date**: 2026-07-17

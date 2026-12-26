@@ -974,8 +974,8 @@ the reason to exist.
    that governs the domain. Every retro would widen the gap.
 2. **The precedent is in this repository and it failed.** `pyforge-atlas` chose B: 80 files /
    14,461 src LOC + 110 files / 14,682 test LOC, 32 stories, PRs #58–#105 all merged. **The legacy
-   `conda_forge_atlas.py` (8,902 LOC) is still the live runtime.** Every `build-cf-atlas` /
-   `atlas-phase` / `query-cf-atlas` task and every atlas MCP tool still shells out to the old path.
+   `conda_forge_atlas.py` (8,902 LOC) is still the live runtime.** Every `build-conda-forge-atlas` /
+   `atlas-phase` / `query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path.
    Nothing routes to `pyforge.atlas`. ~29,000 lines did not displace the original.
    *(The contrast confirms the rule: `pyforge-warden` also built — from nothing, with no legacy
    counterpart — and shipped 31/31, merged. Warden built because there was nothing to wrap.)*

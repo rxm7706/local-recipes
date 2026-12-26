@@ -10,7 +10,7 @@ migration-readiness) are NEVER parity-gated.
 
 Pure data + helpers only — no IO. The credentialed comparator (in ``tests/unit/parity/``)
 consumes this registry: in CREDENTIALED mode it reads ``SELECT * FROM <view>`` from
-the real legacy ``cf_atlas.db`` (which already defines these views) and composes the
+the real legacy ``conda_forge_atlas.db`` (which already defines these views) and composes the
 comparable frame from the named Kedro Parquet datasets. The per-view composition
 detail is finalized at the attended event against the real schema (DW-B4); in-loop
 the registry is exercised with synthetic data (fixture mode).
@@ -25,7 +25,7 @@ from dataclasses import dataclass
 class LegacySurfaceView:
     """One legacy-surface view in the Q1 parity set.
 
-    - ``view``: the legacy ``cf_atlas.db`` view name — the credentialed comparator
+    - ``view``: the legacy ``conda_forge_atlas.db`` view name — the credentialed comparator
       reads ``SELECT * FROM <view>`` directly (the legacy DB already defines it).
     - ``kedro_datasets``: the migrated Parquet output(s) that BACK the view; the
       comparator composes the Kedro-side comparable frame from these.

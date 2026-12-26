@@ -84,7 +84,7 @@ numbered and grouped under their feature (§4); every inferred decision is tagge
 
 Doctor gives the pyforge factory one bedside manner over health signal that already
 exists but is scattered: pyforge-warden's engine-availability self-check, and
-cf_atlas's feedstock-health/staleness/behind-upstream/CVE/cadence/adoption CLIs. A
+conda_forge_atlas's feedstock-health/staleness/behind-upstream/CVE/cadence/adoption CLIs. A
 single CLI (`doctor`) with three verbs replaces "remember to run five different tools
 and reconcile their output by hand" with one habit: `doctor check` before anything
 starts, `doctor monitor` for the weekly pulse, `doctor diagnose --prescribe` when
@@ -147,7 +147,7 @@ per journey rather than full UJ narratives.*
   its status, a human message, and structured evidence. The generalization of a
   `Check`'s result plus `monitor`/`diagnose`'s atlas-sourced signals into one shape.
 - **Source** — the upstream instrument a Finding traces to (warden's `--doctor`,
-  cf_atlas's `feedstock-health`, etc.). Every Finding is tagged with exactly one
+  conda_forge_atlas's `feedstock-health`, etc.). Every Finding is tagged with exactly one
   Source — the SARIF-inspired "multi-run, tool-tagged" discipline from the technical
   research.
 - **Watch axis** — one of the named signal categories `monitor --fleet` can select
@@ -239,7 +239,7 @@ surface, not a ranking/normalization layer over shipped code.
 
 ### 4.2 `doctor monitor` — Continuous fleet pulse
 
-**Description:** Queries cf_atlas's existing health/watch surfaces and normalizes
+**Description:** Queries conda_forge_atlas's existing health/watch surfaces and normalizes
 their output into one envelope tagged by originating Source, selectable by named
 Watch axis. Read-only. Realizes UJ-3.
 
@@ -266,7 +266,7 @@ tagged, schema-validated output document.
 
 #### FR-5: MCP-tool-first data access, CLI fallback ← DOCTOR-CAP-2
 
-`monitor --fleet` queries cf_atlas via its existing MCP tool surface
+`monitor --fleet` queries conda_forge_atlas via its existing MCP tool surface
 (`feedstock_health`, `staleness_report`, `behind_upstream`, `cve_watcher`,
 `release_cadence`, `adoption_stage`) when running in an agent/in-process context, and
 falls back to the equivalent CLI subprocess when run as a standalone terminal command.
@@ -406,7 +406,7 @@ graduation §6.2's `[NOTE FOR PM]` already flagged as worth revisiting.
 #### FR-12: Adoption-tracking watch axis ← DOCTOR-CAP-7
 
 An operator can add `adoption` to `monitor --fleet`'s `--watch` set and get
-cf_atlas's `adoption-stage` and `version-downloads` signals — named as candidate
+conda_forge_atlas's `adoption-stage` and `version-downloads` signals — named as candidate
 sources in Doctor's own original Dream but never wired in — normalized into the same
 Finding shape as the existing staleness/cve/abandonment axes.
 
@@ -464,7 +464,7 @@ survives verification, explicitly not the real dependency-graph resolver §5 exc
 
 - `doctor check --env --engines` (FR-1, FR-2, FR-3) — pre-flight, tri-state, wraps
   warden's self-check, adds credential-hygiene.
-- `doctor monitor --fleet --watch <axes>` (FR-4, FR-5) — fleet pulse over cf_atlas,
+- `doctor monitor --fleet --watch <axes>` (FR-4, FR-5) — fleet pulse over conda_forge_atlas,
   MCP-first with CLI fallback.
 - `doctor diagnose --target … --prescribe` (FR-6, FR-7, FR-8) — partition + rank +
   root-cause naming over existing warden/atlas signal.
@@ -490,7 +490,7 @@ survives verification, explicitly not the real dependency-graph resolver §5 exc
 - Health scoring (FR-10) — composite A–F grade over already-gathered findings.
 - Persistent fleet-health surface (FR-11) — the `[NOTE FOR PM]` graduation from the
   original §6.2, now decomposed for real.
-- Adoption-tracking watch axis (FR-12) — wires cf_atlas's existing `adoption-stage`/
+- Adoption-tracking watch axis (FR-12) — wires conda_forge_atlas's existing `adoption-stage`/
   `version-downloads` sources into `monitor --fleet`.
 - Safe upgrade-path recommendation (FR-13) — single-hop only, bounded per §5.
 

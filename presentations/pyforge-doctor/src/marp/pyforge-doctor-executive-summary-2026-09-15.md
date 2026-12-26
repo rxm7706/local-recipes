@@ -27,7 +27,7 @@ DOCTOR · The Physician · `docs/dreams/pyforge-doctor.md`
 
 ### Sound machinery before the run. A finger on the pulse after the ship.
 
-Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, prescriptions — not bare reports — so every finding arrives with its ordered fix, and the standing verdict on every other station's artifacts. It consolidates instruments the factory already runs across cf_atlas and Warden.
+Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, prescriptions — not bare reports — so every finding arrives with its ordered fix, and the standing verdict on every other station's artifacts. It consolidates instruments the factory already runs across conda_forge_atlas and Warden.
 
 ---
 

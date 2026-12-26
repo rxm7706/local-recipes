@@ -12,7 +12,7 @@ live source, its floor and its owning CAP). `AD-n` without a prefix is an atlas 
 ## Legacy and parity (ATLAS-CAP-64..ATLAS-CAP-68)
 
 - **legacy, `CFA`** — `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py`, the monolith atlas ports; `signals.md`, the paragraph above its phase table.
-- **`cf_atlas.db`** — legacy's SQLite database, the same-day parity oracle each `live-sources.md` row compares against.
+- **`conda_forge_atlas.db`** — legacy's SQLite database, the same-day parity oracle each `live-sources.md` row compares against.
 - **phase letters (B, C, E, E.5, F, G, H, J, K, L, M, N, P, …)** — legacy `CFA`'s phases; `signals.md` maps each to its node, `live-sources.md` names the phase each source feeds.
 - **R1** — the cf-graph source move (`regro/cf-graph-countyfair` now redirects to `conda-forge/conda-forge-bot-data`) that left legacy Phases E, J and M reading 0 rows; the Dream's 2026-10-18 entry, item R1.
 - **floor** — the per-row figure a live source is held to; `live-sources.md`, its **Floor** column and opening paragraph.

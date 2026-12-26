@@ -142,7 +142,7 @@ the guard detector, the re-scope gates, and the endgame/cutover. Atlas owns the 
 brief is authored on and its stories carried by [reading: brief is authored by atlas and its
 stories are carried by] the pyforge-atlas chain, with its Rule-2 retro and equivalence
 sign-off owned by atlas. Rationale (operator, after full briefing): atlas is the tier's
-station of competence — it already rebuilt the cf_atlas orchestrator as the live Kedro/DuckDB
+station of competence — it already rebuilt the conda_forge_atlas orchestrator as the live Kedro/DuckDB
 estate and owns the spec-pyforge-steward STEWRD-CAP-19 query plane this tier's data feeds — so atlas
 ownership forces the legacy-vs-Kedro convergence question into the right hands instead of
 risking a parallel rebuild of the legacy tier. Precedent: spec-pyforge-steward STEWRD-CAP-19's

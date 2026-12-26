@@ -166,7 +166,7 @@ The multi-project layout routes all planning/implementation writes through **git
 ### Scalability and Performance Patterns
 
 - **Throughput model**: sequential stories (`max_parallel = 1`) × ~30 stories × (dev + review + verify cycles) — wave-level wall-clock is dominated by verify time and session budgets, not agent speed. Practical lever: keep gates fast (fixture-diffs in seconds/minutes; full `test-all` at wave boundaries only — the Ralph "scope tests to the changed unit" rule).
-- **Worktree economics (new finding)**: `.pixi/` envs are gitignored → **each fresh worktree needs its own pixi env materialization** before any `pixi run --frozen` verify (multi-GB local-recipes env; solve skipped with `--frozen` but download/link time is real, cache hardlinks help). Mitigations to evaluate in the Wave-0 smoke: shared pixi cache (default behavior — links from cache), `detached-environments` config, or a leaner dedicated `cf-atlas-kedro` env for the pipeline package so loop verifies don't materialize the fat env. The nebi-scaffolded project (Story A1) choosing its own lean env is the clean answer.
+- **Worktree economics (new finding)**: `.pixi/` envs are gitignored → **each fresh worktree needs its own pixi env materialization** before any `pixi run --frozen` verify (multi-GB local-recipes env; solve skipped with `--frozen` but download/link time is real, cache hardlinks help). Mitigations to evaluate in the Wave-0 smoke: shared pixi cache (default behavior — links from cache), `detached-environments` config, or a leaner dedicated `conda-forge-atlas-kedro` env for the pipeline package so loop verifies don't materialize the fat env. The nebi-scaffolded project (Story A1) choosing its own lean env is the clean answer.
 - **Token economics**: 2M cost-weighted tokens/story budget vs the pilot's 25.8M burn on one killed attempt — the budget exists to stop runaway stories, but keystone stories need explicit budget raises, not silent failures.
 
 ### Security Architecture Patterns
@@ -175,7 +175,7 @@ As established in Integration (§ above): fixture-only gates; Phase P never loop
 
 ### Data Architecture Patterns
 
-Three data domains with different loop-visibility: **(1) artifacts** (`_bmad-output` tree) — the loop's own state, tracked (Tier 2) or symlinked (Tier 3, the worktree seam); **(2) test fixtures** — tracked, in-repo, the *only* data gates may touch; **(3) runtime data** (`.claude/data/`: cf_atlas.db, vdb, caches — gitignored, absent from worktrees) — never a gate dependency; stories that need realistic data get *sampled fixtures* generated attended, once, from the operator's runtime data (e.g., a 500-package cf_atlas.db slice for parity-harness development). This three-way split should be stated in the Tier-2 architecture doc.
+Three data domains with different loop-visibility: **(1) artifacts** (`_bmad-output` tree) — the loop's own state, tracked (Tier 2) or symlinked (Tier 3, the worktree seam); **(2) test fixtures** — tracked, in-repo, the *only* data gates may touch; **(3) runtime data** (`.claude/data/`: conda_forge_atlas.db, vdb, caches — gitignored, absent from worktrees) — never a gate dependency; stories that need realistic data get *sampled fixtures* generated attended, once, from the operator's runtime data (e.g., a 500-package conda_forge_atlas.db slice for parity-harness development). This three-way split should be stated in the Tier-2 architecture doc.
 
 ### Deployment and Operations Architecture
 
@@ -257,7 +257,7 @@ Token: 2M/story ceiling with explicit pre-flight raises for B1/B2/F1 (the keysto
 
 ---
 
-# Research Synthesis: Autonomous Agentic SDLC for the cf_atlas Kedro Migration
+# Research Synthesis: Autonomous Agentic SDLC for the conda_forge_atlas Kedro Migration
 
 ## Executive Summary
 

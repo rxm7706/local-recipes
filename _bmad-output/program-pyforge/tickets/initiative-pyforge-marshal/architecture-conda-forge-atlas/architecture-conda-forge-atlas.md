@@ -1,16 +1,16 @@
 ---
 doc_type: architecture
-part_id: cf-atlas
-display_name: cf_atlas data pipeline
+part_id: conda-forge-atlas
+display_name: conda_forge_atlas data pipeline
 project_type_id: data
 date: 2026-09-05
 source_pin: 'conda-forge-expert v8.108.0'
 type: architecture
-title: "Architecture: cf_atlas (Part 2)"
+title: "Architecture: conda_forge_atlas (Part 2)"
 created: '2026-09-05'
 ---
 
-# Architecture: cf_atlas (Part 2)
+# Architecture: conda_forge_atlas (Part 2)
 
 > **Re-verified 2026-07-25** (source_pin → **v8.79.1**; reconciler pass per SYNC-RUNBOOK). **The hand-rolled pipeline did not move** since the last pass — no new phase, no schema bump, no view added. This pass corrects numbers, not design.
 >
@@ -25,7 +25,7 @@ created: '2026-09-05'
 > **Re-verified unchanged:** the 22-entry `PHASES` registry and its order; 21 tables; TTL gating (F/G/H/K) and its `_TTL_GATED` predicates; checkpointing on B/D/N; both air-gap backends; the `current_repodata.json` rationale; SQLite + WAL.
 
 
-`cf_atlas` is the **offline-tolerant package-intelligence layer** for the system. It builds and maintains `cf_atlas.db` (SQLite, schema v29) — an inventory of every conda-forge package with metadata, dependencies, version skew, vulnerability surface, downloads, and staleness signals, plus a separate `pypi_universe` side table holding the PyPI directory (~800k projects) for the admin-persona "what's on PyPI but not on conda-forge" candidate-list query, plus a `pypi_intelligence` enrichment side table (v8.1.0+), `pypi_universe_serial_snapshots` (v8.1.0+), the Phase P/F+ download tables `pypi_downloads_daily` / `package_platform_downloads` / `package_python_downloads` / `package_channel_downloads` (v8.15.0/v8.18.0/v8.19.0), a `cisa_kev` overlay table (v8.5.3+), and `epss_scores` + `cwe_categories` overlay tables (v8.6.0+). The atlas is what makes Part 1's `scan_for_vulnerabilities` / `behind-upstream` / `feedstock-health` / `whodepends` queries fast and offline.
+`conda_forge_atlas` is the **offline-tolerant package-intelligence layer** for the system. It builds and maintains `conda_forge_atlas.db` (SQLite, schema v29) — an inventory of every conda-forge package with metadata, dependencies, version skew, vulnerability surface, downloads, and staleness signals, plus a separate `pypi_universe` side table holding the PyPI directory (~800k projects) for the admin-persona "what's on PyPI but not on conda-forge" candidate-list query, plus a `pypi_intelligence` enrichment side table (v8.1.0+), `pypi_universe_serial_snapshots` (v8.1.0+), the Phase P/F+ download tables `pypi_downloads_daily` / `package_platform_downloads` / `package_python_downloads` / `package_channel_downloads` (v8.15.0/v8.18.0/v8.19.0), a `cisa_kev` overlay table (v8.5.3+), and `epss_scores` + `cwe_categories` overlay tables (v8.6.0+). The atlas is what makes Part 1's `scan_for_vulnerabilities` / `behind-upstream` / `feedstock-health` / `whodepends` queries fast and offline.
 
 Part 2's scripts live inside Part 1's `scripts/` directory by design — the pipeline is the skill's data layer, not a separate codebase. This document focuses on **what** the pipeline does and **why** its structure looks the way it does; Part 1's architecture covers the script-level tier discipline.
 
@@ -42,7 +42,7 @@ Part 2's scripts live inside Part 1's `scripts/` directory by design — the pip
 > **Re-grounded 2026-12-06** (`source_pin` → **conda-forge-expert v8.108.0**; hand pass per [SYNC-RUNBOOK.md](../SYNC-RUNBOOK.md) Step 2, marshal Story 25.8, after the `bmad-drift` `surface-changed` warns skill_version 8.91.8 → 8.108.0 and gotcha_max 120 → 131 against the 2026-10-04 baseline). One change to this document's subject. Since v8.102.0 (mason Story 34.1) the atlas reads the conda-forge bot's graph through `scripts/_cf_graph_source.py`, from the four repos cf-scripts now publishes it as: GitHub redirects `regro/cf-graph-countyfair` to a repo whose archive holds none of the graph directories, the download still succeeded, and Phase J wiped the `dependencies` table and wrote 0 edges. No phase now replaces its data with an empty source (G123). Phase E caches the graph as four files, `cf-graph-<kind>.tar.gz` for `node_attrs`, `pr_info`, `version_pr_info` and `pr_json`; the old `cf-graph-countyfair.tar.gz` is read only when no split cache exists. Phase J also writes `test` edges for the first time: it had read `requirements.test`, where the bot keeps none, so `whodepends --type test` always returned nothing. An atlas built before v8.102.0 holds an empty `dependencies` table until Phases E and J run again. The phase list, its order and schema v29 did not move. The kedro-viz prototype mirror and its pixi tasks retired (v8.107.1); the real atlas DAG's export is unchanged. Live factory row (2026-12-06, `python -m pyforge.doctor.sources bmad-drift --groundtruth`): schema **v29** · MCP tools **46** · atlas phases **22** · gotchas **G1–G131** · CFE **v8.108.0** · **36** environments across **44** features; schema, MCP tools, atlas phases and the environment count are unchanged. Gotchas added since G120: G121 (conda-recipe-manager's v0→v1 conversion leaks a `SentinelType` repr as a mapping key and exits 100), G122 (two dependencies pin disjoint versions of a shared package while upstream's fix is unreleased), G123 (a redirected GitHub repo serves another repo's archive, and a full-snapshot writer never replaces its table with nothing), G124 (a run table is a claim; the recipe's own `cfe-local-build-*` record is the fact), G125 (a `setup.py` that adds the host's `/usr/include`), G126 (a stale mirror's unpinned run deps rot on their own), G127 (a `python` range capped below 3.11 is an empty spec at the 3.11 floor), G128 (keep a Windows-only recipe off a Linux `--rebuild` manifest), G129 (a build inside this repo lets `git describe` see this repo's tags), G130 (the identity snapshot lost patches and dependencies, and a green record does not prove a recipe whole) and G131 (a repackaged prebuilt binary: the copy shell by build host, the measured glibc floor, a private channel locked through a mirror). The environment roster changed inside the same count: `cfe` joined and the `conda-smithy` environment left. Since v8.107.0 (steward Epic 159) recipe work runs in `cfe`, which the CHANGELOG measures at about 2 GB, and no longer in the 9.3 GB `local-recipes` environment: the form is `pixi run -e cfe <task>` (111 tasks), `local-recipes` exposes no task, the recipe lint reaches conda-smithy through `pixi exec` at one pin, and the conda-forge pinning file is read from the running prefix. `pyforge-guild` (116 tasks) carries the detectors and this project's drift check; `default` composes the same features without `openfeature-file-eval`, so since 2026-10-09 it is not an exact alias. Eight features joined since the baseline: `cfe`, `cfe-tasks`, `host-tools`, `interpreter`, `node`, `openfeature-file-eval`, `playwright-full-chromium` and `spec-kit`. Thirty-one of the 36 environments share the `estate` solve group and two share `platform`; `grayskull`, `local-recipes` and `dbgpt-sidecar` solve alone, and at the baseline no environment declared a solve group (steward Stories 159.2 to 159.6). Body figures and commands below that predate this pass (the `conda-smithy` environment, `local-recipes` as the default or the recipe environment, 20 / 26 / 28 envs, 17 or 36 features, G1–G107 / G1–G110 / G1–G113 / G1–G120, 66 canonical scripts, 60 wrappers, SKILL.md at 3,887 or 4,516 lines) are historical; read them against the live numbers here. In this document's body these statements also predate the window's changes and stay as written: `src/prototype/` or its `kedro-viz-proto` tasks described as present (removed 2026-12-03); the cf-graph cache named `cf-graph-countyfair.tar.gz` (four `cf-graph-<kind>.tar.gz` files since v8.102.0; the old name is a fallback). These documents were last pinned at v8.91.5, so the window read is v8.91.6 through v8.108.0 of `.claude/skills/conda-forge-expert/CHANGELOG.md`.
 
 Operationalized:
-- One SQLite file (`cf_atlas.db`) is the answer to every question.
+- One SQLite file (`conda_forge_atlas.db`) is the answer to every question.
 - 22 executable pipeline phases run in dependency order; each is independently re-runnable via `atlas-phase <ID>`.
 - TTL-gated columns mean stale-row re-fetch is cheap; full rebuild is expensive but rare.
 - Two air-gap backends (S3 parquet for Phase F, cf-graph offline for Phase H) close the last hard external-host dependencies.
@@ -53,8 +53,8 @@ Operationalized:
 
 | Field | Value |
 |---|---|
-| Primary artifact | `.claude/data/conda-forge-expert/cf_atlas.db` (SQLite, WAL mode via `PRAGMA journal_mode = WAL` at `conda_forge_atlas.py:765`) — **absent in this checkout** |
-| Path resolution | `_get_data_dir()` (`:142`) → `DATA_DIR` (`:147`), `DB_PATH` (`:148`), `META_PATH` = `cf_atlas_meta.json` (`:149`), `EXPORT_PATH` = `cf_atlas_export.json` (`:150`); connection via `open_db()` (`:761`) |
+| Primary artifact | `.claude/data/conda-forge-expert/conda_forge_atlas.db` (SQLite, WAL mode via `PRAGMA journal_mode = WAL` at `conda_forge_atlas.py:765`) — **absent in this checkout** |
+| Path resolution | `_get_data_dir()` (`:142`) → `DATA_DIR` (`:147`), `DB_PATH` (`:148`), `META_PATH` = `conda_forge_atlas_meta.json` (`:149`), `EXPORT_PATH` = `conda_forge_atlas_export.json` (`:150`); connection via `open_db()` (`:761`) |
 | Schema version | **29** (additive migrations only; idempotent on every open) |
 | Schema constant | `SCHEMA_VERSION = 29` — **sole declaration** at `conda_forge_atlas.py:139`; consumed at `:1212`, `:8655`, `:8776`; re-exported through `atlas_phase.py:99` |
 | Tables | **21** (packages + 20 supporting/side) — incl. `pypi_universe`, `pypi_intelligence`, `pypi_universe_serial_snapshots`, `pypi_downloads_daily`, `package_platform_downloads`, `package_python_downloads`, `package_channel_downloads`, `cisa_kev`, `epss_scores`, `cwe_categories` (v7.9.0/v8.1.0/v8.15.0/v8.18.0/v8.19.0/v8.5.3/v8.6.0) |
@@ -106,7 +106,7 @@ Operationalized:
                         └────────┴───────┴──────┼──────┴──────┴──────┴──────┘
                                                 ▼
                                      ┌──────────────────────┐
-                                     │  cf_atlas.db (v29)   │
+                                     │  conda_forge_atlas.db (v29)   │
                                      │   packages           │
                                      │   + 20 supporting/   │
                                      │     side tables      │
@@ -116,7 +116,7 @@ Operationalized:
                   ┌──────────────────────────────┼───────────────────────────────────┐
                   ▼                              ▼                                   ▼
             25 read-side CLIs            Part 3 (MCP)                       Part 1 (skill)
-            (detail-cf-atlas,            46 tools total, of                recipe-lifecycle
+            (detail-conda-forge-atlas,            46 tools total, of                recipe-lifecycle
              staleness-report,           which 21 are atlas                consumes atlas
              behind-upstream,            reads (+2 project-                for validation +
              feedstock-health, etc.)     scanning) — NOT 1:1               intelligence
@@ -198,7 +198,7 @@ Consult before adding a phase or touching HTTP fanout / batch writes / cache IO 
 
 ---
 
-## Schema (cf_atlas.db, version 29)
+## Schema (conda_forge_atlas.db, version 29)
 
 **21 tables + 5 views**, all declared in the `SCHEMA_DDL` constant (verified 2026-07-25 by counting `CREATE TABLE IF NOT EXISTS` / `CREATE VIEW IF NOT EXISTS` in `conda_forge_atlas.py`; one further `CREATE TABLE IF NOT EXISTS pypi_universe` at `:990` is inside the v19→v20 migration string, not a 22nd table). The `packages` table is primary (conda-actionable working set); the rest are supporting. `pypi_universe` (added v7.9.0) is the **directory** of every PyPI project — separated from `packages` so the working set stays conda-actionable and the universe upsert can TTL on its own cadence (default 7 d via `PHASE_D_UNIVERSE_TTL_DAYS`).
 
@@ -223,7 +223,7 @@ Consult before adding a phase or touching HTTP fanout / batch writes / cache IO 
 **v8.6.0 additions (migration ladder v23 → v24 → v25, a round-trip cleanup):**
 
 - New `epss_scores` side table (5 columns: cve_id PK + epss_score REAL + epss_percentile REAL + snapshot_date TEXT + fetched_at INTEGER). Populated by `epss_fetcher.py` from FIRST.org's daily EPSS CSV at `https://epss.empiricalsecurity.com/epss_scores-current.csv.gz` (Cyentia rebranded to Empirical Security — the original v8.6.0 spec URL `epss.cyentia.com` was stale; corrected pre-Wave-A by verify-don't-assume verification). `percentile` normalized from FIRST's 0.0-1.0 to stored 0.0-100.0 at upsert to match CISA's published convention. Live verification 2026-05-24: 334,683 EPSS rows ingested in 5.1 s; 4,378 high-EPSS (≥0.7) actively-exploited CVEs (Citrix CVE-2023-23752, HTTP/2 Rapid Reset CVE-2023-44487, Jenkins CVE-2024-23897, Drupal CVE-2018-7600).
-- New `cwe_categories` side table (4 columns: cwe_id PK [`CWE-NNN` form] + name TEXT + category TEXT + fetched_at INTEGER). Populated by `cwe_catalog_fetcher.py` from MITRE's Research Concepts view at `https://cwe.mitre.org/data/csv/1000.csv.zip` (the original v8.6.0 spec said `2000.csv.zip` Architectural Concepts; corrected pre-Wave-B by verify-don't-assume verification). Joined with the committed `data/cwe_categories_seed.json` 67-entry mapping that assigns one of 7 cf_atlas categories (RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection); unmapped CWEs default to 'Other'. BOM-tolerant via `utf-8-sig` decode (Wave B review-finding); CWE-ID double-prefix guard handles future format drift defensively. Live verification 2026-05-24: 944 CWEs ingested in 1.03 s; 67 seeded + 877 → 'Other'.
+- New `cwe_categories` side table (4 columns: cwe_id PK [`CWE-NNN` form] + name TEXT + category TEXT + fetched_at INTEGER). Populated by `cwe_catalog_fetcher.py` from MITRE's Research Concepts view at `https://cwe.mitre.org/data/csv/1000.csv.zip` (the original v8.6.0 spec said `2000.csv.zip` Architectural Concepts; corrected pre-Wave-B by verify-don't-assume verification). Joined with the committed `data/cwe_categories_seed.json` 67-entry mapping that assigns one of 7 conda_forge_atlas categories (RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection); unmapped CWEs default to 'Other'. BOM-tolerant via `utf-8-sig` decode (Wave B review-finding); CWE-ID double-prefix guard handles future format drift defensively. Live verification 2026-05-24: 944 CWEs ingested in 1.03 s; 67 seeded + 877 → 'Other'.
 - 4 new `packages` columns surviving v25 cleanup: `vuln_max_epss_score REAL`, `vuln_max_epss_percentile REAL`, `vuln_cwe_top TEXT`, `vuln_cwe_categories_json TEXT`. Written by Phase G + Phase G' overlay loops; propagated by `_phase_g_sync_current_rollup` (extended from v8.5.3's DW12 tail step) with **COALESCE-to-existing** semantics on the new EPSS/CWE columns — a review-finding fix that prevents Phase G' clobbering Phase G's direct writes to NULL whenever Phase G' runs with a stale `epss_map`.
 - 3 new `package_version_vulns` columns surviving v25 cleanup: `vuln_max_epss_score REAL`, `vuln_max_epss_percentile REAL`, `vuln_cwe_top TEXT`. (Wave A also provisioned `vuln_total_active`; dropped in v25.)
 - New `_load_epss_scores(conn) -> dict[str, tuple[float, float]]` + `_load_cwe_categories(conn) -> dict[str, str]` helpers symmetric to v8.5.3's `_load_kev_cves(conn) -> set[str]`. All three graceful-degrade to empty mapping on missing or empty table.
@@ -480,7 +480,7 @@ Two modes via `PHASE_H_SOURCE` env var (default `pypi-json`):
 All have a Tier 2 wrapper in `.agents/scripts/conda-forge-expert/` and a pixi task in `pixi.toml` (106 tasks under `[feature.local-recipes.tasks.*]`). All are offline-safe (read-only against the DB except `bootstrap-data` and `atlas-phase`).
 
 > **⚠ CONFLICTING LIVE NUMBERS — reported, not resolved.** There is no single authority for "how many read CLIs does the atlas have."
-> - **SKILL.md § *Daily-use CLIs (all offline; all support `--json`)*** enumerates **25**: `detail-cf-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`, `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`, `platform-breakdown`, `pyver-breakdown`, `channel-split`, `scan-project`, `export-purls`, `mapping-gap`, `universe-sbom`, `inventory-match`, `add-handoff`, `library-futures`, `recommend-2027`, `lts-registry-gap`, `cwe-seed-gap`, `spdx-schema-gap`, `license-map-gap`.
+> - **SKILL.md § *Daily-use CLIs (all offline; all support `--json`)*** enumerates **25**: `detail-conda-forge-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`, `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`, `platform-breakdown`, `pyver-breakdown`, `channel-split`, `scan-project`, `export-purls`, `mapping-gap`, `universe-sbom`, `inventory-match`, `add-handoff`, `library-futures`, `recommend-2027`, `lts-registry-gap`, `cwe-seed-gap`, `spdx-schema-gap`, `license-map-gap`.
 > - **`src/shared/packages/pyforge-atlas/src/pyforge/atlas/semantic/__init__.py:4`** states "the metric / business logic of the **28 read CLIs**" and calls the full 28-CLI metric surface its D2 completion target.
 >
 > The 3-CLI delta is a boundary judgment, not necessarily an error on either side — candidates for the extra three are `query-atlas` / `package-health` (MCP-tool composites without their own standalone entry point) and `health-check` (system-level, not package-level). **This doc uses 25** because SKILL.md is the operating contract, and flags the reimplementation's 28 rather than silently overriding it. Reconciling the two — or declaring one authoritative — is an open item.
@@ -489,7 +489,7 @@ All have a Tier 2 wrapper in `.agents/scripts/conda-forge-expert/` and a pixi ta
 
 | CLI | Pixi task | Purpose |
 |---|---|---|
-| `bootstrap-data` | `pixi run -e local-recipes bootstrap-data` | Full data refresh: mapping cache + CVE DB + vdb + cf_atlas (B-N) + optional Phase N. `--fresh` for hard reset; `--status` for state; `--resume`; `--no-vdb` / `--no-cf-atlas` to skip heavy steps. Per-step timeouts via `BOOTSTRAP_<STEP>_TIMEOUT` env vars. |
+| `bootstrap-data` | `pixi run -e local-recipes bootstrap-data` | Full data refresh: mapping cache + CVE DB + vdb + conda_forge_atlas (B-N) + optional Phase N. `--fresh` for hard reset; `--status` for state; `--resume`; `--no-vdb` / `--no-conda-forge-atlas` to skip heavy steps. Per-step timeouts via `BOOTSTRAP_<STEP>_TIMEOUT` env vars. |
 | `atlas-phase` | `pixi run -e local-recipes atlas-phase <ID>` | Single-phase invocation against the existing DB. `--reset-ttl` for TTL-gated phases (F, G, H, K). `--list` enumerates phases. **Avoids the 30-45 min full rebuild.** |
 
 ### Atlas-intelligence query CLIs
@@ -507,7 +507,7 @@ All have a Tier 2 wrapper in `.agents/scripts/conda-forge-expert/` and a pixi ta
 | `find-alternative` | `packages` (Phase B + Phase D + Phase E) | "What conda-forge packages are similar to X?" |
 | `adoption-stage` | `packages` (Phase B + Phase F) | "Is package X mature / popular / abandoned?" |
 | `cve-watcher` | `package_version_vulns` (Phase G') + vdb/ | "What new CVEs landed in packages I maintain?" |
-| `detail-cf-atlas` | `packages` (all phases) | "Show me everything about package X" |
+| `detail-conda-forge-atlas` | `packages` (all phases) | "Show me everything about package X" |
 | `query-atlas` | `packages` (all phases) | Generic SQL-ish query interface |
 | `package-health` | `packages` + `feedstock-health` join | "Holistic health score for package X" |
 | `scan-project` | `packages` + `inventory_cache/` | "Scan this manifest / SBOM / container for conda-forge intelligence" |
@@ -546,7 +546,7 @@ All four seed-gap suggesters are **read-only by design**: they propose, git revi
 - **7 CLIs have no MCP tool at all** — `mapping-gap`, `add-handoff`, `library-futures`, and the four seed-gap suggesters (`lts-registry-gap`, `cwe-seed-gap`, `spdx-schema-gap`, `license-map-gap`). They are CLI/pixi-only.
 - **MCP-only tools (no public CLI)**: `update_cve_database`, `update_mapping_cache`, `lookup_feedstock`, `get_feedstock_context`, `enrich_from_feedstock`, `check_dependencies`, `check_github_version`, `get_conda_name`.
 
-The MCP server is the wire format; the canonical implementation is Part 1's `scripts/`. It does not talk to `cf_atlas.db` itself — it shells out. Full surface split: Part 3.
+The MCP server is the wire format; the canonical implementation is Part 1's `scripts/`. It does not talk to `conda_forge_atlas.db` itself — it shells out. Full surface split: Part 3.
 
 ---
 
@@ -591,7 +591,7 @@ What runs:
 
 `--fresh` invokes a hard reset on `.claude/data/conda-forge-expert/` with a 5-second confirmation countdown (skip with `--yes`). `--reset-cache` also wipes `cache/parquet/` (immutable historical data; ~30 min to refetch).
 
-Default cf_atlas step timeout: 7,200s (2h) — sized for cold `--fresh` worst-case. Override with `BOOTSTRAP_CF_ATLAS_TIMEOUT` env var.
+Default conda_forge_atlas step timeout: 7,200s (2h) — sized for cold `--fresh` worst-case. Override with `BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT` env var.
 
 ### Single-phase (`atlas-phase <ID>`)
 
@@ -620,7 +620,7 @@ Useful before deciding whether to run `--fresh` (rare) vs `atlas-phase X` (commo
 
 ## Why `current_repodata.json` (Phase B's deliberate non-py-rattler choice)
 
-Phase B enumerates packages by fetching `<channel>/<subdir>/current_repodata.json` directly rather than using py-rattler's sharded repodata protocol. Rationale (from `project_cf_atlas_rattler_502.md` auto-memory):
+Phase B enumerates packages by fetching `<channel>/<subdir>/current_repodata.json` directly rather than using py-rattler's sharded repodata protocol. Rationale (from `project_conda_forge_atlas_rattler_502.md` auto-memory):
 
 - py-rattler's sharded protocol issued 502 errors against `conda.anaconda.org` during a 2026-Q1 run (~15% of shards 502'd).
 - `current_repodata.json` is one HTTP request per subdir (5 subdirs × ~30MB each) — fast, predictable, JFrog-proxyable, and has zero shard-fanout failure modes.
@@ -692,7 +692,7 @@ Cron schedules + sample crontab entries: `guides/atlas-operations.md`.
 
 See `integration-architecture.md` for full cross-part contracts. Summary:
 
-- **← Part 1 (skill)**: cf_atlas is implemented inside Part 1's `scripts/`. The `conda-forge-expert` skill exposes the atlas as MCP tools and CLIs.
+- **← Part 1 (skill)**: conda_forge_atlas is implemented inside Part 1's `scripts/`. The `conda-forge-expert` skill exposes the atlas as MCP tools and CLIs.
 - **→ Part 3 (MCP server)**: **21 of the 46** tools in `conda_forge_server.py` are atlas-intelligence reads (plus 2 project-scanning tools that also read the DB). Seven read CLIs have **no** MCP counterpart — see § MCP Exposure.
 - **⟂ pyforge-atlas (parallel)**: the Kedro/Dagster reimplementation ships its own separate 11-tool FastMCP server and does not consume Part 3.
 - **→ vuln-db env**: Phase G + G' require `pixi run -e vuln-db ...` because they import AppThreat vdb's Python library.
@@ -702,7 +702,7 @@ See `integration-architecture.md` for full cross-part contracts. Summary:
 
 ## Rebuild checklist for Part 2
 
-1. **Prerequisites**: Part 1 must exist (cf_atlas lives inside Part 1's `scripts/`).
+1. **Prerequisites**: Part 1 must exist (conda_forge_atlas lives inside Part 1's `scripts/`).
 2. **Schema bootstrap**: implement `init_schema()` with all 21 tables + **5** views + indexes. Start at SCHEMA_VERSION=1; add migrations additively as the build progresses (current head: **v29**).
 3. **Phase B first** (every other phase depends on Phase B's `packages` rows). Use `current_repodata.json` direct fetch via `_http.py`, NOT py-rattler.
 4. **Phase D second** (PyPI enumeration; Phase C/C.5 link Phase B and Phase D).

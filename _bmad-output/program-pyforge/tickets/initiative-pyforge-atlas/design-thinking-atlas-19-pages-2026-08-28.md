@@ -10,7 +10,7 @@
 
 ## 🎯 Design Challenge
 
-pyforge-atlas's Vizro dashboard ships 9 live-confirmed pages (`behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`, `factory-status`, `estate-cache`) against a 28-page target ported from 28 legacy atlas CLIs. 21 CLI read-questions remain unaddressed by any shipped page. This session designs all of them, consolidated to exactly 19 pages (one merge: `platform-breakdown` + `pyver-breakdown` + `channel-split` → one `distribution-breakdown` page), so no CLI question is dropped and Story 20.5 can port against a frozen shape.
+pyforge-atlas's Vizro dashboard ships 9 live-confirmed pages (`behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-conda-forge-atlas`, `staleness-report`, `factory-status`, `estate-cache`) against a 28-page target ported from 28 legacy atlas CLIs. 21 CLI read-questions remain unaddressed by any shipped page. This session designs all of them, consolidated to exactly 19 pages (one merge: `platform-breakdown` + `pyver-breakdown` + `channel-split` → one `distribution-breakdown` page), so no CLI question is dropped and Story 20.5 can port against a frozen shape.
 
 ---
 
@@ -32,7 +32,7 @@ Six user types actually touch this 19-page surface, reused from `reference/atlas
 - **Report-artifact pages are not one shape — they're two.** `inventory-match`/`add-handoff`/`library-futures` (the FR-9 exceptions) NEVER trigger a new run from the dashboard — they only ever show the last cached result. `scan-project`/`env-inspect` are the opposite: the dashboard IS how the user triggers a brand-new per-invocation scan. Treating both pairs as the same "report-artifact" `kind` was Carson's own divergent-pass draft error, caught in DEFINE below — see § kind taxonomy.
 - **"No data" reads as "broken" unless a page explains WHY.** Every persona flagged variants of this: a stale scan with no visible age, a fresh checkout with nothing to show, a genuinely-good "zero results" outcome (no new CVEs, no mapping gaps) all look identical to a generic empty grid unless the page states its own reason.
 - **Non-authoritative data needs one consistent visual language, not four different ones.** The seed-gap suggesters, `mapping-gap`, and `library-futures`' operator overrides all produce "likely/hint/report" tier values that a downstream reader could mistake for verified fact if the UI doesn't mark them.
-- **Real incident-response chains cross page boundaries.** The already-documented triage→detail→remediation chain (`cve-watcher`→`detail-cf-atlas`→`find-alternative`) misses a second real chain: a security lead deciding whether a CVE-flagged package is even worth keeping wants to jump straight from `cve-watcher` to `library-futures`, not through `detail-cf-atlas` first.
+- **Real incident-response chains cross page boundaries.** The already-documented triage→detail→remediation chain (`cve-watcher`→`detail-conda-forge-atlas`→`find-alternative`) misses a second real chain: a security lead deciding whether a CVE-flagged package is even worth keeping wants to jump straight from `cve-watcher` to `library-futures`, not through `detail-conda-forge-atlas` first.
 - **Discoverability, not just correctness, is a design requirement.** The `distribution-breakdown` merge is efficient but risks burying `pyver-breakdown`'s distinct `--policy-check` mode inside a page that otherwise looks like plain reporting.
 
 ### Empathy Map Summary

@@ -5628,7 +5628,7 @@ _PATH_TOKEN_RE = re.compile(r"`([\w][\w./-]*(?:\.[A-Za-z0-9]+|/[\w.-]+))(?::\d+)
 #: makes a "not skipped" verdict mean "this code moved" instead of "this
 #: token was never a path".
 #:
-#: `db` and `jsonl` name real artifacts here (`cf_atlas.db`,
+#: `db` and `jsonl` name real artifacts here (`conda_forge_atlas.db`,
 #: `journal.jsonl`) that are gitignored runtime state rather than tracked
 #: files, so the meta-test cannot see them; they are listed deliberately.
 #: `csv`, `j2`, `mjs`, `patch` and `tpl` were added BY that meta-test on its

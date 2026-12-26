@@ -36,7 +36,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 **Then** schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 **And** the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 **And** retries + phase state are observable in the Dagster UI
-**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 **And** a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 **And** Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 
@@ -54,7 +54,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 - [x] schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 - [x] the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 - [x] retries + phase state are observable in the Dagster UI
-- [x] timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+- [x] timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 - [x] a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 - [x] Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 
@@ -90,7 +90,7 @@ execution path.
 
 **Per-op timeouts retire a real failure class.** Every op carries its own
 `dagster/max_runtime` budget from `NODE_TIMEOUTS`. The legacy orchestrator had a single
-`1800s` `cf_atlas_core` timeout that could silently drop a phase and still score the run
+`1800s` `conda_forge_atlas_core` timeout that could silently drop a phase and still score the run
 green. Making the budget per-op means an overrunning node can no longer abort its
 siblings — the coarse-cap silent-drop class is retired *structurally*, not by raising the
 cap.
@@ -176,7 +176,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - with precedence run-config > env > profile default.
   - - Per-op timeouts: each op carries its OWN dagster/max_runtime tag (no single
   - job/run-level timeout) — the structural retirement of the legacy 1800s
-  - cf_atlas_core monolith. Operative F/K/N-vs-Phase-R isolation is delivered by
+  - conda_forge_atlas_core monolith. Operative F/K/N-vs-Phase-R isolation is delivered by
   - job separation (R rides only weekly bootstrap; F/K/N are own scheduled jobs).
   - - Phase P admin-config-only, reachable ONLY via the unscheduled
   - phase_p_pypi_downloads job (AC-6).
@@ -259,7 +259,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 **Then** schedules exist as Dagster Schedules encoding the `guides/atlas-operations.md` cadence table (bootstrap weekly; F/H/K/L/E.5 + G-after-vdb daily; E/J/M every 6 h; N hourly per maintainer; refresh assets weekly)
 **And** the three bootstrap profiles (maintainer / admin / consumer) exist as named Dagster job configurations with the guide's override precedence (explicit run-config/env beats profile defaults)
 **And** retries + phase state are observable in the Dagster UI
-**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `cf_atlas_core` defect is demonstrably retired
+**And** timeouts are per-node: a cold-run Phase R overrun can no longer abort Phase F/K/N — the legacy 1800 s `conda_forge_atlas_core` defect is demonstrably retired
 **And** a `dagster-dryrun` verify task exists (definitions load, schedules enumerate — no live execution); the schedule bring-up itself is an attended event (Q2)
 **And** Phase P stays `PHASE_P_ENABLED=1`, admin-config-only, never a default schedule.
 

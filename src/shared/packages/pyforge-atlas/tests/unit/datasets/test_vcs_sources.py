@@ -1,7 +1,7 @@
 """VcsHostSeedDataset / RegistryUpstreamDataset tests (Story 21.2).
 
 Proves the I/O matrix for the GitLab/Codeberg + 8-registry live-fetch sources that
-replaced the ``cf_atlas.db`` seed: request-path construction (percent-encoding,
+replaced the ``conda_forge_atlas.db`` seed: request-path construction (percent-encoding,
 unknown-host/registry guards, blank-identifier guards), the per-registry extractor
 shapes (``_REGISTRY_SPECS``, including the luarocks sorted-version-keys fix), the
 rate-limit scheduler wired into ``fetch_one``, and the AD-13 last-good + staleness

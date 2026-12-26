@@ -574,7 +574,7 @@ sections:
   measured: '2026-11-26'
   blocks:
   - type: quote
-    md: '"Kedro/Dagster/DuckDB data-pipeline migration of the cf_atlas orchestrator (pyforge.atlas namespace package
+    md: '"Kedro/Dagster/DuckDB data-pipeline migration of the conda_forge_atlas orchestrator (pyforge.atlas namespace package
       beside pyforge.warden)." — the package''s own `pyproject.toml`'
   - type: stats
     stats:
@@ -686,7 +686,7 @@ sections:
     tone: amber
     label: Worth knowing before you rely on it
     body:
-    - 'The `cf_atlas` SQLite orchestrator, which Atlas is the rewrite of, is in the repository with its pixi tasks.
+    - 'The `conda_forge_atlas` SQLite orchestrator, which Atlas is the rewrite of, is in the repository with its pixi tasks.
       Atlas''s own code reads none of it. Retiring it is gated: `may_retire_legacy` answers no until a signed comparison,
       run with real credentials, shows the legacy views and Atlas''s agree; none is recorded.'
     - 'Several subsystems are built to run offline and are not wired to a live service: the agent-to-agent channel
@@ -707,7 +707,7 @@ sections:
   measured: '2026-11-26'
   blocks:
   - type: quote
-    md: '"Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + cf_atlas
+    md: '"Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + conda_forge_atlas
       signals into one schema-validated DoctorReport." — the package''s own `pyproject.toml`'
   - type: stats
     stats:

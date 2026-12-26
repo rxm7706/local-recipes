@@ -102,7 +102,7 @@ Type / Effort / Deps: fix / M / none.
     open bot PRs, 17,210 in all; 615 have version-update errors; 2 are flagged `bad`.
   - The same counts on the 07:22 tarballs, re-derived by the review: 17,209 open (18,164 open across all feedstocks, 955
     of them on archived ones; 18,165 of `pr_info`'s 18,166 references resolve; 49 `pr_json` records are referenced by
-    none), and 4 `bad` (`proj4`, `py-graphviz`, `rpaths`, `usagestats`; legacy's `cf_atlas.db` also has 4). The bot
+    none), and 4 `bad` (`proj4`, `py-graphviz`, `rpaths`, `usagestats`; legacy's `conda_forge_atlas.db` also has 4). The bot
     cleared `rpaths` and `usagestats` between the two fetches.
   - `vcs_maintainers` 0 → 8,516 and `vcs_package_maintainers` 0 → 60,264. Legacy's tables hold 8,303 and 62,411, last
     written before the split stopped its Phase E.

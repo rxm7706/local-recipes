@@ -962,7 +962,7 @@ Station Dream status is `specified` (Spec `spec-pyforge-mason` is `ready`). Maso
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold cut 8 of the Spec's intent and success bullets at their first line, and none of the 16 NFR lines cites a capability. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12). **For mason:** the text is restored by script from `e062c19c9d^` with every id stable; the NFR backfill is minted `backlog` as Story 33.2 (ruling (c)) so the detector baseline has an owner for every mason row it carries. Epic 33 / Story 33.1, built in the one-PR effort with the other seven stations; no mason CAP minted, no requirement changes.
 - **2026-10-26 — Fixed: the atlas's dependency graph and bot health read the conda-forge bot's split repos again.**
   A local `pr-preflight` failed `test_atlas_clis_smoke.py::test_whodepends_reverse_json`, and the same test failed in a
-  second worktree the same day: `whodepends python --reverse` returned no rows. Every local `cf_atlas.db` had 0 rows in
+  second worktree the same day: `whodepends python --reverse` returned no rows. Every local `conda_forge_atlas.db` had 0 rows in
   `dependencies`, although the build metadata listed every phase as run. The cause is upstream. GitHub now
   301-redirects `regro/cf-graph-countyfair`, the repo the atlas downloads, to `conda-forge/conda-forge-bot-data`, and
   that archive holds none of the bot's graph. cf-scripts publishes the graph as four repos:
@@ -1021,8 +1021,8 @@ rejected the first time.
 **The precedent this Dream has to answer to, explicitly:** `pyforge-atlas` took the "extract
 and re-implement" path once already, in this exact repo. 80 files / 14,461 src LOC + 110 files
 / 14,682 test LOC, 32 stories, PRs #58–#105 all merged — and the legacy `conda_forge_atlas.py`
-(8,902 LOC) is *still the live runtime*. Every `build-cf-atlas` / `atlas-phase` /
-`query-cf-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes
+(8,902 LOC) is *still the live runtime*. Every `build-conda-forge-atlas` / `atlas-phase` /
+`query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path. Nothing routes
 to `pyforge.atlas`. ~29,000 lines did not displace the original, because the rebuild had no
 migration step — Mason's own D-1 rationale names this as reason #2 of three independent,
 each-sufficient reasons not to rebuild CFE the same way.

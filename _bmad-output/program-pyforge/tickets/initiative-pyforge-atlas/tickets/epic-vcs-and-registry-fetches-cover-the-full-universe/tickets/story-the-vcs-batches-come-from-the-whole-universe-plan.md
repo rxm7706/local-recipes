@@ -93,7 +93,7 @@ Type / Effort / Deps: feature / M / Story 34.3 (node_attrs), Story 34.7 (the abo
 
 - Unit, from the repo root: `src/shared/packages/pyforge-atlas/tests/unit/pipelines/vcs_health/test_universe_batches.py`.
 - **Live, recorded 2026-10-18:** `batches_from_universe` over a 2026-10-18 data root (34,666 enumerated packages, the
-  cf-graph frame of that day with Story 34.7's about URLs), against legacy `cf_atlas.db` (`v_actionable_packages`,
+  cf-graph frame of that day with Story 34.7's about URLs), against legacy `conda_forge_atlas.db` (`v_actionable_packages`,
   33,841 packages):
   - *Recomputed 2026-10-19 with archived feedstocks left out (review round 1); the first figures, with them, were
     26,983 GitHub upstreams and 29,395 feedstocks. These figures predate round 2's archived-anchor filter; legacy

@@ -14,7 +14,7 @@ source_pin: 'conda-forge-expert v8.108.0'
 >
 > **What moved** — all of it *around* the packaging factory, none of it *inside* it: the repo grew a **fifth part** (`pyforge-packages` — five shipping distributions under `src/shared/packages/`); **20 pixi envs** in two families (+3 product envs: `pyforge-doctor`, `pyforge-herald`, `pyforge-scribe`; +`pyforge-container`, steward Story 7.1's whole-Guild image env); BMAD went **6.6.0 → 6.10.0** with **93 skill dirs / 89 real skills** across **14 projects** carrying **22 Specs** + **63 tracked story specs**; the **PyForge identity system** landed and is now binding on prose; **26 Dreams**, **14 deck folders**; and a new governance layer (`spec_surface_check.py`, `bmad-loop-worktree`, the HARD parallel-agent rule).
 >
-> **Re-verified unchanged against live code:** cf_atlas **schema v29**, **46 MCP tools**, **22 executable atlas phases**, gotchas **G1–G107**, the autonomous lifecycle loop.
+> **Re-verified unchanged against live code:** conda_forge_atlas **schema v29**, **46 MCP tools**, **22 executable atlas phases**, gotchas **G1–G107**, the autonomous lifecycle loop.
 >
 > **This pass corrected 10 dead documentation links, a cancelled pipeline phase presented as in-flight, and a fabricated MCP registration mechanism.** See § *Drift Status*.
 
@@ -44,7 +44,7 @@ source_pin: 'conda-forge-expert v8.108.0'
 | Part | Display name | Type | Architecture doc |
 |---|---|---|---|
 | 1 | **conda-forge-expert** skill | library | [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) |
-| 2 | **cf_atlas** data pipeline | data | [architecture-cf-atlas.md](./architecture-cf-atlas/architecture-cf-atlas.md) |
+| 2 | **conda_forge_atlas** data pipeline | data | [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) |
 | 3 | **FastMCP server** | backend | [architecture-mcp-server.md](./architecture-mcp-server/architecture-mcp-server.md) |
 | 4 | **BMAD infrastructure** | infra | [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) |
 | 5 | **`pyforge-packages`** (five workspace dists) | library | *no dedicated doc yet* — see [architecture.md](./architecture-pyforge-marshal/architecture-pyforge-marshal.md) § 3 and [source-tree-analysis.md](./source-tree-analysis.md) § Part 5 |
@@ -63,7 +63,7 @@ The tracked living set is **12 documents** (the detector's `tracked:living` clas
 | 2 | [architecture.md](./architecture-pyforge-marshal/architecture-pyforge-marshal.md) | Consolidated architecture: system overview, architectural style, the five parts, cross-cutting concerns, data architecture, **ADR-001…ADR-017**, quality attributes, risks, build order, glossary |
 | 3 | [source-tree-analysis.md](./source-tree-analysis.md) | Annotated directory tree, entry-points table, critical files, per-part counts |
 | 4 | [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) | Part 1: 3-tier canonical/wrapper/data architecture, 66 canonical scripts, 42 templates / 13 ecosystems, the autonomous loop's 12 gated stages, build-failure protocol, Recipe Authoring Gotchas G1–G107 |
-| 5 | [architecture-cf-atlas.md](./architecture-cf-atlas/architecture-cf-atlas.md) | Part 2: the **22-phase** pipeline (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/F/G/G'/H/J/K/L/M/N), schema v29, 5 SQL views, TTL gates, S3 + cf-graph offline backends, failure modes |
+| 5 | [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) | Part 2: the **22-phase** pipeline (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/F/G/G'/H/J/K/L/M/N), schema v29, 5 SQL views, TTL gates, S3 + cf-graph offline backends, failure modes |
 | 6 | [architecture-mcp-server.md](./architecture-mcp-server/architecture-mcp-server.md) | Part 3: 46 MCP tools (21 recipe-authoring / 21 atlas / 2 project-scanning / 2 infra), the thin-subprocess-wrapper pattern, stdio transport, `~/.claude.json` registration |
 | 8 | [integration-architecture.md](./integration-architecture.md) | 12 integration contracts across the five parts, the `_http.py` auth chain, the JFROG leak, vuln-db env separation, end-to-end flows |
 | 9 | [development-guide.md](./development-guide.md) | Prerequisites, the full 106-task `local-recipes` cheatsheet, manual recipe workflow, all three test suites, BMAD workflows, PR CI gates |
@@ -160,7 +160,7 @@ Build order from `project-parts.json`:
 
 1. **Part 4 (BMAD infrastructure)** — install BMAD-METHOD 6.10.0, the six-layer config, the multi-project layout **and both `_bmad-output/` symlinks**. See [architecture-bmad-infra.md](./architecture-bmad-infra/architecture-bmad-infra.md) § Rebuild checklist.
 2. **Part 1 (conda-forge-expert skill)** — 66 canonical scripts, 57 wrappers, SKILL.md, reference/, guides/, templates/, tests/. See [architecture-conda-forge-expert.md](./architecture-conda-forge-expert/architecture-conda-forge-expert.md) § Rebuild checklist.
-3. **Part 2 (cf_atlas)** — the 22-phase pipeline inside Part 1's `scripts/`. Schema v29 from the start. See [architecture-cf-atlas.md](./architecture-cf-atlas/architecture-cf-atlas.md) § Rebuild checklist.
+3. **Part 2 (conda_forge_atlas)** — the 22-phase pipeline inside Part 1's `scripts/`. Schema v29 from the start. See [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) § Rebuild checklist.
 4. **Part 3 (MCP server)** — `conda_forge_server.py` with 46 `@mcp.tool()` subprocess wrappers, **plus the `~/.claude.json` registration** (a clone with no registration has zero working tools).
 5. **Part 5 (`pyforge-packages`)** — the five workspace dists and their isolated product envs.
 6. **Throughout: enforce the integration contracts** — [integration-architecture.md](./integration-architecture.md).
@@ -186,9 +186,9 @@ Build order from `project-parts.json`:
 3. Use the deployment checklist
 4. Cross-reference [`docs/explanation/enterprise-deployment.md`](../../../../docs/explanation/enterprise-deployment.md)
 
-### Path F: I'm running the atlas pipeline / cf_atlas queries
+### Path F: I'm running the atlas pipeline / conda_forge_atlas queries
 
-1. Read [architecture-cf-atlas.md](./architecture-cf-atlas/architecture-cf-atlas.md) for pipeline mechanics
+1. Read [architecture-conda-forge-atlas.md](./architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) for pipeline mechanics
 2. Read [`guides/atlas-operations.md`](../../../../.claude/skills/conda-forge-expert/guides/atlas-operations.md) for operational cadence
 3. Common operations:
    - `pixi run -e local-recipes bootstrap-data --status` — current state
@@ -248,7 +248,7 @@ Surprising or non-obvious facts that AI agents and humans both get wrong.
 | `project-context.md` | retired | no live file | Retired — the rulebook is not a live document |
 | `PRD.md` / `tickets.toml` (plan) | v8.79.0 | v8.79.1 | **Outstanding** — structural re-sync via `bmad-agent-po` not run in this pass |
 | Gate snapshots (2) | dated | — | By design: a gate is only meaningful re-run, never number-patched |
-| Schema (Part 2 cf_atlas) | v29 | v29 | None |
+| Schema (Part 2 conda_forge_atlas) | v29 | v29 | None |
 | `SKILL.md` frontmatter / `MANIFEST.yaml` | v7.0.0 | v8.79.1 canonical | **Live defect** — both still stamp 7.0.0; no meta-test asserts version parity |
 
 ### Wrong claims corrected in this pass
@@ -265,7 +265,7 @@ Not staleness — statements that were false when written or falsified by an eve
 - **"Strict AI provenance tracking (FX.8) guarantees an auditable trail"** — `.claude/hooks/post-tool-call.py` existed but **no `PostToolUse` hook was registered anywhere**. It was dead code, and was retired with its test on 2026-11-25 (steward Story 134.2).
 - **Internal contradictions**: `~440 recipes` vs `1,602` in one document; a `v8.41.0` source pin in a body table vs `v8.79.0` in its own frontmatter; and a counts table in `source-tree-analysis.md` that understated the atlas schema by one version, the MCP tool count by four, and overstated the reference-doc count by two — each of the three contradicting the prose block directly above it in the same file.
 - **`_http.py`'s own module docstring** contradicts its implementation on auth ordering, and the GitHub scheme is `Bearer`, not `token`.
-- **A prior pass mass-clobbered historical schema labels** in `architecture-cf-atlas.md`, rewriting per-release migration headings (`v20→v21`, `v23→v24→v25`) to read "schema v29".
+- **A prior pass mass-clobbered historical schema labels** in `architecture-conda-forge-atlas.md`, rewriting per-release migration headings (`v20→v21`, `v23→v24→v25`) to read "schema v29".
 
 ### Known conflicts left unresolved (reported, not adjudicated)
 
@@ -287,7 +287,7 @@ This index and its 11 companion documents were reconciled against:
 - `pixi run -e local-recipes bmad-drift-check` / `bmad-groundtruth`
 - `scripts/spec_surface_check.py`
 
-**Unverifiable in this checkout (marked in place, not asserted):** everything that depends on a built `cf_atlas.db` — `.claude/data/conda-forge-expert/` does not exist here, so row counts, `phases_run`, and performance tables are documented shapes, not observations. Likewise the Tier-3 retrospective corpus (`implementation-artifacts/retros/`) is gitignored and absent.
+**Unverifiable in this checkout (marked in place, not asserted):** everything that depends on a built `conda_forge_atlas.db` — `.claude/data/conda-forge-expert/` does not exist here, so row counts, `phases_run`, and performance tables are documented shapes, not observations. Likewise the Tier-3 retrospective corpus (`implementation-artifacts/retros/`) is gitignored and absent.
 
 **Outstanding risks / follow-ups:**
 

@@ -6,7 +6,7 @@ created: "2026-07-16"
 purpose: "Token-efficient context for downstream PRD creation"
 ---
 
-# PRFAQ Distillate — cf_atlas Kedro Migration (premise kill-test, 2026-07-16)
+# PRFAQ Distillate — conda_forge_atlas Kedro Migration (premise kill-test, 2026-07-16)
 
 ## Verdict
 - CONDITIONAL PASS. Premise survives on ONE leg: **agent-maintainability** (small contract-guarded nodes are what graduated-autonomy/loop execution can safely extend; the 10k-LOC procedural monolith is not). PRD must lead with this.

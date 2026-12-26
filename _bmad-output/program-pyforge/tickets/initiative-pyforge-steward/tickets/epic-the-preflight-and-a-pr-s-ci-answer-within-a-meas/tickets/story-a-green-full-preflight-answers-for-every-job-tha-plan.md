@@ -129,7 +129,7 @@ and the tests pass on the fix.
 `--basetemp` and `-o cache_dir` in `PYTEST_ADDOPTS`, its own `COVERAGE_FILE`, `PYTHONDONTWRITEBYTECODE` unset), with
 `PYTEST_XDIST_AUTO_NUM_WORKERS=8` and `-rs` added to read the skips. Result: 9,700 passed, 30 skipped, 1 xpassed, exit
 0, 28.2 s of wall on the 16-core laptop. The skip guard (`CFE_NET_SKIP_GUARD=1`, mason Story 51.1) found no unexpected
-skip: every skip carries one of its expected reasons (24 `cf_atlas.db missing or empty`, 4 scripts without `--help`,
+skip: every skip carries one of its expected reasons (24 `conda_forge_atlas.db missing or empty`, 4 scripts without `--help`,
 1 `docs/dashboard/index.html not present`, 1 `no .git/info/exclude in this checkout`). The `cfe` environment (2.0 GB)
 installed from the pixi cache in 1.9 s; the preflight installs every lane's environment before any lane starts, so
 the install is not part of the lane's time.

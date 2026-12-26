@@ -58,7 +58,7 @@ walking skeleton proves itself:
    point-in-time CLI/JSON snapshot; a tracked, at-a-glance view of the whole
    fleet's condition is the natural next step once the snapshot format has
    proven itself in practice.
-3. **An adoption-tracking axis** — cf_atlas's `adoption-stage` and
+3. **An adoption-tracking axis** — conda_forge_atlas's `adoption-stage` and
    `version-downloads` signals are named as candidate sources in this Dream's
    own original draft but never made it into `monitor --fleet`'s wired axis
    set. Real, cited, unbuilt.
@@ -2464,7 +2464,7 @@ file reads before being trusted:**
 
 1. **Doctor's own README contradicts three other authoritative sources about
    itself.** `src/shared/packages/pyforge-doctor/README.md` claims doctor
-   consolidates warden + cf_atlas signals into "its own exit-code gate."
+   consolidates warden + conda_forge_atlas signals into "its own exit-code gate."
    `.claude/skills/pyforge-doctor/skill-brief.yaml`, `CLAUDE.md`'s SKF block, and
    `AGENTS.md` all say explicitly: "Findings stay advisory — not a second PR
    gate," "never a competing PR verdict." "Gate" is a loaded, specifically-owned

@@ -165,7 +165,7 @@ Ledger key: `164-12-the-conda-forge-expert-skill-works-from-the-real-tree-with-o
 | `conda_forge_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |
 | `cve_manager.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `cve_watcher.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
-| `detail_cf_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
+| `detail_conda_forge_atlas.py` | `_get_data_dir()` | `.claude/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `env_inspect.py` | `_ATLAS_DB.parent` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |
 | `export_purls.py` | `_get_data_dir()` | `.agents/data/conda-forge-expert` | `.agents/data/conda-forge-expert` |
 | `feedstock_context.py` | `_DATA_DIR` | `.claude/data/conda-forge-expert` | `.claude/data/conda-forge-expert` |

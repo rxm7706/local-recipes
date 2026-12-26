@@ -70,7 +70,7 @@ Type / Effort / Deps: fix / L / —.
 - `DW-FU-20-3` (low) — `frozen_path._changed_paths` and `ledger.py`'s same pattern read `git diff --name-only -z` and split on NUL.
 - `DW-FU-6-9-3` (low) — A test reds any `_DOCTOR_SOURCE_TASKS` entry in `scripts/detectors.py` whose pixi task is missing from `pixi.toml` or whose `cmd` does not run `python -m pyforge.doctor.sources <name>`.
 - `DW-FU-6-9-4` (low) — `sources/__main__.py` passes `--base`/`--head` through to `ledger.gather` and an `--inv` filter to the dream-chain and chain-completeness gathers, restoring the scoping the retired tasks had.
-- `DW-FU-6-2` (low) — `sources/atlas.py` gains a `behind-upstream` watch axis (cf_atlas's existing behind-upstream query, through the same MCP-first, CLI-fallback seam) that emits `Source.BEHIND_UPSTREAM`; the frozen report schema keeps the member (additive-only).
+- `DW-FU-6-2` (low) — `sources/atlas.py` gains a `behind-upstream` watch axis (conda_forge_atlas's existing behind-upstream query, through the same MCP-first, CLI-fallback seam) that emits `Source.BEHIND_UPSTREAM`; the frozen report schema keeps the member (additive-only).
 - `DW-FU-10-1-5` (low) — `degrade_on_exception`'s docstring in `sources/__init__.py` (and `bmad_method.py`'s paraphrase) states its call sites as they are, and a test counts them so the prose cannot drift again.
 - `DW-FU-23-6` (low) — Every `**Status:**` line in doctor's `tickets.toml` matches the tracked ledger (19 mismatches at the 2026-10-01 triage, Stories 23.5 and 23.6 among them), pinned by a live-tree test for pyforge-doctor.
 - `DW-FU-23-6-2` (low) — `../../../initiative-pyforge-doctor.md`'s DOCTOR-CAP-53 annotation reads its realized state, through a memlog entry and the `bmad-agent-po` re-derive (never a hand-edit).

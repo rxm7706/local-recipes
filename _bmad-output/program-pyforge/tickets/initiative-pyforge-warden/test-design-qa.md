@@ -53,7 +53,7 @@ inputDocuments:
 |---|---|---|
 | **SARIF output** | Growth/v1.x tier, unbuilt | None needed yet; value-space reserved in the CLI contract |
 | **Public PyPI/conda-forge publish + `--engine` swappability** | Growth/v1.x tier, unbuilt | None needed yet |
-| **cf_atlas fleet-wide promotion (FR-16/18)** | Post-v1 backlog consumption seam | Report/SBOM `schema_version` stability covers the seam already |
+| **conda_forge_atlas fleet-wide promotion (FR-16/18)** | Post-v1 backlog consumption seam | Report/SBOM `schema_version` stability covers the seam already |
 | **Full conda↔PyPI name reconciliation** | Explicitly deferred (FR7) | Per-ecosystem attribution is preserved and reported as a documented, honest limitation |
 | **Axes 5-6 (Sigstore/SLSA provenance, OpenSSF Scorecard)** | Vision tier, unbuilt | None needed yet |
 | **Django-warden web portal UI/UX (Epic 8)** | Out of the core CLI-gate scope of this design | Covered by its own byte-equality-with-CLI invariant (`_phase_guard`); see Interworking |
@@ -319,7 +319,7 @@ def test_exit_projection_pinned(statuses, expected_exit):
 |---|---|---|---|
 | **django-warden portal (Epic 8)** | Calls the same engines via Celery, async | Results must render byte-equal to the CLI (`_phase_guard`-derived progress) | Portal regression suite (out of this CLI-focused design's scope) |
 | **`pyforge.core.hooks` plugin registration (Epic 9)** | Commercial scanners register as optional plugins | Default run must stay green with no plugin present | `test_pr_gate_plugin_registration.py` |
-| **cf_atlas (post-v1 consumption seam)** | Consumes the report/SBOM contract | `schema_version` must remain additive-only | `test_report_schema.py` |
+| **conda_forge_atlas (post-v1 consumption seam)** | Consumes the report/SBOM contract | `schema_version` must remain additive-only | `test_report_schema.py` |
 
 **Regression test strategy:**
 

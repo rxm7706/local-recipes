@@ -50,7 +50,7 @@ empty after the unattended refresh of 2026-10-17 (R4).
   index nests them under `packages`, where the key (`python313Packages.numpy`) is not the package's name (`numpy`).
   Spack turned each `{"name": ...}` record into its `str()`, and Fedora read no `rpms` map.
 - **Legacy reference:** legacy Phase Q lists these five ecosystems as stretch goals and implements none. The
-  `pypi_intelligence.in_homebrew` … `in_fedora` columns are NULL on all 918,223 rows of `cf_atlas.db`. So there is no parity
+  `pypi_intelligence.in_homebrew` … `in_fedora` columns are NULL on all 918,223 rows of `conda_forge_atlas.db`. So there is no parity
   oracle; the measure is that each store holds the index it names.
 - The Epic's Given says `tools/bootstrap.py` lists these five as expected stale. It does not: its
   `_FETCHER_LESS_DISCOVERY_STORES` names Basilisk, AOSS premium and Anaconda distribution, which are Story 34.6's.

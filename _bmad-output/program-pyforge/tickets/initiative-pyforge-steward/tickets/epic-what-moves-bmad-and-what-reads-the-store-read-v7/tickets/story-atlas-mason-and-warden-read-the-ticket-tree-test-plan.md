@@ -63,9 +63,6 @@ chore / L / S-165.4, S-164.7, S-164.9, marshal:S-139.1. Flag: none (`type: chore
    the initiative ticket's `- <PREFIX>-CAP-<n>:` lines (the live record after the fold), never the archived the initiative ticket.
 2. **A skill path** names the real tree, `.agents/skills/<name>`; the repository root is the folder holding
    `pixi.toml` and `.agents/skills`. A line that must read a harness folder's link says so in a comment.
-4. **A compiled station skill** (`pyforge-<station>/<version>/`) and `cf-atlas-legacy` are Skill Forge output; their
-   text moves only by a rebuild from the brief, so this Story changes the briefs and names each compiled skill for an
-   attended rebuild (and its root `AGENTS.md` row for `skf-export-skill`); their baseline entries carry that reason.
 
 ### Living CAP citations
 
@@ -133,11 +130,6 @@ Built on branch `v7-w2-steward-h` from `cf970d93ac`; status `in-review`. The lea
   guard scans the program store (repairs `test_scan_set_resolves_and_has_not_rotted`).
 - Text (`a92dd0dbc9`), workflow (`b229015491`), baseline (`ea19542cc1`), lint (`60dbba6d88`); warden's how-to edit
   was withdrawn (`a25f2409a2`) because its baseline entry is doctor's group.
-
-**Not built** (each a `deferred:` entry): atlas's factory-status page port to the ticket tree (six files keep a
-reason in the baseline); the attended refresh of atlas's nested `AGENTS.md` block by `bmad-project-context`; the
-attended Skill Forge rebuilds of `pyforge-atlas`, `pyforge-mason`, `pyforge-warden` and `cf-atlas-legacy`, and the
-SKF block rows through `skf-export-skill`; warden's how-to.
 
 
 **Bar** (start `cf970d93ac`, final `f7f5733be0`; JUnit ids under the lane's folder `bar/start` and `bar/final2`):
@@ -253,10 +245,8 @@ Decisions of the lead session, made under the operator's standing word of 2026-1
 1. Atlas's factory-status page port is a new atlas Story, 'atlas's factory-status page reads the ticket tree', queued for
    minting on the execution branch at the wave's close; its six baseline entries keep a written reason (to be rewritten to
    name the Story).
-2. This Story's Then reads as Story 165.5's: no baseline entry without a written reason. It is accepted for the reasons
-   listed. The attended `bmad-project-context` refresh of atlas's nested `AGENTS.md` block, the Skill Forge rebuilds of
-   the three station skills and `cf-atlas-legacy`, and the root `AGENTS.md` SKF rows go on the operator's list: that skill
-   asks its user to approve each write, and a Skill Forge compile is the operator's.
+2. This Story's Then reads as Story 165.5's: no baseline entry without a written reason. It is accepted for the
+   reasons listed.
 3. Mason's deliberate read of the conda-forge-expert skill through the harness link stays (steward's trigger-map tests
    mutate mason's live job around it); the review found the decision correct.
 4. The two restated atlas tests (the epics-versus-ledger pair and the design-thinking test) are accepted, since the

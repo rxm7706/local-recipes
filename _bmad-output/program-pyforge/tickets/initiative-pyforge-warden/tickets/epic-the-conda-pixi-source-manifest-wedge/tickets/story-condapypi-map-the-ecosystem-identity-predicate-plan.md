@@ -33,7 +33,7 @@ warnings: [oversized]
 **Block If:** none — Gap C is architecturally resolved; the confidence threshold and DEP001-gate mechanism are this story's own concrete design calls (see Design Notes).
 
 **Never:**
-- Rebuild or mutate `cf_atlas.db` — copy the main checkout's already-current DB into this worktree's `.claude/data/conda-forge-expert/` rather than running `build-cf-atlas`.
+- Rebuild or mutate `conda_forge_atlas.db` — copy the main checkout's already-current DB into this worktree's `.claude/data/conda-forge-expert/` rather than running `build-conda-forge-atlas`.
 - Implement the "parselmouth-direct refresh mode" (`export-purls --pixi-map`) — not built in CFE yet.
 - Populate `WithholdReason.NATIVE_NONPYPI` — the map's "no match" signal can't distinguish "native, will never map" from "not yet mapped"; every map-driven miss stays `UNMAPPED_ECOSYSTEM`.
 - Build `recipe.yaml`/`meta.yaml`/`environment.yml`/`pixi.toml` extractors or new manifest fixtures (Stories 2.2/2.3) — `extract/lockfiles.py` is the only current conda-component producer.
@@ -69,7 +69,7 @@ warnings: [oversized]
 
 **Execution:**
 - [ ] `src/pyforge/warden/scripts/generate_conda_pypi_map.py` -- write the TSV→JSON converter (parse `conda_purl`/`pypi_purl`, filter `match_source != none`, sort keys) -- AC1
-- [ ] Invoke the `conda-forge-expert` skill to provision atlas data (copy `cf_atlas.db` from the main checkout) and run `export-purls`, then run the converter to populate `data/conda_pypi_map.json` -- AC1
+- [ ] Invoke the `conda-forge-expert` skill to provision atlas data (copy `conda_forge_atlas.db` from the main checkout) and run `export-purls`, then run the converter to populate `data/conda_pypi_map.json` -- AC1
 - [ ] `src/pyforge/warden/extract/lockfiles.py` -- gate `_conda_component` on `match_confidence == "verified"` -- AC2, AC3
 - [ ] `src/pyforge/warden/engines.py` -- widen `OsvScannerEngine.run()`'s candidate filters to `pypi_identity is not None` -- AC2
 - [ ] `src/pyforge/warden/hygiene.py` + `interfaces.py` -- upgrade `DEFAULT_HYGIENE_POLICY["DEP001"]`, wire the scan-wide `dep001_trusted` gate -- AC3

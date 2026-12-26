@@ -1,7 +1,7 @@
 ---
 sources:
   - .agents/skills/conda-forge-expert/scripts/_http.py
-  - .agents/skills/conda-forge-expert/scripts/detail_cf_atlas.py
+  - .agents/skills/conda-forge-expert/scripts/detail_conda_forge_atlas.py
   - .pixi/config.toml
   - docs/reference/pixi-config-jfrog.example.toml
   - .github/workflows/pages.yml
@@ -377,20 +377,20 @@ Common signatures:
 
 Add a **second** Remote Repository targeting `https://files.pythonhosted.org/`, and use it as the target of the second `[mirrors]` entry above. A lock file that records `files.pythonhosted.org` URLs needs that entry. This is the same repository §3 refers to for recipe source URLs.
 
-## 5. `detail-cf-atlas` build-matrix fallback (v6.1.0+)
+## 5. `detail-conda-forge-atlas` build-matrix fallback (v6.1.0+)
 
-The `detail-cf-atlas` script now has a two-stage chain for the build-matrix section. This matters for air-gapped users because **the two stages hit completely different APIs and your IT may have proxied one but not the other**.
+The `detail-conda-forge-atlas` script now has a two-stage chain for the build-matrix section. This matters for air-gapped users because **the two stages hit completely different APIs and your IT may have proxied one but not the other**.
 
 ### Stage 1: anaconda.org files API (preferred)
 
-`detail_cf_atlas.py:fetch_anaconda_files` hits `https://api.anaconda.org/package/conda-forge/<name>/files`. Override the base via:
+`detail_conda_forge_atlas.py:fetch_anaconda_files` hits `https://api.anaconda.org/package/conda-forge/<name>/files`. Override the base via:
 
 ```bash
 export ANACONDA_API_BASE=https://artifactory.corp/artifactory/anaconda-org-remote
 export ANACONDA_API_BASE_URL=$ANACONDA_API_BASE
 ```
 
-> **Var name:** the two scripts read different names, so set both. `detail_cf_atlas.py`
+> **Var name:** the two scripts read different names, so set both. `detail_conda_forge_atlas.py`
 > reads only `ANACONDA_API_BASE` (no `_URL`). `conda_forge_atlas.py` resolves
 > `ANACONDA_API_BASE_URL` (the `*_BASE_URL` family in § 6) first, then falls back to
 > `ANACONDA_API_BASE`.
@@ -441,7 +441,7 @@ Build matrix (7 subdirs, latest per subdir from anaconda.org)
 
 ```bash
 # Force the files API to fail and confirm the channel mirror picks up the slack:
-ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-cf-atlas django
+ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-conda-forge-atlas django
 
 # Check the source-summary footer — you should see anaconda failing AND
 # conda-forge channel (repodata) succeeding, with the resolved base URL.
@@ -455,7 +455,7 @@ ANACONDA_API_BASE=https://nope.invalid pixi run -e cfe detail-cf-atlas django
 ANACONDA_API_BASE=https://nope.invalid \
 CONDA_FORGE_BASE_URL=https://artifactory.corp/artifactory/conda-forge-remote \
 JFROG_API_KEY=$MY_TOKEN \
-  pixi run -e cfe detail-cf-atlas django
+  pixi run -e cfe detail-conda-forge-atlas django
 ```
 
 ## 6. Runtime enterprise routing — the `*_BASE_URL` override family
@@ -476,7 +476,7 @@ Each `resolve_*_urls()` helper in `_http.py` reads one env var. Three are read o
 | `PYPI_BASE_URL` | `pypi.org/simple` | the scripts' index lookups; a recipe build does not read it and takes its source through `[mirrors]` (§ 3) |
 | `PYPI_JSON_BASE_URL` | `pypi.org/pypi/<pkg>/json` | `generate_recipe_from_pypi`, version checks |
 | `CONDA_FORGE_BASE_URL` | `conda.anaconda.org/conda-forge` repodata | atlas build-matrix, feedstock reuse |
-| `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-cf-atlas` reads `ANACONDA_API_BASE` (§5) |
+| `ANACONDA_API_BASE_URL` | `api.anaconda.org` files/metadata API | atlas build; `detail-conda-forge-atlas` reads `ANACONDA_API_BASE` (§5) |
 | `GITHUB_API_BASE_URL` | `api.github.com` | version/release checks |
 | `GITHUB_BASE_URL` | `github.com` (tarballs, git) | GitHub-source recipes, cf-graph |
 | `GITHUB_RAW_BASE_URL` | `raw.githubusercontent.com` | raw file fetch |

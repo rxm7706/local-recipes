@@ -1,5 +1,5 @@
 ---
-title: 'Remove cf_atlas.db seeds from production datasets (Story 21.2, Epic 21)'
+title: 'Remove conda_forge_atlas.db seeds from production datasets (Story 21.2, Epic 21)'
 type: feature
 ticket: 2
 created: '2026-08-29'
@@ -72,7 +72,7 @@ deferred:
       PyPIJsonFanOutDataset's candidate selection is sorted(names)[:limit] every run -- with a
       bounded default limit against a ~20k-package universe, packages later in the alphabet are
       never live-fetched, indefinitely, with no rotation/offset state between refresh cycles.
-    evidence: 'Real data-quality concern flagged by Blind Hunter; not required by this story''s AC (no cf_atlas.db default, safe degrade) and adds meaningful stateful-rotation complexity beyond this story''s scope.'
+    evidence: 'Real data-quality concern flagged by Blind Hunter; not required by this story''s AC (no conda_forge_atlas.db default, safe degrade) and adds meaningful stateful-rotation complexity beyond this story''s scope.'
     location: 'src/pyforge/atlas/datasets/request_datasets.py (PyPIJsonFanOutDataset.load)'
     severity: 'low'
 ---
@@ -82,8 +82,8 @@ deferred:
 ## Intent
 
 **Problem:** 5 dataset classes across 3 files (`core_sources.py`, `request_datasets.py`,
-`vcs_sources.py`) still default to a legacy `cf_atlas.db` SQLite read, and when
-`CF_ATLAS_DB` is unset they silently return an empty-but-correctly-columned frame instead
+`vcs_sources.py`) still default to a legacy `conda_forge_atlas.db` SQLite read, and when
+`CONDA_FORGE_ATLAS_DB` is unset they silently return an empty-but-correctly-columned frame instead
 of marking staleness (violates AD-13). Each already has a live-fetch `url:` wired in
 `catalog.yml` that its constructor accepts and discards (`_ = (url, kwargs)`). This blocks
 the epic's self-contained-data-plane goal and fails two existing gates today
@@ -100,8 +100,8 @@ entry — mechanically repeated, not 10 bespoke designs.
 ## Boundaries & Constraints
 
 **Always:**
-- After this story, no dataset `load()` path may reference `CF_ATLAS_DB`/`CF_ATLAS_DB_PATH`,
-  `.claude/data/conda-forge-expert/cf_atlas.db`, or import `sqlite3`, in any of the 3 files.
+- After this story, no dataset `load()` path may reference `CONDA_FORGE_ATLAS_DB`/`CONDA_FORGE_ATLAS_DB_PATH`,
+  `.claude/data/conda-forge-expert/conda_forge_atlas.db`, or import `sqlite3`, in any of the 3 files.
 - Every replacement never raises on fetch failure; it marks stale and returns last-good data
   (AD-13), mirroring `MappingCacheDataset.save()`/`load()`.
 - Parselmouth reads from `pypi_conda_map_store` — do not add a second fetch for it.
@@ -121,7 +121,7 @@ not a human decision.
 - Do not add Tier 0-2 "public index" catalog sources (Story 21.3-21.5 — a different axis:
   those are PyPI/conda-forge/Anaconda/Basilisk/AOSS package-existence indexes, not these VCS
   upstream-version checks).
-- Do not retire `cf_atlas.db` or the legacy CFE atlas CLIs themselves — only remove these 5
+- Do not retire `conda_forge_atlas.db` or the legacy CFE atlas CLIs themselves — only remove these 5
   sites' *dependency* on it.
 - Do not modify `tests/parity/parity_runner.py`'s credentialed legacy-comparison mode.
 
@@ -129,10 +129,10 @@ not a human decision.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Fresh bootstrap, no CF_ATLAS_DB | Empty data root, no legacy DB | All 5 sites load via their new source; the bootstrap pipeline chain (`core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,derived_artifacts`) completes with no `cf_atlas.db` touched | Never raise; mark stale if fetch fails |
+| Fresh bootstrap, no CONDA_FORGE_ATLAS_DB | Empty data root, no legacy DB | All 5 sites load via their new source; the bootstrap pipeline chain (`core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,derived_artifacts`) completes with no `conda_forge_atlas.db` touched | Never raise; mark stale if fetch fails |
 | Fetch fails (network/4xx/5xx) | Live endpoint unreachable | Return last-good Parquet + staleness marker set | Log warning, do not clobber last-good with empty |
 | First-ever run, no last-good yet | No prior Parquet, fetch also fails | Return empty-but-correctly-columned frame, marked stale | Same shape as today's `_empty_pypi_json_frame()` |
-| Legacy `.claude/data/` still present | `CF_ATLAS_DB` set, cf_atlas.db exists | Ignored — none of the 5 sites reads it anymore | No special-casing; simply unreferenced |
+| Legacy `.claude/data/` still present | `CONDA_FORGE_ATLAS_DB` set, conda_forge_atlas.db exists | Ignored — none of the 5 sites reads it anymore | No special-casing; simply unreferenced |
 
 </intent-contract>
 
@@ -141,19 +141,19 @@ not a human decision.
 - `src/pyforge/atlas/datasets/refresh.py` -- `ExternalRefreshDataset` base (~L170) +
   `MappingCacheDataset` (~L560-640) -- the AD-13 last-good/staleness pattern to mirror for all
   5 sites; `StalenessMarker` (~L150-167), `_mark_stale()` (~L225-242).
-- `src/pyforge/atlas/datasets/core_sources.py` -- `seed_parselmouth_mapping_from_cf_atlas()`
+- `src/pyforge/atlas/datasets/core_sources.py` -- `seed_parselmouth_mapping_from_conda_forge_atlas()`
   (~L612-632) + `ParselmouthMappingDataset.load()` (~L642-646) -- replace with a read from
   `pypi_conda_map_store`.
-- `src/pyforge/atlas/datasets/request_datasets.py` -- `_cf_atlas_db_path()` (~L81-86),
-  `seed_pypi_json_from_cf_atlas()` (~L93-138), `PyPIJsonFanOutDataset.load()` (~L462-479,
+- `src/pyforge/atlas/datasets/request_datasets.py` -- `_conda_forge_atlas_db_path()` (~L81-86),
+  `seed_pypi_json_from_conda_forge_atlas()` (~L93-138), `PyPIJsonFanOutDataset.load()` (~L462-479,
   currently seed-first / live-fanout-only-for-gaps via `PYPI_JSON_LIVE_FANOUT=1`) --
   promote live fanout to the primary path, wrap in the staleness pattern;
-  `GitHubRequestDataset.load()` (~L353-357, delegates to `vcs_sources.seed_github_from_cf_atlas`)
+  `GitHubRequestDataset.load()` (~L353-357, delegates to `vcs_sources.seed_github_from_conda_forge_atlas`)
   -- implement the real GraphQL fetch using the already-wired `credentials: github_token`
   (catalog `vcs_github_api_raw`, `${GITHUB_API_BASE_URL}/graphql`, POST).
-- `src/pyforge/atlas/datasets/vcs_sources.py` -- `_cf_atlas_db_path()` (~L19-24, duplicate of
-  request_datasets.py's), `seed_github_from_cf_atlas()` (~L27-64), `seed_vcs_host_from_cf_atlas()`
-  (~L67-82, GitLab/Codeberg), `seed_registry_from_cf_atlas()` (~L85-100, 8 registries),
+- `src/pyforge/atlas/datasets/vcs_sources.py` -- `_conda_forge_atlas_db_path()` (~L19-24, duplicate of
+  request_datasets.py's), `seed_github_from_conda_forge_atlas()` (~L27-64), `seed_vcs_host_from_conda_forge_atlas()`
+  (~L67-82, GitLab/Codeberg), `seed_registry_from_conda_forge_atlas()` (~L85-100, 8 registries),
   `VcsHostSeedDataset.load()` (~L118-119), `RegistryUpstreamDataset.load()` (~L143-144) --
   both classes currently discard their `url`/`kwargs` constructor params; wire them up.
 - `conf/base/catalog.yml` -- `pypi_parselmouth_mapping_raw` (~L215), `pypi_json_raw` (~L188),
@@ -194,13 +194,13 @@ not a human decision.
 
 **Execution:**
 - `src/pyforge/atlas/datasets/core_sources.py` -- remove
-  `seed_parselmouth_mapping_from_cf_atlas()` and its sqlite3 import; `ParselmouthMappingDataset.load()`
+  `seed_parselmouth_mapping_from_conda_forge_atlas()` and its sqlite3 import; `ParselmouthMappingDataset.load()`
   reads `pypi_conda_map_store` instead (KEEP -- this worked and is verified). Guard the
   `MappingCacheDataset(...).load()` call with try/except so a raised or non-dict result
   degrades to `{}` rather than propagating (never-raises). Raise on unexpected `**kwargs`
   rather than silently discarding them (catches stale catalog misconfiguration loudly).
 - `src/pyforge/atlas/datasets/request_datasets.py`:
-  - `PyPIJsonFanOutDataset` -- remove `_cf_atlas_db_path()` and `seed_pypi_json_from_cf_atlas()`;
+  - `PyPIJsonFanOutDataset` -- remove `_conda_forge_atlas_db_path()` and `seed_pypi_json_from_conda_forge_atlas()`;
     source candidate names from `pypi_conda_map_store` (KEEP). Drop `PYPI_JSON_LIVE_FANOUT` as
     a hard gate (KEEP this part of the prior amendment), but give `PYPI_JSON_FANOUT_LIMIT` a
     bounded, non-unlimited default (do not let removing the attended-only gate also make the
@@ -213,8 +213,8 @@ not a human decision.
     raising. Persist results through the same `ExternalRefreshDataset` last-good +
     `StalenessMarker` pattern as `VcsHostSeedDataset` (this story's GitHub path must not be the
     only one of the 5 sites without a persisted, staleness-marked store).
-- `src/pyforge/atlas/datasets/vcs_sources.py` -- remove `_cf_atlas_db_path()`,
-  `seed_github_from_cf_atlas()`, `seed_vcs_host_from_cf_atlas()`, `seed_registry_from_cf_atlas()`,
+- `src/pyforge/atlas/datasets/vcs_sources.py` -- remove `_conda_forge_atlas_db_path()`,
+  `seed_github_from_conda_forge_atlas()`, `seed_vcs_host_from_conda_forge_atlas()`, `seed_registry_from_conda_forge_atlas()`,
   and the sqlite3 import. `VcsHostSeedDataset` (GitLab/Codeberg) and `RegistryUpstreamDataset`
   (8 registries) subclass `ExternalRefreshDataset` (KEEP this mechanism and the per-registry
   `_REGISTRY_SPECS` extractor table design -- both are correct). Within that:
@@ -269,7 +269,7 @@ not a human decision.
   the rate-limit scheduler is acquired in the new `fetch_one` paths; a test proving a
   total-failure batch does NOT clobber `VcsHostSeedDataset`'s last-good store (replacing the one
   that currently documents the opposite).
-- Verification housekeeping: `grep -rn 'seed_.*_from_cf_atlas\|_cf_atlas_db_path'` across the
+- Verification housekeeping: `grep -rn 'seed_.*_from_conda_forge_atlas\|_conda_forge_atlas_db_path'` across the
   whole repo (not just `pyforge-atlas`) to confirm no remaining importer of the deleted symbols;
   check whether any `conf/local/` or test-fixture catalog override redefines the 12 touched
   catalog entries and needs a matching update.
@@ -279,15 +279,15 @@ not a human decision.
   `seed_gaps` failure).
 
 **Acceptance Criteria:**
-- Given no `CF_ATLAS_DB` env var and an empty `PYFORGE_ATLAS_DATA_ROOT`, when the 5 datasets
-  load, then none references `cf_atlas.db`/`sqlite3` and each returns fresh-fetched or
+- Given no `CONDA_FORGE_ATLAS_DB` env var and an empty `PYFORGE_ATLAS_DATA_ROOT`, when the 5 datasets
+  load, then none references `conda_forge_atlas.db`/`sqlite3` and each returns fresh-fetched or
   last-good-plus-stale data, never raising.
 - Given `pixi run -e pyforge-atlas kedro-catalog-check` and `duckdb-singularity`, when run
   after this story, then both pass for `core_sources.py`, `request_datasets.py`,
   `vcs_sources.py` (both currently fail on these 3 files).
 - Given the bootstrap pipeline chain (`core,pypi_intelligence,vulnerability,vcs_health,
-  upstream_discovery,derived_artifacts`) on a fresh data root with no `CF_ATLAS_DB`, when run,
-  then it completes without touching `.claude/data/conda-forge-expert/cf_atlas.db` -- the
+  upstream_discovery,derived_artifacts`) on a fresh data root with no `CONDA_FORGE_ATLAS_DB`, when run,
+  then it completes without touching `.claude/data/conda-forge-expert/conda_forge_atlas.db` -- the
   literal `pyforge-atlas-bootstrap` pixi task also runs `seed_gaps`, which fails on a
   pre-existing, unrelated path-resolution bug verified to reproduce identically on this
   story's `baseline_revision`; that failure is out of this story's scope (see `deferred`).
@@ -334,7 +334,7 @@ not a human decision.
   skip-on-failure persistence logic (the reference for fixing `VcsHostSeedDataset`);
   `GitHubRequestDataset`'s existing `self.scheduler.acquire()` rate-limit call and batched-
   GraphQL query design; the `tests/datasets/test_vcs_sources.py` file structure and I/O-matrix
-  test coverage approach; removal of all sqlite3/`CF_ATLAS_DB` references (this closed
+  test coverage approach; removal of all sqlite3/`CONDA_FORGE_ATLAS_DB` references (this closed
   `test_no_inline_io_in_package_code` and `test_no_sqlite_in_the_migrated_surface` correctly
   and should not be undone).
 
@@ -419,18 +419,18 @@ one version string, wrap in the same staleness pattern) is fixed and identical a
 ## Verification
 
 **Commands:**
-- `pixi run -e pyforge-atlas kedro-catalog-check` -- expected: pass, zero sqlite3/CF_ATLAS_DB
+- `pixi run -e pyforge-atlas kedro-catalog-check` -- expected: pass, zero sqlite3/CONDA_FORGE_ATLAS_DB
   findings in `core_sources.py`, `request_datasets.py`, `vcs_sources.py`.
 - `pixi run -e pyforge-atlas duckdb-singularity` -- expected: 6/6 passed (currently 5/1 fail).
 - `pixi run -e pyforge-atlas parity-diff` -- expected: stays green.
 - `kedro run --pipelines core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,
   derived_artifacts` (the bootstrap chain minus `seed_gaps`, which has a pre-existing
-  unrelated failure -- see `deferred`) on an empty data root, no `CF_ATLAS_DB` set --
-  expected: exit 0, no `cf_atlas.db` touched.
+  unrelated failure -- see `deferred`) on an empty data root, no `CONDA_FORGE_ATLAS_DB` set --
+  expected: exit 0, no `conda_forge_atlas.db` touched.
 
 ## Auto Run Result
 
-**Summary:** Removed the `cf_atlas.db` SQLite seed dependency from 5 dataset classes across
+**Summary:** Removed the `conda_forge_atlas.db` SQLite seed dependency from 5 dataset classes across
 `core_sources.py`, `request_datasets.py`, `vcs_sources.py`. Each got a real AD-13-compliant
 replacement (last-good Parquet + staleness marker, never raise): `ParselmouthMappingDataset`
 and `PyPIJsonFanOutDataset` read from the existing `pypi_conda_map_store`;
@@ -483,7 +483,7 @@ triggers the recommendation regardless of the medium/low score.
 **Verification performed:** `kedro-catalog-check` 50 passed, `duckdb-singularity` 6/6 passed,
 `parity-diff` 70 passed, `kedro-test` full suite 1372 passed / 21 skipped / 0 new failures
 (only 2 pre-existing environment-only errors, unrelated to this story). A live end-to-end
-`kedro run` on a fresh empty data root with no `CF_ATLAS_DB` completed successfully with real
+`kedro run` on a fresh empty data root with no `CONDA_FORGE_ATLAS_DB` completed successfully with real
 network calls; all new stores correctly created and marked stale on the (expected, deferred)
 empty-identifier-batch path. Independently spot-checked `kedro-catalog-check` and
 `duckdb-singularity` a second time after the patch pass, both green.
@@ -496,5 +496,5 @@ scope (`identity-contract.md` explicitly excluded from 21.2), not a defect.
 ## Criteria (Story 20.2)
 
 **Type:** feature • **Effort:** L • **Deps:** S-21.1 • **Status:** done
-**Given** no `CF_ATLAS_DB` on the Kedro path **When** production datasets load **Then** no
-dataset defaults to `cf_atlas.db`; `parity-diff` passes.
+**Given** no `CONDA_FORGE_ATLAS_DB` on the Kedro path **When** production datasets load **Then** no
+dataset defaults to `conda_forge_atlas.db`; `parity-diff` passes.

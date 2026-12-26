@@ -103,7 +103,7 @@ was removed after the run and is in no commit.
 
 - Run `2aba248a-d562-4dde-9452-411a169686fa`, started 2026-12-05T19:01:13Z, `PYFORGE_PREFLIGHT_SCOPE=full`,
   `--keep-going`, default jobs on sixteen threads, `TMPDIR` on disk, as its own `systemd-run --user` unit. The CFE data
-  copied into the worktree (`vdb/`, `cf_atlas.db`) was set aside, as CI's checkout has none. Verdict `ok`: 48 of 53
+  copied into the worktree (`vdb/`, `conda_forge_atlas.db`) was set aside, as CI's checkout has none. Verdict `ok`: 48 of 53
   lanes, 435 s. The five lanes not selected are the site build and validation lanes (`pages-build`, `pages-check` and
   the three `docs-site-validate-*`), whose workflows do not watch `pixi.toml`.
 

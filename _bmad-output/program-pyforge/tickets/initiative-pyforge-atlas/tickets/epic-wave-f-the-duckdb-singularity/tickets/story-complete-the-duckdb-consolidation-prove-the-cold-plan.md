@@ -26,7 +26,7 @@ enriched: '2026-07-25 (merged PR #92 body + main commit log; dev narrative recov
 ### Story F1 (7.1): Complete the DuckDB consolidation + prove the cold-start claim
 
 As the operator,
-I want all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
+I want all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
 So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not promises.
 
 **Acceptance Criteria:** (spec § 9 Story F1, binding)
@@ -71,7 +71,7 @@ So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not pro
 **It is called a grep gate; it is actually an AST scan.** `_sqlite_hits()` parses each module
 and walks the tree for `import sqlite3`, `from sqlite3 import …`, and **dynamic**
 `__import__("sqlite3")` / `import_module("sqlite3")`. The reason matters: a string literal
-mentioning `cf_atlas.db` in a docstring is **not** a hit, so the parity and audit provenance
+mentioning `conda_forge_atlas.db` in a docstring is **not** a hit, so the parity and audit provenance
 comments — which necessarily name the legacy store — do not false-positive. A literal grep
 would have forced those comments to be deleted or obfuscated.
 
@@ -83,7 +83,7 @@ buys diagnosability.
 
 **The one legitimate exception is pinned by test, not by convention.**
 `test_the_only_legacy_sqlite_reader_is_the_parity_comparator_in_tests` asserts the boundary:
-the B4 credentialed comparator reads the **external** legacy `cf_atlas.db` to prove parity
+the B4 credentialed comparator reads the **external** legacy `conda_forge_atlas.db` to prove parity
 before retirement, and it lives in `tests/`, never in `src/`. It reads the old store in order
 to retire it — it is not the migrated engine, and the gate encodes that distinction so nobody
 has to remember it.
@@ -143,7 +143,7 @@ In-session BMAD agent loop (draft → 2× adversarial review → 1× independent
   - (tests/singularity, pixi duckdb-singularity): an AST scan asserts NO sqlite3
   - read/write path anywhere in the migrated pyforge/atlas surface (FR-5/AD-4), and
   - pins the ONE legitimate legacy-SQLite reader — the B4 credentialed parity
-  - comparator that reads the EXTERNAL legacy cf_atlas.db to prove parity before
+  - comparator that reads the EXTERNAL legacy conda_forge_atlas.db to prove parity before
   - retirement — to tests/, never the shipped src package (it reads the OLD store
   - to retire it; it is not the migrated engine). Also asserts DuckDB is present as
   - the engine.
@@ -212,7 +212,7 @@ web dashboard layout, tabs, sidebar, tooltips & inline help"). Ledger row
 - **Delivered 2026-07-18 — PR #92.** Full record: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-wave-f-the-duckdb-singularity/tickets/story-complete-the-duckdb-consolidation-prove-the-cold-plan.md`.
 
 As the operator,
-I want all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
+I want all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked,
 So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not promises.
 
 **Acceptance Criteria:** (spec § 9 Story F1, binding)

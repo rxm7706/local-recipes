@@ -59,7 +59,7 @@ loop would then be grounding four other stations' work.
 | Part | Scope | Owning Dream | Station |
 |---|---|---|---|
 | 1 | conda-forge-expert skill | `packaging-factory` *(practice)* | Mason |
-| 2 | cf_atlas pipeline | `pyforge-atlas` | Atlas |
+| 2 | conda_forge_atlas pipeline | `pyforge-atlas` | Atlas |
 | 3 | FastMCP tool surface | `agent-tool-surface` **(authored 2026-07-25)** | Marshal |
 | 4 | BMAD infrastructure | `pyforge-marshal` · `pyforge-genesis` · `regenerable-factory` · `agent-portability` | Marshal |
 | 5 | pyforge-packages | the five product Dreams | Warden · Atlas · Herald · Scribe · Doctor |

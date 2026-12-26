@@ -135,7 +135,7 @@ def test_dashboard_e2e_navigation_and_rendering(dashboard_server):
         expect_grid_mounted(grid_fh)
 
         # Assert page title or header
-        expect(page).to_have_title(re.compile("cf_atlas Factory"))
+        expect(page).to_have_title(re.compile("conda_forge_atlas Factory"))
 
         # 2. Check feedstock-health page card is visible and has correct content (expect handles wait)
         about_card = page.locator("#feedstock-health--about")

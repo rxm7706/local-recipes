@@ -17,7 +17,7 @@ warnings: []
 
 ## Intent
 
-**Problem:** Eight **03** stations owe a STEWRD-CAP-15 domain skill. The estate has an atlas-adjacent SKF skill (`cf-atlas-legacy`) and no `pyforge-<station>` skill compiled from `src/shared/packages/pyforge-<station>/`. canopy:FR-37 forbids proving the pattern on a station that already has a skill.
+**Problem:** Eight **03** stations owe a STEWRD-CAP-15 domain skill.
 
 **Approach:** Compile one agentskills.io-compliant, version-pinned, provenance-backed content skill from a station package that has **no** skill today (`pyforge-scribe` — smallest CLI-complete station, no `.claude/skills/pyforge-scribe/`). Use the existing SKF module (`_bmad/skf/`, `.claude/skills/skf-*`, `skf-extract-public-api` / `skf-validate-frontmatter` / `skf-validate-output`). Do not invent a second compiler. Do not compile STEWRD-CAP-16 personas. Do not replace `conda-forge-expert`. Do not write `CLAUDE.md` / `AGENTS.md` except via `skf-export-skill` (this story skips export).
 
@@ -42,7 +42,6 @@ Source is `src/shared/packages/pyforge-scribe/` (CLI package). Portal (`django-s
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| Proof station | No `.claude/skills/pyforge-scribe/` on `origin/main` | Versioned skill + `active` symlink + brief | Atlas `cf-atlas-legacy` is not the proof |
 | SKF compile | Brief `source_repo` = scribe package | `generated_by: create-skill`, provenance commit pin | Missing SKF scripts fail meta tests |
 | Agent core task | Skill description + Quick Start | `scribe capture` / `scribe graph compile` / `scribe recall` documented with SRC cites | Do not tell agents to import `pyforge.scribe` internals (AD-7) |
 | Export skipped | CLAUDE.md / AGENTS.md | Byte-identical to base (no SKF managed section) | Hand-edits of those files fail the meta test |
@@ -55,7 +54,6 @@ Source is `src/shared/packages/pyforge-scribe/` (CLI package). Portal (`django-s
 
 - `.claude/skills/pyforge-scribe/skill-brief.yaml` — SKF brief (create-skill input contract)
 - `.claude/skills/pyforge-scribe/0.1.0/pyforge-scribe/` — agentskills.io package (`SKILL.md`, `context-snippet.md`, `metadata.json`, `provenance-map.json`)
-- `.claude/skills/pyforge-scribe/active` — symlink to `0.1.0` (same shape as `cfe-recipe-generation` / `cf-atlas-legacy`)
 - `.claude/skills/skf-create-skill/` + `_bmad/skf/skf-create-skill/` — existing compiler (read-only)
 - `.claude/skills/shared/scripts/skf-extract-public-api.py` — extraction used at compile
 - `.claude/skills/shared/scripts/skf-validate-frontmatter.py` / `skf-validate-output.py` — validators tests invoke
@@ -79,7 +77,7 @@ Source is `src/shared/packages/pyforge-scribe/` (CLI package). Portal (`django-s
 
 ## Design Notes
 
-Proof station is **scribe**, not atlas (`cf-atlas-legacy` already exists) and not a persona. Public contract is the `scribe` CLI (package AD-7): `__init__.py` exports only `__version__`. SKF extract of `__init__.py` + `cli.py` yields `capture_cmd`, `graph_compile`, `recall_cmd`, `main`.
+Public contract is the `scribe` CLI (package AD-7): `__init__.py` exports only `__version__`. SKF extract of `__init__.py` + `cli.py` yields `capture_cmd`, `graph_compile`, `recall_cmd`, `main`.
 
 Export is optional this story: canopy:AD-17 says export is the **only** allowed write into CLAUDE.md/AGENTS.md; skipping export keeps those files clean.
 

@@ -28,7 +28,7 @@ ledger_key = "4-2-persistent-fleet-health-surface-fr-11"
 id = 3
 type = "story"
 title = "Adoption-tracking watch axis (FR-12)"
-description = "`--watch adoption` to normalize cf_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes"
+description = "`--watch adoption` to normalize conda_forge_atlas's `adoption-stage` and `version-downloads` signals into the same Finding shape as the existing axes"
 verify = "`doctor.sources.atlas` calls the `adoption_stage`/`version_downloads` MCP tools and normalizes their output into `Finding(source=Source.ADOPTION, ...)` objects — following Story 2.1's exact MCP-first pattern."
 covers = ["DOCTOR-CAP-7", "DOCTOR-REQ-12"]
 after = []

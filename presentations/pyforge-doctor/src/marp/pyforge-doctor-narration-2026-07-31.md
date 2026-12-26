@@ -4,7 +4,7 @@
 
 ## Scene 01 — Cover
 
-One line: Doctor is the health and diagnostics authority of the PyForge factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across cf_atlas and Warden; Doctor is the consolidation.
+One line: Doctor is the health and diagnostics authority of the PyForge factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across conda_forge_atlas and Warden; Doctor is the consolidation.
 
 ## Scene 02 — Act I — The Physician
 
@@ -32,7 +32,7 @@ Act III: Doctor is the consolidation of instruments the factory already runs —
 
 ## Scene 08 — Existing instruments
 
-The instruments Doctor unifies: the cf_atlas health surface (feedstock-health, staleness-report, behind-upstream), the cf_atlas advisory and lifecycle watch (cve-watcher, release-cadence, adoption), and Warden's engine self-check, called as a library. One bedside manner over all of them.
+The instruments Doctor unifies: the conda_forge_atlas health surface (feedstock-health, staleness-report, behind-upstream), the conda_forge_atlas advisory and lifecycle watch (cve-watcher, release-cadence, adoption), and Warden's engine self-check, called as a library. One bedside manner over all of them.
 
 ## Scene 09 — Prescriptions, not reports
 

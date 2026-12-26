@@ -50,7 +50,7 @@ Evidence:
 
 - **Substantive updates (4 files)** — body content states facts that changed:
   - `deployment-guide.md` — env-var table is missing 15+ new vars; concurrency defaults are stale.
-  - `architecture-cf-atlas.md` — Phase K still described as REST fanout; missing _http.py surface expansion.
+  - `architecture-conda-forge-atlas.md` — Phase K still described as REST fanout; missing _http.py surface expansion.
   - `architecture-conda-forge-expert.md` — missing pointer to new `reference/atlas-phase-engineering.md`.
   - `architecture.md` (unified roll-up) — propagates from above.
 
@@ -94,7 +94,7 @@ NEW: add 15 new enterprise-routing env vars and 3 operational tunables:
 
 Rationale: closes the air-gap deployment gap. Previously some upstream services had no env override; v7.8.x added all of them.
 
-#### A.2 `architecture-cf-atlas.md` — phase architecture updates
+#### A.2 `architecture-conda-forge-atlas.md` — phase architecture updates
 
 OLD: Phase K described as REST fanout with N concurrent workers per repo.
 
@@ -117,7 +117,7 @@ Rationale: the new reference doc is the on-ramp for anyone authoring or refactor
 
 #### A.4 `architecture.md` (unified) — roll-up
 
-Propagate the cf-atlas + conda-forge-expert sub-doc changes upward. Bump any `(v7.7)` or `(v7.7.2)` section-version markers.
+Propagate the conda-forge-atlas + conda-forge-expert sub-doc changes upward. Bump any `(v7.7)` or `(v7.7.2)` section-version markers.
 
 ### B. Pin-only frontmatter bumps (12 files)
 
@@ -140,7 +140,7 @@ No body changes.
 **Success criteria**:
 - Every `_bmad-output/projects/local-recipes/` file shows `source_pin: 'conda-forge-expert v7.8.1'` (or equivalent for JSON).
 - `deployment-guide.md` env-var table includes all 15 new enterprise-routing vars.
-- `architecture-cf-atlas.md` describes Phase K as GraphQL batch.
+- `architecture-conda-forge-atlas.md` describes Phase K as GraphQL batch.
 - `architecture-conda-forge-expert.md` references `reference/atlas-phase-engineering.md`.
 - `bmad-agent-pm` returns clean.
 - No spec under `implementation-artifacts/` claims work that v7.8.x has already shipped (status: "shipped" note added if applicable).

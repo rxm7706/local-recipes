@@ -45,7 +45,7 @@ estate strategy. Written as part of the 2026-08-26 chain-currency sweep; the
   Track A supersession and absorbed microsoft-org-sweep (Spec archived) into the
   FR-67 track.
 - **Epic 14 — query dashboards (14.1–14.4, done; runs `20260813-094919`,
-  `20260815-112701`).** Panel/Bokeh hand-someone-a-link views over `cf_atlas.db`:
+  `20260815-112701`).** Panel/Bokeh hand-someone-a-link views over `conda_forge_atlas.db`:
   static view catalog for 6 zero-arg CLIs (`06c982c837`), a pluggable widget-type
   registry (`01027a26ec` + a review pass fixing magic-number/dispatch-key gaps),
   Bokeh WebSocket interactivity (`4bc5370124` + a typed-io_loop/regression review

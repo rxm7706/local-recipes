@@ -20,28 +20,23 @@ review_loop_iteration: 0
 
 <!-- Primary key: frozen spec ID **A3** (tickets.toml D-2 — the Epic.Story alias "2.3" is
      informational only). Sprint key: a3-implement-incrementalparquetdataset-for-ttl-gating.
-     Epic 2 / Wave A — `nebi` Scaffold & Catalog.
-     EXECUTION MODE (spec § 2.5): **LOOP-S** — the DESIGNATED FIRST loop-driven story and
-     worktree smoke (validates the AD-18 multi-project-symlink worktree bootstrap and
-     measures worktree env-materialization cost before Wave B commits to loop execution).
-     BUT this drafting/implementation run is **DEV-AUTO in-container**: the container
-     cannot materialize the lean `pyforge-atlas` env under `--frozen` (pixi.lock lacks it —
-     deferred-work entry 1) and cannot exercise the worktree bootstrap, so the worktree
-     smoke + env-materialization-cost measurement are recorded as WORKSTATION-DEFERRED
-     validations (the A1 precedent: A1 deferred the one-time hooks approval the same way).
-     Q-gate: none. verify_gate (sprint-status): "consumes: kedro-test" — A3 adds NO new
-     named gate; it EXTENDS kedro-catalog-check's flip-resolution coverage (the 15 flips
-     keep A2's gate green) and ADDS dataset unit tests collected by kedro-test.
-     Depends on: A1 (DONE, scaffold + lean env + kedro-test) and A2 (DONE, 73-entry
-     catalog + ttls namespace + kedro-catalog-check + the 15-entry FLIP_LIST handoff),
-     both merged to main (HEAD 64dd91f). Drafted unattended 2026-07-17 by bmad-agent-po.
-     Legacy grounding: the cf-atlas-legacy provenance skill
-     (.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/) is the primary reference for
-     the legacy `_TTL_GATED` / `phase_state` machinery this story replaces; load-bearing
-     claims spot-verified against the live tree.
-     CFE Rule 1: the conda-forge-expert skill WAS invoked in the drafting session before
-     analyzing atlas tooling; the implementation session must invoke it again before
-     reading/modifying anything under .claude/skills/conda-forge-expert/ or before
+     Epic 2 / Wave A — `nebi` Scaffold & Catalog. EXECUTION MODE (spec § 2.5): **LOOP-S** —
+     the DESIGNATED FIRST loop-driven story and worktree smoke (validates the AD-18
+     multi-project-symlink worktree bootstrap and measures worktree env-materialization cost
+     before Wave B commits to loop execution). BUT this drafting/implementation run is
+     **DEV-AUTO in-container**: the container cannot materialize the lean `pyforge-atlas`
+     env under `--frozen` (pixi.lock lacks it — deferred-work entry 1) and cannot exercise
+     the worktree bootstrap, so the worktree smoke + env-materialization-cost measurement
+     are recorded as WORKSTATION-DEFERRED validations (the A1 precedent: A1 deferred the
+     one-time hooks approval the same way). Q-gate: none. verify_gate (sprint-status):
+     "consumes: kedro-test" — A3 adds NO new named gate; it EXTENDS kedro-catalog-check's
+     flip-resolution coverage (the 15 flips keep A2's gate green) and ADDS dataset unit
+     tests collected by kedro-test. Depends on: A1 (DONE, scaffold + lean env + kedro-test)
+     and A2 (DONE, 73-entry catalog + ttls namespace + kedro-catalog-check + the 15-entry
+     FLIP_LIST handoff), both merged to main (HEAD 64dd91f). Drafted unattended 2026-07-17
+     by bmad-agent-po. CFE Rule 1: the conda-forge-expert skill WAS invoked in the drafting
+     session before analyzing atlas tooling; the implementation session must invoke it again
+     before reading/modifying anything under .claude/skills/conda-forge-expert/ or before
      spot-verifying the legacy `atlas_phase.py` TTL machinery. -->
 
 ## Story
@@ -128,12 +123,7 @@ resumability primitive). Invariants: **AD-5**, **AD-18**, **AD-11**.
   - [ ] 1.1 Invoke the `conda-forge-expert` skill (Skill tool) before reading/modifying any
         `.claude/skills/conda-forge-expert/**` or spot-verifying `atlas_phase.py`. Per
         CLAUDE.md Rule 1, atlas-tooling analysis requires the skill loaded first.
-  - [ ] 1.2 Read the legacy TTL machinery from the `cf-atlas-legacy` skill (primary
-        reference): `.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/write-paths-and-checkpoints.md`
-        § "TTL machinery" (`_TTL_GATED` gate-column map: `F→downloads_fetched_at`,
-        `G→vdb_scanned_at`, `G'→[]` row-absence, `H→pypi_version_fetched_at`,
-        `K→github_version_fetched_at`, `L→[]` per-source; reset = timestamps NULLed, nothing
-        deleted) and § "Bootstrap sub-step driver". This is the behavior A3 encapsulates.
+  - This is the behavior A3 encapsulates.
   - [ ] 1.3 Re-read A2's handoff: the A2 story file's Dev Notes "What done hands to A3/B1"
         + "A3 handoff — the flip list (15 entries)"; `conf/base/parameters.yml` (`ttls:`
         namespace); `tests/catalog/conftest.py` (`FLIP_LIST`, `EXPECTED_FLIP_MARKERS`,
@@ -266,15 +256,9 @@ completable in-container.
 
 ### The legacy TTL machinery this story replaces (AD-5 / FR-3 / FR-4)
 
-Legacy (cf-atlas-legacy skill, `write-paths-and-checkpoints.md` § TTL machinery, authoritative):
-`atlas_phase._TTL_GATED` maps each phase to `(gate_column, scope)` pairs on the monolithic
-`packages` table — `F→(downloads_fetched_at, conda_name IS NOT NULL)`,
-`G→(vdb_scanned_at, …)`, `G'→[]` (reset by `package_version_vulns` row-absence),
-`H→(pypi_version_fetched_at, pypi_name IS NOT NULL)`,
-`K→(github_version_fetched_at, conda_name IS NOT NULL)`, `L→[]` (per-registry `*_fetched_at`,
-reset per-source). A phase re-fetches a row when its gate column is NULL or older than the
-phase's TTL; fresh rows (within TTL) are skipped. `_reset_ttl` NULLs the timestamps (forces
-re-fetch), deletes nothing. Checkpoint cursors live in the separate `phase_state` SQLite table.
+A phase re-fetches a row when its gate column is NULL or older than the phase's TTL; fresh rows
+(within TTL) are skipped. `_reset_ttl` NULLs the timestamps (forces re-fetch), deletes nothing.
+Checkpoint cursors live in the separate `phase_state` SQLite table.
 
 Target (AD-5): the `*_fetched_at` row-level gate is encapsulated in the ONE reusable
 `IncrementalParquetDataset`; TTLs are **per-dataset** (declared in the catalog via A2's
@@ -445,8 +429,6 @@ Gate content run via the fat-env interim until the workstation re-lock lands the
 - Architecture: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`
   [AD-5; AD-2; AD-3; AD-11; AD-18; Consistency Conventions (timestamps epoch-seconds, additive schema
   evolution); Structural Seed `datasets/`]
-- Legacy grounding: `.claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/write-paths-and-checkpoints.md`
-  [§ TTL machinery: `_TTL_GATED`, `_reset_ttl`; § Bootstrap sub-step driver]; `.../SKILL.md` [phase/TTL table]
 - A2 handoff: `_bmad-output/projects/pyforge-atlas/implementation-artifacts/a2-define-the-data-catalog-for-all-sources-outputs.md`
   [Dev Notes "Per-dataset TTL parameters"; "What done hands to A3/B1"; "A3 handoff — the flip list (15 entries)"]
 - A1 precedent (workstation-deferred pattern): `.../implementation-artifacts/a1-scaffold-the-kedro-pixi-project-via-nebi.md`

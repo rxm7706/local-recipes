@@ -106,7 +106,7 @@ Type / Effort / Deps: feature / M / Story 37.1 (the data root), stacked on Story
   - **The export** over that root (before review round 1's fixes): exit 0 in 4.3 s, 8.0 MB in all; the largest page is 571 KB (distribution-breakdown,
     "5,000 of 210,170 rows, the largest downloads_90d first"); version-downloads 421 KB (5,000 of 448,301). 17 of the
     34 boards carry data and a data-build stamp: feedstock-health (28,966 rows), my-feedstocks (60,380),
-    staleness-report, query-atlas, detail-cf-atlas and adoption-stage (34,720 packages), version-downloads,
+    staleness-report, query-atlas, detail-conda-forge-atlas and adoption-stage (34,720 packages), version-downloads,
     distribution-breakdown, the four seed-gap boards (220, 40, 13, 462), identity-catalog (871), identity-ops,
     identity-workbook, identity-export-snapshot and factory-status. The other 17 are honest-empty: estate-cache (Story
     36.3), behind-upstream, whodepends, universe-sbom and live-catalog-coverage (Story 37.4), cve-watcher,

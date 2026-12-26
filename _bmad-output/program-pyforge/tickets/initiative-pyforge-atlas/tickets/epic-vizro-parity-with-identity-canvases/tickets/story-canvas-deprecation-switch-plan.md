@@ -25,7 +25,7 @@ scripts.
 **Approach:** Add an `INVENTORY_IDENTITY_UI` env-var-controlled mode (`both` | `canvas` |
 `vizro`, default `both`) read independently in each of the two quartet scripts (no shared
 module exists between `priority.py` and `ot_identity.py` today -- confirmed by direct
-inspection; this mirrors the already-accepted `_cf_atlas_db_path()` duplication precedent
+inspection; this mirrors the already-accepted `_conda_forge_atlas_db_path()` duplication precedent
 between `vcs_sources.py`/`request_datasets.py`, spec-21-2). `both` and `canvas` behave
 identically in this story's code paths (canvas writers run, unchanged); `vizro` skips ONLY the
 canvas-writing calls -- it does **not** gate the Vizro dashboard's own availability

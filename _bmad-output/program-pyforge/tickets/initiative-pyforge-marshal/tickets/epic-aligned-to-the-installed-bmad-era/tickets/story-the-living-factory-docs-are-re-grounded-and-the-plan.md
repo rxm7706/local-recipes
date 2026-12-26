@@ -14,7 +14,7 @@ surface:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/index.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal/architecture-pyforge-marshal.md
-  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-cf-atlas/architecture-cf-atlas.md
+  - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md
@@ -305,7 +305,7 @@ So that `bmad-drift` reports no `surface-changed` warning and the next out-of-ba
 
 **Type:** docs • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal MARSHL-CAP-39 (shipped 2026-09-06; no capability text moves); no AD moves
 **Flag:** none (a `docs` story, `spec-feature-flag-governance` Q1)
-**Surface:** the eleven living documents under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` (`index.md`, `architecture.md`, `architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `integration-architecture.md`, `development-guide.md`, `deployment-guide.md`, `source-tree-analysis.md`, `project-overview.md`) and `project-parts.json`, `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`, `_bmad-output/projects/pyforge-marshal/.sync-baseline.json`
+**Surface:** the eleven living documents under `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/` (`index.md`, `architecture.md`, `architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`, `architecture-mcp-server.md`, `architecture-bmad-infra.md`, `integration-architecture.md`, `development-guide.md`, `deployment-guide.md`, `source-tree-analysis.md`, `project-overview.md`) and `project-parts.json`, `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`, `_bmad-output/projects/pyforge-marshal/.sync-baseline.json`
 **Given** `.sync-baseline.json` stamped on 2026-10-04 at conda-forge-expert v8.91.8 and gotcha G120, the skill at v8.108.0 and G131, and a SYNC-RUNBOOK whose commands name an environment that exposes no task
 **When** each living document takes a dated 2026-12-06 banner stating the live factory row and what moved in its own subject, the body environment rosters and the body statements the window made false are corrected in place with a dated note, `project-parts.json` is re-measured, SYNC-RUNBOOK's commands and pointers resolve (`pyforge-guild`, `pyforge-marshal`), and `python scripts/bmad_drift_check.py --write-baseline` runs after those edits are committed
 **Then** `pixi run -e pyforge-guild bmad-drift-check` prints no `surface-changed` line, and `detectors-ci` exits 0 with no warning on its `bmad-drift` row

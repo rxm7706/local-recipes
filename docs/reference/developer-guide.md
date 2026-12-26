@@ -257,7 +257,7 @@ The environments recipe work uses. The repository has many more (one per station
 | `win` | Windows builds | win + python + spec-kit + build |
 | `osx` | macOS builds | osx + python + spec-kit + build |
 | `grayskull` | Recipe generation only | python + spec-kit + grayskull + crm (`pypi`, `cran` tasks) |
-| `vuln-db` | CVE DB / SBOM work | python + spec-kit + vuln-db (AppThreat multi-source; `vdb-refresh`, `build-cf-atlas`, `atlas-phase`) |
+| `vuln-db` | CVE DB / SBOM work | python + spec-kit + vuln-db (AppThreat multi-source; `vdb-refresh`, `build-conda-forge-atlas`, `atlas-phase`) |
 | `gcloud` | One-time GCP auth | python + spec-kit + gcloud-sdk (linux-64 and osx-arm64 only) |
 | `pyforge-guild` | Session default for everything outside recipe work | station CLIs and the Guild tasks; a bare `pixi run <task>` resolves here (`default` is its alias) |
 | `pyforge-warden` | Warden compliance gate | pyforge-warden member (`warden` CLI, `pyforge-warden-test`) |

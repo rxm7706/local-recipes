@@ -63,7 +63,7 @@ Legacy reads:
 3. **Registries.** Maven asks for the group and the artifact; NuGet takes the last stable version; crates the newest
    stable version.
 4. **Rate.** crates and rubygems run at one request a second (catalog `rps: 1.0`).
-5. **Agent.** Every registry request names atlas in its `User-Agent`, as legacy Phase L does (`cf-atlas/phase-l`):
+5. **Agent.** Every registry request names atlas in its `User-Agent`, as legacy Phase L does (`conda-forge-atlas/phase-l`):
    crates.io answers requests' default agent with a 403.
 
 Ledger key: `35-4-gitlab-codeberg-and-the-eight-registries-fill`.
@@ -97,7 +97,7 @@ Type / Effort / Deps: feature / M / Story 35.2 (the batches), Story 35.3 (`norma
   - `--pipelines vcs_health --nodes refresh_vcs_host_stores,refresh_vcs_registry_stores,track_upstream_versions,track_registry_versions`
     exit 0 in 22 min. crates.io answered every request 403; the registry node was re-run with the `User-Agent`
     fix (39 s, exit 0).
-  - Against legacy `cf_atlas.db` (`upstream_versions`, fetched the same day): every one of legacy's 725 packages with
+  - Against legacy `conda_forge_atlas.db` (`upstream_versions`, fetched the same day): every one of legacy's 725 packages with
     a version was asked.
 
     | Source | Atlas asked / with a version | Legacy with a version | Same version where both hold |

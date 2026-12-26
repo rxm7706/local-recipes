@@ -1,13 +1,13 @@
 """The atlas Watch-axis gather filter -- MCP-first, CLI fallback (Stories
 2.1/2.2, FR-4/FR-5, AD-5/AD-6).
 
-``gather(axis)`` normalizes one of cf_atlas's Watch-axis signals into
+``gather(axis)`` normalizes one of conda_forge_atlas's Watch-axis signals into
 ``Finding`` tuples, one per underlying row (never re-aggregated -- mirrors
 ``sources/warden.py``'s "never re-aggregated" rule). Five axes are wired:
 
 * ``"staleness"`` (Story 2.1) -- ``staleness_report`` -> ``Source.STALENESS_REPORT``.
 * ``"cve"`` (Story 2.2) -- ``cve_watcher`` -> ``Source.CVE_WATCHER``.
-* ``"behind-upstream"`` (Story 41.2, DW-FU-6-2) -- ``behind_upstream`` (cf_atlas's
+* ``"behind-upstream"`` (Story 41.2, DW-FU-6-2) -- ``behind_upstream`` (conda_forge_atlas's
   existing behind-upstream query, a bare JSON list of rows) ->
   ``Source.BEHIND_UPSTREAM``, one WARN per feedstock whose latest conda
   version lags its upstream-of-record. Opt-in only, like ``adoption``: never

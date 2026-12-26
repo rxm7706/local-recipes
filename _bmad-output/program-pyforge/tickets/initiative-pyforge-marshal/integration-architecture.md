@@ -52,7 +52,7 @@ A rebuild that gets the parts right individually but misses these contracts will
                                               │                           │                       │
                                               ▼ (atlas pipeline)          ▼ (MCP wire format)     │
                                 ┌──────────────────────────┐   ┌────────────────────────┐         │
-                                │   Part 2: cf_atlas        │   │  Part 3: MCP server     │         │
+                                │   Part 2: conda_forge_atlas        │   │  Part 3: MCP server     │         │
                                 │   - 22 exec. phases       │   │  - 46 tools (44 sync    │         │
                                 │     (B → S; 23 cataloged) │◀──│    + 2 async), stdio    │         │
                                 │   - schema v29            │   │  - thin subprocess      │         │
@@ -83,7 +83,7 @@ A rebuild that gets the parts right individually but misses these contracts will
                           ┌───────────────────────────────────────────────────┐                     │
                           │  Shared state: .claude/data/conda-forge-expert/   │◀────────────────────┘
                           │  ★ ABSENT in this checkout (gitignored, unbuilt)  │
-                          │  - cf_atlas.db (SQLite WAL)                       │
+                          │  - conda_forge_atlas.db (SQLite WAL)                       │
                           │  - vdb/, vdb-cache/                                │
                           │  - cve/                                            │
                           │  - pypi_conda_map.json                             │
@@ -123,7 +123,7 @@ Each contract is a relationship between two parts (or a part and a shared resour
 
 ### Contract 1: Part 1 ↔ Part 2 — Shared `scripts/` directory
 
-**Description**: cf_atlas lives **inside** Part 1's `.claude/skills/conda-forge-expert/scripts/` directory. The orchestrator (`conda_forge_atlas.py`), the 22 executable phase functions, the query CLIs, and the support modules (`_cf_graph_versions.py`, `_parquet_cache.py`, `_sbom.py`) are all in this directory alongside Part 1's recipe-lifecycle scripts.
+**Description**: conda_forge_atlas lives **inside** Part 1's `.claude/skills/conda-forge-expert/scripts/` directory. The orchestrator (`conda_forge_atlas.py`), the 22 executable phase functions, the query CLIs, and the support modules (`_cf_graph_versions.py`, `_parquet_cache.py`, `_sbom.py`) are all in this directory alongside Part 1's recipe-lifecycle scripts.
 
 **Why this coupling exists**: the atlas serves Part 1's recipe-authoring queries (`scan_for_vulnerabilities`, `check_dependencies`, `behind-upstream`, etc.). Moving the atlas to a separate directory would force Part 1's scripts to import across a module boundary that doesn't exist today.
 
@@ -133,11 +133,11 @@ Each contract is a relationship between two parts (or a part and a shared resour
 
 ### Contract 2: Parts 1+2 → Shared data directory
 
-**Description**: Both parts read/write `.claude/data/conda-forge-expert/`. Part 2 owns the writes (atlas phases populate `cf_atlas.db`, the cve_manager populates `cve/`, vdb tools populate `vdb/`); Part 1 owns the reads (recipe-lifecycle scripts query cf_atlas.db for intelligence).
+**Description**: Both parts read/write `.claude/data/conda-forge-expert/`. Part 2 owns the writes (atlas phases populate `conda_forge_atlas.db`, the cve_manager populates `cve/`, vdb tools populate `vdb/`); Part 1 owns the reads (recipe-lifecycle scripts query conda_forge_atlas.db for intelligence).
 
 **Data directory contents** (as documented; see the correction below):
-- `cf_atlas.db` + `cf_atlas.db-shm` + `cf_atlas.db-wal` — SQLite (WAL mode) primary
-- `cf_atlas_meta.json` — atlas run metadata
+- `conda_forge_atlas.db` + `conda_forge_atlas.db-shm` + `conda_forge_atlas.db-wal` — SQLite (WAL mode) primary
+- `conda_forge_atlas_meta.json` — atlas run metadata
 - `cf-graph-<kind>.tar.gz` — cf-graph offline snapshot, four files since v8.102.0 (corrected 2026-12-06; `cf-graph-countyfair.tar.gz` is the pre-split fallback)
 - `pypi_conda_map.json` — PyPI→conda name cache
 - `vdb/`, `vdb-cache/` — AppThreat vulnerability DB
@@ -328,7 +328,7 @@ For `pyforge-doctor` the extra is **declared but not yet wired** — Doctor's co
 - 4 introspection/query: `read_atlas_dataset`, `list_atlas_pipelines`, `list_atlas_datasets`, `query_vizro_ai`
 
 **This is separate from and additive to the legacy 46-tool server (Contract 3).** The two surfaces:
-- expose **different** capabilities (recipe lifecycle + cf_atlas queries vs. Kedro pipeline execution + Parquet dataset reads)
+- expose **different** capabilities (recipe lifecycle + conda_forge_atlas queries vs. Kedro pipeline execution + Parquet dataset reads)
 - follow **different** internal patterns (subprocess wrappers over a foreign script tree vs. in-process calls into its own library)
 - are registered **independently** by the operator (Contract 7b)
 
@@ -502,7 +502,7 @@ Every arrow is a cross-part contract.
 2. Tier 2 wrapper: .agents/scripts/conda-forge-expert/atlas_phase.py
 3. Subprocess: Tier 1 .claude/skills/conda-forge-expert/scripts/atlas_phase.py
 4. atlas_phase.py imports conda_forge_atlas as cfa.
-5. cfa.open_db() opens .claude/data/conda-forge-expert/cf_atlas.db (WAL mode).
+5. cfa.open_db() opens .claude/data/conda-forge-expert/conda_forge_atlas.db (WAL mode).
 6. cfa.init_schema(conn) — idempotent migration to v29.
 7. cfa.run_single_phase("F", conn) →
        phase_f_downloads() reads PHASE_F_SOURCE env var →
@@ -546,7 +546,7 @@ Phase F doesn't touch BMAD, Part 1's recipe-lifecycle, or Part 3's MCP server. S
 5. CI consumes the exit code as the gate.
 ```
 
-The doctrine "the hand that builds is never the gate that judges" is realized here structurally: findings and verdict live in different modules, and the verdict module is single-owner. `pyforge-doctor` mirrors the shape exactly (`urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`, its own `verdict.py`) and its stated purpose is to consolidate pyforge-warden + cf_atlas signals into that one envelope — making it the clearest example of the cross-part contract pattern the whole system is built on.
+The doctrine "the hand that builds is never the gate that judges" is realized here structurally: findings and verdict live in different modules, and the verdict module is single-owner. `pyforge-doctor` mirrors the shape exactly (`urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`, its own `verdict.py`) and its stated purpose is to consolidate pyforge-warden + conda_forge_atlas signals into that one envelope — making it the clearest example of the cross-part contract pattern the whole system is built on.
 
 ### Air-gapped recipe authoring (JFrog-routed)
 
@@ -572,7 +572,7 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | Tier 1 script doesn't emit JSON | Part 3 ↔ Part 1 | `_run_script` falls back to `{"error": "Failed to parse JSON output", stdout, stderr, exit_code}` — caller sees the error |
 | `JFROG_API_KEY` set in shell that calls external hosts | All parts → enterprise | Documented in 3 places (CLAUDE.md, project-context.md, enterprise-deployment.md); no automated detection |
 | MCP server not registered in a fresh clone | Part 3 / Part 5 | **Correction**: this was recorded as "missing `.mcp.json` (deferred work)". Registration lives in `~/.claude.json` **by design** (Contract 7b); the failure mode is a clone with no server and no explanation. Fix by documenting operator setup, not by adding `.mcp.json` |
-| `cf_atlas.db` schema older than **v29** | Parts reading the DB | `init_schema()` runs on every connection open and migrates additively; safe to call on stale DBs |
+| `conda_forge_atlas.db` schema older than **v29** | Parts reading the DB | `init_schema()` runs on every connection open and migrates additively; safe to call on stale DBs |
 | `pypi_conda_map.json` stale (>7d) | Part 1 name resolution | `update_mapping_cache` MCP tool refreshes; TTL is informational, not enforced |
 | Build's `build.pid` leaks (orphan process) | Part 3 trigger_build | Manual cleanup; `_active_build` reference is per-server-process only |
 | Stray `src/pyforge/__init__.py` added to any dist | Part 5 internal (C8) | Silently shadows the other four dists' subpackages — missing modules, no import error. Assert the absence in a test |
@@ -591,7 +591,7 @@ The doctrine "the hand that builds is never the gate that judges" is realized he
 | Part | Version source | Bump trigger |
 |---|---|---|
 | Part 1 (skill) | `CHANGELOG.md` TL;DR + `MANIFEST.yaml: version` (separate surfaces) | Semver: PATCH for fixes, MINOR for new gotchas/sections, MAJOR for breaking workflow changes. CHANGELOG bumps on every release; MANIFEST bumps only on portability protocol changes (currently **v7.0.0**; release is **v8.79.1**). |
-| Part 2 (cf_atlas) | `SCHEMA_VERSION` constant in `conda_forge_atlas.py` (line 139) + CHANGELOG of skill | Schema version increments on every additive migration. Currently **v29**. |
+| Part 2 (conda_forge_atlas) | `SCHEMA_VERSION` constant in `conda_forge_atlas.py` (line 139) + CHANGELOG of skill | Schema version increments on every additive migration. Currently **v29**. |
 | Part 3 (MCP server) | No explicit version — implied by Part 1's CHANGELOG | If MCP tool signature changes, treat as Part 1 MINOR bump. |
 | **Part 5 (products)** | **Five independent** `pyproject.toml: version` surfaces, one per dist | Product semver, decoupled from the skill release line. A skill release does **not** imply a product release, or vice versa. |
 | **Part 5 (report schemas)** | `$id`-carrying `report-schema.json` per product (`urn:local-recipes:pyforge-{warden,doctor}:report-schema`) | **Frozen contracts.** Any change is consumer-visible; the `$id` is the compatibility handle, so a breaking change needs a new one, not an edit. |
@@ -658,12 +658,12 @@ Plus the cross-cutting items (36 pixi envs in two families as of 2026-12-06, env
            ┌──────────────────────────────────────┐
            │  Tier 1 Python scripts                │ Part 1 implementation
            │  read/write recipe.yaml + query      │
-           │  cf_atlas.db via _http.py             │
+           │  conda_forge_atlas.db via _http.py             │
            └──────────────┬───────────────────────┘
                           │
                           ▼
            ┌──────────────────────────────────────┐
-           │  Shared data: cf_atlas.db, vdb/,      │ Parts 1+2 shared
+           │  Shared data: conda_forge_atlas.db, vdb/,      │ Parts 1+2 shared
            │  cve/, mapping caches                 │
            └──────────────┬───────────────────────┘
                           │ build green, PR opened

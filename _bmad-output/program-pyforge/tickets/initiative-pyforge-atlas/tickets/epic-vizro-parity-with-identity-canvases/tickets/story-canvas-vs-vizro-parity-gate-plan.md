@@ -68,7 +68,7 @@ coverage.
   from `tests/packaging/test_ot_handoffs.py` — that file lives in a different pytest
   root (`tests/packaging/`, repo-root-scoped) from `src/shared/packages/pyforge-atlas/tests/
   dashboard/` (package-scoped), and importing test code from another test file is not this
-  repo's pattern. This duplication mirrors the already-accepted `_cf_atlas_db_path()`
+  repo's pattern. This duplication mirrors the already-accepted `_conda_forge_atlas_db_path()`
   duplication between `vcs_sources.py` and `request_datasets.py` (spec-21-2 Code Map).
 - Resolve the repo root for `importlib.util.spec_from_file_location`'s `scripts/` path the
   same way `dashboard/data.py::default_data_root()` already does in THIS package — an

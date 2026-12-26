@@ -44,11 +44,11 @@ created: '2026-07-16'
 
 ## Tier 3 — Read-surface & operational confirmations
 
-- Live-confirmed CLI consumers (`behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-cf-atlas`, `staleness-report`) + the raw `package_maintainers ⋈ maintainers` JOIN pattern → v5.1 D1/D2 ACs (maintainer-role as BSL dimension; consumer set ports first). _Source: feedstock-refresh / feedstock-failure-remediation._
+- Live-confirmed CLI consumers (`behind-upstream`, `query-atlas`, `whodepends`, `feedstock-health`, `my-feedstocks`, `detail-conda-forge-atlas`, `staleness-report`) + the raw `package_maintainers ⋈ maintainers` JOIN pattern → v5.1 D1/D2 ACs (maintainer-role as BSL dimension; consumer set ports first). _Source: feedstock-refresh / feedstock-failure-remediation._
 - Live-verify-over-cached mandate (G66/G74/G78 across langflow/flyte/db-gpt) → v5.1 § 3.4 freshness boundary (pipeline snapshots advisory for submission gating).
 - Q3 bounds: vizro-ai in-env; litellm excluded (py3.14); copilot bridge TOS-bound single-dev; llama.cpp/ollama/mlx-lm as local options → v5.1 Q3 text. _Source: library-llms-full / copilot-to-api._
 - FR-7 audit scope: second unregistered MCP server `tools/gemini_server.py` → v5.1 § 3.3 MCP bullet. _Source: claude-team-memory.md._
-- `ANACONDA_API_BASE` as a distinct override (detail-cf-atlas build-matrix chain) → v5.1 § 3.3 + § 13.1. _Source: enterprise-deployment § 5._
+- `ANACONDA_API_BASE` as a distinct override (detail-conda-forge-atlas build-matrix chain) → v5.1 § 3.3 + § 13.1. _Source: enterprise-deployment § 5._
 
 ## Tier 4 — Candidate signals (recorded, not committed)
 

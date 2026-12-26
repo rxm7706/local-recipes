@@ -16,7 +16,7 @@ warnings: ['oversized']
 
 ## Intent
 
-**Problem:** `cf_atlas.db` is queryable today only via 11 text-output CLIs
+**Problem:** `conda_forge_atlas.db` is queryable today only via 11 text-output CLIs
 (`staleness-report`, `feedstock-health`, `whodepends`, …) or hand-written SQL — nothing
 renders the same data as a linkable page.
 
@@ -27,21 +27,21 @@ self-contained Bokeh HTML fragment per view. Each view calls that CLI's own
 `query()` function verbatim (dynamic import, mirroring the `_load()` idiom already used in
 `.claude/skills/conda-forge-expert/tests/unit/test_mapping_gap.py`) — no new SQL, no second
 data layer. The other 5 CLIs (`whodepends`, `version-downloads`, `find-alternative`,
-`detail-cf-atlas`, `scan-project`) all require a package-name/path argument, so they don't
+`detail-conda-forge-atlas`, `scan-project`) all require a package-name/path argument, so they don't
 fit a parameterless static view; they're deferred to the interactive layer (Story 14.3).
 
 ## Boundaries & Constraints
 
-**Always:** query cf_atlas.db by calling the matching CLI script's existing `query(**kwargs)`
+**Always:** query conda_forge_atlas.db by calling the matching CLI script's existing `query(**kwargs)`
 verbatim (dynamic import via `importlib.util.spec_from_file_location`, same idiom as
-`test_mapping_gap.py::_load`) — never new SQL/ibis against cf_atlas.db. Render via
+`test_mapping_gap.py::_load`) — never new SQL/ibis against conda_forge_atlas.db. Render via
 `bokeh.embed.components()` only (script+div fragment) — never `server_document`/
 `autoload_server`/any live-session API. Keep `src/pyforge/atlas/**/*.py` free of any
 `sqlite3` import — the pre-existing F1 gate (`tests/singularity/test_duckdb_sole_engine.py`)
 must stay green; it AST-scans literal imports in that tree only, so dynamic-loading a script
 that itself imports `sqlite3` (living under `.claude/skills/conda-forge-expert/scripts/`,
 outside that tree) is the deliberate, documented way this module honors both "query
-cf_atlas.db directly" (Epic 14) and "DuckDB/Parquet is the sole engine in the migrated
+conda_forge_atlas.db directly" (Epic 14) and "DuckDB/Parquet is the sole engine in the migrated
 surface" (Epic 7/F1) at once.
 
 **Block If:** `bokeh>=3.9.2` fails to solve into the `pyforge-atlas` pixi environment
@@ -56,7 +56,7 @@ one of the 5 parameter-requiring CLIs.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| HAPPY_PATH | fixture cf_atlas.db, `staleness-report` view | script+div fragment; rows == fixture rows in the view's declared column order | No error expected |
+| HAPPY_PATH | fixture conda_forge_atlas.db, `staleness-report` view | script+div fragment; rows == fixture rows in the view's declared column order | No error expected |
 | EMPTY_RESULT | fixture query returns 0 rows | fragment renders with declared columns, 0 data rows | No error expected |
 | DB_MISSING | `DB_PATH.exists()` is False (the CLI's own `query()` does `sys.exit(1)`) | `cli_bridge` catches the `SystemExit` and raises `CfAtlasDbUnavailableError` | Caller gets a catchable exception, not a killed process |
 | UNKNOWN_VIEW | caller requests a view name not in `STATIC_VIEWS` | raises `KeyError` naming the unknown view | No silent `None` / wrong view |
@@ -110,11 +110,11 @@ one of the 5 parameter-requiring CLIs.
   - `[low]` `[patch]` `registry.py` misattributed `behind-upstream`'s dropped `_priority` column to mimicking the CLI's `main()`, when it's actually `render_rows`'s own column-whitelist projection. Fixed the comment.
   - `[low]` `[patch]` `load_cli_module` raised a raw, unclear error when the resolved script path didn't exist. Added an explicit `path.is_file()` check raising the existing clear `ImportError` message.
   - `[low]` `[patch]` `View` was `frozen=True` but its `query_kwargs` field was a plain mutable `dict`, undermining immutability/hashability. Wrapped it in `MappingProxyType` via `__post_init__`.
-  - Rejected as noise/out-of-scope for this diff (not re-listed individually): defensive guards for CLI return shapes already verified-impossible for the 6 in-scope CLIs (empty-tuple/`None`/non-dict rows); the `sys.modules`/`sys.path` global-mutation collision risk (mirrors pre-existing, spec-directed precedent, no concurrent callers exist yet); the epic-level the initiative ticket's "DuckDB" wording for `cf_atlas.db` (a different, already-`status: ready` artifact outside this diff, and this story's own Design Notes already correct the record for its own purposes); the new module coexisting with the existing Vizro `dashboard/` staleness page (explicitly mandated by the Epic 14 Spec's own Non-goals); bokeh's transitive dependency footprint (inherent to the epic-mandated rendering primitive); and two tests reaching into real ambient CLI source for signature/column-parity contract checks (correct test design, not a hermeticity bug).
+  - Rejected as noise/out-of-scope for this diff (not re-listed individually): defensive guards for CLI return shapes already verified-impossible for the 6 in-scope CLIs (empty-tuple/`None`/non-dict rows); the `sys.modules`/`sys.path` global-mutation collision risk (mirrors pre-existing, spec-directed precedent, no concurrent callers exist yet); the epic-level the initiative ticket's "DuckDB" wording for `conda_forge_atlas.db` (a different, already-`status: ready` artifact outside this diff, and this story's own Design Notes already correct the record for its own purposes); the new module coexisting with the existing Vizro `dashboard/` staleness page (explicitly mandated by the Epic 14 Spec's own Non-goals); bokeh's transitive dependency footprint (inherent to the epic-mandated rendering primitive); and two tests reaching into real ambient CLI source for signature/column-parity contract checks (correct test design, not a hermeticity bug).
 
  (all 11 skill CLIs do
 `sqlite3.connect(DB_PATH)`; the F1 gate's own docstring calls it "the legacy hand-rolled
-cf_atlas.db (a SQLite store)" pending retirement). The migrated `dashboard/` module reads a
+conda_forge_atlas.db (a SQLite store)" pending retirement). The migrated `dashboard/` module reads a
 *different*, separately-populated Parquet/BSL catalog that's incomplete for these metrics
 today (`dashboard/data.py`'s `PACKAGES_PARQUET` comment: staleness/detail pages are
 "BSL-wired shells" returning empty until a composed store lands, DW-D2) — so matching the
@@ -165,12 +165,12 @@ interactive layer, Story 14.3).
 - `pixi run -e pyforge-atlas python -m pytest src/shared/packages/pyforge-atlas/tests/singularity -q` -- 3 passed (F1 gate still green)
 - `pixi install -e pyforge-atlas` -- bokeh 3.9.2 solved cleanly
 
-**Residual risks:** none blocking. Noted-but-rejected: the `sys.modules`/`sys.path` global-mutation pattern (inherited from an existing repo precedent, no concurrent callers today — worth revisiting if Story 14.3's WebSocket layer adds concurrent view loads); the epic-level `spec-atlas-query-dashboards/SPEC.md` still narratively calls `cf_atlas.db` "DuckDB" even though it's SQLite — this story's own Design Notes correct the record for implementation purposes, but the epic Spec artifact itself is unchanged (out of this diff's scope).
+**Residual risks:** none blocking. Noted-but-rejected: the `sys.modules`/`sys.path` global-mutation pattern (inherited from an existing repo precedent, no concurrent callers today — worth revisiting if Story 14.3's WebSocket layer adds concurrent view loads); the epic-level `spec-atlas-query-dashboards/SPEC.md` still narratively calls `conda_forge_atlas.db` "DuckDB" even though it's SQLite — this story's own Design Notes correct the record for implementation purposes, but the epic Spec artifact itself is unchanged (out of this diff's scope).
 
 ## Criteria (Story 13.1)
 
 **Effort:** M • **Deps:** — • **Status:** done
-**Given** the live `cf_atlas.db` **When** a curated catalog view mirroring one of the 11
+**Given** the live `conda_forge_atlas.db` **When** a curated catalog view mirroring one of the 11
 query CLIs (`staleness-report`, `feedstock-health`, `whodepends`, …) renders **Then** it
 emits a self-contained HTML fragment whose rows agree with its CLI counterpart's output on
 the same database snapshot **And** rendering a static view opens zero WebSocket

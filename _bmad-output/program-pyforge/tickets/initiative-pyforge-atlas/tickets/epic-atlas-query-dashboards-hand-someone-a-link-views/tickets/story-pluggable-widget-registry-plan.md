@@ -221,7 +221,7 @@ Never implement Bokeh WebSocket/live-session rendering (Story 14.3). Never modif
 scalar-column grid (`staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`,
 `cve-watcher`, `release-cadence`, `adoption-stage`, `find-alternative`); 1
 (`version-downloads`, ordered by `upload_unix`/`total_downloads` per package version) is a
-per-version download trend suited to a chart; 2 (`detail-cf-atlas`'s single-entity record with
+per-version download trend suited to a chart; 2 (`detail-conda-forge-atlas`'s single-entity record with
 nested build-matrix/vdb sub-sections, `scan-project`'s multi-section grouped dependency
 report) are hierarchical/pivot-shaped. Only `"grid"` is seeded because every one of today's 6
 `STATIC_VIEWS` entries is grid-shaped — "chart"/"pivot" are each a future one-entry-plus-one-

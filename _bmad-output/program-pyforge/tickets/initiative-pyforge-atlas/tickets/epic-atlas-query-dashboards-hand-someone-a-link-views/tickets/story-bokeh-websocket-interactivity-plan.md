@@ -18,13 +18,13 @@ warnings: ['oversized']
 
 **Problem:** Story 14.1's static fragments open zero WebSocket connections by design, and
 Story 14.2's `Widget.websocket_renderer` slot is deliberately left `None` on every seeded
-widget — nothing in the catalog can filter, drill, or re-sort live against `cf_atlas.db`;
+widget — nothing in the catalog can filter, drill, or re-sort live against `conda_forge_atlas.db`;
 every interaction today means a full page reload against a fresh static fragment.
 
 **Approach:** Fill the `"grid"` widget's `websocket_renderer` slot with a per-view Bokeh
 `Application`/`FunctionHandler` session builder (a live filter-by-maintainer input plus a
 sort-by-column select, both re-executing through the existing `cli_bridge` against
-`cf_atlas.db`), run it on Bokeh's own server (`bokeh.server.server.Server`) as the actual
+`conda_forge_atlas.db`), run it on Bokeh's own server (`bokeh.server.server.Server`) as the actual
 WebSocket-protocol runtime, and mount it behind a new, minimal Starlette ASGI app
 (`views/asgi.py`) whose one route embeds the live session via
 `bokeh.embed.server_document()` — the swappable "any ASGI host" layer ATLAS-CAP-2 requires.
@@ -60,12 +60,12 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
 
 | Scenario | Input / State | Expected Output / Behavior | Error Handling |
 |----------|--------------|---------------------------|----------------|
-| HAPPY_PATH_FILTER | Live doc for `staleness-report`; maintainer `TextInput.value` set to a handle owning exactly one fixture package | `ColumnDataSource.data` narrows to that package's row(s) — re-queried against `cf_atlas.db`, not filtered in-memory | No error expected |
+| HAPPY_PATH_FILTER | Live doc for `staleness-report`; maintainer `TextInput.value` set to a handle owning exactly one fixture package | `ColumnDataSource.data` narrows to that package's row(s) — re-queried against `conda_forge_atlas.db`, not filtered in-memory | No error expected |
 | HAPPY_PATH_SORT | Sort-by `Select.value` changed to a numeric column | `ColumnDataSource.data` reorders ascending by that column, nulls last | No error expected |
 | NO_MAINTAINER_KWARG | A `View` whose `query_kwargs` lacks `maintainer` (built via `dataclasses.replace` in the test, not a real registry entry) | Live doc renders with the sort control only — no maintainer `TextInput` | No error expected |
 | UNKNOWN_LIVE_VIEW | ASGI `/live/{view_name}` requested with an unregistered name | 404 response | Translated from `get_view`'s `KeyError` — no raw traceback |
 | LIVE_SESSION_ROUND_TRIP | A real `Server` on an ephemeral port; `pull_session()` connects to `/staleness-report` | Returns a `ClientSession` whose `.document` contains the expected `DataTable`/`TextInput`/`Select` models | No error expected |
-| DB_UNAVAILABLE_AT_LOAD | `cf_atlas.db` missing when a session first loads | `CfAtlasDbUnavailableError` propagates out of `modify_doc` (that one session fails; server keeps running) | Matches `render_view`'s existing propagate-don't-swallow behavior — no new handling invented |
+| DB_UNAVAILABLE_AT_LOAD | `conda_forge_atlas.db` missing when a session first loads | `CfAtlasDbUnavailableError` propagates out of `modify_doc` (that one session fails; server keeps running) | Matches `render_view`'s existing propagate-don't-swallow behavior — no new handling invented |
 
 </intent-contract>
 
@@ -93,7 +93,7 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
 
 **Acceptance Criteria:**
 - [x] Given `pixi run -e pyforge-atlas kedro-test`, when it runs after this story's changes, then the full suite passes, including Story 14.1/14.2's unmodified tests
-- [x] Given a live `Server` built via `build_live_server(port=0, allow_websocket_origin=[...])`, when `pull_session()` connects to `/staleness-report` and its maintainer filter changes, then the resulting document's `DataTable` source reflects a fresh `cf_atlas.db` query — a genuine live WebSocket round trip, not a static fragment (see Spec Change Log for how this is satisfied: the offline callback test + the live connectivity test jointly, not one single wire-level test — Bokeh's own boomerang-suppression protocol design makes a single-session closed loop unobservable)
+- [x] Given a live `Server` built via `build_live_server(port=0, allow_websocket_origin=[...])`, when `pull_session()` connects to `/staleness-report` and its maintainer filter changes, then the resulting document's `DataTable` source reflects a fresh `conda_forge_atlas.db` query — a genuine live WebSocket round trip, not a static fragment (see Spec Change Log for how this is satisfied: the offline callback test + the live connectivity test jointly, not one single wire-level test — Bokeh's own boomerang-suppression protocol design makes a single-session closed loop unobservable)
 - [x] Given the ASGI app's `/live/{view_name}` route, when requested for a registered view, then the response HTML contains a `server_document`-shaped embed script referencing the configured live-server URL, and rendering that page itself opens zero WebSocket connections (only the browser, loading the embedded script, opens one)
 - [x] Given `tests/singularity/test_duckdb_sole_engine.py`, when it runs after this story's changes, then it still passes unmodified — no new literal `sqlite3` import anywhere under `src/pyforge/atlas/`
 
@@ -108,7 +108,7 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
 
 - 2026-08-14: The Acceptance Criteria's LIVE_SESSION_ROUND_TRIP bullet ("pull_session()
   connects ... and its maintainer filter changes, then the resulting document's DataTable
-  source reflects a fresh cf_atlas.db query — a genuine live WebSocket round trip") is
+  source reflects a fresh conda_forge_atlas.db query — a genuine live WebSocket round trip") is
   satisfied by the COMBINATION of `test_maintainer_filter_narrows_rows_via_a_real_requery`
   (offline, proves the callback does a real re-query) and
   `test_live_session_round_trip_via_a_real_websocket_connection` (a real `Server` + genuine
@@ -217,7 +217,7 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
     changes previously-established behavior; Story 14.2's spec accurately documents what was
     true when Story 14.2 shipped); sorting a column with mixed non-`None` Python types (e.g. int
     and str in the same column) raising `TypeError` (no special handling anywhere in the
-    pre-existing static-render path either, `cf_atlas.db`'s real schema is per-column-typed,
+    pre-existing static-render path either, `conda_forge_atlas.db`'s real schema is per-column-typed,
     and the I/O matrix never committed to defending against a data-quality bug upstream); the
     maintainer `TextInput`'s initial value being hardcoded to `""` even if `view.query_kwargs`
     ever carried a non-`None` default (unreachable today — every one of the 6 `STATIC_VIEWS`
@@ -252,7 +252,7 @@ this story proves the mechanism works via tests, not a hosted, deployed service.
     module-global `_PATCHED_CURDOCS` stack forever, corrupting `curdoc()` for every later test in
     the same process (`RuntimeError: Patched curdoc has been previously destroyed`) once the
     associated `Document` is garbage-collected. Reproduced this directly: a test that deleted
-    `cf_atlas.db` after load, then changed the maintainer filter to force
+    `conda_forge_atlas.db` after load, then changed the maintainer filter to force
     `CfAtlasDbUnavailableError` out of the live `on_change` callback, failed unrelated tests in
     `tests/views/test_widgets.py`/`test_render.py` 5/5 runs with it present, 0/5 without (3/3
     clean on the pre-review commit). The shipped code was verified correct by direct inspection
@@ -355,7 +355,7 @@ Status: done
 
 **Summary.** Filled Story 14.2's `Widget.websocket_renderer` slot for the `"grid"` widget type
 with a real live Bokeh WebSocket session (Epic 14 ATLAS-CAP-2): a maintainer-filter `TextInput` that
-re-queries `cf_atlas.db` through the existing `cli_bridge` seam, and a sort-by-column `Select`
+re-queries `conda_forge_atlas.db` through the existing `cli_bridge` seam, and a sort-by-column `Select`
 that re-orders the live `ColumnDataSource` — both real server-side round trips over a genuine
 Bokeh WebSocket session, not client-side-only interactivity. The session runtime
 (`views/live.py`) uses Bokeh's own high-level `bokeh.server.server.Server` and stays fully
@@ -453,7 +453,7 @@ patches.
 **Effort:** M • **Deps:** S-14.2 • **Status:** done
 **Given** the ASGI host chosen in this story's spec (the contract is "any ASGI host" —
 explicitly NOT contingent on DW-H3/Wagtail) **When** at least one catalog view runs live
-**Then** filter/drill/re-sort execute against `cf_atlas.db` over a Bokeh WebSocket
+**Then** filter/drill/re-sort execute against `conda_forge_atlas.db` over a Bokeh WebSocket
 session **And** swapping the host touches mounting code only, never a view definition —
 the static mode (S-14.1) survives unchanged underneath.
 

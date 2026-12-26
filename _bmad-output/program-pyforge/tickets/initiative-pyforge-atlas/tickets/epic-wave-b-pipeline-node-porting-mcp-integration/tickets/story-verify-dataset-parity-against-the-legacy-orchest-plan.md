@@ -27,21 +27,21 @@ so that the legacy orchestrator (and `phase_state`) can be retired on recorded e
 
 ## Scoping — B4 is an ATTENDED wave-boundary event (spec §2.5, AD-11/AD-19)
 
-**READ THIS FIRST.** B4's headline deliverable — the credentialed full parity run comparing Kedro Parquet outputs against a **real operator `cf_atlas.db`**, plus the **human sign-off** that authorizes retiring the legacy orchestrator — is an **attended, credentialed, wave-boundary event** (AD-19; credentialed runs are attended-only, AD-11). It **cannot** happen in this loop/container: there is no credentialed `cf_atlas.db` here, and the sign-off is a human act. The story therefore splits into **BUILD-NOW** (all real, in-container, gated) vs **DEFER-TO-EVENT** (recorded as DW-B4-*).
+**READ THIS FIRST.** B4's headline deliverable — the credentialed full parity run comparing Kedro Parquet outputs against a **real operator `conda_forge_atlas.db`**, plus the **human sign-off** that authorizes retiring the legacy orchestrator — is an **attended, credentialed, wave-boundary event** (AD-19; credentialed runs are attended-only, AD-11). It **cannot** happen in this loop/container: there is no credentialed `conda_forge_atlas.db` here, and the sign-off is a human act. The story therefore splits into **BUILD-NOW** (all real, in-container, gated) vs **DEFER-TO-EVENT** (recorded as DW-B4-*).
 
 **DO NOT** fabricate a parity pass. **DO NOT** mark the legacy orchestrator retired. **DO NOT** delete `phase_state` / `bootstrap-data`. **DO NOT** hand-author legacy values into any fixture (DW-B1-1 discipline). The in-loop `parity-diff` gate green is **NOT** evidence of legacy parity (PARITY_NOTES.md).
 
 ### BUILD-NOW (this story, all gated in-loop)
 
 1. **Tighten the parity frame-diff engine** (DW-B1-1 part b). `harness.py` under-checks two ways: (a) it derives the compared column set from the EXPECTED frame only → a node that grows a **spurious column** passes; (b) `check_dtype=False` → an **int64-vs-float64** regression passes. Extract a tightened diff into the package that asserts **column-SET equality (both directions)** + **tightens dtype where the JSON/Parquet round-trip allows**, and re-point `harness.py` at it. Add tests proving the tightened diff now **FAILS** on a spurious-column frame and a wrong-dtype frame (it must **bite**), while the existing B1/B2/B3 fixtures stay green.
-2. **Build the credentialed-parity-run tooling** — a `parity-diff` companion comparator that, GIVEN a real `cf_atlas.db` path, compares the Kedro Parquet outputs of the **legacy-surface views** (the `v_actionable_packages` family per Q1) against the legacy tables and reports **row-count + value drift** (timestamp/ordering-only diffs documented benign). Two modes: **FIXTURE** mode (offline, synthetic, in-loop — the shipped gate) and **CREDENTIALED** mode (only when a real `cf_atlas.db` is supplied — the attended event). **No credentials / live DB in tests.**
+2. **Build the credentialed-parity-run tooling** — a `parity-diff` companion comparator that, GIVEN a real `conda_forge_atlas.db` path, compares the Kedro Parquet outputs of the **legacy-surface views** (the `v_actionable_packages` family per Q1) against the legacy tables and reports **row-count + value drift** (timestamp/ordering-only diffs documented benign). Two modes: **FIXTURE** mode (offline, synthetic, in-loop — the shipped gate) and **CREDENTIALED** mode (only when a real `conda_forge_atlas.db` is supplied — the attended event). **No credentials / live DB in tests.**
 3. **The evidence-record template + retirement-gate mechanism** — a documented parity-evidence artifact shape (view · legacy row count · kedro row count · material-drift verdict · human sign-off) and the explicit machine rule that legacy retirement (`phase_state` removal, FR-4) is marked **ONLY** after recorded evidence + sign-off. Provide the scaffold; the actual sign-off is deferred.
 4. **AD-14 scope encoding** — B4 compares **legacy-surface outputs only**; the B8/B9/B10 new-signal datasets (basilisk vuln source / release velocity / migration-readiness) are **OUT** of parity scope. Encode this so the compared-view set provably excludes those signals.
 5. **Recapture tooling (DW-B1-1 part a)** — B4 provides the **capture tooling** that, at the attended event, recaptures fixtures from a REAL legacy run (not shape-only seeds). Provide the tool (fixture-mode in-container); the actual recapture happens at the event. Keep the B1/B2 shape-only seeds **honestly flagged** until then.
 
 ### DEFER-TO-EVENT (record as DW-B4-*, do NOT do in-container)
 
-- The credentialed full parity run against a real operator `cf_atlas.db` (AD-19 attended).
+- The credentialed full parity run against a real operator `conda_forge_atlas.db` (AD-19 attended).
 - The human sign-off + marking the legacy orchestrator for retirement (`phase_state` removal / FR-4).
 - The DW-B1-1-part-a fixture **recapture** from a real legacy run (B4 ships the tool; the event runs it).
 - DW-B2-4 BigQuery routing pre-flight (route `pypi_bigquery_downloads_raw` → `BigQueryDownloadsDataset` **before** any credentialed Phase-P run) — an attended-event pre-flight; deferring it keeps `kedro-catalog-check` at 38 (no catalog change in-loop).
@@ -50,7 +50,7 @@ so that the legacy orchestrator (and `phase_state`) can be retired on recorded e
 
 (spec § 9 Story B4 + tickets.toml Story B4 (3.4), binding — the 4 ACs. Each AC is scoped honestly BUILD-NOW vs DEFER.)
 
-1. **AC-1 — parity check compares Kedro Parquet vs legacy `cf_atlas.db` tables, zero material drift per Q1's default** (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign). **BUILD-NOW:** the comparator exists and runs in FIXTURE mode in-loop (proving the plumbing + the Q1 default row-count+value comparison + the benign-diff classification), and in CREDENTIALED mode when a real DB is supplied. **DEFER:** the credentialed run against a real operator `cf_atlas.db` (no credentialed DB in-container; AD-19 attended) → DW-B4-1.
+1. **AC-1 — parity check compares Kedro Parquet vs legacy `conda_forge_atlas.db` tables, zero material drift per Q1's default** (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign). **BUILD-NOW:** the comparator exists and runs in FIXTURE mode in-loop (proving the plumbing + the Q1 default row-count+value comparison + the benign-diff classification), and in CREDENTIALED mode when a real DB is supplied. **DEFER:** the credentialed run against a real operator `conda_forge_atlas.db` (no credentialed DB in-container; AD-19 attended) → DW-B4-1.
 2. **AC-2 — the harness is a fixture-based, loop-callable `parity-diff` pixi task.** **BUILD-NOW (fully):** the existing `parity-diff` pixi task (`pytest tests/parity`) stays the in-loop gate; the tightened frame-diff and the FIXTURE-mode comparator both run under it, offline + non-credentialed (AD-11).
 3. **AC-3 — parity evidence is recorded with human sign-off; ONLY then is the legacy orchestrator marked for retirement.** **BUILD-NOW:** the evidence-record template + the machine retirement-gate (`may_retire_legacy(...)` returns `(False, reason)` until every legacy-surface view has a credentialed, zero-material-drift evidence record WITH a human sign-off). **DEFER:** the actual recorded evidence + sign-off + the retirement marking (`phase_state` removal, FR-4) → DW-B4-2 / DW-B4-3.
 4. **AC-4 — B4 compares legacy-surface outputs only; B8/B9/B10 signals are OUT of parity scope (AD-14).** **BUILD-NOW (fully):** the legacy-surface view registry provably excludes basilisk / velocity / migration-readiness, enforced by a scope test.
@@ -69,7 +69,7 @@ so that the legacy orchestrator (and `phase_state`) can be retired on recorded e
   - [x] 2.2 `may_retire_legacy(records) -> RetirementDecision` — returns `allowed=False` with a precise `reason` UNLESS **every** legacy-surface view has a `run_mode="credentialed"` record with `material_drift=False` AND a non-empty `human_sign_off`. Encodes FR-4 / AD-19: retirement marked ONLY after recorded evidence + sign-off. In-loop (no credentialed records, no sign-off) it correctly returns `allowed=False`.
   - [x] 2.3 A documented evidence-artifact template committed under `tests/parity/` (or `docs/`) — the shape the attended run records (view · legacy row count · kedro row count · material-drift verdict · benign-diff notes · human sign-off), plus the explicit retirement rule prose.
 - [x] **Task 3 — IO-bearing comparator + capture tooling under `tests/parity/`** (AC: 1, 5) — lives in `tests/parity/` (NOT the package) because it legitimately reads a legacy SQLite DB (`sqlite3` is on the package `IO_DENYLIST`; `tests/` is not scanned). Mirrors `harness.py`'s home (which already does file IO).
-  - [x] 3.1 `tests/parity/parity_runner.py` — the credentialed-parity comparator. `run_parity(*, legacy_db=None, kedro_store=None, view_names=None) -> list[ParityEvidenceRecord]`. **FIXTURE mode** (default, `legacy_db=None`): builds a tiny **synthetic** in-memory SQLite legacy surface + a matching synthetic Kedro-Parquet-shaped frame, runs `compare_frames`, emits `run_mode="fixture"` evidence — the shipped in-loop gate that proves the comparator's plumbing (row-count + value drift + benign classification) WITHOUT any real DB. **CREDENTIALED mode** (`legacy_db=<path>` supplied): opens the real `cf_atlas.db` read-only, runs each legacy-surface view's SQL, loads the corresponding Kedro Parquet from `kedro_store`, diffs, emits `run_mode="credentialed"` evidence. **No credentials / live DB touched in tests** — credentialed mode is exercised only via a synthetic fixture DB, never a real one.
+  - [x] 3.1 `tests/parity/parity_runner.py` — the credentialed-parity comparator. `run_parity(*, legacy_db=None, kedro_store=None, view_names=None) -> list[ParityEvidenceRecord]`. **FIXTURE mode** (default, `legacy_db=None`): builds a tiny **synthetic** in-memory SQLite legacy surface + a matching synthetic Kedro-Parquet-shaped frame, runs `compare_frames`, emits `run_mode="fixture"` evidence — the shipped in-loop gate that proves the comparator's plumbing (row-count + value drift + benign classification) WITHOUT any real DB. **CREDENTIALED mode** (`legacy_db=<path>` supplied): opens the real `conda_forge_atlas.db` read-only, runs each legacy-surface view's SQL, loads the corresponding Kedro Parquet from `kedro_store`, diffs, emits `run_mode="credentialed"` evidence. **No credentials / live DB touched in tests** — credentialed mode is exercised only via a synthetic fixture DB, never a real one.
   - [x] 3.2 `tests/parity/capture_fixtures.py` — the DW-B1-1-part-a **recapture tooling**: `capture_legacy_fixtures(legacy_db, out_dir, node_names=None)` — captures the legacy OUTPUT snapshot per parity node from a REAL legacy run into the tracked fixture shape (replacing shape-only seeds). In-container it runs only against a synthetic fixture DB (no credentials). The actual recapture happens at the attended event.
   - [x] 3.3 Optional `python -m` entry / documented command for the credentialed run (attended-only) — a thin `__main__` or a documented `pixi run` companion invocation. Do NOT wire a default `pixi run` that requires a real DB.
 - [x] **Task 4 — tests under `tests/parity/`** (AC: 1, 3, 4, 5)
@@ -88,12 +88,12 @@ so that the legacy orchestrator (and `phase_state`) can be retired on recorded e
 
 ### The scope discipline (get this right first)
 
-- **B4 is the ONE attended parity boundary event of Wave B** (spec §2.5, AD-19). The credentialed run + human sign-off + legacy retirement are **structurally impossible in this container** (no credentialed `cf_atlas.db`; sign-off is human). Build the **mechanism** honestly; defer the **event**. Every "green" here is a plumbing/regression-guard green, **not** a legacy-parity claim (PARITY_NOTES.md is explicit: "A green `parity-diff` in B2 is NOT evidence of legacy parity" — the same holds for B4's in-loop gate).
+- **B4 is the ONE attended parity boundary event of Wave B** (spec §2.5, AD-19). The credentialed run + human sign-off + legacy retirement are **structurally impossible in this container** (no credentialed `conda_forge_atlas.db`; sign-off is human). Build the **mechanism** honestly; defer the **event**. Every "green" here is a plumbing/regression-guard green, **not** a legacy-parity claim (PARITY_NOTES.md is explicit: "A green `parity-diff` in B2 is NOT evidence of legacy parity" — the same holds for B4's in-loop gate).
 - **Never fake credentialed data. Never mark retirement. Never delete `phase_state`/`bootstrap-data`.** [Source: ARCHITECTURE-SPINE.md#AD-19; spec §9 Story B4]
 
 ### The two-place split (invariant-driven — this is load-bearing)
 
-The credentialed comparator MUST read a legacy **SQLite** `cf_atlas.db`, but `sqlite3` is on the package `IO_DENYLIST` (`tests/catalog/test_no_inline_io.py`, which scans `ATLAS_PKG.rglob('*.py')` — the whole package, minus 4 exempt root files; `tests/` is NOT scanned). Therefore:
+The credentialed comparator MUST read a legacy **SQLite** `conda_forge_atlas.db`, but `sqlite3` is on the package `IO_DENYLIST` (`tests/catalog/test_no_inline_io.py`, which scans `ATLAS_PKG.rglob('*.py')` — the whole package, minus 4 exempt root files; `tests/` is NOT scanned). Therefore:
 
 - **Pure, IO-free logic → the PACKAGE** `src/pyforge/atlas/parity/` (`frame_diff.py`, `legacy_surface.py`, `evidence.py`): reusable, testable, survives `test_no_inline_io` + the AD-1 (`dagster`/`kedro_mcp`) scan by construction (pandas / dataclasses / stdlib only). New subpackage `__init__.py` IS scanned — keep it import-clean. `test_scan_covers_the_whole_package` stays green automatically (no additions to `NO_INLINE_IO_EXEMPT`).
 - **IO-bearing runner + capture tooling → `tests/parity/`** (`parity_runner.py`, `capture_fixtures.py`): legitimately uses `sqlite3` + Parquet reads, exactly where `harness.py` already does file IO. This is the "documented companion" the AC allows; the credentialed path is attended-only.
@@ -120,7 +120,7 @@ Keep the order-independent, null-unified comparison (`_normalize`: project → `
 
 ### The legacy-surface view set (Q1 default) + AD-14 exclusion
 
-Q1's adopted default: **exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign** [Source: spec §11 Q1; ARCHITECTURE-SPINE.md#AD-19]. The family (spec §3.3; cf-atlas-legacy `references/engineering-contracts.md#View discipline`): `v_actionable_packages`, `v_pypi_candidates`, `v_pypi_intelligence_valid`, `v_packages_enriched`, `v_current_version_vulns`.
+Q1's adopted default: **exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign** [Source: spec §11 Q1; ARCHITECTURE-SPINE.md#AD-19].
 
 **AD-14 (binding):** B8/B9/B10 new-signal datasets are **never parity-gated** — B4 compares legacy-surface outputs only. The compared set MUST exclude basilisk (FR-19), release-velocity (FR-20), migration-readiness (FR-21). Encode an explicit `EXCLUDED_NEW_SIGNAL_DATASETS` set and a `∩ == ∅` invariant so a future edit that adds a new-signal view to the parity set fails the scope test. [Source: ARCHITECTURE-SPINE.md#AD-14; tickets.toml Story B4 AC-4; spec §9 preamble "B8/B9/B10 are additive new-signal stories, not parity-gated"]
 
@@ -155,7 +155,7 @@ The credentialed comparator compares the Kedro Parquet **node outputs that back*
 
 ### Testing standards summary
 
-Fixture-based, offline, non-credentialed (AD-11). The credentialed comparator is exercised ONLY via a synthetic in-memory SQLite fixture + synthetic Parquet-shaped frames — never a real `cf_atlas.db`. The bite-proof tests are the load-bearing proof (DW-B1-1 part b): the tightened diff must FAIL on spurious-column + wrong-dtype frames and PASS on the honest round-trip-ambiguous cases. Member tree must stay green (253 + new).
+Fixture-based, offline, non-credentialed (AD-11). The credentialed comparator is exercised ONLY via a synthetic in-memory SQLite fixture + synthetic Parquet-shaped frames — never a real `conda_forge_atlas.db`. The bite-proof tests are the load-bearing proof (DW-B1-1 part b): the tightened diff must FAIL on spurious-column + wrong-dtype frames and PASS on the honest round-trip-ambiguous cases. Member tree must stay green (253 + new).
 
 ### References
 
@@ -165,7 +165,6 @@ Fixture-based, offline, non-credentialed (AD-11). The credentialed comparator is
 - [Source: ARCHITECTURE-SPINE.md#AD-11] — verify-first, gates fixture-based/non-credentialed/`--frozen`; credentialed runs attended-only.
 - [Source: src/shared/packages/pyforge-atlas/tests/parity/harness.py + PARITY_NOTES.md] — the harness to tighten; the DW-B1-1 discipline; the 26-node NODE_REGISTRY the credentialed run shares.
 - [Source: _bmad-output/projects/pyforge-atlas/implementation-artifacts/deferred-work.md#DW-B1-1, #DW-B1-3, #DW-B2-3, #DW-B2-4] — the parity-owned deferred items.
-- [Source: .claude/skills/cf-atlas-legacy/active/cf-atlas-legacy/references/engineering-contracts.md#View discipline] — the legacy-surface view definitions + the `v_actionable_packages` scope meta-test.
 - [Source: src/shared/packages/pyforge-atlas/tests/catalog/test_no_inline_io.py + conftest.py] — the whole-package IO/AD-1 scan the new `parity/` package must survive; the kedro-catalog-check=38 invariant.
 
 ## Dev Agent Record
@@ -183,7 +182,7 @@ claude-opus-4-8 (unattended bmad-agent-dev run)
 
 **BUILD-NOW (all in-loop, gated):**
 - Tightened frame-diff engine `pyforge.atlas.parity.frame_diff` (column-SET equality both directions + dtype tightening via symmetric JSON normalization). Re-pointed `harness.py` at it. Bite-proof: `test_frame_diff_bites.py`.
-- Credentialed-parity comparator `tests/parity/parity_runner.py` — FIXTURE mode (synthetic, offline, the shipped gate) + CREDENTIALED mode (real read-only `cf_atlas.db` + caller-supplied Kedro composition, never a real DB in tests).
+- Credentialed-parity comparator `tests/parity/parity_runner.py` — FIXTURE mode (synthetic, offline, the shipped gate) + CREDENTIALED mode (real read-only `conda_forge_atlas.db` + caller-supplied Kedro composition, never a real DB in tests).
 - Evidence record + retirement gate `pyforge.atlas.parity.evidence` — `may_retire_legacy` fails closed. Template `PARITY_EVIDENCE_TEMPLATE.md`.
 - AD-14 scope encoding `pyforge.atlas.parity.legacy_surface` — `EXCLUDED_NEW_SIGNAL_DATASETS` (basilisk/velocity/migration-readiness) ∩ parity set = ∅.
 - Recapture tooling `tests/parity/capture_fixtures.py` — shipped; recapture deferred; B1/B2 seeds stay flagged.
@@ -266,7 +265,7 @@ So that the legacy orchestrator (and `phase_state`) can be retired on recorded e
 
 **Given** the `parity-diff` harness built through B1–B3
 **When** the full credentialed parity run executes as an attended wave-boundary event
-**Then** the parity check compares Kedro Parquet outputs against legacy `cf_atlas.db` tables and reports zero material drift per Q1's default (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign)
+**Then** the parity check compares Kedro Parquet outputs against legacy `conda_forge_atlas.db` tables and reports zero material drift per Q1's default (exact row-count + value parity on the `v_actionable_packages`-family views; timestamp/ordering-only diffs documented benign)
 **And** the harness itself is a fixture-based, loop-callable `parity-diff` pixi task
 **And** parity evidence is recorded with human sign-off; only then is the legacy orchestrator marked for retirement
 **And** B4 compares legacy-surface outputs only — B8/B9/B10 signals are out of parity scope (AD-14).

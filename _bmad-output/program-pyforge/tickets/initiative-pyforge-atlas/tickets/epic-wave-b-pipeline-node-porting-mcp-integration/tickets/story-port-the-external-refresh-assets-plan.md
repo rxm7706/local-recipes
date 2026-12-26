@@ -106,16 +106,6 @@ The three refresh datasets compose `kedro_datasets` + injected callables exactly
 
 [Source: src/pyforge/atlas/datasets/request_datasets.py; datasets/vdb_boundary.py; datasets/incremental_parquet.py]
 
-### The three § 3.4 stores — legacy behavior + TTLs (cf-atlas-legacy / SKILL.md verified)
-
-| Store | Catalog entry | Legacy refresh | Upstream source | Cadence (== legacy TTL) | Consumers (read-only) |
-|---|---|---|---|---|---|
-| AppThreat vdb (`vdb/`, ~2.5 GB) | `vulnerability_vdb_store` (FLIP→`VDBStoreDataset`) | `vdb-refresh` pixi task, **vuln-db env**, `appthreat-vulnerability-db` | NVD / GHSA / OSV / npm / Snyk feeds | **weekly** (bootstrap) | Phases G / G', `detail-cf-atlas`, `inventory-channel`, `scan-project` |
-| Offline OSV CVE store (`cve/`) | `vulnerability_osv_offline_store` (FLIP→`OSVOfflineStoreDataset`) | `update-cve-db` → `cve_manager.py` | osv.dev GCS bucket (`OSV_VULNS_BUCKET_URL`) | **weekly** (`CVE_TTL_DAYS=7`) | `vulnerability_scanner.py` offline mode / `scan-project` |
-| `pypi_conda_map.json` flat cache | `pypi_conda_map_store` (JSONDataset; export-node writer) | `update-mapping-cache` → `mapping_manager.py` | regro/cf-graph (parselmouth) + conda-forge-metadata API — **Q6: replaced by Phase C export** | **weekly** (`MAPPING_TTL_DAYS=7`) | `name_resolver.py`, `recipe-generator.py`, `mapping_gap.py` (re-point = DW-B5-1) |
-
-`bootstrap_data.py` already orchestrates the first two; the migrated pipeline must not regress below that coverage. [Source: spec §3.4 the in-scope stores table + §5.2 items 2/3 + §5.4 cadence; conda-forge-expert SKILL.md `update_cve_database`/`update_mapping_cache`/`vdb-refresh`; conf/base/parameters.yml `ttls` (`vulnerability_osv_offline_store: 604800`, `pypi_conda_map_store: 604800`); conf/base/globals.yml `extra_overrides.OSV_VULNS_BUCKET_URL`, `paths.{vdb_store,osv_offline_store,pypi_conda_map}`]
-
 ### Files being touched (UPDATE files — current state → change → preserve)
 
 - `conf/base/catalog.yml` (UPDATE): `vulnerability_vdb_store` is today `kedro.io.MemoryDataset { data: ${globals:paths.vdb_store} }` (path-only, `# FLIP(B5)`); `vulnerability_osv_offline_store` is `partitions.PartitionedDataset`. **Change:** flip both `type:` to the new dataset classes; drop the `# FLIP(B5)` marker on the vdb entry. **Preserve:** the `${globals:...}` path/URL routing (no hardcoded hosts — AD-2), the honest "not pickle" vdb comment, every other entry untouched.

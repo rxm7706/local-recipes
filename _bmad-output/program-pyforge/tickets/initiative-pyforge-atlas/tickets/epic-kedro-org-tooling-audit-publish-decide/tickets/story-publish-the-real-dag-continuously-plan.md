@@ -194,7 +194,7 @@ original review of this identical diff, refuted by the code, or documentation-on
   speculative hardening against a hypothetical future non-string column is exactly what this repo's
   Simplicity First principle rules out.
 - "The five `_data_page`-built grids (feedstock-health, my-feedstocks, staleness-report,
-  query-atlas, detail-cf-atlas) have no `defaultColDef` pin or test coverage for the same hazard"
+  query-atlas, detail-conda-forge-atlas) have no `defaultColDef` pin or test coverage for the same hazard"
   (Blind Hunter + Edge Case Hunter, converged) — already adjudicated identically during 12-1's
   review: those pages' data is uniformly typed per column across all rows (re-verified true here),
   so the bug cannot fire there today.

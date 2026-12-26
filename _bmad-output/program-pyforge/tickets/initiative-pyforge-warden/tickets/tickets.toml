@@ -24,7 +24,7 @@ covers = ["WARDEN-REQ-19", "WARDEN-REQ-23", "WARDEN-REQ-24", "WARDEN-REQ-25", "W
 id = 4
 slug = "epic-machine-contract-cyclonedx-sbom"
 title = "Machine contract + CycloneDX SBOM"
-description = "The CI pipeline / cf_atlas consumes an honest SBOM."
+description = "The CI pipeline / conda_forge_atlas consumes an honest SBOM."
 covers = ["WARDEN-REQ-27", "WARDEN-CAP-7"]
 
 [[epic]]

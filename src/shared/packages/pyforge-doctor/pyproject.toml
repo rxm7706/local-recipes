@@ -5,7 +5,7 @@ requires = ["hatchling>=1.32.4"]
 [project]
 name = "pyforge-doctor"
 version = "0.1.0"
-description = "Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + cf_atlas signals into one schema-validated DoctorReport."
+description = "Pre-flight + fleet-watch diagnostics CLI (check/monitor/diagnose) consolidating pyforge-warden + conda_forge_atlas signals into one schema-validated DoctorReport."
 readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }

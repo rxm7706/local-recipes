@@ -429,7 +429,7 @@ can build on.
 **Why config/, not data/.** the initiative ticket's own open question resolves this:
 the catalog is a derived-but-tracked artifact (git-committed, reviewed like
 code), not mutable runtime state — `.claude/data/conda-forge-expert/` is
-gitignored (cf_atlas.db, caches). `config/` already holds
+gitignored (conda_forge_atlas.db, caches). `config/` already holds
 `skill-config.yaml`, a tracked, hand-and-tool-maintained file of the same
 character.
 

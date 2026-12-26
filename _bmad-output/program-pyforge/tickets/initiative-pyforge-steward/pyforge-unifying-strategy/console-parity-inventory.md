@@ -42,7 +42,7 @@ API. GitHub Pages serves the tree.
 
 One inherited assumption is worth killing now: **the atlas database does not feed this console.**
 `generate.py` sources repo files, git history, local loop homes and subprocess detectors. Any plan
-premised on "point the new front door at `cf_atlas.db` and re-render" is wrong.
+premised on "point the new front door at `conda_forge_atlas.db` and re-render" is wrong.
 
 ## The seven that resist
 

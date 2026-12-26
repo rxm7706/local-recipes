@@ -15,14 +15,14 @@ ledger_key = "20-1-relocate-atlas-data-defaults-and-add-pyforge-atlas-bootstrap"
 [[entry]]
 id = 2
 type = "story"
-title = "Remove cf_atlas.db seeds from production datasets"
+title = "Remove conda_forge_atlas.db seeds from production datasets"
 description = "no"
 verify = "no"
 covers = []
 after = ["21.1"]
 hitl = false
 risk = "low"
-ledger_key = "20-2-remove-cf_atlas-db-seeds-from-production-datasets"
+ledger_key = "20-2-remove-conda_forge_atlas-db-seeds-from-production-datasets"
 
 [[entry]]
 id = 3

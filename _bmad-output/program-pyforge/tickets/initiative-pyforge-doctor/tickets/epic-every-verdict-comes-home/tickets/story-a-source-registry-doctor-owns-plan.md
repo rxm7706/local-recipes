@@ -243,7 +243,7 @@ all `scope="repo"` — none of today's 9 read host/tmux state):
   self-report; not a judgment of an artifact — AD-11's existing exception,
   unaffected by this story).
 - `staleness-report`, `cve-watcher`, `behind-upstream`, `feedstock-health`,
-  `release-cadence`, `adoption` → subject `"atlas"` (all read `cf_atlas.db` /
+  `release-cadence`, `adoption` → subject `"atlas"` (all read `conda_forge_atlas.db` /
   Atlas's own intelligence layer).
 - `env-hygiene` → subject `"doctor"` (Doctor's own repo-wide environment/
   credential scan; no other station's artifact is being judged).

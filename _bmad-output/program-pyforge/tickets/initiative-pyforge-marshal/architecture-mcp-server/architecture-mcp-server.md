@@ -127,7 +127,7 @@ Operationalized:
 | **Project-scanning** | **2** | `scan_project`, `env_inspect` |
 | **Infrastructure** | **2** | `run_system_health_check`, `update_mapping_cache` |
 
-**Boundary note, flagged not forced:** a spec archive under the `pyforge-atlas` project asserts "23 of 46 atlas-relevant". The 2-tool delta is exactly `scan_project` + `env_inspect`, which are classed here as project-scanning but *do* read `cf_atlas.db`. Both numbers are defensible under different definitions of "atlas-relevant" — 21 by primary purpose, 23 by data dependency. Neither is wrong; state which definition you mean.
+**Boundary note, flagged not forced:** a spec archive under the `pyforge-atlas` project asserts "23 of 46 atlas-relevant". The 2-tool delta is exactly `scan_project` + `env_inspect`, which are classed here as project-scanning but *do* read `conda_forge_atlas.db`. Both numbers are defensible under different definitions of "atlas-relevant" — 21 by primary purpose, 23 by data dependency. Neither is wrong; state which definition you mean.
 
 ### Recipe-authoring surface (21 tools)
 
@@ -159,7 +159,7 @@ The autonomous loop (Part 1) calls these tools in order. All are sync except `tr
 
 ### Atlas-intelligence surface (21 tools)
 
-All read against `cf_atlas.db` (Part 2). **All 21 are sync** — the two async tools both live on the recipe-authoring surface. *(The rows for `scan_project` / `env_inspect` are retained below for continuity but belong to the project-scanning surface; `update_cve_database`, `update_mapping_cache` and `get_conda_name` likewise appear below but are counted under recipe-authoring / infrastructure. The four purl-and-BOM tools added by the cyclonedx effort — `export_purls`, `universe_sbom`, `inventory_match`, `recommend_2027`, all with 600 s timeouts — are part of this 21.)*
+All read against `conda_forge_atlas.db` (Part 2). **All 21 are sync** — the two async tools both live on the recipe-authoring surface. *(The rows for `scan_project` / `env_inspect` are retained below for continuity but belong to the project-scanning surface; `update_cve_database`, `update_mapping_cache` and `get_conda_name` likewise appear below but are counted under recipe-authoring / infrastructure. The four purl-and-BOM tools added by the cyclonedx effort — `export_purls`, `universe_sbom`, `inventory_match`, `recommend_2027`, all with 600 s timeouts — are part of this 21.)*
 
 | Tool | Tier 1 script | Reads from |
 |---|---|---|
@@ -178,7 +178,7 @@ All read against `cf_atlas.db` (Part 2). **All 21 are sync** — the two async t
 | `channel_split(...)` | `channel_split.py` | package_channel_downloads (Phase F+, v8.19.0; defaults-channel migration opportunities) |
 | `cve_watcher(...)` | `cve_watcher.py` | package_version_vulns (Phase G') + vdb/ |
 | `package_health(name)` | composite of Part 1 scripts | packages + feedstock_health join |
-| `query_atlas(...)` | `detail_cf_atlas.py` / direct DB | packages (generic) |
+| `query_atlas(...)` | `detail_conda_forge_atlas.py` / direct DB | packages (generic) |
 | `my_feedstocks(maintainer, triage=False, limit=25, include_archived=False)` | `my_feedstocks.py` (v8.5.0; was direct SQL → `feedstock_lookup.py`) | `package_maintainers` join + composite urgency score (Phase G CVE / Phase N CI-red / Phase M stuck-bot / Phase H upstream lag / open PRs+issues). `triage=True` ranks by score and emits severity-banded punch list |
 | `scan_project(...)` | `scan_project.py` | packages + inventory_cache/ + ~28 input formats |
 | `update_cve_database(force=False, ctx=Context) [async]` | `cve_manager.py` | cve/ feed cache |
@@ -451,7 +451,7 @@ Captured from `docs/specs/claude-team-memory.md` Q13 and surfaced here so the re
 See `integration-architecture.md` for full cross-part contracts. Summary:
 
 - **← Part 1 (skill)**: every MCP tool wraps a Tier 1 canonical script. Part 1's `scripts/` is the implementation; Part 3 is the wire format.
-- **← Part 2 (cf_atlas)**: **21 of the 46** tools are atlas-intelligence reads against `cf_atlas.db`, plus **2** project-scanning tools (`scan_project`, `env_inspect`) that also read it — so 21 or 23 depending on the definition used (see the boundary note in § The 46 Tools by Surface). All go via Tier 1 scripts; v8.5.0's `env_inspect` adds atlas joins for the freshness/security/bus-factor/licenses modes; v8.19.0's `platform_breakdown` / `pyver_breakdown` / `channel_split` read the Phase F+ breakdown tables). Part 3 doesn't talk to the DB itself — it shells out.
+- **← Part 2 (conda_forge_atlas)**: **21 of the 46** tools are atlas-intelligence reads against `conda_forge_atlas.db`, plus **2** project-scanning tools (`scan_project`, `env_inspect`) that also read it — so 21 or 23 depending on the definition used (see the boundary note in § The 46 Tools by Surface). All go via Tier 1 scripts; v8.5.0's `env_inspect` adds atlas joins for the freshness/security/bus-factor/licenses modes; v8.19.0's `platform_breakdown` / `pyver_breakdown` / `channel_split` read the Phase F+ breakdown tables). Part 3 doesn't talk to the DB itself — it shells out.
 - **→ Part 4 (BMAD)**: every BMAD agent doing conda-forge work invokes tools via `mcp__conda_forge_server__*` per CLAUDE.md integration rules.
 - **→ Enterprise layer**: each tool's subprocess inherits the env (including `JFROG_API_KEY`); the leak mitigation lives at the launch-shell layer.
 

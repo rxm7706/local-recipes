@@ -102,7 +102,7 @@ No epic sprint backlog item is touched.
 
 - **Substantive updates (3 files)** — body content states facts that
   changed in v7.9.0:
-  - `architecture-cf-atlas.md` — schema version table (v19 → v20), table
+  - `architecture-conda-forge-atlas.md` — schema version table (v19 → v20), table
     count (11 → 12), Phase D body (single-branch → split daily-lean +
     TTL-gated universe), Phase H eligible-rows description, Phase J +
     Phase M archived-filter notes, new `pypi-only-candidates` entry in
@@ -124,7 +124,7 @@ No epic sprint backlog item is touched.
     `implementation-readiness-report.md`, `validation-report-PRD.md`.
 
 - **Per-user direction, in-scope for this proposal (per `bmad-agent-po`
-  invocation)**: `architecture-cf-atlas.md`, `architecture-conda-forge-expert.md`,
+  invocation)**: `architecture-conda-forge-atlas.md`, `architecture-conda-forge-expert.md`,
   `architecture-mcp-server.md`, `tickets.toml`. The remaining housekeeping
   pin-only bumps + `source-tree-analysis.md` + `project-parts.json` are
   routed as Minor scope to the Developer agent for direct edit
@@ -175,7 +175,7 @@ changes; the pin-only set is 9 files at one line each.
 
 ### A. Substantive updates (3 files)
 
-#### A.1 `architecture-cf-atlas.md` — schema + Phase D + new CLI
+#### A.1 `architecture-conda-forge-atlas.md` — schema + Phase D + new CLI
 
 OLD: schema_version = 19; table count = 11 (packages + 10 supporting);
 17 phases listed; Phase D body says "enumerate PyPI universe — inserts
@@ -217,7 +217,7 @@ NEW:
   prints actionable hint to run `atlas-phase D`."
 - **Pointer**: ensure cross-link to `reference/atlas-phases-overview.md`
   (the persona-aligned per-phase index, added v7.9.x doc-cycle) is
-  present in the cf-atlas doc.
+  present in the conda-forge-atlas doc.
 
 Rationale: the architecture doc would otherwise misdescribe Phase D
 (the single biggest behavioral change in v7.9.0) and miss the new

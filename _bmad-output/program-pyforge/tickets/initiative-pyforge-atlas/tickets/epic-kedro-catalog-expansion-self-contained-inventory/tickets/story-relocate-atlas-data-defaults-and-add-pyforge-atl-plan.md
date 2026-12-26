@@ -25,7 +25,7 @@ but a fresh clone cannot run the catalog-owned data plane without manual path wi
 **Approach:** Phase A only — relocate `conf/base/globals.yml` store paths under
 `${paths.data_root}/stores/…`, document one operator env block, and add pixi task
 `pyforge-atlas-bootstrap` that runs B5 external-refresh + the documented pipeline chain in
-dependency order. **Do not** remove `cf_atlas.db` seeds in this story (Story 21.2).
+dependency order. **Do not** remove `conda_forge_atlas.db` seeds in this story (Story 21.2).
 
 ## Boundaries & Constraints
 
@@ -37,13 +37,13 @@ dependency order. **Do not** remove `cf_atlas.db` seeds in this story (Story 21.
   - `osv_offline_store: ${paths.data_root}/stores/osv`
   - `pypi_conda_map: ${paths.data_root}/stores/pypi_conda_map.json`
 - Bootstrap task creates `stores/` subdirs if missing before external-refresh.
-- Bootstrap smoke: empty data root + no `CF_ATLAS_DB` → task exits 0 (may skip credentialed
+- Bootstrap smoke: empty data root + no `CONDA_FORGE_ATLAS_DB` → task exits 0 (may skip credentialed
   pipelines with structured notice — same pattern as admin bootstrap 2026-08-29).
 
 **Block If:** None for Phase A.
 
 **Never:**
-- Do not edit dataset `seed_*_from_cf_atlas()` call sites (Story 21.2).
+- Do not edit dataset `seed_*_from_conda_forge_atlas()` call sites (Story 21.2).
 - Do not add Tier 1 catalog entries (Story 21.4).
 - Do not change inventory scripts or `--live-catalog` (Story 21.3).
 - Do not require legacy `bootstrap-data` or `.claude/data/` on the Kedro path.

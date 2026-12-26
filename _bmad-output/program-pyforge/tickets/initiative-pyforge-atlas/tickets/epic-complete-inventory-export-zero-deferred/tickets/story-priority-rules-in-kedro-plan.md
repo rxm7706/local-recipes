@@ -25,7 +25,7 @@ same workbook plus an optional Cursor canvas. `verification-matrix.md` explicitl
 `complete-export-contract.md` §3.2 requires this hierarchy ported to a Kedro-native derived
 node, `inventory_priority_assignments`, so Story 23.4's `Priority_Bucket` column and Story
 23.5's `identity_complete_export.parquet` can be produced from Atlas Parquet alone — no
-workbook, no quartet merge pass, no `CF_ATLAS_DB`.
+workbook, no quartet merge pass, no `CONDA_FORGE_ATLAS_DB`.
 
 **Approach:** Add one PURE node to the `derived_artifacts` pipeline (see Design Notes for the
 `upstream_discovery`-vs-`derived_artifacts` choice) that reimplements `priority.py`'s rule
@@ -173,7 +173,7 @@ established for a hard upstream dependency).
   the existing test-file precedent for this pipeline; add a sibling
   `test_inventory_priority_assignments.py`.
 - `src/shared/packages/pyforge-atlas/tests/parity/` (`parity_runner.py`, `harness.py`) — the
-  existing `cf_atlas.db`-vs-Kedro parity harness; **not** directly reusable here (it diffs
+  existing `conda_forge_atlas.db`-vs-Kedro parity harness; **not** directly reusable here (it diffs
   against the legacy SQLite surface, not the xlsx-based quartet), but its
   fixture/evidence-record pattern is the model for this story's new
   `priority.py`-vs-node fixture comparison.

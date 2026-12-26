@@ -25,7 +25,7 @@ ground_truth:
   - .claude/skills/conda-forge-expert/reference/atlas-phases-overview.md
   - .claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md
   - pixi.toml
-  - .claude/data/conda-forge-expert/cf_atlas.db
+  - .claude/data/conda-forge-expert/conda_forge_atlas.db
 type: sprint-change-proposal
 title: "Sprint Change Proposal — conda-forge-expert v8.5.2 (2026-05-23)"
 created: '2026-05-23'
@@ -35,11 +35,11 @@ created: '2026-05-23'
 
 ## 1. Issue Summary
 
-**Problem statement:** The 2026-05-23 channel-wide admin-profile bootstrap (`pixi run -e local-recipes bootstrap-data --profile admin`) surfaced four distinct production gaps in the cf_atlas pipeline, each of which silently degraded the observability or correctness of the data-refresh contract that downstream tools (`pypi-intelligence`, `staleness-report`, `feedstock-health`, `behind-upstream`) depend on.
+**Problem statement:** The 2026-05-23 channel-wide admin-profile bootstrap (`pixi run -e local-recipes bootstrap-data --profile admin`) surfaced four distinct production gaps in the conda_forge_atlas pipeline, each of which silently degraded the observability or correctness of the data-refresh contract that downstream tools (`pypi-intelligence`, `staleness-report`, `feedstock-health`, `behind-upstream`) depend on.
 
 ### Context (when and how discovered)
 
-A routine "update all data for cf-atlas" request triggered a channel-wide admin run. The run hung indefinitely in Phase K (two consecutive 26+ min silent stalls at both default concurrency=8 and the lowered concurrency=2). Forcing `PHASE_K_DISABLED=1` to recover and complete the rest of the refresh surfaced a post-mortem audit that found three additional gaps:
+A routine "update all data for conda-forge-atlas" request triggered a channel-wide admin run. The run hung indefinitely in Phase K (two consecutive 26+ min silent stalls at both default concurrency=8 and the lowered concurrency=2). Forcing `PHASE_K_DISABLED=1` to recover and complete the rest of the refresh surfaced a post-mortem audit that found three additional gaps:
 
 - **Phase P** (PyPI BigQuery downloads) had never operated since its v8.1.0 introduction — `google-cloud-bigquery` was documented as `pixi add`-by-operator and the auth path (gcloud SDK + ADC) had no first-class env, so the phase always cleanly skipped.
 - **Phase Q robostack channel** had been silently returning 0 matches because the channel doesn't publish to `noarch` (ROS packages are compiled with Python bindings, not noarch) AND doesn't generate `current_repodata.json` (only the full `repodata.json`).
@@ -60,7 +60,7 @@ A routine "update all data for cf-atlas" request triggered a channel-wide admin 
 
 | Epic | Stories Affected | Verdict |
 |---|---|---|
-| **Epic 8** (cf_atlas Phase F-N + Backends + TTL Gates) | E8.S11 (Phase K), E8.S14 (Phase N) — quality+reliability improvements layered on top of existing acceptance criteria. Existing E8.S17 (Phase K secondary-rate-limit backoff) is **complementary, not redundant**: S17 addresses the v7.7.2 REST-era 403-burst pattern that the v7.8.0 GraphQL refactor mostly eliminated; v8.5.2 layers a hard-timeout watchdog + per-batch checkpoint that catches the *different* failure mode where the underlying socket read stalls indefinitely with no CLI-visible error. | No new stories needed; acceptance criteria from E8.S11/S14 already satisfied. |
+| **Epic 8** (conda_forge_atlas Phase F-N + Backends + TTL Gates) | E8.S11 (Phase K), E8.S14 (Phase N) — quality+reliability improvements layered on top of existing acceptance criteria. Existing E8.S17 (Phase K secondary-rate-limit backoff) is **complementary, not redundant**: S17 addresses the v7.7.2 REST-era 403-burst pattern that the v7.8.0 GraphQL refactor mostly eliminated; v8.5.2 layers a hard-timeout watchdog + per-batch checkpoint that catches the *different* failure mode where the underlying socket read stalls indefinitely with no CLI-visible error. | No new stories needed; acceptance criteria from E8.S11/S14 already satisfied. |
 | All other epics | None | No impact. |
 
 ### Artifact Conflicts
@@ -68,7 +68,7 @@ A routine "update all data for cf-atlas" request triggered a channel-wide admin 
 | Artifact | Conflict | Action |
 |---|---|---|
 | `PRD.md` | `source_pin: 'conda-forge-expert v8.5.1'` → v8.5.2; one new DW (Deferred Work) candidate ("DW4: extend per-batch checkpoint + hard-timeout watchdog pattern to Phases L/M"). | Pin bump + edit_history append; version v1.4.0 → v1.4.1 (PATCH). |
-| `architecture-cf-atlas.md` | `source_pin: v8.1.0` → v8.5.2; Phase K/N/Q sections need v8.5.2 callouts; two new observability primitives need a callout under "Operational patterns". | Pin bump + targeted prose deltas. |
+| `architecture-conda-forge-atlas.md` | `source_pin: v8.1.0` → v8.5.2; Phase K/N/Q sections need v8.5.2 callouts; two new observability primitives need a callout under "Operational patterns". | Pin bump + targeted prose deltas. |
 | `architecture-conda-forge-expert.md` | `source_pin: v8.1.0` → v8.5.2; pixi env count 8 → 9 (new `gcloud` env); mention `google-cloud-bigquery` bundled in `local-recipes`. | Pin bump + env-list update. |
 | `architecture.md` (umbrella) | Cross-doc pin references. | Pin bump only. |
 | `tickets.toml` | `sync_lineage` append v8.5.2 entry; E8.S11/S14 reliability notes. | Lineage append; no story-status changes. |
@@ -100,7 +100,7 @@ A routine "update all data for cf-atlas" request triggered a channel-wide admin 
 - v8.5.2 is bug-fix + opt-in enablement scope. No FR/NFR changes; no CLI/MCP surface changes; no breaking changes.
 - All four shipped items have live verification on production data (24,821 GitHub repos through Phase K; 850,477 BigQuery rows through Phase P; 48 of 50 previously-failed feedstocks recovered through Phase N; Phase Q now 4/4 channels reporting).
 - Risk: low. The hard-timeout watchdog has been exercised both by unit tests (12 tests covering timeout / network / HTTPError / unexpected exception paths) and by the 30 min channel-wide run.
-- Effort: low. Pin updates across ~7 artifacts; ~1 page of prose updates in `architecture-cf-atlas.md` for the two new observability primitives.
+- Effort: low. Pin updates across ~7 artifacts; ~1 page of prose updates in `architecture-conda-forge-atlas.md` for the two new observability primitives.
 - Timeline: same-day (this proposal + subsequent `bmad-agent-pm` invocation).
 
 **Effort:** Low. **Risk:** Low. **Timeline impact:** None — closing the audit gap accelerates downstream confidence in admin-profile runs.
@@ -133,7 +133,7 @@ Optional new Deferred Work table row (if PRD's DW section is present in its curr
 
 Version: v1.4.0 → v1.4.1 (PATCH).
 
-### 4.2 architecture-cf-atlas.md
+### 4.2 architecture-conda-forge-atlas.md
 
 **Frontmatter:**
 ```yaml
@@ -208,12 +208,12 @@ Pin bump only.
 
 **Scope classification:** Minor (Patch-level documentation sync — direct implementation by Developer agent).
 
-**Handoff recipient:** `bmad-agent-pm` skill (next invocation) for the PRD edits; remaining artifacts (architecture-cf-atlas, architecture-conda-forge-expert, architecture, epics, index, project-parts.json, atlas-actionable-intelligence) updated by the developer agent directly per § 4 deltas above.
+**Handoff recipient:** `bmad-agent-pm` skill (next invocation) for the PRD edits; remaining artifacts (architecture-conda-forge-atlas, architecture-conda-forge-expert, architecture, epics, index, project-parts.json, atlas-actionable-intelligence) updated by the developer agent directly per § 4 deltas above.
 
 **Success criteria:**
 
 - [ ] PRD `source_pin` flipped to v8.5.2; edit_history entry appended; version v1.4.0 → v1.4.1
-- [ ] `architecture-cf-atlas.md` pin bumped; Phase K/N/Q callouts added; Operational patterns subsection added (or extended) with watchdog + checkpoint primitives
+- [ ] `architecture-conda-forge-atlas.md` pin bumped; Phase K/N/Q callouts added; Operational patterns subsection added (or extended) with watchdog + checkpoint primitives
 - [ ] `architecture-conda-forge-expert.md` pin bumped; pixi env count 8 → 9; new `gcloud` env documented
 - [ ] `tickets.toml` sync_lineage appended
 - [ ] `project-parts.json` pin + pixi_envs updated
@@ -223,14 +223,14 @@ Pin bump only.
 
 ## 6. Decision
 
-**Approved.** Pin-only updates across listed planning artifacts; substantive content updates concentrated in `architecture-cf-atlas.md` (the technical surface) and `project-parts.json` (the structured manifest). PRD PATCH bump (no FR/NFR scope shift; bug fixes + opt-in enablement only).
+**Approved.** Pin-only updates across listed planning artifacts; substantive content updates concentrated in `architecture-conda-forge-atlas.md` (the technical surface) and `project-parts.json` (the structured manifest). PRD PATCH bump (no FR/NFR scope shift; bug fixes + opt-in enablement only).
 
 No re-validation required — existing PRD validation report at `validation-report-PRD.md` remains current at the FR level.
 
 ## 7. Outcome (post-implementation expectation)
 
 - PRD v1.4.1 pinned to `conda-forge-expert v8.5.2` with edit-history entry
-- Architecture-cf-atlas reflects v8.5.2 callouts + reusable observability primitives
+- Architecture-conda-forge-atlas reflects v8.5.2 callouts + reusable observability primitives
 - Architecture-conda-forge-expert reflects 9-env pixi layout
 - Retro at `retro-phase-k-hang-fix-2026-05-23.md` captures the post-mortem and the follow-up candidates
 - Atlas-actionable-intelligence: 2-3 rows flipped to ✅

@@ -7,7 +7,7 @@ status: draft
 source_pin: 'conda-forge-expert v8.108.0'
 consolidates:
   - architecture-conda-forge-expert.md
-  - architecture-cf-atlas.md
+  - architecture-conda-forge-atlas.md
   - architecture-mcp-server.md
   - architecture-bmad-infra.md
   - integration-architecture.md
@@ -18,7 +18,7 @@ created: '2026-09-05'
 
 # Unified Architecture: `local-recipes`
 
-> **Re-grounded 2026-07-25** (source_pin → v8.79.1). **The system grew a fifth part.** `src/shared/packages/` now hosts **`pyforge-packages`** — five hatchling-built distributions (`pyforge-warden`, `pyforge-atlas`, `pyforge-herald`, `pyforge-scribe`, `pyforge-doctor`) sharing one PEP 420 implicit `pyforge` namespace, each a pixi workspace member with its own lean `no-default-feature` env. Consequences woven through this doc: **20 pixi envs** (9 factory + 11 product, was 9 — the 20th is `pyforge-container`, steward Story 7.1's whole-Guild image env composing the eight station features), a **second MCP server** (pyforge-atlas' 11-tool FastMCP, additive to the legacy 46-tool one), **Parquet + Ibis→DuckDB** storage alongside SQLite, **spec-surface governance** (`scripts/spec_surface_check.py`), and five new ADRs (013–017). Also corrected — every one of these was **understated** here and is now raised to live: the view count on `cf_atlas.db` (now **21 tables + 5 views**; the missing one is `v_pypi_intelligence_valid`, which schema v29 landed), Part 1's inventory (**66 Tier-1 scripts / 57 Tier-2 wrappers / 100 test files / 15 reference files**), the BMAD installer version (**6.10.0**), the skill catalogue (**93 dirs / 89 real skills**), the project count (**14**), the recipe corpus (**1,664**), and the several stale `SCHEMA_VERSION` mentions (now **29** throughout). Re-verified **unchanged**: conda-forge-expert **v8.79.1**, cf_atlas schema **v29**, **46 legacy MCP tools**, gotchas **G1–G107**, **22 executable atlas phases** (23 cataloged), 41 templates / 13 ecosystems, and the `JFROG_API_KEY` cross-host leak in `_http.py` (still UNRESOLVED — ADR-010 stands).
+> **Re-grounded 2026-07-25** (source_pin → v8.79.1). **The system grew a fifth part.** `src/shared/packages/` now hosts **`pyforge-packages`** — five hatchling-built distributions (`pyforge-warden`, `pyforge-atlas`, `pyforge-herald`, `pyforge-scribe`, `pyforge-doctor`) sharing one PEP 420 implicit `pyforge` namespace, each a pixi workspace member with its own lean `no-default-feature` env. Consequences woven through this doc: **20 pixi envs** (9 factory + 11 product, was 9 — the 20th is `pyforge-container`, steward Story 7.1's whole-Guild image env composing the eight station features), a **second MCP server** (pyforge-atlas' 11-tool FastMCP, additive to the legacy 46-tool one), **Parquet + Ibis→DuckDB** storage alongside SQLite, **spec-surface governance** (`scripts/spec_surface_check.py`), and five new ADRs (013–017). Also corrected — every one of these was **understated** here and is now raised to live: the view count on `conda_forge_atlas.db` (now **21 tables + 5 views**; the missing one is `v_pypi_intelligence_valid`, which schema v29 landed), Part 1's inventory (**66 Tier-1 scripts / 57 Tier-2 wrappers / 100 test files / 15 reference files**), the BMAD installer version (**6.10.0**), the skill catalogue (**93 dirs / 89 real skills**), the project count (**14**), the recipe corpus (**1,664**), and the several stale `SCHEMA_VERSION` mentions (now **29** throughout). Re-verified **unchanged**: conda-forge-expert **v8.79.1**, conda_forge_atlas schema **v29**, **46 legacy MCP tools**, gotchas **G1–G107**, **22 executable atlas phases** (23 cataloged), 41 templates / 13 ecosystems, and the `JFROG_API_KEY` cross-host leak in `_http.py` (still UNRESOLVED — ADR-010 stands).
 
 > **Re-grounded 2026-09-05** (`source_pin` v8.81.0 → **conda-forge-expert v8.86.1**; hand pass per SYNC-RUNBOOK row 84 after the `bmad-drift` `pin-behind` warn). No structural change to this document's subject in the window — the deltas are CFE-internal retro findings and hardening. CFE releases in the window: v8.82.0–v8.82.3 (`scripts/_paths.py` shared data-dir/repo-root helper; `_http.py` JFrog credential host-gate + public-host floor + credential-kind gating; G108), v8.83.0 (G109/G110; SelfExplainML publish flow in the cheatsheet), v8.84.0 (`github_updater.py --head` HEAD-advance), v8.84.1 (`bmad_suite_metapackage.py` marker-splice fix + test), v8.85.0 (3.11 floor; 438 recipes lost a redundant `context.python_min`, 47 unparseable recipes repaired; `tests/meta/test_dashboard_renders.py` retired), v8.85.1 (G82 / CI-provider table correction), v8.85.2 (`_paths.get_repo_root` marker walk; both compiled slices back in equivalence), v8.86.0 (G111–G113; HEAD mode increments `build.number`; `config/failure-catalog.yaml` regenerated), v8.86.1 (`tests/meta/test_recipe_maintainers_nonempty.py`; the G26 marker-split extension re-landed from orphaned commit `74bc80fe61`). live `bmad-groundtruth` 2026-09-05: schema **v29**, MCP tools **46**, atlas phases **22 executable / 23 cataloged** — all three unchanged since the 2026-07-29 pass; gotchas now **G1–G113** (v8.82.0 G108 `sys.executable` for internal subprocess calls; v8.83.0 G109 upstream can renumber past a dev snapshot, G110 npm bin maps are release-mutable; v8.86.0 G111 `noarch_platforms` is required for selector-carrying noarch recipes, G112 npm-from-commit-archive build with a clean prod reinstall, G113 same-version content changes bump `build.number`); pixi **28 envs / 31 features / 236 tasks (146 in `local-recipes`)** counted from `pixi.toml` (`[environments]` keys / distinct `[feature.<x>…]` names / `[feature.<x>.tasks.<t>]` headers); SKILL.md **4,287 lines**; **71 `.py` files under `scripts/`** (including the `_`-prefixed shared helpers) and **63 entries in `.agents/scripts/conda-forge-expert/`**; conda-forge's Python floor is **3.11** since 2026-09-02 (v8.85.0 — the generator now reads it from the installed pinning). Body figures below that predate this pass (18 / 20 / 26 envs, 17 features, 152 / 106 tasks, G1–G107 / G1–G110, 3,887 lines, 66 canonical scripts) are historical — read them against the live numbers here.
 
@@ -62,7 +62,7 @@ This document is the **executive architecture** for the rebuild. Part-specific d
                                                       │ Tier 1 scripts host:
                                                       ▼
                                      ┌──────────────────────────────────────┐
-                                     │  Part 2: cf_atlas data pipeline      │
+                                     │  Part 2: conda_forge_atlas data pipeline      │
                                      │  - 22 executable phases              │
                                      │    (B → N + O/P/Q/R/S; 23 cataloged) │
                                      │  - SQLite schema v29 (21 tables/5 views)│
@@ -80,7 +80,7 @@ This document is the **executive architecture** for the rebuild. Part-specific d
    ┌───────────────────────────────────────┐  ┌───────────────────────────────────────────────┐
    │  Part 5: pyforge-packages             │  │  Shared state: .claude/data/conda-forge-      │
    │  src/shared/packages/ — 5 dists,      │  │  expert/   ← ABSENT in this checkout          │
-   │  one PEP 420 `pyforge` namespace      │  │  - cf_atlas.db (SQLite WAL)                   │
+   │  one PEP 420 `pyforge` namespace      │  │  - conda_forge_atlas.db (SQLite WAL)                   │
    │  ┌─ pyforge-warden  (gate engine)     │  │  - vdb/, vdb-cache/, cve/                     │
    │  ├─ pyforge-atlas   (Kedro/Dagster;   │  │  - cf-graph-countyfair.tar.gz                 │
    │  │    own 11-tool FastMCP server;     │  │  - cache/parquet/                             │
@@ -151,7 +151,7 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 
 **Detail**: see [architecture-conda-forge-expert.md](../architecture-conda-forge-expert/architecture-conda-forge-expert.md)
 
-### Part 2: cf_atlas data pipeline
+### Part 2: conda_forge_atlas data pipeline
 
 **Role**: builds and maintains an offline-queryable graph of conda-forge package state.
 
@@ -170,7 +170,7 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 3. Mid-run kill is cheap (checkpoint resume + TTL gates)
 4. Phase F + Phase H tolerate firewall (no hard `*.anaconda.org` or `pypi.org` dep)
 
-**Detail**: see [architecture-cf-atlas.md](../architecture-cf-atlas/architecture-cf-atlas.md). Note Part 5's `pyforge-atlas` is a **parallel reimplementation** of this pipeline, not a replacement — see ADR-015.
+**Detail**: see [architecture-conda-forge-atlas.md](../architecture-conda-forge-atlas/architecture-conda-forge-atlas.md). Note Part 5's `pyforge-atlas` is a **parallel reimplementation** of this pipeline, not a replacement — see ADR-015.
 
 ### Part 3: FastMCP server
 
@@ -235,7 +235,7 @@ Parts 1–4 are the **factory**: the machinery that turns upstream sources into 
 - **`parity/` package** (`frame_diff.py`, `evidence.py`, `legacy_surface.py`) plus frozen per-node JSON parity fixtures — the verification contract binding the reimplementation to the legacy pipeline
 - **Own FastMCP server** at `pyforge/atlas/mcp/server.py` — **11 `@mcp.tool()`**: 7 `run_*_pipeline`, plus `read_atlas_dataset`, `list_atlas_pipelines`, `list_atlas_datasets`, `query_vizro_ai`
 
-**Frozen report contracts**: `pyforge/warden/data/report-schema.json` (575 lines, `$id: urn:local-recipes:pyforge-warden:report-schema`, title `ComplianceReport`) and `pyforge/doctor/data/report-schema.json` (92 lines, `urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`). Each package's exit-code projection has a **single owner module**, `verdict.py`. Doctor's stated purpose is to consolidate `pyforge-warden` + cf_atlas signals into one schema-validated `DoctorReport` envelope — the cross-part contract pattern made explicit.
+**Frozen report contracts**: `pyforge/warden/data/report-schema.json` (575 lines, `$id: urn:local-recipes:pyforge-warden:report-schema`, title `ComplianceReport`) and `pyforge/doctor/data/report-schema.json` (92 lines, `urn:local-recipes:pyforge-doctor:report-schema`, title `DoctorReport`). Each package's exit-code projection has a **single owner module**, `verdict.py`. Doctor's stated purpose is to consolidate `pyforge-warden` + conda_forge_atlas signals into one schema-validated `DoctorReport` envelope — the cross-part contract pattern made explicit.
 
 **Key invariants**:
 1. No `src/pyforge/__init__.py` anywhere — the namespace is implicit (PEP 420) or the packages collide on install (ADR-013)
@@ -314,8 +314,8 @@ Full table with use sites + JFrog mirror patterns in [deployment-guide.md § 2b]
 ### 4.3 Shared data directory
 
 `.claude/data/conda-forge-expert/` (gitignored) is the single source of mutable state for Parts 1–3:
-- `cf_atlas.db` + WAL/SHM — Part 2 primary artifact
-- `cf_atlas_meta.json` — atlas run metadata
+- `conda_forge_atlas.db` + WAL/SHM — Part 2 primary artifact
+- `conda_forge_atlas_meta.json` — atlas run metadata
 - `cf-graph-<kind>.tar.gz` — cf-graph offline snapshot, four files since v8.102.0 (`node_attrs`, `pr_info`, `version_pr_info`, `pr_json`); `cf-graph-countyfair.tar.gz` is the pre-split name, read only as a fallback (corrected 2026-12-06)
 - `pypi_conda_map.json` — PyPI→conda cache
 - `vdb/`, `vdb-cache/` — AppThreat vulnerability DB
@@ -345,7 +345,7 @@ Default deny: `Bash(git push --force *)` and variants (`-f`, etc.).
 |---|---|---|
 | Skill release | `.claude/skills/conda-forge-expert/CHANGELOG.md` TL;DR | PATCH (fixes), MINOR (gotchas/sections), MAJOR (breaking) — currently **v8.79.1** |
 | Skill portability | `.claude/skills/conda-forge-expert/MANIFEST.yaml: version` | Install protocol changes (currently v7.0.0) |
-| cf_atlas schema | `SCHEMA_VERSION` in `conda_forge_atlas.py` (line 139) | Every additive migration (currently **v29**) |
+| conda_forge_atlas schema | `SCHEMA_VERSION` in `conda_forge_atlas.py` (line 139) | Every additive migration (currently **v29**) |
 | Part 5 packages | per-package `pyproject.toml: version` (5 independent surfaces) | Product semver, independent of the skill release line |
 | Report schemas | `$id`-carrying `report-schema.json` per product | Frozen contracts — a change is a consumer-visible break |
 | Project-context pin | `_bmad-output/projects/local-recipes/project-context.md:last_synced_skill_version` | Triggers re-sync when skill MINOR exceeds pin |
@@ -378,7 +378,7 @@ What it *does* share: the pixi workspace, the `pyforge` namespace, and the parit
 
 The system now has **two** data stores with different shapes: the legacy row-store (§ 5.1) and the reimplementation's columnar store (§ 5.4). They are not layered — they are parallel, and the legacy one is authoritative.
 
-### 5.1 cf_atlas.db (primary data store)
+### 5.1 conda_forge_atlas.db (primary data store)
 
 21 tables + **5 views** (schema v29). *(This doc previously understated the view count by one — it was wrong from the moment schema v29 added `v_pypi_intelligence_valid`.)*
 
@@ -460,7 +460,7 @@ bootstrap-data → mapping_manager (pypi_conda_map.json write)
 **Pattern 3: Atlas query**
 ```
 staleness-report / behind-upstream / feedstock-health / etc.
-   → cf_atlas.db read-only query
+   → conda_forge_atlas.db read-only query
    → JSON stdout
 
 (Via MCP server)
@@ -469,7 +469,7 @@ staleness-report / behind-upstream / feedstock-health / etc.
 
 ### 5.4 pyforge-atlas store (Part 5, parallel)
 
-The reimplementation does **not** write `cf_atlas.db`. Its shape:
+The reimplementation does **not** write `conda_forge_atlas.db`. Its shape:
 
 ```
 conf/base/catalog.yml (800 lines)      — the dataset contracts; per-dataset credentials only
@@ -510,7 +510,7 @@ ADR-001…012 are **historical records and are preserved as written**; where a s
 - **Consequence**: 9 declared pixi envs; activation via pixi shell hooks; CI uses pixi too
 - **Correction (2026-07-25)**: **18 envs**, not 9 — the six product envs of ADR-014 were added. The decision itself (pixi as sole env manager) held, and in fact hardened: pixi is now also the *build* backend for Part 5 via `preview = ["pixi-build"]`.
 
-### ADR-003: SQLite (single file) for cf_atlas
+### ADR-003: SQLite (single file) for conda_forge_atlas
 
 - **Context**: atlas data is ~800k rows; could use Postgres, DuckDB, parquet, or SQLite
 - **Decision**: SQLite WAL mode for atlas storage
@@ -715,7 +715,7 @@ Rebuild MUST follow this order:
    3g. Pixi tasks (106 in the local-recipes feature; 111 visible in the env)
    3h. Meta-test (test_all_scripts_runnable.py)
                 ↓
-4. Part 2: cf_atlas (within Part 1's scripts/)
+4. Part 2: conda_forge_atlas (within Part 1's scripts/)
    4a. Schema (init_schema, 21 tables + 5 views, SCHEMA_VERSION=29)
    4b. Phase B (foundational; every other phase depends on it)
    4c. Phase D (PyPI enumeration; Phase C/C.5 join B and D)
@@ -825,7 +825,7 @@ Each is a load-bearing separation of concerns; the chain reads forward as *autho
 Authoritative sources:
 - [PRD.md](../PRD.md) — product requirements
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-expert/architecture-conda-forge-expert.md](../architecture-conda-forge-expert/architecture-conda-forge-expert.md) — Part 1 detail
-- [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-cf-atlas/architecture-cf-atlas.md](../architecture-cf-atlas/architecture-cf-atlas.md) — Part 2 detail
+- [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-conda-forge-atlas/architecture-conda-forge-atlas.md](../architecture-conda-forge-atlas/architecture-conda-forge-atlas.md) — Part 2 detail
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-mcp-server/architecture-mcp-server.md](../architecture-mcp-server/architecture-mcp-server.md) — Part 3 detail
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/architecture-bmad-infra.md](../architecture-bmad-infra/architecture-bmad-infra.md) — Part 4 detail
 - [_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/integration-architecture.md](../integration-architecture.md) — contracts (now 5 parts)

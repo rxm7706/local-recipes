@@ -145,7 +145,7 @@ covers-dreams:
 - ATLAS-CAP-33: Adapter results shall join the identity space that Phase C already maintains, so an Artifactory-observed package resolves to the same PyPI or conda-forge identity
 - ATLAS-CAP-34: Atlas shall flag a package pulled from Artifactory with no public PyPI counterpart as internal or private
 - ATLAS-CAP-35: Atlas shall ship the Artifactory work as the Kedro pipeline `artifactory_downloads`, which follows the phase conventions and writes five Parquet datasets under the data root
-- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CF_ATLAS_DB` or legacy `.claude/data/`
+- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CONDA_FORGE_ATLAS_DB` or legacy `.claude/data/`
 - ATLAS-CAP-37: Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet
 - ATLAS-CAP-38: Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches
 - ATLAS-CAP-39: The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation

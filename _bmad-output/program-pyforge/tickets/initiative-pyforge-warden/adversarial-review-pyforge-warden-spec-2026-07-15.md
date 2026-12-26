@@ -64,7 +64,7 @@ agents. Each states the concrete inputs → green-outcome scenario.
    (`docs/pixi-config-jfrog.example.toml:103-114`, `docs/enterprise-deployment.md:311-328`) —
    applies equally to the v1.1 read-only channel/index-provenance axis the same section schedules
    (spec:964, :511). Without a stated mechanism beyond the lock (e.g. reading pixi config layers
-   as `detail-cf-atlas` does, `docs/enterprise-deployment.md:404-406`), that axis misreports in
+   as `detail-conda-forge-atlas` does, `docs/enterprise-deployment.md:404-406`), that axis misreports in
    exactly the estates that care — false-red for the approved shop, and false-green in the
    inverse (a rogue channel routed through local config is invisible to the lock).
 6. **T5 — the conda-beachhead *currency* claim is asserted, not specced.** spec:96-98 claims

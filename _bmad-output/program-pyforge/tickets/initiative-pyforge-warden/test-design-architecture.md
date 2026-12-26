@@ -188,7 +188,7 @@ inputDocuments:
 #### Accepted Trade-offs (No Action Required)
 
 - **Waiver/baseline authorship is unverified at runtime (NFR-S3)** — the tool enforces schema + expiry only; authenticity is delegated to git + CODEOWNERS. Documented as a resolved v1 assumption; acceptable as-is.
-- **cf_atlas fleet-wide aggregation is out of scope (J3)** — satisfied by CI-template composition, not an in-tool capability. Acceptable as-is; not technical debt.
+- **conda_forge_atlas fleet-wide aggregation is out of scope (J3)** — satisfied by CI-template composition, not an in-tool capability. Acceptable as-is; not technical debt.
 
 ---
 

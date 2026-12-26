@@ -91,7 +91,7 @@ single in-container front door per one-front-door.
   touching `~/.claude.json`, so the container should standardize on the
   per-home render; `gh`/agent credentials and the age-encrypted key
   lifecycle are Steward's existing surface (`steward/keys.py`); mutable
-  runtime state (`.claude/data/conda-forge-expert/` — cf_atlas.db, caches)
+  runtime state (`.claude/data/conda-forge-expert/` — conda_forge_atlas.db, caches)
   is gitignored and needs a volume.
 - **The dream's own acceptance test is right**: everything assuming a full
   git checkout + pixi env (loop homes, the detector suite — which
@@ -221,7 +221,7 @@ migration (`docs/specs/cfe-atlas-datapipeline-kedro-migration.md`,
 `status: shipped`, 32 stories, PRs #58–#105 merged) produced ~29k LOC of
 `pyforge.atlas` (7 Kedro pipelines, MCP server, DuckDB engine) — and the
 legacy `conda_forge_atlas.py` (8,902 LOC) **is still the live runtime**:
-every `build-cf-atlas`/`atlas-phase`/`query-cf-atlas` task and every atlas
+every `build-conda-forge-atlas`/`atlas-phase`/`query-conda-forge-atlas` task and every atlas
 MCP tool still shells to the old path; nothing routes to `pyforge.atlas`
 (`docs/dreams/conda-forge-expert-rebuild.md` names this as its own
 cautionary precedent — "the rebuild had no migration step"). `status:

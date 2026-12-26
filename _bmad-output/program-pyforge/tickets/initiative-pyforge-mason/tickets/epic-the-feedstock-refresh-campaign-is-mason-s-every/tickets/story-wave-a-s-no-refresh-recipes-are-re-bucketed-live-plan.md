@@ -157,7 +157,7 @@ Parent: MASON-CAP-35
 
 ### Atlas freshness (AC 1)
 
-Read-only (`file:…/cf_atlas.db?mode=ro`) while `build-cf-atlas` was still running in the primary checkout (its
+Read-only (`file:…/conda_forge_atlas.db?mode=ro`) while `build-conda-forge-atlas` was still running in the primary checkout (its
 build env sets `PHASE_E_ENABLED=1`). `phase_state` and the cache files show every phase this story reads ran today:
 
 | Phase | What 25.18 reads from it | Evidence (2026-11-01, CST) |
@@ -170,7 +170,7 @@ build env sets `PHASE_E_ENABLED=1`). `phase_state` and the cache files show ever
 | E.5 | `feedstock_archived` | `phase_state` phase_e5 completed 18:20:53 |
 
 Phase K (upstream GitHub versions) was still `running` (started 19:27:20) when the bucket pass read the atlas, and
-Phase N followed; neither feeds this story. The build has since finished: `cf_atlas_meta.json` reads
+Phase N followed; neither feeds this story. The build has since finished: `conda_forge_atlas_meta.json` reads
 `built_at` 2026-11-02T03:04:03Z (UTC; 21:04 on 2026-11-01 local) with every phase B to N run.
 
 ### Method

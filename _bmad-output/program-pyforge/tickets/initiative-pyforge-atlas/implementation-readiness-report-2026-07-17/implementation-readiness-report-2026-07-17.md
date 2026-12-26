@@ -50,7 +50,7 @@ Spec-preserved numbering FR-1..FR-22 (22 FRs, no gaps; FR locations PRD § 4.1�
 - FR-3: `IncrementalParquetDataset` preserves per-dataset TTL gating (7 d / 30 d / 1 d / 90 d…), never a global constant. (Story A3.)
 - FR-4: `phase_state` removed; resumability Kedro-native via runner + persisted Parquet. (Stories A3, B4.)
 - FR-5: DuckDB replaces SQLite and all fragmented compute proposals (compute + recursive CTEs + `vss`); Parquet canonical from Wave A; F1 = residue cleanup + attended benchmark (warm-incremental headline AND cold-full honesty). (Stories F1, F3.)
-- FR-6: Dagster orchestrates schedules + retries via `kedro-dagster`; cadence-table schedules; 3 bootstrap profiles as job configs; per-node timeouts (retires the 1800 s `cf_atlas_core` defect); kedro-viz; glue replaceable (Q2 watch). (Stories C1, C2, B5, G3, H4.)
+- FR-6: Dagster orchestrates schedules + retries via `kedro-dagster`; cadence-table schedules; 3 bootstrap profiles as job configs; per-node timeouts (retires the 1800 s `conda_forge_atlas_core` defect); kedro-viz; glue replaceable (Q2 watch). (Stories C1, C2, B5, G3, H4.)
 - FR-7: MCP surface preserved — 23 atlas-relevant tools re-authored over Kedro session/catalog APIs; `kedro-mcp` never load-bearing. (Story B3.)
 - FR-8: Boring Semantic Layer over the catalog (Ibis → DuckDB); 28 read CLIs' metrics as declared dimensions/measures; `bsl-metric-check`. (Story D1.)
 - FR-9: Read surface migrates from 28 CLIs to Vizro / Vizro-AI (+ `query_vizro_ai` MCP tool); 3 named CLI-first exceptions surfaced via latest-report artifacts; live-confirmed consumer CLIs port first; CIS two-spine specs precede frontend work; agent-legibility bar. (Stories D2, D3; Q3.)

@@ -38,7 +38,7 @@ into an `agentskills.io` compliant skill using Skill Forge."*
 
 1. **(spec, verbatim)** The SKF module outputs a structured skill repository modeling the legacy logic.
    - *Tightened:* "the legacy logic" = the full ~10,000-LOC orchestrator surface defined by spec §§ 2.4/3: `conda_forge_atlas.py` (8,902 lines) **plus** `bootstrap_data.py` (1,094 lines) — not the orchestrator file alone. The output layout is `agentskills.io`-compliant (spec § 9 Goal line).
-   - *Tightened (coverage floor, from spec § 3.3 — the authoritative surface enumeration):* the skill models, at minimum: all **23 cataloged phases** (22 registered in the `PHASES` list at `conda_forge_atlas.py:8679` **plus the unregistered Phase I** side-effect of Phase F's anaconda-api path), the `phase_state`/TTL/`_TTL_GATED` checkpoint machinery (`atlas_phase.py`), the `bootstrap_data.py` sub-step driver (profiles, the 1800 s `cf_atlas_core` coarse cap), the 6 `cf_atlas.db` write paths, the § 3.3 per-phase engineering contracts (AD-10 list in Dev Notes), and the § 3.4 migration boundary (3 in-scope refresh stores; declared-input classes that are out of scope).
+   - *Tightened (coverage floor, from spec § 3.3 — the authoritative surface enumeration):* the skill models, at minimum: all **23 cataloged phases** (22 registered in the `PHASES` list at `conda_forge_atlas.py:8679` **plus the unregistered Phase I** side-effect of Phase F's anaconda-api path), the `phase_state`/TTL/`_TTL_GATED` checkpoint machinery (`atlas_phase.py`), the `bootstrap_data.py` sub-step driver (profiles, the 1800 s `conda_forge_atlas_core` coarse cap), the 6 `conda_forge_atlas.db` write paths, the § 3.3 per-phase engineering contracts (AD-10 list in Dev Notes), and the § 3.4 migration boundary (3 in-scope refresh stores; declared-input classes that are out of scope).
 2. **(spec, verbatim)** Developer agents can query this skill for hallucination-free provenance during Wave B.
    - *Tightened (provable provenance, spec § 2.4):* every provenance answer traces to `file:line` (or function/symbol) at the grounding commit — verified by the AC-2 query battery in Task 5, whose answers are checked against the live source, not against the skill's own text.
 3. **(spec, verbatim)** Wave-0 enabler (no FR — the skill artifact is execution scaffolding per § 2.4, not product surface).
@@ -64,16 +64,16 @@ into an `agentskills.io` compliant skill using Skill Forge."*
         `.claude/skills/conda-forge-expert/scripts/bootstrap_data.py` (1,094 LOC; sub-step driver, profiles, 1800 s cap),
         `.claude/skills/conda-forge-expert/scripts/atlas_phase.py` (TTL reset, `_TTL_GATED` map),
         `.claude/skills/conda-forge-expert/scripts/_http.py` (19 `resolve_*_urls` helpers, `atomic_writer`, JFrog credential defect FR-1 fixes-not-ports).
-  - [x] 2.2 Write-path satellites (the other `cf_atlas.db` writers § 3.3 names): `.claude/skills/conda-forge-expert/scripts/mapping_gap.py` (`g10_spelling` no-clobber), `cisa_kev_fetcher.py`, `epss_fetcher.py`, `cwe_catalog_fetcher.py` (same dir).
+  - [x] 2.2 Write-path satellites (the other `conda_forge_atlas.db` writers § 3.3 names): `.claude/skills/conda-forge-expert/scripts/mapping_gap.py` (`g10_spelling` no-clobber), `cisa_kev_fetcher.py`, `epss_fetcher.py`, `cwe_catalog_fetcher.py` (same dir).
   - [x] 2.3 Contextual references SKF should ingest as documentation context (not code): `.claude/skills/conda-forge-expert/reference/atlas-phases-overview.md`, `reference/atlas-phase-engineering.md` (the shipped *how* behind each phase, incl. § 13 Phase P cost model), `guides/atlas-operations.md` (profiles, cadence table, recovery playbook), and the spec's § 3.3/§ 3.4 sections themselves.
   - [x] 2.4 MCP surface for provenance queries about tools: `.claude/tools/conda_forge_server.py` (46 `@mcp.tool()`, 23 atlas-relevant; `gemini_server.py` is out of scope per § 3.3).
 - [x] Task 3 — Run SKF and land the skill repository (AC: 1) **[ATTENDED-DECISION on output location]**
-  - [x] 3.1 Proposed default output location `[ASSUMPTION — confirm with human]`: a new sibling skill directory `.claude/skills/cf-atlas-legacy/` with an `agentskills.io`-compliant layout. Rationale: must NOT live inside `.claude/skills/conda-forge-expert/` (that tree is a migration *input*, read-only for this story, and is pinned by the repo's meta-tests/three-place rule) and must NOT live in `.claude/data/` (gitignored runtime data — the skill is context, not data). If the human prefers a standalone repo (spec says "skill repository"), record the location and add a pointer file in-repo.
+  - Rationale: must NOT live inside `.claude/skills/conda-forge-expert/` (that tree is a migration *input*, read-only for this story, and is pinned by the repo's meta-tests/three-place rule) and must NOT live in `.claude/data/` (gitignored runtime data — the skill is context, not data). If the human prefers a standalone repo (spec says "skill repository"), record the location and add a pointer file in-repo.
   - [x] 3.2 Stamp the artifact with its grounding: generation timestamp + the grounding commit hash (intake HEAD or the live HEAD at generation — whichever Task 0.3 verified) + skill v8.78.0 pin. This is the AD-17 advisory-snapshot discipline applied to the skill itself.
   - [x] 3.3 The skill must encode the § 3.3 registry as queryable structure (phases with registration status, TTL-gated set, credentialed set, write paths, view discipline, per-phase engineering contracts), and the § 3.4 boundary (in-scope refresh stores vs declared-input classes) — this is the content Wave-B stories B1/B2/B5/B6 will interrogate.
   - [x] 3.4 Run the repo test suite (ENVIRONMENT-DEFERRED: `pixi run -e local-recipes test-all` or at minimum the meta tests) to prove the new skill directory breaks no meta-test (docs integrity / three-place rule pin the *CFE* skill; a new sibling dir must stay out of their scope).
 - [x] Task 4 — Verify AC-2: provenance query battery (AC: 2)
-  - [x] 4.1 Execute a recorded query battery against the skill (a fresh agent session queries the skill, answers checked against live source). Minimum battery — one probe per AD-10 contract family: (a) "Which phases are TTL-gated and where is the map?" → `atlas_phase.py` `_TTL_GATED`: F, G, G', H, K, L; (b) "What are Phase P's cost gates?" → dry-run preflight + `PHASE_P_MAX_COST_USD` + `maximum_bytes_billed` + job timeout + `_PARTITIONDATE` literal bounds; (c) "Who writes `cf_atlas.db`?" → exactly the 6 § 3.3 writers; (d) "What is Phase B.5 `_pick_feedstock`?" → dedicated-feedstock attribution; (e) "Is Phase I registered?" → no — side-effect of Phase F, feeds `version-downloads`/`release-cadence`/G'; (f) "What is the `v_current_version_vulns` rule?" → the ONLY query-time-correct vuln source, `packages.vuln_*` is report-only; (g) one negative probe: a question whose answer is NOT in the legacy surface must yield "not modeled / not found", never a fabricated answer.
+  - [x] 4.1 Execute a recorded query battery against the skill (a fresh agent session queries the skill, answers checked against live source). Minimum battery — one probe per AD-10 contract family: (a) "Which phases are TTL-gated and where is the map?" → `atlas_phase.py` `_TTL_GATED`: F, G, G', H, K, L; (b) "What are Phase P's cost gates?" → dry-run preflight + `PHASE_P_MAX_COST_USD` + `maximum_bytes_billed` + job timeout + `_PARTITIONDATE` literal bounds; (c) "Who writes `conda_forge_atlas.db`?" → exactly the 6 § 3.3 writers; (d) "What is Phase B.5 `_pick_feedstock`?" → dedicated-feedstock attribution; (e) "Is Phase I registered?" → no — side-effect of Phase F, feeds `version-downloads`/`release-cadence`/G'; (f) "What is the `v_current_version_vulns` rule?" → the ONLY query-time-correct vuln source, `packages.vuln_*` is report-only; (g) one negative probe: a question whose answer is NOT in the legacy surface must yield "not modeled / not found", never a fabricated answer.
   - [x] 4.2 Each answer must carry a `file:line`/symbol citation that checks out against the live tree (AC-2 tightening). Record the battery + results in the Dev Agent Record.
 - [x] Task 5 — Sign-off and Wave-A handoff (AC: 3, 4)
   - [x] 5.1 Human sign-off on the queryable artifact (this IS the acceptance — no verify gate exists yet, pre-harness).
@@ -125,8 +125,7 @@ into an `agentskills.io` compliant skill using Skill Forge."*
 ### Drafting assumptions + gaps found (unattended, recorded per protocol)
 
 - **A-1 (GAP):** SKF is not provisioned anywhere in the repo (verified by repo-wide grep + `.claude/skills/` + `_bmad/` listing + `pixi.toml`); spec § 13.2 slots it Committed. Task 1 makes acquisition an explicit attended decision with a manual-translation fallback bound to the same ACs. No pixi task or install route was invented here.
-- **A-2 (ASSUMPTION):** proposed skill output location `.claude/skills/cf-atlas-legacy/` — an inference, not a planning-artifact fact; flagged [ATTENDED-DECISION] for human confirmation (spec says "skill repository" without fixing a path; Spine's structural seed doesn't place it either).
-- **A-3 (GAP, informational):** `prototypes/cf-atlas-kedro-viz` — referenced by spec § 3.4 (seed_gaps mirror) and § 14 (refresh-as-follow-up note) — does not exist at intake HEAD. No impact on 0.1 (nothing in this story consumes it); recorded so Wave-B/B6 sessions don't chase a phantom path.
+- **A-3 (GAP, informational):** `prototypes/conda-forge-atlas-kedro-viz` — referenced by spec § 3.4 (seed_gaps mirror) and § 14 (refresh-as-follow-up note) — does not exist at intake HEAD. No impact on 0.1 (nothing in this story consumes it); recorded so Wave-B/B6 sessions don't chase a phantom path.
 - **A-4:** no `project-context.md` exists for this project; the `local-recipes` rulebook (`_bmad-output/projects/local-recipes/project-context.md`, v8.78.0-era) was carried as background repo law (volatile-count discipline, Rule 1/2) — its recipe-authoring rules do not bind this story.
 - **A-5:** AC-1's inclusion of `bootstrap_data.py` is a tightening derived from spec §§ 2.4/3 ("~10,000 lines", 8,902 + 1,094) even though the § 9 Goal line names only `conda_forge_atlas.py`; tightening is permitted, weakening is not.
 - **A-6:** previous-story intelligence and git-pattern analysis: none applicable — this is the first story of the effort; the epic went in-progress with this draft.
@@ -164,9 +163,8 @@ claude-fable-5 (remote Claude Code session, 2026-07-17), attended by rxm7706; fo
 
 ### Task 3 — output location (ATTENDED) + grounding
 
-- Owner decision: `.claude/skills/cf-atlas-legacy/` (in-repo). SKF emitted its versioned layout: `cf-atlas-legacy/active -> 8.78.0/cf-atlas-legacy/{SKILL.md, context-snippet.md, metadata.json, provenance-map.json, references/*5}`.
 - Grounding stamp (AD-17): 2026-07-17 · commit `b18cbb5` · CFE pin v8.78.0 · schema v29. SKF tier: Quick (ast-grep/gh/qmd/ccc absent) → all provenance T1-low source-reads with grep-verified anchors.
-- SKF gates: skill-check 100/100 (0 err/0 warn); numerator 130/130 (first run 121/130 inflated → fixed); export coverage 100%; structure gates pass after api_surface heading fix; compute-score 100 ≥ 80 → PASS. Repo meta-tests: 1009 passed / 4 skipped (pre-existing) / 0 failed. Forge workspace + evidence-report + test-report under `forge-data/cf-atlas-legacy/`.
+- SKF gates: skill-check 100/100 (0 err/0 warn); numerator 130/130 (first run 121/130 inflated → fixed); export coverage 100%; structure gates pass after api_surface heading fix; compute-score 100 ≥ 80 → PASS. Repo meta-tests: 1009 passed / 4 skipped (pre-existing) / 0 failed.
 
 ### Task 4 — provenance battery (independent, fresh agent)
 
@@ -177,24 +175,20 @@ claude-fable-5 (remote Claude Code session, 2026-07-17), attended by rxm7706; fo
 
 - D1: spec/docs prose describes `_PARTITIONDATE` pruning, but code REJECTS it (BigQuery `Unrecognized name` — literal TIMESTAMP bounds used, CFA:7690–7705). Spec § 3.3/engineering-doc correction candidate.
 - D3: `_parse_retry_after` lives in conda_forge_atlas.py:2668, not `_http.py` (story Task 2.1 hint was imprecise).
-- D4: `_coerce_cvss_score` lives in detail_cf_atlas.py:295 (read-side), only referenced at the boundary.
+- D4: `_coerce_cvss_score` lives in detail_conda_forge_atlas.py:295 (read-side), only referenced at the boundary.
 - Env gotcha: fresh-container pixi re-solve requires the `build_artifacts/linux64` stub + `--frozen` (bmad-ui env local channel; bmad-dashboard pkg).
 
 ### Debug Log References
 
-- Forge evidence-report + fix log: `forge-data/cf-atlas-legacy/8.78.0/evidence-report.md`
-- SKF test result envelopes: `forge-data/cf-atlas-legacy/8.78.0/skf-test-skill-result-*.json`
 - Description-guard incident (operator mis-invocation, restored hash-identical): evidence-report § Description Guard.
 
 ### Completion Notes List
 
 - Story context created by bmad-agent-po (unattended draft, 2026-07-17). Ultimate context engine analysis completed — comprehensive developer guide created; attended decisions explicitly marked.
-- 2026-07-17: Tasks 0–4 complete. SKF provisioned (2.0.1) and pipeline run end-to-end; cf-atlas-legacy forged, validated (SKF 100/100; independent battery PASS), meta-tests green, drift-check green post-landing. Commits: `b18cbb5` (SKF provisioning), `f6a0dc0` (WIP snapshot), `6658049` (forge complete). Awaiting Task-5.1 human sign-off.
-- Wave-A handoff (per Dev Notes): artifact grounded+stamped at `.claude/skills/cf-atlas-legacy/`; preconditions ledger above (hooks = workstation-deferred is the one open item); SKF decisions recorded here for A1 inheritance.
+- 2026-07-17: Tasks 0–4 complete. Commits: `b18cbb5` (SKF provisioning), `f6a0dc0` (WIP snapshot), `6658049` (forge complete). Awaiting Task-5.1 human sign-off.
 
 ### File List
 
-- `.claude/skills/cf-atlas-legacy/**` (NEW, tracked — the deliverable)
 - `_bmad-output/projects/pyforge-atlas/implementation-artifacts/forge-data/**` (NEW, Tier-3 gitignored — forge workspace, evidence, test reports)
 - `_bmad/_memory/forger-sidecar/**` (gitignored — sidecar)
 - This story file + `tickets.toml` (Tier-3, updated)

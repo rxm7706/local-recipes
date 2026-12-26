@@ -198,7 +198,7 @@ or maintenance axis would likely extend that same pattern rather than invent a n
 
 - No market-facing sections beyond the comparable-tool framing already grounded in
   the two 2026-07-25 research reports — Warden's actual go-to-market (internal gate,
-  eventual cf_atlas promotion per FR-16/FR-18) is unchanged by this brief.
+  eventual conda_forge_atlas promotion per FR-16/FR-18) is unchanged by this brief.
 - **Retrospective grounding, not speculative planning**: every claim above is sourced
   from the shipped PRD/architecture/epics artifacts, the shipped package at
   `src/shared/packages/pyforge-warden/`, PR #110's own merge record, and the two

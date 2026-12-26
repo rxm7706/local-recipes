@@ -66,7 +66,7 @@ during dev/review. For the actual landing record, see `spec-deck-family-lockstep
 
 **Status:** done — reconstructed 2026-09-20 from git during the fleet consistency pass before the foundry cutover; no
 run record survived in this tracked spec. **Summary:** landed on `main` as `e91c220927` (2026-08-29, "atlas: sync
-sprint-status-ledger + tickets.toml -- Story 21.2 done"); also `f20492af73` (2026-08-29, "atlas: remove cf_atlas.db
+sprint-status-ledger + tickets.toml -- Story 21.2 done"); also `f20492af73` (2026-08-29, "atlas: remove conda_forge_atlas.db
 seeds from production datasets (Story 21.2)"); also `6949c2f084` (2026-08-23, "feat(marshal): Story 21.2 orchestrated
 Full/minimal chain regeneration"). Ledger row `21-2-deck-trio-derives-the-infographic-deck-from-the-standalone: done`.
 **Verification:** the station's `verify_commands` ran in the landing session; the durable record here is git only —

@@ -1,6 +1,6 @@
 """Story F1 (FR-5, AD-4) — the DuckDB Singularity gate: DuckDB/Parquet is the SOLE store.
 
-The migration retires the legacy hand-rolled ``cf_atlas.db`` (a SQLite store). This gate
+The migration retires the legacy hand-rolled ``conda_forge_atlas.db`` (a SQLite store). This gate
 makes "DuckDB is the only engine" a first-class, named invariant rather than a claim: NO
 ``sqlite3`` read/write path may exist anywhere in the migrated SURFACE (the ``pyforge/atlas``
 src package). It is deliberately stronger-in-intent than — and complementary to — the AC-2
@@ -9,7 +9,7 @@ to assert the FR-5 sole-engine property, so a future reintroduction of a SQLite 
 test whose name says exactly why.
 
 THE ONE LEGITIMATE EXCEPTION (documented, asserted): the B4 credentialed parity comparator
-``tests/unit/parity/parity_runner.py`` reads the EXTERNAL legacy ``cf_atlas.db`` to prove dataset
+``tests/unit/parity/parity_runner.py`` reads the EXTERNAL legacy ``conda_forge_atlas.db`` to prove dataset
 parity BEFORE retirement (AD-19, attended). That reads the OLD store to retire it — it is not
 the migrated engine, and it lives in ``tests/`` (never shipped in the package). This gate
 asserts that boundary holds: the legacy-SQLite reader is in tests/, never in src/.
@@ -30,7 +30,7 @@ ATLAS_SRC = Path(importlib.import_module("pyforge.atlas").__file__).resolve().pa
 
 def _sqlite_hits(path: Path) -> list[str]:
     """Any ``import sqlite3`` / ``from sqlite3 import …`` / dynamic ``import_module('sqlite3')``
-    in a module — statically, via AST (a string literal mentioning ``cf_atlas.db`` in a
+    in a module — statically, via AST (a string literal mentioning ``conda_forge_atlas.db`` in a
     docstring is NOT a hit, so the parity/audit provenance comments don't false-positive)."""
     tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
     hits: list[str] = []
@@ -75,7 +75,7 @@ def test_no_sqlite_in_the_migrated_surface():
 
 def test_the_only_legacy_sqlite_reader_is_the_parity_comparator_in_tests():
     """The ONE legitimate SQLite reader — the B4 credentialed comparator reading the external
-    legacy cf_atlas.db to prove parity before retirement — lives in tests/, never in src/.
+    legacy conda_forge_atlas.db to prove parity before retirement — lives in tests/, never in src/.
     This pins the boundary: retirement-verification tooling may read the OLD store; the
     migrated ENGINE never does."""
     # src/: zero sqlite readers (the assertion above); tests/unit/parity: exactly the comparator.

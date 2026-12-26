@@ -4,7 +4,7 @@ inputDocuments: []
 workflowType: 'research'
 lastStep: 1
 research_type: 'domain'
-research_topic: 'cf_atlas domain triad: conda/PyPI packaging ecosystem, data-pipeline orchestration, software supply-chain security'
+research_topic: 'conda_forge_atlas domain triad: conda/PyPI packaging ecosystem, data-pipeline orchestration, software supply-chain security'
 research_goals: 'Broad scan of all three domains, then targeted deep dives. Ground the cfe-atlas-datapipeline Kedro migration spec (v5.1) in current ecosystem evidence; systematically discover uncaptured external signals/feeds (e.g. are-we-recipe-v1-yet, migration trackers, advisory APIs) the atlas should ingest; validate or challenge the committed tool bets (Kedro + Dagster + DuckDB + Ibis/BSL + Vizro); map the vulnerability-feed and SBOM-standards landscape around FR-13/16/17/18/19.'
 user_name: 'Rxm7706'
 date: '2026-07-16'
@@ -25,7 +25,7 @@ created: '2026-07-16'
 
 ## Research Overview
 
-This document is a comprehensive, live-sourced domain research report on the **cf_atlas domain triad** — the conda/PyPI packaging ecosystem, data-pipeline orchestration, and software supply-chain security — conducted 2026-07-16 to ground the `cfe-atlas-datapipeline-kedro-migration.md` spec (v5.1) in current ecosystem evidence, hunt systematically for uncaptured external signals, and validate the committed tool bets. Method: broad scan → deep dives; three parallel web-research agents plus direct raw-endpoint and PyPI-metadata fetches; every material claim cited inline with HIGH/MEDIUM/LOW confidence flags.
+This document is a comprehensive, live-sourced domain research report on the **conda_forge_atlas domain triad** — the conda/PyPI packaging ecosystem, data-pipeline orchestration, and software supply-chain security — conducted 2026-07-16 to ground the `cfe-atlas-datapipeline-kedro-migration.md` spec (v5.1) in current ecosystem evidence, hunt systematically for uncaptured external signals, and validate the committed tool bets. Method: broad scan → deep dives; three parallel web-research agents plus direct raw-endpoint and PyPI-metadata fetches; every material claim cited inline with HIGH/MEDIUM/LOW confidence flags.
 
 The research window itself was eventful: Prefect's acquisition of Dagster Labs (Jul 13), NVD's enrichment retreat (Apr 15), CISA BOD 26-04 (Jun 10), and the EU CRA's Sep 11 reporting go-live all bear directly on the spec. Decision-driving findings: the migration's pillars (Kedro, DuckDB, Vizro) verified healthy while risk concentrates in the glue (kedro-dagster, kedro-mcp, BSL); great-expectations is version-capped on the repo's Python 3.14 floor (corrected same-day: the conda-forge 1.18.2 build imports on py3.14 — see the bet-verdicts table; pandera-first stands); conda-native CVE intelligence is now a contested three-way lane; and a ~25-feed signal census with sustainability grades generalizes the *are-we-recipe-v1-yet* seed signal into an ingestion doctrine — govern the surface as a matrix, prefer standards-anchored identities (ECMA-424/427), ingest methods over artifacts, keep glue thin.
 
@@ -37,7 +37,7 @@ The full executive summary, strategic insights, and the six-item research→spec
 
 ## Domain Research Scope Confirmation
 
-**Research Topic:** cf_atlas domain triad — conda/PyPI packaging ecosystem, data-pipeline orchestration, software supply-chain security
+**Research Topic:** conda_forge_atlas domain triad — conda/PyPI packaging ecosystem, data-pipeline orchestration, software supply-chain security
 **Research Goals:** Broad scan of all three domains, then targeted deep dives. Ground the cfe-atlas-datapipeline Kedro migration spec (v5.1) in current ecosystem evidence; systematically discover uncaptured external signals/feeds (e.g. are-we-recipe-v1-yet, migration trackers, advisory APIs) the atlas should ingest; validate or challenge the committed tool bets (Kedro + Dagster + DuckDB + Ibis/BSL + Vizro); map the vulnerability-feed and SBOM-standards landscape around FR-13/16/17/18/19.
 
 **Domain Research Scope:**
@@ -159,7 +159,7 @@ HIGH-confidence backbone (live fetches, primary sources): feedstock counts, adop
 
 ## Competitive Landscape
 
-*Analyzed at two altitudes: (a) the players within each domain, and (b) — the actionable lens — who competes with or adjacently to a conda/PyPI package-intelligence pipeline like cf_atlas.*
+*Analyzed at two altitudes: (a) the players within each domain, and (b) — the actionable lens — who competes with or adjacently to a conda/PyPI package-intelligence pipeline like conda_forge_atlas.*
 
 ### Key Players and Market Leaders
 
@@ -169,20 +169,20 @@ _Supply-chain security:_ 2026 Gartner MQ Leaders — JFrog, Black Duck, Checkmar
 
 ### Market Share and Competitive Positioning — the conda-CVE-mapping race (the pipeline's own lane)
 
-A three-way race now exists for exactly the capability cf_atlas builds (conda-native vulnerability intelligence):
+A three-way race now exists for exactly the capability conda_forge_atlas builds (conda-native vulnerability intelligence):
 
 | Player | Approach | Model |
 |---|---|---|
 | **Anaconda Package Security Manager** | Human-curated CVE data + **"CVE Association for conda-forge packages"**; explicitly marketed as filling the NVD-enrichment gap | Commercial (PSM cloud/on-prem, air-gap capable) |
 | **prefix.dev** | Basilisk OSV-compatible API (live, pre-announcement) + proposed **conda-forge security SIG** with an open community CVE mapping (seeking NumFOCUS/Alpha-Omega funding) | Open/community (VC-startup-sponsored) |
-| **cf_atlas (this project)** | Local, offline-capable pipeline: vdb + KEV/EPSS overlay + Basilisk conda-PURL axis (FR-19), CycloneDX/purl-normalized | Open, self-hosted |
+| **conda_forge_atlas (this project)** | Local, offline-capable pipeline: vdb + KEV/EPSS overlay + Basilisk conda-PURL axis (FR-19), CycloneDX/purl-normalized | Open, self-hosted |
 
 _Sources: https://www.anaconda.com/blog/new-cve-association-for-conda-forge-packages-helps-secure-your-software-supply-chain ; https://www.anaconda.com/blog/securing-the-open-source-pipeline-with-anaconda-cve-curation ; https://prefix.dev/blog/securing-the-supply-chain_
 Adjacent positioning: **JFrog Xray added conda support** (Catalog, Curation, Compliant Version Selection; vulnerability coverage via binary scanning) — the enterprise-artifact-manager lane now overlaps conda; **Chainguard Libraries for Python** (GA; ~10k projects rebuilt from source, SLSA L3, 98% malware-block in testing, free until June 30, 2026) defines the "replace the intelligence problem with a trusted source" lane; **Tidelift (acquired by Sonar, Dec 2024)** sells maintainer-validated practice data — the human-attestation lane. _Sources: https://docs.jfrog.com/security/docs/supported-technologies-xray ; https://www.chainguard.dev/unchained/chainguard-libraries-for-python-now-generally-available-with-cve-remediation-and-malware-protection ; https://www.sonarsource.com/company/press-releases/sonar-to-acquire-tidelift/_
 
 ### Competitive Strategies and Differentiation
 
-_Cost leadership:_ the free-feed commons (OSV, GHSA, KEV, EPSS, Vulnrichment, deps.dev, ecosyste.ms) — differentiation impossible, sustainability variable. _Differentiation:_ curation quality (Anaconda, Black Duck BDSA post-NVD), reachability (Endor, Mend/Atom), rebuild-from-source (Chainguard), earlier/wider exploit intel (VulnCheck: >130% more KEV entries, ~27 days earlier). _Focus/niche:_ conda-native intelligence is a genuine niche — only Anaconda, prefix.dev, and cf_atlas address conda identity properly (the OSV ecosystem-tag gotcha this project validated is exactly why generic SCA misses conda). _Innovation:_ AI-code security (Socket, Endor, Mend), agent-facing surfaces (MCP everywhere), attestation/provenance (PEP 740, CEP-27, Sigstore). _Sources: https://www.vulncheck.com/kev ; https://www.blackduck.com/blog/nist-nvd-policy-shift-2026.html_
+_Cost leadership:_ the free-feed commons (OSV, GHSA, KEV, EPSS, Vulnrichment, deps.dev, ecosyste.ms) — differentiation impossible, sustainability variable. _Differentiation:_ curation quality (Anaconda, Black Duck BDSA post-NVD), reachability (Endor, Mend/Atom), rebuild-from-source (Chainguard), earlier/wider exploit intel (VulnCheck: >130% more KEV entries, ~27 days earlier). _Focus/niche:_ conda-native intelligence is a genuine niche — only Anaconda, prefix.dev, and conda_forge_atlas address conda identity properly (the OSV ecosystem-tag gotcha this project validated is exactly why generic SCA misses conda). _Innovation:_ AI-code security (Socket, Endor, Mend), agent-facing surfaces (MCP everywhere), attestation/provenance (PEP 740, CEP-27, Sigstore). _Sources: https://www.vulncheck.com/kev ; https://www.blackduck.com/blog/nist-nvd-policy-shift-2026.html_
 
 ### Business Models and Value Propositions
 
@@ -247,7 +247,7 @@ Two live licensing surfaces for the pipeline: (1) **Anaconda ToS (Jul 15, 2025)*
 
 ### Digital Transformation
 
-The triad's transformation story is **consolidation + agentification**: orchestrators merging (Prefect+Dagster) while agent tooling (FastMCP) becomes the strategic asset; Anaconda pivoting from distribution to AI platform; SCA vendors pivoting to AI-code security; data validation and semantic layers repositioning around LLM consumers. For pipelines like cf_atlas, the practical consequence: **machine-readable, config-first, MCP-exposed surfaces are no longer differentiators — they're baseline expectations.** _Sources: https://www.businesswire.com/news/home/20260713065285/en/Prefect-Acquires-Dagster-Uniting-the-Two-Leading-Modern-Orchestrators ; https://www.anaconda.com/blog/anaconda-acquires-kilo-code_
+The triad's transformation story is **consolidation + agentification**: orchestrators merging (Prefect+Dagster) while agent tooling (FastMCP) becomes the strategic asset; Anaconda pivoting from distribution to AI platform; SCA vendors pivoting to AI-code security; data validation and semantic layers repositioning around LLM consumers. For pipelines like conda_forge_atlas, the practical consequence: **machine-readable, config-first, MCP-exposed surfaces are no longer differentiators — they're baseline expectations.** _Sources: https://www.businesswire.com/news/home/20260713065285/en/Prefect-Acquires-Dagster-Uniting-the-Two-Leading-Modern-Orchestrators ; https://www.anaconda.com/blog/anaconda-acquires-kilo-code_
 
 ### Innovation Patterns — committed-bet verdicts (deep dive)
 
@@ -296,19 +296,19 @@ Multi-feed redundancy (CVE-program fragility); per-host credential scoping (alre
 
 ---
 
-# Research Synthesis: The cf_atlas Domain Triad — Packaging, Orchestration, Supply-Chain Security
+# Research Synthesis: The conda_forge_atlas Domain Triad — Packaging, Orchestration, Supply-Chain Security
 
 ## Executive Summary
 
-This research examined the three domains the cf_atlas Kedro migration lives in — the conda/PyPI packaging ecosystem, data-pipeline orchestration, and software supply-chain security — broad-scan first, then deep dives, with every material claim verified against live sources on 2026-07-16. The timing proved fortunate: the research week itself contained a domain-reshaping event (**Prefect's acquisition of Dagster Labs, announced July 13**) and landed weeks after two others (**NVD's April 15 abandonment of universal CVE enrichment**; **CISA BOD 26-04's June 10 pivot to exploitation-based patching**) and weeks before a fourth (**EU CRA exploited-vulnerability reporting goes live September 11**).
+This research examined the three domains the conda_forge_atlas Kedro migration lives in — the conda/PyPI packaging ecosystem, data-pipeline orchestration, and software supply-chain security — broad-scan first, then deep dives, with every material claim verified against live sources on 2026-07-16. The timing proved fortunate: the research week itself contained a domain-reshaping event (**Prefect's acquisition of Dagster Labs, announced July 13**) and landed weeks after two others (**NVD's April 15 abandonment of universal CVE enrichment**; **CISA BOD 26-04's June 10 pivot to exploitation-based patching**) and weeks before a fourth (**EU CRA exploited-vulnerability reporting goes live September 11**).
 
-Three strategic conclusions emerge. **First, the migration's architectural bets are directionally validated but unevenly healthy**: the pillars (Kedro — LF AI & Data Graduate; DuckDB — foundation-owned; Vizro — enterprise-backed) are the strongest components in their categories, while the risk concentrates precisely in the glue — kedro-dagster (bus factor ≈1), kedro-mcp (immature and mis-scoped), boring-semantic-layer (two-person core), and one version ceiling: great-expectations is capped at the conda-forge 1.18.2 build on the repo's Python 3.14 floor (upstream declares `requires_python <3.14` at 1.19.0; corrected same-day from an initial "uninstallable" verdict — see the bet-verdicts table). **Second, the pipeline's niche is now a contested lane**: Anaconda sells curated conda-forge CVE association commercially, prefix.dev is standing up an open community CVE mapping, and generic SCA (JFrog Xray) just gained conda support — cf_atlas's differentiation is being open, local, offline-capable, and purl-normalized to the now-formal standards (CycloneDX = ECMA-424, purl = ECMA-427). **Third, the signal economy the atlas ingests is expanding faster than any one spec can track** — ~25 feeds were cataloged with sustainability grades, and the durable pattern is the one the spec already institutionalized: slot/status matrix governance, OSV-format-native additions first, and ingestion of *methods* (computable from cf-graph) over third-party artifacts where the feed is single-maintainer.
+Three strategic conclusions emerge. **First, the migration's architectural bets are directionally validated but unevenly healthy**: the pillars (Kedro — LF AI & Data Graduate; DuckDB — foundation-owned; Vizro — enterprise-backed) are the strongest components in their categories, while the risk concentrates precisely in the glue — kedro-dagster (bus factor ≈1), kedro-mcp (immature and mis-scoped), boring-semantic-layer (two-person core), and one version ceiling: great-expectations is capped at the conda-forge 1.18.2 build on the repo's Python 3.14 floor (upstream declares `requires_python <3.14` at 1.19.0; corrected same-day from an initial "uninstallable" verdict — see the bet-verdicts table). **Second, the pipeline's niche is now a contested lane**: Anaconda sells curated conda-forge CVE association commercially, prefix.dev is standing up an open community CVE mapping, and generic SCA (JFrog Xray) just gained conda support — conda_forge_atlas's differentiation is being open, local, offline-capable, and purl-normalized to the now-formal standards (CycloneDX = ECMA-424, purl = ECMA-427). **Third, the signal economy the atlas ingests is expanding faster than any one spec can track** — ~25 feeds were cataloged with sustainability grades, and the durable pattern is the one the spec already institutionalized: slot/status matrix governance, OSV-format-native additions first, and ingestion of *methods* (computable from cf-graph) over third-party artifacts where the feed is single-maintainer.
 
 **Key findings:**
 - Prefect+Dagster consolidation (Jul 13, 2026) — Apache-2.0 reaffirmed; exit-ramp needed, not exit (§ Competitive Landscape, § Technical Trends).
 - great-expectations version-capped at conda-forge 1.18.2 on py3.14 (corrected same-day); pandera + openlineage verified compatible → pandera-first FR-10 with GX as the capped boundary layer (§ Technical Trends).
 - NVD enrichment retreat + BOD 26-04 + CRA Sep-2026 reporting make exploitation-evidence feeds (KEV/VulnCheck/EPSS/Vulnrichment/EUVD) the highest-value ingestion class (§ Regulatory, § Signal census).
-- The conda-CVE-mapping three-way race (Anaconda PSM / prefix.dev / cf_atlas); Basilisk is live but publicly untraceable — pre-announcement (§ Competitive Landscape).
+- The conda-CVE-mapping three-way race (Anaconda PSM / prefix.dev / conda_forge_atlas); Basilisk is live but publicly untraceable — pre-announcement (§ Competitive Landscape).
 - Recipe v1 at 21.3% (6,270/29,374, daily-tracked) — the seed signal generalizes into a migration-readiness family alongside FR-21 (§ Industry Analysis).
 - Ecosystem-control concentration: Anaconda's CDN + mirroring-restrictive ToS is the single biggest structural dependency; hedges exist and are already specced (§ Competitive Landscape, § Regulatory).
 
@@ -335,7 +335,7 @@ Three strategic conclusions emerge. **First, the migration's architectural bets 
 
 **Regulatory–strategic alignment**: regulation is converging on the pipeline's existing outputs — exploited-vulnerability signals (CRA Art. 14 reporting, BOD 26-04, KEV gates) and machine-readable purl-keyed SBOMs (CRA Dec-2027, BSI TR-03183, CERT-In). The pipeline doesn't need to chase compliance; it needs only to keep emitting what it already emits, at current standards versions.
 
-**Competitive positioning**: cf_atlas cannot and should not compete with Anaconda's paid curation or Chainguard's rebuilds. Its defensible position is the *open, self-hosted, conda-native intelligence layer* — the thing an enterprise runs behind its own JFrog mirror (a configuration the spec's mirror-routing contract uniquely serves) and the thing a community SIG can adopt. Every deep-dive finding reinforces investing in: purl-correct identity, multi-feed redundancy, offline capability, and method-over-artifact ingestion.
+**Competitive positioning**: conda_forge_atlas cannot and should not compete with Anaconda's paid curation or Chainguard's rebuilds. Its defensible position is the *open, self-hosted, conda-native intelligence layer* — the thing an enterprise runs behind its own JFrog mirror (a configuration the spec's mirror-routing contract uniquely serves) and the thing a community SIG can adopt. Every deep-dive finding reinforces investing in: purl-correct identity, multi-feed redundancy, offline capability, and method-over-artifact ingestion.
 
 **The glue principle** (the research's most transferable engineering insight): across all three domains, risk concentrated in integration components (kedro-dagster, kedro-mcp, single-maintainer feeds, the CVE program's contract chain) while foundation-governed primitives stayed healthy. The spec's architecture should minimize load-bearing glue: thin bridges, swappable feeds, declared exit ramps.
 
