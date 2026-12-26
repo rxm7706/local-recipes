@@ -305,6 +305,13 @@ entry = "manual: python scripts/worktree_sweep.py (live_dispatch_branches)"
 evidence = "scripts/worktree_sweep.py:896 -- globs <Tier-3>/dispatch-runs/*/journal.jsonl; a missing dir yields [] (Python 3.14 checked); :64 is docstring usage text"
 
 [[reader]]
+path = "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py"
+touch = "reads"
+handling = "degrades"
+entry = "the portal's list of loop homes"
+evidence = "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:29 -- reads the target of a home's implementation-artifacts link; an absent or other link names no project"
+
+[[reader]]
 path = "src/shared/packages/pyforge-core/src/pyforge/core/planning_store.py"
 touch = "inert"
 handling = "inert"
@@ -403,19 +410,19 @@ entry = "marshal land"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py:1309 -- fs.read_text(<Tier-3>/deferred-work.md) returns None when absent; if not tier3_text: return () (:1309)"
 
 [[reader]]
+path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py"
+touch = "writes"
+handling = "creates"
+entry = "marshal retire"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py:219 -- fs.ensure_dir(run_dir.parent) mkdirs <Tier-3>/runs before the journal run dir; FsError becomes a WARN finding"
+
+[[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
 touch = "both"
 handling = "repaired"
 story = "marshal 139.7 (loop, attach and resume are parked and refuse before this read; the proof of factory loop in one home that ends the park re-judges it)"
 entry = "marshal factory loop | attach | resume"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1865 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error naming the path (resume :2588); dormant while core/status.py:359 parks the homes"
-
-[[reader]]
-path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py"
-touch = "writes"
-handling = "creates"
-entry = "marshal retire"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py:219 -- fs.ensure_dir(run_dir.parent) mkdirs <Tier-3>/runs before the journal run dir; FsError becomes a WARN finding"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py"
