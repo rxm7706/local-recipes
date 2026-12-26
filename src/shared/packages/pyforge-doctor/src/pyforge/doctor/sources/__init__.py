@@ -384,7 +384,7 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         owning_station="doctor",
     ),  # Story 16.1 (Epic 16 / CAP-1) -- sources/sibling_dreams.py. Diffs
     # shared Dream status/owner/content-hash/title vs the named sibling tree; warn-only; fleet
-    # subject (local docs/dreams + archive/docs/dreams, and the sibling). Opt-in via
+    # subject (local docs/dreams, and the sibling). Opt-in via
     # `doctor check --sibling-dreams` + fleet-picture ATTENTION probe.
     SourceRegistration(
         source=Source.CI_PAUSE_DRIFT,
@@ -468,8 +468,8 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="fleet",
         owning_station="doctor",
-    ),  # Story 21.10 -- sources/capability_effect.py. Reads every station's
-    # SPEC.md CAP ``verified:`` lines (CAP-2); caller reach (CAP-1) lands in
+    ),  # Story 21.10 -- sources/capability_effect.py. Reads every initiative
+    # ticket's CAP ``verified:`` lines (CAP-2); caller reach (CAP-1) lands in
     # Story 21.9; ``detectors`` / ``__main__`` dispatch wiring in 21.11.
     SourceRegistration(
         source=Source.STATUS_BODY_CONSISTENCY,
@@ -524,17 +524,6 @@ REGISTRY: tuple[SourceRegistration, ...] = (
     # else; docs/governance/fr-baseline.json holds the arrowless population
     # and the baselined structural findings. CAN FAIL.
     SourceRegistration(
-        source=Source.FOLD_COMPLETE,
-        scope="repo",
-        subject_station="fleet",
-        owning_station="doctor",
-    ),  # Story 36.1 (CHNSTN-CAP-11) -- sources/one_chain.py.
-    # Every archive/docs/dreams/*.md not in fold-complete-baseline.json has
-    # each long paragraph in its station Dream (docs/dreams/pyforge-<owner>.md);
-    # one WARN counts the Dreams in docs/dreams/ still `status: archived`, per
-    # station (the migration's countdown, never a FAIL). Fleet subject: it
-    # grades every station's Dreams. CAN FAIL.
-    SourceRegistration(
         source=Source.DOCS_MAP_HYGIENE,
         scope="repo",
         subject_station="fleet",
@@ -569,9 +558,9 @@ REGISTRY: tuple[SourceRegistration, ...] = (
         scope="repo",
         subject_station="fleet",
         owning_station="doctor",
-    ),  # Story 42.1 -- sources/frontmatter_duplicate_keys.py. Tracked story
-    # specs only; duplicate frontmatter key FAIL, unreadable block WARN.
-    # Fleet subject (every station's planning-artifacts/specs/). CAN FAIL.
+    ),  # Story 42.1 -- sources/frontmatter_duplicate_keys.py. Plans and story
+    # files only; duplicate frontmatter key FAIL, unreadable block WARN.
+    # Fleet subject (every initiative's ticket tree). CAN FAIL.
     SourceRegistration(
         source=Source.WRITER_LOCK,
         scope="repo",

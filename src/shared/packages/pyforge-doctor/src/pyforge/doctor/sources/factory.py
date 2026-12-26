@@ -521,11 +521,11 @@ TERMINAL_STATUS = re.compile(r"\b(done|shipped|complete|completed|cancelled|canc
 
 # Two-phase pin parsing (Story 25-7 follow-up): a single backtracking regex
 # for "the version after an optional conda-forge-expert prefix" cannot
-# safely support a COMPOUND pin like `'BMAD 6.11.0 / conda-forge-expert
-# v8.84.0'` (architecture-bmad-infra.md's own new, deliberate format) --
+# safely support a COMPOUND pin like `'BMAD 7.3.0 / conda-forge-expert
+# v8.84.0'` (architecture-bmad-infra.md's own, deliberate format) --
 # making `conda-forge-expert` optional in front of the version capture means
 # a lazy `.*?` skip-prefix would happily stop at the FIRST version-shaped
-# text it finds, which is `6.11.0` (BMAD's own version, appearing earlier in
+# text it finds, which is `7.3.0` (BMAD's own version, appearing earlier in
 # the string), silently returning the wrong number instead of ever reaching
 # `conda-forge-expert v8.84.0`. Splitting into "find the key's value text"
 # then "find `conda-forge-expert` in it and read the version right after"
@@ -619,7 +619,7 @@ def _walk(d: Path) -> list[Path]:
 
     ``rglob``'s swallow is the deeper half of the class ``_probe``/``_is_dir``
     close at the top level only: reproduced by the follow-up review pass,
-    ``chmod 000`` on one nested ``planning-artifacts/specs/`` erased a real
+    ``chmod 000`` on one nested folder of the planning tree erased a real
     ``stale-rule`` WARN and two real ``uncovered`` HARD findings from the
     run with no WARN of any kind. Symlinked directories are not descended
     into, matching ``rglob``'s own default."""
@@ -658,7 +658,7 @@ def _read(path: Path) -> str:
     is in this file*, which every check ultimately reads through. It failed
     BOTH ways, both reproduced by the second follow-up pass: ``chmod 000`` on
     one project ``.md`` erased its real ``stale-rule`` WARN and left a
-    confident aggregate OK, while ``chmod 000`` on ``planning-artifacts/``
+    confident aggregate OK, while ``chmod 000`` on the planning folder
     manufactured FOURTEEN FALSE ``pin-missing`` HARD findings about docs
     whose pins were perfectly intact -- ``_doc_pin`` reads ``""`` as "this
     doc states no pin", so an unreadable doc is not merely lost, it is
@@ -907,7 +907,7 @@ def _doc_pin(path: Path, text: str) -> Ver | None:
     i.e. "this doc states no pin" and slandered as ``pin-missing``), extended
     to a two-phase parse (see ``_PIN_KEY_RE``'s own comment) so a compound pin
     naming BOTH a BMAD-core version and the skill version -- e.g.
-    ``'BMAD 6.11.0 / conda-forge-expert v8.84.0'`` -- reads the skill version
+    ``'BMAD 7.3.0 / conda-forge-expert v8.84.0'`` -- reads the skill version
     that actually follows ``conda-forge-expert``, never an earlier, unrelated
     version number in the same value."""
     if not text:
@@ -1045,7 +1045,7 @@ def check_archive_hygiene(target: Path) -> list[Finding]:
     try/except -- the split shape ``check_pins`` and ``check_tier_alignment``
     already use for their own independent halves, and the one this check was
     missing. Reproduced by the second follow-up review pass: ``chmod 000`` on
-    ``planning-artifacts/`` erased two real HARD findings (a ``stray-file``
+    the initiative folder erased two real HARD findings (a ``stray-file``
     and an ``archive-misplaced``) from a wholly READABLE
     ``implementation-artifacts/``, leaving a single WARN in their place and
     no way for an operator to learn that a readable tree had gone unvisited.
@@ -1236,11 +1236,6 @@ def check_counts(target: Path) -> list[Finding]:
     return out
 
 
-def _archive(target: Path) -> Path:
-    """The v6 records the conversion archived beside the initiative ticket, which no check reads (doctor Story 83.8)."""
-    return _plan(target) / "archive-v6"
-
-
 def _roots(target: Path) -> list[Path]:
     """The trees the coverage and content checks walk (doctor Story 83.8): the station's project folder, which holds
     its Tier-3 folder, and its initiative folder; each that is there."""
@@ -1249,9 +1244,8 @@ def _roots(target: Path) -> list[Path]:
 
 def check_stale_rules(target: Path) -> list[Finding]:
     out: list[Finding] = []
-    archive = _archive(target)
     for path in [p for root in _roots(target) for p in _walk(root)]:
-        if path.suffix != ".md" or path.is_relative_to(archive):
+        if path.suffix != ".md":
             continue
         if any(p in IGNORE_PARTS for p in path.parts):
             continue
@@ -1361,12 +1355,15 @@ def check_baseline(target: Path) -> list[Finding]:
 #: script or skill file that writes the shape, as ``TIER3_RUN_ARTIFACTS`` names its writers. First match wins; a plan
 #: is listed before the story leaf, whose pattern would otherwise claim it.
 _TICKETS_SCRIPT = store.tickets_script_rel()
-_CONVERT = "scripts/bmad_v7_convert.py"
-_FOLD = "scripts/bmad_v7_fold.py"
+#: The skill that writes the container tickets and draws the ticket tree, and the document engine whose run folders
+#: sit beside a ticket, each named for its document.
+_TICKET_SKILL = ".agents/skills/bmad-agent-po/workflow.md"
+_RUN_FOLDER = ".agents/skills/bmad-facilitate/SKILL.md"
+_INTAKE = "scripts/deferred_work_intake.py"
 _LEAF = r"(?:story|spike|bug)-[a-z0-9-]+"
 TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
     # The initiative ticket, named for its folder: requirement lines and frontmatter.
-    _tier3_run_rule(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
+    _tier3_run_rule(r"^{folder}\.md$", "tracked:ticket", _TICKET_SKILL),
     # The initiative's breakdown, one `[[epic]]` table for each epic.
     _tier3_run_rule(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
     # An epic folder's ticket, named for its folder.
@@ -1381,8 +1378,8 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         ".agents/skills/bmad-agent-dev/references/factory-contract.md",
     ),
     # The attempted change a review saved beside the plan, named after it with `.patch` for `.md`: the only copy of
-    # that change, so it is kept (``KEPT_CLASSES``), never reported `stray-file`. No installed skill writes one since
-    # steward Story 170.5 (the two Build skills left the estate); the ticket-store kit's README still lays one.
+    # that change, so it is kept (``KEPT_CLASSES``), never reported `stray-file`. No installed skill writes one; the
+    # ticket-store kit's README lays one.
     _tier3_run_rule(
         rf"^tickets/epic-[a-z0-9-]+/tickets/{_LEAF}-plan\.patch$",
         "tracked:attempted-change",
@@ -1396,12 +1393,10 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "archive:retros",
         ".agents/skills/bmad-retrospective/workflow.md",
     ),
-    # The v6 records the conversion archived beside the ticket: read by no source, never pin-gated.
-    _tier3_run_rule(r"^archive-v6/.+$", "archive:v6", _CONVERT),
     # The initiative's memlog, which every Spec of the initiative shares.
-    _tier3_run_rule(r"^\.memlog\.md$", "tracked:spec", _FOLD),
+    _tier3_run_rule(r"^\.memlog\.md$", "tracked:spec", _TICKET_SKILL),
     # The tracked deferred-work ledger beside the ticket, and the file v7's build and review steps append to.
-    _tier3_run_rule(r"^deferred-work-ledger\.md$", "tracked:deferred", _CONVERT),
+    _tier3_run_rule(r"^deferred-work-ledger\.md$", "tracked:deferred", _INTAKE),
     _tier3_run_rule(
         r"^deferred-work\.md$", "tracked:deferred", ".agents/skills/bmad-agent-dev/references/follow-ups.md"
     ),
@@ -1424,40 +1419,40 @@ TICKET_TREE_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
         "tracked:plan",
         ".agents/skills/bmad-agent-dev/references/factory-contract.md",
     ),
-    # The companion run folders the conversion lays, each named for its document: `<name>/<name>.md`. A bmad-prd or
-    # bmad-architecture run folder also keeps its memlog and its reviews.
-    _tier3_run_rule(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", _CONVERT),
-    _tier3_run_rule(r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot", _CONVERT),
-    _tier3_run_rule(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research", _CONVERT),
-    _tier3_run_rule(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq", _CONVERT),
-    _tier3_run_rule(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report", _CONVERT),
+    # The companion run folders, each named for its document: `<name>/<name>.md`. A PRD, architecture or brief run
+    # folder also keeps its memlog and its reviews.
+    _tier3_run_rule(r"^(sprint-change-proposal-[a-z0-9.-]+)/\1\.md$", "archive:change-history", _RUN_FOLDER),
+    _tier3_run_rule(
+        r"^(implementation-readiness-report(?:-\d{4}-\d{2}-\d{2})?)/\1\.md$", "tracked:snapshot", _RUN_FOLDER
+    ),
+    _tier3_run_rule(r"^([a-z0-9-]*research[a-z0-9-]*)/\1\.md$", "archive:research", _RUN_FOLDER),
+    _tier3_run_rule(r"^(prfaq-[a-z0-9-]+)/\1(?:-distillate)?\.md$", "archive:prfaq", _RUN_FOLDER),
+    _tier3_run_rule(r"^(spike-\d+-[a-z0-9-]+-report)/\1\.md$", "archive:spike-report", _RUN_FOLDER),
     _tier3_run_rule(
         r"^((?:prd|architecture|brief)-[a-z0-9-]+-\d{4}-\d{2}-\d{2})/(?:\.memlog\.md|reviews/[A-Za-z0-9._-]+\.md)$",
         "tracked:plan",
-        _CONVERT,
+        _RUN_FOLDER,
     ),
-    _tier3_run_rule(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan", _CONVERT),
-    _tier3_run_rule(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document", _CONVERT),
+    _tier3_run_rule(r"^((?:prd|architecture|brief)-[a-z0-9-]+)/\1\.md$", "tracked:plan", _RUN_FOLDER),
+    _tier3_run_rule(r"^([a-z][a-z0-9.-]*)/\1\.md$", "tracked:document", _RUN_FOLDER),
 )
 
-#: Program-level shapes, relative to the store's own folder (doctor Story 83.8): the program ticket, its breakdown
-#: and the conversion's migration record.
+#: Program-level shapes, relative to the store's own folder (doctor Story 83.8): the program ticket and its
+#: breakdown.
 PROGRAM_SHAPES: tuple[Tier3RunArtifactRule, ...] = (
-    _tier3_run_rule(r"^{folder}\.md$", "tracked:ticket", _CONVERT),
+    _tier3_run_rule(r"^{folder}\.md$", "tracked:ticket", _TICKET_SKILL),
     _tier3_run_rule(r"^tickets/tickets\.toml$", "tracked:ticket", _TICKETS_SCRIPT),
-    _tier3_run_rule(r"^migration-v6-v7/.+$", "archive:migration", _CONVERT),
 )
 
-#: The v6 rules of the station's planning folder, carried to the initiative folder the documents moved to (doctor
-#: Story 83.8): the same shapes, without their old parent. Each was added for a file that landed `uncovered`; the
-#: dates are the incidents' (2026-07-28 the sharded station shape, 2026-08-08 the eleven standing findings, 2026-08-11
-#: the spike report, 2026-08-21 the readiness assessment, 2026-09-07 tracked retros, 2026-09-12 benchmarks and flat
-#: spec memlogs, 2026-09-16 the re-key map, 2026-10-09 preserve manifests).
-#: The last two rows were not carried (marshal bug 139.31, 2026-12-25): marshal's `adapters matrix` and
+#: The documents an initiative keeps beside its ticket (doctor Story 83.8), one row per shape. Each was added for a
+#: file that landed `uncovered`; the dates are the incidents' (2026-07-28 the sharded station shape, 2026-08-08 the
+#: eleven standing findings, 2026-08-11 the spike report, 2026-08-21 the readiness assessment, 2026-09-07 tracked
+#: retros, 2026-09-12 benchmarks and flat spec memlogs, 2026-09-16 the re-key map, 2026-10-09 preserve manifests).
+#: The last two rows are marshal's (marshal bug 139.31, 2026-12-25): its `adapters matrix` and
 #: `adapters models --write` write in the initiative folder, and pyforge-marshal:AD-37 keeps the matrix a tracked file, so
 #: without a rule the file of either was `uncovered`. Marshal names the matrix `<platform.node()>.md`, the host's name
 #: as the system gives it, and a snapshot `model-list-<ISO date>.json`.
-_CARRIED_INITIATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+_INITIATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
     (re.compile(pattern), cls)
     for pattern, cls in (
         (r"change-history/.+", "archive:change-history"),
@@ -1467,7 +1462,7 @@ _CARRIED_INITIATIVE_RULES: tuple[tuple[re.Pattern[str], str], ...] = tuple(
         (r"upstream-report-[a-z0-9-]+\.md", "archive:change-history"),
         (r"implementation-readiness-report-\d{4}-\d{2}-\d{2}\.md", "tracked:snapshot"),
         (r"README\.md", "tracked:living"),
-        # marshal Story 139.15: the full re-sync procedure moves beside the documents it re-syncs.
+        # marshal Story 139.15: the full re-sync procedure sits beside the documents it re-syncs.
         (r"SYNC-RUNBOOK\.md", "runbook"),
         (r"specs/README\.md", "tracked:living"),
         (r"test-architecture\.md", "tracked:plan"),
@@ -1501,7 +1496,7 @@ _PROJECT_FOLDER_FILES = {
     "README.md": "tracked:living",
 }
 
-#: Tier-3 shapes that are not run artifacts: the retros, intake specs and deferred-work file the v6 loop left there.
+#: Tier-3 shapes that are not run artifacts: retros, intake specs and the deferred-work file.
 _TIER3_RULES: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"epic-\d+-retro-\d{4}-\d{2}-\d{2}\.md"), "archive:retros"),
     (re.compile(r"retros/.+"), "archive:retros"),
@@ -1539,7 +1534,7 @@ def _spec_companion_folders(target: Path) -> frozenset[Path]:
 def classify(path: Path, target: Path, *, spec_companions: frozenset[Path] | None = None) -> str:
     """Filing-convention classifier for one file (doctor Story 83.8): the station's Tier-3 folder by
     ``TIER3_RUN_ARTIFACTS`` and the rules beside it, the station's project folder by its fixed names, any initiative
-    folder by ``TRACKED``, ``TICKET_TREE_SHAPES``, a Spec's companion folder and the carried v6 rules, and the store's
+    folder by ``TRACKED``, ``TICKET_TREE_SHAPES``, a Spec's companion folder and ``_INITIATIVE_RULES``, and the store's
     own folder by ``PROGRAM_SHAPES``. A relative ``path`` is read relative to ``target``. Anything else is
     ``UNKNOWN``, which ``check_coverage`` reports as `uncovered`: an unclassified file is a hole, not a pass.
     ``spec_companions`` is the set ``_spec_companion_folders`` gives, passed by a caller that classifies many files."""
@@ -1568,7 +1563,7 @@ def classify(path: Path, target: Path, *, spec_companions: frozenset[Path] | Non
         shape = _match(TICKET_TREE_SHAPES, rel, folder.name)
         if shape is not None:
             return shape
-        return next((found for pattern, found in _CARRIED_INITIATIVE_RULES if pattern.fullmatch(rel)), "UNKNOWN")
+        return next((found for pattern, found in _INITIATIVE_RULES if pattern.fullmatch(rel)), "UNKNOWN")
     program = target / store.store_rel()
     rel = _under(path, program)
     if rel is not None:

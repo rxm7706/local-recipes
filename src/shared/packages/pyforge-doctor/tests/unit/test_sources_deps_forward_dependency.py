@@ -4,7 +4,7 @@ Every tree here is a BMAD v7 program built under ``tmp_path`` by the testing kit
 (``pyforge.testing_kit.ticket_store``). The source reads each entry's ``after`` in build order (epics as
 ``tickets.toml`` lists them, entries as written) through the store adapter, and counts a prerequisite as met only when
 its plan reads ``done``: a ``built`` one is not, whatever ``tickets.py`` makes of it (Epic 83's HARD boundaries, as
-marshal's Epic 139 holds). It pins what the v6 port established, on the new store:
+marshal's Epic 139 holds). It pins:
 
   * only a forward wait is judged (an entry waiting on one later in build order), and only while it is unmet;
   * coverage is keyed on an ``after`` that resolves to an entry or an epic, never on its presence alone;
@@ -102,7 +102,7 @@ def test_a_wait_on_an_entry_of_a_later_epic_is_forward(tmp_path: Path) -> None:
 
 @pytest.mark.parametrize("status", ["in-progress", "in-review", "built", "blocked", "done"])
 def test_a_forward_wait_of_an_entry_that_is_not_actionable_is_not_reported(tmp_path: Path, status: str) -> None:
-    """The fix the v6 check named: an entry set ``blocked`` (or already started) cannot be dispatched early."""
+    """The fix the finding names: an entry set ``blocked`` (or already started) cannot be dispatched early."""
     _store(tmp_path, _epic(1, _entry(1, "Waiting", after=("1.2",), status=status), _entry(2, "Later")))
     assert not _by_check(gather_forward_dependency(tmp_path), "forward-dep")
 

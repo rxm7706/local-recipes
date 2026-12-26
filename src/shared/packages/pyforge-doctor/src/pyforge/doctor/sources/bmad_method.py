@@ -60,7 +60,7 @@ own no-local-persistence precedent).
 **CAP-4 (Story 14.1, Epic 14): the suite pass.** Epic 10 watched only the
 CORE; the suite tools around it stayed invisible -- in the live 2026-08-21
 upgrade session ``bmad-loop`` sat at 0.9.0 vs upstream 0.11.0 (0.9.0 stalls
-every unattended session on BMAD >= 6.11) and TEA lagged 1.19.1 vs 1.23.2
+every unattended session of that date) and TEA lagged 1.19.1 vs 1.23.2
 (1.19.1's ``tea-test-review`` bin was published empty), with no ambient
 signal. ``_gather`` therefore also runs a suite pass: the watched set is
 DERIVED from ``pixi.toml``'s own ``bmad-*`` dependency keys (never a
@@ -169,8 +169,7 @@ installed suite package behind its own pin is a ``bmad-suite-floor-drift``
 WARN. ``gather(target, offline=True)`` runs only these no-network checks.
 
 **Doctor Story 83.9 (DOCTOR-CAP-13 and DOCTOR-CAP-14, amended
-2026-12-06): what is installed, as BMAD v7 records it.** v7's cleanup deletes
-the v6 installer's manifest, so nothing here reads it. Under operator ruling
+2026-12-06): what is installed, as BMAD v7 records it.** Under operator ruling
 2026-12-06 (c) the record of what is installed is the tracked
 ``skills-lock.json`` the Skills CLI writes: one entry per skill, naming the
 ``source`` repository, the ``ref`` it is locked at and the ``skillPath`` inside
@@ -249,14 +248,14 @@ class _Unevaluable(PyforgeError, Exception):
 
 
 #: One ``>=X.Y.Z`` piece of a comma-separated pixi constraint, internal
-#: whitespace allowed (``">= 6.11.0"``). A compound range such as
-#: ``">=6.11.0,<7"`` contributes its floor piece; upper bounds and
+#: whitespace allowed (``">= 7.2.0"``). A compound range such as
+#: ``">=7.2.0,<8"`` contributes its floor piece; upper bounds and
 #: wildcard pieces carry no floor and are skipped (DW-FU-10-1-6).
 _FLOOR_RE = re.compile(r"^>=\s*(\d+\.\d+\.\d+)$")
 
 
 def _parse_version(text: str) -> tuple[int, int, int]:
-    """``"6.11.0"`` -> ``(6, 11, 0)``. Raises ``ValueError`` on anything that
+    """``"7.2.0"`` -> ``(7, 2, 0)``. Raises ``ValueError`` on anything that
     is not exactly three dot-separated PLAIN-DIGIT segments -- caught by the
     outer ``degrade_on_exception``, never handled ad hoc inline here.
     ``str.isdigit()``, not a bare ``int()`` call: ``int()`` alone accepts a
@@ -307,9 +306,9 @@ def _constraint_floor(constraint: object) -> tuple[int, int, int] | None:
     """The ``>=X.Y.Z`` floor a pixi dependency spec declares, or ``None``
     when it declares none this module can read.
 
-    Accepts a plain string (``">=6.11.0"``), a compound range
-    (``">=6.11.0,<7"``, the highest floor piece wins) and an inline table's
-    ``version`` key (``{ version = ">=6.11.0", channel = "..." }``)
+    Accepts a plain string (``">=7.2.0"``), a compound range
+    (``">=7.2.0,<8"``, the highest floor piece wins) and an inline table's
+    ``version`` key (``{ version = ">=7.2.0", channel = "..." }``)
     (DW-FU-10-1-2, DW-FU-10-1-6)."""
     if isinstance(constraint, dict):
         constraint = constraint.get("version")
@@ -351,7 +350,7 @@ def _declared_floors(data: dict) -> list[tuple[int, int, int]]:
     (``feature.python``, ``feature.local-recipes``).
 
     Raises ``ValueError`` if ``bmad-method`` is declared nowhere at all, or
-    if no declared constraint carries a readable floor (``==6.11.0``, ``*``,
+    if no declared constraint carries a readable floor (``==7.2.0``, ``*``,
     a git URL) -- both are "cannot evaluate", left to the outer
     ``degrade_on_exception``. A table with an unreadable constraint beside
     one with a good floor does NOT raise: ``_gather`` compares against the
@@ -1751,8 +1750,7 @@ def _record_divergence_findings(
     unreadable: dict[str, str],
 ) -> tuple[Finding, ...]:
     """One WARN naming every way the module records and ``skills-lock.json``
-    disagree (doctor Story 83.9; DW-FU-10-1-7's divergence, which the v6
-    manifest's ``modules`` list held): a module the lock names, by a
+    disagree (doctor Story 83.9): a module the lock names, by a
     BMAD-METHOD skill's folder or by a ``bmod-<code>`` record skill, that no
     record holds; a record whose skill the lock does not name; a record whose
     version is not the release its own lock entry's ref names (a ref that is a

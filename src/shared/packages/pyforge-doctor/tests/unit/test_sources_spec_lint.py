@@ -108,11 +108,10 @@ def _install(monkeypatch: pytest.MonkeyPatch, answer: tuple[int, str, str]) -> _
     return linter
 
 
-def test_the_argv_names_every_ticket_file_and_no_archive_ledger_research_or_companion(
+def test_the_argv_names_every_ticket_file_and_no_ledger_research_or_companion(
     tmp_path: Path, linter_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     files = {
-        "archive-v6/archived.md": f"# An archived copy\n\n{_VAGUE}\n",
         "research/notes.md": f"# Research\n\n{_VAGUE}\n",
         "prd-atlas/prd-atlas.md": f"# PRD\n\n{_VAGUE}\n",
         "architecture-atlas/architecture-atlas.md": f"# Architecture\n\n{_VAGUE}\n",
@@ -134,7 +133,7 @@ def test_the_argv_names_every_ticket_file_and_no_archive_ledger_research_or_comp
         str(epic / "tickets" / "story-a-story-in-progress.md"),
     ]
     assert "--fail-on-findings" not in atlas_argv
-    assert not [arg for arg in atlas_argv if "archive-v6" in arg or "research" in arg or "-plan.md" in arg]
+    assert not [arg for arg in atlas_argv if "research" in arg or "-plan.md" in arg]
     assert not [arg for arg in atlas_argv if "deferred-work" in arg or "memlog" in arg]
     assert not [arg for arg in atlas_argv if "/prd-" in arg or "/architecture-" in arg]
     guild = store.initiative_folder(root, "guild")

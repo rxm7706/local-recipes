@@ -12,7 +12,7 @@ did. Marshal's own ``34-3`` landed exactly this way on 2026-09-12
 the feed, no merge commit anywhere (PR #1471).
 
 Story 27.3 tried gating the bare form on "the querying station's OWN
-tracked ledger knows the key" alone. Its own review found the gap: with
+tickets know the key" alone. Its own review found the gap: with
 eight stations sharing one story-numbering grammar, two stations knowing the
 SAME integer key is the common case, not the exception — that rule reopened
 the exact cross-station collision Story 27.1 (CAP-78) had just closed. It
@@ -23,13 +23,13 @@ iff BOTH:
 
 1. ``sha``'s first-parent diff (``git diff --name-only <sha>^1 <sha>``)
    touches at least one path under that station's own
-   ``_bmad-output/projects/<slug>/`` (its Tier-3 folder), its initiative's
+   ``_bmad-output/projects/<slug>/`` (its project folder), its initiative's
    folder in the planning store (doctor Story 83.5) or ``src/shared/packages/<slug>/``
    prefix — git, the sole authority for what a merge actually shipped,
    decides who a bare subject belongs to, never a numeric coincidence.
 2. that station's own tickets already carry the extracted key, as an
-   entry's ``v6_key`` or its ``<epic>.<id>`` ref, ANY status (see below;
-   the tracked ledger before doctor Story 83.5) — confirming this is really one of the
+   entry's ``v6_key`` or its ``<epic>.<id>`` ref, ANY status (see
+   below) — confirming this is really one of the
    station's own numbered stories, not a path that happens to be touched by
    an unrelated fleet-wide commit that also grazes this station's tree.
 
@@ -70,8 +70,8 @@ surface that (a WARN naming the sha, folded into its own existing
 Finding-emission idiom); this module never builds a ``Finding`` itself,
 mirroring ``rekey.py``'s own "reader, not judge" posture.
 
-**The independence rule.** Reads the DURABLE ARTIFACTS only — a tracked
-ledger and ``git diff`` — and never imports ``pyforge.marshal`` (or any
+**The independence rule.** Reads the DURABLE ARTIFACTS only — the tracked
+tickets and ``git diff`` — and never imports ``pyforge.marshal`` (or any
 other station package). Mirrors ``sources/marshal.py``'s and ``sources/
 ledger.py``'s own independence rationale (see either module's own
 docstring).
@@ -186,8 +186,7 @@ def known_story_keys(
     """Every story key ``project_slug``'s OWN tickets carry, at ANY status (see
     module docstring for why this diverges from Story 27.3's done-only
     reading): each entry's ``v6_key`` and its ``<epic>.<id>`` ref, read from the
-    WORKING TREE through the store adapter (doctor Story 83.5; the tracked
-    sprint ledger before it).
+    WORKING TREE through the store adapter (doctor Story 83.5).
 
     Degrades to ``frozenset()`` (fails CLOSED — corroborates nothing) on a
     store or initiative that cannot be read, never raises: that can only ever
