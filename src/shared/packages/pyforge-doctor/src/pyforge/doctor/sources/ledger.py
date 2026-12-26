@@ -44,7 +44,7 @@ comparing the two guards is not surprised by them.
   ``retire-map-dangling``: its key did not read ``done`` at ``base``, or is still at ``head``, or names a plan whose
   file is still tracked at ``head``, or lives on under another key, or is named by a re-key line of the same range
   (a Story cannot be both moved and gone). So does a map that lists no key. A map with a line that is not one key
-  fails as ``retire-map-malformed``.
+  fails as ``retire-map-malformed``; one git cannot read retires nothing and warns as ``retire-map-unreadable``.
 * *Regressed*: everything else. It fails, as ``done-key-regressed`` or ``ledger-deleted``. There is no other way
   past this check: retire by rule, re-key what lives.
 
