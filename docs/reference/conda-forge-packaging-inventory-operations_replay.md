@@ -5,7 +5,7 @@ sources:
   - scripts/conda-forge-packaging-inventory-operations_priority.py
   - scripts/tests/test_conda_forge_packaging_inventory_operations_metrics.py
   - conf/conda-forge-packaging-inventory-operations_curated_groups.json
-verified: 2026-12-19
+verified: 2026-12-26
 ---
 
 # MASTER PROMPT V3.0 — Consolidated Inventory Replay (Reusable)
