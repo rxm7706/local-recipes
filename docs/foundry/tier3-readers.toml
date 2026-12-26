@@ -123,41 +123,6 @@ entry = "multi-repo-git-ops skill"
 evidence = ".agents/skills/multi-repo-git-ops/SKILL.md:41 -- agent prose: BMAD detected only if a top-level _bmad-output/implementation-artifacts/ exists; absent means non-BMAD (5 hits, all that path)"
 
 [[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.0/pyforge-marshal/SKILL.md:155 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.1/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.1/pyforge-marshal/SKILL.md:157 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.2/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.2/pyforge-marshal/SKILL.md:163 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md:168 -- frozen copy of 0.1.4 row: agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
-path = ".agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md"
-touch = "inert"
-handling = "inert"
-entry = "pyforge-marshal skill; marshal factory challenge"
-evidence = ".agents/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md:173 -- agent prose: says egm reports land under <slug>/implementation-artifacts/egm/<run>/report.json; cli/challenge.py makes the folder"
-
-[[reader]]
 path = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md"
 touch = "inert"
 handling = "inert"
@@ -346,10 +311,18 @@ entry = "library: store.tier3_folder / tier3_deferred_work (:771)"
 evidence = "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/store.py:565 -- returns paths from planning_store; opens nothing; docstring: a source raises no finding for absence"
 
 [[reader]]
+path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py"
+touch = "reads"
+handling = "degrades"
+entry = "marshal factory attach | resume (parked)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadloop.py:1282 -- reads the loop home's top-level link to name its station; an absent or other link gives None"
+
+[[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py"
 touch = "writes"
 handling = "creates"
 entry = "marshal adapters smoke"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py:1912 -- _materialize_smoke_scaffold makes the folder (ensure_dir) in the ephemeral smoke home before it writes the feed and the spec there"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/benchmark.py"
@@ -384,13 +357,14 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py"
 touch = "reads"
 handling = "degrades"
 entry = "marshal factory dispatch"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- named hits: _iter_spin_run_dirs glob in try/except OSError (:2572-2580) and docstring :3052; iter_dispatch_run_dirs returns () when runs dir absent (:1779); dispatch creates what it writes (core/dispatch.py:209)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- iter_dispatch_run_dirs returns () when runs dir absent (:1779); dispatch creates what it writes (core/dispatch.py:209)"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py"
 touch = "both"
 handling = "degrades"
 entry = "marshal init | homes | preflight | teardown"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py:727 -- init creates the folder (ensure_dir), the abandonment journal mkdirs (:2089); homes states are facts, not errors"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py"
@@ -407,10 +381,11 @@ entry = "marshal retire"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py:219 -- fs.ensure_dir(run_dir.parent) mkdirs <Tier-3>/runs before the journal run dir; FsError becomes a WARN finding"
 
 [[reader]]
-path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py"
+path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
 touch = "both"
-handling = "repaired"
-story = "marshal 139.7 (spin, attach and resume are parked and refuse before this read"
+handling = "degrades"
+entry = "marshal factory attach | resume"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1043 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error naming the path; dormant while core/status.py's TICKET_MODE_VERIFIED is False parks the homes"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py"
@@ -497,13 +472,6 @@ entry = "marshal deploy promote (pure core)"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py:564 -- docstring about a banner line; no IO"
 
 [[reader]]
-path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/refresh.py"
-touch = "inert"
-handling = "inert"
-entry = "marshal refresh"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/refresh.py:18 -- docstring; the feed write is scripts/promote_sprint_status.py --feed-only, which mkdirs (:478)"
-
-[[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py"
 touch = "inert"
 handling = "inert"
@@ -523,13 +491,6 @@ touch = "inert"
 handling = "inert"
 entry = "dispatch supervisor (python -m pyforge.marshal.dispatch_supervisor)"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:944 -- skips worktree rglob hits whose path has implementation-artifacts; scans the worktree, not Tier 3"
-
-[[reader]]
-path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/scope.py"
-touch = "reads"
-handling = "degrades"
-entry = "marshal init (verify_scope)"
-evidence = "not the Tier-3 folder; absent/non-symlink -> UNRECOGNIZED token, which init allows for partial homes"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/fs.py"
@@ -577,7 +538,8 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templat
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py"
 touch = "both"
 handling = "degrades"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir spin made"
+entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory resume)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir the resume made"
 
 [[reader]]
 path = "src/shared/packages/pyforge-scribe/src/pyforge/scribe/compile.py"
