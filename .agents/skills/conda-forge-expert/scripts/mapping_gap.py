@@ -63,7 +63,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 GRAYSKULL_CACHE_PATH = data_dir_or_cwd() / "pypi_conda_map.json"
 PURL_ASSOCIATOR_PATH = data_dir_or_cwd() / "purl-associator-mappings.json"
 DEFAULT_REPORT_PATH = data_dir_or_cwd() / "mapping-gap-report.md"
@@ -599,8 +599,8 @@ def main() -> int:
 
     if not DB_PATH.exists():
         sys.stderr.write(
-            f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e cfe build-cf-atlas` first.\n"
+            f"conda_forge_atlas.db not found at {DB_PATH}. "
+            "Run `pixi run -e cfe build-conda-forge-atlas` first.\n"
         )
         return 1
 
@@ -614,7 +614,7 @@ def main() -> int:
     except sqlite3.OperationalError as exc:
         sys.stderr.write(
             f"atlas schema too old or incomplete ({exc}). "
-            "Re-run `pixi run -e cfe build-cf-atlas` (schema v29+ "
+            "Re-run `pixi run -e cfe build-conda-forge-atlas` (schema v29+ "
             "adds v_pypi_intelligence_valid; v20+ adds pypi_universe).\n"
         )
         return 1

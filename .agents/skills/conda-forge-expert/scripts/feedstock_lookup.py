@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Look up an existing conda-forge/<pkg>-feedstock and return its parsed recipe.
 
-Shared primitive used by v6.4 feedstock-aware generation:
+Shared primitive used by feedstock-aware generation:
   - 3a maintainer carry-over (recipe_generator post-processing)
   - 3b metadata carry-over (about-fields, license_file, etc.)
   - 3c issue review surface (separate tool, same lookup)

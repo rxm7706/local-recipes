@@ -33,7 +33,7 @@ def atlas_mod():
 
 @pytest.fixture
 def db(tmp_path, atlas_mod):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     conn.execute(
@@ -395,7 +395,7 @@ class TestS3ParquetWave2Metrics:
         """
         # Build a DB with conda_name='pillow' (lowercase canonical) so the
         # eligible_names set will contain only the canonical form.
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
         conn.execute(

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-whodepends — Dependency graph queries against cf_atlas (Phase J data).
+whodepends — Dependency graph queries against conda_forge_atlas (Phase J data).
 
 Two directions:
   * forward (default): show packages that <name> depends on
@@ -30,12 +30,12 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def query(name: str, reverse: bool, req_type: str | None, limit: int) -> list[dict[str, Any]]:
     if not DB_PATH.exists():
-        print(f"cf_atlas.db not found at {DB_PATH}. Run: build-cf-atlas",
+        print(f"conda_forge_atlas.db not found at {DB_PATH}. Run: build-conda-forge-atlas",
               file=sys.stderr)
         sys.exit(1)
     conn = sqlite3.connect(DB_PATH)
@@ -98,7 +98,7 @@ def render_table(rows: list[dict[str, Any]], name: str, reverse: bool) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Query the cf_atlas dependency graph (Phase J data)."
+        description="Query the conda_forge_atlas dependency graph (Phase J data)."
     )
     parser.add_argument("name", help="Package name (conda_name)")
     parser.add_argument("--reverse", action="store_true",

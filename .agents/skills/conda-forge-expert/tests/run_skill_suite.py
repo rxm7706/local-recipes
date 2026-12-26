@@ -8,7 +8,7 @@ Runs the entire test surface in one command:
   - integration tests (workflow end-to-end, MCP atlas tools)
 
 Defaults to pytest discovery under tests/, with sensible markers and
-output. Tests that need cf_atlas.db / vdb / network gracefully self-skip
+output. Tests that need conda_forge_atlas.db / vdb / network gracefully self-skip
 when their preconditions aren't met, so this runner works on any machine
 where Python + pytest + pyyaml are available.
 

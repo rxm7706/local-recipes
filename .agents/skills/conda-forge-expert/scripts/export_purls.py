@@ -3,7 +3,7 @@
 export-purls — Productized purl + mapping export (cyclonedx-universe-inventory
 Wave A / S1; replaces the 2026-07-04 ad-hoc export).
 
-Read-only exporter with two declared inputs — `cf_atlas.db` + the `recipes/`
+Read-only exporter with two declared inputs — `conda_forge_atlas.db` + the `recipes/`
 tree — writing six artifacts into `--out-dir` (default: the skill data dir's
 `purl-export/`):
 
@@ -58,7 +58,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd, repo_root_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 DEFAULT_OUT_DIR = data_dir_or_cwd() / "purl-export"
 REPO_ROOT = repo_root_or_cwd()
 RECIPES_DIR = REPO_ROOT / "recipes"
@@ -409,7 +409,7 @@ def render_report(result: dict[str, Any]) -> str:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Export purl + mapping artifacts from cf_atlas.db + recipes/."
+        description="Export purl + mapping artifacts from conda_forge_atlas.db + recipes/."
     )
     parser.add_argument("--out-dir", type=Path, default=DEFAULT_OUT_DIR,
                         help=f"Output directory (default {DEFAULT_OUT_DIR})")
@@ -419,8 +419,8 @@ def main() -> int:
 
     if not DB_PATH.exists():
         sys.stderr.write(
-            f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e cfe build-cf-atlas` first.\n"
+            f"conda_forge_atlas.db not found at {DB_PATH}. "
+            "Run `pixi run -e cfe build-conda-forge-atlas` first.\n"
         )
         return 1
 
@@ -441,7 +441,7 @@ def main() -> int:
     except sqlite3.OperationalError as exc:
         sys.stderr.write(
             f"atlas schema too old or incomplete ({exc}). "
-            "Re-run `pixi run -e cfe build-cf-atlas` (schema v20+ "
+            "Re-run `pixi run -e cfe build-conda-forge-atlas` (schema v20+ "
             "adds pypi_universe).\n"
         )
         return 1

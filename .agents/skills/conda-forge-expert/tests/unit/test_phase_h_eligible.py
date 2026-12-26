@@ -48,7 +48,7 @@ def db(tmp_path, atlas_mod):
       - stale TTL fresh: fetched_at recent → MUST be excluded (TTL gate)
       - no pypi_name: pypi_name IS NULL → MUST be excluded
     """
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     now = int(time.time())

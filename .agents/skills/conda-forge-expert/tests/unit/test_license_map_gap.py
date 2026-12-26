@@ -35,7 +35,7 @@ def mod():
 @pytest.fixture()
 def fixture_db(tmp_path, mod):
     import conda_forge_atlas as atlas_mod
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # (pypi_name, license_raw, license_spdx) — spdx NULL == the map missed
     rows = [
@@ -156,7 +156,7 @@ def test_cli_json_limit_and_source_untouched(mod, fixture_db, tmp_path, capsys):
     import conda_forge_atlas
     src = Path(conda_forge_atlas.__file__)
     before = src.read_bytes()
-    db_path = tmp_path / "cf_atlas.db"                  # fixture_db lives here
+    db_path = tmp_path / "conda_forge_atlas.db"                  # fixture_db lives here
     rc = mod.main(["--db", str(db_path), "--limit", "5", "--json"])
     assert rc == 0
     doc = json.loads(capsys.readouterr().out)

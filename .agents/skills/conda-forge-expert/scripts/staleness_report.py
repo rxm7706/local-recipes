@@ -2,7 +2,7 @@
 """
 staleness-report — Surface conda-forge feedstocks that haven't shipped lately.
 
-Reads cf_atlas.db (offline) and lists active feedstocks ordered by oldest
+Reads conda_forge_atlas.db (offline) and lists active feedstocks ordered by oldest
 `latest_conda_upload`. The default view picks up the kind of "should I look
 at this?" question that maintainers ask quarterly: which of my feedstocks
 have gone the longest without a release.
@@ -42,7 +42,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def query(
@@ -66,7 +66,7 @@ def query(
     feedstocks where Critical or High CVEs affect the current version.
     """
     if not DB_PATH.exists():
-        print(f"cf_atlas.db not found at {DB_PATH}. Run: build-cf-atlas",
+        print(f"conda_forge_atlas.db not found at {DB_PATH}. Run: build-conda-forge-atlas",
               file=sys.stderr)
         sys.exit(1)
     conn = sqlite3.connect(DB_PATH)
@@ -206,7 +206,7 @@ def render_table(rows: list[dict[str, Any]], maintainer: str | None,
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="List conda-forge feedstocks ordered by stalest "
-                    "(oldest latest_conda_upload). Reads cf_atlas.db offline."
+                    "(oldest latest_conda_upload). Reads conda_forge_atlas.db offline."
     )
     parser.add_argument("--maintainer", default=None,
                         help="Filter to feedstocks where this handle is a maintainer")

@@ -27,7 +27,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 DATA_DIR = data_dir_or_cwd()
-DB_PATH = DATA_DIR / "cf_atlas.db"
+DB_PATH = DATA_DIR / "conda_forge_atlas.db"
 
 
 SORT_BY_COLUMNS = {
@@ -142,7 +142,7 @@ def main() -> int:
     parser.add_argument("--json", action="store_true",
                         help="Output JSON instead of a formatted table")
     parser.add_argument("--db", default=str(DB_PATH),
-                        help="Override path to cf_atlas.db")
+                        help="Override path to conda_forge_atlas.db")
     args = parser.parse_args()
 
     if not Path(args.db).exists():

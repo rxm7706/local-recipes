@@ -30,12 +30,12 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def query(name: str, limit: int, by_downloads: bool) -> list[dict[str, Any]]:
     if not DB_PATH.exists():
-        print(f"cf_atlas.db not found at {DB_PATH}.", file=sys.stderr)
+        print(f"conda_forge_atlas.db not found at {DB_PATH}.", file=sys.stderr)
         sys.exit(1)
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -51,7 +51,7 @@ def query(name: str, limit: int, by_downloads: bool) -> list[dict[str, Any]]:
 def render_table(rows: list[dict[str, Any]], name: str, by_downloads: bool) -> str:
     if not rows:
         return (f"No per-version data for {name}. Run `pixi run -e cfe "
-                f"build-cf-atlas` (with TTL-expired Phase F) to populate.\n")
+                f"build-conda-forge-atlas` (with TTL-expired Phase F) to populate.\n")
     out: list[str] = []
     sort_label = "by downloads" if by_downloads else "newest first"
     out.append(f"  Per-version downloads — {name}  ({len(rows)} version(s), {sort_label})")

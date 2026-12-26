@@ -2,7 +2,7 @@
 """
 pyver-breakdown — Per-Python-version conda-forge download breakdown.
 
-Reads cf_atlas.db (offline) and surfaces per-Python 90d/lifetime download
+Reads conda_forge_atlas.db (offline) and surfaces per-Python 90d/lifetime download
 counts from the `package_python_downloads` side table populated by the
 Wave 2 (v8.18.0) parquet sweep extension. Headline value: --policy-check
 joins the empirical Python floor against the recipe's *declared* `python_min`
@@ -48,7 +48,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 # Spec FR-4: skip per-package rows whose Phase F sweep is older than this.
 PHASE_F_TTL_DAYS = 7
 
@@ -56,7 +56,7 @@ PHASE_F_TTL_DAYS = 7
 def _open_db() -> sqlite3.Connection:
     if not DB_PATH.exists():
         print(
-            f"cf_atlas.db not found at {DB_PATH}. Run: bootstrap-data --profile admin",
+            f"conda_forge_atlas.db not found at {DB_PATH}. Run: bootstrap-data --profile admin",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -345,7 +345,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Per-Python conda-forge download breakdown + python_min policy "
-            "check. Reads cf_atlas.db offline."
+            "check. Reads conda_forge_atlas.db offline."
         )
     )
     parser.add_argument("package", nargs="?", default=None,

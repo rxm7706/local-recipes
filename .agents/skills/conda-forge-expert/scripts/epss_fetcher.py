@@ -2,12 +2,12 @@
 """FIRST.org EPSS (Exploit Prediction Scoring System) fetcher (v8.6.0 Wave A).
 
 Pulls the daily EPSS scores CSV and upserts it into the `epss_scores` table
-of cf_atlas.db. Phase G / G' overlay this table on vdb's per-CVE output
+of conda_forge_atlas.db. Phase G / G' overlay this table on vdb's per-CVE output
 (via `_load_epss_scores`) to compute per-package `vuln_max_epss_score`
 and `vuln_max_epss_percentile` — operationally more meaningful than raw
 Critical/High counts since EPSS quantifies exploitation probability.
 
-Background: cf_atlas ranks vulnerability surface by Critical/High/KEV
+Background: conda_forge_atlas ranks vulnerability surface by Critical/High/KEV
 count. A medium-severity CVE with EPSS 0.94 (worst 6% by exploitation
 probability) is operationally more dangerous than a critical-severity
 CVE with EPSS 0.02. FIRST publishes EPSS daily as a small (~3 MB
@@ -208,7 +208,7 @@ def refresh_epss(
 def _build_argparser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
         prog="fetch-epss",
-        description="Refresh the FIRST.org EPSS scores table in cf_atlas.db. "
+        description="Refresh the FIRST.org EPSS scores table in conda_forge_atlas.db. "
                     "~3 MB gzipped CSV pull from epss.empiricalsecurity.com; "
                     "runs in ~30 s.",
     )

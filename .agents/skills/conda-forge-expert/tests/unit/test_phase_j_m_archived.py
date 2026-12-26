@@ -59,7 +59,7 @@ def _make_cf_graph_tar(target: Path, nodes: dict[str, dict]) -> None:
 @pytest.fixture
 def db_with_cf_graph(tmp_path, atlas_mod, monkeypatch):
     """Seed atlas with active + archived feedstocks and a matching cf-graph cache."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     monkeypatch.setattr(atlas_mod, "DATA_DIR", tmp_path)
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)

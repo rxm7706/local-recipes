@@ -9,16 +9,16 @@ What it does (in order):
   1. mapping cache       — PyPI ↔ conda name mapping (parselmouth → pypi_conda_map.json)
   2. CVE DB              — OSV.dev legacy DB (used by scan_for_vulnerabilities)
   3. vdb (multi-source)  — AppThreat vdb (~2.5 GB; used by Phase G + scan-project --vdb)
-  4. cf_atlas            — conda repodata + feedstock-outputs + parselmouth + PyPI Simple
-  5. cf_atlas Phase E    — the bot's graph: conda-forge-bot-data-* (four tarballs, ~50 MB)
-  6. cf_atlas Phase J/K/L/M — dep graph + VCS upstream + extra registries + bot health
-  7. cf_atlas Phase G/G' — vdb risk summary (latest version + per-version with PHASE_GP_ENABLED)
-  8. cf_atlas Phase H    — PyPI current version (with yanked detection)
-  9. cf_atlas Phase N    — live GitHub data (CI / issues / PRs) — only if --gh and gh auth present
+  4. conda_forge_atlas    — conda repodata + feedstock-outputs + parselmouth + PyPI Simple
+  5. conda_forge_atlas Phase E — the bot's graph: conda-forge-bot-data-* (four tarballs, ~50 MB)
+  6. conda_forge_atlas Phase J/K/L/M — dep graph + VCS upstream + extra registries + bot health
+  7. conda_forge_atlas Phase G/G' — vdb risk summary (latest version + per-version with PHASE_GP_ENABLED)
+  8. conda_forge_atlas Phase H — PyPI current version (with yanked detection)
+  9. conda_forge_atlas Phase N — live GitHub data (CI / issues / PRs) — only if --gh and gh auth present
 
 CLI:
   bootstrap-data [--profile maintainer|admin|consumer]
-                 [--fresh | --resume | --status] [--no-vdb] [--no-cf-atlas]
+                 [--fresh | --resume | --status] [--no-vdb] [--no-conda-forge-atlas]
                  [--phase-h-source auto|pypi-json|cf-graph]
                  [--gh] [--maintainer HANDLE] [--dry-run]
 
@@ -33,7 +33,7 @@ CLI:
                            Phase H via cf-graph, no Phase N, no Phase D
                            universe upsert.
                          Explicit env vars and CLI flags win. Set
-                         BUILD_CF_ATLAS_QUIET=1 to silence the no-profile
+                         BUILD_CONDA_FORGE_ATLAS_QUIET=1 to silence the no-profile
                          advisory printed at end-of-run.
 
   --fresh             : wipe `.claude/data/conda-forge-expert/` first (hard reset).
@@ -51,7 +51,7 @@ Per-step timeouts (seconds) can be overridden via env vars
   BOOTSTRAP_MAPPING_CACHE_TIMEOUT  default 300
   BOOTSTRAP_CVE_DB_TIMEOUT         default 600
   BOOTSTRAP_VDB_TIMEOUT            default 3600
-  BOOTSTRAP_CF_ATLAS_TIMEOUT       default 14400 — legacy monolithic wrapper.
+  BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT       default 14400 — legacy monolithic wrapper.
                                                    Setting this explicitly
                                                    RESTORES the single-
                                                    subprocess behavior the
@@ -61,20 +61,20 @@ Per-step timeouts (seconds) can be overridden via env vars
                                                    build runs as 4 sub-steps
                                                    with the per-step
                                                    timeouts below.
-  BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT  default 1800   — v8.22.0 sub-step 1: all
+  BOOTSTRAP_CONDA_FORGE_ATLAS_CORE_TIMEOUT  default 1800   — v8.22.0 sub-step 1: all
                                                    phases EXCEPT F/K/N.
                                                    HARD failure aborts
                                                    the bootstrap.
-  BOOTSTRAP_CF_ATLAS_F_TIMEOUT     default 7200   — v8.22.0 sub-step 2:
+  BOOTSTRAP_CONDA_FORGE_ATLAS_F_TIMEOUT     default 7200   — v8.22.0 sub-step 2:
                                                    Phase F only (~83 min
                                                    serial API path; seconds
                                                    via s3-parquet). SOFT
                                                    failure — continue.
-  BOOTSTRAP_CF_ATLAS_K_TIMEOUT     default 7200   — v8.22.0 sub-step 3:
+  BOOTSTRAP_CONDA_FORGE_ATLAS_K_TIMEOUT     default 7200   — v8.22.0 sub-step 3:
                                                    Phase K only (~60-75 min
                                                    sustained-rate v8.20.0+).
                                                    SOFT failure.
-  BOOTSTRAP_CF_ATLAS_N_TIMEOUT     default 3600   — v8.22.0 sub-step 4:
+  BOOTSTRAP_CONDA_FORGE_ATLAS_N_TIMEOUT     default 3600   — v8.22.0 sub-step 4:
                                                    Phase N only (~14 min
                                                    channel-wide). Runs when
                                                    admin profile is active
@@ -108,7 +108,7 @@ Phase K sustained-rate scheduler (v8.20.0):
                          exists for clarity in scripted workflows and
                          prints a status table on entry.
   --no-vdb            : skip the 2.5 GB vdb refresh (saves ~5–10 min).
-  --no-cf-atlas       : skip the atlas rebuild (saves ~30 min cold + Phase F).
+  --no-conda-forge-atlas : skip the atlas rebuild (saves ~30 min cold + Phase F).
   --phase-h-source    : auto (default; cf-graph on --fresh else pypi-json),
                          pypi-json (real-time, with yanked detection), or
                          cf-graph (offline bulk from Phase E's tarball).
@@ -144,7 +144,7 @@ REPO_ROOT = get_repo_root()
 # runs against the full channel (~33k feedstocks). Override any of these via env
 # var if your environment is faster / slower. Use `0` (or unset) for default.
 #
-# cf_atlas: verified 2026-06-13 against a full --fresh --profile admin refresh.
+# conda_forge_atlas: verified 2026-06-13 against a full --fresh --profile admin refresh.
 # Phase F (anaconda.org per-package downloads, serial ~6 req/s) dominates at
 # ~83 min for ~32k packages. K~60-75 (sustained-rate v8.20.0+; K~30 with
 # PHASE_K_AGGRESSIVE=1, faster but ~15% HTTP 403 churn). N (GitHub live data
@@ -152,7 +152,7 @@ REPO_ROOT = get_repo_root()
 # current-version) ~12 min. L/M/B/E/etc. ~5 min combined. Total ~160 min cold
 # on the v8.20.0+ sustained-rate default; 14400s (4h) leaves ~80 min of slack
 # for slower networks. Default was 7200s (2h) through v8.16.5 — operators saw
-# false-negative `✗ cf-atlas-build` when the wrapper timed out before the
+# false-negative `✗ conda-forge-atlas-build` when the wrapper timed out before the
 # Python subprocess finished. v8.16.6 bumps the floor. Structural fix
 # (per-phase wrapper invocations) deferred — see session retro in CHANGELOG
 # v8.16.5.
@@ -160,16 +160,16 @@ _DEFAULT_TIMEOUTS: dict[str, int] = {
     "mapping_cache":  300,     # parselmouth refresh — usually <10s
     "cve_db":         600,     # OSV.dev download — usually ~10s
     "vdb":           3600,     # AppThreat refresh — usually 5-10 min, slack for cold
-    "cf_atlas":     14400,     # legacy monolithic wrapper (kept as escape hatch):
+    "conda_forge_atlas": 14400,         # legacy monolithic wrapper (kept as escape hatch):
                                # F~83 + K~60-75 (sustained) | K~30 (PHASE_K_AGGRESSIVE=1)
                                # + N~14 + H~12 + others. v8.22.0 SPLIT this step
                                # into 4 sub-steps (core / F / K / N) so each gets
                                # its own ✓/✗ + per-step timeout. Setting
-                               # BOOTSTRAP_CF_ATLAS_TIMEOUT explicitly RESTORES
+                               # BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT explicitly RESTORES
                                # the legacy single-subprocess behavior — that's
                                # the operator escape hatch when the split
                                # surfaces unexpected behavior.
-    "cf_atlas_core": 1800,     # v8.22.0 — all phases EXCEPT F/K/N (B/B.5/B.6/C/
+    "conda_forge_atlas_core": 1800,  # v8.22.0 — all phases EXCEPT F/K/N (B/B.5/B.6/C/
                                # C.5/D/O/P/Q/R/S/E/E.5/G/G'/H/J/L/M). 30 min cap;
                                # measured ~5-12 min on the 2026-06-13 admin run.
                                # HARD failure aborts the bootstrap.
@@ -181,18 +181,18 @@ _DEFAULT_TIMEOUTS: dict[str, int] = {
                                # run; the meta's phases_run is missing them,
                                # though the orphaned atlas process still finishes
                                # core + stamps the DB). Workaround: raise via
-                               # BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT=5400, or run the
+                               # BOOTSTRAP_CONDA_FORGE_ATLAS_CORE_TIMEOUT=5400, or run the
                                # dropped phases after with `atlas-phase F/K/N`.
                                # FIX: size the cap from the cold Phase-R pull, or
                                # move R (+E/H) into their own SOFT sub-steps so a
                                # slow enrichment can't abort F/K/N.
-    "cf_atlas_F":    7200,     # v8.22.0 — Phase F only (~83 min serial via
+    "conda_forge_atlas_F": 7200,     # v8.22.0 — Phase F only (~83 min serial via
                                # anaconda.org API; seconds via s3-parquet).
                                # 2h cap. SOFT failure — report + continue.
-    "cf_atlas_K":    7200,     # v8.22.0 — Phase K only (~60-75 min sustained-
+    "conda_forge_atlas_K": 7200,     # v8.22.0 — Phase K only (~60-75 min sustained-
                                # rate v8.20.0+; ~30 min PHASE_K_AGGRESSIVE=1).
                                # 2h cap. SOFT failure.
-    "cf_atlas_N":    3600,     # v8.22.0 — Phase N only (~14 min channel-wide).
+    "conda_forge_atlas_N": 3600,     # v8.22.0 — Phase N only (~14 min channel-wide).
                                # 1h cap. Runs when admin profile is active OR
                                # --gh is set. SOFT failure.
     "phase_gp":      3600,     # per-version vuln scoring — can be 5-30 min
@@ -230,7 +230,7 @@ PROFILES: dict[str, dict[str, str]] = {
         "PHASE_N_ENABLED": "1",     # live GitHub data (auto-scoped)
         "PHASE_F_SOURCE":  "auto",  # atlas accepts "auto" (probe API → S3 fallback)
         # v8.6.0 Wave D: auto-refresh the CISA KEV / EPSS / CWE catalogs
-        # before vdb-refresh + cf_atlas build. Cheap (~1-5 s each); ensures
+        # before vdb-refresh + conda_forge_atlas build. Cheap (~1-5 s each); ensures
         # Phase G/G' overlays have fresh data without operator action.
         "BOOTSTRAP_FETCH_CISA_KEV":    "1",  # daily
         "BOOTSTRAP_FETCH_EPSS":        "1",  # daily (FIRST.org refreshes daily)
@@ -347,7 +347,7 @@ def _auto_detect_phase_l_sources(
     leave PHASE_L_SOURCES unset (Phase L runs against all 8 resolvers
     by default).
     """
-    path = db_path or (DATA_DIR / "cf_atlas.db")
+    path = db_path or (DATA_DIR / "conda_forge_atlas.db")
     if not path.exists():
         return None
     try:
@@ -567,12 +567,12 @@ def hard_reset(
 
 
 def print_status() -> int:
-    """Print the cf_atlas DB's phase_state checkpoint table + a per-phase
+    """Print the conda_forge_atlas DB's phase_state checkpoint table + a per-phase
     freshness summary. Returns 0 on success, 2 if the DB is missing."""
     import datetime as _dt
     import sqlite3
 
-    db_path = DATA_DIR / "cf_atlas.db"
+    db_path = DATA_DIR / "conda_forge_atlas.db"
     if not db_path.exists():
         print(f"  No DB at {db_path} — run `bootstrap-data --fresh` to build.")
         return 2
@@ -644,7 +644,7 @@ def print_status() -> int:
     return 0
 
 
-def _run_cf_atlas_subprocess(
+def _run_conda_forge_atlas_subprocess(
     only_phases: list[str] | None,
     skip_phases: list[str] | None,
     timeout: int,
@@ -653,13 +653,13 @@ def _run_cf_atlas_subprocess(
     env_overrides: dict[str, str],
     dry_run: bool = False,
 ) -> bool:
-    """Run `build-cf-atlas` with `--only PHASES` or `--skip PHASES`.
+    """Run `build-conda-forge-atlas` with `--only PHASES` or `--skip PHASES`.
 
     v8.22.0 helper for the 4-sub-step orchestrator. Builds the command
     list and forwards to `_run` so banner output + timing + ✓/✗
     rendering stay identical to the legacy single-step path.
     """
-    cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
+    cmd = ["pixi", "run", "-e", "cfe", "build-conda-forge-atlas"]
     if only_phases and skip_phases:
         raise ValueError("only_phases and skip_phases are mutually exclusive")
     if only_phases:
@@ -675,29 +675,29 @@ def _run_cf_atlas_subprocess(
     )
 
 
-def _step_cf_atlas_split(
+def _step_conda_forge_atlas_split(
     phase_h: str,
     gh_enabled: bool,
     phase_n_maintainer: str | None,
     dry_run: bool = False,
 ) -> list[tuple[str, bool]]:
-    """Run cf_atlas as 4 independently-reported sub-steps.
+    """Run conda_forge_atlas as 4 independently-reported sub-steps.
 
     v8.22.0 STRUCTURAL FIX (v8.16.5 retro P2). Replaces the monolithic
-    `build-cf-atlas` invocation. Returns the list of
+    `build-conda-forge-atlas` invocation. Returns the list of
     `(step_label, ok)` pairs the caller appends to the overall
     `results` list. Sub-step labels:
 
-      * `cf-atlas-core` — all phases EXCEPT F/K/N. HARD failure: when
+      * `conda-forge-atlas-core` — all phases EXCEPT F/K/N. HARD failure: when
         this returns False, the function short-circuits and returns
         without running F/K/N. The caller's aggregate ✗ logic then
         aborts the bootstrap.
-      * `cf-atlas-F` — Phase F only. SOFT failure (logged, continue).
-      * `cf-atlas-K` — Phase K only. SOFT failure.
-      * `cf-atlas-N` — Phase N only. Runs only when `gh_enabled=True`.
+      * `conda-forge-atlas-F` — Phase F only. SOFT failure (logged, continue).
+      * `conda-forge-atlas-K` — Phase K only. SOFT failure.
+      * `conda-forge-atlas-N` — Phase N only. Runs only when `gh_enabled=True`.
         SOFT failure.
 
-    Each sub-step gets its own timeout via `BOOTSTRAP_CF_ATLAS_<X>_TIMEOUT`.
+    Each sub-step gets its own timeout via `BOOTSTRAP_CONDA_FORGE_ATLAS_<X>_TIMEOUT`.
     """
     sub_results: list[tuple[str, bool]] = []
     base_env: dict[str, str] = {
@@ -707,46 +707,46 @@ def _step_cf_atlas_split(
 
     # 1. Core phases — all EXCEPT F/K/N. HARD failure aborts further sub-steps.
     core_skip = ["F", "K", "N"]
-    core_ok = _run_cf_atlas_subprocess(
+    core_ok = _run_conda_forge_atlas_subprocess(
         only_phases=None,
         skip_phases=core_skip,
-        timeout=_timeout_for("cf_atlas_core"),
-        step_label="cf-atlas-core",
+        timeout=_timeout_for("conda_forge_atlas_core"),
+        step_label="conda-forge-atlas-core",
         description=(
-            f"cf_atlas core phases (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/G/G'/"
+            f"conda_forge_atlas core phases (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/G/G'/"
             f"H[{phase_h}]/J/L/M; skip F/K/N)"
         ),
         env_overrides=dict(base_env),
         dry_run=dry_run,
     )
-    sub_results.append(("cf-atlas-core", core_ok))
+    sub_results.append(("conda-forge-atlas-core", core_ok))
     if not core_ok:
         # HARD failure on core — abort F/K/N (would compound corruption).
         return sub_results
 
     # 2. Phase F — SOFT failure.
-    f_ok = _run_cf_atlas_subprocess(
+    f_ok = _run_conda_forge_atlas_subprocess(
         only_phases=["F"],
         skip_phases=None,
-        timeout=_timeout_for("cf_atlas_F"),
-        step_label="cf-atlas-F",
-        description="cf_atlas Phase F (anaconda.org download counts)",
+        timeout=_timeout_for("conda_forge_atlas_F"),
+        step_label="conda-forge-atlas-F",
+        description="conda_forge_atlas Phase F (anaconda.org download counts)",
         env_overrides=dict(base_env),
         dry_run=dry_run,
     )
-    sub_results.append(("cf-atlas-F", f_ok))
+    sub_results.append(("conda-forge-atlas-F", f_ok))
 
     # 3. Phase K — SOFT failure.
-    k_ok = _run_cf_atlas_subprocess(
+    k_ok = _run_conda_forge_atlas_subprocess(
         only_phases=["K"],
         skip_phases=None,
-        timeout=_timeout_for("cf_atlas_K"),
-        step_label="cf-atlas-K",
-        description="cf_atlas Phase K (VCS upstream-version fanout)",
+        timeout=_timeout_for("conda_forge_atlas_K"),
+        step_label="conda-forge-atlas-K",
+        description="conda_forge_atlas Phase K (VCS upstream-version fanout)",
         env_overrides=dict(base_env),
         dry_run=dry_run,
     )
-    sub_results.append(("cf-atlas-K", k_ok))
+    sub_results.append(("conda-forge-atlas-K", k_ok))
 
     # 4. Phase N — SOFT failure; runs only when gh enabled.
     if gh_enabled:
@@ -754,16 +754,16 @@ def _step_cf_atlas_split(
         n_env["PHASE_N_ENABLED"] = "1"
         if phase_n_maintainer:
             n_env["PHASE_N_MAINTAINER"] = phase_n_maintainer
-        n_ok = _run_cf_atlas_subprocess(
+        n_ok = _run_conda_forge_atlas_subprocess(
             only_phases=["N"],
             skip_phases=None,
-            timeout=_timeout_for("cf_atlas_N"),
-            step_label="cf-atlas-N",
-            description="cf_atlas Phase N (live GitHub data — CI / issues / PRs)",
+            timeout=_timeout_for("conda_forge_atlas_N"),
+            step_label="conda-forge-atlas-N",
+            description="conda_forge_atlas Phase N (live GitHub data — CI / issues / PRs)",
             env_overrides=n_env,
             dry_run=dry_run,
         )
-        sub_results.append(("cf-atlas-N", n_ok))
+        sub_results.append(("conda-forge-atlas-N", n_ok))
 
     return sub_results
 
@@ -800,8 +800,8 @@ def main() -> int:
                              "via TTL gates + phase_state cursors).")
     parser.add_argument("--no-vdb", action="store_true", dest="no_vdb",
                         help="Skip the vdb refresh (saves 5-10 min + 2.5 GB on disk)")
-    parser.add_argument("--no-cf-atlas", action="store_true", dest="no_cf_atlas",
-                        help="Skip the cf_atlas rebuild")
+    parser.add_argument("--no-conda-forge-atlas", action="store_true", dest="no_conda_forge_atlas",
+                        help="Skip the conda_forge_atlas rebuild")
     parser.add_argument("--no-cve-db", action="store_true", dest="no_cve_db",
                         help="Skip the legacy OSV.dev CVE DB refresh")
     parser.add_argument("--no-mapping", action="store_true", dest="no_mapping",
@@ -889,7 +889,7 @@ def main() -> int:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    # v8.22.0: `ok` may be None for the aggregate `cf-atlas-build` row,
+    # v8.22.0: `ok` may be None for the aggregate `conda-forge-atlas-build` row,
     # signalling ⚠ (core ✓ but at least one of F/K/N returned non-zero).
     results: list[tuple[str, bool | None]] = []
 
@@ -936,32 +936,32 @@ def main() -> int:
                   dry_run=args.dry_run, timeout=_timeout_for("vdb"))
         results.append(("vdb-refresh", ok))
 
-    # Step 4 — cf_atlas build.
+    # Step 4 — conda_forge_atlas build.
     #
     # v8.22.0 STRUCTURAL FIX (carryover P2 from the v8.16.5 retro): the
-    # legacy single-subprocess invocation called `build-cf-atlas` once for
+    # legacy single-subprocess invocation called `build-conda-forge-atlas` once for
     # all ~21 phases serially under one 14,400s wrapper timeout. When the
     # wrapper timed out before the Python subprocess finished, operators
-    # saw `✗ cf-atlas-build` while the subprocess kept running to clean
+    # saw `✗ conda-forge-atlas-build` while the subprocess kept running to clean
     # exit — false-negative on the bootstrap exit code. v8.16.6 mitigated
     # the symptom by raising the timeout; v8.22.0 lands the structural
     # fix by splitting the step into 4 sub-steps:
     #
-    #   cf-atlas-core  — all phases EXCEPT F/K/N (HARD failure → abort)
-    #   cf-atlas-F     — Phase F only            (SOFT failure → continue)
-    #   cf-atlas-K     — Phase K only            (SOFT failure → continue)
-    #   cf-atlas-N     — Phase N only (admin or --gh; SOFT failure)
+    #   conda-forge-atlas-core  — all phases EXCEPT F/K/N (HARD failure → abort)
+    #   conda-forge-atlas-F     — Phase F only            (SOFT failure → continue)
+    #   conda-forge-atlas-K     — Phase K only            (SOFT failure → continue)
+    #   conda-forge-atlas-N     — Phase N only (admin or --gh; SOFT failure)
     #
     # Each sub-step gets its own ✓/✗ line + per-step timeout
-    # (BOOTSTRAP_CF_ATLAS_{CORE,F,K,N}_TIMEOUT). The aggregate
-    # `cf-atlas-build` line reflects the worst sub-step outcome: ✓ if all
+    # (BOOTSTRAP_CONDA_FORGE_ATLAS_{CORE,F,K,N}_TIMEOUT). The aggregate
+    # `conda-forge-atlas-build` line reflects the worst sub-step outcome: ✓ if all
     # green, ⚠ if any soft failure, ✗ if core failed.
     #
-    # LEGACY ESCAPE HATCH: setting BOOTSTRAP_CF_ATLAS_TIMEOUT explicitly
+    # LEGACY ESCAPE HATCH: setting BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT explicitly
     # falls back to the v8.16.6 single-subprocess invocation. Useful when
     # the operator wants pre-v8.22.0 behavior (one timeout, one ✓/✗) or
     # when the split surfaces an unexpected interaction.
-    if not args.no_cf_atlas:
+    if not args.no_conda_forge_atlas:
         # Phase H source dispatch. cf-graph is fast + offline but lags pypi.org
         # by hours; the auto policy picks cf-graph only on --fresh (where
         # speed-of-cold-start matters and a few hours of lag is acceptable
@@ -982,19 +982,19 @@ def main() -> int:
         )
 
         legacy_override = os.environ.get(
-            "BOOTSTRAP_CF_ATLAS_TIMEOUT", "").strip()
+            "BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT", "").strip()
 
         if legacy_override:
             # Legacy escape hatch — one big subprocess, one ✓/✗ line.
-            cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
+            cmd = ["pixi", "run", "-e", "cfe", "build-conda-forge-atlas"]
             env = {"PHASE_E_ENABLED": "1", "PHASE_H_SOURCE": phase_h}
-            ok = _run(f"Build cf_atlas (B/B.5/B.6/C/C.5/D/E/E.5/F/G/H[{phase_h}]/J/K/L/M) "
+            ok = _run(f"Build conda_forge_atlas (B/B.5/B.6/C/C.5/D/E/E.5/F/G/H[{phase_h}]/J/K/L/M) "
                       f"[legacy monolithic]",
                       cmd, env_overrides=env, dry_run=args.dry_run,
-                      timeout=_timeout_for("cf_atlas"))
-            results.append(("cf-atlas-build", ok))
+                      timeout=_timeout_for("conda_forge_atlas"))
+            results.append(("conda-forge-atlas-build", ok))
         else:
-            sub_results = _step_cf_atlas_split(
+            sub_results = _step_conda_forge_atlas_split(
                 phase_h=phase_h,
                 gh_enabled=phase_n_enabled,
                 phase_n_maintainer=args.maintainer,
@@ -1002,16 +1002,16 @@ def main() -> int:
             )
             results.extend(sub_results)
 
-            # Aggregate ✓/⚠/✗ line for `cf-atlas-build`.
+            # Aggregate ✓/⚠/✗ line for `conda-forge-atlas-build`.
             #
-            # Sub-step labels: cf-atlas-core (HARD), cf-atlas-F/K/N (SOFT).
+            # Sub-step labels: conda-forge-atlas-core (HARD), conda-forge-atlas-F/K/N (SOFT).
             core_ok = next(
-                (ok for label, ok in sub_results if label == "cf-atlas-core"),
+                (ok for label, ok in sub_results if label == "conda-forge-atlas-core"),
                 None,
             )
             soft_failed = any(
                 not ok for label, ok in sub_results
-                if label != "cf-atlas-core"
+                if label != "conda-forge-atlas-core"
             )
             if core_ok is False:
                 aggregate_ok = False  # ✗
@@ -1019,10 +1019,10 @@ def main() -> int:
                 aggregate_ok = None  # ⚠ — sentinel handled in summary
             else:
                 aggregate_ok = True
-            results.append(("cf-atlas-build", aggregate_ok))
+            results.append(("conda-forge-atlas-build", aggregate_ok))
 
     # Step 5 — Phase G' per-version vuln scoring (opt-in)
-    # Run atlas_phase.py directly: `build-cf-atlas` re-runs the full pipeline
+    # Run atlas_phase.py directly: `build-conda-forge-atlas` re-runs the full pipeline
     # and pixi/task shell quoting breaks on the G' apostrophe in `--only G'`.
     if args.with_pgp:
         cmd = [
@@ -1039,26 +1039,26 @@ def main() -> int:
     # Step 6 — Phase N (live GitHub data) — opt-in via --gh.
     #
     # When a profile injects `PHASE_N_ENABLED=1` into `os.environ` and Step 4
-    # ran, the cf-atlas subprocess already executed Phase N (via env
-    # inheritance). Re-invoking build-cf-atlas here would redo every phase
+    # ran, the conda-forge-atlas subprocess already executed Phase N (via env
+    # inheritance). Re-invoking build-conda-forge-atlas here would redo every phase
     # and crash on the inherited `PHASE_H_SOURCE` (bootstrap-data CLI's
     # "auto" is not an atlas-valid value). Skip the redundant invocation.
     #
-    # v8.22.0: when the split path ran (no BOOTSTRAP_CF_ATLAS_TIMEOUT
-    # override), Phase N is sub-step 4 of Step 4 and `cf-atlas-N` is
+    # v8.22.0: when the split path ran (no BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT
+    # override), Phase N is sub-step 4 of Step 4 and `conda-forge-atlas-N` is
     # already in `results`. We still short-circuit here via the same
     # phase_n_ran_in_step4 check so we don't double-run Phase N.
     phase_n_ran_in_step4 = (
-        not args.no_cf_atlas
+        not args.no_conda_forge_atlas
         and bool(os.environ.get("PHASE_N_ENABLED", "").strip())
     )
     if args.gh and phase_n_ran_in_step4:
         print()
-        print("  ⓘ Phase N already ran inside the cf_atlas build step "
+        print("  ⓘ Phase N already ran inside the conda_forge_atlas build step "
               "(PHASE_N_ENABLED was in env via --profile, or v8.22.0 split). "
               "Skipping the redundant Phase N invocation.")
     elif args.gh:
-        cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
+        cmd = ["pixi", "run", "-e", "cfe", "build-conda-forge-atlas"]
         env = {"PHASE_N_ENABLED": "1"}
         if args.maintainer:
             env["PHASE_N_MAINTAINER"] = args.maintainer
@@ -1071,9 +1071,9 @@ def main() -> int:
     print("  Bootstrap summary")
     print("═" * 70)
     for label, ok in results:
-        # v8.22.0: the aggregate `cf-atlas-build` line uses None as the
+        # v8.22.0: the aggregate `conda-forge-atlas-build` line uses None as the
         # "soft failure" sentinel (core ✓ but at least one of F/K/N
-        # returned non-zero). Sub-step lines (cf-atlas-core / F / K / N)
+        # returned non-zero). Sub-step lines (conda-forge-atlas-core / F / K / N)
         # remain plain bool — they carry their own ✓/✗ per the
         # individual step contract.
         if ok is None:
@@ -1097,19 +1097,19 @@ def main() -> int:
 
 def _print_no_profile_advisory(profile: str | None) -> None:
     """Print the v8.0.0 advisory recommending `--profile maintainer` when
-    the operator ran without `--profile`. Opt out via BUILD_CF_ATLAS_QUIET=1.
+    the operator ran without `--profile`. Opt out via BUILD_CONDA_FORGE_ATLAS_QUIET=1.
     The advisory is the MAJOR-bump signal for the v7.x → v8.0.0 default-
     behavior shift; no invocation breaks, but the documented default flipped.
     """
     if profile is not None:
         return
-    if os.environ.get("BUILD_CF_ATLAS_QUIET", "").strip():
+    if os.environ.get("BUILD_CONDA_FORGE_ATLAS_QUIET", "").strip():
         return
     print()
     print("  ⓘ No --profile specified. Consider `--profile maintainer` for")
     print("    the default maintainer-scoped atlas (enables Phase E + Phase N")
     print("    with auto-scoping). See `reference/atlas-phases-overview.md`")
-    print("    for the full profile reference. Set BUILD_CF_ATLAS_QUIET=1")
+    print("    for the full profile reference. Set BUILD_CONDA_FORGE_ATLAS_QUIET=1")
     print("    to silence this advisory.")
 
 

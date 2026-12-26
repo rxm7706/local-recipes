@@ -39,7 +39,7 @@ def atlas_mod():
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """Fresh v22 atlas with a few pypi_universe seeds."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     now = int(time.time())

@@ -3,8 +3,8 @@
 The conda-forge-expert skill exposes 46 tools through an MCP server at `.agents/mcp/conda_forge_server.py`, built on the official MCP Python SDK (`MCPServer("conda-forge-expert")` from `mcp.server.mcpserver`). Full schemas (parameters, defaults, return types) are surfaced at tool-call time; this file is a navigable index by purpose.
 
 The tools fall into three layers:
-1. **Recipe authoring** (the original v6.x tooling) — generate / validate / edit / build / migrate / submit.
-2. **Atlas intelligence** (added in v7.0.0) — query / report / classify / scan offline against `cf_atlas.db`.
+1. **Recipe authoring** — generate / validate / edit / build / migrate / submit.
+2. **Atlas intelligence** (added in v7.0.0) — query / report / classify / scan offline against `conda_forge_atlas.db`.
 3. **Project / SBOM scanning** (also v7.0.0) — unified `scan_project` covering manifests / images / SBOMs / live envs / Kubernetes / GitOps.
 
 ## Core Capabilities
@@ -47,7 +47,7 @@ The tools fall into three layers:
 
 ## Atlas Intelligence (v7.0.0)
 
-These tools wrap the cf_atlas data layer (~16 schema versions, 15 pipeline phases). All read from `cf_atlas.db` offline — no network access required for queries (Phase G's *fresh* vuln data needs the vuln-db env, but cached counts work everywhere).
+These tools wrap the conda_forge_atlas data layer (~16 schema versions, 15 pipeline phases). All read from `conda_forge_atlas.db` offline — no network access required for queries (Phase G's *fresh* vuln data needs the vuln-db env, but cached counts work everywhere).
 
 | Tool | Purpose |
 |---|---|
@@ -70,7 +70,7 @@ These tools wrap the cf_atlas data layer (~16 schema versions, 15 pipeline phase
 | `pypi_intelligence` | Richer PyPI-candidate surfacing from the `pypi_intelligence` side table (schema v22+) — combines Phase O activity/serial-delta, Phase P downloads, Phase Q cross-channel presence, Phase R license/packaging-shape, Phase S `conda_forge_readiness` score + recommended template. |
 | `scan_project` | Unified scanner: project paths / container images / SBOMs (CycloneDX 1.x + 1.6 + XML; SPDX 2.x JSON + 2.x tag-value + 3.0 JSON-LD; syft / trivy native JSON) / live conda envs / live Python venvs / Kubernetes manifests / Helm charts (rendered) / Kustomize overlays (built) / Argo CD Applications / Flux HelmReleases & Kustomizations / OCI archives. License compatibility check. SBOM emit with optional Phase G vuln annotations. |
 | `env_inspect` | Inspect a pixi/conda env from multiple angles (`mode=`): `default` (root packages), `audit` (pure-intent / transitively-covered / drifted manifest explicits), `freshness` (env vs. conda-forge vs. PyPI lag), `security` (Phase G CVE counts), `bus_factor` (maintainer-count risk), `licenses` (SPDX rollup). |
-| `export_purls` | **cyclonedx-universe-inventory S1.** Export the six purl + mapping artifacts (conda purls with `?channel=conda-forge`, versioned purls, full-pypi-universe purls, conda↔pypi TSV with provenance, recipe exceptions, non-PyPI upstream TSV) from cf_atlas.db + recipes/. Read-only; regenerate after every atlas rebuild. |
+| `export_purls` | **cyclonedx-universe-inventory S1.** Export the six purl + mapping artifacts (conda purls with `?channel=conda-forge`, versioned purls, full-pypi-universe purls, conda↔pypi TSV with provenance, recipe exceptions, non-PyPI upstream TSV) from conda_forge_atlas.db + recipes/. Read-only; regenerate after every atlas rebuild. |
 | `universe_sbom` | **cyclonedx-universe-inventory S3.** Full conda-forge + PyPI universe as a CycloneDX 1.6 (or SPDX 2.3) BOM. A mapped conda↔pypi pair is ONE conda component (`cfe:pypi_purl`/`cfe:match_*` properties); slices: `actionable_only` / `mapped_only` / `conda_only` / `pypi_only`; `with_vulns`. Refuses a >14-day-stale atlas unless `allow_stale`. |
 | `inventory_match` | **cyclonedx-universe-inventory S5.** Match a user inventory (manifests / locks / SBOMs / pip+conda list text / live envs) against the atlas: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via the three-way version comparison, freshness percentile, `match_confidence` per row; optional `policy` CI gate (rc 2 = violations) + `weights` sidecar; `sbom_in`+`sbom_out` annotates the BOM with `cfe:gap_status`/`cfe:conda_purl`. |
 | `recommend_2027` | **cyclonedx-universe-inventory S8.** The 2027–2030 window scorecard: runs inventory-match then library-futures → `futures_score` (0-100) + `futures_tier` (keep / watch / plan-migration / replace) per matched package in ANY ecosystem, with per-signal breakdown, `signals_absent`, `py314_readiness`, `lts_status`/`eol_date`, and find-alternative suggestions on replace rows. Operator overrides shown never-silent; Phase-P refresh offered never-run; annotated BOM carries the five `cfe:*` properties. (The S7 `library-futures` scorer is CLI/pixi-only by design — not an MCP tool.) |

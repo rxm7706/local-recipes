@@ -1,7 +1,7 @@
 """Smoke tests for v7.0 atlas CLIs.
 
 Each CLI gets a minimal `--help` (does it parse?) check and, when the live
-cf_atlas.db exists, a small `--limit 1 --json` end-to-end check (does it
+conda_forge_atlas.db exists, a small `--limit 1 --json` end-to-end check (does it
 return valid JSON without raising?). Tests that need atlas data are
 skipped cleanly when the DB is absent, so the suite runs in any
 environment.
@@ -16,12 +16,12 @@ import pytest
 
 ATLAS_DB = (
     Path(__file__).resolve().parent.parent.parent.parent.parent
-    / "data" / "conda-forge-expert" / "cf_atlas.db"
+    / "data" / "conda-forge-expert" / "conda_forge_atlas.db"
 )
 
 
 def _db_has_packages() -> bool:
-    """True if cf_atlas.db exists AND has at least one row in `packages`."""
+    """True if conda_forge_atlas.db exists AND has at least one row in `packages`."""
     if not ATLAS_DB.exists():
         return False
     try:
@@ -34,7 +34,7 @@ def _db_has_packages() -> bool:
 
 needs_atlas = pytest.mark.skipif(
     not _db_has_packages(),
-    reason="cf_atlas.db missing or empty; build via `pixi run -e cfe build-cf-atlas`",
+    reason="conda_forge_atlas.db missing or empty; build via `pixi run -e cfe build-conda-forge-atlas`",
 )
 
 
@@ -62,10 +62,10 @@ NODE_ATTRS_CACHE = ATLAS_DB.parent / "cf-graph-node_attrs.tar.gz"
 needs_dependencies = pytest.mark.skipif(
     _db_has_packages() and _db_dependency_edges() == 0 and not NODE_ATTRS_CACHE.exists(),
     reason=(
-        "cf_atlas.db has no dependency edges and predates the split-repo cf-graph "
+        "conda_forge_atlas.db has no dependency edges and predates the split-repo cf-graph "
         "cache (Phase J fills `dependencies` from the node_attrs archive Phase E "
         "fetches); rebuild via `PHASE_E_ENABLED=1 pixi run -e cfe "
-        "build-cf-atlas`, or refresh only those phases: `PHASE_E_ENABLED=1 pixi run "
+        "build-conda-forge-atlas`, or refresh only those phases: `PHASE_E_ENABLED=1 pixi run "
         "-e cfe atlas-phase E` then `pixi run -e cfe atlas-phase J`"
     ),
 )
@@ -199,14 +199,14 @@ def test_cve_watcher_json(script_runner):
     assert "meta" in payload
 
 
-# ── detail-cf-atlas (uses atlas + atomically anaconda.org) ───────────────────
+# ── detail-conda-forge-atlas (uses atlas + atomically anaconda.org) ──────────
 
 @needs_atlas
-def test_detail_cf_atlas_json(script_runner):
-    """detail-cf-atlas needs a known package name. Use 'python' which is
+def test_detail_conda_forge_atlas_json(script_runner):
+    """detail-conda-forge-atlas needs a known package name. Use 'python' which is
     universally present. Network calls to anaconda.org may fail in offline
     CI; we tolerate non-zero rc but still check that --json was emitted."""
-    rc, out, err = script_runner("detail_cf_atlas.py", "python", "--json", timeout=30)
-    # detail-cf-atlas may exit non-zero if the network is offline; the
+    rc, out, err = script_runner("detail_conda_forge_atlas.py", "python", "--json", timeout=30)
+    # detail-conda-forge-atlas may exit non-zero if the network is offline; the
     # --json output is still emitted on stdout in that case.
     assert "python" in out or rc != 0

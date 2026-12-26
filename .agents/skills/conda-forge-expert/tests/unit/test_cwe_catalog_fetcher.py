@@ -149,7 +149,7 @@ def test_upsert_inserts_with_seed_match_and_other_fallback(fetcher_mod, schema_c
     assert stats["rows_skipped"] == 0
 
     rows_db = [tuple(r) for r in schema_conn.execute(
-        "SELECT cwe_id, cwe_name, cf_atlas_category, cwe_abstraction "
+        "SELECT cwe_id, cwe_name, conda_forge_atlas_category, cwe_abstraction "
         "FROM cwe_categories ORDER BY cwe_id"
     )]
     assert rows_db[0] == ("CWE-22", "Path Traversal", "Traversal", "Base")

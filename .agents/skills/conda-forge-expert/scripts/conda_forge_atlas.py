@@ -20,9 +20,9 @@ queryable single source of truth that captures:
   - PyPI universe (names + freshness serial)
 
 Output:
-  - .claude/data/conda-forge-expert/cf_atlas.db          -- SQLite, primary
-  - .claude/data/conda-forge-expert/cf_atlas_meta.json   -- build provenance sidecar
-  - .claude/data/conda-forge-expert/cf_atlas_export.json -- optional full table dump
+  - .claude/data/conda-forge-expert/conda_forge_atlas.db          -- SQLite, primary
+  - .claude/data/conda-forge-expert/conda_forge_atlas_meta.json   -- build provenance sidecar
+  - .claude/data/conda-forge-expert/conda_forge_atlas_export.json -- optional full table dump
 
 CLI:
   python conda_forge_atlas.py build [--dry-run] [--export-json]
@@ -30,9 +30,9 @@ CLI:
   python conda_forge_atlas.py stats
 
 Pixi tasks:
-  pixi run -e cfe build-cf-atlas
-  pixi run -e cfe query-cf-atlas -- <name>
-  pixi run -e cfe stats-cf-atlas
+  pixi run -e cfe build-conda-forge-atlas
+  pixi run -e cfe query-conda-forge-atlas -- <name>
+  pixi run -e cfe stats-conda-forge-atlas
 """
 from __future__ import annotations
 
@@ -142,16 +142,16 @@ CONDA_FORGE_CHANNEL = "conda-forge"
 # Air-gapped JFrog routing is configured via env vars or pixi config; no
 # enterprise URLs live in this script.
 
-SCHEMA_VERSION = 29
+SCHEMA_VERSION = 30
 
 
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
 DATA_DIR = data_dir_or_cwd()
-DB_PATH = DATA_DIR / "cf_atlas.db"
-META_PATH = DATA_DIR / "cf_atlas_meta.json"
-EXPORT_PATH = DATA_DIR / "cf_atlas_export.json"
+DB_PATH = DATA_DIR / "conda_forge_atlas.db"
+META_PATH = DATA_DIR / "conda_forge_atlas_meta.json"
+EXPORT_PATH = DATA_DIR / "conda_forge_atlas_export.json"
 
 SCHEMA_DDL = """
 CREATE TABLE IF NOT EXISTS packages (
@@ -336,7 +336,7 @@ CREATE INDEX IF NOT EXISTS idx_pvd_upload ON package_version_downloads(upload_un
 -- 'luarocks', 'maven', 'crates', 'rubygems', 'nuget', etc. Adding new
 -- registries means adding a new resolver, not new columns. The dedicated
 -- pypi_current_version / github_current_version columns are kept for
--- backward-compat with v6.7+ tooling but are also mirrored here so
+-- the readers that name them but are also mirrored here so
 -- queries that need cross-source comparison can use one place.
 CREATE TABLE IF NOT EXISTS upstream_versions (
     conda_name TEXT NOT NULL,
@@ -710,7 +710,7 @@ CREATE INDEX IF NOT EXISTS idx_epss_score      ON epss_scores(epss_score);
 CREATE INDEX IF NOT EXISTS idx_epss_percentile ON epss_scores(epss_percentile);
 
 -- v24 (v8.6.0 Wave A — provisioned for Wave B): MITRE CWE catalog + a
--- cf_atlas-specific high-level category mapping ('RCE' / 'DoS' /
+-- conda_forge_atlas-specific high-level category mapping ('RCE' / 'DoS' /
 -- 'Info-Disclosure' / 'Auth-Bypass' / 'Memory-Safety' / 'Traversal' /
 -- 'Injection' / 'Other'). Populated in Wave B by `cwe_catalog_fetcher.py`
 -- which pulls MITRE's CSV + applies a committed seed-mapping JSON. Phase
@@ -720,11 +720,11 @@ CREATE INDEX IF NOT EXISTS idx_epss_percentile ON epss_scores(epss_percentile);
 CREATE TABLE IF NOT EXISTS cwe_categories (
     cwe_id              TEXT PRIMARY KEY,   -- e.g., 'CWE-79', 'CWE-22'
     cwe_name            TEXT,               -- MITRE's `Name` column
-    cf_atlas_category   TEXT,               -- one of the 8 high-level buckets, or 'Other'
+    conda_forge_atlas_category TEXT,        -- one of the 8 high-level buckets, or 'Other'
     cwe_abstraction     TEXT,               -- MITRE's `Weakness Abstraction` (Class/Base/Variant/Compound)
     source_fetched_at   INTEGER
 );
-CREATE INDEX IF NOT EXISTS idx_cwe_category ON cwe_categories(cf_atlas_category);
+CREATE INDEX IF NOT EXISTS idx_cwe_category ON cwe_categories(conda_forge_atlas_category);
 
 -- v25 (v8.6.0 Wave D cleanup): `package_hardening` table dropped — Wave C
 -- (Phase T blint) was cancelled pre-implementation after low-signal-to-effort
@@ -1038,7 +1038,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
         #     here. The executescript at the end of init_schema creates it.
         #
         # Wave C (drop vuln_total) deferred from v8.0.0 — discovered
-        # 4 consumers (detail_cf_atlas, cve_watcher, staleness_report,
+        # 4 consumers (detail_conda_forge_atlas, cve_watcher, staleness_report,
         # scan_project) that the original audit missed; needs a re-spec.
         if "pypi_version_serial_at_fetch" not in existing_cols:
             conn.execute(
@@ -1052,7 +1052,7 @@ def init_schema(conn: sqlite3.Connection) -> None:
         # is not modified — `pypi_intelligence` joins on `pypi_name`.
 
         # v22 → v23 (DW13): cisa_kev side table. Populated by the
-        # `fetch-cisa-kev` task (not a cf_atlas phase — runs independently
+        # `fetch-cisa-kev` task (not a conda_forge_atlas phase — runs independently
         # against the public CISA JSON feed). Phase G / G' load it at start
         # and overlay it on vdb's per-CVE `kev` field. All-new IF NOT EXISTS
         # DDL in SCHEMA_DDL — no migration step required here.
@@ -1175,6 +1175,17 @@ def init_schema(conn: sqlite3.Connection) -> None:
         # pure read-surface: version-truth consumers of pypi_intelligence
         # switch to `FROM v_pypi_intelligence_valid`, which excludes the
         # orphan rows that have no pypi_universe counterpart).
+
+        # v29 → v30: the category column of `cwe_categories` is
+        # `conda_forge_atlas_category`. A table created under an older schema
+        # holds that column, the third, under another name; it is renamed in
+        # place, so the catalog rows and `idx_cwe_category` stay. A table that
+        # already has the name, or no table, is left alone.
+        cwe_cols = [row["name"] for row in conn.execute("PRAGMA table_info(cwe_categories)")]
+        if cwe_cols and "conda_forge_atlas_category" not in cwe_cols:
+            conn.execute(
+                f'ALTER TABLE cwe_categories RENAME COLUMN "{cwe_cols[2]}" TO conda_forge_atlas_category'
+            )
 
         # v2 → v3: dedupe before the unique index in SCHEMA_DDL is created, or
         # the CREATE UNIQUE INDEX would fail on the duplicates.
@@ -2706,7 +2717,7 @@ def _anaconda_api_base() -> str:
 
     Priority:
       1. ANACONDA_API_BASE_URL env var (project convention)
-      2. ANACONDA_API_BASE        env var (legacy, used by detail_cf_atlas.py)
+      2. ANACONDA_API_BASE        env var (legacy, used by detail_conda_forge_atlas.py)
       3. https://api.anaconda.org
 
     Air-gapped enterprise users can point this at a JFrog Artifactory or
@@ -3755,9 +3766,9 @@ def _load_epss_scores(conn: sqlite3.Connection) -> dict[str, tuple[float, float]
 
 
 def _load_cwe_categories(conn: sqlite3.Connection) -> dict[str, str]:
-    """Load CWE→cf_atlas_category mapping for Phase G / G' overlay (v8.6.0 Wave B).
+    """Load CWE→conda_forge_atlas_category mapping for Phase G / G' overlay (v8.6.0 Wave B).
 
-    Returns {cwe_id: cf_atlas_category}, e.g. {"CWE-79": "Injection",
+    Returns {cwe_id: conda_forge_atlas_category}, e.g. {"CWE-79": "Injection",
     "CWE-22": "Traversal", "CWE-9999": "Other"}. Empty dict when the
     `cwe_categories` table is missing (pre-v24 DBs) or empty (operator
     hasn't run `fetch-cwe-catalog` yet). Phase G/G' degrade gracefully
@@ -3771,7 +3782,7 @@ def _load_cwe_categories(conn: sqlite3.Connection) -> dict[str, str]:
     return {
         row[0]: row[1]
         for row in conn.execute(
-            "SELECT cwe_id, cf_atlas_category FROM cwe_categories"
+            "SELECT cwe_id, conda_forge_atlas_category FROM cwe_categories"
         )
     }
 
@@ -3790,7 +3801,7 @@ def _aggregate_v8_6_0_overlays(
     - max_epss_*: highest EPSS values across affecting CVEs; None when
       no affecting CVE has an entry in epss_map (don't store 0.0 — distinct
       from "scored 0.0" which is a real signal).
-    - cwe_top: most-frequent cf_atlas_category across affecting CVEs;
+    - cwe_top: most-frequent conda_forge_atlas_category across affecting CVEs;
       None when no CWE info available. CWEs not in the seed seed-map but
       with a populated CWE field count as 'Other'.
     - cwe_categories_json: JSON dict of category→count, e.g.
@@ -3881,9 +3892,9 @@ def phase_g_vdb_summary(conn: sqlite3.Connection) -> dict:
         }
 
     # Reuse the canonical purl-derivation + scoring logic from
-    # detail_cf_atlas. Both live in this same scripts/ directory.
+    # detail_conda_forge_atlas. Both live in this same scripts/ directory.
     sys.path.insert(0, str(Path(__file__).parent))
-    from detail_cf_atlas import fetch_vdb_data  # type: ignore[import-not-found]
+    from detail_conda_forge_atlas import fetch_vdb_data  # type: ignore[import-not-found]
 
     ttl_days = int(os.environ.get("PHASE_G_TTL_DAYS", "7"))
     limit = int(os.environ.get("PHASE_G_LIMIT", "0"))
@@ -3922,7 +3933,7 @@ def phase_g_vdb_summary(conn: sqlite3.Connection) -> dict:
         print("  EPSS overlay: 0 entries loaded — run `pixi run -e cfe "
               "fetch-epss` to populate vuln_max_epss_score / _percentile")
     if cwe_map:
-        print(f"  CWE overlay active: {len(cwe_map):,} CWE → cf_atlas_category mappings loaded")
+        print(f"  CWE overlay active: {len(cwe_map):,} CWE → conda_forge_atlas_category mappings loaded")
     else:
         print("  CWE overlay: 0 mappings loaded — run `pixi run -e cfe "
               "fetch-cwe-catalog` to populate vuln_cwe_top / _categories_json")
@@ -4729,7 +4740,7 @@ def _phase_k_fetch_with_hard_timeout(
     ``urllib``'s ``timeout=`` parameter applies to socket operations,
     but has been observed to hang indefinitely on stalled streams
     (likely a ``truststore`` / HTTP/2 keepalive interaction —
-    2026-05-23 cf_atlas Phase K admin-run incident). This wrapper
+    2026-05-23 conda_forge_atlas Phase K admin-run incident). This wrapper
     enforces a hard cutoff by running the request in a daemon thread
     and waiting on an ``Event`` with a wall-clock budget. If the
     budget expires, the runner thread is abandoned (daemon-flagged,
@@ -4834,7 +4845,7 @@ def _phase_k_github_graphql_batch(
         "Authorization": f"Bearer {gh_token}",
         "Accept": "application/json",
         "Content-Type": "application/json",
-        "User-Agent": "cf-atlas/phase-k-graphql",
+        "User-Agent": "conda-forge-atlas/phase-k-graphql",
         "X-GitHub-Api-Version": "2022-11-28",
     }
 
@@ -5127,7 +5138,7 @@ def phase_k_vcs_versions(conn: sqlite3.Connection) -> dict:
 
     Writes to BOTH the unified `upstream_versions` side table (source =
     'github'|'gitlab'|'codeberg') and the legacy `github_current_version`
-    column on packages (for github only; backward-compat with v6.7+).
+    column on packages (for github only; its readers name that column).
 
     Tunables:
       - PHASE_K_DISABLED            : "1" to skip
@@ -5596,7 +5607,7 @@ def _resolve_npm(name: str) -> tuple[str | None, str | None]:
             data = _fetch_with_fallback(
                 urls,
                 timeout=20,
-                user_agent="cf-atlas/6.10 phase-l",
+                user_agent="conda-forge-atlas/6.10 phase-l",
                 return_json=True,
             )
             ver = (data.get("dist-tags") or {}).get("latest")
@@ -5623,7 +5634,7 @@ def _resolve_cran(name: str) -> tuple[str | None, str | None]:
         urls = _resolve_cran_urls(name)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             return (data.get("Version"), None)
         except Exception as e:
@@ -5644,7 +5655,7 @@ def _resolve_cpan(dist: str) -> tuple[str | None, str | None]:
         urls = _resolve_cpan_urls(dist)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             return (data.get("version"), None)
         except Exception as e:
@@ -5677,7 +5688,7 @@ def _resolve_luarocks(name: str) -> tuple[str | None, str | None]:
         urls = _resolve_luarocks_urls(name)
         try:
             raw = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l",
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l",
             )
             return _parse_version(raw.decode("utf-8", errors="replace"))
         except Exception as e:
@@ -5698,7 +5709,7 @@ def _resolve_crates(name: str) -> tuple[str | None, str | None]:
         urls = _resolve_crates_urls(name)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             crate = data.get("crate") or {}
             ver = crate.get("max_stable_version") or crate.get("max_version")
@@ -5707,7 +5718,7 @@ def _resolve_crates(name: str) -> tuple[str | None, str | None]:
             return (None, f"{type(e).__name__}: {str(e)[:120]}")
     url = f"https://crates.io/api/v1/crates/{name}"
     try:
-        req = _make_req(url, extra_headers={"User-Agent": "cf-atlas/phase-l"})
+        req = _make_req(url, extra_headers={"User-Agent": "conda-forge-atlas/phase-l"})
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.load(resp)
         crate = data.get("crate") or {}
@@ -5724,7 +5735,7 @@ def _resolve_rubygems(name: str) -> tuple[str | None, str | None]:
         urls = _resolve_rubygems_urls(name)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             return (data.get("version"), None)
         except Exception as e:
@@ -5760,7 +5771,7 @@ def _resolve_maven(coord: str) -> tuple[str | None, str | None]:
         urls = _resolve_maven_urls(query_path)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             docs = (data.get("response") or {}).get("docs") or []
             if not docs:
@@ -5798,7 +5809,7 @@ def _resolve_nuget(name: str) -> tuple[str | None, str | None]:
         urls = _resolve_nuget_urls(name)
         try:
             data = _fetch_with_fallback(
-                urls, timeout=20, user_agent="cf-atlas/phase-l", return_json=True,
+                urls, timeout=20, user_agent="conda-forge-atlas/phase-l", return_json=True,
             )
             return _pick_version(data)
         except Exception as e:
@@ -6998,7 +7009,7 @@ def phase_g_prime_per_version_vulns(conn: sqlite3.Connection) -> dict:
         }
 
     sys.path.insert(0, str(Path(__file__).parent))
-    from detail_cf_atlas import fetch_vdb_data  # type: ignore[import-not-found]
+    from detail_conda_forge_atlas import fetch_vdb_data  # type: ignore[import-not-found]
 
     ttl_days = int(os.environ.get("PHASE_GP_TTL_DAYS", "30"))
     limit = int(os.environ.get("PHASE_GP_LIMIT", "0"))
@@ -7048,7 +7059,7 @@ def phase_g_prime_per_version_vulns(conn: sqlite3.Connection) -> dict:
         print("  EPSS overlay: 0 entries loaded — run `pixi run -e cfe "
               "fetch-epss` to populate per-version vuln_max_epss_score")
     if cwe_map:
-        print(f"  CWE overlay active: {len(cwe_map):,} CWE → cf_atlas_category mappings loaded")
+        print(f"  CWE overlay active: {len(cwe_map):,} CWE → conda_forge_atlas_category mappings loaded")
     else:
         print("  CWE overlay: 0 mappings loaded — run `pixi run -e cfe "
               "fetch-cwe-catalog` to populate per-version vuln_cwe_top")
@@ -8916,7 +8927,7 @@ def cmd_build(args: argparse.Namespace) -> int:
 
     `bootstrap_data.py` routes its 4-sub-step orchestrator through
     `--only` so each sub-step (core / F / K / N) gets its own timeout
-    + ✓/✗ line — replaces the monolithic `cf-atlas-build` wrapper
+    + ✓/✗ line — replaces the monolithic `conda-forge-atlas-build` wrapper
     that surfaced a false-negative when the wrapper timed out before
     the Python subprocess finished (v8.16.5 retro P2).
     """
@@ -9003,7 +9014,7 @@ def cmd_stats(args: argparse.Namespace) -> int:
         return 1
     conn = open_db()
     print(f"=== Conda-Forge Atlas Stats ({DB_PATH}) ===")
-    # scope: cmd_stats is the stats-cf-atlas CLI; reports the full
+    # scope: cmd_stats is the stats-conda-forge-atlas CLI; reports the full
     # distribution including archived/inactive rows for ops visibility.
     total = conn.execute("SELECT COUNT(*) AS n FROM packages").fetchone()["n"]
     print(f"Total packages: {total:,}")
@@ -9027,7 +9038,7 @@ def main() -> int:
     p_build.add_argument("--dry-run", action="store_true",
                          help="Create schema only; skip pipeline phases")
     p_build.add_argument("--export-json", action="store_true",
-                         help="Also dump full table to cf_atlas_export.json")
+                         help="Also dump full table to conda_forge_atlas_export.json")
     p_build.add_argument("--skip", default=None,
                          help="Comma-separated phase IDs to exclude from the "
                               "default pipeline (e.g. 'F,K,N'). Case-"

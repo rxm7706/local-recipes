@@ -157,7 +157,7 @@ class TestSkillMdConsistency:
         import re
         # Match either layout:
         #   .agents/skills/conda-forge-expert/scripts/<name>.py   (canonical; .claude/skills/ links to it)
-        #   .agents/scripts/conda-forge-expert/<name>.py          (entrypoint wrapper, v6.0.0+)
+        #   .agents/scripts/conda-forge-expert/<name>.py          (entrypoint wrapper)
         referenced = set(re.findall(
             r"(?:skills/conda-forge-expert/scripts|scripts/conda-forge-expert)/([A-Za-z_][A-Za-z0-9_-]*\.py)",
             content,

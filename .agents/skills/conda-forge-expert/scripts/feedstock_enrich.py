@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Enrich a freshly-generated recipe with metadata from the existing conda-forge feedstock.
 
-v6.4 implementation of items 3a (maintainer carry-over) and 3b (curated metadata
-carry-over). Designed to run as a post-processor after grayskull / npm /
+Maintainer carry-over (3a) and curated metadata carry-over (3b).
+Designed to run as a post-processor after grayskull / npm /
 generate_recipe_from_pypi has produced a recipe.yaml — never as a generator
 itself.
 

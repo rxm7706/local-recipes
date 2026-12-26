@@ -1,6 +1,6 @@
 """Meta-test: `loop_home_staleness()` in fleet_picture.py.
 
-Story 9.4 (`archive/docs/dreams/bmad-loop-baseline-drift.md` incident,
+Story 9.4 (the incident of
 2026-08-15): all four active stations' loop homes were found 55-60 commits
 behind `origin/main` with nobody noticing, which is how three stations
 independently rediscovered the same already-fixed bug before their branches

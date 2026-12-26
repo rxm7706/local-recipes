@@ -47,7 +47,7 @@ def db(tmp_path, atlas_mod):
     pypi_universe rows that ALSO appear in packages.pypi_name are NOT
     candidates; only universe rows with no matching packages row are.
     """
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     now = int(time.time())

@@ -5,7 +5,7 @@ scan-project — Vulnerability scan a project's dependency manifests.
 Discovers and parses pixi.lock, pixi.toml, requirements.txt, pyproject.toml,
 environment.yml, Containerfile/Dockerfile, and (optionally) container base
 image OS packages. Looks up CVEs across all of them via the local vdb DB
-and the cf_atlas.db (for conda-forge match enrichment).
+and the conda_forge_atlas.db (for conda-forge match enrichment).
 
   Lock-file priority: pixi.lock ALWAYS wins over pixi.toml when both exist.
   Container scanning: parses FROM + RUN apt/dnf/apk/pip lines; with --trivy,
@@ -52,7 +52,7 @@ def _make_req(url: str, extra_headers: dict | None = None
               ) -> urllib.request.Request:
     """Tiny local make_req for OCI registry probes; conda_forge_atlas has
     a richer enterprise-aware version."""
-    headers: dict = {"User-Agent": "scan-project/cf-atlas"}
+    headers: dict = {"User-Agent": "scan-project/conda-forge-atlas"}
     if extra_headers:
         headers.update(extra_headers)
     return urllib.request.Request(url, headers=headers)
@@ -65,7 +65,7 @@ from _paths import data_dir_or_cwd  # noqa: E402
 
 
 DATA_DIR = data_dir_or_cwd()
-ATLAS_DB = DATA_DIR / "cf_atlas.db"
+ATLAS_DB = DATA_DIR / "conda_forge_atlas.db"
 RULE = "─" * 74
 DOUBLE_RULE = "═" * 74
 TRIVY_BIN = shutil.which("trivy")
@@ -1743,7 +1743,7 @@ def _dt_iso_now() -> str:
     return _dt.datetime.now(_dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-# ── cf_atlas read helpers (AUD-CFE-007) ─────────────────────────────────────
+# ── conda_forge_atlas read helpers (AUD-CFE-007) ─────────────────────────────
 # Both atlas readers in this module previously opened a connection and never
 # closed it, and one issued a query per dependency. They now share these two
 # helpers so the batching + lifetime rules hold at every site rather than
@@ -1755,7 +1755,7 @@ _ATLAS_IN_CHUNK = 500
 
 
 def _atlas_connect_ro() -> sqlite3.Connection:
-    """Open cf_atlas.db read-only — this module only ever reads it."""
+    """Open conda_forge_atlas.db read-only — this module only ever reads it."""
     uri = f"file:{urllib.parse.quote(str(ATLAS_DB))}?mode=ro"
     return sqlite3.connect(uri, uri=True)
 
@@ -1777,7 +1777,7 @@ def _atlas_select_in(conn: sqlite3.Connection, sql_template: str,
 def fetch_atlas_vuln_summary(deps: list[Dep],
                               _atlas_records: dict[str, dict[str, Any]]
                               ) -> dict[str, dict[str, int]]:
-    """Pull cached Phase G counts from cf_atlas (no vdb env required).
+    """Pull cached Phase G counts from conda_forge_atlas (no vdb env required).
 
     Returns {dep_name: {total, critical, high, kev, scanned_at}}.
     Used by --enrich-vulns-from-atlas to annotate SBOMs without needing
@@ -2666,9 +2666,9 @@ def lookup_vulns(
 
     try:
         sys.path.insert(0, str(Path(__file__).parent))
-        from detail_cf_atlas import _extract_vuln_fields  # type: ignore[import-not-found]
+        from detail_conda_forge_atlas import _extract_vuln_fields  # type: ignore[import-not-found]
     except ImportError:
-        return ({}, "detail_cf_atlas._extract_vuln_fields missing")
+        return ({}, "detail_conda_forge_atlas._extract_vuln_fields missing")
 
     atlas_records = atlas_records or {}
     vulns_by_purl: dict[str, list[dict[str, Any]]] = {}
@@ -3013,15 +3013,15 @@ def _scan_deps(deps: list[Dep], manifest_labels: list[str],
     # Atlas enrichment
     if ATLAS_DB.exists():
         atlas_records = enrich_with_atlas(deps)
-        source_status["atlas (cf_atlas.db)"] = "ok"
+        source_status["atlas (conda_forge_atlas.db)"] = "ok"
         n_conda_pypi = sum(1 for d in deps if d.ecosystem in ("conda", "pypi"))
-        source_status["atlas (cf_atlas.db)_msg"] = (
+        source_status["atlas (conda_forge_atlas.db)_msg"] = (
             f"— matched {len(atlas_records)} of {n_conda_pypi} conda/pypi deps"
         )
     else:
         atlas_records = {}
-        source_status["atlas (cf_atlas.db)"] = "fail"
-        source_status["atlas (cf_atlas.db)_msg"] = "— atlas DB missing; run `build-cf-atlas`"
+        source_status["atlas (conda_forge_atlas.db)"] = "fail"
+        source_status["atlas (conda_forge_atlas.db)_msg"] = "— atlas DB missing; run `build-conda-forge-atlas`"
 
     # Vuln lookup (vdb library auto-skip handled inside)
     t1 = time.monotonic()
@@ -3110,7 +3110,7 @@ def _scan_deps(deps: list[Dep], manifest_labels: list[str],
                     ):
                         annots.append({
                             "annotationType": "OTHER",
-                            "annotator": "Tool: cf_atlas Phase G",
+                            "annotator": "Tool: conda_forge_atlas Phase G",
                             "annotationDate": _dt_iso_now(),
                             "annotationComment": f"{k}={v}",
                         })
@@ -3169,7 +3169,7 @@ def main() -> int:
                         help="Container image reference (e.g., python:3.12). "
                              "Repeat or comma-separate for multiple images. "
                              "Uses syft (preferred) or trivy to extract an "
-                             "SBOM, then enriches with cf_atlas + vdb.")
+                             "SBOM, then enriches with conda_forge_atlas + vdb.")
     parser.add_argument("--image-tool", dest="image_tool",
                         choices=["auto", "syft", "trivy"], default="auto",
                         help="Which SBOM extractor to prefer (default: auto)")
@@ -3221,7 +3221,7 @@ def main() -> int:
     parser.add_argument("--enrich-vulns-from-atlas", action="store_true",
                         dest="enrich_atlas_vulns",
                         help="When emitting --sbom, annotate components with "
-                             "cf_atlas Phase G vuln counts as CycloneDX "
+                             "conda_forge_atlas Phase G vuln counts as CycloneDX "
                              "properties (no vdb env required).")
     args = parser.parse_args()
 
@@ -3633,13 +3633,13 @@ def main() -> int:
         # Atlas enrichment
         if ATLAS_DB.exists():
             atlas_records = enrich_with_atlas(deps)
-            source_status["atlas (cf_atlas.db)"] = "ok"
+            source_status["atlas (conda_forge_atlas.db)"] = "ok"
             n_conda_pypi = sum(1 for d in deps if d.ecosystem in ("conda", "pypi"))
-            source_status["atlas (cf_atlas.db)_msg"] = f"— matched {len(atlas_records)} of {n_conda_pypi} conda/pypi deps"
+            source_status["atlas (conda_forge_atlas.db)_msg"] = f"— matched {len(atlas_records)} of {n_conda_pypi} conda/pypi deps"
         else:
             atlas_records = {}
-            source_status["atlas (cf_atlas.db)"] = "fail"
-            source_status["atlas (cf_atlas.db)_msg"] = "— atlas DB missing; run `build-cf-atlas`"
+            source_status["atlas (conda_forge_atlas.db)"] = "fail"
+            source_status["atlas (conda_forge_atlas.db)_msg"] = "— atlas DB missing; run `build-conda-forge-atlas`"
 
         # Vuln lookup
         t1 = time.monotonic()
@@ -3737,7 +3737,7 @@ def main() -> int:
                         ):
                             annots.append({
                                 "annotationType": "OTHER",
-                                "annotator": "Tool: cf_atlas Phase G",
+                                "annotator": "Tool: conda_forge_atlas Phase G",
                                 "annotationDate": _dt_iso_now(),
                                 "annotationComment": f"{k}={v}",
                             })

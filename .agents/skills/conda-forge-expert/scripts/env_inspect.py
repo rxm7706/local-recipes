@@ -19,7 +19,7 @@ Default
 --freshness
     For each installed package within the chosen --scope, report whether
     your env-pinned version is behind conda-forge and whether conda-forge
-    is behind PyPI. Joins cf_atlas data (offline, may be stale; emits a
+    is behind PyPI. Joins conda_forge_atlas data (offline, may be stale; emits a
     warning if so) with a live per-package PyPI JSON fetch (default ON;
     pass --no-live to skip). Bot / autotick state comes from atlas only.
 
@@ -88,7 +88,7 @@ def _import_http():
     except Exception:  # noqa: BLE001
         return None
 
-_ATLAS_DB = data_dir_or_cwd() / "cf_atlas.db"
+_ATLAS_DB = data_dir_or_cwd() / "conda_forge_atlas.db"
 _CACHE_DIR = data_dir_or_cwd() / "env_freshness_cache"
 _PYPI_CACHE_FILE = _CACHE_DIR / "pypi_versions.json"
 _ATLAS_STALE_DAYS = 7
@@ -451,7 +451,7 @@ def render_freshness_text(
     else:
         age = atlas_meta.get("age_days") or 0
         if age > _ATLAS_STALE_DAYS:
-            print(f"⚠  atlas DB is {age:.1f} days old (threshold: {_ATLAS_STALE_DAYS} d) — `pixi run -e cfe build-cf-atlas` to refresh.\n")
+            print(f"⚠  atlas DB is {age:.1f} days old (threshold: {_ATLAS_STALE_DAYS} d) — `pixi run -e cfe build-conda-forge-atlas` to refresh.\n")
     if not live:
         print("⚠  --no-live: PyPI versions are from atlas (subject to atlas staleness).\n")
 

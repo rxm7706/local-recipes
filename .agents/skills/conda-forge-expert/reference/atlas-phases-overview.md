@@ -1,4 +1,4 @@
-# cf_atlas — Phases & Actionable Intelligence
+# conda_forge_atlas — Phases & Actionable Intelligence
 
 > **Consolidated reference (2026-07-02).** This file absorbed
 > `atlas-actionable-intelligence.md` (the persona × goal catalog); the two views now live
@@ -90,7 +90,7 @@ migration progress, maintainer-load distribution, license auditing.
 |---|---|---|---|---|
 | How many feedstocks have critical CVEs affecting current? | `pixi run -e cfe python -c "..."` against `vuln_critical_affecting_current` column (no dedicated CLI yet) | Phase G | Aggregate count + worst-offender list | ✅ shipped (SQL); 📋 dashboard CLI open |
 | What's the channel-wide CVE exposure delta? | `cve-watcher --severity C --only-increases --since-days 7` | Phase G snapshot history | Channel-wide changes; new critical CVEs landed | ✅ shipped |
-| How many feedstocks are bot-stuck? | `feedstock-health --filter stuck --limit 100` | Phase M | Channel-wide list (4,121 stuck channel-wide as of v6.9.0) | ✅ shipped |
+| How many feedstocks are bot-stuck? | `feedstock-health --filter stuck --limit 100` | Phase M | Channel-wide list (4,121 stuck channel-wide, 2026-05) | ✅ shipped |
 | How many feedstocks are flagged 'bad'? | `feedstock-health --filter bad` | Phase M | List of feedstocks cf-graph has marked unhealthy | ✅ shipped |
 | Channel migration progress (v0→v1)? | Aggregate `recipe_format` distribution | Phase E classifier | "%v0 / %v1 / %unknown" roll-up | ✅ shipped (SQL); 📋 dashboard CLI open |
 | Channel composition by source ecosystem (Python vs. R vs. Perl vs. system libraries, etc.) | Aggregate `conda_name` naming-convention prefixes (`r-*`, `perl-*`, compiler/toolchain names) — **not** the existing cross-ecosystem columns | Phase B | Per-ecosystem package/feedstock counts and share | 🆕 recommended (2026-07-16). Live-validated: R/CRAN alone is 11.6% of the *entire* 32,765-package channel — the real second-largest ecosystem, not a rounding error. The atlas's existing `npm_name`/`cran_name`/`cpan_name`/`luarocks_name`/`maven_coord` columns were checked live and found almost entirely unpopulated at scale (136 of 11,602 non-Python packages matched `npm_name`; 0 for CRAN/CPAN) — a composition report needs the naming-convention approach, not those columns. |
@@ -123,7 +123,7 @@ migration progress, maintainer-load distribution, license auditing.
 | CVE cascade alert: when CVE-X published, find affected feedstocks | Phase G + Phase J join | Phase G + Phase J | Notification list of feedstocks to repin / rebuild | 📋 open (notification daemon) |
 | KEV-list (CISA Known Exploited Vulnerabilities) coverage | `vuln_kev_affecting_current` aggregate | Phase G | High-priority remediation queue | ✅ shipped (SQL) |
 | Rank by exploitation probability (not just severity) | `staleness-report --by-epss` (v8.6.0) — uses `vuln_max_epss_score` (FIRST.org EPSS overlay populated by `fetch-epss` + Phase G/G' Wave B wiring). Operator question this answers: "of my Critical/High CVEs, which are actively being exploited in the wild right now?" — distinct from raw severity count. | Phase G + EPSS overlay (Wave B v8.6.0) | Top-N feedstocks by exploitation-probability; pairs with KEV as the "most-urgent" signal | ✅ shipped (v8.6.0 Wave B + D) |
-| Triage by attack category (RCE vs DoS vs Info-Disclosure vs …) | `staleness-report --has-cwe <CAT>` (v8.6.0) + `my-feedstocks --cwe` + `detail-cf-atlas` (auto-renders) — uses `vuln_cwe_top` + `vuln_cwe_categories_json` (MITRE CWE Research Concepts catalog mapped to 7 cf_atlas categories via committed seed JSON; Wave B). Operator question: "I have 10 CVEs — which are RCE vs which are info-disclosure?" | Phase G + CWE overlay (Wave B v8.6.0) | Per-package CWE-category dominant-bucket + full breakdown JSON | ✅ shipped (v8.6.0 Wave B + D) |
+| Triage by attack category (RCE vs DoS vs Info-Disclosure vs …) | `staleness-report --has-cwe <CAT>` (v8.6.0) + `my-feedstocks --cwe` + `detail-conda-forge-atlas` (auto-renders) — uses `vuln_cwe_top` + `vuln_cwe_categories_json` (MITRE CWE Research Concepts catalog mapped to 7 conda_forge_atlas categories via committed seed JSON; Wave B). Operator question: "I have 10 CVEs — which are RCE vs which are info-disclosure?" | Phase G + CWE overlay (Wave B v8.6.0) | Per-package CWE-category dominant-bucket + full breakdown JSON | ✅ shipped (v8.6.0 Wave B + D) |
 | Per-package binary hardening profile (PIE / RELRO / stack-canary / NX) | ~~Originally specced as Phase T (blint)~~ | ~~blint via Phase T~~ | ~~Hardening score per feedstock~~ | ✋ Wave C cancelled (v8.6.0, 2026-05-23) — conda-forge's hermetic compile environment produces uniform hardening; signal-to-effort too low. See CHANGELOG v8.6.0 Wave C section + `deferred-work.md`. |
 | Filter CVE count by active-only (exclude withdrawn OSV/GHSA advisories) | ~~Originally specced as `vuln_total_active` + Phase G/G' withdrawn filter~~ | ~~Phase G/G' overlay loop with vdb `withdrawn` field~~ | ~~Active-only severity count~~ | ✋ Wave B partial-cancel (v8.6.0, 2026-05-23) — vdb's OSV (`osv.py:91`) + GHSA (`gha.py:184-185`) ingest paths skip withdrawn records at source; nothing reaches Phase G to filter. Columns dropped in schema v25 cleanup. |
 | License audit (unusual / unknown / proprietary) | Aggregate `conda_license` | Phase B | Legal review queue | ✅ shipped (SQL); 📋 dashboard open |
@@ -157,7 +157,7 @@ SBOM generation, license compliance.
 
 | Goal | Action | Data source | Outcome | Status |
 |---|---|---|---|---|
-| Evaluate a package before adding to my env | `detail-cf-atlas <name>` (with all v6.9 enrichment sections) | Phases B/E/F/G/H/K/M | Health card: status, downloads, CVEs, behind-upstream, bot-stuck status, dependencies | ✅ shipped (most sections; bot/upstream sections in `detail-cf-atlas` 📋 open) |
+| Evaluate a package before adding to my env | `detail-conda-forge-atlas <name>` (with all enrichment sections) | Phases B/E/F/G/H/K/M | Health card: status, downloads, CVEs, behind-upstream, bot-stuck status, dependencies | ✅ shipped (most sections; bot/upstream sections in `detail-conda-forge-atlas` 📋 open) |
 | Find maintained alternative to archived X | `find-alternative <archived-name>` (planned) | Phase E keywords + Phase J dep similarity (TF-IDF) | Ranked alternatives by health | 📋 open |
 | Predict package health trend | `release-cadence --package <pkg>` | Phase I | "actively maintained" vs "winding down" label | ✅ shipped |
 | Adoption stage classifier | Combine release-cadence + downloads + age | Phase F + Phase I + age | bleeding-edge / stable / mature / declining label | 📋 open |
@@ -225,7 +225,7 @@ SBOM generation, license compliance.
 | ❌ Gap | 0 | All originally-identified gaps now have a path forward; remaining items are operational/enhancement work, not feature blockers |
 
 The 📋 open items are tracked in
-[CHANGELOG.md](../CHANGELOG.md) v6.9.0 "Limitations / known follow-ups" and
+[CHANGELOG.md](../CHANGELOG.md) 6.9.0 "Limitations / known follow-ups" and
 in this catalog. Update both when shipping.
 
 **🆕 recommended (2026-07-16, not yet counted above):** 4 new catalog rows added following a live multi-stage ecosystem analysis — Basilisk conda-native vulnerability matching + its derived fix-availability signal (Security & Compliance), the release-to-availability velocity signal + its required 90-day-recency filter (Environment Auditing), and channel composition by naming convention (Channel Health). Full detail, evidence, and candidate FR-19/FR-20 in `docs/specs/cfe-atlas-datapipeline-kedro-migration.md` § 15. These are proposals, not shipped or gated work — do not fold into the ✅/📋/❌ tallies until accepted at BMAD intake.
@@ -235,7 +235,7 @@ in this catalog. Update both when shipping.
 ## Part B — Phase-indexed overview
 
 One section per pipeline stage. For each phase: **data source** (exact URLs/datasets),
-**purpose** (what new fact lands in `cf_atlas.db`), **what gets written** (tables +
+**purpose** (what new fact lands in `conda_forge_atlas.db`), **what gets written** (tables +
 columns), and **actionable intelligence** (the CLIs, MCP tools, and SQL it makes
 possible; `📋 open` items from Part A are noted against the phase that would deliver
 them).
@@ -294,7 +294,7 @@ For cron cadence, TTL reset, and recovery playbooks, see
     persona, ✅ shipped SQL).
   - Latest-release age via `latest_conda_upload` — feeds
     `staleness-report`, `release-cadence`, `adoption-stage`.
-  - Universe enumeration — backs `detail-cf-atlas`, `lookup_feedstock`,
+  - Universe enumeration — backs `detail-conda-forge-atlas`, `lookup_feedstock`,
     `get_conda_name`, and every "is this real?" check.
 
 ### Phase B.5 — Feedstock-outputs archive
@@ -712,7 +712,7 @@ cost below $1/run.
     progress (admin); per-maintainer v0 backlog (`staleness-report`
     `recipe_format='meta.yaml'` filter — 📋 CLI flag open).
   - Source-registry name columns — gateway columns Phase L resolves.
-  - Pre-recipe-decision context — `detail-cf-atlas` summary/homepage
+  - Pre-recipe-decision context — `detail-conda-forge-atlas` summary/homepage
     section (consumer persona).
 
 ### Phase E.5 — Archived feedstocks
@@ -990,8 +990,8 @@ cost below $1/run.
 - **What gets written.**
   - `upstream_versions(conda_name, source IN
     ('github','gitlab','codeberg'), upstream_version, fetched_at)`.
-  - `packages.github_current_version` (legacy column, backward-compat
-    with v6.7+).
+  - `packages.github_current_version` (kept beside `upstream_versions`
+    for its readers).
 - **Tunables.** `PHASE_K_DISABLED`, `PHASE_K_TTL_DAYS=7`,
   `PHASE_K_CONCURRENCY=8` (REST fanout; only consulted under
   `PHASE_K_AGGRESSIVE=1`), `PHASE_K_GRAPHQL_DISABLED` (force REST),
@@ -1081,7 +1081,7 @@ cost below $1/run.
   - `feedstock-health … --filter open-pr` — open bot PRs awaiting
     review.
   - `feedstock-health … --filter bad` — cf-graph's overall unhealthy flag.
-  - Channel-wide stuck count (~4,121 stuck channel-wide as of v6.9.0)
+  - Channel-wide stuck count (~4,121 stuck channel-wide, 2026-05)
     is the admin's "where's the bot-failure pile?" query.
 
 ### Phase N — Live GitHub
@@ -1155,7 +1155,7 @@ does it come from, how is it engineered, and how do I operate it?*
 
 ## Profile Reference (v8.0.0)
 
-`bootstrap-data --profile <name>` and `build-cf-atlas --profile <name>`
+`bootstrap-data --profile <name>` and `build-conda-forge-atlas --profile <name>`
 inject a bundle of env-var defaults that select the right phase mix
 for each operator persona. Explicit env vars and explicit CLI flags
 always win (setdefault semantics). Six phases vary across profiles —
@@ -1193,7 +1193,7 @@ Operators with custom cron invocations pinning env vars manually
 (`PHASE_E_ENABLED=1 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=xyz
 bootstrap-data ...`) continue to work — explicit env wins over profile
 defaults. The no-profile invocation keeps today's silent-skip behavior
-plus an end-of-run advisory (suppressed via `BUILD_CF_ATLAS_QUIET=1`)
+plus an end-of-run advisory (suppressed via `BUILD_CONDA_FORGE_ATLAS_QUIET=1`)
 recommending `--profile maintainer`. The advisory is the v8.0.0
 MAJOR-bump signal; if operators eventually report comfort with the
 documented default, v8.1.0 may flip the no-flag invocation silently
@@ -1202,7 +1202,7 @@ to `--profile maintainer`.
 ### Wrapper false-negative — fixed structurally in v8.22.0
 
 Through v8.16.5 the `bootstrap-data` orchestrator ran the entire
-cf_atlas build as one `cf-atlas-build` subprocess under a single
+conda_forge_atlas build as one `conda-forge-atlas-build` subprocess under a single
 14,400 s wrapper timeout. When the wrapper hit the deadline before the
 underlying Python subprocess returned, the bootstrap printed `✗ cf-
 atlas-build` while the subprocess continued running to clean exit —
@@ -1210,33 +1210,33 @@ operators relying on the wrapper exit code saw a false negative.
 v8.16.6 mitigated the symptom by raising the timeout; v8.22.0 lands
 the structural fix.
 
-**The split.** `bootstrap-data` now invokes the cf_atlas pipeline as
+**The split.** `bootstrap-data` now invokes the conda_forge_atlas pipeline as
 **four independently-reported sub-steps**, each with its own timeout
 + ✓/✗ line:
 
 | Sub-step         | Phases run                                     | Default timeout (env override)         | Failure semantics |
 |------------------|------------------------------------------------|----------------------------------------|-------------------|
-| `cf-atlas-core`  | All EXCEPT F/K/N (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/G/G'/H/J/L/M) | 1,800 s (`BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT`) | HARD — aborts the bootstrap |
-| `cf-atlas-F`     | Phase F only (anaconda.org downloads)          | 7,200 s (`BOOTSTRAP_CF_ATLAS_F_TIMEOUT`)    | SOFT — continue |
-| `cf-atlas-K`     | Phase K only (VCS upstream fanout)             | 7,200 s (`BOOTSTRAP_CF_ATLAS_K_TIMEOUT`)    | SOFT — continue |
-| `cf-atlas-N`     | Phase N only (live GitHub); runs when admin profile is active OR `--gh` is set | 3,600 s (`BOOTSTRAP_CF_ATLAS_N_TIMEOUT`)    | SOFT — continue |
+| `conda-forge-atlas-core`  | All EXCEPT F/K/N (B/B.5/B.6/C/C.5/D/O/P/Q/R/S/E/E.5/G/G'/H/J/L/M) | 1,800 s (`BOOTSTRAP_CONDA_FORGE_ATLAS_CORE_TIMEOUT`) | HARD — aborts the bootstrap |
+| `conda-forge-atlas-F`     | Phase F only (anaconda.org downloads)          | 7,200 s (`BOOTSTRAP_CONDA_FORGE_ATLAS_F_TIMEOUT`)    | SOFT — continue |
+| `conda-forge-atlas-K`     | Phase K only (VCS upstream fanout)             | 7,200 s (`BOOTSTRAP_CONDA_FORGE_ATLAS_K_TIMEOUT`)    | SOFT — continue |
+| `conda-forge-atlas-N`     | Phase N only (live GitHub); runs when admin profile is active OR `--gh` is set | 3,600 s (`BOOTSTRAP_CONDA_FORGE_ATLAS_N_TIMEOUT`)    | SOFT — continue |
 
 The bootstrap summary aggregates the four sub-step outcomes into a
-single `cf-atlas-build` line — `✓` when all four succeeded, `⚠` when
+single `conda-forge-atlas-build` line — `✓` when all four succeeded, `⚠` when
 core succeeded but at least one of F/K/N returned non-zero, `✗` when
 core failed. The aggregate `⚠` is NOT counted toward the bootstrap
 exit code (operators told the bootstrap to continue past soft
 failures; the sub-step `✗` already surfaces what went wrong).
 
 **Routing.** Each sub-step shells out to
-`pixi run -e cfe build-cf-atlas -- --only PHASE_LIST` (or
+`pixi run -e cfe build-conda-forge-atlas -- --only PHASE_LIST` (or
 `--skip F,K,N` for core). The `--skip` / `--only` flags landed on
 `conda_forge_atlas.py build` in v8.22.0 specifically to make the
 split atomic — they're mutually exclusive and case-insensitive.
 
-**Legacy escape hatch.** Setting `BOOTSTRAP_CF_ATLAS_TIMEOUT`
+**Legacy escape hatch.** Setting `BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT`
 explicitly RESTORES the v8.16.6 single-subprocess invocation. Useful
 when an operator wants pre-v8.22.0 behavior (one timeout, one ✓/✗
 line) or when the split surfaces an unexpected interaction. Operators
-who never set `BOOTSTRAP_CF_ATLAS_TIMEOUT` get the new behavior by
+who never set `BOOTSTRAP_CONDA_FORGE_ATLAS_TIMEOUT` get the new behavior by
 default.

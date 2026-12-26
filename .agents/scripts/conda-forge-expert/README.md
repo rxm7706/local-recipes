@@ -25,7 +25,7 @@ shell. They are thin subprocess wrappers — no logic lives here.
 │   └── conda-forge-expert        ← a link to ../../.agents/skills/conda-forge-expert
 └── data/
     └── conda-forge-expert/       ← all mutable runtime state (not in git; not a skill, so it did not move)
-        ├── cf_atlas.db
+        ├── conda_forge_atlas.db
         ├── vdb/
         ├── cve/
         └── ...
