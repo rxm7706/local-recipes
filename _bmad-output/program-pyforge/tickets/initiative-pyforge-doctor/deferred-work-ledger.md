@@ -4318,7 +4318,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-12-18 — obsolete: the flag inventory moved to the ticket tree's join (doctor Story 83.15, `scripts/flag_inventory.py:115`, `JOIN_NAMES`), and `_resolve_surface_paths` keeps no planning root of the earlier store among its candidates (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:300`); the guard's baseline holds no `capability_effect.py` row (`src/shared/packages/pyforge-doctor/tests/meta/retired_planning_path_baseline.json:4`; read 2026-12-18)
+  resolution: 2026-12-18 — obsolete: the flag inventory moved to the ticket tree's join (doctor Story 83.15, `scripts/flag_inventory.py:115`, `JOIN_NAMES`), and `_resolve_surface_paths` keeps no planning root of the earlier store among its candidates (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:300`); the guard's baseline of that day, `retired_planning_path_baseline.json`, holds no `capability_effect.py` row (read 2026-12-18)
 
 ### DW-doctor-83-3-5: The store adapter reads two shapes differently from `tickets.py`: a list item indented by one space and an indented table row are taken as the detail of the line above, where `tickets.py` declares each a requirement line (it skips only a line indented by two spaces or a tab, and trims a table row before it reads it). No requirement line of the converted tree has either shape (1,630 lines read equal before and after), so no finding differs today.
 
