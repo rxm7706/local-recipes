@@ -3,7 +3,7 @@ fr-derivation-from: "2026-09-17"
 title: Mason (pyforge-mason)
 status: final
 created: 2026-07-25
-updated: "2026-12-25"   # AMENDED 2026-12-25 (MASON-CAP-38 minted; FR-65 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-18"   # RE-STAMPED 2026-12-18 (chain-currency cascade (spec -> PRD) after mason Story 52.1: the Spec stage reads 2026-12-18; the 64 MASON-REQ lines, which were this PRD's FR headings, and the 37 MASON-CAP lines were each rewritten as one EARS clause and the capabilities' former text moved to capabilities-pyforge-mason.md; every FR read against the clause that now states it; no FR added, renumbered, amended or removed; see § Currency reconciliation — 2026-12-18). Prior "2026-12-17"   # RE-STAMPED 2026-12-17 (the chain-currency sweep on the BMAD v7 tree: the Spec's one contract move since 2026-11-26, the swap of .claude/skills/ for .agents/skills/ in six capabilities, read against this PRD; two cites restated; no FR added, renumbered, amended or removed; see § Currency reconciliation — 2026-12-17). Prior 2026-11-26: AMENDED 2026-11-26 (mason Story 46.2: mason doctor removed on the operator's ruling of that day, self-check the one name; no FR moves). Earlier the same day: AMENDED 2026-11-26 (mason Story 46.1: the self-diagnosis is mason self-check, mason doctor its alias for one release; FR-34 renamed in place; no FR added, renumbered or removed). Prior "2026-11-26"   # RE-STAMPED 2026-11-26 (chain-currency spec->prd after CAP-37 was amended for mason Story 45.1: the build-engine entry points are mason-engine-*; FR-59 amended in place by a dated note, no FR added, renumbered or removed). Prior: RE-STAMPED 2026-11-25 (chain-currency spec->prd after CAP-2 and CAP-5 were amended for mason Story 42.1 (a failed wrapped tool exits 1); no requirement names the wrapped-tool exit, so no FR moves). Prior "2026-11-11"  # REVIEWED 2026-11-11 (mason Story 37.2, the cutover readiness review in feed order): spec -> PRD and brief -> PRD edges; FR-58 to FR-64 traced against their capabilities as Story 37.1 words them (FR-58 to FR-62 amended where the capability says more, FR-63 and FR-64 read true); FR-48 names the six global knobs and the two environment-only factory-island variables and cites CAP-36; FR-35 names the sixth flag; NFR-11 and D-6 read 3.14 (decision D6); frCount restated to 64; the Presenton satellite carries a dated retirement note. See § Currency reconciliation — 2026-11-11 (Story 37.2). Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover readiness mint, operator rulings 2026-11-10): FR-58 to FR-64 registered, each traced from its capability (CAP-36, CAP-37, CAP-5, CAP-7, CAP-7, CAP-27, CAP-28); see § Currency reconciliation — 2026-11-10. Prior "2026-11-05": RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): chain-currency cascade (spec -> PRD, and research -> brief -> PRD) for the spec memlog's 2026-11-01 entries (CAP-29 and CAP-35 re-derived, no CAP added or dropped; Open Question 14 added; fix Stories 4.5 and 19.6 done, 25.17 and 25.18 at backlog) and _bmad-output/program-pyforge/tickets/initiative-pyforge-mason/research/egm-audit-2026-11-01.md (30 findings, 23 accepted); FR-51 and FR-57 amended in place, no FR registered or renumbered. See § Currency reconciliation — 2026-11-01. Prior "2026-10-31"   # RE-STAMPED 2026-10-31: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-31 entry (the CFE v8.102.2 Rule-2 retro of the nebari-infrastructure-core 0.14.0 -> 0.17.0 recipe refresh; recipe-factory work, no mason story, no CAP added or moved); no FR registered. See § Currency reconciliation — 2026-10-31. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 33.1): chain-currency cascade (spec -> PRD) after the Spec's capability text was restored from the pre-fold source (no CAP added or moved); no FR, NFR or arrow changes; the NFR lines (no arrows) are Story 33.2's. See § Currency reconciliation — 2026-10-26 (Story 33.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 32.1): three section 4.7 FR arrows the 2026-09-17 fold mapped to CAP-7 by section are re-pointed at the capabilities that realize them (FR-48 to CAP-5, CAP-1; FR-49 to CAP-5, CAP-2; FR-50 to CAP-3); no FR text, number or NFR moves. See § Currency reconciliation — 2026-10-25 (Story 32.1). Prior "2026-10-22"   # RE-STAMPED 2026-10-22: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-13..22 entries (Stories 30.1 and 31.1 surface reconciles; Story 26.2 minted under CAP-34, a fix with no new CAP); no FR registered. See § Currency reconciliation — 2026-10-22. Prior "2026-10-12"   # RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-10..12 entries (Track B and CFE-retro surface reconciles; Story 29.1 minted under CAP-18 and CAP-23, a fix with no new CAP); no FR registered. See § Currency reconciliation — 2026-10-12. Prior "2026-10-09"   # RE-STAMPED 2026-10-09: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-09 entries (Story 25.3 minted under CAP-35 / FR-57, CAP-20 and CAP-23, then given a repair mode; Story 25.2 gains Wave 0; no new CAP); no FR registered. See § Currency reconciliation — 2026-10-09 (later). Prior "2026-10-09"   # RE-STAMPED 2026-10-09: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-08..09 entries (Stories 19.2-19.4, 21.1, 21.3-21.5 and 22.2 landed; the operator's two Story 22.1 splits and Stories 22.3 and 22.4, fixes under CAP-32 / FR-54); no FR registered. See § Currency reconciliation — 2026-10-09. Prior 2026-10-05   # RE-STAMPED 2026-10-05: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-03..05 entries (Epic 27 fix stories, Story 27.1 landing, Story 83.24 guard, Story 19.1 station skill); no FR registered. See § Currency reconciliation — 2026-10-05. Prior 2026-10-02   # RE-STAMPED 2026-10-02: chain-currency cascade (spec -> PRD) for Story 26.1 (Epic 26), a fix under CAP-34 / FR-56; no FR registered. See § Currency reconciliation — 2026-10-02. Prior 2026-09-29 (evening)   # RE-STAMPED 2026-09-29 (evening): chain-currency cascade (spec -> PRD) for CAP-35 (Epic 25); FR-57 registered. See § Currency reconciliation — 2026-09-29 (evening). Prior 2026-09-29 (later)   # RE-STAMPED 2026-09-29 (later): chain-currency cascade (spec -> PRD) for CAP-34 (Epic 24); FR-56 registered. See § Currency reconciliation — 2026-09-29 (later). Prior 2026-09-29   # RE-STAMPED 2026-09-29: chain-currency cascade (spec -> PRD) for CAP-33 (Epic 23); FR-55 registered. See § Currency reconciliation — 2026-09-29. Prior 2026-09-28 (night, later)   # RE-STAMPED 2026-09-28 (night, later): chain-currency cascade (spec -> PRD) for CAP-32 (Epic 22); FR-54 registered. See § Currency reconciliation — 2026-09-28 (night, later). Prior 2026-09-28 (night)   # RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD) for CAP-31 (Epic 21); FR-53 registered. See § Currency reconciliation — 2026-09-28 (night). Prior 2026-09-28 (later)   # RE-STAMPED 2026-09-28 (later): chain-currency cascade (spec -> PRD) for CAP-30 (Epic 20); FR-52 registered. See § Currency reconciliation — 2026-09-28 (later). Prior 2026-09-28   # RE-STAMPED 2026-09-28: chain-currency cascade (spec -> PRD) for CAP-29 (Epic 19); FR-51 registered. See § Currency reconciliation — 2026-09-28. Prior 2026-09-27   # RE-STAMPED 2026-09-27: chain-currency cascade for CAP-28 (the recipe CI diffs the remote-tracking ref); § Currency reconciliation — 2026-09-27 appended; no FR delta. Prior 2026-09-20   # RE-STAMPED 2026-09-20: fleet consistency pass (story-spec status ↔ ledger, reconstructed run results, epic roll-ups); § Currency reconciliation — 2026-09-20 (fleet consistency pass) appended. Prior 2026-09-20   # chain-currency cascade 2026-09-20 (engine version ranges become floors by operator ruling; pixi.toml run-dependency caps removed; surface reconcile for the pyforge-foundry-full union solve); no requirement/AD/story delta. Prior 2026-09-17
+updated: "2026-12-25"
 project: pyforge-mason
 currency_review: "Reviewed 2026-11-11 — mason Story 37.2, against spec-pyforge-mason as Story 37.1 re-derived it on 2026-11-11 and the cutover readiness audit of 2026-11-10. Every requirement was read against the capability it cites: FR-58 to FR-62 gained the clauses their capabilities state and they did not (the artifact directory, the empty slug and no cutover-root read on FR-58; the entry points and the never-spawned conda-build on FR-59; positionals and feature-flag keys on FR-60; the live_tree marker and its meta-test on FR-61; the test of record on FR-62); FR-63 and FR-64 read true. FR-48 had five of six knob variables and no factory-island variable; NFR-11 and D-6 still said 3.12. The retired capabilities (CAP-8..CAP-17) and the A-only CAP-18..CAP-26 carry no requirement by rule. Reconciled in § Currency reconciliation — 2026-11-11 (Story 37.2). Prior review 2026-09-14 — chain-currency sweep. spec-pyforge-mason moved to 2026-09-11 (status: shipped added; seven dated verified: CAP lines, two of them PARTIAL with real findings; the realization-gate re-read and its 2026-09-11 resolution) and its memlog to 2026-09-13T23:57 (Story 44.7 foundry-island wiring; PR #1354's AD-14 credential-isolation closure) while this PRD sat at 2026-09-07. Reconciled in § Currency reconciliation — 2026-09-14. ONE REAL DIVERGENCE RECORDED, independently re-verified against live code this pass: FR-14's diff-before-apply consequence and NFR-9's defaults-to-dry-run claim do NOT hold for `mason recipe update` — `--dry-run` is opt-in (`cli.py:711-715`, help text: 'default: writes the field-scoped update for real') and `recipe.py::update()` appends it only when set. Recorded as a divergence, NOT repaired: the repair is a behaviour change and needs its own Dream/Spec. Prior review 2026-08-26 — as-built truth-up against src/shared/packages/pyforge-mason/ after the station completed (fleet ledger 2026-08-21) plus post-completion stories 10.1/11.1/11.2; OQ-4/OQ-6/OQ-8 stamped RESOLVED in place; divergences named in § Currency reconciliation. Prior review 2026-08-04 (structural timestamp bump, no drift)."
 dream: docs/dreams/pyforge-mason.md
@@ -185,7 +185,7 @@ Mason resolves the CFE root through an ordered chain, first match wins.
 
 #### FR-3: Interpreter selection ← MASON-CAP-1
 
-Mason selects the interpreter used to run CFE scripts.
+Mason selects the interpreter that runs CFE scripts.
 
 **Consequences (testable):**
 - Order: `--cfe-python <path>` → `MASON_CFE_PYTHON` → `sys.executable`.
@@ -318,7 +318,7 @@ A user updates an existing recipe to a newer upstream version.
 
 **Consequences (testable):**
 - `--dry-run` shows the computed plan **instead of** writing; without it, the field-scoped
-  update is written directly. *(Amended 2026-09-14 by operator ruling — see the note below.)*
+  update is written directly.
 - `--dry-run` supported on every source type.
 
 > **RESOLVED 2026-09-14 — FR-14 amended to describe what shipped** (operator ruling: amend the
@@ -601,9 +601,6 @@ A user diagnoses their own installation. Realizes UJ-3.
 - `--cfe-root`, `--cfe-python`, `--cfe-timeout`, `--format`, `--verbose`, `--quiet` accepted on every command.
 - No global flag is required for any command to run.
 
-*(Amended 2026-11-11, Story 37.2: `--cfe-timeout`, the sixth of FR-48's knobs, joins the list; the parser has
-accepted it on every command since Story 1.10 (2026-08-10), and `contract.md` names all six. The arrow stays `← MASON-CAP-5`.)*
-
 ---
 
 ### 4.6 Distribution
@@ -647,7 +644,7 @@ instances and are adopted wholesale rather than reconsidered.
 - Engine version ranges in `pixi.toml` are mirrored by in-code constants, and a meta-test enforces
   the two stay in sync.
 
-**Rationale:** ported from `pyforge-warden`'s `tests/meta/test_engine_version_range_sync.py`.
+**Rationale:** the same rule as `pyforge-warden`'s `tests/meta/test_engine_version_range_sync.py`.
 
 #### FR-41: Lean dependency set ← MASON-CAP-6
 
@@ -765,10 +762,6 @@ Every runtime knob is reachable without a configuration file.
 - A test asserts every knob has both forms and that no code path reads a Mason-specific key from a
   file; `tests/meta/test_public_contract.py` holds every variable Mason reads or sets to the list in `contract.md`
   (FR-60).
-
-*(Amended 2026-11-11, Story 37.2: the knob list named three of the six variables and none of the factory-island
-variables steward Story 44.7 wired on 2026-09-13; it now follows the Spec's "No configuration file in v1" Constraint
-and MASON-CAP-36, and the arrow adds `MASON-CAP-36`.)*
 
 #### FR-49: Logging and child-output handling ← MASON-CAP-5, MASON-CAP-2
 
@@ -899,18 +892,13 @@ A user can rehearse a PyPI publish before performing the one-way one.
 - **NFR-8 (Idempotence).** Re-running a completed ship does not duplicate an upload.
 - **NFR-9 (Safety by default).** Every mutating operation is **either** dry-run by default
   **or** requires an explicit confirmation flag; none writes silently without the caller having
-  asked for a write. *(**Amended 2026-09-14 by operator ruling**, together with FR-14 — the two
-  were always one decision. The prior wording, "every mutating operation defaults to dry-run",
-  was never true of `mason recipe update`, which writes by default with `--dry-run` as an opt-in
-  preview. `mason recipe submit` requires an explicit `--yes` and `mason package ship` does
-  default to dry-run, so the *safety* property holds across all three — it is the uniform
-  mechanism that did not. Stating the real invariant is what makes NFR-9 testable; the old
-  wording would have failed against shipped code the moment anyone checked.)*
+  asked for a write. *(`mason recipe update` writes by default with `--dry-run` as an opt-in
+  preview, `mason recipe submit` requires an explicit `--yes`, and `mason package ship`
+  defaults to dry-run: the safety property holds across all three, by different mechanisms.)*
 - **NFR-10 (Lean deps).** A new runtime dependency requires justification against the workspace's
   lean-dependency doctrine.
-- **NFR-11 (Python floor).** `requires-python >= 3.14` (D-6). *(Amended 2026-11-11, Story 37.2: was `>= 3.12`,
-  matching `pyforge-warden`; decision D6 of the cutover readiness plan sets 3.14, which the package has declared
-  since 2026-09-07, § Platform floor — reconciled 2026-09-07.)*
+- **NFR-11 (Python floor).** `requires-python >= 3.14` (D-6; decision D6 of the cutover readiness plan;
+  § Platform floor — reconciled 2026-09-07).
 - **NFR-12 (Platform parity).** Mason's own logic works on linux-64, osx-arm64, win-64. Platform
   limits belong to the engines, not to Mason, and are reported as such.
 - **NFR-13 (Test coverage of the seam).** Every adapter code path has a test using a fake CFE root.
@@ -973,12 +961,12 @@ the reason to exist.
    that every conda-forge effort *edits the skill*. A fork is continuously invalidated by the loop
    that governs the domain. Every retro would widen the gap.
 2. **The precedent is in this repository and it failed.** `pyforge-atlas` chose B: 80 files /
-   14,461 src LOC + 110 files / 14,682 test LOC, 32 stories, PRs #58–#105 all merged. **The legacy
+   14,461 src LOC + 110 files / 14,682 test LOC, 32 stories, PRs #58–#105 all merged. **The CFE script
    `conda_forge_atlas.py` (8,902 LOC) is still the live runtime.** Every `build-conda-forge-atlas` /
    `atlas-phase` / `query-conda-forge-atlas` task and every atlas MCP tool still shells out to the old path.
    Nothing routes to `pyforge.atlas`. ~29,000 lines did not displace the original.
-   *(The contrast confirms the rule: `pyforge-warden` also built — from nothing, with no legacy
-   counterpart — and shipped 31/31, merged. Warden built because there was nothing to wrap.)*
+   *(The contrast confirms the rule: `pyforge-warden` also built — from nothing, with no
+   counterpart to wrap — and shipped 31/31, merged. Warden built because there was nothing to wrap.)*
 3. **It forks the moat.** The 106 gotchas and 10 constraints are the actual differentiator. Copying
    them converts an appreciating asset into a depreciating one.
 
@@ -1030,10 +1018,6 @@ a security improvement that matters most in a CI setup Mason does not yet have.
 environment ever built or ran this package on 3.12, and a wider floor asserts a compatibility nothing verifies
 (§ Platform floor — reconciled 2026-09-07). Decision D6 of the cutover readiness plan (2026-11-10) sets 3.14 for every
 station package.
-
-*(Amended 2026-11-11, Story 37.2. The 2026-07-25 decision read: `requires-python >= 3.12`, matching `pyforge-warden`,
-because Mason shells out, so its floor is genuinely free, and 3.12 maximised co-installability with the sibling most
-likely to share an environment. Marshal Story 32.2 raised the declared floor to 3.14 on 2026-09-07.)*
 
 ### D-7 — Interpreter selection is explicit
 
@@ -1788,7 +1772,7 @@ PR. The rebuild guard's contract is unchanged; a false positive is removed. (2) 
 the Lane-1 seeder, Story 42.5 claims in tests, chart digest pins, the boot guard admitting
 `pyforge.core.errors` (Mason Story 14.3's taxonomy, already this PRD's CAP-5), the loop-home
 `Path.home()` fallback removed. Every one makes an existing gate true again; no capability
-and no FR moved. **Verdict:** PRD unchanged in substance; `updated:` re-stamped so the chain
+and no FR moved. **Verdict:** PRD unchanged in substance; `updated:` moved so the chain
 reads current. Full record:
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/retros/retro-pyforge-steward-2026-09-04.md`.
 
@@ -1876,17 +1860,6 @@ One-chain mason fold. `fr-derivation-from: 2026-09-17`. Kernel FR-1..FR-50 cite 
 
 *Chain-currency sweep: `spec-pyforge-mason`'s `.memlog.md` moved 2026-09-20 (engine version ranges become floors by operator ruling; pixi.toml run-dependency caps removed; surface reconcile for the pyforge-foundry-full union solve) while this document sat at 2026-09-17. Bookkeeping on an already-decomposed surface — no FR added or changed. `updated:` bumped to record that the check ran.*
 
-## Currency reconciliation — 2026-09-20 (fleet consistency pass)
-
-*Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
-grace period or not, so the whole chain reads current for the foundry cutover. Trigger: the
-station Spec's `.memlog.md` gained a 2026-09-20 event — the fleet consistency pass reconciled every
-tracked story spec's frontmatter against the sprint ledger, matched each "Ledger status" line,
-reconstructed missing Auto Run Results from `main`'s landing commits, fixed invalid frontmatter,
-and rolled the epic keys up (`spec→prd` cascade). Bookkeeping only:
-no requirement, decision, story or AD changes in this PRD. `updated:` bumped to record that the
-check ran.*
-
 ## Currency reconciliation — 2026-09-27
 
 *Trigger: the chain-currency sweep's `spec→prd` edge — `spec-pyforge-mason`'s `.memlog.md` moved 2026-09-27 for
@@ -1930,10 +1903,6 @@ campaign skills, and `conda-forge-expert`, still the recipe skill.
   `POST /stations/mason/mcp`.
 - The effort closes with a Rule-2 retro and a CFE `CHANGELOG.md` semver entry (FR-47's rule, applied to this effort).
 - The skills are `A-only` until `pyforge.cutover_root` flips to `foundry`; B rebuilds them under `skills/stations/`.
-
-*(Amended 2026-11-01, EGM fleet audit, marshal Story 113.7: MASON-CAP-29 re-derived — the skill tier counts six skills
-(MAS-M-D6, MAS-M-C1), and the SKF-block, pointer and gotcha consequences follow the meta-tests mason Story 19.6 widened
-(MAS-M-Z4, MAS-M-D5). No FR renumbered; the arrow stays `← MASON-CAP-29`.)*
 
 **ONE FR space now FR-1..FR-51** (FR-52 = next free id).
 
@@ -2101,7 +2070,7 @@ FR-47's rule (every conda-forge effort closes with a Rule-2 retro) applies.
 
 #### FR-56: The CFE host-gate tests give the same verdict in any developer shell ← MASON-CAP-34
 
-A host-gate test's verdict no longer depends on which mirror or tool env vars the developer's shell exports.
+A host-gate test's verdict does not depend on which mirror or tool env vars the developer's shell exports.
 
 **Consequences (testable):**
 - Every CFE test module that exercises the host gate starts from no ambient `*_BASE_URL` and none of
@@ -2152,12 +2121,6 @@ The feedstock refresh campaign runs as Mason stories, one per track, each agains
 - No feedstock or staged-recipes PR is opened without an explicit ask. Each story lands a `retro(cfe):` commit with a CFE
   `CHANGELOG.md` semver entry.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/feedstock-refresh.md` has been a companion of `spec-pyforge-mason` since 2026-10-10 (doctor Story 37.1).
-
-*(Amended 2026-11-01, EGM fleet audit, marshal Story 113.7: MASON-CAP-35 re-derived — the scope query and its compared count,
-the pinned published version and the ruled outcome set with G95 as a local end state (MAS-M-Z1, MAS-M-D3, MAS-M-Z2,
-MAS-M-D2, MAS-D-C2), G96 (MAS-M-Z2), and the companion move in the past tense (MAS-M-C6). CFE diff-apply regeneration
-and platform expansion leave MASON-CAP-35 by operator ruling 2026-11-01; this FR never named them. No FR renumbered; the
-arrow stays `← MASON-CAP-35`.)*
 
 **ONE FR space now FR-1..FR-57** (FR-58 = next free id).
 
@@ -2410,10 +2373,6 @@ reviews every arrow against its capability as Story 37.1 finally words it, and r
   resolves `<cfe-root>/recipes/<name>` only.
 - `pytest tests/unit/test_factory_island.py` exits 0 in the `pyforge-mason` environment.
 
-*(Amended 2026-11-11, Story 37.2: traced against MASON-CAP-36 as Story 37.1 words it, native-only; the artifact directory,
-the empty slug, the message's exact names, the environment-only variables, the unread cutover root and the test of
-record are MASON-CAP-36 clauses this requirement did not state. The arrow stays `← MASON-CAP-36`.)*
-
 #### FR-59: Mason's three sockets hold their contracts ← MASON-CAP-37
 
 Mason's three sockets hold their contracts.
@@ -2431,11 +2390,6 @@ Mason's three sockets hold their contracts.
 - `pytest tests/unit/test_build_hooks.py tests/unit/test_airgap_contract.py tests/unit/test_boot_reconcile.py` exits 0
   in the `pyforge-mason` environment.
 
-*(Amended 2026-11-11, Story 37.2: traced against MASON-CAP-37's intent and success; the entry points, the never-spawned
-`conda-build`, the portal's owner and the test of record are MASON-CAP-37 clauses this requirement did not state. The arrow
-stays `← MASON-CAP-37`.)* *(Amended 2026-11-26, Story 45.1: MASON-CAP-37 names the entry points `mason-engine-*`; the engine
-names the hook selects by do not change.)*
-
 #### FR-60: Mason's public contract is written down and held to the code ← MASON-CAP-5
 
 Mason's public contract is recorded beside the Spec, in `contract.md`.
@@ -2451,10 +2405,6 @@ Mason's public contract is recorded beside the Spec, in `contract.md`.
 - The check is `tests/meta/test_public_contract.py`, which exits 0 in the `pyforge-mason` environment and exits 1 when
   either side has a judged item the other lacks.
 
-*(Amended 2026-11-11, Story 37.2: traced against CAP-5's success as Story 37.1 words it; positionals, the feature-flag
-family, the envelope's keys, the factory-island layout and the test of record are CAP-5 clauses this requirement did
-not state. The arrow stays `← MASON-CAP-5`.)*
-
 #### FR-61: Mason's suite runs as a package half and a live-tree half ← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175
 
 The Mason suite runs as a package half that reads nothing outside the package and a live-tree half that holds every
@@ -2469,10 +2419,6 @@ module reading the repository.
   `-m "not slow and not live_tree"`, and the two halves together collect what the `not slow` suite collects.
 - `tests/meta/test_live_tree_split.py` exits 1 on an unmarked module that derives the repository root.
 
-*(Amended 2026-11-11, Story 37.2: traced against MASON-CAP-7's suite clauses and the relay of
-spec-pyforge-steward:STEWRD-CAP-175; the marker, the half's selection, the `not slow` baseline and the meta-test are clauses
-this requirement did not name. The arrow stays `← MASON-CAP-7, spec-pyforge-steward:STEWRD-CAP-175`.)*
-
 #### FR-62: Mason's adapters pass only what the wrapped scripts declare ← MASON-CAP-7
 
 Every script the adapter table names exists at the resolved CFE root, and every option a Mason adapter can pass to a
@@ -2484,9 +2430,6 @@ wrapped Python script is declared by that script.
 - The check is `tests/meta/test_cfe_adapter_argv_live.py`, in the live-tree half (FR-61): it exits 1 on a script the
   adapter's table names that the real CFE root lacks, or on an option an adapter can pass that the wrapped script's
   own argument parser does not declare.
-
-*(Amended 2026-11-11, Story 37.2: traced against MASON-CAP-7's adapter clause; the test of record and its half are the one
-clause this requirement did not name. The arrow stays `← MASON-CAP-7`.)*
 
 #### FR-63: Every Containerfile follows the one pixi base-layer convention ← MASON-CAP-27
 
@@ -2558,7 +2501,7 @@ amended FR keeps its 2026-11-10 words and carries a dated note naming the clause
 The retired capabilities MASON-CAP-8..MASON-CAP-17 (the Presenton set, never built, and the closed conda-forge-expert rebuild
 campaign) and the A-only MASON-CAP-18..MASON-CAP-26 carry no requirement, because a retired capability is never rebuilt and an
 A-only capability's FR is written when it is rebuilt (MASON-CAP-19 and MASON-CAP-21..MASON-CAP-26 by mason Story 39.2, after the flip).
-FR-53 and FR-57 stand as the record of MASON-CAP-31 and MASON-CAP-35, the two closed one-time campaigns retired on 2026-11-10.
+FR-53 and FR-57 stand as the record of MASON-CAP-31 and MASON-CAP-35, the two closed one-time campaigns, both retired.
 Every other capability is cited: CAP-1..CAP-7 by FR-1..FR-50 and FR-60..FR-62, MASON-CAP-27..MASON-CAP-35 by FR-63, FR-64 and
 FR-51..FR-57, MASON-CAP-36 by FR-58 and FR-48, MASON-CAP-37 by FR-59.
 
@@ -2591,7 +2534,7 @@ the Presenton satellite's dated note; § 0's FR range; `updated:`, `currency_rev
 
 ## Currency reconciliation — 2026-11-26 (the old name removed)
 
-*Mason Story 46.2, on the operator's ruling of 2026-11-26.* `mason doctor` is no longer an alias: `mason self-check` is the one name, and `doctor` is an invalid choice (exit 2). The section above records Story 46.1's one-release alias as it was decided that morning. **Content changed:** this section and `updated:`; no FR added, renumbered or removed.
+*Mason Story 46.2, on the operator's ruling of 2026-11-26.* `mason doctor` is not an alias: `mason self-check` is the one name, and `doctor` is an invalid choice (exit 2). The section above records Story 46.1's one-release alias as it was decided that morning. **Content changed:** this section and `updated:`; no FR added, renumbered or removed.
 
 ## Currency reconciliation — 2026-12-17 (the chain-currency sweep on the BMAD v7 tree)
 
