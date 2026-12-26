@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: mason
-source_fingerprint: 680d7ad8c3806071
-story_count: 156
+source_fingerprint: 004ff2d0349e0c97
+story_count: 154
 test_file_count: 49
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-mason`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 156
-- **Epics parsed:** 53
+- **Stories parsed:** 154
+- **Epics parsed:** 51
 - **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `680d7ad8c3806071`
+- **Source fingerprint:** `004ff2d0349e0c97`
 
 ## Risk Assessment
 
@@ -69,8 +69,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 32: The mason PRD's FR arrows name the capabilities the Spec carries
 - Epic 33: The mason Spec's capability text is whole again, and its NFRs get an owner (spec-one-chain-per-station CHNSTN-CAP-5 amended, CAP-3)
 - Epic 34: The atlas's dependency graph and bot health read the conda-forge bot's split repos (fix under spec-pyforge-mason MASON-CAP-24)
-- Epic 35: The archived mason Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
-- Epic 36: The absorbed mason Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 38: Mason's oracle travels: a written public contract and a suite split by what it reads (spec-pyforge-mason MASON-CAP-5, MASON-CAP-7; relay of spec-pyforge-steward:STEWRD-CAP-175)
 - Epic 39: Mason's cutover seam: the native factory-island build is a capability, and conda-forge-expert waits for its own Spec (spec-pyforge-mason MASON-CAP-36)
 - Epic 40: The conda-forge-expert scripts read the pixi configuration pixi reads (spec-pyforge-mason MASON-CAP-1)
@@ -112,7 +110,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-mason/tests/meta/test_mason_skills.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_namespace_is_implicit.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_no_config_file.py` | meta | 38.2 |
-| `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` | meta | 38.2 |
+| `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` | meta | 38.2, 53.1 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` | meta | 38.2, 46.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py` | meta | 38.2 |
 | `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` | meta | 38.1 |
@@ -276,8 +274,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 33.1 | The mason Spec's fold-cut capability text is restored | none observed |
 | 33.2 | 33.2: Every mason NFR names the capabilities it bounds | none observed |
 | 34.1 | The atlas reads the conda-forge bot's split graph repos | none observed |
-| 35.1 | Mason's twelve archived Dreams leave the live tree | none observed |
-| 36.1 | Mason's absorbed Spec folders move to the archive home | none observed |
 | 37.1 | The mason Spec defines each capability once and marks it as it stands | none observed |
 | 37.2 | The mason brief, PRD and spine are reviewed against the Spec they derive from | none observed |
 | 37.3 | Mason's package states what it does: update's help, the Python floor and the ... | `src/shared/packages/pyforge-mason/tests/unit/test_recipe_update_help.py` |
@@ -304,7 +300,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 51.1 | The full CFE net runs under xdist, and a skip it does not expect fails it | none observed |
 | 52.1 | mason's requirement lines pass spec lint, each changed through bmad-agent-po | none observed |
 | 52.2 | mason's plans and entries pass the ticket trace | none observed |
-| 53.1 | the skill's body is short, and no rule is lost | none observed |
+| 53.1 | the skill's body is short, and no rule is lost | `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py` |
 
 ## Quality Gates
 

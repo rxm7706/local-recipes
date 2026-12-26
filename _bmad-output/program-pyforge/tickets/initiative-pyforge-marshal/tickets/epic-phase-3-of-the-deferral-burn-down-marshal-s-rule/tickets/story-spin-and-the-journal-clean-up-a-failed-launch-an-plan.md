@@ -1,5 +1,5 @@
 ---
-title: "86.3: Spin and the journal clean up a failed launch and record what they ran"
+title: "86.3: The loop and the journal clean up a failed launch and record what they ran"
 type: bugfix
 ticket: 3
 created: '2026-10-03'

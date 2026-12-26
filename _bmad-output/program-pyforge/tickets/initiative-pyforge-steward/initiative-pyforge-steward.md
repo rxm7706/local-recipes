@@ -186,7 +186,7 @@ fold-exemption:
 - STEWRD-CAP-51: Bulk data acquisition shall use artifacts a mirror can serve verbatim, such as `current_repodata.json` over the sharded protocol.
 - STEWRD-CAP-52: The Charter's Lexicon and the station roster shall map once to the paper's six shared abstractions, plus Organizational Memory.
 - STEWRD-CAP-53: Steward shall publish the repo's own context as Frame-shaped artifacts with named accountable owners: one Company Frame and eight station Frames that inherit it.
-- STEWRD-CAP-54: A bmad-loop run or `marshal factory spin` shall declare its Guards by stage, its Gates as threshold rules and its Track contents and retention.
+- STEWRD-CAP-54: A bmad-loop run or `marshal factory loop` shall declare its Guards by stage, its Gates as threshold rules and its Track contents and retention.
 - STEWRD-CAP-55: Steward shall expose detectors, Warden axes and review lenses as reusable Guards, each with a category declared from the paper's seven.
 - STEWRD-CAP-56: A Mason `conda-forge-expert` lane shall build local recipes for `nebari-infrastructure-core` and, if the registry is adopted, the `frames` client.
 - STEWRD-CAP-57: The board bridge shall carry status, assignee and identity link between a GitHub Projects V2 item and its linked Jira issue in each direction.

@@ -593,7 +593,7 @@ A session that claims done (or leaves a commitable dirty worktree) but cannot in
 
 ## MARSHL-CAP-144
 
-Reuse `cli/dispatch.py`'s `station_in_flight_conflict` check (a narrowed call, never a re-derived guard) so a second `factory spin <slug>` refuses before launching anything while a prior spin run for that slug is still live, naming the live run's id/pid. Success: A fixture reproduces the exact 2026-09-10 race (two spin calls six seconds apart) and asserts the second refuses. (Story 34.1.)
+Reuse `cli/dispatch.py`'s `station_in_flight_conflict` check (a narrowed call, never a re-derived guard) so a second `factory loop <slug>` refuses before launching anything while a prior spin run for that slug is still live, naming the live run's id/pid. Success: A fixture reproduces the exact 2026-09-10 race (two launches six seconds apart) and asserts the second refuses. (Story 34.1.)
 
 ## MARSHL-CAP-145
 

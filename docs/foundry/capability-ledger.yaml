@@ -3098,7 +3098,7 @@ capabilities:
   - id: MARSHL-CAP-144
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses a second launch on a live slug'
+    heading: '`factory loop` refuses a second launch on a live slug'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: rebuild
     state: planned
@@ -4259,7 +4259,7 @@ capabilities:
   - id: MARSHL-CAP-309
     spec: pyforge-marshal
     station: pyforge-marshal
-    heading: '`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
+    heading: '`factory loop` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md
     mode: B-only
     note: built 2026-12-12 by Story 139.7 (done on the execution branch), so modes.md rule 10 replaces rule 7 in the landing change; `marshal adapters smoke` stays unparked, a deferral in the plan of Story 139.7

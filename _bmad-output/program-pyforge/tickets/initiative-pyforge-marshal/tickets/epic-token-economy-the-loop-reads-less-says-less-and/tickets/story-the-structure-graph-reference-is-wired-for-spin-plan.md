@@ -1,5 +1,5 @@
 ---
-title: 'The structure-graph reference is wired for spin, unblocking the already-built loop-home index'
+title: 'The structure-graph reference is wired for the loop, unblocking the already-built loop-home index'
 type: feature
 ticket: 33
 created: '2026-09-10'

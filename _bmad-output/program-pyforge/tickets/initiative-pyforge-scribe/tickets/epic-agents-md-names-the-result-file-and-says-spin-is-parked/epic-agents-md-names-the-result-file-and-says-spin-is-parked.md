@@ -1,6 +1,6 @@
 ---
 type: epic
-title: "`AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)"
+title: "`AGENTS.md` names the result file, and says `marshal factory loop` is parked (SCRIBE-REQ-29)"
 parent: initiative-pyforge-scribe
 covers: [SCRIBE-REQ-29, SCRIBE-CAP-27]
 sources: [docs/dreams/pyforge-scribe.md]
@@ -11,7 +11,7 @@ risk: low
 refined: true
 ---
 
-# `AGENTS.md` names the result file, and says `spin` is parked (SCRIBE-REQ-29)
+# `AGENTS.md` names the result file, and says `marshal factory loop` is parked (SCRIBE-REQ-29)
 
 ## Description
 
@@ -23,7 +23,7 @@ Every harness reads, in the one file that carries the contract, where a Story's 
 
 ## Requirements
 
-- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `spin` as parked ← SCRIBE-CAP-27
+- SCRIBE-REQ-29 (FR-62): `AGENTS.md` shall name a Story's result file beside its plan as the holder of its status, and name `marshal factory loop` as parked ← SCRIBE-CAP-27
 - SCRIBE-CAP-27: `AGENTS.md` shall be the only place the estate's cross-tool contract is written, each harness loading it natively or through a one-line pointer.
 
 ## Done when

@@ -70,7 +70,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-112: A check shall fail the governance documents that reference a renamed skill, a retired script or a moved path
 - MARSHL-CAP-133: Marshal shall perform the manual refresh sequence on each stale home whose root checkout is clean and has no live run
 - MARSHL-CAP-134: Marshal shall re-render `.bmad-loop/policy.toml` through the existing composition path after a home's fast-forward, or when its policy file is missing or stale
-- MARSHL-CAP-144: A second `factory spin <slug>` shall refuse before launching anything while a prior spin run for the station is in flight, by reusing `station_in_flight_conflict`
+- MARSHL-CAP-144: A second `factory loop <slug>` shall refuse before launching anything while a prior loop run for the station is in flight, by reusing `station_in_flight_conflict`
 - MARSHL-CAP-152: Wave selection shall take its ready-set and ledger-order tie-break from the shared dependency-graph helper of Story 28.12, not duplicate them
 - MARSHL-CAP-154: `marshal watch` shall report on one pinned run, one station's current run or the whole fleet, from gathered ground truth
 - MARSHL-CAP-155: `marshal watch` shall never conflate a live `bmad-loop` run's per-story ground truth with a stale `bmad-agent-dev` dispatch record
@@ -86,10 +86,10 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-178: Epic-context and continuity distills shall become incrementally maintained derived artifacts, recomputed only when their planning sources change
 - MARSHL-CAP-179: Story routing shall retrieve the scoped planning context a story binds to, by graph query, instead of loading `tickets.toml` and `prd.md`
 - MARSHL-CAP-187: `factory drain` shall derive dispatch order from each backlog story's `Deps:` line, as a topological sort, when no `--stories` is supplied
-- MARSHL-CAP-189: `policy_surface` resolution shall auto-derive a safe per-station default at `spin` and `dispatch` policy composition
+- MARSHL-CAP-189: `policy_surface` resolution shall auto-derive a safe per-station default at `factory loop` and `factory dispatch` policy composition
 - MARSHL-CAP-190: Marshal shall enforce scope violations per station by a policy-declared mode of `hard`, `warn` or `off`
 - MARSHL-CAP-192: Marshal shall serve every harness from one shared substrate that amortizes understanding once
-- MARSHL-CAP-193: `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, spin and dispatch, gain the harness-agnostic savings
+- MARSHL-CAP-193: `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, `factory loop` and `factory dispatch`, gain the harness-agnostic savings
 - MARSHL-CAP-201: Marshal shall auto-provision, as an absolute symlink back to the main checkout, the gitignored Tier-3 target that a linked worktree lacks
 - MARSHL-CAP-202: `bmad-loop-worktree <slug>` shall create or reuse a worktree on branch `loop/<slug>`, lay its Tier-3 backlink, and print the launch line and the publish line
 - MARSHL-CAP-204: A single verb shall drive a story or epic through bmad-loop, supplying the active project, loop home and policy layers
@@ -139,7 +139,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-REQ-258 (FR-258): Marshal shall hold back a ticket whose `needs:` line names a ticket of another initiative ← MARSHL-CAP-308
 - MARSHL-REQ-158 (FR-136): Marshal shall mark a landed ticket's plan `done` mechanically at landing ← MARSHL-CAP-229
 - MARSHL-REQ-159 (FR-137): A check shall answer whether the tracked ledger is behind git, independently of any run ← MARSHL-CAP-230
-- MARSHL-REQ-259 (FR-259): From the cutover, marshal shall launch no bmad-loop run and `marshal factory spin` refuses by name ← MARSHL-CAP-309
+- MARSHL-REQ-259 (FR-259): From the cutover, marshal shall launch no bmad-loop run and `marshal factory loop` refuses by name ← MARSHL-CAP-309
 - MARSHL-REQ-85 (FR-56): Marshal shall be installable as a conda package and as a wheel ← MARSHL-CAP-8
 - MARSHL-REQ-78 (FR-49): Marshal shall compose the effective run policy from ordered layers with defined precedence ← MARSHL-CAP-7
 - MARSHL-CAP-177: Loop-home provisioning shall build and sync the codegraph index and wire the agent integration, so structure questions resolve from the graph

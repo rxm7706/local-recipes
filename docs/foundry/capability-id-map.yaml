@@ -6592,7 +6592,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-144"
     cited_as: ["spec-pyforge-marshal CAP-144", "spec-pyforge-marshal:CAP-144", "pyforge-marshal:CAP-144", "spec-marshal-launch-environment-integrity CAP-1"]
-    handle: "`factory spin` refuses a second launch on a live slug"
+    handle: "`factory loop` refuses a second launch on a live slug"
     marker: "(shipped 2026-09-11)"
     provenance: "spec-marshal-launch-environment-integrity CAP-1"
   - id: "MARSHL-CAP-145"
@@ -8077,7 +8077,7 @@ capabilities:
     initiative: "initiative-pyforge-marshal"
     ledger: "pyforge-marshal:CAP-309"
     cited_as: ["spec-pyforge-marshal CAP-309", "spec-pyforge-marshal:CAP-309", "pyforge-marshal:CAP-309"]
-    handle: "`factory spin` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked"
+    handle: "`factory loop` refuses by name while bmad-loop has no ticket mode, and the loop homes are parked"
     marker: "(ready 2026-12-06)"
     provenance: "Dream entry 2026-12-06 (Marshal runs on the ticket tree); operator ruling (b) of 2026-12-06 (docs/dreams/pyforge-steward.md); works with CAP-1, CAP-8, CAP-144 and CAP-204; Epic 139, Story 139.7"
   - id: "MARSHL-CAP-310"

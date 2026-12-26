@@ -75,7 +75,7 @@ ledger_key = "82-6-a-resumed-run-escalates-against-the-ceilings-it-launched-unde
 [[entry]]
 id = 7
 type = "story"
-title = "Factory spin refuses a second live run and reports a child that dies before it starts"
+title = "`marshal factory loop` refuses a second live run and reports a child that dies before it starts"
 description = "a launch whose child dies before it starts reported as failed"
 verify = "the poll ends at once (today `_poll_for_harness_run_id(self, log_path)` never asks whether the child is alive) and"
 covers = ["MARSHL-REQ-10", "MARSHL-REQ-81", "MARSHL-REQ-9"]

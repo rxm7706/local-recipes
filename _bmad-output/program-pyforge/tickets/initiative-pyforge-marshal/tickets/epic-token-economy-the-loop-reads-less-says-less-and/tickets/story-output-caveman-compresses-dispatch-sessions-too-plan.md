@@ -1,5 +1,5 @@
 ---
-title: 'Output (caveman) compresses dispatch sessions too, not just spin'
+title: 'Output (caveman) compresses dispatch sessions too, not just the loop'
 type: feature
 ticket: 30
 created: '2026-09-10'

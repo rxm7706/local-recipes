@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 4b4b9443725c637f
-story_count: 1051
-test_file_count: 218
+source_fingerprint: 63ac2f28a66ef559
+story_count: 1046
+test_file_count: 215
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1051
-- **Epics parsed:** 210
-- **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 1046
+- **Epics parsed:** 207
+- **Test files inventoried:** 215 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4b4b9443725c637f`
+- **Source fingerprint:** `63ac2f28a66ef559`
 
 ## Risk Assessment
 
@@ -141,10 +141,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 110: The steward PRD's first 31 FRs name the capabilities the Spec carries
 - Epic 111: The steward Spec's capability text is whole again, and the foundry inherits the amended rule (spec-one-chain-per-station CHNSTN-CAP-5 amended, CAP-7)
 - Epic 112: The Platform CI `test` job's budget covers a slow mirror (spec-pyforge-steward STEWRD-CAP-174 / FR-48)
-- Epic 113: Steward's planning artifacts fit the one-chain shape (spec-one-chain-per-station CHNSTN-CAP-11)
-- Epic 115: The archived steward Dreams live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 114: Every pre-rule steward runtime capability sits behind a kill switch (8 flags, one per CAP; the Guild flag rule's retrofit capability, Q6)
-- Epic 116: The absorbed steward Spec folders live in one archive home (spec-one-chain-per-station:CHNSTN-CAP-11)
 - Epic 118: An NKP cluster with the data-science pack runs from one tracked config (spec-pyforge-steward STEWRD-CAP-176..STEWRD-CAP-178 / FR-50..FR-52)
 - Epic 119: A start tool does the work it names (spec-pyforge-unifying-strategy UNIFY-CAP-20 / canopy:FR-51)
 - Epic 120: The cutover contract says what the operator ruled on 2026-11-10 (spec-python-foundry-cutover fnd:CUTOVR-CAP-2..5 fnd:CUTOVR-CAP-8 fnd:CUTOVR-CAP-9 fnd:CUTOVR-CAP-11 fnd:CUTOVR-CAP-14 / spec-foundry-regenerate-not-fold fnr:REGEN-CAP-1..5 / spec-foundry-capability-ledger fcl:CAPBLT-CAP-1..3)
@@ -267,7 +264,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | 164.11 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | 117.48 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | 120.5, 165.7 |
-| `src/shared/packages/pyforge-steward/tests/meta/test_deprecated_build_skills_gone.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | 142.1 |
@@ -277,7 +273,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` | meta | 166.4 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | 93.2, 164.2, 165.11, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | 93.2, 165.11, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_mypy_cache_per_environment.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py` | meta | none observed |
@@ -313,7 +309,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | 124.2 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` | unit | 164.3 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_mcp_config.py` | unit | none observed |
@@ -323,6 +318,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_check.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_set.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_budget_show.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_capability_id_map.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py` | unit | 165.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_pause.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_ci_status.py` | unit | none observed |
@@ -347,7 +343,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_profile_plugins.py` | unit | 146.1 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_static.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_duty_protocol.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_estate.py` | unit | 123.3, 164.2, 166.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_estate.py` | unit | 123.3, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py` | unit | 117.14, 165.2, 166.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_reconcile.py` | unit | 100.13, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` | unit | 161.1, 163.1 |
@@ -442,7 +438,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_advance.py` | unit | 124.2, 133.1, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_fetchers_fail_open.py` | unit | 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` | unit | 164.5, 164.6, 165.3, 165.5, 166.5 |
-| `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` | unit | 164.2, 164.6, 165.3, 165.5 |
+| `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` | unit | 164.6, 165.3, 165.5 |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_config.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_sync_github_only_marker.py` | unit | none observed |
@@ -894,7 +890,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 110.1 | Every steward PRD FR arrow names the Spec capability that realizes it | none observed |
 | 111.1 | The steward Spec's fold-cut capability text is restored, and the foundry inhe... | none observed |
 | 112.1 | The Platform CI `test` job installs only what its runner image lacks, and its... | none observed |
-| 113.1 | Steward's archived Spec folders and its superseded preparatory spec move to t... | none observed |
 | 114.1 | `steward budget`: a declared ceiling and an honest spend signal sits behind a... | none observed |
 | 114.2 | Frame draft re-grounding: the estate claims conformance the way the draft now... | none observed |
 | 114.3 | `workspace clean` removes merged worktrees, archived rather than deleted sits... | none observed |
@@ -904,8 +899,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 114.7 | steward reads `origin/main` and its own branches by their full refs sits behi... | none observed |
 | 114.8 | One client, carrying identity sits behind a kill switch | none observed |
 | 114.9 | 114.9: the retrofit kill switches retire on their cleanup date | none observed |
-| 115.1 | Steward's 36 archived Dreams leave the live tree | none observed |
-| 116.1 | Steward's absorbed Spec folders and the intake drops move to the archive home | none observed |
 | 117.1 | The steward suite runs under pytest-xdist and its serial remainder alone | none observed |
 | 117.2 | A station's coverage floor is judged from its own suite's run, and coverage-g... | none observed |
 | 117.3 | The preflight admits lanes longest-first by the cores they will use | none observed |
@@ -1104,12 +1097,14 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 162.1 | marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2 | none observed |
 | 163.1 | estate verify holds the Guild to 3 GiB | `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py` |
 | 164.1 | the installed BMAD skills come from one module set, and a committed lock reco... | none observed |
-| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | `src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py` |
+| 164.3 | the eight projects become one program tree, by a tracked script and a verifie... | none observed |
+| 164.4 | 164.4: Each station's Specs fold into its initiative, the citations are repai... | `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py` |
 | 164.5 | the bmad-method pin lifts to 7.2.0 with its policy row, the lock and environm... | `src/shared/packages/pyforge-steward/tests/meta/test_bmad_method_pin.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py` |
 | 164.6 | the suite's members follow the v7 set, and its metapackage builds on v7 | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_wired_class_predicates.py` |
 | 164.7 | Skill Forge 12 runs beside v7, and the station briefs still validate | `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py` |
 | 164.8 | the execution branch's procedure is one how-to page, and a check holds planni... | none observed |
 | 164.9 | every skill is a real folder under `.agents/skills/`, and each harness folder... | `src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` |
+| 164.10 | 164.10: The four governance Specs become the ninth initiative | none observed |
 | 164.11 | every filter and surface that named a skill path names the real tree | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` |
 | 164.12 | the conda-forge-expert skill works from the real tree, with one data directory | none observed |
 | 164.13 | nothing writes a real folder into a harness folder | `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py` |
@@ -1138,6 +1133,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 166.3 | the guild initiative's requirement lines pass v7's spec lint | none observed |
 | 166.4 | the guild initiative passes v7's ticket trace | `src/shared/packages/pyforge-steward/tests/meta/test_guild_covers_name_enforcing_work.py` |
 | 166.5 | steward's open deferral rows from the move's Epics are triaged | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py`, `src/shared/packages/pyforge-steward/tests/meta/test_skill_path_filters.py`, `src/shared/packages/pyforge-steward/tests/unit/test_catalog.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover.py`, `src/shared/packages/pyforge-steward/tests/unit/test_cutover_ledger_check.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/test_provision_module.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py`, `src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py`, `src/shared/packages/pyforge-steward/tests/unit/test_sprint_ledger_query.py`, `src/shared/packages/pyforge-steward/tests/unit/test_suite_pipeline_truth.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_apply.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_preflight.py`, `src/shared/packages/pyforge-steward/tests/unit/test_upgrade_prove_landed.py`, `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py` |
+| 167.1 | a capability minted after the fold gets its id-map row | none observed |
 | 168.1 | one MCP manifest renders every harness's configuration | `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` |
 | 168.2 | a machine's harness settings are checked against the repo's policy, and setup... | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py`, `src/shared/packages/pyforge-steward/tests/unit/test_machine_baseline.py`, `src/shared/packages/pyforge-steward/tests/unit/test_session.py` |
 | 168.3 | every session and subagent brief follows one checked-in template | `src/shared/packages/pyforge-steward/tests/meta/test_agent_brief_template.py` |
@@ -1256,7 +1252,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 178.14 | The gates of release Run pass at one commit | none observed |
 | 178.15 | A person installs release Run by hand from its files and uses it | none observed |
 | 178.16 | Release Run is published on GitHub, and the estate installs it | none observed |
-| 179.1 | a capability's marker moves to `shipped` through the id-map tool, and the cutov... | none observed |
+| 179.1 | a capability's marker moves to `shipped` through the id-map tool, and the cut... | none observed |
 | 180.1 | the atlas member's floors and the lock hold the newest Kedro and Vizro | none observed |
 | 180.2 | the upstream to-do list and the library catalog say what would not move | none observed |
 | 181.1 | the estate's list names the knowledge packs | none observed |
