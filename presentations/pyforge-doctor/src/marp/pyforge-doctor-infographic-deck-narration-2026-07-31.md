@@ -8,7 +8,7 @@ PyForge Doctor — check the vitals, diagnose the fault, keep the ecosystem aliv
 
 ## Scene 02 — Act I — Instruments everywhere, one physician
 
-The health signal already exists across Warden's engine self-check, cf_atlas's staleness, advisory, abandonment and adoption signals, the story plans in the ticket tree, the Specs and git. Doctor is the chart over all of them: one closed Source tag per instrument, one tri-state status, one Finding shape, and one report out of a facade whose own code is coordination, ranking and judgement.
+The health signal already exists across Warden's engine self-check, conda_forge_atlas's staleness, advisory, abandonment and adoption signals, the story plans in the ticket tree, the Specs and git. Doctor is the chart over all of them: one closed Source tag per instrument, one tri-state status, one Finding shape, and one report out of a facade whose own code is coordination, ranking and judgement.
 
 ## Scene 03 — Act II — The cast
 

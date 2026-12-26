@@ -28,7 +28,7 @@ DOCTOR · The Physician · PyForge Guild · Dream: `docs/dreams/pyforge-doctor.m
 
 # check the vitals.<br>keep the ecosystem alive.
 
-Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across cf_atlas and Warden; **Doctor is the consolidation.**
+Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across conda_forge_atlas and Warden; **Doctor is the consolidation.**
 
 | Role | Motto | Before | After |
 | --- | --- | --- | --- |
@@ -98,8 +98,8 @@ Doctor is the **consolidation of instruments the factory already runs** — not 
 
 ## Existing instruments
 
-**The cf_atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
-**The cf_atlas advisory and lifecycle watch** — `cve-watcher` · `release-cadence` · adoption.
+**The conda_forge_atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
+**The conda_forge_atlas advisory and lifecycle watch** — `cve-watcher` · `release-cadence` · adoption.
 **Warden's engine self-check** — called as a library, never re-implemented.
 
 One bedside manner over all of them.
