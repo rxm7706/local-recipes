@@ -150,8 +150,9 @@ word.**
 
 ### Landing and testing
 
-- A Story's landing runs the product's own tests, not only the suite of the station that plans it, and fails when the
-  product's job did not start.
+- A Story's landing runs the product's own tests, not only the suite of the station that plans it. Whoever merges reads
+  that the product's own job ran: a dispatched landing does not check this today, since it waits only for the check runs
+  that exist. Checking it there needs a change in marshal, which no Story holds yet.
 - The product's tests run in a job of their own when its folder changes, and the repository's actions policy allows
   its workflows (the operator's act).
 - The marker that ties a test to a line, an invariant and a priority is fixed before the first code.
