@@ -34,7 +34,7 @@ row are held by `docs-currency`, and the live-proof catalogue loses its two Desi
 
 **Diff range.** `34cec70dd2..HEAD` on `herald-currency-2026-11-28` (base: `Merge pyforge-steward/117-46 into main`,
 equal to the branch's merge-base with `origin/main`). The close-out is not committed at retro time: the ledger flips,
-both story specs' `status: done`, the the initiative ticket marker render and its two memlog lines (1097, 1098).
+both story specs' `status: done`, the initiative ticket marker render and its two memlog lines (1097, 1098).
 
 **Stories completed.** 74.1 and 74.2 read `done` in their story specs and in the working-tree ledger. HEAD's ledger
 still reads `backlog` for both. `pending_stories`: none (`detect-epic --epic 74`, `story_count: 2`).
@@ -264,7 +264,7 @@ retrospective (it resumes from this file) or an operator decision moves it.
 - The epic was selected by invocation (`-H epic 74`, project `pyforge-doctor`). `detect-epic --epic 74` ran read-only
   against the tracked `sprint-status-ledger.yaml`; the Tier-3 feed is a symlink into the primary checkout and was not
   used. Result: `story_count: 2`, `pending_stories: []`, `retro_status: optional`.
-- The evidence is the close-out working tree, uncommitted at retro time (ledger flips, story statuses, the the initiative ticket
+- The evidence is the close-out working tree, uncommitted at retro time (ledger flips, story statuses, the initiative ticket
   render, memlog 1097-1098), alongside other stations' in-flight edits. HEAD-only claims are marked as such above.
 - The reviewers' reports are not in the repository. Their Doctor findings are taken from 34c1da6b84's message, the
   74.2 Spec Change Log and memlog 1095-1096. `bmad-review` was not re-run over the epic's diff. The diff-scope pass was

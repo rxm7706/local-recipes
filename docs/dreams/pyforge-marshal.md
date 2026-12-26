@@ -1630,7 +1630,7 @@ alive; a seam for estates this factory cannot see (enterprise-airgap).
   stories that cite both, and matching titles, mapped through the Spec's `← spec-<old> CAP-k` provenance. A requirement
   whose source Spec no longer carries it (FR-144..FR-147) keeps its arrow, flagged for an operator decision.
   **Constraints:** a chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-8 (the marshal pilot);
-  no CAP, no flag, no the initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Apply the PRD FR→CAP
+  no CAP, no flag, no initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Apply the PRD FR→CAP
   re-map as proposed: 71 headings through a chore story chain, and leave FR-144..FR-147 unchanged with a note that they
   need a source-capability decision." Owner `spec-pyforge-marshal`. → Epic 105 / Story 105.1, specced 2026-10-25.
 - **2026-10-25 (the seed installer's FRs never got their arrows)** — **Found: § 15's 62 requirements name no
@@ -2818,7 +2818,7 @@ Substantial prior art already exists and this Dream does not start from zero:
 bmad-module-provisioning (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
 deferred-work ledger, found during Story 1.4's adversarial review) · genesis-installer (the
-delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
+delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own initiative ticket) ·
 scratch-worktree-lifecycle (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
@@ -4072,17 +4072,9 @@ story quietly produced nothing.
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
-   (tickets.toml → Tier-3, run once, never re-run automatically) and
-   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
-   also never automatic). A station's Tier-3 copy sat stale for **four days**,
-   missing two whole epics, while spin reported "0 done" every run with nothing
-   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
-   independent of git state, and `factory <slug> preflight` compares the
-   ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
-   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+3. **Two unsynced views of the same fact.** The dispatch path and the loop each read a story list of its own, and
+   nothing kept the two in step: a station's copy sat stale for **four days**, missing two whole epics, while the loop
+   reported "0 done" every run with nothing to contradict it. The ticket tree is the one list now.
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -6082,7 +6074,7 @@ ask their agent "trace how X works in this app".
 3. Is the osx-64/osx-arm64 native `node-pty` build covered by the recipe as
    written? So far it has only been verified on linux-64.
 - **2026-10-26 (every requirement derives from a capability) — Found:** five marshal requirements cited a Spec Constraint (FR-120, FR-121, FR-125, FR-126; FR-101 beside CAP-15), by the 2026-10-25 rulings for Story 106.1, while A-04, A-05, P-10 and L-01 already carried those Constraints unnamed; the pilot fold (`1e845b55fc`) left 124 Spec titles as `from spec-<old>`, 11 as one letter, 138 bullets as '(see absorbed Spec memlog)' and 280 cut at their first line; none of the 33 lettered NFR lines cites anything; and no harness run carried the rule the way Story 74.3 carries the flag mandate. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12; (a) FR-120 ← CAP-14, CAP-15). **For marshal:** the five arrows re-pointed (FR-121 adds CAP-12: `seed adopt` renders templates through `run_copy`); the four ADs name their Constraints; the Spec text restored by script from `1e845b55fc^` with 76 authored titles and one authored success recorded in the memlog for review; the rule carried as `persistent_facts` in `bmad-agent-pm.toml` (new), `bmad-agent-architect.toml` (new) and `bmad-agent-po.toml`, and as the `fr-arrow` review lens in `bmad-agent-dev.toml`; the NFR backfill minted `backlog` as Story 108.2 (ruling (c)). Epic 108 / Story 108.1, built in the one-PR effort with the other seven stations; no marshal CAP minted.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** each file sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv`, nothing deleted and no text changed except the audit Spec's `status:` (`archived`, reason `superseded`); the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no the initiative ticket change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** five loose `specs/spec-<slug>.md` files sat under the station `specs/` directory that are neither a Spec folder nor a `spec-<E>-<S>-<slug>.md` story spec: `spec-code-audit-remediation-2026-07-26.md` (a 1,617-line Tier-2 Spec of the 2026-07-26 code audit, `status: ready`, its branch abandoned and its waves closed 2026-07-27; the findings live on as deferred-work rows and in the conda-forge-expert v8.81.0 retro) and four story specs that pre-date their ledger keys or never had one: `spec-status-harness-run-id-poisoning.md` (2026-08-15; the ledger record is `spec-39-1-a-null-harness-run-id-recovers-by-filesystem-discovery.md`), `spec-marshal-land-cross-project-story-key-collision.md` (2026-08-15, direct commit `d7fd62707b`; absorbed into the station Spec's scoped-merge-pattern capability and Story 20.8's grammar), `spec-dispatch-tier-routing-fails-safe.md` (2026-09-12, direct commits `6113ac34f2` and `97ca64d1e3`; its Spec folder is absorbed and Story 33.15 superseded its config values) and `spec-land-promote-isolation.md` (`status: in-progress` since 2026-09-02, delivered the same day by `21c29320a9`; Story 68.1 carries the live contract of `commit_paths_onto_remote_tip`). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all five. **What it looks like when fixed:** each file sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv`, nothing deleted and no text changed except the audit Spec's `status:` (`archived`, reason `superseded`); the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the live pointers (the tier-routing Dream's "Story spec:" line, `docs/reference/story-spec-flag-block.md`'s example) follow the move. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; no story key is minted after the fact for a fix that landed without one; dated records that name the old paths (atlas Epic 10's note of 2026-07-27, steward's 2026-09-14 identifier research, the done story specs) stay as written. Owner `spec-pyforge-marshal`. → Epic 109 / Story 109.1, specced 2026-10-26; built in the same PR with steward 113.1 and warden 21.1.
 - **2026-10-26 (every pre-rule runtime capability sits behind a kill switch) — Found:** the flag inventory (doctor Story 34.4, regenerated on the fixed join) reads 37 marshal capabilities minted before the rule date as reachable at runtime with no flag; the operator ruled on 2026-09-28 that every capability ships behind a flag, with one retrofit flag per capability defaulting ON (Q6), and no station had minted its retrofit. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended, R1–R8 — flag the unflagged runtime rows only, one key per CAP, an invariant's switch makes the dependent verb refuse, the 90-day clock stands and each station mints its retirement story now). **For marshal:** 37 keys `pyforge.marshal.<capability>` ON in dev, staging and production with their clocks from 2026-10-26, each read through `pyforge.core.flags` at its verb or behaviour site with one two-state test; a flag-off verb stays listed and refuses with the usage code 2 (Q3); no exit code changes. Epic 110 / Stories 110.1–110.37, built in the one-PR retrofit effort; Story 110.38 (the retirement, due 2027-01-24) minted backlog; no marshal CAP minted.
 
 ## 2026-10-26 — FR-51's model tiering is fully wired and never turned on (folded from adaptive-model-tiering)
@@ -7884,7 +7876,7 @@ Substantial prior art already exists and this Dream does not start from zero:
 bmad-module-provisioning (the other realized BMAD-infra Dream owned by a non-Marshal station,
 useful as a format precedent) · [[pyforge-marshal]] (the estate; DW-1-4-2 already lives in its own
 deferred-work ledger, found during Story 1.4's adversarial review) · genesis-installer (the
-delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own the initiative ticket) ·
+delivery-vs-source boundary this Dream operates inside, per `spec-pyforge-marshal`'s own initiative ticket) ·
 scratch-worktree-lifecycle (a Steward-owned scratch worktree opened against a specific BMAD
 project is exactly the caller this Dream's `verify_scope` primitive was designed for — cross-station
 kinship, not a merge)
@@ -9853,17 +9845,9 @@ story quietly produced nothing.
    doesn't ship it for win-64) instead of relying on a system package outside
    pixi's control (`fix/marshal-tmux-dependency`).
 
-3. Nothing kept them in sync except `bmad-agent-po`'s own one-shot `generate`
-   (tickets.toml → Tier-3, run once, never re-run automatically) and
-   `sprint-ledger-sync` (Tier-3 → tracked ledger, "run it when a story lands,"
-   also never automatic). A station's Tier-3 copy sat stale for **four days**,
-   missing two whole epics, while spin reported "0 done" every run with nothing
-   to contradict it. **Fixed 2026-09-10:** `marshal refresh` now regenerates
-   every station's Tier-3 feed from its `tickets.toml` as a fourth checked step,
-   independent of git state, and `factory <slug> preflight` compares the
-   ledger's actionable set against Tier-3 and WARNs on drift
-   (`MRS-PREFLIGHT-016`) instead of letting spin silently see fewer stories than
-   dispatch does (`feat/marshal-sprint-status-sync-and-drift-detection`).
+3. **Two unsynced views of the same fact.** The dispatch path and the loop each read a story list of its own, and
+   nothing kept the two in step: a station's copy sat stale for **four days**, missing two whole epics, while the loop
+   reported "0 done" every run with nothing to contradict it. The ticket tree is the one list now.
 
 4. **The promotion tool's own regression guard has a blind spot.** Running
    the newly-fixed Tier-3 regeneration surfaced a second, independent bug:
@@ -11127,7 +11111,7 @@ But rendering is not acting. `resolve_wire_wrap` is imported in exactly one
 place, `adapters/harness_bmadbuild.py`. Layers 3 and 4 are epic-context
 compile, which is bmad-agent-dev's step 01. So the honest matrix is:
 
-| Layer | Instrument | `factory spin` | `factory dispatch` / build-auto |
+| Layer | Instrument | a bmad-loop run | `factory dispatch` |
 |---|---|---|---|
 | output | caveman | yes | yes |
 | structure-graph | codegraph | yes | yes |
@@ -11137,7 +11121,7 @@ compile, which is bmad-agent-dev's step 01. So the honest matrix is:
 
 Wire compression now acts on both engines when the configured bmad-loop adapter
 has a marshal harness ``[wrapper]`` and headroom resolves (Story 33.3). Layers 3
-and 4 remain build-auto-only (epic-context compile is bmad-agent-dev step 01).
+and 4 remain dispatch-only (epic-context compile is bmad-agent-dev step 01).
 Cost-sensitive derived/planning work still belongs on ``factory dispatch``; wire
 is no longer spin-exclusive.
 
@@ -11381,8 +11365,8 @@ the boundary never has to be re-litigated:
 > and the real PRD as FR-65 (`marshal check` — the detector registry through a single command,
 > context resolved once per invocation) — see
 > [`docs/dreams/pyforge-marshal.md`](pyforge-marshal.md). This Dream's other candidate verbs
-> (`run`/`status`/`land`) were found convergent with already-specified FRs (FR-9/10/11 `factory
-> spin`, FR-59/60 `land`) during the 2026-08-01 decomposition and correctly did not get new FR
+> (`run`/`status`/`land`) were found convergent with already-specified FRs (FR-9/10/11, the
+> `factory` verbs; FR-59/60 `land`) during the 2026-08-01 decomposition and correctly did not get new FR
 > numbers. See `spec-one-front-door` for the retirement record.
 
 ## One front door — Marshal drives everything BMAD installs
@@ -14645,8 +14629,9 @@ trigger-map test is red. Both Stories stay `in-progress`.
 The decisions below are the lead session's, made under the operator's standing word of 2026-12-11, 'Pre-approve,
 keep final gate (Recommended)'. They are not the operator's words.
 
-1. A fix lane does it there, removes the live test's skip for a tree with no store, and adds the tests the review
-   found missing for eight stated rules of the reader.
+1. **The finding is fixed on the converted tree, with the part of Story 139.1 that waited on the store, and one
+   re-review covers both.** The read to declare is the store itself. A fix lane does it there, removes the live test's
+   skip for a tree with no store, and adds the tests the review found missing for eight stated rules of the reader.
 2. **The lane merges now, without `done`.** Every reader Story of every station builds on this code. The two ledger
    keys move to `in-progress`, an existing key's status and not `blocked`, so that the wave's conversion carries
    both story specs as plans: where a spec and its ledger row disagree, the conversion follows the row.
@@ -14656,7 +14641,8 @@ keep final gate (Recommended)'. They are not the operator's words.
    file's own status where no plan joins and an unknown plan status as `blocked`, as the script does; the guard
    counting docstrings; the two exemptions by exact path; the kit's names not re-exported; and
    `install_tickets_script`.
-4. The kit's three behaviours with no test and its import test's gap go to the session that builds Story 139.23.
+4. **The review's other findings have owners.** The reader's rules with no test go to the fix lane. The kit's three
+   behaviours with no test and its import test's gap go to the session that builds Story 139.23.
    That `uv` is in neither the core nor the testing-kit environment, that every exit 2 reads as a refusal, and
    that the script runs with no time limit become deferral rows when the Stories close; the first is checked
    against the wave's pull request, whose CI runs the kit's live test.
@@ -14745,9 +14731,8 @@ final gate (Recommended)'. None of them is the operator's wording.
 2. **Story 139.23 was minted and released on 2026-12-12**, when doctor's Story 83.1 stopped: the kit's builder wrote
    too little for a reader's fixture. The capability CAP-8 of the testing charter was amended to say what the builder
    writes, and doctor's Story 83.1 gains Story 139.23 as a dependency.
-3. All eight stations have a folder, so it never fires on the converted tree, and Story 139.6 retires it or names the
-   Story that does. `MRS-IDENT-001` serves as the completeness finding, because the Then names no code and
-   `contract.md` classes that code unevaluable.
+3. **`MRS-IDENT-001` serves as the completeness finding**, because the Then names no code and `contract.md` classes that
+   code unevaluable.
 4. **The refusal of Story 139.10 stands in its narrower form**: for a file the dispatching checkout holds and the
    worktree lacks. In the unconditional form 153 of 2,240 dispatch, drain and spin unit tests fail, since their
    fixture worktrees have no `_bmad/`. The gap that follows is a deferral of the plan.
@@ -14779,7 +14764,7 @@ What stays open, and who owns it:
 - At the close of Story 139.16: the steward ledger row `DW-steward-164-2-4`, line 7 of the testing charter's
   `surface:`, the spec-surface baseline, the eight matrices, `docs/governance/flag-inventory/pyforge-marshal.md` and
   `docs/reference/github-workflows.md`. The capability sentences the builders proposed (for CAP-17, CAP-307, CAP-311,
-  and CAP-2 of the testing charter) are not rendered into any the initiative ticket; they are left for the lead
+  and CAP-2 of the testing charter) are not rendered into any initiative ticket; they are left for the lead
   session.
 - No operator-run proof exists for any of the seven Stories.
 
@@ -14811,8 +14796,8 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
 
 1. **The one wrong sentence of Story 139.11 is corrected at the close, with no second review of the code.** The
    reviewer advised it, and the code passed.
-2. CAP-312's success is read in two parts until then: the table and the board projection are built, and the wiring is
-   Story 139.18's, whose Surface holds both CLIs.
+2. **The status and watch CLIs stay a deferral of Story 139.18.** CAP-312's success is read in two parts: the table and
+   the board projection are built, and the wiring is Story 139.18's, whose Surface holds both CLIs.
 3. **Marshal still writes no `done`.** Story 139.2 calls no `mark`, so a drain over a dependency chain lands one ticket
    and stops until Story 139.6 lands; whoever runs a drain is told so. The tag on the success of CAP-159 that names
    Stories 139.2 and 139.6 stays unbuilt, and the three other tags of Story 139.2 read built.
@@ -15025,8 +15010,6 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    id of a story's Deps, so the build reads it as every ticket of the epic, met when each is `done`. The refusal reuses
    `MRS-DISP-070` because a new code would need `core/verdict.py`'s table, which the Story's Surface does not name. The
    review agreed all six decisions the two builds recommended.
-2. A marshal Story in Epic 139, after Story 139.18, retires it with `_parse_sprint_ledger_statuses` in `cli/land.py`;
-   it is minted on the execution branch at the wave's close. The ledger note of `pyforge-marshal:CAP-307` says so.
 3. **`TicketRow` should carry `notes`.** Marshal reads each entry's notes from the breakdown files because core's row has
    none; a core Story that adds the field lets marshal's `ticket_notes` go. It is queued for the same minting.
 4. **The send-back of Story 139.22 is applied at the landing, with no re-review.** The fix is three lines the review
@@ -15287,8 +15270,8 @@ reviewed by a separate session under operator ruling (bx).
    would refuse before any write, adds the entry with `tickets.py add`, writes its description in the lead's form,
    appends one Dream entry per station, and checks `status`, `trace` and doctor's forward-dependency source after;
    it never marks a status. One full review passed it with seven low deferrals, three fixed at integration.
-2. Its scope was widened during the build, and the entry's Surface and Then are amended to it at the close.
-   MARSHL-CAP-307's ledger note now says the fallback is retired.
+2. **Story 139.26**: the drain reads the ticket tree alone. Its scope was widened during the build, and the entry's
+   Surface and Then are amended to it at the close.
 3. **Story 139.28**: the overlap guard, the cross-station advisory, the re-preflight and the fingerprint read an
    in-flight ticket through `core/dispatch.ticket_row`, which starts no process; `drain --plan --stories` refuses a
    ticket the launch would refuse, with the launch's own code and words.

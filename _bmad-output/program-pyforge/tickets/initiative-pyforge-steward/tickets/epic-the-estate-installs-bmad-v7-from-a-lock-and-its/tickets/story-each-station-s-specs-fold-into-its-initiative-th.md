@@ -61,8 +61,8 @@ id: 4
 
 - Upstream's fold runs as shipped; no installed v7 file is edited.
 - The conversion script and its verifier are not changed: Story 164.3's fix lane owns them.
-- The four governance Specs fold in Story 164.10; the live citations outside the store take the prefixed ids in Story 165.13; re-pointing the readers of a the initiative ticket is the work of Stories 139.19, 83.3, 83.4, 165.5 and 165.7.
-- No the initiative ticket or `.memlog.md` is edited by hand: every move in the store is script output (one commit).
+- The four governance Specs fold in Story 164.10; the live citations outside the store take the prefixed ids in Story 165.13; re-pointing the readers of an initiative ticket is the work of Stories 139.19, 83.3, 83.4, 165.5 and 165.7.
+- No initiative ticket or `.memlog.md` is edited by hand: every move in the store is script output (one commit).
 - Hand-written in the store: this file, and `extract.md`'s heading forms (ruling (bn)), written after the fold because the fold moves that companion.
 
 ## Acceptance Criteria
@@ -155,7 +155,7 @@ owed.
 
 ## Spec Change Log
 
-No Spec text is changed by hand. The the initiative ticket sentences that name the folded paths are listed for amendment in the hand-back.
+No Spec text is changed by hand. The initiative ticket sentences that name the folded paths are listed for amendment in the hand-back.
 
 - 2026-12-12: sent back by the separate review on S1; fixed on lane `v7-w2-store-d` and passed the narrow re-review; a second fix pass passed the lead session's mechanical check; the fold was run on the wave's tree; closed `done` by the lead session (see "Reviews and `done`" in Result).
 

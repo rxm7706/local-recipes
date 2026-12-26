@@ -103,7 +103,7 @@ Type / Effort / Deps: fix / M / —.
 
 - Bucket a package by its `recipes/<name>/` directory name alone.
 - Refresh a recipe outside Wave A's no-refresh buckets; Story 25.17 owns the build records of Epic 25's built recipes.
-- Hand-write a `cfe-local-build-*` field, or hand-edit any the initiative ticket or `sprint-status-ledger.yaml`.
+- Hand-write a `cfe-local-build-*` field, or hand-edit any initiative ticket or `sprint-status-ledger.yaml`.
 
 ## I/O & Edge-Case Matrix
 

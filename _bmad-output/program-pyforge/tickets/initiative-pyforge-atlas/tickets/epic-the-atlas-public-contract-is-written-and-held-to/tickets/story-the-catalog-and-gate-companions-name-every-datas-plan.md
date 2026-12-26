@@ -48,7 +48,7 @@ deferred: []
 - **catalog-contract.md.** The pipeline table becomes the seven sealed plus the five governed additions, with the per-pipeline counts the suite already pins (`tests/unit/catalog/conftest.py::EXPECTED_PIPELINE_COUNTS`, total 147), and every dataset is named once under its pipeline; the two freshness clocks, the TTL table and the join-key rules keep their text where it is still true.
 - **gate-contract.md.** One table row per gate task, with its pixi feature, its real test path and what it proves; `kedro-test` is described as the alias of `pyforge-atlas-test` it now is; the tasks that run no pytest (`dashboard-serve`, `publish`, `wasm-build`) are listed below the table.
 - **signals.md and degradation-contract.md.** Read each cited node, dataset and test against the tree and change only what does not resolve ('seven typed pipelines' in `signals.md` becomes the sealed seven).
-- The new test reads `catalog.yml` and conftest's counts inside the package and the companions and `pixi.toml` outside it, so it carries `pytestmark = pytest.mark.live_tree`; it has one negative case per family (a synthetic dataset name, a synthetic gate task). It owns no the initiative ticket text and appends nothing to the memlog (Story 48.4 does).
+- The new test reads `catalog.yml` and conftest's counts inside the package and the companions and `pixi.toml` outside it, so it carries `pytestmark = pytest.mark.live_tree`; it has one negative case per family (a synthetic dataset name, a synthetic gate task). It owns no initiative ticket text and appends nothing to the memlog (Story 48.4 does).
 
 Ledger key: `47-2-the-catalog-and-gate-companions-name-every-dataset-and-gate-the-code-has`.
 Type / Effort / Deps: feature / M / S-48.1.

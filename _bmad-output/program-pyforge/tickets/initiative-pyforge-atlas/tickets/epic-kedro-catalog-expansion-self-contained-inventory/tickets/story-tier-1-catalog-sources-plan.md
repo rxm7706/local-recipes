@@ -450,7 +450,7 @@ make.
 ## Design Notes
 
 **Why Anaconda Dist resolves to `upstream_discovery`, not `core` (resolving
-the the initiative ticket vs. catalog-sources.md ambiguity):** catalog-sources.md's own
+the initiative ticket vs. catalog-sources.md ambiguity):** catalog-sources.md's own
 Tier 1 table lists Anaconda Dist's pipeline as "core or upstream_discovery" —
 genuinely undecided in that doc. `tests/catalog/test_conventions.py::test_names_are_snake_case_with_declared_domain_prefix`
 and `test_catalog_resolution.py::test_per_pipeline_counts_are_pinned` both

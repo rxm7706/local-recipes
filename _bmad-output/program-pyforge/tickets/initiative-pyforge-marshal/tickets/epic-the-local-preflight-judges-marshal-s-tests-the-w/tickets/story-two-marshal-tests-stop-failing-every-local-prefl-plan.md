@@ -101,7 +101,7 @@ Type / Effort / Deps: fix / S / none.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 and MARSHL-CAP-139. No CAP is minted and no the initiative ticket text changes.
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 and MARSHL-CAP-139. No CAP is minted and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (two tests red the local preflight) entry.
 - Epic: Epic 98 (new). Epics 12 and 28, which shipped the tests, are `done`.
 - Ledger key: `98-1-two-marshal-tests-stop-failing-every-local-preflight`; status at mint `backlog`.

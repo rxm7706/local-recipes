@@ -746,7 +746,7 @@ recorded as observed, and marshal's suites pass
     hook listing is added (Approach, Boundaries, the Given/When/Then, AC10), and AC3's ordering and overlay tests
     move with it. The surface gains `adapters/harness_bmadbuild.py`, `ports/build_harness.py` and
     `tests/unit/test_hook_listing.py`. MARSHL-CAP-306's text moves by a marshal memlog event of 2026-12-02 for the lead's
-    render (no the initiative ticket render in the lane, D71); AD-11 target (e)'s trust-dialog wording carries the same 1.1.19
+    render (no initiative ticket render in the lane, D71); AD-11 target (e)'s trust-dialog wording carries the same 1.1.19
     premise and is named in that event for the render.
   - Red first, against the code before D79 (the lane HEAD `1395071acc`'s `src/` exported ahead on `PYTHONPATH`),
     exit 1, 20 failed and 1 passed: `test_hook_listing.py`'s 14 nodes on `AttributeError: module

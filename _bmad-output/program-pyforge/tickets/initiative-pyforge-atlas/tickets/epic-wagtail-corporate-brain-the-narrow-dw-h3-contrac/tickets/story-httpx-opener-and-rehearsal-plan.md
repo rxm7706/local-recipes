@@ -312,7 +312,7 @@ outside it).
   assertion sequence reproducing `test_lasuite.py`'s proven counts plus the wrong-token/401 test,
   the `importlib.util.spec_from_file_location` loading pattern, the inlined `_resolve_wiki_root()`
   (NOT imported from `orchestration/definitions.py`), the one-client-per-opener reuse, the
-  `WikiSyncer`-construction-inside-the-try widening, and the the initiative ticket/ledger/`.memlog.md` edit set
+  `WikiSyncer`-construction-inside-the-try widening, and the initiative ticket/ledger/`.memlog.md` edit set
   (open question 3 removed from frontmatter with items 1-2 verbatim, the `**Resolved:**`
   sub-block, DW-H3 `status` untouched at `open`, baseline re-stamped for this spec alone). Exit
   codes 0/1/2 keep their pass-1 meanings; 3 and 4 are additions, not renumberings.
@@ -347,7 +347,7 @@ outside it).
   0/1/2), the rehearsal test's loopback `http.server` stub design (4 routes + Bearer check, per-test
   fresh `_WagtailState`, fixture-based start/yield/shutdown lifecycle), the exact 4-step assertion
   sequence reproducing `test_lasuite.py`'s proven counts plus the wrong-token/401 test, the
-  `importlib.util.spec_from_file_location` loading pattern, and the the initiative ticket/ledger/`.memlog.md`/
+  `importlib.util.spec_from_file_location` loading pattern, and the initiative ticket/ledger/`.memlog.md`/
   baseline edits already made in the reverted pass (all correct, none touched by this amendment
   except the one `**Resolved:**` sub-block wording change above).
 

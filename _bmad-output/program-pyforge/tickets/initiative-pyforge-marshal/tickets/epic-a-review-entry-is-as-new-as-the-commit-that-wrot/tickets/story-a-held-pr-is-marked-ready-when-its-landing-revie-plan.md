@@ -99,7 +99,7 @@ Type / Effort / Deps: fix / S / 94.1 (the queue order the operator's fold implie
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-169 (← `spec-marshal-single-story-dispatch` CAP-11): Story 29.2's
   land-only path, extended by Stories 83.7, 83.10 and 83.18. Story 83.18 added the landing hold and its AC4 release.
-  This story realizes AC4's spec route, so it mints no CAP and changes no the initiative ticket. MARSHL-CAP-229, the other CAP Story 94.1
+  This story realizes AC4's spec route, so it mints no CAP and changes no initiative ticket. MARSHL-CAP-229, the other CAP Story 94.1
   binds, is not bound here: the promotion does not change.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores behaviour Story 83.18
   promised, and a flag would keep the defect reachable.

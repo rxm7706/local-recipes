@@ -62,8 +62,8 @@ station on its own chain, and one merge subject.
 
 A Story's plan is the contract a build is judged against, so it must survive the worktree that built it. A spec that
 lives only in Tier 3 goes with the worktree: that has cost one station 13 of 31 story specs. The plan,
-`story-<slug>-plan.md` beside its epic's `tickets.toml`, is tracked from the moment it is written, and a harness run's
-Tier-3 draft is scratch.
+`story-<slug>-plan.md` beside its epic's `tickets.toml`, is tracked from the moment it is written. A harness run's
+Tier-3 draft, a `bmad-loop` run's included, is scratch.
 
 ### Operator-only asks are written down
 
@@ -93,7 +93,7 @@ path, and check where the file landed.
 Everything runs through pixi; `pixi.toml` is the task registry, and `docs/how-to/pixi-tasks.md` lists every task.
 **Laptop install:** `pixi install -e pyforge-foundry-full` (CUTOVR-CAP-12: every station plus `build` and `grayskull`).
 **`pyforge-guild` is the session default** for planning-chain work: detectors, surface stamps, `fleet-picture`, marshal
-dispatch, the token-economy kit, `scribe capture` and `scribe recall`. **`cfe` (about 1.9 GB)** is the recipe-factory
+dispatch and loop, the token-economy kit, `scribe capture` and `scribe recall`. **`cfe` (about 1.9 GB)** is the recipe-factory
 environment: install it for recipe and atlas factory work only, and run Guild tasks with `-e pyforge-guild`. Only
 `scribe graph compile` with its graphify, cocoindex and postgres extras needs `-e pyforge-scribe`. The full
 recipe-lifecycle reference is `.agents/skills/conda-forge-expert/quickref/commands-cheatsheet.md`.
@@ -206,7 +206,7 @@ Run it after every conda-forge-expert retro or MINOR bump of that skill, and whe
 | `mason-environment` | Mason's environment craft (`pyforge mason environment lock` / `check`, manifest discovery, `--platform`, engine provenance) | Locking or verifying dependency sets through Mason; not recipe semantics |
 | `mason-feedstock-platform-expansion` | Mason campaign: refresh a feedstock and widen its build matrix in one pull request | Platform expansion on a named feedstock; invoke `conda-forge-expert` first |
 | `mason-feedstock-failure-remediation` | Mason campaign: triage failing feedstock pull requests (FLAKE / REAL_FIX / BLOCKED) to merge, push or defer | A red autotick or maintainer pull request; invoke `conda-forge-expert` first |
-| `bmad-agent-dev` | Implement a story, a feature or a fix from a plan or a ticket. The measured front door is `marshal factory dispatch`: journaled, benchmarked, with the substrate and compression layers. Invoking the skill bare is sanctioned but unmeasured | A direct implementation request when the Story exists |
+| `bmad-agent-dev` | Implement a story, a feature or a fix from a plan or a ticket. The measured front door is `marshal factory dispatch` (one Story, one session): journaled, benchmarked, with the substrate and compression layers. `marshal factory loop` (many Stories, through the bmad-loop engine) is parked (`MRS-LOOP-019`). Invoking the skill bare is sanctioned but unmeasured | A direct implementation request when the Story exists |
 | `bmad-agent-po` / `bmad-agent-pm` / `bmad-agent-architect` | The planning chain: tickets and Stories, the PRD, the architecture | Starting or changing work in `_bmad-output/program-pyforge/` |
 | `bmad-project-context` | The verified agent-instructions block in `AGENTS.md`, or a subtree's own `AGENTS.md` (for example `src/shared/packages/pyforge-atlas/AGENTS.md`) | "Set up / refresh / audit agent instructions"; recording an observed agent mistake |
 | `bmad-agent-*` (analyst, architect, dev, pm, po, ux-designer, and one per station) | Persona-led work | "Talk to John / Mary / Winston / …" requests |

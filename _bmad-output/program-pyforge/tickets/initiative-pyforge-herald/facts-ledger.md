@@ -43,7 +43,7 @@ not guessed.
 | Dates | the poster's own `git log -1` and HEAD's commit date | `poster_last_commit_date`, `tree_commit_date`; shown only as a marked fact under the "as of" stamp, never a verdict (no `dream_log_<date>` row: a deck tells no dated history, HERALD-CAP-65) |
 | Guild roster (structural) | `docs/governance/guild-roster.json` `stations` | `guild_stations`, the station names in roster order, on every deck (its count a `shown_as` literal) |
 | Station verbs or duties (structural) | the station's own `--help` (`pixi run --frozen -e pyforge-<station> <console entry> --help`), run at the refresh (never on the check's clone) | the verb (or duty) names its top-level `--help` lists, in order, as `<station>_verbs` on the station's deck (argparse choices, click `Commands:`, typer's Commands box); never a static `add_parser` scan, which miscounts verbs registered dynamically |
-| Capability counts by marker (structural) | the deck's own Spec's the initiative ticket | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
+| Capability counts by marker (structural) | the deck's own Spec's initiative ticket | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
 | Feedstock / recipe counts (Mason) | `recipes/` directory and the atlas `my_feedstocks` surface | count; name the surface used |
 
 ## Structural and volatile rows

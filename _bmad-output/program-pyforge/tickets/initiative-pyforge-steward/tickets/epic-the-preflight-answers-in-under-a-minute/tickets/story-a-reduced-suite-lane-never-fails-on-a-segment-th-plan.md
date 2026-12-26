@@ -123,7 +123,7 @@ Type / Effort / Deps: fix / M / S-71.8.
   coverage gate's own run already covers, so every test runs once and the floor stays the driver's verdict". Story
   71.4 built it, citing STEWRD-CAP-159 (FR-32), with `spec-coverage-gate-independence` GATCOV-CAP-1 (the driver) as Kinship. Its
   AC is that the gate's run and the reduced run are disjoint and together equal the task's own collection. This fix
-  makes that AC hold and makes its test able to fail. It mints no CAP and changes no the initiative ticket text.
+  makes that AC hold and makes its test able to fail. It mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.8, which edits `preflight.py`'s lane environment and through it follows 71.5-71.7. At
   `875f418334`, none of 71.5-71.8 touches `preflight_suite_reduction.py`. Story 71.6 adds `-n auto` to some station

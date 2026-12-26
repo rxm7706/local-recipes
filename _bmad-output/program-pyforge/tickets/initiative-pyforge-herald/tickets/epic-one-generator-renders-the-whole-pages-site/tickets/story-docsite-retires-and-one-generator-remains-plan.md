@@ -143,7 +143,7 @@ Type / Effort / Deps: feature / M / 43.2, 43.3, 43.4, 43.5, 43.6, doctor 48.1 (`
 - Keep every URL (AC7) and the 44 redirects (operator ruling 2026-10-13); `docs/` never moves.
 - Keep the five vendored files byte-identical (AD-21 rule 5); everything else under `docs-site/` is herald's and counts
   toward the 300 lines.
-- Route the the initiative ticket surface change through the memlog and the script render; stamp scoped for every Spec the detector
+- Route the initiative ticket surface change through the memlog and the script render; stamp scoped for every Spec the detector
   names (`spec-pyforge-herald`; the co-governors of `pixi.toml`, `AGENTS.md`, the flag tree and `src/` as named).
 - Regenerate `environment.yaml` and run `pyforge-station-tests` because `pixi.toml` changed (AGENTS.md § Policy and
   pre-PR item 7); the PR carries the `maintenance` label.
@@ -348,7 +348,7 @@ from its exit code:
 
 - 2026-10-15 (independent reviews A and B: FAIL, 8 should-fix and their nits; resolved, builder A6; status stays
   `in-review`). Review B's second and third should-fix (the open deferred-work rows and the active Specs' CAP text that
-  name moved paths) are the other lane's (the the initiative ticket re-derives and the ledgers), not changed here.
+  name moved paths) are the other lane's (the initiative ticket re-derives and the ledgers), not changed here.
   - **F1 -- the CSP decision is enforced.** `pages-check` reads each page's own CSP meta and requires the sha256 of
     every inline `<script>` in its `script-src-elem` / `script-src` / `default-src`, and of every `on*=` handler with
     `'unsafe-hashes'` in its `script-src-attr` / `script-src` / `default-src`, unless `'unsafe-inline'` holds (and no
@@ -446,7 +446,7 @@ from its exit code:
     with the export present). No file of the built artifact matches `fonts.googleapis|cdn\.`. The five vendored files
     keep their recorded hashes (`test_docs_site_validators.py`).
   - **AC9.** `AGENTS.md` cites `docs-site/src/content/dossier/dossier.yml`; the scribe parity test and
-    `governance-currency` pass. The the initiative ticket `surface:` change and the scoped stamps are the orchestrator's (memlog,
+    `governance-currency` pass. The initiative ticket `surface:` change and the scoped stamps are the orchestrator's (memlog,
     script render, stamp), named in the report.
   - **AC10.** See *Verification run (2026-10-15)* below.
 - 2026-10-15 (built; **the ported pages and the build, the carry-ins**):

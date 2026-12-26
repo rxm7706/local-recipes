@@ -285,7 +285,9 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   (Story 72.1, the Guild environment that answers `pyforge mason`), `spec-pixi-candidate-currency`
   (governs `pixi.lock`). Owner: mason. → `spec-pyforge-mason` CAP-30 / Epic 20 / Story 20.1
   (FR-52), specced 2026-09-28.
-- Packaging is not adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts
+- **2026-09-28 (night) — Proposed: Mason packages the intake toolchain: `git-pkgs`, `forge`,
+  `gitgres`, `opengrep` and `pptxgenjs-plus-jsx`.** Operator ruling 2026-09-28, at the triage of
+  three intakes: package all five. Packaging is not adopting. Warden adopts `git-pkgs`, `forge` and `opengrep`, Atlas adopts
   `git-pkgs`, and Herald adopts `pptxgenjs-plus-jsx`. `gitgres` stays a design reference that
   nothing in the platform loads. None of the five is on conda-forge (checked 2026-09-28).
   **Upstream facts** (checked 2026-09-28):
@@ -757,7 +759,7 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   root, interpreter and timeout knobs); FR-49 reads CAP-5, CAP-2 (stdout carries one JSON document; a build streams its
   child output); FR-50 reads CAP-3 (a rehearsal publish must pass before the irreversible one). **Constraints:** a
   chore under `spec-one-chain-per-station` CAP-5 (FRs derive from CAPs) and CAP-3 (the station fold procedure); no CAP,
-  no flag, no the initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Do rows 1-5 in one PR". Owner
+  no flag, no initiative ticket change; no detector rule changes. Operator ruling, 2026-10-25: "Do rows 1-5 in one PR". Owner
   `spec-pyforge-mason`. → Epic 32 / Story 32.1, specced 2026-10-25.
 
 - **2026-11-05 (Story 25.19's independent review) — Found: `refresh-wave` writes a record no build earned.** Two

@@ -207,7 +207,7 @@ Open for the session owner:
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC5 is closed except for the the initiative ticket render. Earlier this session the auto-mode classifier
+Status: blocked. AC5 is closed except for the initiative ticket render. Earlier this session the auto-mode classifier
 refused the same render route for Story 113.8's fix (`[Auto-Mode Bypass]`). This round did not retry it: the route
 needs the operator's go-ahead. No code changed in this round.
 
@@ -222,7 +222,7 @@ needs the operator's go-ahead. No code changed in this round.
     any accessible file the session's `Read` denies leave open.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_10.py`.
-    It takes the the initiative ticket path as its argument, and `--dry-run` checks without writing.
+    It takes the initiative ticket path as its argument, and `--dry-run` checks without writing.
   - The script changes 4 lines: the frontmatter `updated:` note (5), the MARSHL-CAP-299 provenance (1125), the MARSHL-CAP-299
     success (1127) and the Constraint (1204). It asserts every needle once, undo-to-original byte for byte, an
     unchanged CAP definition count (303) and an unchanged line count (1388).

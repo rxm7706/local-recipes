@@ -133,7 +133,7 @@ Type / Effort / Deps: fix / M / none.
   29.2's land-only path for a session-terminal story, extended by Story 83.7 (a refused landing), Story 83.10 (a
   verification refusal on a moved head) and Story 83.18 (a held landing). The finalize half is MARSHL-CAP-229 (promotion
   runs on landing), realized for the tracked spec by Story 79.1. This story fixes their realization, so it mints no
-  CAP and changes no the initiative ticket.
+  CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (a failed review landed). Operator ruling

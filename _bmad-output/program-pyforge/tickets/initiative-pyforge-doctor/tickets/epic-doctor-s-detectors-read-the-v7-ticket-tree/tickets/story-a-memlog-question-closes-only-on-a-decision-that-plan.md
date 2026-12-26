@@ -96,7 +96,7 @@ that names it; the source reports every entry left, each with its line.
 **Always:** show each new or restated test red first; read every verdict from its exit code; keep the finding a WARN
 and its check code; list, for each of the nine initiatives, every question the new rule re-opens.
 
-**Never:** edit a `.memlog.md`, a the initiative ticket, an initiative ticket, a ledger, a Dream or a `tickets.toml`; close a
+**Never:** edit a `.memlog.md`, an initiative ticket, an initiative ticket, a ledger, a Dream or a `tickets.toml`; close a
 question in this Story (the station that owns the Spec does, through `bmad-agent-po`, ruling (n)); add a source that
 reaches around the store adapter.
 

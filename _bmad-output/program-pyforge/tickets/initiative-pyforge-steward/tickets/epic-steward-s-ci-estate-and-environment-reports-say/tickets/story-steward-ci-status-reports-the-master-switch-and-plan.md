@@ -121,7 +121,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3, `steward ci status`): one row per surface with a
   verdict, `drift` meaning declared differs from live, and `--json` "the one shape the Doctor, Herald and Marshal
-  consumers read". This story makes that shape carry the master switch. It mints no CAP and changes no the initiative ticket.
+  consumers read". This story makes that shape carry the master switch. It mints no CAP and changes no initiative ticket.
 - **Governance.** `ci.py` and `data/ci-status-schema.json` are on `spec-pyforge-steward`'s and `spec-pyforge-core`'s
   surfaces; `test_ci_status.py` on `spec-pyforge-steward`'s; `docs/how-to/pause-ci.md` on `spec-pyforge-doctor`'s
   (`scripts/.spec-surface-baseline.json`).

@@ -14,6 +14,8 @@ further_terms = "cf-atlas-legacy / cf_atlas, marshal factory spin, Claude Design
 archive = "Delete it (Recommended)"
 atlas_store = "conda_forge_atlas (Recommended)"
 capability_prefix = "PPLWKB (Recommended)"
+marshal_verbs = "keep both verbs, restore marshal factory spin as parked"
+marshal_loop_verb = "factory loop (Recommended)"
 
 [products.pyforge-knowledge-packs]
 display = "PyForge Knowledge Packs"
@@ -38,6 +40,8 @@ names = ["atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "
 package_prefix = "pyforge-"
 # Each station's verbs are read from its code: the generated page is the list.
 verbs = "docs/reference/station-cheat-sheet.md"
+# Marshal runs a Story two ways: `marshal factory dispatch`, one bmad-agent-dev session for each Story, and
+# `marshal factory loop`, the bmad-loop engine over a station's Stories in its loop home (parked).
 
 [check]
 # Paths the check never reads, each with its reason.
@@ -118,8 +122,8 @@ use = "conda_forge_atlas (the database conda_forge_atlas.db; the tasks build-con
 
 [[term]]
 id = "marshal-verb"
-pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+|LOOP_HOMES_PARKED'
-use = "marshal factory dispatch"
+pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+'
+use = "marshal factory loop (parked: it refuses with MRS-LOOP-019; its codes are MRS-LOOP-NNN). marshal factory dispatch runs a Story today"
 
 [[term]]
 id = "deck-round-trip"

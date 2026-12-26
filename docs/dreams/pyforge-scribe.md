@@ -384,10 +384,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   sample of the same day, `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/research/egm-audit-2026-11-05.md`
   § Sample). **For scribe:** this entry decomposes as Epic 39, one chore story (39.1); no capability text moves.
   **Constraints:** no flag (fixes and chores). Owner `spec-pyforge-scribe`.
-- The archived Sentinel Dream lists its v2.1 build spec, two decks, superseded drafts and design-token tools as
-  "deliberately left at the source (pull on activation)" in the Design project "LLM Knowledge Bases"; they were
-  fetched on 2026-11-28 and are in no repository. This is an operator exception to CHAIN-STANDARD §11, whose archive
-  otherwise takes only a `git mv` of a tracked path. Herald's entry of the same date also retires herald's Design
+- **2026-11-28 (the Sentinel text) — Ruled:** the Sentinel Dream's v2.1 build spec, two decks, drafts and design-token
+  tools stood outside the repository. The operator ruled, 2026-11-28: "repatriate the sentinel material into the repo",
+  then "Land the text". The 23 text files landed, the 26 images did not, and git keeps the text. Herald's entry of the same date also retires herald's Design
   verbs, so AGENTS.md's herald skill line and its Read-on-trigger row for the `claude-design` MCP change. **For
   scribe:** this entry binds `spec-pyforge-scribe` (a new capability: the Sentinel evidence is repatriated and the
   intake README's table moves those rows to "repatriated"; CAP-27, the instruction surface, realized for the AGENTS.md
@@ -651,7 +650,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
     initiative ticket or `sprint-status-ledger.yaml`; no flag, since ruling (d) lands the move in one pull request.
     **Ruled later the same day** (steward's entry "The operator rules how the move's Stories are built, landed and
     judged", which records the operator's rulings (l) to (p)): the question this entry left first, what the rule
-    "Never hand-edit a the initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
+    "Never hand-edit an initiative ticket" becomes when the container ticket is the Spec, is answered by (n),
     "Through bmad-agent-po (Recommended)". The text under that choice, the choice's text (scribe's proposal, which the
     question named as the first option; the plan reads the pick of that option as ruling it, the session's reading,
     and the operator's confirmation (q) does not cover it): a container ticket's requirement and invariant lines are
@@ -753,9 +752,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   scribe's compiled skill by a `.claude/skills/` path, and Story 44.11 re-points that reader with scribe's others
   (ruling (bd)). The PRD amends FR-16, FR-53, FR-57, FR-58 and FR-59 in place and
   registers none. Epic 44 keeps its eleven Stories and their keys; Stories 44.3, 44.7 and 44.10 are retitled, and a
-  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The the initiative ticket render
+  key keeps the slug of the title it was minted with. Epic 45 is new, with Stories 45.1 and 45.2. The initiative ticket render
   is prepared as a script with a `--check` mode and is not written by this entry's session.
-  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no the initiative ticket and no ledger is
+  **Constraints:** those of the entry above hold, and: a ruling is cited by its label; no initiative ticket and no ledger is
   edited by hand, and no `blocked` key is flipped; scribe writes no real folder into a harness folder and no link at
   all, the links being the Skills CLI's and steward's Story 164.9's; the layout and its check are steward's and are
   not repeated in scribe's suite; the prefix table is cited from steward's Story 164.4 and never copied; a dated
@@ -1128,7 +1127,7 @@ deck-family-currency · marshal-token-economy ·
   (hygiene, named surfaces, kind-filtered recall, session path). Spec
   `spec-scribe-knowledge-layers` under pyforge-scribe; Epic 8 Stories 8.4–8.6
   (8.3 fact ledgers already minted on the currency Dream).
-- Not in the five-field contract; do not implement until hoisted +
+- **2026-09-13** — Later CAPs parked (CAP-6 to CAP-14). Not in the five-field contract; do not implement until hoisted +
   Story-minted.
 - **2026-09-13** — CAP-4/CAP-5 realized in Stories 8.5–8.6: default recall
   omits `code:`; `AGENTS.md` session path (outside `bmad:context`).
@@ -1756,7 +1755,7 @@ These are decisions of the lead session, made on 2026-12-12 under the operator's
    103 to 660 entries). The Then is met on the kit-built fixture and every epic has its own pointer, so the lead
    session kept it open. Scribe Story 44.12, minted the same day, takes it with the unreadable-file crash and the plan
    that joins no ticket, and switches the compile to `TicketRow.plan`.
-2. CAP-12 as amended says retros are the epic retrospectives of the ticket tree, and only marshal and warden have
+2. **The 84 dated retros that leave the compile are no deferral.** CAP-12 as amended says retros are the epic retrospectives of the ticket tree, and only marshal and warden have
    them (11 nodes). The lead session names the count in the operator's wave report.
 3. **The 14 live `spec-*/SPEC.md` folders wait for the fold.** CAP-13's words that the conversion archives them are
    false until steward Story 164.4 folds them; the lead session checks the compile after the fold.

@@ -52,7 +52,7 @@ Type / Effort / Deps: chore / XS / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes mason's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-mason` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-mason` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, the 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -86,7 +86,7 @@ Type / Effort / Deps: chore / XS / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-25 (the PRD's section 4.7 arrows were mapped by section, not traced) entry.
 - Epic: Epic 32 (new), minted with this story. `epic-32` and `epic-32-retrospective` are minted with it.
 - Ledger key: `32-1-every-mason-prd-fr-arrow-names-the-spec-capability-that-realizes-it`.

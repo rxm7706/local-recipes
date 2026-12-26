@@ -132,7 +132,7 @@ and the runbook's steps 2 to 4 give the v7 commands.
 ## Boundaries & Constraints
 
 - Epic 165's rules and the converted-tree rules: no network step in any test, no real apply, no installer, no edit of
-  a the initiative ticket, memlog, ledger or `tickets.toml`. `contract.md`, `release-cadence.md` and `oracle-map.md` live under
+  an initiative ticket, memlog, ledger or `tickets.toml`. `contract.md`, `release-cadence.md` and `oracle-map.md` live under
   `_bmad-output/`: their edits go to the lead as patches proven with `git apply --check` on the lane.
 - No real loop home is read, listed or written. The unit tests use fake listers and runners; the CLI tests set
   `BMAD_LOOP_HOME_ROOT` to a folder under `tmp_path` and replace `_run_marshal_command`, so no `marshal` and no

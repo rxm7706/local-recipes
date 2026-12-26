@@ -121,7 +121,7 @@ gate.
 **Always:** reach the store through `sources/store.py`; launch a child process only through `cli_bridge`; show each new
 test red first; read every verdict from its exit code.
 
-**Never:** edit a the initiative ticket, a memlog, a ledger, a `tickets.toml`, the contract or a Dream; edit any file under
+**Never:** edit an initiative ticket, a memlog, a ledger, a `tickets.toml`, the contract or a Dream; edit any file under
 `_bmad-output/` but this plan; add either source to `detectors-ci`, a blocking step, `doctor check`'s default set or
 `monitor --fleet`'s axes; decide the operator's open question on `chain-completeness`; reach the network.
 

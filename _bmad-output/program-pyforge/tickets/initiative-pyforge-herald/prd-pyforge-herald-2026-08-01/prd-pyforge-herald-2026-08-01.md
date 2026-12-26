@@ -1876,7 +1876,7 @@ clause tagged unbuilt. Epic 74 decomposes them in six Stories, each `blocked` an
 Same-day reconcile; each requirement derives from the capabilities its arrow cites.*
 
 After the move the planning store is the v7 ticket tree: one program with one initiative for each station, and no
-sprint ledger, no `tickets.toml` and no the initiative ticket. Four scripts herald's Spec governs read the store today by paths they
+sprint ledger, no `tickets.toml` and no initiative ticket. Four scripts herald's Spec governs read the store today by paths they
 build themselves: the roadmap generator, the fact deriver, the currency check and the dossier's measurer. The fleet
 board reads a build input that steward writes from the same store. Nothing below is built yet.
 

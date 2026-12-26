@@ -375,7 +375,7 @@ fetch and the hash calculation are mocked, so no test touches the network.
 - Never drop a maintainer handle. The refresh path never rewrites a `source.url`. Only `--repair` rewrites one, and
   only from a hashed `files.pythonhosted.org` URL to the canonical form, with the sha256 unchanged and verified.
 - Never apply a dependency or pin change, or override a deliberate maintainer choice: report it.
-- Do not touch `src/shared/packages/pyforge-mason/`, `pixi.lock`, `recipes/**`, any the initiative ticket, or
+- Do not touch `src/shared/packages/pyforge-mason/`, `pixi.lock`, `recipes/**`, any initiative ticket, or
   `sprint-status-ledger.yaml`. The driver runs only on fixture trees here, and refreshing real recipes is Stories
   25.1 and 25.2's work.
 - In `pixi.toml`, touch only the one task table. This is Epic 25's one dated exception to its no-`pixi.toml`

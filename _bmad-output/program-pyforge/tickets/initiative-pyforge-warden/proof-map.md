@@ -10,7 +10,7 @@ clauses (DW-warden-cutover-2026-11-10-11), this file keeps the lanes and the gap
 
 The guard is `tests/meta/test_capability_proof_map.py` (live-tree lane). It reads only the table rows under the three
 headings below, *Lanes*, *Proof map* and *Gaps*, which must stay exact, and it fails when a capability
-the initiative ticket defines has no row or a row names one the initiative ticket does not define; when a cited module does not exist; when a
+the initiative ticket defines has no row or a row names one initiative ticket does not define; when a cited module does not exist; when a
 row's lane is not the lane its module runs in, or its command is not that lane's command from *Lanes*; and when a
 *Gaps* row names no ledger id, or one with no `### <id>:` row in warden's `deferred-work-ledger.md`.
 

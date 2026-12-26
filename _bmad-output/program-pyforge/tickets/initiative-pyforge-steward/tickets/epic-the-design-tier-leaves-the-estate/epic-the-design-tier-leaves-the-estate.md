@@ -18,7 +18,7 @@ Minted 2026-11-28 from the station Dream's entry of the same date, "the Design t
 travel as tracked sources", on the operator's rulings of 2026-11-28: "Repo-first" (the repository is the source of
 every deck) and "Everything in one PR". STEWRD-CAP-135 keeps its vocabulary clauses and loses its Design-tier drift
 clause, and the cutover Spec's `deck-carriage` answer now names the tracked sources under `presentations/` (two memlog
-decisions of the same date, each rendered into its the initiative ticket). The PRD and the architecture spine cite
+decisions of the same date, each rendered into its initiative ticket). The PRD and the architecture spine cite
 none of the removed clause, so no FR and no AD moves. Story 152.3, added the same day in the PR's integration, gives
 the Guild environment the pinned Playwright headless shell herald's refresh run (herald Story 67.5) measures in, and
 drops the `mcp` dependency herald kept for the retired Design transport; it realizes STEWRD-CAP-5 with no text change,

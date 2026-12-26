@@ -249,7 +249,7 @@ test.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-warden` WARDEN-CAP-26 (FR-43), through Story 16.1's AC9 and Story 16.5's
-  changed-files scan. No CAP is minted, and no the initiative ticket text changes.
+  changed-files scan. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-warden.md` § *Realization log*, the *2026-10-11 (leak guard terms)* entry.
 - Epic: Epic 18 (new), minted with `epic-18` (`backlog`) and `epic-18-retrospective` (`optional`). Epic 16 holds the
   fleet features and closes when Story 16.5 lands; this fix builds on 16.5 and does not reopen it.

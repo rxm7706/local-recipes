@@ -173,44 +173,32 @@ Durability first; curation is owned follow-up work.
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-FU-7-1: The Review Triage Log's `addressed_findings` never itemizes `defer` entries by the id they were just minted
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md` summary:
-  The Review Triage Log's `addressed_findings` never itemizes `defer` entries by the id they were just minted, unlike
-  `patch`/`bad_spec`, so a review pass and the DW id(s) it produced aren't linked anywhere in the spec file itself.
-  evidence: Found by review pass 1 (Blind Hunter, independent adversarial pass on this story's own diff). Confirmed by
-  inspection of `step-04-review.md`'s Classify section (step 4): the triage-log template records only
-  `intent_gap`/`bad_spec`/`patch`/`defer`/`reject` counts plus a free-text `addressed_findings` list, and only the
-  `patch`/`bad_spec` triage branches (step 5) actually instruct listing specifics under `addressed_findings` — the
-  `defer` branch never did, before or after this story's edit. Pre-existing (not introduced by this story's change to
-  the `defer` bullet itself), but now more valuable to close since `defer` entries carry real, citable ids going
-  forward. The triage log records one row per finding with its verdict and route (:62-67), and a defer goes only to
-  the spec's frontmatter `deferred:` list (:84-95). Ids are now minted later, at intake, by
-  scripts/deferred_work_intake.py via chain.mint_id_for_entry, and each ledger entry carries `source_spec` plus an
-  `origin: spec-deferred <fingerprint>` linking it back to the review. verified: 2026-10-01 — OBSOLETE — evidence in
-  resolution. (2026-09-30 deferral burn-down triage) promoted: 2026-08-11 (landing pass for doctor 7-1)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md`
+  summary: The Review Triage Log's `addressed_findings` never itemizes `defer` entries by the id they were just minted, unlike `patch`/`bad_spec`, so a review pass and the DW id(s) it produced aren't linked anywhere in the spec file itself.
+  evidence: Found by review pass 1 (Blind Hunter, independent adversarial pass on this story's own diff). Confirmed by inspection of `step-04-review.md`'s Classify section (step 4): the triage-log template records only `intent_gap`/`bad_spec`/`patch`/`defer`/`reject` counts plus a free-text `addressed_findings` list, and only the `patch`/`bad_spec` triage branches (step 5) actually instruct listing specifics under `addressed_findings` — the `defer` branch never did, before or after this story's edit. Pre-existing (not introduced by this story's change to the `defer` bullet itself), but now more valuable to close since `defer` entries carry real, citable ids going forward. Deferred rather than patched in this pass: fixing it means extending the Classify section's shared triage-log format and step 5's `defer` branch — a change to a different part of the file than this story's own scoped edit — and deserves its own focused pass.
+  severity: medium
+  status: closed
+  resolution: 2026-10-01 — obsolete: The triage log records one row per finding with its verdict and route (:62-67), and a defer goes only to the spec's frontmatter `deferred:` list (:84-95). Ids are now minted later, at intake, by scripts/deferred_work_intake.py via chain.mint_id_for_entry, and each ledger entry carries `source_spec` plus an `origin: spec-deferred <fingerprint>` linking it back to the review.
+  verified: 2026-10-01 — OBSOLETE — evidence in resolution. (2026-09-30 deferral burn-down triage)
+  promoted: 2026-08-11 (landing pass for doctor 7-1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-7-1-the-emitter-mints-identity-at-defer-time.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-FU-7-1-2: The `DW-FU-{story}` shape this story mints for non-mason stations already has an established, different meaning
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md` summary:
-  The `DW-FU-{story}` id shape this story mints for every non-mason station's generic `defer` findings is the exact
-  same shape the pre-existing "follow-up review still recommended" promotion mechanism already uses exclusively, under
-  a different field schema (`origin`/`severity`/`reason`/`status` there vs. `source_spec`/`summary`/`evidence` here) —
-  collision-safe by suffix, but no longer distinguishable by id prefix alone. evidence: Found by review pass 1 (Blind
-  Hunter). Not patched in this pass: the epic's convention is explicit and was operator-confirmed the same day as this
-  story, so resolving the overlap (e.g. giving generic defers a distinct discriminator) is a deliberate planning-level
-  decision above this story's remit, not something an unattended pass should silently override. severity: medium
-  status: resolved resolution: 2026-10-01 —
-  src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3187-3243 — mint_id_for_entry now mints
-  `DW-{station}-{story}[-n]` for every station ('both are pre-ruling shapes and are never minted again'). Landed as
-  steward Story 59.5 (merge bd984d9101, 2026-09-25; spec-59-5-one-mint-time-slugify-and-two-dw-families, `done`). New
-  intake ids therefore never use the `DW-FU-` prefix, which now belongs only to marshal's follow-up promoter
-  (pyforge-marshal core/deferred_work.py:197-201). verified: 2026-10-01 — RESOLVED — evidence in resolution.
-  (2026-09-30 deferral burn-down triage) promoted: 2026-08-11 (landing pass for doctor 7-1)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md`
+  summary: The `DW-FU-{story}` id shape this story mints for every non-mason station's generic `defer` findings is the exact same shape the pre-existing "follow-up review still recommended" promotion mechanism already uses exclusively, under a different field schema (`origin`/`severity`/`reason`/`status` there vs. `source_spec`/`summary`/`evidence` here) — collision-safe by suffix, but no longer distinguishable by id prefix alone.
+  evidence: Found by review pass 1 (Blind Hunter). Not patched in this pass: the epic's convention is explicit and was operator-confirmed the same day as this story, so resolving the overlap (e.g. giving generic defers a distinct discriminator) is a deliberate planning-level decision above this story's remit, not something an unattended pass should silently override.
+  severity: medium
+  status: resolved
+  resolution: 2026-10-01 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3187-3243 — mint_id_for_entry now mints `DW-{station}-{story}[-n]` for every station ('both are pre-ruling shapes and are never minted again'). Landed as steward Story 59.5 (merge bd984d9101, 2026-09-25; spec-59-5-one-mint-time-slugify-and-two-dw-families, `done`). New intake ids therefore never use the `DW-FU-` prefix, which now belongs only to marshal's follow-up promoter (pyforge-marshal core/deferred_work.py:197-201).
+  verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
+  promoted: 2026-08-11 (landing pass for doctor 7-1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
+  verified: 2026-09-02 — still-open
 
 ### DW-FU-7-1-3: `bmad-loop-sweep`'s canonical deferred-work format mandates a different id scheme and a dedupe check for the very file this emitter now mints station-convention ids into
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md`
@@ -269,54 +257,32 @@ Durability first; curation is owned follow-up work.
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/2 present (absent: _bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-7-1-the-emitter-mints-identity-at-defer-time.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-5: Follow-up review still recommended for 7-1-the-emitter-mints-identity-at-defer-time after the damping cap was spent
-origin: review-budget-followup source_spec: `spec-7-1-the-emitter-mints-identity-at-defer-time.md` severity: low
-reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status:
-done, verify green) while the review pass still recommended an independent follow-up. The work was committed by
-bmad-loop run 20260810-192603-53da; this entry preserves the lingering recommendation for a deliberate later review.
-status: closed verified: 2026-10-01 — NEEDS-DECISION — No location/evidence in the ledger entry; it is a bookkeeping
-marker that a follow-up review was recommended for spec-7-1 but never spent (the damping cap of 2 follow-up reviews
-per run was already exhausted). No code claim to verify. (2026-09-30 deferral burn-down triage) decision: Is it worth
-spending a dedicated follow-up review pass on spec-7-1 now, this long after the story shipped, or should this debt
-marker simply be closed as accepted risk? severity: medium status: closed resolution: Operator ruling 2026-10-03
-(deferral burn-down Phase 3): close -- Story 7.1's whole change has been removed. Every other 7.1 review finding was
-already closed as obsolete or resolved on 2026-10-01, and Story 66.2's loop-era rule applies here too. verified:
-2026-10-03 — .claude/skills/bmad-agent-dev/step-04-review.md does not exist on main. The current
-.claude/skills/bmad-agent-dev/step-04-review.md:84-95 writes deferrals only to frontmatter `deferred:`. Sibling rows
-were closed: DW-FU-7-1 and DW-FU-7-1-3 as obsolete, DW-FU-7-1-2/-4/-5/-6 as resolved
-(_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:163-245). There is no
-DW-FRR-7-1, because DW-5
-(_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:247-256, origin:
-review-budget-followup at column 0) is the carrier for spec-7-1, which is done plus flagged (frontmatter :5/:7). The
-block has two status: lines (:252, :256) and two severities (low, medium); whoever closes it must flip both. The
-carrier check ignores status, so the meta test stays green. promoted: 2026-08-11 (landing pass, doctor 7-1 review)
+origin: review-budget-followup
+source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md`
+severity: low
+reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260810-192603-53da; this entry preserves the lingering recommendation for a deliberate later review.
+status: closed
+  verified: 2026-10-01 — NEEDS-DECISION — No location/evidence in the ledger entry; it is a bookkeeping marker that a follow-up review was recommended for spec-7-1 but never spent (the damping cap of 2 follow-up reviews per run was already exhausted). No code claim to verify. (2026-09-30 deferral burn-down triage)
+  decision: Is it worth spending a dedicated follow-up review pass on spec-7-1 now, this long after the story shipped, or should this debt marker simply be closed as accepted risk?
+  severity: medium
+  status: closed
+  resolution: Operator ruling 2026-10-03 (deferral burn-down Phase 3): close -- Story 7.1's whole change has been removed. Every other 7.1 review finding was already closed as obsolete or resolved on 2026-10-01, and Story 66.2's loop-era rule applies here too.
+  verified: 2026-10-03 — .claude/skills/bmad-agent-dev/step-04-review.md does not exist on main. The current .claude/skills/bmad-agent-dev/step-04-review.md:84-95 writes deferrals only to frontmatter `deferred:`. Sibling rows were closed: DW-FU-7-1 and DW-FU-7-1-3 as obsolete, DW-FU-7-1-2/-4/-5/-6 as resolved (_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:163-245). There is no DW-FRR-7-1, because DW-5 (_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md:247-256, origin: review-budget-followup at column 0) is the carrier for spec-7-1, which is done plus flagged (frontmatter :5/:7). The block has two status: lines (:252, :256) and two severities (low, medium); whoever closes it must flip both. The carrier check ignores status, so the meta test stays green.
+  promoted: 2026-08-11 (landing pass, doctor 7-1 review)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-FU-7-1-7: marshal's promoter cannot suffix around an id collision, so a minted id that reuses a promoted-follow-up id silently cancels a real promotion
-- source_spec:
-  `{project-root}/_bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-7-1-the-emitter-mints-identity-at-defer-time.md`
-  summary: marshal's promoter cannot suffix around an id collision, so a minted id that reuses a promoted-follow-up id
-  silently cancels a real promotion. evidence: Found by review pass 4 (Blind Hunter). Verified by direct inspection of
-  `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py`: `promoted_id()` is documented as
-  having "no numeric counter" and returns the follow-up shape built from `render_filename_slug(story_key)` alone,
-  while `deferrals_to_promote()` skips any candidate whose `promoted_id` already appears as a complete token in the
-  tracked text (`_tracked_promoted_ids`, `_PROMOTED_ID_TOKEN_RE`). The emitter can suffix around a collision; the
-  promoter cannot. So once an emitter-minted entry for a story is promoted into the tracked ledger, a genuine
-  `review-budget-followup` deferral for that same story is dropped by `marshal land` with no error, and its Tier-3
-  generic id then reds the deferred-work gate with nothing able to close it. Live today for this very story:
-  `DW-FU-7-1` is already in doctor's tracked ledger. This is causally distinct from `DW-FU-7-1-2`, and in fact
-  falsifies that entry's stated premise -- it records the overlap as "collision-safe by suffix", which holds only on
-  the emitter side. Not patched in this pass: Story 7.1's Never clause scopes the promotion mechanism out ("Never
-  touch the tracked ledger, the promotion mechanism..."), and the shape mapping itself is operator-confirmed in the
-  epic. Intake mints `DW-<station>-<story>`, which cannot collide with the old `DW-FU-` promoter form. (deferral
-  burn-down, Story 76.1) verified: 2026-10-01 — STANDS —
-  src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py:197-201 — promoted_id is still
-  `DW-FU-{render_filename_slug(story_key)}` with no counter, and deferrals_to_promote (:238-275) skips a candidate
-  whose id already appears as a token in the tracked text. The live caller is marshal cli/land.py:1133-1182, and
-  bmad_loop/engine.py still emits `review-budget-followup`. Severity medium -> low by the 2026-10-01 triage.
-  (2026-09-30 deferral burn-down triage) promoted: 2026-08-11 (landing pass, doctor 7-1 review)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-deferred-work-visibility/tickets/story-the-emitter-mints-identity-at-defer-time-plan.md`
+  summary: marshal's promoter cannot suffix around an id collision, so a minted id that reuses a promoted-follow-up id silently cancels a real promotion.
+  evidence: Found by review pass 4 (Blind Hunter). Verified by direct inspection of `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py`: `promoted_id()` is documented as having "no numeric counter" and returns the follow-up shape built from `render_filename_slug(story_key)` alone, while `deferrals_to_promote()` skips any candidate whose `promoted_id` already appears as a complete token in the tracked text (`_tracked_promoted_ids`, `_PROMOTED_ID_TOKEN_RE`). The emitter can suffix around a collision; the promoter cannot. So once an emitter-minted entry for a story is promoted into the tracked ledger, a genuine `review-budget-followup` deferral for that same story is dropped by `marshal land` with no error, and its Tier-3 generic id then reds the deferred-work gate with nothing able to close it. Live today for this very story: `DW-FU-7-1` is already in doctor's tracked ledger. This is causally distinct from `DW-FU-7-1-2`, and in fact falsifies that entry's stated premise -- it records the overlap as "collision-safe by suffix", which holds only on the emitter side. Not patched in this pass: Story 7.1's Never clause scopes the promotion mechanism out ("Never touch the tracked ledger, the promotion mechanism..."), and the shape mapping itself is operator-confirmed in the epic. Resolving it is a planning-level decision on `DW-FU-7-1-2`'s ground, now with the harder constraint that suffixing is not a workaround.
+  severity: low
+  status: closed
+  resolution: 2026-11-29 — obsolete: Intake mints `DW-<station>-<story>`, which cannot collide with the old `DW-FU-` promoter form. (deferral burn-down, Story 76.1)
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py:197-201 — promoted_id is still `DW-FU-{render_filename_slug(story_key)}` with no counter, and deferrals_to_promote (:238-275) skips a candidate whose id already appears as a token in the tracked text. The live caller is marshal cli/land.py:1133-1182, and bmad_loop/engine.py still emits `review-budget-followup`. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
+  promoted: 2026-08-11 (landing pass, doctor 7-1 review)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -383,43 +349,12 @@ carrier check ignores status, so the meta test stays green. promoted: 2026-08-11
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/2 present (absent: _bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-7-3-the-detector-sees-anonymous-tier-3-entries.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-CHAIN-COMPLETENESS-1: INV-A's spec-not-decomposed test is a bare substring match, so a Spec can grow capabilities with no stories and still read as fully decomposed
-- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md` summary:
-  `chain-completeness`'s INV-A (`sources/board.py::_check_project_chain_completeness`) decides "this open Spec is
-  decomposed" by testing whether the Spec's slug appears **anywhere** in the concatenated prose of the project's PRDs
-  and `epics*.md` (`if bare not in prose and slug not in prose`). It is a substring test over a blob, not a coverage
-  test over capabilities — so once ANY epic mentions a Spec by name, that Spec reads as decomposed forever, no matter
-  how many capabilities are later added to it with zero stories against them. evidence: Found by execution 2026-08-15,
-  not inference. `spec-deferred-work-visibility` was extended the same day from 3 capabilities to 10 (CAP-4..10 added,
-  PR #521). Epic 7's prose already contained the string `spec-deferred-work-visibility`, so `pixi run -e local-recipes
-  python -m pyforge.doctor.sources chain-completeness` reported `ok -- every open Spec is decomposed, and epics,
-  ledger and board agree` while **seven of its ten capabilities had no story anywhere in the fleet**. Confirmed by
-  reading `board.py:463-477`: the loop is over `pa.glob("specs/spec-*/SPEC.md")`, the membership test is `bare not in
-  prose and slug not in prose`, and nothing parses `CAP-` ids on either side. This is structurally the SAME defect
-  class the owning Spec itself exists to fix -- a set/substring membership test that reports OK while missing most of
-  what it claims to check (cf. that Spec's own `_DW_RE` two-set comparison, which passed while 470 anonymous deferrals
-  were invisible). The gap was closed for THIS spec by hand (Epics 8 and 9, appended 2026-08-15), which is exactly the
-  manual compensation that makes the detector's blind spot easy to keep not noticing. status: partially closed raised:
-  2026-08-15 — raised directly (not promoted from Tier-3) while answering that Spec's Q5, and deliberately NOT folded
-  into it as CAP-11: it is a different detector (`sources/board.py`'s chain-completeness, not `sources/chain.py`'s
-  deferred-work), and reopening a Spec at the moment its decomposition lands would defeat the purpose of decomposing
-  it. Owner: doctor (owns `board.py`). A real fix needs INV-A to compare the Spec's declared `CAP-` ids against the
-  CAP ids cited in the project's epics/stories prose, and to report the uncovered ones by id rather than answering a
-  yes/no per Spec. closed: 2026-08-21 — Story 12.3 landed (Round 4 re-derive, after three bad_spec loopbacks on rounds
-  1-3), and closes the ORIGINAL defect this entry was raised for: `board.py` now parses each open Spec's declared
-  `CAP-N` ids from its `## Capabilities` section and every `CAP-` citation actually present in the project's PRD/epics
-  prose (bare `CAP-N`, inclusive range `CAP-N..M`, prefixed range `CAP-N..CAP-M`, slash-grouped `CAP-N/M/O`), scoped
-  per-Spec via an any-slug-occurrence citation window (ended by the next Spec's own anchor or capped at the second `##
-  ` heading past the anchor, whichever is nearer) — never pooled flat across a project, which would let two
-  same-numbered Specs falsely cover each other (the Round 2 defect class). The uncovered ids are reported by name
-  (e.g. `CAP-4..10`), not a single yes/no per Spec. A Spec with zero declared CAP ids keeps the original
-  bare-substring fallback, byte-identical. Round 4's own contribution: each source file's own preamble (everything
-  before THAT FILE'S first `## ` heading) is stripped at prose-build time, before concatenation — replacing Round 3's
-  whole-blob, first-file-only exclusion, which only protected whichever file happened to sort first and left every
-  later file's own preamble (e.g. an tickets.toml's own frontmatter `currency_review` field) still exploitable.
-  **Marked "partially closed", not "closed"**: Round 4's own post-landing adversarial review (Blind Hunter)
-  live-reproduced two further leaks in the SAME preamble-stripping heuristic — see `DW-CHAIN-COMPLETENESS-4` and
-  `DW-CHAIN-COMPLETENESS-5`, minted the same day rather than triggering a fifth bad_spec loopback on a heuristic that
-  has now needed narrowing four times running.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`
+  summary: `chain-completeness`'s INV-A (`sources/board.py::_check_project_chain_completeness`) decides "this open Spec is decomposed" by testing whether the Spec's slug appears **anywhere** in the concatenated prose of the project's PRDs and `epics*.md` (`if bare not in prose and slug not in prose`). It is a substring test over a blob, not a coverage test over capabilities — so once ANY epic mentions a Spec by name, that Spec reads as decomposed forever, no matter how many capabilities are later added to it with zero stories against them.
+  evidence: Found by execution 2026-08-15, not inference. `spec-deferred-work-visibility` was extended the same day from 3 capabilities to 10 (CAP-4..10 added, PR #521). Epic 7's prose already contained the string `spec-deferred-work-visibility`, so `pixi run -e local-recipes python -m pyforge.doctor.sources chain-completeness` reported `ok -- every open Spec is decomposed, and epics, ledger and board agree` while **seven of its ten capabilities had no story anywhere in the fleet**. Confirmed by reading `board.py:463-477`: the loop is over `pa.glob("specs/spec-*/SPEC.md")`, the membership test is `bare not in prose and slug not in prose`, and nothing parses `CAP-` ids on either side. This is structurally the SAME defect class the owning Spec itself exists to fix -- a set/substring membership test that reports OK while missing most of what it claims to check (cf. that Spec's own `_DW_RE` two-set comparison, which passed while 470 anonymous deferrals were invisible). The gap was closed for THIS spec by hand (Epics 8 and 9, appended 2026-08-15), which is exactly the manual compensation that makes the detector's blind spot easy to keep not noticing.
+  status: partially closed
+  raised: 2026-08-15 — raised directly (not promoted from Tier-3) while answering that Spec's Q5, and deliberately NOT folded into it as CAP-11: it is a different detector (`sources/board.py`'s chain-completeness, not `sources/chain.py`'s deferred-work), and reopening a Spec at the moment its decomposition lands would defeat the purpose of decomposing it. Owner: doctor (owns `board.py`). A real fix needs INV-A to compare the Spec's declared `CAP-` ids against the CAP ids cited in the project's epics/stories prose, and to report the uncovered ones by id rather than answering a yes/no per Spec.
+  closed: 2026-08-21 — Story 12.3 landed (Round 4 re-derive, after three bad_spec loopbacks on rounds 1-3), and closes the ORIGINAL defect this entry was raised for: `board.py` now parses each open Spec's declared `CAP-N` ids from its `## Capabilities` section and every `CAP-` citation actually present in the project's PRD/epics prose (bare `CAP-N`, inclusive range `CAP-N..M`, prefixed range `CAP-N..CAP-M`, slash-grouped `CAP-N/M/O`), scoped per-Spec via an any-slug-occurrence citation window (ended by the next Spec's own anchor or capped at the second `## ` heading past the anchor, whichever is nearer) — never pooled flat across a project, which would let two same-numbered Specs falsely cover each other (the Round 2 defect class). The uncovered ids are reported by name (e.g. `CAP-4..10`), not a single yes/no per Spec. A Spec with zero declared CAP ids keeps the original bare-substring fallback, byte-identical. Round 4's own contribution: each source file's own preamble (everything before THAT FILE'S first `## ` heading) is stripped at prose-build time, before concatenation — replacing Round 3's whole-blob, first-file-only exclusion, which only protected whichever file happened to sort first and left every later file's own preamble (e.g. an tickets.toml's own frontmatter `currency_review` field) still exploitable. **Marked "partially closed", not "closed"**: Round 4's own post-landing adversarial review (Blind Hunter) live-reproduced two further leaks in the SAME preamble-stripping heuristic — see `DW-CHAIN-COMPLETENESS-4` and `DW-CHAIN-COMPLETENESS-5`, minted the same day rather than triggering a fifth bad_spec loopback on a heuristic that has now needed narrowing four times running.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -427,14 +362,14 @@ carrier check ignores status, so the meta test stays green. promoted: 2026-08-11
 
   verified: 2026-09-07 — resolved — re-read against live code (agent judgment, not mechanical), resolving the self-contradiction between this entry's own `status: partially closed`/`closed: 2026-08-21` fields above and the two prior mechanical `verified: ... still-open` stamps. `board.py:156-193` (`_CAP_SECTION_HEADING_RE`, `_CAP_DECL_LINE_RE`, `_CAP_CITATION_RE`, `_parse_declared_cap_ids`) confirms Story 12.3's CAP-N-id comparison is genuinely landed exactly as this entry's own `closed:` note describes — the ORIGINAL defect this entry was raised for (a bare-substring "decomposed" test) is truly fixed, not merely claimed. The two `still-open` verified lines above are mechanical fleet-hygiene stamps, not a real re-read: both explicitly say "agent judgment not applied" and both derive their verdict from a closed vocabulary that has no "partially closed" member, so an unrecognized `status:` string defaults to `still-open` — they are not evidence of a real disagreement with this entry's own recorded resolution. `partially closed` is the semantically correct status: the residual gaps that keep this entry short of a full `closed` are two INDEPENDENTLY TRACKED follow-on defects, `DW-CHAIN-COMPLETENESS-4` and `DW-CHAIN-COMPLETENESS-5`, both re-confirmed still genuinely open in current code during this pass (`board.py`'s per-file preamble stripping keeps everything AFTER a file's own first `## ` heading un-stripped — the exact `## Changelog`-shaped leak DW-CHAIN-COMPLETENESS-4 describes — and a file with NO `## ` heading anywhere is still kept whole and unstripped, DW-CHAIN-COMPLETENESS-5). `DW-CHAIN-COMPLETENESS-3`'s exact-string `## Capabilities` heading match is also unchanged/still open. No code change made or owed for THIS entry specifically — its own status is accurate as written; the outstanding work lives entirely under -3/-4/-5's own entries.
 
-  verified: 2026-09-09 — still-open — re-read against live code (agent judgment) during the fleet-readiness pass. A FOURTH route into this entry's defect class was found, and it is the one the fleet actually took: `board.py:715` reads `status = ...get("status", "")` and `:716` `continue`s when the value is not in `OPEN_SPEC_STATUSES`, so a the initiative ticket with **no `status:` key at all** fails the membership test and is silently exempted from INV-A entirely — not a weak check, no check. **8 Specs fleet-wide** are in that state, **4 of them doctor's own**, and re-running INV-A's own `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` with the status gate lifted shows `spec-pixi-candidate-currency` with **all 5 declared CAPs uncovered** while `chain-completeness` reports `ok`. Note the asymmetry this closes: the Dream side already flags a missing status (`chain.py:993`). Vesselled 2026-09-09 as doctor **Story 21.2** (`spec-status-missing`, emit a finding, never guess an implied status — treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason` for a bookkeeping omission); the four doctor Specs' own missing `status:` lines are corrected by the Class-B memlog entries of the same pass. Source: `fleet-readiness-decision-batch-2026-09-09.md` § 2.3 C8 / doctor-B5. `partially closed` remains the correct status for this entry; nothing about -3/-4/-5 changed.
+  verified: 2026-09-09 — still-open — re-read against live code (agent judgment) during the fleet-readiness pass. A FOURTH route into this entry's defect class was found, and it is the one the fleet actually took: `board.py:715` reads `status = ...get("status", "")` and `:716` `continue`s when the value is not in `OPEN_SPEC_STATUSES`, so an initiative ticket with **no `status:` key at all** fails the membership test and is silently exempted from INV-A entirely — not a weak check, no check. **8 Specs fleet-wide** are in that state, **4 of them doctor's own**, and re-running INV-A's own `_parse_declared_cap_ids` / `_cited_cap_ids_by_spec` with the status gate lifted shows `spec-pixi-candidate-currency` with **all 5 declared CAPs uncovered** while `chain-completeness` reports `ok`. Note the asymmetry this closes: the Dream side already flags a missing status (`chain.py:993`). Vesselled 2026-09-09 as doctor **Story 21.2** (`spec-status-missing`, emit a finding, never guess an implied status — treating absence as `draft` would red `spec-pyforge-marshal` and `spec-pyforge-mason` for a bookkeeping omission); the four doctor Specs' own missing `status:` lines are corrected by the Class-B memlog entries of the same pass. Source: `fleet-readiness-decision-batch-2026-09-09.md` § 2.3 C8 / doctor-B5. `partially closed` remains the correct status for this entry; nothing about -3/-4/-5 changed.
 
 ### DW-CHAIN-COMPLETENESS-2: Story 12.3's newly-precise INV-A surfaces 7 real CAP-coverage gaps in pyforge-marshal and pyforge-steward that the old bare-substring check could never have caught
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-fleet-s-own-hygiene-verification-tooling-get/tickets/story-chain-completeness-parses-capability-ids-not-a-b-plan.md`
   summary: Now that `chain-completeness`'s INV-A compares a Spec's declared `CAP-N` ids against the ids actually cited for that Spec in its own project's PRD/epics prose (Story 12.3, closing `DW-CHAIN-COMPLETENESS-1`), a live run against this repo's real `_bmad-output/projects/` tree surfaces 7 genuine, previously-invisible capability-coverage gaps — none owned by `pyforge-doctor`, so none are this story's own to fix. `pyforge-marshal`: `spec-agent-tool-surface` (CAP-1..4), `spec-dashboard-project-path-derivation` (CAP-1..4), `spec-loop-home-fleet-refresh` (CAP-1..3), `spec-sprint-status-auto-promote` (CAP-1..4), `spec-pyforge-core` (CAP-1..7, ALL of it), and `spec-surface-drift-reconciliation` (CAP-7 only, a partial gap). `pyforge-steward`: `spec-jira-github-projects-sync` (CAP-2..5).
-  evidence: Confirmed genuine for every entry, not a parsing artifact, by reading the underlying planning artifacts directly (independently re-verified across this story's Round 2, 3, and 4 review passes; the live finding set was identical across all of them, including after Round 3/4's preamble-leak fixes — proving the two fixed leaks were latent/inert and never the source of any of these 7 findings). Five of the six marshal Specs (`agent-tool-surface`, `dashboard-project-path-derivation`, `loop-home-fleet-refresh`, `sprint-status-auto-promote`, `pyforge-core`) are among the "8 previously-undecomposed Marshal Specs absorbed as FR-128..FR-163" named in `prd.md`'s own 2026-08-08 `currency_review` comment — their epics (where any exist at all; `spec-pyforge-core`'s Epic 14 cites only `FR-N`, never once repeating a `CAP-` id) predate or never adopted the `CAP-N` citation convention their own the initiative ticket later gained. `spec-surface-drift-reconciliation`'s `prd.md` cites `CAP-1..CAP-6` explicitly but never `CAP-7`. `spec-jira-github-projects-sync`'s own `tickets.toml` Story 8.7 cites only "CAP-1 residual," matching its own `currency_review`'s "previously undecomposed" language for the rest. This is precisely the defect class `DW-CHAIN-COMPLETENESS-1` existed to surface — it was structurally impossible for the OLD bare-substring check to ever report any of these, since every one of these Specs' slugs already appears somewhere in its own project's prose. Reproducible: `pixi run -e local-recipes python -m pyforge.doctor.sources chain-completeness`.
+  evidence: Confirmed genuine for every entry, not a parsing artifact, by reading the underlying planning artifacts directly (independently re-verified across this story's Round 2, 3, and 4 review passes; the live finding set was identical across all of them, including after Round 3/4's preamble-leak fixes — proving the two fixed leaks were latent/inert and never the source of any of these 7 findings). Five of the six marshal Specs (`agent-tool-surface`, `dashboard-project-path-derivation`, `loop-home-fleet-refresh`, `sprint-status-auto-promote`, `pyforge-core`) are among the "8 previously-undecomposed Marshal Specs absorbed as FR-128..FR-163" named in `prd.md`'s own 2026-08-08 `currency_review` comment — their epics (where any exist at all; `spec-pyforge-core`'s Epic 14 cites only `FR-N`, never once repeating a `CAP-` id) predate or never adopted the `CAP-N` citation convention their own initiative ticket later gained. `spec-surface-drift-reconciliation`'s `prd.md` cites `CAP-1..CAP-6` explicitly but never `CAP-7`. `spec-jira-github-projects-sync`'s own `tickets.toml` Story 8.7 cites only "CAP-1 residual," matching its own `currency_review`'s "previously undecomposed" language for the rest. This is precisely the defect class `DW-CHAIN-COMPLETENESS-1` existed to surface — it was structurally impossible for the OLD bare-substring check to ever report any of these, since every one of these Specs' slugs already appears somewhere in its own project's prose. Reproducible: `pixi run -e local-recipes python -m pyforge.doctor.sources chain-completeness`.
   status: resolved
-  resolution: 2026-10-01 — `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources chain-completeness` exits 0 with 'every open Spec is decomposed'. Six of the seven named Specs are now `status: absorbed` (spec-agent-tool-surface, spec-dashboard-project-path-derivation, spec-loop-home-fleet-refresh, spec-sprint-status-auto-promote, spec-surface-drift-reconciliation, spec-jira-github-projects-sync); absorbed CAPs are owed by the absorbing chain (board.py:94-96). spec-pyforge-core is `ready` and passes INV-A. The 2026-09-09 'undercount by construction' (Specs with no status: key) is closed: board.py:856 now emits `spec-status-missing`, and no the initiative ticket in any project lacks a status: line (checked by a loop o…
+  resolution: 2026-10-01 — `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources chain-completeness` exits 0 with 'every open Spec is decomposed'. Six of the seven named Specs are now `status: absorbed` (spec-agent-tool-surface, spec-dashboard-project-path-derivation, spec-loop-home-fleet-refresh, spec-sprint-status-auto-promote, spec-surface-drift-reconciliation, spec-jira-github-projects-sync); absorbed CAPs are owed by the absorbing chain (board.py:94-96). spec-pyforge-core is `ready` and passes INV-A. The 2026-09-09 'undercount by construction' (Specs with no status: key) is closed: board.py:856 now emits `spec-status-missing`, and no initiative ticket in any project lacks a status: line (checked by a loop o…
   verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
   severity: medium
   raised: 2026-08-21 — raised while running Story 12.3's own required live-sanity-check gate (its spec's Acceptance Criteria: inspect every new finding before closing `DW-CHAIN-COMPLETENESS-1`); first drafted during Round 2's review pass, then re-minted (identically) after Rounds 2 and 3's own code was separately reverted by later bad_spec loopbacks, landing here once Round 4's fix shipped with the same 7 findings unchanged throughout. Owner: pyforge-marshal (6 of 7 findings) and pyforge-steward (1 of 7) — decomposing these Specs' own remaining capabilities into their own epics/stories is planning work for those stations, not a `board.py` code change, and out of `board.py`'s own Never clause ("do not touch INV-B/C/D... same signature, same call site").
@@ -445,17 +380,17 @@ carrier check ignores status, so the meta test stays green. promoted: 2026-08-11
 
   verified: 2026-09-09 — still-open — re-measured against live artifacts during the fleet-readiness pass. The 7 findings this entry names are unchanged and still belong to marshal (6) and steward (1). What the pass adds is that the 7 are an **undercount by construction**: re-running INV-A's own parsers with the status gate lifted exposes a further 21 uncovered CAPs hidden behind Specs carrying no `status:` key — marshal `spec-pyforge-marshal` (17 of 18 uncovered), `spec-marshal-land-cross-project-story-key-collision` (2/2), `spec-marshal-status-harness-run-id-poisoning` (2/2); mason `spec-pyforge-mason` (7/7); doctor `spec-pixi-candidate-currency` (5/5). Doctor's own half is vesselled the same day (`spec-pixi-candidate-currency` gains `status: ready` + **Story 21.7** for CAP-4; `spec-backlog-intake-check` and `spec-fleet-hygiene-verification-exemplar-program` gain `status: shipped`, 0 uncovered each; `spec-deferred-work-resolution-sweep` gains `status: in-progress` + CAP-9 → **Story 21.8**). The marshal and mason halves stay with their stations, exactly as this entry's `raised:` note already scopes them — Class B of the batch flips those Specs' statuses, at which point INV-A will report their CAPs for the first time. Source: `fleet-readiness-decision-batch-2026-09-09.md` § 2.2 (doctor rows) + doctor report § E.
 
-### DW-CHAIN-COMPLETENESS-3: `_parse_declared_cap_ids`'s `## Capabilities` heading match is exact-string, case-sensitive, no trailing text, so a the initiative ticket using a different heading convention silently falls back to the (weaker) bare-substring check
+### DW-CHAIN-COMPLETENESS-3: `_parse_declared_cap_ids`'s `## Capabilities` heading match is exact-string, case-sensitive, no trailing text, so an initiative ticket using a different heading convention silently falls back to the (weaker) bare-substring check
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-fleet-s-own-hygiene-verification-tooling-get/tickets/story-chain-completeness-parses-capability-ids-not-a-b-plan.md`
-  summary: `board.py::_parse_declared_cap_ids` recognizes only a literal `## Capabilities` heading (exact string, case-sensitive, no trailing text) as the start of a Spec's declared-CAP-ids section. A the initiative ticket using any other heading for the same content — confirmed live: `spec-dream-to-code-model-self-verification`'s the initiative ticket uses `## Scope (capabilities)` — parses to zero declared ids, which is INV-A's own signal to fall back to the original, weaker bare-substring check instead of being detected and flagged as a genuine coverage gap or a malformed-but-real Capabilities section.
-  evidence: Found during Story 12.3's review pass 1 (adversarial review) via a live grep of every tracked the initiative ticket's section headings fleet-wide; confirmed by reading `spec-dream-to-code-model-self-verification/SPEC.md` directly. Deliberately not folded into Story 12.3's own fix (its Never clause scopes the story to the `board.py` INV-A comparison logic, not to auditing every the initiative ticket heading-convention variant fleet-wide — a separate, larger scope question, possibly its own catalog item under `hygiene-gap-catalog.md` Category 1).
+  summary: `board.py::_parse_declared_cap_ids` recognizes only a literal `## Capabilities` heading (exact string, case-sensitive, no trailing text) as the start of a Spec's declared-CAP-ids section. An initiative ticket using any other heading for the same content — confirmed live: `spec-dream-to-code-model-self-verification`'s the initiative ticket uses `## Scope (capabilities)` — parses to zero declared ids, which is INV-A's own signal to fall back to the original, weaker bare-substring check instead of being detected and flagged as a genuine coverage gap or a malformed-but-real Capabilities section.
+  evidence: Found during Story 12.3's review pass 1 (adversarial review) via a live grep of every tracked the initiative ticket's section headings fleet-wide; confirmed by reading `spec-dream-to-code-model-self-verification/SPEC.md` directly. Deliberately not folded into Story 12.3's own fix (its Never clause scopes the story to the `board.py` INV-A comparison logic, not to auditing every initiative ticket heading-convention variant fleet-wide — a separate, larger scope question, possibly its own catalog item under `hygiene-gap-catalog.md` Category 1).
   status: closed
   resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way
   verified: 2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:470
 
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:236 _CAP_SECTION_HEADING_RE = re.compile(r"^## Capabilities\s*$", re.MULTILINE) is unchanged -- still exact-string, case-sensitive, no trailing text. (2026-09-30 deferral burn-down triage)
   severity: low
-  raised: 2026-08-21 — raised during Story 12.3's review pass 1, deferred rather than folded in to keep that story's diff bounded to its one scoped bug; minted here as promised in that pass's own triage log, once the story actually landed. Owner: doctor (owns `board.py`'s INV-A parsing) — a real fix widens `_CAP_SECTION_HEADING_RE` to tolerate case/trailing-text variance, or standardizes every the initiative ticket onto one heading spelling (a `bmad-agent-po` template question, not purely a `board.py` one).
+  raised: 2026-08-21 — raised during Story 12.3's review pass 1, deferred rather than folded in to keep that story's diff bounded to its one scoped bug; minted here as promised in that pass's own triage log, once the story actually landed. Owner: doctor (owns `board.py`'s INV-A parsing) — a real fix widens `_CAP_SECTION_HEADING_RE` to tolerate case/trailing-text variance, or standardizes every initiative ticket onto one heading spelling (a `bmad-agent-po` template question, not purely a `board.py` one).
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -478,21 +413,16 @@ carrier check ignores status, so the meta test stays green. promoted: 2026-08-11
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-12-3-chain-completeness-parses-capability-ids-not-a-bare-substring-match.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
 ### DW-CHAIN-COMPLETENESS-5: a source file with NO `## ` heading anywhere is kept whole, unstripped — its entire text (including anything preamble-shaped) remains searchable for false citations
-- source_spec:
-  `_bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-12-3-chain-completeness-parses-capability-ids-not-a-bare-substring-match.md`
-  summary: When a source file has no `## ` heading at all, Round 4's per-file preamble stripping has no signal to
-  slice against and keeps the file's text whole, unchanged — so a slug+CAP-id adjacency anywhere in that file's prose
-  (there being no "preamble" boundary to strip) can still open a false citation window, the same leak class as
-  `DW-CHAIN-COMPLETENESS-4` triggered by a different shape. evidence: Confirmed directly in `board.py`'s own
-  preamble-stripping code and comments ("a file with no `## ` heading anywhere is kept whole, unchanged -- there is no
-  signal to slice against"), live-reproduced during Story 12.3's Round 4 review pass with a synthetic headerless
-  `epics*.md`-shaped fixture.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-fleet-s-own-hygiene-verification-tooling-get/tickets/story-chain-completeness-parses-capability-ids-not-a-b-plan.md`
+  summary: When a source file has no `## ` heading at all, Round 4's per-file preamble stripping has no signal to slice against and keeps the file's text whole, unchanged — so a slug+CAP-id adjacency anywhere in that file's prose (there being no "preamble" boundary to strip) can still open a false citation window, the same leak class as `DW-CHAIN-COMPLETENESS-4` triggered by a different shape.
+  evidence: Confirmed directly in `board.py`'s own preamble-stripping code and comments ("a file with no `## ` heading anywhere is kept whole, unchanged -- there is no signal to slice against"), live-reproduced during Story 12.3's Round 4 review pass with a synthetic headerless `epics*.md`-shaped fixture.
+  status: closed
+  resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way
+  verified: 2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:394
 
-  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:799 still
-  carries the comment 'kept whole, unchanged -- there is no signal to slice against' for a headerless file. Owner:
-  doctor (owns `board.py`'s INV-A parsing). No live occurrence today; revisit if a real headerless
-  `prd.md`/`epics*.md` ever surfaces fleet-wide, or fold into `DW-CHAIN-COMPLETENESS-4`'s redesign if that work
-  happens first.
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:799 still carries the comment 'kept whole, unchanged -- there is no signal to slice against' for a headerless file.
+  severity: low
+  raised: 2026-08-21 — raised during Story 12.3's Review pass 3, minted as a proper ledger entry at landing time per that pass's own commitment. Owner: doctor (owns `board.py`'s INV-A parsing). No live occurrence today; revisit if a real headerless `prd.md`/`epics*.md` ever surfaces fleet-wide, or fold into `DW-CHAIN-COMPLETENESS-4`'s redesign if that work happens first.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -525,7 +455,7 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   resolution: 2026-10-03 — Both matchers now read a glob-less trailing-slash entry as that directory's subtree: `_glob_to_re` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1698`, the expansion at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1714-1715`) and its script twin `glob_to_re` (`scripts/spec_surface_check.py:110`, expansion at `scripts/spec_surface_check.py:112`), kept deliberately in sync. `spec-pyforge-marshal/SPEC.md:107`'s `.claude/skills/conda-forge-expert/tests/meta/` therefore governs what it names. Every Spec whose governed set grew was reconciled on its own memlog and scoped-stamped in this change: spec-pyforge-marshal (+65 paths) and spec-pyforge-steward (+40, its `src/platform/deploy/charts/platform/` entry). Landed as doctor Story 41.1.
   verified: 2026-10-03 — RESOLVED — re-read at the landing HEAD: the expansion is at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:1714-1715` and `scripts/spec_surface_check.py:112`; pinned by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py::test_trailing_slash_and_brace_globs_are_judged_by_what_they_match` (`src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py:1368`) and the twin-parity `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py::test_stamp_script_glob_to_re_matches_chain` (`src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py:1683`).
   severity: medium
-  verified: 2026-10-01 — STANDS — The original entry moved when spec-dream-to-code-model-self-verification was absorbed: the trailing-slash `.claude/skills/conda-forge-expert/tests/meta/` now sits at _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:106. chain.py::_glob_to_re still exact-matches a glob-less pattern. Running _glob_to_re over every the initiative ticket surface against `git ls-files` finds 25 entries in 7 Specs that match no tracked file: trailing-slash dirs in spec-pyforge-atlas (:23, :32), spec-pyforge-doctor (:12), spec-pyforge-herald (:34), spec-pyforge-marshal (:79, :106, :120, :135, :136) and spec-pyforge-steward (:75); herald's brace glob `presentations/{...}/**`; a dotted m… Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS — The original entry moved when spec-dream-to-code-model-self-verification was absorbed: the trailing-slash `.claude/skills/conda-forge-expert/tests/meta/` now sits at _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md:106. chain.py::_glob_to_re still exact-matches a glob-less pattern. Running _glob_to_re over every initiative ticket surface against `git ls-files` finds 25 entries in 7 Specs that match no tracked file: trailing-slash dirs in spec-pyforge-atlas (:23, :32), spec-pyforge-doctor (:12), spec-pyforge-herald (:34), spec-pyforge-marshal (:79, :106, :120, :135, :136) and spec-pyforge-steward (:75); herald's brace glob `presentations/{...}/**`; a dotted m… Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): no source_spec; cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -644,14 +574,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-15-1-2: No test in test_sources_bmad_method.py reads a real, live recipes/<name>/recipe.yaml directly to prove the GitHub fallback resolves the 6 actually-named npm-invisible packages.
 
-- The mechanism was independently hand-verified against the live recipes/*/recipe.yaml files for all 6 named packages
-  during spec planning and again during review (Intent Alignment Auditor), but no automated test would catch a future
-  drift in that file's extra.cfe-upstream-* shape. Found by Intent Alignment Auditor during Story 15.1 review.
-  location: src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py origin: spec-deferred
-  17d79655759f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6) severity: low
-  promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py status: resolved verified:
-  2026-10-01 — STANDS — test_sources_bmad_method.py still uses only synthetic tmp_path fixtures (matches this file's
-  own established, pre-existing convention per the entry). (2026-09-30 deferral burn-down triage)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-suite-pipeline-s-drift-is-ambient-at-every-s/tickets/story-github-releases-unblind-the-npm-invisible-packag-plan.md`
+  summary: No test in test_sources_bmad_method.py reads a real, live recipes/<name>/recipe.yaml directly to prove the GitHub fallback resolves the 6 actually-named npm-invisible packages.
+  evidence: The mechanism was independently hand-verified against the live recipes/*/recipe.yaml files for all 6 named packages during spec planning and again during review (Intent Alignment Auditor), but no automated test would catch a future drift in that file's extra.cfe-upstream-* shape. Found by Intent Alignment Auditor during Story 15.1 review.
+  location: src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py
+  origin: spec-deferred 17d79655759f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  verified: 2026-10-01 — STANDS — test_sources_bmad_method.py still uses only synthetic tmp_path fixtures (matches this file's own established, pre-existing convention per the entry). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -700,17 +631,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-CANOPY-2026-08-24
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/sprint-change-proposal-2026-08-24-canopy/sprint-change-proposal-2026-08-24-canopy.md`
-  summary: Canopy Phase 5 (`spec-pyforge-unifying-strategy`) — record doctor's five-tier gaps and bind them to steward
-  Epics 18–30 without minting doctor Epics 17+. evidence: Doctor ships Tier 1 (CLI, Epics 1–16) and in-process MCP
-  client usage (AD-6, `sources/atlas.py`); Tiers 2/4/5 absent; no host MCP server face; pre-audit Dream prose
-  (`doctor_portal`, `:8008`, standalone FastAPI under `services/`) superseded by 2026-08-24 Grounding (host ASGI seam,
-  no `services/` tier). resolution: **Doctor Epics 1–16 are NOT reopened or extended for Canopy tiers.** Portal
-  (`/stations/doctor/`, naming triple `django-doctor` / `django_doctor_<app>` / `doctor_<app>`), host MCP (`POST
-  /stations/doctor/mcp`, official `mcp` SDK, dual-era), `pyforge doctor` dispatch (Epic 22), optional `pyforge.events`
-  publishing (Epic 24), SKF domain skill, and Agent-Doctor persona are **steward-owned forward work** (Epics 19, 21,
-  22, 24, 29).
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/sprint-change-proposal-2026-08-24-canopy/sprint-change-proposal-2026-08-24-canopy.md`
+  summary: Canopy Phase 5 (`spec-pyforge-unifying-strategy`) — record doctor's five-tier gaps and bind them to steward Epics 18–30 without minting doctor Epics 17+.
+  evidence: Doctor ships Tier 1 (CLI, Epics 1–16) and in-process MCP client usage (AD-6, `sources/atlas.py`); Tiers 2/4/5 absent; no host MCP server face; pre-audit Dream prose (`doctor_portal`, `:8008`, standalone FastAPI under `services/`) superseded by 2026-08-24 Grounding (host ASGI seam, no `services/` tier).
+  resolution: **Doctor Epics 1–16 are NOT reopened or extended for Canopy tiers.** Portal (`/stations/doctor/`, naming triple `django-doctor` / `django_doctor_<app>` / `doctor_<app>`), host MCP (`POST /stations/doctor/mcp`, official `mcp` SDK, dual-era), `pyforge doctor` dispatch (Epic 22), optional `pyforge.events` publishing (Epic 24), SKF domain skill, and Agent-Doctor persona are **steward-owned forward work** (Epics 19, 21, 22, 24, 29). Doctor package supplies domain logic and MCP tool definitions; steward mounts portal and host MCP face. constraints: no second chrome (`django-pyforge` only); no extra public port; no `pyforge.*` import under `src/platform/`; do not grow a FastAPI `services/` process; `conda-forge-expert` is mason's skill, not doctor's.
+  origin: Phase 5 bmad-agent-po, pyforge-doctor, 2026-08-24
+  severity: medium
+  status: resolved
+  verified: 2026-10-01 — RESOLVED — evidence in resolution. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -751,13 +679,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-18-2: Existing doctor check 5s budget test flakes on cold worktree starts and is not caused by this portal slice.
 
-- Story 18.1 recorded the same flake. New 18.2 tests 7/7 passed. location:
-  src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py origin: spec-deferred 2bb5888a6493 —
-  ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6) severity: low promoted:
-  2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py status: resolved verified: 2026-10-01
-  — STANDS — src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py:38-48 still measures 3 real,
-  unmocked iterations of `doctor check` against this monorepo's own root with a hard 5.0s budget and no retry --
-  inherently timing-sensitive on a cold/loaded machine. (2026-09-30 deferral burn-down triage)
+  summary: Existing doctor check 5s budget test flakes on cold worktree starts and is not caused by this portal slice.
+  evidence: Full suite 1287 passed + 1 skipped + 1 failed on test_doctor_check_completes_within_the_five_second_budget (7.8s / 15.9s). Story 18.1 recorded the same flake. New 18.2 tests 7/7 passed.
+  location: src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py
+  origin: spec-deferred 2bb5888a6493 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py:38-48 still measures 3 real, unmocked iterations of `doctor check` against this monorepo's own root with a hard 5.0s budget and no retry -- inherently timing-sensitive on a cold/loaded machine. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
   resolution: 2026-10-04 — story 41.4 — Same fix as DW-FU-6-6-8: an untimed warm-up absorbs the cold-worktree start, and five timed runs are judged by their median; budget unchanged at 5.0s (measured 2026-10-04: about 1.8s a run).
@@ -1820,40 +1749,17 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-9-2-3: `_has_inbound_references` (`sources/hygiene.py`) runs `git grep -l --fixed-strings -e <basename>` against the whole repo and treats ANY match (besides the candidate's own path) as an inbound reference -- a bare substring match, not path- or word-boundary-aware, and `git grep` without `--untracked`/`--no-index` only scans tracked content. Two independent latent false-negative shapes follow, both masking a real `ORPHAN_FILE` finding rather than crashing: (1) a genuinely orphaned candidate whose basename happens to be a substring mentioned elsewhere in the repo for an unrelated reason (prose, another file's name) reads as "referenced" even though nothing actually points at that specific file; (2) a candidate whose only real reference lives in a not-yet-`git add`ed file is invisible to `git grep`'s default tracked-only scan, so it reads as unreferenced when it is not. This is not a coding mistake against the story spec -- it is exactly the protocol the spec's own Design Notes mandate ("search the candidate's basename ... via `git grep -l --fixed-strings -e <basename>`") -- so it is a real, inherent limitation of the specified design, not a bug in its implementation.
 
-- source_spec:
-  `_bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-9-2-the-sweep-runs-against-all-eight-stations.md`
-  summary: `_has_inbound_references` (`sources/hygiene.py`) runs `git grep -l --fixed-strings -e <basename>` against
-  the whole repo and treats ANY match (besides the candidate's own path) as an inbound reference -- a bare substring
-  match, not path- or word-boundary-aware, and `git grep` without `--untracked`/`--no-index` only scans tracked
-  content. Two independent latent false-negative shapes follow, both masking a real `ORPHAN_FILE` finding rather than
-  crashing: (1) a genuinely orphaned candidate whose basename happens to be a substring mentioned elsewhere in the
-  repo for an unrelated reason (prose, another file's name) reads as "referenced" even though nothing actually points
-  at that specific file; (2) a candidate whose only real reference lives in a not-yet-`git add`ed file is invisible to
-  `git grep`'s default tracked-only scan, so it reads as unreferenced when it is not. This is not a coding mistake
-  against the story spec -- it is exactly the protocol the spec's own Design Notes mandate ("search the candidate's
-  basename ... via `git grep -l --fixed-strings -e <basename>`") -- so it is a real, inherent limitation of the
-  specified design, not a bug in its implementation. evidence: Found independently by both Blind Hunter and Edge Case
-  Hunter during this repair pass's re-review (2026-08-15), triggered while investigating the
-  deterministic-verification failure this same pass fixed (a related but distinct self-reference hazard in
-  `test_sources_hygiene.py`, already patched: see the pass's own triage log entry). Edge Case Hunter independently
-  named the same class of risk plus the untracked-file blind spot. No live false negative exists today (confirmed: no
-  station currently has an unreferenced `tickets.toml`), so this is latent, not currently manifesting, and does not
-  affect this story's own acceptance criteria (all of which pass against the current live repo). Not patched in this
-  pass: hardening the match (word/path-boundary awareness, excluding the searching module's own path, or including
-  untracked content) would mean amending the Design Notes' own specified protocol, which is outside this repair pass's
-  explicit charter (repair the deterministic-verification failure without touching the spec's frozen intent or
-  expanding scope) -- the same reasoning `DW-FU-9-2` and `DW-FU-9-2-2` already recorded for this story's other
-  precedent-mirroring gaps. promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md
-  (already-identified identified-bulleted entry, never previously copied to the tracked ledger) status: closed
-  resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way verified:
-  2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py:375
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-hygiene-sweep-generalizes-and-staleness-surf/tickets/story-the-sweep-runs-against-all-eight-stations-plan.md`
+  summary: `_has_inbound_references` (`sources/hygiene.py`) runs `git grep -l --fixed-strings -e <basename>` against the whole repo and treats ANY match (besides the candidate's own path) as an inbound reference -- a bare substring match, not path- or word-boundary-aware, and `git grep` without `--untracked`/`--no-index` only scans tracked content. Two independent latent false-negative shapes follow, both masking a real `ORPHAN_FILE` finding rather than crashing: (1) a genuinely orphaned candidate whose basename happens to be a substring mentioned elsewhere in the repo for an unrelated reason (prose, another file's name) reads as "referenced" even though nothing actually points at that specific file; (2) a candidate whose only real reference lives in a not-yet-`git add`ed file is invisible to `git grep`'s default tracked-only scan, so it reads as unreferenced when it is not. This is not a coding mistake against the story spec -- it is exactly the protocol the spec's own Design Notes mandate ("search the candidate's basename ... via `git grep -l --fixed-strings -e <basename>`") -- so it is a real, inherent limitation of the specified design, not a bug in its implementation.
+  evidence: Found independently by both Blind Hunter and Edge Case Hunter during this repair pass's re-review (2026-08-15), triggered while investigating the deterministic-verification failure this same pass fixed (a related but distinct self-reference hazard in `test_sources_hygiene.py`, already patched: see the pass's own triage log entry). Edge Case Hunter independently named the same class of risk plus the untracked-file blind spot. No live false negative exists today (confirmed: no station currently has an unreferenced `tickets.toml`), so this is latent, not currently manifesting, and does not affect this story's own acceptance criteria (all of which pass against the current live repo). Not patched in this pass: hardening the match (word/path-boundary awareness, excluding the searching module's own path, or including untracked content) would mean amending the Design Notes' own specified protocol, which is outside this repair pass's explicit charter (repair the deterministic-verification failure without touching the spec's frozen intent or expanding scope) -- the same reasoning `DW-FU-9-2` and `DW-FU-9-2-2` already recorded for this story's other precedent-mirroring gaps.
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
+  status: closed
+  resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way
+  verified: 2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py:375
 
-  severity: low verified: 2026-10-01 — STANDS —
-  src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py:326-336 _has_inbound_references still runs
-  `git grep -l --fixed-strings -e <basename>` with no path/word-boundary scoping and no --untracked.
-  hygiene_definitions.py:131 _CONVENTIONAL_FILENAMES still omits 'tickets.toml' (only 'sprint-status-ledger.yaml'
-  family names are likely listed) -- did not re-verify the exact 157-file repo-wide match count, but the code shape
-  enabling the false-negative is unchanged. Still open; the 5 live orphan WARNs were not re-judged by hand.
+  severity: low
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py:326-336 _has_inbound_references still runs `git grep -l --fixed-strings -e <basename>` with no path/word-boundary scoping and no --untracked. hygiene_definitions.py:131 _CONVENTIONAL_FILENAMES still omits 'tickets.toml' (only 'sprint-status-ledger.yaml' family names are likely listed) -- did not re-verify the exact 157-file repo-wide match count, but the code shape enabling the false-negative is unchanged. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
+  verified: 2026-10-01 — STANDS: Still open; the 5 live orphan WARNs were not re-judged by hand.
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-doctor/implementation-artifacts/spec-9-2-the-sweep-runs-against-all-eight-stations.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -2054,27 +1960,17 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-10-2: `_gather` returns both the CAP-1 (declared-floor) and CAP-2 (upstream-npm) Findings under the same `Source.BMAD_METHOD_VERSION_DRIFT`. `score.grade()` groups Findings into axes by `Finding.source` alone (not `check`), so if this Source's Findings were ever fed into it, a CAP-1 `ok` + CAP-2 `warn` split (the story's own Problem-statement scenario: installed meets the declared floor but still lags the actual latest release) computes `warn/total = 0.5`, and `_axis_grade`'s own threshold (`Grade.C if warn/total > 0.5 else Grade.B`) is not satisfied -- so a real CAP-2 WARN that would grade `Grade.C` on its own is diluted to `Grade.B` by sharing an axis with CAP-1's independent `ok`.
 
-- Raised by Blind Hunter during this story's review pass (2026-08-20). Verified directly against `score.py`'s own
-  `_axis_grade` (`if warn: return Grade.C if (warn / total) > 0.5 else Grade.B`) and `grade()`'s grouping (`by_source:
-  dict[Source, list[Finding]]`, keyed on `Finding.source`). Confirmed the scenario is reachable via
-  `bmad_method.gather`'s real live output whenever the installed core meets `pixi.toml`'s declared floor but lags the
-  actual npm latest. Not live yet: `bmad-method-version-drift` is DISPATCH-only, not wired into `doctor
-  check`/`monitor`'s composite `score.grade()` call today. Not patched in this pass: whether this Source's Findings
-  ever feed `score.grade()` at all is undecided (Story 10.3's own scope, per the epic context, is Doctor's
-  report/verdict output and `fleet-picture`'s ATTENTION block, not necessarily `score.grade()`); resolving the
-  dilution -- grouping `score.grade()` by `(source, check)` instead of bare `source` (affecting every other
-  multi-check Source too), or adding a second `Source` member for CAP-2 alone (this story's own spec explicitly
-  rejected that, per `Finding.check`'s existing precedent for one Source backing multiple checks) -- is a real
-  architecture decision for whoever wires this Source into `score.grade()`, out of this story's own scope (Boundaries:
-  never wires into check/monitor). severity: low promoted: 2026-08-28 — promoted from Tier-3
-  implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to
-  the tracked ledger) status: resolved verified: 2026-10-01 — STANDS —
-  src/shared/packages/pyforge-doctor/src/pyforge/doctor/score.py:173-190 groups axes by Finding.source alone, and
-  :140-141 sets `Grade.C if warn/total > 0.5 else Grade.B`, so a 1-ok/1-warn split grades B. But score.grade() is
-  called only from __main__.py:842 (diagnose), whose findings come from hooks.py DefaultGatherPlugin._gather (atlas
-  axes + warden + env_hygiene). BMAD_METHOD_VERSION_DRIFT findings never reach grade(). Severity medium -> low by the
-  2026-10-01 triage. (2026-09-30 deferral burn-down triage)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-notices-when-bmad-method-s-own-installed/tickets/story-the-installed-core-is-compared-against-the-lates-plan.md`
+  summary: `_gather` returns both the CAP-1 (declared-floor) and CAP-2 (upstream-npm) Findings under the same `Source.BMAD_METHOD_VERSION_DRIFT`. `score.grade()` groups Findings into axes by `Finding.source` alone (not `check`), so if this Source's Findings were ever fed into it, a CAP-1 `ok` + CAP-2 `warn` split (the story's own Problem-statement scenario: installed meets the declared floor but still lags the actual latest release) computes `warn/total = 0.5`, and `_axis_grade`'s own threshold (`Grade.C if warn/total > 0.5 else Grade.B`) is not satisfied -- so a real CAP-2 WARN that would grade `Grade.C` on its own is diluted to `Grade.B` by sharing an axis with CAP-1's independent `ok`.
+  evidence: Raised by Blind Hunter during this story's review pass (2026-08-20). Verified directly against `score.py`'s own `_axis_grade` (`if warn: return Grade.C if (warn / total) > 0.5 else Grade.B`) and `grade()`'s grouping (`by_source: dict[Source, list[Finding]]`, keyed on `Finding.source`). Confirmed the scenario is reachable via `bmad_method.gather`'s real live output whenever the installed core meets `pixi.toml`'s declared floor but lags the actual npm latest. Not live yet: `bmad-method-version-drift` is DISPATCH-only, not wired into `doctor check`/`monitor`'s composite `score.grade()` call today. Not patched in this pass: whether this Source's Findings ever feed `score.grade()` at all is undecided (Story 10.3's own scope, per the epic context, is Doctor's report/verdict output and `fleet-picture`'s ATTENTION block, not necessarily `score.grade()`); resolving the dilution -- grouping `score.grade()` by `(source, check)` instead of bare `source` (affecting every other multi-check Source too), or adding a second `Source` member for CAP-2 alone (this story's own spec explicitly rejected that, per `Finding.check`'s existing precedent for one Source backing multiple checks) -- is a real architecture decision for whoever wires this Source into `score.grade()`, out of this story's own scope (Boundaries: never wires into check/monitor).
+  severity: low
+  promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
+  status: resolved
+  verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/score.py:173-190 groups axes by Finding.source alone, and :140-141 sets `Grade.C if warn/total > 0.5 else Grade.B`, so a 1-ok/1-warn split grades B. But score.grade() is called only from __main__.py:842 (diagnose), whose findings come from hooks.py DefaultGatherPlugin._gather (atlas axes + warden + env_hygiene). BMAD_METHOD_VERSION_DRIFT findings never reach grade(). Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
+  verified: 2026-09-02 — still-open
+  resolution: 2026-10-04 — story 41.4 — `score.grade` keys axes by `source/check` for `Source.BMAD_METHOD_VERSION_DRIFT` (`_PER_CHECK_AXIS_SOURCES`), so a CAP-2 network degradation grades only its own axis incomplete and no longer poisons the CAP-1 floor result; every other source keeps one axis per source.
+  verified: 2026-10-04 — RESOLVED — `src/shared/packages/pyforge-doctor/src/pyforge/doctor/score.py:60` and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/score.py:158`; pinned by `src/shared/packages/pyforge-doctor/tests/unit/test_score.py:280` and the per-check axis tests beside it.
 
 ### DW-FU-10-3: `bmad_core_drift_findings()` calls `subprocess.run(..., check=True)`, which only stays a clean "raise -> caller degrades to one watch line" story because `bmad_method.gather()`'s "always ok or warn, never fail" contract is asserted only in that module's own docstring, never pinned by a test anywhere in `test_sources_bmad_method.py`. If a future edit to `bmad_method.py` ever broke that promise, `doctor check --bmad-core` would still render the real FAIL finding faithfully (findings flow straight through `_gather_bmad_core` into the normal render/exit-code path), while `fleet_picture.py`'s `check=True` subprocess wrapper would instead collapse the same underlying data into the generic "could not check bmad-method core version drift" line -- the two surfaces this story wires up would disagree about what happened for identical input.
 
@@ -2182,24 +2078,17 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-21-6: Refresh docs/dreams/README.md Phase-2b prose to describe file-driven reconciliation and the three new finding classes.
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-realization-gate-hygiene/tickets/story-dreams-hygiene-reconciles-every-dream-file-and-r-plan.md`
-  summary: Refresh docs/dreams/README.md Phase-2b prose to describe file-driven reconciliation and the three new
-  finding classes. evidence: README still describes hygiene as README-row-only reconciliation; behavior changed in
-  chain.py but tier doc not updated in this story. location: docs/dreams/README.md origin: spec-deferred 36dd62536e4a
-  — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6) severity: low promoted:
-  2026-09-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py status: resolved resolution:
-  2026-10-03 — `docs/dreams/README.md:162` now describes reconciliation as FILE-driven, not row-driven, and names the
-  three `dreams-hygiene` finding classes (`dream-readme-missing`, `specified-spec-not-ready`,
-  `kinship-wikilink-dead`), all WARN. The replaced sentence claimed coverage was 'a known gap, not a convention' and
-  cited a chain.py line that had moved: stale prose about behaviour that is no longer true. The README is a
-  dreams-hygiene input; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md` records the edit.
-  Landed as doctor Story 41.1. verified: 2026-10-03 — RESOLVED — re-read at the landing HEAD: the prose is at
-  `docs/dreams/README.md:162`; `pixi run -e pyforge-guild dreams-hygiene-check` exits 0 (WARN only, no FAIL).
-  verified: 2026-10-01 — STANDS — docs/dreams/README.md:161-163 still reads "`dreams-hygiene` reconciles only Dreams
-  that have a row here (`chain.py:891`)", but the live implementation (chain.py:1316-1355 _gather_dreams_hygiene) now
-  does `_listdir(dreams_dir)` -- walking every file under docs/dreams/, not just README rows. The doc is stale
-  relative to Story 21.6's own shipped behavior. (2026-09-30 deferral burn-down triage)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-realization-gate-hygiene/tickets/story-dreams-hygiene-reconciles-every-dream-file-and-r-plan.md`
+  summary: Refresh docs/dreams/README.md Phase-2b prose to describe file-driven reconciliation and the three new finding classes.
+  evidence: README still describes hygiene as README-row-only reconciliation; behavior changed in chain.py but tier doc not updated in this story.
+  location: docs/dreams/README.md
+  origin: spec-deferred 36dd62536e4a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-09-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-10-03 — `docs/dreams/README.md:162` now describes reconciliation as FILE-driven, not row-driven, and names the three `dreams-hygiene` finding classes (`dream-readme-missing`, `specified-spec-not-ready`, `kinship-wikilink-dead`), all WARN. The replaced sentence claimed coverage was 'a known gap, not a convention' and cited a chain.py line that had moved: stale prose about behaviour that is no longer true. The README is a dreams-hygiene input; `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md` records the edit. Landed as doctor Story 41.1.
+  verified: 2026-10-03 — RESOLVED — re-read at the landing HEAD: the prose is at `docs/dreams/README.md:162`; `pixi run -e pyforge-guild dreams-hygiene-check` exits 0 (WARN only, no FAIL).
+  verified: 2026-10-01 — STANDS — docs/dreams/README.md:161-163 still reads "`dreams-hygiene` reconciles only Dreams that have a row here (`chain.py:891`)", but the live implementation (chain.py:1316-1355 _gather_dreams_hygiene) now does `_listdir(dreams_dir)` -- walking every file under docs/dreams/, not just README rows. The doc is stale relative to Story 21.6's own shipped behavior. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-22-6: README Quick start, Common Commands, and Pixi tasks sections still carry full operational text until Story 22.5 populates docs/tutorials/ and docs/how-to/.
 
@@ -2396,24 +2285,31 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-FU-23-5: No automated, repeatable check encodes "no live doc cites the old _bmad-output/ root path for the five archived files" as a re-checkable command anywhere in the repo.
 
-- This story's own bound Verification command (pyforge-doctor-test) is the station's generic suite and does not
-  exercise this invariant, so a future re-introduction of a stale old-root citation would ship green. Already tracked
-  separately as Story 23.7 ("A new Doctor source flags leftover shelf occupancy"), currently backlog — not this
-  story's problem to build. location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ origin:
-  spec-deferred b39d4a218335 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: low promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py status:
-  closed resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way verified:
-  2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py:150
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-leftover-docs-fold-into-diataxis/tickets/story-archive-citations-for-the-five-already-moved-bma-plan.md`
+  summary: No automated, repeatable check encodes "no live doc cites the old _bmad-output/ root path for the five archived files" as a re-checkable command anywhere in the repo.
+  evidence: This story's own bound Verification command (pyforge-doctor-test) is the station's generic suite and does not exercise this invariant, so a future re-introduction of a stale old-root citation would ship green. Already tracked separately as Story 23.7 ("A new Doctor source flags leftover shelf occupancy"), currently backlog — not this story's problem to build.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/
+  origin: spec-deferred b39d4a218335 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: closed
+  resolution: Story 41-3-the-board-factory-hygiene-and-status-body-sources-read-frontmatter-one-way
+  verified: 2026-10-04 — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py:150
 
+  verified: 2026-10-01 — STANDS
 
 ### DW-FU-23-6: This story's own tracking artifacts (sprint-status-ledger.yaml key 23-6-…, tickets.toml's Story 23.6 section) still read backlog even as the spec advances through in-review to done.
 
-- A live-tree test compares every pyforge-doctor `tickets.toml` `**Status:**` line with `sprint-status-ledger.yaml`,
-  and the 19 lagging lines (23.1-23.7, 24.2-24.3, 29.1, 30.2-30.3, 34.1-34.5, 35.1, 36.1-36.2) now read the ledger
-  value. But tickets.toml:1966 (Story 23.5) and :1978 (Story 23.6) still read `**Status:** backlog`. This is systemic:
-  comparing each story's `**Status:**` line in tickets.toml with the ledger gives 19/51 mismatches in doctor, 16/71 in
-  marshal, 26/109 in steward, 1/12 in scribe and 2/64 in herald (herald's are ledger backlog vs epics blocked).
-  Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-leftover-docs-fold-into-diataxis/tickets/story-map-names-publish-roots-do-not-mint-an-empty-viz-plan.md`
+  summary: This story's own tracking artifacts (sprint-status-ledger.yaml key 23-6-…, tickets.toml's Story 23.6 section) still read backlog even as the spec advances through in-review to done.
+  evidence: Real desync, but ledger/epics promotion is a distinct post-merge step (sprint-ledger-sync) that this build-auto workflow does not perform — it happens at landing time per this repo's own established convention (see git log: "marshal: promote sprint-status ledger ... -> done" commits following each merge).
+  origin: spec-deferred 75105d6f468d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-10-04 — Fixed. A live-tree test compares every pyforge-doctor `tickets.toml` `**Status:**` line with `sprint-status-ledger.yaml`, and the 19 lagging lines (23.1-23.7, 24.2-24.3, 29.1, 30.2-30.3, 34.1-34.5, 35.1, 36.1-36.2) now read the ledger value. Landed as doctor Story 41.2.
+  verified: 2026-10-04 — RESOLVED — `src/shared/packages/pyforge-doctor/tests/meta/test_epics_status_tracks_the_ledger.py:84` (`test_live_tree_every_doctor_epics_status_matches_the_ledger`); fixed lines in `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml`.
+  verified: 2026-10-01 — STANDS: But tickets.toml:1966 (Story 23.5) and :1978 (Story 23.6) still read `**Status:** backlog`. This is systemic: comparing each story's `**Status:**` line in tickets.toml with the ledger gives 19/51 mismatches in doctor, 16/71 in marshal, 26/109 in steward, 1/12 in scribe and 2/64 in herald (herald's are ledger backlog vs epics blocked). Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-23-6-2: initiative-pyforge-doctor.md's CAP-53 annotation still reads "(ready 2026-09-17)" even as the underlying story spec advances.
 
@@ -3529,7 +3425,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 ### DW-doctor-61-1-1: Four governance Specs describe files and states that are gone
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-documentation-says-what-the-tree-does/tickets/story-the-shelf-the-front-doors-and-the-dossier-say-wh-plan.md` (found by the review that story carries)
-  summary: four Guild Specs carry present-tense text the tree contradicts; a the initiative ticket moves only by a memlog entry and a re-derive in the same change, and scribe's `test_spec_not_behind_memlog` reds a memlog entry without the render, so the corrections wait for the operator's re-derive route.
+  summary: four Guild Specs carry present-tense text the tree contradicts; an initiative ticket moves only by a memlog entry and a re-derive in the same change, and scribe's `test_spec_not_behind_memlog` reds a memlog entry without the render, so the corrections wait for the operator's re-derive route.
   evidence: (1) `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` Why and CAP-1/CAP-4 success name `pyforge/marshal/coverage_gate.py` and `.github/workflows/coverage-gates.yml`; the evaluator is `scripts/coverage_gate.py` and the workflow is retired, the gate being a step of each station job in `pyforge-station-tests.yml`. (2) `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` CAP-3 calls the `chain.py` mirror outstanding though doctor Story 21.4 closed it; the body says "the one `guild` Dream" while `guild-roster.json` `guild_dreams` holds four; the realization marker reads `(Met <date>)` where the chain standard closes at `(ready|shipped|retired <date>)`. (3) `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md` Why says the tree holds two flags and cites `.steward/flags.json`; `src/platform/config/flags.json` holds 105 and the second file does not exist. (4) `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/initiative-pyforge-guild.md`: the `surface: []` comment says the two doctor sources "will be" built (they exist in `sources/one_chain.py`); CAP-3(d) names `Consolidated into` banners that CAP-11 removes; a Non-goal forbids renumbering epics that CAP-3(g) requires.
   location: docs/governance/spec-coverage-gate-independence/SPEC.md
   origin: the repository review of 2026-11-24 at main `7da08791f3` (nine read-only reviewers; findings marked reviewer-reported were not re-traced by the session lead); written by doctor Story 61.1
@@ -3537,7 +3433,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: governance
   severity: low
   promoted: 2026-11-24 — doctor Story 61.1 (the documentation review, branch `docs-verify-2026-11-24`)
-  reason: named blocker: a the initiative ticket re-derive runs on the operator-approved render route, which this session cannot write (the Edit hook and the permission classifier refuse it, as on 2026-11-18).
+  reason: named blocker: an initiative ticket re-derive runs on the operator-approved render route, which this session cannot write (the Edit hook and the permission classifier refuse it, as on 2026-11-18).
   resolution: 2026-11-25, branch `review-defects-2026-11-25` (the change that carries doctor Story 62.1; operator rulings of 2026-11-25 "can we close and complete these too" and, in session, "DW-doctor-61-1-1 stays open; it needs you to run or allow that render - allowed") — each of the four Specs took a memlog correction entry and an anchor-asserting re-derive of the initiative ticket in the same change, every finding re-verified at main `3551065c0c` and confirmed, none ruled not a defect and none left open; no capability is added, removed or renumbered. (1) `spec-coverage-gate-independence`: corrected - the Why is dated to its seed day with a dated paragraph that names `scripts/coverage_gate.py`, `docs/governance/coverage-thresholds.toml` and the retired `coverage-gates.yml`, and CAP-1 and CAP-4 success name each station's `<station>-gate` job in `pyforge-station-tests.yml` (a job of its own, where this row's evidence said a step of each station job). (2) `spec-pyforge-charter`: corrected - CAP-3's success says doctor Story 21.4 closed the `chain.py` mirror; the "one `guild` Dream" claim is corrected in three places (CAP-3 intent, CAP-7 success, a Non-goal) to what §5 as amended admits and `guild_dreams` names; the realization paragraph names the three chain-standard markers. (3) `spec-feature-flag-governance`: corrected - the Why's paragraph is dated to its rule date and put in the past tense, and one dated sentence says the tree holds 105 flags and no `.steward/flags.json` exists. (4) `spec-one-chain-per-station`: corrected - the `surface: []` comment names where the two doctor sources live, CAP-3(d) states the CAP-11 archive form, and the Non-goal forbids rewriting what a shipped story delivered, not renumbering.
   status: resolved
 
@@ -3603,6 +3499,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-34-4-1: The flag inventory lists gitignored __pycache__ directories when it is generated in a working tree that holds them
 
+  summary: The flag inventory lists gitignored __pycache__ directories when it is generated in a working tree that holds them.
+  evidence: `docs/governance/flag-inventory/pyforge-herald.md` regenerated on 2026-11-29 lists `src/shared/packages/pyforge-herald/tests/__pycache__` among CAP-8's code paths (herald 4, atlas 4, steward 20 such paths); a Spec's surface glob is expanded on the filesystem, not over `git ls-files`, so the output depends on the working tree, against the task's claim that a second run on the same tree is byte-identical (herald retrospective of 2026-11-29, finding 10, action 7).
+  location: scripts/flag_inventory.py
+  origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`) fix: expand surface globs over tracked files only (`git ls-files`), so a generated inventory depends on the commit alone.
+  owner: doctor
+  severity: low
+  promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
+  status: resolved
+  resolution: 2026-11-29 — fixed: `_resolve_surface_paths` drops any path with `__pycache__` in its parts. (deferral burn-down, Story 76.2)
 
 ### DW-doctor-77-2-1: hunk-survival reads a refined one-line addition as undone
 
@@ -3960,13 +3865,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-2-5: `_cited_cap_ids_by_spec` stays live in board.py for `capability_effect`, though the tests that pinned it went with the INV-A code they judged, so the helper that scopes a `CAP-<n>` citation to the Spec it belongs to has no test
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-chain-completeness-and-forward-dependency-judge-plan.md`
-  summary: `_cited_cap_ids_by_spec` stays live in board.py for `capability_effect`, though the tests that pinned it
-  went with the INV-A code they judged, so the helper that scopes a `CAP-<n>` citation to the Spec it belongs to has
-  no test evidence: 2026-12-12, the separate review of Story 83.2.
-  `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py` line 888 calls it, and no test
-  file names it now.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-chain-completeness-and-forward-dependency-judge-plan.md`
+  summary: `_cited_cap_ids_by_spec` stays live in board.py for `capability_effect`, though the tests that pinned it went with the INV-A code they judged, so the helper that scopes a `CAP-<n>` citation to the Spec it belongs to has no test
+  evidence: 2026-12-12, the separate review of Story 83.2. `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py` line 888 calls it, and no test file names it now. Owner: doctor Story 83.3, which moves `capability_effect`: restate about six of the retired tests or delete the helper with the move.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:206
+  origin: spec-deferred ad5fa33559cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — fixed: (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py:115`)
 
 ### DW-doctor-83-2-6: The branch of `gather_chain_completeness` for a store that holds no initiative (`held == 0`, one cannot-evaluate WARN) is reached by no test
 
@@ -4018,6 +3925,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-7-2: The fold (1030de6cba) and its repair (99f034b36b) rewrote the summary of 8 ledger rows (doctor DW-FU-23-6-2 and DW-FU-30-3, herald DW-herald-59-6 and DW-herald-50-3-2, marshal DW-AUD-2026-07-31-1, steward DW-FU-8-1-7, DW-VOCAB-2026-09-14-14 and DW-FU-62-1-2), so their fingerprints moved, against the Story's premise that none does; ids and open counts are unchanged.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-deferred-work-is-read-from-a-plan-s-deferred-lis-plan.md`
+  summary: The fold (1030de6cba) and its repair (99f034b36b) rewrote the summary of 8 ledger rows (doctor DW-FU-23-6-2 and DW-FU-30-3, herald DW-herald-59-6 and DW-herald-50-3-2, marshal DW-AUD-2026-07-31-1, steward DW-FU-8-1-7, DW-VOCAB-2026-09-14-14 and DW-FU-62-1-2), so their fingerprints moved, against the Story's premise that none does; ids and open counts are unchanged.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:3929
+  origin: spec-deferred 6083b8e66549 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — obsolete: the moved fingerprints no longer leave a deferral untwinned: every plan deferral of doctor (153), steward (494), herald (31) and marshal (365) has its tracked twin by `frontmatter_deferral_in_tracked` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:4041`), and `pixi run --frozen -e pyforge-guild python -m pyforge.doctor.sources deferred-work` exits 0 on 2026-12-18 (read on this lane)
 
 ### DW-doctor-83-7-3: `chain.resolve_source_spec` still holds the literal `implementation-artifacts`: it classifies a recorded `source_spec:` value that names Tier 3 and reads no path, so the retired-path guard keeps its row (count 1) for Story 83.12, which empties the guard's baseline, to settle.
 
@@ -4070,6 +3985,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-7-7: No test covers the fallback's rule that a project folder holding several `deferred-work-ledger.md` files yields none: `_Repo.v6_ledger` returns the one home only when exactly one is found
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-deferred-work-is-read-from-a-plan-s-deferred-lis-plan.md`
+  summary: No test covers the fallback's rule that a project folder holding several `deferred-work-ledger.md` files yields none: `_Repo.v6_ledger` returns the one home only when exactly one is found
+  evidence: No owner is named.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:448
+  origin: spec-deferred f97bf0175bed — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — test-only fix: (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:446`)
 
 ### DW-doctor-83-14: Eleven `sources:` entries of seven pages read a skill file under `.agents/skills/` that changed after the page's `verified:` date: each page's owner re-reads it against the file and re-stamps it. Before this Story each such entry read "not found in git history", because git matches no path below a link.
 
@@ -4190,16 +4114,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-3: The fold derived eight PRD-derived requirement lines from prose that only mentions an FR id, not from its definition: HERALD-REQ-49 (FR-14.2), MARSHL-REQ-229 (FR-229), MARSHL-REQ-232 (FR-232), WARDEN-REQ-44 (FR-44), MASON-REQ-1 (FR-1), MASON-REQ-58 (FR-58), STEWRD-REQ-60 (FR-61) and STEWRD-REQ-74 (FR-75) carry text such as "is the next free id)." and no arrow. `fr-without-cap` reads a derived line for its arrows only, so they raise nothing; their text is still wrong and the fold's repair should... [truncated, 542 chars total]
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-capability-and-requirement-readers-read-pref-plan.md`
-  summary: The fold derived eight PRD-derived requirement lines from prose that only mentions an FR id, not from its
-  definition: HERALD-REQ-49 (FR-14.2), MARSHL-REQ-229 (FR-229), MARSHL-REQ-232 (FR-232), WARDEN-REQ-44 (FR-44),
-  MASON-REQ-1 (FR-1), MASON-REQ-58 (FR-58), STEWRD-REQ-60 (FR-61) and STEWRD-REQ-74 (FR-75) carry text such as "is the
-  next free id)." and no arrow. `fr-without-cap` reads a derived line for its arrows only, so they raise nothing;
-  their text is still wrong and the fold's repair should... [truncated, 542 chars total] evidence:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` line 80 reads `-
-  HERALD-REQ-49 (FR-14.2): is the next free id).`; the herald PRD defines no FR-14.2, it mentions it at its lines 1603
-  and 1715.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-capability-and-requirement-readers-read-pref-plan.md`
+  summary: The fold derived eight PRD-derived requirement lines from prose that only mentions an FR id, not from its definition: HERALD-REQ-49 (FR-14.2), MARSHL-REQ-229 (FR-229), MARSHL-REQ-232 (FR-232), WARDEN-REQ-44 (FR-44), MASON-REQ-1 (FR-1), MASON-REQ-58 (FR-58), STEWRD-REQ-60 (FR-61) and STEWRD-REQ-74 (FR-75) carry text such as "is the next free id)." and no arrow. `fr-without-cap` reads a derived line for its arrows only, so they raise nothing; their text is still wrong and the fold's repair should... [truncated, 542 chars total]
+  evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/initiative-pyforge-herald.md` line 80 reads `- HERALD-REQ-49 (FR-14.2): is the next free id).`; the herald PRD defines no FR-14.2, it mentions it at its lines 1603 and 1715. Read as definitions, the eight lines were eight `fr-without-cap` FAILs on this lane.
+  origin: spec-deferred 998c941a4a52 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-19 — obsolete: (`initiative-pyforge-herald/initiative-pyforge-herald.md:80`, `initiative-pyforge-marshal/initiative-pyforge-marshal.md:268`, `initiative-pyforge-warden/initiative-pyforge-warden.md:75`)
 
 ### DW-doctor-83-3-5: The store adapter reads two shapes differently from `tickets.py`: a list item indented by one space and an indented table row are taken as the detail of the line above, where `tickets.py` declares each a requirement line (it skips only a line indented by two spaces or a tab, and trims a table row before it reads it). No requirement line of the converted tree has either shape (1,630 lines read equal before and after), so no finding differs today.
 
@@ -4395,6 +4317,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-5-2: No detector watches an epic ticket's status leaving done: a plan carries a story's status and never an epic's, so ledger-regression and marshal-durability compare story keys only and a re-key map's epic lines are left out
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-ledger-and-status-detectors-read-a-plan-s-st-plan.md`
+  summary: No detector watches an epic ticket's status leaving done: a plan carries a story's status and never an epic's, so ledger-regression and marshal-durability compare story keys only and a re-key map's epic lines are left out
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:359
+  origin: spec-deferred 43da2d811e8a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-18 — still-open — needs a new capability: no detector watches an epic ticket's status leave `done`; `ledger-regression` filters a re-key map's epic lines out (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:359`) and compares story keys only, since a plan carries a story's status and never an epic's
 
 ### DW-doctor-83-5-3: ledger-direction spends about 8 s dating the re-key maps (git log --follow per map), most of its run on the converted tree; the start commit spent the same at main's maps
 
@@ -4422,24 +4352,25 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-6-2: frontmatter-duplicate-keys FAILs 24 keys in 17 plans of the first conversion's output (16 doctor, 1 mason): that run appended type, ticket and status after a multi-line flow-style context list that already held type and status
 
-- No doctor or mason Story wrote them. The lead measured on 2026-12-12 that the corrected conversion on the wave's
-  branch (`fa49527c64`) writes no repeated key (the lead's own scan of 2,209 story files and plans found none). Owner:
-  the lead, who runs the check at this lane's landing; the first run's defect in the conversion script is a low
-  steward deferral. Closed on the wave's branch, 2026-12-12: line 16 of this plan now reads `warnings: []`, and the
-  lead session's scan of 2,209 story files and plans on `fa49527c64` found no repeated key. The first conversion run's
-  defect in the conversion script was corrected there, so no steward deferral is added for it. location:
-  _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-frontier-decomposed/tickets/story-health-scoring-plan.md:16
-  origin: spec-deferred c7e04998b264 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal
-  Story 25.6) severity: low promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-story-spec-readers-read-build-plans-and-stor-plan.md`
+  summary: frontmatter-duplicate-keys FAILs 24 keys in 17 plans of the first conversion's output (16 doctor, 1 mason): that run appended type, ticket and status after a multi-line flow-style context list that already held type and status
+  evidence: No doctor or mason Story wrote them. The lead measured on 2026-12-12 that the corrected conversion on the wave's branch (`fa49527c64`) writes no repeated key (the lead's own scan of 2,209 story files and plans found none). Owner: the lead, who runs the check at this lane's landing; the first run's defect in the conversion script is a low steward deferral. Closed on the wave's branch, 2026-12-12: line 16 of this plan now reads `warnings: []`, and the lead session's scan of 2,209 story files and plans on `fa49527c64` found no repeated key. The first conversion run's defect in the conversion script was corrected there, so no steward deferral is added for it.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-the-frontier-decomposed/tickets/story-health-scoring-plan.md:16
+  origin: spec-deferred c7e04998b264 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
 
 ### DW-doctor-83-6-3: The flag gate FAILs flag-missing on the converted plans of doctor Stories 84.3 and 84.4: each reads type feature with neither a flag block nor the Story's flag-exempt value, which the conversion's placeholder drops
 
-- Owner: the lead, who adds `flag-exempt: detector-or-gate` to both plans in its own commit when this lane lands and
-  checks it with the gate (the lead's decision, 2026-12-12); the conversion's dropped Flag line is a low steward
-  deferral. 2026-12-12, the separate review of Story 83.6. Closed on the wave's branch, 2026-12-12: the lead session's
-  commit `a69f09df19` adds `flag-exempt: detector-or-gate` at line 4 of this plan and of the spec-lint plan beside it,
-  and the gate judged both.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-story-spec-readers-read-build-plans-and-stor-plan.md`
+  summary: The flag gate FAILs flag-missing on the converted plans of doctor Stories 84.3 and 84.4: each reads type feature with neither a flag block nor the Story's flag-exempt value, which the conversion's placeholder drops
+  evidence: Owner: the lead, who adds `flag-exempt: detector-or-gate` to both plans in its own commit when this lane lands and checks it with the gate (the lead's decision, 2026-12-12); the conversion's dropped Flag line is a low steward deferral. 2026-12-12, the separate review of Story 83.6. Closed on the wave's branch, 2026-12-12: the lead session's commit `a69f09df19` adds `flag-exempt: detector-or-gate` at line 4 of this plan and of the spec-lint plan beside it, and the gate judged both.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-converted-history-passes-v7-s-rules-and/tickets/story-ticket-trace-fails-a-pull-request-once-its-count-plan.md:3
+  origin: spec-deferred 53aed04e8c79 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
 
 ### DW-doctor-83-6-4: The pixi task descriptions of burn-down-audit-check, frontmatter-duplicate-keys-check, flag-gate-check and flag-inventory still describe story specs under _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/
 
@@ -4622,15 +4553,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-16: One cited `.md` path swapped for another still reads as the fold's rewrite of a path, so a commit that only repoints a citation from `docs/a.md` to `docs/b.md` in a file with no date of its own is read as bookkeeping
 
-- No rule on the two paths alone tells a swap from a rewrite; only the commit can (a fold commit, as DW-doctor-83-10-3
-  proposes for a memlog line). Left open for that reason; the Story's other two cases, a changed number and a
-  reordered line, are closed. location: scripts/fleet_scan.py:1440 origin: spec-deferred 29484a29370d — ingested from
-  spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6) severity: low promoted: 2026-12-17 —
-  ingested from spec frontmatter by scripts/deferred_work_intake.py status: open verified: 2026-12-18 — still-open —
-  marshal's file: `scripts/fleet_scan.py` is on marshal's and the testing charter's surface, not doctor's, so this
-  lane does not edit it, and the row's own reading is that no rule on the two paths alone tells a swap from a rewrite:
-  `_CITED_PATH` still masks every cited `.md` path to one token (`scripts/fleet_scan.py:1440`); a fold-commit test, as
-  DW-doctor-83-10-3 proposes, is marshal's
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-a-moved-or-reordered-line-is-code-not-a-citation-plan.md`
+  summary: One cited `.md` path swapped for another still reads as the fold's rewrite of a path, so a commit that only repoints a citation from `docs/a.md` to `docs/b.md` in a file with no date of its own is read as bookkeeping
+  evidence: No rule on the two paths alone tells a swap from a rewrite; only the commit can (a fold commit, as DW-doctor-83-10-3 proposes for a memlog line). Left open for that reason; the Story's other two cases, a changed number and a reordered line, are closed.
+  location: scripts/fleet_scan.py:1440
+  origin: spec-deferred 29484a29370d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-18 — still-open — marshal's file: `scripts/fleet_scan.py` is on marshal's and the testing charter's surface, not doctor's, so this lane does not edit it, and the row's own reading is that no rule on the two paths alone tells a swap from a rewrite: `_CITED_PATH` still masks every cited `.md` path to one token (`scripts/fleet_scan.py:1440`); a fold-commit test, as DW-doctor-83-10-3 proposes, is marshal's
 
 ### DW-doctor-83-16-2: `_CITED_ID` does not see the fold's backtick-quoted Spec name dropped with its id, a two-qualifier form or a lettered id, so 68 of the 1023 files of the citation rewrite `edef7ec09d` still read as edits, as they did before.
 
@@ -4694,14 +4625,27 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-83-12-6: The herald `DW-FU-15-1` live regression of the chain source's spec resolution builds its row from a constant and never reads herald's live ledger row, so a change of that row goes unseen.
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-doctor-s-contract-skill-and-pages-say-what-the-s-plan.md`
-  summary: The herald `DW-FU-15-1` live regression of the chain source's spec resolution builds its row from a
-  constant and never reads herald's live ledger row, so a change of that row goes unseen. evidence: 2026-12-17, the
-  narrow re-review of Story 83.12's fixes; the owner is doctor.
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-doctor-s-contract-skill-and-pages-say-what-the-s-plan.md`
+  summary: The herald `DW-FU-15-1` live regression of the chain source's spec resolution builds its row from a constant and never reads herald's live ledger row, so a change of that row goes unseen.
+  evidence: 2026-12-17, the narrow re-review of Story 83.12's fixes; the owner is doctor.
+  location: src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_source_spec_resolution.py:36
+  origin: spec-deferred ae7b85e5edf3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — test-only fix: the live regression now reads herald's `DW-FU-15-1` row from herald's ledger through the store adapter and holds its `source_spec` equal to the fixture's constant, so a change of that row reds (`src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_chain_source_spec_resolution.py::test_the_regression_reads_heralds_live_row`); red with the constant changed
 
-### DW-doctor-83-15-2: capability_effect keeps a the initiative ticket reader no source reaches: `parse_spec_capability_verified_rows` with `_parse_spec_frontmatter_status`, `_capabilities_section_body` and `_parse_cap_blocks`; only its own tests call it since doctor Story 83.3 moved the verified-line read to the initiative ticket.
+### DW-doctor-83-15-2: capability_effect keeps an initiative ticket reader no source reaches: `parse_spec_capability_verified_rows` with `_parse_spec_frontmatter_status`, `_capabilities_section_body` and `_parse_cap_blocks`; only its own tests call it since doctor Story 83.3 moved the verified-line read to the initiative ticket.
 
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-doctor-s-detectors-read-the-v7-ticket-tree/tickets/story-the-flag-inventory-joins-capabilities-through-th-plan.md`
+  summary: capability_effect keeps an initiative ticket reader no source reaches: `parse_spec_capability_verified_rows` with `_parse_spec_frontmatter_status`, `_capabilities_section_body` and `_parse_cap_blocks`; only its own tests call it since doctor Story 83.3 moved the verified-line read to the initiative ticket.
+  evidence: `git grep -n parse_spec_capability_verified_rows` names its definition in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py` and five calls in `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py`.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:191
+  origin: spec-deferred 7516c61ee4f4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: 2026-12-18 — fixed: (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py:132`)
 
 ### DW-doctor-83-15-3: The prefixes of the unifying-strategy Spec's `pap` and `daf` id spaces (PLTFRM, ACCEL) read under their prefix, not under a Spec slug, in the steward report and in caller reach's findings: `_prefix_specs` keeps the prefix table's `CAP`-space rows only.
 
@@ -4776,20 +4720,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-89-3-5: Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`
 
-- source_spec:
-  `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-the-chain-standard-draws-the-v7-tree-result.md`
   summary: Since the move to BMAD v7 no tool and no step moves a capability's marker from `ready` to `shipped`
-  evidence: Measured on 2026-12-24 on branch `w46-guild`. The marker is the `marker` field of
-  `docs/foundry/capability-id-map.yaml` (1,000 rows: 789 shipped, 79 ready, 75 retired, 57 empty). The newest
-  `(shipped <date>)` in it is 2026-12-03, and the move's rulings are dated 2026-12-06. Across the 13 commits that
-  changed the map since this history begins (`ca9c1759`, 2026-12-20) no marker moved from ready to shipped.
-  STEWRD-CAP-211 (steward Story 170.5), STEWRD-CAP-212 (171.1), STEWRD-CAP-213 (172.2), DOCTOR-CAP-113 (doctor 59.9),
-  DOCTOR-CAP-114 (87.1) and SCRIBE-CAP-43 (scribe 46.5) each read `(ready <date>)` while every entry whose `covers`
-  names it reads `done`. In all, 55 ready rows have covering entries that all read `done`; a done Story is not by
-  itself proof that a success clause is met. The rule left unmet is at `AGENTS.md:8`, item 2 of
-  `docs/reference/agents-md-on-trigger.md`, and sections 2, 3 (step 7) and 4 of the chain standard. The step is
-  written at AGENTS.md:8 and in section 4 of the chain standard
-  (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:222)
+  evidence: Measured on 2026-12-24 on branch `w46-guild`. The marker is the `marker` field of `docs/foundry/capability-id-map.yaml` (1,000 rows: 789 shipped, 79 ready, 75 retired, 57 empty). The newest `(shipped <date>)` in it is 2026-12-03, and the move's rulings are dated 2026-12-06. Across the 13 commits that changed the map since this history begins (`ca9c1759`, 2026-12-20) no marker moved from ready to shipped. STEWRD-CAP-211 (steward Story 170.5), STEWRD-CAP-212 (171.1), STEWRD-CAP-213 (172.2), DOCTOR-CAP-113 (doctor 59.9), DOCTOR-CAP-114 (87.1) and SCRIBE-CAP-43 (scribe 46.5) each read `(ready <date>)` while every entry whose `covers` names it reads `done`. In all, 55 ready rows have covering entries that all read `done`; a done Story is not by itself proof that a success clause is met. The rule left unmet is at `AGENTS.md:8`, item 2 of `docs/reference/agents-md-on-trigger.md`, and sections 2, 3 (step 7) and 4 of the chain standard. Whether a tool moves the marker or the status is derived from Stories was the operator's to rule; on 2026-12-24 the operator chose the option Tool plus check, and steward Story 179.1 carries it.
+  origin: spec-deferred a8d6795207a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: resolved
+  resolution: The step is written at AGENTS.md:8 and in section 4 of the chain standard (_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md:222)
 
 ### DW-doctor-89-3-6: Capability markers do not meet section 4 of the chain standard: 57 capabilities carry none, and 186 carry text outside the three closed qualifiers
 
@@ -4837,12 +4775,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 ### DW-doctor-89-1: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
 
-- The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test,
-  `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the roster. A
-  tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight. location:
-  src/platform/mcp_host/app.py:79 origin: spec-deferred b1d6db1a03a6 — ingested from spec frontmatter `deferred:`
-  (hand-driven build-auto; marshal Story 25.6) severity: low promoted: 2026-12-24 — ingested from spec frontmatter by
-  scripts/deferred_work_intake.py status: open
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/epic-three-guild-rules-hold-for-work-built-under-bmad-v7/tickets/story-no-reader-keeps-a-hand-typed-copy-of-a-value-the-charter-fix-result.md`
+  summary: Five literals outside the test folders hold the eight station names and more beside them, and the roster scan of doctor Story 89.1 does not read such a literal.
+  evidence: The pass also printed `src/shared/packages/pyforge-core/src/pyforge/core/exit_domains.py:33`, whose own test, `src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py`, holds it to the roster. A tuple of five stations is at `scripts/fleet_scan.py:686`; this pass did not look for fewer than eight.
+  location: src/platform/mcp_host/app.py:79
+  origin: spec-deferred b1d6db1a03a6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
 
 ### DW-doctor-89-1-2: The mcp-host image copies django_pyforge without pyforge.core, and `mcp_host.app` cannot be imported without it.
 

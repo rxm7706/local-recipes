@@ -688,7 +688,7 @@ four).
   callers can hold when three contend, said the race was closed, and no Story fixed the lock) and the operator's
   ruling D50 of that day. The Story fixes the primitive in the Phase 3 PR, Story 136.2 depends on it, and it carries
   `DW-marshal-phase3-review-2026-11-30-1`, whose fix line, caller list and severity were corrected the same day. AD-42
-  is amended, and AD-11's target (e) names this Story. MARSHL-CAP-4 is realized with no text change, so no the initiative ticket text
+  is amended, and AD-11's target (e) names this Story. MARSHL-CAP-4 is realized with no text change, so no initiative ticket text
   moves. Nothing is implemented.
 - 2026-11-30, the same day, at the coordinator's request: `scripts/spec_surface_check.py:397-417` cites marshal's
   lock as a never-unlink precedent, which stays wrong after this Story (release still unlinks, only while it holds

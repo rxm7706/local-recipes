@@ -132,7 +132,7 @@ Type / Effort / Deps: fix / M / none.
   MARSHL-CAP-167 (← `spec-marshal-single-story-dispatch` CAP-9, Story 22.10: a merge fact is never true on ancestry alone),
   whose rule this story extends to `story_merged_on_main`, and MARSHL-CAP-141 (← `spec-marshal-drain-self-resolution` CAP-7,
   Story 28.24: the supervisor finalizes a dirty worktree), which this story makes reachable. It fixes their
-  realization, so it mints no CAP and changes no the initiative ticket.
+  realization, so it mints no CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it restores intended behaviour, and a
   flag would keep the defect reachable.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-10 (completed while the session ran). Operator

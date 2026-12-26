@@ -170,7 +170,7 @@ Flag: none, `flag-exempt: detector-or-gate`.
 - Never move a source to the adapter (Stories 83.2 to 83.14); never touch `sources/capability_ledger.py` (steward
   Story 164.4 changes it).
 - Never change the testing kit (marshal's) or write a fixture ticket part by hand.
-- Never edit a the initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
+- Never edit an initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
 
 ## Acceptance Criteria
 

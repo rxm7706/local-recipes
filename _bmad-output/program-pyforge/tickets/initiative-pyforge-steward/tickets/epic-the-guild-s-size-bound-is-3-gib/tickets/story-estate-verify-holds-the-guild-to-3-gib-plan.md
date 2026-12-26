@@ -92,7 +92,7 @@ A separate reviewer read the diff at 2d06832f86. Findings taken:
 - This spec states which measurement each figure comes from (2,749 MiB or 2,750 MiB), and why the cut-off is 0.40.0.
 
 Findings not taken:
-- **The the initiative ticket route.** It was rendered by an anchor-asserting script with the operator's approval in session. That is
+- **The initiative ticket route.** It was rendered by an anchor-asserting script with the operator's approval in session. That is
   the sanctioned form under the session hook, which blocks a direct the initiative ticket write (team memory
   `spec-md-renders-need-operator-approval-in-session`).
 - **The red-first count.** The reviewer derived four failures by reading the tests. The run showed two: the test that

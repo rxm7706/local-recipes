@@ -2409,7 +2409,7 @@ or removed; the six capabilities land on the spine as written:
 - **canopy:AD-11:** the six `pyforge.marshal.egm_*` kill switches read through `pyforge.core.flags`, one tree, no
   second reader; all default off.
 - **Read-only over the tree:** the retro drift stage (FR-243) and the audit (FR-244) write only under Tier 3; the
-  resolve bridge (FR-245) writes only `.memlog.md` and the report, never a ledger, a the initiative ticket or a story spec's
+  resolve bridge (FR-245) writes only `.memlog.md` and the report, never a ledger, an initiative ticket or a story spec's
   `status`; no landing verdict moves.
 
 ## Currency reconciliation — 2026-11-01 (Story 113.8: an unevaluable challenge exits 1)

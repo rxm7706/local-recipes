@@ -119,7 +119,7 @@ Parent: `spec-pyforge-testing-charter` (spec-pyforge-testing-charter:TEST-CAP-1.
 
 ## Notes
 
-- Runs first in Epic 118 and is the only render of this the initiative ticket before Story 117.8.
+- Runs first in Epic 118 and is the only render of this initiative ticket before Story 117.8.
 - Needed by Story 114.1: it writes FR-253 <- spec-pyforge-testing-charter:TEST-CAP-6 and FR-254 <- spec-pyforge-testing-charter:TEST-CAP-7 (the charter's FRs live in the marshal PRD, FR-128..FR-132) only after this render.
 - Deferred row (written by Story 116.5): DW-marshal-118-2-1 (the coverage gate judges the eight stations and neither shared package).
 - No build story appends a `Surface reconcile` line to another Spec's memlog or runs `spec_surface_check.py --write-baseline`: each Spec's own closer writes its reconcile event from `git diff --name-only origin/main...HEAD` (core and the testing charter: Story 117.8; marshal: Story 116.5; steward and the host: steward:S-122.5), and doctor:S-58.4 runs every scoped stamp once, after the last edit on the branch.

@@ -148,7 +148,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-herald` HERALD-CAP-61 (one generator renders the whole Pages site). Its success says
   `pyforge-herald-test` is green, and the built-site tests are its evidence. This story restores that oracle, so it
-  mints no CAP and changes no the initiative ticket text.
+  mints no CAP and changes no initiative ticket text.
 - **Works with.** `pyforge-steward:STEWRD-CAP-159` (`spec-pyforge-steward`): the preflight's selection (Story 71.2), its
   docs-site mutex and order (Story 105.1) and its touched scope (Story 103.6), which gains the install rule; and
   steward's `estate verify` (Story 100.4, `pyforge-steward:STEWRD-CAP-167`), which now runs a lane's dependencies first.
@@ -267,7 +267,7 @@ Type / Effort / Deps: fix / S / none.
 ## Binding
 
 - Parent Spec capability: `spec-pyforge-herald` HERALD-CAP-61 (one generator renders the whole Pages site). No CAP is minted,
-  and no the initiative ticket text changes.
+  and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-herald.md` § *Realization log*, the 2026-10-16 entry (the built-site tests skip
   silently), amended the same day for the review.
 - Epic: Epic 45 (new; Epic 44 is `done` and its theme is the docs shelf).

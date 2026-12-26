@@ -711,7 +711,7 @@ after 66.2's backfill the source reports none and `deferred-work-check` exits 0;
 
 Added 2026-09-28 (night, operator ruling). The capability-ledger source (`fcl:CAPBLT-CAP-2`, Story 55.2) inventories only live
 Specs: its CAP extract reads `ready` and `in-progress` the initiative ticket files, as steward's `spec-foundry-capability-ledger`
-extract contract says. Its post-PIN check, though, warned `post-PIN Spec without a ledger row --append` for every the initiative ticket
+extract contract says. Its post-PIN check, though, warned `post-PIN Spec without a ledger row --append` for every initiative ticket
 added after the ledger's `source_sha`, whatever its status. A Spec that is absorbed or still a draft has no extract, so it
 can never be classified. On `main` that was eight permanent WARNs (seven `absorbed`, one `draft`). Doctor warns only for a
 post-PIN Spec that is live and that no row names.

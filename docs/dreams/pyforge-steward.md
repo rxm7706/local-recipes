@@ -1816,7 +1816,7 @@ Drift — orphaned between stations.
     types when Python under `src/` changed. Every other lane CI would run is deferred: named on stdout, and journaled
     with the reason "CI arbitrates". `pyforge steward preflight verify-deferred [--since]` lists every run that
     deferred lanes or skipped the preflight, then runs the full preflight on HEAD. **Constraints:** it extends
-    CAP-159, with no CAP and no the initiative ticket change. `PYFORGE_PREFLIGHT_SKIP=1` keeps its meaning and its precedence, and
+    CAP-159, with no CAP and no initiative ticket change. `PYFORGE_PREFLIGHT_SKIP=1` keeps its meaning and its precedence, and
     an unknown scope refuses. The journal changes only additively, and the pre-push hook and `pixi.toml` do not
     change. Owner `spec-pyforge-steward`. → Story 103.6, specced 2026-10-15.
   - **Added 2026-10-15 (ci status retired rows) — Found: every landing records the CI pauses as `unknown`.** Marshal
@@ -1860,7 +1860,7 @@ Drift — orphaned between stations.
   other lane keeps its concurrency, and a lane that also holds a service mutex takes both in one fixed order. The
   set is declared once, and a test derives it from `pixi.toml`, the docs-site scripts' imports and herald's tests.
   **Constraints:** a `fix` under CAP-159, whose intent already says concurrent lanes share no mutable state (no CAP,
-  no the initiative ticket change, no flag); the lanes CI selects, the journal, the exit codes and `pixi.toml` do not change, and
+  no initiative ticket change, no flag); the lanes CI selects, the journal, the exit codes and `pixi.toml` do not change, and
   the one workflow edit is Story 98.1's own rule (steward's station-tests job runs when the `docs-site/` scripts its
   new test reads change); the two validators that read only `docs/`, with node builtins, stay concurrent.
   Orchestrating session's brief, 2026-10-15. Owner `spec-pyforge-steward`. → Epic 105 / Story 105.1, specced 2026-10-15.
@@ -1909,7 +1909,7 @@ Drift — orphaned between stations.
   run locally what CI does not, and could turn CI's red into a local green. Every `site` task names `site` on its own
   dependencies, so `pixi run -e pyforge-guild pr-preflight-lanes` resolves all 36 of its tasks; a steward test reads
   `pixi.toml` the way pixi does and fails naming every task it cannot find. **Constraints:** a fix under CAP-159, with
-  no CAP, no flag and no the initiative ticket change. The lanes CI's rules select, the journal and the exit codes do not change,
+  no CAP, no flag and no initiative ticket change. The lanes CI's rules select, the journal and the exit codes do not change,
   and the scheduler loop is not restructured. The `pixi.toml` edit changes no dependency, version or lock, and the
   preflight's lane graph stays as it is. Orchestrating session's brief, 2026-10-16; revised the same day by its review
   ruling (refuse, never pull in). Owner `spec-pyforge-steward`. → Epic 107 / Story 107.1, specced 2026-10-16.
@@ -1941,7 +1941,7 @@ Drift — orphaned between stations.
   the generator's argv against a scratch copy of the script, and the old argv against it exits 2. A retired row is
   never gated by the master, because its `state` is read through `_is_retired`. A test holds a retired row whose
   workflow reads the master while the master is `true`: `paused_by_master` `false`, verdict `drift` ("retired but …
-  still exists"). **Constraints:** fixes under CAP-167 and CAP-166, with no CAP, no flag and no the initiative ticket change.
+  still exists"). **Constraints:** fixes under CAP-167 and CAP-166, with no CAP, no flag and no initiative ticket change.
   `generate-bmad-suite`'s early stop, the existing checks' order, the verdicts and the `ci status` envelope do not
   change, and no consumer of `ci status --json` changes. `pixi_env_matrix.py` changes only in its usage docstring. No
   test runs a bare `estate reconcile`, which rewrites the latest journal (`DW-steward-103-3-1`). Orchestrating
@@ -1977,7 +1977,7 @@ Drift — orphaned between stations.
   names `interrupt` where it used to name that lane (found at the story's review). The SIGINT handler records its
   cause before it sets the flag, as a red lane does. A `--jobs 1` test, in which the stop comes before `c` and `a`
   can be submitted, fails on the old code and has no timing in it. The flaky test asserts the cause of every
-  cancelled lane. **Constraints:** a fix under CAP-159, with no CAP, no flag and no the initiative ticket change. The scheduler,
+  cancelled lane. **Constraints:** a fix under CAP-159, with no CAP, no flag and no initiative ticket change. The scheduler,
   the exit codes, the verdicts, `red_lanes` and the set of lanes that run do not change; only the cause fields do:
   `cancelled_by` and `cancelled_by_environment` on cancelled lanes, and `blocked_by` and `blocked_by_environment` on
   a `--keep-going` dependent of a lane turned away on an interrupt. Orchestrating session's brief, 2026-10-23. Owner
@@ -2002,7 +2002,7 @@ Drift — orphaned between stations.
   **What it looks like when fixed:** a SIGINT that arrives while the handler is running returns at once, and the first
   call finishes: the cause is recorded, `cancel` is set and every running lane is terminated, as for one SIGINT. A
   SIGINT after the handler has returned runs it again, as today. The same two tests return within their joins, and
-  fail on the old code. **Constraints:** a fix under CAP-159, with no CAP, no flag and no the initiative ticket change. What one
+  fail on the old code. **Constraints:** a fix under CAP-159, with no CAP, no flag and no initiative ticket change. What one
   SIGINT does (Story 71.10, 71.11 and 71.12's journal, exit 130) does not change, and no lock becomes reentrant.
   The operator's ask in chat, 2026-10-23, after 71.12's review. Owner `spec-pyforge-steward`. → Epic 71 /
   Story 71.13, specced 2026-10-23; it reopens Epic 71.
@@ -2097,7 +2097,7 @@ Drift — orphaned between stations.
   FR names its capability: FR-1..FR-7 CAP-1 (keys), FR-8..FR-11 CAP-2 (deploy; CAP-168 too, after review), FR-12..FR-15 CAP-3 (provision),
   FR-16..FR-18 CAP-4 (budget), FR-19..FR-21 CAP-18..CAP-20, FR-22..FR-26 CAP-127..CAP-131, FR-27..FR-31 CAP-57..CAP-61,
   each traced by section and title. **Constraints:** a chore under `spec-one-chain-per-station` CAP-5 (FRs derive from
-  CAPs) and CAP-3 (the station fold procedure); no CAP, no flag, no the initiative ticket change (CAP-1..CAP-4 keep their
+  CAPs) and CAP-3 (the station fold procedure); no CAP, no flag, no initiative ticket change (CAP-1..CAP-4 keep their
   placeholder titles until a `bmad-agent-po` re-derive); no detector rule changes. Operator ruling, 2026-10-25: "Do rows 1-5
   in one PR". Owner `spec-pyforge-steward`. → Epic 110 / Story 110.1, specced 2026-10-25. **Amended the same day (the
   independent review; operator ruling "Apply all (Recommended)"):** FR-8..FR-11 also cite CAP-168, whose intent
@@ -2887,8 +2887,9 @@ after BMAD-METHOD 6.12.0 (released 2026-09-04) and the 2026-09-05 refresh:
   name-collisions ×3 (unchanged), plus the G109 renumber hazard (manticore
   GitHub tag 1.0.1 vs recipe 3.1.0.dev0; eval-quality tag 0.1.0 vs
   0.2.0.dev0).
-- Doctor's core drift check is the only signal today (it warns 6.11.0 <
-  6.12.0). Relayed to steward's deferred-work ledger, not minted as a CAP.
+- **One hole in "the whole pipeline's truth".** For the installer-tree class (`bmad-method`) the `installed` stage reads
+  the pixi env's conda-meta, not what is applied in the tree, so pipeline-truth reads all-green while a core upgrade is
+  still unapplied. Doctor's core drift check is the only signal (it warns when the applied version is below the floor). Relayed to steward's deferred-work ledger, not minted as a CAP.
 
 ## Whose job this is
 
@@ -3671,7 +3672,8 @@ captured in the same investigation, not directly dependent on this one)
 
 ## Realization log
 
-- Deliberately flagged as the least evidence-backed of the three: no local incident, no existing
+- **2026-08-14** — Dream captured, with two others, while evaluating a sibling org's dream catalog for PyForge fit.
+  Deliberately flagged as the least evidence-backed of the three: no local incident, no existing
   partial tooling, no documented pain point — captured because the gap is plausible and the
   sibling org's shape is a reasonable starting blueprint, not because anything has been bitten by
   its absence yet. Ownership assigned to Steward, matching the source dream's own label and
@@ -6366,7 +6368,8 @@ this audit by hand:
 
 ## Realization log
 
-- Scoped down hard from the source dream's multi-repo `.code-workspace` shape to a single-repo
+- **2026-08-14** — Dream captured, with two others, while evaluating a sibling org's dream catalog for PyForge fit.
+  Scoped down hard from the source dream's multi-repo `.code-workspace` shape to a single-repo
   scratch-worktree lifecycle, grounded in this session's own directly-observed repetition (a
   dozen-plus hand-run `git worktree add`/`remove` cycles across landing passes, no tool wrapping
   any of it). Ownership investigated rather than assumed: Marshal's `marshal init` is explicitly
@@ -7075,7 +7078,7 @@ every count is in `technical-identifier-shapes-inventory-2026-09-14.md`.
   (`marshal/mcp/coverage.py:30`) holds only 6 of 8, omitting doctor and scribe.
 - **Frontmatter key casing is inverted between the two spec tiers, inside the same files.**
   Numbered story specs run 27 snake_case keys to 1 kebab; named the initiative ticket runs 7 kebab to 4
-  snake. Every the initiative ticket carries `owner-dream:` and `open_questions:` side by side.
+  snake. Every initiative ticket carries `owner-dream:` and `open_questions:` side by side.
 - **Commit subjects split 72/50 and punctuate in opposite directions.** Conventional-commit
   `type(scope):` never ends in a period (0 of 72); the Capitalized-sentence family almost always
   does (46 of 50). Five commits use a *station name* as the conventional-commit type.
@@ -7531,7 +7534,7 @@ the vendor private project.
   Herald later). Spec `ready`. Steward Epic **61** (61.1–61.5 `backlog`)
   is the marshal dispatch home. Dream `dreamt` → `specified`.
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold left 23 of the Spec's capability titles as `from spec-<old>` (CAP-1..CAP-4, steward's own duties, among them), 29 bullets as 'See absorbed Spec memlog', 147 cut at their first line and 15 `verified:` sub-bullets joined onto success lines; and the chain standard pyforge-foundry inherits (`spec-foundry-regenerate-not-fold` CAP-7) named FR ← CAP in its pre-amendment form. **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12; (e) every minted CAP routes `rebuild`). **For steward:** the text is restored by script from `97e0816ad2^` (9 titles from source lines, 14 authored from intent and recorded in the memlog for review; every id stable); the foundry memlog gains the 2026-10-26 CAP-7 event — B inherits the amended rule, not the exception; the capability ledger gains `pyforge-atlas:CAP-72`, `pyforge-doctor:CAP-92` and `CAP-93` as `rebuild`; no Epic 44 key moves and `spec-pyforge-unifying-strategy` is untouched. Epic 111 / Story 111.1, built in the one-PR effort with the other seven stations; no steward CAP minted.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** two `status: archived` Spec folders still sat under the station `specs/` directory, `spec-htap-query-plane` (absorbed 2026-08-26 into the unifying strategy's query-plane capability, Epic 34) and `spec-pyforge-steward-feedstock-maintenance` (retired 2026-08-02), beside the loose `spec-22-prep-atlas-kedro-cli-introspection.md`, a preparatory spec with no ledger key, `status: superseded` since 2026-09-10 by atlas Story 24.3 (`pyforge.core.dispatch.PREPARATORY_UNINTROSPECTABLE` names that story's spec now). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all three. **What it looks like when fixed:** each sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv` with its memlog, nothing deleted; the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the chain-sprawl baseline shrinks by the two folders; `pyforge-core`'s README names the live preparatory entry. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no the initiative ticket change; the moved files' text is untouched; dated records that name the old paths (steward Story 22.1's spec, the 2026-09-14 identifier research) stay as written; the archived Specs' Dreams stay in `docs/dreams/` (the archived-Dreams move is its own task). Owner `spec-pyforge-steward`. → Epic 113 / Story 113.1, specced 2026-10-26; built in the same PR with warden 21.1 and marshal 109.1.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** two `status: archived` Spec folders still sat under the station `specs/` directory, `spec-htap-query-plane` (absorbed 2026-08-26 into the unifying strategy's query-plane capability, Epic 34) and `spec-pyforge-steward-feedstock-maintenance` (retired 2026-08-02), beside the loose `spec-22-prep-atlas-kedro-cli-introspection.md`, a preparatory spec with no ledger key, `status: superseded` since 2026-09-10 by atlas Story 24.3 (`pyforge.core.dispatch.PREPARATORY_UNINTROSPECTABLE` names that story's spec now). The 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed all three. **What it looks like when fixed:** each sits at `archive/<original path>` (`spec-one-chain-per-station` CAP-11; CHAIN-STANDARD § 11), moved by `git mv` with its memlog, nothing deleted; the station `specs/` directory holds the station Spec, the declared seams, the absorbed folders and `spec-<E>-<S>-<slug>.md` story specs only; the chain-sprawl baseline shrinks by the two folders; `pyforge-core`'s README names the live preparatory entry. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; the moved files' text is untouched; dated records that name the old paths (steward Story 22.1's spec, the 2026-09-14 identifier research) stay as written; the archived Specs' Dreams stay in `docs/dreams/` (the archived-Dreams move is its own task). Owner `spec-pyforge-steward`. → Epic 113 / Story 113.1, specced 2026-10-26; built in the same PR with warden 21.1 and marshal 109.1.
 - **2026-10-26 (every pre-rule runtime capability sits behind a kill switch) — Found:** the flag inventory (doctor Story 34.4, regenerated on the fixed join) reads 8 steward capabilities minted before the rule date as reachable at runtime with no flag; the operator ruled on 2026-09-28 that every capability ships behind a flag, with one retrofit flag per capability defaulting ON (Q6), and no station had minted its retrofit. **Ruled** (2026-10-26, operator: the CAP-7 retrofit sheet approved as recommended, R1–R8 — flag the unflagged runtime rows only, one key per CAP, an invariant's switch makes the dependent verb refuse, the 90-day clock stands and each station mints its retirement story now). **For steward:** 8 keys `pyforge.steward.<capability>` ON in dev, staging and production with their clocks from 2026-10-26, each read through `pyforge.core.flags` at its verb or behaviour site with one two-state test; a flag-off verb stays listed and refuses with the usage code 2 (Q3); no exit code changes. Epic 114 / Stories 114.1–114.8, built in the one-PR retrofit effort; Story 114.9 (the retirement, due 2027-01-24) minted backlog; no steward CAP minted.
 
 ## 2026-10-26 — Firewalled Factory (folded from enterprise-airgap)
@@ -9885,7 +9888,7 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
     locally edited skill files, the local scripts that setup deletes or overwrites, Skill Forge 12 beside v7, the
     conversion script and its verifier, the fold and its repair with the capability ledger, the references outside the
     store, the pin and its policy row, the Frames and the foundry seed, and the cutover with its way back. Doctor:
-    every detector that reads `tickets.toml`, a the initiative ticket, a memlog, a story spec or the sprint ledger.
+    every detector that reads `tickets.toml`, an initiative ticket, a memlog, a story spec or the sprint ledger.
     Scribe: the instruction files, the team-memory rules that name a retired artifact, the estate catalog and the
     snapshot. Herald: the generated pages that read the store. Every station: its skill rebuilt, its persona's
     configuration path, and the tests that hold a planning path. **For steward:** not distilled; no capability, Story
@@ -9927,11 +9930,11 @@ listed under *Still the operator's*.
   (`fold-run2-scribe.json`), so the rewrite of ruling (j) covers more than the 922 lines.
 - **Six capabilities the count misses.** The unifying-strategy Spec defines `pap:CAP-1` to `pap:CAP-6` under its
   own heading, `## Host platform`, outside `## Capabilities`. The capability ledger has a row for each: 914 of its
-  948 rows name a the initiative ticket of the store, 30 name a governance Spec.
+  948 rows name an initiative ticket of the store, 30 name a governance Spec.
 - **Shared numbers.** Steward's five Specs define `CAP-1` to `CAP-190`, `-21`, `-15`, `-5` and `-3`; marshal's three
   define `CAP-1` to `CAP-306`, `-15` and `-7`. The other Specs of steward are cited by prefix (`fnd:`, `fnr:`,
   `pap:`), a form the fold's rewrite of every `CAP-<n>` would also change.
-- **Outside the store.** Four governance Specs live under `docs/governance/spec-*/`, each with a the initiative ticket and a
+- **Outside the store.** Four governance Specs live under `docs/governance/spec-*/`, each with an initiative ticket and a
   memlog. Ruling (f) counted fourteen, so these four are not in it.
 - No `skills-lock.json` exists. `_bmad/custom/` holds 15 tracked files; the snapshot's section 8.2 C counts 17
   with two untracked ones (read).
@@ -9941,7 +9944,7 @@ listed under *Still the operator's*.
 - **The suite.** `recipes/bmad-suite/suite-members.yaml` lists 13 active members.
 - The upgrade duty has release catalogs for 6.11.0, 6.12.0, 6.12.2 and 6.12.4.
 - **The Frames.** Each of the eight station Frames names its seed on two `Seed:` lines (the Dream and the station
-  Spec's memlog) and its the initiative ticket and `contract.md` on a `Derived:` line (read in the steward Frame and, from
+  Spec's memlog) and its initiative ticket and `contract.md` on a `Derived:` line (read in the steward Frame and, from
   the rehearsal's list, the warden Frame; the estate Frame states the rule for all eight).
 - **Read from the rehearsal, not re-run:** the script that applied the guide (`mig.py`, about 1,000 lines, each
   judgment tagged), its verifier, and warden's checklist: 37 epics, 101 entries, 101 plans, no key lost or doubled,
@@ -9970,14 +9973,15 @@ memlog.
   script and its listed judgments, a verifier per station, and what Tier 2 and Tier 3 mean afterwards. Stories
   164.3 and 165.8.
 - **CAP-195, every capability keeps an id that resolves, through the fold** (ruling (j)). The lines rewritten, the
-  shared numbers told apart, the fold, the repair pass, an archive copy of each the initiative ticket, the four frontmatter
+  shared numbers told apart, the fold, the repair pass, an archive copy of each initiative ticket, the four frontmatter
   keys the fold drops, and the one map, `docs/foundry/capability-id-map.yaml`. What the fold drops from a
   capability is kept: its handle and dated marker in the map, its `verified:` line and other sub-entries under its
   requirement line (added the same day, on the doctor lane's hand-over). Story 164.4.
 - **CAP-196, a BMAD move on v7 is a change of pinned refs, judged before and after.** The pin and its policy row
   lift in the change that installs v7; the upgrade duty's pre-flight, apply and verification gate read a v7 tree;
   a parked loop home is counted, not failed. Stories 164.5, 165.1, 165.2 and 165.3.
-- Stories 165.4, 165.5, 165.6, 165.10 (steward's own skill and persona) and 165.11 (the readers no other Story
+- **CAP-197, every tracked file names the planning store's own paths.** Steward's duties on the ticket tree, and the
+  tests, skills and persona files of atlas, mason and warden. Stories 165.4, 165.5, 165.6, 165.10 (steward's own skill and persona) and 165.11 (the readers no other Story
   owned).
 - **CAP-198, the Frames, the foundry seed and the capability ledger name what the v7 store holds.** Story 165.7.
 - **CAP-199, the cutover has an order, and the way back is run before it is needed** (ruling (d)), and, before the
@@ -10062,9 +10066,9 @@ question. None is a ruling.
 ### Realization log
 
 - **2026-12-06** — Specced and minted in the steward lane of the planning change: CAP-191 to CAP-199 on
-  `spec-pyforge-steward` (memlog; the the initiative ticket render waits for the operator's approval in the lead session),
+  `spec-pyforge-steward` (memlog; the initiative ticket render waits for the operator's approval in the lead session),
   FR-65 to FR-73, Epics 164 and 165. Nothing built.
-- **2026-12-06, later** — The operator approved the the initiative ticket renders of the planning change in session ("Approve
+- **2026-12-06, later** — The operator approved the initiative ticket renders of the planning change in session ("Approve
   all seven"); CAP-191 to CAP-199 are rendered. Nothing built.
 - **2026-12-07** — The review's findings on steward's part are fixed in the planning change: Stories 164.8, 165.10
   and 165.11 minted `blocked`; the Spec's decisions of that day (CAP-195 and CAP-199 amended, the assumed parts of
@@ -10643,7 +10647,7 @@ question. None is a ruling.
   decision lines are written. The anchored script changes five spots, each found exactly once: CAP-195's clause on the
   spellings (now the operator's, citing (bp)); CAP-195's example (STW-REQ-12 becomes STEWRD-REQ-12); two Assumptions
   entries (the table is reviewed; daf:CAP-1's prefix is ACCEL, first proposed as DAF); and the updated: note. 207
-  capability lines before and after. No the initiative ticket is hand-edited.", from "Approve (Recommended)" and "Not
+  capability lines before and after. No initiative ticket is hand-edited.", from "Approve (Recommended)" and "Not
   yet": "Approve (Recommended)". Owner `spec-pyforge-steward` (CAP-195).
 
 ## 2026-12-07 — Steward's part of the operator's answers (s) to (bf) is distilled
@@ -10808,7 +10812,7 @@ Of the fifteen lines under this heading in the entry "Steward's part of the move
 ### Realization log
 
 - **2026-12-07** — Distilled in the steward lane of the planning change that answers the open items: CAP-200 minted
-  and CAP-191 to CAP-199 amended on `spec-pyforge-steward` (memlog; the the initiative ticket render waits for the operator's
+  and CAP-191 to CAP-199 amended on `spec-pyforge-steward` (memlog; the initiative ticket render waits for the operator's
   approval in the lead session), FR-74 registered, Stories 164.9 to 164.13, 165.12 and 165.13 and Epic 166 with
   Stories 166.1 to 166.4 minted `blocked`, Stories 164.1 to 164.8 and 165.1 to 165.11 amended. Nothing built.
   Owner `spec-pyforge-steward`.
@@ -10887,7 +10891,7 @@ open.
 ### Realization log
 
 - **2026-12-10** — Placed in the steward lane of the planning change: CAP-191 and CAP-195 each gain clauses on
-  `spec-pyforge-steward` (memlog; the the initiative ticket render waits for the operator's approval in the lead session),
+  `spec-pyforge-steward` (memlog; the initiative ticket render waits for the operator's approval in the lead session),
   FR-65 and FR-69 follow, and Stories 164.3, 164.4, 164.9, 164.10, 164.11, 165.4, 165.6, 165.12 and 165.13 are
   amended in place. No Story is minted or retitled. Nothing built. Owner `spec-pyforge-steward`.
 
@@ -10957,7 +10961,7 @@ skill roots; today's `_bmad/scripts/config_utils.py` has no such list. Stories 1
 `pyforge-pip-install.yml` each takes, and Story 165.11 alone takes the skill root of `scripts/bmad_drift_check.py`.
 Stories 164.10 and 166.3 mark the four governance prefixes as proposals. Two counts were taken again on 2026-12-10:
 59 wrappers under `.claude/scripts/conda-forge-expert/` (Story 164.12) and 938 of the capability ledger's 968 rows
-with a the initiative ticket path (Story 165.7). The note of CAP-200's row in the capability ledger names every station's
+with an initiative ticket path (Story 165.7). The note of CAP-200's row in the capability ledger names every station's
 carrier Stories.
 
 ### Still the operator's
@@ -11070,7 +11074,7 @@ edited. Every prefix has at most six characters, as CAP-195 states.
   Story 164.8, on the execution branch, found three places where the Story's own text, which the freeze check
   follows, leaves the freeze no route. A Story that lands on `main` writes its `Story N.M landed` line and moves its
   ledger key, and the Story froze every ledger status change. A code fix on `main` that adds a file no Spec's
-  surface covers needs a the initiative ticket surface line, which the Story froze. And once the operator keeps a frozen change
+  surface covers needs an initiative ticket surface line, which the Story froze. And once the operator keeps a frozen change
   on `main`, every later run of the check names it, so a revert on `main` was the page's only route. The session
   asked "Change Story 164.8's text for the three freeze-rule gaps the review raised?", from "Yes, amend the Story"
   and "No, keep as written": "Yes, amend the Story". It then asked four questions:
@@ -11079,7 +11083,7 @@ edited. Every prefix has at most six characters, as CAP-195 states.
   a landing on main?", from "Allow existing-key moves (Recommended)" and "Keep it frozen": "Allow existing-key moves
   (Recommended)". Its text: "A status change of a ledger key that already exists passes, except a move into or out
   of `blocked`; a new or removed key stays frozen. Needs a check change and its tests."
-  (bs) "A code fix on main that adds a file no Spec's surface covers needs a the initiative ticket surface line, which the freeze
+  (bs) "A code fix on main that adds a file no Spec's surface covers needs an initiative ticket surface line, which the freeze
   blocks. Which route should the amended Story give such a fix?", from "Allowlist entry (Recommended)" and "Allow
   surface-only the initiative ticket edits": "Allowlist entry (Recommended)". Its text: "The fix lists the path in
   scripts/spec_surface_allowlist.txt (outside the freeze); the execution branch moves it onto a Spec's surface
@@ -11190,7 +11194,7 @@ edited. Every prefix has at most six characters, as CAP-195 states.
   (Recommended)'. Its text: "Covers the initiative ticket renders, the plan assumptions left to you (upstream v7.2 default first),
   wave contents and order, deferrals, and merging capture PRs into main when green. The one execution PR into main
   stays yours: one look at the end, after the full preflight, detectors-ci and the way-back run are green."
-  **For steward:** under (cd) the lead session renders a the initiative ticket of the move from its memlog and lists each
+  **For steward:** under (cd) the lead session renders an initiative ticket of the move from its memlog and lists each
   render's diff in the wave's report; it decides each assumption this plan left to the operator, taking upstream
   v7.2's default where there is one, and records the decision here as the lead session's, made under (cd), never
   as the operator's words; and it merges a team-memory capture into `main` when its checks are green. (cd) does
@@ -11428,7 +11432,6 @@ Stories 44.8 and 44.7 passed their review and are `done` (scribe's Dream holds t
 The decisions below are the lead session's, made under the operator's standing word of 2026-12-11, 'Pre-approve, keep
 final gate (Recommended)'. They are not the operator's words.
 
-1. Then the store lane merges without its output commit, and the conversion script runs once on the wave's tip.
 2. **A provisional base.** The reader Stories of every station wait on the converted store and on marshal Stories
    139.1 and 139.3. So that they do not also wait on five reviews, the branch `refs/heads/v7-w2-pbase` holds the
    wave's tip, the marshal lane, the store lane before its output commit, the lane of steward Story 164.13 and one run
@@ -11446,7 +11449,7 @@ final gate (Recommended)'. They are not the operator's words.
    Stories 139.1 and 139.3 each ran out of room before the next Story, as their briefs told them to say. So a Story of
    effort L that moves the store (164.3, 164.4, 164.10) gets a session of its own, and a group holds at most two
    other Stories.
-5. So on a tree that holds the converted store, a build session measures its station's two halves on the commit it
+5. **The bar on a converted tree.** On a tree that holds the converted store, a build session measures its station's two halves on the commit it
    starts from, and its Story's bar is that no test fails at the end that did not fail at the start, that the tests
    its Story names pass, and that each test still red is named with the Story that repairs it. This is the lead
    session's reading of operator ruling (p), "One bar", for the days between the conversion and the reader Stories.
@@ -12287,7 +12290,8 @@ The operator's rulings, as the lead's running notes give them; the letters conti
   move's Epics.
 - **(di)** 'Triage every row (Recommended)': each of the 503 rows is fixed, closed as obsolete or retired on file:line
   evidence, or kept open with a written reason.
-- The ids left go to the operator in one batch per station, each with a proposal to cover or drop it.
+- **(dj)** 'Restore, then I rule drops (Recommended)': a trace lane restores each cover that a done Story proves. The ids
+  left go to the operator in one batch per station, each with a proposal to cover or drop it.
 - **(dk)** 'Checkpoint pushes, journaled skip (Recommended)': at each milestone (the setup done, each lane merged
   back, the end of each day, and before a planned stop) the lead pushes the integration branch and the lane branches
   with `PYFORGE_PREFLIGHT_SKIP=1` and a written reason, journaled in `.steward/preflight-skips.log`. No pull request is
@@ -12540,7 +12544,7 @@ The estate refresh of 2026-12-21 left nodejs on the 24 line and Python on 3.14.1
 
 BMAD-METHOD released v7.3.0 on 2026-12-22, the day scribe Story 47.1 landed a card that names 7.2.1. The operator wrote (2026-12-22): "we need to make changes - while we we doing this BMAD 7.3 just got released". The ruling replaces the ref of ruling (by), v7.2.1, with v7.3.0.
 
-A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
+**What 7.3.0 changes.** `bmad-agent-dev` builds and reads its own settings, and `bmad-distill` is new. A new build writes a result file beside its ticket; an existing plan still resumes. Upstream ships no `spec_lint.py`.
 
 **Found, in a rehearsal the same day** on a disposable clone of `main` at `989f9e5f`:
 
@@ -12886,7 +12890,7 @@ So:
 - **The word `pyforge` alone is taken on PyPI.** The lead session of the first product found on 2026-12-25 that `pyforge` on PyPI is another author's package.
 - **Each product's Dream cites this entry** for the rule, and records its own name.
 
-Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; the slug of a product's Spec unit, `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`, which was not asked and stays; where a product's packages are published, which stays open until its first release.
+Out of scope: each product's own name, its command and the form of its name on a page, which its own session brings to the operator; the trademark search on a name; where a product's packages are published, which stays open until its first release.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 

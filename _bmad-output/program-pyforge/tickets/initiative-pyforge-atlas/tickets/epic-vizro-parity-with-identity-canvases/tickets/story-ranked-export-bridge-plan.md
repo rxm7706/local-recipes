@@ -60,7 +60,7 @@ the rules into Kedro, not this story.
   `pyforge-atlas`; resolve `PYFORGE_ATLAS_DATA_ROOT` via a local `os.environ.get(...)` mirror,
   not a cross-env import.
 - After editing `priority.py`, re-stamp `scripts/.spec-surface-baseline.json` scoped to
-  `priority.py`'s OWNING spec (`spec-conda-forge-packaging-inventory-operations` — its the initiative ticket
+  `priority.py`'s OWNING spec (`spec-conda-forge-packaging-inventory-operations` — its initiative ticket
   § surface lists this file explicitly), not this story's own
   `spec-atlas-kedro-catalog-expansion`: `python scripts/spec_surface_check.py --write-baseline
   --spec pyforge-atlas/spec-conda-forge-packaging-inventory-operations`, run AFTER `git add` of
@@ -128,7 +128,7 @@ ahead of that (as this document is); implementation must not dispatch until both
   names deliberately match these verbatim so Story 23.3's eventual Kedro port is a
   schema-compatible superset, not a rename exercise.
 - `scripts/.spec-surface-baseline.json` + `scripts/spec_surface_check.py` — `priority.py` is
-  governed by `spec-conda-forge-packaging-inventory-operations` (its the initiative ticket § surface lists it
+  governed by `spec-conda-forge-packaging-inventory-operations` (its initiative ticket § surface lists it
   explicitly), a different spec than this story's own; re-stamp scoped to THAT spec.
 - `tests/packaging/test_ot_handoffs.py` — the precedent pattern for testing this quartet:
   `pytest.importorskip("openpyxl")` module-scope guard (so `-e pyforge-ci`'s

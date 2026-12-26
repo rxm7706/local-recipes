@@ -250,7 +250,7 @@ resurface for triage once the contract is amended and code re-derived):
   fixture shape).
 - `[defer]` `[low]` No coverage of a redelivery that passes both identifiers simultaneously.
 - `[reject]` `[low]` "Byte-identical" is dict/string structural equality, not literal
-  byte-for-byte comparison — standard idiom inherited verbatim from STEWRD-CAP-59's own the initiative ticket wording,
+  byte-for-byte comparison — standard idiom inherited verbatim from STEWRD-CAP-59's own initiative ticket wording,
   not a real defect.
 - `[reject]` `[low]` Test 1 (same-identifier redelivery) called "thin" relative to existing
   zero-loop coverage — a subjective value judgment; it is in fact the one test the audit's

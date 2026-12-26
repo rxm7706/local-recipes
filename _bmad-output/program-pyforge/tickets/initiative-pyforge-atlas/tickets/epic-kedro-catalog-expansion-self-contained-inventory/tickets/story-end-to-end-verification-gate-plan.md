@@ -211,7 +211,7 @@ dispatched until all five are done — see Design Notes.
 - Do not modify `tests/parity/parity_runner.py`'s credentialed legacy-comparison mode (same
   constraint as Story 21.2).
 - Do not touch Epic 22/23 surfaces (Vizro pages, `identity_complete_export.parquet`, ranking) —
-  out of Epic 21's core scope per the initiative ticket § Non-goals.
+  out of Epic 21's core scope per initiative ticket § Non-goals.
 
 ## I/O & Edge-Case Matrix
 
@@ -314,7 +314,7 @@ dispatched until all five are done — see Design Notes.
 ## Spec Change Log
 
 - 2026-08-30: Initial draft. Epic 21's own closing verification story — adds no new data sources
-  or pipelines; proves Stories 21.1-21.7 hold together end-to-end per the initiative ticket's Success signal.
+  or pipelines; proves Stories 21.1-21.7 hold together end-to-end per initiative ticket's Success signal.
   Written ahead of Stories 21.3-21.7's implementation (only 21.1 and 21.2 are `status: done` as of
   this drafting) — see Design Notes for the resulting dispatch-timing consequence.
 - 2026-08-31: Dispatched — re-verified `stories.yaml`/`sprint-status-ledger.yaml` at dispatch time

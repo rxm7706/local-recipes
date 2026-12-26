@@ -49,7 +49,7 @@ Type / Effort / Deps: fix / S / —.
 
 ## Acceptance Criteria
 
-- Given a fixture root with two Spec folders holding a the initiative ticket and one without When `catalog_entries("specs", root)` runs
+- Given a fixture root with two Spec folders holding an initiative ticket and one without When `catalog_entries("specs", root)` runs
   Then it returns the two folder names, sorted
 - Given one slug in both Dream places When `catalog_entries("archived", root)` runs Then it is listed once
 - Given an empty root When either surface is read Then it returns `[]`
@@ -193,7 +193,7 @@ The frontmatter reader is stdlib only. Surface IDs, URLs, views and templates ar
 
 **Stamp reverted, against the story's Task 5.** The implementation pass ran a scoped `--write-baseline --spec pyforge-steward/spec-pyforge-unifying-strategy`, following Task 5, but this run's dispatch instruction is "never pass `--write-baseline`". I restored `scripts/.spec-surface-baseline.json` to its `baseline_revision` content (zero diff). Both guards exit 0 on the memlog entry alone. The stamp is left to the landing.
 
-**Corrected live-tree figures** (2026-09-30; the Code Map above is wrong on these): 176 `spec-*` directories under the two Spec homes, 175 holding a the initiative ticket, 175 unique names (1,393 raw glob matches once story-spec `.md` files count); 34 Dreams (not 35) open with a glued `---title:`.
+**Corrected live-tree figures** (2026-09-30; the Code Map above is wrong on these): 176 `spec-*` directories under the two Spec homes, 175 holding an initiative ticket, 175 unique names (1,393 raw glob matches once story-spec `.md` files count); 34 Dreams (not 35) open with a glued `---title:`.
 
 **Residual risks.**
 - Archived Specs under `archive/` and the one Dream under `docs/dreams/archive/` are listed nowhere; the intent does not ask for them.

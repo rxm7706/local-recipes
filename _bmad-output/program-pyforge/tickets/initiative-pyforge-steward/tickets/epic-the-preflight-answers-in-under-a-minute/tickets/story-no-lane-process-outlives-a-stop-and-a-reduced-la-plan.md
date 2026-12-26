@@ -91,7 +91,7 @@ Type / Effort / Deps: fix / S / S-71.10.
   - Story 71.9: reduced lanes and their segments;
   - Story 71.10: the `cancelled` journal shape this story reuses.
 
-  This fix closes the two windows those stories left open. It mints no CAP and changes no the initiative ticket text.
+  This fix closes the two windows those stories left open. It mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.10, which is `done`: PR #2009 merged as `047665dd1a`.
 - **Epic.** Epic 71 is `done`. This backlog story reopens it (`epic-71` moves to `in-progress`), which

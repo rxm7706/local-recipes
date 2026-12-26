@@ -134,7 +134,7 @@ Type / Effort / Deps: fix / M / S-87.4.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-68 (the isolated mcp-host env and its task) and STEWRD-CAP-69 (the host
   forwards to the sidecar; sidecar down is loud), both from `spec-mcp-era-isolation`. These are the CAPs Stories 87.3
-  and 87.4 bound. This story fixes their realization, so it mints no CAP and changes no the initiative ticket.
+  and 87.4 bound. This story fixes their realization, so it mints no CAP and changes no initiative ticket.
 - `spec-pyforge-unifying-strategy` UNIFY-CAP-10 stays met through Story 87.1: with the forward inactive, the host behaves
   exactly as 87.1 left it, now under the webhook prefix too.
 - pap:AD-2: `src/platform/` never imports `pyforge.*`, and `django_pyforge` never imports `pyforge.herald`. Module
@@ -289,7 +289,7 @@ host's packages. A fake sidecar records every request it receives.
   on this story, not on 87.3 or 87.4. 19.2's spec still names 87.3 as its gate. That text and the flip of 19.2's key
   are herald's to write, after this story is `done` on `main` with its independent review passed. This story flips no
   key.
-- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No the initiative ticket changes.
+- Spec: the `spec-pyforge-steward` memlog records the ruling and this mint. No initiative ticket changes.
 - Surface: Epic 87's `[epic_surfaces]` entry already holds every path in the Always list.
 
 ## Verification

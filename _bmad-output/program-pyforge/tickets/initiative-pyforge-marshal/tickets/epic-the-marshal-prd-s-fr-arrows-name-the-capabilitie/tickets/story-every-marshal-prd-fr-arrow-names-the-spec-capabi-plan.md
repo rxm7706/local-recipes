@@ -62,7 +62,7 @@ Type / Effort / Deps: chore / S / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes marshal's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-8** (the marshal pilot): the fold this story corrects.
-- No `spec-pyforge-marshal` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-marshal` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the PRD's FR arrows were numbered, not
   traced) entry; the operator's ruling of 2026-10-25.
 
@@ -99,7 +99,7 @@ Type / Effort / Deps: chore / S / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-8. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were numbered, not
   traced) entry.
 - Epic: Epic 105 (new), minted with this story. `epic-105` and `epic-105-retrospective` are minted with it.

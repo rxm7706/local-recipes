@@ -680,7 +680,7 @@ Each changed id's text before and after, by batch. The line number is the line o
 | 517 | MARSHL-CAP-213 | 64 | Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml` |
 | 518 | MARSHL-CAP-214 | 52 | A quick-dev'd story's spec shall receive the same durability guarantee that Story 4.1 gives a loop-landed story's spec |
 | 519 | MARSHL-CAP-215 | 64 | Marshal shall let an operator hand-pick a backlog story for `bmad-agent-dev` while that station's `bmad-loop` run is between stories or on a different story |
-| 520 | MARSHL-CAP-216 | 28 | Every the initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted |
+| 520 | MARSHL-CAP-216 | 28 | Every initiative ticket shall declare `surface:`, the repo paths and globs it governs, with existing kernels retrofitted |
 | 521 | MARSHL-CAP-217 | 45 | Marshal shall write a `bmad-agent-po` for each realized Dream in the wave order of `waves.md`, pilot first |
 | 522 | MARSHL-CAP-218 | 59 | A deterministic script shall report coverage, every tracked source file mapped to a spec surface or allowlist entry, and drift of governed files |
 | 523 | MARSHL-CAP-219 | 42 | Marshal shall prove regenerability by rebuilding a deleted governed module from its spec alone and passing the same verification the original passed |

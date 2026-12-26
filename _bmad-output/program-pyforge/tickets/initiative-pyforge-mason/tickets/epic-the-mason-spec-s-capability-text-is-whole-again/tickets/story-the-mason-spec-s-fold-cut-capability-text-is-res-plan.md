@@ -23,7 +23,7 @@ context:
 **Problem:** The 2026-09-17 mason fold (`e062c19c9d`) rendered multi-line intent and success bullets as their first source line only (8 cut intent/success bullets rejoined). A PRD arrow pointing at such a block says less than the Spec once did.
 
 **Approach:**
-- **Memlog first.** A `correction` entry names the fold, the source (`git show e062c19c9d^:<absorbed Spec>/SPEC.md`; the source memlog's `(capability)` entries where the the initiative ticket carried none) and the counts.
+- **Memlog first.** A `correction` entry names the fold, the source (`git show e062c19c9d^:<absorbed Spec>/SPEC.md`; the source memlog's `(capability)` entries where the initiative ticket carried none) and the counts.
 - **No CAP minted; no PRD requirement changes.**
 
 Ledger key: `33-1-the-mason-spec-s-fold-cut-capability-text-is-restored`.

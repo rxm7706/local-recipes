@@ -97,7 +97,7 @@ doctor's `EntryTicket` carries both from the row it already holds.
 - `core/dispatch.py` is outside the Story's Surface: its own `_BREAKDOWN_FILENAME` (the file-name constant of
   `ticket_initiative`, which reads no table) is renamed `_TICKETS_TOML` so the Then's `git grep` prints nothing.
 - `test_needs_holds_a_ticket.py` and doctor's tests are not edited.
-- No the initiative ticket, memlog, Dream, ledger or `tickets.toml` is edited; CORE-CAP-17's amendment goes to the lead.
+- No initiative ticket, memlog, Dream, ledger or `tickets.toml` is edited; CORE-CAP-17's amendment goes to the lead.
 
 ## Acceptance Criteria
 

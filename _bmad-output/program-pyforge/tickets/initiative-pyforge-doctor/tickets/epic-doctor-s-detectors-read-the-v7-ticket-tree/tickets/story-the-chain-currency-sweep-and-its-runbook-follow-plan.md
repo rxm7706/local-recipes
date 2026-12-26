@@ -94,7 +94,7 @@ dated record.
 show each new or restated test red first; read every verdict from its exit code; keep every check code, `Source`
 member and exit code.
 
-**Never:** edit `scripts/fleet_scan.py` (marshal's; the fix pass of 2026-12-12 alone does, as the Result says), a the initiative ticket, a memlog, a ledger, a `tickets.toml`, an initiative
+**Never:** edit `scripts/fleet_scan.py` (marshal's; the fix pass of 2026-12-12 alone does, as the Result says), an initiative ticket, a memlog, a ledger, a `tickets.toml`, an initiative
 ticket's requirement lines or a Dream; clear another station's currency finding by editing its planning documents.
 
 ## Acceptance Criteria

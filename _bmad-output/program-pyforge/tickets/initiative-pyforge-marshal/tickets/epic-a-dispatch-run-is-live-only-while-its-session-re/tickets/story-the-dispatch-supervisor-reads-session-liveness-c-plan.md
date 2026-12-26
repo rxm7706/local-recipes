@@ -233,7 +233,7 @@ stays `done`, but its code was reverted on 2026-10-11. This table maps each of i
   - CAP-5 (fleet visibility: anything needing a human surfaced first), under which `marshal status` and
     `fleet-picture` report a stale run.
   
-  This story fixes their realization, so it mints no CAP and changes no the initiative ticket.
+  This story fixes their realization, so it mints no CAP and changes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1, a `fix` needs no flag. It restores intended behaviour, and a
   flag would keep a run's completion reachable while its session still writes.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-10 (a dead run read as live) entry. The

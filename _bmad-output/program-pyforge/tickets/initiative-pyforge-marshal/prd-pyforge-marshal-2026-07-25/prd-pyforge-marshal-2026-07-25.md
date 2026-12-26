@@ -3510,7 +3510,7 @@ Not rendered: Story 113.14's run ceiling, policy-held timeout and section select
 FR-244 still sweeps whole files.
 
 **Content changed:** this section and the FR-240..FR-245 bodies in § 47. No FR is added or renumbered. Every arrow is
-unchanged, and the FR space stays FR-1..FR-245. The `updated:` re-stamp follows in the cascade after the the initiative ticket
+unchanged, and the FR space stays FR-1..FR-245. The `updated:` re-stamp follows in the cascade after the initiative ticket
 render.
 
 ## Currency reconciliation — 2026-11-01 (Story 113.14)

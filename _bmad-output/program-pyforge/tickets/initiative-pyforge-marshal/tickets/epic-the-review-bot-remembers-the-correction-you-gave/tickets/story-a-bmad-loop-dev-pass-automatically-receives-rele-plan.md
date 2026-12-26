@@ -146,7 +146,7 @@ The review's question 2 (a file versus a prompt) is settled by what shipped: bot
 - question 1 (grounding): resolved as option (a). Marshal's `ScribeCli.recall` and `render_scribe_recall_argv` take a mode, and the dev-pass query runs `--mode memory` with no `--scope`. Scribe's `_citation_in_scope` is unchanged.
 - question 2 (file or prompt): settled by what Stories 47.2–47.4 shipped. It is both: `recall-feedback.md` with its one-query marker, and `augment_bmad_loop_session_prompt_with_recall` folding the block into the dev and review prompt. No in-tree `bmad-loop` launcher calls the helper yet (`DW-marshal-47-2`, `DW-marshal-47-3`, both open); this story does not take that seam.
 - question 3 (`run_resume`): stays behind the same launcher seam; not in this story.
-- chain: memlog entries on `spec-marshal-recall-in-the-loop` (the ruling verbatim, the question-2 settlement, the re-derived MARSHL-CAP-288); the the initiative ticket re-render was refused by the session hook and is the parent session's to land. `DW-marshal-47-1-intent-gap-2026-09-20` carries a `ruled:` line and stays open until this story lands. Status `ready-for-dev`; ledger `blocked` → `backlog`, operator-confirmed by this answer.
+- chain: memlog entries on `spec-marshal-recall-in-the-loop` (the ruling verbatim, the question-2 settlement, the re-derived MARSHL-CAP-288); the initiative ticket re-render was refused by the session hook and is the parent session's to land. `DW-marshal-47-1-intent-gap-2026-09-20` carries a `ruled:` line and stays open until this story lands. Status `ready-for-dev`; ledger `blocked` → `backlog`, operator-confirmed by this answer.
 
 ### 2026-10-10 — Review pass
 - verdicts: 5 findings — high 0, medium 0, low 1, false 4, maybe-false 0

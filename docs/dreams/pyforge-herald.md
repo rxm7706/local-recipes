@@ -262,7 +262,7 @@ factory-console (the stage Herald proclaims from).
   `pages-check` and the docs validators stay the gates. No page moves, and nothing under `/herald/` changes path.
   Operator rulings 2026-10-12: layout "Sidebar group + top menu (Recommended)", group name "Herald (Recommended)", the
   chain shape "Seed on herald Dream (Recommended)" ("this should be its own dream seeds, dream to code chain"), and
-  the the initiative ticket render route "Yes, script-render (Recommended)". Owner `spec-pyforge-herald`. → CAP-58 / Epic 40 /
+  the initiative ticket render route "Yes, script-render (Recommended)". Owner `spec-pyforge-herald`. → CAP-58 / Epic 40 /
   Story 40.1, specced 2026-10-12.
 - **2026-10-12 (ci surfaces on the dossier) — Wanted: the dossier says which CI surfaces are paused or stuck, from the
   same JSON the steward CLI prints.** Today the dossier (`docsite/content/dossier.yml`) shows the A→B cutover and
@@ -1143,12 +1143,12 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   - No module of `pyforge.herald` reads the planning store.
   - *The readers are four scripts herald's Spec governs* (checked against `scripts/.spec-surface-baseline.json`).
     `scripts/docs_roadmap.py` writes `docs/reference/roadmap.md` and the input of the site's roadmap pages; it
-    reads each station's the initiative ticket files and the four Guild Specs for the capability lines and their first marker,
+    reads each station's initiative ticket files and the four Guild Specs for the capability lines and their first marker,
     each sprint ledger by epic, the Epic headings of `tickets.toml`, and `deferred-work-ledger.md`.
     `scripts/deck_facts.py` derives the ten `presentations/pyforge-*/facts.yaml`: 248 of their `source`
-    expressions read the planning store (196 a sprint ledger, 42 a the initiative ticket, 10 the companion
+    expressions read the planning store (196 a sprint ledger, 42 an initiative ticket, 10 the companion
     `facts-ledger.md`), and it reads statuses through a function of `scripts/fleet_scan.py`, which marshal's Spec
-    governs. `scripts/deck_currency.py` reads each station's the initiative ticket for retired capabilities, each station's
+    governs. `scripts/deck_currency.py` reads each station's initiative ticket for retired capabilities, each station's
     `contract.md` and the sprint ledgers; it imports only the standard library and PyYAML and runs from a blobless
     clone. `docs-site/scripts/verify_claims.py` counts the dossier's `stories_epics` and `stories_open` from each
     sprint ledger at build, in the `site` environment, which carries no `pyforge-core`.
@@ -2902,7 +2902,9 @@ These are decisions of the lead session, made under the operator's standing word
    Stories 74.1 to 74.4 leave, and both edit `test_dossier_structure.py`.
 3. **Seven status tags read built:** HERALD-CAP-46 and HERALD-CAP-60 twice each (Story 74.2) and HERALD-CAP-62 three times
    (Story 74.5). The decision lines on herald's memlog name them; no other word of the three capabilities moves.
-4. The lead session reads the skill's Thens of Story 74.5 as holding after the rebuild.
+4. **The skill's root line stays the harness link.** The rebuilt snippet and the managed section of `AGENTS.md` name the
+   root as `.claude/skills/pyforge-herald/`, as Skill Forge's config sets the root of every export. The lead session
+   reads the skill's Thens of Story 74.5 as holding after the rebuild.
 
 What stays open, and who owns it:
 

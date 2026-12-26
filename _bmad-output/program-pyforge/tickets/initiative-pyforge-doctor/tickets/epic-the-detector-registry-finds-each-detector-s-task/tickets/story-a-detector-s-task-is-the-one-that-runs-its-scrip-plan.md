@@ -85,7 +85,7 @@ and the review filed `DW-doctor-103-3-1` with Doctor, which owns the registry's 
   detector"): Story 6.2 built the registry Doctor owns, with its "declares scope but has no pixi task" gap, and Story
   6.9 its run path. No CAP of `spec-pyforge-doctor` names `scripts/detectors.py`; the same binding closed the
   registry's declared half (`DW-FU-6-9-3`, Story 41.2: "FR-15 (Stories 6.2, 6.4, 6.9, 20.3)") and Story 6.12 ("FR-15
-  (Story 6.8)"). No CAP is minted, and no the initiative ticket text changes.
+  (Story 6.8)"). No CAP is minted, and no initiative ticket text changes.
 - **No flag.** A `fix` (`spec-feature-flag-governance` Q1): it restores the registry's intended mapping. Q2's closed
   exemption list binds only `type: feature`, so no `flag-exempt:` value is needed.
 - **Origin.** `docs/dreams/pyforge-doctor.md` § Realization log, 2026-10-17 (the detector registry finds a detector's
@@ -192,7 +192,7 @@ and the review filed `DW-doctor-103-3-1` with Doctor, which owns the registry's 
 ## Binding
 
 - Parent: `spec-pyforge-doctor` FR-15 (Stories 6.2 and 6.9). No CAP of the Spec names `scripts/detectors.py`; no CAP
-  is minted, and no the initiative ticket text changes.
+  is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-17 entry (the detector registry finds a
   detector's task by its path).
 - Epic: Epic 49 (new), minted with this story. Epic 6, which built the registry, is `done`.

@@ -29,7 +29,7 @@ deferred:
   - summary: >-
       The governed spec, architecture spine and PRD still name VcsPort for the three moved commit methods and do not list CommitPort among the AD-34 egress ports.
     evidence: |-
-      the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; a the initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
+      the initiative ticket, ARCHITECTURE-SPINE.md (AD-34 registry text) and the PRD name VcsPort.merge_ref_resolving and VcsPort.commit_paths_onto_remote_tip; an initiative ticket is re-derived with bmad-agent-po, never hand-edited, so the prose fix is a spine amendment plus a re-derive, not part of this code story.
     location: _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md
     severity: low
 declared_low_risk: false
@@ -198,7 +198,7 @@ Closes: DW-FU-2-6-4, DW-FU-2-6-2.
   - `[low]` `[reject]` Blind Hunter: the Code Map says 15 call sites and lists 14, and the meta-test asserts `>= 14` — the count was a planning miscount; the fix edits the spec's own count, which this loopback corrects anyway.
   - `[false]` `[reject]` Blind Hunter: the Spec Change Log is empty — it is populated by a `bad_spec` loopback, and this one just wrote its entry.
   - `[false]` `[reject]` Blind Hunter: the `MRS-CHK-001/002/003` fix has no DW row or Story note — the defect is fixed in this diff (healed tissue), so a deferred row would record nothing open; the memlog names it and the amended Tasks list it.
-  - `[low]` `[defer]` Blind Hunter: the governed the initiative ticket, the architecture spine and the PRD still name `VcsPort` for the moved methods — real, but the fix is a spine amendment plus a `bmad-agent-po` re-derive (a the initiative ticket is never hand-edited), not part of this code story. Deferred (governed-docs entry).
+  - `[low]` `[defer]` Blind Hunter: the governed the initiative ticket, the architecture spine and the PRD still name `VcsPort` for the moved methods — real, but the fix is a spine amendment plus a `bmad-agent-po` re-derive (an initiative ticket is never hand-edited), not part of this code story. Deferred (governed-docs entry).
   - `[low]` `[reject]` Blind Hunter: a naive `clock.now()` is stamped `Z` unconverted — `ClockPort.now` is documented timezone-aware UTC and only a test double breaks it.
   - `[low]` `[reject]` Blind Hunter: `cli/gate.py` imports three private helpers from `cli/spin.py` and the session id is random — `_run_dir` was already imported from `cli/spin.py` the same way, and the tests pin the prefix.
   - `[low]` `[reject]` Blind Hunter: `_unwrap_vcs_ref` handles only the positional `VcsRef(<expr>)` — a test-scan helper no caller or test spells with `value=`.

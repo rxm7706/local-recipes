@@ -52,7 +52,7 @@ main since.
 
 - **Shipped behaviour.** `spec-pyforge-marshal` MARSHL-CAP-13 (`marshal seed check` "completes offline in under 5 seconds on
   a `local-recipes`-sized repo"; NFR-P1) and FR-95 (referenced-dependency presence and floor, Story 11.5). No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag. Two defects qualify: a "not installed"
   finding for an installed tool, and a budget spent waiting on programs one at a time.
 - **Origin.** `DW-marshal-98-1` (Story 98.1). `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-12 (seed
@@ -126,7 +126,7 @@ main since.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 (NFR-P1) and FR-95. No CAP is minted, and no the initiative ticket text
+- Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-13 (NFR-P1) and FR-95. No CAP is minted, and no initiative ticket text
   changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (seed check waits on its probes one at a
   time) entry.

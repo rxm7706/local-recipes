@@ -27,7 +27,7 @@ whether `spec-pyforge-warden` co-governs `django-warden`: it does not (operator 
   ways with the companion.
 - Each new test module reads the planning tree and carries the `live_tree` marker; negative tests use synthetic
   inventories and source text, never a mutated tracked file.
-- A clause no test proves becomes a deferred-work row, never a the initiative ticket re-word.
+- A clause no test proves becomes a deferred-work row, never an initiative ticket re-word.
 
 ## Outcome
 

@@ -66,7 +66,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not raise the cap to hide the problem.
 - Do not skip a tracked file.
-- Do not hand-edit any the initiative ticket.
+- Do not hand-edit any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 
@@ -166,7 +166,7 @@ Status: done
 - `src/shared/packages/pyforge-doctor/tests/unit/test_checks_env_hygiene.py` -- 13 new tests over real throwaway git repos (one per matrix row, a subdirectory target, a relative target, one git call per run, git failing, a non-UTF-8 path), an autouse git-environment scrub that also neutralises the default global ignore file, and the module docstring.
 - `src/shared/packages/pyforge-doctor/tests/unit/test_cli_bridge.py` -- one `run_git` test on a real non-UTF-8 blob.
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/deferred-work-ledger.md` -- `DW-OPS-2026-10-01-3` closed with the measured evidence.
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- surface-reconcile entries (two each) naming every governed path and its reason, appended with `memlog.py`; the detector names `spec-pyforge-core` as co-governor of the doctor package source. No the initiative ticket was edited and no baseline was stamped.
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md` and `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` -- surface-reconcile entries (two each) naming every governed path and its reason, appended with `memlog.py`; the detector names `spec-pyforge-core` as co-governor of the doctor package source. No initiative ticket was edited and no baseline was stamped.
 
 **Review breakdown.** 25 findings: 4 high, 0 medium, 19 low, 2 false. Patches applied: 4 grouped entries (7 rows) — the non-UTF-8 crash (4 rows, all high, one root cause), the test fixture's global-ignore leak, the open ledger row, the stale test docstring. Deferred: 0. Rejected: 18 (16 low, 2 false), each with its recorded reason in the Review Triage Log above.
 

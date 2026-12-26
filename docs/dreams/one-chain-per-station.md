@@ -107,7 +107,7 @@ treadmill.** This Dream is the rule first, the fold second.
 - **Eventual consistency.** One station PR at a time; folded and unfolded
   stations both pass every detector throughout; the sprawl check baselines
   from a dated snapshot. No flag day.
-- Never hand-edit a the initiative ticket; every fold is memlog appends + re-derive.
+- Never hand-edit an initiative ticket; every fold is memlog appends + re-derive.
 - The decision *record* is never deleted — memlogs and git survive every
   fold. Folders archive and point; their bodies are disposable.
 - The PRD stays a BMAD artifact. It is derived, not retired.
@@ -263,7 +263,7 @@ sync, surface stamps, and this Spec's derive path. Do not load
 `local-recipes` unless the change actually needs Mason's recipe factory.
 `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` when rendering BMAD
 skills. `uv run _bmad/scripts/memlog.py` then `bmad-agent-po` — never
-hand-edit a the initiative ticket.
+hand-edit an initiative ticket.
 
 ## 2026-09-29 — One archive home
 
@@ -281,11 +281,13 @@ console and reader had to filter them apart.
 
 **The rulings (operator, 2026-09-29).**
 
-1. Nothing is deleted: every move is a `git mv`.
+1. **A retired artifact is removed, and git keeps it** (as amended by the
+   operator's ruling of 2026-12-26 on the archive: "Delete it
+   (Recommended)").
 2. **A fold is complete, and carries no banner.** A satellite's whole body
    goes, verbatim, into a dated section of its station Dream, with its
-   headings demoted one level. A Dream is live in `docs/dreams/` or
-   archived under `archive/`, never both.
+   headings demoted one level. The satellite's file is then removed: a
+   Dream is live in `docs/dreams/` or it is gone.
 3. **Scope and order.** Dreams first. Then the absorbed and archived Spec
    folders, each moving with its memlog and every companion. Then
    `docs/intake/`, which keeps only its README (the inbox rule stays), and
@@ -293,11 +295,8 @@ console and reader had to filter them apart.
    is unfinished, so it is carried into Mason's chain before its file
    moves.
 
-These amend two lines of the 2026-09-17 section above. "Absorbed Spec
-folders stay pointers plus memlog plus companions" now means they stay
-that way under `archive/`. CHAIN-STANDARD §7 item 4 (the banner) and §10
-lesson 44 are superseded. "Do not reset or un-archive" stands: a moved
-Dream is still archived.
+These amend the 2026-09-17 section above: an absorbed Spec folder goes
+with its fold, and no banner stands in its place.
 
 **How it lands.** This Dream entry and Spec CAP-11 state the rule, and
 CHAIN-STANDARD §7 and §11 carry it. The mechanism comes next, as Stories:
@@ -464,7 +463,7 @@ named what was left of CAP-11. Measured on `main` at `9dd0a8f1f9`:
    its readers follow it there. The archive holds retired things only.
    This is a recorded deviation from §11 step 2's "every companion": a
    live companion leaves its absorbed folder before the folder moves.
-3. **The the initiative ticket lines are script-rendered.** Lines that name a moved
+3. **The initiative ticket lines are script-rendered.** Lines that name a moved
    folder or a carried companion are rendered by the memlog-first,
    anchor-asserting script this Spec's CAP-3 fold procedure uses, with
    both self-validate passes logged.
@@ -529,7 +528,7 @@ the diff found four gaps. They are fixed in the same PR.
   links. It also mechanically re-pointed three marshal `index.md` rows into
   the wrong station. These now resolve.
 - **Wrong claims.** The carried spine is the pap host spine, not the canopy
-  spine. A dated note in the spine says its the initiative ticket is the archived
+  spine. A dated note in the spine says its initiative ticket is the archived
   python-agent-platform Spec. Three edits break the "moved text is
   unchanged" claim:
   - A carried companion's relative links and paths were re-pointed inside

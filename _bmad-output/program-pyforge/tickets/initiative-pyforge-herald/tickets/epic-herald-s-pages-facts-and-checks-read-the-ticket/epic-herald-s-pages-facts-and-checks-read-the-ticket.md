@@ -24,7 +24,7 @@ Where the move starts for herald, read at `b346fe314a` on 2026-12-06:
 
 - No module of `pyforge.herald` reads the planning store.
 - Four scripts herald's Spec governs read the store by paths they build themselves: `scripts/docs_roadmap.py`, `scripts/deck_facts.py`, `scripts/deck_currency.py` and `docs-site/scripts/verify_claims.py`. Each imports only the standard library and PyYAML, with its sibling scripts. The roadmap generator and the measurer run in the `site` environment, and the currency check in a blobless clone.
-- The ten `presentations/pyforge-*/facts.yaml` hold 248 `source` expressions that read the store: 196 a sprint ledger, 42 a the initiative ticket, 10 the companion `facts-ledger.md`.
+- The ten `presentations/pyforge-*/facts.yaml` hold 248 `source` expressions that read the store: 196 a sprint ledger, 42 an initiative ticket, 10 the companion `facts-ledger.md`.
 - The fleet board reads `fleet-status.json`, which steward writes, and knows no `built`.
 - The dossier names a retired artifact on 11 lines, 91 tracked text files under `presentations/` on 489 lines, and herald's docs pages on 19.
 - `contract.md` and ten other companions sit beside the initiative ticket, read by path from a test, two scripts, the compiled skill and the deck how-to.

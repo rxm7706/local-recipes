@@ -106,7 +106,7 @@ Type / Effort / Deps: fix / S / none.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-166 (Story 99.3's `steward ci status`, the frozen envelope
   "the one shape the Doctor, Herald and Marshal consumers read"; Story 99.7 retired the rows; Story 103.1 added the
-  master row). This story mints no CAP and changes no the initiative ticket.
+  master row). This story mints no CAP and changes no initiative ticket.
 - **Governance.** `ci.py`, `cli.py` and `data/ci-status-schema.json` are on `spec-pyforge-steward`'s and
   `spec-pyforge-core`'s surfaces; marshal's adapter and core module on `spec-pyforge-marshal`'s and
   `spec-pyforge-core`'s; doctor's source on `spec-pyforge-doctor`'s and `spec-pyforge-core`'s;

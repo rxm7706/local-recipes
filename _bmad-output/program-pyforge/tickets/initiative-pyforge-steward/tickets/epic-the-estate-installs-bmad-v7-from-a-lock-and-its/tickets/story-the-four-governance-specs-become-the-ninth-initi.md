@@ -48,7 +48,7 @@ It counts each Spec's capabilities and refuses a folder the prefix table does no
 ## Boundaries & Constraints
 
 - Upstream's fold and Story 164.4's fold run as shipped; the hunks in 164.4's functions are each one line and listed in the first commit's message.
-- No the initiative ticket, memlog, `tickets.toml` or ledger is edited by hand; every move in the store is script output (one commit).
+- No initiative ticket, memlog, `tickets.toml` or ledger is edited by hand; every move in the store is script output (one commit).
 - `AGENTS.md`, `CLAUDE.md`, the invariants card, the session hook and its roster are not changed (scribe Story 44.5, steward Story 165.8).
 - `scripts/memlog.py` stays: its callers are named below.
 
@@ -62,7 +62,7 @@ The Result below answers each clause of the Then and the And.
 - **Counts retaken:** capabilities Charter 8, chain standard 11, flag governance 7, coverage gates 4 (30). Requirement lines after each Spec's fold, in the order Charter, coverage gates, flag governance, chain standard: 8, 12, 19, 30. Each line reads `- <PREFIX>-CAP-<n>: <intent>. Success: <success>`.
 - **trace on the guild:** 30 declared, 30 uncovered, 0 dangling, 0 drift (uncovered until Story 166.4, as the And says). `tickets.py status` on the program exits 0.
 - **Map:** 969 rows (939 before), 30 of them the guild's, each with its handle, and its marker where the Spec wrote one.
-- **Archive:** each the initiative ticket equals its source byte for byte (`R100`). No `sources` path of the ticket is dead (six, from the root). No folder `docs/governance/spec-*` remains.
+- **Archive:** each initiative ticket equals its source byte for byte (`R100`). No `sources` path of the ticket is dead (six, from the root). No folder `docs/governance/spec-*` remains.
 - **Refusals, on a clone with the plant committed, `git status --porcelain` empty after each:** a heading `## Capabilities (chosen 2026-09-14)` (refused: the fold would read 0 of the 4 coverage capabilities); a line `- **guild:CAP-3 —` (refused: 6 of the 7 flag capabilities); an uncounted folder `docs/governance/spec-uncounted/` (refused, nothing removed).
 - **Reruns:** two runs from the same tree write the same tree (`337491e2c1`), and a rerun on the folded tree changes nothing. The worktree's run wrote that same tree.
 - **Fold check:** exit 1 with the one finding it had at the start (`steward trace`, the string `context:` defect of Story 164.3's fix lane); the guild section has no finding.
@@ -74,7 +74,7 @@ The Result below answers each clause of the Then and the And.
   - CHNSTN-CAP-5 says `bmad-agent-po`; the v7 name is `bmad-agent-po`. Doctor Story 83.3 changes it.
   - CHNSTN-CAP-8 says "one `tickets.toml`"; the v7 name is one ticket tree per initiative. Doctor Story 83.2 changes it.
   - CHNSTN-CAP-9 says "ledger key → story spec"; the v7 names are the entry and its plan. Doctor Story 83.2 changes it.
-  - The Constraint "Never hand-edit a the initiative ticket" changes in this Story, by the lead.
+  - The Constraint "Never hand-edit an initiative ticket" changes in this Story, by the lead.
 - **`scripts/memlog.py` stays.** It has callers, and the lead runs it for every memlog line of this wave. Its callers, each with the Story proposed to retire the call:
   - marshal `dispatch_land.py:528`, `cli/challenge.py:76` and `core/dispatch_landing.py` (marshal Story 139.6);
   - steward `estate_reconcile.py:190` (steward Story 165.5);
@@ -95,7 +95,7 @@ Test modules are under `src/shared/packages/pyforge-steward/` (steward's halves)
 | steward live half 1 | `tests/meta/test_public_contract.py` | 29 | steward 165.5 | Its Surface names `test_public_contract.py`, `test_cap_citations.py` and `test_oracle_map.py` beside `test_station_tests_trigger_map.py` in steward's `tests/meta/`; its Given says three meta-tests read the initiative ticket, `contract.md` and `oracle-map.md` beside each other in the Spec folder; its When says the meta-tests find the companions where Story 164.4 left them. The 29 ids are 28 setup errors (the contract companion is missing) and 1 `FileNotFoundError` on the initiative ticket. |
 | steward live half 1 | `tests/meta/test_cap_citations.py` | 17 | steward 165.5 (the path), then steward 165.13 (the prefixed form) | 165.5's Surface names it (same Given and When). The 17 ids are `FileNotFoundError` on `spec-pyforge-steward/SPEC.md`. 165.13's Surface and Then also name it (steward's `test_cap_citations.py` passes on the prefixed form). |
 | steward live half 1 | `tests/meta/test_oracle_map.py` | 15 | steward 165.5 | 165.5's Surface names it (same Given and When). The 15 ids are 9 setup errors on the initiative ticket and 6 on `oracle-map.md`. |
-| steward live half 1 | `tests/meta/test_capability_ledger_live.py` | 2 | no owner yet: minted on the execution branch from the wave's deferral queue | Takes its live capabilities from `cutover_ledger.live_caps`, which reads the the initiative ticket files the fold moved. Nearest Story, not named as owner: 165.7, whose Surface names `cutover_ledger.py` and `cutover_ledger_check.py` (the two modules this test imports); neither its Surface nor its Then names this module (`deferred:` entry above). |
+| steward live half 1 | `tests/meta/test_capability_ledger_live.py` | 2 | no owner yet: minted on the execution branch from the wave's deferral queue | Takes its live capabilities from `cutover_ledger.live_caps`, which reads the initiative ticket files the fold moved. Nearest Story, not named as owner: 165.7, whose Surface names `cutover_ledger.py` and `cutover_ledger_check.py` (the two modules this test imports); neither its Surface nor its Then names this module (`deferred:` entry above). |
 | steward live half 1 | `tests/unit/test_sprint_ledger_query.py` | 1 | steward 165.5 | Its Surface names it; its Then says `steward ledger-query` answers done, running and next from the ticket tree. The id asserts that the live tree carries tracked ledgers, and the conversion left none. |
 | marshal first half | `tests/unit/test_dispatch_cfe_commit.py` | 7 | marshal 139.21 | Its Surface lists `core/dispatch_cfe_commit.py` and `tests/unit/`; its And names `test_marshal_mirrors_the_kits_cfe_surface` and says between the kit's move and this Story that test "is a named red lane"; its Then says the commit rule fires on a change under `.agents/skills/conda-forge-expert/`, with a case that fails on the old prefix. The 7 ids are that test, 3 classification cases and 3 branch-check cases, all on the `.claude/skills/conda-forge-expert` prefix that the kit's `cfe_surface.py` no longer holds. |
 

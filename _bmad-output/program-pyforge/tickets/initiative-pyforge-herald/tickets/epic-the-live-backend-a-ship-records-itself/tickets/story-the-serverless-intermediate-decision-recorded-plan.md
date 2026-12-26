@@ -55,7 +55,7 @@ companion.
 - Edit or renumber `tickets.toml` / `tickets.toml` story entries — this story's surface is the
   Spec's memlog only; tickets.toml stays the static plan (no other completed story in this project
   carries an inline resolution marker).
-- Touch the Spec's own the initiative ticket `status` or `open_questions` frontmatter — neither is about this
+- Touch the Spec's own initiative ticket `status` or `open_questions` frontmatter — neither is about this
   constraint.
 
 </intent-contract>

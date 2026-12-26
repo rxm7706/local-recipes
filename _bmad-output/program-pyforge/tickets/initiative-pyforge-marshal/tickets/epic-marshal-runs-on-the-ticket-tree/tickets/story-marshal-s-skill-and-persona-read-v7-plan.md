@@ -111,7 +111,7 @@ Stories 164.2, 164.7, 164.9 and 165.4 (done). Flag: none (a chore).
 
 **Never:**
 - Never write a link or a real folder into `.claude/skills/` or `.devin/skills/`.
-- Never edit a the initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill's
+- Never edit an initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill's
   generated text, its anchors or the SKF block.
 - Never run a tool from the package runner's cache (`skill-check` is the operator's step).
 

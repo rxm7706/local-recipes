@@ -96,7 +96,7 @@ Type / Effort / Deps: fix / S / —.
 - **`spec-pyforge-marshal` MARSHL-CAP-132** (← `spec-loop-home-fleet-refresh` CAP-1, FR-133) and **MARSHL-CAP-134** (← CAP-3,
   FR-135): the fleet refresh and its checked steps; `sync_status` stays a checked step reporting `done | skipped |
   failed` (AD-21).
-- This story mints no CAP and changes no the initiative ticket text.
+- This story mints no CAP and changes no initiative ticket text.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry; the operator's direction of 2026-10-25.
 
@@ -177,7 +177,7 @@ Type / Effort / Deps: fix / S / —.
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-265, MARSHL-CAP-132 (FR-133) and MARSHL-CAP-134 (FR-135); AD-21. No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-25 (the refresh writes keys the ledger does
   not carry) entry.
 - Epic: Epic 107 (new), minted with this story, because Epics 15 and 54 are done. `epic-107` and

@@ -80,7 +80,7 @@ Type / Effort / Deps: feature / S / —.
 - Add one reason-tagged line per new script to `scripts/spec_surface_allowlist.txt`, in the `scripts/coverage_gate.py`
   shape (the owning Spec is guild-owned under `docs/governance/`, so it cannot declare a surface that detector reads).
 - Record the new paths in the Guild Spec's `.memlog.md` with `uv run _bmad/scripts/memlog.py append` (the surface
-  declaration in its the initiative ticket is re-rendered later through the approved route, never hand-edited).
+  declaration in its initiative ticket is re-rendered later through the approved route, never hand-edited).
 
 **Never:**
 - Do not add a value to the exemption list, or rename one; that is a governance act.

@@ -69,7 +69,7 @@ Type / Effort / Deps: fix / S / —.
 **Never:**
 - Do not make a hygiene finding FAIL.
 - Do not reimplement any `hygiene_definitions` predicate.
-- Do not hand-edit any the initiative ticket.
+- Do not hand-edit any initiative ticket.
 
 ## I/O & Edge-Case Matrix
 

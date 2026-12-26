@@ -114,7 +114,7 @@ Type / Effort / Deps: fix / S / —.
 - **Capability.** `spec-pyforge-doctor` DOCTOR-CAP-12: the fix ships as classification rules in `classify()`, and
   `check_coverage`'s fail-closed default holds for any file no rule names. With DOCTOR-CAP-11 (`classify()` recognizes a
   legitimate, writer-mandated artifact shape). FR-15 (Story 6.8, the port) and FR-16 (Story 6.11). A defect of shipped
-  behaviour, so no CAP is minted and no the initiative ticket text changes.
+  behaviour, so no CAP is minted and no initiative ticket text changes.
 - **No flag.** `type: fix` (`spec-feature-flag-governance` Q1): a fix restores intended behaviour.
 - **Origin.** `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (bmad-drift knows dispatch run
   artifacts) entry. Operator ask 2026-10-12, verbatim: "Do this task here: Teach bmad-drift about dispatch
@@ -190,7 +190,7 @@ gives one OK row. Planted Tier-3 files stay uncommitted, as that helper's docstr
 - Never skip gitignored Tier-3 files wholesale in `check_coverage`, and never add a catch-all rule. Each shape gets its
   own row.
 - Never change marshal's writers. This story teaches the classifier; marshal's paths stay as they are.
-- Never hand-edit a the initiative ticket or a `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or a `sprint-status-ledger.yaml`.
 
 **Residual risk:**
 - The meta-test sees a path marshal builds in a form it recognizes: a `/` join, an f-string tail, or a literal under
@@ -228,7 +228,7 @@ gives one OK row. Planted Tier-3 files stay uncommitted, as that helper's docstr
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-doctor` DOCTOR-CAP-12, with DOCTOR-CAP-11; FR-15 (Story 6.8), FR-16 (Story 6.11). No CAP is
-  minted, and no the initiative ticket text changes.
+  minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-doctor.md` § *Realization log*, the 2026-10-12 (bmad-drift knows dispatch run
   artifacts) entry.
 - Epic: Epic 43 (new), on the operator's numbering. Epic 6, which shipped the classifier, is `done`. Under the

@@ -105,7 +105,7 @@ equivalence-harness test, so a real divergence has somewhere to fail loudly.
   a strictly read-only pytest *invocation*, never an edit, run via the existing pixi test
   tasks (`test` / `test-all` in `pixi.toml`), which today cover "not slow" and "everything
   incl. slow+network" respectively but neither matches "slow but not network" exactly.
-- Per the initiative ticket's own Constraint ("the test net is the safety rail"), this new CI step is new
+- Per initiative ticket's own Constraint ("the test net is the safety rail"), this new CI step is new
   ground, not a replacement for the existing offline `pyforge-mason-test` / `platform-ci.yml`
   jobs — it must not remove or narrow any test coverage that already runs elsewhere.
 

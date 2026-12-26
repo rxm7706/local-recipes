@@ -54,7 +54,7 @@ Type / Effort / Deps: chore / XS / —.
 - **`spec-one-chain-per-station` CHNSTN-CAP-5** (FRs derive from CAPs): every FR names the capability it derives from; this
   story makes warden's names true.
 - **`spec-one-chain-per-station` CHNSTN-CAP-3** (the station fold procedure): the fold this story corrects.
-- No `spec-pyforge-warden` CAP is minted, and no the initiative ticket text changes.
+- No `spec-pyforge-warden` CAP is minted, and no initiative ticket text changes.
 - **Origin.** `docs/dreams/pyforge-warden.md` Realization log, the 2026-10-25 (the PRD's FR arrows were mapped by subsection, not traced) entry; the operator's ruling of 2026-10-25 "Do rows 1-5 in one PR".
 
 ## Acceptance Criteria
@@ -89,7 +89,7 @@ Type / Effort / Deps: chore / XS / —.
 
 ## Binding
 
-- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no the initiative ticket text changes.
+- Parent capabilities: `spec-one-chain-per-station` CHNSTN-CAP-5 and CHNSTN-CAP-3. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-warden.md` § *Realization log*, the 2026-10-25 (the PRD's FR arrows were mapped by subsection, not traced) entry.
 - Epic: Epic 19 (new), minted with this story. `epic-19` and `epic-19-retrospective` are minted with it.
 - Ledger key: `19-1-every-warden-prd-fr-arrow-names-the-spec-capability-that-realizes-it`.

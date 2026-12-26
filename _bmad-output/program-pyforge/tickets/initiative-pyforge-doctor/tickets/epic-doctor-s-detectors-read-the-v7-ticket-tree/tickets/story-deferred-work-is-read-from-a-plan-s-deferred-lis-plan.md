@@ -107,7 +107,7 @@ adapter (`sources/store.py`), extended in a commit of its own. Tier 3 stays wher
 **Always:** reach every store path through `sources/store.py`; show each new or restated test red first; read every
 verdict from its exit code; keep every check code, `Source` member and exit code.
 
-**Never:** edit a ledger, `tickets.toml`, a the initiative ticket, a memlog or a Dream; resolve a `location:` that names a
+**Never:** edit a ledger, `tickets.toml`, an initiative ticket, a memlog or a Dream; resolve a `location:` that names a
 pre-cutover path (it is recorded text); move a row's id or fingerprint; run intake or promotion with `--fix` on the
 tracked tree.
 

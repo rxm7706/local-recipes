@@ -137,7 +137,7 @@ direction and a `blocked` cross-station row) and 33.3 (a seam that may not exist
 
 ### 4.1 `spec-marshal-token-economy` — CAP-18 (recorded by memlog, not hand-edited)
 
-The Spec's the initiative ticket is **not** edited by this apply. CAP-18 is recorded as a
+The Spec's initiative ticket is **not** edited by this apply. CAP-18 is recorded as a
 `--type capability` memlog entry in
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md` for the lead's `bmad-agent-po`
 re-derive:

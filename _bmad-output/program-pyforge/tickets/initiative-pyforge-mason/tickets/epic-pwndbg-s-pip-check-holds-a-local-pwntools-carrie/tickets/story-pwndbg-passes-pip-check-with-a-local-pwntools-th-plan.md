@@ -54,7 +54,7 @@ Rule 6 deletes it.
 ### Living CAP citations
 
 - **Shipped behaviour.** `spec-pyforge-mason` MASON-CAP-18 (the local mirror as source of truth) and MASON-CAP-23 (recipe
-  lifecycle machinery). No CAP is minted, and no the initiative ticket text changes.
+  lifecycle machinery). No CAP is minted, and no initiative ticket text changes.
 - **No flag.** This is a `fix` (`spec-feature-flag-governance` Q1).
 - **Origin.** `docs/dreams/pyforge-mason.md` Realization log, 2026-10-12 (a local pwntools carries the upstream unicorn
   fix). Operator rulings 2026-10-12: "Fix the unicorn conflict"; "Backport #2721 locally (Recommended)".
@@ -119,7 +119,7 @@ Rule 6 deletes it.
 
 ## Binding
 
-- Parent Spec capabilities: `spec-pyforge-mason` MASON-CAP-18 and MASON-CAP-23. No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capabilities: `spec-pyforge-mason` MASON-CAP-18 and MASON-CAP-23. No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-mason.md` § *Realization log*, the 2026-10-12 entry (a local pwntools carries the upstream
   unicorn fix).
 - Epic: Epic 29 (new), minted with this story.

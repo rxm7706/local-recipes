@@ -321,7 +321,7 @@ forward. That dream is archived; this one is the real record.
   a cross-station gate, so its ledger key is minted `blocked` (operator ask 2026-10-11: "Do this task here: Stop story
   specs gaining duplicate frontmatter keys"). Owner `spec-pyforge-doctor`. → Epic 42 / Story 42.1, specced 2026-10-11.
 - **2026-10-07 (detector gaps)** — **Found: two detectors red a landing when no requirement and no flag changed.**
-  (1) `chain-currency` dates a station Spec by its the initiative ticket and its `.memlog.md` (`scripts/fleet_scan.py`
+  (1) `chain-currency` dates a station Spec by its initiative ticket and its `.memlog.md` (`scripts/fleet_scan.py`
   `_stage_globs`), and the `spec → prd` feeds edge fires once that date is more than 2 days past the PRD's
   (`_FEEDS_GRACE_DAYS`). Every landing appends a surface-reconcile entry to its station's Spec memlog (AGENTS.md
   pre-PR item 5), and marshal's `dispatch land` appends a `Story N.M landed` entry; each append moves the memlog's
@@ -462,7 +462,7 @@ forward. That dream is archived; this one is the real record.
   `fcl:CAP-2`, `sources/capability_ledger.py`) prints eight WARNs of the form `post-PIN Spec without a ledger row
   --append`, and all eight are noise. The ledger inventories only `ready` and `in-progress` Specs (`_LIVE_STATUSES`,
   the extract contract in steward's `spec-foundry-capability-ledger/extract.md`). The post-PIN loop, though, warns for
-  every the initiative ticket added after the ledger's `source_sha` without reading its status. Seven of the eight are
+  every initiative ticket added after the ledger's `source_sha` without reading its status. Seven of the eight are
   `status: absorbed` folds (`spec-docs-shelf-alignment`, `spec-design-sync-loop`, `spec-marshal-run-watch`,
   `spec-token-economy-claude-session-path`, `spec-self-hosted-bmad-marketplace`, `spec-vocabulary-one-name-one-job`,
   `spec-work-passports-dated-extracts`), and one is a `draft` (`spec-marshal-recall-in-the-loop`). None of them can
@@ -701,7 +701,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   verdict; the exit-code space (AD-2) is unchanged; `run_git` stays the one subprocess site for grep (AD-5); no test is deleted,
   skipped or re-marked; `doctor_paths` is never narrowed by hand. Owner: doctor. Fixes under CAP-42 (the hygiene sweep) and
   CAP-20 (the sweep detector); the task and the two halves relay `spec-pyforge-steward:CAP-175` (Stories 117.3, 117.4). No
-  doctor CAP, no FR, no the initiative ticket change. → Epic 55 / Stories 55.1–55.4, minted 2026-10-27.
+  doctor CAP, no FR, no initiative ticket change. → Epic 55 / Stories 55.1–55.4, minted 2026-10-27.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-89..CAP-93 and Epics 45, 48, 50: 30 findings, 24 accepted, 6
   rejected; residue
@@ -794,7 +794,7 @@ Folded Dreams: bmad-drift-new-artifact-shape, bmad-method-version-drift, capabil
   `spec-pyforge-doctor` (the documentation currency capability, CAP-84; no text change) and decomposes as Epic 61, one
   story: each finding is re-verified against the tree before its page moves, the page's `verified:` date moves with it,
   and no detector, generator or station code changes. A page another station owns is corrected here as documentation
-  only. Four governance Specs carry present-tense text about files that are gone; a the initiative ticket moves only by its memlog
+  only. Four governance Specs carry present-tense text about files that are gone; an initiative ticket moves only by its memlog
   and re-derive together, so those corrections are a deferred-work row (`DW-doctor-61-1-1`). The code defects the
   review found below high severity are not in this change: each is an open row on its station's deferred-work
   ledger and waits for a Dream entry on the station that owns it.
@@ -1324,7 +1324,7 @@ Dream's direct precedent for "new read-only Source, same Finding shape").
 
 ### The Dream
 
-The fleet's ledgers say 737 of 775 stories are `done`, and the fleet is not switched on.
+The fleet's ledgers say that nearly every story is `done`, and the fleet is not switched on.
 The 2026-09-09 readiness pass found **eighteen** capabilities of one identical shape: a
 `done` epic, merged code, a green suite — and a named success criterion that has never
 been exercised in the running estate. `risk-tiered-review-depth` is `shipped` with zero
@@ -2131,7 +2131,8 @@ the binder becomes a stub). CAP-1..6 stay shipped. Nothing here unships them.
 
 ### Settled 2026-09-14 (Spec `ready`)
 
-1. Keep `in-progress` in place. Move each `workflow` body to
+1. **Workflow specs — stub, not a full move.** A shipped or superseded
+   spec goes. Keep `in-progress` in place. Move each `workflow` body to
    `docs/how-to/`; leave `docs/specs/<name>.md` as a stub with `status:
    workflow` so `bmad_drift_check.py --specs` and the CLAUDE.md filename
    index still see them.
@@ -3440,7 +3441,7 @@ One readiness pass, 2026-09-09, found **six** documents where it does not — an
 them is exotic:
 
 - `docs/dreams/pyforge-scribe.md` reads `status: realized` while its own body says
-  "3 of 9 stories complete overall" (`:69`); its Spec repeats the same stale figure.
+  that a third of its stories are complete (`:69`); its Spec repeats the same stale figure.
 - `docs/dreams/pyforge-herald.md` and `spec-pyforge-herald` both describe a mid-build
   station under `realized`/`shipped`.
 - `docs/governance/spec-pyforge-charter/SPEC.md` declares `open_questions: []` (`:16`)
@@ -3479,7 +3480,7 @@ silent across the rest of the tier. A signal that cannot demonstrate both is not
 
 - One more ambient row in the doctor report and the fleet-picture ATTENTION block,
   beside `dream-vocab` and `spec-status-missing`: *"`pyforge-scribe.md` reads `realized`
-  but its body says 3 of 9 stories complete (`:69`)."*
+  but its body says that a third of its stories are complete (`:69`)."*
 - The finding names the **line** it read, never a verdict on the document. A reader
   disagrees with the check by fixing the prose or the status — never by arguing with a
   score.
@@ -3547,7 +3548,7 @@ code moves, and the lead session rendered the initiative ticket on the operator'
   initiative for each station; (f) upstream's migration converts the store; (g) all of it, finished work included; (k)
   a tracked script applies the guide's rules. **The inventory, read from the code on 2026-12-06** (string constants
   only; comments and docstrings not counted). By what they read: `sources/board.py` (`chain-completeness`, its
-  `--layers` audit) reads `tickets.toml`, each the initiative ticket and the ledger twin; `sources/chain.py`
+  `--layers` audit) reads `tickets.toml`, each initiative ticket and the ledger twin; `sources/chain.py`
   (`dream-chain`, `dreams-hygiene`, `spec-surface`, `deferred-work`, `due-for-verification`) reads each Spec's
   frontmatter and memlog, the story specs and both deferred-work files; `sources/one_chain.py` (`chain-sprawl`,
   `fr-without-cap`, `fold-complete`) reads the Specs and the PRDs; `sources/ledger.py` (`ledger-regression`,
@@ -3829,7 +3830,8 @@ and story file of each epic of an initiative, in path order (`ticket_files`); `b
 epic listing could not fail, and the docs-currency detector reds a page the Story adds. A fix session closed both and
 the review's test gaps, and a narrow re-review passed it.
 
-CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
+**Story 83.9** makes the version-drift check read `skills-lock.json` and the `[bmod]` module records under
+`.agents/skills/`. CAP-1 and CAP-2 compare the oldest ref the lock holds a BMAD-METHOD module's skills at; a lock that is absent, not
 JSON, empty of a skills table or locked at a ref that is not a release tag is one unevaluable WARN;
 `bmad-method-manifest-divergence` compares the records with the lock. On this tree the check reports one OK row
 (installed 7.2.1 meets the floor `>=7.2.1`). One separate review sent it back on one finding, a class not rooted at

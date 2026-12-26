@@ -99,7 +99,7 @@ Type / Effort / Deps: fix / S / S-71.7.
 
 - **Shipped behaviour.** `spec-pyforge-steward` STEWRD-CAP-159 (FR-32): "each lane gets its own temp dir, pytest basetemp
   and cache dir, and coverage data file", built by Story 71.3. STEWRD-CAP-159 names no location; this fix moves it and
-  keeps the property. It mints no CAP and changes no the initiative ticket text.
+  keeps the property. It mints no CAP and changes no initiative ticket text.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag.
 - **Deps.** S-71.7. Stories 71.5, 71.6 and 71.7 are `backlog` and queued; none moves the scratch. 71.5 (in flight on
   `dispatch/pyforge-steward/71.5` at `01484e98ac`) touches `scripts/detectors.py`, `pixi.toml` and `tests/scripts/`,

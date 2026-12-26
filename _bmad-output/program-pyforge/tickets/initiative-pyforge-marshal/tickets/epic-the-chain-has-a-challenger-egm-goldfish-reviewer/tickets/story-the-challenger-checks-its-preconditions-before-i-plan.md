@@ -215,9 +215,9 @@ re-stamp and the scoped stamp are the session owner's, and the memlog events it 
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC4 is closed except for the the initiative ticket render and the two self-validate passes that follow it. Earlier
+Status: blocked. AC4 is closed except for the initiative ticket render and the two self-validate passes that follow it. Earlier
 this session the auto-mode classifier refused the script-render route for Story 113.8's fix (`[Auto-Mode Bypass]`),
-and this round's brief forbids a the initiative ticket write. This round did not attempt it: the route needs the operator's
+and this round's brief forbids an initiative ticket write. This round did not attempt it: the route needs the operator's
 go-ahead (the PR #1605 precedent). No code changed in this round.
 
 - **AC4, the re-derive (`bmad-agent-po`, headless).**
@@ -242,7 +242,7 @@ go-ahead (the PR #1605 precedent). No code changed in this round.
       and records the pin re-verification as the deferred steward Kinship.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_11.py`.
-    It takes the the initiative ticket path as its argument, and `--dry-run` checks without writing.
+    It takes the initiative ticket path as its argument, and `--dry-run` checks without writing.
   - The script changes 10 lines: the frontmatter `updated:` note, the MARSHL-CAP-298, MARSHL-CAP-299, MARSHL-CAP-300 and MARSHL-CAP-302 definition
     lines (provenance extended at the end) and success lines, and the Assumption. It asserts every needle once,
     undo-to-original byte for byte, an unchanged CAP definition count (303), an unchanged line count (1388), and that

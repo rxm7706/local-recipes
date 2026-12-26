@@ -127,7 +127,7 @@ run changes nothing.
 
 ## Boundaries & Constraints
 
-No the initiative ticket, requirement line, memlog, Dream, archive copy, deferral ledger, the map, the capability ledger, the
+No initiative ticket, requirement line, memlog, Dream, archive copy, deferral ledger, the map, the capability ledger, the
 session hook, the guild roster or a settings file is edited. The program store is not read or written but for this
 plan. The output of the rewrite lands as its own commits, which the lead drops at landing and makes again with
 `python scripts/cap_citation_rewrite.py --write` on the wave tip.

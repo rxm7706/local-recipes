@@ -37,8 +37,7 @@ if str(_CORE_SRC) not in sys.path:
 from pyforge.core import planning_store  # noqa: E402
 
 PROJECT_POLICY = planning_store.initiative_dir(REPO_ROOT, "steward") / "marshal-policy.toml"
-# Steward Story 170.5 (STEWRD-CAP-211): the estate carries no `bmad-build-auto`, whose review layer this eval was
-# built to measure. The edge-case lens the estate still carries is `bmad-review`'s; no twin run has measured it yet.
+# The estate's edge-case lens is `bmad-review`'s (STEWRD-CAP-211); no twin run has measured it yet.
 EDGE_CASE_HUNTER = REPO_ROOT / ".agents" / "skills" / "bmad-review" / "references" / "lens-edge-case-hunter.md"
 # Last-resort literal, used only if BOTH the project policy AND a live `marshal config`
 # call are unavailable (e.g. pyforge-marshal itself cannot run). Documented here rather

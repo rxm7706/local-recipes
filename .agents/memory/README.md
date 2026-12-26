@@ -191,7 +191,7 @@ therefore safe to re-invoke.
 
 `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_currency.py` holds
 the rule (SCRIBE-CAP-41; operator ruling 2026-12-19 (ek), principles P2 and P4). It
-reads every record under `feedback/`, `project/` and `reference/` (never the archive)
+reads every record under `feedback/`, `project/` and `reference/`
 and fails, naming the record, on:
 
 - **A cited path that is gone.** A backticked span, a fenced line or a link that names
@@ -228,9 +228,10 @@ when you touch it; never add a row for a record you could correct.
 ## When to prune
 
 Humans decide. When a rule becomes obsolete (a skill changes, a project
-ships or gets retired, a check starts enforcing it), move the record with
-`git mv` to `archive/.agents/memory/<type>/` and remove its line from its
-hub — standard git workflow, no tooling required. Nothing is deleted
-(CHAIN-STANDARD § 11); a record a live surface cites (an instruction file,
-a test, a script, a docs page) keeps its path, and a dated record that
-cites a moved one resolves at `archive/<original path>`.
+ships or gets retired, a check starts enforcing it), remove the record with
+`git rm` and its line from its hub in the same change — standard git
+workflow, no tooling required. Git keeps earlier versions. A record that a
+live surface cites (an instruction file, a test, a script, a docs page)
+goes with that citation, or stays and is reworded to what holds now. A
+record whose rule still holds and whose words do not is reworded, never
+left with a note on what it said before.

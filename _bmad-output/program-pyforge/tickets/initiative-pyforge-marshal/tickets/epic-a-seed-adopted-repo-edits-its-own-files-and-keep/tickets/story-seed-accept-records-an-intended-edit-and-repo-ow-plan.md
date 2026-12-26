@@ -124,7 +124,7 @@ Type / Effort / Deps: fix / M / — (Story 97.2 depends on this story).
   plan is empty on this repo, SC-02), CAP-13 (each finding carries a documented remedy, NFR-M3), CAP-17 (one
   do-not-hand-edit state file; this verb is its sanctioned writer, so `the initiative ticket:287` stays true), MARSHL-CAP-10 (every
   artifact in exactly one class; the reclassification is a manifest diff) and MARSHL-CAP-11 (a hand-edit inside a region is
-  detected by its body hash). No CAP is minted and no the initiative ticket text changes.
+  detected by its body hash). No CAP is minted and no initiative ticket text changes.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: a guard that refuses a repo's own
   routine edits, and a remedy that names a command that cannot do what it says, are the defect.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-12 (seed accept and repo-owned managed
@@ -241,7 +241,7 @@ Type / Effort / Deps: fix / M / — (Story 97.2 depends on this story).
 ## Binding
 
 - Parent Spec capabilities: `spec-pyforge-marshal` MARSHL-CAP-12, MARSHL-CAP-13, MARSHL-CAP-17, MARSHL-CAP-10 and MARSHL-CAP-11 (the seed verbs, Epics
-  7-12; this repo's adoption, Story 86.2). No CAP is minted, and no the initiative ticket text changes.
+  7-12; this repo's adoption, Story 86.2). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-marshal.md` § *Realization log*, the 2026-10-12 (seed accept and repo-owned managed
   artifacts) entry.
 - Requirements and architecture: FR-86, FR-101, FR-102 to FR-104, NFR-M3; AD-52 and AD-55, unchanged. The PRD's

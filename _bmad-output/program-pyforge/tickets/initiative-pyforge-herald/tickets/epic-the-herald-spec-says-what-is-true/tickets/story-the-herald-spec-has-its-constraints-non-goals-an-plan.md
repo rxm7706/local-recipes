@@ -505,7 +505,7 @@ round 3 did follows, by ruling item.
    6, the readiness report's `DW-herald-50-2-2` concern row, the round-2 superseding decision on
    `../../../.memlog.md` and this spec's round-2 line ("every loss of the fold"). Round 2 claimed every
    loss of the 2026-09-17 fold (`4251c42229`) was restored or tracked, and the ledger row's evidence said round 2
-   "restored what the fold dropped from the initiative ticket itself". Neither held. Five items of herald's own the initiative ticket at
+   "restored what the fold dropped from the initiative ticket itself". Neither held. Five items of herald's own initiative ticket at
    `4251c42229^` were rendered nowhere, retired by no change entry and named in no row: the constraints
    "Multi-surface readiness" and "No silent shipping", and the non-goals "Replacing Moment 1", "Implementing
    automation yet" and "Marketing proclamation". And the fold stubbed the nine absorbed Specs' the initiative ticket, whose 89

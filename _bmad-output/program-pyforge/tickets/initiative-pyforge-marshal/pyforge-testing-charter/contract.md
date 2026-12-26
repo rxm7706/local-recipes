@@ -182,6 +182,15 @@ wrote.
   stem>-plan.md`, written with `title`, `ticket` and `status` and then the chosen keys; a chosen key that is one of
   those replaces it. A frontmatter value that is a list holding a mapping (a `deferred:` list) is written as a block
   list; `body` follows the frontmatter after one blank line.
+- `Entry` — frozen dataclass `(id, title, type="story", after=(), risk=None, notes=(), ledger_key=None, story=None,
+  body="", plan=None, covers=(), table={}, listed=True, description=None, verify=None)`: one `[[entry]]` of an
+  epic's `tickets.toml` (`description` and `verify` written as strings right after `title` when not `None`;
+  `after`, `risk`, `notes`, `ledger_key` and `covers` written when given; then the keys of `table`, such as `hitl`, a
+  key of `table` that is one of those replacing it). `story=None` writes no story file (the script reads
+  the ticket as `planned`); a mapping writes `<type>-<slug of the title>.md` with the keys the script's `pull` writes
+  (`id`, `type`, `title`, `parent`, `after`, `hitl`) and then the mapping's own (`surface`, `difficulty` and a flag
+  block among them), a nested mapping as a block; `body` follows the title heading. `listed=False` writes the story
+  file and plan and no `[[entry]]` table: a plan no entry names, which the script lists under `problems` and skips.
 - `Epic` — frozen dataclass `(id, title, entries=(), slug=None, description="", covers=(), frontmatter={}, body="",
   files={})`: one `[[epic]]` of an initiative's `tickets.toml` and its folder, `epic-<slug of the title>` unless `slug`
   is given. `covers` is written in both of the epic's places, its `[[epic]]` table and its file's frontmatter; the
@@ -190,15 +199,24 @@ wrote.
   `.patch`, a run folder's main file).
 - `Initiative` — frozen dataclass `(name, epics=(), title=None, frontmatter={}, body="", memlog=None,
   deferred_work=None, files={})`: one initiative of the program, named as
-  `pyforge.core.planning_store.initiative_dir` takes it (a station, short or `pyforge-`, or `guild`).
+  `pyforge.core.planning_store.initiative_dir` takes it (a station, short or `pyforge-`, or `guild`). Its ticket
+  holds `frontmatter` after `type` and `title` (a mapping by Spec slug, such as `surface`, as a block) and `body`
+  after its heading (the requirement lines and the `verified:` lines under them, as the test writes them); `memlog`
+  and `deferred_work` are the text of `.memlog.md` and `deferred-work-ledger.md` beside the ticket; `files` maps a
+  path relative to the initiative's folder to its text (a Spec's companion folder, a run folder).
 - `BuiltStore` — frozen dataclass `(root, store, initiatives, story_files, plans, epics={})`: what `build_store`
   wrote; `initiatives` maps each short name to its folder, `story_files` and `plans` map `<name>:<epic id>.<entry
   id>` to the file written, `epics` maps `<name>:<epic id>` to the epic's folder.
-- A name that is no initiative raises `pyforge.core.planning_store.PlanningStoreError`; two initiatives, epic ids,
-  epic slugs, entry ids or story file names that are one, a frontmatter or table key that is not a plain name, a
-  value that is not a string, an integer, a boolean, a list or a mapping, a file path that leaves its folder or names
-  it (the message names the path) and a file text that is not a string raise `ValueError` before the store is used. A
-  call that names no field of Story 139.23 writes byte for byte what Story 139.3's builder wrote.
+- `build_store` — `(root, initiatives, *, title="PyForge (kit)", files=None) -> BuiltStore`: writes the program file
+  and its `tickets.toml` (the initiatives in the order given), each initiative's file and `tickets.toml`, each epic's
+  file and `tickets.toml`, the story files and plans asked for, and, last, the files of each level's `files`
+  (`files` here is relative to the program's folder); a file path that names a file the
+  builder wrote replaces it. A name that is no initiative raises `pyforge.core.planning_store.PlanningStoreError`;
+  two initiatives, epic ids, epic slugs, entry ids or story file names that are one, a frontmatter or table key that
+  is not a plain name, a value that is not a string, an integer, a boolean, a list or a mapping, a file path that
+  leaves its folder or names it (the message names the path) and a file text that is not a string raise
+  `ValueError` before the store is used. A call that names no field of Story 139.23 writes byte for byte what Story
+  139.3's builder wrote.
 - `install_tickets_script` — `(root, source_root) -> Path`: copies the ticket tree's script, with the folder it sits
   in, from the checkout at `source_root` to `pyforge.core.planning_store.tickets_script(root)` and returns that
   path, so `pyforge.core.ticket_tree` can run it on the built store; `FileNotFoundError` when the checkout has none.

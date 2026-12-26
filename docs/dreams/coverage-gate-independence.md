@@ -31,7 +31,8 @@ Measured 2026-09-14, not remembered:
   `coverage_thresholds.toml` even ships the override shape as a comment
   (`# [stations.scribe] / unit = 80.0`). No Doctor verdict is involved. That is the object Charter
   §6 names: *"the Marshal may not weaken, re-threshold or disable a check that judges the Marshal."*
-- Relocating there moves the violation one package over rather than ending it.
+- **The obvious remedy does not work.** `pyforge-core` and `pyforge-testing-kit`, the two natural new homes, are both
+  governed by `pyforge-marshal`'s initiative. Relocating there moves the violation one package over rather than ending it.
 - **`pyforge.marshal.coverage_gate` is named in an AD-3/AD-4 import-linter contract**
   (`tests/meta/test_ad3_ad4_import_linter.py:75`), so the move changes a declared layering contract,
   not just an import path.

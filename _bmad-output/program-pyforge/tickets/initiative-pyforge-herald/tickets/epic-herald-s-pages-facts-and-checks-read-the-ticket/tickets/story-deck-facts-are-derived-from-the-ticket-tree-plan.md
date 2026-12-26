@@ -61,7 +61,7 @@ conversion carried it. `fleet_scan` is no longer imported. Every path comes from
 - Standard library, PyYAML and the two store modules only, loaded from the checkout the script sits in; no store path
   literal in the script (marshal 139.1's guard).
 - No deck's prose is rewritten; a poster line that shows a capability range in today's form is listed for Story 74.6.
-- No edit to the ticket tree, the id map, a the initiative ticket, a memlog, `scripts/fleet_scan.py` or `docs/map.yaml`.
+- No edit to the ticket tree, the id map, an initiative ticket, a memlog, `scripts/fleet_scan.py` or `docs/map.yaml`.
 - The fixture store is built with `pyforge.testing_kit.ticket_store`, never by hand; its stations are roster stations
   the resolver addresses.
 

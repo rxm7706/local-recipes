@@ -28,7 +28,7 @@ decomposes, and the reviewer roster, stage groups and standards exist only in co
 
 - `default_standards` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/challenge.py:249-254`) gives mint,
   decompose and rules only `_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md`. A decompose reviewer reads
-  `tickets.toml`, the station Dream, `CHAIN-STANDARD.md` and a glossary when one exists, never the the initiative ticket whose CAP range
+  `tickets.toml`, the station Dream, `CHAIN-STANDARD.md` and a glossary when one exists, never the initiative ticket whose CAP range
   the stories claim (EGM audit MAR-E2). Mint never receives the `bmad-agent-po` template, though MARSHL-CAP-299 names "the
   five-field shape" (MAR-M-C2, MAR-D-R1).
 - The code already exempts the target from the context rule (`context_violations`,
@@ -199,9 +199,9 @@ this story appended).
 
 ### Fix round 1 — 2026-11-01
 
-Status: blocked. AC4 is closed except for the the initiative ticket render and the two self-validate passes that follow it. The
+Status: blocked. AC4 is closed except for the initiative ticket render and the two self-validate passes that follow it. The
 same holds for Stories 113.8, 113.10 and 113.11. Earlier in this session the auto-mode classifier refused the
-script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix), and this round's brief forbids a the initiative ticket write, so
+script-render route (`[Auto-Mode Bypass]`, Story 113.8's fix), and this round's brief forbids an initiative ticket write, so
 this round did not attempt it. The route needs the operator's go-ahead (the PR #1605 precedent). No code changed in
 this round.
 
@@ -226,7 +226,7 @@ this round.
   - The kernel holds the table as one inline clause, so each capability field stays one line.
   - The anchor-asserting render script is
     `/tmp/claude-1000/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/f004f771-b628-48bc-8566-9d9f8b02ff2e/scratchpad/render_113_12.py`.
-    It takes the the initiative ticket path as its argument, and `--dry-run` checks without writing. It changes 5 lines: the
+    It takes the initiative ticket path as its argument, and `--dry-run` checks without writing. It changes 5 lines: the
     frontmatter `updated:` note, the MARSHL-CAP-299 definition and success lines, and the MARSHL-CAP-301 definition and success
     lines.
   - The script asserts:

@@ -601,7 +601,7 @@ fold-exemption:
 - Non-goal: No `appthreat-vulnerability-db` in `cfe` (STEWRD-CAP-188): the tools that import it run in `vuln-db`.
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): plugin manifests and a skillsctl registry (ruling (c)'s text says 'later').
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the store-path resolver, the ticket-tree reader and `factory dispatch` on the v7 build contract (marshal's Stories 139.1 and 139.2).
-- Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the detectors that read `tickets.toml`, a the initiative ticket, a memlog, a story spec or the sprint ledger (doctor's).
+- Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the detectors that read `tickets.toml`, an initiative ticket, a memlog, a story spec or the sprint ledger (doctor's).
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the instruction files and the team-memory rules (scribe's).
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-199 (2026-12-06): the generated pages (herald's).
 - Non-goal: Not in STEWRD-CAP-191 to STEWRD-CAP-200 (2026-12-07): a change to a rule of the four governance Specs. They move into the store (operator ruling 2026-12-07 (ah): 'Move into the store now'), folded word for word; a rule changes through its owner Dream and `bmad-agent-po`.

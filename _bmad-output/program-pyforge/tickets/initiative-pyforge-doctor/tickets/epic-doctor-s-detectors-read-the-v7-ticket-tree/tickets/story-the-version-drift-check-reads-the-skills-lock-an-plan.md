@@ -125,7 +125,7 @@ say. A lock that cannot be read is one `bmad-method-version-drift-unevaluable` W
 every verdict from its exit code; keep the check's codes that other readers parse (`fleet_picture.py`).
 
 **Never:** run `bmad setup`, an installer, the Skills CLI or a Skill Forge compile; reach the network in a test or in
-this build's runs of the check; edit a the initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
+this build's runs of the check; edit an initiative ticket, a memlog, a ledger, a `tickets.toml` or a Dream.
 
 ## Acceptance Criteria
 

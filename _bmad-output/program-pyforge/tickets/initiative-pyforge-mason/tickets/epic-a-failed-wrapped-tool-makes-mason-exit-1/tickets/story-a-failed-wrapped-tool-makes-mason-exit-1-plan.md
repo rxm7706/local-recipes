@@ -75,7 +75,7 @@ Ledger key: `42-1-a-failed-wrapped-tool-makes-mason-exit-1`.
 - Never raise for a non-zero delegated return code, and never set the envelope's `status` to `error` for one.
 - Never interpret a wrapped tool's return code (no table of "findings" codes): that is recipe knowledge.
 - Never change `doctor` (always 0), or the exit of `not_attempted`, `pending` and `terminal`.
-- Never hand-edit a the initiative ticket or `sprint-status-ledger.yaml`.
+- Never hand-edit an initiative ticket or `sprint-status-ledger.yaml`.
 - Never import `pyforge` in a file under `src/platform/`.
 
 ## Acceptance Criteria

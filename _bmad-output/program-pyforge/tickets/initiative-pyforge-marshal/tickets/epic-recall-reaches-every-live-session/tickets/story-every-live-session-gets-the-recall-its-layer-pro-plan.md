@@ -123,7 +123,7 @@ Type / Effort / Deps: fix / M / none.
   2026-10-11 carries these four as `spec-pyforge-marshal` MARSHL-CAP-288..MARSHL-CAP-291 (CAP-1 → MARSHL-CAP-288, CAP-2 → MARSHL-CAP-289, CAP-3 →
   MARSHL-CAP-290, CAP-4 → MARSHL-CAP-291) once the operator-approved render lands; the re-derived MARSHL-CAP-288 and MARSHL-CAP-289 name both
   engines, per the operator's ruling. `spec-pyforge-marshal` MARSHL-CAP-174 (← `spec-marshal-token-economy` CAP-1) is the
-  `[context]` block's one composition site both engines already read. The story mints no CAP and writes no the initiative ticket.
+  `[context]` block's one composition site both engines already read. The story mints no CAP and writes no initiative ticket.
 - **No flag.** Under `spec-feature-flag-governance` Q1 a `fix` needs no flag: it makes shipped behaviour reach the
   session it was built for, and `[context.recall]` `enabled = false` already turns it off.
 - **Origin.** `docs/dreams/pyforge-marshal.md` Realization log, 2026-10-11 (recall is built and never runs), and the

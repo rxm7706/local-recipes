@@ -143,7 +143,7 @@ Type / Effort / Deps: feature / M / Story 37.6.
 
 ## Binding
 
-- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no the initiative ticket text changes.
+- Parent Spec capability: `spec-pyforge-atlas` ATLAS-CAP-69 (FR-77). No CAP is minted, and no initiative ticket text changes.
 - Dream: `docs/dreams/pyforge-atlas.md` § *Realization log*, the 2026-10-24 entry.
 - Epic: Epic 38 (`backlog` until this story lands). Closes DW-atlas-37-6-2 and DW-atlas-37-7-2; opens DW-atlas-38-1-1.
 - Ledger key: `38-1-the-semantic-store-reads-its-upload-times-and-archived-flag`.

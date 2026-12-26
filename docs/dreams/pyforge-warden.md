@@ -28,7 +28,8 @@ the host or the source.
 
 ## What is real
 
-- FR1–FR40 frozen, schema 1.1.0, honest dashboard live. Built loop-driven by [[pyforge-marshal]].
+- **Shipped and merged, epic by epic.** The ticket tree is the story and epic count of record; this Dream states none.
+  FR1–FR40 frozen, schema 1.1.0, honest dashboard live. Built loop-driven by [[pyforge-marshal]].
   Epics 7–11 post-date the original v1 scope: the eligibility union (7), the web face (8), the
   PR-gate hook book + scanner plugins (9), the skill/persona/portal slice (10), and the two advisory
   lenses (11). Epic 12 was minted 2026-09-09 for golden-path-conda-blind-spot.
@@ -236,7 +237,7 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
 - **pyforge-warden-compliance-gates** — already archived as a duplicate (2026-08-02); remains a retirement record.
 
 - **2026-10-26 (every requirement derives from a capability) — Found:** the 2026-09-17 fold cut 10 of the Spec's intent and success bullets at their first line and dropped the bullets of CAP-13..CAP-17 (shipped 2026-08-22) entirely; none of the 23 lettered NFR lines cites a capability, and the detector could not read a lettered id at all (five of them, `NFR-R3a`, `NFR-R3b`, `NFR-P-warm`, `NFR-P-cold`, `NFR-P-concurrency`, are spelled outside the grammar and now surface as `fr-id-malformed`). **Ruled** (2026-10-26, operator, fleet-wide: "yes forbid it" — a requirement cites one or more defined capabilities and nothing else; `spec-one-chain-per-station` CAP-5 as amended, CHAIN-STANDARD § 12). **For warden:** the text is restored by script from `548e907247^` with every id stable; the NFR backfill is minted `backlog` as Story 20.2 (ruling (c)) so the detector baseline has an owner for every warden row it carries. Epic 20 / Story 20.1, built in the one-PR effort with the other seven stations; no warden CAP minted, no requirement changes.
-- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** the `status: archived` Spec folder `spec-pyforge-warden-compliance-gates` (retired 2026-08-02 as a duplicate; a retirement record) still sat under the station `specs/` directory, the one warden path the 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no the initiative ticket change; the moved files' text is untouched; the Dream `docs/dreams/pyforge-warden-compliance-gates.md` stays where it is (the archived-Dreams move is its own task). Owner `spec-pyforge-warden`. → Epic 21 / Story 21.1, specced 2026-10-26; built in the same PR with steward 113.1 and marshal 109.1.
+- **2026-10-26 (planning artifacts outside the one-chain shape) — Found:** the `status: archived` Spec folder `spec-pyforge-warden-compliance-gates` (retired 2026-08-02 as a duplicate; a retirement record) still sat under the station `specs/` directory, the one warden path the 2026-10-26 re-audit of the one-chain rule on main `97c8211773` listed. **Constraints:** a chore under `spec-one-chain-per-station` CAP-11; no CAP, no FR, no AD, no initiative ticket change; the moved files' text is untouched; the Dream `docs/dreams/pyforge-warden-compliance-gates.md` stays where it is (the archived-Dreams move is its own task). Owner `spec-pyforge-warden`. → Epic 21 / Story 21.1, specced 2026-10-26; built in the same PR with steward 113.1 and marshal 109.1.
 - **2026-11-01 (the EGM fleet audit) — Found:** the one-time fresh-context audit (marshal Story 113.7,
   spec-pyforge-marshal:CAP-302) read CAP-23..CAP-26 and Epics 13-16: 30 findings, 28 accepted, 2 rejected;
   residue `_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/research/egm-audit-2026-11-01.md`. The one

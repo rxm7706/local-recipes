@@ -82,7 +82,7 @@ Ledger key: `44-11-the-scribe-skill-and-persona-are-rebuilt-on-the-v7-store`. Ty
 
 **Never:**
 - Never write a link or a real folder into `.claude/skills/` or `.devin/skills/`.
-- Never edit a the initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill, its anchors or the SKF block.
+- Never edit an initiative ticket, a memlog, a ledger, a Dream, a `tickets.toml` or a generated page; never hand-edit the compiled skill, its anchors or the SKF block.
 - Never run a tool from the package runner's cache (`skill-check` is the operator's step).
 
 ## Acceptance Criteria
