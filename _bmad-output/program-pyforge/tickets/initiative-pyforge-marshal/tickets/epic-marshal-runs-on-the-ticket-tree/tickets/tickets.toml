@@ -84,7 +84,7 @@ covers = ["MARSHL-CAP-1", "MARSHL-CAP-8", "MARSHL-CAP-133", "MARSHL-CAP-134", "M
 after = []
 hitl = false
 risk = "low"
-ledger_key = "139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked"
+ledger_key = "139-7-factory-loop-refuses-by-name-and-the-loop-homes-are-parked"
 notes = ["needs: steward:164.8"]
 
 [[entry]]

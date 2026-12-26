@@ -39,7 +39,7 @@ Read from the tracked sprint ledger on 2026-12-10. The question is whether a dev
 | 139-4-the-story-feed-and-the-story-key-come-from-the-ticket-tree | blocked | no |
 | 139-5-a-dependency-on-another-station-s-story-holds-a-ticket-back | blocked | no |
 | 139-6-a-landing-marks-the-plan-done-and-reads-no-feed-or-ledger | blocked | no |
-| 139-7-factory-spin-refuses-by-name-and-the-loop-homes-are-parked | blocked | no |
+| 139-7-factory-loop-refuses-by-name-and-the-loop-homes-are-parked | blocked | no |
 | 139-8-the-station-policy-lives-in-the-initiative-folder | blocked | no |
 | 139-9-marshal-s-build-session-rules-are-overrides-and-gates | blocked | no |
 | 33-11-attribution-becomes-unforgeable-before-the-track-serves-a-second-principal | blocked | yes |

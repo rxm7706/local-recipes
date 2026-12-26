@@ -46,7 +46,7 @@ covers = ["MARSHL-CAP-287", "MARSHL-REQ-234", "MARSHL-REQ-39"]
 after = ["87.3", "87.13", "87.15"]
 hitl = false
 risk = "low"
-ledger_key = "87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it"
+ledger_key = "87-4-loop-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it"
 
 [[entry]]
 id = 5

@@ -34,7 +34,7 @@ cannot render, because `factory loop` can still run on the file already on disk.
 planning or rules file, which a dev session can touch but does not author whole, so they keep Story 113.16's rule. A `fix`
 under MARSHL-CAP-301: no CAP, no flag.
 
-Ledger key: `113-17-drift-refuses-a-model-a-spin-session-can-run-on`. Type / Effort / Deps: fix / S / Story 113.16.
+Ledger key: `113-17-drift-refuses-a-model-a-loop-session-can-run-on`. Type / Effort / Deps: fix / S / Story 113.16.
 
 ## Acceptance Criteria
 

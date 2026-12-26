@@ -359,7 +359,7 @@ covers = ["MARSHL-CAP-176"]
 after = []
 hitl = false
 risk = "low"
-ledger_key = "28-30-output-caveman-compresses-dispatch-sessions-too-not-just-spin"
+ledger_key = "28-30-output-caveman-compresses-dispatch-sessions-too-not-just-loop"
 
 [[entry]]
 id = 31
@@ -395,4 +395,4 @@ covers = ["MARSHL-CAP-176"]
 after = []
 hitl = false
 risk = "low"
-ledger_key = "28-33-the-structure-graph-reference-is-wired-for-spin-unblocking-the-already-built-loop-home-index"
+ledger_key = "28-33-the-structure-graph-reference-is-wired-for-loop-unblocking-the-already-built-loop-home-index"
