@@ -585,6 +585,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Until the containment trial and the reference run are read, nobody builds anything of the product but the thin path and `E16`, with the sign-in and registration that `E16` needs from `E22` (ruling 30; the spine, *What must be proved first*). The Run epics have been cut into Stories all the same: Story 174.30 reads the trials, every Story that has to wait for them reaches it through its `after`, and a trial's result may rewrite one (ruling 55). A failed row changes the decision that the spine names beside it. If a run cannot be isolated on one machine, the record ships alone: one of the four stop rules that the operator accepted (ruling 43), which the PRD lists under *Settled since the first draft*.
 - `django-kedro`: every release is cut into Stories now (operator ruling 69 of `docs/dreams/django-kedro.md`, "All of it - I want to reach a point where the entire product and all releases and planning complete"); that those of the later releases are drafts is the lead session's choice. In the lead session's reading, each release after Run is revisited before any of it is built, and the first Story of that release does it.
 - A `DJKDRO` success names scenarios of the test design and no command, because no code exists. The first Story of an epic names the command and the exit code that prove each success it covers.
+- Where a workbench release Run Story's Description or Verify has changed since commit e39dc15a, no session shall dispatch it before a new approval (ruling 123).
 
 ## Boundaries
 
