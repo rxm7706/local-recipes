@@ -82,6 +82,21 @@ Learned on the workbench product, each at the price of a failed review or gate.
 - After writing a set of tickets, run the detector suite, not only the ticket store's tools.
 - A decision's wording on a memlog is final once committed. Review it first.
 
+Learned on the knowledge-packs product's review.
+
+- The trial that could sink the product is its own epic, listed first, and every other Story of the first release
+  waits on it.
+- Order by what each Story uses, not by its epic's number: a module, a config or a command a Story calls is built by a
+  Story it waits on.
+- The release's gates, the rehearsal by hand and the publication are Stories on the board, for every release.
+- The first Story of each later release carries an `unknown`: has this release's plan been revisited?
+- A verify names the exact exit and code, and says how the test is shown failing. A verify that a crash passes proves
+  nothing.
+- A Story that needs a person, an account or a model session is `hitl` and says in `unknown` what it waits for.
+- A trial on the host repository is run by hand and written down; no test of a product reads a file outside its folder.
+- Where the host repository adopts a product, its wiring takes the names the host's checks find, such as
+  `scripts/*_check.py` and `scripts/docs_*.py`, and holds no logic of the product.
+
 ## Release rules
 
 From research of 2026-12-25 (`research/t3-publishing-channels.md` in the knowledge-packs folder), not yet exercised by

@@ -197,7 +197,7 @@ that comes from the clock, `captured` in a new pack, masked.
 *Proposed.* Each gate is a command that exits 0, or a signed record that a command checks: a person's walk or session is
 a record with its commit, date, steps and result. These rules are the workbench product's, adopted here.
 
-- Every test names the epic line it covers (`E05.1`) or the invariant (`INV-7`). A gate finds a passing test or a signed
+- Every test names the epic line it covers (`E05-L01`) or the invariant (`INV-7`). A gate finds a passing test or a signed
   record for every numbered line of the release's epics and every invariant in scope.
 - P0: all pass. P1 and P2: all pass, or a waiver with a reason, an owner and an expiry.
 - No open risk with score 9. Each score-6 risk has its test passed, or the operator's waiver with an expiry.
