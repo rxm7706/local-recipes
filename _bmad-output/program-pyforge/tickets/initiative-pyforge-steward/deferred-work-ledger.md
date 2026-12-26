@@ -5449,7 +5449,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-11-29 — already fixed: initiative-pyforge-steward.md:321-332 CAP-44..46 success bullets are now complete sentences (CAP-44 ends 'First cut: all eight `on`.'); the premature '(shipped 2026-09-15)' is now true: epic-62 is `done` and Stories 62.1-62.3 landed (checked at 29ed526669; deferral burn-down, Story 154.1)
+  resolution: 2026-11-29 — already fixed: initiative-pyforge-steward.md:321-332 CAP-44..46 success bullets are now complete sentences (CAP-44 ends 'First cut: all eight `on`.'); the premature '(shipped 2026-09-15)' is now true: epic-62 is `done` and Stories 62.1-62.3 landed (deferral burn-down, Story 154.1)
   verified: 2026-10-01 — STANDS — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md:253-266: CAP-44 through CAP-47 all still carry a '(shipped 2026-09-15)' annotation and every `success` bullet ends mid-sentence (e.g. CAP-44: 'the eight first-cut ids are in `measure-catalog.md` and'). (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-61-2: This PR touches only non-recipe paths and needs the `maintenance` label at PR open time.
@@ -6321,7 +6321,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: closed
-  resolution: 2026-11-29 — obsolete: The row is a PR-time reminder (add `maintenance` label at PR open) for Story 61.5; ledger key 61-5-quarantine-mint-then-reject is `done` and the story merged long ago, so the label step cannot still be acted on. Policy is already in AGENTS.md Policy/checklist item 7 (checked at 29ed526669; deferral burn-down, Story 154.1)
+  resolution: 2026-11-29 — obsolete: The row is a PR-time reminder (add `maintenance` label at PR open) for Story 61.5; ledger key 61-5-quarantine-mint-then-reject is `done` and the story merged long ago, so the label step cannot still be acted on. Policy is already in AGENTS.md Policy/checklist item 7 (deferral burn-down, Story 154.1)
 
 ### DW-steward-71-7: Operator manual CAP-159 proof on the 16-core reference laptop (pr-preflight then preflight-budget under 60s on a marshal-only branch) was not run in this harness session.
 
@@ -6455,7 +6455,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-10-14 — recorded with the CFE retro for Story 100.7
   status: resolved
-  resolution: 2026-11-29 — already fixed: Promoted to Story 103.2; ledger key 103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network is `done`, merged as 8d38629454 'Merge pyforge-steward/103-2 into main'. The row says to close when 103.2 lands (checked at 29ed526669; deferral burn-down, Story 154.1)
+  resolution: 2026-11-29 — already fixed: Promoted to Story 103.2; ledger key 103-2-estate-reconcile-writes-the-bmad-suite-floors-from-the-batch-not-the-network is `done`, merged as 'Merge pyforge-steward/103-2 into main'. The row says to close when 103.2 lands (deferral burn-down, Story 154.1)
   story: promoted to Story 103.2 (spec-pyforge-steward CAP-167, Epic 103, minted 2026-10-14; spec `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-estate-reconcile-writes-the-bmad-suite-floors-fr-plan.md`); close when 103.2 lands, citing its merge.
 
 ### DW-steward-99-6: Record one green workflow_dispatch of ci-canary.yml after merge (AC4).
@@ -6480,7 +6480,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-10-14 — recorded with Story 101.1's chain
   status: resolved
-  resolution: 2026-11-29 — already fixed: Promoted to Story 103.1; ledger key 103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses is `done`, merged as a6cf663539. ci.py now reads conventions.master (line 321) and judges each row by whether its jobs read `vars.<master> != 'true'` (_var_use_gates_master / _row_gated_by_master, lines 517-539) (checked at 29ed526669; deferral burn-down, Story 154.1)
+  resolution: 2026-11-29 — already fixed: Promoted to Story 103.1; ledger key 103-1-steward-ci-status-reports-the-master-switch-and-every-surface-it-pauses is `done` and merged. ci.py now reads conventions.master (line 321) and judges each row by whether its jobs read `vars.<master> != 'true'` (_var_use_gates_master / _row_gated_by_master, lines 517-539) (deferral burn-down, Story 154.1)
   story: promoted to Story 103.1 (spec-pyforge-steward CAP-166, Epic 103, minted 2026-10-14; spec `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-steward-s-ci-estate-and-environment-reports-say/tickets/story-steward-ci-status-reports-the-master-switch-and-plan.md`); close when 103.1 lands, citing its merge.
 
 ### DW-steward-103-3-1: A bare `estate reconcile` rewrites the latest refresh's journal and re-runs that batch's generators
