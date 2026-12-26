@@ -838,6 +838,19 @@ sibling ledgers and the detector both use.
   status: resolved
   resolution: 2026-12-19 — obsolete: the live test asserts a floor on what it read; `HUB_FLOOR` is 10 and `RECORD_FLOOR` is 200 (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:50-51) and the live test adds `read_floor_findings` to its findings (src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py:212)
 
+### DW-scribe-44-3: Steward's adoption register still routes the 15 `mc-*` skills of manticore to herald, and the tree holds none of them.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-estate-catalog-reads-the-skills-lock-the-mod-plan.md`
+  summary: Steward's adoption register still routes the 15 `mc-*` skills of manticore to herald, and the tree holds none of them.
+  evidence: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md` line 37 has the row; `ls .agents/skills` lists no `mc-*` folder and `skills-lock.json` names none. The estate catalog quotes the register's cells as they read (AD-2), so it repeats the row. Fix: say in the row that the skills come with a manticore studio and are not installed here, or drop it, then regenerate the catalog.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md:37
+  origin: spec-deferred 9be627401296 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-12 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+  verified: 2026-12-26 — still-open — the row still routes `mc-*` (_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/adoption-register.md:37)
+
+
 ### DW-scribe-44-3-2: The page's count of a module's skills counts every name the record lists, also one the tree does not hold, where v7's own reader counts the names present.
 
 - source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/epic-the-instruction-surface-team-memory-recall-and-t/tickets/story-the-estate-catalog-reads-the-skills-lock-the-mod-plan.md`
