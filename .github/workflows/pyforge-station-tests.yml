@@ -638,11 +638,7 @@ jobs:
             recipes/click-help-colors
             scripts/bmad-loop-worktree
             scripts/bmad_override_check.py
-            scripts/bmad_v7_convert.py
             scripts/bmad_v7_fold.py
-            scripts/bmad_v7_fold_check.py
-            scripts/bmad_v7_fold_guild.py
-            scripts/bmad_v7_verify.py
             scripts/cap_citation_files.toml
             scripts/ci_canary.py
             scripts/claude_instruction_mode_check.py

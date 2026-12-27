@@ -1392,9 +1392,8 @@ _PLAN_FIELD = re.compile(r"^(ticket|status):\s*['\"]?([^'\"\n]*?)['\"]?\s*$", re
 
 
 def _store_counts(initiative: Path) -> "tuple[int, int, collections.Counter]":
-    """The `[[epic]]` and `[[entry]]` tables of one initiative, read as `scripts/bmad_v7_verify.py` reads them for its
-    `epics` and `entries` counts, and the status of each entry's plan read from the plan's own frontmatter. One
-    difference: a sliced epic whose `tickets.toml` is lost fails here, where that script reads it as empty."""
+    """The `[[epic]]` and `[[entry]]` tables of one initiative, and the status of each entry's plan read from the
+    plan's own frontmatter. A sliced epic whose `tickets.toml` is lost fails here."""
     import tomllib
 
     tickets = initiative / "tickets"

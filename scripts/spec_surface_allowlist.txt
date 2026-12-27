@@ -116,11 +116,7 @@ scripts/ci_canary.py  # Story 99.6 CAP-166 weekly canary matrix helper; memlog n
 # --- the BMAD v7 move's own scripts (wave 2, 2026-12-17). Planning is frozen on main until the move merges (AGENTS.md
 # § Policy): a code fix that adds a file no Spec's surface covers lists it here; each line goes when its Spec's
 # surface claims the file after the move merges.
-scripts/bmad_v7_convert.py           # steward Story 164.3: converts the v6 planning tree into the program store; the move's one-shot converter, kept to re-run the conversion proof
-scripts/bmad_v7_fold.py              # steward Stories 164.4 and 164.10: folds each Spec into its initiative ticket; its --repair keeps citations and paths current after every landing
-scripts/bmad_v7_fold_check.py        # steward Story 164.4: checks the fold's output against its rules
-scripts/bmad_v7_fold_guild.py        # steward Story 164.10: folds the four governance Specs into the guild initiative
-scripts/bmad_v7_verify.py            # steward Story 164.3: verifies the converted store against the v6 tree it came from
+scripts/bmad_v7_fold.py              # steward Stories 164.4 and 164.10: --append-row and --ship stay live after the spent conversion scripts left
 scripts/bmad_tea_playwright.py       # the test-architecture matrix generator the tea_playwright_check detector reads (prefixed ids since the green-fix lane g9, 2026-12-17)
 scripts/fresh_clone_proof.py         # steward Story 165.12 (STEWRD-CAP-194): proves a fresh clone with an empty Tier 3 passes the gates and can dispatch
 scripts/v6_planning_path_check.py    # steward Story 165.4: the guard that no live file names a retired v6 planning path
@@ -128,7 +124,6 @@ scripts/v6_planning_path_baseline.toml  # steward Story 165.4: the guard's basel
 scripts/cap_citation_rewrite.py      # steward Story 165.13: rewrites each live capability citation to its prefixed id (operator ruling (ch)); re-run at each landing
 scripts/cap_citation_files.toml      # steward Story 165.13: the rewrite's and the check's list of live, dated, kept and elsewhere files
 scripts/cap_citation_check.py        # steward Story 165.13: the repo detector that no live file cites a capability in a pre-move form
-scripts/bmad_v7_cutover.py           # steward Story 165.9 (STEWRD-CAP-199): the cutover's Deps check and the Tier-3 copy, verify and restore outside every checkout; a one-shot tool of the merge and the way back
 .agents/memory/**        # team memory's neutral home (scribe Story 46.5), moved from .claude/memory/ under .claude/**; the same allowlisting, at the new path
 .agents/hooks/**         # the session guard's neutral home (steward Story 168.5), moved from .claude/hooks/ under .claude/**
 scripts/harness_live_probe.py  # steward Story 168.6's live-run probe; governed here until the Story's closeout adds it to steward's surface
