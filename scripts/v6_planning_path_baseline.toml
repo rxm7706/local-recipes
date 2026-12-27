@@ -214,7 +214,6 @@
 "src/shared/packages/pyforge-scribe/tests/unit/test_recall.py" = "plants a citation under the retired v6 project prefix (`_bmad-output/projects/<slug>/planning-artifacts/notes.md`) to hold that recall's scope filter admits nothing of it; it must name the v6 path to do its work"
 
 [lane.steward]
-".agents/skills/pyforge-steward/0.1.9/pyforge-steward/context-snippet.md" = "Skill Forge output, pyforge-steward 0.1.9, the rebuild of 2026-12-27 that names the tree as it stands: dated build output, never edited; the snippet names the skill's root through the harness link (`.claude/skills/pyforge-steward/`), as the Skill Forge config's snippet_skill_root_override sets it for every export: the path a harness reads it by"
 ".agents/skills/bmad-eval/references/harness.md" = "must name the v6 store or a harness folder to do its work"
 ".agents/skills/bmad-forge-idea/scripts/resolve_personas.py" = "must name the v6 store or a harness folder to do its work"
 ".agents/skills/bmad-loop-resolve/SKILL.md" = "bmad-loop's skills, locked at the released tag and unusable while factory loop is off (the plan's reading under ruling (z))"
@@ -243,7 +242,7 @@
 ".agents/skills/bmod-skf/scripts/skf-rebuild-managed-sections.py" = "Skill Forge 14.2.0 as its module-set row lays it (steward Story 173.1), never hand-edited: it documents the skill folder each IDE reads (`.claude/skills/` for Claude Code), so it must name it; it moves only with that row's ref"
 ".agents/skills/bmod-tea/knowledge/playwright-cli.md" = "must name the v6 store or a harness folder to do its work"
 ".agents/skills/bmod-toolsmith/help/walkthroughs.md" = "must name the v6 store or a harness folder to do its work"
-".agents/skills/multi-repo-git-ops/SKILL.md" = "must name the v6 store or a harness folder to do its work"
+".agents/skills/pyforge-steward/0.1.9/pyforge-steward/context-snippet.md" = "Skill Forge output, pyforge-steward 0.1.9, the rebuild of 2026-12-27 that names the tree as it stands: dated build output, never edited; the snippet names the skill's root through the harness link (`.claude/skills/pyforge-steward/`), as the Skill Forge config's snippet_skill_root_override sets it for every export: the path a harness reads it by"
 ".agents/skills/skf-campaign/assets/campaign-brief-template.yaml" = "Skill Forge 14.2.0 as its module-set row lays it (steward Story 173.1), never hand-edited: the campaign names BMAD's default architecture-document location `_bmad-output/planning-artifacts/architecture.md` as the fallback it discovers a user's document at; it moves only with that row's ref"
 ".agents/skills/skf-campaign/references/step-01-setup.md" = "Skill Forge 14.2.0 as its module-set row lays it (steward Story 173.1), never hand-edited: the campaign names BMAD's default architecture-document location `_bmad-output/planning-artifacts/architecture.md` as the fallback it discovers a user's document at; it moves only with that row's ref"
 ".agents/skills/skf-campaign/references/step-08-verify.md" = "Skill Forge 14.2.0 as its module-set row lays it (steward Story 173.1), never hand-edited: the campaign names BMAD's default architecture-document location `_bmad-output/planning-artifacts/architecture.md` as the fallback it discovers a user's document at; it moves only with that row's ref"

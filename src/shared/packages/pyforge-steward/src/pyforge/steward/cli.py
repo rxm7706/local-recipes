@@ -1223,10 +1223,7 @@ def _add_provision_subparsers(provision_parser: argparse.ArgumentParser) -> None
     provision_parser.add_argument(
         "--skill",
         metavar="NAME",
-        help=(
-            "skill to install with --plugin labs (consent list: mcp-builder, "
-            "slides-generator, multi-repo-git-ops, release-please)"
-        ),
+        help=("skill to install with --plugin labs (consent list: mcp-builder, slides-generator, release-please)"),
     )
     provision_parser.add_argument(
         "--env", metavar="NAME", help="pixi environment name (pixi.toml's [environments] table)"

@@ -167,16 +167,17 @@ skills = [
   "bmad-os-skill-to-bundle",
 ]
 
-# The four labs skills, kept by ruling 2026-12-06 (h), at the commit `recipes/bmad-labs-skills` pins (upstream's
-# `main` no longer holds `slides-generator`). The repository holds 22 skills and the installer passes `-s *`, so the
-# Skills CLI runs directly with the four named: `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <four>`.
+# The three labs skills, kept by ruling 2026-12-06 (h) and amended 2026-12-27 when `multi-repo-git-ops` left, at the
+# commit `recipes/bmad-labs-skills` pins (upstream's `main` no longer holds `slides-generator`). The repository holds
+# 22 skills and the installer passes `-s *`, so the Skills CLI runs directly with the three named:
+# `node <cli.mjs> add bmad-labs/skills/skills#<commit> -s <three>`.
 [[source]]
 name = "labs"
 repo = "bmad-labs/skills"
 path = "skills"
 ref = "81fe19ede7ad5c40191267fe455248eed0a06f97"
 commit = "81fe19ede7ad5c40191267fe455248eed0a06f97"
-skills = ["mcp-builder", "multi-repo-git-ops", "release-please", "slides-generator"]
+skills = ["mcp-builder", "release-please", "slides-generator"]
 
 # Skill Forge at v14.2.0: operator ruling 2026-12-24, 'Module-set row at v14 (Recommended)', which overturns ruling
 # 2026-12-07 (y), 'Outside, from conda package'; steward Story 173.1, STEWRD-CAP-193. Its conda package carries the

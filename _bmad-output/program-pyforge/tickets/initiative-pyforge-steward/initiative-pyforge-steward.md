@@ -179,7 +179,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-32: Each adopted skill shall have exactly one wielding station, recorded in that station's persona skill, with one pointer line to the register in `AGENTS.md`.
 - STEWRD-CAP-33: TEA's `bmad-tea-*` workflows shall produce every station's `test-architecture.md`, `bmad-tea-test-review` running as a Marshal review lens and a Warden advisory.
 - STEWRD-CAP-34: Herald shall render a station video from a deck's speaker notes through manticore installed in a dedicated studio root outside `_bmad/`.
-- STEWRD-CAP-35: The estate shall install exactly the consented skills `mcp-builder` (Atlas), `slides-generator` (Herald), `multi-repo-git-ops` (Marshal) and `release-please` (Steward), by name.
+- STEWRD-CAP-35: The estate shall install exactly the consented skills `mcp-builder` (Atlas), `slides-generator` (Herald) and `release-please` (Steward), by name.
 - STEWRD-CAP-36: The designed twin-run contract shall measure the `edge-case-hunter` reviewer against a planted `file:line` defect under a per-trial budget ceiling.
 - STEWRD-CAP-37: Every BMAD-METHOD release shall go detect, apply, align, refresh and flip through `release-cadence.md` with named owners, `@next` being its optional rehearsal.
 - STEWRD-CAP-38: `cutover-readiness.md` shall list, with an owner, every prerequisite the cutover assumes about `_bmad/`, `.claude/skills/`, `_bmad-output/` and the loop homes, relaying untracked gaps by memlog.

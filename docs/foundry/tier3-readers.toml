@@ -119,13 +119,6 @@ entry = "pixi run -e cfe pr-artifacts"
 evidence = ".agents/skills/conda-forge-expert/scripts/pr_artifacts.py:15 -- docstring pointer to a spec under local-recipes/implementation-artifacts; script opens no Tier-3 path"
 
 [[reader]]
-path = ".agents/skills/multi-repo-git-ops/SKILL.md"
-touch = "reads"
-handling = "degrades"
-entry = "multi-repo-git-ops skill"
-evidence = ".agents/skills/multi-repo-git-ops/SKILL.md:41 -- agent prose: BMAD detected only if v6 top-level _bmad-output/implementation-artifacts/ exists; absent means non-BMAD (5 hits, all v6 path)"
-
-[[reader]]
 path = ".agents/skills/pyforge-marshal/0.1.5/pyforge-marshal/SKILL.md"
 touch = "inert"
 handling = "inert"

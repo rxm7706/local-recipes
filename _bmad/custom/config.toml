@@ -53,4 +53,4 @@ trace_output = "traceability"
 [modules.labs]
 provisioned_by = "steward"
 installer = "steward provision --plugin labs --skill <name>"
-skills = ["mcp-builder", "multi-repo-git-ops", "release-please", "slides-generator"]
+skills = ["mcp-builder", "release-please", "slides-generator"]

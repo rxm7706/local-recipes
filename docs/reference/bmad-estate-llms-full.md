@@ -11,14 +11,14 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-26. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2026-12-27. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
-<!-- bmad-estate-digest: installed=2637bc5a0bb2 -->
-<!-- bmad-estate-digest: skills=413cf230d20f -->
+<!-- bmad-estate-digest: installed=79802f1a593a -->
+<!-- bmad-estate-digest: skills=107acf65a17e -->
 <!-- bmad-estate-digest: phases=1d21fa04d974 -->
-<!-- bmad-estate-digest: suite=0695082a9d0b -->
+<!-- bmad-estate-digest: suite=ca45b7ee18e3 -->
 <!-- bmad-estate-digest: pins=93c97b4b8e3a -->
 <!-- bmad-estate-digest: harness=4fb25d48b90d -->
 <!-- bmad-estate-digest: cadence=29ef1a5cd229 -->
@@ -46,7 +46,7 @@ bmad-method 7.3.0 reads a record).
 |---|---|---|
 | `bmad-code-org/bmad-loop` | `v0.13.2` | 3 |
 | `bmad-code-org/bmad-utility-skills` | `904e694573afcb76d554277f5137e94d578e5136` | 10 |
-| `bmad-labs/skills` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | 4 |
+| `bmad-labs/skills` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | 3 |
 
 In the lock, not in the tree: none.
 
@@ -55,7 +55,7 @@ In the lock, not in the tree: none.
 Source: every git-listed, not-ignored `.agents/skills/*/SKILL.md` (frontmatter `description`), the one
 real tree; each skill's own `bmod.toml` names its module; `skills-lock.json` gives a
 locked skill its ref and content hash.
-112 skills, each listed once.
+111 skills, each listed once.
 
 A skill `skills-lock.json` does not hold has no ref: the estate's own are
 tracked in no lock.
@@ -168,13 +168,12 @@ tracked in no lock.
 | `bmad-os-root-cause-analysis` | `904e694573afcb76d554277f5137e94d578e5136` | `ee3d41d36351` | Perform root cause analysis on a bug fix. Use when the user says 'run RCA on [commit/PR]', 'root cause analysis', or 'analyze what caused this bug'. Accepts a commit SHA, PR number, issue, or description of a fix. |
 | `bmad-os-skill-to-bundle` | `904e694573afcb76d554277f5137e94d578e5136` | `a8a89f2c0c67` | Convert a BMad skill into a downloadable web bundle (Gemini Gem + ChatGPT Custom GPT) with a persona, install instructions, and knowledge files. Use when a user wants to publish a skill to consumer LLM platforms (Gemini, |
 
-### Locked, with no module record: `bmad-labs/skills` (4)
+### Locked, with no module record: `bmad-labs/skills` (3)
 
 | Skill | Ref | Hash | Description |
 |---|---|---|---|
 | `mcp-builder` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `120223cb85b2` | Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, |
-| `multi-repo-git-ops` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `d099047350bc` | Manages git operations (branching, committing, pushing) across multi-repo systems with git submodules. Use this skill whenever the user wants to create a feature branch, commit changes, push code, sync submodules, or man |
-| `release-please` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `d4a961d91459` | Set up and configure Google's release-please for automated versioning, changelog generation, and publishing via GitHub Actions. Covers pipeline creation, Conventional Commits formatting, pre-release workflows, monorepo c |
+| `release-please` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `e038876f0b39` | Set up and configure Google's release-please for automated versioning, changelog generation, and publishing via GitHub Actions. Covers pipeline creation, Conventional Commits formatting, pre-release workflows, monorepo c |
 | `slides-generator` | `81fe19ede7ad5c40191267fe455248eed0a06f97` | `6d01d2dc5cfa` | Generate interactive presentation slides using React + Tailwind, and export to standalone single-file HTML. Triggers on keywords like "slides", "presentation", "PPT", "demo", "benchmark", or when user requests export. Us |
 
 ### The estate's own, tracked in no lock (45)
@@ -323,7 +322,6 @@ None: every active member's register version, `pixi.toml` floor, local recipe an
 | `mc-*` (15) | manticore | herald (studio only) | herald 18.1 |
 | `mcp-builder` | labs | atlas | atlas 24.1 |
 | `slides-generator` | labs | herald | herald 18.3 |
-| `multi-repo-git-ops` | labs | marshal | marshal 31.6 |
 | `release-please` | labs | steward | 46.5 |
 | `eval-quality` CLI | eval-quality | warden / marshal | 45.2 |
 | `bmad-cis-*` (10) | CIS | herald, scribe | 46.8, 164.1 |
