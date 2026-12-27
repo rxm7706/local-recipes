@@ -1,4 +1,4 @@
-"""Unit tests for `detail_cf_atlas.py`.
+"""Unit tests for `detail_conda_forge_atlas.py`.
 
 Covers the v6.1.0 air-gap-friendly improvements:
 
@@ -60,7 +60,7 @@ class TestRepodataBuildMatrix:
         the anaconda.org files API path: attrs.subdir, attrs.version,
         attrs.build, attrs.depends, top-level version, size, md5,
         upload_time, basename. Drift here breaks the build-matrix render."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         payload = _fake_repodata("django", subdir="noarch")
 
         with patch.object(mod, "_http_make_request", return_value=MagicMock()), \
@@ -89,7 +89,7 @@ class TestRepodataBuildMatrix:
 
     def test_filters_by_subdir(self, load_module):
         """`subdir_filter` must reduce the work — only one HTTP fetch."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         payload = _fake_repodata("django", subdir="noarch")
         urlopen_mock = MagicMock(return_value=io.BytesIO(json.dumps(payload).encode()))
 
@@ -108,7 +108,7 @@ class TestRepodataBuildMatrix:
 
     def test_walks_candidate_chain(self, load_module):
         """When the first candidate base 502s, the second should be tried."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         payload = _fake_repodata("django", subdir="noarch")
         good = io.BytesIO(json.dumps(payload).encode())
 
@@ -135,7 +135,7 @@ class TestRepodataBuildMatrix:
 
     def test_handles_no_match(self, load_module):
         """When the package is truly absent, return error msg, not crash."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         empty = {"info": {"subdir": "noarch"}, "packages": {}, "packages.conda": {}}
 
         with patch.object(mod, "_http_make_request", return_value=MagicMock()), \
@@ -152,7 +152,7 @@ class TestRepodataBuildMatrix:
 
     def test_returns_error_when_http_helper_missing(self, load_module):
         """Without _http, the function can't resolve URLs — surface that clearly."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         with patch.object(mod, "_http_make_request", None):
             records, base_used, err = mod.fetch_repodata_build_matrix(
                 "django", subdir_filter=None, atlas_subdirs=["noarch"],
@@ -164,7 +164,7 @@ class TestRepodataBuildMatrix:
 
     def test_uses_standard_subdirs_when_atlas_empty(self, load_module):
         """Falls back to the canonical 7-subdir set for PyPI-only / new packages."""
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         # _STANDARD_CONDA_FORGE_SUBDIRS has 7 entries
         assert len(mod._STANDARD_CONDA_FORGE_SUBDIRS) == 7
         assert "noarch" in mod._STANDARD_CONDA_FORGE_SUBDIRS
@@ -180,7 +180,7 @@ class TestVdbVersionOverride:
     """Verify `--version VER` substitutes into version-pinned purls."""
 
     def test_purls_use_override_when_provided(self, load_module):
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         record = {
             "pypi_name": "django",
             "conda_name": "django",
@@ -212,7 +212,7 @@ class TestVdbVersionOverride:
         assert "pkg:conda/django" in called_purls
 
     def test_purls_default_to_latest_conda_version(self, load_module):
-        mod = load_module("detail_cf_atlas.py")
+        mod = load_module("detail_conda_forge_atlas.py")
         record = {
             "pypi_name": "django",
             "conda_name": "django",

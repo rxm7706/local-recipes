@@ -62,7 +62,7 @@ def sbom_mod():
 
 @pytest.fixture
 def db(tmp_path, atlas_mod):
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     now = int(time.time())
     rows = [

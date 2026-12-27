@@ -35,7 +35,7 @@ if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 from _paths import data_dir_or_cwd  # noqa: E402
 
-_ATLAS_DB = data_dir_or_cwd() / "cf_atlas.db"
+_ATLAS_DB = data_dir_or_cwd() / "conda_forge_atlas.db"
 _ATLAS_STALE_DAYS = 7
 
 _SELECT_COLS = [

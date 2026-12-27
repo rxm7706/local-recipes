@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Entrypoint wrapper for conda-forge-expert → detail_cf_atlas.py
+Entrypoint wrapper for conda-forge-expert → detail_conda_forge_atlas.py
 Stable public CLI surface for pixi tasks and external callers.
-Canonical implementation: .agents/skills/conda-forge-expert/scripts/detail_cf_atlas.py
+Canonical implementation: .agents/skills/conda-forge-expert/scripts/detail_conda_forge_atlas.py
 Do NOT put logic here — delegate entirely to the canonical script.
 """
 import subprocess
@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 _SKILL_SCRIPT = (
     Path(__file__).resolve().parents[3]
-    / ".agents" / "skills" / "conda-forge-expert" / "scripts" / "detail_cf_atlas.py"
+    / ".agents" / "skills" / "conda-forge-expert" / "scripts" / "detail_conda_forge_atlas.py"
 )
 if __name__ == "__main__":
     sys.exit(subprocess.run([sys.executable, str(_SKILL_SCRIPT)] + sys.argv[1:]).returncode)

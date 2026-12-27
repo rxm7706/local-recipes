@@ -65,7 +65,7 @@ def _stub_eol(lf, **kw):
 
 @pytest.fixture
 def db(tmp_path, atlas_mod):
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # packages: (conda, pypi, version, upload_age_days, downloads_90d, license,
     #            archived, feedstock_bad, gh_status)
