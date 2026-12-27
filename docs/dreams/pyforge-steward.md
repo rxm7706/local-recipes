@@ -13552,3 +13552,96 @@ So:
 Out of scope: changing how marshal reads a surface.
 
 Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
+
+## 2026-12-26 — One checkout works the same on Windows, macOS and Linux
+
+The operator codes on an Ubuntu box, a Windows 11 box and a Mac. A folder pair that differs only in case, a line
+ending that changes on one system, or a path that is too long gives each of them a different checkout of the same
+commit. Steward Story 126.1 removed one such pair on 2026-11-18, `CTranslate2`, and added no guard; three more pairs
+stand in the tree today.
+
+**The operator's words (2026-12-26).**
+
+1. "i dont want name clashes / git issues because of casing utf etc across machines and operating systems".
+2. "this repository should always be at ~/UserLocal/Projects/Github/rxm7706/local-recipes for all machines".
+3. "A fix on a done epic gets a new epic." So this work is Epic 211 and not a Story of Epic 126, which is done.
+
+**Measured on `f94042dc1`, 2026-12-26** (32,018 tracked files; every name is ASCII and in the NFC form, no name is
+reserved or forbidden on Windows, and no link has an absolute target).
+
+- **Three folder pairs clash:** `recipes/Pillow`, `recipes/Pydantic-SQLAlchemy`, and the second one's twin in warden's
+  test corpus. `recipes/pillow/recipe.yaml` names six things its folder lacks.
+- **17,419 text files have no fixed line ending.** With `* text=auto eol=lf` each has one, and a rehearsal
+  changed no stored file.
+- **The longest path is 242 characters.** It was 219 until pull request 58, merged the same day, gave the
+  Pipeline Workbench epics their full names; 43 paths now pass 219. At the operator's standard location on
+  Windows, 1,375 paths pass 259 characters. Git needs `core.longpaths` for them, and every other program needs the Windows
+  setting `LongPathsEnabled`.
+- **252 links are tracked.** Git on Windows writes a link as a text file unless Developer Mode or an elevated shell lets it create one.
+- **Three steward modules and one script cannot be imported on Windows** (`workspace`, `keys`, `estate_verify`,
+  `scripts/spec_surface_check.py`): they import `fcntl` at the top. `steward init` starts with the POSIX modules blocked.
+- **A liveness check sends a signal on Windows.** `pyforge.core.process` asks whether a process is alive with
+  `os.kill(pid, 0)`; there, signal 0 is a real event and not a question.
+- **The session guard is off where `python3` is missing.** Claude Code lets a tool call go ahead when a hook's command
+  cannot start, unless the hook says `onFailure: block` (its hooks page, read 2026-12-26).
+
+So:
+
+- **The tree is the same on each system.** The three clashes go, each text file has one line ending, and a check
+  that runs in `detectors-ci` and as a pre-commit hook refuses the next one on the machine that makes it.
+- **A machine is ready before the clone.** The onboarding page sets Windows up first, and `steward init` says which
+  setting is missing. The git hooks live in the clone, so they are installed after it.
+- **The standard path is a value in a tracked file.** A checkout anywhere else is told so and is not refused.
+- **Station code runs on Windows, or says that it does not** and where to run it instead.
+- **GitHub's free macOS and Windows runners prove it:** a clean checkout has an empty `git status`, its links resolve, the
+  check passes and `steward init` reports what is true.
+
+Out of scope, by the operator's words: renaming planning tickets, syncing Claude memory between machines, and any
+feedstock or staged-recipes pull request. Out of scope by the lead session's reading, which awaits the operator's word:
+running the full preflight on Windows.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-217, Epic 211).
+
+## 2026-12-27 — A new machine starts from pixi alone, shell automation is bash, and the machine setup is a product
+
+**The operator's words (2026-12-27).** While the plan of the entry above was being written: "this dream now covers
+Cross-Platform setup - not just folders, EOL, git settings -". On what to install: "we should make a list of the
+installers needed - where to get them and how to install", and "we are looking to make sure we have everything needed
+for local-recipes". On the shell: "we will have bash on ubuntu, - and pixi can help us install and setup equivalent
+versions on mac and windows -- so that we can settle on bash scripts for all automation". On the first step: "I think
+all we need is pixi to be installed on a machine - and then we can install gh, git, and  bash - once we have that
+configured - rest is all automatable.. is that correct..". On the machine setup as a whole: "this needs to be designed
+as a Pyforge-Shared-Resuable-Product -- wouldnt that be the best way to implement, share and use this".
+
+After the plan was shown, on versions: "linux could have its own different version of bash & python - to be use we
+want to have pix install bash,git, gh & python from conda-forge to be able to make sure we have version consistency",
+and "linux windows and mac ship with their own bash, git, python - and that itself can cause issues". On shells: "for
+bash we want to make sure we configure bashrc and bashprofile so that both human and machine login have the same
+availability", and "we will have some system specific code - for e.g. mac has a default of zsrh instead of bash as
+default and windows has powershell -". Then, on the defaults: "we need to know how to change macos default to bash and
+how to setup / use a bash cmd for windows instead of poweshell -".
+
+So:
+
+- **pixi is the one program installed by hand.** Checked the same day in the packages' own file lists: `git`, `gh` and `bash` come
+  from conda-forge on the three systems, and its `git` for Windows holds a whole Git Bash (bash, sed, grep, awk, find). Three
+  things stay outside pixi: Windows' two administrator switches (Developer Mode and long paths), the desktop programs, which a
+  script installs with `winget`, `brew` or `apt`, and the sign-ins.
+- **The repository is public, so a new machine clones it before it signs in anywhere.**
+- **One list names the programs** a machine needs for this repository, with the place each comes from and how it is installed on
+  each system.
+- **Shell automation is bash on each system,** run by the bash that the pixi environment holds, on Linux too. The lead reads
+  "all automation" as all shell automation: the checks written in Python stay Python.
+- **bash, git, gh and Python come from conda-forge at one tracked version,** and never from the system. Measured the same day on
+  the operator's Linux machine: Ubuntu's git was 2.53.0 and the lock's 2.56.1, Python 3.14.4 and 3.14.10, and Ubuntu's core tools were
+  not GNU's. The system's own copies stay in place, because Ubuntu and macOS need them to run.
+- **bash is the default shell on each system, and finds the same tools for a person and for a program.** On that machine only an
+  interactive terminal found pixi's programs. macOS changes its login shell to bash; Windows has no login shell, so its terminal
+  starts pixi's bash. Each system starts a shell in its own way, so the lines differ.
+- **The machine setup is a product with a Dream of its own**, `docs/dreams/pyforge-machine-setup.md`: the private files, the encrypted
+  archive, the one command, the check for what changed, and the skill. The rest of the operator's words of this day are there.
+  What this repository itself needs stays here and does not wait for the product; that split is the lead's reading.
+
+Out of scope: syncing Claude memory (the entry above), and everything the product's Dream holds.
+
+Owner `spec-pyforge-steward` (STEWRD-CAP-217, Epic 211; a Spec unit `pyforge-machine-setup` joins the station).

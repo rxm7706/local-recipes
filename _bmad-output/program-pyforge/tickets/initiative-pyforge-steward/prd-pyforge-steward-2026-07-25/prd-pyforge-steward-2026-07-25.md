@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
+updated: "2026-12-27"   # AMENDED 2026-12-27 (STEWRD-CAP-217, FR-91 to FR-98, Epic 211; the Spec unit pyforge-machine-setup joins; see § Currency reconciliation — 2026-12-27 (one checkout on three systems)). Prior "2026-12-26"   # AMENDED 2026-12-26 (one Constraints line's status on the shared page; no FR; see § Currency reconciliation — 2026-12-26 (the shared page's dispatch rules)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one Constraints line on the shared page; no FR; see § Currency reconciliation — 2026-12-25 (the shared page's raised bar)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs moves to scribe; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs unit moves to scribe)). Prior "2026-12-25"   # AMENDED 2026-12-25 (one pattern for products; five Constraints lines; no FR; see § Currency reconciliation — 2026-12-25 (the pattern for products)). Prior "2026-12-25"   # AMENDED 2026-12-25 (the Spec unit pyforge-knowledge-packs joins; no FR; see § Currency reconciliation — 2026-12-25 (the pyforge-knowledge-packs Spec unit)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-216 minted; FR-90 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior "2026-12-25"   # AMENDED 2026-12-25 (STEWRD-CAP-16 is retired by the operator's word: the customization line of § 4a follows it; no FR registered, renumbered or removed, no AD moves; the section of this date)
 # 2026-12-22  # AMENDED 2026-12-22 (BMAD v7.3.0: STEWRD-CAP-209 and STEWRD-CAP-210, FR-77 and FR-78, Epic 170; the section of this date)
 # 2026-12-06  # AMENDED 2026-12-06 (spec-pyforge-steward gained nine capabilities that day for steward's part of the move to BMAD v7, from the station Dream's entry of that day, "Steward's part of the move to BMAD v7 is decomposed", and the operator's rulings (a) to (k)): FR-65 to FR-73 registered, one per capability; no FR renumbered or removed, no AD moves. See § Currency reconciliation — 2026-12-06 (the move to BMAD v7). Prior "2026-12-04"
 # 2026-12-04  # AMENDED 2026-12-04 (spec -> PRD for CAP-5 as the operator's ruling of that day amends it, "increase limit to 3 gb"; steward Story 163.1): FR-34 cites CAP-5's bound by reference, so no FR moves. See § Currency reconciliation — 2026-12-04 (CAP-5's bound is 3 GiB). Prior "2026-12-03"
@@ -4157,3 +4157,45 @@ The estate's list of its own skills names the knowledge packs, so `skill-lock-ch
 **FR space:** unchanged. FR-91 is the next free id.
 
 **Content changed:** this section and `updated:`.
+
+## Currency reconciliation — 2026-12-27 (one checkout on three systems)
+
+*Chain-currency cascade (spec -> PRD).* 2026-12-27: the initiative memlog minted STEWRD-CAP-217 from the station Dream's entry of 2026-12-26, "One checkout works the same on Windows, macOS and Linux", with STEWRD-REQ-90 to STEWRD-REQ-93, and STEWRD-REQ-94 to STEWRD-REQ-97 from its entry of 2026-12-27, "A new machine starts from pixi alone, shell automation is bash, and the machine setup is a product". Epic 211 carries them.
+
+#### FR-91: A check refuses what Windows, macOS or Linux cannot hold ← STEWRD-CAP-217
+
+An operator who commits on one machine cannot give another machine a different tree. **Consequences (testable):** `checkout-portability-check` exits 1 and names the path for two names equal after NFC and case folding, a name that is not UTF-8 or not NFC, a name Windows reserves or forbids, a link with an absolute target, a text file stored as CRLF or without a line-ending rule, and a path over the limit; it runs in `detectors-ci` and as a pre-commit hook.
+
+#### FR-92: `steward init` reports the settings a checkout needs on each system ← STEWRD-CAP-217
+
+An operator who prepares a machine learns which setting is missing. **Consequences (testable):** on Windows, a row each for git's `core.longpaths`, Windows' `LongPathsEnabled`, Developer Mode and git's `core.symlinks`; on every system, a row that each tracked link is a real link; an advisory row on the standard path, which the data file holds. The onboarding page names the Windows settings and the git identity before the clone step, and the hooks after it.
+
+#### FR-93: What cannot run on Windows says so ← STEWRD-CAP-217
+
+An operator who starts a verb or task on Windows gets the result or a message, never a traceback for a missing POSIX module. **Consequences (testable):** steward's locks and the liveness check work on Windows; a verb that starts there and cannot do its work exits non-zero, names Windows and says where to run it; a task whose environment has no Windows build is refused by pixi, and its line in `docs/how-to/pixi-tasks.md` names the systems it runs on.
+
+#### FR-94: CI proves a clean checkout on macOS and Windows ← STEWRD-CAP-217
+
+**Consequences (testable):** on `macos-latest` and `windows-latest`, standard runners that are free for a public repository, a clean checkout has an empty `git status`, each tracked link resolves, the check exits 0 and `steward init` reports the statuses the workflow expects.
+
+#### FR-95: shell automation is bash on each system ← STEWRD-CAP-217
+
+A script behaves the same wherever a pixi task starts it. **Consequences (testable):** each pixi environment holds bash 5.3 and the GNU tools the scripts use on Linux, macOS and Windows, and a task or station code that starts bash finds that one, never the system's; no batch or PowerShell twin of a script is added, except where pixi itself needs one to activate an environment.
+
+#### FR-96: one list names the programs a machine needs ← STEWRD-CAP-217
+
+**Consequences (testable):** a tracked list names each program with its vendor's page and its install command for Ubuntu, macOS and Windows; it says which profile of `steward init` needs each; each program that `steward init` looks for is on it, and no readiness row repeats an install command; pixi is the one program with no command that starts from pixi.
+
+#### FR-97: one version of bash, git, gh and Python on each machine ← STEWRD-CAP-217
+
+Ubuntu, macOS and Windows each ship their own copies, in their own versions. **Consequences (testable):** the tracked list holds one version of each of the four, equal to the lock's; no two environments hold different ones; `steward init` reports the copy found first, its version, and whether it is pixi's.
+
+#### FR-98: bash is the default shell and finds the same tools for a person and a program ← STEWRD-CAP-217
+
+**Consequences (testable):** `steward init` reports whether bash is the default (the login shell on Ubuntu and macOS, Windows Terminal's default profile on Windows); it starts each kind of shell that its data file lists, with the environment the system gives, and reports one that finds another copy first; inside `pixi run` the environment's programs stay first; the onboarding page says how bash becomes the default on each system and how to go back; the workflow proves each start of bash on the three runners. PowerShell and `cmd` are reported and not guaranteed, because Windows puts the machine's path before the user's.
+
+**The machine setup is a product.** A Spec unit `pyforge-machine-setup` joins this initiative, from the Dream `docs/dreams/pyforge-machine-setup.md` seeded on this date, with one constraint line and no capability line; its own PRD will hold its requirements.
+
+**FR space:** FR-91 to FR-98 registered. FR-99 is the next free id.
+
+**Content changed:** FR-91 to FR-98 added; this section; `updated:`.

@@ -1,0 +1,107 @@
+[[entry]]
+id = 1
+type = "story"
+title = "a clean checkout is clean on Windows, macOS and Linux"
+description = "Three pairs of folders differ only in the case of their names, and most text files have no line-ending rule. On macOS and Windows a fresh checkout then shows changes that nobody made. This Story removes the pairs, gives every text file one rule, and proves it on GitHub's free runners."
+verify = "`checkout-portability` is red on macOS and Windows before the removals and green on all three systems after them"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-90", "STEWRD-REQ-93"]
+after = []
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "a guard refuses what one of the three systems cannot hold"
+description = "A check reads git's index and refuses each name, line ending, link or path that Windows, macOS or Linux cannot hold. It runs in `detectors-ci`, before each commit, and in the workflow of Story 211.1. A Linux machine then cannot commit a problem that only shows on another system."
+verify = "each rule's test is red without its rule; the check names all three pairs on `f94042dc1` and exits 0 on the finished tree"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-90"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "the pillow recipe holds every file it names"
+description = "`recipes/pillow/recipe.yaml` (13.0.0) names files its folder lacks. They come from the current conda-forge feedstock and not from the removed 12.3.0 folder. The work uses the `conda-forge-expert` skill."
+verify = "no path that `recipes/pillow/recipe.yaml` names is missing; the recipe validates"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-90"]
+after = [1]
+hitl = false
+risk = "low"
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "shell automation runs on one bash on each system"
+description = "Ten pixi tasks and one activation script need bash or another POSIX tool. Each system ships its own tools in its own versions: macOS has bash 3.2, Windows has bash only inside its Linux subsystem, and Ubuntu 26.04 has core tools that are not GNU's. conda-forge has bash 5.3 for Linux and macOS, and its `git` for Windows holds bash 5.3 with sed, grep, awk and find. This Story makes the pixi environment's bash and tools the ones that run, on all three."
+verify = "on the three runners, `pixi run` starts bash 5.3 from the environment's own folder"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-94", "STEWRD-REQ-92"]
+after = [1]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "station code runs on Windows or says where it runs"
+description = "Three steward modules and one script import a POSIX-only module when they load, so each fails on Windows with a bare import error. Some process calls act differently there: the shared `is_alive` would send a real event. Each case is fixed, or stops with a message that names Windows and says where to run it."
+verify = "the station command line loads on `windows-latest`, and the full preflight there names Windows and stops"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-92"]
+after = [2]
+hitl = false
+risk = "high"
+refine = true
+
+[[entry]]
+id = 6
+type = "story"
+title = "scripts and live files assume no one machine"
+description = "One script keeps its cache in a literal temporary folder, four scripts lack the executable bit, and a few live files hold one machine's home folder. Each is made neutral. Two literal temporary paths are deliberate and stay."
+verify = "the scan is red before the edits and green after them"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-92"]
+after = [4, 5]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 7
+type = "story"
+title = "a push and a session from Windows say what ran"
+description = "The full preflight does not run on Windows, so the pre-push hook would refuse every push from there. The hooks of the coding agents call a bare `python3`, which Windows may lack, and a hook that cannot start lets the command through. This Story settles both. The hook files are the operator's to change, so that part is a prepared patch."
+verify = "on a clashing tree the hook refuses a push from Windows, and on a clean tree it says that the full preflight did not run"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-92"]
+after = [2, 5]
+hitl = true
+risk = "high"
+refine = true
+
+[[entry]]
+id = 8
+type = "story"
+title = "a new machine is ready from pixi alone"
+description = "A person installs pixi by hand; `bash`, `git`, `gh` and Python then come from pixi, and the clone needs no sign-in. Windows needs two switches first, or links become text files. `steward init` gains a row for each setting. A tracked list names every other program with its source and its install command for each system."
+verify = "`steward init --json` on `windows-latest` reports a missing setting before it is made and ok after it"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-91", "STEWRD-REQ-93", "STEWRD-REQ-95"]
+after = [1]
+hitl = false
+risk = "medium"
+refine = true
+
+[[entry]]
+id = 9
+type = "story"
+title = "every shell finds the same tools on each system"
+description = "Ubuntu, macOS and Windows each ship their own bash, git or Python, in their own versions, and a program's shell often reads other start-up files than a person's. On the operator's Linux machine, on 2026-12-27, only an interactive terminal found pixi's programs. This Story tracks one version of each tool, makes bash the default shell on each system, and makes `steward init` report what each kind of shell finds."
+verify = "on each runner, each start of bash that the data file lists finds bash, git, gh and Python in pixi's folder, at the tracked version"
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-96", "STEWRD-REQ-97", "STEWRD-REQ-93"]
+after = [4, 8]
+hitl = false
+risk = "medium"
+refine = true

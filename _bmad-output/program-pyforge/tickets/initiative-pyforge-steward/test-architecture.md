@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 4b4b9443725c637f
-story_count: 1051
+source_fingerprint: 1029a580ffaac73b
+story_count: 1060
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1051
-- **Epics parsed:** 210
+- **Stories parsed:** 1060
+- **Epics parsed:** 211
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4b4b9443725c637f`
+- **Source fingerprint:** `1029a580ffaac73b`
 
 ## Risk Assessment
 
@@ -233,6 +233,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 208: Add a part that someone else wrote (pyforge-pipeline-workbench E32; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-37)
 - Epic 209: Start a project from a template (pyforge-pipeline-workbench E12; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38)
 - Epic 210: Keep projects current with their template (pyforge-pipeline-workbench E14; PPLWKB-CAP-10, PPLWKB-CAP-38)
+- Epic 211: One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217)
 
 ### Low-risk epics
 
@@ -1526,6 +1527,15 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 210.2 | A template change reaches each project as a pull request that keeps its own e... | none observed |
 | 210.3 | Where a template change meets a project's own edit, the pull request shows both | none observed |
 | 210.4 | A template fix reaches ten projects as ten pull requests that keep their edits | none observed |
+| 211.1 | a clean checkout is clean on Windows, macOS and Linux | none observed |
+| 211.2 | a guard refuses what one of the three systems cannot hold | none observed |
+| 211.3 | the pillow recipe holds every file it names | none observed |
+| 211.4 | shell automation runs on one bash on each system | none observed |
+| 211.5 | station code runs on Windows or says where it runs | none observed |
+| 211.6 | scripts and live files assume no one machine | none observed |
+| 211.7 | a push and a session from Windows say what ran | none observed |
+| 211.8 | a new machine is ready from pixi alone | none observed |
+| 211.9 | every shell finds the same tools on each system | none observed |
 
 ## Quality Gates
 

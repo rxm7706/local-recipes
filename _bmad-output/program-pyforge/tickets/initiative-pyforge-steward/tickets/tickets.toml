@@ -1546,3 +1546,11 @@ title = "Keep projects current with their template (pyforge-pipeline-workbench E
 description = "When a template changes, each project made from it gets a pull request with the difference, which keeps the project's own edits."
 covers = ["PPLWKB-CAP-10", "PPLWKB-CAP-38"]
 after = [{ epic = 209, needs = "210.1 waits on 209.3; 210.2 waits on 209.4" }]
+
+[[epic]]
+id = 211
+slug = "epic-one-checkout-works-on-windows-macos-and-linux"
+title = "One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217)"
+description = "The same commit gives the same files on each system, a guard refuses the next clash, and a new machine is told what it lacks."
+covers = ["STEWRD-CAP-217", "STEWRD-REQ-90", "STEWRD-REQ-91", "STEWRD-REQ-92", "STEWRD-REQ-93", "STEWRD-REQ-94", "STEWRD-REQ-95", "STEWRD-REQ-96", "STEWRD-REQ-97"]
+after = []

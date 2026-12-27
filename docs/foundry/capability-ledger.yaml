@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-12-26"
-source_sha: "f0f9ed5f3c47a73a4f0734a21a47767d26fecf96"
+updated: "2026-12-27"
+source_sha: "f94042dc18f23ce79ffd5ca47fabd649b2882fdc"
 extract: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -7202,6 +7202,13 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: B-only
     note: never built; steward Stories 181.1 and 181.2 (minted 2026-12-25 on the operator's word 'Approve, detail now', not done yet) carry it (rule 7)
+  - id: STEWRD-CAP-217
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: Steward shall keep one checkout of this repository working the same on Windows, macOS and Linux, and refuse what one of them cannot hold
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: B-only
+    note: never built; steward Stories 211.1 to 211.9 (minted 2026-12-27, not done yet) carry it (rule 7)
   - id: UNIFY-CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

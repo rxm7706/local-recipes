@@ -483,7 +483,7 @@
    "docs/explanation/pyforge-ecosystem-architecture.md": "8efecaaa979b3396f065a729a1a3be32d03fd469",
    "docs/explanation/pyforge-estate-overview.md": "25fde631e1018597b7a0e18dc4c505f40154b600",
    "docs/explanation/the-detector-framework.md": "ab71cf5ddafaedd801e68c9ce2df671d139114bc",
-   "docs/explanation/the-tier-model-and-data-flow.md": "77b9f05801756e908eca6d45319b7900ac4a5a19",
+   "docs/explanation/the-tier-model-and-data-flow.md": "92d2701e184ce25619d37ac117ca69cd33536921",
    "docs/how-to/README.md": "25625bccaf33432faa86a143bceb371bec58dedf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "ada09ed30e500ba12e3984a02a3e1446cc799117",
@@ -511,8 +511,8 @@
    "docs/how-to/one-chain-station-ops.md": "bb67d24a488cd8bbc4f1883fb9efeee37e155f68",
    "docs/how-to/pause-ci.md": "1e52c266e57e12f0cec2889b98037572317f3dbe",
    "docs/how-to/pixi-tasks.md": "925bcf929a575f29fbdd45f89855c1d9f25628d4",
-   "docs/how-to/plan-and-build-a-pyforge-product.md": "5c937be14cb7d04a10ced660532ac52fbc2c5621",
-   "docs/how-to/presentation-deck.md": "25389aafc0b7dcf584e7b577a8c0c5d8bce5c428",
+   "docs/how-to/plan-and-build-a-pyforge-product.md": "11381e663de0319241a5652419749a653827332b",
+   "docs/how-to/presentation-deck.md": "e47ab10f8480a991fd0f573e3868deb7ea5c57b4",
    "docs/how-to/purge-preserved-refs.md": "660defef4b1fed00863a0f8a5c1db36699692aad",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "866fadf84e4029d50c7f60dca573024fdebb81f5",
    "docs/how-to/read-steward-registers.md": "c040d85a8dd662d7ae32c914dc5e7d3fcf2fbdc9",
@@ -535,7 +535,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "a19159a7a9a6a0d504a74db2806a7d86d5ea652a",
    "docs/how-to/upgrade-bmad-core.md": "971dc270de74a5359e3a61690dba9e89c6ef4dee",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "7f6c7bdc1d73a2e9db2e2291cf0c38b0366ca817",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "5d7f1fbad887886f36bcff846d56182a2a1d6b0f",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "b068f3aec309a6a37a881998ae743f79db203b62",
    "docs/how-to/work-from-a-fresh-clone.md": "388bd01d0f205ab86be70e7e81ecbe78bc03f27f",
@@ -856,7 +856,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "11c43d93a86db683af9bbe3ff1d2b4227ce9e372"
+  "memlog": "f8d9bd16b3690e95751eeb6a614e0a3c431c7213"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -877,10 +877,10 @@
  },
  "guild/pyforge-charter": {
   "files": {
-   "docs/dreams/README.md": "744aceb58ccfbaaca95df9c70ec8566f3900cbad",
+   "docs/dreams/README.md": "2aa9592209ed3bcc3556d51067189c15c6f72048",
    "docs/dreams/pyforge-charter.md": "f3ec90e9b5c98682669a43123f8f96b9dd1ffd72"
   },
-  "memlog": "664f0660968fce95672c2bd4220ad133cb3340b3"
+  "memlog": "69e3e4ede2f953cc2b1ed4c280de1e783096246f"
  },
  "herald/pyforge-herald": {
   "files": {
@@ -6316,6 +6316,10 @@
  "steward/foundry-regenerate-not-fold": {
   "files": {},
   "memlog": "e0f5e9bb11074f94f0928701b810c80ccffc1c6d"
+ },
+ "steward/pyforge-machine-setup": {
+  "files": {},
+  "memlog": "29bf9c151a5e10950e357814ac4fdbe560355f40"
  },
  "steward/pyforge-pipeline-workbench": {
   "files": {},
