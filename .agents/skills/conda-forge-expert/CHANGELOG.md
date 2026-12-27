@@ -1,5 +1,7 @@
 # Version History
 
+Recorded 2026-12-27. Two living cites no longer name a retired BMAD 6 skill. The flyte-2 closure note in `SKILL.md` says the recipes came from a build run, and `reference/atlas-phase-engineering.md` names the build skill's step-04 review. No skill guidance changed. No version number moved.
+
 Recorded 2026-12-27. The estate lock moved rattler-build from 0.81.0 to 0.82.0. The dated snapshot already held the 0.82.0 facts; its `verified-against:` record now names 0.82.0, with a dated addendum. No skill guidance changed; existing guidance held for this pin move. No version number moved.
 
 Recorded 2026-12-26. The atlas store has its ruled name, `conda_forge_atlas` (`docs/governance/canonical-names.toml`). **Names:** the database is `.claude/data/conda-forge-expert/conda_forge_atlas.db` with `conda_forge_atlas_meta.json`; the build script, the detail script, their CLI wrappers, tests, guides and references take the same name, and so do the pixi tasks (`build-conda-forge-atlas`, `detail-conda-forge-atlas`, `stats-conda-forge-atlas`, `query-conda-forge-atlas`) and the MCP server. **What changes for a reader of the data:** a database left under the earlier file name is not opened; rename it to keep its rows. The run summary's step labels and the vulnerability-database detail verb follow (`conda-forge-atlas-F`, `detail-conda-forge-atlas-vdb`). No phase, table or column changes meaning.
