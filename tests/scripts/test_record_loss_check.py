@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import os
 import subprocess
 import sys
 import tomllib
@@ -292,3 +293,91 @@ def test_a_link_that_follows_a_renamed_dream_is_no_change(repo: Path, extra: tup
     (repo / "docs/dreams/points.md").write_text("## See [[new-name]]\n", encoding="utf-8")
     code, out = run(repo, *extra)
     assert code == 0, out
+
+
+# --- what the second review found ----------------------------------------------------------------------------------------
+
+RETROS = "_bmad-output/program-pyforge/tickets/initiative-x/retros"
+RETRO = "# Retro\n\nwhat went well\nwhat went badly\nwhat changes\nwho does it\nby when\n"
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_record_that_keeps_the_old_link_to_a_renamed_dream_is_clean(repo: Path, extra: tuple[str, ...]) -> None:
+    memlog = MEMLOG.replace(".memlog.md", "sub/.memlog.md")
+    commit_base(repo, {"docs/dreams/old-name.md": "# Old\n\nbody\n", memlog: "- (event) see [[old-name]]\n"})
+    git(repo, "mv", "docs/dreams/old-name.md", "docs/dreams/new-name.md")
+    (repo / memlog).write_text("- (event) see [[old-name]]\n- (event) renamed\n", encoding="utf-8")
+    code, out = run(repo, *extra)
+    assert code == 0, out
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_record_swapped_for_one_like_it_is_named(repo: Path, extra: tuple[str, ...]) -> None:
+    commit_base(repo, {f"{RETROS}/retro-a.md": RETRO})
+    git(repo, "rm", "-q", f"{RETROS}/retro-a.md")
+    (repo / RETROS).mkdir(parents=True, exist_ok=True)
+    (repo / RETROS / "retro-b.md").write_text(RETRO.replace("by when", "by friday"), encoding="utf-8")
+    git(repo, "add", "-A")
+    code, out = run(repo, *extra)
+    assert code == 1 and "retro-a.md" in out and "by when" in out, out
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_moved_record_may_gain_entries_and_a_new_stamp(repo: Path, extra: tuple[str, ...]) -> None:
+    memlog = "_bmad-output/p/a/.memlog.md"
+    text = "---\ntopic: t\nupdated: 2026-01-01T00:00\n---\n\n- (event) one\n- (event) two\n- (event) three\n"
+    commit_base(repo, {memlog: text})
+    git(repo, "mv", "_bmad-output/p/a", "_bmad-output/p/b")
+    (repo / "_bmad-output/p/b/.memlog.md").write_text(
+        text.replace("2026-01-01", "2026-02-02") + "- (event) four\n", encoding="utf-8"
+    )
+    code, out = run(repo, *extra)
+    assert code == 0, out
+
+
+def test_strict_takes_no_new_stamp_for_a_change(repo: Path) -> None:
+    memlog = "_bmad-output/p/a/.memlog.md"
+    text = "---\nupdated: 2026-01-01T00:00\n---\n\n- (event) one\n"
+    commit_base(repo, {memlog: text})
+    (repo / memlog).write_text(text.replace("2026-01-01", "2026-02-02") + "- (event) two\n", encoding="utf-8")
+    code, out = run(repo, "--strict")
+    assert code == 0, out
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root reads a file whatever its mode")
+@pytest.mark.parametrize("locked", [f"{RETROS}/retro-a.md", RETROS])
+def test_a_record_it_cannot_read_exits_2(repo: Path, locked: str) -> None:
+    commit_base(repo, {f"{RETROS}/retro-a.md": RETRO})
+    (repo / RETROS / "retro-a.md").write_text(RETRO + "more\n", encoding="utf-8")
+    mode = (repo / locked).stat().st_mode
+    (repo / locked).chmod(0)
+    try:
+        code, out = run(repo)
+    finally:
+        (repo / locked).chmod(mode)
+    assert code == 2, out
+
+
+def test_a_link_record_is_read_as_the_link_it_is(repo: Path) -> None:
+    link = f"{RETROS}/retro-link.md"
+    (repo / RETROS).mkdir(parents=True, exist_ok=True)
+    (repo / link).symlink_to("one.txt")
+    commit_base(repo, {f"{RETROS}/two.txt": "one.txt\n"})
+    (repo / link).unlink()
+    (repo / link).symlink_to("two.txt")
+    code, out = run(repo, "--strict")
+    assert code == 1 and "retro-link.md" in out, out
+
+
+@pytest.mark.parametrize(("plan", "result", "expected"), [("done", "built", 1), ("in-progress", "done", 0)])
+def test_the_plan_tells_whether_a_result_is_a_record(repo: Path, plan: str, result: str, expected: int) -> None:
+    commit_base(
+        repo,
+        {
+            "docs/s/story-t-plan.md": f"---\nstatus: {plan}\n---\n",
+            "docs/s/story-t-result.md": f"---\nstatus: {result}\n---\n",
+        },
+    )
+    (repo / "docs/s/story-t-result.md").unlink()
+    code, out = run(repo)
+    assert code == expected, out

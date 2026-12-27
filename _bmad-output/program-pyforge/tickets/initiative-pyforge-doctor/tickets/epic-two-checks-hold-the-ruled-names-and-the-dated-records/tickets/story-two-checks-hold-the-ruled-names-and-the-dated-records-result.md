@@ -13,24 +13,34 @@ DOCTOR-CAP-117 and DOCTOR-CAP-118. The two checks were built on branch `canonica
 
 ## Verification & AC Proof
 
+`N` is `scripts/canonical_names_check.py`, `R` is `scripts/record_loss_check.py`.
+
 | ID | Implementation (file:line) | Executed Test / Command | Observed Result |
 | --- | --- | --- | --- |
-| DOCTOR-CAP-117: a ruled-out name is named | `scripts/canonical_names_check.py:267` the scan, `:285` the entry point | `T/test_canonical_names_check.py`; `python scripts/canonical_names_check.py` | 2026-12-26: passed; `canonical-names-check: ok` on this tree |
-| DOCTOR-CAP-117: what it cannot judge exits 2 | `scripts/canonical_names_check.py:57`, `:141`, `:204`, `:310` | `T/test_canonical_names_check.py:415`, `:426`, `:440`, `:463`, `:471` | passed |
-| DOCTOR-CAP-118: a record that leaves is named | `scripts/record_loss_check.py:119`, `:151` | `T/test_record_loss_check.py:76`, `:85`, `:169`, `:178`, `:184`, `:192`, `:281` | passed |
-| DOCTOR-CAP-118: `--strict` names each reworded line | `scripts/record_loss_check.py:93` | `T/test_record_loss_check.py:92`, `:199`, `:226`; `python scripts/record_loss_check.py --strict` | passed; `record-loss-check: ok` on this tree |
-| DOCTOR-CAP-118: the same record list as the name check | `scripts/record_loss_check.py:26`, `:83` | `T/test_record_loss_check.py:144`, `:241`, `:248` | passed |
-| DOCTOR-CAP-118: a base that is no commit exits 2 | `scripts/record_loss_check.py:55`, `:209` | `T/test_record_loss_check.py:105`, `:211` | passed |
+| DOCTOR-CAP-117: a ruled-out name is named | `N:273` the scan, `:291` the entry point | `T/test_canonical_names_check.py:507`; `python scripts/canonical_names_check.py` | 2026-12-26: passed; `canonical-names-check: ok` on this tree |
+| DOCTOR-CAP-117: what it cannot judge exits 2 | `N:57`, `:127`, `:148`, `:210`, `:316` | `T/test_canonical_names_check.py:415`, `:426`, `:440`, `:463`, `:471`, `:500` | passed |
+| DOCTOR-CAP-118: a record that leaves is named | `R:122`, `:172` | `T/test_record_loss_check.py:77`, `:86`, `:170`, `:179`, `:185`, `:193`, `:282`, `:315`, `:361` | passed |
+| DOCTOR-CAP-118: `--strict` names each reworded line | `R:96` | `T/test_record_loss_check.py:93`, `:200`, `:227`; `python scripts/record_loss_check.py --strict` | passed; `record-loss-check: ok` on this tree |
+| DOCTOR-CAP-118: what stays clean | `R:154` | `T/test_record_loss_check.py:63`, `:290`, `:305`, `:326`, `:338` | passed |
+| DOCTOR-CAP-118: the same record list as the name check | `R:27`, `:86` | `T/test_record_loss_check.py:145`, `:116`, `:242`, `:249`, `:373` | passed |
+| DOCTOR-CAP-118: what it cannot judge exits 2 | `R:58`, `:161`, `:231` | `T/test_record_loss_check.py:106`, `:212`, `:349` | passed |
 
-Both test files together: 74 passed.
+Both test files together: 89 passed.
 
 What is not shown: the gate runs `record-loss-check` without `--strict`. A reworded record line passes it, and so does
-a removed line of a record that is no memlog, deferral ledger or Dream and is not emptied.
+a removed line of a record that did not move, is no memlog and is not emptied: a body line of a deferral row or a Dream
+section among them.
 
 ## Review
 
-First review, 2026-12-26, by a session that did not build the checks: **FAIL**, four clauses not met. It found that
-an unreadable tracked file passed the name check or crashed it; that the record check passed a record replaced by a
-link or moved out of the records, a removed `###` Dream section, and a path or an option given as the base; that
-`--strict` named one line and not each; and that some behaviour had no test. Each was reproduced by a test that failed
-(21 cases) and then fixed. A second review by another session is owed.
+Both reviews, 2026-12-26, by one session that did not build the checks.
+
+First review: **FAIL**, four clauses not met. An unreadable tracked file passed the name check or crashed it. The record
+check passed a record replaced by a link or moved out of the records, a removed `###` Dream section, and a path or an
+option given as the base. `--strict` named one line and not each. Some behaviour had no test.
+
+Second review: **FAIL**. The first fix made the gate report a memlog entry gone after a Dream was renamed. A body line
+of a deferral row or Dream section passed while this file said it did not. A record swapped for one like it passed as a
+rename. A file name that is not UTF-8 and `exempt = [1]` crashed the name check.
+
+Each case was reproduced by a test that failed, then fixed. A third review is owed.

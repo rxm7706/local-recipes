@@ -124,6 +124,13 @@ def inactive_skill_versions(root: Path, rel: str) -> tuple[str, ...]:
     return tuple(found)
 
 
+def strings(value: object, what: str) -> tuple[str, ...]:
+    """``value`` as the list of texts the names file must give: a text would be read letter by letter."""
+    if not isinstance(value, list) or not all(isinstance(item, str) for item in value):
+        raise CannotJudge(f"{NAMES_REL}: {what} is not a list of texts")
+    return tuple(value)
+
+
 def read_rules(root: Path) -> Rules:
     """The terms and the paths set aside, as the names file of ``root`` gives them."""
     try:
@@ -160,7 +167,7 @@ def _rules(root: Path, data: dict) -> Rules:
         (str(entry["path"]), str(entry["text"]))
         for entry in data.get("check", {}).get("quote", [])
     )
-    records = tuple(str(glob) for glob in data.get("check", {}).get("records", ()))
+    records = strings(data.get("check", {}).get("records", []), "[check] records")
     terms: list[Term] = []
     for entry in data.get("term", []):
         name = entry.get("id")
@@ -173,10 +180,8 @@ def _rules(root: Path, data: dict) -> Rules:
                 f"{NAMES_REL}: term {name}: its pattern does not compile: {exc!r}"
             ) from exc
         in_records = records if entry.get("state_only") else ()
-        exempt = entry.get("exempt", [])
-        if not isinstance(exempt, list):
-            raise CannotJudge(f"{NAMES_REL}: term {name}: its exempt is not a list")
-        terms.append(Term(name, pattern, tuple(exempt), in_records))
+        exempt = strings(entry.get("exempt", []), f"term {name}: its exempt")
+        terms.append(Term(name, pattern, exempt, in_records))
     if not terms:
         raise CannotJudge(f"{NAMES_REL} names no [[term]]")
     return Rules(tuple(terms), tuple(skip), tuple(skip_globs), sections, quotes)
@@ -186,12 +191,13 @@ def tracked(root: Path) -> list[str]:
     proc = subprocess.run(
         ["git", "-C", str(root), "ls-files", "-z"],
         capture_output=True,
-        text=True,
         check=False,
     )
     if proc.returncode != 0:
-        raise CannotJudge(f"git ls-files failed in {root}: {proc.stderr.strip()}")
-    return sorted(filter(None, proc.stdout.split("\0")))
+        stderr = proc.stderr.decode("utf-8", errors="replace").strip()
+        raise CannotJudge(f"git ls-files failed in {root}: {stderr}")
+    # A file's name is bytes: ``fsdecode`` keeps one that is not UTF-8 readable, where a text read would raise.
+    return sorted(filter(None, os.fsdecode(proc.stdout).split("\0")))
 
 
 def is_skipped(rel: str, skip: frozenset[str]) -> bool:
@@ -312,7 +318,7 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     if not args.summary:
         for match in found:
-            print(match)
+            print(str(match).encode("utf-8", "backslashreplace").decode("utf-8"))
     for term in rules.terms:
         print(f"{term.id}: {sum(match.term == term.id for match in found)}")
     if not args.summary:

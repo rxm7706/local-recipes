@@ -3,8 +3,9 @@
 A memlog, a deferral ledger, a Dream, a finished Story's plan or result, a retrospective, a research, review, readiness,
 closeout or design-thinking note, team memory and a changelog tell what happened. A later reader can only trust them if nothing was removed. This check compares the working tree
 with the merge base and fails when a record file is gone, emptied, replaced by another kind of file or moved to a path
-that is no record, or when a memlog entry, a deferral row id or a Dream section is gone. ``--strict`` also fails on every
-line of a record that is changed or removed; appending is always clean.
+that is no record, or when a memlog entry, a deferral row id or a Dream section is gone. A record that moved keeps every
+line, and ``--strict`` asks that of every record: it fails on each line that is changed or removed. Appending is always
+clean, and so is a wiki link that follows a renamed Dream and the ``updated:`` stamp a memlog is given on each write.
 
 Exit codes: 0 nothing was lost; 1 something was; 2 the base cannot be resolved, so nothing was judged.
 """
@@ -32,6 +33,8 @@ RECORD_RE = re.compile(
 PLAN_RE = re.compile(r"-(plan|result)\.md$")
 FINISHED_RE = re.compile(r"(?m)^status:\s*['\"]?(done|dropped)\b")
 ROW_RE = re.compile(r"(?m)^#{2,4} (DW-[A-Za-z0-9-]+)")
+#: The one line of a record its own tool rewrites: a memlog's ``updated:`` stamp, in its frontmatter.
+STAMP_RE = re.compile(r"\A(---\n(?:(?!---\n)[^\n]*\n)*?)updated:[^\n]*\n")
 
 
 class CannotJudge(Exception):
@@ -148,6 +151,24 @@ def follow_renames(text: str, renames: dict[str, str]) -> str:
     return text
 
 
+def comparable(path: str, text: str, renames: dict[str, str]) -> str:
+    """A record's text as it is compared, the same way on both sides."""
+    if path.endswith(".memlog.md"):
+        text = STAMP_RE.sub(r"\1", text)
+    return follow_renames(text, renames)
+
+
+def is_gone(path: Path) -> bool:
+    """True when no file is at ``path``. A folder that cannot be read hides a file: that is not the same."""
+    try:
+        path.lstat()
+    except FileNotFoundError, NotADirectoryError:
+        return True
+    except OSError as exc:
+        raise CannotJudge(f"{path} cannot be read: {exc}") from exc
+    return False
+
+
 def judge(root: Path, base: str, strict: bool) -> list[str]:
     findings: list[str] = []
     changes = list(changed(root, base))
@@ -162,6 +183,7 @@ def judge(root: Path, base: str, strict: bool) -> list[str]:
         if not is_record(old, before, plan):
             continue
         if new is None:
+            is_gone(root / old)
             findings.append(f"{old}: record file deleted")
             continue
         if status == "T":
@@ -175,16 +197,16 @@ def judge(root: Path, base: str, strict: bool) -> list[str]:
             after = os.readlink(target) if target.is_symlink() else decoded(target.read_bytes())
         except OSError as exc:
             raise CannotJudge(f"{new} cannot be read: {exc}") from exc
-        linked = follow_renames(before, renamed_dreams)
+        was, now = (comparable(old, text, renamed_dreams) for text in (before, after))
         if before.strip() and not after.strip():
             findings.append(f"{old}: record file emptied")
-        elif strict:
+        elif strict or new != old:
             findings.extend(
                 f"{old}: record line changed or removed: {line.strip()[:120]}"
-                for line in missing_lines(linked, after)
+                for line in missing_lines(was, now)
             )
         else:
-            findings.extend(_kind_findings(old, linked, after))
+            findings.extend(_kind_findings(old, was, now))
     return findings
 
 

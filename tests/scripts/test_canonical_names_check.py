@@ -489,6 +489,30 @@ def test_a_quote_and_a_section_set_aside_their_own_file_alone(
     assert out[:2] == ["docs/other.md:1: telling-the-past: no longer", "docs/other.md:3: telling-the-past: no longer"]
 
 
+@pytest.mark.parametrize(
+    ("names", "why"),
+    [
+        (NAMES.replace('exempt = ["recipes/", "docs/one-page.md"]', "exempt = [1]"), "exempt"),
+        (NAMES.replace("[check]\n", '[check]\nrecords = "*"\n'), "records"),
+    ],
+    ids=["exempt-number", "records-string"],
+)
+def test_a_list_of_the_wrong_kind_is_named_and_exits_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], names: str, why: str
+) -> None:
+    code, out, err = _run(_repo(tmp_path, {}, names=names), capsys)
+    assert code == 2 and out == [] and why in err, (out, err)
+
+
+def test_a_file_whose_name_is_not_utf_8_is_judged(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    root = _repo(tmp_path, {})
+    with open(os.fsencode(root) + b"/caf\xff.md", "wb") as handle:
+        handle.write(b"old-store\n")
+    _git(root, "add", "-A")
+    code, out, _ = _run(root, capsys)
+    assert code == 1 and out[0] == "caf\\udcff.md:1: old-store: old-store", out
+
+
 # --- the committed names file ------------------------------------------------------------------------------------------
 
 
