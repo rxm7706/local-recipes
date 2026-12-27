@@ -470,7 +470,7 @@
  },
  "doctor/pyforge-doctor": {
   "files": {
-   "docs/MAP.md": "338a29177b6cd4a3133c5c6fe88d0f1d619e4dab",
+   "docs/MAP.md": "f276845f0e5daa78c63c10370e5857d5fe1bcf83",
    "docs/_STYLE_GUIDE.md": "3c9efd460abbbb5ab2666d05c9d711c2174d7cf6",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "315441e0400a626fbaeca85bedb948de91d355f8",
@@ -484,7 +484,7 @@
    "docs/explanation/pyforge-estate-overview.md": "25fde631e1018597b7a0e18dc4c505f40154b600",
    "docs/explanation/the-detector-framework.md": "ab71cf5ddafaedd801e68c9ce2df671d139114bc",
    "docs/explanation/the-tier-model-and-data-flow.md": "77b9f05801756e908eca6d45319b7900ac4a5a19",
-   "docs/how-to/README.md": "73f1684ccba4d921215fa8ee7070cffeea0069c2",
+   "docs/how-to/README.md": "25625bccaf33432faa86a143bceb371bec58dedf",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "6f0b0df5215ac052d2b5ccddb411235e9ef99464",
    "docs/how-to/ai-engine-operations.md": "ada09ed30e500ba12e3984a02a3e1446cc799117",
    "docs/how-to/air-gapped-mirror-setup.md": "a7f6773123afb83298470849acd4569448f128b2",
@@ -535,10 +535,11 @@
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "a19159a7a9a6a0d504a74db2806a7d86d5ea652a",
    "docs/how-to/upgrade-bmad-core.md": "971dc270de74a5359e3a61690dba9e89c6ef4dee",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "3e4aafb8a4d044480bdf08ff909b32bfe9501a8f",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "b068f3aec309a6a37a881998ae743f79db203b62",
    "docs/how-to/work-from-a-fresh-clone.md": "388bd01d0f205ab86be70e7e81ecbe78bc03f27f",
-   "docs/map.yaml": "f381634c7f22108dcc08f370b737aa10d0d49c84",
+   "docs/map.yaml": "b1d815ac8abab984c84a4c6325c547cb619843ac",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "ea0108f257776235305f408407a84a4d9d0d4821",
    "docs/tutorials/local-platform-development.md": "088bd1594f9c99c74a3225b30f10ec14fa299e64",
@@ -855,7 +856,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "67379194a81c023f84fe035f5f8768ff8cbe1a20"
+  "memlog": "b9b7d70828714011bfe83b78be9efea4d19cecb0"
  },
  "guild/coverage-gate-independence": {
   "files": {

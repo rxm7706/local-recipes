@@ -241,6 +241,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/troubleshoot-herald-moments.md`](how-to/troubleshoot-herald-moments.md) | herald | authored |
 | [`how-to/troubleshooting-recipe-builds.md`](how-to/troubleshooting-recipe-builds.md) | fleet | authored |
 | [`how-to/upgrade-bmad-core.md`](how-to/upgrade-bmad-core.md) | steward | authored |
+| [`how-to/use-claude-duet-with-pyforge.md`](how-to/use-claude-duet-with-pyforge.md) | scribe | authored |
 | [`how-to/use-marshal-in-an-air-gapped-site.md`](how-to/use-marshal-in-an-air-gapped-site.md) | marshal | authored |
 | [`how-to/use-steward-duties-that-need-operator-consent.md`](how-to/use-steward-duties-that-need-operator-consent.md) | steward | authored |
 | [`how-to/work-from-a-fresh-clone.md`](how-to/work-from-a-fresh-clone.md) | steward | authored |

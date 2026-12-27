@@ -30,6 +30,8 @@ git worktree add ../local-recipes-wt-canonical-names canonical-names
 3. Report what failed, what you could not check, and what is still owed. Then follow section 8.
 4. Do not merge or push anything the operator did not ask for. `main` is changed only by merging a pull request.
 
+To run this work, and the two products, with Claude Duet: `docs/how-to/use-claude-duet-with-pyforge.md`.
+
 ## 1. Intent
 
 Sweep the whole repository, starting from `main`, so that code, documentation, planning work, slide decks, GitHub
@@ -194,6 +196,8 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 
 Unchanged on purpose: every Story's `v6_key` and `ledger_key`; `docs/governance/flag-rule-baseline.json`; the
 older compiled versions of station skills; the review notes inside finished Story files, which keep `spin`.
+- Not a rename: a new how-to, `docs/how-to/use-claude-duet-with-pyforge.md` (with its rows in the docs map and the
+  how-to index), for running this work and the two products. The operator asked for it on 2026-12-26.
 
 ### Removals
 The compiled skill `cf-atlas-legacy` (ruled). Nothing else is removed.
