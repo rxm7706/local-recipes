@@ -551,6 +551,10 @@ judgement):
 ### Where an over-correction is most likely
 
 1. The operator picked "Claude Design" and "BMAD v6 move machinery" for removal on 2026-12-26. 58 does neither.
+   57 deleted `scripts/bmad_v7_convert.py`, `bmad_v7_cutover.py`, `bmad_v7_fold.py`, `bmad_v7_fold_check.py`,
+   `bmad_v7_fold_guild.py`, `bmad_v7_verify.py`, `legacy_preserve_promote.py`, `promote_sprint_status.py`,
+   `v6_planning_path_check.py` with its baseline, and six test files. Design-tool mentions stand in 76 living files
+   on `main` and 11 on 57. Check what still runs each script before removing it.
 2. "Retire by rule, re-key what lives. No bypass": 57 retired 13 capabilities and 38 done Stories; 58 retires none.
    Capabilities: CHNSTN-CAP-4, CHNSTN-CAP-11, DOCTOR-CAP-109, MARSHL-CAP-35, -40, -67, -68, -71, -75, -76, -265,
    -278, SCRIBE-CAP-37. Stories: atlas 2, doctor 3, guild 1, herald 5, marshal 15, mason 2, scribe 2, steward 5,
