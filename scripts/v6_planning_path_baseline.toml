@@ -350,6 +350,7 @@
 "scripts/bmad_setup.py" = "names the harness folders to do its work: its tuple of skill roots lists the three skill folders (`.agents/skills`, `.claude/skills`, `.devin/skills`) it looks in"
 "scripts/bmad_v7_fold.py" = "must name the v6 store or a harness folder to do its work"
 "scripts/lint_types.py" = "names the harness folders to do its work: its tuple of skill roots lists the three skill folders (`.agents/skills`, `.claude/skills`, `.devin/skills`) it looks in"
+"scripts/older_skill_name_check.py" = "names the harness skill folders to do its work: the parked loop's own files include the `bmad-loop-*` links under `.claude/skills/` and `.devin/skills/`, which the check allows"
 "scripts/skill_lock_check.py" = "names the harness folders to do its work: the lock check of Story 164.1"
 "scripts/skill_tree_move.py" = "names the harness folders to do its work: the move script of Story 164.9"
 "scripts/spec_surface_allowlist.txt" = "it allowlists Devin's skill links by their harness folder (Story 164.11); its store lines name the v7 store (Story 165.11)"

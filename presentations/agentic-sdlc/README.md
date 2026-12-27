@@ -19,7 +19,7 @@ framework → the BMAD agent team → the four phases → scale, governance & ec
 
 The deck is a worked example, not a station deck: it has no `facts.yaml`, and `herald deck currency`
 holds it to the fleet's current command, flag and task names only. It teaches the BMAD Method's
-current vocabulary: AiDD, the `bmad-build`, `bmad-build-auto`, `bmad-agent-po`, `bmad-agent-pm`,
+current vocabulary: AiDD, the `bmad-agent-dev`, `bmad-agent-po`, `bmad-agent-pm`,
 `bmad-agent-architect`, `bmad-deep-recon`, `bmad-review` and `bmad-project-context` skills (each under
 `.agents/skills/`), and the persona team of Mary, John, Sally, Winston, Amelia and Sofia.
 
