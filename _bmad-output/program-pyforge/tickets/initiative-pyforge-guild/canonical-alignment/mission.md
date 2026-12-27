@@ -123,6 +123,7 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `9d5d6103e Doctor Story 91.1 is done: both capabilities shipped, generated pages current`
 - `05ce2b6d9 Spec surface reconciled for the two checks and the pixi task text`
 - `8c77f07c7 Team memory: the owed alignment work goes in one follow-up pull request`
+- `a9ad84095 The mission file takes the Story, the ruling and the record check's limits`
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -151,7 +152,8 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - The two checks are `DOCTOR-CAP-117` and `DOCTOR-CAP-118`, doctor Epic 91, Story 91.1, with a Dream entry of
   2026-12-26. The Story is `done`; Epic 91 stays open for the operator. Both exit 2 on what they cannot read. The record check also names a record that is emptied,
   replaced by another kind of file, moved to a path that is no record, or moved with a line changed or removed.
-- The two checks: the record check lets a wiki link follow a renamed Dream and changes nothing else; the name
+- The two checks: the record check lets a wiki link follow a renamed Dream and a memlog take a new `updated:`
+  stamp; the name
   check reads no compiled skill version that the skill's `active` link does not name.
 - Recipe tasks and the MCP server take the atlas store's name (`build-conda-forge-atlas`,
   `detail-conda-forge-atlas`, `stats-conda-forge-atlas`, `query-conda-forge-atlas`).
@@ -408,7 +410,7 @@ each retirement still needs their yes on the list first.
   attempt deleted the older ones. Nothing here is deleted until the operator says so.
 - The gate runs `record-loss-check` without `--strict`. A reworded or removed line passes it where the record
   did not move and is not emptied, and the line is no memlog entry line, deferral row id or Dream section heading.
-  Making it strict needs a ruling and one exception: the memlog tool rewrites a memlog's `updated:` line on every write.
+  Making it strict needs a ruling.
 - Removing the pre-cut-over tag from the protected refs: needs a patch the operator applies.
 - pixi 0.87.0 and the estate refresh. A first attempt's lane reported (not re-verified): Python 3.14.11 solves in
   33 of 34 environments, blocked in `local-recipes` by `dbt-core`, `dbt-duckdb`, `dbt-postgres` and
