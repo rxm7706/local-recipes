@@ -200,7 +200,7 @@ Now, next and later — then the creed.
 
 ## Now · next · later
 
-**Now** — every registered pipeline on one plane; the MCP face; the boards and their static exports; public sources live in dev and staging; the kill switches on the older runtime capabilities retire on their cleanup date. <span data-fact="caps_shipped">53</span> capabilities shipped, <span data-fact="stories_done_total">177/183</span> stories done.
+**Now** — every registered pipeline on one plane; the MCP face; the boards and their static exports; public sources live in dev and staging; the kill switches on the older runtime capabilities retire on their cleanup date. <span data-fact="caps_shipped">53</span> capabilities shipped, <span data-fact="stories_done_total">192/198</span> stories done.
 
 **Next** — nothing queued. Blocked until the operator moves it: the one recorded run; a producer for the estate source; NFR citations. The attended events wait on an operator.
 
@@ -222,4 +222,4 @@ Declare the node. Inherit the rest. Measure everything; judge nothing.
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

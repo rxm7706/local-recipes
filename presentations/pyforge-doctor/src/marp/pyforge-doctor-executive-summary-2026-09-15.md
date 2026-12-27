@@ -53,8 +53,8 @@ Every detector whose subject is another station's artifact is a Doctor source th
 | --- | --- |
 | Tracked recipes in the estate the pulse watches | <span data-fact="recipes_count">8075</span> |
 | Verbs behind one schema-validated report | <span data-fact="doctor_verbs">5</span> |
-| Capabilities shipped · ready on the Spec | <span data-fact="caps_shipped">78</span> · <span data-fact="caps_ready">5</span> |
-| Doctor's ticket tree, stories done | <span data-fact="stories_done_total">244/250</span> |
+| Capabilities shipped · ready on the Spec | <span data-fact="caps_shipped">90</span> · <span data-fact="caps_ready">2</span> |
+| Doctor's ticket tree, stories done | <span data-fact="stories_done_total">268/270</span> |
 | Advisory overlays feeding triage | **KEV · EPSS · CWE** |
 
 ---
@@ -75,4 +75,4 @@ Doctor · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

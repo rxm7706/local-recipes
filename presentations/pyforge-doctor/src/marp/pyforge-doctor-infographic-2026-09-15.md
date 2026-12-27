@@ -27,7 +27,7 @@ DOCTOR · The Physician · `docs/dreams/pyforge-doctor.md`
 
 # PyForge Doctor — the infographic
 
-The poster's acts, one scene each, read beside `PyForge Doctor Infographic standalone.html`. Spec <span data-fact="spec_capabilities">DOCTOR-CAP-1..107</span> · <span data-fact="caps_shipped">78</span> shipped · ticket tree <span data-fact="stories_done_total">244/250</span> stories.
+The poster's acts, one scene each, read beside `PyForge Doctor Infographic standalone.html`. Spec <span data-fact="spec_capabilities">DOCTOR-CAP-1..116</span> · <span data-fact="caps_shipped">90</span> shipped · ticket tree <span data-fact="stories_done_total">268/270</span> stories.
 
 ---
 
@@ -83,4 +83,4 @@ Check the vitals. Diagnose the fault. Keep the ecosystem alive. The physician ho
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>
