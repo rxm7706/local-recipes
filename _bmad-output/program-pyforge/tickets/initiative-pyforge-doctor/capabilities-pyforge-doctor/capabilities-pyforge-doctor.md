@@ -477,3 +477,11 @@ A build by BMAD v7.3.0's `bmad-agent-dev` ends in `story-<slug>-result.md`, and 
 ## DOCTOR-CAP-116
 
 a person can ask which knowledge pack is behind its upstream (station Dream entry 2026-12-25). Each pack names, in its own folder, the upstream sources of the tool it describes. A source of Doctor's that runs only when a person starts it calls the watch of the installed product `pyforge-knowledge-packs`, which reads those sources over the network, and reports as advice each pack whose upstream holds a release newer than the versions the pack records, with the pack, the recorded version and the newer release. It follows `bmad-method-version-drift`, which does the same for one package: it warns and never fails a merge. Success: with a recorded upstream answer, a unit test shows the source naming a pack, its recorded version and the newer release, and naming none for a pack that is current; with the network cut the source exits 2 and names what it could not read; it never exits 1; `detectors-ci` does not run it.
+
+## DOCTOR-CAP-117
+
+A ruled-out name comes back by hand, by a generator or by a merge unless something looks (station Dream entry of 2026-12-26, "A rename is held by a check, and a dated record keeps its words"). One file, `docs/governance/canonical-names.toml`, holds each term, its replacement and what is exempt; the check holds no name of its own. Success: `canonical-names-check` exits 0 on a tree with no match, exits 1 naming each file and line, and exits 2 when it cannot judge; a dated record is not judged for a term that only tells of the past.
+
+## DOCTOR-CAP-118
+
+A reader can trust a dated record only if nothing was removed from it (station Dream entry of 2026-12-26). The check compares the working tree with the merge base over every kind of file the name check treats as a record. Success: `record-loss-check` exits 1 naming a deleted record file, a lost memlog entry, deferral row or Dream section, and exits 2 when the base cannot be resolved; with `--strict` it also names any changed or removed record line.

@@ -1,0 +1,12 @@
+# The entries of Epic 91, each added through `tickets.py add`.
+
+[[entry]]
+id = 1
+type = "story"
+title = "two checks hold the ruled names and the dated records"
+description = "A name check reads the one names file and names every living file that holds a ruled-out name; a record check names every dated record a change takes out of the tree."
+verify = "a planted ruled-out name fails canonical-names-check with its file and line; a deleted record file fails record-loss-check; both exit 2 when they cannot judge; tests/scripts for both exit 0"
+covers = ["DOCTOR-CAP-117", "DOCTOR-CAP-118"]
+hitl = false
+risk = "medium"
+refine = true
