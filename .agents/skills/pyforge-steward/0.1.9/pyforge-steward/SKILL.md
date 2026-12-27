@@ -259,9 +259,9 @@ other target is refused before anything runs.
 
 ## Common Workflows
 
-**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2064] parses with
+**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2061] parses with
 `build_parser()` [AST:src/pyforge/steward/cli.py:L349] then
-`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1922]. A duty
+`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1919]. A duty
 returns `DutyResult` and never calls `sys.exit()` [SRC:src/pyforge/steward/interfaces.py:L7-L9].
 
 **Machine readiness:** `pyforge steward init [--profile NAME]` → `InitDuty`

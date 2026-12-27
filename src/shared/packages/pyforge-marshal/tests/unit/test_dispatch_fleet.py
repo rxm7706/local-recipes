@@ -87,6 +87,10 @@ from pyforge.marshal.ports.build_harness import (
 )
 from pyforge.marshal.ports.fs import AdvisoryLock
 
+# The follow-up seed writes each station's package surface (`src/shared/packages/<slug>/**`),
+# so this module reads outside the marshal package and runs in the live-tree half.
+pytestmark = pytest.mark.live_tree
+
 # Story 116.2 (MARSHL-CAP-305): a path literal that names a tracked file is joined from its
 # segments, so steward's trigger-map derivation does not read it as a file this suite opens -- each is a
 # fixture path or a value the code under test names, never a read of the tracked tree.
