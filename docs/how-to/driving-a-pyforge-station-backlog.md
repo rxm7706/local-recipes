@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   - src/shared/packages/pyforge-core/src/pyforge/core/ticket_tree.py
   - scripts/deck_facts.py
-verified: 2026-12-25
+verified: 2026-12-27
 ---
 
 # Driving a PyForge station backlog forward
@@ -61,7 +61,7 @@ This discipline mirrors what you'd apply to your own work before calling it done
 
 ## How do I read a `ledger-regression-check` failure?
 
-The detector compares two points: each initiative's plans at the merge-base of `origin/main` and your branch, and the same plans at your branch's head. It reads each plan's `status` with one `git grep` per point. A result file, `story-<slug>-result.md`, which a BMAD v7.3.0 build writes in a plan's place, is read and judged as a plan is. It fails when a plan that read `done` at the merge-base does not read `done` at the head, `built` included, since `built` is not `done`; it fails too when an initiative's plans are all deleted while one read `done`. It does not walk the commits in between, so a regression that a later commit on the same branch repairs does not trip it, and a story a sibling PR finished on `main` after you branched is not counted against you.
+The detector compares two points: each initiative's plans at the merge-base of `origin/main` and your branch, and the same plans at your branch's head. It reads each plan's `status` with one `git grep` per point. A result file, `story-<slug>-result.md`, which a BMAD v7.3.0 build writes in a plan's place, is read and judged as a plan is. It fails when a plan that read `done` at the merge-base reads anything other than `done` or `dropped` at the head, `built` included, since `built` is not `done`; a move to `dropped` is no finding, because `dropped` is terminal. It fails too when an initiative's plans are all deleted while one read `done`. It does not walk the commits in between, so a regression that a later commit on the same branch repairs does not trip it, and a story a sibling PR finished on `main` after you branched is not counted against you.
 
 A failure therefore means the head itself un-finishes a plan. Each failing finding names the plans that left `done`, and its `remedy` restores them as the merge-base held them:
 
