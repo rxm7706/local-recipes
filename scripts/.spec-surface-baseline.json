@@ -535,7 +535,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "a19159a7a9a6a0d504a74db2806a7d86d5ea652a",
    "docs/how-to/upgrade-bmad-core.md": "971dc270de74a5359e3a61690dba9e89c6ef4dee",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "110d049e6085870de8d31ad24922d6a6a18ad1d6",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "be619011fa57ba403411160f195b04d7f2c3ab0b",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "b068f3aec309a6a37a881998ae743f79db203b62",
    "docs/how-to/work-from-a-fresh-clone.md": "388bd01d0f205ab86be70e7e81ecbe78bc03f27f",
@@ -856,7 +856,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "3947bb86d3cc303fa76db09ab62bfff53f905402"
+  "memlog": "5197908cf460a09955c3ef8d91df979ed8d5aa4c"
  },
  "guild/coverage-gate-independence": {
   "files": {

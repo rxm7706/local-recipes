@@ -497,6 +497,9 @@ each retirement still needs their yes on the list first.
 - BMAD 6 skill names and planning paths. Outside `archive/`, `_bmad-output/` and `docs/dreams/`, `main` has 514
   mentions of eight BMAD 6 skill names and 2,718 of `planning-artifacts`, `sprint-status.yaml` and `SPEC.md`.
   Read `scripts/v6_planning_path_baseline.toml` first: it says why each old-path reader in code stays.
+- Older instructions still installed: the three `bmad-loop-*` skills (parked loop), the sprint status steps of
+  `multi-repo-git-ops` (third-party, pinned), and one line of the active `pyforge-doctor` skill that cites an older
+  folder (needs a rebuild). Both Cursor prompts tell an agent not to follow them.
 - History and "legacy" wording in living documents and code (not in this pull request: 9 of 45 rewordings the
   first attempt made were false or broken).
 - Removal of the outside design-tool round trip and of the BMAD 6 move machinery, after the operator sees each list.

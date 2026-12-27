@@ -91,6 +91,7 @@ Rules, always:
 - Write each test first and show it failing. Before any push, run the full local gate to exit 0 (mission section 8). Read every verdict from its exit code.
 - No Co-Authored-By line and no AI attribution in a commit or a pull request.
 - Tell me before you narrow scope, delete, loosen a check or change behaviour. Say what you did not verify.
+- Do not use the three bmad-loop skills: the loop is parked and they use the older layout. Do not follow the sprint status file steps of the multi-repo-git-ops skill, or an older planning folder that a station skill cites. Status and planning live in the ticket store, _bmad-output/program-pyforge/tickets/.
 
 Step 1. If pull request 58 is not merged and you did not build it: run mission section 7, report each exit code and each failure, change nothing, and wait for me.
 
@@ -135,6 +136,7 @@ Rules, always:
 - No cloud session pushes a file of the workbench's folder.
 - A Story whose wording changes needs my approval again.
 - No Co-Authored-By line and no AI attribution.
+- Do not use the three bmad-loop skills: the loop is parked and they use the older layout. Do not follow the sprint status file steps of the multi-repo-git-ops skill, or an older planning folder that a station skill cites. Status and planning live in the ticket store, _bmad-output/program-pyforge/tickets/.
 
 Before any dispatch of a release: for each line of level 1 of the shared page say holds, does not hold or cannot tell, with the file you read; list each Story whose wording changed after the approved commit (knowledge packs 66d30d4f, workbench e39dc15a). Then ask me for the one yes of that release. Dispatch nothing without it.
 
