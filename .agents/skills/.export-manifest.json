@@ -29,7 +29,7 @@
       }
     },
     "pyforge-doctor": {
-      "active_version": "0.1.8",
+      "active_version": "0.1.9",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -93,12 +93,19 @@
             "other"
           ],
           "last_exported": "2026-12-03",
+          "status": "archived"
+        },
+        "0.1.9": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-12-27",
           "status": "active"
         }
       }
     },
     "pyforge-herald": {
-      "active_version": "0.1.11",
+      "active_version": "0.1.12",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -183,6 +190,13 @@
             "other"
           ],
           "last_exported": "2026-12-18",
+          "status": "archived"
+        },
+        "0.1.12": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-12-27",
           "status": "active"
         }
       }
@@ -277,7 +291,7 @@
       }
     },
     "pyforge-steward": {
-      "active_version": "0.1.8",
+      "active_version": "0.1.9",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -341,6 +355,13 @@
             "other"
           ],
           "last_exported": "2026-12-17",
+          "status": "archived"
+        },
+        "0.1.9": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-12-27",
           "status": "active"
         }
       }
@@ -413,5 +434,5 @@
       }
     }
   },
-  "updated_at": "2026-12-18T05:58:16.695245+00:00"
+  "updated_at": "2026-12-27T20:21:02.550491+00:00"
 }

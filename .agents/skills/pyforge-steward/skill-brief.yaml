@@ -1,5 +1,5 @@
 name: pyforge-steward
-version: 0.1.8
+version: 0.1.9
 source_type: source
 source_repo: src/shared/packages/pyforge-steward
 source_authority: internal
@@ -99,6 +99,8 @@ scope:
     moved in cli.py, none added or removed. Carry: the citations into cli.py, machine.py and
     preflight_verify.py follow the source at 2eb1b04391.
     source_commit set to b61859615c on 2026-12-25; no export and no citation moved.
+    Rebuilt 2026-12-27 as 0.1.9: the body names the 30 duties the parser registers;
+    no export was added, moved or removed. Carry: nothing else moved.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
