@@ -86,8 +86,8 @@ from opentelemetry.trace import Span, Status, StatusCode, Tracer
 # report-schema ``$id``s use, so it names no repository layout (Story 53.2).
 PRODUCER = "urn:local-recipes:pyforge-atlas"
 
-# Default OpenLineage namespace for the migrated cf_atlas DAG.
-DEFAULT_NAMESPACE = "cf_atlas"
+# Default OpenLineage namespace for the migrated conda_forge_atlas DAG.
+DEFAULT_NAMESPACE = "conda_forge_atlas"
 
 
 @attr.define
@@ -187,7 +187,7 @@ class AtlasObservabilityHooks:
         OpenLineage client. ``None`` (default) skips all OL emission (offline).
         The gate injects a capturing client (:func:`make_capturing_client`).
     namespace:
-        OpenLineage dataset/job namespace (default ``cf_atlas``).
+        OpenLineage dataset/job namespace (default ``conda_forge_atlas``).
     """
 
     def __init__(

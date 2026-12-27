@@ -146,7 +146,7 @@ pyforge-atlas, converted from its v6 planning folder.
 - ATLAS-CAP-33: Adapter results shall join the identity space that Phase C already maintains, so an Artifactory-observed package resolves to the same PyPI or conda-forge identity
 - ATLAS-CAP-34: Atlas shall flag a package pulled from Artifactory with no public PyPI counterpart as internal or private
 - ATLAS-CAP-35: Atlas shall ship the Artifactory work as the Kedro pipeline `artifactory_downloads`, which follows the phase conventions and writes five Parquet datasets under the data root
-- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CF_ATLAS_DB` or legacy `.claude/data/`
+- ATLAS-CAP-36: On the Kedro path, a fresh clone shall run the documented Kedro bootstrap on `PYFORGE_ATLAS_DATA_ROOT` without `CONDA_FORGE_ATLAS_DB` or legacy `.claude/data/`
 - ATLAS-CAP-37: Atlas shall declare every live source of the inventory verification matrix in `catalog.yml`, fetch it at the dataset layer and materialize it as Parquet
 - ATLAS-CAP-38: Kedro ingest of the PURL Associator, OT board, overlays and identity export shall replace the identity script's parallel HTTP and GraphQL fetches
 - ATLAS-CAP-39: The inventory scripts shall stop owning public-index fetch and identity join, and orchestrate only ranking, JFROG telemetry, dashboard canvases and optional issue creation
@@ -308,3 +308,4 @@ pyforge-atlas, converted from its v6 planning folder.
 - Assumption: Python 3.12 is chosen as a conservative stability floor for host/pipeline processes, even though nothing in the pinned dependency set (`dlt`/`dbt-core`/`dbt-duckdb`/`duckdb` all support through 3.14) forces it — revisitable.
 - Assumption: Marquez's actual deployed image/version needs re-verification at implementation time; its last GitHub release tag (0.50.0, 2024-10-24) is stale relative to active repo development, and Marquez ships primarily via Docker/Maven rather than GitHub release tags.
 - Assumption: No cost ceiling, no air-gap-routing detail beyond the general `enterprise-airgap` posture, and no SLA/RTO/RPO commitment is stated in the founding Dream or brief; none should be assumed by downstream work until resolved.
+- Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.

@@ -200,7 +200,7 @@ _SMOKE_TARGET_FILENAME = "SMOKE.md"
 _SMOKE_MARKER_LINE = "marshal-conformance-smoke: ok"
 
 # No supervisor watches an ephemeral smoke run (unlike `marshal factory
-# spin`'s own sidecar) -- this is the hard ceiling on the bounded
+# loop`'s own sidecar) -- this is the hard ceiling on the bounded
 # `bmad-loop run` subprocess call.
 _SMOKE_DEFAULT_TIMEOUT_S = 900.0
 
@@ -214,7 +214,7 @@ _SMOKE_SPEC_FILENAME = f"spec-{_SMOKE_STORY_KEY}.md"
 
 
 def _now_utc() -> datetime:
-    """Mirrors `cli/spin.py`'s/`cli/retire.py`'s own identically-named,
+    """Mirrors `cli/loop_run.py`'s/`cli/retire.py`'s own identically-named,
     un-injected helper -- no `ClockPort` precedent exists in this file, and
     Story 6.6 does not introduce one."""
     return datetime.now(timezone.utc)
@@ -246,8 +246,8 @@ a real project's own work.
 
 def add_adapters_subparser(subparsers: argparse._SubParsersAction) -> None:
     """Register the ``adapters`` subcommand on ``main.py``'s subparser
-    tree, with a nested ``sync`` action (mirrors ``cli/spin.py``'s own
-    ``factory``/``spin``/``attach`` nested-action shape). ``probe``/
+    tree, with a nested ``sync`` action (mirrors ``cli/loop_run.py``'s own
+    ``factory``/``loop``/``attach`` nested-action shape). ``probe``/
     ``conform``/``matrix``/``check`` are later stories' own additions to
     this SAME nested parser."""
     parser = subparsers.add_parser(
@@ -985,9 +985,9 @@ def run_adapters_sync(
     context: MarshalContext | None = None,
 ) -> int:
     # Story 5.6's own "resolved once at the front door, accepted but
-    # deliberately unused" precedent (see cli/spin.py::run_spin) -- this
+    # deliberately unused" precedent (see cli/loop_run.py::run_loop) -- this
     # command identifies its project via a positional slug, exactly like
-    # factory spin/land, not via --project.
+    # factory loop/land, not via --project.
     del context
     fs = fs if fs is not None else LocalFs()
     harness = harness if harness is not None else resolve_loop_runner()

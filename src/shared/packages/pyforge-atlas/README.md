@@ -4,7 +4,7 @@ General documentation (architecture, operations, how-tos): docs/MAP.md at the re
 
 [![Powered by Kedro](https://img.shields.io/badge/powered_by-kedro-ffc900?logo=kedro)](https://kedro.org)
 
-Kedro/Dagster/DuckDB data-pipeline migration of the `cf_atlas` orchestrator — the
+Kedro/Dagster/DuckDB data-pipeline migration of the `conda_forge_atlas` orchestrator — the
 `pyforge.atlas` PEP 420 namespace package living beside `pyforge.warden`. Atlas
 **provides data** (feedstock/upstream intelligence produced by its pipelines);
 Warden **uses that data** (as one input to its compliance axes) — the only code
@@ -121,7 +121,7 @@ Materializes nine pipelines (`core`, `pypi_intelligence`, `vulnerability`,
 --pipelines <list>` sums them into a single DAG and lets Kedro's own
 topological sort order every node — no hand-guessed sequence) under
 `PYFORGE_ATLAS_DATA_ROOT`, with no prior `bootstrap-data` run and no
-`CF_ATLAS_DB` required on this path. `semantic_packages` joined with Story
+`CONDA_FORGE_ATLAS_DB` required on this path. `semantic_packages` joined with Story
 38.1: it and `derived_artifacts` read each other's outputs (the release cadence
 in, find-alternative's scorer out), so they build in this one DAG, never one
 after the other. `artifactory_downloads` joined the
@@ -180,7 +180,7 @@ every variable touched by the full bootstrap + `--live-catalog` chain,
 ```bash
 # 1. Materialize the full Kedro data plane (Tier 0–3 + enterprise + complete export)
 export PYFORGE_ATLAS_DATA_ROOT=/tmp/atlas-bootstrap-out   # optional; defaults to member data/
-unset CF_ATLAS_DB                                         # must stay unset on this path
+unset CONDA_FORGE_ATLAS_DB                                         # must stay unset on this path
 pixi run -e pyforge-atlas pyforge-atlas-bootstrap
 
 # 2. Regenerate the inventory metrics CSV/Markdown from Atlas Parquet (no workbook)

@@ -4,9 +4,9 @@ own usage-read seam.
 
 Exercised against REAL ``state.json`` fixtures written to ``tmp_path``, read
 back through the REAL installed ``bmad_loop`` 0.9.0 (``bmad_loop.journal.
-load_state``, mirroring ``test_harness_bmadloop_spin.py``'s own
+load_state``, mirroring ``test_harness_bmadloop_launch.py``'s own
 ``story_feed_keys`` convention of exercising the real package rather than a
-fake -- no subprocess involved here, unlike ``spin``/``stop``/``resume``,
+fake -- no subprocess involved here, unlike ``loop``/``stop``/``resume``,
 since ``usage_snapshot`` never shells out at all).
 """
 

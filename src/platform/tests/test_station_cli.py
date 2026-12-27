@@ -143,7 +143,7 @@ DENIED_TOKENS = frozenset(
         "author",
         "close",
         "archive",
-        "spin",
+        "loop",
         "drain",
         "challenge",
     },

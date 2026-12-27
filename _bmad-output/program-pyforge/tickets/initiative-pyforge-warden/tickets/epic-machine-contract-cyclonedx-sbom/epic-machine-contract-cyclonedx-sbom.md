@@ -14,11 +14,11 @@ risk: low
 
 ## Description
 
-The CI pipeline / cf_atlas consumes an honest SBOM. *(Schema-stability + pure-JSON hardening were dissolved into 1.1's conformance test + 1.8's renderer.)*
+The CI pipeline / conda_forge_atlas consumes an honest SBOM. *(Schema-stability + pure-JSON hardening were dissolved into 1.1's conformance test + 1.8's renderer.)*
 
 ## Outcome
 
-The CI pipeline / cf_atlas consumes an honest SBOM.
+The CI pipeline / conda_forge_atlas consumes an honest SBOM.
 
 ## Requirements
 

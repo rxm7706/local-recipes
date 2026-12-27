@@ -724,7 +724,7 @@ not re-checked.
 |---|---|
 | Marshal supports bmad-loop `>=0.11.0,<0.13` (`harness_bmadloop.py:1142`); 0.12.0 is installed | Ticket-tree mode exists only in 0.13.2 and is labelled experimental, tested against a `6.13.0-next` commit. Marshal's range excludes every v7-capable bmad-loop |
 | The policy template renders `[stories] source = "sprint-status"` and `[dev] skill = "bmad-dev-auto"` (`harness_bmadloop.py:356`) | v7 needs `source = "tickets"`. `[dev] skill = "bmad-dev-auto"` is a permanent adapter discriminator, not the invoked skill name (`docs/reference/agents-md-on-trigger.md` § Known pitfalls), so it does not change |
-| `marshal factory dispatch` and `spin` read story spec frontmatter | The v7 contract is section 5.5: plan frontmatter, `built`, `tickets.py find` and `mark`, a clean tree on a branch that fits the epic |
+| `marshal factory dispatch` and `loop` read story spec frontmatter | The v7 contract is section 5.5: plan frontmatter, `built`, `tickets.py find` and `mark`, a clean tree on a branch that fits the epic |
 | Eight loop-home worktrees with their own `_bmad/` | A worktree that has its own `_bmad/` uses it. Each needs its own setup, or its `_bmad/` removed so it resolves to the main checkout |
 
 **G. Instruction surface.** `AGENTS.md`, `CLAUDE.md`, the hubs and the Dreams name `bmad-spec`, `bmad-build-auto`,
@@ -1390,7 +1390,7 @@ The estate catalog `docs/reference/bmad-estate-llms-full.md` is the version sour
 
 ### 17.2 Build skill
 
-Unattended and interactive builds go through `bmad-agent-dev`. This repo's measured front door is `marshal factory dispatch`; `marshal factory spin` is parked and refuses with `MRS-SPIN-019`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`. The estate carries neither `bmad-build` nor `bmad-build-auto` (steward Story 170.5).
+Unattended and interactive builds go through `bmad-agent-dev`. This repo's measured front door is `marshal factory dispatch`; `marshal factory loop` is parked and refuses with `MRS-LOOP-019`. Team build settings live in `_bmad/custom/bmad-agent-dev.toml`. The estate carries neither `bmad-build` nor `bmad-build-auto` (steward Story 170.5).
 
 ### 17.3 Distill
 

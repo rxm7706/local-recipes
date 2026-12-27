@@ -118,7 +118,7 @@ pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init
 3. `ticket-store`: `tickets.py status` answers with no problem, for the program and for each initiative. The row names the folder of each problem.
 4. Each loop home, by marshal's own answer: `marshal homes` lists the homes, and `marshal preflight <slug> --check` judges each one and writes nothing. A failed home's line carries marshal's finding codes. A home marshal passes with warnings passes the gate, and its line says so.
 
-A home `marshal homes` reports parked (`home_state: parked`, while `factory spin` is off) is neither passed nor failed: nothing runs in it, its line is marked `[parked]`, and the report counts it (`homes:    0/0 clean, 8 parked`). The verdict passes when every other row passes. A desynced home, or a home in a state the gate does not read, fails by name.
+A home `marshal homes` reports parked (`home_state: parked`, while `factory loop` is off) is neither passed nor failed: nothing runs in it, its line is marked `[parked]`, and the report counts it (`homes:    0/0 clean, 8 parked`). The verdict passes when every other row passes. A desynced home, or a home in a state the gate does not read, fails by name.
 
 By default it first runs `bmad-loop init` in each loop home marshal lists (with `--loops-home DIR`, only the listed homes under `DIR`) to refresh the hook relays. That is the duty's one write outside this repository. `--no-init` skips it and only asks marshal; an agent uses `--no-init` and leaves the relay refresh to the operator.
 

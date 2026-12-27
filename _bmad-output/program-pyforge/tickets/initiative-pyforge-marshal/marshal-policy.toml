@@ -172,7 +172,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/seed.py",
-  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/findings.py",
   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py",
@@ -206,7 +206,7 @@ verify_commands = [
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_detect_findings.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_kit.py",
   "src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_check.py",
-  "src/shared/packages/pyforge-marshal/tests/unit/test_spin.py",
+  "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run.py",
   # Story 28.15 (CAP-17): fleet-picture ATTENTION visibility for warn-mode scope
   # advisories — in-scope for this story's AC4, not a cross-station leak.
   "scripts/fleet_picture.py",
@@ -1373,7 +1373,7 @@ args = []
 #                                       # an [adapter] or [adapter.review] baseline a tier can still fall to (Story
 #                                       # 113.16), and a dispatch's launch model. So claude-fable-5-1 refuses on marshal
 #                                       # (its frontier tier) and renders on the seven others. drift also refuses a
-#                                       # model a marshal factory spin session can run on (Story 113.17), so this
+#                                       # model a marshal factory loop session can run on (Story 113.17), so this
 #                                       # example runs every stage but drift.
 #   reviewers.readiness = ["implementation-readiness"]   # optional; defaults per stage
 #   standards.mint = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/one-chain-per-station/CHAIN-STANDARD.md"]  # optional
@@ -1387,7 +1387,7 @@ max_parallel = 2
 
 # model_tier_map (FR-51, Story 3.11): DIFFICULTY CLASS -> {stage: model}. Must stay
 # the LAST thing in this file -- see the comment block above. "heavy"/"easy" reuse
-# Story 6.1's own test-fixture vocabulary (`test_spin.py::_model_tier_map_policy_path`)
+# Story 6.1's own test-fixture vocabulary (`test_loop_run.py::_model_tier_map_policy_path`)
 # rather than inventing a second one. "medium" added 2026-08-30: it pins the flat
 # baseline EXPLICITLY because `resolve_dispatch_model`'s unmapped-difficulty fallback
 # is `next(iter(tier_map))` -- without this entry a `difficulty: medium` story

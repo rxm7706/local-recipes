@@ -9,7 +9,7 @@ refined: true
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # pages that an installed command writes for the repository itself
-surface: ["docs/governance/knowledge-packs.toml", "scripts/docs_knowledge_pages.py", "docs/reference/knowledge/**", "docs/map.yaml", "docs/MAP.md", "docs/reference/bmad-v7-agent-card.md", "docs/reference/cfe-upstream-agent-card.md", "docs/reference/README.md", "docs/how-to/configure-your-coding-agent.md", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: ["docs/governance/pyforge-knowledge-packs.toml", "scripts/docs_knowledge_pages.py", "docs/reference/knowledge/**", "docs/map.yaml", "docs/MAP.md", "docs/reference/bmad-v7-agent-card.md", "docs/reference/cfe-upstream-agent-card.md", "docs/reference/README.md", "docs/how-to/configure-your-coding-agent.md", "scripts/v6_planning_path_baseline.toml", "src/shared/packages/pyforge-marshal/tests/meta/test_policy_globs_follow_the_store.py", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # the docs site publishes the catalog, each card and each snapshot
@@ -49,7 +49,7 @@ The installed product's page generator writes the catalog and a page for each ca
 | site | the built site | `/llms.txt` and `/llms-full.txt` name the pages | `pages-check`, read from its exit code |
 | how-to | the harness how-to as landed | it says where each harness finds the packs | a search in the Story's proof |
 
-Verify: `pyforge-knowledge-packs pages --check --config docs/governance/knowledge-packs.toml` exits 0 on the tree and 1 after a pack changes; `docs/map.yaml` lists each page; `docs-map-hygiene-check`, `docs-currency-check`, `pages-check` and `v6-planning-path-check` report nothing
+Verify: `pyforge-knowledge-packs pages --check --config docs/governance/pyforge-knowledge-packs.toml` exits 0 on the tree and 1 after a pack changes; `docs/map.yaml` lists each page; `docs-map-hygiene-check`, `docs-currency-check`, `pages-check` and `v6-planning-path-check` report nothing
 
 ## References
 
@@ -57,9 +57,9 @@ Verify: `pyforge-knowledge-packs pages --check --config docs/governance/knowledg
 - capability — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/capabilities-pyforge-scribe/capabilities-pyforge-scribe.md, SCRIBE-CAP-48
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/architecture-pyforge-scribe-2026-07-25/architecture-pyforge-scribe-2026-07-25.md, AD-10
 - dream — docs/dreams/pyforge-scribe.md, 2026-12-25
-- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/prd-knowledge-packs-2026-12-25/prd-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
-- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/arch-spine-knowledge-packs-2026-12-25/arch-spine-knowledge-packs-2026-12-25.md, knowledge-packs:AD-4 and knowledge-packs:AD-5
-- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/knowledge-packs/ux-system-knowledge-packs-2026-12-25/ux-system-knowledge-packs.md, section "Commands"
+- prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/prd-pyforge-knowledge-packs-2026-12-25/prd-pyforge-knowledge-packs-2026-12-25.md, section "What the first plan becomes"
+- architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/arch-spine-pyforge-knowledge-packs-2026-12-25/arch-spine-pyforge-knowledge-packs-2026-12-25.md, pyforge-knowledge-packs:AD-4 and pyforge-knowledge-packs:AD-5
+- design — _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ux-system-pyforge-knowledge-packs-2026-12-25/ux-system-pyforge-knowledge-packs.md, section "Commands"
 
 ## Notes
 

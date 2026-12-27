@@ -74,8 +74,8 @@ each section states the v7 form of the root's rule, and what the move made moot 
 3. **Autonomy, and the measured front door.** Marshal can drive a ready Story's build unattended
    through `bmad-agent-dev`. The default way to run a story is `marshal factory dispatch`: it
    journals the run and benchmarks it against the shared substrate/compression layers.
-   `marshal factory spin`, the multi-story path through `bmad-loop`, is parked and refuses with
-   `MRS-SPIN-019` (MARSHL-CAP-309).
+   `marshal factory loop`, the multi-story path through `bmad-loop`, is parked and refuses with
+   `MRS-LOOP-019` (MARSHL-CAP-309).
    Invoking `bmad-agent-dev` bare is a sanctioned but unmeasured path — it forgoes those layers,
    the journal entry, and the per-harness savings benchmark that reads it.
 4. **Gap-closure is not exempt, nor is realization work.** Closing a realization gap, realizing a
@@ -236,7 +236,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    of the ticket tree, precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
    not exempt; a standalone `recipes/` change is the one carve-out (§ *Dream-first workflow* item 5).
 6. **State over action** — when a harness drives (`marshal factory dispatch`, `bmad-loop`,
-   `bmad-agent-dev`, or `marshal factory spin`, which is parked), report progress by moving the Story's
+   `bmad-agent-dev`, or `marshal factory loop`, which is parked), report progress by moving the Story's
    frontmatter `status`, in its plan where it has one, else in its result file, through
    `draft → ready-for-dev → in-progress → in-review → built`, where a build stops, and marshal marks
    `done` (operator ruling 2026-12-06 (b)); or `blocked`, with its blocking condition; not by narrating

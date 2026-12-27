@@ -50,7 +50,7 @@ class ResolvedStage:
 
 @dataclass(frozen=True)
 class TierLaunchResolution:
-    """Launch-time tier routing outcome journaled by spin and dispatch."""
+    """Launch-time tier routing outcome journaled by loop and dispatch."""
 
     stages: dict[str, ResolvedStage]
     harness_profile: str | None

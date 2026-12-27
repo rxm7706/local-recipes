@@ -428,5 +428,5 @@ covers = ["ATLAS-REQ-79", "ATLAS-REQ-80", "ATLAS-REQ-61"]
 id = 60
 slug = "epic-atlas-reports-its-runs-to-the-pipeline-workbench"
 title = "Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself (ATLAS-REQ-81, ATLAS-REQ-82)"
-description = "Minted from the station Dream's entry of 2026-12-26, \"Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself\", on the operator's rulings 105 and 106 of `docs/dreams/django-kedro.md`: \"One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of ruling 105.\""
+description = "Minted from the station Dream's entry of 2026-12-26, \"Atlas reports its runs to PyForge Pipeline Workbench, and counts them itself\", on the operator's rulings 105 and 106 of `docs/dreams/pyforge-pipeline-workbench.md`: \"One new epic in atlas with two Stories: the reporting hook in its lock and settings, and the counter of ruling 105.\""
 covers = ["ATLAS-REQ-81", "ATLAS-REQ-82"]

@@ -305,7 +305,7 @@ verify_commands = [
   "docs/reference/bmad-estate-llms-full.md",
   ".agents/memory/reference/what-kedro-its-datasets-and-plugins-kedro-viz-and-vizro-do-w.md",
   ".agents/memory/hubs/skills-tooling.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/django-kedro/arch-spine-django-kedro-2026-12-23/arch-spine-django-kedro-2026-12-23.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/arch-spine-pyforge-pipeline-workbench-2026-12-23/arch-spine-pyforge-pipeline-workbench-2026-12-23.md",
   "pixi.toml",
   "pixi.lock",
   "environment.yaml",

@@ -251,13 +251,13 @@ def _seed_bmad_config_and_sprint_status(project: Path) -> None:
 
 
 def _findings_besides_the_parked_homes(out: str) -> list[str]:
-    """The finding lines of a preflight's text other than ``MRS-SPIN-019``, which every preflight reports while the
+    """The finding lines of a preflight's text other than ``MRS-LOOP-019``, which every preflight reports while the
     loop homes are parked (Story 139.7; DW-marshal-139-21-2)."""
     lines = out.splitlines()
     if "findings:" not in lines:
         return []
     found = [line.strip() for line in lines[lines.index("findings:") + 1 :] if line.startswith("  ")]
-    parked = "MRS-SPIN-019 [warn] the loop homes are parked"
+    parked = "MRS-LOOP-019 [warn] the loop homes are parked"
     return [line for line in found if not (status_core.LOOP_HOMES_PARKED and line.startswith(parked))]
 
 

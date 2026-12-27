@@ -1340,9 +1340,9 @@ def _shared_git_state_findings(vcs: VcsPort, home: Path) -> tuple[list[Finding],
 
 
 def _home_currency_findings(vcs: VcsPort, home: Path, slug: str) -> tuple[list[Finding], dict]:
-    """S-1.12 (FR-180): is this loop home CURRENT with main before we spin it?
+    """S-1.12 (FR-180): is this loop home CURRENT with main before we start a loop run in it?
 
-    Preflight is the chokepoint every spin passes through, which is why the check
+    Preflight is the chokepoint every loop passes through, which is why the check
     lives here and not only in the landing path. S-4.12 makes a LANDING leave the
     home current -- but a landing done by hand (`gh pr merge`, as every landing on
     2026-08-09 was) never runs that code, so relying on it alone leaves the hole
@@ -1694,7 +1694,7 @@ def run_preflight(
     # whether it still agrees with the TRACKED `sprint-status-ledger.yaml`
     # `marshal factory dispatch` reads instead. Nothing
     # keeps the two in sync automatically (`marshal refresh` now
-    # regenerates the Tier-3 copy, but a spin between refreshes, or a
+    # regenerates the Tier-3 copy, but a loop between refreshes, or a
     # ledger edited by hand, can still drift). A stale Tier-3 copy is not an
     # error there -- it just silently omits stories, so `bmad-loop run`
     # reports "no actionable stories" with no error at all. Live incident
@@ -1724,7 +1724,7 @@ def run_preflight(
                             f"tracked ledger: {len(missing)} actionable "
                             f"stor{'y is' if len(missing) == 1 else 'ies are'} "
                             f"missing (e.g. {missing[0]!r}) -- "
-                            "`marshal factory spin` will silently see fewer "
+                            "`marshal factory loop` will silently see fewer "
                             "stories than `marshal factory dispatch` does. "
                             "Run `marshal refresh --project "
                             f"{slug}` to regenerate it."
@@ -2225,7 +2225,7 @@ def _teardown_op_failed_finding(message: str) -> Finding:
 # a hard finding at fold time"). One `observation` entry per abandoned key,
 # written to the CANONICAL Tier-3 store (never the home's own local
 # backlink, which is about to be removed by this same invocation) so it
-# survives teardown -- mirrors cli/spin.py's own mint-then-append protocol
+# survives teardown -- mirrors cli/loop_run.py's own mint-then-append protocol
 # (AD-25/AD-28/AD-30), scoped to a single fresh "run" representing this
 # teardown's own abandonment event (there is no pre-existing run this event
 # belongs to -- teardown is not itself a story run).
@@ -2245,7 +2245,7 @@ _UNDETERMINED_ABANDON_TOKEN = "UNDETERMINED"
 
 def _abandon_writer_id() -> str:
     """A fresh, process-scoped, filesystem-safe writer id -- mirrors
-    ``cli/spin.py::_writer_id``'s identical rationale, scoped to this
+    ``cli/loop_run.py::_writer_id``'s identical rationale, scoped to this
     module's own caller."""
     return f"teardown-{os.getpid()}"
 
@@ -2263,7 +2263,7 @@ def _abandon_format_entry_ts(moment: datetime) -> str:
 
 
 def _append_abandonment_journal_entry(fs: FsPort, run_dir: Path, entry, *, fsync: bool) -> None:
-    """Mirrors ``cli/spin.py::_append_entry``'s own write path exactly
+    """Mirrors ``cli/loop_run.py::_append_entry``'s own write path exactly
     (AD-30: sidecar-if-any BEFORE the line that references it, then the
     line itself)."""
     prepared = prepare_for_write(entry)

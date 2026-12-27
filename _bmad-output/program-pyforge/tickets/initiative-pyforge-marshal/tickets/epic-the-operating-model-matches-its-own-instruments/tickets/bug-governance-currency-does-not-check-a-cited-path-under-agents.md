@@ -20,7 +20,7 @@ The governance currency check does not check a path a governed document cites un
 
 ## Reproduction
 
-Read on branch `knowledge-packs` on 2026-12-25: `scripts/governance_currency_check.py` builds `_PATH` from the folder names `docs`, `src`, `recipes`, `_bmad-output`, `.github` and `.claude`. A backticked path that starts with `.agents/` does not match. Not run: the builder shows it red first, with a fixture document that cites a missing file under `.agents/`.
+Read on branch `pyforge-knowledge-packs` on 2026-12-25: `scripts/governance_currency_check.py` builds `_PATH` from the folder names `docs`, `src`, `recipes`, `_bmad-output`, `.github` and `.claude`. A backticked path that starts with `.agents/` does not match. Not run: the builder shows it red first, with a fixture document that cites a missing file under `.agents/`.
 
 ## Cause Hypothesis
 

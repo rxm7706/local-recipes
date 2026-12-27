@@ -23,7 +23,7 @@ from pyforge.marshal.adapters.fs_local import FsError, LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs, VcsCommandError
 from pyforge.marshal.cli import deploy as deploy_module
 from pyforge.marshal.cli import land as land_module
-from pyforge.marshal.cli import spin as spin_module
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.core.identity import StoryKey, render_merge_subject
 from pyforge.marshal.core.journal import JournalEntryId, Phase, build_entry, prepare_for_write
 from pyforge.marshal.core.model import Finding, Severity
@@ -1238,15 +1238,15 @@ class _ExplosiveProcess:
 
 def _land_outcome_line(run_id: str, *, pid: int, harness_run_id: str, ts: str = "2026-08-09T00:00:00.000Z") -> str:
     """A minimal, valid ``phase: outcome`` ``run-launch`` journal line --
-    the SAME shape ``cli/spin.py`` itself journals, mirroring
+    the SAME shape ``cli/loop_run.py`` itself journals, mirroring
     ``test_status.py::_outcome_line``'s identical shape."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts=ts,
         run_id=run_id,
         kind="run-launch",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -1276,16 +1276,16 @@ def _seed_land_run_journal(tmp_path: Path, *, run_id: str, lines: list[str]) -> 
 
 
 def _stub_land_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> None:
-    """Stubs ONLY ``cli/spin.py``'s own ``_latest_run_dir`` -- mirrors
+    """Stubs ONLY ``cli/loop_run.py``'s own ``_latest_run_dir`` -- mirrors
     ``test_status.py::_stub_latest_run_dir``'s identical per-module-
     attribute patching (``cli/land.py`` imports it LOCALLY inside
-    ``run_land``, so the live function is re-resolved off ``spin_module``
+    ``run_land``, so the live function is re-resolved off ``loop_run_module``
     at call time)."""
 
     def _latest_run_dir(home, slug):
         return run_dir_map.get(slug)
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _latest_run_dir)
 
 
 def _live_snapshot(*, finished: bool = False, tasks: tuple[TaskPhaseSnapshot, ...] = ()) -> RunStatusSnapshot:
@@ -1545,7 +1545,7 @@ def test_override_flag_short_circuits_the_liveness_gather_even_when_not_live(tmp
     def _explosive_latest_run_dir(home, slug):
         raise AssertionError("the liveness gate must never be consulted when --retire-live-branch is passed")
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
 
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -1595,7 +1595,7 @@ def test_policy_already_off_skips_liveness_gather_entirely(tmp_path, capsys, mon
             "policy already has landing_branch_retirement=False"
         )
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
 
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
@@ -1909,7 +1909,7 @@ def test_resync_off_or_non_merge_strategy_never_gathers_liveness(tmp_path, capsy
     def _explosive_latest_run_dir(home, slug):
         raise AssertionError("liveness must not be gathered when the resync would not act")
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _explosive_latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _explosive_latest_run_dir)
     vcs = _FakeVcs(
         existing_branches=frozenset({"loop/acme"}),
         wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),

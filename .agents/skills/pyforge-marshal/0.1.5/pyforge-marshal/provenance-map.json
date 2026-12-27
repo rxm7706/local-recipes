@@ -627,7 +627,7 @@
       "signature_source": "T1"
     },
     {
-      "export_name": "spin_models",
+      "export_name": "loop_models",
       "export_type": "function",
       "source_library": "pyforge-marshal",
       "params": [
@@ -1405,7 +1405,7 @@
       "signature_source": "T1"
     },
     {
-      "export_name": "spin_loop_home_in_flight_conflict",
+      "export_name": "loop_home_in_flight_conflict",
       "export_type": "function",
       "source_library": "pyforge-marshal",
       "params": [
@@ -1880,7 +1880,7 @@
         "subparsers: argparse._SubParsersAction"
       ],
       "return_type": "None",
-      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
       "source_line": 1148,
       "confidence": "T1",
       "extraction_method": "ast-grep",
@@ -1897,7 +1897,7 @@
         "harness: HarnessPort | None = None"
       ],
       "return_type": "int",
-      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
       "source_line": 3050,
       "confidence": "T1",
       "extraction_method": "ast-grep",
@@ -1915,7 +1915,7 @@
         "process: ProcessPort | None = None"
       ],
       "return_type": "int",
-      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
       "source_line": 2511,
       "confidence": "T1",
       "extraction_method": "ast-grep",
@@ -1923,7 +1923,7 @@
       "signature_source": "T1"
     },
     {
-      "export_name": "run_spin",
+      "export_name": "run_loop",
       "export_type": "function",
       "source_library": "pyforge-marshal",
       "params": [
@@ -1934,7 +1934,7 @@
         "context: MarshalContext | None = None"
       ],
       "return_type": "int",
-      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
       "source_line": 1606,
       "confidence": "T1",
       "extraction_method": "ast-grep",
@@ -2661,7 +2661,7 @@
         "handler: Callable[..., int]"
       ],
       "return_type": "Callable[..., int]",
-      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py",
+      "source_file": "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py",
       "source_line": 1123,
       "confidence": "T1",
       "extraction_method": "ast-grep",

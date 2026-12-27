@@ -35,7 +35,7 @@ Claude interacts with it through an **MCP server** that exposes **46 tools** (ve
 | Layer | Count | What |
 |---|---|---|
 | **Recipe authoring** | 23 | generate → validate → edit → scan → optimize → build → debug → submit |
-| **Atlas intelligence** | 21 | read-side queries over the `cf_atlas.db` data layer (offline-safe) |
+| **Atlas intelligence** | 21 | read-side queries over the `conda_forge_atlas.db` data layer (offline-safe) |
 | **Project / env scanning** | 2 | `scan_project`, `env_inspect` |
 
 Each tool thin-wraps a script under `.agents/skills/conda-forge-expert/scripts/`. This aligns
@@ -93,7 +93,7 @@ The atlas layer's per-signal catalog: `.../reference/atlas-phases-overview.md`. 
 
 ### 3.2 Atlas intelligence (21, read-side, offline)
 
-Wrap the `cf_atlas.db` data layer (`.claude/data/conda-forge-expert/cf_atlas.db`; its phases are
+Wrap the `conda_forge_atlas.db` data layer (`.claude/data/conda-forge-expert/conda_forge_atlas.db`; its phases are
 listed in `atlas-phases-overview.md`, named above), all offline-safe. Portfolio/triage: `my_feedstocks`,
 `staleness_report`, `feedstock_health`, `platform_breakdown`, `pyver_breakdown`, `channel_split`.
 Dependency + lag: `whodepends`, `behind_upstream`, `release_cadence`, `adoption_stage`,

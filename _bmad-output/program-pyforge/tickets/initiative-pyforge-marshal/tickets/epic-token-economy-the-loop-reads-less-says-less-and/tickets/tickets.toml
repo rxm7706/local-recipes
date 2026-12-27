@@ -388,7 +388,7 @@ v6_key = "28-32-derived-context-and-output-roll-out-fleet-wide"
 [[entry]]
 id = 33
 type = "story"
-title = "The structure-graph reference is wired for spin, unblocking the already-built loop-home index"
+title = "The structure-graph reference is wired for loop, unblocking the already-built loop-home index"
 description = "`bmad-build-auto`'s `step-01-clarify-and-route.md` to reference the loop-home `.codegraph/codegraph.db` index the same way it already references `planning-graph`/`derived-context`/`output`"
 verify = "the agent is told to query the index (`codegraph context <task>` / `codegraph explore <query>`) instead of unbounded file reads for that same context-gathering step"
 covers = ["MARSHL-CAP-176"]

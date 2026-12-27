@@ -24,7 +24,7 @@ Use the `pyforge doctor` CLI to check that a checkout can run its scanners, watc
 - You want a compliance verdict on dependencies. That is warden's; see [How to scan for compliance with warden](scan-for-compliance-with-warden.md).
 
 :::note
-**Prerequisites.** Run from the repository root. `pyforge-guild` carries doctor, but not warden, so the engine checks need `-e pyforge-doctor`. `monitor` and `diagnose` read conda-forge-expert's `cf_atlas.db`; on a checkout that has never built it (the `build-cf-atlas` task), both report that the signal is unavailable.
+**Prerequisites.** Run from the repository root. `pyforge-guild` carries doctor, but not warden, so the engine checks need `-e pyforge-doctor`. `monitor` and `diagnose` read conda-forge-expert's `conda_forge_atlas.db`; on a checkout that has never built it (the `build-conda-forge-atlas` task), both report that the signal is unavailable.
 :::
 
 :::caution[Important]

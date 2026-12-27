@@ -6,7 +6,7 @@ altitude: feature
 paradigm: facade over existing instruments (pipes-and-filters gather → normalize →
   rank)
 scope: pyforge-doctor v1 — the doctor CLI (check/monitor/diagnose verbs) as an in-repo
-  pixi workspace member consolidating pyforge-warden + cf_atlas
+  pixi workspace member consolidating pyforge-warden + conda_forge_atlas
 status: final
 created: '2026-07-25'
 updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116; prd->arch cascade for the PRD's section of this date; no AD added, amended or removed). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (chain-currency cascade for the PRD's section of this date)
@@ -71,7 +71,7 @@ title: "Architecture Spine — pyforge-doctor"
 **Facade over existing instruments**, internally a **pipes-and-filters** pipeline
 (gather → normalize → partition/rank) with exactly one narrow subprocess exception.
 Doctor's own code is *coordination and ranking*, not detection: it never spawns a
-scan engine or a database query that warden or cf_atlas doesn't already own.
+scan engine or a database query that warden or conda_forge_atlas doesn't already own.
 
 - **Facade layer** (`pyforge.doctor.cli`) — the three verbs (`check`/`monitor`/
   `diagnose`), each a thin entrypoint composing the filters below.
@@ -91,8 +91,8 @@ graph LR
     CLI --> GA["doctor.sources.atlas"]
     CLI --> GE["doctor.checks.env_hygiene"]
     GW --> W["pyforge.warden.engines.run_doctor_checks (library call)"]
-    GA -->|MCP client| A["cf_atlas MCP tools"]
-    GA -->|CLI fallback, no MCP client| AC["cf_atlas CLI subprocess (doctor.cli_bridge)"]
+    GA -->|MCP client| A["conda_forge_atlas MCP tools"]
+    GA -->|CLI fallback, no MCP client| AC["conda_forge_atlas CLI subprocess (doctor.cli_bridge)"]
     GW --> N["doctor.normalize -> Finding"]
     GA --> N
     GE --> N
@@ -178,7 +178,7 @@ graph LR
   never a shell string; `NO_COLOR=1`; `stdin=DEVNULL`; bounded timeout; typed failure
   via a `Finding` with `status=fail`, never a raw traceback).
 
-### AD-6 — `monitor --fleet` prefers cf_atlas's MCP tools; CLI is the fallback
+### AD-6 — `monitor --fleet` prefers conda_forge_atlas's MCP tools; CLI is the fallback
 
 - **Binds:** FR-4, FR-5
 - **Prevents:** two divergent code paths (MCP vs. CLI) producing different Finding
@@ -736,7 +736,7 @@ Checked against every AD. It lands on them as written:
   no station. It is not AD-11's case, which forbids building the Marshal durability verdict from the station it
   judges: this source judges the CI surfaces, and a broken or absent steward reads as `ci-pause-unobserved`, never as a
   clean fleet.
-- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay cf_atlas Watch axes.
+- **AD-6.** `monitor --fleet` gains no `ci` axis; its axes stay conda_forge_atlas Watch axes.
 - **NFR-1 and NFR-4.** Read-only, and not in `doctor check`'s default set, so the speed budget does not move.
 
 **Content changed:** this section only. `updated:` bumped. No AD added, amended or removed.

@@ -42,7 +42,7 @@ guessed at.
 (a "station"): "provisions an isolated loop home: a git worktree at `<loop-home-root>/<slug>` on
 branch `loop/<slug>`" (`cli/init.py:2-3`). This is per-*project*, not per-*story* -- a single
 provisioned loop home is where every story for that project's sprint gets dispatched from, one
-`marshal factory spin` invocation at a time (see § 3). Cross-project isolation is checked
+`marshal factory loop` invocation at a time (see § 3). Cross-project isolation is checked
 structurally: `marshal homes` (`MRS-HOMES-001/002`) verifies each home's own marker/symlink/
 branch-derived-slug agreement and Tier-3 backlink realpath, so two *different* projects' loop
 homes cannot silently collide on the same paths.
@@ -93,8 +93,8 @@ lines 681-720) repeats the proof with 6 writers at near-4KiB line sizes. Both pr
 append primitive itself does not care how many writers there are.
 
 **But no caller mints N per-story writer_ids within one run today.** Grepping every real
-`writer_id=`/`_writer_id()` call site in the tree: `cli/spin.py::_writer_id()` (line 750) is
-called exactly once per `run_spin`/`run_resume` invocation (lines 1494 and 1972 respectively) --
+`writer_id=`/`_writer_id()` call site in the tree: `cli/loop_run.py::_writer_id()` (line 750) is
+called exactly once per `run_loop`/`run_resume` invocation (lines 1494 and 1972 respectively) --
 one writer_id for the *whole launched run*, covering however many stories that run's own selector
 resolved, not one per story. `supervisor/__main__.py:839` mints exactly one writer_id per
 supervisor *process* (`f"supervisor-{os.getpid()}"`) -- one supervisor per watched run (see § 3).
@@ -113,17 +113,17 @@ clamps to 1, and would be new work, not a gap in the proven mechanism.
 
 **One process, one watched run.** `supervisor/__main__.py::run_supervisor`'s own signature is
 `(home, slug, run_id, watched_pid, log_path, ...)` (`supervisor/__main__.py:622-626`) -- every
-argument is scoped to exactly one run and one watched PID. `cli/spin.py`'s own docstring confirms
-the spawn shape: `run_spin`'s order-of-operations names `ProcessPort.spawn_detached` the
+argument is scoped to exactly one run and one watched PID. `cli/loop_run.py`'s own docstring confirms
+the spawn shape: `run_loop`'s order-of-operations names `ProcessPort.spawn_detached` the
 supervisor sidecar "as the LAST step, whether or not the outcome append itself succeeded"
-(`cli/spin.py:41-43`), and Story 3.4's own paragraph spells out exactly what that launches:
+(`cli/loop_run.py:41-43`), and Story 3.4's own paragraph spells out exactly what that launches:
 "`spawn_detached` launches `python -m pyforge.marshal.supervisor <home> <slug> <run_id>
-<spin_result.pid> <supervisor_log>` detached" (`cli/spin.py:48-50`) -- one sidecar process spawned
-per successful spin invocation, watching that invocation's one `harness.spin()` PID.
+<launch_result.pid> <supervisor_log>` detached" (`cli/loop_run.py:48-50`) -- one sidecar process spawned
+per successful spin invocation, watching that invocation's one `harness.launch_loop()` PID.
 
-**No registry of live supervisors, and no concurrent-spin guard.** `run_spin`'s own precondition
-chain (`cli/spin.py:1166-1466`, `MRS-SPIN-001` slug shape, `MRS-SPIN-002` loop home provisioned,
-`MRS-SPIN-005` story feed readable) checks nothing about whether another `marshal factory spin`
+**No registry of live supervisors, and no concurrent-spin guard.** `run_loop`'s own precondition
+chain (`cli/loop_run.py:1166-1466`, `MRS-LOOP-001` slug shape, `MRS-LOOP-002` loop home provisioned,
+`MRS-LOOP-005` story feed readable) checks nothing about whether another `marshal factory loop`
 is already running against the *same* loop home. Nothing in this tree maintains a registry of
 which loop homes currently have a live supervisor attached, and no lock prevents two overlapping
 `spin` invocations against one home.

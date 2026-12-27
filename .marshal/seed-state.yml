@@ -43,12 +43,12 @@ managed:
 - id: gitignore
   path: .gitignore
   class: hybrid-managed-region
-  body_sha: 4d1c8fdb
+  body_sha: 7ed3ad86
   inserted_region_spans:
   - name: model-ignores
     start: 75
     end: 2674
-    body_sha: 4d1c8fdb
+    body_sha: 7ed3ad86
 - id: readme-badge
   path: README.md
   class: hybrid-managed-region

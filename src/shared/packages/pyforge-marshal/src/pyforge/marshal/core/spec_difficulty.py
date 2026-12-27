@@ -60,7 +60,7 @@ banner (``_skip_leading_banner``, mirroring ``core/promotion.py``,
 ``core/spec_surface.py``, and ``core/spec_low_risk.py``'s identical
 helper) is skipped before the fence check, so a promoted, banner-topped
 Tier-3 story spec's ``difficulty:`` is no longer misread as absent by the
-``lines[0] == "---"`` check -- reached via ``cli/spin.py::
+``lines[0] == "---"`` check -- reached via ``cli/loop_run.py::
 _story_declared_difficulty``, a real caller reading the same tracked spec
 family this parser's siblings already guard against this bug.
 """

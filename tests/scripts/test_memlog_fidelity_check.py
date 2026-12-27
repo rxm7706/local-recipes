@@ -53,7 +53,7 @@ def _store(root: Path, *, dated_memlog: bool = True) -> None:
                         if dated_memlog
                         else {}
                     ),
-                    "architecture-cf-atlas/architecture-cf-atlas.md": "# a page, no spine\n",
+                    "architecture-conda-forge-atlas/architecture-conda-forge-atlas.md": "# a page, no spine\n",
                 },
             ),
             kit.Initiative(

@@ -307,14 +307,14 @@ def test_v6_activation_text_is_named():
 
 
 # Story 139.20: the run-watch skill reads a station's stories through the ticket tree, never a v6 planning path except
-# as dated history, and describes `factory spin`, `attach` and `resume` as parked with the condition that ends it
+# as dated history, and describes `factory loop`, `attach` and `resume` as parked with the condition that ends it
 # (MARSHL-CAP-309); `planning chain-regenerate`, which Story 139.22 removed, it names only as dated history.
 _V6_PLANNING = re.compile(r"planning-artifacts/|sprint-status|epics\.md|_bmad-output/projects/|chain-regenerate")
 _DATED = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _PARK_FACTS = (
-    "`marshal factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`",
+    "`marshal factory loop`, `attach` and `resume` refuse with `MRS-LOOP-019`",
     "a released bmad-loop whose ticket mode marshal has verified against its harness range",
-    "one Story that proves `factory spin` in one home",
+    "one Story that proves `factory loop` in one home",
 )
 
 

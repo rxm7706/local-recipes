@@ -41,7 +41,7 @@ not new instrumentation.
 ## The Problem
 
 The factory already produces excellent health signal — pyforge-warden's engine
-self-check, cf_atlas's staleness/behind-upstream/CVE/cadence CLIs — but that signal is
+self-check, conda_forge_atlas's staleness/behind-upstream/CVE/cadence CLIs — but that signal is
 scattered across tools an operator (or an agent like Marshal orchestrating a bmad-loop
 run) has to know about, invoke individually, and manually reconcile. Three concrete
 pains follow directly from the Dream and the domain research:
@@ -60,7 +60,7 @@ pains follow directly from the Dream and the domain research:
   abandonment-signal query separately, in three different output shapes, with no
   single "here's what changed" view. (Domain research: this is exactly the gap
   Renovate's Dependency Dashboard exists to close for its own ecosystem, and exactly
-  the gap cf_atlas is architecturally positioned to close natively — no third-party
+  the gap conda_forge_atlas is architecturally positioned to close natively — no third-party
   aggregator needed, unlike Renovate's own users.)
 - **No prescription.** Findings across warden (KEV/EPSS-gated CVEs) and atlas
   (staleness lag, abandonment, CWE category) exist but nothing ranks them into "do
@@ -84,7 +84,7 @@ ranking and normalization work, not new scanning:
   matching the domain convention every surveyed pre-flight tool converged on
   independently.
 - **`doctor monitor --fleet --watch staleness,cve,abandonment`** — continuous pulse.
-  Queries cf_atlas's existing `feedstock-health`/`staleness-report`/`behind-upstream`/
+  Queries conda_forge_atlas's existing `feedstock-health`/`staleness-report`/`behind-upstream`/
   `cve-watcher`/`release-cadence`/`adoption-stage` surfaces (CLI or MCP tool, decided at
   architecture stage) and normalizes their output into one envelope tagged by which
   instrument produced each finding — SARIF's aggregation discipline (multi-run,
@@ -109,7 +109,7 @@ architecture stage to confirm or refine.
 
 ## What Makes This Different
 
-Doctor's only real "moat" is that it doesn't need one: cf_atlas already has the
+Doctor's only real "moat" is that it doesn't need one: conda_forge_atlas already has the
 fleet-scale data model that comparable open-source tools (Renovate) have to hand-roll
 a workaround for (a custom JSON aggregator or a third-party operator layer), and
 pyforge-warden already has the exact typed subprocess-safety and exit-code discipline
@@ -139,7 +139,7 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 ## Success Criteria
 
 - `doctor check --env --engines` becomes the pre-flight step Marshal/bmad-loop runs
-  before every factory spin-up, and a missing engine or bad credential-scope config is
+  before every factory loop-up, and a missing engine or bad credential-scope config is
   caught there — not surfaced later as a confusing mid-build failure.
   **[ASSUMPTION — measurable target for PRD]**: zero mid-build failures attributable to
   an environment/engine condition `doctor check` could have caught, measured over the
@@ -161,7 +161,7 @@ keep; the bar is genuinely higher-quality triage, not just fewer keystrokes.
 - `doctor check --env --engines`: wraps warden's `--doctor` self-check (library call,
   not a second subprocess reimplementation) + a new credential/env-hygiene check
   category (JFROG_API_KEY-shaped findings as the worked example).
-- `doctor monitor --fleet --watch staleness,cve,abandonment`: normalizes cf_atlas's
+- `doctor monitor --fleet --watch staleness,cve,abandonment`: normalizes conda_forge_atlas's
   existing health/watch CLI or MCP-tool output into one tagged, schema-validated
   envelope.
 - `doctor diagnose --target … --prescribe`: partition (actionable/blocked/
@@ -205,7 +205,7 @@ prove the consolidation-and-ranking thesis on warden + atlas before widening sco
 - Does `doctor check --engines` call warden's self-check as a library import or as a
   subprocess? (Technical research flags this as needing an explicit ADR given
   warden's "sole subprocess site" ownership rule.)
-- Does `monitor --fleet` go through cf_atlas's MCP tool surface or its CLI layer?
+- Does `monitor --fleet` go through conda_forge_atlas's MCP tool surface or its CLI layer?
 - Is a persistent fleet-health surface (vs. CLI-output-only) needed for v1, or is that
   legitimately v1.x?
 - Exact scope of the credential/env-hygiene check category beyond the JFROG_API_KEY
@@ -240,7 +240,7 @@ and the 2026-08-08 domain refresh verified that every load-bearing convention th
 imported from the domain survey **held under implementation pressure**: read-only enforced
 by an AST meta-test (not discipline), tri-state `DoctorStatus` load-bearing in real
 normalizer semantics, the "operability, not policy" exit-code split adopted wholesale from
-warden, and the brief's strongest prediction — that cf_atlas already *is* the fleet-scale
+warden, and the brief's strongest prediction — that conda_forge_atlas already *is* the fleet-scale
 data model Renovate users hand-roll — confirmed: `monitor --fleet` shipped four axes with
 zero new data pipeline.
 
@@ -265,7 +265,7 @@ refresh §1):
 **Success criteria, as measured at the refresh:** the consolidation half is structurally
 delivered (one CLI, one schema-versioned `DoctorReport`, `--json` everywhere, the 5-second
 budget guarded by a benchmark that also asserts a minimum findings count). The *adoption*
-half — Marshal running `doctor check` unprompted before every factory spin-up — was the
+half — Marshal running `doctor check` unprompted before every factory loop-up — was the
 open item as of 2026-08-08; its wiring lives outside Doctor's own stories.
 
 **Scope statement is now historical.** This brief bounded v1 to consolidation over

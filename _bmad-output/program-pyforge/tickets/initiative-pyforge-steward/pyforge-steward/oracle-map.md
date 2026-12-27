@@ -88,7 +88,7 @@ same change.
 | STEWRD-CAP-47 | — | none | — | A declared slot: v1 implements no board. |
 | STEWRD-CAP-48 | `bootstrap.py`, `cli.py` | package, live-tree | `unit/test_bootstrap.py`, `unit/test_bootstrap_remedies.py`, `unit/test_bootstrap_setup.py`, `unit/test_bootstrap_setup_flow.py` | |
 | STEWRD-CAP-49 | `keys.py` | live-tree, other-station | `unit/test_keys_http_bridge.py`, `.agents/skills/conda-forge-expert/tests/unit/test_http_resolvers.py`, `.agents/skills/conda-forge-expert/tests/unit/test_http_skip_auth.py`, `.agents/skills/conda-forge-expert/tests/unit/test_http_jfrog_host_gate.py` | The chokepoint is the conda-forge-expert `_http.py`. |
-| STEWRD-CAP-50 | — | other-station | `.agents/skills/conda-forge-expert/tests/unit/test_atlas_clis_smoke.py`, `.agents/skills/conda-forge-expert/tests/unit/test_detail_cf_atlas.py` | |
+| STEWRD-CAP-50 | — | other-station | `.agents/skills/conda-forge-expert/tests/unit/test_atlas_clis_smoke.py`, `.agents/skills/conda-forge-expert/tests/unit/test_detail_conda_forge_atlas.py` | |
 | STEWRD-CAP-51 | — | none | — | No test runs a pipeline phase against a mirror; the claim rests on its 2026-09-09 shipped marker. |
 | STEWRD-CAP-52 | — | none | — | A recorded document, `vocabulary-map.md`; no test reads it. |
 | STEWRD-CAP-53 | `frames.py` | live-tree | `unit/test_frame_preflight.py` | |

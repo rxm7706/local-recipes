@@ -36,7 +36,7 @@ PAGE_PARQUET_CONSTANT: dict[str, str] = {
     "estate-cache": "ESTATE_CACHE_PARQUET",
     "staleness-report": "PACKAGES_PARQUET",
     "query-atlas": "PACKAGES_PARQUET",
-    "detail-cf-atlas": "PACKAGES_PARQUET",
+    "detail-conda-forge-atlas": "PACKAGES_PARQUET",
     "cve-watcher": "VULN_HISTORY_PARQUET",
     "version-downloads": "VERSION_DOWNLOADS_PARQUET",
     "release-cadence": "RELEASE_CADENCE_PARQUET",

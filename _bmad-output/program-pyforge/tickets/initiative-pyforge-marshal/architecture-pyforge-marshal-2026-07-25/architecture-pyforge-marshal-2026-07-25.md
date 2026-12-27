@@ -47,7 +47,7 @@ The supervisor is deliberately *not* a thread inside the run — it is a separat
 ```mermaid
 graph TD
   subgraph CLI["cli/ — argument parsing, exit codes, rendering"]
-    C1[init] --> C2[factory spin]
+    C1[init] --> C2[factory loop]
     C2 --> C3[gate evaluate]
     C3 --> C4[deploy]
     C4 --> C5[status]
@@ -154,7 +154,7 @@ graph TD
 
 - **Binds:** FR-49, FR-50, FR-51, FR-53, FR-54, FR-10, FR-48
 - **Prevents:** two components resolving different effective values because one re-read a layer mid-run, and the hand-edited-shared-file pattern the current stack depends on.
-- **Rule:** composition happens once at `init`/`spin`, producing an immutable `EffectivePolicy` value that is materialized into the loop home and journaled with a content hash. Every consumer reads the materialized artifact. A mid-run change requires a new composition and lands as an explicit journal decision entry carrying the old and new hashes. **No Marshal code edits a shared repo-level file to express project-specific configuration — **except a file declared a derived artifact under AD-12 and rendered from the canonical content-addressed policy** (today: `.bmad-loop/policy.toml`, per AD-35). A rendered artifact is not a hand-edit: its source is governed, it is reproducible from that source, and it is untracked so it cannot bleed across projects (amended 2026-07-25, F-1).**
+- **Rule:** composition happens once at `init`/`loop`, producing an immutable `EffectivePolicy` value that is materialized into the loop home and journaled with a content hash. Every consumer reads the materialized artifact. A mid-run change requires a new composition and lands as an explicit journal decision entry carrying the old and new hashes. **No Marshal code edits a shared repo-level file to express project-specific configuration — **except a file declared a derived artifact under AD-12 and rendered from the canonical content-addressed policy** (today: `.bmad-loop/policy.toml`, per AD-35). A rendered artifact is not a hand-edit: its source is governed, it is reproducible from that source, and it is untracked so it cannot bleed across projects (amended 2026-07-25, F-1).**
 
 ### AD-11 — The loop home is the unit of isolation, and the write boundary
 
@@ -529,7 +529,7 @@ shipped stories, not all strictly independent of later epics' groundwork).
 | Concern | Convention |
 | --- | --- |
 | **Package / module naming** | dist `pyforge-marshal`; import root `pyforge.marshal`; console script `marshal`. Modules are lowercase, singular nouns for domains (`policy`, `gate`, `journal`), `<domain>_<impl>` for adapters (`harness_bmadloop`, `vcs_git`). |
-| **Command naming** | verb-first, matching the crew charter: `init`, `factory spin`, `gate evaluate`, `deploy`, `status`, `adapters <sub>`, `config`. Subcommands are verbs (`adapters sync|probe|conform|matrix|check`). |
+| **Command naming** | verb-first, matching the crew charter: `init`, `factory loop`, `gate evaluate`, `deploy`, `status`, `adapters <sub>`, `config`. Subcommands are verbs (`adapters sync|probe|conform|matrix|check`). |
 | **Value types** | frozen dataclasses in `core/model.py`. No dicts cross a module boundary inside `core`. Ports exchange these types, never raw JSON. |
 | **Identifiers** | story key `<epic>.<seq>` with an optional ordered suffix, normalized on read (AD-23, AD-38). **Run id is minted by Marshal** (AD-25); the harness's id is a foreign correlation field, never a key. Loop-home slug is the BMAD project slug. Adapter name is the profile's `name`. |
 | **Dates & times** | UTC, ISO-8601 with explicit `Z`. **Millisecond precision in journal records** (AD-28/AD-30 order by `(ts, writer_id, counter)`); second precision elsewhere. Durations in whole seconds. Local time appears only in human rendering. |
@@ -619,7 +619,7 @@ src/shared/packages/pyforge-marshal/
 
 ```mermaid
 graph LR
-  OP([operator]) -->|marshal spin| CLI[marshal CLI]
+  OP([operator]) -->|marshal factory loop| CLI[marshal CLI]
   CLI -->|detached spawn| SUP[marshal supervisor<br/>separate process]
   CLI -->|via HarnessPort| BL[bmad-loop run]
   BL -->|spawns| MUX[multiplexer session]
@@ -2534,7 +2534,7 @@ leaves to the profile and the policy block.
 ## Currency reconciliation — 2026-11-04 (Story 113.17)
 
 `prd→arch` edge after the PRD's § Currency reconciliation — 2026-11-04 (Story 113.17). No AD is added, amended or removed.
-The refused set grows for one stage: `drift` also refuses a model a `marshal factory spin` session can author with. That is
+The refused set grows for one stage: `drift` also refuses a model a `marshal factory loop` session can author with. That is
 the same decision under AD-10, AD-35 and AD-50, that the render refuses the author's own model, read from spin's own render.
 
 ## Currency reconciliation — 2026-11-05
@@ -2766,7 +2766,7 @@ stays held"; they are dated record and keep their words.
   `cli/planning.py` and `ports/skill_invoke.py` do not exist; `grep -ri skill_invoke` over the package finds nothing), so
   AD-4, AD-20 and AD-34 hold as written, and the notes of 2026-09-27 and 2026-10-08 that name `core/chain_regen` stay as
   dated record.
-- **AD-3, AD-32, AD-33 and AD-78** hold as written, as on 2026-12-06: the loop homes stay parked (`cli/spin.py:1127`) and
+- **AD-3, AD-32, AD-33 and AD-78** hold as written, as on 2026-12-06: the loop homes stay parked (`cli/loop_run.py:1127`) and
   the harness seam stays the one caller of bmad-loop. `marshal adapters smoke` still starts a bmad-loop run, in an
   ephemeral home of its own (`cli/adapters.py:1902`), through that seam (`harness.run_smoke`, `:2100`); the decision is the
   lead session's (L2705), and it adds no caller.

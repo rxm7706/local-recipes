@@ -38,7 +38,7 @@ Pre-flight + fleet-watch diagnostics for the pyforge factory.
 positional arguments:
   {check,monitor,diagnose,backlog-intake,flags}
     check               run pre-flight diagnostics (engine availability + env hygiene)
-    monitor             fleet-pulse watch over cf_atlas's staleness/cve/abandonment signals
+    monitor             fleet-pulse watch over conda_forge_atlas's staleness/cve/abandonment signals
     diagnose            gather + (optionally) partition/rank/root-cause one target
     backlog-intake      scan every initiative's tracked deferred-work-ledger.md for entries naming
                         an epic/story, fleet wide

@@ -1,4 +1,4 @@
-# Validation Report — cf_atlas Kedro/Dagster/DuckDB Migration PRD
+# Validation Report — conda_forge_atlas Kedro/Dagster/DuckDB Migration PRD
 
 - **PRD:** `_bmad-output/planning-artifacts/prds/prd-pyforge-atlas-2026-07-17/prd.md`
 - **Rubric:** `.claude/skills/bmad-prd/assets/prd-validation-checklist.md`

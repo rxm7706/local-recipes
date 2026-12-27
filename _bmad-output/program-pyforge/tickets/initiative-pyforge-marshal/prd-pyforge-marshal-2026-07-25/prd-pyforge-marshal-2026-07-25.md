@@ -80,7 +80,7 @@ Today the capability runs as a hand-assembled stack of an external orchestrator 
 
 ### 2.3 Key User Journeys
 
-- **UJ-1. The overnight wave.** The operator has an approved epic of eight stories. They run `marshal factory spin --epic 6` and go to bed. The supervisor watches each session; one dev session's API connection drops mid-response and is detected idle at 25 minutes, stopped, and retried rather than burning to a 4M-token cap. One story hits a genuine spec contradiction and escalates — the run pauses and notifies rather than guessing. By morning six stories are merged with green verifies, one is waiting on a human decision, one is deferred with a named reason. *Realizes FR-9, FR-13, FR-15, FR-17.*
+- **UJ-1. The overnight wave.** The operator has an approved epic of eight stories. They run `marshal factory loop --epic 6` and go to bed. The supervisor watches each session; one dev session's API connection drops mid-response and is detected idle at 25 minutes, stopped, and retried rather than burning to a 4M-token cap. One story hits a genuine spec contradiction and escalates — the run pauses and notifies rather than guessing. By morning six stories are merged with green verifies, one is waiting on a human decision, one is deferred with a named reason. *Realizes FR-9, FR-13, FR-15, FR-17.*
 
 - **UJ-2. The contract freeze.** Story 6.1 amended a schema and froze three files. The operator sets the gate mode to per-story spec approval; every subsequent producer story pauses after drafting its spec. The operator reads the spec, and `marshal gate evaluate --scope-check` confirms the story's declared surface does not touch the frozen trio. Approval releases the story. *Realizes FR-20, FR-22, FR-24.*
 
@@ -293,9 +293,9 @@ The operator can list all loop homes with their resolved active project.
 
 ---
 
-### 7.2 Run supervision — `marshal factory spin`
+### 7.2 Run supervision — `marshal factory loop`
 
-**Description.** The launch verb, and the home of Marshal's differentiator. `marshal factory spin` starts or resumes a gated run against an approved spec — **always detached**, so the foreground-timeout failure that killed a run mid-review is structurally impossible — with a supervisor attached that watches from outside the agent session. The supervisor detects idle strands, enforces budget ceilings, surfaces escalations, and writes the run journal. Realizes UJ-1, UJ-3.
+**Description.** The launch verb, and the home of Marshal's differentiator. `marshal factory loop` starts or resumes a gated run against an approved spec — **always detached**, so the foreground-timeout failure that killed a run mid-review is structurally impossible — with a supervisor attached that watches from outside the agent session. The supervisor detects idle strands, enforces budget ceilings, surfaces escalations, and writes the run journal. Realizes UJ-1, UJ-3.
 
 **Functional Requirements:**
 
@@ -458,7 +458,7 @@ A fleet roll-up renders on both boards; live-only fields stay local.
 #### FR-180: A stale loop home cannot be spun *(added 2026-08-09 — `docs/dreams/pr-lifecycle.md`)* ← MARSHL-CAP-1
 Preflight refuses a loop home that is behind `main`, and reports one that has diverged from origin.
 **Consequences:**
-- **Preflight, not the landing path.** FR-173 makes a landing leave the home current, but a landing done by hand (`gh pr merge`) never runs it. Preflight is the chokepoint every `factory spin` must pass, so the check cannot be skipped.
+- **Preflight, not the landing path.** FR-173 makes a landing leave the home current, but a landing done by hand (`gh pr merge`) never runs it. Preflight is the chokepoint every `factory loop` must pass, so the check cannot be skipped.
 - **ERROR, not WARN**, because the failure is silent: a home on an old baseline sees its drift as non-gating `[drift-presumed]`, `spec_surface_check` exits 0, and the S-13.7 guard never bites. Measured 2026-08-09 — a current home self-reconciled 4/4, a stale one 0/3, with nothing failed and nothing logged. It is clearable by one `git merge --ff-only`, so it gates without being an unclearable red.
 - **AHEAD is not BEHIND.** A home carrying unlanded story merges is the ordinary mid-run state and must not be refused.
 - **FR-173 is amended to include the push.** Returning the station branch to `main` locally is not enough: provisioning reads **origin**, so a re-provisioned home would clone a stale branch. Measured the same day — seven homes sat 33–74 commits behind on origin after their work had already landed.
@@ -476,7 +476,7 @@ When the supervisor sidecar is dead, `derive_home_state` consults a second, inde
 #### FR-182: A story's declared difficulty actually picks its model *(added 2026-08-14 backfill — `docs/dreams/adaptive-model-tiering.md`; shipped via Story 3.11)* ← MARSHL-CAP-19
 A project's declared `model_tier_map` and a story's declared `difficulty:` change which model runs each stage: the rendered `policy.toml` differs from the undeclared baseline in exactly the mapped stages, and the resolution is journaled at launch.
 **Consequences:**
-- Reuses FR-51's already-shipped chain (`core/spec_difficulty.py`, `cli/spin.py` resolution, `render_policy_toml` tier-batching) — no second mechanism; this FR is the *feeding* of that chain, which grep proved fully built and permanently unused (zero real map entries, zero declared difficulties across all 8 loop homes).
+- Reuses FR-51's already-shipped chain (`core/spec_difficulty.py`, `cli/loop_run.py` resolution, `render_policy_toml` tier-batching) — no second mechanism; this FR is the *feeding* of that chain, which grep proved fully built and permanently unused (zero real map entries, zero declared difficulties across all 8 loop homes).
 - Difficulty is **authored**, not derived: a Tier-3 story-spec frontmatter `difficulty:` key against the vocabulary `marshal-policy.toml` maps.
 - A mismatched or undeclared story still reports via the existing `batching_report` path, unchanged.
 
@@ -779,7 +779,7 @@ Status output has a versioned schema downstream consumers can depend on.
 **Consequences:**
 - `marshal check` invokes `scripts/detectors.py`'s derived registry and returns the same findings as the standalone pixi task — a route, not a reimplementation (wrap-never-absorb applies to detector tooling exactly as it does to the engine).
 - `marshal status`'s fleet view (FR-36) may surface a summarized detector-registry state per row; the detailed findings remain `check`'s own output, not duplicated into `status`.
-- Context (active project, loop home, composed policy, in-scope story) resolves once per `marshal` invocation and threads to whichever verb is routed to — `run` (`factory spin`), `status`, `check`, and `land` alike — rather than each accepting it as a separately-supplied argument.
+- Context (active project, loop home, composed policy, in-scope story) resolves once per `marshal` invocation and threads to whichever verb is routed to — `run` (`factory loop`), `status`, `check`, and `land` alike — rather than each accepting it as a separately-supplied argument.
 - *Non-goal carried from the source Dream: this FR does not decide the final verb names for `run`/`status`/`land` (Q-15), and does not resolve which of the 51 `bmad-*` skills Marshal may route to versus must never contain (Q-16) — both stay open, named rather than invented.*
 
 ---
@@ -923,7 +923,7 @@ Marshal is installable as a conda package and as a wheel.
 - Wheel and sdist build from the same source tree.
 - Installing the conda package yields a working `marshal --help` and `marshal --version` with the harness resolvable.
 - *This is the operative half of the §5 wrap decision: one install command yields the whole stack.*
-- *(2026-12-06, the move to BMAD v7; built 2026-12-12, Story 139.7)* From the cutover no run is launched on the harness, bar the one verb named at the end of this line: `marshal factory spin`, `attach` and `resume` refuse by name (`MRS-SPIN-019`) and the loop homes are parked (FR-259); the pinned range does not move. `marshal adapters smoke` stays unparked: it still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there (a decision of the lead session of 2026-12-12; not the operator's words).
+- *(2026-12-06, the move to BMAD v7; built 2026-12-12, Story 139.7)* From the cutover no run is launched on the harness, bar the one verb named at the end of this line: `marshal factory loop`, `attach` and `resume` refuse by name (`MRS-LOOP-019`) and the loop homes are parked (FR-259); the pinned range does not move. `marshal adapters smoke` stays unparked: it still writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there (a decision of the lead session of 2026-12-12; not the operator's words).
 
 #### FR-57: Version and capability reporting ← MARSHL-CAP-8
 `marshal --version` reports Marshal's version and the resolved harness version.
@@ -959,7 +959,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 
 ### 9.1 In Scope
 
-- All four charter verbs (`init`, `factory spin`, `gate evaluate`, `deploy`) plus `status` and `adapters`.
+- All four charter verbs (`init`, `factory loop`, `gate evaluate`, `deploy`) plus `status` and `adapters`.
 - Loop-home provisioning, per-worktree project state, Tier-3 backlink, isolation verification, teardown.
 - The supervisor: idle-strand detection, budget ceilings, escalation surfacing, run journal.
 - Gate evaluation as a standalone object, with frozen-surface scope checks, doc-only classification, the autonomy-labelled gate-mode ladder, and **binding to the tracked spec's Success signal (FR-64, per the `docs/dreams/fidelity-enforcement.md` ruling)**.
@@ -1066,7 +1066,7 @@ Fixes that belong upstream are tracked as such rather than worked around indefin
 
 **Q-15/Q-16 added 2026-08-01, carried from `spec-one-front-door`'s own two live open questions rather than resolved by invention.**
 
-15. **Q-15 — Exact verb surface beyond `check`.** `spec-one-front-door` names `run`/`status`/`check`/`land`/`switch`(shipped)/`homes`(shipped) as candidates it explicitly says to argue with, not a decided list. FR-65 below builds `check` (net-new); `run`/`status`/`land` already exist as `factory spin`/`status`/`land` (FR-9..11, FR-36, FR-59/60) and this PRD does not rename them pending an operator call on whether the shorter forms are worth the churn.
+15. **Q-15 — Exact verb surface beyond `check`.** `spec-one-front-door` names `run`/`status`/`check`/`land`/`switch`(shipped)/`homes`(shipped) as candidates it explicitly says to argue with, not a decided list. FR-65 below builds `check` (net-new); `run`/`status`/`land` already exist as `factory loop`/`status`/`land` (FR-9..11, FR-36, FR-59/60) and this PRD does not rename them pending an operator call on whether the shorter forms are worth the churn.
 16. **Q-16 — Route-versus-contain boundary, per `bmad-*` skill.** Context supplied once (the front door's stated value) does not by itself say where "supplying context" ends and "containing a skill's logic" begins, across the 51 `bmad-*` skills Marshal routes to. Precedent sets per skill as routing is implemented; FR-65's `marshal check` is the first concrete site this will be tested against.
 
 ---
@@ -2462,7 +2462,7 @@ Cursor ran out of usage on 2026-09-18 (operator ruling). Every station's `marsha
 that named the 2026-09-13 Cursor Ultra ladder moved back to `harness_preference = ["claude"]`
 with the sonnet-dev / opus-review tier map (herald PR #1458 first; marshal and doctor with this
 reconcile). FR-198 exists so the next such flip needs no policy PR. The tests that pinned the
-Cursor ids (`test_dispatch_retry.py`, `test_spin.py`) now assert the shape the station's own
+Cursor ids (`test_dispatch_retry.py`, `test_loop_run.py`) now assert the shape the station's own
 tier map declares — a pinned ladder had turned marshal's own verify command red on `main`.
 
 **Ledger state at this stamp** (measured with `fleet_scan.parse_sprint_status`, not a regex):
@@ -3656,7 +3656,7 @@ Behind `pyforge.marshal.egm_dispatch_readiness`, default off; off, dispatch proc
 #### FR-243: The drift stage reads an epic's code against its Spec at retro time ← MARSHL-CAP-301
 `marshal factory challenge --project <station> --stage drift --epic <n>` (§ 51) runs `codebase-details` and
 `zoom-out` over the epic's story specs and the `src/` paths they name and writes the report under Tier 3, refusing a
-`model` a `marshal factory spin` session can author with (§ Currency reconciliation — 2026-11-04 (Story 113.17));
+`model` a `marshal factory loop` session can author with (§ Currency reconciliation — 2026-11-04 (Story 113.17));
 `bmad-retrospective`'s team override `_bmad/custom/bmad-retrospective.toml` names the verb and the
 `pyforge.marshal.egm_retro_drift` switch as an activation step, so a retro on a marshal epic cites the report (that
 citation is checked at review, § 53); `spec-surface` and `bmad-drift` are unchanged and the report is advisory. Behind
@@ -3911,7 +3911,7 @@ unchanged, and the FR space stays FR-1..FR-245.
 `spec-pyforge-marshal`'s memlog (2026-11-04) carries the operator's ruling closing the spin gap, and MARSHL-CAP-301 is re-derived:
 
 - **FR-243 ← MARSHL-CAP-301:** `drift` is the one stage that reads what a dev session wrote, so it refuses a `model` a
-  `marshal factory spin` session can author with, read from the policy spin renders. The body above follows.
+  `marshal factory loop` session can author with, read from the policy spin renders. The body above follows.
 
 **Content changed:** this section, the FR-243 body above, and `updated:`. No FR is added or renumbered. Every arrow is
 unchanged, and the FR space stays FR-1..FR-245.
@@ -4143,13 +4143,13 @@ the target's status in `marshal factory drain --plan`; it starts once the target
 ticket is a registered finding (Story 139.5).
 **2026-12-07 (operator ruling (ai): 'A ninth initiative (Recommended)'; built 2026-12-12, Story 139.5):** the live-tree test holds that every `needs:` line in every initiative of the program resolves, nine with the guild initiative.
 
-#### FR-259: `factory spin` refuses by name, and the loop homes are parked ← MARSHL-CAP-309
-From the cutover marshal launches no bmad-loop run. `marshal factory spin`, `attach` and `resume` stay listed and
+#### FR-259: `factory loop` refuses by name, and the loop homes are parked ← MARSHL-CAP-309
+From the cutover marshal launches no bmad-loop run. `marshal factory loop`, `attach` and `resume` stay listed and
 refuse with one registered finding that names the reason and the condition that ends it; each loop home shows as
 `parked`, is still fast-forwarded by `marshal refresh`, and gets no bmad-loop policy. **Consequences (testable):** the
 three verbs refuse with the registered code and the usage exit code; `marshal homes --format json` gives each home
 `parked`; `marshal preflight` on a parked home that is otherwise sound exits 0 (Story 139.7).
-**2026-12-07 (operator rulings (z): 'Lock at released tag (Recommended)', (ay): 'Un-park, after a proof (Recommended)', provisional, and (bf): 'Confirm all seven (Recommended)'; built 2026-12-12, Story 139.7):** bmad-loop's three skills stay installed and locked at the released tag while the verbs are parked; the refusal names two conditions, a released ticket mode marshal has verified and, after it, the proof of `factory spin` in one home; the Story of that proof is not minted, and the operator is asked again at the release. One verb is outside the refusal, so the body's "launches no bmad-loop run" and "gets no bmad-loop policy" do not hold for it: `marshal adapters smoke` stays unparked, writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there, since the un-park condition is a released bmad-loop whose ticket mode marshal has verified against its harness range and the smoke is the tool that verifies it (a decision of the lead session of 2026-12-12 under the operator's standing word 'Pre-approve, keep final gate (Recommended)'; not the operator's words; `cli/adapters.py:1902`).
+**2026-12-07 (operator rulings (z): 'Lock at released tag (Recommended)', (ay): 'Un-park, after a proof (Recommended)', provisional, and (bf): 'Confirm all seven (Recommended)'; built 2026-12-12, Story 139.7):** bmad-loop's three skills stay installed and locked at the released tag while the verbs are parked; the refusal names two conditions, a released ticket mode marshal has verified and, after it, the proof of `factory loop` in one home; the Story of that proof is not minted, and the operator is asked again at the release. One verb is outside the refusal, so the body's "launches no bmad-loop run" and "gets no bmad-loop policy" do not hold for it: `marshal adapters smoke` stays unparked, writes a bmad-loop policy into an ephemeral home of its own and starts a bmad-loop run there, since the un-park condition is a released bmad-loop whose ticket mode marshal has verified against its harness range and the smoke is the tool that verifies it (a decision of the lead session of 2026-12-12 under the operator's standing word 'Pre-approve, keep final gate (Recommended)'; not the operator's words; `cli/adapters.py:1902`).
 
 #### FR-260: Marshal's rules for a build session are overrides and gates ← MARSHL-CAP-310
 Each behaviour marshal added to `bmad-build-auto` by editing its files has one named home: an override in
@@ -4287,7 +4287,7 @@ retire), FR-193 (139.2), FR-224 (139.17), FR-240 and FR-245 (139.12) and FR-257 
 to 139.11 and 139.18; the intro of that section no longer says every Story is `blocked`). Checked against the tree:
 `cli/planning.py`, `core/chain_regen.py` and `ports/skill_invoke.py` are gone and
 `tests/unit/test_planning_verb_is_gone.py` holds the verb refused (139.22); `cli/adapters.py:1086` and `:1394`,
-`core/skill_projection.py:82` (139.21); `cli/config.py:605` (139.8); `cli/spin.py:1127` and `core/findings.py:2124`
+`core/skill_projection.py:82` (139.21); `cli/config.py:605` (139.8); `cli/loop_run.py:1127` and `core/findings.py:2124`
 (139.7); `scripts/bmad_tea_playwright.py:4` (139.16); `dispatch_land.py:1291` (139.6); `cli/dispatch.py:5735` (139.2);
 `cli/challenge.py:87`, `:89`, `:474` (139.12); `core/ticket_status.py` and `core/status.py:2398` (139.11, 139.18);
 `core/dispatch.py:757` to `:770` (139.10); `core/spec_low_risk.py:77` (139.9); `planning_store.py:71` of pyforge-core

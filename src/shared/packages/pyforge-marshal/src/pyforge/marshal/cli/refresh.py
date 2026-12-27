@@ -12,7 +12,7 @@ push the updated branch targeting ``loop/<slug>`` only; re-render
 ``sprint-status.yaml`` from its tracked ``sprint-status-ledger.yaml``
 through ``scripts/promote_sprint_status.py --feed-only`` (found live
 2026-09-10 that nothing kept the feed in sync with the tracked ledger, so
-``marshal factory spin``/``bmad-loop`` silently saw a stale story set while
+``marshal factory loop``/``bmad-loop`` silently saw a stale story set while
 ``marshal factory dispatch``/``bmad-build-auto`` correctly read the ledger;
 Story 107.1 replaced the ``sprint_plan.py generate`` run that did this from
 ``epics.md``, whose 60-character slugs put a second key for every long title

@@ -3,7 +3,7 @@
 **Transport decision (Story E1 — resolved here; live wire DEFERRED).** The AC lets the
 transport resolve in this story and lets the *live cross-process* wire be deferred. We
 resolve it as **direct in-process message-passing** (:func:`hand_off` → :class:`AuthoringInbox`):
-the ``cf_atlas`` analytical agent serializes a payload to a genuine ``a2a.types.Message`` and
+the ``conda_forge_atlas`` analytical agent serializes a payload to a genuine ``a2a.types.Message`` and
 delivers it directly to the ``conda-forge-expert`` authoring agent's inbox, which deserializes
 it back to the exact payload. This is a real (in-process) A2A hand-off proving the
 analytical→authoring direction with ZERO network — the offline/deterministic gate contract.
@@ -153,7 +153,7 @@ def hand_off(
     *,
     message_id: str | None = None,
 ) -> AtlasPayload:
-    """The ``cf_atlas`` analytical agent hands a structured payload to the authoring inbox.
+    """The ``conda_forge_atlas`` analytical agent hands a structured payload to the authoring inbox.
 
     Serializes to a genuine a2a ``Message`` and delivers it directly (in-process). Returns
     the payload the authoring side decoded — equal to ``payload``, proving the

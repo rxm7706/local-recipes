@@ -136,22 +136,22 @@ no v6 ledger is read in its place [AST:src/pyforge/marshal/cli/dispatch.py:L5562
 story and every refusal decidable before launch, and launches nothing (exit 4 when a station's next story would not
 dispatch cleanly, 1 when a plan cannot be computed, 0 otherwise); `--all-stories` and `--check-env` extend it.
 
-**Factory spin, attach and resume are parked.** `factory spin`, `attach` and `resume` stay listed (their
+**Factory loop, attach and resume are parked.** `factory loop`, `attach` and `resume` stay listed (their
 help starts `[parked]`) and each refuses before any launch with one line on standard error,
-`marshal factory <verb>: MRS-SPIN-019 <reason>`, and exit 2. Why: the loop homes are parked: the released
+`marshal factory <verb>: MRS-LOOP-019 <reason>`, and exit 2. Why: the loop homes are parked: the released
 bmad-loop reads a story feed the ticket tree no longer writes, and its ticket mode is unreleased; it also
 drives a build skill the estate no longer carries. They un-park after (1) a released bmad-loop whose ticket
 mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story
-that proves `marshal factory spin` in one home. The park is one switch in code
+that proves `marshal factory loop` in one home. The park is one switch in code
 (`LOOP_HOMES_PARKED`), never a flag [SRC:src/pyforge/marshal/core/status.py:L426-L455]
-[AST:src/pyforge/marshal/cli/spin.py:L1123] [AST:src/pyforge/marshal/cli/spin.py:L1148]. Do not run spin, attach or resume, and do not
+[AST:src/pyforge/marshal/cli/loop_run.py:L1123] [AST:src/pyforge/marshal/cli/loop_run.py:L1148]. Do not run loop, attach or resume, and do not
 describe spin as a launch that works today. While parked, `marshal homes` and `marshal status`
 show each home as `home_state: parked`; `marshal refresh` still fast-forwards a home and skips its
 policy render with the reason [SRC:src/pyforge/marshal/cli/refresh.py:L145-L150];
-`marshal preflight` reports `story_feed: parked` (`MRS-SPIN-019`, a WARN, so a parked and otherwise
+`marshal preflight` reports `story_feed: parked` (`MRS-LOOP-019`, a WARN, so a parked and otherwise
 sound home exits 0) in place of the story-feed check
 [SRC:src/pyforge/marshal/cli/init.py:L1676-L1683]; and
-`marshal config --write-harness-policy` refuses with `MRS-SPIN-019` and exit 2
+`marshal config --write-harness-policy` refuses with `MRS-LOOP-019` and exit 2
 [SRC:src/pyforge/marshal/cli/config.py:L770-L779].
 `dispatch-attach`, `dispatch-resume`, `drain` and `checkpoint` are the other `factory` verbs.
 

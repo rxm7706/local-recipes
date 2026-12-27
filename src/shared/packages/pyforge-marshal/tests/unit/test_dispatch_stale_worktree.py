@@ -25,8 +25,8 @@ from pyforge.marshal.cli.dispatch import (
     _compose_policy,
     _live_dispatch_story_keys,
     gather_dispatch_journal_facts,
+    loop_home_in_flight_conflict,
     resolve_dispatch_session_verdict,
-    spin_loop_home_in_flight_conflict,
     station_finalize_pending_story,
     station_in_flight_conflict,
 )
@@ -309,15 +309,15 @@ def test_a_broken_worktree_that_still_exists_is_reported_in_the_evidence_never_r
     assert "rev-parse HEAD failed" in conflict.message
 
 
-def test_the_spin_guard_forwards_the_stale_run_warning(stale) -> None:
+def test_the_loop_guard_forwards_the_stale_run_warning(stale) -> None:
     repo, _run_dir, _worktree, _base = stale
     advisories: list[Finding] = []
 
-    conflict = spin_loop_home_in_flight_conflict(
+    conflict = loop_home_in_flight_conflict(
         fs=LocalFs(),
         vcs=GitVcs(),
         process=_ReusedPids(),
-        harness=object(),  # no spin runs under this home: the harness is never asked
+        harness=object(),  # no loop runs under this home: the harness is never asked
         home=repo,
         slug=_SLUG,
         story_key="92.1",

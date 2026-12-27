@@ -1372,7 +1372,7 @@ def test_probe_text_format_renders_without_crashing(capsys):
 # --- Story 6.5: `marshal adapters smoke` ------------------------------------
 #
 # `_provision_smoke_home` calls `write_policy_toml` DIRECTLY (the same real,
-# non-FsPort disk I/O `cli/spin.py`'s own `_resolve_model_tiering` already
+# non-FsPort disk I/O `cli/loop_run.py`'s own `_resolve_model_tiering` already
 # uses, mirroring that module's own test convention) -- so `home` here is a
 # genuine directory under pytest's `tmp_path` sandbox, never a purely
 # in-memory fake path. `FakeFs` still stands in for every OTHER write this

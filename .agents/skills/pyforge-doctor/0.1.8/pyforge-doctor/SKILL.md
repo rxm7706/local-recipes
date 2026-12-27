@@ -119,7 +119,7 @@ On 2026-12-25 it moved to `831d4b80e8`, the commit of a later correction; again 
 ## Description
 
 Pre-flight + fleet-watch diagnostics CLI consolidating pyforge-warden +
-cf_atlas signals into one schema-validated `DoctorReport`
+conda_forge_atlas signals into one schema-validated `DoctorReport`
 [SRC:pyproject.toml:L8].
 
 **The public contract** is

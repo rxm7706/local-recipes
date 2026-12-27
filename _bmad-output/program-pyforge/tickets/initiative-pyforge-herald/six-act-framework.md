@@ -191,7 +191,7 @@ All Herald pitch decks follow a **six-act narrative arc** plus appendix. The fra
 **Example CTAs**:
 - **Marshal**: "github.com/pyforge-guild/marshal • #marshal on Slack • marshal.readthedocs.io"
 - **Warden**: "github.com/pyforge-guild/warden • Join the compliance guild • Report issues: issues.new"
-- **Atlas**: "cf-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install cf-atlas`"
+- **Atlas**: "conda-forge-atlas.readthedocs.io • GitHub: gh-api • Try: `pip install conda-forge-atlas`"
 
 ---
 

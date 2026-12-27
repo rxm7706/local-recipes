@@ -68,7 +68,7 @@ verbs are the rows under it. A verb whose kill switch is off stays listed and re
 | `marshal factory dispatch-resume` | `--format`, `--json` |
 | `marshal factory drain` | `--mode`, `--station`, `--stories`, `--leave-remaining`, `--once`, `--max-cycles`, `--tick-seconds`, `--campaign`, `--format`, `--harness`, `--max-in-flight`, `--retry-environment-blocks`, `--plan`, `--all-stories`, `--check-env`, `--json` |
 | `marshal factory resume` | `--format`, `--json` |
-| `marshal factory spin` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
+| `marshal factory loop` | `--epic`, `--story`, `--max-count`, `--foreground`, `--format`, `--json` |
 | `marshal gate` | — |
 | `marshal gate evaluate` | `--project`, `--run`, `--scope-check`, `--story`, `--format`, `--json` |
 | `marshal homes` | `--format`, `--json` |
@@ -522,25 +522,25 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-SMOKE-005` | `unevaluable` |
 | `MRS-SMOKE-006` | `error` |
 | `MRS-SMOKE-007` | `warn` |
-| `MRS-SPIN-001` | `unevaluable` |
-| `MRS-SPIN-002` | `error` |
-| `MRS-SPIN-003` | `error` |
-| `MRS-SPIN-004` | `warn` |
-| `MRS-SPIN-005` | `error` |
-| `MRS-SPIN-006` | `warn` |
-| `MRS-SPIN-007` | `warn` |
-| `MRS-SPIN-008` | `warn` |
-| `MRS-SPIN-009` | `warn` |
-| `MRS-SPIN-010` | `error` |
-| `MRS-SPIN-011` | `error` |
-| `MRS-SPIN-012` | `warn` |
-| `MRS-SPIN-013` | `warn` |
-| `MRS-SPIN-014` | `unevaluable` |
-| `MRS-SPIN-015` | `warn` |
-| `MRS-SPIN-016` | `warn` |
-| `MRS-SPIN-017` | `warn` |
-| `MRS-SPIN-018` | `warn` |
-| `MRS-SPIN-019` | `warn` |
+| `MRS-LOOP-001` | `unevaluable` |
+| `MRS-LOOP-002` | `error` |
+| `MRS-LOOP-003` | `error` |
+| `MRS-LOOP-004` | `warn` |
+| `MRS-LOOP-005` | `error` |
+| `MRS-LOOP-006` | `warn` |
+| `MRS-LOOP-007` | `warn` |
+| `MRS-LOOP-008` | `warn` |
+| `MRS-LOOP-009` | `warn` |
+| `MRS-LOOP-010` | `error` |
+| `MRS-LOOP-011` | `error` |
+| `MRS-LOOP-012` | `warn` |
+| `MRS-LOOP-013` | `warn` |
+| `MRS-LOOP-014` | `unevaluable` |
+| `MRS-LOOP-015` | `warn` |
+| `MRS-LOOP-016` | `warn` |
+| `MRS-LOOP-017` | `warn` |
+| `MRS-LOOP-018` | `warn` |
+| `MRS-LOOP-019` | `warn` |
 | `MRS-STATUS-001` | `warn` |
 | `MRS-STATUS-002` | `warn` |
 | `MRS-STATUS-003` | `unevaluable` |

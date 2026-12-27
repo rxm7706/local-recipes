@@ -25,7 +25,7 @@ created: '2026-09-05'
 > **Updated 2026-07-29 (source_pin → v8.81.0; Round-4 code-audit remediation).** Added: a **6th shared-infrastructure module**, `_path_guard.py` (§ *Shared infrastructure*), and an **11th Critical Constraint** — *Every Recipe-Facing Path Argument Confines Through `_path_guard`* — because three surfaces (`submit_pr.prepare_branch`, `recipe_editor.execute_actions`, and Part 3's `trigger_build`) each hand-rolled or omitted the check. Two new meta-tests (`test_skill_files_tracked.py`, plus the previously-uncommitted `test_dashboard_renders.py`), so the meta count moves 9 → 11. **Governance note:** the CHANGELOG sentinel described below did its job — this pass could not have landed silently.
 
 
-The `conda-forge-expert` skill is **the heart of the system** — a Claude Code skill that encodes every conda-forge packaging decision so an AI agent can author, validate, build, and submit recipes that pass conda-forge review on first land. Parts 2 (`cf_atlas`) and 3 (`mcp-server`) are extensions of this part: Part 2 is the data pipeline encoded in this skill's `scripts/`, and Part 3 is the MCP wire format over this skill's `scripts/`. Part 4 (BMAD) is independent infrastructure that invokes this skill per the integration rules in `CLAUDE.md`.
+The `conda-forge-expert` skill is **the heart of the system** — a Claude Code skill that encodes every conda-forge packaging decision so an AI agent can author, validate, build, and submit recipes that pass conda-forge review on first land. Parts 2 (`conda_forge_atlas`) and 3 (`mcp-server`) are extensions of this part: Part 2 is the data pipeline encoded in this skill's `scripts/`, and Part 3 is the MCP wire format over this skill's `scripts/`. Part 4 (BMAD) is independent infrastructure that invokes this skill per the integration rules in `CLAUDE.md`.
 
 ---
 
@@ -101,7 +101,7 @@ The `JFROG_API_KEY` cross-host leak (per `docs/enterprise-deployment.md` § 2 �
 ├────────────────────────────────────────────────────────────────────────────┤
 │  Tier 3: DATA STATE  (.claude/data/conda-forge-expert/)
 │  → Mutable runtime artifacts (gitignored).
-│  → cf_atlas.db (Part 2 primary), vdb/ (vuln-db env), cve/, mapping caches.
+│  → conda_forge_atlas.db (Part 2 primary), vdb/ (vuln-db env), cve/, mapping caches.
 │  → Created/refreshed by Tier 1 scripts; consumed by Tier 1 + Tier 2 + Part 3's
 │    46 MCP tools.
 │  → ⚠ ABSENT in this checkout (2026-07-25): `.claude/data/` does not exist —
@@ -174,7 +174,7 @@ categorization table is itself an inspection checkpoint.
 
 ## Tier 1: The 66 Canonical Scripts
 
-**66 `.py` / 41,410 LOC** (re-counted 2026-07-25; was 54 at the last pass). Largest modules: `conda_forge_atlas.py` 8,902 · `scan_project.py` 3,703 · `recipe-generator.py` 2,653 · `inventory_match.py` 1,742 · `detail_cf_atlas.py` 1,210 · `recipe_optimizer.py` 1,115 · `bootstrap_data.py` 1,094 · `library_futures.py` 1,074 · `failure_analyzer.py` 1,026 · `_http.py` 1,024. Two modules (`conda_forge_atlas.py` + `scan_project.py`) are 30% of the tier by line count.
+**66 `.py` / 41,410 LOC** (re-counted 2026-07-25; was 54 at the last pass). Largest modules: `conda_forge_atlas.py` 8,902 · `scan_project.py` 3,703 · `recipe-generator.py` 2,653 · `inventory_match.py` 1,742 · `detail_conda_forge_atlas.py` 1,210 · `recipe_optimizer.py` 1,115 · `bootstrap_data.py` 1,094 · `library_futures.py` 1,074 · `failure_analyzer.py` 1,026 · `_http.py` 1,024. Two modules (`conda_forge_atlas.py` + `scan_project.py`) are 30% of the tier by line count.
 
 The 12 modules added since the 54-module tables below were written: `export_purls.py`, `mapping_gap.py`, `universe_sbom.py`, `inventory_match.py`, `add_handoff.py`, `library_futures.py`, `recommend_2027.py` (the cyclonedx-universe-inventory suite), `lts_registry_gap.py`, `cwe_seed_gap.py`, `spdx_schema_gap.py`, `license_map_gap.py` (the four read-only seed-gap suggesters), and `_cfy_template.py` (the universal `conda-forge.yml` pre-seed emitter, v8.61.0).
 
@@ -204,7 +204,7 @@ Grouped by function (script names map 1:1 to `.claude/skills/conda-forge-expert/
 | `name_resolver.py` | PyPI→conda name resolution engine (backs `get_conda_name` MCP tool) | `get_conda_name` |
 | `pr_artifacts.py` | Download a staged-recipes / feedstock PR's build artifacts into a local channel (v8.14.0) | `download_pr_artifacts` |
 
-### cf_atlas pipeline orchestration (7 modules — Part 2 core, hosted in Part 1)
+### conda_forge_atlas pipeline orchestration (7 modules — Part 2 core, hosted in Part 1)
 
 | Module | Role |
 |---|---|
@@ -212,31 +212,31 @@ Grouped by function (script names map 1:1 to `.claude/skills/conda-forge-expert/
 | `_cf_graph_versions.py` | Phase H cf-graph offline backend (v7.7.0) |
 | `_parquet_cache.py` | Phase F S3 parquet cache layer (v7.6.0) |
 | `atlas_phase.py` | Single-phase CLI entrypoint (`pixi run atlas-phase <ID>`) |
-| `bootstrap_data.py` | Full-pipeline orchestrator (mapping + CVE + vdb + cf_atlas + Phase N) |
-| `detail_cf_atlas.py` | Query helpers (`detail-cf-atlas` CLI) |
+| `bootstrap_data.py` | Full-pipeline orchestrator (mapping + CVE + vdb + conda_forge_atlas + Phase N) |
+| `detail_conda_forge_atlas.py` | Query helpers (`detail-conda-forge-atlas` CLI) |
 | `inventory_channel.py` | Channel inventory cache for `scan_project` |
 
 ### Atlas-intelligence query CLIs (31 modules — Part 2 read side)
 
-*(The table below enumerates the founding 20. The 11 added since — `export_purls`, `mapping_gap`, `universe_sbom`, `inventory_match`, `add_handoff`, `library_futures`, `recommend_2027`, `lts_registry_gap`, `cwe_seed_gap`, `spdx_schema_gap`, `license_map_gap` — all read `cf_atlas.db` + the vendored `data/` maps and are covered in Part 2's CLI roster. Six of them are **CLI/pixi-only with no MCP tool**: `library_futures`, `add_handoff`, and the four seed-gap suggesters; `mapping_gap` likewise has none.)*
+*(The table below enumerates the founding 20. The 11 added since — `export_purls`, `mapping_gap`, `universe_sbom`, `inventory_match`, `add_handoff`, `library_futures`, `recommend_2027`, `lts_registry_gap`, `cwe_seed_gap`, `spdx_schema_gap`, `license_map_gap` — all read `conda_forge_atlas.db` + the vendored `data/` maps and are covered in Part 2's CLI roster. Six of them are **CLI/pixi-only with no MCP tool**: `library_futures`, `add_handoff`, and the four seed-gap suggesters; `mapping_gap` likewise has none.)*
 
 | Module | CLI command | Reads from |
 |---|---|---|
-| `staleness_report.py` | `staleness-report` | cf_atlas.db |
-| `feedstock_health.py` | `feedstock-health` | cf_atlas.db + GitHub |
-| `whodepends.py` | `whodepends` | cf_atlas.db (Phase D dep graph) |
-| `behind_upstream.py` | `behind-upstream` | cf_atlas.db (Phase H upstream skew) |
-| `version_downloads.py` | `version-downloads` | cf_atlas.db (Phase F downloads + parquet cache) |
-| `release_cadence.py` | `release-cadence` | cf_atlas.db (Phase L cadence) |
-| `find_alternative.py` | `find-alternative` | cf_atlas.db (similar packages) |
-| `adoption_stage.py` | `adoption-stage` | cf_atlas.db (popularity tiers) |
-| `pypi_only_candidates.py` | `pypi-only-candidates` | cf_atlas.db `pypi_universe` LEFT JOIN `packages` (Phase D, v7.9.0+) — admin candidate-list of unmatched PyPI projects ordered by `last_serial DESC` |
-| `pypi_intelligence.py` | `pypi-intelligence` | cf_atlas.db `pypi_intelligence` side table (v8.1.0; activity_band / download counts / cross-channel BOOLs / packaging shape / conda-forge readiness score) |
-| `my_feedstocks.py` | `my-feedstocks` (default = portfolio; `--triage` = ranked punch list) | cf_atlas.db `package_maintainers` JOIN + composite urgency score across Phase G/H/M/N (v8.5.0) |
-| `platform_breakdown.py` | `platform-breakdown` | cf_atlas.db `package_platform_downloads` (Phase F+, v8.19.0; ARM/win/EOL share) |
-| `pyver_breakdown.py` | `pyver-breakdown` | cf_atlas.db `package_python_downloads` (Phase F+, v8.19.0; `--policy-check` python_min bump-safe flags) |
-| `channel_split.py` | `channel-split` | cf_atlas.db `package_channel_downloads` (Phase F+, v8.19.0; defaults-channel migration opportunities) |
-| `cve_watcher.py` | `cve-watcher` | vdb/ + cf_atlas.db (Phase G/G' CVE surface) |
+| `staleness_report.py` | `staleness-report` | conda_forge_atlas.db |
+| `feedstock_health.py` | `feedstock-health` | conda_forge_atlas.db + GitHub |
+| `whodepends.py` | `whodepends` | conda_forge_atlas.db (Phase D dep graph) |
+| `behind_upstream.py` | `behind-upstream` | conda_forge_atlas.db (Phase H upstream skew) |
+| `version_downloads.py` | `version-downloads` | conda_forge_atlas.db (Phase F downloads + parquet cache) |
+| `release_cadence.py` | `release-cadence` | conda_forge_atlas.db (Phase L cadence) |
+| `find_alternative.py` | `find-alternative` | conda_forge_atlas.db (similar packages) |
+| `adoption_stage.py` | `adoption-stage` | conda_forge_atlas.db (popularity tiers) |
+| `pypi_only_candidates.py` | `pypi-only-candidates` | conda_forge_atlas.db `pypi_universe` LEFT JOIN `packages` (Phase D, v7.9.0+) — admin candidate-list of unmatched PyPI projects ordered by `last_serial DESC` |
+| `pypi_intelligence.py` | `pypi-intelligence` | conda_forge_atlas.db `pypi_intelligence` side table (v8.1.0; activity_band / download counts / cross-channel BOOLs / packaging shape / conda-forge readiness score) |
+| `my_feedstocks.py` | `my-feedstocks` (default = portfolio; `--triage` = ranked punch list) | conda_forge_atlas.db `package_maintainers` JOIN + composite urgency score across Phase G/H/M/N (v8.5.0) |
+| `platform_breakdown.py` | `platform-breakdown` | conda_forge_atlas.db `package_platform_downloads` (Phase F+, v8.19.0; ARM/win/EOL share) |
+| `pyver_breakdown.py` | `pyver-breakdown` | conda_forge_atlas.db `package_python_downloads` (Phase F+, v8.19.0; `--policy-check` python_min bump-safe flags) |
+| `channel_split.py` | `channel-split` | conda_forge_atlas.db `package_channel_downloads` (Phase F+, v8.19.0; defaults-channel migration opportunities) |
+| `cve_watcher.py` | `cve-watcher` | vdb/ + conda_forge_atlas.db (Phase G/G' CVE surface) |
 | `cve_manager.py` | (no public CLI; backs `update_cve_database`) | cve/ feed cache |
 | `vulnerability_scanner.py` | (no public CLI; backs `scan_for_vulnerabilities` MCP tool) | vdb/ + recipe |
 | `cisa_kev_fetcher.py` | (no public CLI; CVE-scoring feed) | CISA KEV → `cisa_kev` table |
@@ -475,14 +475,14 @@ The Critical Constraint ("never mix formats in a build run") means `meta.yaml` m
 
 ## Atlas Intelligence Integration (SKILL.md § Atlas Intelligence Layer)
 
-Part 2 (cf_atlas) is owned conceptually by Part 1 — its scripts live in `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py` and its phase-CLI entrypoints share the wrapper layer. The skill exposes the atlas via:
+Part 2 (conda_forge_atlas) is owned conceptually by Part 1 — its scripts live in `.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py` and its phase-CLI entrypoints share the wrapper layer. The skill exposes the atlas via:
 
 - **Build**: `pixi run -e local-recipes bootstrap-data --fresh` (full) or `pixi run -e local-recipes atlas-phase <ID>` (single phase)
-- **Daily-use CLIs — 25**, per SKILL.md § *Daily-use CLIs (all offline; all support `--json`)*: `detail-cf-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`, `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`, `platform-breakdown`, `pyver-breakdown`, `channel-split`, `scan-project`, `export-purls`, `mapping-gap`, `universe-sbom`, `inventory-match`, `add-handoff`, `library-futures`, `recommend-2027`, `lts-registry-gap`, `cwe-seed-gap`, `spdx-schema-gap`, `license-map-gap`
+- **Daily-use CLIs — 25**, per SKILL.md § *Daily-use CLIs (all offline; all support `--json`)*: `detail-conda-forge-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`, `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`, `platform-breakdown`, `pyver-breakdown`, `channel-split`, `scan-project`, `export-purls`, `mapping-gap`, `universe-sbom`, `inventory-match`, `add-handoff`, `library-futures`, `recommend-2027`, `lts-registry-gap`, `cwe-seed-gap`, `spdx-schema-gap`, `license-map-gap`
 - **MCP exposure**: **not** every CLI — 6 are CLI/pixi-only with no MCP tool (`library-futures`, `add-handoff`, and the four seed-gap suggesters), and `mapping-gap` likewise has none. Part 2 records a live conflict over the read-CLI total (25 here vs "28 read CLIs" asserted by the Kedro reimplementation).
 - **When to invoke**: before any recipe-authoring decision that depends on package metadata (version skew, CVE surface, alternative packages, popularity tier) — see `reference/atlas-phases-overview.md`, which is now the single consolidated reference (**Part A** persona-mapped signal catalog + **Part B** phase-indexed overview). *Corrected: the former `reference/atlas-actionable-intelligence.md` was absorbed into it on 2026-07-02 and no longer exists.*
 
-Full Part 2 detail: `architecture-cf-atlas.md`.
+Full Part 2 detail: `architecture-conda-forge-atlas.md`.
 
 ---
 
@@ -580,7 +580,7 @@ The pin discipline is the rebuild target's drift-control mechanism. A rebuilt re
 
 See `integration-architecture.md` for the cross-part contracts. Summary:
 
-- **→ Part 2 (cf_atlas)**: Part 2's pipeline lives in this skill's `scripts/`. Shared data dir: `.claude/data/conda-forge-expert/`.
+- **→ Part 2 (conda_forge_atlas)**: Part 2's pipeline lives in this skill's `scripts/`. Shared data dir: `.claude/data/conda-forge-expert/`.
 - **→ Part 3 (MCP server)**: each MCP tool in `conda_forge_server.py` **subprocess-executes** this skill's `scripts/<module>.py` via `_run_script()` — it does *not* import them. Part 3 is the wire format; Part 1's scripts are the implementation. (Corrected 2026-07-25; the prior wording said "imports from", which contradicts Part 3's own § *Why subprocess and not direct import?*.)
 - **→ Part 4 (BMAD)**: every BMAD agent doing conda-forge work invokes this skill (`Skill: conda-forge-expert`) per CLAUDE.md Rule 1. Every effort closeout runs a retro that updates this skill per CLAUDE.md Rule 2.
 - **→ Enterprise layer**: every outbound HTTP request from any Part routes through `scripts/_http.py`. The JFROG_API_KEY cross-host leak is mitigated at the deployment layer, not within the skill.

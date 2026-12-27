@@ -170,12 +170,12 @@ _SHAPE_TABLE: tuple[_ShapeRow, ...] = (
         "session-advisories",
     ),
     _ShapeRow(
-        # The story spec a run drafts into Tier-3 (``spin.py``) and the conformance-smoke
+        # The story spec a run drafts into Tier-3 (``loop_run.py``) and the conformance-smoke
         # home's fixture spec (marshal Story 139.25 retired ``deploy recover-spec``'s copy).
         ("spec-{}-{}{}.md", "spec-1-1-marshal-conformance-smoke.md"),
         "implementation-artifacts/spec-97-2-some-story.md",
         "tracked:spec",
-        MARSHAL_SRC / "cli" / "spin.py",
+        MARSHAL_SRC / "cli" / "loop_run.py",
         'stem = f"spec-{render_filename_slug(key)}"',
     ),
     _ShapeRow(
@@ -519,7 +519,7 @@ class _Scope:
         if returned is not None:
             return _Scope(module, self.index, (_locals_of(fn),)).render(returned, depth + 1)
         # Doctor Story 83.8: marshal's Tier-3 helpers return ``execution_dir(...)`` and, for a slug that names no
-        # station, the folder it always had (``cli/spin.py``'s ``_tier3_path``, ``core/dispatch.py``'s
+        # station, the folder it always had (``cli/loop_run.py``'s ``_tier3_path``, ``core/dispatch.py``'s
         # ``execution_rel``). A function whose every return renders to a Tier-3 directory returns one.
         rendered = [
             _Scope(module, self.index, (_locals_of(fn),)).render(node.value, depth + 1)
@@ -552,7 +552,7 @@ class _Scope:
             return self._render_return(chosen, depth)
         # Otherwise every same-named top-level function in the tree: one definition, or
         # several that all render the same template (``_tier3_path`` is duplicated
-        # verbatim in ``cli/spin.py`` and ``supervisor/__main__.py``).
+        # verbatim in ``cli/loop_run.py`` and ``supervisor/__main__.py``).
         rendered = {self._render_return(d, depth) for d in self.index.functions.get(name, [])}
         if len(rendered) == 1 and None not in rendered:
             return rendered.pop()
@@ -887,7 +887,7 @@ _TIER3_HELPER = (
     ],
 )
 def test_fixture_helper_defined_twice_still_resolves(tmp_path: Path, files: dict[str, str], where: str) -> None:
-    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which ``cli/spin.py``
+    """``cli/gate.py`` builds ``sessions/`` through ``_tier3_path``, which ``cli/loop_run.py``
     and ``supervisor/__main__.py`` both define: the scan follows the calling module's
     import, or accepts several definitions that render the same (review iteration 2)."""
     fake_src = tmp_path / "marshal"

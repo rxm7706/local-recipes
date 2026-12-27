@@ -27,7 +27,7 @@ _NOT_YET: dict[str, tuple[int, str]] = {
     "cli/dispatch.py": (1, "marshal Story 139.17 (MRS-DISP-049, the steward session check's feed item)"),
     "cli/init.py": (5, "marshal Story 139.17"),
     "cli/refresh.py": (11, "marshal Story 139.7"),
-    "cli/spin.py": (2, "marshal Story 139.7"),
+    "cli/loop_run.py": (2, "marshal Story 139.7"),
     "cli/status.py": (3, "marshal Story 139.18"),
     # The registered codes' text goes with its verb: MRS-STATUS-005 (139.18), MRS-REFRESH-008 and MRS-PREFLIGHT-016
     # (139.7), MRS-DISP-049 (the steward session check's feed item, read by cli/dispatch.py).

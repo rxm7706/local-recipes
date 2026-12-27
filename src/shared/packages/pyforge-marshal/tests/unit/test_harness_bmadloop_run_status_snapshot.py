@@ -121,7 +121,7 @@ def test_no_pause_and_no_deferred_stories_reports_a_clean_snapshot(harness, tmp_
 def test_a_finished_run_reports_finished(harness, tmp_path):
     """``RunState.finished`` -- the flag ``bmad-loop resume``'s own
     ``_resume_paused_run`` refuses on before anything else, so
-    ``cli/spin.py``'s own resume gate must be able to read it (follow-up
+    ``cli/loop_run.py``'s own resume gate must be able to read it (follow-up
     review finding: a detached launch never surfaces the child's exit
     code)."""
     _write_state(

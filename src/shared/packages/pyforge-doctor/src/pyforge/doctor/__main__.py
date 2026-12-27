@@ -213,7 +213,7 @@ def _build_parser() -> tuple[
 
     monitor = subparsers.add_parser(
         "monitor",
-        help="fleet-pulse watch over cf_atlas's staleness/cve/abandonment signals",
+        help="fleet-pulse watch over conda_forge_atlas's staleness/cve/abandonment signals",
     )
     monitor.add_argument(
         "--fleet",

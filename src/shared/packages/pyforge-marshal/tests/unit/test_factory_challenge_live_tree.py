@@ -49,7 +49,7 @@ def test_a_sonnet_renders_on_all_eight_live_stations() -> None:
         assert "opus" in cli.session_models(effective) and "sonnet" not in cli.session_models(effective), slug
         refused = cli.model_refusals(fable, slug=slug, effective=effective)
         assert bool(refused) is (slug == "pyforge-marshal"), slug
-        assert "marshal factory spin" in " ".join(
+        assert "marshal factory loop" in " ".join(
             cli.model_refusals(sonnet, slug=slug, effective=effective, stage="drift")
         )
         drift = cli.model_refusals(fable, slug=slug, effective=effective, stage="drift")

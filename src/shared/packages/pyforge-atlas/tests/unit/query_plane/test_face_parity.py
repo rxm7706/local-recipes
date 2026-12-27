@@ -10,7 +10,7 @@ runs an IDENTICAL query set against (a) a ``connect_reader`` handle on
 agreement.
 
 NOT the ``tests/unit/parity/`` package. That directory's "parity" means
-legacy-``cf_atlas.db``-vs-migrated-pipeline-output (Story B1/B4/AD-19) — an
+legacy-``conda_forge_atlas.db``-vs-migrated-pipeline-output (Story B1/B4/AD-19) — an
 unrelated concept. This gate compares CAP-19's two QUERY-PLANE FACES against
 each other, on the SAME fixture data, never two independently-seeded stores.
 

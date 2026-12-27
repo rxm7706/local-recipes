@@ -279,7 +279,7 @@ module = "pyforge.marshal.cli.retire"
 disable_error_code = ["arg-type", "attr-defined"]
 
 [[tool.mypy.overrides]]
-module = "pyforge.marshal.cli.spin"
+module = "pyforge.marshal.cli.loop_run"
 disable_error_code = ["arg-type", "assignment", "attr-defined", "call-overload", "index"]
 
 [[tool.mypy.overrides]]

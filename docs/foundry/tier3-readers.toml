@@ -404,7 +404,7 @@ path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py"
 touch = "reads"
 handling = "degrades"
 entry = "marshal factory dispatch"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- named hits: _iter_spin_run_dirs glob in try/except OSError (:2572-2580) and docstring :3052; iter_dispatch_run_dirs returns () when runs dir absent (:1779); dispatch creates what it writes (core/dispatch.py:209)"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py:1779 -- named hits: _iter_loop_run_dirs glob in try/except OSError (:2572-2580) and docstring :3052; iter_dispatch_run_dirs returns () when runs dir absent (:1779); dispatch creates what it writes (core/dispatch.py:209)"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py"
@@ -428,12 +428,12 @@ entry = "marshal retire"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py:219 -- fs.ensure_dir(run_dir.parent) mkdirs <Tier-3>/runs before the journal run dir; FsError becomes a WARN finding"
 
 [[reader]]
-path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py"
+path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py"
 touch = "both"
 handling = "repaired"
-story = "marshal 139.7 (spin, attach and resume are parked and refuse before this read; the proof of factory spin in one home that ends the park re-judges it)"
-entry = "marshal factory spin | resume"
-evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/spin.py:1862 -- a loop home without its Tier-3 backlink is an MRS-SPIN-002 error naming the path (resume :2585); dormant while core/status.py:701 parks the homes"
+story = "marshal 139.7 (loop, attach and resume are parked and refuse before this read; the proof of factory loop in one home that ends the park re-judges it)"
+entry = "marshal factory loop | resume"
+evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/loop_run.py:1862 -- a loop home without its Tier-3 backlink is an MRS-LOOP-002 error naming the path (resume :2585); dormant while core/status.py:701 parks the homes"
 
 [[reader]]
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py"
@@ -600,7 +600,7 @@ evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/templat
 path = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py"
 touch = "both"
 handling = "degrades"
-entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory spin)"
+entry = "python -m pyforge.marshal.supervisor (spawned by marshal factory loop)"
 evidence = "src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/__main__.py:1163 -- fs.read_text(journal) returns None when absent -> lines = [] -> inert exit 0 (:1163); appends need the run dir spin made"
 
 [[reader]]

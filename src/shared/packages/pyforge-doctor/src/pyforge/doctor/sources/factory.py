@@ -266,7 +266,7 @@ def _skill(target: Path) -> Path:
 TRACKED: list[tuple[str, str]] = [
     ("index.md", "living"),
     ("architecture-pyforge-marshal/architecture-pyforge-marshal.md", "living"),
-    ("architecture-cf-atlas/architecture-cf-atlas.md", "living"),
+    ("architecture-conda-forge-atlas/architecture-conda-forge-atlas.md", "living"),
     ("architecture-conda-forge-expert/architecture-conda-forge-expert.md", "living"),
     ("architecture-mcp-server/architecture-mcp-server.md", "living"),
     ("architecture-bmad-infra/architecture-bmad-infra.md", "living"),
