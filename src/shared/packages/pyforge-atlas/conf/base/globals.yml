@@ -11,7 +11,7 @@
 #
 # `endpoint_bases` carries EXACTLY the 22 override points, pinned as a
 # 19+1+2 STRUCTURE (review-pass P7, extended by Story 21.4): 19 LIVE
-# `resolve_*_urls` helpers (cf-atlas-legacy @ b18cbb5; spot-verified
+# `resolve_*_urls` helpers (conda_forge_atlas.py @ b18cbb5; spot-verified
 # against the live tree 2026-07-17), the RESERVED 20th, BASILISK_BASE_URL
 # (FR-19 — no legacy helper backed it; Story B8 landed the nodes), plus the
 # 2 Story 21.4 Tier-1 discovery points (ANACONDA_DIST_BASE_URL,
@@ -154,7 +154,7 @@ fetcher_urls:
 # the flat `stores/pypi_conda_map.json` file is created on first export.
 # Legacy `.claude/data/conda-forge-expert/` keeps working for
 # conda-forge-expert's OWN tooling — this only removes Kedro's dependency
-# on it (Story 21.2 removes the `cf_atlas.db` SEED dependency separately).
+# on it (Story 21.2 removes the `conda_forge_atlas.db` SEED dependency separately).
 paths:
   data_root: ${env_or:PYFORGE_ATLAS_DATA_ROOT,data}
   # DW-FU-21-2 fix (Story 21.8): member-dir-relative so Kedro's real

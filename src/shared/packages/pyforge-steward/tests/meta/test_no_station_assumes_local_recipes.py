@@ -157,7 +157,6 @@ _NOT_SCANNED_PREFIXES = (
     "_bmad-output/",
     ".bmad-loop/",
     "presentations/",
-    ".agents/skills/cf-atlas-legacy/",
 )
 _NOT_SCANNED_FILES = frozenset({"pixi.lock", "environment.yaml"})
 #: Files that name the environment on purpose, each with its reason. Nothing else may.

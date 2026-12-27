@@ -50,8 +50,8 @@ station_procedures = [
   "mason-package",
 ]
 
-# Recipe work: the conda-forge-expert skill and the legacy atlas skill Skill Forge compiled.
-conda_forge = ["conda-forge-expert", "cf-atlas-legacy"]
+# Recipe work: the conda-forge-expert skill.
+conda_forge = ["conda-forge-expert"]
 
 # The engineering skills committed as one set (Addy Osmani's agent skills, commit 2e08d8ec0e).
 agent_skills = [

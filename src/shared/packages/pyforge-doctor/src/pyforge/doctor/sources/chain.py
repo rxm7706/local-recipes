@@ -2113,7 +2113,7 @@ def _spec_current_state(
                             # whole spec dark. The original skipped exactly
                             # these paths -- `(REPO_ROOT / f).is_file()` --
                             # and this repo tracks one today
-                            # (`.agents/skills/cf-atlas-legacy/active`).
+                            # (`.agents/skills/pyforge-atlas/active`).
                             _unhashable(target / f)
                     except OSError as exc:
                         skip.add(f)
@@ -5672,7 +5672,7 @@ _PATH_TOKEN_RE = re.compile(r"`([\w][\w./-]*(?:\.[A-Za-z0-9]+|/[\w.-]+))(?::\d+)
 #: makes a "not skipped" verdict mean "this code moved" instead of "this
 #: token was never a path".
 #:
-#: `db` and `jsonl` name real artifacts here (`cf_atlas.db`,
+#: `db` and `jsonl` name real artifacts here (`conda_forge_atlas.db`,
 #: `journal.jsonl`) that are gitignored runtime state rather than tracked
 #: files, so the meta-test cannot see them; they are listed deliberately.
 #: `csv`, `j2`, `mjs`, `patch` and `tpl` were added BY that meta-test on its
