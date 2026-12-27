@@ -39,7 +39,8 @@ request, deferral row, retrospective, walkable in both directions.
 | pixi | "move everything to be minimum v0.87.0 and refresh all pixi commands and settings and options to latest documentated flags and features, dont keep retired options / flags / formats or schemas" |
 | macOS floor | "why are we keeping this old The macOS floor is 14.5" (the lead proposed 26.0) |
 | Runtimes and pins | "update to python 3.14.11 and nodejs 26 and update the pins of libraries and packages to the latest version -- and updates the upstream todos"; PostgreSQL 17 "has been addressed by building postgresql 17 again" |
-| Pull requests | "Refresh with pixi can be its own pr after 57" |
+| Pull requests | "Refresh with pixi can be its own pr after 57" (superseded by the next row) |
+| Owed work, 2026-12-26 | "58 merges as the rename; all owed work goes in one next PR" |
 | Sentinel | "if sentinel was fully aborbed and just legacy no need to restore it - or even save a copy" (with `archive/` kept, the files stay there) |
 
 Superseded, so do not act on them: "Everything, records too" (records are now untouched) and "Delete it
@@ -79,12 +80,12 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 
 1. Read-only inventory, then stop for approval: hits by area, safe text against behaviour, removals, ambiguities.
 2. Ruled renames with a record check first (this pull request).
-3. One pull request each, line by line: the BMAD 6 skill names and planning paths; the history and "legacy"
-   wording of living files; removal of the outside design-tool round trip and of the BMAD 6 move machinery, each
-   with a list of what goes with it.
-4. Toolchain, its own pull request: pixi 0.87.0 and current pixi and rattler-build forms; Python 3.14.11, nodejs
-   26, the pins and `docs/foundry/upstream-todos.yaml`, by `docs/how-to/refresh-the-estate.md`. A `postgresql` or
-   `libpq` pin is never raised to 18 to clear a solve.
+3. One follow-up pull request for all of the owed work, with separate commits, line by line: the BMAD 6 skill
+   names and planning paths; the history and "legacy" wording of living files; removal of the outside design-tool
+   round trip and of the BMAD 6 move machinery, each with a list of what goes with it; and the toolchain (pixi
+   0.87.0 and current pixi and rattler-build forms; Python 3.14.11, nodejs 26, the pins and
+   `docs/foundry/upstream-todos.yaml`, by `docs/how-to/refresh-the-estate.md`). A `postgresql` or `libpq` pin is
+   never raised to 18 to clear a solve.
 
 ## 6. This pull request: what it adds and changes
 
@@ -113,6 +114,15 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `6acd09681 Spec-surface stamps for the re-dated docs pages`
 - `aad359cc7 The mission file takes the final checks`
 - `87c64b1f7 Three dated records keep their words, and the record check covers every record`
+- `f0f9ed5f3 The mission file takes the record restore and the owed items`
+- `a1cac7138 Doctor's name check and record check get their Dream entry, capabilities and Story`
+- `d90381cc9 Team memory: run the record check strictly on a rename, and a built Story fails the ledger check`
+- `e6158be09 The name check and the record check fail closed on what the first review found`
+- `0f1d0bbda A moved record keeps every line, and a renamed Dream or a new memlog stamp is no loss`
+- `55324d84f A link with a label follows a renamed Dream, and the record check's own words are current`
+- `9d5d6103e Doctor Story 91.1 is done: both capabilities shipped, generated pages current`
+- `05ce2b6d9 Spec surface reconciled for the two checks and the pixi task text`
+- `8c77f07c7 Team memory: the owed alignment work goes in one follow-up pull request`
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -138,6 +148,9 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - A dated record that cites the earlier capability prefix still resolves: `ad_citation_check.py` derives those
   forms from the naming rules into `docs/foundry/capability-id-map.yaml`.
 - The record check holds every file the name check lets keep old names; a test keeps the two lists together.
+- The two checks are `DOCTOR-CAP-117` and `DOCTOR-CAP-118`, doctor Epic 91, Story 91.1, with a Dream entry of
+  2026-12-26. The Story is `done`; Epic 91 stays open for the operator. Both exit 2 on what they cannot read. The record check also names a record that is emptied,
+  replaced by another kind of file, moved to a path that is no record, or moved with a line changed or removed.
 - The two checks: the record check lets a wiki link follow a renamed Dream and changes nothing else; the name
   check reads no compiled skill version that the skill's `active` link does not name.
 - Recipe tasks and the MCP server take the atlas store's name (`build-conda-forge-atlas`,
@@ -270,22 +283,25 @@ for kind in ("other change: read each", "added", "deleted or moved past rename d
 Expected summary when this file was written:
 
 ```
-  762  only the ruled names differ
+  760  only the ruled names differ
   155  moved, only the ruled names differ
   103  derived by a generator
-   79  other change: read each
+   87  other change: read each
    69  moved, content unchanged
-   50  ticket: a Notes line added
+   49  ticket: a Notes line added
    46  docs: ruled names and the verified date differ
    44  memlog: entries appended
    44  deck: ruled names and tool-written facts differ
+   14  added
    11  deleted or moved past rename detection
-    8  added
 ```
 
 "Deleted or moved past rename detection" and "added" are the two sides of the same file moves; check that each
 deleted path has its moved twin. Read every file listed as another change. They are:
 
+- `.agents/memory/feedback/pyforge-steward-cutover-plan-append-writes-each-new-capabili.md`
+- `.agents/memory/hubs/preflight-gates.md`
+- `.agents/memory/hubs/project.md`
 - `.agents/skills/bmad-agent-atlas/SKILL.md`
 - `.agents/skills/conda-forge-expert/CHANGELOG.md`
 - `.agents/skills/conda-forge-expert/config/failure-catalog.yaml`
@@ -303,6 +319,10 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `AGENTS.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/capabilities-pyforge-doctor/capabilities-pyforge-doctor.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/test-architecture.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/tickets/tickets.toml`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-a-deck-tells-what-the-product-is-and-that-nothing-of-it-is-b.md`
@@ -311,7 +331,9 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
+- `docs/dreams/pyforge-doctor.md`
 - `docs/foundry/capability-id-map.yaml`
+- `docs/foundry/capability-ledger.yaml`
 - `docs/foundry/tier3-readers.toml`
 - `docs/governance/estate-skills.toml`
 - `docs/how-to/monitor-the-fleet.md`
@@ -330,7 +352,6 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `scripts/ad_citation_check.py`
 - `scripts/bmad_drift_check.py`
 - `scripts/docs_skills_catalog.py`
-- `scripts/spec_surface_allowlist.txt`
 - `scripts/v6_planning_path_baseline.toml`
 - `src/shared/packages/pyforge-atlas/conf/base/globals.yml`
 - `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py`
@@ -371,6 +392,9 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
 
 ## 8. Still owed
 
+All of it goes in one follow-up pull request after this one merges (the operator, 2026-12-26). Each removal and
+each retirement still needs their yes on the list first.
+
 - Guard files: the operator applied the two-line patch (a session hook comment and one roster path); it is in the
   branch. The session hook denies no marshal verb by either name.
 
@@ -382,15 +406,14 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
   to each.
 - Older version folders of the eight station skills (52 version folders today, one per skill in use): the first
   attempt deleted the older ones. Nothing here is deleted until the operator says so.
-- The gate runs `record-loss-check` without `--strict`, so a reworded record line passes it. Making it strict
-  needs a ruling and one exception: the memlog tool rewrites a memlog's `updated:` line on every write.
+- The gate runs `record-loss-check` without `--strict`. A reworded or removed line passes it where the record
+  did not move and is not emptied, and the line is no memlog entry line, deferral row id or Dream section heading.
+  Making it strict needs a ruling and one exception: the memlog tool rewrites a memlog's `updated:` line on every write.
 - Removing the pre-cut-over tag from the protected refs: needs a patch the operator applies.
 - pixi 0.87.0 and the estate refresh. A first attempt's lane reported (not re-verified): Python 3.14.11 solves in
   33 of 34 environments, blocked in `local-recipes` by `dbt-core`, `dbt-duckdb`, `dbt-postgres` and
   `google-cloud-bigquery`; nodejs 26 also waits on `codegraph`; PostgreSQL 17 rebuild confirmed; 43 pins can move.
   Its branch `canonical-alignment-pixi` is built on the abandoned base: reference only.
-- No Story covers the two new checks. Dream-first asks for a Dream entry, a requirement and a Story: add them or
-  have the operator waive it.
 - Atlas spec surface: 24 paths that another change moved stay unnamed, as on `main`.
 - Anyone who keeps an atlas database under the earlier file name renames it; the operator's copy already has the
   new name.
@@ -435,6 +458,10 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
 
 - It reworded 16 lines in three dated records (a readiness assessment, a research note, a design-thinking note):
   the record check's list was narrower than the name check's. Restored; the two lists are now tied by a test.
+- The two new checks passed what they should have named: an unreadable file, a record replaced by a link or
+  moved away, a removed sub-section, a path given as the base, a record swapped for one like it. The first fix
+  also made a renamed Dream read as a lost memlog entry, and the second missed a link with a label. Three reviews
+  by a session that did not build the checks failed them before a narrow re-check passed.
 - The rename script missed an identifier written after a minus sign; the commit hook caught it.
 - The script's removal of the old skill was refused by git without a message, because it had just edited the
   files; a second step removed it.
