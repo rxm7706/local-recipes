@@ -44,6 +44,7 @@ conda-forge + SelfExplainML.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-06). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-21). Prose stays hand-written; undocumenteds and ghosts still require a human.
 > Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-23). Prose stays hand-written; undocumenteds and ghosts still require a human.
+> Version-floor re-sync: run `python scripts/llms_full_check.py --fix-floors` (deterministic; 2026-12-27). Prose stays hand-written; undocumenteds and ghosts still require a human.
 **Staleness detector:** `pixi run -e pyforge-guild llms-full-check` (script:
 `scripts/llms_full_check.py`) exits non-zero when this catalog drifts from `pixi.toml` —
 undocumented deps, ghost entries, or version-floor drift. Detector finds; `--fix-floors` above
@@ -136,7 +137,7 @@ Available in every environment that composes the `python` feature (+ workspace `
 is in its own `spec-kit` feature, which every one of those environments composes except `pyforge-ci`.
 
 - **python** (3.14.10.*) — CPython interpreter, from the `interpreter` feature every environment composes. All Python libs below target 3.14.
-- **pixi** (>=0.85.0) — the package/environment manager itself, available *inside*
+- **pixi** (>=0.87.0) — the package/environment manager itself, available *inside*
   envs for nested workspace operations. `pixi-build` preview is enabled (unlocks
   `[package]`/build tables for the **eight** `pyforge` workspace members under
   `src/shared/packages/` — `pyforge-warden`, `pyforge-atlas`, `pyforge-herald`,
@@ -209,12 +210,12 @@ per the table above; all of them coexist in `local-recipes`.
 Build engines & solvers:
 - **conda-build** (>=25.3.1) — v0 recipe engine: builds `meta.yaml` recipes, renders
   Jinja2, runs tests. Never mix v0 and v1 recipes in one build run.
-- **rattler-build** (>=0.81.0) — Rust-native v1 recipe engine: builds `recipe.yaml`,
+- **rattler-build** (>=0.82.0) — Rust-native v1 recipe engine: builds `recipe.yaml`,
   much faster than conda-build, first-class cross-compilation. Primary local build tool.
 - **py-rattler** (>=0.22.0) — `import rattler`; Python bindings to the rattler libs:
   solve environments, fetch/inspect .conda artifacts, repodata handling — programmatic
   conda operations without shelling out.
-- **py-rattler-build** (>=0.81.0) — Python bindings to rattler-build (drive v1 builds
+- **py-rattler-build** (>=0.82.0) — Python bindings to rattler-build (drive v1 builds
   from Python).
 - **conda-libmamba-solver** (>=24.9.0) — fast libmamba solver backend for conda.
 - **conda-index** (>=0.3.0) — generate `repodata.json` for local file:// channels
@@ -312,7 +313,7 @@ All in `local-recipes`.
 - **deptry** (>=0.25.1) — dependency-hygiene checker: finds unused, missing, and
   transitive dependencies in a Python project by comparing imports against the
   declared manifest (core of the pyforge-warden effort).
-- **osv-scanner** (>=2.8.0) — Google's OSV vulnerability scanner (Go binary): scans
+- **osv-scanner** (>=2.8.1) — Google's OSV vulnerability scanner (Go binary): scans
   lockfiles, manifests, SBOMs, and directories against the osv.dev database.
 - **opengrep** (>=1.30.2,<1.31) — `opengrep` CLI; open-source Semgrep-compatible SAST
   engine (rule-based pattern scanning of source code). `pyforge-warden` env, linux-64
@@ -330,14 +331,14 @@ All in `local-recipes`.
   `.claude/data/conda-forge-expert/vdb/` (built via `pixi run -e vuln-db vdb-refresh`).
 - **go-sops** (>=3.13.3) — `sops` binary; encrypted-secrets editor (YAML/JSON/env
   files; age/KMS/PGP backends).
-- **age** (>=1.3.2) — `age` / `age-keygen`; modern simple file encryption (the
+- **age** (>=1.4.0) — `age` / `age-keygen`; modern simple file encryption (the
   default sops backend here).
 
 ---
 
 ## 5. Project scaffolding & templating
 
-- **copier** (>=9.19.1) — template-based project scaffolding with first-class
+- **copier** (>=9.19.2) — template-based project scaffolding with first-class
   update/recopy support; **pyforge-marshal-only** (Genesis seed installer engine,
   `marshal seed` verbs). Imported only in `seed/engine/copier.py` (P-02).
 - **cookiecutter** (>=2.7.1) — template-based project scaffolding from local or git
@@ -469,7 +470,7 @@ All in `local-recipes`.
   instrumentation and export (OTLP).
 - **watchdog** (>=6.0.0) — filesystem event monitoring (`watchmedo` CLI); live-reload
   loops.
-- **apscheduler** (>=3.11.3) — in-process job scheduler; **pyforge-scribe env only**,
+- **apscheduler** (>=3.11.4) — in-process job scheduler; **pyforge-scribe env only**,
   the opt-in `PYFORGE_SCRIBE_TRIGGER_BACKEND=apscheduler` backend (Story 8.1) — does
   not persist across logout/reboot on its own.
 
@@ -480,10 +481,10 @@ All in `local-recipes`.
 All in `local-recipes`.
 
 - **matplotlib-base** (>=3.11.2) — general-purpose static 2D plotting (`import matplotlib`), without the Qt GUI backend. The `matplotlib` metapackage pulls `pyside6` → `qt6-main`, and every current `qt6-main` links libpq 18; Story 67.1 holds libpq 17 in every env. Agg and headless plotting are unchanged.
-- **plotly** (>=7.2.0) — interactive web-based charts (JSON-serializable figures).
+- **plotly** (>=7.3.0) — interactive web-based charts (JSON-serializable figures).
 - **bokeh** (>=3.10.2) — interactive HTML/JS plots and apps from Python; server mode
   for streaming.
-- **panel** (>=1.11.2) — HoloViz app framework: turn plots/widgets/dataframes into
+- **panel** (>=1.12.0) — HoloViz app framework: turn plots/widgets/dataframes into
   dashboards and web apps; works in notebooks and as served apps.
 - **panel-graphic-walker** (>=0.6.5) — embeds Graphic Walker (open-source Tableau
   alternative) as a Panel pane for drag-and-drop exploration.
@@ -534,7 +535,7 @@ PDF stack (pick by need):
 - **pdf2image** (>=1.17.1) — PDF pages → PIL images (Poppler-backed) for vision-model
   input.
 - **poppler** (>=26.11.0) — PDF rendering binaries (`pdftoppm`, `pdftotext`, …).
-- **qpdf** (>=12.4.3) — `qpdf` CLI; PDF transforms: linearize, compress,
+- **qpdf** (>=12.4.4) — `qpdf` CLI; PDF transforms: linearize, compress,
   encrypt/decrypt, split.
 
 Office formats:
@@ -544,7 +545,7 @@ Office formats:
 - **xlrd** (>=2.0.2) — read legacy Excel .xls.
 - **odfpy** (>=1.4.1) — OpenDocument (.odt/.odp/.ods) read/write.
 - **olefile** (>=0.47) — parse legacy OLE2 files (old .doc/.xls containers).
-- **office2pdf** (>=0.12.0) — `office2pdf` CLI; DOCX/XLSX/PPTX → PDF. Pure Rust, so no
+- **office2pdf** (>=0.12.1) — `office2pdf` CLI; DOCX/XLSX/PPTX → PDF. Pure Rust, so no
   LibreOffice/headless-Office dependency. Ships on all three platforms
   (linux-64 / osx-arm64 / win-64), so it is an unconditional `local-recipes` dep.
 - **pptxgenjs** (>=4.0.1) — JavaScript (Node) library for *generating* .pptx decks
@@ -556,7 +557,7 @@ Office formats:
 OCR & images:
 - **tesseract** (>=5.5.4) — Google's OCR engine binary.
 - **pytesseract** (>=0.3.13) — Python wrapper for tesseract (scanned-PDF fallback).
-- **ocrmypdf** (>=17.15.1) — `ocrmypdf` CLI; adds a searchable OCR **text layer** to a
+- **ocrmypdf** (>=17.16.0) — `ocrmypdf` CLI; adds a searchable OCR **text layer** to a
   scanned PDF while keeping the original page images (tesseract-backed).
   **linux-64 ONLY here.** The package itself is `noarch`, but it hard-deps `pngquant`,
   which conda-forge ships only for linux-64/osx-64 — so it is declared under
@@ -603,10 +604,10 @@ Hugging Face stack:
 Local inference runtimes:
 - **llama.cpp** (>=12767) — `llama-cli` / `llama-server` binaries; GGUF model
   inference on CPU/GPU; `llama-server` exposes an OpenAI-compatible API.
-- **ollama** (>=0.40.22) — the Ollama server binary (Go): `ollama serve`,
+- **ollama** (>=0.40.26) — the Ollama server binary (Go): `ollama serve`,
   `ollama run <model>`; local model registry + OpenAI-compatible endpoint.
 - **ollama-python** (>=0.6.5) — `import ollama`; Python client for that server.
-- **mlx** (>=0.32.4) — Apple's array framework. **linux-64 + osx-arm64 only** (no
+- **mlx** (>=0.33.0) — Apple's array framework. **linux-64 + osx-arm64 only** (no
   Windows). Metal-accelerated on M-series (2-3x llama.cpp on some workloads);
   on Linux it runs against BLAS/LAPACK — fine for experimentation, no perf win.
 - **mlx-lm** (>=0.32.2) — `import mlx_lm`; LLM runner on mlx (generate/serve/convert);
@@ -714,10 +715,10 @@ Model Context Protocol (MCP):
   local `kedro-mcp` build are all on the SDK's own `mcp.server.mcpserver.MCPServer`
   (the renamed, current-era successor to `mcp.server.fastmcp.FastMCP`) — not
   third-party fastmcp (2026-08-29).
-- **fastmcp** (>=4.2.10) — decorator-style third-party framework for building
+- **fastmcp** (>=4.2.11) — decorator-style third-party framework for building
   MCP servers fast; kedro-mcp's run-dep. From conda-forge since 4.x shipped
   there on mcp 2.x (2026-09-26); the SelfExplainML channel pin is gone.
-- **fastmcp-slim** (>=4.2.10) — fastmcp's own exact-pinned core dep.
+- **fastmcp-slim** (>=4.2.11) — fastmcp's own exact-pinned core dep.
 - **langchain-mcp-adapters** (>=0.3.1) — expose MCP tools/resources as LangChain
   tools and vice versa.
 - **django-mcp-server** (>=0.5.7) — serve MCP from a Django app.
@@ -727,7 +728,7 @@ Agent2Agent (A2A) & ACP:
 - **a2a-sdk** (>=1.1.2) — `import a2a`; official Python SDK for the Agent2Agent
   protocol (agent cards, task lifecycle, messaging).
 - **fasta2a** (>=2.1.1) — FastAPI-style A2A server implementation.
-- **claude-agent-acp** (>=0.118.1) — bridge the Claude Agent SDK to the Agent Client
+- **claude-agent-acp** (>=0.120.1) — bridge the Claude Agent SDK to the Agent Client
   Protocol (ACP) so editors/clients that speak ACP can drive Claude agents.
 
 ---
@@ -833,7 +834,7 @@ Cloud / storage / identity:
 - **google-cloud-bigquery** (>=3.46.1) — `from google.cloud import bigquery`;
   BigQuery client. Used by conda_forge_atlas Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
   ADC creds cached by the `gcloud` env.
-- **google-cloud-sdk** (>=596.0.1) — the `gcloud` CLI. **`gcloud` env only,
+- **google-cloud-sdk** (>=596.0.2) — the `gcloud` CLI. **`gcloud` env only,
   linux/macOS only.** Used once for `gcloud auth application-default login`; after
   that the BigQuery lib picks up cached ADC automatically.
 - **azure-identity** (>=1.27.1) — Azure AD/Entra credential objects for all Azure
@@ -842,22 +843,22 @@ Cloud / storage / identity:
 - **minio** (>=7.2.20) — Python client SDK for MinIO / any S3-compatible object
   store.
 - **moto** (>=5.2.7) — mock AWS services in tests (S3, EC2, …) without network.
-- **boto3** (>=1.45.3, >=1.43.75 `python-agent-platform`) — AWS
+- **boto3** (>=1.45.8, >=1.43.75 `python-agent-platform`) — AWS
   SDK; `config.object_storage`'s S3 client construction against the local
   Silo/Garage/SeaweedFS backends or real StorageGRID (Story 50.3); not an AWS
   runtime dependency.
 - **silo** (>=2026.9.16.0.0.0) — default local S3-compatible object-storage
   server; `platform-object-storage` env only. From conda-forge (date-versioned
   since 2026-09-16); Story 50.1's SelfExplainML build is superseded.
-- **garage** (>=2.5.0) — alternative S3-compatible backend; `platform-object-storage`
+- **garage** (>=2.6.0) — alternative S3-compatible backend; `platform-object-storage`
   env only, linux-64 only (no win-64 conda-forge build).
-- **seaweedfs** (>=4.58) — alternative S3-compatible / distributed storage backend
+- **seaweedfs** (>=4.59) — alternative S3-compatible / distributed storage backend
   (files, Iceberg tables); `platform-object-storage` env only, linux-64 only.
 
 HTTP & APIs:
 - **requests** (>=2.34.2) — the classic sync HTTP client.
 - **httpx** (>=0.28.1) — modern HTTP client, sync + async, HTTP/2.
-- **httpx2** (>=2.18.1) — the httpx 2.x line under a separate package name. Declared in
+- **httpx2** (>=2.18.2) — the httpx 2.x line under a separate package name. Declared in
   `[feature.pyforge-herald.dependencies]` ONLY — a different environment from the
   `httpx` (>=0.28.1) above, which belongs to `local-recipes`. Herald's Story 6.4
   evidence-link HTTP client (also a package run-dependency); the floor mirrors `mcp`'s
@@ -959,9 +960,9 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **argon2-cffi** (>=25.1.0) — password hashing (Django/allauth).
 - **cachebox** (>=5.2.3) — fast in-process cache.
 - **crispy-bootstrap5** (>=2026.9) — django-crispy-forms Bootstrap 5 template pack.
-- **cron-descriptor** (>=2.3.21) — human-readable cron strings (django-celery-beat).
+- **cron-descriptor** (>=2.3.26) — human-readable cron strings (django-celery-beat).
 - **cryptography** (>=51.0.1) — crypto primitives (Fernet, TLS helpers).
-- **django-allauth** (>=65.23.2) — Django auth (accounts/social/MFA); `platform-ci-test` + host.
+- **django-allauth** (>=65.23.4) — Django auth (accounts/social/MFA); `platform-ci-test` + host.
 - **django-anymail** (>=15.3) — Django transactional email backends.
 - **django-appconf** (>=1.2.0) — Django app default-settings helper (compressor).
 - **django-celery-beat** (>=2.9.0) — periodic Celery tasks in Django DB.
@@ -977,20 +978,20 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **django-stubs** (>=6.1.3) — mypy/django-stubs types (`platform-ci-test`).
 - **django-timezone-field** (>=7.2.2) — timezone model field (celery-beat).
 - **django_coverage_plugin** (>=3.2.2) — coverage.py Django template plugin (conda name).
-- **djlint** (>=1.54.9) — Django/Jinja HTML linter.
+- **djlint** (>=1.54.19) — Django/Jinja HTML linter.
 - **factory_boy** (>=3.3.3) — test fixtures (conda name `factory_boy`, not factory-boy).
 - **fido2** (>=2.2.1) — WebAuthn/FIDO2 (allauth MFA extra).
 - **gunicorn** (>=27.0.1) — WSGI HTTP server.
-- **hiredis** (>=3.4.2) — fast Redis protocol parser (optional redis-py accel).
+- **hiredis** (>=3.5.0) — fast Redis protocol parser (optional redis-py accel).
 - **httptools** (>=0.9.0) — fast HTTP parser (uvicorn[standard]).
 - **ipdb** (>=0.13.13) — IPython debugger.
 - **liquibase** (>=5.0.4) — DB changelog runner (`python-agent-platform`).
 - **liquibase-postgresql** (>=5.0.4,<42, `channel = "conda-forge"`) — Liquibase's PostgreSQL dialect extension (no driver). `<42` excludes SelfExplainML's retired 42.7.13 build, which was the JDBC driver under this name (Story 27.5).
 - **pgjdbc** (>=42.7.15) — the PostgreSQL JDBC driver (`postgresql.jar` in `share/liquibase/lib`, SCRAM shaded in), vendored for Liquibase. **SelfExplainML** until conda-forge publishes it (staged-recipes #34956); a lock refresh then takes conda-forge's.
-- **mcp-types** (>=2.4.0) — MCP protocol types (host/CI; no fastmcp).
+- **mcp-types** (>=2.4.1) — MCP protocol types (host/CI; no fastmcp).
 - **openfeature-flagd-api** (>=1.0.0) — OpenFeature flagd API types (conda-forge).
-- **openfeature-flagd-core** (>=2.0.0) — OpenFeature flagd core (**SelfExplainML**).
-- **openfeature-provider-flagd** (>=0.6.1) — OpenFeature flagd provider (**SelfExplainML**); 0.5.2 is protobuf 7, which langflow >=1.12.3 requires (steward 26.5).
+- **openfeature-flagd-core** (>=2.1.0) — OpenFeature flagd core (**SelfExplainML**).
+- **openfeature-provider-flagd** (>=0.6.2) — OpenFeature flagd provider (**SelfExplainML**); 0.5.2 is protobuf 7, which langflow >=1.12.3 requires (steward 26.5).
 - **openfeature-sdk** (>=0.10.0) — OpenFeature Python SDK (conda-forge).
 - **opentelemetry-exporter-otlp-proto-http** (>=1.45.2) — OTLP HTTP exporter.
 - **opentelemetry-instrumentation-asgi** (>=0.66) — OTel ASGI instrumentation.
@@ -1015,7 +1016,7 @@ Conda pins added 2026-08-25 when Platform CI left PyPI (`[feature.platform-ci-te
 - **rjsmin** (>=1.2.5) — JS minifier (django-compressor).
 - **sphinx** (>=9.2.0) — docs generator (`platform-ci-test`).
 - **sphinx-autobuild** (>=2025.8.25) — live-reload Sphinx.
-- **sse-starlette** (>=4.0.1) — Server-Sent Events for Starlette.
+- **sse-starlette** (>=4.0.3) — Server-Sent Events for Starlette.
 - **text-unidecode** (>=1.3) — ASCII transliteration (python-slugify).
 - **uvicorn** (>=0.58.0) — ASGI server.
 - **uvicorn-worker** (>=0.4.0) — gunicorn worker class for uvicorn.

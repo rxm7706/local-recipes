@@ -1,7 +1,7 @@
 ---
 sources:
   - AGENTS.md
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # AGENTS.md, read on trigger
