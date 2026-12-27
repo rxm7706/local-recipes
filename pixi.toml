@@ -1,5 +1,5 @@
 #                             VVVVVV  minimum `pixi` version
-"$schema" = "https://pixi.sh/v0.85.0/schema/manifest/schema.json"
+"$schema" = "https://pixi.sh/v0.87.0/schema/manifest/schema.json"
 
 [workspace]
 name = "staged-recipes"
@@ -7,7 +7,7 @@ preview = ["pixi-build"]  # enable the pixi build backend for the ./src/shared/p
 # NOTE: Gemini PR#49 suggested a `[workspace] members = [...]` key, but pixi
 # (through 0.72.2) has no such key — workspace members are declared via path
 # dependencies (see [feature.pyforge-warden.dependencies]).
-requires-pixi = ">=0.85.0"  # single pixi floor for the workspace. The sites that carry a pixi version are listed in ONE place: SITES in scripts/pixi_version_registry.py. This comment states no total as a rule, because every total written here went stale; run `pixi run -e pyforge-guild pixi-version-check` for the live count (counted 2026-11-18: 18 registered sites carrying 24 pins, all at 0.80.0). pixi-version-check fails on any drift; `pixi run -e pyforge-guild bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
+requires-pixi = ">=0.87.0"  # single pixi floor for the workspace. The sites that carry a pixi version are listed in ONE place: SITES in scripts/pixi_version_registry.py. This comment states no total as a rule, because every total written here went stale; run `pixi run -e pyforge-guild pixi-version-check` for the live count (counted 2026-11-18: 18 registered sites carrying 24 pins, all at 0.80.0). pixi-version-check fails on any drift; `pixi run -e pyforge-guild bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
 
 # History, superseded by the registry (the two comment lines below describe earlier states, not the present):
 # Read that sentence as the CURRENT STATE, not as history: an earlier revision said "NINE places … ALL NINE ARE 0.76.1", the state DW-7-1-2 recorded and resolved on 2026-08-09, and everything except the root Containerfile has since moved to 0.76.2. The TOTAL has now been wrong three times: it omitted herald-live-demo.yml's three pins, then Story 10.3 added a site of its own, then a revision numbered the list correctly while leaving the headline at THIRTEEN — the numeral is the part that rots, which is why counting the enumeration beats reading the total. DW-7-1-2 itself is RESOLVED (see the pyforge-steward deferred-work ledger); what survives it is its residual, restated here: the four-plus EXACT sites are the sharp ones — any one below this floor installs a pixi that refuses to parse this manifest, which is exactly the failure `sync-pypi-mappings` shipped at 0.73.0. 0.71+ is a hard floor regardless: the named platform entry `osx-arm64-min` ({ name, platform, macos }) replaced the deprecated [system-requirements] table and older pixi cannot read it. The pin sites should follow the LOCK'S PRODUCER, the rule pages.yml states for itself ("pixi-version stays pinned to the lock's producer... Bump it in step with pixi.lock"). NOTHING ENFORCES ANY OF THIS — the equality is comment-maintained, which is how it drifted three ways before, how the herald pins and the root Containerfile went unnoticed, and how this very sentence's own total went stale three times; a detector is the durable fix -- and, as of the dbgpt-sidecar Containerfile's discovery (a FOURTH drift, an entire unregistered site rather than a stale numeral), finally exists: see the requires-pixi comment above.
@@ -51,7 +51,7 @@ python = "3.14.10.*"
 nodejs = "24.22.3.*"
 
 [feature.python.dependencies]
-pixi = ">=0.85.0"                 # Pixi package & environment manager
+pixi = ">=0.87.0"                 # Pixi package & environment manager
 gh = ">=2.108.0"                  # GitHub CLI for PR / issue / repo automation
 gitpython = ">=3.2.1"            # Pythonic Git wrapper for complex repo interactions
 pnpm = ">=12.30.0"                 # Fast disk-efficient Node package manager (moved here from `local-recipes`, Story 67.1: one declaration, reaching the laptop SBOM)
@@ -2385,7 +2385,7 @@ conda-pypi = ">=26.12.0"           # Better PyPI interoperability for the conda 
 #conda-tree = ">=1.2.0"            # Visualize conda dependency tree #NOTE numpy <2.0
 #feedrattler = ">=0.3.14"         # moved to [feature.crm.dependencies] 2026-08-30: requires conda-recipe-manager >=0.4.0; crm's click cap (>=8.2.1,<=8.4.1 on 0.10.6) stays in that feature, not local-recipes. Still available via `pixi run -e grayskull feedrattler …` (zero in-repo invocations — interactive/agent tool only).
 ### Extensions Pixi - enabling all Python, C,C++, Rust, CMake Projects
-pixi = ">=0.85.0"                 # Pixi package & environment manager
+pixi = ">=0.87.0"                 # Pixi package & environment manager
 # pixitainer moved to [feature.local-recipes.target.linux-64.dependencies] (Story 10.2):
 # its own recipe is `build.skip: "not linux"`, so an unscoped placement here breaks
 # the win-64/osx-arm64-min solves.
@@ -2681,7 +2681,7 @@ tmux = ">=3.8_"                  # terminal multiplexer — bmad-loop spawns cod
 
 [dependencies]
 #[feature.python.dependencies]
-pixi = ">=0.85.0"                 # Pixi package & environment manager
+pixi = ">=0.87.0"                 # Pixi package & environment manager
 conda = ">=26.5.0"                # conda package manager
 pip = ">=26.3.1"                  # Python package installer
 uv = ">=0.13.9"                  # fast Rust-based Python package installer / resolver
