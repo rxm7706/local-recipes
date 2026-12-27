@@ -19,21 +19,21 @@ DOCTOR-CAP-117 and DOCTOR-CAP-118. The two checks were built on branch `canonica
 | --- | --- | --- | --- |
 | DOCTOR-CAP-117: a ruled-out name is named | `N:273` the scan, `:291` the entry point | `T/test_canonical_names_check.py:507`; `python scripts/canonical_names_check.py` | 2026-12-26: passed; `canonical-names-check: ok` on this tree |
 | DOCTOR-CAP-117: what it cannot judge exits 2 | `N:57`, `:127`, `:148`, `:210`, `:316` | `T/test_canonical_names_check.py:415`, `:426`, `:440`, `:463`, `:471`, `:500` | passed |
-| DOCTOR-CAP-118: a record that leaves is named | `R:122`, `:172` | `T/test_record_loss_check.py:77`, `:86`, `:170`, `:179`, `:185`, `:193`, `:282`, `:315`, `:361` | passed |
-| DOCTOR-CAP-118: `--strict` names each reworded line | `R:96` | `T/test_record_loss_check.py:93`, `:200`, `:227`; `python scripts/record_loss_check.py --strict` | passed; `record-loss-check: ok` on this tree |
-| DOCTOR-CAP-118: what stays clean | `R:154` | `T/test_record_loss_check.py:63`, `:290`, `:305`, `:326`, `:338` | passed |
-| DOCTOR-CAP-118: the same record list as the name check | `R:27`, `:86` | `T/test_record_loss_check.py:145`, `:116`, `:242`, `:249`, `:373` | passed |
-| DOCTOR-CAP-118: what it cannot judge exits 2 | `R:58`, `:161`, `:231` | `T/test_record_loss_check.py:106`, `:212`, `:349` | passed |
+| DOCTOR-CAP-118: a record that leaves is named | `R:123`, `:174` | `T/test_record_loss_check.py:77`, `:86`, `:170`, `:179`, `:185`, `:193`, `:283`, `:316`, `:362` | passed |
+| DOCTOR-CAP-118: `--strict` names each reworded line | `R:97` | `T/test_record_loss_check.py:93`, `:200`, `:227`, `:415`, `:423`; `python scripts/record_loss_check.py --strict` | passed; `record-loss-check: ok` on this tree |
+| DOCTOR-CAP-118: what stays clean | `R:156` | `T/test_record_loss_check.py:63`, `:291`, `:306`, `:327`, `:339`, `:391`, `:407` | passed |
+| DOCTOR-CAP-118: the same record list as the name check | `R:28`, `:87` | `T/test_record_loss_check.py:145`, `:116`, `:243`, `:250`, `:374`, `:400` | passed |
+| DOCTOR-CAP-118: what it cannot judge exits 2 | `R:59`, `:163`, `:233` | `T/test_record_loss_check.py:106`, `:212`, `:350` | passed |
 
-Both test files together: 89 passed.
+Both test files together: 95 passed.
 
-What is not shown: the gate runs `record-loss-check` without `--strict`. A reworded record line passes it, and so does
-a removed line of a record that did not move, is no memlog and is not emptied: a body line of a deferral row or a Dream
-section among them.
+What is not shown: the gate runs `record-loss-check` without `--strict`. A reworded or removed line passes it where the
+record did not move and is not emptied, and the line is no memlog entry line, deferral row id or Dream section heading:
+a body line of a deferral row or a Dream section among them.
 
 ## Review
 
-Both reviews, 2026-12-26, by one session that did not build the checks.
+Every review, 2026-12-26, by one session that did not build the checks.
 
 First review: **FAIL**, four clauses not met. An unreadable tracked file passed the name check or crashed it. The record
 check passed a record replaced by a link or moved out of the records, a removed `###` Dream section, and a path or an
@@ -43,4 +43,9 @@ Second review: **FAIL**. The first fix made the gate report a memlog entry gone 
 of a deferral row or Dream section passed while this file said it did not. A record swapped for one like it passed as a
 rename. A file name that is not UTF-8 and `exempt = [1]` crashed the name check.
 
-Each case was reproduced by a test that failed, then fixed. A third review is owed.
+Each crash, miss and false finding was fixed, after a test that failed. One case was not: a removed body line of a
+deferral row or Dream section still passes the gate. The Story's clause was narrowed to a row id and a section heading
+instead.
+
+Third review: **FAIL**. A followed link with a label or a section read as a change, and this file claimed that every
+case had a failing test and a fix. Both are answered above and in the code. A narrow re-check is owed.

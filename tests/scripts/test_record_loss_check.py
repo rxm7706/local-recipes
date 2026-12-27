@@ -228,7 +228,8 @@ def test_strict_names_a_changed_byte_that_is_not_utf_8(repo: Path) -> None:
     changelog = "CHANGELOG.md"
     commit_base(repo, {changelog: b"a \xff b\n"})
     (repo / changelog).write_bytes(b"a \xfe b\n")
-    assert run(repo, "--strict")[0] == 1
+    code, out = run(repo, "--strict")
+    assert code == 1 and "record-loss-check: 1 finding(s)" in out, out
 
 
 def test_one_of_two_equal_entries_that_leaves_is_named(repo: Path) -> None:
@@ -381,3 +382,47 @@ def test_the_plan_tells_whether_a_result_is_a_record(repo: Path, plan: str, resu
     (repo / "docs/s/story-t-result.md").unlink()
     code, out = run(repo)
     assert code == expected, out
+
+
+# --- what the third review found -----------------------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_link_with_a_label_or_a_section_follows_a_renamed_dream(repo: Path, extra: tuple[str, ...]) -> None:
+    text = "- (event) see [[old-name|the dream]] and [[old-name#part]]\n"
+    commit_base(repo, {"docs/dreams/old-name.md": "# Old\n\nbody\n", MEMLOG: text})
+    git(repo, "mv", "docs/dreams/old-name.md", "docs/dreams/new-name.md")
+    (repo / MEMLOG).write_text(text.replace("old-name", "new-name"), encoding="utf-8")
+    code, out = run(repo, *extra)
+    assert code == 0, out
+
+
+def test_only_a_memlog_has_a_stamp_to_set_aside(repo: Path) -> None:
+    retro = "_bmad-output/p/retros/retro-a.md"
+    commit_base(repo, {retro: "---\nupdated: 2026-01-01\n---\n"})
+    (repo / retro).write_text("---\nupdated: 2026-02-02\n---\n", encoding="utf-8")
+    assert run(repo, "--strict")[0] == 1
+
+
+def test_an_indented_frontmatter_line_is_no_memlog_entry(repo: Path) -> None:
+    memlog = "_bmad-output/p/.memlog.md"
+    commit_base(repo, {memlog: "---\ncompanions:\n  - one.md\n---\n\n- (event) a\n"})
+    (repo / memlog).write_text("---\ncompanions:\n  - two.md\n---\n\n- (event) a\n", encoding="utf-8")
+    code, out = run(repo)
+    assert code == 0, out
+
+
+def test_strict_takes_lines_that_moved_down_in_order_for_kept(repo: Path) -> None:
+    changelog = "CHANGELOG.md"
+    commit_base(repo, {changelog: "a\nb\nc\n"})
+    (repo / changelog).write_text("b\nc\na\nx\nb\nx\nc\n", encoding="utf-8")
+    code, out = run(repo, "--strict")
+    assert code == 0, out
+
+
+def test_strict_names_the_one_changed_line_among_many_alike(repo: Path) -> None:
+    changelog = "CHANGELOG.md"
+    commit_base(repo, {changelog: "h\n" + "x\n" * 300})
+    (repo / changelog).write_text("i\n" + "x\n" * 300, encoding="utf-8")
+    code, out = run(repo, "--strict")
+    assert code == 1 and "record-loss-check: 1 finding(s)" in out, out

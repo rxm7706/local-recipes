@@ -1359,7 +1359,7 @@ description = "Story 19.4 / CAP-5 (Story 86.6: repo-scope detector): fail if any
 cmd = "python scripts/tea_playwright_check.py"
 
 [feature.guild-tasks.tasks.record-loss-check]
-description = "A pull request takes no dated record out of the tree: compares with the merge base and fails on a deleted record file, a lost memlog entry, deferral row or Dream section. Pass -- --strict for a sweep: any changed record line fails. Exit 0 clean, 1 loss, 2 cannot judge."
+description = "A pull request takes no dated record out of the tree: compares with the merge base and fails on a record file that is deleted, emptied, replaced or moved with a changed line, and on a lost memlog entry, deferral row or Dream section. Pass -- --strict for a sweep: any changed record line fails. Exit 0 clean, 1 loss, 2 cannot judge."
 cmd = "python scripts/record_loss_check.py"
 
 [feature.guild-tasks.tasks.canonical-names-check]

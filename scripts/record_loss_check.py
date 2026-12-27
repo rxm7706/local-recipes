@@ -7,7 +7,8 @@ that is no record, or when a memlog entry, a deferral row id or a Dream section 
 line, and ``--strict`` asks that of every record: it fails on each line that is changed or removed. Appending is always
 clean, and so is a wiki link that follows a renamed Dream and the ``updated:`` stamp a memlog is given on each write.
 
-Exit codes: 0 nothing was lost; 1 something was; 2 the base cannot be resolved, so nothing was judged.
+Exit codes: 0 nothing was lost; 1 something was; 2 the base is no commit or a record cannot be read, so nothing was
+judged.
 """
 
 from __future__ import annotations
@@ -145,9 +146,10 @@ def _kind_findings(path: str, before: str, after: str) -> list[str]:
 
 
 def follow_renames(text: str, renames: dict[str, str]) -> str:
-    """``text`` with each wiki link to a renamed Dream pointing at its new name: the one edit a record allows."""
+    """``text`` with each wiki link to a renamed Dream pointing at its new name: the one edit a record allows. A link
+    may carry a label or a section: ``[[name|label]]``, ``[[name#section]]``."""
     for old, new in renames.items():
-        text = text.replace(f"[[{old}]]", f"[[{new}]]")
+        text = re.sub(rf"\[\[{re.escape(old)}(?=[\]|#])", lambda _, name=new: f"[[{name}", text)
     return text
 
 
