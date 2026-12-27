@@ -11,7 +11,7 @@ sources:
   - scripts/pin_policy_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/release-cadence.md
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # How to refresh the estate
@@ -109,8 +109,8 @@ Session hooks deny agents `pixi update` / `pixi add`; **`estate refresh --transi
 
 ### 1. `plan`
 
-See above. Resolve any `held-by` rows before an operator runs `refresh`. nodejs is held on the 24 line; re-check
-[the nodejs 26 blocker list](track-upstream-todos.md#the-nodejs-26-blocker-list) at each refresh.
+See above. Resolve any `held-by` rows before an operator runs `refresh`. Estate nodejs is held on the 24 line; re-check
+[the nodejs 26 blocker list](track-upstream-todos.md#the-nodejs-26-blocker-list) at each refresh. `local-recipes` keeps its own Python and nodejs pins until that lab's blockers clear.
 
 ### 2. `refresh`
 
