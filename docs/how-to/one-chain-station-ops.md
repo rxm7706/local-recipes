@@ -8,7 +8,7 @@ sources:
   - scripts/mint_story_template.yaml
   - scripts/bmad_v7_fold.py
   - docs/governance/guild-roster.json
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Keep one chain on a PyForge station

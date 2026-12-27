@@ -4,7 +4,7 @@ sources:
   - docs/reference/bmad-estate-llms-full.md
   - docs/governance/bmad-module-set.toml
   - skills-lock.json
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # BMAD v7 operating card

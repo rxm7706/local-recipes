@@ -22,7 +22,7 @@ sources:
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - docs/reference/bmad-v7-agent-card.md
   - docs/reference/bmad-v7-field-guides.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Configure Your Coding Agent for This Repo

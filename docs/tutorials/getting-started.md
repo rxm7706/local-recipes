@@ -9,7 +9,7 @@ sources:
   - scripts/ensure-cfe-env.sh
   - .agents/skills/conda-forge-expert/scripts/health_check.py
   - .agents/scripts/conda-forge-expert/native-build.sh
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # Getting started
