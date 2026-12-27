@@ -6,9 +6,28 @@ it, what is still owed, what went wrong, the full audit of the first attempt, an
 
 ## 0. What to do with this file
 
-1. Read it whole. Read `AGENTS.md` and `CLAUDE.md`, and the team memory index.
-2. **Verify the pull request** by section 7. Trust no claim in this file without its check.
-3. Report what failed, what you could not check, and what is still owed. Change nothing until the operator asks.
+This file, pull request 58 and pull request 57 are the whole handoff. It needs no chat history, no Claude memory
+and no file outside this repository, so any harness (Cursor, Gemini CLI, Copilot, Codex, Devin, Claude Code) can
+continue from it.
+
+| What | State on 2026-12-26 |
+|---|---|
+| Pull request 58, branch `canonical-names` | The rename. This file lives on this branch. Draft, **not merged** |
+| Pull request 57, branch `canonical-alignment` | The abandoned first attempt. **Never merge or cherry-pick it.** It is the yardstick for the owed work (section 9) |
+| Branches `canonical-alignment-pixi`, `canonical-alignment-rebuild-trial` | Pushed backups, built on the abandoned base: reference only |
+
+Get the branch (on the operator's machine the worktree `../local-recipes-wt-canonical-names` already exists):
+
+```bash
+git fetch origin
+git worktree add ../local-recipes-wt-canonical-names canonical-names
+```
+
+1. Read this file, `AGENTS.md`, `CLAUDE.md`, and `.agents/memory/MEMORY.md` with the hubs it names. `CLAUDE.md` is
+   not for Claude alone: it imports `AGENTS.md` and the team-memory index. The knowledge bases in `.claude/docs/`
+   are tracked Markdown that any harness reads. `.claude/skills/<name>` are links to `.agents/skills/<name>`.
+2. **Verify pull request 58** by section 7. Trust no claim in this file without its check.
+3. Report what failed, what you could not check, and what is still owed. Then follow section 8.
 4. Do not merge or push anything the operator did not ask for. `main` is changed only by merging a pull request.
 
 ## 1. Intent
@@ -42,6 +61,9 @@ request, deferral row, retrospective, walkable in both directions.
 | Pull requests | "Refresh with pixi can be its own pr after 57" (superseded by the next row) |
 | Owed work, 2026-12-26 | "58 merges as the rename; all owed work goes in one next PR" |
 | Sentinel | "if sentinel was fully aborbed and just legacy no need to restore it - or even save a copy" (with `archive/` kept, the files stay there) |
+| Terms to remove, all four picked | "cf-atlas-legacy / cf_atlas", "marshal factory spin" (later: parked as `factory loop`), "Claude Design", "BMAD v6 move machinery" |
+| Old trails | "we dont want to leave old legacy stuff around" |
+| Over-correction, 2026-12-26 | "I think we might have over corrected, so we should be checking against PR 57 later to make sure we dont miss things in the PR 58 follow up work" |
 
 Superseded, so do not act on them: "Everything, records too" (records are now untouched) and "Delete it
 (Recommended)" for `archive/` (it is now kept).
@@ -124,6 +146,9 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `05ce2b6d9 Spec surface reconciled for the two checks and the pixi task text`
 - `8c77f07c7 Team memory: the owed alignment work goes in one follow-up pull request`
 - `a9ad84095 The mission file takes the Story, the ruling and the record check's limits`
+- `12bdac0e7 The mission file says what the record check lets change`
+- `a9c929186 Dated forms cite the names file's new lines, and doctor's two lines follow the review decisions`
+- The commits that write this handoff follow these.
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -131,9 +156,9 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `scripts/record_loss_check.py`
 - `tests/scripts/test_canonical_names_check.py`
 - `tests/scripts/test_record_loss_check.py`
-- `docs/governance/canonical-names.toml`, `scripts/canonical_names_check.py` and its test, and the
-  `canonical-names-check` task; a memlog decision entry and a Notes line for each ticket whose lines took a new
-  name; this file.
+- Also added: the tasks `canonical-names-check` and `record-loss-check`; a memlog decision entry and a Notes line
+  for each ticket whose lines took a new name; the chain of the two checks (Dream entry, two capabilities, Epic 91,
+  Story 91.1 and its result, ledger rows); team-memory records; this file.
 
 ### Changes
 - Product and pack names, the capability prefix, the atlas store and the marshal loop verb, in living files and
@@ -144,16 +169,15 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
   in the active atlas skill, persona, brief, registry, comments and tests.
 - The bare verb name in living files (`AGENTS.md`, guides, skill pages, ticket lines, posters, the platform
   test's list of denied words) is `loop`; scribe's instruction guard looks for `loop`.
-- Doctor's drift check and its reference script classify an epic's `.memlog.md`; the two new checks are on the
-  spec surface allowlist.
+- Doctor's drift check and its reference script classify an epic's `.memlog.md`; the two new checks are in the
+  doctor ticket's surface.
 - A dated record that cites the earlier capability prefix still resolves: `ad_citation_check.py` derives those
   forms from the naming rules into `docs/foundry/capability-id-map.yaml`.
 - The record check holds every file the name check lets keep old names; a test keeps the two lists together.
 - The two checks are `DOCTOR-CAP-117` and `DOCTOR-CAP-118`, doctor Epic 91, Story 91.1, with a Dream entry of
   2026-12-26. The Story is `done`; Epic 91 stays open for the operator. Both exit 2 on what they cannot read. The record check also names a record that is emptied,
   replaced by another kind of file, moved to a path that is no record, or moved with a line changed or removed.
-- The two checks: the record check lets a wiki link follow a renamed Dream and a memlog take a new `updated:`
-  stamp; the name
+- The record check lets a wiki link follow a renamed Dream and a memlog take a new `updated:` stamp. The name
   check reads no compiled skill version that the skill's `active` link does not name.
 - Recipe tasks and the MCP server take the atlas store's name (`build-conda-forge-atlas`,
   `detail-conda-forge-atlas`, `stats-conda-forge-atlas`, `query-conda-forge-atlas`).
@@ -173,6 +197,27 @@ older compiled versions of station skills; the review notes inside finished Stor
 
 ### Removals
 The compiled skill `cf-atlas-legacy` (ruled). Nothing else is removed.
+
+### What the rename covers, and what it does not (checked 2026-12-26)
+
+- **Covered:** the five ruled terms (product name, capability prefix, pack folder name, atlas store, marshal verb)
+  are gone from every file the name check reads. The check runs in the gate, so one cannot come back unseen in
+  those files. No file of either product's planning names a BMAD 6 skill or planning path.
+- **Not on `main` until this pull request merges.** `main` still holds the working name on thousands of lines
+  (`git grep -niE 'django[-_ ]kedro' origin/main`). `marshal factory dispatch` starts from `origin/main`: merge
+  before any product Story is built.
+- **Old names that stay:** dated records (`archive/` among them); compiled skill versions that are no longer
+  active; `recipes/kedro-hub/`, an earlier draft recipe named `django-kedro`, which the check does not read; the
+  dated marshal scan documents and BMAD 6 install documents the names file sets aside.
+- **Not the ruled terms, still owed:** BMAD 6 skill names and planning paths. Two of them are instructions, not
+  history: `_bmad/custom/bmad-agent-architect.toml` line 13 and `_bmad/custom/bmad-agent-pm.toml` line 19 tell the
+  persona to mint a capability through `bmad-spec`, a skill that is not installed (`bmad-agent-po` does that now).
+  Code that mentions the old planning paths was not read line by line.
+- **Not live:** branches `django-kedro-dream` and `django-kedro-plan` (pull requests 19 and 21, closed): every file
+  they touch exists on `main`.
+- **Products:** naming is ready once this merges. That a product Story builds is not shown: no dispatch of either
+  product has run. For the knowledge packs, `ready-to-build-pyforge-knowledge-packs-2026-12-25.md` in scribe's
+  planning folder gives the first Story, its command and the operator's acts.
 
 ## 7. How to verify this pull request
 
@@ -392,7 +437,50 @@ deleted path has its moved twin. Read every file listed as another change. They 
 Also check by hand: no capability is marked retired that `main` did not mark; no Story, plan or deferral row is
 gone; every `v6_key` and `ledger_key` equals `main`'s.
 
-## 8. Still owed
+## 8. Remaining steps and owed work
+
+### Steps, in order
+
+| # | Step | Who |
+|---|---|---|
+| 1 | Review pull request 58 by section 7, in a session that did not build it | next session or the operator |
+| 2 | Mark 58 ready and merge it with `gh pr merge 58 --repo rxm7706/local-recipes --merge`, only on the operator's word. They were asked when it should merge and have not said | operator |
+| 3 | In the primary checkout: `git pull`, `pixi run -e cfe fetch-cisa-kev`, `pixi run -e cfe stats-conda-forge-atlas`. Not before the merge: old code creates a stub database | operator |
+| 4 | Republish the posters, then `herald deck record-publish` | operator |
+| 5 | Close doctor Epic 91 | operator's word |
+| 6 | Run the comparison with 57 (section 9). Put each list of removals and retirements to the operator | next session |
+| 7 | Build the follow-up pull request on a new branch from `origin/main` (the owed list below), separate commits | next session |
+| 8 | Run section 9 again on the follow-up branch. Each file 57 changed is done, or listed as not wanted with its reason | next session |
+| 9 | Close pull request 57 and keep its branch | operator's word |
+
+### Gate, push and receipt
+
+Run from the worktree root. Change no file while the gate runs. It took about 15 minutes here. The systemd unit
+keeps it outside an application's memory limit: one test needs about 10 GB.
+
+```bash
+mkdir -p "$HOME/.cache/pyforge-preflight-tmp"
+```
+
+```bash
+systemd-run --user --wait --pipe --collect -p MemoryMax=36G -p MemorySwapMax=0 --working-directory="$PWD" \
+  --setenv=HOME="$HOME" --setenv=PATH="$PATH" --setenv=TMPDIR="$HOME/.cache/pyforge-preflight-tmp" \
+  --setenv=PYFORGE_PREFLIGHT_SCOPE=full \
+  pixi exec --spec 'pixi=0.85.*' -- pixi run -e pyforge-guild pr-preflight -- --jobs 2 --keep-going
+```
+
+```bash
+TMPDIR="$HOME/.cache/pyforge-preflight-tmp" git push origin canonical-names
+```
+
+```bash
+pixi run --frozen -e pyforge-guild pyforge steward preflight receipt post --sha "$(git rev-parse HEAD)"
+```
+
+The pre-push hook reuses a green run of the same commit for 30 minutes and stashes a dirty tree. The `0.85.*`
+is the pixi this tree is locked with; the follow-up moves it.
+
+### Owed work
 
 All of it goes in one follow-up pull request after this one merges (the operator, 2026-12-26). Each removal and
 each retirement still needs their yes on the list first.
@@ -400,13 +488,15 @@ each retirement still needs their yes on the list first.
 - Guard files: the operator applied the two-line patch (a session hook comment and one roster path); it is in the
   branch. The session hook denies no marshal verb by either name.
 
-- BMAD 6 skill names and planning paths in living files (about 1,200 and 5,800 mentions on `main`).
+- BMAD 6 skill names and planning paths. Outside `archive/`, `_bmad-output/` and `docs/dreams/`, `main` has 514
+  mentions of eight BMAD 6 skill names and 2,718 of `planning-artifacts`, `sprint-status.yaml` and `SPEC.md`.
+  Start with the two instruction lines named in section 6.
 - History and "legacy" wording in living documents and code (not in this pull request: 9 of 45 rewordings the
   first attempt made were false or broken).
 - Removal of the outside design-tool round trip and of the BMAD 6 move machinery, after the operator sees each list.
 - The first attempt's retirements (13 capabilities, 38 Stories): nothing is retired until the operator says yes
   to each.
-- Older version folders of the eight station skills (52 version folders today, one per skill in use): the first
+- Older version folders of the eight station skills (52 version folders today; 8 are in use, one per skill): the first
   attempt deleted the older ones. Nothing here is deleted until the operator says so.
 - The gate runs `record-loss-check` without `--strict`. A reworded or removed line passes it where the record
   did not move and is not emptied, and the line is no memlog entry line, deferral row id or Dream section heading.
@@ -415,26 +505,205 @@ each retirement still needs their yes on the list first.
 - pixi 0.87.0 and the estate refresh. A first attempt's lane reported (not re-verified): Python 3.14.11 solves in
   33 of 34 environments, blocked in `local-recipes` by `dbt-core`, `dbt-duckdb`, `dbt-postgres` and
   `google-cloud-bigquery`; nodejs 26 also waits on `codegraph`; PostgreSQL 17 rebuild confirmed; 43 pins can move.
-  Its branch `canonical-alignment-pixi` is built on the abandoned base: reference only.
+  Its branch `canonical-alignment-pixi` is built on the abandoned base: reference only. One later commit of
+  present-tense rewording in `pixi.toml` was never pushed: Appendix D holds it.
 - Atlas spec surface: 24 paths that another change moved stay unnamed, as on `main`.
 - Anyone who keeps an atlas database under the earlier file name renames it; the operator's copy already has the
   new name.
-- Operator, after merge: pull the primary checkout, `pixi run -e cfe fetch-cisa-kev`,
-  `pixi run -e cfe stats-conda-forge-atlas`, republish the posters and `herald deck record-publish`. Do not run
-  atlas fetch tasks in the primary checkout before the merge: old code creates a stub database.
-- Close pull request 57 (the abandoned first attempt) after this one is open; keep its branch for reference.
 
-## 9. What happened, in order
+- The open list of identifiers, shims and conflicting rules that the first attempt left for the operator:
+  Appendix C. None of it is decided.
+
+## 9. Check pull request 57 against what is owed
+
+58 was built from `main` under "records untouched, only ruled changes", so it leaves out everything else 57 did,
+wanted or not. The operator thinks this may have over-corrected. Read 57; copy nothing from it wholesale: it also
+rewrote records, and 9 of 45 rewordings checked were false or broken.
+
+### Measured (57 at `a6147b9af`, base `720f2c1dd`, against 58 at `a9c929186`)
+
+| Files 57 changed | Count | Reading |
+|---|---|---|
+| Same result in both | 543 | done |
+| Both changed, results differ, living | 553 | 58 has the rename; 57 may hold more |
+| Only 57 changed, living | 2,534 | **look here** |
+| Only 57 changed, record | 2,819 | not owed: "every record untouched" |
+| Both changed, results differ, record | 65 | not owed |
+| 57 deleted, 58 keeps | 1,886 (`archive/` 1,421; planning 186; skills 179; packages 49) | `archive/` is kept by ruling; the rest needs a yes each |
+| Deleted by both | 166 | done |
+| 57 added, 58 lacks | 62 | retirement maps, new checks and notes: judge each |
+
+Living files of the two "look here" rows, by what 57 did to them (one file can count twice; a count is not a
+judgement):
+
+| Theme | Files | Fewer mentions in 57 |
+|---|---|---|
+| BMAD 6 planning paths | 561 | 3,409 |
+| BMAD 6 skill names | 228 | 732 |
+| History and "legacy" wording | 881 | 2,866 |
+| Outside design-tool round trip | 59 | 118 |
+| Another change (not classified: read the diff) | 1,772 | |
+
+### Where an over-correction is most likely
+
+1. The operator picked "Claude Design" and "BMAD v6 move machinery" for removal on 2026-12-26. 58 does neither.
+2. "Retire by rule, re-key what lives. No bypass": 57 retired 13 capabilities and 38 done Stories; 58 retires none.
+   Capabilities: CHNSTN-CAP-4, CHNSTN-CAP-11, DOCTOR-CAP-109, MARSHL-CAP-35, -40, -67, -68, -71, -75, -76, -265,
+   -278, SCRIBE-CAP-37. Stories: atlas 2, doctor 3, guild 1, herald 5, marshal 15, mason 2, scribe 2, steward 5,
+   warden 3, listed by `git grep -v "^#" origin/canonical-alignment -- "*/retired-2026-12-26.md"`. The audit found
+   Stories 15.2 and 30.4 retired with living code: check each before asking.
+3. The present-tense pass and the BMAD 6 names and paths (the themes above) are all absent from 58.
+4. The operator once ruled "Drop both scope-enforcement sections; remove the tag's rows from roster and ruleset
+   file". 58 has neither. The audit found the Dream-section approval rested on a wrong premise: ask again.
+
+### Run the comparison
+
+Save this as a file outside the tree and run it from a worktree root, on 58's branch or the follow-up's. With a
+bucket name it prints that bucket's paths, for example `python3 compare57.py "theme: BMAD 6 skill names"`. To read
+what 57 did to one file: `git diff 720f2c1dd origin/canonical-alignment -- <path>`.
+
+```python
+"""What the first attempt (pull request 57) changed that this branch does not. Read-only; run from a worktree.
+
+    python3 compare57.py                 # the counts
+    python3 compare57.py <bucket>        # the paths of one bucket, such as `57-only living` or `57-deleted`
+"""
+import collections, fnmatch, re, subprocess, sys, tomllib
+
+FIRST, THIS = "origin/canonical-alignment", "HEAD"
+
+
+def git(*a):
+    return subprocess.run(["git", "-c", "diff.renameLimit=40000", *a], capture_output=True, check=True).stdout.decode("utf-8", "surrogateescape")
+
+
+def changes(base, ref):
+    """{path on main: (status, path now)} for each file of main that `ref` changed; `A` rows keyed by their own path."""
+    out = iter(git("diff", "-M", "--name-status", "-z", base, ref).split("\0"))
+    found = {}
+    for code in out:
+        if not code:
+            continue
+        old = next(out)
+        new = next(out) if code[0] in "RC" else old
+        found[old] = (code[0], new)
+    return found
+
+
+def blobs(ref):
+    rows = git("ls-tree", "-r", "-z", ref).split("\0")
+    return {r.split("\t", 1)[1]: r.split()[2] for r in rows if r}
+
+
+base = git("merge-base", "origin/main", FIRST).strip()
+first, this = changes(base, FIRST), changes(base, THIS)
+b_first, b_this = blobs(FIRST), blobs(THIS)
+records = tomllib.loads(git("show", f"{THIS}:docs/governance/canonical-names.toml"))["check"]["records"] + ["archive/*"]
+
+
+def kind(path):
+    return "record" if any(fnmatch.fnmatchcase(path, g) for g in records) else "living"
+
+
+def area(path):
+    for head in ("archive/", "_bmad-output/", "docs/dreams/", "docs-site/", "docs/", "presentations/", ".agents/skills/",
+                 ".agents/", ".claude/", "_bmad/", "src/shared/packages/", "src/", "scripts/", "tests/", ".github/", "recipes/"):
+        if path.startswith(head):
+            return head.rstrip("/")
+    return "root"
+
+
+buckets = collections.defaultdict(list)
+for path, (status, new) in first.items():
+    if status == "A":
+        if path not in b_this:
+            buckets["57-added, absent here"].append(path)
+    elif status == "D":
+        buckets["57-deleted, kept here" if path in b_this or this.get(path, ("",))[0] != "D" else "deleted by both"].append(path)
+    elif path not in this:
+        buckets[f"57-only {kind(path)}"].append(path)
+    elif b_first.get(new) == b_this.get(this[path][1]):
+        buckets["same result in both"].append(path)
+    else:
+        buckets[f"both changed, differ, {kind(path)}"].append(path)
+
+
+def texts(ref, paths):
+    """The text of each path at `ref`, read in one process."""
+    proc = subprocess.run(["git", "cat-file", "--batch"], input="".join(f"{ref}:{p}\n" for p in paths).encode(), capture_output=True, check=True)
+    data, at, found = proc.stdout, 0, {}
+    for path in paths:
+        end = data.index(b"\n", at)
+        head = data[at:end].split()
+        at = end + 1
+        if head[-1] == b"missing":
+            continue
+        size = int(head[-1])
+        found[path] = data[at:at + size].decode("utf-8", "replace")
+        at += size + 1
+    return found
+
+
+#: What the first attempt's edits were about: a file counts where its text there holds fewer of these than here.
+THEMES = {
+    "BMAD 6 skill names": r"(?<![\w-])bmad-(?:build-auto|dev-auto|quick-dev|sprint-planning|create-epics-and-stories|create-story|spec(?![\w-])|architecture(?![\w-]))",
+    "BMAD 6 planning paths": r"planning-artifacts|sprint-status\.yaml|(?<![\w.-])SPEC\.md",
+    "history wording": r"(?i)\blegacy\b|\bno longer\b|\bformerly\b|\bpreviously\b|\bused to\b|\bdeprecated\b|\bretired\b|\bobsolete\b|\bsuperseded\b",
+    "design-tool round trip": r"(?i)claude design|claude-design|design round.?trip",
+}
+living = [(p, first[p][1]) for name in ("57-only living", "both changed, differ, living") for p in buckets[name]]
+here = texts(THIS, [this[p][1] if p in this else p for p, _ in living])
+there = texts(FIRST, [n for _, n in living])
+theme_files, mentions = collections.defaultdict(list), collections.Counter()
+for path, new in living:
+    a, b = here.get(this[path][1] if path in this else path, ""), there.get(new, "")
+    hit = False
+    for name, pattern in THEMES.items():
+        fewer = len(re.findall(pattern, a)) - len(re.findall(pattern, b))
+        if fewer > 0:
+            theme_files[name].append(path)
+            mentions[name] += fewer
+            hit = True
+    if not hit:
+        theme_files["another change: read the diff"].append(path)
+
+
+def statuses(ref):
+    """(ids marked retired in the capability map, ticket files marked dropped) at `ref`."""
+    text = git("show", f"{ref}:docs/foundry/capability-id-map.yaml")
+    ids = {m.group(1) for block in re.split(r"(?m)^(?=\s*[-{])", text) if "(retired" in block for m in [re.search(r'"?id"?: "?([A-Z][A-Z0-9-]*-CAP-\d+)', block)] if m}
+    out = subprocess.run(["git", "grep", "-l", "-E", "^status: dropped", ref, "--", "_bmad-output"], capture_output=True)
+    return ids, {line.split(":", 1)[1] for line in out.stdout.decode("utf-8", "replace").splitlines()}
+
+
+for name, paths in theme_files.items():
+    buckets[f"theme: {name}"] = paths
+if len(sys.argv) > 1:
+    print("\n".join(sorted(buckets[sys.argv[1]])))
+    raise SystemExit(0)
+print(f"base of 57: {base[:9]}; 57 head: {git('rev-parse', FIRST).strip()[:9]}; this head: {git('rev-parse', '--short', THIS).strip()}")
+for name in sorted(buckets):
+    by_area = collections.Counter(area(p) for p in buckets[name])
+    print(f"{len(buckets[name]):6}  {name}")
+    print("          " + ", ".join(f"{a} {n}" for a, n in by_area.most_common(7)))
+(ids_first, drop_first), (ids_here, drop_here) = statuses(FIRST), statuses(THIS)
+print(f"\ncapabilities marked retired by 57 and not here: {len(ids_first - ids_here)}")
+print("   " + " ".join(sorted(ids_first - ids_here)))
+print(f"ticket files marked dropped by 57 and not here: {len(drop_first - drop_here)}")
+print("fewer mentions in 57 than here: " + ", ".join(f"{k} {v}" for k, v in mentions.most_common()))
+```
+
+## 10. What happened, in order
 
 1. The operator asked for a full alignment sweep. The first attempt (branch `canonical-alignment`, pull request
-   57) ran many parallel agents and a bulk rewrite script, rewrote records, deleted `archive/`, and grew to 8,819
+   57) ran many parallel agents and a bulk rewrite script, rewrote records, deleted `archive/`, and grew to 9,253
    files.
 2. The operator asked about ticket rewording; a check found the lead had bypassed the product owner. Reviewers
    then found lost claims. A rewrite script had also deleted memlog entries, deferral rows and sentences.
 3. The operator ordered an audit of every deletion and decision. Four auditors returned 56 findings.
 4. The operator chose to start again from `main`. This pull request is that second attempt.
 
-## 10. Errors of the first attempt and the rule that stops each
+## 11. Errors of the first attempt and the rule that stops each
 
 | Error | Rule |
 |---|---|
@@ -492,8 +761,19 @@ each retirement still needs their yes on the list first.
 - Scribe's suite takes no `-n` option.
 - A memlog decision entry and the ticket line it records belong in the same commit, or scribe's freshness test
   reports the ticket as behind.
+- A full gate from inside an application can be killed for memory: run it in its own systemd unit (section 8).
+- Two worktrees that run `pixi run` at once can fail with a hash mismatch on a path package: run the environment's
+  own binary then.
+- Gemini CLI, Codex, Copilot and Devin have no deny hook here, so section 4 rule 5 rests on you: edit no hook,
+  hook test, hook registration or denial row; never force-push.
+- A memlog decision entry and its ticket line go in one commit. A requirement line has one `shall`, at most 25
+  words. A capability-ledger heading equals the id-map handle.
+- Spec-surface stamps go last, after `git add`. An edit that moves lines in `canonical-names.toml` needs
+  `python scripts/ad_citation_check.py --write-dated-forms`.
+- A new Story needs a ledger row and a regenerated test-architecture matrix.
+- A bulk rewrite must not delete what it cannot reword: count the units before and after.
 
-## 11. Appendix A: the audit of the first attempt (all 56 findings)
+## 12. Appendix A: the audit of the first attempt (all 56 findings)
 
 This judges branch `canonical-alignment` at commit `a6147b9af` against `main`, not this pull request. The text is
 the four auditors' own.
@@ -1064,7 +1344,7 @@ the four auditors' own.
 - **Impact:** None found: on origin/main the dropped fleet_scan functions were called only by promote_sprint_status, the conversion script and their tests; the deck files only by that deck's README.
 - **Repair:** Mention the untold ones in the pull request text.
 
-## 12. Appendix B: the operator's original prompt
+## 13. Appendix B: the operator's original prompt
 
 ### Mission: Full-Repository Canonical Alignment & BMAD 7.3+ Sweep
 
@@ -1148,3 +1428,390 @@ Deliver a concise summary containing:
 2. **Deletions & Renames:** Complete list of pruned legacy files/artifacts and renamed paths.
 3. **Verification Results:** Exact commands run and pass/fail output for every Phase 3 gate.
 4. **Follow-Up Guardrail:** A reusable `rg` deny-list or CI check command to prevent legacy names from ever re-entering `main`.
+
+## 14. Appendix C: the first attempt's open list for the operator
+
+Written against pull request 57's tree. Check each item on `main` before acting. None is decided.
+
+### For the operator: identifiers, shims and rules the sweep listed and did not change
+
+The mission says an identifier, a shim for an old form, or a living grammar that holds a ruled-out word "is listed
+for a decision, not renamed in passing". These are the lists the lanes handed back. Nothing here was changed.
+
+#### A. Code that handles a form the tree does not hold (removal candidates)
+
+| Where | What it handles | Evidence it cannot occur in this tree |
+|---|---|---|
+| doctor `bare_merge.py` (called from `sources/marshal.py`, `sources/ledger.py`) | bare merge subject `Merge {key} into main` | 0 such subjects in `git log HEAD` (1,273 commits); the docstring's example commit is not an object here |
+| doctor `sources/marshal.py:149-175`, `sources/ledger.py:117-119` | alias Story keys (`a1-…`) | 0 such `ledger_key` under `_bmad-output/program-pyforge` |
+| steward `cutover_ledger.py:141,246` `_LEGACY_RETIRED_RE` (+ `test_cutover_ledger.py:297`) | bare `RETIRED <date>` marker | 0 in `docs/foundry/capability-id-map.yaml`, 0 requirement lines |
+| core `landing_evidence.py:158` `PRE_CONVENTION_RECOVERY_COMMITS` (+ `test_landing_evidence.py:64`) | three recovery commits | the three ids are absent from this repository |
+| steward `provision.py` `_run_runner` (`provision --runner bmad-loop`) | reports only | `scripts/bmad-loop-worktree` still exists; the runner does nothing else |
+| steward `catalog.py:426` | `catalog.edit_store.dedicated_repo` refusal | no file outside steward's source and tests holds the key |
+| platform `config/legacy_compliance.py` (`urls.py:17,33-34`) | `/compliance/` to `/stations/warden/` redirect | occurrence not checked (needs the live host's access log) |
+| herald `db._import_legacy_v1`, `_has_legacy_data`, `_LEGACY_FILENAMES`, `progress._read_legacy_json`, `claims._read_legacy_json`, `_load_legacy_document`, `notices._read_legacy_index_document` (+ about 17 tests in `tests/unit/test_db.py`) | one-time JSON import into `herald.db` | no tracked `.herald/*.json`; `.herald/` is gitignored; the primary checkout's `.herald/` holds none of the three stores. Another checkout cannot be ruled out from here |
+| herald `stamps.py` `Stamp.legacy`, `_LEGACY_FIELDS`, the `uncommitted` field | old stamp shape (tree/etag/derived_at) | 43 tracked `*.stamp.json`: 0 with `"tree"`, 0 with `"uncommitted"` |
+| herald `web/src/panels/MomentPanel.jsx` | dead component | nothing imports it |
+
+#### B. Identifiers and data values that hold the word (a rename is a contract change)
+
+- atlas: `INVENTORY_MATCH_LEGACY_EXIT` and `_ENV` (`pipelines/universal_sbom/gate.py:69,482,489`); module
+  `parity/legacy_surface.py`, `LEGACY_SURFACE_VIEWS`, `LegacySurfaceView`, `legacy_surface_view_names`,
+  `may_retire_legacy`, record fields `legacy_row_count`, `legacy_db_ref`; `datasets.LEGACY_REFRESH_TTLS`;
+  `semantic/metrics.py` value `"legacy-formula"`, key `"legacy_source"`; about 45 test names; the comment form
+  `# legacy: Phase <ID>` on 53 lines. The thing they name stands: conda-forge-expert's `conda_forge_atlas.py`.
+- doctor: `sources/chain.py:2829,2919-2924,4304` `_LEGACY_HEADER_RE`, `LEGACY_FLAT`, `LEGACY_HEADER` (values
+  `legacy-flat`, `legacy-header`), `LegacyEntry`, `legacy_entry_for_frontmatter_deferral` (Tier-3 deferral entry
+  shapes; occurrence not checked, Tier 3 is gitignored); `sources/ticket_trace.py:306` `legacy_done` (a key of the
+  ticket script's report).
+- steward: `sprint_ledger_query.py:101,109` `_LEGACY_FLAG_ALIASES`, `_TREE_TO_LEGACY` (a misnomer: the short
+  `enable_*` names are in live use on 12 lines); `preflight_budget.py:25,316` `LEGACY_CAP_CITATION`;
+  `machine.py:1265` `legacy_prereqs`; `preflight.py:2338` `legacy_run_lane`.
+- django-pyforge: `roles.py` `DJANGO_PYFORGE_LEGACY_BARE_ROLES`, `legacy_bare_roles_enabled`, event
+  `roles.legacy_bare_station` (only `src/platform/tests/test_role_namespaces.py` sets it).
+- herald: `deck_versions.superseded()` and `retire_superseded`, `RetireSupersededResult`, `written_superseded`
+  (a present-state concept: an older dated export; HERALD-CAP-53). `docs-site/redirects.json` key `legacy`.
+- mason: the rebuild guard's data value `resolves_to: "legacy"` (`scripts/cfe_rebuild_guard_check.py`).
+
+#### C. Living grammar the name check now leaves alone (decided by the lead, each stated in the names file)
+
+- Status values `superseded` and `retired` (Spec, plan, ticket, ADR, record states; capability markers
+  `(retired <date>)`, `superseded by CAP-n`, `; amended <date>`).
+- The drift loop's verb `re-grounded`.
+- Sections headed `## Currency reconciliation` and `## Fold provenance` inside PRDs, architecture documents and
+  briefs: dated logs by design; doctor's `one_chain.py` already classes them as record sections.
+- The product's interface copy under `pyforge-pipeline-workbench/ux-system-…/` ("This page no longer changes").
+
+#### D. Rules that conflict with this pass (not changed)
+
+- Guild Charter GLDCHR-CAP-1: an amendment names the text it replaced and why.
+
+#### E. Requirement and capability lines whose subject or proof is gone (no ruled-out word; not touched)
+
+- Doctor ticket :84, DOCTOR-CAP-9: "…so the station that owns the ledger does not grade itself." The durable
+  artifact today is plan status. Its companion Success sentence still says "when a tracked sprint ledger holds fewer
+  completions" and "tracked ledgers + git".
+- DOCTOR-CAP-93: its guard-retention clause now cites no test. The nearest living test
+  (`pyforge-marshal/tests/unit/test_dispatch_land_marks_the_plan.py`) asserts the guards of marshal's one status
+  write, not a refusal of a regression before a write.
+- DOCTOR-CAP-104: its Success cites `tests/meta/test_no_source_reads_a_retired_planning_path.py`, which the tree does
+  not hold; the living guard is `tests/meta/test_doctor_spells_no_path_another_module_owns.py`.
+- Doctor ticket :250, Assumption "Epic 83 assumes the store the rehearsals … produced": its subject is the finished
+  move.
+- Marshal: MARSHL-REQ-159, -160, -161, -203; MARSHL-CAP-230, -231, -232, -251; MARSHL-CAP-162's clause "Epic 15's
+  ledger promotion" (their subject is the sprint ledger; details in the marshal lane's round-2 report).
+- Guild ticket :40, GLDCHR-CAP-1, with the guild companion :17, :25, :41 (see D).
+
+#### F. More from the code lanes (scripts, scribe, warden, mason)
+
+Removal candidates:
+- `superseded` as a Story status: `scripts/flag_gate_check.py:62,206,208` (`ENDED_STORY_STATUSES`),
+  `scripts/flag_inventory.py:734`, `tests/scripts/test_flag_gate_check.py:486-499`. No ticket-tree Story or plan
+  carries `status: superseded`.
+- `superseded` as a deferral status: `scripts/docs_roadmap.py:34,94` (`_DW_CLOSED`). 0 ledger status lines hold it.
+- Flags kept only to exit 2 with a pointer (their only callers are their own tests): `--analysis-xlsx`
+  (`…operations_metrics.py:65,281`); `--xlsx`, `--tab-out` (`…operations_ot_identity.py:884,890`); `--xlsx`, `--tab`
+  (`…operations_priority.py:636,642`); `--fix` (`scripts/platform_ci_test_requirements_check.py:72`).
+- `publish_gist_from_tab` (`…operations_ot_identity.py:865`): an alias; only `tests/packaging/test_ot_handoffs.py`
+  calls it.
+- `scripts/platform_image_pip_layer.py`: the whole file prints a notice and exits 2.
+- Guard tests for forms that are gone: `tests/scripts/test_agents_md_holds_no_planning_freeze_line.py`, scribe
+  `tests/meta/test_cutover_wording.py`, `tests/scripts/test_bmad_drift_check_specs_retired.py`,
+  `tests/scripts/test_pre_push_preflight_scope.py` (`EXECUTION = "refs/heads/bmad-v7-execution-2026-12-11"`, no such
+  ref), warden `test_the_old_spelling_is_refused`, mason `test_the_old_doctor_name_is_refused`.
+
+Identifiers and data values:
+- `moot-superseded`, a verdict value of the verification vocabulary (`scripts/apply_verification_verdicts.py:102,582`).
+- scribe `promote.py:144` `_FINISHED_STATUS_RE` holds `SUPERSEDED` (it matches an author's text in a memory file).
+- `LEGACY_MODES` (`scripts/claude_instruction_mode_check.py:49,76`): Claude Code's top-level `projectInstructions`
+  values, which can still sit in an operator's settings.
+- `SUPERSEDED_CLAUSES`, `RETIRED_PATHS`, `RETIRED_6X_FILES` in scribe meta tests; `_RETIRED_WORKBOOK_FLAG`,
+  `_RETIRED_WORKBOOK_MSG` in the inventory scripts.
+
+Stale text seen and left (no ruled-out word):
+- `docs/how-to/github-actions-recipe-ci.md:14,22,89` give runner quota as the reason for the manual recipe
+  workflows; the repository is public, so quota is not today's reason.
+- herald `db.py`, `progress.py` docstrings mention `locking.py` / `locking.locked`, and `notices.py` mentions
+  `state.read`; neither module exists in herald.
+- atlas `tests/unit/semantic/test_bsl_metric_parity.py:11` cites `.claude/skills/conda-forge-expert/…`; the folder is
+  `.agents/skills/`.
+- Commit ids cited where no object exists: `4251c42229`, `e062c19c9d` (herald and mason memlogs, two plans, open row
+  DW-herald-50-2-2); `f1a3c28ba8` (doctor plan `story-the-installed-core-…-plan.md:64`).
+
+#### G. Marshal code (the largest list)
+
+Status word and names (not changed):
+- Ticket status word `superseded`, read as `dropped`: `core/ticket_status.py:48` (`SUPERSEDED = "superseded"`), `:62`
+  (`ALIASES`); `core/promotion.py:522`; tests. No tracked plan or result holds it and `tickets.py` `STATUSES` lacks
+  it. Same family, 0 occurrences: `drafted`, `contexted`, `ready` aliases.
+- Names that hold a history word: `_LEGACY_DISPATCH_BRANCH_PREFIX`, `legacy_dispatch_worktree_branch`,
+  `format_legacy_branch_refusal`, `DispatchBranchResolution.legacy`, `LEGACY_MERGE_SUBJECT_TEMPLATE`,
+  `legacy_merged_story_keys`, `_LEGACY_FINGERPRINT_KEYS`, `LegacyRecord`, `LegacyArtifact`, `legacy_findings`,
+  `legacy_of`, `present-legacy`, `legacy-present` (contract.md:606), manifest entry id `specs-dir-legacy`, status-row
+  key `dispatch_landing_superseded`, `landing_refusal_superseded`, 92 test function names (keyed in `tests/durations`).
+
+Removal candidates (code that handles a form the tree does not hold; nothing removed):
+- A. Station-less dispatch branch `marshal/<key>` (`core/dispatch.py:110,553,573,617,637-690`; `cli/dispatch.py:1733,
+  3497-3512`, MRS-DISP-030/031; four more sites). 0 refs under `refs/heads/marshal/` or `refs/remotes/origin/marshal/`.
+- B. Bare merge subject `Merge <key> into main` (`core/promotion.py:221,224`; `cli/status.py:1804-1810`). 0 such
+  subjects on `origin/main`.
+- C. Story store `_bmad-output/projects/<slug>/specs/spec-<key>*.md` for a project with no ticket breakdown
+  (`core/dispatch.py:194` and 22 call sites in 7 modules). 0 tracked files there; every initiative holds a ticket tree.
+- D. Seed one-span state key `inserted_region_span` (`seed/state/store.py:511-553` and five more files). The tracked
+  state file holds only `inserted_region_spans`.
+- E. Seed plan fingerprint without `repo_root` (`seed/plan/types.py:226-229,295`). No `plan.json` is tracked.
+- F. Seed `legacy_of` / `present-legacy` mechanism and the manifest entry `specs-dir-legacy` (`docs/specs/`, which
+  does not exist). No manifest entry declares `legacy_of`; only tests build one.
+- G. Bare model-name string as a `model_tier_map` stage (`core/policy.py:864`, `core/tier_routing.py:74`,
+  `schemas/policy.json:60`). 0 such entries in the eight station policies.
+- H. Classified codes nothing raises: MRS-DEPLOY-001, -002, -004, -005, -019, -020, -023, -028, MRS-STATUS-001,
+  MRS-REFRESH-004, -005, MRS-CHAIN-001 to -005 (kept under "a code is never reused"; the contract lists them).
+- I. Teardown promotions seam: `cli/deploy.py:365-376` returns `()` always, so the "unreachable promotion" refusal,
+  `--abandon`, MRS-TEARDOWN-004 and `_journal_abandonments` run only under test fakes.
+- J. Python 3.12 guards (`cli/gate.py:869-880`, `cli/init.py:766-772,1375-1383`); `requires-python` is `>=3.14`.
+- K. bmad-loop before 0.10 (`ports/harness.py:342`); the package requires `bmad-loop>=0.11.0`.
+- L. Old untracked Tier-3 artifacts that may still sit on a machine: `core/challenge.py:1146`, `cli/challenge.py:1016`,
+  `core/dispatch_reverify.py:162`, `adapters/fs_local.py:526,573`, `ports/fs.py:336`.
+- M. Dead or unused: `dispatch_verify.py:929`, `supervisor/__main__.py:994` `log_path`, `core/dispatch_retry.py:45`,
+  `core/promotion.py:94` `extract_story_key_from_github_merge_subject`.
+- N. Parked loop machinery, kept by the operator's ruling on the two verbs: `cli/loop_run.py`, `harness_bmadloop.py`
+  sprint-status feed readers. Listed for size only.
+- O. Allow tables in marshal's tests that keep dead names alive: `tests/meta/test_policy_globs_follow_the_store.py:53`
+  `NOT_YET_MATCHING` (46 globs), `tests/meta/test_spec_names_live_paths.py:104` `ALLOW`.
+
+Seen and left: roughly 860 marshal source lines tell history in words the two patterns do not match ("review
+finding" 387, bare "now" 287, "previously" 92, dated comment lines about 189). `pyproject.toml:119-120` holds a
+wrapped "no / longer ships".
+
+#### H. Herald and mason planning folders
+
+- HERALD-CAP-10 (companion line 50): its Success clause dates nine Design projects and points at `bridge-protocol.md`
+  for bridge details that file does not hold.
+- MASON-CAP-8 to -13 (ticket lines 102-107, companion 59-79) and the mason spine § Satellite: Presenton (lines
+  574-760, AD-17 to AD-24): Presenton, retired, never built. `epics-presenton-pixi-image.md` is kept as a record
+  (`epics_role: historical`) because two open deferral rows and marshal's spine cite it by section.
+- Mason open rows DW-PRESENTON-1-6-1 and DW-PRESENTON-PHASE0-1: their subject is the retired Presenton gate.
+- Herald `bridge-protocol.md` was rewritten to the loop that stands; about 50 record lines cite sections it had.
+
+#### I. Steward planning folder (round 2)
+
+- STEWRD-CAP-146 (capabilities page line 647): its Success clause cites an "agreement test against
+  `scripts/fleet_scan.py::parse_sprint_status`". `scripts/fleet_scan.py` exists; no `def parse_sprint_status` is
+  under `src/` or `scripts/`.
+- Steward `tests/meta/test_invariants.py::test_deploy_has_no_story_status_derivation`: the test stands; its
+  docstring still describes the ledger check and the `dashboard-gen` subprocess.
+- The nine companions' title and H1 still read "the former text of each capability line"; their prefaces say they
+  hold the full text. One decision across the nine.
+- Steward ticket lines 527 and 559 (two Constraints lines whose rule was the ledger sync and `--repair-feed`) are
+  restated as the status rule that stands (`AGENTS.md` behavioural guideline 6; `story-status-check`). Line 559 was
+  replaced, not removed: `scripts/.cap-citation-baseline.json` pins the ticket's rows by line number.
+- Story 48.1 is retired; the retirement map lists it as `48-1`, the key the check judges for a plan with no
+  `story:` key.
+
+#### J. Capabilities the sweep marked retired on 2026-12-26 (each follows from a ruling that removed its subject; none is named in a ruling)
+
+- DOCTOR-CAP-109: (retired 2026-12-26: no folded Dream's copy is kept, so there is nothing to compare a paragraph with)
+- MARSHL-CAP-35: (retired 2026-12-26: Spec folders are gone, and each initiative holds one memlog)
+- MARSHL-CAP-40: (retired 2026-12-26: the guard test is gone; `canonical-names-check`, STEWRD-CAP-197, holds the skill names)
+- MARSHL-CAP-67: (retired 2026-12-26: the planning roots it cleaned are gone)
+- MARSHL-CAP-68: (retired 2026-12-26: the status files are gone, and a plan holds its Story's status)
+- MARSHL-CAP-71: (retired 2026-12-26: the planning roots it cleaned are gone)
+- MARSHL-CAP-75: (retired 2026-12-26: the project marker, the planning link and the primitive that judged them are gone)
+- MARSHL-CAP-76: (retired 2026-12-26: the project switch script and the shared primitive are gone)
+- MARSHL-CAP-265: (retired 2026-12-26: the sync, the Tier-3 feed and the ledger twin are gone)
+- MARSHL-CAP-278: (retired 2026-12-26: the project switch script is gone)
+- SCRIBE-CAP-37: (retired 2026-12-26: the intake folder that held the Sentinel text is gone)
+- CHNSTN-CAP-4: (retired 2026-12-26: never built; `memlog.py` has `init`, `append` and `set` only)
+- CHNSTN-CAP-11: (retired 2026-12-26: the folds are complete, and no archive is kept)
+
+#### K. Steward, from the product-owner pass (not settled, for the operator)
+
+- STEWRD-CAP-199 reads `shipped`, while its runbook and scripts left the tree with the move machinery the operator
+  ruled out ("BMAD v6 move machinery"). Decide whether it is marked retired.
+- The deleted path guard also refused `.claude/skills/` as a path filter's target. `tests/scripts/
+  test_skills_are_read_from_the_real_tree.py` judges scripts; nothing judges a workflow's or task's path filter.
+- `python-foundry-cutover/modes.md` and other cutover lines still say "Dream plus its memlog" for the seed, where the
+  ticket says the Dream, the initiative ticket and its memlog.
+
+## 15. Appendix D: the unpushed `pixi.toml` rewording (commit `030058430`)
+
+Apply only as part of the follow-up, by hand, after reading each line. The task page
+`docs/how-to/pixi-tasks.md` is generated from it.
+
+```diff
+diff --git a/pixi.toml b/pixi.toml
+index a0e72d217..dac79efd7 100644
+--- a/pixi.toml
++++ b/pixi.toml
+@@ -245,7 +245,7 @@ cachebox = ">=5.2.3,<6"           #
+ # tracks liquibase), pinned to conda-forge. `<42` excludes SelfExplainML's
+ # liquibase-postgresql 42.7.13, the retired driver build under the colliding
+ # name: `pixi lock` keeps a locked record that satisfies the version even when
+-# its channel no longer matches. Enforced by
++# its channel does not match. Enforced by
+ # src/platform/tests/policy/test_liquibase_channel_policy.py.
+ # Helm Job / DML role is Story 27.2.
+ liquibase = ">=5.0.4"             #
+@@ -569,7 +569,7 @@ description = "Story 16.2: the first real estate caller of `mason recipe build`
+ cmd = "mason recipe build recipes/click-help-colors"
+ 
+ [feature.pyforge-mason.tasks.pyforge-mason-coverage-gate]
+-description = "Mirror of pyforge-station-tests.yml's `mason-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `mason-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in mason's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-mason-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of pyforge-station-tests.yml's `mason-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `mason-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in mason's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-mason-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report .steward/coverage/mason-unit.json --report \".steward/coverage/mason-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "mason" }
+ # Story 117.2: the gate judges the JSON pyforge-mason-test wrote (--report); when the report is absent it runs the
+@@ -665,7 +665,7 @@ description = "Story 64.1 (STEWRD-CAP-6 (c)): OPT-IN, needs network. Fetches ot-
+ cmd = "python -m pyforge.steward.frames --upstream-check"
+ 
+ [feature.pyforge-steward.tasks.pyforge-steward-coverage-gate]
+-description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `steward-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in steward's own env, against the 80% unit floor. Distinct from pyforge-steward-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `steward-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in steward's own env, against the 80% unit floor. Distinct from pyforge-steward-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report \".steward/coverage/steward-unit*.json\" --report \".steward/coverage/steward-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "steward" }
+ # Story 117.2: the gate judges the JSON pyforge-steward-test wrote (--report); when the report is absent it runs the
+@@ -818,7 +818,7 @@ description = "SC-02 / Story 86.2: the local-recipes empty-plan oracle (marshal
+ cmd = "pytest src/shared/packages/pyforge-marshal/tests/integration/test_local_recipes_empty_plan.py -q -m slow"
+ 
+ [feature.pyforge-marshal.tasks.pyforge-marshal-coverage-gate]
+-description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `marshal-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in marshal's own env, against the 80% unit floor. Distinct from pyforge-marshal-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `marshal-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in marshal's own env, against the 80% unit floor. Distinct from pyforge-marshal-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report \".steward/coverage/marshal-unit*.json\" --report \".steward/coverage/marshal-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "marshal" }
+ # Story 117.2: the gate judges the JSON pyforge-marshal-test wrote (--report); when the report is absent it runs the
+@@ -1311,7 +1311,7 @@ cmd = "python .agents/scripts/conda-forge-expert/my_feedstocks.py"
+ # Interleaved with the factory tasks on purpose -- the move is a header rename, so
+ # `git blame` on every description survives.
+ [feature.guild-tasks.tasks.bmad-preflight]
+-description = "Verify the session before BMAD workflows: environment, BMAD installation and active project, through `pyforge steward session check` (steward Story 126.3: the script this task used to call, scripts/ensure-bmad-preflight.sh, never existed)."
++description = "Verify the session before BMAD workflows: environment, BMAD installation and active project, through `pyforge steward session check` (steward Story 126.3; there is no scripts/ensure-bmad-preflight.sh)."
+ cmd = "pyforge steward session check"
+ 
+ [feature.guild-tasks.tasks.sprint-ledger-query]
+@@ -1416,7 +1416,7 @@ description = "Detector: docs/MAP.md alignment with the four Diátaxis quadrants
+ cmd = "python -m pyforge.doctor.sources docs-map-hygiene"
+ 
+ [feature.guild-tasks.tasks.docs-currency-check]
+-description = "Detector: docs/map.yaml is the registry, docs/MAP.md's generated Page registry section is its render (Story 30.2, DOCTOR-CAP-84). Four checks that FAIL on a measured defect: map-render (MAP.md's generated section differs from a fresh render of docs/map.yaml), authored-unstamped (a kind: authored page whose frontmatter lacks verified: or a non-empty sources: list, unless it carries checked_by: naming a pixi task that owns its currency), authored-page-stale (a named source touched on a later date than verified:, a named source that does not exist or has no git history, or a backticked skill/script/path token in the page body that no longer resolves), generated-stale (a kind: generated page differs from its generator's --check). One WARN check: skill-dir-hygiene (a stray README.md inside a bmad-*/pyforge-*/skf-* skill directory). Read-only; could-not-measure stays WARN, never FAIL, never a crash — a missing/invalid docs/map.yaml, unreadable git, a missing MAP.md or a generator that cannot run. Contract: spec-30-2-docs-map-yaml-is-the-registry-map-md-is-its-render-and-docs-currency-reds-a-stale-page."
++description = "Detector: docs/map.yaml is the registry, docs/MAP.md's generated Page registry section is its render (Story 30.2, DOCTOR-CAP-84). Four checks that FAIL on a measured defect: map-render (MAP.md's generated section differs from a fresh render of docs/map.yaml), authored-unstamped (a kind: authored page whose frontmatter lacks verified: or a non-empty sources: list, unless it carries checked_by: naming a pixi task that owns its currency), authored-page-stale (a named source touched on a later date than verified:, a named source that does not exist or has no git history, or a backticked skill/script/path token in the page body that does not resolve), generated-stale (a kind: generated page differs from its generator's --check). One WARN check: skill-dir-hygiene (a stray README.md inside a bmad-*/pyforge-*/skf-* skill directory). Read-only; could-not-measure stays WARN, never FAIL, never a crash — a missing/invalid docs/map.yaml, unreadable git, a missing MAP.md or a generator that cannot run. Contract: spec-30-2-docs-map-yaml-is-the-registry-map-md-is-its-render-and-docs-currency-reds-a-stale-page."
+ cmd = "python -m pyforge.doctor.sources docs-currency"
+ 
+ [feature.guild-tasks.tasks.docs-map-render]
+@@ -1634,7 +1634,7 @@ description = "Steward Story 157.2 (STEWRD-CAP-186 and STEWRD-CAP-159, ruling D3
+ cmd = "pyforge steward preflight prove-rows --per-hunk"
+ 
+ [feature.guild-tasks.tasks.hunk-survival-check]
+-description = "Detector (doctor Story 77.2, DOCTOR-CAP-102): over merge-base(origin/main, HEAD)..HEAD (HEAD^..HEAD on a push to main), each deferred-work row resolved there is judged by its latest fix commit (the commit that wrote its fixed resolution line, or an in-range commit a line names by SHA). FAIL per row whose fix is undone at HEAD (its added lines gone and the lines it replaced back, or, doctor Story 78.2, each line counted against the fix commit's own post-image: fewer copies of what it added, more of what it replaced, a pure addition also needing its pre-image back), naming the row, the commit and the files; FAIL per test-only row (every location: path under tests/ or a test_*.py) whose commit also changes production code. A batch commit is split among its rows by their location: lines, then by station. Already-fixed, obsolete and duplicate closures own no hunk. Plain git, read-only; an unresolvable range is a cannot-evaluate WARN here, and a FAIL with --fail-unevaluable, as the blocking Detectors step runs it (doctor Story 78.2). steward Story 155.1 makes its Detectors step block. Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102 amended 2026-11-30): FAIL hunk-survival-citation per resolution line the range writes, dated or committed on or after chain.RESOLUTION_EVIDENCE_CUTOFF, whose cited path, line, symbol, test node or SHA does not exist at HEAD; FAIL hunk-survival-unbacked-fix per fixed: line a planning-only commit writes that names no commit that changed code; older lines are counted as grandfathered."
++description = "Detector (doctor Story 77.2, DOCTOR-CAP-102): over merge-base(origin/main, HEAD)..HEAD (HEAD^..HEAD on a push to main), each deferred-work row resolved there is judged by its latest fix commit (the commit that wrote its fixed resolution line, or an in-range commit a line names by SHA). FAIL per row whose fix is undone at HEAD (its added lines gone and the lines it replaced back, or, doctor Story 78.2, each line counted against the fix commit's own post-image: fewer copies of what it added, more of what it replaced, a pure addition also needing its pre-image back), naming the row, the commit and the files; FAIL per test-only row (every location: path under tests/ or a test_*.py) whose commit also changes production code. A batch commit is split among its rows by their location: lines, then by station. Already-fixed, obsolete and duplicate closures own no hunk. Plain git, read-only; an unresolvable range is a cannot-evaluate WARN here, and a FAIL with --fail-unevaluable, as the blocking Detectors step runs it (doctor Story 78.2). steward Story 155.1 makes its Detectors step block. Doctor Story 78.1 (DOCTOR-CAP-29 and DOCTOR-CAP-102, 2026-11-30): FAIL hunk-survival-citation per resolution line the range writes, dated or committed on or after chain.RESOLUTION_EVIDENCE_CUTOFF, whose cited path, line, symbol, test node or SHA does not exist at HEAD; FAIL hunk-survival-unbacked-fix per fixed: line a planning-only commit writes that names no commit that changed code; older lines are counted as grandfathered."
+ cmd = "python -m pyforge.doctor.sources hunk-survival"
+ 
+ [feature.guild-tasks.tasks.burn-down-audit-check]
+@@ -1658,7 +1658,7 @@ description = "Gate (doctor Story 86.1, DOCTOR-CAP-110; operator ruling (ek) of
+ cmd = "python -m pyforge.doctor.sources id-mint-collision"
+ 
+ [feature.guild-tasks.tasks.policy-enforcers-check]
+-description = "Detector (doctor Story 86.3, DOCTOR-CAP-112; operator ruling 2026-12-19 (ek), principle P2): reads the bullets of AGENTS.md's ## Policy section against the map docs/governance/policy-enforcers.toml, one row per bullet keyed by the bullet's text, and FAILs a bullet with no row, a row whose bullet AGENTS.md no longer holds, and an enforcer that does not exist or does not hold (a hook id the roster's session_denials lacks, a detector scripts/detectors.py does not register or one that does not run at the merge bar: runtime scope, a non-repo source or an advisory one, a test file or function not found); a row malformed against its schema (enforcers or a prose_only reason, never both or neither), a map that does not parse and an AGENTS.md with no '- ' bullet under ## Policy are a FAIL too. A bullet no enforcer holds is named prose_only with its written reason. Files of the tree only, offline; a tree with no readable AGENTS.md is a cannot-evaluate WARN. A row of detectors-ci; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
++description = "Detector (doctor Story 86.3, DOCTOR-CAP-112; operator ruling 2026-12-19 (ek), principle P2): reads the bullets of AGENTS.md's ## Policy section against the map docs/governance/policy-enforcers.toml, one row per bullet keyed by the bullet's text, and FAILs a bullet with no row, a row whose bullet AGENTS.md does not hold, and an enforcer that does not exist or does not hold (a hook id the roster's session_denials lacks, a detector scripts/detectors.py does not register or one that does not run at the merge bar: runtime scope, a non-repo source or an advisory one, a test file or function not found); a row malformed against its schema (enforcers or a prose_only reason, never both or neither), a map that does not parse and an AGENTS.md with no '- ' bullet under ## Policy are a FAIL too. A bullet no enforcer holds is named prose_only with its written reason. Files of the tree only, offline; a tree with no readable AGENTS.md is a cannot-evaluate WARN. A row of detectors-ci; not in doctor check or monitor --fleet. Exit 0 clean, 2 on a FAIL."
+ cmd = "python -m pyforge.doctor.sources policy-enforcers"
+ 
+ [feature.guild-tasks.tasks.dream-chain-check]
+@@ -1686,7 +1686,7 @@ description = "Detector: leftover-shelf path occupancy vs the docs/MAP.md allow-
+ cmd = "python -m pyforge.doctor.sources docs-shelf-occupancy"
+ 
+ [feature.guild-tasks.tasks.live-proof-surface-check]
+-description = "Detector: a touched surface catalogued in live-proof-surfaces.md gets an advisory finding naming it (Story 26.1, DOCTOR-CAP-77). Matches ONLY the catalog's hand-authored Surface globs column against origin/main..HEAD -- never a keyword pulled from prose (the first attempt's substring fallback matched unrelated real files; amended 2026-09-20). Quotes the catalog's own 'how to prove it live' cell verbatim, including the atlas Chromium/DuckDB/WASM row's honest named gap. Warn-only, read-only, fail-open -- never a second PR gate."
++description = "Detector: a touched surface catalogued in live-proof-surfaces.md gets an advisory finding naming it (Story 26.1, DOCTOR-CAP-77). Matches ONLY the catalog's hand-authored Surface globs column against origin/main..HEAD -- never a keyword pulled from prose (a substring fallback matches unrelated real files). Quotes the catalog's own 'how to prove it live' cell verbatim, including the atlas Chromium/DuckDB/WASM row's honest named gap. Warn-only, read-only, fail-open -- never a second PR gate."
+ cmd = "python -m pyforge.doctor.sources live-proof-surface"
+ 
+ [feature.guild-tasks.tasks.bmad-output-hygiene-check]
+@@ -1726,7 +1726,7 @@ description = "Detector: the plan statuses of the ticket tree versus git merge h
+ cmd = "python -m pyforge.doctor.sources ledger-direction"
+ 
+ [feature.guild-tasks.tasks.dashboard-layout-check]
+-description = "Detector: no part of the Guildhall console is back in the tree. The layout gate it stands for retired with the generator, so an OK row says that nothing was measured, and a console file that returns is a FAIL."
++description = "Detector: no part of the Guildhall console is back in the tree. The estate has no layout gate and no generator for one, so an OK row says that nothing was measured, and a console file that returns is a FAIL."
+ cmd = "python -m pyforge.doctor.sources check-layout"
+ 
+ [feature.guild-tasks.tasks.fleet-picture]
+@@ -2706,7 +2706,7 @@ cmd = "pytest src/shared/packages/pyforge-warden/tests -q -m \"live_tree and not
+ env = { PYTHONPATH = "src/shared/packages/pyforge-warden/src:scripts" }
+ 
+ [feature.pyforge-warden.tasks.pyforge-warden-coverage-gate]
+-description = "Mirror of pyforge-station-tests.yml's `warden-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `warden-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in warden's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-warden-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of pyforge-station-tests.yml's `warden-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `warden-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in warden's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-warden-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report \".steward/coverage/warden-unit*.json\" --report \".steward/coverage/warden-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "warden" }
+ # Story 117.2: the gate judges the JSON pyforge-warden-test wrote (--report); when the report is absent it runs the
+@@ -2838,7 +2838,7 @@ cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit src/shared/packages/p
+ env = { PYTHONPATH = "src/shared/packages/pyforge-atlas/src:scripts" }
+ 
+ [feature.pyforge-atlas.tasks.pyforge-atlas-coverage-gate]
+-description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `atlas-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in atlas's own env, against the 80% unit floor. Distinct from pyforge-atlas-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `atlas-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in atlas's own env, against the 80% unit floor. Distinct from pyforge-atlas-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report \".steward/coverage/atlas-unit*.json\" --report \".steward/coverage/atlas-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "atlas" }
+ # Story 117.2: the gate judges the JSON pyforge-atlas-test wrote (--report); when the report is absent it runs the
+@@ -2860,7 +2860,7 @@ description = "Wave A gate 2 (Story A2, AD-11): catalog resolves offline w/ stub
+ cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/catalog -q"
+ 
+ [feature.pyforge-atlas.tasks.pyforge-atlas-bootstrap]
+-description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no legacy bootstrap-data / CONDA_FORGE_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
++description = "Story 21.1 (CAP-1, Epic 21 success signal): fresh-clone Kedro bootstrap on PYFORGE_ATLAS_DATA_ROOT -- no bootstrap-data / CONDA_FORGE_ATLAS_DB required on this path. tools/bootstrap.py first mkdir's the two § 3.4 external-refresh store dirs (stores/vdb, stores/osv) under the data root, lists AOSS and Anaconda as expected stale while live public sources are off (Story 27.2), then seeds an EMPTY conf/local/credentials.yml stub (every key in tools/bootstrap.py's CREDENTIAL_KEYS, which is every key conf/base/catalog.yml names, each `{}`; the same stub kedro-viz-publish.yml writes through `--credentials-only`, Story 32.1) only if the file is absent or empty -- Kedro resolves every catalog entry's `credentials:` key eagerly regardless of --pipeline, so a totally absent file would KeyError before a single node runs; every referencing dataset already no-ops offline or calls anonymously by default, so an empty stub is enough (a real operator's own credentials.yml is never touched). `kedro run --pipelines <list>` SUMS the named pipelines into ONE combined DAG and lets Kedro's own topological sort order every node -- no hand-guessed sequence: core, pypi_intelligence, vulnerability, vcs_health, upstream_discovery, derived_artifacts, seed_gaps, artifactory_downloads (Story 21.6, CAP-3: added because build_identity_packages_primary now reads artifactory_downloads' enterprise_jfrog_names as a real cross-pipeline free input -- a plain pandas.ParquetDataset with no AD-13 missing-file degrade, so it must actually be materialized once per fresh clone; params:artifactory.virtual_repos defaults to [] so the pipeline stays functionally inert -- zero live JFrog calls, zero new credentials). B5 external-refresh (vdb/OSV/mapping-cache) rides inside vulnerability's + pypi_intelligence's own trigger nodes, not a separate step. Story 38.1 adds semantic_packages: it and derived_artifacts read each other's outputs (the release cadence in, find-alternative's scorer out), so they build in this one DAG; built alone after it, semantic_packages left derived_artifacts with no semantic_packages to read on a fresh data root. Excludes universal_sbom (entry-scoped, needs --params sbom_intake_path; spec non-goal) and query_plane_cache (its input is steward's export). Exits 0 on an empty data root; credentialed-only nodes (live GitHub/BigQuery fan-out) degrade to their existing AD-13 seeded-or-empty default rather than failing the run."
+ cmd = "python tools/bootstrap.py && kedro run --pipelines core,pypi_intelligence,vulnerability,vcs_health,upstream_discovery,derived_artifacts,seed_gaps,artifactory_downloads,semantic_packages"
+ cwd = "src/shared/packages/pyforge-atlas"
+ 
+@@ -2877,7 +2877,7 @@ description = "Wave B verify gate (Story B1, AC-7): fixture-mode parity diff —
+ cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/parity -q"
+ 
+ [feature.pyforge-atlas.tasks.bsl-metric-check]
+-description = "Wave D verify gate (Story D1, AC-4, FR-8 / AD-7): BSL metric-parity — each core metric (staleness / adoption stage / feedstock health / downloads / actionable + the first-class maintainer ⋈) declared ONCE as Ibis->DuckDB (AD-4) matches its legacy CLI formula, anchored by an INDEPENDENT re-implementation (DW-B1-1 honesty). Offline, --frozen."
++description = "Wave D verify gate (Story D1, AC-4, FR-8 / AD-7): BSL metric-parity — each core metric (staleness / adoption stage / feedstock health / downloads / actionable + the first-class maintainer ⋈) declared ONCE as Ibis->DuckDB (AD-4) matches the CLI's formula for it, anchored by an INDEPENDENT re-implementation (DW-B1-1 honesty). Offline, --frozen."
+ cmd = "pytest src/shared/packages/pyforge-atlas/tests/unit/semantic -q"
+ 
+ [feature.pyforge-atlas.tasks.dagster-dryrun]
+@@ -3183,7 +3183,7 @@ description = "Story 39.1 (spec-pyforge-doctor; follows Story 38.5; Story 41.1 a
+ cmd = "python -m pytest tests/scripts/test_detectors_doctor_sources.py tests/scripts/test_apply_verification_verdicts.py -q"
+ 
+ [feature.pyforge-doctor.tasks.pyforge-doctor-coverage-gate]
+-description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `doctor-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in doctor's own env, against the 80% unit floor. Distinct from pyforge-doctor-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `doctor-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in doctor's own env, against the 80% unit floor. Distinct from pyforge-doctor-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report .steward/coverage/doctor-unit.json --report \".steward/coverage/doctor-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "doctor" }
+ # Story 117.2: the gate judges the JSON pyforge-doctor-test wrote (--report); when the report is absent it runs the
+@@ -3226,7 +3226,7 @@ cmd = "python scripts/run_named_tests.py src/shared/packages/pyforge-scribe/test
+ env = { PYTHONPATH = "src/shared/packages/pyforge-scribe/src:scripts" }
+ 
+ [feature.pyforge-scribe.tasks.pyforge-scribe-coverage-gate]
+-description = "Mirror of pyforge-station-tests.yml's `scribe-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `scribe-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in scribe's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-scribe-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of pyforge-station-tests.yml's `scribe-gate` job (Story 117.2; coverage-gates.yml retired; steward Story 124.2 moved the step out of `scribe-test` into its own job): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in scribe's own env, against the 80% unit floor, reading both halves' reports. Distinct from pyforge-scribe-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report .steward/coverage/scribe-unit.json --report \".steward/coverage/scribe-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "scribe" }
+ # Story 117.2: the gate judges the JSON pyforge-scribe-test wrote (--report); when the report is absent it runs the
+@@ -3286,7 +3286,7 @@ depends-on = [{ task = "docs-site-install", environment = "site" }, { task = "py
+ # runs the install first (a kept docs-site lane brings it; it is declared before the station suites in
+ # pr-preflight-lanes).
+ [feature.pyforge-herald.tasks.pyforge-herald-coverage-gate]
+-description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `herald-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in herald's own env, against the 80% unit floor. Distinct from pyforge-herald-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. Added 2026-09-14 after PR #1355: board.py had sat at 70.1% since the Guildhall console was retired, and because the gate only measures TOUCHED modules it stayed invisible until an unrelated edit to that file surfaced it in CI with no local equivalent to catch it first."
++description = "Mirror of the coverage-gate step of pyforge-station-tests.yml's `herald-test` job (Story 117.2; coverage-gates.yml retired): run scripts/coverage_gates_ci.py over the modules THIS branch touches, in herald's own env, against the 80% unit floor. Distinct from pyforge-herald-test-coverage, which measures named modules against seeded ratchet floors -- this one measures only touched modules and is the gate that actually reds a PR. It is CI's gate run locally (PR #1355): because the gate measures only TOUCHED modules, a module below the floor stays invisible until a branch edits it."
+ cmd = "python scripts/coverage_gates_ci.py --base origin/main --head HEAD --suites unit --report \".steward/coverage/herald-unit*.json\" --report \".steward/coverage/herald-live*.json\""
+ env = { COVERAGE_GATES_STATIONS = "herald" }
+ # Story 117.2: the gate judges the JSON pyforge-herald-test wrote (--report); when the report is absent it runs the
+@@ -3326,7 +3326,7 @@ description = "Story 19.3: run Herald's deck visual-QA gates against a built dec
+ cmd = "herald deck qa"
+ 
+ [feature.pyforge-herald.tasks.deck-sync-all]
+-description = "Herald Story 67.3 (HERALD-CAP-36, amended 2026-11-28): one command that runs refresh then derive (deck-facts --refresh, deck-trio, deck-export) for every deck under presentations/ (or one --slug), printing a per-deck report; idempotent on its inputs; no publish leg. Advisory, never a PR gate. Run from repo root: pixi run -e pyforge-herald deck-sync-all -- [--slug <slug>] [--dry-run]."
++description = "Herald Story 67.3 (HERALD-CAP-36, 2026-11-28): one command that runs refresh then derive (deck-facts --refresh, deck-trio, deck-export) for every deck under presentations/ (or one --slug), printing a per-deck report; idempotent on its inputs; no publish leg. Advisory, never a PR gate. Run from repo root: pixi run -e pyforge-herald deck-sync-all -- [--slug <slug>] [--dry-run]."
+ cmd = "herald deck sync-all"
+ 
+ [feature.pyforge-herald.tasks.herald-ship-local]
+@@ -3334,7 +3334,7 @@ description = "Story 19.2: derive a real landing merge on origin/main with pyfor
+ cmd = "python -m pyforge.herald.local_ship"
+ 
+ [feature.pyforge-core.tasks.pyforge-core-test]
+-description = "Run the whole pyforge.core test suite: the cmd-less aggregate of its package half (pyforge-core-package-test) and its live-tree half (pyforge-core-live-test), so it stays the whole suite (CORE-CAP-8 as amended 2026-11-10, CORE-CAP-14; marking story marshal 117.1; split by steward Story 124.1, STEWRD-CAP-175). It is pyforge-station-tests' first leg."
++description = "Run the whole pyforge.core test suite: the cmd-less aggregate of its package half (pyforge-core-package-test) and its live-tree half (pyforge-core-live-test), so it stays the whole suite (CORE-CAP-8 as of 2026-11-10, CORE-CAP-14; marking story marshal 117.1; split by steward Story 124.1, STEWRD-CAP-175). It is pyforge-station-tests' first leg."
+ depends-on = [
+   { task = "pyforge-core-package-test", environment = "pyforge-core" },
+   { task = "pyforge-core-live-test", environment = "pyforge-core" },
+```
