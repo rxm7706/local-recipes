@@ -79,7 +79,7 @@ This step is the short way. [Set up a Mac, Windows or Linux machine](../how-to/s
    pixi global install git gh
    ```
 
-   Your OS package manager serves as well (`brew install git gh`, `apt install git gh`; on macOS `xcode-select --install` provides git).
+   Take them from pixi and not from the OS package manager, so that each machine runs the same version.
 
 3. **Clone the repository** (operator) and enter it:
 
