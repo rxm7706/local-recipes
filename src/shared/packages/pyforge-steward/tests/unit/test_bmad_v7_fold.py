@@ -758,6 +758,7 @@ def test_the_tracked_prefix_table_names_each_spec_once_within_v7s_six_characters
         ("foundry-capability-ledger", "CAP"): "CAPBLT",
         ("pyforge-pipeline-workbench", "CAP"): "PPLWKB",
         ("pyforge-knowledge-packs", "CAP"): "KNWPCK",
+        ("pyforge-machine-setup", "CAP"): "MCHSTP",
         ("pyforge-warden", "CAP"): "WARDEN",
         ("one-chain-per-station", "CAP"): "CHNSTN",
         ("feature-flag-governance", "CAP"): "FTFLAG",

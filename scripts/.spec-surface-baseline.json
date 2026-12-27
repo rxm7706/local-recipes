@@ -6692,7 +6692,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py": "f62cd52cb1229f333bfc29d9ac5e909eca2e8be6",
    "src/shared/packages/pyforge-steward/tests/unit/marketplace_testkit.py": "c5401dc97c4b89d9854825b64e385d54f5304929",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_conversion.py": "756010e9d5742c0759e950a41141e1ae8b1f58e4",
-   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "e6c5ccadb1abfadfcabcb7f9266601844dca8a85",
+   "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold.py": "d7ba3eba201afeaad6fd137904606893c5b87065",
    "src/shared/packages/pyforge-steward/tests/unit/test_bmad_v7_fold_guild.py": "5a4c4b713eb7e24112a6a4a6a30e6b16cf142f73",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py": "2f481188970bbc2f6d60c63600de6e71668a7896",
    "src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_machine_baseline.py": "86c95e9a81ab97c0046449a40322e1f079f7dd78",
@@ -6862,7 +6862,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "955d87c011b01513da5714093a7092ea724bf382"
   },
-  "memlog": "7855351d23f13d95dceb81d402d1c7079344f03f"
+  "memlog": "b31149e110edae5a3daedbf4c935f0696ea2dc3b"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
