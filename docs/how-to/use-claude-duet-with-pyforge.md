@@ -79,7 +79,7 @@ without Claude Code.
 ```text
 You are continuing the canonical alignment of rxm7706/local-recipes. Everything you need is in the repository and in pull requests 57 and 58. Do not use Claude Code.
 
-The goal: new work in this repository runs on BMad 7.3 only. The older BMad skills, readers and machinery are removed, each after I mark it.
+The goal: new work in this repository runs on BMad 7.3 only. The older BMad skills, readers and machinery are removed, each after I mark it. One exception, my ruling of 2026-12-26: the parked marshal factory loop stays, with its bmad-loop skills and the code that waits with it.
 
 Read first, in this order: AGENTS.md; .agents/memory/MEMORY.md and the hubs it names; _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md (on branch canonical-names until pull request 58 merges, then on main); the descriptions of pull requests 57 and 58.
 
@@ -109,10 +109,10 @@ Step 2. After 58 merges, run the comparison with pull request 57 (mission sectio
  h. the toolchain: pixi 0.87.0 and current pixi and rattler-build forms, Python 3.14.11, nodejs 26, the pins and docs/foundry/upstream-todos.yaml, by docs/how-to/refresh-the-estate.md (never raise postgresql or libpq to 18)
  i. making the record check strict in the gate
  j. the open list in mission appendix C
- k. what is left of the older BMad (mission section 8, first bullet), with what removing each item breaks. The parked marshal factory loop conflicts with removing bmad-loop: ask me which stands
+ k. what is left of the older BMad (mission section 8, first bullet), with what removing each item breaks. Leave the parked marshal factory loop and what it needs off this list
 Then wait for my marks.
 
-Step 3. Add a check that fails when an instruction or a skill names an older BMad skill or planning folder. Build only what I marked besides: one new branch from origin/main, a separate commit for each area, one draft pull request with the maintenance label (gh pr create --repo rxm7706/local-recipes).
+Step 3. Add a check that fails when an instruction or a skill names an older BMad skill or planning folder; it allows the parked loop's own files. Build only what I marked besides: one new branch from origin/main, a separate commit for each area, one draft pull request with the maintenance label (gh pr create --repo rxm7706/local-recipes).
 
 Step 4. Run the comparison again. Every file pull request 57 changed is done, or listed as not wanted with its reason. Give me that list.
 

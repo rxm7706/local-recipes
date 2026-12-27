@@ -65,6 +65,7 @@ request, deferral row, retrospective, walkable in both directions.
 | Owed work, 2026-12-26 | "58 merges as the rename; all owed work goes in one next PR" |
 | Two persona lines, 2026-12-26 | "Add the fix" (they go in 58, an exception to the row above) |
 | Goal for new work, 2026-12-26 | "bring this estate / repo to a point that new work does not use old BMAD related skills - best is to remove the legacy and make sure the agents / harness stay within bmad 7.3 only" |
+| Parked loop, 2026-12-26 | "Keep it parked" (asked: does removing the legacy include `marshal factory loop`?) |
 | Sentinel | "if sentinel was fully aborbed and just legacy no need to restore it - or even save a copy" (with `archive/` kept, the files stay there) |
 | Terms to remove, all four picked | "cf-atlas-legacy / cf_atlas", "marshal factory spin" (later: parked as `factory loop`), "Claude Design", "BMAD v6 move machinery" |
 | Old trails | "we dont want to leave old legacy stuff around" |
@@ -502,16 +503,17 @@ All of it goes in one follow-up pull request after this one merges (the operator
 each retirement still needs their yes on the list first.
 
 - **BMad 7.3 only, the operator's goal** (2026-12-26): "bring this estate / repo to a point that new work does not use old BMAD related skills - best is to remove the legacy and make sure the agents / harness stay within bmad 7.3 only". In pull request 58: the two persona lines, one rule
-  in `AGENTS.md` and a line in both prompts. Those forbid and remove nothing. To remove, each on the operator's mark:
-  - the three `bmad-loop-*` skills and the loop-home code (`cli/init.py`, `core/status.py`, `scope.py`,
-    `adapters/harness_bmadloop.py`, `cli/refresh.py`, `scripts/promote_sprint_status.py`). **This conflicts with the
-    ruling that keeps `marshal factory loop` as parked** until bmad-loop supports BMad 7: ask which stands;
+  in `AGENTS.md` and a line in both prompts. Those forbid and remove nothing.
+  **Stays** (the operator, 2026-12-26: "Keep it parked"): the parked `marshal factory loop`, the three `bmad-loop-*`
+  skills and the code that waits with it (`cli/init.py`, `core/status.py`, `scope.py`,
+  `adapters/harness_bmadloop.py`, `cli/refresh.py`, `scripts/promote_sprint_status.py`). Do not list these for
+  removal. To remove, each on the operator's mark:
   - the sprint status steps of `multi-repo-git-ops` (third-party and pinned: drop the skill or take a new release);
   - the older-folder line of the active `pyforge-doctor` skill (rebuild the skill);
-  - the fallback readers that `scripts/v6_planning_path_baseline.toml` lists;
+  - the fallback readers that `scripts/v6_planning_path_baseline.toml` lists, apart from the loop's;
   - the BMAD 6 move machinery (`scripts/bmad_v7_*.py` with its tests) and the old names in documents;
   - and add a check that fails when an instruction or a skill names an older skill (the v6 path check covers
-    planning paths, not skill names).
+    planning paths, not skill names). The check allows the parked loop's own files.
 - Guard files: the operator applied the two-line patch (a session hook comment and one roster path); it is in the
   branch. The session hook denies no marshal verb by either name.
 
