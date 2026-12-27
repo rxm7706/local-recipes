@@ -119,7 +119,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-69 (FR-70): A BMAD move on v7 shall be one reviewed change of pinned refs and `bmad-method` >=7.3.0,<8, judged before and after it lands. ← STEWRD-CAP-196
 - STEWRD-REQ-70 (FR-71): No tracked workflow, task, script, config, test, skill or persona file shall name a v6 planning path outside dated records. ← STEWRD-CAP-197
 - STEWRD-REQ-71 (FR-72): The Frames, the foundry seed and the capability ledger shall name what the v7 store holds, every pointer resolving after the move. ← STEWRD-CAP-198
-- STEWRD-REQ-72 (FR-73): Steward shall give the cutover one tracked runbook that orders the merge and runs the way back before it is needed. ← STEWRD-CAP-199. Retired 2026-12-27 with STEWRD-CAP-199.
+- STEWRD-REQ-72 (FR-73): Steward shall give the cutover one tracked runbook that orders the merge and runs the way back before it is needed. ← STEWRD-CAP-199
 - STEWRD-REQ-73 (FR-74): Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline. ← STEWRD-CAP-200
 - STEWRD-REQ-74 (FR-75): The PRD shall hold FR-75 as the next free functional-requirement id.
 - STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint in the working tree, stage nothing and stop the commit, and run what CI runs. ← STEWRD-CAP-208
