@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 4b4b9443725c637f
-story_count: 1051
+source_fingerprint: 82a67a752cb4cc18
+story_count: 1097
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1051
-- **Epics parsed:** 210
+- **Stories parsed:** 1097
+- **Epics parsed:** 225
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4b4b9443725c637f`
+- **Source fingerprint:** `82a67a752cb4cc18`
 
 ## Risk Assessment
 
@@ -233,6 +233,20 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 208: Add a part that someone else wrote (pyforge-pipeline-workbench E32; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-37)
 - Epic 209: Start a project from a template (pyforge-pipeline-workbench E12; PPLWKB-CAP-10, PPLWKB-CAP-11, PPLWKB-CAP-38)
 - Epic 210: Keep projects current with their template (pyforge-pipeline-workbench E14; PPLWKB-CAP-10, PPLWKB-CAP-38)
+- Epic 211: One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217)
+- Epic 212: Prove the layer below (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5)
+- Epic 213: Start on a computer that has only pixi (pyforge-machine-setup E01; MCHSTP-CAP-1, MCHSTP-CAP-7)
+- Epic 214: Say what a computer lacks (pyforge-machine-setup E02; MCHSTP-CAP-2)
+- Epic 215: Put the programs and settings in place (pyforge-machine-setup E03; MCHSTP-CAP-3)
+- Epic 216: Give people and programs the same shell (pyforge-machine-setup E04; MCHSTP-CAP-4)
+- Epic 217: Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)
+- Epic 218: Restore the private files on the next computer (pyforge-machine-setup E06; MCHSTP-CAP-6)
+- Epic 219: Let an agent check and a person write (pyforge-machine-setup E07; MCHSTP-CAP-7)
+- Epic 221: Write a second repository's lists (pyforge-machine-setup E08; MCHSTP-CAP-8)
+- Epic 222: Publish it where a bare computer finds it (pyforge-machine-setup E09; MCHSTP-CAP-9)
+- Epic 223: Recover from a lost computer (pyforge-machine-setup E10; MCHSTP-CAP-10)
+- Epic 224: Show all computers on one page (pyforge-machine-setup E11; MCHSTP-CAP-11)
+- Epic 225: Fetch and store the archive (pyforge-machine-setup E12; MCHSTP-CAP-12)
 
 ### Low-risk epics
 
@@ -247,6 +261,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 125: The preflight answers on the laptop it is documented for (spec-pyforge-steward STEWRD-CAP-175)
 - Epic 134: The review's open rows close (spec-pyforge-steward STEWRD-CAP-5, STEWRD-CAP-165, STEWRD-CAP-175; spec-pyforge-unifying-strategy UNIFY-CAP-15)
 - Epic 117: The preflight and a PR's CI answer within a measured budget, and a station suite runs once (spec-pyforge-steward STEWRD-CAP-175 / FR-49)
+- Epic 220: Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)
 
 ## Test Inventory
 
@@ -1526,6 +1541,52 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 210.2 | A template change reaches each project as a pull request that keeps its own e... | none observed |
 | 210.3 | Where a template change meets a project's own edit, the pull request shows both | none observed |
 | 210.4 | A template fix reaches ten projects as ten pull requests that keep their edits | none observed |
+| 211.1 | a clean checkout is clean on Windows, macOS and Linux | none observed |
+| 211.2 | a guard refuses what one of the three systems cannot hold | none observed |
+| 211.3 | the pillow recipe holds every file it names | none observed |
+| 211.4 | shell automation runs on one bash on each system | none observed |
+| 211.5 | station code runs on Windows or says where it runs | none observed |
+| 211.6 | scripts and live files assume no one machine | none observed |
+| 211.7 | a push and a session from Windows say what ran | none observed |
+| 211.8 | a new machine is ready from pixi alone | none observed |
+| 211.9 | every shell finds the same tools on each system | none observed |
+| 212.1 | The product's folder builds by itself and a job runs it on three systems | none observed |
+| 212.2 | Trial Engine: mise writes settings and installs on macOS and Windows | none observed |
+| 212.3 | Trial Shells: the guide's lines give each start the same programs | none observed |
+| 212.4 | Trial Lock: the lock opens on three systems and typing stays hidden | none observed |
+| 212.5 | Trial Start: a bare computer reaches the product from pixi alone | none observed |
+| 213.1 | One model of a finding, one way to an exit value, in text and in JSON | none observed |
+| 213.2 | The lists file is read, and a wrong row is refused by its line | none observed |
+| 213.3 | One line starts the product, which finds its own programs | none observed |
+| 213.4 | A command that writes needs a person at a terminal | none observed |
+| 214.1 | Check names each program that is missing, older or found second | none observed |
+| 214.2 | Check names each setting and private file that differs, and no value | none observed |
+| 214.3 | Check names each sign-in and step that is left to a person | none observed |
+| 215.1 | Setup shows every change and makes none | none observed |
+| 215.2 | Setup installs each program from the source that its list names | none observed |
+| 215.3 | Setup writes settings by line and key, with a copy of each file first | none observed |
+| 216.1 | Setup writes the start-up lines on Ubuntu and keeps an active environment first | none observed |
+| 216.2 | On macOS a terminal gets pixi's bash, and opens without it | none observed |
+| 216.3 | On Windows the terminal opens pixi's bash, and opens without it | none observed |
+| 216.4 | Check starts each shell, and the way back is walked | none observed |
+| 217.1 | The lock makes, opens and closes an archive in one process | none observed |
+| 217.2 | One module says what may travel, and trust never does | none observed |
+| 217.3 | Save writes one new archive after both secrets are typed back | none observed |
+| 217.4 | A save goes on only from the archive that this computer last used | none observed |
+| 218.1 | Restore opens an archive and refuses a wrong one before it writes | none observed |
+| 218.2 | Restore decides each file by one table and asks where both changed | none observed |
+| 218.3 | Restore writes each private file closed to others, whole or not at all | none observed |
+| 219.1 | The skill ships in the package and setup places it | none observed |
+| 220.1 | Release Match's gates run on the folder | none observed |
+| 220.2 | This repository's lists name what its computers need | none observed |
+| 220.3 | A new person can start from the README | none observed |
+| 220.4 | The operator sets up one computer of each system with it | none observed |
+| 220.5 | Release Match is tagged and put on no channel | none observed |
+| 221.1 | A command writes a first lists file for a repository that has none | none observed |
+| 222.1 | The package stands on the channel that the operator names | none observed |
+| 223.1 | A lost computer gives a list to replace and a new lock | none observed |
+| 224.1 | A private page shows each computer's last save, restore and check | none observed |
+| 225.1 | A save puts the locked archive in one store and a restore fetches the newest | none observed |
 
 ## Quality Gates
 

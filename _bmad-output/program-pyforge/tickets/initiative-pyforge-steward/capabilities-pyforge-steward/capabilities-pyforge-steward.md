@@ -941,6 +941,10 @@ Since the move to BMAD v7 a capability's dated marker is the `marker` field of `
 
 the estate's own machinery knows the knowledge packs scribe's Dream of 2026-12-25 brings (station Dream entry 2026-12-25; the scope is the operator's of that day, 'yes, everything identified joins this effort'). `docs/governance/estate-skills.toml` gains a group for the packs, so `skill-lock-check` admits a pack folder with its links in `.claude/skills/` and `.devin/skills/` as it admits any estate skill. Scribe's currency check is a detector, so it runs in the detectors workflow on every pull request; the station-tests job that runs scribe's meta tests starts on a change to a pack or to the registry. The estate refresh how-to names the check as a step and says what to do when it is red. The probe of a live harness lists a knowledge surface, the packs a harness names before it reads any file; a run of it stays the operator's ask. The empty tracked file `.claude/.headroom_wrap_settings.lock` leaves the tree, and the v6 path baseline's key for the BMAD snapshot follows the snapshot. Success: `skill-lock-check` exits 0 with a pack folder present and 1 with a pack folder the list lacks; steward's trigger-map test fails when that job omits a pack path or the registry; the estate refresh how-to names `knowledge-currency-check`; `harness_live_probe.py` lists the knowledge surface and starts no session, and its grading test passes a transcript that names the packs and fails one that names none.
 
+## STEWRD-CAP-217
+
+one checkout of this repository works the same on Windows, macOS and Linux, and a guard refuses what one of them cannot hold (station Dream entry of 2026-12-26; the operator's words of that day: "i dont want name clashes / git issues because of casing utf etc across machines and operating systems" and "this repository should always be at ~/UserLocal/Projects/Github/rxm7706/local-recipes for all machines"). The tracked tree holds no two names that are equal after Unicode NFC and case folding, each text file has one line ending, and a check named `checkout-portability-check`, run in `detectors-ci` and by the pre-commit hook, fails on a clash, a name that is not UTF-8 or not NFC, a name Windows reserves or forbids, a link with an absolute target, a text file stored as CRLF or without a line-ending rule, and a path longer than the limit its settings file holds. `steward init` reports the settings a checkout needs on each system and, as advice, whether the checkout is at the standard path its data file names. A new machine needs one program installed by hand, pixi: `bash`, `git`, `gh` and Python come from it at the versions the repository tracks, bash is the default shell and finds them before the system's own, for a person and for a program, and a tracked list names every other program with its source and its install command on each system. Shell automation is bash, run by the bash the pixi environment holds. A station verb or pixi task that cannot run on Windows says so and says where to run it. A workflow proves the checkout on GitHub's free macOS and Windows runners. Success: on `macos-latest` and `windows-latest` a clean checkout has an empty `git status`, every tracked link resolves as a link, the check exits 0 and `steward init` reports the statuses the workflow expects before and after the settings are made; `pixi run` starts bash 5.3 from the environment's own folder on the three systems; each start of bash there finds pixi's four programs first; the operator has cloned the repository once on macOS and once on Windows; and each rule of the check has a test that was red before the rule existed.
+
 ## PLTFRM-CAP-1
 
 A cookiecutter-django service with FastAPI integration is the platform's one control plane: `env()`-split settings, health endpoints wired to K8s liveness/readiness probes, mirror endpoints (conda/pypi/registry) parameterized at render time per django-accelerator-framework's air-gap entry, vendored zero-CDN static assets. Success: The rendered host boots against PostgreSQL + Redis with no other infrastructure, passes its probes on K8s, and a render pointed at internal mirrors produces an image with zero external-network references.
@@ -1432,3 +1436,51 @@ A person or an agent learns the product at one public address, from static pages
 ## PPLWKB-CAP-40
 
 A project's owner stops one commit that a force-push took off its branch, without taking the whole branch off the list (ruling 42). Success: while one run of a commit goes on and another is `queued`, an owner blocks the commit by its id; the first run goes on and the second ends as `cancelled`; a new run of that commit is refused from the page, the API, a timer and a replay; after an owner lifts the block the commit runs again; and the block and its lifting each leave an audit event. A block reaches neither the commits built on the blocked one nor the versions that it already wrote, and the owner prunes those (`E19` line 12). Until `E05` nobody can block a single commit, and the one account can only take the whole branch off the list (`E01` line 16). Test design: P0-031. Detail: PRD `E05`, line 14; `pyforge-pipeline-workbench:AD-46`.
+
+## MCHSTP-CAP-1
+
+A person on a computer whose only added program is pixi starts the product with the one line that the README gives. A lists file that is wrong is refused by its row, and nothing of it is used. Success: On each of the three systems a job with an emptied path starts the product, and a fixture for each kind of wrong row ends at 2 with its table and line named (PRD `E01`, release Match).
+
+## MCHSTP-CAP-2
+
+`check` answers one question for one repository and changes nothing. It never prints a value, and it never ends at 0 when something could not be judged. Success: A trial home on each system with one difference of each kind names every one of them; the same home as listed ends at 0; each way of not judging ends at 3 (PRD `E02`, release Match).
+
+## MCHSTP-CAP-3
+
+`setup` shows each change, and `setup --apply` makes those and no other. A person's own lines, keys and comments stay, and a copy of each changed file is kept. Success: A trial home goes from empty to a check that names only private files, accounts and steps; a second run writes nothing; each copy holds the bytes from before (PRD `E03`, release Match).
+
+## MCHSTP-CAP-4
+
+The lines that the guide asks a person to write are written by the product, for each start-up file that the system reads. A terminal opens even when pixi's bash is gone. Success: Every listed start of bash on the three systems finds bash, git, gh and Python in pixi's folders, and with pixi's bash removed or broken each terminal still opens (PRD `E04`, release Match).
+
+## MCHSTP-CAP-5
+
+One text file holds the private files, locked. Settings that grant trust are refused. A save goes on only from the archive that this computer last used, so it never drops what another computer saved. Success: An archive made on each system opens with either secret and with neither when one byte is changed, and a marker value is found nowhere outside its place (PRD `E05`, release Match).
+
+## MCHSTP-CAP-6
+
+The next computer gets the files, whole or not at all. An altered, older or foreign archive is refused before the first write. Where a file changed here and in the archive, nothing is written until the person chooses. Success: An archive from each system restores on the other two, a second restore writes nothing, and one stopped after any file is finished by the next run (PRD `E06`, release Match).
+
+## MCHSTP-CAP-7
+
+An agent says what is missing and which command the person runs. The code, not the skill's text, refuses the write. Success: Each writing command ends at 2 without a terminal and with each harness's marker, and the placed skill names no tool as allowed beforehand (PRD `E07`, release Match).
+
+## MCHSTP-CAP-8
+
+A second repository gets its lists from what its own files already name, and one computer is held to both. Success: On a fixture repository with no lists the command writes a file that `check` reads, and two repositories that name different versions of one program are both named (PRD `E08`, release Share).
+
+## MCHSTP-CAP-9
+
+The product stands where the operator says it is published, and a bad release can be withdrawn. Success: On each system one line with an exact version starts that version, and the guide's withdrawal is walked once (PRD `E09`, release Share).
+
+## MCHSTP-CAP-10
+
+The list names each account and private file with the page where it is replaced. It says that old copies still open with the old secrets. Success: On a fixture list the command names every account and private file, and the new archive does not open with the old passphrase (PRD `E10`, release Share).
+
+## MCHSTP-CAP-11
+
+The page is made from what each save recorded, and is written into no checkout. Success: From an archive with three computers' records the page names each one's system, last save, last restore and open differences (PRD `E11`, release Watch).
+
+## MCHSTP-CAP-12
+
+One place at first, behind one seam. The product says what the store's owner can see. Success: Against a stand-in store a save puts one locked file and a restore fetches the newest, and nothing else is sent (PRD `E12`, release Watch).

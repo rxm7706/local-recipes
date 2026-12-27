@@ -1,0 +1,78 @@
+# The entries of Epic 212. An entry's text and its Story file say the same.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The product's folder builds by itself and a job runs it on three systems"
+description = "The folder `src/domains/pyforge-machine-setup/` with its package, its own `pixi.toml` and `pixi.lock`, the licence, the security address and a command that answers `--version`. Its own workflow builds the package, installs it into a clean environment and runs four lanes on Linux, macOS and Windows: `test`, `test-contract`, `test-shells` and, on Linux only, the sandbox. Each holds one small test until a later Story fills it. Every test gets a home folder of its own. It holds no publishing step. The root's `.gitignore` gets an exception for the folder's lock."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` and the other three lanes exit 0 on each system that they are for, and `gh pr checks` lists their jobs as pass; a lane that collects no test fails; a planted test that writes into the real home, and one that opens a connection in the sandbox, fail; the same command exits 0 in a copy of the folder alone in an empty place; the command started in another folder looks for the lists from there; a module loaded from the source folder fails a test; an import of `pyforge` fails a scan; `git ls-files` names the folder's `pixi.lock`; `SECURITY.md` names GitHub's private reports and 14 days."
+covers = ["MCHSTP-CAP-1"]
+invariants = ["INV-1", "INV-15", "INV-16"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = []
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-1`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "Trial Engine: mise writes settings and installs on macOS and Windows"
+description = "On `ubuntu-latest`, `macos-latest` and `windows-latest`, the locked `mise` from conda-forge writes a line at the top of a file, lines at its end, a key into JSON with comments and keys into `.gitconfig`, in a trial home, twice. It installs one package each from `apt`, `brew` and `winget`. `pixi global install` adds a program beside one that the home already has."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 on each system only when each written file has the expected bytes, the second run changes none, a setting planted in the person's own `mise` file and in a file of a parent folder plays no part, a `cask` row is judged with a network and not without, only the listed commands are on the path, the package's command starts, and the program that was there before still starts; it ends at 1 with one expected byte changed. `gates/records/trial-engine.toml` holds the versions, the commit, each row's result and, for a row that failed, the operator's answer to the spine's question."
+covers = ["MCHSTP-CAP-3"]
+invariants = ["INV-2"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "Only if a row fails: the operator answers the spine's question for this trial."
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-3`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "trials — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "Trial Shells: the guide's lines give each start the same programs"
+description = "The lines of `docs/how-to/set-up-macos-windows-or-linux.md` are written into trial homes on the three systems, and each start of a shell that the spine lists is run from an emptied environment. On Windows the forms of a terminal profile that start pixi's bash, or `cmd` when that is missing or broken, are tried, and one is chosen. The marker that each installed harness gives a child process is looked for."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when each start of bash names pixi's four programs, with pixi's bash missing and broken each start still ends at 0 with the system's shell, on Windows by the profile's own command, and the same starts before the lines are written fail. `gates/records/trial-shells.toml` holds each start's result, the profile's form, and each harness marker that was found, or that none was."
+covers = ["MCHSTP-CAP-4"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "Only if a start fails: the operator says which starts may be left out."
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-9`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "trials — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Trial Lock: the lock opens on three systems and typing stays hidden"
+description = "On the three systems `pyrage` locks and opens the archive's three blocks, the `age` program opens the same file, a private file is made closed to others from its first byte, one for a place in a checkout is made in git's own folder and moved, and a passphrase is read from a terminal without echo. The trial picks the library that gives a test a terminal on Windows."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when an archive made on each system opens on the other two, the five broken archives of `research/t7-trials.md` give no content, `git status` shows nothing of the file in between, the access list of a new file on Windows names the person and the system's administrators only while it is still empty, and a terminal's transcript holds none of the typed words. `gates/records/trial-lock.toml` holds the times and versions."
+covers = ["MCHSTP-CAP-5"]
+invariants = ["INV-8"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+after = [1]
+hitl = false
+risk = "high"
+unknown = "Only if a row fails: the operator answers the spine's question for this trial."
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-7`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "trials — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+refine = true
+
+[[entry]]
+id = 5
+type = "story"
+title = "Trial Start: a bare computer reaches the product from pixi alone"
+description = "On each system a job empties its path down to pixi and the system's folders, clones this public repository with pixi's git, and starts the product's own environment."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when `--version` answers within three minutes of the first command on each system, and it fails when git is taken from the system. `gates/records/trial-start.toml` holds the seconds and the size of the environment."
+covers = ["MCHSTP-CAP-1"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+after = [1]
+hitl = false
+risk = "medium"
+unknown = "Only if it takes longer: the operator says whether a checkout is still the way to start."
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Invariants", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-1`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md", "trials — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/research/t7-trials.md"]
+refine = true

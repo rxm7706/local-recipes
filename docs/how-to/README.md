@@ -49,6 +49,7 @@ Task-oriented documentation: "how do I do X?" operational instructions.
 | [`record-progress-claims-and-notices-with-herald.md`](record-progress-claims-and-notices-with-herald.md) | Record progress, claims and notices with Herald |
 | [`troubleshoot-herald-moments.md`](troubleshoot-herald-moments.md) | Troubleshoot Herald's progress, claims and notices |
 | [`schedule-the-scribe-nightly-compile.md`](schedule-the-scribe-nightly-compile.md) | Install and check the Scribe nightly compile trigger |
+| [`set-up-macos-windows-or-linux.md`](set-up-macos-windows-or-linux.md) | Take a bare Mac, Windows or Linux machine to a working clone, with bash, git, gh and Python from pixi |
 | [`bootstrap-a-machine-with-steward.md`](bootstrap-a-machine-with-steward.md) | Check prerequisites, set up a checkout and wire the shell with steward |
 | [`run-and-read-pr-preflight.md`](run-and-read-pr-preflight.md) | Run the pre-push preflight, choose its scope and catch up on deferred lanes |
 | [`upgrade-bmad-core.md`](upgrade-bmad-core.md) | Move BMAD core to a new release without losing local edits |

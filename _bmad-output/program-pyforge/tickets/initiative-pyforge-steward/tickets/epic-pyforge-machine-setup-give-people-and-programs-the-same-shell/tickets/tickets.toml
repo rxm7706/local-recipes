@@ -1,0 +1,60 @@
+# The entries of Epic 216. An entry's text and its Story file say the same.
+
+[[entry]]
+id = 1
+type = "story"
+title = "Setup writes the start-up lines on Ubuntu and keeps an active environment first"
+description = "The package's `path.sh` and its table of start-up files for Ubuntu, in the guide's folder and with the guide's lines. They start bash's own program file, not pixi's launcher."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `ubuntu-latest`: a terminal, a login, `bash -lc` and `bash -ic` from an emptied environment find the four programs in pixi's folders; inside `pixi run` the environment's Python is first and `CONDA_PREFIX` is unchanged; an early return, two files that call each other, a hidden `.profile`, a home that was set up by the guide and a second run give the same result, and the last two change nothing; before each file is changed, the copy holds the bytes from before, only the person can read it, it lies in no work tree, and the first copy is still there after four more writing runs; each start fails without the lines."
+covers = ["MCHSTP-CAP-4", "E04-L01", "E04-L02", "E04-L06"]
+invariants = ["INV-11"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = ["215.3"]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-9`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true
+
+[[entry]]
+id = 2
+type = "story"
+title = "On macOS a terminal gets pixi's bash, and opens without it"
+description = "The table of start-up files for macOS, bash's and zsh's, the hand-over from `/bin/bash` to pixi's bash, and the step that changes the login shell."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `macos-latest`: each listed start of bash and of zsh finds the four programs; `/bin/bash` as a login shell hands over to bash 5.3; with pixi's bash missing and broken it stays at 3.2 and ends at 0; inside `pixi run` the environment's Python is first; an early return and two files that call each other give the same result; `shell-not-default` is given for zsh and not for bash."
+covers = ["MCHSTP-CAP-4", "E04-L02", "E04-L03", "E04-L04", "E04-L06"]
+invariants = ["INV-12"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = [1]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-9`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true
+
+[[entry]]
+id = 3
+type = "story"
+title = "On Windows the terminal opens pixi's bash, and opens without it"
+description = "The table of start-up files for Windows, the terminal's fragment with the profile of the Shells trial, and the default profile by key. The variable that tells Claude Code which bash to use is a step for the person, because it lies in the registry."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `windows-latest`: each listed start of bash finds the four programs; the fragment and the default profile are valid and their command starts bash from a home whose path holds a space; the terminal's own settings keep their comments and other keys; with pixi's bash missing and broken the profile's own command opens the system's shell and ends at 0; inside `pixi run` the environment's Python is first; an early return and two files that call each other give the same result; `shell-not-default` is given before and not after."
+covers = ["MCHSTP-CAP-4", "E04-L02", "E04-L03", "E04-L04", "E04-L06"]
+invariants = ["INV-12"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = [1]
+hitl = false
+risk = "high"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-9`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true
+
+[[entry]]
+id = 4
+type = "story"
+title = "Check starts each shell, and the way back is walked"
+description = "`check` starts each listed kind of shell with no input and a limit of 10 seconds, from the environment that the system gives. The README says for each system how to go back."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on the three systems: a planted copy for each kind of start gives `shell-other-program` with that kind's name; a later line of the person's that undoes the product's gives `lines-undone` with the file, and `setup` then has nothing to change; a way to start that the PRD marks as told gives the note `start-told`, and a computer with nothing else ends at 0; a shell that hangs gives `shell-unknown` and exit 3; after four more writing runs the README's steps back leave each start-up file byte for byte as it was, and one that the person changed since keeps the person's lines."
+covers = ["MCHSTP-CAP-4", "E04-L05", "E04-L07"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = [1, 2, 3, "214.1"]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-5`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true

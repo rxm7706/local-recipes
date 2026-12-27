@@ -2456,6 +2456,180 @@ verify_commands = [
   "tests/scripts/test_skill_lock_check.py",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
 ]
+"211" = [  # One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217), added 2026-12-27.
+  "docs/how-to/set-up-macos-windows-or-linux.md",
+  ".gitattributes",
+  "src/platform/.gitattributes",
+  ".gitignore",
+  "recipes/Pillow/**",
+  "recipes/Pydantic-SQLAlchemy/**",
+  "src/shared/packages/pyforge-warden/tests/**",
+  "src/shared/packages/pyforge-steward/tests/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-warden/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md",
+  "scripts/spec_surface_allowlist.txt",
+  "tests/scripts/**",
+  ".pre-commit-config.yaml",
+  "scripts/precommit_config_check.py",
+  "pixi.toml",
+  "pixi.lock",
+  "environment.yaml",
+  "docs/how-to/pixi-tasks.md",
+  "docs/reference/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md",
+  "recipes/pillow/**",
+  "scripts/**",
+  "tests/**",
+  "src/shared/packages/pyforge-steward/src/pyforge/steward/**",
+  "src/shared/packages/pyforge-core/**",
+  "src/shared/packages/pyforge-mason/**",
+  ".agents/skills/conda-forge-expert/**",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/.memlog.md",
+  "src/shared/packages/pyforge-core/src/pyforge/core/**",
+  "src/shared/packages/pyforge-core/tests/**",
+  "src/shared/packages/pyforge-marshal/src/pyforge/marshal/**",
+  "src/shared/packages/pyforge-scribe/src/pyforge/scribe/**",
+  "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/**",
+  "src/shared/packages/pyforge-warden/src/pyforge/warden/**",
+  "src/platform/config/local_dev/keys.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/.memlog.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/.memlog.md",
+  ".scripts/logging_utils.sh",
+  ".vscode/settings.json",
+  "recipes/backports.tarfile/recipe.yaml",
+  "recipes/celery/recipe.yaml",
+  "recipes/contextlib2/recipe.yaml",
+  "recipes/copulas/recipe.yaml",
+  "recipes/easydict/recipe.yaml",
+  "recipes/filelock/recipe.yaml",
+  "recipes/django-lasuite/SUITENUMERIQUE_SUMMARY.md",
+  "recipes/podman-desktop/**",
+  "scripts/pre_push_preflight.sh",
+  "scripts/commit_msg_hook.py",
+  "scripts/nic_config_secret_scan.py",
+  "scripts/precommit_ruff_fix.py",
+  "AGENTS.md",
+  "docs/reference/agent-instruction-notes.md",
+  "docs/reference/agents-md-on-trigger.md",
+  "docs/how-to/**",
+  "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+  "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+  "docs/governance/machine-readiness.yaml",
+  "docs/governance/machine-readiness.schema.json",
+  "docs/tutorials/onboard-a-machine.md",
+  "docs/how-to/bootstrap-a-machine-with-steward.md",
+  "docs/how-to/work-from-a-fresh-clone.md",
+  "docs/how-to/refresh-the-estate.md",
+]
+# Epics 212 to 225, the product `pyforge-machine-setup` (docs/dreams/pyforge-machine-setup.md), added 2026-12-27. Its folder `src/domains/pyforge-machine-setup/**`,
+# its workflow and `docs/governance/machine-setup.toml` join these entries on the branches that create them: a glob that
+# matches no tracked file reds marshal's policy-glob test. Each Story file names them in its own `surface`.
+"212" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  ".gitignore",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
+]
+"213" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"214" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"215" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"216" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"217" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"218" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"219" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"220" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+  ".gitignore",
+  "docs/governance/ci-surfaces.yaml",
+  "docs/reference/github-workflows.md",
+  "scripts/pixi_version_registry.py",
+  "docs/how-to/set-up-macos-windows-or-linux.md",
+  "src/shared/packages/pyforge-steward/tests/**",
+]
+"221" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"222" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"223" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"224" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
+"225" = [
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
+  "scripts/.spec-surface-baseline.json",
+]
 
 [dispatch]
 max_parallel = 1
@@ -2497,4 +2671,3 @@ review = { harness = "cursor", model = "composer-2.5-fast" }
 
 [model_tier_map.easy]
 dev = { harness = "cursor", model = "composer-2.5" }
-

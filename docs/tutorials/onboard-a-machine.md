@@ -10,7 +10,7 @@ sources:
   - scripts/platform-ci-local.sh
   - src/platform/compose/compose.yml
   - pixi.toml
-verified: 2026-12-26
+verified: 2026-12-27
 ---
 
 # Onboard a machine
@@ -63,6 +63,8 @@ pixi run -e pyforge-guild pyforge steward init --list --profile all
 
 `steward init` runs inside the repository, through pixi, so a bare machine needs four things first: pixi, git and gh, a clone, and a gh sign-in. Each is the operator's step: it installs software, writes to your home directory or signs you in. Run them yourself, in this order. They are the same remedies `steward init` prints for its `pixi`, `git`, `gh` and `gh-auth` checks.
 
+This step is the short way. [Set up a Mac, Windows or Linux machine](../how-to/set-up-macos-windows-or-linux.md) is the full one: it also makes bash the default shell, puts pixi's tools before the system's in every shell, and sets git for each system.
+
 1. **Install pixi** (operator), with the installer from [pixi's installation page](https://pixi.prefix.dev/latest/installation/):
 
    ```bash
@@ -77,7 +79,7 @@ pixi run -e pyforge-guild pyforge steward init --list --profile all
    pixi global install git gh
    ```
 
-   Your OS package manager serves as well (`brew install git gh`, `apt install git gh`; on macOS `xcode-select --install` provides git).
+   Take them from pixi and not from the OS package manager, so that each machine runs the same version.
 
 3. **Clone the repository** (operator) and enter it:
 

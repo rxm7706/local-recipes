@@ -14,6 +14,7 @@ surface:
   foundry-regenerate-not-fold: []
   foundry-capability-ledger: []
   pyforge-pipeline-workbench: []
+  pyforge-machine-setup: []
 surface-drift-exclude:
   pyforge-steward: [src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/asgi.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/consumers.py, src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/routing.py, src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py, src/platform/config/asgi.py]
 owner-dream:
@@ -23,6 +24,7 @@ owner-dream:
   foundry-regenerate-not-fold: docs/dreams/foundry-regenerate-not-fold.md
   foundry-capability-ledger: docs/dreams/foundry-capability-ledger.md
   pyforge-pipeline-workbench: docs/dreams/pyforge-pipeline-workbench.md
+  pyforge-machine-setup: docs/dreams/pyforge-machine-setup.md
 covers-dreams:
   pyforge-steward: [docs/dreams/pyforge-steward.md, archive/docs/dreams/asgi-multiplexer-monolith.md, archive/docs/dreams/bmad-eval-quality.md, archive/docs/dreams/bmad-method-core-upgrade.md, archive/docs/dreams/bmad-module-provisioning.md, archive/docs/dreams/bmad-suite-channel-product.md, archive/docs/dreams/bmad-suite-install-class-wiring.md, archive/docs/dreams/bmad-suite-lifecycle.md, archive/docs/dreams/bmad-suite-metapackage.md, archive/docs/dreams/build-league-scorecard.md, archive/docs/dreams/db-gpt-django-plugin.md, archive/docs/dreams/developer-machine-bootstrap.md, archive/docs/dreams/enterprise-airgap.md, archive/docs/dreams/enterprise-multi-agent-orchestration.md, archive/docs/dreams/htap-query-plane.md, archive/docs/dreams/intelligence-hub.md, archive/docs/dreams/jira-github-projects-sync.md, archive/docs/dreams/langflow-django-plugin.md, archive/docs/dreams/local-ocp-hybrid-environment.md, archive/docs/dreams/mcp-era-isolation.md, archive/docs/dreams/mcp-host-real-station-tools.md, archive/docs/dreams/multi-repo-workspaces.md, archive/docs/dreams/ocp-as-a-portability-profile.md, archive/docs/dreams/platform-datastores-consumed-not-self-hosted.md, archive/docs/dreams/platform-dev-boots-local.md, archive/docs/dreams/platform-fifteen-factors.md, archive/docs/dreams/platform-image-one-pixi-env.md, archive/docs/dreams/platform-object-storage-kind.md, archive/docs/dreams/pyforge-steward-feedstock-maintenance.md, archive/docs/dreams/python-agent-platform.md, archive/docs/dreams/scratch-worktree-lifecycle.md, archive/docs/dreams/secure-live-dashboards.md, archive/docs/dreams/self-hosted-bmad-marketplace.md, archive/docs/dreams/suite-scaffold-and-mybmad-sidecar.md, archive/docs/dreams/unified-container.md, archive/docs/dreams/vocabulary-one-name-one-job.md, archive/docs/dreams/work-passports-dated-extracts.md]
 fold-exemption:
@@ -31,6 +33,7 @@ fold-exemption:
   foundry-regenerate-not-fold: different-lifecycle
   foundry-capability-ledger: different-lifecycle
   pyforge-pipeline-workbench: different-lifecycle
+  pyforge-machine-setup: different-lifecycle
 ---
 
 # pyforge-steward
@@ -134,6 +137,14 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-87 (FR-88): `steward cutover plan --check` shall fail on a `ready` marker whose covering Stories all read `done`. ← STEWRD-CAP-215
 - STEWRD-REQ-88 (FR-89): `pixi.lock` shall hold `kedro` 1.9.0, `vizro` 1.0.1 and `kedro-telemetry` 0.9.0 or later in each environment that carries atlas, by declared floors. ← STEWRD-CAP-167
 - STEWRD-REQ-89 (FR-90): Steward shall make the estate's skill list, CI lanes, refresh procedure and live probe know the knowledge packs. ← STEWRD-CAP-216
+- STEWRD-REQ-90 (FR-91): IF a change tracks a name, line ending, link or path that one of the systems cannot hold, THEN a repository check shall fail. ← STEWRD-CAP-217
+- STEWRD-REQ-91 (FR-92): `steward init` shall report each Windows, macOS and Linux setting that a checkout of this repository needs. ← STEWRD-CAP-217
+- STEWRD-REQ-92 (FR-93): IF a station verb or pixi task cannot run on Windows, THEN it shall stop and say where to run it. ← STEWRD-CAP-217
+- STEWRD-REQ-93 (FR-94): WHEN a pull request changes how the repository is checked out, CI shall prove a clean checkout on GitHub's free macOS and Windows runners. ← STEWRD-CAP-217
+- STEWRD-REQ-94 (FR-95): Shell automation shall be bash, run on each system by the bash that the pixi environment holds. ← STEWRD-CAP-217
+- STEWRD-REQ-95 (FR-96): A tracked list shall name each program a machine needs, where it comes from and how it is installed on each system. ← STEWRD-CAP-217
+- STEWRD-REQ-96 (FR-97): A machine set up by the guide shall take bash, git, gh and Python from conda-forge through pixi, at the tracked versions. ← STEWRD-CAP-217
+- STEWRD-REQ-97 (FR-98): On a machine set up by the guide, bash shall be the default shell and find pixi's four programs first for people and programs. ← STEWRD-CAP-217
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -350,6 +361,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-214: Steward shall lock every bmad package from conda-forge, no environment naming one that conda-forge lacks.
 - STEWRD-CAP-215: Steward shall move a capability's id-map marker from `ready` to `shipped` through one tool, a check failing on a marker the Stories contradict.
 - STEWRD-CAP-216: Steward shall make the estate's skill list, CI lanes, refresh procedure and live probe know the knowledge packs.
+- STEWRD-CAP-217: Steward shall keep one checkout of this repository working the same on Windows, macOS and Linux, and refuse what one of them cannot hold.
 - PLTFRM-CAP-1: A cookiecutter-django service with FastAPI integration shall be the platform's one control plane, with `env()`-split settings and health endpoints wired to K8s probes.
 - PLTFRM-CAP-2: Langflow shall join as a pluggable Django application by Pattern A: ASGI mount forwarding `/api/v1/`, `/health` and `/langflow/`, with `langflow_schema` isolation and no local-disk state.
 - PLTFRM-CAP-3: DB-GPT shall integrate through the pattern pap:AD-17's per-engine config switch selects: Pattern A, ASGI-mounted in-process, by default, or Pattern B, a Celery-dispatched sidecar.
@@ -441,6 +453,18 @@ pyforge-steward, converted from its v6 planning folder.
 - PPLWKB-CAP-38: The factory shall deliver each project from a template, and each later template change, as a pull request. (E12, E14)
 - PPLWKB-CAP-39: WHEN a person who has never seen the product opens its public site, the site shall lead them to a finished sample run. (E33)
 - PPLWKB-CAP-40: WHILE an owner's block stands on a commit, the service shall refuse every new run of it, a replay and a timer's run included. (E05)
+- MCHSTP-CAP-1: WHEN a person has only pixi and a checkout, one line shall start the product and refuse a wrong list by row. (E01)
+- MCHSTP-CAP-2: The product shall say what a computer lacks for one repository: programs, settings, private files, sign-ins and a person's steps. (E02)
+- MCHSTP-CAP-3: WHEN a person says yes to a preview, the product shall put the listed programs and settings in place and change nothing else. (E03)
+- MCHSTP-CAP-4: The product shall make bash the default shell and let people and programs find the same four programs first on each system. (E04)
+- MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)
+- MCHSTP-CAP-7: The product shall ship a skill with which an agent checks, and refuse each write that no person started. (E07)
+- MCHSTP-CAP-8: WHEN a repository has no lists, the product shall write a first file that `check` accepts. (E08)
+- MCHSTP-CAP-9: WHEN a computer has only pixi, one line shall start a named version of the product with no checkout. (E09)
+- MCHSTP-CAP-10: WHEN a person says that a computer is lost, the product shall list what to replace and make a new lock. (E10)
+- MCHSTP-CAP-11: WHEN a person asks, the product shall show all their computers on one private page. (E11)
+- MCHSTP-CAP-12: WHERE a person names a store, the product shall put the locked archive there and fetch the newest. (E12)
 
 ## Constraints
 
@@ -547,7 +571,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Fresh repo (operator 2026-09-04): no history import. B keeps its repository, its epoch (`docs/foundry/EPOCH.md`) and its CI, and reads A at a pinned SHA (operator 2026-11-10).
 - The capability ledger (`docs/foundry/capability-ledger.yaml`) is generated by `steward cutover plan` from the live Specs (CUTOVR-CAP-9); never a hand list. Story 44.1 is retired (2026-11-10); its ledger half lands in Stories 121.1 to 121.7.
 - No package fold and no tree copy: Stories 44.4, 44.5 and 44.6 are retired (2026-11-10); B rebuilds what its ledger rows name.
-- A product's folder is the named exception to the line above: it moves to foundry as it is (operator 2026-12-25, "Moves as it is (Recommended)"; station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*). A product is a Spec unit whose Dream is a product's: `pyforge-pipeline-workbench` and `pyforge-knowledge-packs`.
+- A product's folder is the named exception to the line above: it moves to foundry as it is (operator 2026-12-25, "Moves as it is (Recommended)"; station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*). A product is a Spec unit whose Dream is a product's: `pyforge-pipeline-workbench`, `pyforge-knowledge-packs` and `pyforge-machine-setup`.
 - A product's code sits in one folder under `src/domains/`, named by the product's slug, with its own manifest, lock, tests and licence. It imports nothing of the estate and reads nothing outside itself. A release builds that folder's own packages, and another repository installs the built package, never the path (agreed by the sessions of the two products and put to the operator on 2026-12-25, who raised no objection; station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*).
 - A product's plan is a Spec unit under the station that owns it, with no tier of its own (operator 2026-12-25, "Spec unit under a station (Recommended)"). It has one id prefix of six capitals, registered in the capability id map before its first line.
 - A product's release carries the tag `<slug>-YYYY.M.D`, and the estate's own tag stays the bare version (operator 2026-12-25, "<slug>-YYYY.M.D (Recommended)"). Where a product's packages are published is open until that product's first release; for `pyforge-pipeline-workbench` its ruling 110 says it: release Run goes to GitHub alone, and package indexes come with a later release.
@@ -578,6 +602,7 @@ pyforge-steward, converted from its v6 planning folder.
 - Never commit on the shared checkout; never `scripts/bmad-switch` from a parallel agent.
 - The PRD's invariants, INV-1 to INV-31, bind every epic of the `pyforge-pipeline-workbench` unit as the PRD writes them. No ticket copies one, and a change to one is a change to the PRD.
 - `pyforge-pipeline-workbench` (Dream `docs/dreams/pyforge-pipeline-workbench.md`): the product is built in this repository and gets no repository of its own (operator rulings 57 and 60 of that Dream; ruling 57 changes rulings 4, 45 and 49). The Constraints on a product, which follow the line *No package fold and no tree copy*, bind it as they stand (station Dream entry of 2026-12-25, *A product is built here, stands alone and moves as it is*). Every test lane builds the package, installs it into a clean environment and runs from there (ruling 57). The product's tests run in a CI job of their own, which starts only when the product's folder changes, and the product's lock carries test environments for Python 3.11 to 3.13 and pandas 2 and 3 (ruling 74). People are to report a security problem through GitHub's private vulnerability reporting on this repository, which the operator turns on before the first code is pushed, and a report is to be answered within 14 days (ruling 72). The unit's rows in the capability ledger stay here until the root of record moves to the foundry (ruling 57); which mode they take then is an open question in the Notes. Release Run ships its kept files with a warning that no personal data may be put in until its removal is decided (ruling 112). A signed record is a dated file that the operator commits, and a command of the product's folder checks the author of that commit (ruling 113).
+- `pyforge-machine-setup` (Dream `docs/dreams/pyforge-machine-setup.md`) is a product built in this repository: an independent, reusable package that another repository installs (operator 2026-12-27, word 10 of that Dream). The PRD's invariants, INV-1 to INV-16, bind every epic of the `pyforge-machine-setup` unit as the PRD writes them; its spine's decisions are cited `pyforge-machine-setup:AD-n`. Release Match is published nowhere (ruling 4 of that Dream). Nothing is built before the operator approves the Stories of release Match and says yes to building it.
 - In this ticket and its epics a decision of the product's architecture spine is written `pyforge-pipeline-workbench:AD-n`. A bare `AD-n` here is steward's own.
 - No file, name, credential or commit of the private concept enters the product or the `pyforge-pipeline-workbench/` folder (INV-23), and no document there says more about the concept than its Dream does. The operator runs the check for it, a script, before each push, and its list stays in a private file outside the repository (ruling 73). A session writes the script outside this repository, and only the operator writes and holds the list (ruling 75).
  The script is installed as a pre-push hook on the operator's machine, so every push from that machine runs it, an agent session's push too, and a pull request that anyone else made waits for the operator's own run (ruling 108).

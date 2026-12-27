@@ -14,6 +14,10 @@ the missing capability as its reason on a host that lacks it; the tests run the 
 A third is probed the same way: a ``bash`` that runs the workflows' own ``changes`` steps, which declare associative
 arrays (bash 4 or later; macOS ships 3.2). The code runs those steps with the ``bash`` on PATH and, where one fails,
 runs every lane it guards; a test that proves what the steps select needs a ``bash`` that can run them.
+
+After every test, the flag source that ``pyforge.core.flags`` remembers is forgotten: the kit's ``flag_provider`` puts
+the prior provider back, and a real read under it would leave the next test in the process reading a flag from the
+wrong provider (``meta/test_flag_provider_leak_order.py``). The next real read installs its own provider again.
 """
 
 from __future__ import annotations
@@ -21,6 +25,7 @@ from __future__ import annotations
 import os
 import shlex
 import subprocess
+import sys
 from collections.abc import Callable, Iterator
 from pathlib import Path
 
@@ -67,6 +72,14 @@ def _pytest_children_run_unsharded() -> Iterator[None]:
         yield
     finally:
         os.environ["PYTEST_ADDOPTS"] = raw
+
+
+@pytest.fixture(autouse=True)
+def _forget_the_remembered_flag_source() -> Iterator[None]:
+    yield
+    flags = sys.modules.get("pyforge.core.flags")
+    if flags is not None:
+        flags._PROVIDER_SOURCE = None
 
 
 @pytest.fixture(scope="session")
