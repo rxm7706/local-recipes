@@ -435,6 +435,60 @@ def test_a_folder_that_is_no_git_work_tree_exits_2(
     assert code == 2 and "git ls-files" in err, err
 
 
+@pytest.mark.skipif(os.geteuid() == 0, reason="root reads a file whatever its mode")
+@pytest.mark.parametrize("locked", ["pages/page.md", "pages"])
+def test_a_tracked_file_it_cannot_read_exits_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], locked: str
+) -> None:
+    root = _repo(tmp_path, {"pages/page.md": "old-store\n"})
+    mode = (root / locked).stat().st_mode
+    (root / locked).chmod(0)
+    try:
+        code, _, err = _run(root, capsys)
+    finally:
+        (root / locked).chmod(mode)
+    assert code == 2 and "cannot be read" in err, err
+
+
+@pytest.mark.parametrize(
+    ("names", "why"),
+    [
+        (NAMES + '\n[[check.skip]]\nreason = "no path"\n', "malformed"),
+        (NAMES + '\n[[check.record_section]]\npath = "a.md"\n', "malformed"),
+        (NAMES + '\n[[check.quote]]\npath = "a.md"\n', "malformed"),
+        (NAMES.replace('exempt = ["recipes/", "docs/one-page.md"]', 'exempt = "recipes/"'), "exempt"),
+    ],
+    ids=["skip", "section", "quote", "exempt-string"],
+)
+def test_a_malformed_row_is_named_and_exits_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], names: str, why: str
+) -> None:
+    code, out, err = _run(_repo(tmp_path, {}, names=names), capsys)
+    assert code == 2 and out == [] and why in err, (out, err)
+
+
+@pytest.mark.parametrize("held", [None, b"\xff\xfe not text"], ids=["missing", "not-utf-8"])
+def test_a_names_file_it_cannot_read_exits_2(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], held: bytes | None
+) -> None:
+    root = _repo(tmp_path, {})
+    if held is None:
+        (root / m.NAMES_REL).unlink()
+    else:
+        (root / m.NAMES_REL).write_bytes(held)
+    code, _, err = _run(root, capsys)
+    assert code == 2 and m.NAMES_REL in err, err
+
+
+def test_a_quote_and_a_section_set_aside_their_own_file_alone(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    text = "[WARN] The field is no longer read by the tool.\n## Version History\nit no longer runs\n"
+    code, out, _ = _run(_repo(tmp_path, {"docs/other.md": text}, names=SECTION_NAMES), capsys)
+    assert code == 1
+    assert out[:2] == ["docs/other.md:1: telling-the-past: no longer", "docs/other.md:3: telling-the-past: no longer"]
+
+
 # --- the committed names file ------------------------------------------------------------------------------------------
 
 

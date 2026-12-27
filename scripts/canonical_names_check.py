@@ -9,7 +9,7 @@ file that a glob of ``[check] records`` names (``*`` matches across folders). Th
 A ``[[check.skip]]`` row may name a ``glob`` in place of a path. Its ``[[check.skip]]`` tables name what this check never reads: a ``path`` (a file, or a folder and all
 under it), ``inactive_versions``, which stands for every compiled skill version its skill's ``active`` link does not
 name, or a ``lock``, which stands for every skill folder that lock pins by content hash, since that text is its
-publisher's and an edit breaks the hash. This check holds no name, pattern, path or exception of its own, and there is
+publisher's and an edit breaks the hash. This check holds no name, pattern or exception of its own, and there is
 no list of files that may keep a term: a match is removed, or the names file says why it stays.
 
 It reads the path of every other tracked file, and the content of each that is text (``git ls-files``), line by line; a
@@ -31,6 +31,7 @@ import argparse
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import tomllib
@@ -131,6 +132,13 @@ def read_rules(root: Path) -> Rules:
         raise CannotJudge(f"{NAMES_REL} cannot be read: {exc}") from exc
     except (tomllib.TOMLDecodeError, UnicodeDecodeError) as exc:
         raise CannotJudge(f"{NAMES_REL} does not parse: {exc}") from exc
+    try:
+        return _rules(root, data)
+    except (KeyError, TypeError, AttributeError) as exc:
+        raise CannotJudge(f"{NAMES_REL}: a row is malformed: {exc!r}") from exc
+
+
+def _rules(root: Path, data: dict) -> Rules:
     skip: list[str] = []
     skip_globs: list[str] = []
     for entry in data.get("check", {}).get("skip", []):
@@ -165,7 +173,10 @@ def read_rules(root: Path) -> Rules:
                 f"{NAMES_REL}: term {name}: its pattern does not compile: {exc!r}"
             ) from exc
         in_records = records if entry.get("state_only") else ()
-        terms.append(Term(name, pattern, tuple(entry.get("exempt", ())), in_records))
+        exempt = entry.get("exempt", [])
+        if not isinstance(exempt, list):
+            raise CannotJudge(f"{NAMES_REL}: term {name}: its exempt is not a list")
+        terms.append(Term(name, pattern, tuple(exempt), in_records))
     if not terms:
         raise CannotJudge(f"{NAMES_REL} names no [[term]]")
     return Rules(tuple(terms), tuple(skip), tuple(skip_globs), sections, quotes)
@@ -191,10 +202,16 @@ def is_skipped(rel: str, skip: frozenset[str]) -> bool:
 
 
 def text_of(path: Path) -> str | None:
-    """The file's text; ``None`` for a link, a file that is not in the work tree and a binary file."""
-    if path.is_symlink() or not path.is_file():
+    """The file's text; ``None`` for a link, a file that is not in the work tree and a binary file. A file that is there
+    and cannot be read is ``CannotJudge``: passing over it would report a tree clean that was not read."""
+    try:
+        if not stat.S_ISREG(path.lstat().st_mode):
+            return None
+        data = path.read_bytes()
+    except FileNotFoundError, NotADirectoryError:
         return None
-    data = path.read_bytes()
+    except OSError as exc:
+        raise CannotJudge(f"{path} cannot be read: {exc}") from exc
     return None if b"\0" in data else data.decode("utf-8", errors="replace")
 
 

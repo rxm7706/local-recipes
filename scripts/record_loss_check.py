@@ -2,8 +2,9 @@
 
 A memlog, a deferral ledger, a Dream, a finished Story's plan or result, a retrospective, a research, review, readiness,
 closeout or design-thinking note, team memory and a changelog tell what happened. A later reader can only trust them if nothing was removed. This check compares the working tree
-with the merge base and fails when a record file is gone, a memlog entry is gone, a deferral row id is gone or a Dream
-section is gone. ``--strict`` also fails when any line of a record is changed or removed; appending is always clean.
+with the merge base and fails when a record file is gone, emptied, replaced by another kind of file or moved to a path
+that is no record, or when a memlog entry, a deferral row id or a Dream section is gone. ``--strict`` also fails on every
+line of a record that is changed or removed; appending is always clean.
 
 Exit codes: 0 nothing was lost; 1 something was; 2 the base cannot be resolved, so nothing was judged.
 """
@@ -11,6 +12,8 @@ Exit codes: 0 nothing was lost; 1 something was; 2 the base cannot be resolved, 
 from __future__ import annotations
 
 import argparse
+import difflib
+import os
 import re
 import subprocess
 import sys
@@ -22,11 +25,11 @@ DETECTOR = {"scope": "repo"}
 #: Files that hold dated records whole.
 RECORD_RE = re.compile(
     r"^archive/|/archive-v6/|/migration-v6-v7/|^docs/dreams/(?!README\.md)|^\.agents/memory/|CHANGELOG\.md$|\.memlog\.md$"
-    r"|deferred-work-ledger\.md$|/retros/|retrospective|/research/|-research-|-resear-20|sprint-change-proposal"
+    r"|deferred-work-ledger\.md$|/retros/|retrospective(-20[^/]*)?\.md$|/research/|-research-|-resear-20|sprint-change-proposal"
     r"|/reviews/|readiness-report|readiness-assessment|closeout-20|/design-thinking-|-draft\.txt$"
 )
 #: A Story plan or result is a record once its Story is finished.
-PLAN_RE = re.compile(r"^_bmad-output/.*-(plan|result)\.md$")
+PLAN_RE = re.compile(r"-(plan|result)\.md$")
 FINISHED_RE = re.compile(r"(?m)^status:\s*['\"]?(done|dropped)\b")
 ROW_RE = re.compile(r"(?m)^#{2,4} (DW-[A-Za-z0-9-]+)")
 
@@ -35,69 +38,82 @@ class CannotJudge(Exception):
     """The base or the repository cannot be read."""
 
 
+def decoded(data: bytes) -> str:
+    """A record may be binary (an old archive held images): every byte survives, so a changed one is seen."""
+    return data.decode("utf-8", errors="surrogateescape")
+
+
 def git(root: Path, *args: str) -> str:
-    # A record may be binary (an old archive held images): decode leniently, the line comparison stays exact enough.
-    proc = subprocess.run(
-        ["git", "-C", str(root), *args],
-        capture_output=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
+    proc = subprocess.run(["git", "-C", str(root), *args], capture_output=True, check=False)
     if proc.returncode != 0:
         raise CannotJudge(
-            f"git {' '.join(args[:3])} failed: {proc.stderr.strip()[:160]}"
+            f"git {' '.join(args[:3])} failed: {proc.stderr.decode('utf-8', errors='replace').strip()[:160]}"
         )
-    return proc.stdout
+    return decoded(proc.stdout)
 
 
 def resolve_base(root: Path, base: str | None) -> str:
-    return base if base else git(root, "merge-base", "HEAD", "origin/main").strip()
+    """The commit to compare with: a path or an option is no base, and ``git diff`` would take either without complaint."""
+    wanted = base if base else git(root, "merge-base", "HEAD", "origin/main").strip()
+    return git(root, "rev-parse", "--verify", "--end-of-options", f"{wanted}^{{commit}}").strip()
 
 
 def changed(root: Path, base: str) -> Iterator[tuple[str, str, str | None]]:
     """``(status, path at base, path now or None)`` for each file the tree differs from ``base`` in."""
-    out = git(root, "-c", "diff.renameLimit=20000", "diff", "-M", "--name-status", base)
-    for line in out.splitlines():
-        parts = line.split("\t")
-        status = parts[0][0]
-        if status == "D":
-            yield status, parts[1], None
-        elif status == "R":
-            yield status, parts[1], parts[2]
-        elif status == "M":
-            yield status, parts[1], parts[1]
+    out = git(root, "-c", "diff.renameLimit=20000", "diff", "-M", "--name-status", "-z", base, "--")
+    fields = iter(out.split("\0"))
+    for code in fields:
+        if not code:
+            continue
+        status = code[0]
+        old = next(fields)
+        new = next(fields) if status in "RC" else old
+        if status != "A":
+            yield status, old, None if status == "D" else new
 
 
-def is_record(path: str, before: str) -> bool:
+def plan_beside(root: Path, base: str, path: str) -> str:
+    """The plan of a result file, at ``base``: a Story's status sits in its plan where it has one."""
+    if not path.endswith("-result.md"):
+        return ""
+    plan = path.removesuffix("-result.md") + "-plan.md"
+    return git(root, "show", f"{base}:{plan}") if git(root, "ls-tree", "--name-only", base, "--", plan) else ""
+
+
+def is_record(path: str, before: str, plan: str = "") -> bool:
     return bool(RECORD_RE.search(path)) or (
-        bool(PLAN_RE.search(path)) and bool(FINISHED_RE.search(before))
+        bool(PLAN_RE.search(path)) and bool(FINISHED_RE.search(plan or before))
     )
+
+
+def lines_of(text: str) -> list[str]:
+    return [line.rstrip() for line in text.split("\n")]
 
 
 def missing_lines(before: str, after: str) -> list[str]:
     """Lines of ``before`` that ``after`` no longer holds in the same order (appending and inserting are clean)."""
-    now = iter(after.split("\n"))
-    missing = []
-    for line in before.split("\n"):
-        wanted = line.rstrip()
-        saved = list(now)
-        for index, candidate in enumerate(saved):
-            if candidate.rstrip() == wanted:
-                now = iter(saved[index + 1 :])
-                break
-        else:
-            missing.append(line)
-            now = iter(saved)
-    return missing
+    was, now = lines_of(before), lines_of(after)
+    later = iter(now)
+    if all(line in later for line in was):
+        return []
+    matcher = difflib.SequenceMatcher(None, was, now, autojunk=False)
+    return [
+        line
+        for tag, start, end, _, _ in matcher.get_opcodes()
+        if tag in ("delete", "replace")
+        for line in was[start:end]
+    ]
 
 
 def _entries(text: str) -> list[str]:
-    return [line for line in text.split("\n") if line.startswith("- (")]
+    """Each entry's first line and each indented line that continues one."""
+    lines = lines_of(text)
+    first = next((number for number, line in enumerate(lines) if line.startswith("- (")), len(lines))
+    return [line for line in lines[first:] if line.startswith("- (") or (line[:1].isspace() and line.strip())]
 
 
 def _sections(text: str) -> list[str]:
-    return [line for line in text.split("\n") if line.startswith("## ")]
+    return [line for line in lines_of(text) if re.match(r"#{2,6} ", line)]
 
 
 def _kind_findings(path: str, before: str, after: str) -> list[str]:
@@ -140,22 +156,35 @@ def judge(root: Path, base: str, strict: bool) -> list[str]:
         for status, old, new in changes
         if status == "R" and new is not None and old.startswith("docs/dreams/")
     }
-    for _status, old, new in changes:
+    for status, old, new in changes:
         before = git(root, "show", f"{base}:{old}")
-        if not is_record(old, before):
+        plan = plan_beside(root, base, old)
+        if not is_record(old, before, plan):
             continue
         if new is None:
             findings.append(f"{old}: record file deleted")
             continue
-        after = (root / new).read_text(encoding="utf-8", errors="replace")
-        if strict:
-            gone = missing_lines(follow_renames(before, renamed_dreams), after)
-            if gone:
-                findings.append(
-                    f"{old}: {len(gone)} record line(s) changed or removed, first: {gone[0].strip()[:120]}"
-                )
+        if status == "T":
+            findings.append(f"{old}: record file replaced by another kind of file")
+            continue
+        if new != old and not is_record(new, before, plan):
+            findings.append(f"{old}: record moved to {new}, which is no record")
+            continue
+        target = root / new
+        try:
+            after = os.readlink(target) if target.is_symlink() else decoded(target.read_bytes())
+        except OSError as exc:
+            raise CannotJudge(f"{new} cannot be read: {exc}") from exc
+        linked = follow_renames(before, renamed_dreams)
+        if before.strip() and not after.strip():
+            findings.append(f"{old}: record file emptied")
+        elif strict:
+            findings.extend(
+                f"{old}: record line changed or removed: {line.strip()[:120]}"
+                for line in missing_lines(linked, after)
+            )
         else:
-            findings.extend(_kind_findings(old, before, after))
+            findings.extend(_kind_findings(old, linked, after))
     return findings
 
 
@@ -181,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"record-loss-check: cannot judge: {exc}", file=sys.stderr)
         return 2
     for line in findings:
-        print(line)
+        print(line.encode("utf-8", "backslashreplace").decode("utf-8"))
     print(f"record-loss-check: {f'{len(findings)} finding(s)' if findings else 'ok'}")
     return 1 if findings else 0
 

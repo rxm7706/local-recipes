@@ -23,11 +23,11 @@ A name check reads the one names file and names every living file that holds a r
 - **DOCTOR-CAP-117 — match:** IF a tracked living file holds a term the names file rules out, THEN the name check shall name the path, the line and the term and exit 1.
 - **DOCTOR-CAP-117 — record:** The name check shall not judge a term that only tells of the past in a file the names file lists as a record.
 - **DOCTOR-CAP-117 — source:** The name check shall take every name, pattern and exception from `docs/governance/canonical-names.toml`.
-- **DOCTOR-CAP-117 — blind:** IF the name check cannot read the names file or the tracked files, THEN it shall exit 2.
-- **DOCTOR-CAP-118 — gone:** IF a change deletes a record file, or takes a memlog entry, deferral row or Dream section out of one, THEN the record check shall name it and exit 1.
+- **DOCTOR-CAP-117 — blind:** IF the name check cannot read the names file or a tracked file, or a row of the names file is malformed, THEN it shall exit 2.
+- **DOCTOR-CAP-118 — gone:** IF a change deletes, empties or replaces a record file, moves it to a path that is no record, or takes a line of a memlog entry, a deferral row or a Dream section out of one, THEN the record check shall name it and exit 1.
 - **DOCTOR-CAP-118 — strict:** WHERE `--strict` is given, the record check shall also name each changed or removed record line.
 - **DOCTOR-CAP-118 — same list:** The record check shall treat as a record every kind of file the name check lists as one, a Story plan or result once its Story is finished.
-- **DOCTOR-CAP-118 — blind:** IF the record check cannot resolve the base, THEN it shall exit 2.
+- **DOCTOR-CAP-118 — blind:** IF the record check cannot resolve the base to a commit, or cannot read a record, THEN it shall exit 2.
 
 ## Invariants & Boundaries
 

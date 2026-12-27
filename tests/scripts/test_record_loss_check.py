@@ -150,3 +150,145 @@ def test_every_record_the_name_check_lists_is_a_record_here() -> None:
     unheld = [g for g in globs if g not in JUDGED_APART and not check.is_record(g.replace("*", "x"), "")]
 
     assert unheld == []
+
+
+# --- what the first review found -----------------------------------------------------------------------------------------
+
+
+def commit_base(root: Path, files: dict[str, str | bytes]) -> None:
+    """``files`` join the base the check compares with."""
+    for rel, content in files.items():
+        (root / rel).parent.mkdir(parents=True, exist_ok=True)
+        (root / rel).write_bytes(content if isinstance(content, bytes) else content.encode())
+    git(root, "add", "-A")
+    git(root, "commit", "-qm", "more")
+    git(root, "branch", "-f", "base")
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_record_replaced_by_a_link_is_named(repo: Path, extra: tuple[str, ...]) -> None:
+    (repo / "other.md").write_text("x\n", encoding="utf-8")
+    (repo / PLAN).unlink()
+    (repo / PLAN).symlink_to(repo / "other.md")
+    code, out = run(repo, *extra)
+    assert code == 1 and "story-s-plan.md" in out
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_record_moved_out_of_the_records_is_named(repo: Path, extra: tuple[str, ...]) -> None:
+    git(repo, "mv", MEMLOG, "notes.md")
+    code, out = run(repo, *extra)
+    assert code == 1 and "no record" in out
+
+
+def test_an_emptied_record_is_named(repo: Path) -> None:
+    retro = "_bmad-output/program-pyforge/tickets/initiative-x/retros/retro-x.md"
+    commit_base(repo, {retro: "# R\n\nwhat happened\n"})
+    (repo / retro).write_text("\n", encoding="utf-8")
+    code, out = run(repo)
+    assert code == 1 and "retro-x.md" in out
+
+
+def test_a_removed_dream_subsection_is_named(repo: Path) -> None:
+    commit_base(repo, {DREAM: BASE[DREAM] + "\n### 2026-01-01 addendum\n\nmore\n"})
+    edit(repo, DREAM, "\n### 2026-01-01 addendum\n\nmore\n", "")
+    code, out = run(repo)
+    assert code == 1 and "2026-01-01 addendum" in out
+
+
+def test_strict_names_each_removed_line_and_no_other(repo: Path) -> None:
+    changelog = "src/shared/packages/x/CHANGELOG.md"
+    commit_base(repo, {changelog: "l1\n\nl2\n\nl3\nl4\n"})
+    (repo / changelog).write_text("l1\nl2\n\nl3 changed\n", encoding="utf-8")
+    code, out = run(repo, "--strict")
+    named = [line for line in out.splitlines() if changelog in line]
+    assert code == 1 and len(named) == 3, out
+    assert not any(line.endswith((": l1", ": l2")) for line in named), out
+    assert any(line.endswith(": l3") for line in named) and any(line.endswith(": l4") for line in named)
+
+
+@pytest.mark.parametrize("base", ["docs", "--cached", "no-such-ref"])
+def test_a_base_that_is_no_commit_exits_2(repo: Path, base: str) -> None:
+    proc = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(repo), f"--base={base}"], capture_output=True, check=False
+    )
+    assert proc.returncode == 2, proc.stdout
+
+
+def test_a_record_with_a_name_git_quotes_is_named(repo: Path) -> None:
+    name = "docs/dreams/pyforge-caf\u00e9.md"
+    commit_base(repo, {name: "# C\n"})
+    (repo / name).unlink()
+    code, out = run(repo)
+    assert code == 1 and "record file deleted" in out
+
+
+def test_strict_names_a_changed_byte_that_is_not_utf_8(repo: Path) -> None:
+    changelog = "CHANGELOG.md"
+    commit_base(repo, {changelog: b"a \xff b\n"})
+    (repo / changelog).write_bytes(b"a \xfe b\n")
+    assert run(repo, "--strict")[0] == 1
+
+
+def test_one_of_two_equal_entries_that_leaves_is_named(repo: Path) -> None:
+    commit_base(repo, {MEMLOG: BASE[MEMLOG] + "- (event) two\n"})
+    (repo / MEMLOG).write_text(BASE[MEMLOG], encoding="utf-8")
+    code, out = run(repo)
+    assert code == 1 and "memlog entry gone" in out
+
+
+@pytest.mark.parametrize(("status", "expected"), [("in-progress", 0), ("done", 1), ("dropped", 1)])
+def test_a_story_file_is_a_record_once_its_story_is_finished(repo: Path, status: str, expected: int) -> None:
+    plan = "_bmad-output/p/story-t-plan.md"
+    commit_base(repo, {plan: f"---\nstatus: {status}\n---\n"})
+    (repo / plan).unlink()
+    assert run(repo)[0] == expected
+
+
+def test_a_result_whose_story_status_sits_in_its_plan_is_a_record(repo: Path) -> None:
+    result = "_bmad-output/p/story-t-result.md"
+    commit_base(repo, {"_bmad-output/p/story-t-plan.md": "---\nstatus: done\n---\n", result: "# R\n\nproof\n"})
+    (repo / result).unlink()
+    code, out = run(repo)
+    assert code == 1 and "story-t-result.md" in out
+
+
+def test_an_archived_file_is_a_record_and_trailing_space_is_no_change(repo: Path) -> None:
+    commit_base(repo, {"archive/a.txt": "kept\n", "CHANGELOG.md": "line   \n"})
+    (repo / "CHANGELOG.md").write_text("line\n", encoding="utf-8")
+    assert run(repo, "--strict")[0] == 0
+    (repo / "archive/a.txt").unlink()
+    assert run(repo)[0] == 1
+
+
+def test_without_a_base_the_merge_base_with_origin_main_is_used(repo: Path) -> None:
+    git(repo, "update-ref", "refs/remotes/origin/main", "HEAD")
+    git(repo, "rm", "-q", DREAM)
+    git(repo, "commit", "-qm", "gone")
+    proc = subprocess.run(
+        [sys.executable, str(SCRIPT), "--root", str(repo)], capture_output=True, text=True, check=False
+    )
+    assert proc.returncode == 1 and "pyforge-x.md" in proc.stdout, proc.stderr
+
+
+def test_a_skill_named_for_retrospectives_is_no_record(repo: Path) -> None:
+    skill = ".agents/skills/bmad-retrospective/SKILL.md"
+    commit_base(repo, {skill: "how to run one\n"})
+    (repo / skill).unlink()
+    assert run(repo)[0] == 0
+
+
+def test_a_removed_line_that_continues_a_memlog_entry_is_named(repo: Path) -> None:
+    commit_base(repo, {MEMLOG: BASE[MEMLOG] + "- (event) two\n  and its reason\n"})
+    edit(repo, MEMLOG, "  and its reason\n", "")
+    code, out = run(repo)
+    assert code == 1 and "its reason" in out
+
+
+@pytest.mark.parametrize("extra", [(), ("--strict",)])
+def test_a_link_that_follows_a_renamed_dream_is_no_change(repo: Path, extra: tuple[str, ...]) -> None:
+    commit_base(repo, {"docs/dreams/old-name.md": "# Old\n\nbody\n", "docs/dreams/points.md": "## See [[old-name]]\n"})
+    git(repo, "mv", "docs/dreams/old-name.md", "docs/dreams/new-name.md")
+    (repo / "docs/dreams/points.md").write_text("## See [[new-name]]\n", encoding="utf-8")
+    code, out = run(repo, *extra)
+    assert code == 0, out

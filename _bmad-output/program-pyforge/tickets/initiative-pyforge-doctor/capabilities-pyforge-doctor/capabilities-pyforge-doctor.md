@@ -484,4 +484,4 @@ A ruled-out name comes back by hand, by a generator or by a merge unless somethi
 
 ## DOCTOR-CAP-118
 
-A reader can trust a dated record only if nothing was removed from it (station Dream entry of 2026-12-26). The check compares the working tree with the merge base over every kind of file the name check treats as a record. Success: `record-loss-check` exits 1 naming a deleted record file, a lost memlog entry, deferral row or Dream section, and exits 2 when the base cannot be resolved; with `--strict` it also names any changed or removed record line.
+A reader can trust a dated record only if nothing was removed from it (station Dream entry of 2026-12-26). The check compares the working tree with the merge base over every kind of file the name check treats as a record. Success: `record-loss-check` exits 1 naming a record file that is deleted, emptied, replaced or moved to a path that is no record, or a lost memlog entry line, deferral row or Dream section, and exits 2 when the base is no commit or a record cannot be read; with `--strict` it also names each changed or removed record line.
