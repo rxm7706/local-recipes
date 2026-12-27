@@ -645,3 +645,39 @@ def test_mutation_dropping_the_runtime_checks_would_hide_drift(tmp_path: Path, m
     assert _run_main(mod, tmp_path) == 1
     monkeypatch.setattr(mod, "findings_for_runtimes", lambda *a, **k: [])
     assert _run_main(mod, tmp_path) == 0
+
+
+def test_local_recipes_may_hold_its_own_python_and_nodejs(tmp_path: Path) -> None:
+    """The operator lab stays on its own runtime pins; every other environment still locks the estate pair."""
+    mod = _load()
+    _seed_tree(tmp_path)
+    manifest = tmp_path / "pixi.toml"
+    text = manifest.read_text(encoding="utf-8")
+    text = text.replace(
+        '[feature.tools.dependencies]\ngit = "*"\n',
+        '[feature.lab-interpreter.dependencies]\npython = "3.14.10.*"\n\n'
+        '[feature.lab-node.dependencies]\nnodejs = "24.22.3.*"\n\n'
+        '[feature.tools.dependencies]\ngit = "*"\n',
+    )
+    text = text.replace(
+        'guild = { features = ["interpreter"], no-default-feature = true }\n',
+        'guild = { features = ["interpreter"], no-default-feature = true }\n'
+        'local-recipes = ["lab-interpreter", "lab-node"]\n',
+    )
+    text = text.replace('python = "3.14.10.*"', 'python = "3.14.11.*"', 1)
+    text = text.replace('nodejs = "24.22.3.*"', 'nodejs = "24.24.0.*"', 1)
+    manifest.write_text(text, encoding="utf-8")
+    for i in range(1, 11):
+        pkg = tmp_path / "src" / "shared" / "packages" / f"pyforge-p{i}" / "pixi.toml"
+        pkg.write_text(pkg.read_text(encoding="utf-8").replace("3.14.10.*", "3.14.11.*"), encoding="utf-8")
+    _write_lock(
+        tmp_path,
+        {"default": "3.14.11", "guild": "3.14.11", "local-recipes": "3.14.10"},
+        tools={
+            "default": {"nodejs": "24.24.0", "pixi": "0.85.0"},
+            "guild": {"pixi": "0.85.0"},
+            "local-recipes": {"nodejs": "24.22.3", "pixi": "0.85.0"},
+        },
+        hosts={f"pyforge-p{i}[aa]": "3.14.11" for i in range(1, 11)},
+    )
+    assert _run_main(mod, tmp_path) == 0

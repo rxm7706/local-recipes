@@ -70,10 +70,10 @@ Everything runs through pixi environments. Nothing here is installed globally.
 - **Laptop install: `pyforge-foundry-full`.** Unless an entry names another env,
   libraries marked for Guild/station work resolve there; the catalog's widest
   closure remains **`local-recipes`** when that env is installed.
-- **Python is 3.14.10 in every environment.** `pixi.toml` declares it once,
-  `[feature.interpreter.dependencies] python = "3.14.10.*"`, every environment composes the `interpreter`
-  feature, and no other feature names python (steward Story 148.1; `target-version-check` reds a second
-  declaration). If a library you want to add doesn't support 3.14, it won't resolve here.
+- **Python is 3.14.11 in every estate environment.** `pixi.toml` declares it once,
+  `[feature.interpreter.dependencies] python = "3.14.11.*"`, every estate environment composes the `interpreter`
+  feature, and `local-recipes` holds Python 3.14.10 on `lab-interpreter` (steward Story 148.1; `target-version-check`
+  allows that lab pin and reds any other second declaration). If a library you want to add doesn't support 3.14, it won't resolve here.
 - Node.js 24 (LTS) is present, so npm-ecosystem CLIs (pnpm, yarn, marp, pptxgenjs, pptxgenjs-plus, yo)
   work inside the env too.
 - The repo also exposes conda-forge recipe tooling as pixi tasks and as the
@@ -103,26 +103,26 @@ Everything runs through pixi environments. Nothing here is installed globally.
 | `pyforge-testing-kit` | pyforge-testing-kit (no-default-feature)         | Lean env for the built `pyforge-testing-kit` package (`src/shared/packages/pyforge-testing-kit` path dep -> conda pkg + pytest/hatchling/python-build). Own-leaf shared test mocks (Story 19.2 / FR-130 / Q-26); stdlib-only; test-time path dep of pyforge-marshal + pyforge-doctor feature envs (not a station runtime run-dep). Spec: `TEST-CAP-3` in the marshal initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md`; story plan `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/tickets/epic-the-testing-charter-enforced/tickets/story-the-shared-test-support-kit-plan.md` |
 | `pyforge-ci` | python + pyforge-ci (no-default-feature; **not** spec-kit) | Lean CI env for wheel/sdist/.conda publish without the fat `local-recipes` download. **Stdlib-only** (steward Story 103.3; the definition is the comment above `pyforge-ci = …` in `pixi.toml`): no runtime library — PyYAML, jsonschema, ruamel.yaml, mcp, pydantic, httpx, openfeature — is importable there, so it does not compose the `spec-kit` feature |
 | `pyforge-container` | eight station features (no-default-feature) | Whole-Guild image env: marshal+steward+atlas+warden+doctor+mason+herald+scribe in one `pixi install` |
-| `dbgpt-sidecar` | dbgpt-sidecar (no-default-feature) | **`python 3.14.10`, the `interpreter` feature (3.12 until steward Story 43.6).** Container-only sidecar: `dbgpt-app` + siblings; NOT composed onto python-agent-platform (disjoint FastAPI ranges) |
-| `platform-ci-test` | platform-ci-test (no-default-feature) | **`python 3.14.10`, the `interpreter` feature (3.12 until steward Story 43.6).** Slim conda-only env for Platform CI's `test` job (psycopg3 vs image psycopg2). No langflow/dbgpt. Install: `pixi install -e platform-ci-test` |
+| `dbgpt-sidecar` | dbgpt-sidecar (no-default-feature) | **`python 3.14.11`, the `interpreter` feature (3.12 until steward Story 43.6).** Container-only sidecar: `dbgpt-app` + siblings; NOT composed onto python-agent-platform (disjoint FastAPI ranges) |
+| `platform-ci-test` | platform-ci-test (no-default-feature) | **`python 3.14.11`, the `interpreter` feature (3.12 until steward Story 43.6).** Slim conda-only env for Platform CI's `test` job (psycopg3 vs image psycopg2). No langflow/dbgpt. Install: `pixi install -e platform-ci-test` |
 | `pyforge-mason`| pyforge-mason (no-default-feature)                    | Lean env for the built `pyforge-mason` package (`src/shared/packages/pyforge-mason` path dep -> conda pkg + pytest/hatchling/python-build). The Artisan Builder's CLI (`mason recipe`/`package`/`environment`); **no CLI-framework dep by contract** (FR-41 forbids click/typer — argparse only). Tasks: `pyforge-mason-build{,-conda,-dist}`, `pyforge-mason-test`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-mason/initiative-pyforge-mason.md` |
 | `pyforge-steward`| pyforge-steward (no-default-feature)                | Lean env for the built `pyforge-steward` package (`src/shared/packages/pyforge-steward` path dep -> conda pkg + pytest/hatchling/python-build). The Provisioner's CLI (`steward keys`/`deploy`/`provision`/`budget`); task names mirror `pyforge-warden`'s verbatim. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md` |
 | `pyforge-marshal`| pyforge-marshal (no-default-feature)                | Lean env for the built `pyforge-marshal` package (`src/shared/packages/pyforge-marshal` path dep -> conda pkg + **copier** + **mcp** (`>=2.2`, Story 103.1 `marshal-mcp` MCPServer) + pytest/hatchling/python-build + **import-linter**). Marshal is the harness/orchestration station and ships Genesis (`marshal seed` verbs) via **copier** (NFR-C2, `>=9.17,<10`); `import-linter` enforces AD-3/AD-4 as build-breaking contracts. Tasks: `pyforge-marshal-test`, `pyforge-marshal-build{,-conda,-dist}`. Spec: the initiative ticket `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/initiative-pyforge-marshal.md` |
-| `python-agent-platform`| python-agent-platform (no-default-feature)     | **`python 3.14.10`, the `interpreter` feature (3.12, with `platform-ci-test` and `dbgpt-sidecar`, until steward Story 43.6).** CAP-5 (Story 10.2, "one factory-sourced environment"): the ONE env that runs the three agentic engines (`langflow`, `dbgpt`, `dbgpt-serve`) alongside `django` on a single conda-forge-sourced interpreter, plus the `fastapi`/`django-health-check`/`psycopg2`/`redis-py` host deps and (Story 11.1) `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg` — deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`. `channel-priority = "flexible"` (feature-scoped) lets the solver fall through to a `SelfExplainML`-channel `slowapi` build once conda-forge's own build is ruled out by the `redis-py >=6.0.0` floor. Epic 11's engine-mounting stories and Story 10.3 (container image) both depend on this env existing. Spec: `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/` |
+| `python-agent-platform`| python-agent-platform (no-default-feature)     | **`python 3.14.11`, the `interpreter` feature (3.12, with `platform-ci-test` and `dbgpt-sidecar`, until steward Story 43.6).** CAP-5 (Story 10.2, "one factory-sourced environment"): the ONE env that runs the three agentic engines (`langflow`, `dbgpt`, `dbgpt-serve`) alongside `django` on a single conda-forge-sourced interpreter, plus the `fastapi`/`django-health-check`/`psycopg2`/`redis-py` host deps and (Story 11.1) `chromadb`/`langchain-chroma`/`elevenlabs`/`psycopg` — deps `langflow.main.create_app()` hard-imports that the recipe only lists as soft `run_constraints`. `channel-priority = "flexible"` (feature-scoped) lets the solver fall through to a `SelfExplainML`-channel `slowapi` build once conda-forge's own build is ruled out by the `redis-py >=6.0.0` floor. Epic 11's engine-mounting stories and Story 10.3 (container image) both depend on this env existing. Spec: `archive/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-python-agent-platform/` |
 | `platform-dev` | python-agent-platform + platform-dev (no-default-feature) | AD-16, Story 11.1 + 56.1: composes `platform-dev` (`postgresql`/`pgvector`/`redis-server`/`kubernetes-helm`/`kubernetes-client`/`django-debug-toolbar`) ONTO `python-agent-platform` — one env for the full local Tier-1 baseline including `config.settings.local`, zero containers or managed services. |
 
 ### Version pins agents must respect (don't fight the resolver)
 
-- `python = "3.14.10.*"`, declared once in `[feature.interpreter.dependencies]` and composed by every
-  environment — check 3.14 compat before suggesting new deps. No environment pins its own Python (steward
-  Story 148.1); `python-agent-platform`, `platform-ci-test` and `dbgpt-sidecar`, once env-scoped to 3.12
+- `python = "3.14.11.*"`, declared once in `[feature.interpreter.dependencies]` and composed by every
+  estate environment — check 3.14 compat before suggesting new deps. `local-recipes` holds `3.14.10.*` on
+  `lab-interpreter` until its own blockers clear; `python-agent-platform`, `platform-ci-test` and `dbgpt-sidecar`, once env-scoped to 3.12
   (CAP-5, Story 10.2), moved to 3.14 with the platform image (steward Story 43.6).
 - `pandas >=1.5.3,<3` and `pyarrow >=13,<22` + `pyarrow-all >=21` → pandas 2.x, pyarrow 21.x.
 - `structlog >24.2.0,<26` (xorq/BSL pin), `sqlglot >26.32.0,<28.7.0`. tomlkit is no longer capped below
   1.0 (steward Story 162.1: dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`), so the estate resolves 0.15.x.
 - Line pins: `django 5.2.x` (LTS), `wagtail 8.x` (the newest the django <6 cap allows;
   coderedcms, which capped it below 8, left the estate 2026-12-04), `channels 4.x`,
-  `daphne 4.x`, `nodejs 24.22.3` (one version, the `node` feature).
+  `daphne 4.x`, `nodejs 24.24.0` (one estate version, the `node` feature; `local-recipes` holds 24.22.3 on `lab-node`).
 - `pydantic` is not pinned directly in root `pixi.toml` — it is present transitively in
   `local-recipes` (pydantic-ai, fastmcp, agno, etc. all pull pydantic v2) **and** is a
   direct run-dep of `pyforge-atlas`'s and `pyforge-scribe`'s own nested `pixi.toml`
@@ -136,7 +136,7 @@ Everything runs through pixi environments. Nothing here is installed globally.
 Available in every environment that composes the `python` feature (+ workspace `[dependencies]`); `spec-kit`
 is in its own `spec-kit` feature, which every one of those environments composes except `pyforge-ci`.
 
-- **python** (3.14.10.*) — CPython interpreter, from the `interpreter` feature every environment composes. All Python libs below target 3.14.
+- **python** (3.14.11.*) — CPython interpreter, from the `interpreter` feature every estate environment composes. `local-recipes` holds 3.14.10 on `lab-interpreter`. All Python libs below target 3.14.
 - **pixi** (>=0.87.0) — the package/environment manager itself, available *inside*
   envs for nested workspace operations. `pixi-build` preview is enabled (unlocks
   `[package]`/build tables for the **eight** `pyforge` workspace members under
@@ -152,7 +152,7 @@ is in its own `spec-kit` feature, which every one of those environments composes
   (moved from `local-recipes`, one declaration), so it reaches the laptop SBOM.
 - **uv** (>=0.13.9) — Rust-based, very fast pip/pip-tools replacement: `uv pip install`,
   `uv venv`, `uv pip compile` for lock-style resolution.
-- **nodejs** (24.22.3.*) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`, because marp-cli 4.2.3 requires the 24 line.
+- **nodejs** (24.24.0.*) — `node` / `npm` / `npx`; runtime for the JS tools below. Declared once, in the `node` feature every estate environment that carries nodejs composes (steward Story 149.2): the newest 24.x LTS release, inside the operator's range `>=24.19.0,<27.0,!=25.*`. `local-recipes` holds 24.22.3 on `lab-node`. Guild `marp-cli` is `>=4.5.1` on this nodejs; the lab floor stays `>=4.2.3`.
 - **gh** (>=2.108.0) — GitHub CLI: PRs, issues, releases, `gh api` for raw REST/GraphQL,
   `gh pr checks`, workflow dispatch. The repo's primary GitHub automation surface.
 - **gitpython** (>=3.2.1) — `import git`; programmatic Git (repos, diffs, commits,
@@ -567,7 +567,7 @@ OCR & images:
 - **pillow** (>=12.3.0) — `from PIL import Image`; image open/convert/resize/draw.
 
 Slides & diagrams:
-- **marp-cli** (>=4.2.3) — `marp`; Markdown → HTML/PDF/PPTX slide decks.
+- **marp-cli** (>=4.5.1 in `pyforge-guild`, >=4.2.3 in `local-recipes`) — `marp`; Markdown → HTML/PDF/PPTX slide decks.
 - **d2** (>=0.7.1) — `d2` CLI; Terrastruct diagram-as-code compiler (.d2 → SVG/PNG).
 - **mermaid-py** (>=0.9.0) — `import mermaid`; render Mermaid diagram source from
   Python.
