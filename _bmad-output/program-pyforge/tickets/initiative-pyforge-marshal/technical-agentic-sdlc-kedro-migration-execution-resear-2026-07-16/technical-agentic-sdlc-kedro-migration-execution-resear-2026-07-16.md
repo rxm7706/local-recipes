@@ -30,7 +30,7 @@ created: '2026-07-16'
 
 ## Research Overview
 
-Technical research (2026-07-16) resolving the tension between the conda_forge_atlas Kedro migration's ambitious tech stack (spec v5.2: Kedro/Dagster/DuckDB/Ibis-BSL/Vizro, waves 0 + A–H, 21 FRs) and maximal use of the repo's adopted autonomous execution machinery (bmad-method 6.10, bmad-loop v0.8.1, bmad-dev-auto, TEA, the bmad-ui dashboards) — within pixi-first / py3.14 / worktree / spec-first conventions and CLAUDE.md Rules 1–2.
+Technical research (2026-07-16) resolving the tension between the cf_atlas Kedro migration's ambitious tech stack (spec v5.2: Kedro/Dagster/DuckDB/Ibis-BSL/Vizro, waves 0 + A–H, 21 FRs) and maximal use of the repo's adopted autonomous execution machinery (bmad-method 6.10, bmad-loop v0.8.1, bmad-dev-auto, TEA, the bmad-ui dashboards) — within pixi-first / py3.14 / worktree / spec-first conventions and CLAUDE.md Rules 1–2.
 
 **Conclusion**: the two ambitions compose via **graduated autonomy with verify-first sequencing** — Waves 0/A attended/dev-auto build the deterministic gates, Wave B runs loop-driven under per-story-spec-approval with TEA-generated fixture gates, autonomy relaxes to per-epic through C–E, F–H run mixed. ~19 of 30 stories are loop-drivable; all 4 attended events are schedulable batch boundaries. Verified capability corrections along the way: bmad-loop is sequential-only (`max_parallel = 1`), the dashboards observe artifacts not loop sessions, kedro-mcp is guidance-scoped, and `llms-full.txt` lacks the autonomy docs. Two new risks surfaced and mitigated: the worktree × multi-project-symlink seam (Wave-0 bootstrap + A3 smoke) and worktree pixi-env materialization cost (lean env from A1).
 
@@ -179,7 +179,7 @@ As established in Integration (§ above): fixture-only gates; Phase P never loop
 
 ### Data Architecture Patterns
 
-Three data domains with different loop-visibility: **(1) artifacts** (`_bmad-output` tree) — the loop's own state, tracked (Tier 2) or symlinked (Tier 3, the worktree seam); **(2) test fixtures** — tracked, in-repo, the *only* data gates may touch; **(3) runtime data** (`.claude/data/`: conda_forge_atlas.db, vdb, caches — gitignored, absent from worktrees) — never a gate dependency; stories that need realistic data get *sampled fixtures* generated attended, once, from the operator's runtime data (e.g., a 500-package conda_forge_atlas.db slice for parity-harness development). This three-way split should be stated in the Tier-2 architecture doc.
+Three data domains with different loop-visibility: **(1) artifacts** (`_bmad-output` tree) — the loop's own state, tracked (Tier 2) or symlinked (Tier 3, the worktree seam); **(2) test fixtures** — tracked, in-repo, the *only* data gates may touch; **(3) runtime data** (`.claude/data/`: cf_atlas.db, vdb, caches — gitignored, absent from worktrees) — never a gate dependency; stories that need realistic data get *sampled fixtures* generated attended, once, from the operator's runtime data (e.g., a 500-package cf_atlas.db slice for parity-harness development). This three-way split should be stated in the Tier-2 architecture doc.
 
 ### Deployment and Operations Architecture
 
@@ -262,7 +262,7 @@ Token: 2M/story ceiling with explicit pre-flight raises for B1/B2/F1 (the keysto
 
 ---
 
-# Research Synthesis: Autonomous Agentic SDLC for the conda_forge_atlas Kedro Migration
+# Research Synthesis: Autonomous Agentic SDLC for the cf_atlas Kedro Migration
 
 ## Executive Summary
 

@@ -1,7 +1,7 @@
 """A pull request takes no dated record out of the tree.
 
-A memlog, a deferral ledger, a Dream, a finished Story's plan or result, a retrospective, team memory and a changelog
-tell what happened. A later reader can only trust them if nothing was removed. This check compares the working tree
+A memlog, a deferral ledger, a Dream, a finished Story's plan or result, a retrospective, a research, review, readiness,
+closeout or design-thinking note, team memory and a changelog tell what happened. A later reader can only trust them if nothing was removed. This check compares the working tree
 with the merge base and fails when a record file is gone, a memlog entry is gone, a deferral row id is gone or a Dream
 section is gone. ``--strict`` also fails when any line of a record is changed or removed; appending is always clean.
 
@@ -22,7 +22,8 @@ DETECTOR = {"scope": "repo"}
 #: Files that hold dated records whole.
 RECORD_RE = re.compile(
     r"^archive/|/archive-v6/|/migration-v6-v7/|^docs/dreams/(?!README\.md)|^\.agents/memory/|CHANGELOG\.md$|\.memlog\.md$"
-    r"|deferred-work-ledger\.md$|/retros/|retrospective|/research/|-research-|sprint-change-proposal"
+    r"|deferred-work-ledger\.md$|/retros/|retrospective|/research/|-research-|-resear-20|sprint-change-proposal"
+    r"|/reviews/|readiness-report|readiness-assessment|closeout-20|/design-thinking-|-draft\.txt$"
 )
 #: A Story plan or result is a record once its Story is finished.
 PLAN_RE = re.compile(r"^_bmad-output/.*-(plan|result)\.md$")

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import importlib.util
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -132,3 +134,19 @@ def test_a_link_in_a_record_may_follow_its_renamed_target(repo: Path) -> None:
     assert run(repo, "--strict")[0] == 0
     edit(repo, DREAM, "here", "there")
     assert run(repo, "--strict")[0] == 1
+
+
+NAMES = Path(__file__).resolve().parents[2] / "docs" / "governance" / "canonical-names.toml"
+#: A Story plan or result is a record here only once its Story is finished.
+JUDGED_APART = {"*-plan.md", "*-result.md"}
+
+
+def test_every_record_the_name_check_lists_is_a_record_here() -> None:
+    """A file whose old names the name check lets stand is one whose lines this check must hold still."""
+    spec = importlib.util.spec_from_file_location("record_loss_check", SCRIPT)
+    check = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(check)
+    globs = tomllib.loads(NAMES.read_text(encoding="utf-8"))["check"]["records"]
+    unheld = [g for g in globs if g not in JUDGED_APART and not check.is_record(g.replace("*", "x"), "")]
+
+    assert unheld == []
