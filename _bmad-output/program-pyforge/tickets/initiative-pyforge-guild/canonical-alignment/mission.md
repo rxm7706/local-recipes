@@ -106,6 +106,9 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `21e3509c8 The canonical-alignment mission is one file, with the audit inside it`
 - `9c956cf19 Spec-surface stamps for the ruled names`
 - `37a86b68c PRDs and architecture documents re-stamped for currency`
+- `d9c17dc9b The mission file takes the final commit list and checks`
+- `2e4a6bedf Station cheat sheet regenerated`
+- `26460cbee 48 docs pages take today's verified date`
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -136,6 +139,10 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
   `detail-conda-forge-atlas`, `stats-conda-forge-atlas`, `query-conda-forge-atlas`).
 - Hand-written deck sources take the ruled names; exports are re-derived in their own commits. Nothing was
   published.
+- 48 docs pages take a new `verified:` date. Each stale source changed by the ruled names, renamed code
+  identifiers, two new tasks, two runner labels, ticket Notes lines or a regenerated date, and no page states a
+  replaced value. **The pages were not re-read in full against their sources.** Three source pairs are older than
+  the 2026-12-20 snapshot that starts this repository's history, so their earlier delta cannot be read.
 - Spec-surface stamps (a `Surface reconcile` memlog line per Spec, and the baseline), and a currency re-stamp of
   the PRD and architecture document of atlas, herald and marshal. Only ruled names differ in those six.
 - Not a rename: the scribe deck cited team memory at `.claude/memory` and scripts at `.claude/scripts/`. Both
@@ -253,10 +260,10 @@ for kind in ("other change: read each", "added", "deleted or moved past rename d
 Expected summary when this file was written:
 
 ```
-  777  only the ruled names differ
+  764  only the ruled names differ
   155  moved, only the ruled names differ
+  126  other change: read each
   103  derived by a generator
-   79  other change: read each
    69  moved, content unchanged
    50  ticket: a Notes line added
    44  memlog: entries appended
@@ -294,12 +301,59 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
+- `docs/explanation/enterprise-deployment.md`
+- `docs/explanation/herald-four-moments.md`
+- `docs/explanation/mcp-server-architecture.md`
+- `docs/explanation/one-chain-lock-and-mop.md`
+- `docs/explanation/pyforge-estate-overview.md`
+- `docs/explanation/the-detector-framework.md`
+- `docs/explanation/the-tier-model-and-data-flow.md`
 - `docs/foundry/capability-id-map.yaml`
 - `docs/foundry/tier3-readers.toml`
 - `docs/governance/estate-skills.toml`
+- `docs/how-to/ai-engine-operations.md`
+- `docs/how-to/air-gapped-mirror-setup.md`
+- `docs/how-to/bootstrap-a-machine-with-steward.md`
+- `docs/how-to/build-a-story-on-the-bmad-v7-execution-branch.md`
+- `docs/how-to/configure-your-coding-agent.md`
+- `docs/how-to/cut-over-to-bmad-v7.md`
+- `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`
+- `docs/how-to/detect-concurrent-agent-activity.md`
+- `docs/how-to/diagnose-with-doctor.md`
+- `docs/how-to/github-actions-recipe-ci.md`
+- `docs/how-to/host-nebari.md`
+- `docs/how-to/launch-a-cost-saving-interactive-session.md`
+- `docs/how-to/manage-worktrees-with-bmad.md`
 - `docs/how-to/monitor-the-fleet.md`
+- `docs/how-to/one-chain-station-ops.md`
+- `docs/how-to/presentation-deck.md`
+- `docs/how-to/reconcile-spec-surface.md`
+- `docs/how-to/refresh-the-estate.md`
+- `docs/how-to/run-a-deferral-burn-down.md`
+- `docs/how-to/run-and-read-pr-preflight.md`
+- `docs/how-to/run-and-understand-detectors.md`
+- `docs/how-to/run-atlas-pipelines-and-read-datasets.md`
+- `docs/how-to/run-herald-live-backend-locally.md`
 - `docs/how-to/troubleshoot-bmad-agent-loops.md`
+- `docs/how-to/troubleshooting-recipe-builds.md`
+- `docs/how-to/use-steward-duties-that-need-operator-consent.md`
+- `docs/how-to/work-from-a-fresh-clone.md`
+- `docs/reference/agent-brief-template.md`
+- `docs/reference/agent-instruction-notes.md`
+- `docs/reference/agent-memory-lifecycle.md`
+- `docs/reference/agents-md-on-trigger.md`
+- `docs/reference/bmad-v7-agent-card.md`
+- `docs/reference/bmad-v7-field-guides.md`
+- `docs/reference/cfe-upstream-agent-card.md`
+- `docs/reference/container-base-layer-convention.md`
+- `docs/reference/judgement-vocabulary.md`
 - `docs/reference/skills-catalog.md`
+- `docs/reference/station-cheat-sheet.md`
+- `docs/reference/station-state.md`
+- `docs/reference/story-spec-flag-block.md`
+- `docs/tutorials/getting-started.md`
+- `docs/tutorials/local-platform-development.md`
+- `docs/tutorials/onboard-a-machine.md`
 - `pixi.toml`
 - `presentations/pyforge-atlas/project/PyForge Atlas - Infographic Deck.dc.html`
 - `presentations/pyforge-herald/project/PyForge Herald - Infographic Deck.dc.html`
