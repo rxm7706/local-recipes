@@ -12,8 +12,10 @@ whenever it ran after one of them in one process.
 This guard runs that order in a fresh process (``-p no:randomly``, no xdist) and fails if the scope test does.
 
 Three more tests did the same to the shipped tree's ``dev`` source, and a full preflight of 2026-12-27 went red on it:
-the machine-baseline flag read as off in ``dev``. ``tests/conftest.py`` now forgets a source whose provider is gone
-after every test, and the second guard runs each of the three before that flag's test.
+the machine-baseline flag read as off in ``dev``. ``tests/conftest.py`` now forgets the remembered source after every
+test, so the next read installs its own provider. That covers the first order too, whatever the preflight tests leave
+behind. The second guard runs each of the three before that flag's test, and once with a flagd provider of another tree
+already live: the fixture then puts that one back, not the no-op provider.
 """
 
 from __future__ import annotations
@@ -78,16 +80,21 @@ def test_the_scope_flag_reads_true_in_dev_after_the_paused_lane_tests(tmp_path: 
 
 
 @pytest.mark.parametrize(
-    "leaker",
+    "before",
     [
-        "test_deploy_nic.py::test_each_action_runs_one_nic_subprocess_and_journals[on]",
-        "test_deploy_nic_packs.py::test_run_nic_up_with_packs_writes_apps_labels_and_waits[on]",
-        "test_estate.py::test_estate_verbs_respect_flag_state[on]",
+        ("test_deploy_nic.py::test_each_action_runs_one_nic_subprocess_and_journals[on]",),
+        ("test_deploy_nic_packs.py::test_run_nic_up_with_packs_writes_apps_labels_and_waits[on]",),
+        ("test_estate.py::test_estate_verbs_respect_flag_state[on]",),
+        (
+            "test_marketplace_manifests.py::test_the_plugin_manifest_writer_writes_the_relative_form_while_the_flag_is_on",
+            "test_deploy_nic.py::test_each_action_runs_one_nic_subprocess_and_journals[on]",
+        ),
     ],
+    ids=["deploy-nic", "deploy-nic-packs", "estate", "another-tree-then-deploy-nic"],
 )
 def test_the_baseline_flag_reads_true_in_dev_after_a_test_that_swapped_the_provider(
-    leaker: str, tmp_path: Path
+    before: tuple[str, ...], tmp_path: Path
 ) -> None:
-    result = _run_in_order((f"{TESTS}/{leaker}", BASELINE_FLAG), tmp_path)
+    result = _run_in_order((*(f"{TESTS}/{test}" for test in before), BASELINE_FLAG), tmp_path)
     assert result.returncode == 0, result.stdout[-3000:] + result.stderr[-2000:]
-    assert "2 passed" in result.stdout, result.stdout[-2000:]
+    assert f"{len(before) + 1} passed" in result.stdout, result.stdout[-2000:]

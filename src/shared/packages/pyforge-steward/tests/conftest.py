@@ -15,9 +15,9 @@ A third is probed the same way: a ``bash`` that runs the workflows' own ``change
 arrays (bash 4 or later; macOS ships 3.2). The code runs those steps with the ``bash`` on PATH and, where one fails,
 runs every lane it guards; a test that proves what the steps select needs a ``bash`` that can run them.
 
-After every test, a flag source that ``pyforge.core.flags`` remembers without its provider is forgotten: the kit's
-``flag_provider`` puts the prior provider back, and a real read under it would leave the next test in the process
-reading every flag as its default (``meta/test_flag_provider_leak_order.py``).
+After every test, the flag source that ``pyforge.core.flags`` remembers is forgotten: the kit's ``flag_provider`` puts
+the prior provider back, and a real read under it would leave the next test in the process reading a flag from the
+wrong provider (``meta/test_flag_provider_leak_order.py``). The next real read installs its own provider again.
 """
 
 from __future__ import annotations
@@ -75,14 +75,10 @@ def _pytest_children_run_unsharded() -> Iterator[None]:
 
 
 @pytest.fixture(autouse=True)
-def _forget_a_flag_source_whose_provider_is_gone() -> Iterator[None]:
+def _forget_the_remembered_flag_source() -> Iterator[None]:
     yield
     flags = sys.modules.get("pyforge.core.flags")
-    if flags is None or flags._PROVIDER_SOURCE is None:
-        return
-    from openfeature import api
-
-    if type(api.get_client().provider).__name__ != "FlagdProvider":
+    if flags is not None:
         flags._PROVIDER_SOURCE = None
 
 
