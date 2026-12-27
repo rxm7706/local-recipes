@@ -343,7 +343,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-196: The estate shall move BMAD by changing the module set's refs and `bmad-method` >=7.3.0,<8 in one reviewed change, never by an installer choosing versions.
 - STEWRD-CAP-197: After the conversion, no workflow, pixi task, script, tracked config, test, skill or persona file shall name a path of the v6 store.
 - STEWRD-CAP-198: Each of the nine Frames shall name its seed and what is derived from it by paths that exist after the move.
-- STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9). Retired 2026-12-27: the one-time cutover shipped, and the spent move scripts left.
+- STEWRD-CAP-199: The move shall reach `main` as one pull request under one tracked runbook, the merge ending the planning freeze and retiring its check (DW-steward-165-9).
 - STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - STEWRD-CAP-201: A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line.
 - STEWRD-CAP-202: Steward shall generate every harness's MCP configuration from one manifest, a parity test holding each tracked copy to a fresh render.
