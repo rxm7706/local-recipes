@@ -14,7 +14,7 @@ with all the planning / required work" and "we will build them later -- through 
 
 ## Release Match
 
-Release Match is nine epics and 31 Stories, in steward's `tickets.toml` in the order 212 to 220. Epic 212 lays the folder and holds the four
+Release Match is nine epics and 32 Stories, in steward's `tickets.toml` in the order 212 to 220. Epic 212 lays the folder and holds the four
 trials that could sink the product. Every other Story waits on them. Story 220.1 builds the gates, 220.2 fills this repository's
 lists, 220.3 writes the README, 220.4 is the rehearsal by hand and 220.5 is the tag. Something new goes to a later release unless the
 operator says otherwise.
@@ -26,7 +26,7 @@ operator says otherwise.
 | 3 Gates, rehearsal, publication | 220.1, 220.4 and 220.5. The last one is a tag and no publication (ruling 4), an exception named below |
 | 4 Every Story names its check | Yes |
 | 5 Nothing blocked, every `unknown` has its answerer | Yes; listed below |
-| 6 The operator approved every Story | **Open.** All 36 read `refined: false` |
+| 6 The operator approved every Story | **Open.** All 37 read `refined: false` |
 | 7 The shared rules are followed | The exceptions are named below |
 | 8 What every first release carries | Reviewed; the exceptions are named below |
 | 9 Compared with the other products, and the operator chose what to fix | **Open.** To do before the approval |
@@ -35,8 +35,10 @@ operator says otherwise.
 
 1. Is the name `pyforge-machine-setup`?
 2. Is bash to be the default shell on macOS and Windows too? The plan is written on "yes".
-3. Are the 31 Stories of release Match approved as they stand at the commit that is named then?
-4. The one yes for the release, and the harness that builds it.
+3. Is it right that an agent never starts a write? Word 9 of the Dream speaks of "an agent / skills" that make the process repeatable. The plan lets an agent check
+   and show the preview, and a person start each write.
+4. Are the 32 Stories of release Match approved as they stand at the commit that is named then?
+5. The one yes for the release, and the harness that builds it.
 
 ## The first Story
 
@@ -65,6 +67,7 @@ steward's memlog. The surfaces of 212.1 and 220.1 hold them, and those of the tr
 |---|---|---|
 | 212.1 | GitHub's private vulnerability reports are on (done for the first product, 2026-12-25) | none |
 | 212.1 | The repository's actions policy allows the product's workflow | The operator |
+| Before 213.1 | Set up one computer by the guide, with a clock, so that the rehearsal has a figure to be compared with (press release, second stop rule) | The operator |
 | 212.2 to 212.5 | Only where a trial fails: an answer to the question that the spine puts beside it | The operator |
 | 220.2 | Read which private files a public file will name, and sign `gates/records/lists.md` | The operator |
 | 220.4 | One computer of each system that may be changed, about an hour each, and three signed records | The operator |
@@ -100,6 +103,7 @@ steward's memlog. The surfaces of 212.1 and 220.1 hold them, and those of the tr
 ## Where this product waits on others
 
 - **Steward's Epic 211.** Story 220.2 waits on 211.8 and 211.9, which start the lists file and fix the versions. No other Story waits on that epic.
+- **The list of programs** that Story 211.8 writes has the fields of this product's schema 1 (PRD, *The lists*). A change of one is a change of both.
 - The repository's `.gitignore` drops every new `pixi.lock`; Story 212.1 makes the exception.
 - The product's glob joins the `surface` of its unit in steward's ticket in the pull request that first tracks a file there.
 - One full local gate runs at a time on the development machine.
@@ -111,4 +115,8 @@ For the session that writes it. None is on the page on 2026-12-27.
 - **Ask "does a tool already do this" before the PRD, and try that tool.** Here the answer changed the product from an engine to a thin layer.
 - A product may be planned with no place to publish it. The page's level 1, line 3, then needs a named exception.
 - Where the first release is proved on macOS or Windows, the Story that makes the folder and its jobs comes before the trials.
+- **Write the table before the sentence.** "A file that changed on both computers is a conflict" read well, and a review found three ways in which it lost a newer key. The table of
+  every case, for each command, showed them at once.
+- A reviewer who runs the plan's claims against the real tools finds more than one who reads. Here that found a version that one system lacks, a flag that skips a row and ends at 0, and a
+  sign-in check that says the same signed out and offline.
 - A step that several epics need, here "a person at a terminal", stands in the earliest epic that needs it, so that no two epics wait on each other.

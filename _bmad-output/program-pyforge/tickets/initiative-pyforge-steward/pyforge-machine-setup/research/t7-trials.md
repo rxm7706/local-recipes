@@ -67,6 +67,18 @@ zsh, and pixi's bash missing or broken. Each home got the lines twice. The guide
 - A `.bash_profile` that is created makes bash skip `.profile`. The lines call it.
 - Ubuntu has no `curl` at first. `wget` is there.
 
+## 5. The two tables of a save and a restore
+
+After the review of 2026-12-27 the rules for a save and a restore were tried as a model, before any code: one file, three computers, and every order of an edit, a deletion, a save and a restore, up to
+nine steps, five archives and six versions. A fault is a version that disappears although nobody saw it or chose against it.
+
+| Rules | Steps tried | Result |
+|---|---|---|
+| The first draft: any archive may be saved from, and one agreed version is trusted for every archive | 825,189, up to seven steps | Versions lost, the shortest after three steps: edit, save, restore the archive from before |
+| The PRD's two tables | 18,229,142, up to nine steps | None lost |
+
+The model says nothing of several files at once, of `settings` keys or of a stop half-way. Stories 217.4, 218.2 and 218.3 test the program itself.
+
 ## What is still open
 
 1. All of part 1 on Windows and macOS, with `mise` from conda-forge.

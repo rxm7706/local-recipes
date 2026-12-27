@@ -231,7 +231,7 @@ rule comes from; "proposed" means this document.
 ## The lists
 
 A repository says what its computers need in one TOML file. By default it is `machine-setup.toml` at the root; this repository keeps it at
-`docs/governance/machine-setup.toml`, which Story 211.8 of steward starts. The file has `schema = 1` and six kinds of row.
+`docs/governance/machine-setup.toml`, which Story 211.8 of steward starts. The file has `schema = 1`, five kinds of row and two single tables.
 
 | Row | What it holds | Fields |
 |---|---|---|
