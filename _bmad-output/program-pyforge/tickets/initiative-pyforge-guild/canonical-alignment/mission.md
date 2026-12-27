@@ -30,7 +30,8 @@ git worktree add ../local-recipes-wt-canonical-names canonical-names
 3. Report what failed, what you could not check, and what is still owed. Then follow section 8.
 4. Do not merge or push anything the operator did not ask for. `main` is changed only by merging a pull request.
 
-To run this work, and the two products, with Claude Duet: `docs/how-to/use-claude-duet-with-pyforge.md`.
+The two prompts to give Cursor (finish this work; build the two products) stand in pull request 58's description
+and in `docs/how-to/use-claude-duet-with-pyforge.md`, which also says how to use Claude Duet beside them.
 
 ## 1. Intent
 

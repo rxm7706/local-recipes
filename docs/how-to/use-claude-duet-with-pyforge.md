@@ -44,7 +44,7 @@ Duet changes often. Read the help article again before you depend on a detail.
 | Write the alignment follow-up | Duet in its own tasks, as patches, or Cursor |
 | Build a product Story | Cursor, through `marshal factory dispatch` (the scribe and steward policies name Cursor), the repository's measured path |
 | Run tests and the full gate, push | Your machine |
-| Review a pull request | A reader that did not build it: Duet to read, Cursor to run the checks |
+| Review a pull request | A reader that did not build it: Duet to read, another Cursor session to run the checks |
 | Say yes to a merge, a release's start, a publication, a tag, a repository setting, a retirement | You |
 
 ## Set up once
@@ -68,17 +68,121 @@ Rules for the repository rxm7706/local-recipes:
 
 Never give Duet the workbench's list of private names. It stays on your machine.
 
-## Finish the alignment work
+## The two Cursor prompts
 
-The plan is one file, the mission. Its section 8 lists the steps and section 9 compares pull request 57, the
-abandoned first attempt, with what is still owed. Give Duet these links:
+Pull request 58's description carries the same two prompts. Paste one into Cursor, in this repository. Both work
+without Claude Code.
+
+### Prompt 1: finish the alignment work
+
+```text
+You are continuing the canonical alignment of rxm7706/local-recipes. Everything you need is in the repository and in pull requests 57 and 58. Do not use Claude Code.
+
+Read first, in this order: AGENTS.md; .agents/memory/MEMORY.md and the hubs it names; _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md (on branch canonical-names until pull request 58 merges, then on main); the descriptions of pull requests 57 and 58.
+
+Rules, always:
+- Work in your own worktree. Never commit to main. Never run git in the primary checkout.
+- Never merge, force-push, tag, publish, change a repository setting, or open a feedstock or upstream pull request. I merge.
+- Never merge or cherry-pick pull request 57. Read it, and write each change by hand on main's text.
+- Dated records (memlogs, ledgers, Dreams, finished Story files, retrospectives, research, changelogs, team memory, archive/) gain appended lines only.
+- Remove or retire nothing until I say yes to that item on a list.
+- A ticket's requirement lines change only through bmad-agent-po, with the decision on its memlog first.
+- Never edit the session hook, its tests, the hook settings or the roster's denial rows. Draft a patch and give it to me.
+- Write each test first and show it failing. Before any push, run the full local gate to exit 0 (mission section 8). Read every verdict from its exit code.
+- No Co-Authored-By line and no AI attribution in a commit or a pull request.
+- Tell me before you narrow scope, delete, loosen a check or change behaviour. Say what you did not verify.
+
+Step 1. If pull request 58 is not merged and you did not build it: run mission section 7, report each exit code and each failure, change nothing, and wait for me.
+
+Step 2. After 58 merges, run the comparison with pull request 57 (mission section 9). Give me one list for each area, each item with what it removes or changes and what follows if I keep it or drop it:
+ a. BMAD 6 skill names and planning paths, starting with the two persona override lines that name bmad-spec
+ b. history and "legacy" wording
+ c. the outside design-tool round trip
+ d. the BMAD 6 move machinery
+ e. older version folders of the station skills
+ f. the 13 capability and 38 Story retirements (check Stories 15.2 and 30.4 for living code)
+ g. the two scope-enforcement Dream sections and the protected-refs tag rows
+ h. the toolchain: pixi 0.87.0 and current pixi and rattler-build forms, Python 3.14.11, nodejs 26, the pins and docs/foundry/upstream-todos.yaml, by docs/how-to/refresh-the-estate.md (never raise postgresql or libpq to 18)
+ i. making the record check strict in the gate
+ j. the open list in mission appendix C
+Then wait for my marks.
+
+Step 3. Build only what I marked: one new branch from origin/main, a separate commit for each area, one draft pull request with the maintenance label (gh pr create --repo rxm7706/local-recipes).
+
+Step 4. Run the comparison again. Every file pull request 57 changed is done, or listed as not wanted with its reason. Give me that list.
+
+Step 5. Tell me what I must do myself: pull the primary checkout, pixi run -e cfe fetch-cisa-kev, pixi run -e cfe stats-conda-forge-atlas, republish the posters then herald deck record-publish, close doctor Epic 91, close pull request 57.
+
+Before you end a session, record each decision of mine with scribe capture.
+```
+
+### Prompt 2: start and complete the two products
+
+```text
+You are building the two pyforge products of rxm7706/local-recipes, pyforge-knowledge-packs and pyforge-pipeline-workbench, through all their releases. Start only after pull request 58 is merged. Do not use Claude Code.
+
+Read first: AGENTS.md; docs/how-to/plan-and-build-a-pyforge-product.md; steward's record of the pattern (docs/dreams/pyforge-steward.md, entries of 2026-12-25) and the Constraints of steward's ticket; and each product's start file:
+- _bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ready-to-build-pyforge-knowledge-packs-2026-12-25.md
+- _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ready-to-build-pyforge-pipeline-workbench-2026-12-25.md
+The repository's files win over this prompt.
+
+Rules, always:
+- Work in your own worktree. Never commit to main.
+- A merge, a tag, a publication and a repository setting each need my yes. Never merge.
+- The products share no code and import nothing of the estate.
+- One full local gate at a time on this machine. A session that did not build a thing reviews it.
+- Never write done by hand: the mark goes through _bmad/method/scripts/tickets.py.
+- No cloud session pushes a file of the workbench's folder.
+- A Story whose wording changes needs my approval again.
+- No Co-Authored-By line and no AI attribution.
+
+Before any dispatch of a release: for each line of level 1 of the shared page say holds, does not hold or cannot tell, with the file you read; list each Story whose wording changed after the approved commit (knowledge packs 66d30d4f, workbench e39dc15a). Then ask me for the one yes of that release. Dispatch nothing without it.
+
+Knowledge packs, release Keep (9 epics, 35 Stories, order 69, 56, 57, 58, 59, 60, 61, 62, 70):
+1. pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-landing
+2. On that branch, add src/domains/pyforge-knowledge-packs/** and .github/workflows/pyforge-knowledge-packs* to the policy entries of epics 56 to 70.
+3. Check with gh pr checks that the product's own job ran. Give me the pull request and wait.
+4. Then each next Story in the order of scribe's tickets.toml: dispatch it (with --hold-landing where a workflow run proves it), check it, give me the pull request.
+5. Stories 61.3, 62.3 and 70.3 are my acts and 70.2 is a rehearsal I sign: tell me before each. 70.3 publishes: stop and ask.
+
+Workbench, release Run (5 epics, 98 Stories, order 174, 175, 177, 176, 178):
+1. Story 174.1 first asks that the list of names for the check before a push stands on this machine. Ask me.
+2. Do not dispatch 174.1. Build it in this interactive Cursor session, in its own worktree. Commit, show me the whole commit and wait. Push and open the pull request only after my yes. The same branch adds src/domains/pyforge-pipeline-workbench/** and .github/workflows/pyforge-pipeline-workbench*.yml to the policy entries of Epics 174 to 178 in steward's marshal-policy.toml. The start file names the interactive path in CLAUDE.md, written for Claude Code; record on epic 174's memlog, through bmad-agent-po, that Cursor was used.
+3. After the merge: mark 174.1 done with tickets.py mark. Then, in a pull request of its own, add "pixi run --frozen --manifest-path src/domains/pyforge-pipeline-workbench/pixi.toml test" to steward's verify_commands.
+4. The trials of Epic 174 come first. Nothing outside it that rests on a trial starts until I have read both (174.30).
+5. Every later Story: pixi run -e pyforge-guild marshal factory dispatch pyforge-steward <story> --hold-landing. Marshal pushes the branch itself. Never dispatch 178.16 without that option.
+6. The start file's table lists my acts: tell me before each Story that needs one. 178.16 publishes: stop and ask.
+
+The two products run side by side, each in its own worktrees. After each release: draft the lessons for the shared page, then revisit the next release's plan with me (its requirements, test design and Stories) and get my approval and my yes before its first Story. Releases after Keep and Run are not approved yet.
+
+Stop and ask me when a Story is blocked or refused, needs an act of mine, or needs new wording. After each Story report the pull request link, what ran and what did not.
+```
+
+### Giving a prompt to Duet instead
+
+Duet can code in its own tasks, which its credit covers. Its pages do not say that its computer can clone and test
+this repository, so try one small item first. Put this above either prompt:
+
+```text
+Work only in your own task. Never start or message a Claude Code session or a Cowork session, and do not use fast
+mode. Clone https://github.com/rxm7706/local-recipes, which is public. Do not push and do not open a pull request.
+Give me one patch made with git format-patch, each command you ran with its exit code, and what you could not run.
+Where the prompt below tells you to run the gate, to push, to dispatch or to run marshal, give me the command
+instead.
+```
+
+Then on your machine read the patch, apply it with `git am <file>`, and run the gate before any push (the mission's
+section 8). A product Story that Duet codes skips marshal's measured dispatch, so decide that each time.
+
+## What to ask Duet beside the build
+
+Links to give it:
 
 - Pull request 58: <https://github.com/rxm7706/local-recipes/pull/58>
 - Pull request 57: <https://github.com/rxm7706/local-recipes/pull/57>
 - The mission, on branch `canonical-names` until 58 merges, on `main` after:
   <https://github.com/rxm7706/local-recipes/blob/canonical-names/_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment/mission.md>
-
-Ask Duet, in the `Alignment` channel:
+- The product start files: the two named in prompt 2.
 
 ```text
 Read the mission file, sections 0 and 8, and both pull requests. Tell me the next step, who does it and what I owe.
@@ -86,8 +190,8 @@ List what you did not read.
 ```
 
 ```text
-Review pull request 58 as a reader who did not build it, by section 7 of the mission. You cannot run its commands,
-so list the ones I must run. Name the files you read.
+Review pull request <number> as a reader who did not build it. You cannot run its commands, so list the ones I must
+run. Name the files you read.
 ```
 
 ```text
@@ -95,33 +199,13 @@ Use section 9 of the mission. For each of its four points, make a table: the ite
 follows if I keep it or drop it, and an empty column for my decision.
 ```
 
-**Code in Duet's own task.** The pages do not say that Duet's computer can clone and test this repository, so try
-one small item first. Give it one item at a time:
-
 ```text
-Work in your own task, not in a Claude Code session. Clone https://github.com/rxm7706/local-recipes (public) and
-check out <branch>. Read AGENTS.md and the mission file. Do this one item: <item>. Write the test first and show it
-failing. Commit with no Co-Authored-By line and no AI attribution. Do not push and do not open a pull request. Give
-me one patch made with git format-patch, each command you ran with its exit code, and what you could not run.
-```
-
-Then on your machine, in the follow-up's worktree, read the patch, apply it, and run the gate before any push (the
-mission's section 8):
-
-```bash
-git am <the patch file>
-```
-
-Or ask Cursor, in the worktree:
-
-```text
-Read the mission file. Run section 7 and report each exit code. Change nothing.
+Read level 1 of the shared page and the start file of <product>. For each line, say holds, does not hold, or cannot
+tell, with the file you read.
 ```
 
 ```text
-Follow section 8 of the mission. Build only the items I marked: <paste the list>. New branch from origin/main, one
-pull request, separate commits. Write each test first. Run the full gate before any push. Never merge or
-cherry-pick pull request 57.
+Keep the start file's table of acts owed as tasks, and remind me before each Story closes.
 ```
 
 A routine that is safe, because it only reads:
@@ -130,76 +214,3 @@ A routine that is safe, because it only reads:
 Every morning, read the checks of the open pull requests of rxm7706/local-recipes. Tell me only what failed and what
 waits on me. Change nothing.
 ```
-
-## Build the two products
-
-A dispatch of either product starts Cursor, not Claude Code: the scribe and steward policies name Cursor for
-development and for review.
-
-Use the Duet credit for what a product needs besides its Stories: the level 1 reading, reviews of pull requests,
-research, the press release and release notes, and the table of what you owe. A Story that Duet codes in its own task
-skips marshal's measured dispatch, so that is your decision each time, not Duet's.
-
-The rules are on [How to plan and build a pyforge product](plan-and-build-a-pyforge-product.md) and in steward's
-record of the pattern. This page does not copy them. Those that decide your day:
-
-- The products share no code. Each stands alone under `src/domains/<name>/`.
-- A release is built only when its plan is ready (level 1 of the shared page), on one yes from you for that release.
-- A publication, a tag or a repository setting takes its own yes.
-- A session that wrote none of a thing reviews it.
-- One full local gate runs at a time on your machine, so builds queue.
-- One session changes the shared page. A product session proposes a change and does not make it.
-
-**Merge pull request 58 first.** A dispatch starts from `origin/main`, which holds the earlier names until then.
-On 2026-12-26 nothing of either product is dispatched.
-
-### Knowledge packs, release Keep
-
-Start file:
-[ready to build](../../_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/pyforge-knowledge-packs/ready-to-build-pyforge-knowledge-packs-2026-12-25.md).
-
-1. Ask Duet: `Read the start file and level 1 of the shared page. For each line, say holds, does not hold, or cannot
-   tell, with the file you read. List any Story whose wording changed after commit 66d30d4f.`
-2. Give your yes for release Keep.
-3. On your machine:
-
-   ```bash
-   pixi run -e pyforge-guild marshal factory dispatch pyforge-scribe 69.1 --hold-landing
-   ```
-
-4. On that branch, the two missing path strings that the start file names go into the policy entries of epics 56 to
-   70 before the merge.
-5. Before you merge, check that the product's own job ran: `gh pr checks <number>`.
-6. Ask Duet to keep the start file's table of acts owed as tasks, and to remind you before each Story closes.
-
-### Pipeline workbench, release Run
-
-Start file:
-[ready to build](../../_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-pipeline-workbench/ready-to-build-pyforge-pipeline-workbench-2026-12-25.md).
-
-1. Ask Duet for the same level 1 reading, against commit `e39dc15a`.
-2. Put the list of private names on your machine, and give your go-ahead for release Run.
-3. Story 174.1 is **not** dispatched. Build it in one interactive Cursor session, in its own worktree. The start file
-   names the interactive path that `CLAUDE.md` documents, which is written for Claude Code; record that you used
-   Cursor instead.
-
-   ```text
-   Build Story 174.1 of steward's initiative as the workbench's ready-to-build file says. Commit, show me the whole
-   commit, and wait. Do not push until I say yes.
-   ```
-
-4. Do what the start file says for that branch and for its merge: the two path globs in the policy, the Story's mark,
-   and then the product's test task in steward's `verify_commands`, in a pull request of its own.
-5. Every later Story goes through the dispatch, on your machine. Marshal pushes the branch itself:
-
-   ```bash
-   pixi run -e pyforge-guild marshal factory dispatch pyforge-steward <story> --hold-landing
-   ```
-
-6. No cloud session, Duet's included, pushes a file of the product's folder until you have ruled how the check of
-   private names covers it (the start file, *Open questions*).
-
-### After each release
-
-Ask Duet to draft the lessons from the release's pull requests and reviews. A lesson that binds both products goes to
-the session that writes the shared page. Revisit the next release's plan before its first Story.
