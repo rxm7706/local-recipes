@@ -138,20 +138,22 @@ items:
 
   # What holds the estate on nodejs 24 (`source: finding:nodejs-26-lts`). The estate moves to the 26.x LTS line
   # once every item below is resolved or retired; how to re-check them: docs/how-to/track-upstream-todos.md
-  # § The nodejs 26 blocker list. Measured 2026-12-21 against nodejs 26.15.1 on linux-64, osx-arm64 and win-64.
+  # § The nodejs 26 blocker list. Re-measured 2026-12-27. Estate environments lock Python 3.14.11 and nodejs 24.24.0.
+  # local-recipes stays on Python 3.14.10 and nodejs 24.22.3. An item that no longer holds the estate stays proposed
+  # until the operator resolves or retires it.
   - id: node26-marp-cli
-    title: marp-cli has no nodejs 26 build on conda-forge; every environment that carries it is held
+    title: marp-cli 4.5.1 is on conda-forge for nodejs 24 and 26; the 2026-12-21 "no nodejs 26 build" hold is gone
     source: finding:nodejs-26-lts
     evidence:
-      - conda-forge marp-cli 4.2.3, the newest there, has builds for nodejs 22 and 24 only, on every platform
+      - conda-forge marp-cli latest is 4.5.1 (2026-12-27); linux-64, osx-arm64 and win-64 each have a build for nodejs >=24.24.0,<25 and a build for nodejs >=26.15.1,<27
+      - the estate guild floor is marp-cli >=4.5.1 and locks 4.5.1 on nodejs 24.24.0; local-recipes stays on marp-cli 4.2.3 while its nodejs is 24.22.3
       - Marp itself runs on nodejs 26 since 4.4.0 (https://github.com/marp-team/marp-cli/issues/737)
-      - marp-cli feedstock, pull request 23 (4.5.0; nodejs 24 and 26 builds green; open, waiting on review)
-      - marp-cli feedstock, pull request 20 (the bot's nodejs 26 rebuild; its builds fail)
+      - this item no longer holds the estate on nodejs 24; the operator resolves or retires it
     target:
       tracker: github
       repo: conda-forge/marp-cli-feedstock
       kind: comment
-      verified: 2026-12-21
+      verified: 2026-12-27
     fix_kind: feedstock
     state: proposed
     draft: null
@@ -162,22 +164,21 @@ items:
     history: []
 
   - id: node26-codegraph
-    title: codegraph supports nodejs 20 to 24 only; every linux-64 environment that carries it is held
+    title: codegraph 1.6.7 build 1 allows nodejs 26 on linux and win; osx still publishes only the nodejs 24 build
     source: finding:nodejs-26-lts
     evidence:
-      - codegraph 1.6.7 package.json engines.node is ">=20.0.0 <25.0.0"
-      - the codegraph feedstock recipe skips nodejs >=25 for a V8 crash (its pull request 6)
-      - https://github.com/colbymchenry/codegraph/issues/81 (the crash, a V8 bug; closed 2026-04-12 with no lift of the block)
-      - codegraph 1.6.7 and its main branch still exit on nodejs >=25, though each launch now avoids the crash with --liftoff-only
-      - codegraph pull requests 3236 (allow nodejs 26, keep 25 blocked) and 3197 (drop the block) are open on 2026-12-21
-      - 1.6.7 on nodejs 26.15.1 with CODEGRAPH_ALLOW_UNSAFE_NODE=1 indexed 354 TypeScript files on linux-64 without a crash (2026-12-21)
-      - after a codegraph release that allows nodejs 26, the feedstock's skip has to be lifted too
+      - codegraph feedstock, pull request 12 (allow node 26) merged 2026-12-27
+      - conda-forge published codegraph 1.6.7 build 1 the same day on linux-64, linux-aarch64, win-64 and win-arm64, each with a nodejs >=24.24.0,<25 build and a nodejs >=26.15.1,<27 build
+      - osx-64 and osx-arm64 still publish only codegraph 1.6.7 build 0, whose run export is nodejs >=24.22.3,<25.0a0
+      - this lock still holds codegraph 1.6.7 build 0 on linux-64 (pyforge-guild, local-recipes and pyforge-foundry-full); that build requires nodejs >=24.22.3,<25.0a0
+      - this repository pins codegraph on linux-64 only, so the missing osx build does not by itself hold an environment this lock solves; a nodejs 26 move still needs the lock to take build 1
+      - codegraph 1.6.7 package.json engines.node was ">=20.0.0 <25.0.0" before the feedstock patch; a local patched rebuild on linux-64 ran init, status, query, callers and files on nodejs 26.15.1
     target:
       tracker: github
-      repo: colbymchenry/codegraph
+      repo: conda-forge/codegraph-feedstock
       kind: issue
-      verified: 2026-12-21
-    fix_kind: source
+      verified: 2026-12-27
+    fix_kind: feedstock
     state: proposed
     draft: null
     issue_url: null
@@ -187,19 +188,19 @@ items:
     history: []
 
   - id: node26-postgresql-17
-    title: PostgreSQL 17 is not rebuilt for zstd 1.6 and icu 79; it holds nodejs 26 and Python 3.14.11
+    title: PostgreSQL 17.12 build 2 is rebuilt for zstd 1.6 and icu 79; the 2026-12-21 rebuild hold is gone
     source: finding:nodejs-26-lts
     evidence:
-      - every postgresql 17.x build needs zstd <1.6, and libpq 17.12 needs icu 78 (17.12 build 1, 2026-11-19)
-      - nodejs 26.15.1 needs zstd 1.6 and icu 79 on linux-64 and osx-arm64
-      - python 3.14.11 needs zstd 1.6 on every platform, and icu 79 through libsqlite 3.55 on linux-64 and osx-arm64
-      - conda-forge/postgresql-feedstock rebuilt main and v18.x for both on 2026-11-27, and has no such pull request for v17.x
-      - the estate stays on PostgreSQL 17 (CUTOVR-CAP-12), so a move to 18 is not a way out
+      - conda-forge postgresql 17.12 build 2 and libpq 17.12 build 2 require zstd >=1.6.0,<1.7.0a0 and icu >=79.1,<80.0a0 on linux-64, osx-arm64 and win-64
+      - after the estate moved to Python 3.14.11 and nodejs 24.24.0, platform-dev and python-agent-platform lock postgresql 17.12 build 2 and libpq 17.12 build 2 on linux-64 and osx-arm64-min
+      - local-recipes still locks libpq 17.11 build 1, because that environment stayed on Python 3.14.10 and nodejs 24.22.3
+      - the estate stays on PostgreSQL 17 (CUTOVR-CAP-12); no libpq 18 or postgresql 18 entered the lock
+      - this item no longer holds the estate on Python 3.14.10 or nodejs 24; the operator resolves or retires it
     target:
       tracker: github
       repo: conda-forge/postgresql-feedstock
       kind: issue
-      verified: 2026-12-21
+      verified: 2026-12-27
     fix_kind: feedstock
     state: proposed
     draft: null
@@ -210,17 +211,18 @@ items:
     history: []
 
   - id: node26-dbt-protobuf
-    title: dbt-adapters and dbt-common need protobuf <7, which nodejs 26 rules out in local-recipes
+    title: dbt-adapters needs protobuf <7; local-recipes cannot take Python 3.14.11 or nodejs 24.24.0 while dbt stays
     source: finding:nodejs-26-lts
     evidence:
-      - dbt-adapters 1.25.0 and dbt-common 1.39.0, the newest on PyPI, both require protobuf >=6.0,<7.0
-      - nodejs 26.15.1 links libabseil 20260817, and conda-forge has no protobuf 6 build for Python 3.14 that does
-      - only the local-recipes environment carries dbt, so dropping it there clears this item too
+      - conda-forge dbt-adapters 1.24.5, locked in local-recipes, and 1.25.0, the newest there, both require protobuf >=6.0,<7.0
+      - local-recipes locks protobuf 6.33.5 and libprotobuf 6.33.5 on linux-64, osx-arm64-min and win-64
+      - measured 2026-12-27 on osx-arm64-min, peeling pymupdf and google-cloud-bigquery still left the dbt trio holding both the Python 3.14.11 raise and the nodejs 24.24.0 raise, because the zstd 1.6 arrow builds want libprotobuf 7
+      - only local-recipes carries dbt; estate environments do not
     target:
       tracker: github
       repo: dbt-labs/dbt-adapters
       kind: issue
-      verified: 2026-12-21
+      verified: 2026-12-27
     fix_kind: source
     state: proposed
     draft: null
@@ -231,18 +233,18 @@ items:
     history: []
 
   - id: node26-bigquery-storage-pandas
-    title: conda-forge's google-cloud-bigquery-storage caps pandas <3 where the project itself allows it
+    title: conda-forge's google-cloud-bigquery-storage 2.44.0 caps pandas <3; local-recipes stays on 2.38.0
     source: finding:nodejs-26-lts
     evidence:
-      - conda-forge/google-cloud-bigquery-storage-feedstock recipe/meta.yaml (2.44.0) requires pandas >=1.1.3,<3.0.0
-      - google-cloud-bigquery-storage 2.44.0 on PyPI allows pandas <4.0.0 and protobuf <8.0.0
-      - the older releases that take our pandas 3 need protobuf <7, which nodejs 26 rules out
-      - only the local-recipes environment is held; the trial solve met it on osx-arm64
+      - conda-forge google-cloud-bigquery-storage 2.44.0 requires pandas >=1.1.3,<3.0.0; the lock holds 2.38.0, whose pandas requirement has no upper cap, beside pandas 3.1.2
+      - google-cloud-bigquery latest on conda-forge is 3.47.2; local-recipes declares >=3.46.1 and locks 3.46.1
+      - measured 2026-12-27 on osx-arm64-min, google-cloud-bigquery is an independent hold on both the lab Python 3.14.11 raise and the lab nodejs 24.24.0 raise
+      - only the local-recipes environment carries google-cloud-bigquery
     target:
       tracker: github
       repo: conda-forge/google-cloud-bigquery-storage-feedstock
       kind: issue
-      verified: 2026-12-21
+      verified: 2026-12-27
     fix_kind: feedstock
     state: proposed
     draft: null
@@ -253,17 +255,19 @@ items:
     history: []
 
   - id: node26-pymupdf-macos
-    title: the mupdf builds that fit nodejs 26 need macOS 15, and the estate's minimum is macOS 14.5
+    title: pymupdf holds local-recipes on osx-arm64; the fitting mupdf builds need macOS 15 and the minimum is 14.5
     source: finding:nodejs-26-lts
     evidence:
-      - pymupdf needs mupdf, which needs mesalib, whose mesa-lavapipe needs __osx >=15.0 in every build that fits
+      - pymupdf needs mupdf; once zstd is 1.6 the newer mupdf and mesalib builds want __osx >=15.0
       - pixi.toml declares osx-arm64-min with macos = "14.5"
-      - only local-recipes on osx-arm64 is held (pymupdf, and ppt-master which needs it); a macOS 15 minimum clears it too
+      - local-recipes locks pymupdf 1.28.0 and mupdf 1.28.0 on osx-arm64-min, and pymupdf 2.3 on linux-64 and win-64
+      - measured 2026-12-27 on osx-arm64-min, pymupdf, and ppt-master which needs it, is an independent hold on both the lab Python 3.14.11 raise and the lab nodejs 24.24.0 raise
+      - only local-recipes is held; a macOS 15 minimum clears this item too
     target:
       tracker: github
       repo: conda-forge/mesalib-feedstock
       kind: issue
-      verified: 2026-12-21
+      verified: 2026-12-27
     fix_kind: feedstock
     state: proposed
     draft: null

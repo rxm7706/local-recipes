@@ -3,7 +3,7 @@ sources:
   - docs/foundry/upstream-todos.yaml
   - scripts/upstream_todos_check.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-the-estate-consolidates-one-laptop-sbom-one-cont/tickets/story-upstream-to-dos-are-tracked-in-the-repo-and-only-plan.md
-verified: 2026-12-24
+verified: 2026-12-27
 ---
 
 # How to Track Upstream To-Dos
@@ -94,9 +94,11 @@ Re-check the list at each [estate refresh](refresh-the-estate.md), and when an i
 
 1. Copy `pixi.toml`, `pixi.lock` and the path packages under `src/` to a scratch folder outside the repository.
 2. There, set `nodejs = "26.*"` under `[feature.node.dependencies]` and run `pixi lock --dry-run` with the pixi version
-   `requires-pixi` names. Nothing is written.
+   `requires-pixi` names. Nothing is written. `local-recipes` lists `lab-node`, not `node`, so this trial asks the estate only.
+   A lab trial sets `nodejs` under `[feature.lab-node.dependencies]` instead.
 3. The solver stops at the first conflict. Match it to an item, remove that package from the scratch `pixi.toml` and
-   solve again, until it solves. What you removed is the current list.
+   solve again, until it solves. What you removed is the current list. An item that no longer blocks stays in the
+   registry until the operator resolves or retires it.
 4. Add an item for a new blocker as `state: proposed`. When a listed one no longer blocks, tell the operator, who
    resolves or retires it.
 
