@@ -81,6 +81,12 @@ repository does not.
     poweshell -"
 14. "is home machines a part of this plan - if we dont want to share it - it should be in the tar.gz so that we always
     know what the target machines are -"
+15. Of the steps for each system: "we should include these into the repo -- as how to or somewhere", and "in fact mac
+    windows and linux setup". The page is `docs/how-to/set-up-macos-windows-or-linux.md`.
+16. "no we will not build now, we want to raise a PR with all the planning / required work (similar to what we did for
+    the other two reusable products) we will build them later -- through cursor or duet or gemini -- right no just
+    planning phase work on par with knowledge-pack and pipeline-workbench - as required by
+    Pyforge-Shared-Resuable-Products is how far we go"
 
 ## What is real
 

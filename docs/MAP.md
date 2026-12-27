@@ -235,6 +235,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/run-herald-live-backend-locally.md`](how-to/run-herald-live-backend-locally.md) | herald | authored |
 | [`how-to/scan-for-compliance-with-warden.md`](how-to/scan-for-compliance-with-warden.md) | warden | authored |
 | [`how-to/schedule-the-scribe-nightly-compile.md`](how-to/schedule-the-scribe-nightly-compile.md) | scribe | authored |
+| [`how-to/set-up-macos-windows-or-linux.md`](how-to/set-up-macos-windows-or-linux.md) | steward | authored |
 | [`how-to/station-cli-operations.md`](how-to/station-cli-operations.md) | fleet | authored |
 | [`how-to/track-upstream-todos.md`](how-to/track-upstream-todos.md) | steward | authored |
 | [`how-to/troubleshoot-bmad-agent-loops.md`](how-to/troubleshoot-bmad-agent-loops.md) | fleet | authored |
