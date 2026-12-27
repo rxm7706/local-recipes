@@ -103,6 +103,9 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `dc8263887 Scribe deck re-derived`
 - `2b97e3f90 Dated records that cite the earlier capability prefix resolve again`
 - `8d401ce66 Derived pages regenerated on the renamed tree`
+- `21e3509c8 The canonical-alignment mission is one file, with the audit inside it`
+- `9c956cf19 Spec-surface stamps for the ruled names`
+- `37a86b68c PRDs and architecture documents re-stamped for currency`
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -133,6 +136,8 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
   `detail-conda-forge-atlas`, `stats-conda-forge-atlas`, `query-conda-forge-atlas`).
 - Hand-written deck sources take the ruled names; exports are re-derived in their own commits. Nothing was
   published.
+- Spec-surface stamps (a `Surface reconcile` memlog line per Spec, and the baseline), and a currency re-stamp of
+  the PRD and architecture document of atlas, herald and marshal. Only ruled names differ in those six.
 - Not a rename: the scribe deck cited team memory at `.claude/memory` and scripts at `.claude/scripts/`. Both
   live under `.agents/` now. This was stale on `main` too.
 
@@ -248,16 +253,16 @@ for kind in ("other change: read each", "added", "deleted or moved past rename d
 Expected summary when this file was written:
 
 ```
-  782  only the ruled names differ
+  777  only the ruled names differ
   155  moved, only the ruled names differ
-  102  derived by a generator
-   74  other change: read each
+  103  derived by a generator
+   79  other change: read each
    69  moved, content unchanged
    50  ticket: a Notes line added
+   44  memlog: entries appended
    44  deck: ruled names and tool-written facts differ
-   43  memlog: entries appended
    11  deleted or moved past rename detection
-    9  added
+    8  added
 ```
 
 "Deleted or moved past rename detection" and "added" are the two sides of the same file moves; check that each
@@ -278,10 +283,15 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `.gitignore`
 - `.marshal/seed-state.yml`
 - `AGENTS.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/architecture-pyforge-herald-2026-08-01/architecture-pyforge-herald-2026-08-01.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/prd-pyforge-herald-2026-08-01/prd-pyforge-herald-2026-08-01.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-a-deck-tells-what-the-product-is-and-that-nothing-of-it-is-b.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/tickets.toml`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/parallel-fan-out-readiness-assessment.md`
+- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
 - `docs/foundry/capability-id-map.yaml`
@@ -359,6 +369,7 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
   Its branch `canonical-alignment-pixi` is built on the abandoned base: reference only.
 - No Story covers the two new checks. Dream-first asks for a Dream entry, a requirement and a Story: add them or
   have the operator waive it.
+- Atlas spec surface: 24 paths that another change moved stay unnamed, as on `main`.
 - Anyone who keeps an atlas database under the earlier file name renames it; the operator's copy already has the
   new name.
 - Operator, after merge: pull the primary checkout, `pixi run -e cfe fetch-cisa-kev`,
