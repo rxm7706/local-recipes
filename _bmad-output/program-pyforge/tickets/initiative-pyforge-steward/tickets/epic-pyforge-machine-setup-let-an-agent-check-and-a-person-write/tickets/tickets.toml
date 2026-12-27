@@ -1,0 +1,16 @@
+# The entries of Epic 219. An entry's text and its Story file say the same.
+
+[[entry]]
+id = 1
+type = "story"
+title = "The skill ships in the package and setup places it"
+description = "One `SKILL.md` as the design system describes it, placed by `setup --apply` in `~/.agents/skills` and `~/.claude/skills`."
+verify = "Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; both copies equal the package's; an older copy gives `skill-old`; a test fails when a rule of the design's list is missing from the skill, when it names an allowed tool, when it is over 120 lines, and when it or the README lacks the sentence on what the product cannot stop."
+covers = ["MCHSTP-CAP-7"]
+invariants = ["INV-5"]
+context = ["_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+after = ["214.3", "218.2", "216.4"]
+hitl = false
+risk = "medium"
+references = ["prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, section Epic map", "architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, `pyforge-machine-setup:AD-12`", "test — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md", "design — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md"]
+refine = true

@@ -1436,3 +1436,51 @@ A person or an agent learns the product at one public address, from static pages
 ## PPLWKB-CAP-40
 
 A project's owner stops one commit that a force-push took off its branch, without taking the whole branch off the list (ruling 42). Success: while one run of a commit goes on and another is `queued`, an owner blocks the commit by its id; the first run goes on and the second ends as `cancelled`; a new run of that commit is refused from the page, the API, a timer and a replay; after an owner lifts the block the commit runs again; and the block and its lifting each leave an audit event. A block reaches neither the commits built on the blocked one nor the versions that it already wrote, and the owner prunes those (`E19` line 12). Until `E05` nobody can block a single commit, and the one account can only take the whole branch off the list (`E01` line 16). Test design: P0-031. Detail: PRD `E05`, line 14; `pyforge-pipeline-workbench:AD-46`.
+
+## MCHSTP-CAP-1
+
+A person on a computer whose only added program is pixi starts the product with the one line that the README gives. A lists file that is wrong is refused by its row, and nothing of it is used. Success: On each of the three systems a job with an emptied path starts the product, and a fixture for each kind of wrong row ends at 2 with its table and line named (PRD `E01`, release Match).
+
+## MCHSTP-CAP-2
+
+`check` answers one question for one repository and changes nothing. It never prints a value, and it never ends at 0 when something could not be judged. Success: A trial home on each system with one difference of each kind names every one of them; the same home as listed ends at 0; each way of not judging ends at 3 (PRD `E02`, release Match).
+
+## MCHSTP-CAP-3
+
+`setup` shows each change, and `setup --apply` makes those and no other. A person's own lines, keys and comments stay, and a copy of each changed file is kept. Success: A trial home goes from empty to a check that names only private files, accounts and steps; a second run writes nothing; each copy holds the bytes from before (PRD `E03`, release Match).
+
+## MCHSTP-CAP-4
+
+The lines that the guide asks a person to write are written by the product, for each start-up file that the system reads. A terminal opens even when pixi's bash is gone. Success: Every listed start of bash on the three systems finds bash, git, gh and Python in pixi's folders, and with pixi's bash removed or broken each terminal still opens (PRD `E04`, release Match).
+
+## MCHSTP-CAP-5
+
+One text file holds the private files, locked. Settings that grant trust are refused. Where two computers changed the same file, nothing is written until the person chooses. Success: An archive made on each system opens with either secret and with neither when one byte is changed, and a marker value is found nowhere outside its place (PRD `E05`, release Match).
+
+## MCHSTP-CAP-6
+
+The next computer gets the files, whole or not at all. An altered, older or foreign archive is refused before the first write. Success: An archive from each system restores on the other two, a second restore writes nothing, and one stopped after any file is finished by the next run (PRD `E06`, release Match).
+
+## MCHSTP-CAP-7
+
+An agent says what is missing and which command the person runs. The code, not the skill's text, refuses the write. Success: Each writing command ends at 2 without a terminal and with each harness's marker, and the placed skill names no tool as allowed beforehand (PRD `E07`, release Match).
+
+## MCHSTP-CAP-8
+
+A second repository gets its lists from what its own files already name, and one computer is held to both. Success: On a fixture repository with no lists the command writes a file that `check` reads, and two repositories that name different versions of one program are both named (PRD `E08`, release Share).
+
+## MCHSTP-CAP-9
+
+The product stands where the operator says it is published, and a bad release can be withdrawn. Success: On each system one line with an exact version starts that version, and the guide's withdrawal is walked once (PRD `E09`, release Share).
+
+## MCHSTP-CAP-10
+
+The list names each account and private file with the page where it is replaced. It says that old copies still open with the old secrets. Success: On a fixture list the command names every account and private file, and the new archive does not open with the old passphrase (PRD `E10`, release Share).
+
+## MCHSTP-CAP-11
+
+The page is made from what each save recorded, and is written into no checkout. Success: From an archive with three computers' records the page names each one's system, last save, last restore and open differences (PRD `E11`, release Watch).
+
+## MCHSTP-CAP-12
+
+One place at first, behind one seam. The product says what the store's owner can see. Success: Against a stand-in store a save puts one locked file and a restore fetches the newest, and nothing else is sent (PRD `E12`, release Watch).

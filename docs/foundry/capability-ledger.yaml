@@ -5629,6 +5629,102 @@ capabilities:
     mode: A-only
     expiry: "flip"
     note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (operator ruling 57 of docs/dreams/pyforge-pipeline-workbench.md)
+  - id: MCHSTP-CAP-1
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person has only pixi and a checkout, one line shall start the product and refuse a wrong list by row. (E01)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-2
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'The product shall say what a computer lacks for one repository: programs, settings, private files, sign-ins and a person''s steps. (E02)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-3
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person says yes to a preview, the product shall put the listed programs and settings in place and change nothing else. (E03)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-4
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'The product shall make bash the default shell and let people and programs find the same four programs first on each system. (E04)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-5
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-6
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-7
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'The product shall ship a skill with which an agent checks, and refuse each write that no person started. (E07)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-8
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a repository has no lists, the product shall write a first file that `check` accepts. (E08)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-9
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a computer has only pixi, one line shall start a named version of the product with no checkout. (E09)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-10
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person says that a computer is lost, the product shall list what to replace and make a new lock. (E10)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-11
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHEN a person asks, the product shall show all their computers on one private page. (E11)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
+  - id: MCHSTP-CAP-12
+    spec: pyforge-machine-setup
+    station: pyforge-steward
+    heading: 'WHERE a person names a store, the product shall put the locked archive there and fetch the newest. (E12)'
+    path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
+    mode: A-only
+    expiry: "flip"
+    note: not built yet; its code is to stand here in one movable folder until the root of record moves to the foundry (the pattern for products, docs/dreams/pyforge-steward.md, 2026-12-25)
   - id: REGEN-CAP-1
     spec: foundry-regenerate-not-fold
     station: pyforge-steward

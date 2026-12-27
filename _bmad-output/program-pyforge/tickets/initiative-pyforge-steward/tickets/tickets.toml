@@ -1554,3 +1554,115 @@ title = "One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217
 description = "The same commit gives the same files on each system, a guard refuses the next clash, and a new machine is told what it lacks."
 covers = ["STEWRD-CAP-217", "STEWRD-REQ-90", "STEWRD-REQ-91", "STEWRD-REQ-92", "STEWRD-REQ-93", "STEWRD-REQ-94", "STEWRD-REQ-95", "STEWRD-REQ-96", "STEWRD-REQ-97"]
 after = []
+
+[[epic]]
+id = 212
+slug = "epic-pyforge-machine-setup-prove-the-layer-below"
+title = "Prove the layer below (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5)"
+description = "Each of the four trials, Engine, Shells, Lock and Start, has a record that the gates read, and a trial that fails has gone to the operator with the question the spine names."
+covers = ["MCHSTP-CAP-1", "MCHSTP-CAP-3", "MCHSTP-CAP-4", "MCHSTP-CAP-5"]
+after = []
+
+[[epic]]
+id = 213
+slug = "epic-pyforge-machine-setup-start-on-a-computer-that-has-only-pixi"
+title = "Start on a computer that has only pixi (pyforge-machine-setup E01; MCHSTP-CAP-1, MCHSTP-CAP-7)"
+description = "On a computer with pixi and a checkout, one line starts the product, and a wrong list is refused by row."
+covers = ["MCHSTP-CAP-1", "MCHSTP-CAP-7"]
+after = [{ epic = 212, needs = "213.1 waits on 212.2; 213.1 waits on 212.3; 213.1 waits on 212.4; 213.1 waits on 212.5" }]
+
+[[epic]]
+id = 214
+slug = "epic-pyforge-machine-setup-say-what-a-computer-lacks"
+title = "Say what a computer lacks (pyforge-machine-setup E02; MCHSTP-CAP-2)"
+description = "Each kind of difference that a person can make by hand is named, and a computer as listed gives 0."
+covers = ["MCHSTP-CAP-2"]
+after = [{ epic = 213, needs = "214.1 waits on 213.3; 214.2 waits on 213.3; 214.3 waits on 213.3" }]
+
+[[epic]]
+id = 215
+slug = "epic-pyforge-machine-setup-put-the-programs-and-settings-in-place"
+title = "Put the programs and settings in place (pyforge-machine-setup E03; MCHSTP-CAP-3)"
+description = "A trial home on each system goes from empty to a check that names only private files, accounts and steps."
+covers = ["MCHSTP-CAP-3"]
+after = [{ epic = 213, needs = "215.2 waits on 213.4; 215.3 waits on 213.4" }, { epic = 214, needs = "215.1 waits on 214.1; 215.1 waits on 214.2; 215.1 waits on 214.3" }]
+
+[[epic]]
+id = 216
+slug = "epic-pyforge-machine-setup-give-people-and-programs-the-same-shell"
+title = "Give people and programs the same shell (pyforge-machine-setup E04; MCHSTP-CAP-4)"
+description = "On each system, every listed way to start bash finds the four programs in pixi's folders, and a terminal opens without pixi's bash."
+covers = ["MCHSTP-CAP-4"]
+after = [{ epic = 214, needs = "216.4 waits on 214.1" }, { epic = 215, needs = "216.1 waits on 215.3" }]
+
+[[epic]]
+id = 217
+slug = "epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive"
+title = "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5)"
+description = "A save on one system makes a file that opens with either secret and holds what the lists name."
+covers = ["MCHSTP-CAP-5"]
+after = [{ epic = 213, needs = "217.1 waits on 213.1; 217.2 waits on 213.2; 217.3 waits on 213.4" }, { epic = 214, needs = "217.3 waits on 214.2" }]
+
+[[epic]]
+id = 218
+slug = "epic-pyforge-machine-setup-restore-the-private-files-on-the-next-computer"
+title = "Restore the private files on the next computer (pyforge-machine-setup E06; MCHSTP-CAP-6)"
+description = "An archive made on one system restores on the other two, and a second restore changes nothing."
+covers = ["MCHSTP-CAP-6"]
+after = [{ epic = 215, needs = "218.2 waits on 215.3" }, { epic = 217, needs = "218.1 waits on 217.3; 218.2 waits on 217.4" }]
+
+[[epic]]
+id = 219
+slug = "epic-pyforge-machine-setup-let-an-agent-check-and-a-person-write"
+title = "Let an agent check and a person write (pyforge-machine-setup E07; MCHSTP-CAP-7)"
+description = "In each harness that the estate uses, an agent answers from `check` and asks the person for each write."
+covers = ["MCHSTP-CAP-7"]
+after = [{ epic = 214, needs = "219.1 waits on 214.3" }, { epic = 216, needs = "219.1 waits on 216.4" }, { epic = 218, needs = "219.1 waits on 218.2" }]
+
+[[epic]]
+id = 220
+slug = "epic-pyforge-machine-setup-release-match-passes-its-gates"
+title = "Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)"
+description = "`pixi run gate-release` exits 0 on the tagged commit, and the operator has set up one computer of each system with it."
+covers = ["MCHSTP-CAP-1", "MCHSTP-CAP-2", "MCHSTP-CAP-3", "MCHSTP-CAP-4", "MCHSTP-CAP-5", "MCHSTP-CAP-6", "MCHSTP-CAP-7"]
+after = [{ epic = 211, needs = "220.2 waits on 211.8; 220.2 waits on 211.9" }, { epic = 213, needs = "220.2 waits on 213.2" }, { epic = 215, needs = "220.1 waits on 215.2" }, { epic = 216, needs = "220.1 waits on 216.4" }, { epic = 217, needs = "220.2 waits on 217.2" }, { epic = 218, needs = "220.1 waits on 218.2" }, { epic = 219, needs = "220.1 waits on 219.1" }]
+
+[[epic]]
+id = 221
+slug = "epic-pyforge-machine-setup-write-a-second-repository-s-lists"
+title = "Write a second repository's lists (pyforge-machine-setup E08; MCHSTP-CAP-8)"
+description = "A repository with no lists has a file that `check` accepts, and one computer is held to two repositories."
+covers = ["MCHSTP-CAP-8"]
+after = [{ epic = 220, needs = "221.1 waits on 220.5" }]
+
+[[epic]]
+id = 222
+slug = "epic-pyforge-machine-setup-publish-it-where-a-bare-computer-finds-it"
+title = "Publish it where a bare computer finds it (pyforge-machine-setup E09; MCHSTP-CAP-9)"
+description = "One line with an exact version starts the product on a computer that has only pixi."
+covers = ["MCHSTP-CAP-9"]
+after = [{ epic = 220, needs = "222.1 waits on 220.5" }]
+
+[[epic]]
+id = 223
+slug = "epic-pyforge-machine-setup-recover-from-a-lost-computer"
+title = "Recover from a lost computer (pyforge-machine-setup E10; MCHSTP-CAP-10)"
+description = "After a lost computer, every key is on a list with the page where it is replaced, and the archive has a new lock."
+covers = ["MCHSTP-CAP-10"]
+after = [{ epic = 220, needs = "223.1 waits on 220.5" }]
+
+[[epic]]
+id = 224
+slug = "epic-pyforge-machine-setup-show-all-computers-on-one-page"
+title = "Show all computers on one page (pyforge-machine-setup E11; MCHSTP-CAP-11)"
+description = "One private page names each computer with its last save, last restore and open differences."
+covers = ["MCHSTP-CAP-11"]
+after = [{ epic = 221, needs = "224.1 waits on 221.1" }, { epic = 222, needs = "224.1 waits on 222.1" }, { epic = 223, needs = "224.1 waits on 223.1" }]
+
+[[epic]]
+id = 225
+slug = "epic-pyforge-machine-setup-fetch-and-store-the-archive"
+title = "Fetch and store the archive (pyforge-machine-setup E12; MCHSTP-CAP-12)"
+description = "A save puts the locked archive in the place that the person named, and a restore fetches the newest."
+covers = ["MCHSTP-CAP-12"]
+after = [{ epic = 221, needs = "225.1 waits on 221.1" }, { epic = 222, needs = "225.1 waits on 222.1" }, { epic = 223, needs = "225.1 waits on 223.1" }]
