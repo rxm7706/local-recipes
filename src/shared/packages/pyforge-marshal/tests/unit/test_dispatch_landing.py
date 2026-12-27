@@ -11,6 +11,7 @@ from pathlib import Path
 import pytest
 from pyforge.core.planning_store import initiative_dir
 from pyforge.core.process import ProcessError, ProcessResult
+from ticket_dispatch_fixture import copy_store_into_worktree, seed_ticket, write_plan
 
 from pyforge.marshal.adapters.doctor_cli import BOOTSTRAP, SurfaceRow, spec_surface_argv
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
@@ -36,6 +37,61 @@ from pyforge.marshal.dispatch_land import (
     _reconcile_spec_surface_drift,
     execute_dispatch_land,
 )
+
+_REAL_EXECUTE_DISPATCH_LAND = execute_dispatch_land
+
+
+def _built_plan_text(text: str) -> str:
+    """Keep a planted spec's frontmatter, and make the plan landable."""
+    if not text.startswith("---"):
+        return "---\nstatus: built\n---\n" + text
+    parts = text.split("---", 2)
+    front = parts[1] if len(parts) > 1 else ""
+    body = parts[2] if len(parts) > 2 else ""
+    lines = [("status: built" if line.startswith("status:") else line) for line in front.splitlines()]
+    if not any(line.startswith("status:") for line in lines):
+        lines.append("status: built")
+    return "---\n" + "\n".join(lines) + "\n---" + body
+
+
+def _landable_plan(repo_root: Path, worktree: Path, slug: str, story: str) -> None:
+    """Give the station a breakdown and the worktree a landable plan.
+
+    A v6 spec the test planted in the worktree supplies the plan text, so ``landing_review`` still reaches the landing.
+    """
+    plan = seed_ticket(repo_root, slug, story, status="built")
+    specs = worktree / "_bmad-output" / "projects" / slug / "planning-artifacts" / "specs"
+    planted = next(iter(sorted(specs.glob("spec-*.md"))), None) if specs.is_dir() else None
+    text = planted.read_text(encoding="utf-8") if planted is not None else plan.read_text(encoding="utf-8")
+    planted_status = None
+    if text.startswith("---"):
+        planted_status = next(
+            (
+                line.split(":", 1)[1].strip().strip("'\"")
+                for line in text.split("---", 2)[1].splitlines()
+                if line.startswith("status:")
+            ),
+            None,
+        )
+    landable = planted_status if planted_status in {"built", "in-review"} else "built"
+    write_plan(plan, text, status=landable)
+    copy_store_into_worktree(repo_root, worktree)
+    copied = worktree / plan.relative_to(repo_root)
+    write_plan(copied, text, status=landable)
+
+
+@pytest.fixture(autouse=True)
+def _landing_reads_a_ticket_plan(monkeypatch: pytest.MonkeyPatch) -> None:
+    def _wrapped(**kwargs):
+        worktree = kwargs.get("worktree")
+        repo_root = kwargs.get("repo_root")
+        if isinstance(worktree, Path) and isinstance(repo_root, Path) and worktree.is_dir():
+            _landable_plan(repo_root, worktree, str(kwargs["project_slug"]), str(kwargs["story_key"]))
+        return _REAL_EXECUTE_DISPATCH_LAND(**kwargs)
+
+    monkeypatch.setattr(sys.modules[__name__], "execute_dispatch_land", _wrapped)
+
+
 from pyforge.marshal.ports.commit import VcsRef
 from pyforge.marshal.ports.forge import ForgeCommandError, PrInfo
 
@@ -2104,8 +2160,12 @@ class _CreatePrSpyForge(FakeForge):
 
 
 def _land_example(tmp_path: Path, vcs: FakeVcs, forge: FakeForge | None = None):
+    from ticket_dispatch_fixture import copy_store_into_worktree, seed_ticket
+
     worktree = tmp_path / "wt"
     worktree.mkdir()
+    seed_ticket(tmp_path, "pyforge-marshal", "22-4-example", status="built")
+    copy_store_into_worktree(tmp_path, worktree)
     return execute_dispatch_land(
         project_slug="pyforge-marshal",
         story_key="22-4-example",
@@ -2362,7 +2422,7 @@ def test_a_normal_landing_hands_finalize_the_same_argv_as_before(tmp_path: Path)
 _FRR_STORY_KEY = "51-2-the-landing-record"
 _FRR_LEDGER_REL = _DW_LEDGER_REL
 _FRR_SPEC_REL = "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-51-2-the-landing-record.md"
-_FRR_SPEC_TEXT = "---\nstatus: done\nfollowup_review_recommended: true\n---\n\nbody\n"
+_FRR_SPEC_TEXT = "---\nstatus: built\nfollowup_review_recommended: true\n---\n\nbody\n"
 _FRR_ROW_ID = "DW-FRR-51-2"
 
 
@@ -2421,14 +2481,11 @@ def test_a_done_flagged_landing_commits_one_followup_row_before_push(tmp_path: P
     ledger_text = (tmp_path / "wt" / _FRR_LEDGER_REL).read_text(encoding="utf-8")
     assert f"### {_FRR_ROW_ID}:" in ledger_text
     assert "origin: dispatch-followup-review" in ledger_text
-    assert f"location: {_FRR_SPEC_REL}" in ledger_text
+    plan_rel = next((tmp_path / "wt").rglob("*-plan.md")).relative_to(tmp_path / "wt").as_posix()
+    assert f"location: {plan_rel}" in ledger_text
     assert "promoted:" in ledger_text and "dispatch land" in ledger_text
-    spec_name = Path(_FRR_SPEC_REL).name
-    assert not deferred_work.followup_review_orphans(
-        spec_basename=spec_name,
-        spec_text=_FRR_SPEC_TEXT,
-        ledger_text=ledger_text,
-    )
+    spec_name = Path(plan_rel).name
+    assert spec_name in deferred_work.parse_followup_review_carried_source_specs(ledger_text)
 
 
 def test_a_done_flagged_re_landing_does_not_duplicate_the_row(tmp_path: Path) -> None:
@@ -2486,7 +2543,11 @@ def test_a_done_flagged_landing_with_no_ledger_warns_and_continues(tmp_path: Pat
 
 def test_a_follow_up_review_landing_does_not_carry_again(tmp_path: Path) -> None:
     open_row = deferred_work.render_followup_review_entry(
-        deferred_work.followup_review_candidate(_FRR_SPEC_TEXT, normalize("51.2"), _FRR_SPEC_REL),
+        deferred_work.followup_review_candidate(
+            _FRR_SPEC_TEXT.replace("status: built", "status: done"),
+            normalize("51.2"),
+            _FRR_SPEC_REL,
+        ),
         promoted_date="2026-10-08",
     )
     vcs = _FollowupCarryVcs(merged_at=frozenset({ORIGIN_MAIN}), own_head_on_origin_main=False)
@@ -3973,7 +4034,7 @@ def _seed_hold_spec(worktree: Path, *, landing_review: str = "required") -> None
     specs = worktree / "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs"
     specs.mkdir(parents=True)
     (specs / "spec-83-18-hold-fixture.md").write_text(
-        f"---\nlanding_review: {landing_review}\nstatus: in-progress\n---\n\nbody\n",
+        f"---\nlanding_review: {landing_review}\nstatus: built\n---\n\nbody\n",
         encoding="utf-8",
     )
 

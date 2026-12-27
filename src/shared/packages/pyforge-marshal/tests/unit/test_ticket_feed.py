@@ -118,7 +118,7 @@ def test_a_skip_policy_written_with_a_v6_key_resolves_to_its_ticket(tmp_path: Pa
 
 def test_the_queue_file_follows_the_store(tmp_path: Path) -> None:
     before = dispatch_fleet.queue_config_path(tmp_path)
-    assert before.parts[-3:] == ("pyforge-marshal", "planning-artifacts", dispatch_fleet.QUEUE_CONFIG_FILENAME)
+    assert before == planning_store.initiative_dir(tmp_path, "marshal") / dispatch_fleet.QUEUE_CONFIG_FILENAME
     _two_stations(tmp_path)
     assert dispatch_fleet.queue_config_path(tmp_path) == (
         planning_store.initiative_dir(tmp_path, "marshal") / dispatch_fleet.QUEUE_CONFIG_FILENAME

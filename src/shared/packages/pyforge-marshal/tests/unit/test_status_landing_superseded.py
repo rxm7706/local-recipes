@@ -215,13 +215,15 @@ def test_a_policy_error_leaves_the_marker_off(tmp_path: Path, monkeypatch: pytes
 # `doctor/27-4-mint` incident, Story 51.7 / CAP-255): it corroborates only
 # when the key's tracked spec reads `done` on origin/main.
 _STATION_BRANCH_MERGE = "Merge pull request #1477 from rxm7706/doctor/27-4-mint"
-_SPEC_REL = "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-27-4-example.md"
+_SPEC_REL = ""
 
 
 def _seed_spec(repo_root: Path) -> None:
-    spec = repo_root / _SPEC_REL
-    spec.parent.mkdir(parents=True)
-    spec.write_text("---\nstatus: 'backlog'\n---\n", encoding="utf-8")
+    from ticket_dispatch_fixture import plant_story
+
+    global _SPEC_REL
+    plan = plant_story(repo_root, "pyforge-doctor", "27-4-example", "---\nstatus: 'backlog'\n---\n", status="backlog")
+    _SPEC_REL = plan.relative_to(repo_root).as_posix()
 
 
 @pytest.mark.parametrize(("status_at_origin", "expected"), [("done", True), ("backlog", False)])

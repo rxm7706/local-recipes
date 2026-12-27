@@ -777,22 +777,10 @@ def _worktree_story_spec(
     the narration check: a commit that changes only the plan (the build's own
     status write) is a completed session, not a hollow one.
     """
-    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
-        plan = dispatch_core.ticket_plan_path(worktree, slug, story_key)
-        return None, (fs.read_text(plan) if plan is not None else None)
-    spec_path = dispatch_core.resolve_story_spec_path(repo_root, slug, story_key)
-    if spec_path is None:
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
         return None, None
-    try:
-        worktree_spec_path = dispatch_core.relocated_spec_path(spec_path, repo_root, worktree)
-    except ValueError:
-        return None, None
-    text = fs.read_text(worktree_spec_path)
-    try:
-        relative = str(worktree_spec_path.resolve().relative_to(worktree.resolve()))
-    except ValueError:
-        relative = None
-    return relative, text
+    plan = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    return None, (fs.read_text(plan) if plan is not None else None)
 
 
 def _spec_land_block_reason(
@@ -2203,12 +2191,12 @@ def _land_or_journal_block(
         )
     hold_landing_cli = _hold_landing_from_launch(folded, run_id) if folded is not None else False
     spec_text: str | None = None
-    # Marshal Story 139.6: on the ticket tree the landing reads the ticket's plan in the worktree, where the build
-    # wrote it; a checkout from before the move keeps its v6 story spec.
-    if dispatch_core.ticket_initiative(repo_root, slug) is not None:
-        spec_path = dispatch_core.ticket_plan_path(worktree, slug, story_key)
+    # Marshal Story 139.6: the landing reads the ticket's plan in the worktree, where the build wrote it. A station
+    # whose initiative holds no breakdown has no plan.
+    if dispatch_core.ticket_initiative(repo_root, slug) is None:
+        spec_path = None
     else:
-        spec_path = dispatch_core.resolve_story_spec_path(worktree, slug, story_key)
+        spec_path = dispatch_core.ticket_plan_path(worktree, slug, story_key)
     if spec_path is not None:
         try:
             spec_text = spec_path.read_text(encoding="utf-8")

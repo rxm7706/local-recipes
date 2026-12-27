@@ -62,9 +62,9 @@ Read versions from `docs/reference/bmad-estate-llms-full.md`, never from memory.
 | v6 name you know | v7 |
 |---|---|
 | bmad-help | `bmad` |
-| bmad-spec, bmad-create-epics-and-stories, bmad-sprint-planning, bmad-correct-course | `bmad-agent-po` (Sofia) |
-| bmad-prd, bmad-product-brief, bmad-prfaq | `bmad-agent-pm`, `bmad-agent-analyst` |
-| bmad-architecture, bmad-ux | `bmad-agent-architect`, `bmad-agent-ux-designer` |
+| planning, epics and sprint status | `bmad-agent-po` (Sofia) |
+| product brief, PRD and PRFAQ | `bmad-agent-pm`, `bmad-agent-analyst` |
+| architecture and UX | `bmad-agent-architect`, `bmad-agent-ux-designer` |
 | v6 epic list and sprint status file | tickets.toml, plan or result-file frontmatter, `tickets.py status` |
 | SPEC.md plus .memlog.md | The container ticket plus a per-ticket memlog |
 | Story spec file | story ticket, then a story plan or a result file |

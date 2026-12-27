@@ -148,7 +148,7 @@ What: the render output v7's setup and its skills write under `_bmad/render/`, i
 
 1. Move the folder into the dated directory: `mv _bmad/render ~/pyforge-tier3-copies/<date>/displaced-render`.
    <!-- governance-currency:ignore-start (the reverted v6 tree carries these two skills; the estate no longer does: steward Story 170.5) -->
-2. Run one v6 skill that renders, `bmad-build` or `bmad-build-auto` (v6's other skills render nothing), which renders afresh.
+2. Run one former build skill that renders (the other former skills render nothing), which renders afresh.
    <!-- governance-currency:ignore-end -->
 3. Done when every file under `_bmad/render/` is newer than the revert.
 

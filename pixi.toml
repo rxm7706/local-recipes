@@ -1402,6 +1402,10 @@ cmd = "python scripts/pin_policy_check.py --check"
 description = "Detector, steward Story 165.4 (STEWRD-CAP-197): names, by file and line, every reference to a v6 planning path in the tracked tree outside the dated records (archive folders, Dreams, memlogs, retros, changelogs and the program store itself): a v6 store path, an epics file, a sprint status file, a store SPEC.md, a _bmad/ file the v7 cleanup removed, or a skill path under a harness folder (the skills folder of .claude or .devin), written out or, in Python, built from parts. Starts from scripts/v6_planning_path_baseline.toml, the files that held one when it landed, grouped by lane; an entry whose file no longer holds one fails, so the baseline only shrinks (pass -- --prune to remove such entries; it adds none). Exit 0 clean, 1 findings, 2 cannot judge."
 cmd = "python scripts/v6_planning_path_check.py"
 
+[feature.guild-tasks.tasks.older-skill-name-check]
+description = "Detector: names, by file and line, each of the eight BMAD 6 skill names the canonical-alignment mission counts, in a living instruction or skill. The v6 planning-path check covers planning paths, not skill names. Dated records are not read. The parked loop's own files are allowed. Exit 0 clean, 1 findings, 2 cannot judge."
+cmd = "python scripts/older_skill_name_check.py"
+
 [feature.guild-tasks.tasks.cap-citation-check]
 description = "Detector, steward Story 165.13 (STEWRD-CAP-195): names, by file and line, each capability citation in a live file outside the program store that is written in a form of before the move -- a Spec's name, a short alias or a station's bare name before the id, a bare id beside a Spec's name, a list one of these begins -- and that python scripts/cap_citation_rewrite.py --write rewrites to the prefixed id the map gives (docs/foundry/capability-id-map.yaml, read through marshal Story 139.19's check). The tracked list scripts/cap_citation_files.toml says which files are live: dated records, files another Story rewrites and files whose subject is the forms are not read. Exit 0 none, 1 a finding, 2 cannot judge."
 cmd = "python scripts/cap_citation_check.py"
@@ -1658,7 +1662,7 @@ description = "Pre-approve the Claude CLI's per-workspace STARTUP dialogs (folde
 cmd = "python scripts/seed_claude_consent.py"
 
 [feature.guild-tasks.tasks.spec-surface-check]
-description = "Detector: every tracked file is governed by a spec surface: manifest or explicitly allowlisted (scripts/spec_surface_allowlist.txt), and no governed file drifted without its spec's memlog moving. Exits 2 on a failing finding; a warning alone, such as drift-presumed, exits 0. Reconcile: update the spec (bmad-spec re-derive). Contract: spec-regenerable-factory CAP-3."
+description = "Detector: every tracked file is governed by a spec surface: manifest or explicitly allowlisted (scripts/spec_surface_allowlist.txt), and no governed file drifted without its spec's memlog moving. Exits 2 on a failing finding; a warning alone, such as drift-presumed, exits 0. Reconcile: update the spec (bmad-agent-po re-derive). Contract: spec-regenerable-factory CAP-3."
 cmd = "python -m pyforge.doctor.sources spec-surface"
 
 [feature.guild-tasks.tasks.platform-policy-suite-check]
