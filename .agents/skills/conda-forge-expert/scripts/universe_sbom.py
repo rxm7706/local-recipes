@@ -21,7 +21,7 @@ Freshness contract (decision 6): the BOM stamps `cfe:atlas_built_at`; the
 CLI REFUSES to run when the atlas is older than 14 days (`--allow-stale`
 overrides) — cached records decay (G74/G78).
 
-Offline-safe: reads only cf_atlas.db. Full-universe size/emit time are
+Offline-safe: reads only conda_forge_atlas.db. Full-universe size/emit time are
 RECORDED BY THE LOCAL RUN into Dev Notes (live-verification principle);
 the single-file-vs-split layout decision is made from those numbers.
 
@@ -53,7 +53,7 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 DEFAULT_OUT_DIR = data_dir_or_cwd() / "universe-sbom"
 DEFAULT_OUT = {
     "cyclonedx": DEFAULT_OUT_DIR / "universe-sbom.cdx.json",
@@ -475,8 +475,8 @@ def main() -> int:
 
     if not DB_PATH.exists():
         sys.stderr.write(
-            f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e cfe build-cf-atlas` first.\n"
+            f"conda_forge_atlas.db not found at {DB_PATH}. "
+            "Run `pixi run -e cfe build-conda-forge-atlas` first.\n"
         )
         return 1
 
@@ -505,7 +505,7 @@ def main() -> int:
         sys.stderr.write(
             f"atlas query failed: {exc}. If the schema predates v20/v29 "
             "(pypi_universe / v_pypi_intelligence_valid), re-run "
-            "`pixi run -e cfe build-cf-atlas`; otherwise inspect "
+            "`pixi run -e cfe build-conda-forge-atlas`; otherwise inspect "
             "the error before rebuilding.\n"
         )
         return 1

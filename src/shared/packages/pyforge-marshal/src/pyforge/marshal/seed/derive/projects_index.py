@@ -28,7 +28,7 @@ the ``seed.fs.symlink`` primitive they alone used.
 
 **Why ``tomllib``, not a third-party TOML library.** The stdlib parser, no
 new dependency, matching every other ``.toml``-reading module in this
-package (``cli/config.py``, ``cli/spin.py``, ``cli/init.py``).
+package (``cli/config.py``, ``cli/loop_run.py``, ``cli/init.py``).
 
 **Inherited limitation (review finding, pass 2): the table is re-derived
 only when a verb rewrites the region.** ``detect/inventory.py``'s

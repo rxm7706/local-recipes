@@ -38,7 +38,7 @@ harness count), not marshal's raw ``running`` count.
 UNSUPERVISED rows (no Marshal supervisor sidecar) are supervision state, not
 engine liveness — the ATTENTION block names the CAP-2 follow-up before any
 restart (`reference/fleet-landing-pass-liveness.md`). Preferred restart is
-``marshal factory dispatch`` (bmad-agent-dev), not ``factory spin``. Live
+``marshal factory dispatch`` (bmad-agent-dev), not ``factory loop``. Live
 run ops belong on ``marshal watch --fleet`` / ``marshal watch --project``;
 this report stays the ticket board.
 """
@@ -376,7 +376,7 @@ def station_state(*, running: bool, story: str, hstate: str, done: int,
         # persists on the row until the NEXT dispatch run overwrites it --
         # it does NOT get cleared when a different engine (spin) starts
         # running on the same station. Found live 2026-09-10: a station
-        # whose current live run was a `factory spin` session still carried
+        # whose current live run was a `factory loop` session still carried
         # a `refused` verdict from an unrelated `factory dispatch` attempt
         # 10 days earlier, mislabeling a healthy running spin as STUCK.
         # `dispatch_phase` is only ever set while dispatch itself is the

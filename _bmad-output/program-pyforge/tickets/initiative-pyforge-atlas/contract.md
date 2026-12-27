@@ -463,7 +463,7 @@ query plane's default file, `data/plane/atlas.duckdb` under the member, does not
 | The conda-forge-expert seeds | `conf/base/catalog.yml` `seed_lts_registry`, `seed_cwe_categories`, `seed_spdx_schema` | `${globals:paths.seed_root}`: `PYFORGE_ATLAS_SEED_ROOT`, default the repository's `.claude/skills/conda-forge-expert/data` |
 | The conda-forge-expert scripts | `dashboard/scan_submit.py` | `pixi run -e pyforge-guild python .agents/scripts/conda-forge-expert/env_inspect.py …` for the `env-inspect` page, and the `scan-project` task in the `vuln-db` env for the `scan-project` page, both through `pyforge.core.process.PosixProcess` |
 | The `vuln-db` env | `datasets/refresh.py` (the vdb store, with live public sources on) | `pixi run --frozen -e vuln-db env VDB_HOME=… VDB_CACHE=… …` from the nearest directory above the package holding a `pixi.toml` (an injected project root overrides it): the vdb refresh and `python -I datasets/vdb_extract.py` (`age`, `extract`) |
-| The legacy `cf_atlas.db` | no package module after Story 48.3 | read only by the credentialed parity comparator under `tests/unit/parity/` (`parity_runner.py`, `capture_fixtures.py`); `live-sources.md`'s parity floors are taken against it, on A only |
+| The legacy `conda_forge_atlas.db` | no package module after Story 48.3 | read only by the credentialed parity comparator under `tests/unit/parity/` (`parity_runner.py`, `capture_fixtures.py`); `live-sources.md`'s parity floors are taken against it, on A only |
 | The `recipes/` tree | `conf/base/catalog.yml` `discovery_local_recipes_raw`, `discovery_recipe_extras_raw` | `${globals:paths.local_recipes_dir}`: `PYFORGE_ATLAS_LOCAL_RECIPES_DIR`, default the repository's `recipes/` |
 | The planning tree | `dashboard/factory_status.py` | walks up from the module to the first directory holding `.git` or `_bmad-output` (or takes the `planning_root` it is given), then reads atlas's ticket tree under it with `pyforge.core.ticket_tree.read_statuses` (one row for each ticket, `source` `ticket-tree`) and the `status` in the frontmatter of atlas's initiative ticket (`source` the file's name), both in the folder `pyforge.core.planning_store.initiative_dir` names |
 | The flag tree | every flag read | `src/platform/config/flags.json` and `src/platform/config/flag-overlays.json`, through `pyforge.core.flags` |
@@ -480,4 +480,4 @@ The recipes repository slug lives in two places: `datasets/identity_sources.py`
 `observability.PRODUCER`, stamped on every OpenLineage facet and event, is exactly
 `urn:local-recipes:pyforge-atlas`: a URN, the form the report-schema `$id`s use, which names no repository path
 (operator ruling 2026-11-25, Story 53.2; it closed deferred row DW-atlas-46-1-7). The default OpenLineage namespace is
-`cf_atlas`.
+`conda_forge_atlas`.

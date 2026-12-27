@@ -22,7 +22,7 @@ v8.78.0, 2026-07-16) remains valid at intake HEAD `4cf1b74` (2026-07-17).**
 
 Everything else that landed between the two commits is pyforge-warden work
 (PR #65) and the kedro-migration spec/analysis artifacts themselves (PR #64).
-No cf_atlas phase, CLI, MCP tool, or schema changed — the § 3.3 counts
+No conda_forge_atlas phase, CLI, MCP tool, or schema changed — the § 3.3 counts
 (23 cataloged phases, 28 read CLIs, schema v29) carry forward unchanged.
 
 ## Caveats

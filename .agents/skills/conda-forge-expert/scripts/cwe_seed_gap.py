@@ -3,7 +3,7 @@
 CWEs that currently default to 'Other' but whose name a keyword heuristic
 can confidently classify (a mapping-gap sibling for the CWE seed).
 
-The seed (data/cwe_categories_seed.json) maps 67 CWE-IDs to cf_atlas
+The seed (data/cwe_categories_seed.json) maps 67 CWE-IDs to conda_forge_atlas
 categories; every CWE not in it lands in the 'Other' bucket of the
 `cwe_categories` atlas table. This CLI closes the DISCOVERY gap only —
 it scans catalog rows mapped to 'Other', matches each `cwe_name` against a
@@ -120,7 +120,7 @@ def _other_cwes(conn) -> list[tuple[str, str]]:
     """(cwe_id, cwe_name) for catalog rows currently bucketed 'Other'."""
     rows = conn.execute(
         "SELECT cwe_id, cwe_name FROM cwe_categories "
-        "WHERE cf_atlas_category = 'Other' ORDER BY cwe_id").fetchall()
+        "WHERE conda_forge_atlas_category = 'Other' ORDER BY cwe_id").fetchall()
     return [(r[0], r[1] or "") for r in rows]
 
 

@@ -167,6 +167,10 @@ pages:
     quadrant: how-to
     owner: scribe
     kind: authored
+  - path: how-to/use-claude-duet-with-pyforge.md
+    quadrant: how-to
+    owner: scribe
+    kind: authored
   - path: how-to/build-a-story-on-the-bmad-v7-execution-branch.md
     quadrant: how-to
     owner: steward

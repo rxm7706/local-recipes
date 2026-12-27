@@ -8,7 +8,7 @@ sources:
   - .agents/memory/reference/fleet-landing-pass-liveness.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py
   - .agents/skills/bmad-sprint-ledger-query/SKILL.md
-verified: 2026-12-24
+verified: 2026-12-26
 ---
 
 # How to Monitor the Fleet
@@ -39,7 +39,7 @@ pixi run -e pyforge-guild marshal status --project <slug>     # one station
 pixi run -e pyforge-guild marshal watch --fleet               # ground-truth + delta + next-check delay
 ```
 
-`marshal status` derives everything from run journals and state, never from a hand-maintained file. `UNSUPERVISED` means no Marshal supervisor sidecar, not that the engine is dead — before re-spinning, confirm liveness with `bmad-loop status <run_id> --json` and `bmad-loop list --json` in the loop home (`.agents/memory/reference/fleet-landing-pass-liveness.md`).
+`marshal status` derives everything from run journals and state, never from a hand-maintained file. `UNSUPERVISED` means no Marshal supervisor sidecar, not that the engine is dead — before relaunching, confirm liveness with `bmad-loop status <run_id> --json` and `bmad-loop list --json` in the loop home (`.agents/memory/reference/fleet-landing-pass-liveness.md`).
 
 ## Done / Running / Next in one call
 

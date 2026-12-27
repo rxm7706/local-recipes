@@ -199,7 +199,7 @@ RUN bash -c "source /shell-hook.sh \
 #     it); `steward keys list`/`budget check` answering correctly from this
 #     path after a restart is CAP-4's own success measure.
 #   /pyforge/.claude/data/conda-forge-expert -- conda-forge-expert's mutable
-#     runtime cache (cf_atlas.db, vdb/, cve/, mapping caches) -- gitignored,
+#     runtime cache (conda_forge_atlas.db, vdb/, cve/, mapping caches) -- gitignored,
 #     rebuilt over time, but expensive to lose on every container replace.
 #   /root/.bmad-loops                       -- loop homes. `HOME=/root` in
 #     this image: confirmed live -- no `USER` directive is set anywhere in

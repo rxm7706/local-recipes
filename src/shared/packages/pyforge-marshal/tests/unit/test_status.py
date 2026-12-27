@@ -28,7 +28,7 @@ from pyforge import marshal as marshal_package
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.harness_bmadloop import HarnessError
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
-from pyforge.marshal.cli import spin as spin_module
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.cli import status as status_cli
 from pyforge.marshal.core import status
 from pyforge.marshal.core.identity import normalize, render_merge_subject
@@ -1959,16 +1959,16 @@ def _outcome_line(
     ts: str = "2026-08-06T00:00:00.000Z",
 ) -> str:
     """A minimal, valid ``phase: outcome`` ``run-launch`` journal line --
-    the SAME shape ``cli/spin.py`` itself journals (``{"pid": ...,
-    "harness_run_id": ...}``). Mirrors ``test_spin.py::_outcome_line``'s
+    the SAME shape ``cli/loop_run.py`` itself journals (``{"pid": ...,
+    "harness_run_id": ...}``). Mirrors ``test_loop_run.py::_outcome_line``'s
     identical shape."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 1),
+        id=JournalEntryId("loop-1", 1),
         ts=ts,
         run_id=run_id,
         kind="run-launch",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -1989,12 +1989,12 @@ def _resume_outcome_line(
     ``_gather_run_journal_facts``'s launch-pid resolution, which a dead
     engine-liveness regression could silently never reach again."""
     entry = build_entry(
-        id=JournalEntryId("spin-1", 2),
+        id=JournalEntryId("loop-1", 2),
         ts=ts,
         run_id=run_id,
         kind="run-resume",
         phase=Phase.OUTCOME,
-        intent_id=JournalEntryId("spin-1", 0),
+        intent_id=JournalEntryId("loop-1", 0),
         payload={"pid": pid, "harness_run_id": harness_run_id},
     )
     return prepare_for_write(entry).line
@@ -2107,10 +2107,10 @@ def _seed_run_journal(tmp_path: Path, *, run_id: str, lines: list[str]) -> Path:
 
 
 def _stub_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> None:
-    """Stubs ONLY ``cli/spin.py``'s own ``_latest_run_dir`` -- the SAME
+    """Stubs ONLY ``cli/loop_run.py``'s own ``_latest_run_dir`` -- the SAME
     per-module-attribute patching ``test_retire.py::_stub_run_discovery``
     establishes (``cli/status.py`` imports it LOCALLY inside ``run_status``,
-    so the live function is re-resolved off ``spin_module`` at call time).
+    so the live function is re-resolved off ``loop_run_module`` at call time).
     ``_resolve_harness_run_id_for_resume`` stays REAL: it reads the SAME
     real journal file ``cli/status.py``'s own journal-fold logic reads,
     proving both read paths agree on one real file rather than two
@@ -2119,7 +2119,7 @@ def _stub_latest_run_dir(monkeypatch, run_dir_map: dict[str, Path | None]) -> No
     def _latest_run_dir(home, slug):
         return run_dir_map.get(slug)
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _latest_run_dir)
 
 
 def _snapshot(
@@ -2658,7 +2658,7 @@ class TestRunStatus:
 
     def test_poisoned_harness_run_id_recovers_via_filesystem_discovery(self, tmp_path, capsys, monkeypatch):
         """2026-08-15, ``spec-marshal-status-harness-run-id-poisoning``
-        CAP-1: a launch-time poll timeout (``MRS-SPIN-004``) journals
+        CAP-1: a launch-time poll timeout (``MRS-LOOP-004``) journals
         ``harness_run_id: null`` PERMANENTLY -- reproduced live against a
         real, healthy ``pyforge-doctor`` run that reported `unknown` for
         its entire life despite a real, readable bmad-loop run directory

@@ -47,7 +47,7 @@ HISTORY: tuple[tuple[str, str, str], ...] = (
         "the dated account of the 2026-09-10 incident",
     ),
     (
-        "pyforge/marshal/cli/spin.py",
+        "pyforge/marshal/cli/loop_run.py",
         "``bmad-build-auto`` actually writes carries a descriptive title after the",
         "how a v6 story spec got its file name, which the v6 reader still resolves",
     ),

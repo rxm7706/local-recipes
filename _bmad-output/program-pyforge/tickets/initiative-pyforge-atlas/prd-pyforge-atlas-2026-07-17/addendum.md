@@ -1,4 +1,4 @@
-# Addendum — cf_atlas Kedro/Dagster/DuckDB Migration PRD
+# Addendum — conda_forge_atlas Kedro/Dagster/DuckDB Migration PRD
 
 Depth that belongs in downstream documents (architecture, epics, execution
 planning) rather than the PRD body. Sources: spec v5.6 §§ 4, 13, 15; PRFAQ

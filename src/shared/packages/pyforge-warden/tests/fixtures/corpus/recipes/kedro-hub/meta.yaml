@@ -1,4 +1,4 @@
-{% set name = "django-kedro" %}
+{% set name = "pyforge-pipeline-workbench" %}
 {% set version = "0.9.0" %}
 
 package:
@@ -9,11 +9,11 @@ source:
   #url: 
   #sha256: 
 
-  #git_url: https://github.com/ResponsibleAIML/django-kedro.git
+  #git_url: https://github.com/ResponsibleAIML/pyforge-pipeline-workbench.git
   #git_tag: develop
   #git_depth: 1
 
-  path: ./django-kedro-src
+  path: ./pyforge-pipeline-workbench-src
 
 build:
   noarch: python
@@ -99,7 +99,7 @@ requirements:
 
 
 
-##### https://github.com/ResponsibleAIML/cookiecutter-django-kedro-serving
+##### https://github.com/ResponsibleAIML/cookiecutter-pyforge-pipeline-workbench-serving
 ##### https://github.com/cookiecutter/cookiecutter-django
 ##### https://github.com/cookiecutter/cookiecutter-django/blob/master/requirements.txt
     - cookiecutter >=2.2.3  # https://github.com/cookiecutter/cookiecutter
@@ -452,14 +452,14 @@ requirements:
 
 test:
   imports:
-    - django_kedro
+    - pyforge_pipeline_workbench
   #commands:
     #- pip check
   #requires:
     #- pip
 
 about:
-  home: https://github.com/ResponsibleAIML/django-kedro.git
+  home: https://github.com/ResponsibleAIML/pyforge-pipeline-workbench.git
   summary: A Djano Application to create and serve Kedro Projects using Django Rest Framework API 
   license: Apache-2.0
   #license_file: LICENSE

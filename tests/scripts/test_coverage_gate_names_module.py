@@ -96,7 +96,7 @@ def test_named_module_failure_message_lists_modules_not_only_percent():
     """FR-131: failure output names uncovered modules (not bare %)."""
     failures = [
         ModuleFailure(
-            module="pyforge.marshal.cli.spin",
+            module="pyforge.marshal.cli.loop_run",
             percent=42.0,
             threshold=80.0,
             suite="unit",
@@ -114,12 +114,12 @@ def test_named_module_failure_message_lists_modules_not_only_percent():
         suite="unit",
         threshold=80.0,
         percents={
-            "pyforge.marshal.cli.spin": 42.0,
+            "pyforge.marshal.cli.loop_run": 42.0,
             "pyforge.marshal.core.policy": 71.5,
             "pyforge.marshal.core.gate": 95.0,
         },
     )
-    assert "pyforge.marshal.cli.spin" in msg
+    assert "pyforge.marshal.cli.loop_run" in msg
     assert "pyforge.marshal.core.policy" in msg
     assert "under-threshold modules:" in msg
     assert "42.0%" in msg
@@ -129,7 +129,7 @@ def test_named_module_failure_message_lists_modules_not_only_percent():
 def test_evaluate_suite_fails_naming_module_below_unit_threshold():
     ok, msg = evaluate_suite(
         {
-            "pyforge.marshal.cli.spin": 50.0,
+            "pyforge.marshal.cli.loop_run": 50.0,
             "pyforge.marshal.core.gate": 99.0,
         },
         suite="unit",
@@ -137,9 +137,9 @@ def test_evaluate_suite_fails_naming_module_below_unit_threshold():
         station="marshal",
     )
     assert ok is False
-    assert "pyforge.marshal.cli.spin" in msg
+    assert "pyforge.marshal.cli.loop_run" in msg
     named_block = msg.split("under-threshold modules:")[1]
-    assert "pyforge.marshal.cli.spin" in named_block
+    assert "pyforge.marshal.cli.loop_run" in named_block
     assert "pyforge.marshal.core.gate" not in named_block
     assert "FAILED" in msg
 
@@ -147,7 +147,7 @@ def test_evaluate_suite_fails_naming_module_below_unit_threshold():
 def test_evaluate_suite_passes_when_all_modules_meet_floor():
     ok, msg = evaluate_suite(
         {
-            "pyforge.marshal.cli.spin": 80.0,
+            "pyforge.marshal.cli.loop_run": 80.0,
             "pyforge.marshal.core.gate": 90.0,
         },
         suite="unit",
@@ -170,23 +170,23 @@ def test_integration_threshold_is_70():
 def test_coverage_json_files_shape_is_accepted():
     payload = {
         "files": {
-            "/repo/src/pyforge/marshal/cli/spin.py": {"summary": {"percent_covered": 55.0}},
+            "/repo/src/pyforge/marshal/cli/loop_run.py": {"summary": {"percent_covered": 55.0}},
             "/repo/src/pyforge/marshal/core/gate.py": {"summary": {"percent_covered": 88.0}},
         }
     }
     percents = module_percents_from_coverage_json(payload)
-    assert percents["pyforge.marshal.cli.spin"] == 55.0
+    assert percents["pyforge.marshal.cli.loop_run"] == 55.0
     assert percents["pyforge.marshal.core.gate"] == 88.0
 
 
 def test_evaluate_coverage_payload_fixture_json():
     payload = {
-        "pyforge.marshal.cli.spin": 40.0,
+        "pyforge.marshal.cli.loop_run": 40.0,
         "pyforge.marshal.core.gate": 95.0,
     }
     ok, msg = evaluate_coverage_payload(payload, station="marshal", suite="unit")
     assert ok is False
-    assert "pyforge.marshal.cli.spin" in msg
+    assert "pyforge.marshal.cli.loop_run" in msg
 
 
 def test_touched_stations_from_package_paths():
@@ -238,7 +238,7 @@ def test_evaluate_only_modules_skips_unmeasured_touched_modules():
 
 def test_evaluate_only_modules_empty_is_ok():
     ok, msg = evaluate_coverage_payload(
-        {"pyforge.marshal.cli.spin": 10.0},
+        {"pyforge.marshal.cli.loop_run": 10.0},
         station="marshal",
         suite="unit",
         only_modules=[],
@@ -250,7 +250,7 @@ def test_evaluate_only_modules_empty_is_ok():
 def test_cli_evaluate_names_module_and_exits_nonzero(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     report = tmp_path / "cov.json"
     report.write_text(
-        json.dumps({"pyforge.marshal.cli.spin": 10.0}),
+        json.dumps({"pyforge.marshal.cli.loop_run": 10.0}),
         encoding="utf-8",
     )
     rc = main(
@@ -266,14 +266,14 @@ def test_cli_evaluate_names_module_and_exits_nonzero(tmp_path: Path, capsys: pyt
     )
     assert rc == 1
     out = capsys.readouterr().out
-    assert "pyforge.marshal.cli.spin" in out
+    assert "pyforge.marshal.cli.loop_run" in out
     assert "FAILED" in out
 
 
 def test_cli_evaluate_ok_when_above_threshold(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
     report = tmp_path / "cov.json"
     report.write_text(
-        json.dumps({"pyforge.marshal.cli.spin": 85.0}),
+        json.dumps({"pyforge.marshal.cli.loop_run": 85.0}),
         encoding="utf-8",
     )
     rc = main(
@@ -297,7 +297,7 @@ def test_cli_evaluate_with_only_modules_file(tmp_path: Path, capsys: pytest.Capt
         json.dumps(
             {
                 "pyforge.marshal.coverage_gate": 90.0,
-                "pyforge.marshal.cli.spin": 10.0,
+                "pyforge.marshal.cli.loop_run": 10.0,
             }
         ),
         encoding="utf-8",
@@ -408,8 +408,8 @@ def test_module_label_from_site_packages_path():
     percents = module_percents_from_coverage_json(
         {
             "files": {
-                "/env/lib/python3.14/site-packages/pyforge/marshal/cli/spin.py": {"summary": {"percent_covered": 81.0}}
+                "/env/lib/python3.14/site-packages/pyforge/marshal/cli/loop_run.py": {"summary": {"percent_covered": 81.0}}
             }
         }
     )
-    assert percents["pyforge.marshal.cli.spin"] == 81.0
+    assert percents["pyforge.marshal.cli.loop_run"] == 81.0

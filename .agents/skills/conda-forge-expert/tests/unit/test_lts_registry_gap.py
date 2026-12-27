@@ -36,7 +36,7 @@ def mod():
 @pytest.fixture()
 def fixture_db(tmp_path, mod):
     import conda_forge_atlas as atlas_mod
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     rows = [
         # (conda_name, pypi_name) — all active/non-archived → in the view
@@ -92,7 +92,7 @@ def test_mixed_case_registry_keys_excluded(mod, fixture_db):
 
 
 def test_out_creates_missing_parent_dirs(mod, fixture_db, tmp_path, monkeypatch):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     products_file = tmp_path / "products.json"
     products_file.write_text(json.dumps(PRODUCTS), encoding="utf-8")
     monkeypatch.setattr(mod, "load_lts_registry", lambda: REGISTRY)
@@ -140,7 +140,7 @@ def test_load_products_nothing_available(mod, tmp_path):
 
 
 def test_cli_json_and_limit_and_no_registry_write(mod, fixture_db, tmp_path, capsys, monkeypatch):
-    db_path = tmp_path / "cf_atlas.db"   # fixture_db already lives there
+    db_path = tmp_path / "conda_forge_atlas.db"   # fixture_db already lives there
     products_file = tmp_path / "products.json"
     products_file.write_text(json.dumps(PRODUCTS), encoding="utf-8")
     registry_before = (Path(mod.__file__).resolve().parent.parent

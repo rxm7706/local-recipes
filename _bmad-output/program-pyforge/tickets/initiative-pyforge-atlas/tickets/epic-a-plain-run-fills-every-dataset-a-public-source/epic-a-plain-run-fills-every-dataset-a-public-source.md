@@ -25,7 +25,7 @@ datasets on disk at 0 rows. Every source, its datasets, its legacy phase and its
   (recorded responses and fixtures only, AD-11), and none sets `PYFORGE_ATLAS_CREDENTIALED`.
 - A `fix` story restores a source that was meant to work and needs no flag; a `feature` story ships behind
   `pyforge.atlas.live_public_sources`, whose OFF state is today's behaviour (the store keeps last-good, offline).
-- Each story records its parity measure against the legacy `cf_atlas.db` figure of the same day in its story spec.
+- Each story records its parity measure against the legacy `conda_forge_atlas.db` figure of the same day in its story spec.
 
 ## Outcome
 

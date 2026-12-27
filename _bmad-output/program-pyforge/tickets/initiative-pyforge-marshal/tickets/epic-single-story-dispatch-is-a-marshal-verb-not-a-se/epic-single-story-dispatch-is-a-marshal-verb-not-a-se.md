@@ -24,7 +24,7 @@ pattern the factory has run — one story per fresh worktree-isolated `bmad-dev-
 real-completion await, independent verification, PR landing; validated at N=22 on 2026-08-21
 — exists only as an interactive session's hand ritual. This epic makes it a governed marshal
 launch mode. **HARD boundary carried from the Spec:** PRD Q-1 (§5.3 wrap-and-supervise) is
-not revised — dispatch is a sibling mode beside `factory spin`/`resume`, never a bmad-loop
+not revised — dispatch is a sibling mode beside `factory loop`/`resume`, never a bmad-loop
 replacement, and the dispatched engine (`bmad-dev-auto` — the Spec's recorded wording; the retired 6.x name of `bmad-build-auto`) stays external and unmodified.
 Composition, not reimplementation: Epic 1 provisioning, Epic 2 gates, Epic 4 landing +
 FR-187 subject, Story 4.1/Epic 15 promotion are reused as shipped. Verb naming stays

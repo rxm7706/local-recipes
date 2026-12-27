@@ -4,7 +4,7 @@ Pure comparison and artifact shaping for the dispatch-worktree spike:
 measure ``codegraph init -y`` wall-clock and index size against the
 estimated token cost of file navigation without a graph for the same
 representative story. The recommendation — build per-worktree, share a
-repo-level index via ``init``/``sync``, or stay spin-only — is derived
+repo-level index via ``init``/``sync``, or stay loop-home-only — is derived
 from the comparison, not assumed.
 
 Follows Story 28.5's benchmark-artifact discipline (pinned inputs,
@@ -31,7 +31,7 @@ CHARS_PER_TOKEN = 4
 # Agents re-read, grep, and partially scan — multiplier on manifest bytes.
 NAVIGATION_OVERHEAD_FACTOR = 1.5
 
-Recommendation = Literal["build-per-worktree", "share-repo-level-index", "spin-only"]
+Recommendation = Literal["build-per-worktree", "share-repo-level-index", "loop-home-only"]
 
 # Marshal's initiative folder, repo-relative, through the one resolver (marshal Story 139.13).
 _MARSHAL_INITIATIVE = planning_store.initiative_dir(Path(), "marshal")
@@ -168,7 +168,7 @@ def derive_recommendation(
 
     if estimated_savings_tokens < 5000:
         return (
-            "spin-only",
+            "loop-home-only",
             "Estimated navigation cost without a graph is below 5k tokens "
             f"({navigation.estimated_tokens} with overhead) — not enough to "
             f"justify even a {init_seconds:.1f}s index build for a single "
@@ -207,9 +207,9 @@ def derive_recommendation(
         )
 
     return (
-        "spin-only",
+        "loop-home-only",
         "Provisioning cost and navigation savings are inconclusive on the "
-        "conservative model — keep structure-graph spin-only for dispatch until "
+        "conservative model — keep structure-graph loop-home-only for dispatch until "
         "a live dispatch session records actual graph-hit telemetry.",
     )
 

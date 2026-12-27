@@ -387,7 +387,7 @@ class FakeFs:
 
     def create_dir_exclusive(self, path: Path) -> None:
         """Story 4.2's teardown abandonment-journaling path -- mirrors
-        ``test_spin.py::FakeFs``'s own identical method exactly (the same
+        ``test_loop_run.py::FakeFs``'s own identical method exactly (the same
         run-directory creation primitive, reused here for a teardown-minted
         "run")."""
         self.calls.append("create_dir_exclusive")
@@ -396,7 +396,7 @@ class FakeFs:
         self.dirs.add(path)
 
     def append_line(self, path: Path, line: str, *, fsync: bool) -> None:
-        """Mirrors ``test_spin.py::FakeFs``'s own identical method."""
+        """Mirrors ``test_loop_run.py::FakeFs``'s own identical method."""
         self.calls.append("append_line")
         if self.fail_append_line:
             raise self.fail_append_line
@@ -2380,7 +2380,7 @@ def test_preflight_passes_a_home_that_matches_main(repo_root, tmp_path, capsys):
 
 def test_preflight_does_not_refuse_a_home_that_is_merely_ahead(repo_root, tmp_path, capsys):
     """AHEAD is not BEHIND. A home carrying unlanded story merges is the ordinary
-    mid-run state; refusing it would block every spin of a station whose work has
+    mid-run state; refusing it would block every loop of a station whose work has
     not landed yet — the opposite of the intent."""
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
@@ -2989,8 +2989,8 @@ def test_preflight_reports_an_unavailable_instrument_and_still_exits_ok(repo_roo
     """AC 3 at this seam, and the property that makes the kit safe to enable:
     a declared layer whose instrument is absent emits MRS-PREFLIGHT-015 AND
     exits EXIT_OK. Mirrors the assertions Story 28.2's two sibling codes
-    already carry (test_dispatch.py's MRS-DISP-033, test_spin.py's
-    MRS-SPIN-017)."""
+    already carry (test_dispatch.py's MRS-DISP-033, test_loop_run.py's
+    MRS-LOOP-017)."""
     slug = "acme"
     home = tmp_path / "loop-homes" / slug
     home.mkdir(parents=True)

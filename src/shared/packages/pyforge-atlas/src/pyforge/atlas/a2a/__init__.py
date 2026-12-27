@@ -1,7 +1,7 @@
-"""The Agent-to-Agent (A2A) surface between cf_atlas and conda-forge-expert (Story E1, FR-11).
+"""The Agent-to-Agent (A2A) surface between conda_forge_atlas and conda-forge-expert (Story E1, FR-11).
 
 This module is the **sole structured inter-agent channel** and the **single schema source**
-for BOTH alerts and insights (AD-20). Every structured payload the ``cf_atlas`` analytical
+for BOTH alerts and insights (AD-20). Every structured payload the ``conda_forge_atlas`` analytical
 agent hands the ``conda-forge-expert`` authoring agent — a BSL-derived insight or an
 FR-10/FR-18 alert — is one variant of the ONE payload family declared in :mod:`.schema`;
 no competing dialect is defined anywhere else in the package (the architecture review's

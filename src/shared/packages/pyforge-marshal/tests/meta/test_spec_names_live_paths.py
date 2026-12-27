@@ -503,7 +503,7 @@ def test_a_retired_capability_and_a_templated_token_are_not_judged(tree: _Tree) 
     fixture = (
         "- MARSHL-CAP-3: `scripts/no_such_check.py` refreshed `data.js`.\n"
         "- MARSHL-CAP-4: `spec-<e>-<n>-*.md` and `python -m pyforge.doctor.sources <name>` are shapes; "
-        "`core/dispatch_retry.py:115` and `cli/spin.py::_latest_run_dir` resolve.\n"
+        "`core/dispatch_retry.py:115` and `cli/loop_run.py::_latest_run_dir` resolve.\n"
     )
 
     assert _unresolved(fixture, tree, frozenset({"MARSHL-CAP-3"})) == []

@@ -462,8 +462,8 @@
     "tests/unit/test_promote_sprint_status_regressions_live_tree.py::test_split_stale_keys_keeps_only_a_key_ahead_of_its_story": 0.0,
     "tests/unit/test_promote_sprint_status_regressions_live_tree.py::test_stale_slug_keys_pairs_each_copy_with_the_twin_key_for_its_number": 0.0,
     "tests/unit/test_repo_root_live_tree.py::test_the_editable_layout_returns_the_same_root_as_the_bare_index": 0.0,
-    "tests/unit/test_spin_live_tree.py::test_spin_states_the_wire_layer_disposition_on_every_run": 0.08,
-    "tests/unit/test_spin_live_tree.py::test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map": 0.01,
+    "tests/unit/test_loop_run_live_tree.py::test_loop_states_the_wire_layer_disposition_on_every_run": 0.08,
+    "tests/unit/test_loop_run_live_tree.py::test_the_real_pyforge_marshal_policy_declares_a_working_model_tier_map": 0.01,
     "tests/unit/test_status_live_tree.py::TestRunDetail::test_run_status_with_default_ports_and_run_flag_does_not_crash": 0.01,
     "tests/unit/test_tier_routing.py::test_a_bmadloop_launch_falls_through_to_the_next_launchable_candidate": 0.0,
     "tests/unit/test_tier_routing.py::test_a_bmadloop_launch_keeps_a_harness_with_an_adapter": 0.0,
@@ -484,7 +484,7 @@
     "tests/unit/test_tier_routing.py::test_review_stage_never_drops_below_first_candidate_model": 0.0,
     "tests/unit/test_tier_routing.py::test_sort_candidates_prefers_subscription_pool_first": 0.0,
     "tests/unit/test_tier_routing.py::test_transient_session_log_skips_first_preference_harness": 0.0,
-    "tests/unit/test_tier_routing.py::test_unmapped_difficulty_applies_no_override_for_spin_path": 0.0,
+    "tests/unit/test_tier_routing.py::test_unmapped_difficulty_applies_no_override_for_loop_path": 0.0,
     "tests/unit/test_upstream_cli_live_tree.py::test_the_real_register_content_includes_the_parallel_fan_out_entry": 0.0,
     "tests/unit/test_upstream_cli_live_tree.py::test_the_real_register_content_round_trips": 0.0
 }

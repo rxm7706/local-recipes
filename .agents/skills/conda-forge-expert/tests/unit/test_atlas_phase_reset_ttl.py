@@ -36,7 +36,7 @@ def phase_mod():
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """Seed a tiny atlas with three rows: one for each Phase H scope case."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     import time

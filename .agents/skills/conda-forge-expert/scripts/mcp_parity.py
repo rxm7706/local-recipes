@@ -37,7 +37,7 @@ CLI_ONLY_VERBS: dict[str, str] = {
         "not an MCP read/trigger."
     ),
     "atlas-phase": (
-        "Single cf_atlas phase runner — long-running operator rebuild, not an "
+        "Single conda_forge_atlas phase runner — long-running operator rebuild, not an "
         "MCP tool surface."
     ),
     "autotick-npm": (
@@ -49,8 +49,8 @@ CLI_ONLY_VERBS: dict[str, str] = {
     "build-bmad-suite": (
         "BMAD suite member build lane — factory operator surface, not MCP."
     ),
-    "build-cf-atlas": (
-        "cf_atlas full rebuild — attended operator job, not an MCP read/trigger."
+    "build-conda-forge-atlas": (
+        "conda_forge_atlas full rebuild — attended operator job, not an MCP read/trigger."
     ),
     "build-linux": (
         "Docker linux matrix build via build-locally.py — CI operator surface."
@@ -76,8 +76,8 @@ CLI_ONLY_VERBS: dict[str, str] = {
     "cwe-seed-gap": (
         "CWE seed suggester — read-only gap report, no MCP inventory helper."
     ),
-    "detail-cf-atlas-vdb": (
-        "Verbose detail_cf_atlas --vdb-all preset — vuln-db operator CLI, "
+    "detail-conda-forge-atlas-vdb": (
+        "Verbose detail_conda_forge_atlas --vdb-all preset — vuln-db operator CLI, "
         "not the MCP package_health card."
     ),
     "fetch-cisa-kev": (
@@ -128,7 +128,7 @@ CLI_ONLY_VERBS: dict[str, str] = {
     "mapping-gap": (
         "conda↔PyPI mapping gap recoverer — offline operator surface."
     ),
-    "query-cf-atlas": (
+    "query-conda-forge-atlas": (
         "conda_forge_atlas.py query CLI — structured lookup, not ad-hoc SQL MCP."
     ),
     "recipe-build-cross": (
@@ -144,7 +144,7 @@ CLI_ONLY_VERBS: dict[str, str] = {
     "spdx-schema-gap": (
         "SPDX schema gap suggester — read-only maintenance surface."
     ),
-    "stats-cf-atlas": (
+    "stats-conda-forge-atlas": (
         "Atlas summary statistics CLI — operator read, not MCP tool."
     ),
     "test-recipes": (

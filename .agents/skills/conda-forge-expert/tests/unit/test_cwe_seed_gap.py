@@ -34,7 +34,7 @@ def mod():
 @pytest.fixture()
 def fixture_db(tmp_path, mod):
     import conda_forge_atlas as atlas_mod
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # cwe_categories rows: some already-categorized, some 'Other'
     rows = [
@@ -47,7 +47,7 @@ def fixture_db(tmp_path, mod):
     ]
     for cwe_id, name, cat in rows:
         conn.execute(
-            "INSERT INTO cwe_categories (cwe_id, cwe_name, cf_atlas_category, "
+            "INSERT INTO cwe_categories (cwe_id, cwe_name, conda_forge_atlas_category, "
             "cwe_abstraction, source_fetched_at) VALUES (?, ?, ?, 'Base', 0)",
             (cwe_id, name, cat))
     # a package carrying an 'Other' CWE bucket (impact signal)
@@ -121,7 +121,7 @@ def test_other_impact_survives_non_dict_json(mod, fixture_db):
 
 
 def test_cli_json_limit_and_seed_untouched(mod, fixture_db, tmp_path, capsys):
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     from cwe_catalog_fetcher import _SEED_PATH
     before = _SEED_PATH.read_bytes()
     rc = mod.main(["--db", str(db_path), "--limit", "1", "--json"])

@@ -44,7 +44,7 @@ One story down the line: the spec, the dispatch into a fresh worktree, an option
 
 ## Scene 11 — Three ways work flows
 
-One story through the measured front door, factory dispatch; an epic through a loop home, factory spin; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
+One story through the measured front door, factory dispatch; an epic through a loop home, factory loop; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
 
 ## Scene 12 — Graduated autonomy
 
@@ -124,4 +124,4 @@ Write the Dream. The factory does the rest. Every artifact traces to an aspirati
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

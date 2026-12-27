@@ -11,4 +11,6 @@ metadata:
 
 **How to apply:** in the change that mints a capability, run `steward cutover plan --check` after `--append` and read its exit code. Each finding names the rule that settles the mode (for a ready capability carried only by `blocked` Stories, `modes.md` rule 7: `B-only`, with a note naming the carrying Story). A mode is the operator's decision: put the rule's answer to the operator, then set the rows and re-run `--check` until it exits 0, before pushing.
 
+A Story that reads `built` does not count: `rebuild-never-built` passes on `done` alone (`cutover_ledger_check.py`, `_DONE`). Plan the independent review and the done mark in the pull request that mints the capability (2026-12-26, doctor Story 91.1).
+
 Enforcement: detector — src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py

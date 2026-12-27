@@ -112,7 +112,7 @@ Upstream `path:line` values are relative to the pixi repository.
 | `crates/pixi_cli/src/{exec,build,publish/mod,cli_interface}.rs`, `pixi_task_resolve/src/{search,graph}.rs`, `pixi_api/.../list`, `.../run`, `pixi_utils/src/reqwest.rs`, `pixi_uv_context`, `pixi_build_discovery` | the behaviour cited below | part |
 | `rl:locations.rs` | config locations | whole |
 | `rl:config.rs`, `rl:config/{repodata_config,concurrency,proxy,build,run_post_link_scripts}.rs` | shared keys and merge rules | part |
-| `skill/scripts/_http.py`, `scan_project.py`, `validate_recipe.py`, `env_inspect.py`, `detail_cf_atlas.py`, `bootstrap_data.py` | pixi-related parts | part |
+| `skill/scripts/_http.py`, `scan_project.py`, `validate_recipe.py`, `env_inspect.py`, `detail_conda_forge_atlas.py`, `bootstrap_data.py` | pixi-related parts | part |
 | `skill/SKILL.md` | the pixi passages found by grep, G65, G117 to G122 | part |
 | `R/docs/reference/pixi-config-jfrog.example.toml`, `R/.pixi/config.toml` | | whole |
 | `R/docs/explanation/enterprise-deployment.md`, `R/pixi.toml`, `R/pixi.lock` | sections 2 to 6; features and tables of interest; lock layout | part |
@@ -595,8 +595,8 @@ A row names no line of the skill, because those lines move; the skill's `CHANGEL
 | G-cli-30 | S4 | A comment in `native-build.sh` gives the wrong reason for passing the recipe's variant file last. | HOLDS | run | fixed 2026-12-23 |
 | G-cli-31 | S4 | Variant tests use process substitution where `--variant` does it; both work. | HOLDS | run | fixed 2026-12-23 |
 | G-pixi-1 | S1 | The documented PyPI remedy (`pypi-config.index-url` or `UV_INDEX_URL`) does not reach `pixi install`. | HOLDS | run | fixed 2026-12-23 |
-| G-pixi-2 | S1 | A bare channel name in `default-channels` makes `detail_cf_atlas` raise. | HOLDS | run | fixed 2026-12-23 |
-| G-pixi-3 | S1 | Documented commands use `-e local-recipes`, which has neither `submit-pr` nor `detail-cf-atlas`. | HOLDS | read | fixed 2026-12-23 |
+| G-pixi-2 | S1 | A bare channel name in `default-channels` makes `detail_conda_forge_atlas` raise. | HOLDS | run | fixed 2026-12-23 |
+| G-pixi-3 | S1 | Documented commands use `-e local-recipes`, which has neither `submit-pr` nor `detail-conda-forge-atlas`. | HOLDS | read | fixed 2026-12-23 |
 | G-pixi-4 | S1 | Script hints with a bare `pixi run <task>` are ambiguous from a plain shell. | HOLDS | run | fixed 2026-12-23 |
 | G-pixi-5 | S2 | The skill's reader of pixi configuration reads three files; pixi reads more and honours overrides. | HOLDS | run and read | fixed 2026-12-23 |
 | G-pixi-6 | S2 | On Windows the skill read `\etc\pixi\config.toml`, a path a standard user may be able to create. | FIXED | read | fixed 2026-12-23 |

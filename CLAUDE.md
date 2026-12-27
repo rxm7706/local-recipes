@@ -11,7 +11,7 @@ import below — keep this line bare (SCRIBE-CAP-27).
 ## Interactive session path
 
 `marshal factory dispatch` is the **measured** path (policy-rendered, journaled, benchmarked);
-`marshal factory spin` is parked (`MRS-SPIN-019`). An interactive Claude Code session on the shared
+`marshal factory loop` is parked (`MRS-LOOP-019`). An interactive Claude Code session on the shared
 checkout is the **documented convenience path** — the same instruments, wired by hand, from repo root:
 
 ```bash

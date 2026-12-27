@@ -18,8 +18,7 @@ AD-11). NOTHING here imports an HTTP/DB client — the token bucket is pure time
 concrete HTTP implementation is dataset-owned (``request_datasets.py`` composes
 ``kedro_datasets.api.APIDataset``).
 
-Legacy provenance (cf-atlas-legacy ``references/engineering-contracts.md`` § "Phase K
-scheduler", all citations @ b18cbb5):
+Provenance (conda_forge_atlas.py, the Phase K scheduler; all citations @ b18cbb5):
 - ``class _RateLimitedScheduler`` CFA:1345; single-worker default CFA:1344/1352-1353;
   ctor ``(rps, bucket_capacity=10)`` CFA:1358; refill ``bucket + elapsed*rps`` CFA:1393;
   wait CFA:1397; default 3.0 RPS ("~3x safety margin") CFA:1333.

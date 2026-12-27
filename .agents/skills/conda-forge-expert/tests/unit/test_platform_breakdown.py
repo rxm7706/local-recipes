@@ -45,7 +45,7 @@ def atlas_mod():
 @pytest.fixture
 def seeded_db(tmp_path, atlas_mod, monkeypatch):
     """Build a v28 atlas DB with platform breakdown data for two packages."""
-    db_path = tmp_path / "cf_atlas.db"
+    db_path = tmp_path / "conda_forge_atlas.db"
     conn = atlas_mod.open_db(db_path)
     atlas_mod.init_schema(conn)
     # Three feedstocks owned by 'alice'; one by 'bob'.

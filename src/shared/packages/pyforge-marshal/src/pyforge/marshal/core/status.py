@@ -430,24 +430,24 @@ LOOP_HOMES_PARKED: bool = True
 HOME_STATE_PARKED = "parked"
 
 #: The registered code that names the parked state.
-PARKED_CODE = "MRS-SPIN-019"
+PARKED_CODE = "MRS-LOOP-019"
 
 #: The reason and the two conditions that end it.
 PARKED_REASON = (
     "the loop homes are parked: the released bmad-loop reads a sprint-status story feed the ticket tree no longer "
     "writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They "
     "un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and "
-    "which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory spin` in one home."
+    "which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory loop` in one home."
 )
 
 
 def parked_finding(path: str | None = None) -> Finding:
-    """The one ``MRS-SPIN-019`` (WARN) finding that names the parked state (Story 139.7)."""
+    """The one ``MRS-LOOP-019`` (WARN) finding that names the parked state (Story 139.7)."""
     return Finding(code=PARKED_CODE, severity=Severity.WARN, message=PARKED_REASON, path=path)
 
 
 def parked_refusal_line(command: str) -> str:
-    """The one standard-error line a parked verb refuses with: ``marshal <command>: MRS-SPIN-019 <reason>``."""
+    """The one standard-error line a parked verb refuses with: ``marshal <command>: MRS-LOOP-019 <reason>``."""
     finding = parked_finding()
     return f"marshal {command}: {finding.code} {finding.message}"
 
@@ -589,7 +589,7 @@ class FleetHomeFacts:
     before this pure module ever sees them (AD-4).
 
     ``has_run`` is ``False`` when no Marshal run directory exists yet for
-    this project at all (``cli/spin.py``'s own ``_latest_run_dir`` found
+    this project at all (``cli/loop_run.py``'s own ``_latest_run_dir`` found
     nothing) -- the spec's own "a home with no run yet" row: every other
     field is then a placeholder, and neither ``derive_home_state`` nor
     ``journal_unreadable`` is ever engaged.
@@ -707,7 +707,7 @@ class FleetHomeFacts:
     # this field had "no could-not-be-consulted case of its own", which the
     # caller contradicts): `cli/status.py::_gather_failed_patches` degrades
     # an unreadable `.bmad-loop` tree to `()` deliberately, following
-    # `cli/spin.py::_latest_run_dir`'s own precedent, and `Path.glob` itself
+    # `cli/loop_run.py::_latest_run_dir`'s own precedent, and `Path.glob` itself
     # silently yields a PARTIAL result when an intermediate directory is
     # unreadable (verified against CPython 3.14). Both are recorded, known
     # limits of this signal, deferred rather than reported; do not read `()`
@@ -1512,7 +1512,7 @@ _RUN_NOT_FOUND_CODE = "MRS-STATUS-004"
 def _render_story_key_best_effort(raw: str) -> str:
     """Marshal's own canonical dot-form rendering of a harness-native story
     key, falling back to ``raw`` unchanged when it does not parse --
-    DUPLICATED from ``cli/spin.py``'s own identically-named helper (and
+    DUPLICATED from ``cli/loop_run.py``'s own identically-named helper (and
     ``supervisor/__main__.py``'s own ``_feed_key_form``), never imported:
     this module sits in ``core/``, which AD-3/AD-4 forbid from ever
     importing ``cli/``. Used ONLY to look ``TaskPhaseSnapshot.story_key``

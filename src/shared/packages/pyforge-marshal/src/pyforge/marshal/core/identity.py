@@ -365,7 +365,7 @@ def resolve_feed(raw_keys: Sequence[str]) -> FeedResolution:
                 # Quoted in the MESSAGE (but not in `display`, which is
                 # structured data the caller renders itself). Review finding
                 # (Edge Case Hunter, reproduced live via `marshal factory
-                # spin`, this function's only caller in the tree): a feed key
+                # loop`, this function's only caller in the tree): a feed key
                 # carrying `\nrun_id: ...\npid: 1` forged whole lines of that
                 # command's text report -- printing a run id and a pid for a
                 # launch that was REFUSED. `cli/gate.py`'s `_render_text`

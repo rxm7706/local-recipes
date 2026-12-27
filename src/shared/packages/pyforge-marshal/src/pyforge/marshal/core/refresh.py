@@ -9,7 +9,7 @@ Each home reports four checked steps -- ``fast_forward``, ``push``,
 
 ``sync_status`` (added alongside the harness_preference/tmux fixes,
 2026-09-10) syncs the station's Tier-3 ``sprint-status.yaml`` (the file
-``marshal factory spin``/``bmad-loop`` read for actionable stories) from
+``marshal factory loop``/``bmad-loop`` read for actionable stories) from
 its tracked ``sprint-status-ledger.yaml`` through
 ``scripts/promote_sprint_status.py --feed-only`` (Story 107.1; until then it
 re-derived the feed from ``epics.md`` with ``sprint_plan.py generate``,
@@ -22,7 +22,7 @@ tracks whatever ``bmad-sprint-planning`` last wrote by hand and silently
 drifts from the tracked ``sprint-status-ledger.yaml`` that
 ``marshal factory dispatch``/``bmad-build-auto`` read instead: live incident
 2026-09-10, pyforge-mason's copy sat stale from 2026-09-06 (missing two
-whole epics) while spin reported "0 done" every run with no error at all.
+whole epics) while loop reported "0 done" every run with no error at all.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ class HomeRefreshResult:
 
 #: Story 139.7: the detail of a render step skipped because the loop homes are
 #: parked starts with this (``core.status.parked_refusal_line("refresh")``).
-RENDER_PARKED_PREFIX = "marshal refresh: MRS-SPIN-019 "
+RENDER_PARKED_PREFIX = "marshal refresh: MRS-LOOP-019 "
 
 
 def is_incomplete_refresh(steps: tuple[RefreshStep, ...]) -> bool:

@@ -5,7 +5,7 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-guild/capabilities-pyforge-guild/capabilities-pyforge-guild.md
   - docs/governance/guild-roster.json
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Why one chain is a lock, and a fold is mop

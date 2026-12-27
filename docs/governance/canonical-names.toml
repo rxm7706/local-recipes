@@ -1,0 +1,165 @@
+# The names the estate spells one way. `scripts/canonical_names_check.py` fails on a ruled-out term in a tracked file.
+# A term joins this file only with the operator's ruling, quoted in [rulings]. BMAD v6 skill names and planning paths
+# are not judged yet: they need line-by-line review before the living files hold none.
+
+[rulings]
+product = "Pipeline Workbench (Recommended)"
+units = "Full package names (Recommended)"
+prefix = "PPLWKB (Recommended)"
+atlas_store = "conda_forge_atlas (Recommended)"
+marshal_verbs = "keep both verbs, restore marshal factory spin as parked"
+marshal_loop_verb = "factory loop (Recommended)"
+records = "Fresh branch: every record untouched, archive/ kept, only your ruled changes added"
+
+[check]
+# A dated record keeps the names of its day: nothing in these paths is judged.
+records = [
+    "*.memlog.md",
+    "*deferred-work-ledger.md",
+    "*/retros/*",
+    "*/research/*",
+    "*-research-*",
+    "*-resear-20*",
+    "*/reviews/*",
+    "*retrospective.md",
+    "*retrospective-20*.md",
+    "*readiness-report*",
+    "*readiness-assessment*",
+    "*sprint-change-proposal*",
+    "*-plan.md",
+    "*-result.md",
+    "*/archive-v6/*",
+    "*/migration-v6-v7/*",
+    "docs/dreams/*",
+    "*CHANGELOG.md",
+    ".agents/memory/*",
+    "*closeout-20*",
+    "*/design-thinking-*",
+    "*-draft.txt",
+]
+
+[[check.skip]]
+path = "archive"
+reason = "kept whole by the operator's ruling, as a record"
+
+[[check.skip]]
+path = "recipes"
+reason = "a recipe names the outside project it packages"
+
+[[check.skip]]
+path = ".gitignore"
+reason = "ignores the source tree of the outside project of the same name"
+
+[[check.skip]]
+lock = "skills-lock.json"
+reason = "installer-pinned BMAD skills, written by upstream"
+
+[[check.skip]]
+path = "docs/governance/canonical-names.toml"
+reason = "this file names each ruled-out term"
+
+[[check.skip]]
+path = "scripts/canonical_names_check.py"
+reason = "the check's own text names its rules"
+
+[[check.skip]]
+path = "tests/scripts/test_canonical_names_check.py"
+reason = "plants each term to prove the check"
+
+[[check.skip]]
+path = "scripts/.spec-surface-baseline.json"
+reason = "a machine-written list of paths, rewritten by the scoped stamps"
+
+[[check.skip]]
+inactive_versions = ".agents/skills"
+reason = "a compiled skill version the active link does not name is a snapshot of its day"
+
+[[check.skip]]
+path = "docs/governance/flag-rule-baseline.json"
+reason = "maps each plan to the BMAD 6 spec path it was converted from; those paths are identities"
+
+[[check.skip]]
+glob = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/source-tree-analysis.md"
+reason = "a dated scan of the tree; it lists the folders of its day"
+
+[[check.skip]]
+glob = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-overview.md"
+reason = "a dated scan of the tree; it lists the folders of its day"
+
+[[check.skip]]
+glob = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/project-parts.json"
+reason = "a dated scan of the tree; it lists the folders of its day"
+
+[[check.skip]]
+glob = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/development-guide.md"
+reason = "a dated scan of the tree; it lists the folders of its day"
+
+[[check.skip]]
+glob = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-bmad-infra/*"
+reason = "describes the BMAD 6 install of its date"
+
+[[check.skip]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-guild/canonical-alignment"
+reason = "the sweep's mission file: it names ruled-out terms to judge them"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/tickets.toml"
+text = 'v6_key = "20-2-remove-cf_atlas-db-seeds-from-production-datasets"'
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/architecture-pyforge-atlas-2026-07-17/architecture-pyforge-atlas-2026-07-17.md"
+text = "prototypes/cf-atlas-kedro-viz"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md"
+text = "prototypes/cf-atlas-kedro-viz"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md"
+text = "domain-cf-atlas-domain-triad"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/prd-pyforge-atlas-2026-07-17/prd-pyforge-atlas-2026-07-17.md"
+text = "market-cf-atlas-intelligence-surface"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/PRD.md"
+text = "cf-atlas-cve-audit-20260523-170057.md"
+
+[[check.quote]]
+path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prfaq-cfe-atlas-kedro-migration/prfaq-cfe-atlas-kedro-migration.md"
+text = "domain-cf-atlas-domain-triad-research-2026-07"
+
+[[check.quote]]
+path = "docs/foundry/capability-id-map.yaml"
+text = 'form: "DJKDRO-CAP-'
+
+[[term]]
+id = "product-working-name"
+state_only = true
+pattern = '(?i)django[-_ ]kedro'
+use = "pyforge-pipeline-workbench (in prose: PyForge Pipeline Workbench)"
+
+[[term]]
+id = "product-id-prefix"
+state_only = true
+pattern = 'DJKDRO'
+use = "PPLWKB"
+
+[[term]]
+id = "product-unit-slug"
+state_only = true
+pattern = '(?<!pyforge-)(?<![A-Za-z0-9_])knowledge-packs(?![A-Za-z0-9_])'
+use = "pyforge-knowledge-packs"
+
+[[term]]
+id = "atlas-store-name"
+state_only = true
+pattern = 'cf-atlas-legacy|cf_atlas(?![A-Za-z0-9])|cf-atlas(?![A-Za-z0-9])'
+use = "conda_forge_atlas"
+
+[[term]]
+id = "marshal-verb"
+state_only = true
+pattern = 'factory spin(?![a-z])|marshal spin(?![a-z])|MRS-SPIN-[0-9]+|`spin(?=[` ])|dispatch/spin(?![a-z])'
+use = "marshal factory loop (parked, MRS-LOOP-019); marshal factory dispatch runs a Story"

@@ -366,7 +366,7 @@ def add_config_subparser(subparsers: argparse._SubParsersAction) -> None:
         help=(
             "Render the composed policy into LOOP_HOME/.bmad-loop/policy.toml "
             "(the file bmad-loop hard-codes). Overwrites it whole. Refused "
-            "(MRS-SPIN-019) while the loop homes are parked."
+            "(MRS-LOOP-019) while the loop homes are parked."
         ),
     )
     parser.add_argument(

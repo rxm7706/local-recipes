@@ -124,7 +124,7 @@ Ver = tuple[int, int, int]
 TRACKED: list[tuple[str, str]] = [
     ("index.md", "living"),
     ("architecture-pyforge-marshal/architecture-pyforge-marshal.md", "living"),
-    ("architecture-cf-atlas/architecture-cf-atlas.md", "living"),
+    ("architecture-conda-forge-atlas/architecture-conda-forge-atlas.md", "living"),
     ("architecture-conda-forge-expert/architecture-conda-forge-expert.md", "living"),
     ("architecture-mcp-server/architecture-mcp-server.md", "living"),
     ("architecture-bmad-infra/architecture-bmad-infra.md", "living"),
@@ -270,6 +270,8 @@ TICKET_TREE_SHAPES: tuple[tuple[str, str], ...] = (
     ),
     # The v6 records the conversion archived beside the ticket: read by no source, never pin-gated.
     _row(r"^archive-v6/.+$", "archive:v6", _CONVERT),
+    # An epic's memlog: the decisions behind a change of that epic's requirement lines.
+    _row(r"^tickets/epic-[a-z0-9-]+/\.memlog\.md$", "tracked:spec", ".agents/skills/bmad-agent-po/workflow.md"),
     # The initiative's memlog, which every Spec of the initiative shares.
     _row(r"^\.memlog\.md$", "tracked:spec", _FOLD),
     # The tracked deferred-work ledger beside the ticket, and the file v7's build and review steps append to.

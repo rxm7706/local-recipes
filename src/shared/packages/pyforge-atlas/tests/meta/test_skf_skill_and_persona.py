@@ -159,7 +159,6 @@ def test_compiled_skill_exists_with_active_pointer_and_provenance():
     body = skill_md.read_text(encoding="utf-8")
     assert "pyforge atlas" in body
     assert "conda-forge-expert" in body
-    assert "cf-atlas-legacy" in body
 
 
 def test_skf_validators_pass_on_compiled_package():
@@ -265,10 +264,10 @@ def test_conda_forge_expert_not_replaced():
     )
 
 
-def test_does_not_replace_cf_atlas_legacy():
+def test_does_not_replace_conda_forge_expert_skill():
     root = _repo_root()
-    assert (root / ".agents" / "skills" / "cf-atlas-legacy").is_dir()
-    assert SKILL_NAME != "cf-atlas-legacy"
+    assert (root / ".agents" / "skills" / "conda-forge-expert").is_dir()
+    assert SKILL_NAME != "conda-forge-expert"
 
 
 def test_golden_transcript_is_grammar_and_mcp_only():

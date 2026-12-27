@@ -23,7 +23,7 @@ _FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
 
 class _SyntheticCaptureSource:
-    """Stands in for the credentialed cf_atlas.db capture at the event — no DB."""
+    """Stands in for the credentialed conda_forge_atlas.db capture at the event — no DB."""
 
     def node_names(self):
         return ["attribute_feedstocks"]

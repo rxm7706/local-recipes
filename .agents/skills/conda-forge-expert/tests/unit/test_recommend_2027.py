@@ -71,7 +71,7 @@ def _fake_eol_fetcher(slug):
 @pytest.fixture
 def db(tmp_path, atlas_mod):
     """The calibration atlas: every spec-named case as a fixture package."""
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     # (conda, pypi, version, upload_age_d, dl90, license, archived)
     pkgs = [

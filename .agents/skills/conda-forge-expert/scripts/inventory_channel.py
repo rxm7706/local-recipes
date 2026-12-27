@@ -9,7 +9,7 @@ Auto-detects format from URL or file content:
   - crates.io sparse index (local file/dir; bulk fetch deferred to v2)
 
 For each detected format, fetches/parses the inventory, cross-references
-against cf_atlas.db, optionally scans for CVEs via vdb, and renders a
+against conda_forge_atlas.db, optionally scans for CVEs via vdb, and renders a
 sectioned report. Default --with-vulns is ON for conda channels (~60s for
 20k pkgs), OFF for PyPI/npm/cargo (much larger universes).
 
@@ -75,7 +75,7 @@ from _paths import data_dir_or_cwd  # noqa: E402
 
 
 DATA_DIR = data_dir_or_cwd()
-ATLAS_DB = DATA_DIR / "cf_atlas.db"
+ATLAS_DB = DATA_DIR / "conda_forge_atlas.db"
 CACHE_DIR = DATA_DIR / "inventory_cache"
 RULE = "─" * 74
 DOUBLE_RULE = "═" * 74
@@ -415,9 +415,9 @@ def scan_vulns(
         return ({}, "vdb library not installed (run from `vuln-db` env)")
     sys.path.insert(0, str(Path(__file__).parent))
     try:
-        from detail_cf_atlas import _extract_vuln_fields  # type: ignore[import-not-found]
+        from detail_conda_forge_atlas import _extract_vuln_fields  # type: ignore[import-not-found]
     except ImportError:
-        return ({}, "detail_cf_atlas._extract_vuln_fields missing")
+        return ({}, "detail_conda_forge_atlas._extract_vuln_fields missing")
 
     atlas_xref = atlas_xref or {}
     out: dict[str, list[dict[str, Any]]] = {}
@@ -707,7 +707,7 @@ def main() -> int:
         source_status["atlas cross-reference_msg"] = f"— matched {len(atlas_xref):,} of {len(packages):,}"
     else:
         source_status["atlas cross-reference"] = "fail"
-        source_status["atlas cross-reference_msg"] = "— atlas DB missing; run `build-cf-atlas`"
+        source_status["atlas cross-reference_msg"] = "— atlas DB missing; run `build-conda-forge-atlas`"
 
     # 5. Vuln scan (default ON for conda, OFF for others)
     do_vulns = args.vulns if args.vulns is not None else (fmt == "conda")

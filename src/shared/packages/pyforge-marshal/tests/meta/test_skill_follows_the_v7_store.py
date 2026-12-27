@@ -13,7 +13,7 @@ MARSHL-CAP-157, -159, -229, -307, -309, -312 and -313. The compiled skill is the
 * the skill and its brief name the station contract where the conversion left it (``pyforge-marshal/contract.md`` in
   the initiative's ticket tree), name no ``planning-artifacts`` path, no sprint-status file, no ``epics.md`` and no
   ``chain-regenerate`` (Story 139.22 removed it) except on a dated line, and write no skill path under a harness folder;
-* the body and the CLI contracts reference describe ``factory spin``, ``attach`` and ``resume`` as parked, in the words
+* the body and the CLI contracts reference describe ``factory loop``, ``attach`` and ``resume`` as parked, in the words
   of ``core.status.PARKED_REASON`` itself: each cause and the condition that ends the park (MARSHL-CAP-309); each list
   that calls verbs parked names the verbs the parser marks ``[parked]``, all of them and no other (Story 142.3);
 * each top-level verb of the command line's own parser has a row in the body's verb table and a paragraph in the CLI
@@ -37,8 +37,8 @@ from pathlib import Path
 import pytest
 from pyforge.core.planning_store import initiative_dir
 
+from pyforge.marshal.cli.loop_run import PARKED_HELP_MARK
 from pyforge.marshal.cli.main import _build_parser
-from pyforge.marshal.cli.spin import PARKED_HELP_MARK
 from pyforge.marshal.core.status import PARKED_CODE, PARKED_REASON
 
 pytestmark = pytest.mark.live_tree
@@ -192,7 +192,7 @@ def named_commands(text: str, tree: Mapping[str, frozenset[str]], *, cell: bool 
     """The commands ``text`` names, as ``(verb, sub-verb)``, the sub-verb empty where none is named. A code span with no
     ``marshal`` before it names one where its first word is a verb that has sub-verbs and a second word follows. In a
     first ``cell`` of the verb table every code span names one, and a word that is no verb is a sub-verb of the verb
-    before it: ```factory spin`, `attach```. A line of a fenced block is read as a code span."""
+    before it: ```factory loop`, `attach```. A line of a fenced block is read as a code span."""
     found: set[tuple[str, str]] = set()
     group = ""
     for match in _COMMAND.finditer(_FENCE.sub(lambda block: re.sub("(?m)^", "`", block["lines"]), text)):
@@ -422,7 +422,7 @@ def test_a_stale_line_is_named() -> None:
 
 
 def test_a_skill_that_does_not_say_the_park_is_named() -> None:
-    v6 = "factory spin detach-launches a bmad-loop run; attach and resume follow it.\n"
+    v6 = "factory loop detach-launches a bmad-loop run; attach and resume follow it.\n"
     assert park_problems(v6) == [f"does not say: {fact!r}" for fact in park_facts()]
     # The code's own reason, wrapped as a page wraps it and without the retired feed's name, says every fact.
     said = f"The three refuse with {PARKED_CODE}: " + PARKED_REASON.replace(f"{_SPRINT} ", "")
@@ -430,47 +430,47 @@ def test_a_skill_that_does_not_say_the_park_is_named() -> None:
 
 
 def test_a_cause_the_code_adds_to_the_park_is_named(monkeypatch: pytest.MonkeyPatch) -> None:
-    said = "The three refuse with MRS-SPIN-019: the homes are parked: one cause."
+    said = "The three refuse with MRS-LOOP-019: the homes are parked: one cause."
     monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause.")
     assert park_problems(said) == []
     monkeypatch.setitem(park_facts.__globals__, "PARKED_REASON", "the homes are parked: one cause. A second cause.")
     assert park_problems(said) == ["does not say: 'A second cause.'"]
 
 
-_PARK_LIST = "`factory spin`, `attach`\nand `resume` refuse.\n"
+_PARK_LIST = "`factory loop`, `attach`\nand `resume` refuse.\n"
 
 
 @pytest.mark.parametrize(
     ("text", "problem"),
     [
-        (f"**Factory spin, attach and resume are parked.** {_PARK_LIST}", None),
-        ("| `factory spin`, `attach`, `resume` | Parked: each refuses |\n| `factory drain` | Runs |", None),
-        (f"{_PARK_LIST}```bash\nmarshal factory drain --mode M\nmarshal factory spin S   # parked\n```\n", None),
+        (f"**Factory loop, attach and resume are parked.** {_PARK_LIST}", None),
+        ("| `factory loop`, `attach`, `resume` | Parked: each refuses |\n| `factory drain` | Runs |", None),
+        (f"{_PARK_LIST}```bash\nmarshal factory drain --mode M\nmarshal factory loop S   # parked\n```\n", None),
         (
-            "**Factory spin, attach, resume and drain are parked.**",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
+            "**Factory loop, attach, resume and drain are parked.**",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
-            "`factory spin`, `attach` and `resume` and `drain` stay",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
+            "`factory loop`, `attach` and `resume` and `drain` stay",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
-            "| `factory spin`, `attach`, `resume`, `drain` | Parked: each refuses |",
-            "calls ['attach', 'drain', 'resume', 'spin'] parked",
+            "| `factory loop`, `attach`, `resume`, `drain` | Parked: each refuses |",
+            "calls ['attach', 'drain', 'loop', 'resume'] parked",
         ),
         (
-            "| `factory spin`, `attach` | Parked: each refuses |\n| `factory resume` | Resumes a run |",
-            "calls ['attach', 'spin'] parked",
+            "| `factory loop`, `attach` | Parked: each refuses |\n| `factory resume` | Resumes a run |",
+            "calls ['attach', 'loop'] parked",
         ),
         (f"{_PARK_LIST}| `factory drain` | Parked: it refuses |", "calls ['drain'] parked"),
-        (f"{_PARK_LIST}`factory checkpoint` and `spin` act on a run", "calls ['checkpoint', 'spin'] parked"),
+        (f"{_PARK_LIST}`factory checkpoint` and `loop` act on a run", "calls ['checkpoint', 'loop'] parked"),
         (f"{_PARK_LIST}```\nmarshal factory drain # parked\n```\n", "has the line 'marshal factory drain # parked'"),
         (f"{_PARK_LIST}```\nmarshal factory attach S\n```\n", "has the line 'marshal factory attach S'"),
         ("nothing here", "lists no parked verb"),
     ],
 )
 def test_a_list_of_parked_verbs_that_is_not_the_parsers_is_named(text: str, problem: str | None) -> None:
-    parked = frozenset({"spin", "attach", "resume"})
+    parked = frozenset({"loop", "attach", "resume"})
     assert parked == parked_verbs()
     assert park_list_problems(text, parked) == ([] if problem is None else [problem])
 

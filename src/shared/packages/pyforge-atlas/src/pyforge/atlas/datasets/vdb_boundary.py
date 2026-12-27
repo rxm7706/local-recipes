@@ -9,9 +9,9 @@ bodies (Gap G-3). This module carries the pure, IO-free coercion so the AC-3(b)
 contract is preserved + fixture-tested at the boundary layer (``tests/unit/datasets/``),
 never in a node.
 
-**AC-3(b) — the ``_coerce_cvss_score`` unwrap** (legacy: ``detail_cf_atlas.py:295``,
+**AC-3(b) — the ``_coerce_cvss_score`` unwrap** (legacy: ``detail_conda_forge_atlas.py:295``,
 OUTSIDE the read-only skill include set; Phase G reaches it via
-``from detail_cf_atlas import fetch_vdb_data``, CFA:3829). vdb 6.6.2's partial
+``from detail_conda_forge_atlas import fetch_vdb_data``, CFA:3829). vdb 6.6.2's partial
 ``model_dump`` leaves the CVSS ``baseScore`` as a pydantic ``ScoreType`` wrapper
 (``RootModel``-like: a ``.root`` / ``.value`` attribute, or a ``{"root": <n>}`` /
 ``{"value": <n>}`` mapping) rather than a bare float. Sorting / thresholding on a raw

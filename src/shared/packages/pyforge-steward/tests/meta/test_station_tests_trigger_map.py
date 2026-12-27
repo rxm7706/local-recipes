@@ -2179,7 +2179,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "marshal Story 139.17: read_state reads the checkout's seed state from the root, and the seeded regions "
             "of .gitignore and README.md are compared with their templates",
         ),
-        "src/shared/packages/pyforge-marshal/tests/unit/test_spin_live_tree.py": (
+        "src/shared/packages/pyforge-marshal/tests/unit/test_loop_run_live_tree.py": (
             (
                 "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/marshal-policy.toml",
                 "_bmad-output/policy-defaults.toml",

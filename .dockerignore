@@ -111,7 +111,7 @@ presentations/
 # spend ceilings; neither belongs to whoever pulls the image. `/.herald/` is
 # its exact analogue (AD-5's repo-local bridge/etag store, root-anchored in
 # .gitignore for the same reason). `.claude/data/` is the gitignored mutable
-# runtime cache (cf_atlas.db, vdb/, cve/, mapping caches) that Story 7.4
+# runtime cache (conda_forge_atlas.db, vdb/, cve/, mapping caches) that Story 7.4
 # mounts as a volume -- baking today's snapshot in would both leak whatever
 # is locally cached and freeze stale state; `.agents/skills/data/` is its
 # skill-scoped sibling (the real skill tree since steward Story 164.9).

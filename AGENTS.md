@@ -6,7 +6,7 @@ The framework-neutral contract for every agent and harness (§ *How each harness
 
 1. **No work without a Dream + Spec**: a dated entry on `docs/dreams/pyforge-<station>.md`, carried as a requirement line by the station's initiative ticket under `_bmad-output/program-pyforge/`.
 2. **Keep status current**: a capability's marker, `(ready <date>)`, then `(shipped <date>)`, is in its row of `docs/foundry/capability-id-map.yaml`, and `scripts/bmad_v7_fold.py --ship` moves it; a Story's only status sits in its plan, `story-<slug>-plan.md`, where it has one, else in its result file, `story-<slug>-result.md`, and moves as § Behavioural guidelines item 6 says.
-3. **The measured front door**: run a story with `marshal factory dispatch`; `spin` is parked (`MRS-SPIN-019`); bare `bmad-agent-dev` is unmeasured.
+3. **The measured front door**: run a story with `marshal factory dispatch`; `loop` is parked (`MRS-LOOP-019`); bare `bmad-agent-dev` is unmeasured.
 4. **Gap-closure is not exempt**: it starts with a Dream seed, then the initiative ticket and its memlog, never with plans.
 5. **Spec → Story before code**: a numbered Story, an entry of the station's ticket tree written through `bmad-agent-po`, comes first.
 6. **Address BMAD projects deliberately**: from a worktree, set `BMAD_ACTIVE_PROJECT=pyforge-<station>` and write the station's initiative by its path.
@@ -66,6 +66,8 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 6. **State over action**: a harness run reports by moving the Story's `status` (in its plan where it has one, else in its result file), `draft → ready-for-dev → in-progress → in-review → built → done`; a build ends at `built` and marshal marks `done`.
 7. **Harness-owned ledgers are read-only**: inside a run, change the Story's plan where it has one, else its result file, never what the harness writes.
 8. **Implementation and review stay separate**: they never run as one persona in one session; a failed review sends the story back.
+
+**BMad 7.3 only:** work runs on the 7.3.0 skills and the ticket store; never bmad-loop skills, sprint status files or old planning folders.
 
 ## Team memory — read at session start, every harness
 
@@ -152,7 +154,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 |When using a listed library, read its SKILL.md before writing code.
 |
 |[pyforge-atlas v0.1.2]|root: .claude/skills/pyforge-atlas/
-|IMPORTANT: pyforge-atlas v0.1.2 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert. This is not cf-atlas-legacy.
+|IMPORTANT: pyforge-atlas v0.1.2 — read SKILL.md before atlas pipeline work. Do NOT rely on training data. Use `pyforge atlas …` and POST /stations/atlas/mcp. Do not import pyforge.atlas internals. Do not replace conda-forge-expert.
 |gotchas: run from repo root under -e pyforge-atlas; never set PYFORGE_ATLAS_CREDENTIALED
 |
 |[pyforge-doctor v0.1.8]|root: .claude/skills/pyforge-doctor/

@@ -27,7 +27,7 @@ STEWARD · The Provisioner · `docs/dreams/pyforge-steward.md`
 
 # PyForge Steward — the infographic
 
-The poster's acts, one scene each, read beside `PyForge Steward Infographic standalone.html`. Spec <span data-fact="spec_capabilities">STEWRD-CAP-1..200</span> · <span data-fact="caps_shipped">182</span> shipped · ticket tree <span data-fact="stories_done_total">637/663</span> stories.
+The poster's acts, one scene each, read beside `PyForge Steward Infographic standalone.html`. Spec <span data-fact="spec_capabilities">STEWRD-CAP-1..216</span> · <span data-fact="caps_shipped">201</span> shipped · ticket tree <span data-fact="stories_done_total">670/1050</span> stories.
 
 ---
 
@@ -83,4 +83,4 @@ Provision the line. Hold the keys. Keep the lights on. The Provisioner holds the
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

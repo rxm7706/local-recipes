@@ -1,6 +1,6 @@
 ---
 name: pyforge-marshal
-description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory spin (parked: it refuses while the loop homes are parked), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill."
+description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory loop (parked: it refuses while the loop homes are parked), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill."
 ---
 
 # pyforge-marshal
@@ -13,7 +13,7 @@ agentskills.io content skill for the **marshal** station. Source: local path
 Story 142.5 changed the land gate after it, and its citation in the reference follows that change).
 Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; 167 exports, all T1).
 First compiled from `865b95dc951` (Story 29.1); recompiled in place at 0.1.0 on
-2026-11-01 (steward Story 29.4) from the widened scope (`cli/spin.py`,
+2026-11-01 (steward Story 29.4) from the widened scope (`cli/loop_run.py`,
 `cli/dispatch.py`, `cli/context.py`, `cli/challenge.py`), and again on 2026-11-12
 (steward Story 29.5, the fixes the EGM audit of 2026-11-05 accepted: MAR-R-F1,
 MAR-R-F2, MAR-R-F20, MAR-R-F47, MAR-R-F49) from the scope widened with
@@ -54,7 +54,7 @@ modified, 41 moved and none removed from the provenance map (`append_memlog` and
 `epic_drift_paths`, which marshal Story 139.12 took out of the source and which 0.1.4's
 `metadata.json` `exports[]` still listed with no provenance entry, are dropped from it). The skill now describes marshal as the BMAD v7 move left
 it: the station's stories come from its initiative in the ticket tree, the loop homes are
-parked (`factory spin`, `attach` and `resume` refuse with `MRS-SPIN-019`), and the contract
+parked (`factory loop`, `attach` and `resume` refuse with `MRS-LOOP-019`), and the contract
 and the glossary sit in the initiative's ticket tree.
 Corrected in place at 0.1.5 on 2026-12-22 (marshal Story 141.1, MARSHL-CAP-313): a dispatch launches
 `bmad-agent-dev` in auto mode, the skill BMAD v7.3.0 builds with; no export or cited line moved.
@@ -128,7 +128,7 @@ paragraph there before you run a verb you have not run. `marshal <verb> --help` 
 | `factory dispatch <slug> <story>` or `--stories K1,K2` | Launches one detached `bmad-agent-dev` session in auto mode on one ticket of the station's initiative, in a fresh worktree from `origin/main` [AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953] | The run lands what it built: it pushes the branch, opens a pull request and merges it, unless `--hold-landing` keeps a draft; the reference says what else it writes. Refuses before any worktree: `MRS-DISP-005` for a reference `tickets.py find` cannot resolve, `MRS-DISP-070` for a ticket the feed does not list as startable, `MRS-DISP-032` for both or neither of `story` and `--stories`; the session's result is in the ticket's plan where it has one, else in its `story-<slug>-result.md`, and a landing marks that file `done` through the ticket tree, writes no feed, and can push the station's `deferred-work-ledger.md` to `origin/main` in a commit of its own [SRC:src/pyforge/marshal/cli/dispatch.py:L3616-L3652] |
 | `factory drain --mode drain_to_zero\|leave_one\|skip_on_blocked` | One story per station from each initiative's ordered backlog, detached, chained once the predecessor's landing marks it `done` [AST:src/pyforge/marshal/cli/dispatch.py:L4586] [AST:src/pyforge/marshal/cli/dispatch.py:L6755] | `--mode` is required and never defaulted; `--plan` launches nothing (exit `4` when a station's next story would not dispatch cleanly, `1` when a plan cannot be computed); a station with no ticket breakdown is reported and no v6 ledger is read [AST:src/pyforge/marshal/cli/dispatch.py:L5562] |
 | `factory dispatch-attach`, `dispatch-resume`, `checkpoint` | Follow a live dispatch session log, re-spawn its supervision without blocking, and commit a local-only WIP checkpoint of the latest run's worktree | A supervisor that `dispatch-attach` or `dispatch-resume` starts again lands the story and merges its pull request; `checkpoint` takes the loop home where it finds no dispatch run with a recorded session |
-| `factory spin`, `attach`, `resume` | Parked: listed with help that starts `[parked]`, each refuses before any launch with one line on standard error, `MRS-SPIN-019 <reason>`, and exit `2` | Why: the loop homes are parked: the released bmad-loop reads a story feed the ticket tree no longer writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory spin` in one home. [SRC:src/pyforge/marshal/core/status.py:L426-L455] [AST:src/pyforge/marshal/cli/spin.py:L1148]; never describe spin as a launch that works today |
+| `factory loop`, `attach`, `resume` | Parked: listed with help that starts `[parked]`, each refuses before any launch with one line on standard error, `MRS-LOOP-019 <reason>`, and exit `2` | Why: the loop homes are parked: the released bmad-loop reads a story feed the ticket tree no longer writes, and its ticket mode is unreleased; it also drives a build skill the estate no longer carries. They un-park after (1) a released bmad-loop whose ticket mode marshal has verified against its harness range and which drives `bmad-agent-dev`, and then (2) one Story that proves `marshal factory loop` in one home. [SRC:src/pyforge/marshal/core/status.py:L426-L455] [AST:src/pyforge/marshal/cli/loop_run.py:L1148]; never describe spin as a launch that works today |
 | `factory challenge [--stage mint\|decompose\|readiness\|drift\|rules]` | A fresh-context EGM review of one file of the `--project` station's initiative, or of a slice of it (`--section`, `--dream-section`), or a sweep (`--audit`) [AST:src/pyforge/marshal/cli/challenge.py:L140] [AST:src/pyforge/marshal/cli/challenge.py:L953] | A paid session behind the `pyforge.marshal.egm_*` switches, off by default, and run only when asked; `challenge resolve` writes the report and nothing else, handing each accepted finding to `bmad-agent-po` [AST:src/pyforge/marshal/cli/challenge.py:L1096]; prerequisites, exit codes and report path are in the notes below |
 | `context advisory\|retrieve\|refresh\|bundle\|bootstrap\|pack` | The derived-context layer on the ticket tree: `advisory` reports lapsed `[context]` layers, `retrieve --epic N [--story M]` answers for one ticket [AST:src/pyforge/marshal/cli/context.py:L114] [SRC:src/pyforge/marshal/cli/context.py:L172] | `refresh` declares nothing (`none-declared`, exit `0`), `bundle` carries the empty declaration, and a station with no initiative folder is `MRS-CTX-001`; `--project` defaults to `BMAD_ACTIVE_PROJECT`, no marker is read |
 | `deploy land-story\|batch-pr\|reconcile-completions` | Merge one story under the full gate, open or update a wave's pull request, mark `done` a ticket landed by a route marshal did not drive [SRC:src/pyforge/marshal/cli/deploy.py:L259] | `land-story` merges the loop branch `loop/<slug>`, with every commit it holds, into the local `main` of the checkout, with no pull request and no push; `reconcile-completions` pushes each mark to `origin/main`; `promote`, `recover-spec` and `refresh-feed` are retired |
@@ -152,7 +152,7 @@ switches `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_policy_block` 
 policy has an enabled `[challenge]` block whose `model` is an `anthropic` entry of marshal's own
 `model_cost_catalog`, the plugin `egm@egm` is installed and enabled at the pinned `[challenge].plugin_version`
 (default `0.1.0`), and `claude --version` is 2.1.271 or later. The `model` must not be one a station session authors
-with (an alias counts as the model it names), and `--stage drift` also refuses a model a `marshal factory spin`
+with (an alias counts as the model it names), and `--stage drift` also refuses a model a `marshal factory loop`
 session runs on (EGM sample 2026-11-28 S25). `resolve` starts no session: it needs only
 `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_resolve_bridge`.
 Exit 0 means a report was written (a finding never changes the code); 1 is unevaluable (a session failed or timed
@@ -218,8 +218,8 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 `run_dispatch` [AST:src/pyforge/marshal/cli/dispatch.py:L2953]; follow it with
 `marshal factory dispatch-attach`. Many stories on one station:
 `marshal factory dispatch <station> --stories K1,K2,…` or `marshal factory drain --mode …`
-[AST:src/pyforge/marshal/cli/dispatch.py:L6755]. A loop-home run (`marshal factory spin <station>` →
-`run_spin` [AST:src/pyforge/marshal/cli/spin.py:L1606]) is parked and refuses with `MRS-SPIN-019`.
+[AST:src/pyforge/marshal/cli/dispatch.py:L6755]. A loop-home run (`marshal factory loop <station>` →
+`run_loop` [AST:src/pyforge/marshal/cli/loop_run.py:L1606]) is parked and refuses with `MRS-LOOP-019`.
 
 **Session close:** `marshal context advisory` → `run_context_advisory`
 [AST:src/pyforge/marshal/cli/context.py:L712].
@@ -243,7 +243,7 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 | `run_kit` (seed) | Provision a loop home's token-economy kit | `--repo-root`, `--project`, `--apply` |
 | `run_dispatch` | `factory dispatch`: one detached ticket session | `slug`, `story`, `--stories`, `--harness`, `--hold-landing` |
 | `run_fleet_drain` | `factory drain`: one story per station, chained | `--mode`, `--station`, `--stories`, `--plan` |
-| `run_spin` | `factory spin`: parked, refuses with `MRS-SPIN-019` | `slug`, `--epic`, `--story`, `--max-count`, `--foreground` |
+| `run_loop` | `factory loop`: parked, refuses with `MRS-LOOP-019` | `slug`, `--epic`, `--story`, `--max-count`, `--foreground` |
 | `run_challenge` | `factory challenge`: fresh-context EGM review | `--project`, `--stage`, `--target`, `--section`, `--dream-section`, `--epic`, `--audit` |
 | `run_resolve` | `factory challenge resolve`: records findings in the report only | `--project`, `--report`, `--accept`, `--reject` |
 | `run_context_advisory` | `context advisory`: lapsed `[context]` layers | `--project`, `--format` |
@@ -258,7 +258,7 @@ Full API Reference and Full Type Definitions below; `main`
 `marshal = pyforge.marshal.cli.main:main` [SRC:pyproject.toml:L55] and
 `marshal-mcp = pyforge.marshal.mcp.server:main` [SRC:pyproject.toml:L59].
 Handlers used by the CLI tasks come from the same extract
-(`run_status`, `run_homes`, `run_check`, `run_dispatch`, `run_fleet_drain`, `run_spin`,
+(`run_status`, `run_homes`, `run_check`, `run_dispatch`, `run_fleet_drain`, `run_loop`,
 `run_challenge`, `run_resolve`, `run_context_advisory`, `run_context_retrieve`,
 `run_context_refresh`).
 
@@ -307,7 +307,7 @@ repository, hand-edited managed content) · `4` `NeverWriteViolation` · `5`
 - **Check** — existing detector registry, not a second engine
   [SRC:src/pyforge/marshal/cli/check.py:L1-L10].
 - **Factory** — detached launches: `dispatch` (one `bmad-agent-dev` ticket session) and
-  `drain` (a chained campaign); `spin` (bmad-loop) is parked
+  `drain` (a chained campaign); `loop` (bmad-loop) is parked
   [SRC:src/pyforge/marshal/cli/dispatch.py:L1-L28].
 - **MCP** — `marshal-mcp` wraps the CLI one tool per verb, no craft logic
   [SRC:src/pyforge/marshal/mcp/tools.py:L1-L6].
@@ -333,7 +333,7 @@ marshal factory drain --mode drain_to_zero|leave_one|skip_on_blocked [--station 
 marshal factory dispatch-attach <SLUG>
 marshal factory dispatch-resume <SLUG> [--format text|json]
 marshal factory checkpoint <SLUG>
-marshal factory spin <SLUG> [--epic N] [--story KEY] [--max-count N] [--foreground] [--format text|json]   # parked: MRS-SPIN-019, exit 2
+marshal factory loop <SLUG> [--epic N] [--story KEY] [--max-count N] [--foreground] [--format text|json]   # parked: MRS-LOOP-019, exit 2
 marshal factory attach <SLUG>                                                                                 # parked
 marshal factory resume <SLUG> [--format text|json]                                                            # parked
 marshal factory challenge [--project P] [--stage mint|decompose|readiness|drift|rules] [--target PATH] [--section SELECTOR] [--dream-section SELECTOR] [--epic N] [--audit [--force]] [--format text|json]

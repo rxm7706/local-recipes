@@ -25,7 +25,7 @@ SCRIPTS = [
     "cwe_catalog_fetcher.py",
     "cwe_seed_gap.py",
     "dependency-checker.py",
-    "detail_cf_atlas.py",
+    "detail_conda_forge_atlas.py",
     "env_inspect.py",
     "epss_fetcher.py",
     "export_purls.py",

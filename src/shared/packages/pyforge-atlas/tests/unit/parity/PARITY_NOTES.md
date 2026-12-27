@@ -75,7 +75,7 @@ stay flagged `shape-only-seed-...`** (asserted by `test_capture_tooling.py`), an
 
 **The credentialed-run mechanism (B4, AC-1/AC-3).** `parity_runner.py` compares the Kedro
 Parquet outputs of the legacy-surface (`v_actionable_packages`-family, Q1) views against the
-legacy `cf_atlas.db` tables — **FIXTURE mode** (synthetic, offline — the shipped in-loop gate)
+legacy `conda_forge_atlas.db` tables — **FIXTURE mode** (synthetic, offline — the shipped in-loop gate)
 and **CREDENTIALED mode** (real DB + caller-supplied Kedro composition — the attended event,
 never a real DB in tests). The retirement gate `pyforge.atlas.parity.may_retire_legacy` permits
 legacy retirement (FR-4 `phase_state` removal) ONLY after every view has a credentialed,

@@ -31,7 +31,7 @@ Scribe is the **inward voice** of the factory — where Herald tells the world, 
 
 | Role | Motto | Grammar | Ancestor |
 | --- | --- | --- | --- |
-| The inward voice | "Capture the decision. Keep the graph. Answer from memory." | <span data-fact="scribe_verbs">capture, recall, graph, index, catalog</span> | Sentinel |
+| The inward voice | "Capture the decision. Keep the graph. Answer from memory." | <span data-fact="scribe_verbs">capture, promotion-lag, recall, graph, index, catalog</span> | Sentinel |
 
 ---
 
@@ -73,7 +73,7 @@ What Scribe does, and the CLI that does it.
 
 ## What Scribe owns
 
-**Team memory** — checked-in records under `.claude/memory/`, filed under topic hubs, with an index of hubs every session imports.
+**Team memory** — checked-in records under `.agents/memory/`, filed under topic hubs, with an index of hubs every session imports.
 
 **The knowledge graph** — Sentinel's core, built: compiled nightly from the team's real tools, through one storage port.
 
@@ -131,4 +131,4 @@ Scribe · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-12-19</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.2.1</span> · <span data-fact="fleet_epics_done_total">623/655</span> · <span data-fact="fleet_stories_done_total">2233/2298</span>
+<span data-fact="tree_commit_date">2026-12-26</span> · <span data-fact="cfe_skill_version">8.110.4</span> · <span data-fact="bmad_core_version">7.3.0</span> · <span data-fact="fleet_epics_done_total">656/741</span> · <span data-fact="fleet_stories_done_total">2381/2856</span>

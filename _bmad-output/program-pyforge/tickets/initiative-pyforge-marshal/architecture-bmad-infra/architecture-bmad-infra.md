@@ -22,7 +22,7 @@ created: '2026-09-06'
 > nonskill dirs are `cf-atlas-legacy`, `cfe-recipe-generation`, `knowledge`, `shared` (not a stray
 > `data/` as "current"). Active BMAD projects under `_bmad-output/projects/` are the **8** Smith
 > stations (portfolio peers dissolved/archived earlier). Live factory facts (`bmad-groundtruth`):
-> cf_atlas **schema v29**, **46 MCP tools**, **22** atlas phases, gotchas **G1–G110**, **26** pixi
+> conda_forge_atlas **schema v29**, **46 MCP tools**, **22** atlas phases, gotchas **G1–G110**, **26** pixi
 > envs, CFE **v8.84.0**. Historical note: the 2026-07-25 pass had re-grounded an earlier 6.6.0-era
 > draft onto the then-current 6.10.0 install — that revision is superseded here, not rewritten.
 
@@ -414,7 +414,7 @@ _bmad-output/
 
 The eight are **Smith** projects — the PyForge Guild's stations, each productizing one capability:
 Herald (visual media / the Design↔Code bridge), Marshal (orchestration, productizing bmad-loop),
-Atlas (the cf_atlas data pipeline), Warden (dependency compliance), Mason (packaging, wrapping the
+Atlas (the conda_forge_atlas data pipeline), Warden (dependency compliance), Mason (packaging, wrapping the
 conda-forge-expert skill), Doctor (health and diagnostics), Scribe (team knowledge), Steward
 (platform/ops). Living factory-doc re-ground for `architecture-bmad-infra.md` + all eight
 `project-context.md` files is a **marshal** duty (SYNC-RUNBOOK / CAP-7), not a per-station relay.
@@ -910,7 +910,7 @@ are the BMAD skills themselves (see `SYNC-RUNBOOK.md`). None of them is a skill 
 ### `bmad_drift_check.py` — the doc↔factory sync loop
 
 Keeps the `_bmad-output/projects/local-recipes/` artifacts honest about volatile factory facts
-(skill version, cf_atlas schema, MCP tool count, atlas phase count, pixi env count, gotcha range) and
+(skill version, conda_forge_atlas schema, MCP tool count, atlas phase count, pixi env count, gotcha range) and
 filing conventions.
 
 Finding kinds actually emitted by the current source (16, across three severities):
@@ -1166,7 +1166,7 @@ re-sync, a PATCH does not — detected by `scripts/bmad_drift_check.py`, reconci
 
 `_bmad-output/projects/local-recipes/planning-artifacts/`:
 - `PRD.md`, `architecture.md` + the four part docs (`architecture-conda-forge-expert.md`,
-  `architecture-cf-atlas.md`, `architecture-mcp-server.md`, this file), `integration-architecture.md`
+  `architecture-conda-forge-atlas.md`, `architecture-mcp-server.md`, this file), `integration-architecture.md`
 - `epics.md`, `project-overview.md`, `source-tree-analysis.md`, `development-guide.md`,
   `deployment-guide.md`, `index.md`, `project-parts.json`
 - `implementation-readiness-report.md`, `validation-report-PRD.md`, the PRFAQ pair, `research/`
@@ -1270,7 +1270,7 @@ See `integration-architecture.md` for full cross-part contracts. Summary:
   now mechanically checked, not only conventionally required.
 - **→ Part 1 indirectly via auto-memory**: `feedback_bmad_uses_cfe_skill.md` and
   `feedback_bmad_runs_cfe_retro.md` reinforce the rules across sessions.
-- **→ Parts 2 and 3**: still no direct dependency at runtime — BMAD does not read `cf_atlas.db` or
+- **→ Parts 2 and 3**: still no direct dependency at runtime — BMAD does not read `conda_forge_atlas.db` or
   call MCP tools except through Part 1. But `bmad_drift_check.py` **reads** live Part 2/3 facts
   (schema version, MCP tool count, atlas phase count, gotcha range, pixi env count) to grade this
   doc set, so Part 4's governance layer has a read-only dependency on Parts 2 and 3.

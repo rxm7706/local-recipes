@@ -69,7 +69,7 @@ def _seed_v19_db_with_pypi_only_rows(db_path: Path, atlas_mod) -> sqlite3.Connec
 
 class TestSchemaV20Migration:
     def test_pypi_only_rows_migrate_to_universe(self, tmp_path, atlas_mod):
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = _seed_v19_db_with_pypi_only_rows(db_path, atlas_mod)
         conn.close()
 
@@ -102,7 +102,7 @@ class TestSchemaV20Migration:
 
     def test_migration_is_idempotent(self, tmp_path, atlas_mod):
         """Running init_schema twice must produce the same end state."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = _seed_v19_db_with_pypi_only_rows(db_path, atlas_mod)
         conn.close()
 
@@ -133,7 +133,7 @@ class TestSchemaV20Migration:
 
     def test_fresh_v20_db_has_empty_universe_and_v20_schema(self, tmp_path, atlas_mod):
         """A brand-new DB starts at schema v20 with empty pypi_universe."""
-        db_path = tmp_path / "cf_atlas.db"
+        db_path = tmp_path / "conda_forge_atlas.db"
         conn = atlas_mod.open_db(db_path)
         atlas_mod.init_schema(conn)
 

@@ -4,7 +4,7 @@ General documentation (architecture, operations, how-tos): docs/MAP.md at the re
 
 Pre-flight + fleet-watch diagnostics CLI (`doctor check` / `doctor monitor` /
 `doctor diagnose`) consolidating [`pyforge-warden`](../pyforge-warden) +
-`cf_atlas` signals into one schema-validated `DoctorReport` envelope; findings
+`conda_forge_atlas` signals into one schema-validated `DoctorReport` envelope; findings
 stay advisory — not a second PR gate.
 
 **Status:** the verbs (`check`, `monitor`, `diagnose`, `backlog-intake` and `flags kill-switch`), the sources `python -m pyforge.doctor.sources` dispatches for the repo's `detectors` / `detectors-ci` runs, their flags, check codes and exit codes are listed once, in the public contract beside doctor's initiative ticket,

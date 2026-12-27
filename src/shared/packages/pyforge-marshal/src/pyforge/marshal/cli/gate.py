@@ -42,7 +42,7 @@ to a standalone invocation. ``--run <id>`` folds that run's real journal
 (Story 2.3 -- ``core/journal.fold`` now has a real caller here, swapping
 the ``MRS-GATE-005`` stub Story 2.1 left for the actual fold call): the
 run's directory is located via ``--project``'s active project's loop home
-(``cli/init.py::_home_path``) and ``cli/spin.py::_run_dir``; if no loop
+(``cli/init.py::_home_path``) and ``cli/loop_run.py::_run_dir``; if no loop
 home resolves for the project, or the run's ``journal.jsonl`` does not
 exist or cannot be read, this reports the SAME ``MRS-GATE-005`` finding --
 broadened, per that code's own registered meaning, to cover "the requested
@@ -220,11 +220,11 @@ from .config import (
     repo_root,
 )
 from .init import _home_path
-from .spin import _format_utc_compact, _random_token, _run_dir, _tier3_path
+from .loop_run import _format_utc_compact, _random_token, _run_dir, _tier3_path
 
 # The run journal's own filename, under the run directory -- duplicated
-# verbatim from cli/spin.py/supervisor/__main__.py's own identical constant
-# (this package's established cross-module precedent: `cli/spin.py` itself
+# verbatim from cli/loop_run.py/supervisor/__main__.py's own identical constant
+# (this package's established cross-module precedent: `cli/loop_run.py` itself
 # duplicates several of `cli/init.py`'s helpers rather than reaching across
 # for a private symbol every module needs).
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
@@ -541,7 +541,7 @@ def _load_run_fold(fs: FsPort, run_dir: Path) -> journal.FoldResult | None:
 def _find_spec_text(root: Path, project_slug: str, story_key: StoryKey) -> str | None:
     """Best-effort read of ``story_key``'s own TRACKED spec file text --
     ``_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<key>-*.md``,
-    or the bare ``spec-<key>.md`` form -- mirrors ``cli/spin.py::
+    or the bare ``spec-<key>.md`` form -- mirrors ``cli/loop_run.py::
     _large_spec_bytes``'s own glob shape, applied to the DURABLE tracked
     specs directory (this repo's own "story specs are durable (tracked)"
     convention, ``.agents/memory``'s own promotion workflow) rather than

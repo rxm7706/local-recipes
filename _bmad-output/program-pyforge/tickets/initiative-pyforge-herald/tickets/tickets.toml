@@ -546,7 +546,7 @@ covers = []
 
 [[epic]]
 id = 76
-slug = "epic-the-django-kedro-product-gets-a-public-face"
-title = "The django-kedro product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
-description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The django-kedro product gets a public face: a deck, a poster and docs pages\"."
+slug = "epic-the-pyforge-pipeline-workbench-product-gets-a-public-face"
+title = "The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages (HERALD-CAP-68)"
+description = "Minted 2026-12-24 from the station Dream's entry of that date, \"The pyforge-pipeline-workbench product gets a public face: a deck, a poster and docs pages\"."
 covers = ["HERALD-CAP-68", "HERALD-REQ-65", "HERALD-REQ-66", "HERALD-REQ-67", "HERALD-REQ-68", "HERALD-REQ-69"]

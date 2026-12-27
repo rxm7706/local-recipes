@@ -4452,3 +4452,14 @@ Owner `spec-pyforge-doctor`.
 The operator added a seventh value to the closed list, `standalone-product` (the feature-flag Dream's entry of this date; ruling 58 of `docs/dreams/django-kedro.md`). Doctor built the list, its readers and its tests (Stories 34.1 and 89.2), so this Story is Doctor's. The lead's design: the value and its meaning go into `docs/governance/guild-roster.json`, the tests hold the seven, one test shows that the gate passes a Story file with the value and still refuses a value that is not listed, and `docs/reference/story-spec-flag-block.md` says anew when a Story may name a value. No script changes, because the rule and the gate read the list and hold no copy of it.
 
 Owner `spec-pyforge-doctor` (Epic 89, Story 89.8; FTFLAG-CAP-1; recorded in guild Epic 3; no capability line of Doctor changes).
+
+## 2026-12-26 — A rename is held by a check, and a dated record keeps its words
+
+The operator ruled the estate's final names on 2026-12-26 (`docs/governance/canonical-names.toml` § rulings). A ruled-out name comes back by hand, by a generator or by a merge unless something looks. A bulk rewrite of the same day removed and reworded dated records, and no check said so.
+
+So:
+
+- **A ruled-out name is named by file and line** wherever a living file still holds it. A dated record keeps the names of its day.
+- **A change that takes a dated record out of the tree is named**: a deleted record file, or a lost memlog entry, deferral row or Dream section. With `--strict`, any changed or removed record line is named too.
+
+Owner `spec-pyforge-doctor` (DOCTOR-CAP-117 and DOCTOR-CAP-118; Epic 91).

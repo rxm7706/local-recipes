@@ -107,7 +107,7 @@ def test_load_many_skips_missing_names():
 def test_fanout_dataset_fetch_candidates_reads_names_from_mapping_store(tmp_path):
     """Story 21.2: PyPIJsonFanOutDataset sources its candidate ``pypi_name``
     universe from the already-populated ``pypi_conda_map_store`` flat cache — never
-    ``cf_atlas.db``. Review fix #6: the live fan-out runs via
+    ``conda_forge_atlas.db``. Review fix #6: the live fan-out runs via
     :meth:`fetch_candidates` (``save()``'s IO), never a bare ``load()``."""
     from pyforge.atlas.datasets import PyPIJsonFanOutDataset
 

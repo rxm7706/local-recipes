@@ -831,7 +831,7 @@ PROCESSES, not containers or managed services):
 
 Cloud / storage / identity:
 - **google-cloud-bigquery** (>=3.46.1) — `from google.cloud import bigquery`;
-  BigQuery client. Used by cf_atlas Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
+  BigQuery client. Used by conda_forge_atlas Phase P (opt-in `PHASE_P_ENABLED=1`); auth via
   ADC creds cached by the `gcloud` env.
 - **google-cloud-sdk** (>=596.0.1) — the `gcloud` CLI. **`gcloud` env only,
   linux/macOS only.** Used once for `gcloud auth application-default login`; after
@@ -933,8 +933,8 @@ A deliberately separate env (`pixi run -e vuln-db ...`) so `local-recipes` stays
 First `vdb-refresh` downloads ~600MB to `.claude/data/conda-forge-expert/vdb/`.
 
 - **appthreat-vulnerability-db** (>=6.7.0) — (see § 4) here it's the primary engine:
-  multi-source CVE DB (OSV + GHSA; NVD/npm via sources) queried by `detail-cf-atlas
-  --vdb`, `scan-project`, and cf_atlas Phase G/G'. CISA KEV is fetched out-of-band
+  multi-source CVE DB (OSV + GHSA; NVD/npm via sources) queried by `detail-conda-forge-atlas
+  --vdb`, `scan-project`, and conda_forge_atlas Phase G/G'. CISA KEV is fetched out-of-band
   (`fetch-cisa-kev` task) because vdb's aqua source hardcodes KEV exclusion.
 - **apsw** (>=3.54.1.0) — SQLite backend for vdb.
 - **cyclonedx-bom** (>=9.0.2) — `cyclonedx-py` CLI: generate CycloneDX SBOMs from
@@ -947,8 +947,8 @@ First `vdb-refresh` downloads ~600MB to `.claude/data/conda-forge-expert/vdb/`.
   `TRUSTSTORE=1` (OS trust store TLS).
 
 Tasks in this env: `vdb-refresh`, `scan-project` (manifests/locks/SBOMs/Dockerfiles →
-CVEs), `inventory-channel` (conda/PyPI/npm/crates mirrors), `detail-cf-atlas[-vdb]`,
-`build-cf-atlas` / `atlas-phase` (Phase G/G' need vdb importable).
+CVEs), `inventory-channel` (conda/PyPI/npm/crates mirrors), `detail-conda-forge-atlas[-vdb]`,
+`build-conda-forge-atlas` / `atlas-phase` (Phase G/G' need vdb importable).
 
 ---
 

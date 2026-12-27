@@ -60,7 +60,7 @@ Watch one story travel the line: the story and its plan decomposed from its capa
 
 ## Scene 15 — Three ways work flows
 
-Three flows. One story through the measured front door, factory dispatch. An epic through a loop home, factory spin. And the fleet drain — one story per station in flight, stations in parallel, chained in dependency order, gates still on. Autonomy changes who approves, never what is checked.
+Three flows. One story through the measured front door, factory dispatch. An epic through a loop home, factory loop. And the fleet drain — one story per station in flight, stations in parallel, chained in dependency order, gates still on. Autonomy changes who approves, never what is checked.
 
 ## Scene 16 — Graduated autonomy
 
@@ -88,7 +88,7 @@ Three laws at every autonomy level: skills are the unit of execution; the harnes
 
 ## Scene 22 — Which verb, when
 
-The selection guide: init for a station’s line, preflight before every launch, homes to audit isolation, config to see why a value is what it is, factory dispatch for one story, factory spin for an epic, factory drain for the fleet, factory challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown to retire safely.
+The selection guide: init for a station’s line, preflight before every launch, homes to audit isolation, config to see why a value is what it is, factory dispatch for one story, factory loop for an epic, factory drain for the fleet, factory challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown to retire safely.
 
 ## Scene 23 — Every run stays visible
 

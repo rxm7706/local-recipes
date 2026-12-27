@@ -8,7 +8,7 @@ sources:
   - scripts/fresh_clone_proof.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/status.py
-verified: 2026-12-25
+verified: 2026-12-26
 ---
 
 # Cut over to BMAD v7, and the way back
@@ -124,7 +124,7 @@ Install every other environment you use the same way, one `pixi install --frozen
 
 **Each open worktree.** A worktree cut before the merge holds v6 paths. One whose work is unfinished merges `origin/main` (never a rebase), lets `pixi run -e pyforge-guild v6-planning-path-check` name each v6 reference its own change adds, and lands through a pull request. One whose work has landed is removed with `scripts/worktree_sweep.py`, dry run first ([Manage worktrees with BMAD](manage-worktrees-with-bmad.md)). Worktrees of the execution branch have landed with the merge.
 
-**Operator, the loop homes.** The eight loop homes under `~/.bmad-loops/` hold a 6.x `_bmad/` and are parked (marshal Story 139.7): nothing runs in them while `factory spin` is off. Bring each up to date with `marshal refresh`, as Story 139.7 defines it for a parked home: it fast-forwards the home's `loop/<slug>` branch to `main` and pushes it, and renders no policy.
+**Operator, the loop homes.** The eight loop homes under `~/.bmad-loops/` hold a 6.x `_bmad/` and are parked (marshal Story 139.7): nothing runs in them while `factory loop` is off. Bring each up to date with `marshal refresh`, as Story 139.7 defines it for a parked home: it fast-forwards the home's `loop/<slug>` branch to `main` and pushes it, and renders no policy.
 
 ```bash
 pixi run -e pyforge-guild marshal refresh

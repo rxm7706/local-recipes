@@ -2,7 +2,7 @@
 """
 channel-split — Per-channel download breakdown (Phase F+ Wave 3).
 
-Reads cf_atlas.db (offline) and surfaces per-channel 90d/lifetime download
+Reads conda_forge_atlas.db (offline) and surfaces per-channel 90d/lifetime download
 counts from the `package_channel_downloads` side table populated by the
 Wave 3 (v8.19.0) parquet sweep extension. The raw channel string is what
 the parquet ships (no normalization): `conda-forge`, `defaults`, `bioconda`,
@@ -52,13 +52,13 @@ if _SCRIPTS_DIR not in sys.path:
 from _paths import data_dir_or_cwd  # noqa: E402
 
 
-DB_PATH = data_dir_or_cwd() / "cf_atlas.db"
+DB_PATH = data_dir_or_cwd() / "conda_forge_atlas.db"
 
 
 def _open_db() -> sqlite3.Connection:
     if not DB_PATH.exists():
         print(
-            f"cf_atlas.db not found at {DB_PATH}. Run: bootstrap-data --profile admin",
+            f"conda_forge_atlas.db not found at {DB_PATH}. Run: bootstrap-data --profile admin",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -290,7 +290,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description=(
             "Per-channel conda-forge download breakdown + defaults-share "
-            "migration targets. Reads cf_atlas.db offline."
+            "migration targets. Reads conda_forge_atlas.db offline."
         )
     )
     parser.add_argument("package", nargs="?", default=None,

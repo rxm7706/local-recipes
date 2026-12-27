@@ -6,11 +6,11 @@ own established convention (hand-written classes implementing the Protocol,
 never mocks); filesystem I/O runs against a REAL ``tmp_path`` via the real
 ``LocalFs``, same as every ``cli/deploy.py``/``cli/land.py`` test.
 ``cli/retire.py``'s own local import of ``_latest_run_dir``/
-``_resolve_harness_run_id_for_resume`` from ``cli/spin.py`` is stubbed at
+``_resolve_harness_run_id_for_resume`` from ``cli/loop_run.py`` is stubbed at
 THAT module's own attribute (the local import re-resolves it at call time,
-so patching ``spin_module``'s own names, not ``retire_module``'s, is what
+so patching ``loop_run_module``'s own names, not ``retire_module``'s, is what
 takes effect) -- the per-project journal-directory discovery those two
-functions perform is exercised separately by ``test_spin.py``/
+functions perform is exercised separately by ``test_loop_run.py``/
 ``test_deploy.py``; this file only needs a fixed, synthetic
 ``(run_dir, harness_run_id)`` pair per project.
 """
@@ -25,8 +25,8 @@ import pytest
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import VcsCommandError
+from pyforge.marshal.cli import loop_run as loop_run_module
 from pyforge.marshal.cli import retire as retire_module
-from pyforge.marshal.cli import spin as spin_module
 from pyforge.marshal.core import retire as core_retire
 from pyforge.marshal.ports.harness import RunStatusSnapshot, TaskPhaseSnapshot
 from pyforge.marshal.ports.vcs import WorktreeEntry
@@ -247,11 +247,11 @@ def _payload(capsys):
 
 
 def _stub_run_discovery(monkeypatch, *, run_dir_map: dict[str, Path | None]) -> None:
-    """Stubs ``cli/spin.py``'s own ``_latest_run_dir``/
+    """Stubs ``cli/loop_run.py``'s own ``_latest_run_dir``/
     ``_resolve_harness_run_id_for_resume`` -- ``cli/retire.py`` imports both
     LOCALLY inside ``run_retire`` (mirrors ``_gather_claimed_commits``'s own
     established convention), so the live functions are re-resolved off
-    ``spin_module`` at call time; patching that module's own attributes is
+    ``loop_run_module`` at call time; patching that module's own attributes is
     what actually takes effect. ``run_dir_map`` keys by slug: ``None`` means
     "no run found for this slug" (``_latest_run_dir`` returns ``None``)."""
 
@@ -261,8 +261,8 @@ def _stub_run_discovery(monkeypatch, *, run_dir_map: dict[str, Path | None]) -> 
     def _resolve_harness_run_id_for_resume(fs, run_dir, run_id):
         return f"harness-{run_id}" if run_dir is not None else None
 
-    monkeypatch.setattr(spin_module, "_latest_run_dir", _latest_run_dir)
-    monkeypatch.setattr(spin_module, "_resolve_harness_run_id_for_resume", _resolve_harness_run_id_for_resume)
+    monkeypatch.setattr(loop_run_module, "_latest_run_dir", _latest_run_dir)
+    monkeypatch.setattr(loop_run_module, "_resolve_harness_run_id_for_resume", _resolve_harness_run_id_for_resume)
 
 
 @pytest.fixture(autouse=True)

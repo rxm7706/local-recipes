@@ -514,7 +514,10 @@ def test_a_board_page_renders_its_card_grid_and_chart(tmp_path: Path, tiny: list
     out = tmp_path / "vizro"
     _export(out, tmp_path / "data")
     page = (out / BOARD / "index.html").read_text(encoding="utf-8")
-    assert page.startswith("<!DOCTYPE html>") and "<title>Tiny &lt;Board&gt; &amp; Co - cf_atlas boards</title>" in page
+    assert (
+        page.startswith("<!DOCTYPE html>")
+        and "<title>Tiny &lt;Board&gt; &amp; Co - conda_forge_atlas boards</title>" in page
+    )
     assert '<nav class="boards-nav" aria-label="Boards"><a href="../index.html">All boards</a></nav>' in page
     assert (
         f'<p class="export-note">Static export of board <code>{BOARD}</code>, built {EXPORTED_TEXT} from commit '

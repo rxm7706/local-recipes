@@ -4,7 +4,7 @@
 id = 1
 type = "story"
 title = "Complete the DuckDB consolidation + prove the cold-start claim"
-description = "all legacy-`cf_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked"
+description = "all legacy-`conda_forge_atlas.db` residue migrated or deleted and the performance claims honestly benchmarked"
 verify = "no SQLite read or write path remains anywhere in the migrated surface (grep-gated: no `sqlite3` import outside the retired legacy tree)"
 covers = ["ATLAS-REQ-5"]
 after = []

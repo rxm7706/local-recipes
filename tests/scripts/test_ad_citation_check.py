@@ -522,6 +522,26 @@ def test_a_dated_form_the_step_derived_resolves_and_one_it_did_not_is_named(
     assert "cites pap:CAP-7," not in out and "cites pap:CAP-20," not in out
 
 
+def test_a_renamed_prefix_keeps_its_dated_citations_resolving(
+    unifying: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A ruled prefix rename derives `<old>-CAP-n` for each capability row, so a record keeps the id it wrote."""
+    names = unifying / "docs/governance/canonical-names.toml"
+    names.parent.mkdir(parents=True, exist_ok=True)
+    names.write_text('[[term]]\nid = "product-id-prefix"\npattern = \'OLDPX\'\nuse = "UNIFY"\n', encoding="utf-8")
+    memlog = planning_store.initiative_dir(unifying, "marshal") / ".memlog.md"
+    memlog.write_text("- 2026-11-10 OLDPX-CAP-7 as written; OLDPX-CAP-99 is no capability.\n", encoding="utf-8")
+
+    assert _step(monkeypatch) == 0, capsys.readouterr().err
+    forms = yaml.safe_load((unifying / MAP).read_text(encoding="utf-8"))["dated_forms"]
+    assert {"form": "OLDPX-CAP-7", "id": "UNIFY-CAP-7", "source": "docs/governance/canonical-names.toml:3"} in forms
+    monkeypatch.setattr(sys, "argv", ["ad_citation_check.py"])
+    assert m.main() == 1
+    out = capsys.readouterr().out
+    assert "cites OLDPX-CAP-99" in out
+    assert "cites OLDPX-CAP-7," not in out
+
+
 def test_a_dated_form_resolves_only_while_its_id_is_a_row_of_the_map(
     unifying: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -584,10 +604,15 @@ def test_the_folds_repair_and_write_map_keep_the_dated_forms_and_rewrite_no_date
 
 
 def test_the_committed_dated_forms_are_what_the_step_derives_from_the_remode_table() -> None:
-    """Never typed by hand: the map's key equals the derivation, and it holds exactly the 14 `pap:CAP-7..20` rows."""
+    """Never typed by hand: the map's key equals the derivation, which holds the 14 `pap:CAP-7..20` rows first and
+    then one row for each capability of a renamed prefix."""
     forms = m._read_id_map(REPO_ROOT)["dated_forms"]
     assert forms == m.derive_dated_forms(REPO_ROOT)
-    assert [(e["form"], e["id"]) for e in forms] == [(f"pap:CAP-{n}", f"UNIFY-CAP-{n}") for n in PAP]
+    pairs = [(e["form"], e["id"]) for e in forms]
+    assert pairs[: len(PAP)] == [(f"pap:CAP-{n}", f"UNIFY-CAP-{n}") for n in PAP]
+    renamed = pairs[len(PAP) :]
+    assert renamed and all(e["source"].startswith("docs/governance/canonical-names.toml:") for e in forms[len(PAP) :])
+    assert all(form.rsplit("-", 1)[1] == target.rsplit("-", 1)[1] for form, target in renamed)
 
 
 def test_each_row_baselined_as_a_dated_record_s_undefined_id_names_its_line_and_its_reason() -> None:

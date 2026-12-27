@@ -71,7 +71,7 @@ def db(tmp_path, atlas_mod):
     oldarch      feedstock_archived                         → flagged, still matched
     noupstream   conda pkg, no upstream_versions row        → signals_absent
     """
-    conn = atlas_mod.open_db(tmp_path / "cf_atlas.db")
+    conn = atlas_mod.open_db(tmp_path / "conda_forge_atlas.db")
     atlas_mod.init_schema(conn)
     pkg_rows = [
         # (conda, pypi, version, source, confidence, license, archived)

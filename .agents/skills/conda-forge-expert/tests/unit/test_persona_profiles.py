@@ -13,7 +13,7 @@ Tests cover:
   - --profile consumer pins to air-gap sources (s3-parquet + cf-graph)
   - --profile admin runs channel-wide N (no PHASE_N_MAINTAINER)
   - end-of-run advisory print fires when no --profile, silenced by
-    BUILD_CF_ATLAS_QUIET=1
+    BUILD_CONDA_FORGE_ATLAS_QUIET=1
   - _auto_detect_phase_l_sources returns None when the DB is missing or
     the view is unavailable
 """
@@ -55,7 +55,7 @@ def _scrub(monkeypatch):
         "PHASE_E_ENABLED", "PHASE_N_ENABLED",
         "PHASE_F_SOURCE", "PHASE_H_SOURCE",
         "PHASE_N_MAINTAINER", "PHASE_L_SOURCES",
-        "PHASE_D_UNIVERSE_DISABLED", "BUILD_CF_ATLAS_QUIET",
+        "PHASE_D_UNIVERSE_DISABLED", "BUILD_CONDA_FORGE_ATLAS_QUIET",
     ):
         monkeypatch.delenv(k, raising=False)
 
@@ -323,10 +323,10 @@ class TestAutoDetectPhaseLSources:
 
 class TestAdvisoryPrint:
     """End-of-run advisory only fires when --profile is unset and
-    BUILD_CF_ATLAS_QUIET is empty."""
+    BUILD_CONDA_FORGE_ATLAS_QUIET is empty."""
 
     def test_advisory_prints_when_no_profile(self, bootstrap_mod, monkeypatch):
-        monkeypatch.delenv("BUILD_CF_ATLAS_QUIET", raising=False)
+        monkeypatch.delenv("BUILD_CONDA_FORGE_ATLAS_QUIET", raising=False)
         buf = io.StringIO()
         with redirect_stdout(buf):
             bootstrap_mod._print_no_profile_advisory(None)
@@ -335,14 +335,14 @@ class TestAdvisoryPrint:
         assert "--profile maintainer" in out
 
     def test_advisory_silent_with_profile(self, bootstrap_mod, monkeypatch):
-        monkeypatch.delenv("BUILD_CF_ATLAS_QUIET", raising=False)
+        monkeypatch.delenv("BUILD_CONDA_FORGE_ATLAS_QUIET", raising=False)
         buf = io.StringIO()
         with redirect_stdout(buf):
             bootstrap_mod._print_no_profile_advisory("maintainer")
         assert buf.getvalue() == ""
 
     def test_advisory_silenced_by_quiet_env(self, bootstrap_mod, monkeypatch):
-        monkeypatch.setenv("BUILD_CF_ATLAS_QUIET", "1")
+        monkeypatch.setenv("BUILD_CONDA_FORGE_ATLAS_QUIET", "1")
         buf = io.StringIO()
         with redirect_stdout(buf):
             bootstrap_mod._print_no_profile_advisory(None)
