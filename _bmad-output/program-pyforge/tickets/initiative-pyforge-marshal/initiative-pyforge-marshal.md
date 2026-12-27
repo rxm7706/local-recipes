@@ -228,7 +228,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-REQ-189 (FR-167): Mutation tests shall run both ways on the `--spec` scoping and the per-spec short-circuit, so neither fix regresses into a blanket ← MARSHL-CAP-238
 - MARSHL-REQ-190 (FR-168): The drift gate shall refuse a Spec that declares a surface for which it holds no contract ← MARSHL-CAP-241
 - MARSHL-REQ-191 (FR-169): Marshal shall work down the set of `[drift-presumed]` entries by measurement, not carry it unexamined ← MARSHL-CAP-240
-- MARSHL-REQ-192 (FR-192): Marshal shall regenerate the planning chain itself and audit whether the chain is coherent ← MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106
+- MARSHL-REQ-192 (FR-192): Marshal shall audit whether the chain is coherent ← MARSHL-CAP-104
 - MARSHL-REQ-193 (FR-193): Marshal shall dispatch a single story through a marshal verb, not through a session's discipline ← MARSHL-CAP-159, MARSHL-CAP-160, MARSHL-CAP-161, MARSHL-CAP-162, MARSHL-CAP-163, MARSHL-CAP-164, MARSHL-CAP-166
 - MARSHL-REQ-194 (FR-194): The dashboard velocity measure shall capture hand-driven work ← MARSHL-CAP-84, MARSHL-CAP-85, MARSHL-CAP-86
 - MARSHL-REQ-195 (FR-195): Marshal shall report liveness through one command ← MARSHL-CAP-64, MARSHL-CAP-65, MARSHL-CAP-66
@@ -348,8 +348,8 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-38: Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
 - MARSHL-CAP-40: The guard shall follow the installed era's shim list, with `bmad-checkpoint-preview` joining the tuple
-- MARSHL-CAP-41: Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer
-- MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
+- MARSHL-CAP-41: The eight station `project-context.md` rulebooks stay retired, and a station's living rules sit in the instruction files
+- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md shall read that pointer through AGENTS.md
 - MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
 - MARSHL-CAP-44: Every live caller shall lead with the live skill id, `bmad-agent-dev`, with history glossed and never rewritten
 - MARSHL-CAP-45: TEA's `bmad-tea-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check
@@ -383,12 +383,12 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-73: Marshal shall repoint mason's and herald's `Dream:` in the Projects table of `_bmad-output/PROJECTS.md` to their own station Dreams
 - MARSHL-CAP-74: Marshal shall move `product-brief-pyforge-marshal.md`, marshal's sole brief, into its sharded `briefs/` folder
 - MARSHL-CAP-75: One shared primitive, `verify_scope(root, expected_slug)`, shall check the `.active-project` marker, both symlink targets and the caller's expected slug in a single pass
-- MARSHL-CAP-76: Both existing guards, `scripts/bmad-switch` and `MRS-INIT-003`, shall consume the primitive instead of keeping parallel copies
-- MARSHL-CAP-77: `bmad-switch --current` shall exit non-zero on drift, and `marshal init` keeps its hard-fail posture against the requested slug
+- MARSHL-CAP-76: `MRS-INIT-003` shall consume `verify_scope`, the one scope check
+- MARSHL-CAP-77: `marshal init` shall refuse scope drift against the requested slug
 - MARSHL-CAP-78: All eight stations' `model_tier_map` stages shall name Cursor-catalogued models as inline tables with `harness = "cursor"`
 - MARSHL-CAP-79: Marshal shall never write a Cursor model that names its harness onto a `claude` adapter, whether or not the station declares a `model_cost_catalog`
 - MARSHL-CAP-80: A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths
-- MARSHL-CAP-81: Marshal shall discover the project-to-sprint-status mapping from `_bmad-output/projects/*/` through the resolver, so a new station appears without an edit
+- MARSHL-CAP-81: Marshal shall discover each initiative from the planning store, so a new station appears without an edit
 - MARSHL-CAP-82: The generated data shall carry the resolved real project slug or the explicit no-project marker, so `index.html` builds links from data
 - MARSHL-CAP-83: `resolve_project()` and `check_project_coverage()` shall catch a slug missing from the table, naming it
 - MARSHL-CAP-84: `scan_timing()` shall derive a wall-clock duration for every `done` story whose tracked spec carries a resolvable `baseline_revision` and `final_revision`
@@ -405,7 +405,7 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-95: The generator shall rescan `docs/dreams/*.md` frontmatter into the data on every run and warn on an unknown status or a missing owner
 - MARSHL-CAP-96: The generator shall mutate only story statuses, the dreams list and the snapshot timestamp of `data.js`
 - MARSHL-CAP-97: Marshal shall run every repo-scope detector on every PR and push to main through a derived registry that fails on its own gaps
-- MARSHL-CAP-98: bmad-loop's completion path shall write a finished story's spec directly to the tracked `planning-artifacts/specs/` location
+- MARSHL-CAP-98: A finished build shall write the story's status to its ticket plan or result file
 - MARSHL-CAP-99: Marshal shall bind a promoted story spec's stated Success criterion to the verify command that gated its story
 - MARSHL-CAP-100: Marshal shall record every act of an agent or a human with five fields: who, what, when, how and why
 - MARSHL-CAP-101: A check shall fire when a threshold, skip-list or disable flag in a Marshal-owned detector moves without a Doctor-side approval marker
@@ -508,9 +508,9 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-198: WHEN `session_alive == false`, the independent verify outcome is `refused` and git shows progress beyond baseline, the dispatch supervisor shall stop heartbeating as LIVE
 - MARSHL-CAP-199: `classify_dispatch_block` shall treat retriable gates, `MRS-GATE-001` to `006`, as TRANSIENT
 - MARSHL-CAP-200: `marshal status` and the completion payload shall name `verify_refusal_terminalized: true` when a verify refusal is terminalized
-- MARSHL-CAP-201: Marshal shall auto-provision, as an absolute symlink back to the main checkout, the gitignored Tier-3 target that a linked worktree lacks
-- MARSHL-CAP-202: `bmad-loop-worktree <slug>` shall create or reuse a worktree on branch `loop/<slug>`, run `bmad-switch <slug>` inside it, verify, and print the launch line
-- MARSHL-CAP-203: `bmad-loop-worktree --verify <slug-a> <slug-b>` shall assert that the two provisioned worktrees hold independent markers and symlinks and share canonical Tier-3 with the main checkout
+- MARSHL-CAP-201: `pyforge steward workspace start` shall link each station's missing Tier-3 folder in the new worktree back to the main checkout
+- MARSHL-CAP-202: `scripts/bmad-loop-worktree <slug>` shall create or reuse a worktree on `loop/<slug>`, link its Tier-3 folder back to the main checkout, and print the launch line
+- MARSHL-CAP-203: `scripts/bmad-loop-worktree --verify` shall assert the two loop homes stay on their own branches, share canonical Tier-3, and leave the main checkout's branch unchanged
 - MARSHL-CAP-204: A single verb shall drive a story or epic through bmad-loop, supplying the active project, loop home and policy layers
 - MARSHL-CAP-205: The derived registry of `scripts/detectors.py` shall be reachable as `marshal check`, not as a separate pixi task
 - MARSHL-CAP-206: `marshal land` shall be the one verb behind the landing door once the PR-lifecycle Spec specifies what landing requires
@@ -840,3 +840,5 @@ pyforge-marshal, converted from its v6 planning folder.
 - Dropped: MARSHL-CAP-93, MARSHL-CAP-94, MARSHL-CAP-95. The Guildhall console's data generator that these capabilities describe was deleted on 2026-08-25 (steward Story 30.2), and no marshal Story built or retired them; their `capability-id-map.yaml` markers read `(retired 2026-08-25: ...)`. Operator ruling (ea) of 2026-12-19, recorded on `docs/dreams/pyforge-steward.md`.
 - Parked: MARSHL-CAP-46, MARSHL-CAP-49, MARSHL-CAP-57, MARSHL-CAP-59, MARSHL-CAP-88, MARSHL-CAP-97, MARSHL-CAP-98, MARSHL-CAP-100, MARSHL-CAP-101, MARSHL-CAP-130, MARSHL-CAP-131, MARSHL-CAP-142, MARSHL-CAP-145, MARSHL-CAP-146, MARSHL-CAP-147, MARSHL-CAP-153, MARSHL-CAP-191, MARSHL-CAP-203, MARSHL-CAP-216, MARSHL-CAP-217, MARSHL-CAP-218, MARSHL-CAP-219. Shipped by their `capability-id-map.yaml` markers, but no archived Story's FR/AD line, PRD arrow or archived text names them, so no entry covers them; they stay parked until the operator names an entry. Operator ruling (ea) of 2026-12-19, recorded on `docs/dreams/pyforge-steward.md`.
 - Decision: 2026-12-26 — canonical alignment: the ticket's lines take the ruled names; the memlog holds the decision.
+- Dropped: MARSHL-CAP-278, MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-105, MARSHL-CAP-106, MARSHL-REQ-170, MARSHL-REQ-171, MARSHL-REQ-173, MARSHL-REQ-174, MARSHL-REQ-224. Operator ruling 2026-12-27: retire the capabilities whose verbs left; MARSHL-CAP-104 stays. The chain-regenerate requirements and the switch-script requirement retire with those verbs. Stories and Epics stay.
+- Decision: 2026-12-27 — re-key MARSHL-CAP-76, MARSHL-CAP-77, MARSHL-CAP-81, MARSHL-CAP-98, MARSHL-CAP-201, MARSHL-CAP-202, MARSHL-CAP-203, MARSHL-CAP-41 and MARSHL-CAP-42 to the living tree; the memlog holds the decision.

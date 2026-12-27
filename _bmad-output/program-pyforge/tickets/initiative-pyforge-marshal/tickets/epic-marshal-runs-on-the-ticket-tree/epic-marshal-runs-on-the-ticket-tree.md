@@ -58,11 +58,11 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-13: Marshal shall let an installed repo prove in CI that it still conforms to the model
 - MARSHL-CAP-37: Marshal shall show `awaiting-operator`, `confirm`, `preserve_ref` and `sweeps_refused` wherever an operator looks
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
-- MARSHL-CAP-41: Marshal shall ship `persistent_facts` empty and retire the eight station `project-context.md` rulebooks after migrating every consumer
-- MARSHL-CAP-42: Marshal shall re-point CLAUDE.md § BMAD Method Documentation, because `llms.txt` and `llms-full.txt` are discontinued
+- MARSHL-CAP-41: The eight station `project-context.md` rulebooks stay retired, and a station's living rules sit in the instruction files
+- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md shall read that pointer through AGENTS.md
 - MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
 - MARSHL-CAP-80: A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths
-- MARSHL-CAP-81: Marshal shall discover the project-to-sprint-status mapping from `_bmad-output/projects/*/` through the resolver, so a new station appears without an edit
+- MARSHL-CAP-81: Marshal shall discover each initiative from the planning store, so a new station appears without an edit
 - MARSHL-CAP-83: `resolve_project()` and `check_project_coverage()` shall catch a slug missing from the table, naming it
 - MARSHL-CAP-84: `scan_timing()` shall derive a wall-clock duration for every `done` story whose tracked spec carries a resolvable `baseline_revision` and `final_revision`
 - MARSHL-CAP-102: `marshal planning chain-regenerate` shall run the full planning chain in sequence from a consolidated Dream, each phase feeding the next
@@ -93,8 +93,8 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-190: Marshal shall enforce scope violations per station by a policy-declared mode of `hard`, `warn` or `off`
 - MARSHL-CAP-192: Marshal shall serve every harness from one shared substrate that amortizes understanding once
 - MARSHL-CAP-193: `_bmad-output/policy-defaults.toml` shall carry the repo-default `[context]` block, so both engines, spin and dispatch, gain the harness-agnostic savings
-- MARSHL-CAP-201: Marshal shall auto-provision, as an absolute symlink back to the main checkout, the gitignored Tier-3 target that a linked worktree lacks
-- MARSHL-CAP-202: `bmad-loop-worktree <slug>` shall create or reuse a worktree on branch `loop/<slug>`, run `bmad-switch <slug>` inside it, verify, and print the launch line
+- MARSHL-CAP-201: `pyforge steward workspace start` shall link each station's missing Tier-3 folder in the new worktree back to the main checkout
+- MARSHL-CAP-202: `scripts/bmad-loop-worktree <slug>` shall create or reuse a worktree on `loop/<slug>`, link its Tier-3 folder back to the main checkout, and print the launch line
 - MARSHL-CAP-204: A single verb shall drive a story or epic through bmad-loop, supplying the active project, loop home and policy layers
 - MARSHL-CAP-213: Marshal shall fold a detected non-loop completion into the tracked ledger, advancing the story's key out of `backlog` in `sprint-status-ledger.yaml`
 - MARSHL-CAP-229: A story landing shall mechanically trigger `scripts/promote_sprint_status.py`, the `sprint-ledger-sync` task
@@ -165,7 +165,7 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-REQ-172 (FR-150): A read-only audit mode shall report, per project, which chain layers exist and which are missing ← MARSHL-CAP-104
 - MARSHL-REQ-173 (FR-151): Marshal shall report specs that reference deleted Dreams and epics that reference orphaned specs, and delete nothing without review ← MARSHL-CAP-105
 - MARSHL-REQ-174 (FR-152): The chain shall run for one named project without touching another project's tree ← MARSHL-CAP-106
-- MARSHL-REQ-192 (FR-192): Marshal shall regenerate the planning chain itself and audit whether the chain is coherent ← MARSHL-CAP-102, MARSHL-CAP-103, MARSHL-CAP-104, MARSHL-CAP-105, MARSHL-CAP-106
+- MARSHL-REQ-192 (FR-192): Marshal shall audit whether the chain is coherent ← MARSHL-CAP-104
 - MARSHL-REQ-203 (FR-203): The next campaign cycle shall read the tracked ledger that finalize promoted onto `origin/main` ← MARSHL-CAP-251
 - MARSHL-REQ-204 (FR-204): A session that ends `blocked` shall produce no PR, no `done` promotion and a `dispatch-blocked` journal entry ← MARSHL-CAP-252
 - MARSHL-REQ-206 (FR-206): `marshal watch` shall follow the engine that is actually driving the station ← MARSHL-CAP-254

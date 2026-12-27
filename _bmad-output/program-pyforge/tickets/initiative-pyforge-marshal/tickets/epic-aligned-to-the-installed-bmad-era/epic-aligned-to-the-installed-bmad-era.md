@@ -48,3 +48,4 @@ Goal: decomposes `spec-bmad-611-era-alignment` CAP-1..7 (Spec landed 2026-08-22 
 ## Notes
 
 - Converted from v6 `## Epic 25` (ledger key `epic-25`: done).
+- Dropped: Story 25.3, `25-3-every-spec-folder-accepts-a-6-11-bmad-spec-update`. Operator ruling 2026-12-27: retire only this Story as spent one-time work. MARSHL-CAP-35 stays, and Story 25.8 now covers it.

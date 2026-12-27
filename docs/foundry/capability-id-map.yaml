@@ -2139,7 +2139,7 @@ capabilities:
     ledger: "pyforge-steward:CAP-199"
     cited_as: ["spec-pyforge-steward CAP-199", "spec-pyforge-steward:CAP-199", "pyforge-steward:CAP-199"]
     handle: "the cutover has an order, and the way back is run before it is needed"
-    marker: "(shipped 2026-12-24; minted from the station Dream's 2026-12-06 entry \"Steward's part of the move to BMAD v7 is decomposed\"; operator ruling (d) of 2026-12-06, 'One execution PR'; amended 2026-12-07 for operator rulings (m), (n), (o) and (p) of 2026-12-06, and for (s), (t), (at) and (av) of 2026-12-07: 'One PR on main first (Recommended)', 'Ride the same PR (Recommended)', '`pre-bmad-v7`, protected (Recommended)' and 'Own run after the merge (Recommended)'; amended 2026-12-11 for operator ruling (br) of that day, 'Allow existing-key moves (Recommended)', and again that day for (bz): 'Wave PRs (Recommended)' and (cc): 'Claude merges waves (Recommended)'; amended 2026-12-12 for operator ruling (ce) of that day, 'Group by station (Recommended)'; works with CAP-159, CAP-165 and CAP-196)"
+    marker: "(retired 2026-12-27: the one-time cutover shipped and the spent BMAD 6 move scripts left)"
     provenance: "spec-pyforge-steward CAP-199"
   - id: "STEWRD-CAP-200"
     spec: "pyforge-steward"
@@ -6477,7 +6477,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-102"
     cited_as: ["spec-pyforge-marshal CAP-102", "spec-pyforge-marshal:CAP-102", "pyforge-marshal:CAP-102", "spec-fleet-chain-completeness CAP-1"]
     handle: "orchestrated chain regeneration"
-    marker: "(shipped 2026-08-23; amended 2026-12-10: retires with its verb in Story 139.22, Epic 139)"
+    marker: "(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)"
     provenance: "spec-fleet-chain-completeness CAP-1"
   - id: "MARSHL-CAP-103"
     spec: "pyforge-marshal"
@@ -6486,7 +6486,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-103"
     cited_as: ["spec-pyforge-marshal CAP-103", "spec-pyforge-marshal:CAP-103", "pyforge-marshal:CAP-103", "spec-fleet-chain-completeness CAP-2"]
     handle: "code-status preservation"
-    marker: "(shipped 2026-08-23; amended 2026-12-10: retires with its verb in Story 139.22, Epic 139)"
+    marker: "(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)"
     provenance: "spec-fleet-chain-completeness CAP-2"
   - id: "MARSHL-CAP-104"
     spec: "pyforge-marshal"
@@ -6504,7 +6504,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-105"
     cited_as: ["spec-pyforge-marshal CAP-105", "spec-pyforge-marshal:CAP-105", "pyforge-marshal:CAP-105", "spec-fleet-chain-completeness CAP-4"]
     handle: "orphan detection with review-gated cleanup"
-    marker: "(shipped 2026-08-23; amended 2026-12-10: retires with its verb in Story 139.22, Epic 139)"
+    marker: "(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)"
     provenance: "spec-fleet-chain-completeness CAP-4"
   - id: "MARSHL-CAP-106"
     spec: "pyforge-marshal"
@@ -6513,7 +6513,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-106"
     cited_as: ["spec-pyforge-marshal CAP-106", "spec-pyforge-marshal:CAP-106", "pyforge-marshal:CAP-106", "spec-fleet-chain-completeness CAP-5"]
     handle: "configurable per-project invocation"
-    marker: "(shipped 2026-08-23; amended 2026-12-10: retires with its verb in Story 139.22, Epic 139)"
+    marker: "(retired 2026-12-27: marshal planning chain-regenerate left with Story 139.22)"
     provenance: "spec-fleet-chain-completeness CAP-5"
   - id: "MARSHL-CAP-107"
     spec: "pyforge-marshal"
@@ -8061,7 +8061,7 @@ capabilities:
     ledger: "pyforge-marshal:CAP-278"
     cited_as: ["spec-pyforge-marshal CAP-278", "spec-pyforge-marshal:CAP-278", "pyforge-marshal:CAP-278"]
     handle: "the switch script runs where it is documented to run, or says in one line why it cannot"
-    marker: "(shipped 2026-10-26; amended 2026-12-07, Epic 139)"
+    marker: "(retired 2026-12-27: scripts/bmad-switch left the tree)"
     provenance: "spec-pyforge-marshal CAP-278"
   - id: "MARSHL-CAP-279"
     spec: "pyforge-marshal"
@@ -9996,7 +9996,7 @@ capabilities:
     ledger: "one-chain-per-station:CAP-4"
     cited_as: ["spec-one-chain-per-station CAP-4", "spec-one-chain-per-station:CAP-4", "one-chain-per-station:CAP-4"]
     handle: "Memlog sharding."
-    marker: ""
+    marker: "(retired 2026-12-27: the v6 Spec memlog shard set left with the move; v7 memlog.py has init, append and set only)"
     provenance: ""
   - id: "CHNSTN-CAP-5"
     spec: "one-chain-per-station"
