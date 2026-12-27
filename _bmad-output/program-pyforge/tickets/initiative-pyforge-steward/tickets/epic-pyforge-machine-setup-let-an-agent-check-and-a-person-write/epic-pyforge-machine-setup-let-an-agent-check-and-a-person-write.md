@@ -35,8 +35,6 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - MCHSTP-CAP-7: The product shall ship a skill with which an agent checks, and refuse each write that no person started. (E07)
 - E07-L01 (PRD `E07` line 1): This epic shall meet line 1 of `E07` as the PRD states it. ← MCHSTP-CAP-7
 - E07-L02 (PRD `E07` line 2): This epic shall meet line 2 of `E07` as the PRD states it. ← MCHSTP-CAP-7
-- E07-L03 (PRD `E07` line 3): This epic shall meet line 3 of `E07` as the PRD states it. ← MCHSTP-CAP-7
-- E07-L04 (PRD `E07` line 4): This epic shall meet line 4 of `E07` as the PRD states it. ← MCHSTP-CAP-7
 - E07-L05 (PRD `E07` line 5): This epic shall meet line 5 of `E07` as the PRD states it. ← MCHSTP-CAP-7
 
 ## Story Coverage Matrix

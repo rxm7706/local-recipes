@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A command writes a first lists file for a repository that has none"
 parent: epic-pyforge-machine-setup-write-a-second-repository-s-lists
-covers: [MCHSTP-CAP-8]
+covers: [MCHSTP-CAP-8, E08-L01, E08-L02, E08-L03, E08-L04]
 invariants: [INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["220.5"]

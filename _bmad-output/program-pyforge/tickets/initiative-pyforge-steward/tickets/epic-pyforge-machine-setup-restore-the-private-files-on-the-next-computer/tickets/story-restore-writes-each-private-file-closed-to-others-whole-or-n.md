@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Restore writes each private file closed to others, whole or not at all"
 parent: epic-pyforge-machine-setup-restore-the-private-files-on-the-next-computer
-covers: [MCHSTP-CAP-6]
+covers: [MCHSTP-CAP-6, E06-L01, E06-L02, E06-L05, E06-L08]
 invariants: [INV-8, INV-10, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, "217.4", "215.3"]

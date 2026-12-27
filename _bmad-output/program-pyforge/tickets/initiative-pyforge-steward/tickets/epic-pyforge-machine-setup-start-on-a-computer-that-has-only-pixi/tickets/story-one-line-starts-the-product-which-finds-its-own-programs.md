@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "One line starts the product, which finds its own programs"
 parent: epic-pyforge-machine-setup-start-on-a-computer-that-has-only-pixi
-covers: [MCHSTP-CAP-1]
+covers: [MCHSTP-CAP-1, E01-L01, E01-L07]
 invariants: [INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [2]

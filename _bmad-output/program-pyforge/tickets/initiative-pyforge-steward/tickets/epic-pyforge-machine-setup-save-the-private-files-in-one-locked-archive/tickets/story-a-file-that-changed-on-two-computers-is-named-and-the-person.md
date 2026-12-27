@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "A file that changed on two computers is named, and the person chooses"
 parent: epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive
-covers: [MCHSTP-CAP-5, MCHSTP-CAP-6]
+covers: [MCHSTP-CAP-5, MCHSTP-CAP-6, E05-L06]
 invariants: [INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [3]

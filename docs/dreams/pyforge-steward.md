@@ -13638,6 +13638,7 @@ So:
 - **bash is the default shell on each system, and finds the same tools for a person and for a program.** On that machine only an
   interactive terminal found pixi's programs. macOS changes its login shell to bash; Windows has no login shell, so its terminal
   starts pixi's bash. Each system starts a shell in its own way, so the lines differ.
+  The operator asked how to change the default; that the plan therefore holds it on macOS and Windows is the lead's reading.
 - **The machine setup is a product with a Dream of its own**, `docs/dreams/pyforge-machine-setup.md`: the private files, the encrypted
   archive, the one command, the check for what changed, and the skill. The rest of the operator's words of this day are there.
   What this repository itself needs stays here and does not wait for the product; that split is the lead's reading.

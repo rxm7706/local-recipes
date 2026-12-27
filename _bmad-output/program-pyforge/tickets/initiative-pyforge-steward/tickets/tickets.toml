@@ -1598,9 +1598,9 @@ after = [{ epic = 214, needs = "216.4 waits on 214.1" }, { epic = 215, needs = "
 [[epic]]
 id = 217
 slug = "epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive"
-title = "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5)"
+title = "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)"
 description = "A save on one system makes a file that opens with either secret and holds what the lists name."
-covers = ["MCHSTP-CAP-5"]
+covers = ["MCHSTP-CAP-5", "MCHSTP-CAP-6"]
 after = [{ epic = 213, needs = "217.1 waits on 213.1; 217.2 waits on 213.2; 217.3 waits on 213.4" }, { epic = 214, needs = "217.3 waits on 214.2" }]
 
 [[epic]]

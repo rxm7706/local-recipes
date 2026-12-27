@@ -4194,7 +4194,7 @@ Ubuntu, macOS and Windows each ship their own copies, in their own versions. **C
 
 **Consequences (testable):** `steward init` reports whether bash is the default (the login shell on Ubuntu and macOS, Windows Terminal's default profile on Windows); it starts each kind of shell that its data file lists, with the environment the system gives, and reports one that finds another copy first; inside `pixi run` the environment's programs stay first; the onboarding page says how bash becomes the default on each system and how to go back; the workflow proves each start of bash on the three runners. PowerShell and `cmd` are reported and not guaranteed, because Windows puts the machine's path before the user's.
 
-**The machine setup is a product.** A Spec unit `pyforge-machine-setup` joins this initiative, from the Dream `docs/dreams/pyforge-machine-setup.md` seeded on this date, with one constraint line and no capability line; its own PRD will hold its requirements.
+**The machine setup is a product.** A Spec unit `pyforge-machine-setup` joins this initiative, from the Dream `docs/dreams/pyforge-machine-setup.md` seeded on this date, with MCHSTP-CAP-1 to MCHSTP-CAP-12, one for each epic of its own PRD, which holds its requirements. Epics 212 to 225 hold its Stories. No FR of this document covers it.
 
 **FR space:** FR-91 to FR-98 registered. FR-99 is the next free id.
 

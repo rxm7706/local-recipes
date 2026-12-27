@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The package stands on the channel that the operator names"
 parent: epic-pyforge-machine-setup-publish-it-where-a-bare-computer-finds-it
-covers: [MCHSTP-CAP-9]
+covers: [MCHSTP-CAP-9, E09-L01, E09-L02, E09-L03]
 invariants: [INV-16]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["220.5"]

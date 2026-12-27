@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "Check starts each shell, and the way back is walked"
 parent: epic-pyforge-machine-setup-give-people-and-programs-the-same-shell
-covers: [MCHSTP-CAP-4]
+covers: [MCHSTP-CAP-4, E04-L05, E04-L07]
 invariants: []
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, 2, 3, "214.1"]

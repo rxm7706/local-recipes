@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "The skill ships in the package and setup places it"
 parent: epic-pyforge-machine-setup-let-an-agent-check-and-a-person-write
-covers: [MCHSTP-CAP-7]
+covers: [MCHSTP-CAP-7, E07-L01, E07-L02, E07-L05]
 invariants: [INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["214.3", "218.2", "216.4"]

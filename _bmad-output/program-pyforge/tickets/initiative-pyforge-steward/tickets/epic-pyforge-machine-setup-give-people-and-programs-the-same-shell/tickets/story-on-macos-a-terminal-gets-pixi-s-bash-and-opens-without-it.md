@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "On macOS a terminal gets pixi's bash, and opens without it"
 parent: epic-pyforge-machine-setup-give-people-and-programs-the-same-shell
-covers: [MCHSTP-CAP-4]
+covers: [MCHSTP-CAP-4, E04-L03, E04-L04]
 invariants: [INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1]

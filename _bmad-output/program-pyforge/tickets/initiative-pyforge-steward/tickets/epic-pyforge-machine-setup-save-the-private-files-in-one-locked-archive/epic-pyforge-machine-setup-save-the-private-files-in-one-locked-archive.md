@@ -1,9 +1,9 @@
 ---
 type: epic
-title: "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5)"
+title: "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)"
 parent: initiative-pyforge-steward
-covers: [MCHSTP-CAP-5]
-invariants: [INV-4, INV-5, INV-7, INV-8]
+covers: [MCHSTP-CAP-5, MCHSTP-CAP-6]
+invariants: [INV-4, INV-5, INV-7, INV-8, INV-9]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -11,7 +11,7 @@ refined: true
 risk: high
 ---
 
-# Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5)
+# Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)
 
 ## Description
 
@@ -29,12 +29,14 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-5 — No value shown: This epic shall keep the rule as the PRD states it.
 - INV-7 — Trust never travels: This epic shall keep the rule as the PRD states it.
 - INV-8 — Never in clear: This epic shall keep the rule as the PRD states it.
+- INV-9 — Refuse before the first write: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)
 - E05-L01 (PRD `E05` line 1): This epic shall meet line 1 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L02 (PRD `E05` line 2): This epic shall meet line 2 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L03 (PRD `E05` line 3): This epic shall meet line 3 of `E05` as the PRD states it. ← MCHSTP-CAP-5
@@ -66,6 +68,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 ## References
 
 - parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, MCHSTP-CAP-5
+- parent — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md, section Requirements, MCHSTP-CAP-6
 - dream — docs/dreams/pyforge-machine-setup.md, section Operator rulings
 - prd — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md
 - architecture — _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md

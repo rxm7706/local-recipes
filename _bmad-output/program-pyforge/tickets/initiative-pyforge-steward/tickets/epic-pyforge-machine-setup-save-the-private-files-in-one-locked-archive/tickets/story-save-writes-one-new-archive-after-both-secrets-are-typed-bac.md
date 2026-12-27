@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "Save writes one new archive after both secrets are typed back"
 parent: epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive
-covers: [MCHSTP-CAP-5]
+covers: [MCHSTP-CAP-5, E05-L01, E05-L03, E05-L07, E05-L08]
 invariants: [INV-4, INV-8]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, 2, "213.4", "214.2"]

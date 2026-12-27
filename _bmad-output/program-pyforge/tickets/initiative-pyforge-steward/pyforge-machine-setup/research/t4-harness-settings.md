@@ -8,6 +8,8 @@ Know first:
 - Gemini CLI dropped consumer plans on June 18, 2026; enterprise licences and some API keys remain (gm:README.md, H).
 - VS Code favours its "Copilot harness" (`~/.copilot`); the Local harness goes in February 2027 (vs:agents/run/agent-harnesses, H).
 
+A path that starts with `.gemini/` is in the person’s home folder.
+
 ## Harness by system
 
 | Harness | Ubuntu: settings; sign-in | macOS | Windows 11 | Trust keys (never travel) | User skills |
@@ -17,8 +19,8 @@ Know first:
 | Cursor editor | `~/.config/Cursor/User/` (M); not documented | `~/Library/Application Support/Cursor/User/` (M) | `%APPDATA%\Cursor\User\` (M) | `permissions.json`, `sandbox.json` | `~/.cursor/skills`, `~/.agents/skills` |
 | `cursor-agent` (legacy) | `~/.cursor/cli-config.json`; `auth.json` (M) | same; Keychain (M) | same; not documented | `approvalMode` (M) | as editor |
 | `grok` | `~/.grok/config.toml`; not documented | same | same | `permission_mode` | `~/.grok/skills`, `~/.agents/skills` |
-| Antigravity, `agy` | `~/.gemini/antigravity-cli/settings.json`; Secret Service | same; Keychain | same; Credential Manager | `trustedWorkspaces`, `toolPermission` | `~/.gemini/config/skills`, `~/.agents/skills` |
-| Gemini CLI | `~/.gemini/settings.json`; keychain or encrypted file | same | same | `trustedFolders.json` | `~/.gemini/skills`, `~/.agents/skills` |
+| Antigravity, `agy` | `.gemini/antigravity-cli/settings.json`; Secret Service | same; Keychain | same; Credential Manager | `trustedWorkspaces`, `toolPermission` | `~/.gemini/config/skills`, `~/.agents/skills` |
+| Gemini CLI | `.gemini/settings.json`; keychain or encrypted file | same | same | `trustedFolders.json` | `~/.gemini/skills`, `~/.agents/skills` |
 | VS Code + Copilot | `~/.config/Code/User/`, `~/.copilot/`; keyring | `~/Library/Application Support/Code/User/`; Keychain | `%APPDATA%\Code\User\`; Credential Manager | `chat.tools.*`, `trustedFolders` | `~/.copilot/skills`, `~/.agents/skills` |
 | Codex CLI | `~/.codex/config.toml`; `auth.json` or OS store | same | same | `trust_level`, `approval_policy` | `~/.agents/skills` |
 
@@ -29,7 +31,7 @@ Know first:
 - **Cursor editor**, in `~/.cursor/`: `mcp.json`, `hooks.json`, `hooks/`, `skills/`, `agents/`, `commands/`, `plugins/local/`, `permissions.json`, `sandbox.json` (gbw:customize-cursor, gbw:reference/permissions, H). User Rules live in the app (gbw:rules, H). `settings.json` and `keybindings.json` paths are not vendor documented ([cur-paths], M).
 - **`cursor-agent`**: `cli-config.json`; `CURSOR_CONFIG_DIR`, or `XDG_CONFIG_HOME` on Linux ([cli-3p], M).
 - **`grok`**: `config.toml`, `hooks/`; `GROK_HOME` (gb:settings, gb:cli/reference, H).
-- **Antigravity**: shared `~/.gemini/config/` (`rules/`, `skills/`, `agents/`, `plugins/`, `mcp_config.json`, `hooks.json`) plus `~/.gemini/AGENTS.md` and `GEMINI.md` (ag:customization-discovery, ag:mcp, ag:hooks, H). CLI: `~/.gemini/antigravity-cli/settings.json`, `keybindings.json` (ag:cli/reference, H). App/IDE paths, folder variable: not documented.
+- **Antigravity**: shared `~/.gemini/config/` (`rules/`, `skills/`, `agents/`, `plugins/`, `mcp_config.json`, `hooks.json`) plus `~/.gemini/AGENTS.md` and `GEMINI.md` (ag:customization-discovery, ag:mcp, ag:hooks, H). CLI: `.gemini/antigravity-cli/settings.json`, `keybindings.json` (ag:cli/reference, H). App/IDE paths, folder variable: not documented.
 - **Gemini CLI**, in `~/.gemini/`: `settings.json` (also MCP, hooks), `GEMINI.md`, `keybindings.json`, `policies/*.toml`, `.env`. `GEMINI_CLI_HOME` names the parent of `.gemini` (gm:docs/reference/configuration.md, H).
 - **VS Code**: `User/` holds `settings.json`, `keybindings.json`, `profiles/` (vs:configure/settings, vs:configure/keybindings, H). `--user-data-dir` or portable mode moves them (vs:configure/command-line, H).
 - **Copilot**, in `~/.copilot/`: `settings.json`, `config.json` (state), `mcp-config.json`, `permissions-config.json`, `copilot-instructions.md`, `instructions/`, `skills/`, `agents/`, `hooks/`. `COPILOT_HOME` moves it ([gh-dir], H).
@@ -119,9 +121,9 @@ My advice. "Filter" = copy named keys only. Keychain entries never travel.
 | `~/.cursor/permissions.json`, `sandbox.json`, `cli-config.json`, `auth.json`, `hooks.json` | no | whole |
 | `~/.grok/config.toml` | filter | `model.api_key`, `permission_mode`, `yolo` |
 | `~/.gemini/AGENTS.md`, `GEMINI.md`, `config/rules/`, `config/skills/` | yes | — |
-| `~/.gemini/config/mcp_config.json` | filter | headers, `env` |
-| `~/.gemini/antigravity-cli/settings.json`, `~/.gemini/settings.json` | filter | section 3 keys, `mcpServers.*.env`, `hooks` |
-| `~/.gemini/config/hooks.json`, `trustedFolders.json`, `policies/`, `.env`, `oauth_creds.json`, `*-tokens.json` | no | whole |
+| `.gemini/config/mcp_config.json` | filter | headers, `env` |
+| `.gemini/antigravity-cli/settings.json`, `.gemini/settings.json` | filter | section 3 keys, `mcpServers.*.env`, `hooks` |
+| `.gemini/config/hooks.json`, `trustedFolders.json`, `policies/`, `.env`, `oauth_creds.json`, `*-tokens.json` | no | whole |
 | VS Code `User/settings.json` | filter; Settings Sync only with those in `settingsSync.ignoredSettings` | `chat.tools.*`, `chat.permissions.default`, `chat.defaultConfiguration`, `security.workspace.trust.*`, paths |
 | `~/.copilot/copilot-instructions.md`, `instructions/`, `skills/`, `agents/` | yes | — |
 | `~/.copilot/settings.json`, `mcp-config.json` | filter | `allowedUrls`, `sandbox.*`, keys, headers |

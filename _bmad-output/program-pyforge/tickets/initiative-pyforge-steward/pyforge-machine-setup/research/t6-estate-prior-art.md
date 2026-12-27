@@ -97,10 +97,10 @@ None of the new files exists yet. Operator questions a-f are open except e (bash
 - Hand-written prefix rows, `docs/foundry/capability-id-map.yaml:122-128` (PPLWKB), `:129-135` (KNWPCK): spec, space CAP, initiative, companions, cited_by, ledger_prefix. Capability rows follow with `(ready <date>)` markers (about :9301).
 - `capability-ledger.yaml:4653` on: per capability `spec, station, heading, path, mode: A-only, expiry: "flip"`, note.
 - Initiative front matter `surface: <unit>: []`, `owner-dream`, `fold-exemption: different-lifecycle`. **Machine setup already has these** (steward ticket :17, :27, :36), a Constraints line (:593) and a Dream index row (`docs/dreams/README.md:229`). It lacks prefix, ledger rows and capability lines.
-- Capability lines `- PREFIX-CAP-n:` stand in the ticket's Requirements (scribe :122-134; steward about :416-455). The workbench also adds documents to `sources` (3) and `companions` (8); knowledge packs adds none.
+- Capability lines `- <PREFIX>-CAP-n:` stand in the ticket's Requirements (scribe :122-134; steward about :416-455). The workbench also adds documents to `sources` (3) and `companions` (8); knowledge packs adds none.
 - Each Story carries `flag-exempt: standalone-product` (`guild-roster.json:128-142`).
 
-**Numbering** [read]. Epics per station, Stories N.M. Knowledge packs: scribe 56-70 (69, trials, written first; 70 release gate). Workbench: steward 174-178 and 182-210 (174 trials, 33 Stories). Titles read "`<goal>` (`<product>` E05; PREFIX-CAP-5)", E from the PRD. Estate-side work gets station epics (scribe 50-52, 54, 55; steward 181). Highest steward epic in this worktree: 211.
+**Numbering** [read]. Epics per station, Stories N.M. Knowledge packs: scribe 56-70 (69, trials, written first; 70 release gate). Workbench: steward 174-178 and 182-210 (174 trials, 33 Stories). Titles read "`<goal>` (`<product>` E05; <PREFIX>-CAP-n)", E from the PRD. Estate-side work gets station epics (scribe 50-52, 54, 55; steward 181). Highest steward epic in this worktree: 211.
 
 **`marshal-policy.toml`** [read]. One `[epic_surfaces]` entry per epic (steward table :62, workbench block :2366-2411; scribe table :55, comment about :455-465). A product-folder glob waits until a tracked file exists; each Story declares a matching `surface`.
 

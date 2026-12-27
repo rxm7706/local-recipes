@@ -3,7 +3,7 @@ type: epic
 title: "Prove the layer below (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5]
-invariants: [INV-1, INV-2, INV-3, INV-8, INV-15]
+invariants: [INV-1, INV-2, INV-3, INV-8, INV-15, INV-16]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -30,6 +30,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-3 — Looking changes nothing: This epic shall keep the rule as the PRD states it.
 - INV-8 — Never in clear: This epic shall keep the rule as the PRD states it.
 - INV-15 — Licence: This epic shall keep the rule as the PRD states it.
+- INV-16 — Released from its folder: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -39,10 +40,6 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - MCHSTP-CAP-3: WHEN a person says yes to a preview, the product shall put the listed programs and settings in place and change nothing else. (E03)
 - MCHSTP-CAP-4: The product shall make bash the default shell and let people and programs find the same four programs first on each system. (E04)
 - MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
-- E01-L01 (PRD `E01` line 1): This epic shall meet line 1 of `E01` as the PRD states it. ← MCHSTP-CAP-1
-- E03-L04 (PRD `E03` line 4): This epic shall meet line 4 of `E03` as the PRD states it. ← MCHSTP-CAP-3
-- E04-L01 (PRD `E04` line 1): This epic shall meet line 1 of `E04` as the PRD states it. ← MCHSTP-CAP-4
-- E04-L03 (PRD `E04` line 3): This epic shall meet line 3 of `E04` as the PRD states it. ← MCHSTP-CAP-4
 
 ## Story Coverage Matrix
 

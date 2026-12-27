@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "Setup writes settings by line and key, with a copy of each file first"
 parent: epic-pyforge-machine-setup-put-the-programs-and-settings-in-place
-covers: [MCHSTP-CAP-3]
+covers: [MCHSTP-CAP-3, E03-L02, E03-L04, E03-L07]
 invariants: [INV-9, INV-10, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, "213.4"]

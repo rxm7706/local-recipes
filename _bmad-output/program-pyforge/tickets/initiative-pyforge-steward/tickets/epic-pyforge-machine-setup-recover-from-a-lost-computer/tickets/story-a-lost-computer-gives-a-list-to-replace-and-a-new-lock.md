@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A lost computer gives a list to replace and a new lock"
 parent: epic-pyforge-machine-setup-recover-from-a-lost-computer
-covers: [MCHSTP-CAP-10]
+covers: [MCHSTP-CAP-10, E10-L01, E10-L02, E10-L03]
 invariants: [INV-5]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["220.5"]

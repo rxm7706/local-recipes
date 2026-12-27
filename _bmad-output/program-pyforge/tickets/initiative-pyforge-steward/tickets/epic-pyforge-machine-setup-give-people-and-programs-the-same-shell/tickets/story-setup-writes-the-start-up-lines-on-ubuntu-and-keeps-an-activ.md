@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "Setup writes the start-up lines on Ubuntu and keeps an active environment first"
 parent: epic-pyforge-machine-setup-give-people-and-programs-the-same-shell
-covers: [MCHSTP-CAP-4]
+covers: [MCHSTP-CAP-4, E04-L01, E04-L02, E04-L06]
 invariants: [INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["215.3"]

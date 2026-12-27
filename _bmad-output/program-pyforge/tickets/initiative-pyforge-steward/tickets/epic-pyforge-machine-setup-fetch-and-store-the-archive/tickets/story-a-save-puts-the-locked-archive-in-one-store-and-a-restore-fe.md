@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "A save puts the locked archive in one store and a restore fetches the newest"
 parent: epic-pyforge-machine-setup-fetch-and-store-the-archive
-covers: [MCHSTP-CAP-12]
+covers: [MCHSTP-CAP-12, E12-L01, E12-L02, E12-L03]
 invariants: [INV-6]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["221.1", "222.1", "223.1"]

@@ -83,7 +83,7 @@ and the one archive.
 estate's repositories. A stranger's use is a wish.
 
 **Is one archive the best design?** It is not the strongest one. Files locked one by one in a private Git repository keep a history for each and can be merged. The
-operator asked for one archive that is easy to move and to understand. AD-10 catches the case that one archive handles worst, two computers that both changed.
+operator asked for one archive that is easy to move and to understand. pyforge-machine-setup:AD-10 catches the case that one archive handles worst, two computers that both changed.
 
 **What does it cost to keep?** Three systems, five programs below it that change, and two tables about harnesses that change often. The tables are the
 real cost. A table that is 180 days old says so.
