@@ -63,6 +63,7 @@ request, deferral row, retrospective, walkable in both directions.
 | Runtimes and pins | "update to python 3.14.11 and nodejs 26 and update the pins of libraries and packages to the latest version -- and updates the upstream todos"; PostgreSQL 17 "has been addressed by building postgresql 17 again" |
 | Pull requests | "Refresh with pixi can be its own pr after 57" (superseded by the next row) |
 | Owed work, 2026-12-26 | "58 merges as the rename; all owed work goes in one next PR" |
+| Two persona lines, 2026-12-26 | "Add the fix" (they go in 58, an exception to the row above) |
 | Sentinel | "if sentinel was fully aborbed and just legacy no need to restore it - or even save a copy" (with `archive/` kept, the files stay there) |
 | Terms to remove, all four picked | "cf-atlas-legacy / cf_atlas", "marshal factory spin" (later: parked as `factory loop`), "Claude Design", "BMAD v6 move machinery" |
 | Old trails | "we dont want to leave old legacy stuff around" |
@@ -214,10 +215,10 @@ The compiled skill `cf-atlas-legacy` (ruled). Nothing else is removed.
 - **Old names that stay:** dated records (`archive/` among them); compiled skill versions that are no longer
   active; `recipes/kedro-hub/`, an earlier draft recipe named `django-kedro`, which the check does not read; the
   dated marshal scan documents and BMAD 6 install documents the names file sets aside.
-- **Not the ruled terms, still owed:** BMAD 6 skill names and planning paths. Two of them are instructions, not
-  history: `_bmad/custom/bmad-agent-architect.toml` line 13 and `_bmad/custom/bmad-agent-pm.toml` line 19 tell the
-  persona to mint a capability through `bmad-spec`, a skill that is not installed (`bmad-agent-po` does that now).
-  Code that mentions the old planning paths was not read line by line.
+- **Not the ruled terms:** the architect and product-manager persona overrides are fixed here (they named
+  `bmad-spec`, not installed, and a `SPEC.md` that no longer exists). Other BMAD 6 names and paths are still owed.
+  Most are text. Each old-path reader in code has its reason in `scripts/v6_planning_path_baseline.toml`: a fallback
+  for a checkout with no tickets, or the parked `bmad-loop`, which waits on marshal Story 139.24.
 - **Not live:** branches `django-kedro-dream` and `django-kedro-plan` (pull requests 19 and 21, closed): every file
   they touch exists on `main`.
 - **Products:** naming is ready once this merges. That a product Story builds is not shown: no dispatch of either
@@ -495,7 +496,7 @@ each retirement still needs their yes on the list first.
 
 - BMAD 6 skill names and planning paths. Outside `archive/`, `_bmad-output/` and `docs/dreams/`, `main` has 514
   mentions of eight BMAD 6 skill names and 2,718 of `planning-artifacts`, `sprint-status.yaml` and `SPEC.md`.
-  Start with the two instruction lines named in section 6.
+  Read `scripts/v6_planning_path_baseline.toml` first: it says why each old-path reader in code stays.
 - History and "legacy" wording in living documents and code (not in this pull request: 9 of 45 rewordings the
   first attempt made were false or broken).
 - Removal of the outside design-tool round trip and of the BMAD 6 move machinery, after the operator sees each list.

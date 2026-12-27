@@ -95,7 +95,7 @@ Rules, always:
 Step 1. If pull request 58 is not merged and you did not build it: run mission section 7, report each exit code and each failure, change nothing, and wait for me.
 
 Step 2. After 58 merges, run the comparison with pull request 57 (mission section 9). Give me one list for each area, each item with what it removes or changes and what follows if I keep it or drop it:
- a. BMAD 6 skill names and planning paths, starting with the two persona override lines that name bmad-spec
+ a. BMAD 6 skill names and planning paths in documents and code (scripts/v6_planning_path_baseline.toml records why each old-path reader in code stays)
  b. history and "legacy" wording
  c. the outside design-tool round trip
  d. the BMAD 6 move machinery
