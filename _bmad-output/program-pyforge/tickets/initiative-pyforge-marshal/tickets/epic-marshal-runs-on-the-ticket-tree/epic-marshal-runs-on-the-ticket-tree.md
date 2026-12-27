@@ -58,8 +58,8 @@ Minted 2026-12-06 from the station Dream's entry of the same date, "Marshal runs
 - MARSHL-CAP-13: Marshal shall let an installed repo prove in CI that it still conforms to the model
 - MARSHL-CAP-37: Marshal shall show `awaiting-operator`, `confirm`, `preserve_ref` and `sweeps_refused` wherever an operator looks
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
-- MARSHL-CAP-41: The eight station `project-context.md` rulebooks stay retired, and a station's living rules sit in the instruction files
-- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md shall read that pointer through AGENTS.md
+- MARSHL-CAP-41: Marshal shall keep the eight `project-context.md` rulebooks retired and each station's living rules in the instruction files
+- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md reads that pointer through AGENTS.md
 - MARSHL-CAP-60: Run journals, sprint feeds and merge-subject conventions shall feed the fleet view in `scripts/fleet_scan.py`
 - MARSHL-CAP-80: A single function, `resolve_project()` in `scripts/fleet_scan.py`, shall map a dashboard slug to its real project directory and planning-artifact paths
 - MARSHL-CAP-81: Marshal shall discover each initiative from the planning store, so a new station appears without an edit

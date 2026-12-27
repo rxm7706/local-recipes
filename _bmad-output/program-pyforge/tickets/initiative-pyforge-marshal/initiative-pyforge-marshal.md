@@ -348,8 +348,8 @@ pyforge-marshal, converted from its v6 planning folder.
 - MARSHL-CAP-38: Marshal shall carry a hand-driven build-auto run's spec-frontmatter `deferred:` list to the tracked ledger without a human relay
 - MARSHL-CAP-39: Marshal shall describe the 6.11 infra in `architecture-bmad-infra.md` and refresh the 8 per-station `project-context.md` rulebooks
 - MARSHL-CAP-40: The guard shall follow the installed era's shim list, with `bmad-checkpoint-preview` joining the tuple
-- MARSHL-CAP-41: The eight station `project-context.md` rulebooks stay retired, and a station's living rules sit in the instruction files
-- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md shall read that pointer through AGENTS.md
+- MARSHL-CAP-41: Marshal shall keep the eight `project-context.md` rulebooks retired and each station's living rules in the instruction files
+- MARSHL-CAP-42: Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md reads that pointer through AGENTS.md
 - MARSHL-CAP-43: Marshal shall refresh `.claude/skills/bmad-loop-setup` and add a meta-test that diffs the three repo skills against the installed `bmad_loop/data/skills`
 - MARSHL-CAP-44: Every live caller shall lead with the live skill id, `bmad-agent-dev`, with history glossed and never rewritten
 - MARSHL-CAP-45: TEA's `bmad-tea-*` workflows shall produce every station's `test-architecture.md`, with the generator retiring behind an equivalence check

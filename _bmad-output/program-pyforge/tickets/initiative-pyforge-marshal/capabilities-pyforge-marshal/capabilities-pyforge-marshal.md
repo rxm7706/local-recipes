@@ -176,13 +176,13 @@ the guard follows the installed era's shim list: `bmad-checkpoint-preview` (a ne
 
 ## MARSHL-CAP-41
 
-The eight station `project-context.md` rulebooks stay retired, and a station's living rules sit in the instruction files. Success: no station `project-context.md` rulebook remains under `_bmad-output/projects/`.
+Marshal shall keep the eight `project-context.md` rulebooks retired and each station's living rules in the instruction files. Success: no station `project-context.md` rulebook remains under `_bmad-output/projects/`.
 
 Former text: `persistent_facts` ships empty and stays empty (D1); the eight station `project-context.md` rulebooks retire with every consumer migrated first — doctor `sources/factory.py` classification and its `pin-behind (context)` row, `scripts/fleet_scan.py`, `scripts/bmad_drift_check.py`, SYNC-RUNBOOK's living-doc cadence (rows 7–9 / 45–49 / 83–85) — and `bmad-project-context audit` becomes the post-upgrade step. Success: `bmad-drift-check` and the detectors are green with zero `project-context.md` rows; SYNC-RUNBOOK's cadence names `architecture-bmad-infra.md` + the AGENTS.md block only; no `pin-missing` HARD finding is left behind.
 
 ## MARSHL-CAP-42
 
-Living instruction files point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md reads that pointer through AGENTS.md. Success: AGENTS.md names that generated page, and CLAUDE.md imports AGENTS.md.
+Living instruction files shall point at `docs/reference/bmad-estate-llms-full.md`, and CLAUDE.md reads that pointer through AGENTS.md. Success: AGENTS.md names that generated page, and CLAUDE.md imports AGENTS.md.
 
 Former text: `llms.txt` / `llms-full.txt` are discontinued, so CLAUDE.md § BMAD Method Documentation re-points (local copy = the last snapshot, generated 2026-08-17, 6.11-era, frozen; live = the task-organized docs site + the package CHANGELOG); `bmad-checkpoint-preview` → `bmad-walkthrough` in living docs; `architecture-bmad-infra.md` re-grounded to 6.12 after the apply (MARSHL-CAP-7's cadence: once per core minor). Success: no live doc cites the dead URL; `source_pin` reads BMAD 6.12.0.
 
