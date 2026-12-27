@@ -121,6 +121,7 @@ scripts/bmad_tea_playwright.py       # the test-architecture matrix generator th
 scripts/fresh_clone_proof.py         # steward Story 165.12 (STEWRD-CAP-194): proves a fresh clone with an empty Tier 3 passes the gates and can dispatch
 scripts/v6_planning_path_check.py    # steward Story 165.4: the guard that no live file names a retired v6 planning path
 scripts/v6_planning_path_baseline.toml  # steward Story 165.4: the guard's baseline, grouped by the lane that clears each entry; only shrinks
+scripts/older_skill_name_check.py    # canonical follow-up slice 5: the guard that a living instruction or skill names none of the eight BMAD 6 skill names; same class as the v6 planning-path guard above
 scripts/cap_citation_rewrite.py      # steward Story 165.13: rewrites each live capability citation to its prefixed id (operator ruling (ch)); re-run at each landing
 scripts/cap_citation_files.toml      # steward Story 165.13: the rewrite's and the check's list of live, dated, kept and elsewhere files
 scripts/cap_citation_check.py        # steward Story 165.13: the repo detector that no live file cites a capability in a pre-move form
