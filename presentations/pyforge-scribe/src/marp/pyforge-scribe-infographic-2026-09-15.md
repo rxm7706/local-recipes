@@ -45,7 +45,7 @@ Claude Code's auto-memory is per-machine and per-operator, invisible to teammate
 
 | Holds | What it means |
 | --- | --- |
-| **Capture** (CAP-1, CAP-17, CAP-36) | records under `.claude/memory/<type>/`, each line in a topic hub; an index of hubs every session imports; promotion and transcript mining propose, then wait |
+| **Capture** (CAP-1, CAP-17, CAP-36) | records under `.agents/memory/<type>/`, each line in a topic hub; an index of hubs every session imports; promotion and transcript mining propose, then wait |
 | **Compile** (CAP-2, CAP-8, CAP-10–13, CAP-18–20, CAP-26) | every named surface rebuilt nightly; supersession ends a record, never deletes it; every store keeps its compile time |
 | **Recall** (CAP-3, CAP-14, CAP-16, CAP-21–25) | a cited answer or the explicit miss; `--mode`, `--scope`, `--kind`; the same for every caller |
 | **The contract and its reach** (CAP-4, CAP-27, CAP-31, CAP-32) | one written `contract.md`; one `AGENTS.md` for every harness; the local cluster; the derived BMAD-estate catalog |

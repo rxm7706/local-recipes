@@ -73,7 +73,7 @@ What Scribe does, and the CLI that does it.
 
 ## What Scribe owns
 
-**Team memory** — checked-in records under `.claude/memory/`, filed under topic hubs, with an index of hubs every session imports.
+**Team memory** — checked-in records under `.agents/memory/`, filed under topic hubs, with an index of hubs every session imports.
 
 **The knowledge graph** — Sentinel's core, built: compiled nightly from the team's real tools, through one storage port.
 
