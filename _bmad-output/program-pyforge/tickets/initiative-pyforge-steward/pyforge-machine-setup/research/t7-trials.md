@@ -76,8 +76,10 @@ nine steps, five archives and six versions. A fault is a version that disappears
 |---|---|---|
 | The first draft: any archive may be saved from, and one agreed version is trusted for every archive | 825,189, up to seven steps | Versions lost, the shortest after three steps: edit, save, restore the archive from before |
 | The PRD's two tables | 18,229,142, up to nine steps | None lost |
+| The same, with saves that another file caused | 22,004,190, up to eight steps | None lost |
+| The same, from an archive that does not hold the file yet while two computers have one | 89,933,344, up to eight steps | None lost |
 
-The model says nothing of several files at once, of `settings` keys or of a stop half-way. Stories 217.4, 218.2 and 218.3 test the program itself.
+The model says nothing of `settings` keys, of a new lock or of a stop half-way. Stories 217.4, 218.2 and 218.3 test the program itself.
 
 ## What is still open
 

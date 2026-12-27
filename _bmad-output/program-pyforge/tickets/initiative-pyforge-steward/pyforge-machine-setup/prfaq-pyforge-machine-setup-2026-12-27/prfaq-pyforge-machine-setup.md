@@ -1,7 +1,7 @@
 ---
 title: "Press release and hard questions: pyforge-machine-setup"
 template: prfaq
-version: 1.1.0
+version: 1.1.1
 status: draft
 created: "2026-12-27"
 updated: "2026-12-27"
@@ -33,18 +33,18 @@ opens if you forget the passphrase. The sign-ins and a few steps stay yours, and
 It adds lines to your start-up files and replaces none of them. It keeps a copy of all that it changes. It never carries the settings that make a coding agent
 trust a folder or stop asking, because those are a decision for each computer.
 
-Coding agents get a skill. An agent can say what is missing and which command you should run. The product shows it no key and refuses a write that a coding agent started.
+Coding agents get a skill. An agent can say what is missing and which command you should run. The product shows it no key and refuses a write that it can tell a coding agent started.
 
 It is a thin layer over tools that people already use: pixi for programs from conda-forge, `mise` for the rest and for settings, and the open
 `age` format for the lock. If the product disappears, the lists are plain text, and the `age` program opens the archive.
 
 ## Customer FAQ
 
-**What do I install by hand?** pixi. In release Match also a clone of the repository, for which pixi brings git.
+**What do I install by hand?** pixi. On a Mac also Homebrew, when the repository's file takes a program from it. In release Match also a clone of the repository, for which pixi brings git.
 
 **Which computers does it run on?** Ubuntu 24.04 and 26.04 on x86-64, macOS 15 and later on Apple silicon, and Windows 11 on x86-64. On another Linux it brings pixi's programs only.
 
-**What runs on my computer when I type `check`?** The product, pixi and `mise` to list programs, git to ask whether a file is ignored, your own shells to see what they find, and the sign-in checks that the repository's
+**What runs on my computer when I type `check`?** The product, pixi and `mise` to list programs, git to ask whether a file is ignored, your own shells to see what they find, and the checks of sign-ins and steps that the repository's
 file names. It writes nothing itself.
 
 **Does anything leave my computer?** The product sends nothing. pixi and `mise` download programs, and a sign-in check asks its own service. You move the archive yourself.
@@ -81,7 +81,7 @@ the harness's own limits, or a separate account.
 
 **Is my archive private if its address leaks?** Its content is. Its size, its date and the fact that it exists are not.
 
-**Do I have to trust the repository?** As much as when you run its code. Its lists name programs to install, which `setup` shows first, and commands that check a sign-in, which `check` runs at once. Do not run it in a
+**Do I have to trust the repository?** As much as when you run its code. Its lists name programs to install, which `setup` shows first, and commands that check a sign-in or a step, which `check` runs at once. Do not run it in a
 repository that you would not build.
 
 ## Internal FAQ

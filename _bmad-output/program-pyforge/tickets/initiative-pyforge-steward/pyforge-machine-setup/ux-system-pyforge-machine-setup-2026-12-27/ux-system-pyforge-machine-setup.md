@@ -1,7 +1,7 @@
 ---
 title: "Design system: pyforge-machine-setup"
 template: ux-system
-version: 1.1.0
+version: 1.1.1
 status: draft
 created: "2026-12-27"
 updated: "2026-12-27"
@@ -45,7 +45,7 @@ One program, `pyforge-machine-setup`, and four commands.
 | `--to FOLDER` | `save` | Where the new archive goes. Without it: the home folder |
 | `--keep here NAME`, `--keep archive NAME` | `restore` | Which one to keep where both changed. Can be given several times; `NAME` may be `all` |
 | `--older` | `restore` | Use an archive older than the last one used here |
-| `--drop NAME` | `save` | Leave this file out of the new archive. Nothing else ever takes a file out |
+| `--drop NAME` | `save` | Leave this file out of the new archive, when the lists no longer name it. Nothing else ever takes a file out |
 | `--new-lock` | `save ARCHIVE` | Make a new key, passphrase and recovery code |
 | `--recovery` | `save`, `restore` | Ask for the recovery code in place of the passphrase |
 | `--version`, `--help` | all | |
@@ -87,7 +87,9 @@ Last restored here: 2026-12-27 09:14 +00:00. This check cannot see whether a new
 ```
 
 A green run ends: `All 27 are as listed. This does not say that the list is complete or that a build passes.` When a row is not required and missing, or a step has no check, the line counts them apart: `All 27 are as listed, 1 is not
-required and missing, 2 are yours to check.` Then comes the line on the last save or restore, or `No archive was saved or restored here.`
+required and missing, 2 are yours to check, 1 way to start a program cannot be set.` Then comes the line on the last save or restore, or `No archive was saved or restored here.`
+
+**A preview of `restore`** begins: `Archive of {time}, saved on {system}.`
 
 **The preview** names each change with `add`, `change` or `install`, the file or the program, and the lines or the source. It ends: `Nothing was changed. To
 make these 6 changes:` and the whole line. A changed version reads `change gh 2.86.0 to 2.108.0`, and says `lower` where it goes down.
@@ -104,23 +106,26 @@ next step only where the last column says so; each other one is the person's.
 
 | Code | Kind | Word | Group | Text | Next step | Agent |
 |---|---|---|---|---|---|---|
-| `program-missing` | differs | missing | programs | {name} {version} is missing. | *(setup)*, or the page for a program that a person installs | yes |
+| `program-missing` | differs | missing | programs | {name} {version} is missing. | *(setup)*, or the page for a program that a person installs | yes; no for a page |
 | `program-other-version` | differs | other version | programs | {name} {found} is here. The list has {version}. | *(setup)* | yes |
 | `program-not-first` | differs | second | programs | {name} is found first in {folder} and not in pixi's folder. | *(setup)* | yes |
+| `source-missing` | differs | no installer | programs | {name} comes from {Homebrew, or: winget}, which is not on this computer. | Its page; then *(setup)* | no |
 | `setting-missing` | differs | missing | settings | {file} does not hold {key, or: the listed line}. | *(setup)* | yes |
 | `setting-differs` | differs | different | settings | {key} in {file} is not as listed. | *(setup)* | yes |
 | `shell-not-default` | differs | not default | shell | bash is not the default shell. | The step for this system | no |
 | `shell-other-program` | differs | second | shell | {way to start} finds {name} in {folder} first. | *(setup)* | yes |
+| `lines-undone` | differs | second | shell | {way to start} finds {name} in {folder} first. The listed lines are in {file}, and a later line undoes them. | Look at {file}, after the product's first line | no |
 | `private-missing` | differs | missing | private files | {name} is missing. | *(restore ARCHIVE)* | no |
-| `private-changed` | differs | changed | private files | {name} differs from the archive of {time}. | *(save ARCHIVE)* | no |
+| `private-changed` | differs | changed | private files | {name} differs from the archive of {time}. Or: {name} is not in the archive of {time}. | *(save ARCHIVE)* | no |
 | `private-exposed` | differs | exposed | private files | Others can read {name}. Or: git tracks {name}. Or: git does not ignore {name} in this checkout. | `chmod 600 {file}` or Windows' own command; or: add it to `.gitignore`, and replace the key if it was ever pushed | no |
 | `signed-out` | differs | signed out | accounts | {account} is signed out. It is needed to {why}. Without a `reach` in its row: {account} is signed out, or cannot be reached. | The account's `sign-in` | no |
 | `step-open` | differs | open | steps | {name}. {why} | The step's `do` | no |
 | `skill-old` | differs | old, or: missing | product | The skill in {folder} is from version {found}. Or: There is no skill in {folder}. | *(setup)* | yes |
 | `lock-damaged` | differs | damaged | private files | One of the two locked keys in this archive changed. The {words, or: recovery code} may not open it any more. | *(save ARCHIVE --new-lock)* | no |
+| `start-told` | note | cannot be set | shell | {way to start} finds {name} in {folder} first. No start-up file reaches it. | Start it from a terminal, if it needs {name} | no |
 | `step-yours` | note | yours | steps | {name}: this cannot be checked. | The step's `do` | no |
 | `table-old` | note | old | product | The table of {name} is {n} days old. | A newer version of the product | no |
-| `private-unlisted` | note | not listed | private files | {name} is in the archive, and the lists do not name it. It is kept there. | `--drop {name}` at the next save, if it is not needed | no |
+| `private-unlisted` | note | not listed | private files | {name} is in the archive, and the lists do not name it. Or: they name it for {systems} only. It is kept there. | `--drop {name}` at the next save, if no list names it and it is not needed | no |
 | `account-unknown` | unjudged | unknown | accounts | {account} could not be checked: {its program is missing, no network, no answer in 20 seconds}. | *(check)* again; or the page | yes |
 | `program-unknown` | unjudged | unknown | programs | {name} could not be checked: {source} gave no answer. | *(check)* again with a network | yes |
 | `shell-unknown` | unjudged | unknown | shell | {way to start} gave no answer in 10 seconds. | Open one yourself and look at what it waits for | no |
@@ -132,6 +137,8 @@ next step only where the last column says so; each other one is the person's.
 | `list-value` | refused | refused | product | {table} {name}, line {n}, seems to hold {a secret, this computer's name, a home folder}. It is not printed here. | Take it out; replace the key if it was ever pushed | no |
 | `trust-key` | refused | refused | product | {key} in {file} grants trust or stops a harness from asking. It does not travel. | Take it off the row's `keys` | no |
 | `name-taken` | refused | refused | programs | {name} is already offered by {environment, or: a file} in pixi's folder. | `pixi global list`, then take the name out of that environment, or move that file | no |
+| `lock-replaced` | refused | refused | private files | The secrets of this archive were replaced on {time}. Nothing was written. | The newer archive, or `--older` | no |
+| `lock-needed` | refused | refused | private files | This archive needs a new lock: {one of its two locked keys changed, or: its secrets were replaced on {time}}. Nothing was written. | *(save ARCHIVE --new-lock)* | no |
 | `both-changed` | refused | both changed | private files | {name} changed here on {time} and in the archive of {time}. Nothing was written. | `--keep here {name}` or `--keep archive {name}` | no |
 | `restore-first` | refused | refused | private files | This archive is not the last one used here, which is from {time, or: none}. Nothing was written. | *(restore ARCHIVE)* with this archive, and then save again | no |
 | `changed-meanwhile` | refused | refused | product | {file} changed after the preview. Nothing was written. | Run it again | no |
@@ -166,8 +173,12 @@ Each command ends in one of these ways. The words stand on the last lines.
 | Refused | The refusal, its next step, `Nothing was changed.` | 2 |
 | `setup --apply`, done | `Made 6 changes. The files from before are in {folder}. Open a new terminal, and then:` with the steps and sign-ins left | 0 |
 | `save`, done | `{file} is written and closed. It is only on this computer: move it to where you keep it.` Then each file that was carried over or lacks | 0 |
+| `save --new-lock`, done, added to the line above | `Old copies still open with the old secrets. On each other computer, restore this file before you save there. If someone saw the old secrets, replace the keys too.` | 0 |
+| `save --first`, on a computer with a record, before the question | `This starts a new line. Not on this computer, and so not in it: {names}.` | None yet |
+| `restore --recovery`, done, added to the line below | `The words were not used. If you no longer have them, make a new lock: (save ARCHIVE --recovery --new-lock)` | 0 |
 | `restore`, done | `Wrote {n} files. The files from before are in {folder}. They hold the old keys until you delete them.` | 0 |
 | Nothing to do | `Nothing to change.` Or, for `save`: `Nothing changed since the archive of {time}. No new one was made.` | 0 |
+| `setup --apply`, with a program that has no installer here | The findings `source-missing`, and what was done | 2 |
 | Something failed after a write | The failure, done and not done, the folder of copies | 2 |
 | The person did not say `yes` | `Nothing was changed.` | 130 |
 | Ctrl-C | `Stopped.` For a command that writes, also done and not done. While secrets are shown: `No archive was made. The words above open nothing.` | 130 |
@@ -188,7 +199,7 @@ One file, under 120 lines. Its description says when to use it: a program is mis
 
 1. Run `check --json`. Read `code` and `next`.
 2. Run what has `who: agent`. Give the person each command that has `who: person`, one at a time, and say what it will ask.
-3. Run only `check` and `setup` without `--apply`. They start the sign-in checks that the repository's lists name, so ask the person first in a repository that they do not know.
+3. Run only `check` and `setup` without `--apply`. They start the checks of sign-ins and steps that the repository's lists name, so ask the person first in a repository that they do not know.
    Never run `setup --apply`, `save` or `restore`. Never open a file that a `[[private]]` row names, and never ask the person for a passphrase, a code or a key.
 4. To add a program or a file, change the lists in a pull request. Put no value in them.
 5. What the product cannot do: stop a program that runs as the person from reading a file.

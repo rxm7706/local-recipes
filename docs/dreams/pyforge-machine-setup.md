@@ -110,12 +110,12 @@ its start, and macOS puts Apple's folders first again at each login.
 
 **A first archive exists.** Made by hand, outside the repository, with an installer of its own and a list of programs for each
 system. It passed a trial with empty home folders acting as each system. No real macOS or Windows computer had run it that
-day. Building it found four faults that the product must not repeat:
+day. Building it showed four faults that such a tool must guard against:
 
-- an old copy of a key file kept beside the new one in a public checkout, where git does not ignore it;
+- a second copy of a private file beside the first, in a checkout where git would show it;
 - a list of global tools that lacked `git` and `gh`, so that the next `pixi global sync` would have removed them;
-- a carried setting that switches off a safety prompt, and another that grants folder trust;
-- a carried token that its service had already refused.
+- a setting that travels along and switches off a safety prompt or grants folder trust;
+- a sign-in that travels along after its service has ended it.
 
 **What the estate already has.** `steward init` reports what a computer lacks for each kind of work, from a tracked list.
 `docs/governance/machine-baseline.toml` states what a harness's settings must not allow. `steward keys` encrypts with `age`,

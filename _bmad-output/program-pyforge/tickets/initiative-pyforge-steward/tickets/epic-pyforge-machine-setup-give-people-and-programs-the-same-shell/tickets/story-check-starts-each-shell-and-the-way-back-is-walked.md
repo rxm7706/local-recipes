@@ -25,7 +25,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 - E04-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 - E04-L07: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on the three systems: a planted copy for each kind of start gives `shell-other-program` with that kind's name; a shell that hangs gives `shell-unknown` and exit 3; after four more writing runs the README's steps back leave each start-up file byte for byte as it was, and one that the person changed since keeps the person's lines.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on the three systems: a planted copy for each kind of start gives `shell-other-program` with that kind's name; a later line of the person's that undoes the product's gives `lines-undone` with the file, and `setup` then has nothing to change; a way to start that the PRD marks as told gives the note `start-told`, and a computer with nothing else ends at 0; a shell that hangs gives `shell-unknown` and exit 3; after four more writing runs the README's steps back leave each start-up file byte for byte as it was, and one that the person changed since keeps the person's lines.
 
 ## References
 

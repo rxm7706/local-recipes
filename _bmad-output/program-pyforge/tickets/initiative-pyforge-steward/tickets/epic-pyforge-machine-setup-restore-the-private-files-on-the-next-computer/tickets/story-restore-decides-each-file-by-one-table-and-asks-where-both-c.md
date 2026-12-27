@@ -24,7 +24,7 @@ One pure function holds the PRD's second table: this computer's version, the arc
 
 - E06-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each cell of the table has a fixture, and each way to have no last agreed version; the preview of a conflict gives `both-changed` with both times; `--keep here`, `--keep archive` and `all` give each file's action; a choice for a file with no conflict exits 2 with `usage`; the function runs through the model of `research/t7-trials.md`, part 5, with no version lost.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each cell of the table has a fixture, and each way to have no last agreed version, a file that the last archive did not hold among them; a file whose row does not name this system is not written and is named; the preview of a conflict gives `both-changed` with both times; `--keep here`, `--keep archive` and `all` give each file's action; a choice for a file with no conflict exits 2 with `usage`; the function runs through the model of `research/t7-trials.md`, part 5, with no version lost.
 
 ## References
 

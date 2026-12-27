@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The README goes from pixi to a first green check. Its first section says that `check` runs the commands that a repository's lists name. It names every key of the lists, says what a green check leaves out, what the product does not protect against, how to open an archive with `age` alone, how to go back and what happens to a bad release. `CHANGELOG.md` holds release Match's changes. The host's guide points to it, and says that each copy of an archive made by hand is deleted once the first one of the product is there.
+The README goes from pixi to a first green check. Its first section says that `check` runs the commands that a repository's lists name. It names every key of the lists, says what a green check leaves out, what the product does not protect against, that an environment of conda's own is not kept first, how to open an archive with `age` alone, how to go back and what happens to a bad release. `CHANGELOG.md` holds release Match's changes. The host's guide points to it, and says that each copy of an archive made by hand is deleted once the first one of the product is there.
 
 ## Requirements
 

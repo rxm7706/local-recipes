@@ -1,7 +1,7 @@
 ---
 title: "Test design: pyforge-machine-setup"
 template: test-design
-version: 1.1.0
+version: 1.1.1
 status: draft
 created: "2026-12-27"
 updated: "2026-12-27"
@@ -82,7 +82,7 @@ Each line of `E01` to `E07` and each invariant has at least one test, marked `co
 
 | Priority | Lines and invariants |
 |---|---|
-| p0 | INV-3, INV-4, INV-5, INV-7, INV-8, INV-9, INV-11, INV-14; E01-L04, E01-L08; E02-L02, E02-L04, E02-L05, E02-L07; E03-L02, E03-L05, E03-L09; E04-L02, E04-L04, E04-L06, E04-L07; E05-L01, E05-L03, E05-L04, E05-L05, E05-L06, E05-L07, E05-L10; E06-L02, E06-L03, E06-L04, E06-L05, E06-L06, E06-L09; E07-L03 |
+| p0 | INV-3, INV-4, INV-5, INV-7, INV-8, INV-9, INV-11, INV-14; E01-L04, E01-L08; E02-L02, E02-L04, E02-L05, E02-L07; E03-L02, E03-L05, E03-L09; E04-L02, E04-L04, E04-L06, E04-L07; E05-L01, E05-L03, E05-L04, E05-L05, E05-L06, E05-L07, E05-L10; E06-L02, E06-L03, E06-L04, E06-L05, E06-L06, E06-L09, E06-L12; E07-L03 |
 | p1 | INV-1, INV-2, INV-6, INV-10, INV-12, INV-13, INV-16; the other lines of E01 to E07 |
 | p2 | INV-15; the wording of each message; times |
 
@@ -115,17 +115,17 @@ Each row is a way for `check` to end at 0 while the computer is not as listed, o
 2. The listed version is installed, and another copy is found first. (`program-not-first`)
 3. A row has no source for this system by a slip of the pen, such as `window`. (`list-wrong`)
 4. `mise` or `pixi` ends with an error, prints nothing, prints what the reader does not know, or ends at 0 with a row that it skipped. (`program-unknown`)
-5. An account's check is missing, hangs or runs without a network. (`account-unknown`)
+5. An account's check is missing, hangs or runs without a network. (`account-unknown`; `signed-out` for a row without `reach`)
 6. A private file exists and is empty. (`private-changed`, or `private-unknown` with no record)
 7. A named key is not there or holds another kind of value. (`setting-missing`, `setting-differs`; for a private file `private-changed`)
 8. The state file is missing, cut short or from a newer version, and private files are there. (`private-unknown`)
 9. `--only` left a group out. (`not-looked`)
 10. The lists file is empty, or has rows for no system but another. (`list-wrong`)
-11. A start-up file has the line, and a later line undoes it. (`shell-other-program`)
+11. A start-up file has the line, and a later line undoes it. (`lines-undone`)
 12. A shell does not answer in time. (`shell-unknown`)
 13. A reader fails and gives back no facts. (`unexpected`)
 
-**Not in the set, because a green run says it in words:** a step that has no check, a row that is not required, and an archive that is newer elsewhere. The last lines count the first two apart and say the third. A test compares these words.
+**Not in the set, because a green run says it in words:** a step that has no check, a row that is not required, an old table, a private file that no list names, a way to start a program that no start-up file reaches, and an archive that is newer elsewhere. The last lines count the first five apart and say the last. A test compares these words.
 
 An account's check that ends at 0 while the person is signed out is a fault of that row, and no test of the product finds it. The README says so.
 
@@ -150,7 +150,7 @@ An account's check that ends at 0 while the person is signed out is a fault of t
 - **Lists**, one good and one for each refusal.
 - **Archives**, one good for each system and one for each refusal, made by the test. One archive with published secrets and no private content stands in the folder, so that every version is held to the same bytes.
 - **Marker values**, new random ones for each run, in private files and in settings files. They are looked for in clear, escaped as JSON and by the product's own way, in UTF-16 and in base64.
-- **Three computers**, as three trial homes that pass one archive around.
+- **Three computers**, as three trial homes that pass one archive around, with two private files, one row for one system only, one row added later, one key withdrawn and one new lock.
 - **Stand-ins** for `pixi` and `mise`, recorded from the contract lane, with the version they were recorded from.
 
 ## Quality gates

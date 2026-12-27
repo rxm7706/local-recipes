@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The dated table of trust keys from `research/t4-harness-settings.md`, the named keys of a settings file, read and merged in JSON, JSON with comments and TOML, and the marker for the home folder's path.
+The dated table of trust keys from `research/t4-harness-settings.md` and of the command options that stop a harness from asking, the named keys of a settings file, read and merged in JSON, JSON with comments and TOML, and the marker for the home folder's path.
 
 ## Requirements
 

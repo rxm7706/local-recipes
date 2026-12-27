@@ -48,12 +48,13 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E06-L08 (PRD `E06` line 8): This epic shall meet line 8 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L09 (PRD `E06` line 9): This epic shall meet line 9 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L11 (PRD `E06` line 11): This epic shall meet line 11 of `E06` as the PRD states it. ← MCHSTP-CAP-6
+- E06-L12 (PRD `E06` line 12): This epic shall meet line 12 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 218.1 | Restore opens an archive and refuses a wrong one before it writes | MCHSTP-CAP-6, E06-L03, E06-L04, E06-L06, E06-L07, E06-L11 |
+| 218.1 | Restore opens an archive and refuses a wrong one before it writes | MCHSTP-CAP-6, E06-L03, E06-L04, E06-L06, E06-L07, E06-L11, E06-L12 |
 | 218.2 | Restore decides each file by one table and asks where both changed | MCHSTP-CAP-6, E06-L05 |
 | 218.3 | Restore writes each private file closed to others, whole or not at all | MCHSTP-CAP-6, E06-L01, E06-L02, E06-L08, E06-L09 |
 

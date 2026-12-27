@@ -22,7 +22,7 @@ operator says otherwise.
 | Level 1, line | Today |
 |---|---|
 | 1 Scope frozen | Listed; frozen by the approval |
-| 2 Documents and their reviews | Written; the review files stand in `reviews/`, with what became of each finding |
+| 2 Documents and their reviews | Written; three reviews and one recheck stand in `reviews/`, with what became of each finding |
 | 3 Gates, rehearsal, publication | 220.1, 220.4 and 220.5. The last one is a tag and no publication (ruling 4), an exception named below |
 | 4 Every Story names its check | Yes |
 | 5 Nothing blocked, every `unknown` has its answerer | Yes; listed below |

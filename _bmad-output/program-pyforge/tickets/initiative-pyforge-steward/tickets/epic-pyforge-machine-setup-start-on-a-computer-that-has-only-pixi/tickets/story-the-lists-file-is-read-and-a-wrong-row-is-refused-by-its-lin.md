@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The reader of schema 1: typed rows, or refusals with table, name and line, which a second reading of the text finds. It refuses an unknown schema, key, source, system or kind, a row without a `name`, an exact version for `brew` or `cask`, two rows that name one package of a system at two versions, a `settings` row without `keys` or for a file that is not JSON, JSON with comments or TOML, a value that looks like a secret, this computer's name and an absolute home folder.
+The reader of schema 1: typed rows, or refusals with table, name and line, which a second reading of the text finds. It refuses an unknown schema, key, source, system or kind, a row without a `name`, an exact version for `brew` or `cask`, two rows that name one package of a system at two versions, a `person` row without `commands`, a `settings` row without `keys` or for a file that is not JSON, JSON with comments or TOML, a value that looks like a secret, this computer's name and an absolute home folder.
 
 ## Requirements
 

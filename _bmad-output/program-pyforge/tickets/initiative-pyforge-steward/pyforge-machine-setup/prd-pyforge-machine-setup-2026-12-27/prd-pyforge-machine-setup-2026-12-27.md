@@ -2,7 +2,7 @@
 title: "A computer that is ready to work on a repository, on Windows, macOS or Linux"
 template: prd
 label: "Initiative PRD"
-version: 1.1.0
+version: 1.1.1
 status: draft
 created: "2026-12-27"
 updated: "2026-12-27"
@@ -63,9 +63,9 @@ knows until something fails.
 
 - The system's git and Python were older than the ones the repository's lock holds (steward's Dream, entry of 2026-12-27), and a
   program's shell found the system's.
-- A token had been refused by its service for some time, and nothing said so.
-- A plain copy of the settings would have carried a folder's trust and a switched-off safety prompt.
-- A plain copy of a key file sat in a public checkout, where git did not ignore it.
+
+The first archive, made by hand, also showed what goes wrong without such a tool: a sign-in that ended with nobody told, settings that carry trust along, and a second copy of a private file where git would
+show it.
 
 **Who it is for.**
 
@@ -105,7 +105,7 @@ Every figure under *Today* is measured or says that it is not. The bands are the
 |---|---|---|---|---|---|---|---|
 | **OKR-1** Time to ready | Minutes of a person's attention, from pixi installed to `check` ending at 0, on a second computer | Not measured; the first archive has run on no second computer | 60 | 30 | 15 | A clock in the rehearsal on each system, each release | E01, E03, E06 |
 | **OKR-2** Steps by hand | Steps that the lists leave to a person, on the system that needs most | Not counted | 12 | 8 | 5 | Count of `[[step]]` and `[[account]]` rows, each release | E02, E03 |
-| **OKR-3** Same tools | Share of the listed ways to start a shell that find the four programs first, on each system | 1 of the 3 ways tried on one Linux machine | 100% of bash's ways | The same | 100% of all ways listed | The shell test on the three systems, each release | E04 |
+| **OKR-3** Same tools | Share of the listed ways to start a shell that find the four programs first, on each system | 1 of the 3 ways tried on one Linux machine | 100% of the ways that E04 marks as held | The same | The same, and no way that is only told finds another copy | The shell test on the three systems, each release | E04 |
 
 **Objective 2. A difference is told, not discovered.**
 
@@ -182,9 +182,9 @@ rule comes from; "proposed" means this document.
   build or to run its tests. *Check: the folder alone is copied to an empty place, built, installed into a clean environment, and every test
   lane passes there.*
 - **INV-2 — Thin** (ruling 1): The product shall install programs and write settings only through `pixi` and `mise`. *Check: a scan of the
-  package finds no download, and no call of `apt`, `brew`, `winget` or another installer. The programs that it starts are a closed list: `pixi` and `mise`; git's two
-  reading commands that say whether git ignores or tracks a file; the checks of accounts and steps; and the shells that it tests.* It writes by itself
-  only private files, their copies, its state and the archive.
+  package finds no download, and no call of `apt`, `brew`, `winget` or another installer. The programs that it starts are a closed list: `pixi` and `mise`; git's
+  reading commands that say where the main checkout is and whether git ignores or tracks a file; the checks of accounts and steps; and the shells that it tests.* It writes by itself
+  only whole files that are its own business: private files and their copies, its state, the archive, its start-up files with the link to bash, the terminal's profile file, and its skill.
 - **INV-3 — Looking changes nothing** (the Dream, the lead's proposal): `check`, and `setup` without a yes, shall themselves change no file outside a temporary folder that
   they remove. *Check: the names, sizes, times and contents of the whole trial home are the same before and after each command.* The stated limit: `check`
   starts the person's own shells and the listed checks, and those programs may write.
@@ -196,11 +196,12 @@ rule comes from; "proposed" means this document.
   environment of another program. *Check: private files, and settings files that hold a key of another program, hold marker values; no output, error, state file, argument list or environment of any
   command and of any program it starts holds one, in clear or in a common encoding.*
 - **INV-6 — Nothing sent** (proposed): The product shall open no connection of its own. *Check: `check`, `save` and `restore` run in a sandbox with no
-  network and end as they do outside it, apart from accounts and `cask` rows, which say that they could not judge. `mise` asks the network for
+  network and end as they do outside it, apart from two: a `cask` row and an account with `reach` say that they could not judge, and an account without `reach` says that it is signed out or cannot be reached. `mise` asks the network for
   a `cask` row; `setup --apply` runs `pixi` and `mise`, which download.*
 - **INV-7 — Trust never travels** (the Dream, the lead's proposal): The product shall neither save, restore nor write a setting that grants trust or removes a
   prompt. *Check: for each harness file of the package's dated table, a row that carries the file whole is refused; for each key of the table, a row
-  that names it is refused, and an archive that was made by hand to hold it is refused at restore.*
+  that names it is refused, and an archive that was made by hand to hold it is refused at restore. A `line` for a harness file of the table is refused, and so is a `line` anywhere that holds one of the table's command
+  options that stop a harness from asking.* The stated limit: an option that the table does not know is not found.
 - **INV-8 — Never in clear** (ruling 2): The product shall write private content only into its own place, into the new file that becomes it
   (E06-L02), into the locked archive, or into the folder of copies. *Check: a sandbox records every file that the command and its children write; no other path
   receives a marker value, also when the command is stopped half-way, and git would show none of these paths.*
@@ -212,14 +213,14 @@ rule comes from; "proposed" means this document.
 - **INV-11 — A way back** (the Dream, the lead's proposal): The product shall keep a copy of each file that it changes, outside every checkout, that only the
   person can read. *Check: after each write, the copy holds the bytes from before; a folder that the product makes is `0700`, or has a private access list
   on Windows; the copy of a file's first change is still there after four more writing runs.* A copy of a private file keeps the old key until
-  the person deletes it, and the product says where the copies are.
+  the person deletes it, and the product says where the copies are. A person who keeps the home folder itself in git does not see them there: the folder carries an ignore file of its own.
 - **INV-12 — Same answer everywhere** (the Dream): The same state shall give the same codes and the same exit value on each system. *Check: one
   table of states and expected codes runs on the three systems.*
 - **INV-13 — Lists hold no value** (the Dream, the lead's proposal): IF a list holds a secret, this computer's name or an absolute path of a person's home, THEN
   the product shall refuse the list. *Check: a fixture of each is refused with its row named, and the value is not printed.* The stated limit: a
   secret with no known shape and the name of another computer are not recognised.
 - **INV-14 — Only adds** (the Dream, the lead's proposal): The product shall remove no program, no person's line and no private file, and shall never run
-  `pixi global sync`. It removes only copies of its own (INV-11). *Check: a trial home with programs, lines and files that the lists do not name still holds each after every command;
+  `pixi global sync`. It removes only copies of its own (INV-11), and a named key of a private `settings` file that the archive's version no longer has. *Check: a trial home with programs, lines and files that the lists do not name still holds each after every command;
   a scan finds no call of `sync`, `uninstall` or `remove`.*
 - **INV-15 — Licence** (the estate's rule for products): Every file of the package shall be under Apache-2.0, apart from the word list, which is
   MIT and carries its notice. *Check: a licence scan of the built
@@ -235,7 +236,7 @@ A repository says what its computers need in one TOML file. By default it is `ma
 
 | Row | What it holds | Fields |
 |---|---|---|
-| `[repository]` | Whose lists these are | `name`; `checkout`, the usual place, relative to the home folder (optional) |
+| `[repository]` | Whose lists these are | `name` |
 | `[[program]]` | A program, and where each system gets it | `name`, `why`, `required`, `page`; `profiles` (optional: the repository's own words for the kinds of work that need it; the product shows them and judges nothing by them); and a table `from.linux`, `from.macos`, `from.windows` for each system that needs it |
 | `from.<system>` | The source on that system | `source`, `package`, `version` (exact, or `any`), `commands` (the names to put on the path, each `name` or `name=program`) |
 | `[[setting]]` | A setting that is not private | `name`, `file`, and one of `line` with `place`, or `merge` with keys and values; `systems`, `why` |
@@ -244,12 +245,14 @@ A repository says what its computers need in one TOML file. By default it is `ma
 | `[[step]]` | Something only a person can do | `name`, `why`, `do`, `systems`, `check` (optional) |
 | `[shell]` | Which shell people and programs get | `default = "bash"` |
 
-- **`source`** is `pixi`, `apt`, `brew`, `cask`, `winget`, or `person` with the page to download from. A system that is left out does not need the program.
+- **`source`** is `pixi`, `apt`, `brew`, `cask`, `winget`, or `person` with the page to download from. A system that is left out does not need the program. A `person` row needs `commands`, because `check` can only look whether they are found; a
+  program that brings no command is a `[[step]]`.
 - **`version`** may be exact for `pixi`, `apt` and `winget`. For `brew` and `cask` it must be `any`, because `mise` cannot install a named version from them; it
   skips the row and ends at 0 (tried 2026-12-27).
 - **`commands`** is all that is put on the path. Without it pixi offers every program of a package, and on Windows the package `git` holds about 250. Two rows may name the
   same package of a system, as `git` and `bash` do on Windows; they must then name the same version, and share one environment.
-- **A path** starts with `~/` for the home folder, or is relative to the checkout. Where a system keeps a file elsewhere, `file` is a table
+- **A path** starts with `~/` for the home folder, or is relative to the main checkout, also when the command starts in another worktree of it. So a private file has one place on a computer. With `--lists`, the checkout is the one that holds that file; lists that
+  lie in no checkout may use only paths from the home folder. Where a system keeps a file elsewhere, `file` is a table
   by system. The row's `name` is what an archive uses, so one row is one file on every system.
 - **`keys`** names the only keys of a settings file that travel. A `settings` row without `keys` is refused, and so is one whose file is not JSON, JSON with comments or
   TOML. Git's own settings have a way for this: a listed line `[include]` points to a small private file that travels whole.
@@ -278,12 +281,13 @@ One text file, so that any place that keeps text can hold it.
   puts it into these forms.
 - **What the lock promises.** An archive that was altered, or made by someone who never held one of the two secrets or the key, does not open. Whoever once held one can open every later archive of
   that line, and can make one that opens. So a person who fears that a secret was seen makes **a new lock**: a new key, a new passphrase and a new code (E05-L09). Old copies still open
-  with the old secrets, so the keys inside must be replaced too.
+  with the old secrets, so the keys inside must be replaced too. Each other computer has to restore the new archive before it saves again. It cannot know that by itself; the product says it when the new lock is made, and a computer that
+  has used the new lock refuses an archive with the old one.
 - **Without the product,** the `age` program opens it in three steps that the guide gives: the first block with the words gives the key, the third with the key gives a tar file, and `tar` unpacks it.
   This was tried on 2026-12-27 (T7).
 
 **The content** is a tar file with a manifest. The manifest holds the format, the repository's name, the time, the system's kind, this save's id, the ids of all earlier saves of the line, a hash of each of the
-first two blocks, and for each file its row's name, its kind, the system it came from and its hash. A file name holds the date and the first part of the id, so two saves never share one.
+first two blocks and of those that a new lock replaced, and for each file its row's name, its kind, the system it came from and its hash. A file name holds the date and the first part of the id, so two saves never share one.
 
 **What each file becomes.** A computer remembers which archive it last used and a hash of what that archive held for each file; this is the *last agreed* version. Two rules follow, and no other text of this plan changes them.
 
@@ -291,11 +295,14 @@ first two blocks, and for each file its row's name, its kind, the system it came
 
 | The file | What the new archive holds |
 |---|---|
-| Here, and as in the last archive | The same |
-| Here, and different | This computer's version |
-| Here and listed, not in the last archive | This computer's version |
-| Missing here, or for another system, or no longer on the lists | What the last archive held, carried over and named. A file leaves the archive only by `--drop NAME` |
+| Its row does not name this system, or the lists no longer name it | What the last archive held, carried over and named, whatever is here |
+| Listed for this system, and here as in the last archive | The same |
+| Listed for this system, and here but different | This computer's version |
+| Listed for this system, here, and not in the last archive | This computer's version |
+| Listed for this system and missing here | What the last archive held, carried over and named |
 | Listed for this system, neither here nor in the last archive | Nothing; it is named |
+
+A file leaves the archive only by `--drop NAME`, and only when the lists no longer name it; otherwise the next save would bring it back. A row with a new `name` is a new file to the archive.
 
 *A restore decides each file by one table* (E06-L05):
 
@@ -306,9 +313,12 @@ first two blocks, and for each file its row's name, its kind, the system it came
 | Changed | Left; named as changed since the last save | **Conflict** |
 | Missing | Writes the archive's | Writes the archive's |
 
-There is no last agreed version when this computer has no usable record, when the archive does not follow the one last used here (two computers saved from the same one), and with `--older`. Then each file that is here and differs is a conflict. One conflict stops the
+A file whose row does not name this system, or that the lists do not name, is not written, and is named. For a `settings` file the version is the named keys: a named key that the archive's version lacks is taken out here, after the copy, so
+that a key which was withdrawn does not come back with the next save.
+
+There is no last agreed version when this computer has no usable record, when the last archive used here did not hold the file, when the archive does not follow the one last used here (two computers saved from the same one), and with `--older`. Then each file that is here and differs is a conflict. One conflict stops the
 whole restore before its first write, until the person has chosen for each: `--keep here NAME` leaves the file, and `--keep archive NAME` writes the archive's after a copy. After a restore the last agreed version of every file is the archive's, also for a file that was
-kept; `check` then names it as changed, and the next save takes it. A file in the archive that the lists do not name is not written, and is named.
+kept; `check` then names it as changed, and the next save takes it.
 
 ## Journeys
 
@@ -402,8 +412,9 @@ README.
    row without `reach` says that it is one of the two.*
 6. `check` shall list each step that is a person's, as open, done, or not checkable. *Check: codes `step-open` and `step-yours`.*
 7. IF something could not be judged and nothing differs, THEN `check` shall end at 3 and never at 0. *Check: each way of not judging has a fixture
-   that ends at 3; private files with no usable record of an archive are one, code `private-unknown`.* Three things are only noted, and the last line counts them apart: a step
-   that has no check, a row with `required = false`, and an old table.
+   that ends at 3; private files with no usable record of an archive are one, code `private-unknown`.* Five things are only noted, and the last line counts them apart: a step
+   that has no check, a row with `required = false`, an old table, a private file that the lists do not name, and a way to start a program that is marked "told" in E04. *Check: a computer with
+   each of the five and no difference ends at 0 and names them.*
 8. `check` shall say when this computer was last saved or restored, and that it cannot see a newer archive. *Check: the last line of each
    run.*
 
@@ -429,8 +440,8 @@ README.
    row; the product itself never asks for or passes a password.*
 7. WHEN `setup --apply` ends, the product shall list the steps and sign-ins that are left, in the order to do them, the first being to open a new terminal. *Check: the list equals what
    `check` then names.*
-8. IF one program cannot be installed, THEN `setup --apply` shall go on with the others, name it, and end at 2. *Check: code `tool-failed`; programs from conda-forge come first, then settings and
-   start-up lines, then the system's installers; a run that was stopped is finished by the next one.*
+8. IF one program cannot be installed, THEN `setup --apply` shall go on with the others, name it, and end at 2. *Check: code `tool-failed`; code `source-missing` where the installer itself is not there, such as Homebrew on a new Mac; programs from conda-forge
+   come first, then settings and start-up lines, then the system's installers; a run that was stopped is finished by the next one.*
 9. IF pixi already offers a listed command from another environment, holds more in the environment of that name, or has a file there that a person wrote, THEN `setup` shall refuse. *Check: code
    `name-taken`, a fixture for each of the three; an older or newer version of the same program is changed, and the preview says from what to what.*
 
@@ -442,7 +453,7 @@ README.
 
 **Done when:** on each system, every listed way to start bash finds the four programs in pixi's folders.
 
-**The ways to start a shell.** "Held" means that a line below binds it; "told" means that `check` names a difference and no line repairs it; "out" means that no start-up file is read, and the README says so.
+**The ways to start a shell.** "Held" means that a line below binds it; "told" means that no start-up file reaches it, so `check` names it as a note and counts it apart (`start-told`); "out" means that no start-up file is read, and the README says so.
 
 | Start | Ubuntu | macOS | Windows |
 |---|---|---|---|
@@ -457,14 +468,14 @@ README.
 
 1. WHERE the lists ask for bash, `setup` shall put the lines that find pixi's programs first into each start-up file that the system reads. *Check: a
    terminal, a login, `bash -lc` and `bash -ic`, each started from an emptied environment, find bash, git, gh and Python there.*
-2. The same lines shall leave the programs of an active pixi, conda or Python environment first. *Check: a login shell inside `pixi run` finds the
+2. The same lines shall leave the programs of an active pixi environment or Python virtual environment first. An environment that conda itself activates is not told apart, and the README says so. *Check: a login shell inside `pixi run` finds the
    environment's Python and keeps `CONDA_PREFIX`.*
 3. `setup` shall make bash the default: on macOS by the command that a person runs, on Windows by the terminal's default profile, and on Ubuntu by
    leaving it. *Check: the row is `ok` after it, and `shell-not-default` before.*
 4. IF pixi's bash is missing or does not start, THEN a new terminal shall still open, with the system's shell. *Check: each start with the
    program removed and with it broken, on Windows by the profile's own command, which then gives `cmd`.*
 5. `check` shall start each listed kind of shell and name each one that finds another copy first. *Check: code `shell-other-program`, with a planted
-   copy for each kind.*
+   copy for each kind. Where the product's lines are there and a later line of the person's still puts another copy first, the code is `lines-undone`, which names the file for the person, because `setup` has nothing to add.*
 6. The lines shall survive a file that returns early, a file that calls another in a loop, and a second run. *Check: the fixtures of the guide's
    test (T7).*
 7. The product shall say for each system how to go back. *Check: following it takes out the product's lines and leaves the person's; on a file that nobody changed since, the result is the file from before, byte
@@ -492,7 +503,7 @@ README.
    computer made from the same archive, and a computer with no record.*
 7. IF the place for the new file lies in a git work tree, THEN `save` shall refuse. *Check: code `place-public`.*
 8. WHEN a save ends, the product shall say where the file is, and that moving it is the person's step. *Check: the last lines of the run.*
-9. WHERE the person adds `--new-lock`, `save` shall make a new key, passphrase and recovery code, keep every file, and say that old copies still open with the old secrets. *Check: neither old secret opens
+9. WHERE the person adds `--new-lock`, `save` shall make a new key, passphrase and recovery code, keep every file, and say that old copies still open with the old secrets and that each other computer restores this file before it saves. *Check: neither old secret opens
    the new file; it works with the passphrase and with the recovery code.*
 10. The product shall write the archive under another name, open it again with its key, and only then give it its name. *Check: a full disk and a stop at each step leave no file with an archive's
     name that does not open.*
@@ -505,7 +516,7 @@ README.
 
 **Done when:** an archive made on one system restores on the other two, and a second restore changes nothing.
 
-1. WHEN a person runs `restore` with an archive and its passphrase, the product shall show what it would write, and write on a yes. *Check: each file has the
+1. WHEN a person runs `restore` with an archive and its passphrase, the product shall show the archive's date and system and what it would write, and write on a yes. *Check: each file has the
    manifest's hash, or for `settings` the named keys.*
 2. The product shall write each private file so that only the person can read it, on each system, whole or not at all. *Check: the file is `0600`; a folder that the product makes is `0700`, and one that was there keeps its
    rights; on Windows the access list names the person, the system and its administrators only. The new file is closed from its first byte. It is made beside the old one under one fixed name; for a place in a checkout it
@@ -523,7 +534,9 @@ README.
 9. IF git tracks a private file's place or does not ignore it, THEN `restore` shall refuse before the first write. *Check: code `place-not-ignored`; also for a place that a link leads to.*
 10. The product shall leave every other key, comment and line end of a `settings` file as they were. *Check: fixtures of JSON, JSON with comments and TOML; a file that cannot be read as its kind gives
     `file-unreadable`.*
-11. IF one of the archive's two locked keys is not the one that the manifest names, THEN the product shall say so. *Check: code `lock-damaged`; `restore` goes on, and `save` asks for `--new-lock`.*
+11. IF one of the archive's two locked keys is not the one that the manifest names, THEN the product shall say so. *Check: code `lock-damaged`; `restore` goes on, and `save` refuses with `lock-needed` until `--new-lock` is given.*
+12. IF an archive has a lock that a newer one replaced, as far as this computer knows, THEN the product shall refuse it. *Check: code `lock-replaced` at `restore`, until `--older`; code
+    `lock-needed` at `save`, until `--new-lock`.*
 
 ### E07: Let an agent check and a person write
 
@@ -620,7 +633,7 @@ package on the channel that the operator names, with a line that starts it by ex
 | **A person's shell no longer opens** | A computer that is hard to repair | E04-L04, and the system's shell stays the login shell |
 | **A private value leaks through a tool or a log** | A key to replace | INV-5 and INV-8; `mise` is never given a private file |
 | **The person loses both secrets** | The archive is gone; the files are still on each computer | The recovery code is typed back in part; `save --first` starts a new line from any computer, and says which files it lacks |
-| **A hostile repository.** `check` runs the commands that a repository's lists name for sign-ins and steps | A program of a stranger runs | The same trust as running the repository's own code, and the README says so in its first section. The commands are lists of arguments; the preview shows them |
+| **A hostile repository.** `check` runs the commands that a repository's lists name for sign-ins and steps | A program of a stranger runs | The same trust as running the repository's own code, and the README says so in its first section. The commands are lists of arguments, which anyone can read in the lists file |
 | **`check` is green and the computer is not ready** | False trust | E02-L07, and the words of the last line |
 
 ## Assumptions
