@@ -243,9 +243,9 @@ EOF
 
 From PowerShell, `cmd` or Win+R, type `pbash -l` and not `bash`. When Windows' Linux subsystem is on, `bash` starts that one. Keep
 PowerShell installed: pixi's installer and several vendors' installers need it. To go back, choose another default profile.
-The
-profile has no way around a missing bash. If a new terminal shows an error, start `cmd` from the Start menu, and install bash again as
-in *Install bash, git, gh and Python* above.
+
+The profile has no way around a missing bash. If a new terminal shows an error, start `cmd` from the Start menu, and install bash
+again as in *Install bash, git, gh and Python* above.
 
 ### The terminal inside Cursor, Antigravity or VS Code
 
