@@ -952,6 +952,18 @@ def test_a_neighbour_of_marshals_adapters_files_is_still_uncovered(tmp_path: Pat
     assert [(f.status, f.evidence["subject"]) for f in uncovered] == [(DoctorStatus.FAIL, _at(repo, rel))]
 
 
+def test_an_epic_memlog_in_the_walked_initiative_is_classified(tmp_path: Path) -> None:
+    """An epic folder keeps the decisions of its ticket in ``.memlog.md``, so marshal's first one is covered."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    path = factory._plan(repo) / "tickets/epic-a-thing/.memlog.md"
+    path.parent.mkdir(parents=True)
+    path.write_text("x\n", encoding="utf-8")
+
+    assert factory.classify(path, repo) == "tracked:spec"
+    assert [f for f in factory.check_coverage(repo) if f.check == "uncovered"] == []
+
+
 def test_uncovered_file_reports_fail(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     _bootstrap(repo)

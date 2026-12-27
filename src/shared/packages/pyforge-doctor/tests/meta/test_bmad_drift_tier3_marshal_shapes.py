@@ -761,6 +761,7 @@ _TREE_WRITER_TOKENS: dict[str, str] = {
     r"^tickets/epic-[a-z0-9-]+/tickets/(?:story|spike|bug)-[a-z0-9-]+\.md$": 'LEAF_TYPES = ("story", "spike", "bug")',
     r"^tickets/(epic-[a-z0-9-]+)/\1-retrospective\.md$": "epic-<slug>-retrospective.md",
     r"^archive-v6/.+$": 'moves[f] = f"{ARCHIVE}/{f}"',
+    r"^tickets/epic-[a-z0-9-]+/\.memlog\.md$": "one log per container ticket, written by SPEC",
     r"^\.memlog\.md$": "its memlog is the initiative's",
     r"^deferred-work-ledger\.md$": "if path.name == DEFERRED and target is not None",
     r"^deferred-work\.md$": "{{ initiative_folder }}/deferred-work.md",
