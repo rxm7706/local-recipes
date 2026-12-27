@@ -51,7 +51,7 @@ Probability and impact 1 to 3; score is the product; 6 and above is high. *Close
 | R-06 | A trust key travels | 2 | 3 | **6** | Every line of the table through save, restore and setting | 217.2 |
 | R-07 | A hostile archive writes outside its places or fills the disk | 1 | 3 | 3 | Fixtures for each kind of bad member; a size limit | 218.1 |
 | R-08 | A restore loses a person's newer file | 2 | 3 | **6** | The nine cases of pyforge-machine-setup:AD-10; a copy before each write | 217.4, 218.2 |
-| R-09 | An agent writes | 2 | 3 | **6** | Each command without a terminal and with each marker; the stated limit is in the README | 219.1 |
+| R-09 | An agent writes | 2 | 3 | **6** | Each command without a terminal and with each marker; the stated limit is in the README | 213.4 |
 | R-10 | A hostile lists file runs a command through a shell | 1 | 3 | 3 | Arguments only as lists; a scan for a shell start | 213.2, 214.3 |
 | R-11 | `pixi global` removes or replaces a person's program | 2 | 3 | **6** | A home with other programs; a scan for `sync`; refuse when a name is already exposed by another environment | 215.2 |
 | R-12 | The trust table is out of date | 3 | 2 | **6** | `keys` carries only what is named; a note after 180 days; the table is read again at each release | 217.2, 220.1 |

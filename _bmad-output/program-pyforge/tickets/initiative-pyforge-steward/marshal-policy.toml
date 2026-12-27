@@ -2537,7 +2537,7 @@ verify_commands = [
 # matches no tracked file reds marshal's policy-glob test. Each Story file names them in its own `surface`.
 "212" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".gitignore",
@@ -2547,49 +2547,49 @@ verify_commands = [
 ]
 "213" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "214" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "215" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "216" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "217" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "218" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "219" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "220" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
   ".gitignore",
@@ -2601,31 +2601,31 @@ verify_commands = [
 ]
 "221" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "222" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "223" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "224" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]
 "225" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",
-  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-pyforge-machine-setup-*/tickets/*-result.md",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md",
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md",
   "scripts/.spec-surface-baseline.json",
 ]

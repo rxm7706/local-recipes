@@ -52,9 +52,9 @@ proved by jobs on macOS or Windows, so each is built that way. Whoever merges re
 
 ## What a Story needs before it can be dispatched
 
-Each Story file declares its `surface`, and steward's `marshal-policy.toml` has an entry for each epic 212 to 225. Three paths are missing from
+Each Story file declares its `surface`, and steward's `marshal-policy.toml` has an entry for each epic 212 to 225. Four paths are missing from
 the entries, because no tracked file stands behind them yet: `src/domains/pyforge-machine-setup/**` and `.github/workflows/pyforge-machine-setup.yml`, which Story 212.1
-creates, and `docs/governance/machine-setup.toml`, which steward's Story 211.8 creates. The branch that creates a path adds it to the entries of the epics that use it.
+creates, and `docs/governance/machine-setup.toml` with its schema, which steward’s Story 211.8 creates. The branch that creates a path adds it to the entries of the epics that use it.
 
 A Story that adds or changes a job also changes `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, `scripts/pixi_version_registry.py` and
 steward's memlog. The surfaces of 212.1 and 220.1 hold them, and those of the trials hold what a trial changes.
