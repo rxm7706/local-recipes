@@ -529,7 +529,7 @@
    "docs/how-to/run-herald-live-backend-locally.md": "10e6d3340d38c99c85bfbe7b1fe3bbe82b25715e",
    "docs/how-to/scan-for-compliance-with-warden.md": "3aa551bd7004244cc8fa3d38b2b0c172f10893ed",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
-   "docs/how-to/set-up-macos-windows-or-linux.md": "5a1d51a584e4295faf7f6ebdcb4539db7981ce73",
+   "docs/how-to/set-up-macos-windows-or-linux.md": "5cc02c3e702e399109f4cff8bef09d47fd715071",
    "docs/how-to/station-cli-operations.md": "73a7990dc73b34a1e16c39b6a4b6f7672036d397",
    "docs/how-to/track-upstream-todos.md": "4d284ec34ff8c2b17c14a829f88b806eff1a9206",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "8b208560a1d6d5e37dfae6096136e5a5cfd1abfe",
@@ -857,7 +857,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "7184ceda425c62dcee686a2a51aab7df2c8b3855"
+  "memlog": "70608f5989f415c7f93f0de11c82b130789a7d04"
  },
  "guild/coverage-gate-independence": {
   "files": {

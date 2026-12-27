@@ -1585,7 +1585,7 @@ slug = "epic-pyforge-machine-setup-put-the-programs-and-settings-in-place"
 title = "Put the programs and settings in place (pyforge-machine-setup E03; MCHSTP-CAP-3)"
 description = "A trial home on each system goes from empty to a check that names only private files, accounts and steps."
 covers = ["MCHSTP-CAP-3"]
-after = [{ epic = 213, needs = "215.2 waits on 213.4" }, { epic = 214, needs = "215.1 waits on 214.1; 215.1 waits on 214.2; 215.1 waits on 214.3" }, { epic = 217, needs = "215.3 waits on 217.2" }]
+after = [{ epic = 213, needs = "215.2 waits on 213.4" }, { epic = 214, needs = "215.1 waits on 214.1; 215.1 waits on 214.2; 215.1 waits on 214.3" }]
 
 [[epic]]
 id = 216
@@ -1601,7 +1601,7 @@ slug = "epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive"
 title = "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)"
 description = "A save on one system makes a file that opens with either secret and holds what the lists name."
 covers = ["MCHSTP-CAP-5", "MCHSTP-CAP-6"]
-after = [{ epic = 213, needs = "217.1 waits on 213.1; 217.2 waits on 213.2; 217.3 waits on 213.4" }, { epic = 214, needs = "217.3 waits on 214.2" }]
+after = [{ epic = 213, needs = "217.1 waits on 213.1; 217.3 waits on 213.4" }, { epic = 214, needs = "217.3 waits on 214.2" }, { epic = 215, needs = "217.2 waits on 215.3" }]
 
 [[epic]]
 id = 218

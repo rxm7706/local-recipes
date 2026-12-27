@@ -7,7 +7,7 @@ in full.
 
 | Finding | Outcome |
 |---|---|
-| T1 | Fixed. Trust and named keys are tested through `save` (217.3), `setup` (215.3) and `restore` (218.3); the archive made by hand moved to 218.3 |
+| T1 | Fixed. Trust and named keys are tested through `setup` (217.2), `save` (217.3) and `restore` (218.3); the archive made by hand moved to 218.3 |
 | T2 | Fixed. The copy is in the checks of 215.3, 216.1 and 218.3, also with `--keep archive` |
 | T3 | Fixed. 220.1 ends when the gate names the three rehearsal records and nothing else; 220.4 asks for exit 0 |
 | T4 | Fixed. 218.2 proves the function and the preview; `--keep`, the three homes and the ten waiting changes are run on the writer in 218.3 |

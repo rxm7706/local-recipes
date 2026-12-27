@@ -3,7 +3,7 @@ type: epic
 title: "Put the programs and settings in place (pyforge-machine-setup E03; MCHSTP-CAP-3)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-3]
-invariants: [INV-2, INV-3, INV-4, INV-7, INV-9, INV-10, INV-11, INV-14]
+invariants: [INV-2, INV-3, INV-4, INV-9, INV-10, INV-11, INV-14]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -28,7 +28,6 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-2 — Thin: This epic shall keep the rule as the PRD states it.
 - INV-3 — Looking changes nothing: This epic shall keep the rule as the PRD states it.
 - INV-4 — A person writes: This epic shall keep the rule as the PRD states it.
-- INV-7 — Trust never travels: This epic shall keep the rule as the PRD states it.
 - INV-9 — Refuse before the first write: This epic shall keep the rule as the PRD states it.
 - INV-10 — Twice is once: This epic shall keep the rule as the PRD states it.
 - INV-11 — A way back: This epic shall keep the rule as the PRD states it.

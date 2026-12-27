@@ -96,7 +96,7 @@ Which Story owes the test of a line stands in that Story's `covers`. The invaria
 | INV-4 A person writes | Commands against ways to start them, once for the rule and again for each command that writes | Unit, command | 213.4, 215.2, 215.3, 217.3, 218.3, 220.4 |
 | INV-5 No value shown | Marker values through every command | Command | 214.2, 214.3, 217.1, 217.3, 218.3, 219.1, 220.1 |
 | INV-6 Nothing sent | The sandbox with no network, on Linux | Command | 213.3, 220.1 |
-| INV-7 Trust never travels | Each line of the table in all uses, and one line through each command | Unit, command | 217.2, 215.3, 217.3, 218.3 |
+| INV-7 Trust never travels | Each line of the table in all uses, and one line through each command | Unit, command | 217.2, 217.3, 218.3 |
 | INV-8 Never in clear | A sandbox that records every file which the command and its children write | Command | 212.4, 217.3, 218.3, 220.1 |
 | INV-9 Refuse before the first write | Each refusal with ten other changes waiting, on the command that writes | Command | 215.3, 217.4, 218.3 |
 | INV-10 Twice is once | A second run of each writing command | Command | 215.3, 217.3, 218.3 |
