@@ -535,7 +535,7 @@
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "a19159a7a9a6a0d504a74db2806a7d86d5ea652a",
    "docs/how-to/upgrade-bmad-core.md": "971dc270de74a5359e3a61690dba9e89c6ef4dee",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "be619011fa57ba403411160f195b04d7f2c3ab0b",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "f22f882d1e8384f2e5669717c066ed9082c9e03b",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "940cd413f01039e8544165587f550a0b9f482011",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "b068f3aec309a6a37a881998ae743f79db203b62",
    "docs/how-to/work-from-a-fresh-clone.md": "388bd01d0f205ab86be70e7e81ecbe78bc03f27f",
@@ -856,7 +856,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "5197908cf460a09955c3ef8d91df979ed8d5aa4c"
+  "memlog": "dcfe33c7bcc0400f2e2f7b61974d574c94f151e4"
  },
  "guild/coverage-gate-independence": {
   "files": {
@@ -6188,7 +6188,7 @@
    ".gemini/settings.json": "0e37d00cae3c091c91cd7a53792762eb300fa527",
    ".github/copilot-instructions.md": "1c734ebf7a2acb916f82dcaff31fafebd0d84e17",
    ".vscode/settings.json": "ad2dd74b3c4beb75ce2a8ef0fb422844c65086bd",
-   "AGENTS.md": "ce02b9223d3a8244128a14edfcbacc9306105107",
+   "AGENTS.md": "5f69346e5b549733cb984c6603266ad3c60e6485",
    "CLAUDE.md": "3fff78c4a663eb0f2870e207fefb94e3d3509512",
    "GEMINI.md": "9703386993c1565fc66f9cff8949cb54a2dacab7",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
@@ -6307,7 +6307,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "259657df6ad6db5a1f629a397ed858f90aac4b9d",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "a31ddc86b6c4bf56334477253948f9984402c3c3"
   },
-  "memlog": "0d989dd6950f6dcfcad59a6a7178732c5ad69fa8"
+  "memlog": "7d9f8a39441491b1684e131f03eb3b7bbb0f5452"
  },
  "steward/foundry-capability-ledger": {
   "files": {},

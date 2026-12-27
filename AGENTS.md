@@ -67,6 +67,8 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, the planning s
 7. **Harness-owned ledgers are read-only**: inside a run, change the Story's plan where it has one, else its result file, never what the harness writes.
 8. **Implementation and review stay separate**: they never run as one persona in one session; a failed review sends the story back.
 
+**BMad 7.3 only:** work runs on the 7.3.0 skills and the ticket store; never bmad-loop skills, sprint status files or old planning folders.
+
 ## Team memory — read at session start, every harness
 
 Read `.agents/memory/MEMORY.md` at session start and open a hub when its trigger fires; it is the checked-in team memory, not an operator's auto-memory (`~/.claude/projects/<encoded-path>/memory/`). The session-close ritual, in every harness, is `scribe capture` and `marshal context advisory`: no secrets, decision-grade facts only. Fix-now is the default (`.agents/memory/feedback/pre-existing-findings-fix-now-is-the-default.md`).

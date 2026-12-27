@@ -64,6 +64,7 @@ request, deferral row, retrospective, walkable in both directions.
 | Pull requests | "Refresh with pixi can be its own pr after 57" (superseded by the next row) |
 | Owed work, 2026-12-26 | "58 merges as the rename; all owed work goes in one next PR" |
 | Two persona lines, 2026-12-26 | "Add the fix" (they go in 58, an exception to the row above) |
+| Goal for new work, 2026-12-26 | "bring this estate / repo to a point that new work does not use old BMAD related skills - best is to remove the legacy and make sure the agents / harness stay within bmad 7.3 only" |
 | Sentinel | "if sentinel was fully aborbed and just legacy no need to restore it - or even save a copy" (with `archive/` kept, the files stay there) |
 | Terms to remove, all four picked | "cf-atlas-legacy / cf_atlas", "marshal factory spin" (later: parked as `factory loop`), "Claude Design", "BMAD v6 move machinery" |
 | Old trails | "we dont want to leave old legacy stuff around" |
@@ -152,6 +153,13 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `a9ad84095 The mission file takes the Story, the ruling and the record check's limits`
 - `12bdac0e7 The mission file says what the record check lets change`
 - `a9c929186 Dated forms cite the names file's new lines, and doctor's two lines follow the review decisions`
+- `46d195a17 The mission file carries the handoff to another harness, with the comparison against pull request 57`
+- `1ffb444e6 A how-to for running the open work and both products with Claude Duet`
+- `a1b808fe1 The mission file names what pull request 57 removed`
+- `d7ff59eb6 Team memory points a new session at the alignment mission`
+- `720cda1bf The Duet page and the mission carry the two Cursor prompts`
+- `b310bdcfc The architect and product-manager overrides name the installed skill and the present Spec file`
+- `3e93ab32a Both Cursor prompts bar the older loop skills and old-store steps`
 - The commits that write this handoff follow these.
 
 ### Additions
@@ -200,6 +208,8 @@ Unchanged on purpose: every Story's `v6_key` and `ledger_key`; `docs/governance/
 older compiled versions of station skills; the review notes inside finished Story files, which keep `spin`.
 - Not a rename: a new how-to, `docs/how-to/use-claude-duet-with-pyforge.md` (with its rows in the docs map and the
   how-to index), for running this work and the two products. The operator asked for it on 2026-12-26.
+- Not a rename: the two persona override lines name `bmad-agent-po` and the station Spec's present file, and
+  `AGENTS.md` takes one rule that keeps every harness on BMad 7.3.
 
 ### Removals
 The compiled skill `cf-atlas-legacy` (ruled). Nothing else is removed.
@@ -491,6 +501,17 @@ is the pixi this tree is locked with; the follow-up moves it.
 All of it goes in one follow-up pull request after this one merges (the operator, 2026-12-26). Each removal and
 each retirement still needs their yes on the list first.
 
+- **BMad 7.3 only, the operator's goal** (2026-12-26): "bring this estate / repo to a point that new work does not use old BMAD related skills - best is to remove the legacy and make sure the agents / harness stay within bmad 7.3 only". In pull request 58: the two persona lines, one rule
+  in `AGENTS.md` and a line in both prompts. Those forbid and remove nothing. To remove, each on the operator's mark:
+  - the three `bmad-loop-*` skills and the loop-home code (`cli/init.py`, `core/status.py`, `scope.py`,
+    `adapters/harness_bmadloop.py`, `cli/refresh.py`, `scripts/promote_sprint_status.py`). **This conflicts with the
+    ruling that keeps `marshal factory loop` as parked** until bmad-loop supports BMad 7: ask which stands;
+  - the sprint status steps of `multi-repo-git-ops` (third-party and pinned: drop the skill or take a new release);
+  - the older-folder line of the active `pyforge-doctor` skill (rebuild the skill);
+  - the fallback readers that `scripts/v6_planning_path_baseline.toml` lists;
+  - the BMAD 6 move machinery (`scripts/bmad_v7_*.py` with its tests) and the old names in documents;
+  - and add a check that fails when an instruction or a skill names an older skill (the v6 path check covers
+    planning paths, not skill names).
 - Guard files: the operator applied the two-line patch (a session hook comment and one roster path); it is in the
   branch. The session hook denies no marshal verb by either name.
 
