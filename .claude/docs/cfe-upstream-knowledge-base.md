@@ -2,7 +2,7 @@
 verified-against:
   # Read by .agents/skills/conda-forge-expert/tests/meta/test_upstream_snapshot_currency.py (scribe Story 48.2).
   # Move a value only after the snapshot and the card say what changed between the two versions.
-  rattler-build: "0.81.0"
+  rattler-build: "0.82.0"
   conda-smithy: "2026.12.22"
   pixi: "0.87.0"
   conda-forge-pinning: "2026.09.25.23.22.04"
@@ -802,3 +802,7 @@ When the currency test goes red, or a release changes a fact here:
 2. Add a dated addendum below this section, and mark in it each fact of sections 2 to 5 it replaces.
 3. Correct the card.
 4. Move the value under `verified-against:` last.
+
+## 11. Addendum 2026-12-27: the estate lock takes rattler-build 0.82.0
+
+The estate refresh of 2026-12-27 moved the highest `rattler-build` in `pixi.lock` from 0.81.0 to 0.82.0. The snapshot of 2026-12-23 already read the 0.82.0 source and release notes (section 0.1) and recorded the 0.81.0 → 0.82.0 facts in sections 2 to 5, including F-cli-15 and F-cli-16. No fact of those sections is replaced by this addendum. The `verified-against:` record now names 0.82.0, the version the lock holds. The card still tells a reader to take the live version from `pixi.lock`.
