@@ -1,7 +1,7 @@
 ---
 title: "two checks hold the ruled names and the dated records"
 ticket: 1
-status: built
+status: done
 baseline_revision: "720f2c1dd401e0c4f86af673b9698e51c9f801eb"
 ---
 
@@ -49,3 +49,6 @@ instead.
 
 Third review: **FAIL**. A followed link with a label or a section read as a change, and this file claimed that every
 case had a failing test and a fix. Both are answered above and in the code. A narrow re-check is owed.
+
+Narrow re-check, 2026-12-26: **PASS** on the Story's clauses and invariant at `55324d84f`. Both findings of the
+third review are fixed. No clause is broken.

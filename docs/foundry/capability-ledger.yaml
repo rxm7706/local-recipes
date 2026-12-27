@@ -1313,7 +1313,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built by doctor Story 91.1 (built 2026-12-26, not reviewed); modes.md rule 10
+    note: built by doctor Story 91.1 (done 2026-12-26); modes.md rule 10
   - id: DOCTOR-CAP-118
     spec: pyforge-doctor
     station: pyforge-doctor
@@ -1321,7 +1321,7 @@ capabilities:
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/initiative-pyforge-doctor.md
     mode: rebuild
     state: planned
-    note: built by doctor Story 91.1 (built 2026-12-26, not reviewed); modes.md rule 10
+    note: built by doctor Story 91.1 (done 2026-12-26); modes.md rule 10
   - id: CHNSTN-CAP-1
     spec: one-chain-per-station
     station: governance
