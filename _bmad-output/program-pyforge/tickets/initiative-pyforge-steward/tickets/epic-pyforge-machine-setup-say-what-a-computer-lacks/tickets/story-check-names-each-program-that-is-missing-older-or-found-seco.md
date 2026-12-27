@@ -25,7 +25,7 @@ Facts about programs come from the environment that the system gives a new login
 - E02-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 - E02-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; started through `pixi run`, a system copy first on the person's own path gives `program-not-first`; a missing and an older program give their codes; a source that answers with an error, nothing or unknown text gives `program-unknown` and exit 3; the trial home is byte for byte the same afterwards.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; started through `pixi run`, a system copy first on the person's own path gives `program-not-first`; a missing and an older program give their codes; a source that answers with an error, nothing, unknown text, or 0 with a row that it skipped gives `program-unknown` and exit 3, and so does a `cask` row without a network; no found program is started; the trial home is byte for byte the same afterwards.
 
 ## References
 

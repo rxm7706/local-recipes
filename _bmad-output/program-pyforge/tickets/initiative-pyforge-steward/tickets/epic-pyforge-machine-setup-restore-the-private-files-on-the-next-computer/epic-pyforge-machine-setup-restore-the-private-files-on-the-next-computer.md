@@ -36,7 +36,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
-- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)
 - E06-L01 (PRD `E06` line 1): This epic shall meet line 1 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L02 (PRD `E06` line 2): This epic shall meet line 2 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L03 (PRD `E06` line 3): This epic shall meet line 3 of `E06` as the PRD states it. ← MCHSTP-CAP-6
@@ -45,13 +45,16 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E06-L06 (PRD `E06` line 6): This epic shall meet line 6 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L07 (PRD `E06` line 7): This epic shall meet line 7 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 - E06-L08 (PRD `E06` line 8): This epic shall meet line 8 of `E06` as the PRD states it. ← MCHSTP-CAP-6
+- E06-L09 (PRD `E06` line 9): This epic shall meet line 9 of `E06` as the PRD states it. ← MCHSTP-CAP-6
+- E06-L11 (PRD `E06` line 11): This epic shall meet line 11 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 218.1 | Restore opens an archive and refuses a wrong one before it writes | MCHSTP-CAP-6, E06-L03, E06-L04, E06-L06, E06-L07 |
-| 218.2 | Restore writes each private file closed to others, whole or not at all | MCHSTP-CAP-6, E06-L01, E06-L02, E06-L05, E06-L08 |
+| 218.1 | Restore opens an archive and refuses a wrong one before it writes | MCHSTP-CAP-6, E06-L03, E06-L04, E06-L06, E06-L07, E06-L11 |
+| 218.2 | Restore decides each file by one table and asks where both changed | MCHSTP-CAP-6, E06-L05 |
+| 218.3 | Restore writes each private file closed to others, whole or not at all | MCHSTP-CAP-6, E06-L01, E06-L02, E06-L08, E06-L09 |
 
 ## Done when
 

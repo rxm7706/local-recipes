@@ -22,7 +22,7 @@ The operator's tag on a commit whose gates are green. Nothing is published.
 
 ## Requirements
 
-Verify: On the tagged commit `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml gate-release` exits 0 and the three systems' jobs are green; `--version` prints the tag's version; the built package holds no file from outside the folder; a look at the operator's channel, PyPI and the repository's releases finds no such package, and the result file records each answer.
+Verify: On the tagged commit `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml gate-release` exits 0 and the three systems' jobs are green; `--version` prints the tag's version; the built package holds no file from outside the folder; a look at the operator's channel, PyPI and the repository's releases finds no such package, and the result file records each answer.
 
 ## References
 

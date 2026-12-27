@@ -26,7 +26,7 @@ An outline of `E12`.
 - E12-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-12
 - E12-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-12
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; against a stand-in store a save sends one locked file and nothing else, and a restore fetches the newest; without a yes nothing is sent; `check` names a newer archive.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; against a stand-in store a save sends one locked file and nothing else, and a restore fetches the newest; without a yes nothing is sent; `check` names a newer archive.
 
 ## References
 

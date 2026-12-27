@@ -1455,11 +1455,11 @@ The lines that the guide asks a person to write are written by the product, for 
 
 ## MCHSTP-CAP-5
 
-One text file holds the private files, locked. Settings that grant trust are refused. Where two computers changed the same file, nothing is written until the person chooses. Success: An archive made on each system opens with either secret and with neither when one byte is changed, and a marker value is found nowhere outside its place (PRD `E05`, release Match).
+One text file holds the private files, locked. Settings that grant trust are refused. A save goes on only from the archive that this computer last used, so it never drops what another computer saved. Success: An archive made on each system opens with either secret and with neither when one byte is changed, and a marker value is found nowhere outside its place (PRD `E05`, release Match).
 
 ## MCHSTP-CAP-6
 
-The next computer gets the files, whole or not at all. An altered, older or foreign archive is refused before the first write. Success: An archive from each system restores on the other two, a second restore writes nothing, and one stopped after any file is finished by the next run (PRD `E06`, release Match).
+The next computer gets the files, whole or not at all. An altered, older or foreign archive is refused before the first write. Where a file changed here and in the archive, nothing is written until the person chooses. Success: An archive from each system restores on the other two, a second restore writes nothing, and one stopped after any file is finished by the next run (PRD `E06`, release Match).
 
 ## MCHSTP-CAP-7
 

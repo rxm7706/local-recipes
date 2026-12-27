@@ -57,7 +57,7 @@ repository does not.
 2. "start with what this machine has", and of the files: "so that they can be downloaded onto different machines"
 3. The operator named an online place for one archive of the private files, and accepted what its owner says of its privacy.
    This page is public, so it does not name the place.
-4. "for starters lets have a tar.gz file created and stored at ~/ and date stamp it machine_setup-2026-12-27 that atleast
+4. "for starters lets have a tar.gz file created" and, after its place and name, which this public page leaves out, "that atleast
    collects all the scripts, files and setup instructions from this machine and we can test it for portablity - install on
    every one of my machines and OS"
 5. "this dream now covers Cross-Platform setup - not just folders, EOL, git settings -"

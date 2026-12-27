@@ -1,7 +1,7 @@
 ---
 title: "Naming study: pyforge-machine-setup"
 template: naming
-version: 1.0.0
+version: 1.1.0
 status: draft
 created: "2026-12-27"
 updated: "2026-12-27"
@@ -45,12 +45,11 @@ Asked each registry for the exact name. 404 means that no project of that name e
 
 ## First choice
 
-**`pyforge-machine-setup`.** The operator used "machine setup" first: the archive's name is `machine_setup-2026-12-27`, and the operator's words are "setting up each
-machine and operating system". It fits the pattern of the two names before it. The command has the same name, and the import name is `pyforge_machine_setup`.
+**`pyforge-machine-setup`.** The operator used the words first: "setting up each
+machine and operating system" (word 1 of the Dream). It fits the pattern of the two names before it. The command has the same name, and the import name is `pyforge_machine_setup`.
 
 **What speaks against it.** It is long to type; a repository can give it a short task. "Machine" also means a virtual machine; the first line of the
-README says "your computer". The estate has other words close to it: `machine-readiness.yaml` and `machine-baseline.toml` are steward's data, and "Machine: Foundry" is an
-unrelated phrase. The folder and the prefix keep them apart.
+README says "your computer". The estate has other words close to it: `machine-readiness.yaml` and `machine-baseline.toml` are steward's data. The folder and the prefix keep them apart.
 
 **Second choice:** `pyforge-computer-setup`, if "machine" is read as a virtual machine by the first two people who try it.
 
@@ -67,4 +66,5 @@ unrelated phrase. The folder and the prefix keep them apart.
 
 ## The operator's choice
 
-Open. The plan is written on the first choice. A change before the first Story costs an edit of the plan; after release Share it costs each repository an edit of its lists.
+Open. The plan is written on the first choice. A change before the first Story costs an edit of the plan. After release Match it also costs each computer a move of its state and copies, a new first line
+for archives, and the skill's folder. The start-up lines do not carry the name (pyforge-machine-setup:AD-9). After release Share it costs each repository an edit too.

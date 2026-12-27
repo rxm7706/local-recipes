@@ -1609,7 +1609,7 @@ slug = "epic-pyforge-machine-setup-restore-the-private-files-on-the-next-compute
 title = "Restore the private files on the next computer (pyforge-machine-setup E06; MCHSTP-CAP-6)"
 description = "An archive made on one system restores on the other two, and a second restore changes nothing."
 covers = ["MCHSTP-CAP-6"]
-after = [{ epic = 215, needs = "218.2 waits on 215.3" }, { epic = 217, needs = "218.1 waits on 217.3; 218.2 waits on 217.4" }]
+after = [{ epic = 215, needs = "218.3 waits on 215.3" }, { epic = 217, needs = "218.1 waits on 217.3; 218.2 waits on 217.4; 218.3 waits on 217.2" }]
 
 [[epic]]
 id = 219
@@ -1617,7 +1617,7 @@ slug = "epic-pyforge-machine-setup-let-an-agent-check-and-a-person-write"
 title = "Let an agent check and a person write (pyforge-machine-setup E07; MCHSTP-CAP-7)"
 description = "In each harness that the estate uses, an agent answers from `check` and asks the person for each write."
 covers = ["MCHSTP-CAP-7"]
-after = [{ epic = 214, needs = "219.1 waits on 214.3" }, { epic = 216, needs = "219.1 waits on 216.4" }, { epic = 218, needs = "219.1 waits on 218.2" }]
+after = [{ epic = 214, needs = "219.1 waits on 214.3" }, { epic = 216, needs = "219.1 waits on 216.4" }, { epic = 218, needs = "219.1 waits on 218.3" }]
 
 [[epic]]
 id = 220
@@ -1625,7 +1625,7 @@ slug = "epic-pyforge-machine-setup-release-match-passes-its-gates"
 title = "Release Match passes its gates (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7)"
 description = "`pixi run gate-release` exits 0 on the tagged commit, and the operator has set up one computer of each system with it."
 covers = ["MCHSTP-CAP-1", "MCHSTP-CAP-2", "MCHSTP-CAP-3", "MCHSTP-CAP-4", "MCHSTP-CAP-5", "MCHSTP-CAP-6", "MCHSTP-CAP-7"]
-after = [{ epic = 211, needs = "220.2 waits on 211.8; 220.2 waits on 211.9" }, { epic = 213, needs = "220.2 waits on 213.2" }, { epic = 215, needs = "220.1 waits on 215.2" }, { epic = 216, needs = "220.1 waits on 216.4" }, { epic = 217, needs = "220.2 waits on 217.2" }, { epic = 218, needs = "220.1 waits on 218.2" }, { epic = 219, needs = "220.1 waits on 219.1" }]
+after = [{ epic = 211, needs = "220.2 waits on 211.8; 220.2 waits on 211.9" }, { epic = 213, needs = "220.2 waits on 213.2" }, { epic = 215, needs = "220.1 waits on 215.2" }, { epic = 216, needs = "220.1 waits on 216.4" }, { epic = 217, needs = "220.2 waits on 217.2" }, { epic = 218, needs = "220.1 waits on 218.3" }, { epic = 219, needs = "220.1 waits on 219.1" }]
 
 [[epic]]
 id = 221

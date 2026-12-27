@@ -25,7 +25,7 @@ The table of start-up files for macOS, bash's and zsh's, the hand-over from `/bi
 - E04-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 - E04-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `macos-latest`: each listed start of bash and of zsh finds the four programs; `/bin/bash` as a login shell hands over to bash 5.3; with pixi's bash missing and broken it stays at 3.2 and ends at 0; `shell-not-default` is given for zsh and not for bash.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `macos-latest`: each listed start of bash and of zsh finds the four programs; `/bin/bash` as a login shell hands over to bash 5.3; with pixi's bash missing and broken it stays at 3.2 and ends at 0; `shell-not-default` is given for zsh and not for bash.
 
 ## References
 

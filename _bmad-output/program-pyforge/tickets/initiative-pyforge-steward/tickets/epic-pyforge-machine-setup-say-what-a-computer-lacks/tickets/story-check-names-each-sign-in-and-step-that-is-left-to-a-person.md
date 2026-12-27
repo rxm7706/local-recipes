@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-Each account's own check runs as a list of arguments without a shell and with a limit of 20 seconds; its output is not shown. Steps are open, done or not checkable.
+Each account's own check runs as a list of arguments without a shell and with a limit of 20 seconds; its output is not shown. A row's second command says whether the service can be reached. Steps are open, done or not checkable.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Each account's own check runs as a list of arguments without a shell and with a 
 - E02-L06: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 - E02-L07: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; a check that ends at 1 gives `signed-out`; one that is missing, hangs or is offline gives `account-unknown` and exit 3; an argument with a semicolon is passed as it is; a step without a check gives `step-yours`; `--only` with nothing differing exits 3 and names what was left out.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; a check that ends at 1 gives `signed-out`; one that is missing or hangs, and one whose `reach` fails too, gives `account-unknown` and exit 3; a row without `reach` says that it is one of the two; an account that signs in by a variable of a start-up file is not `signed-out`; an argument with a semicolon is passed as it is; a step without a check gives `step-yours`; the last line counts apart what is not required and what no command can check; `--only` with nothing differing gives `not-looked` and exits 3.
 
 ## References
 

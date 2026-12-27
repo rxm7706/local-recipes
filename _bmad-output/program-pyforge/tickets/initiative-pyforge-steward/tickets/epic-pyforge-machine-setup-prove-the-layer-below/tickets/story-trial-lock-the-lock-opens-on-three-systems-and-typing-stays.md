@@ -18,11 +18,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-On the three systems `pyrage` locks and opens the archive's three blocks, the `age` program opens the same file, a private file is made closed to others from its first byte, and a passphrase is read from a terminal without echo. The trial picks the library that gives a test a terminal on Windows.
+On the three systems `pyrage` locks and opens the archive's three blocks, the `age` program opens the same file, a private file is made closed to others from its first byte, one for a place in a checkout is made in git's own folder and moved, and a passphrase is read from a terminal without echo. The trial picks the library that gives a test a terminal on Windows.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when an archive made on each system opens on the other two, the five broken archives of `research/t7-trials.md` give no content, the access list of a new file on Windows names the person and the system's administrators only while it is still empty, and a terminal's transcript holds none of the typed words. `gates/records/trial-lock.toml` holds the times and versions.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when an archive made on each system opens on the other two, the five broken archives of `research/t7-trials.md` give no content, `git status` shows nothing of the file in between, the access list of a new file on Windows names the person and the system's administrators only while it is still empty, and a terminal's transcript holds none of the typed words. `gates/records/trial-lock.toml` holds the times and versions.
 
 ## References
 

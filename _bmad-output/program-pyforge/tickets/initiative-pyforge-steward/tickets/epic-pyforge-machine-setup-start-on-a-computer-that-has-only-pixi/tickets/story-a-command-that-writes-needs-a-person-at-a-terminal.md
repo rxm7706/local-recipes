@@ -24,7 +24,7 @@ One function decides, before a secret is read: input and output are a terminal, 
 
 - E07-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-7
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each writing verb without a terminal and with each marker of the dated table exits 2 with `needs-person`, prints the command for the person, and has read no file of the trial home; a scan fails when a function that writes is reached in another way.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each writing verb without a terminal and with each marker of the dated table exits 2 with `needs-person`, says which of the two it was, prints the whole line for the person, and has read no file of the trial home; a scan fails when a function that writes is reached in another way.
 
 ## References
 

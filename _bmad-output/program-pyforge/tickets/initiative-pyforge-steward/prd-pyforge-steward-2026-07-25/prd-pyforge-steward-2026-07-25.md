@@ -4184,7 +4184,7 @@ A script behaves the same wherever a pixi task starts it. **Consequences (testab
 
 #### FR-96: one list names the programs a machine needs ← STEWRD-CAP-217
 
-**Consequences (testable):** a tracked list names each program with its vendor's page and its install command for Ubuntu, macOS and Windows; it says which profile of `steward init` needs each; each program that `steward init` looks for is on it, and no readiness row repeats an install command; pixi is the one program with no command that starts from pixi.
+**Consequences (testable):** a tracked list names each program with its vendor's page, and its source, package and version for Ubuntu, macOS and Windows; it says which profile of `steward init` needs each; each program that `steward init` looks for is on it, and no readiness row repeats an install command; pixi is the one program with no command that starts from pixi.
 
 #### FR-97: one version of bash, git, gh and Python on each machine ← STEWRD-CAP-217
 

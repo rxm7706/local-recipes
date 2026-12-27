@@ -20,7 +20,7 @@ Ubuntu, macOS and Windows each ship their own bash, git or Python, in their own 
 
 ## Requirements
 
-- **STEWRD-REQ-96 — versions:** `docs/governance/machine-setup.toml` shall hold the version of `git`, `gh`, Python and `bash`, equal to the one in `pixi.lock`.
+- **STEWRD-REQ-96 — versions:** `docs/governance/machine-setup.toml` shall hold for each system the version of the package that brings `git`, `gh`, Python and `bash`, equal to the one in `pixi.lock`.
 - **STEWRD-REQ-96 — one version:** IF two pixi environments hold different versions of one of these programs, THEN a test shall fail and name them.
 - **STEWRD-REQ-96 — source:** `steward init` shall report each of the four that is not pixi's, or is not at the tracked version.
 - **STEWRD-REQ-97 — default:** `steward init` shall report whether bash is the default: the login shell on Ubuntu and macOS, and Windows Terminal's default profile on Windows.

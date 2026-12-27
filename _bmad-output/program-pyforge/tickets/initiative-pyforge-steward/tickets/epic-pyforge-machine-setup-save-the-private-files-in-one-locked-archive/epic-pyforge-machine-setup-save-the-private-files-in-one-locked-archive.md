@@ -36,7 +36,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 Each line below, but the copy of the parent's line, binds the epic to what the PRD states there; those words govern. A Story that covers a line owes all of what governs it, whether or not its checks name each condition. Where several Stories cover one line, they owe it together.
 
 - MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
-- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)
 - E05-L01 (PRD `E05` line 1): This epic shall meet line 1 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L02 (PRD `E05` line 2): This epic shall meet line 2 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L03 (PRD `E05` line 3): This epic shall meet line 3 of `E05` as the PRD states it. ← MCHSTP-CAP-5
@@ -45,15 +45,18 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E05-L06 (PRD `E05` line 6): This epic shall meet line 6 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L07 (PRD `E05` line 7): This epic shall meet line 7 of `E05` as the PRD states it. ← MCHSTP-CAP-5
 - E05-L08 (PRD `E05` line 8): This epic shall meet line 8 of `E05` as the PRD states it. ← MCHSTP-CAP-5
+- E05-L09 (PRD `E05` line 9): This epic shall meet line 9 of `E05` as the PRD states it. ← MCHSTP-CAP-5
+- E05-L10 (PRD `E05` line 10): This epic shall meet line 10 of `E05` as the PRD states it. ← MCHSTP-CAP-5
+- E06-L10 (PRD `E06` line 10): This epic shall meet line 10 of `E06` as the PRD states it. ← MCHSTP-CAP-6
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
 | 217.1 | The lock makes, opens and closes an archive in one process | MCHSTP-CAP-5, E05-L02 |
-| 217.2 | One module says what may travel, and trust never does | MCHSTP-CAP-5, E05-L04, E05-L05 |
-| 217.3 | Save writes one new archive after both secrets are typed back | MCHSTP-CAP-5, E05-L01, E05-L03, E05-L07, E05-L08 |
-| 217.4 | A file that changed on two computers is named, and the person chooses | MCHSTP-CAP-5, MCHSTP-CAP-6, E05-L06 |
+| 217.2 | One module says what may travel, and trust never does | MCHSTP-CAP-5, MCHSTP-CAP-6, E05-L04, E05-L05, E06-L10 |
+| 217.3 | Save writes one new archive after both secrets are typed back | MCHSTP-CAP-5, E05-L01, E05-L07, E05-L08, E05-L10 |
+| 217.4 | A save goes on only from the archive that this computer last used | MCHSTP-CAP-5, E05-L03, E05-L06, E05-L09 |
 
 ## Done when
 

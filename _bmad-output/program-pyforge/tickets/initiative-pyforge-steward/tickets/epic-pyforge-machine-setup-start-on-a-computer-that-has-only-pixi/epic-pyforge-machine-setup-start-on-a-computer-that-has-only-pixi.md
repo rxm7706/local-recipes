@@ -43,6 +43,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E01-L05 (PRD `E01` line 5): This epic shall meet line 5 of `E01` as the PRD states it. ← MCHSTP-CAP-1
 - E01-L06 (PRD `E01` line 6): This epic shall meet line 6 of `E01` as the PRD states it. ← MCHSTP-CAP-1
 - E01-L07 (PRD `E01` line 7): This epic shall meet line 7 of `E01` as the PRD states it. ← MCHSTP-CAP-1
+- E01-L08 (PRD `E01` line 8): This epic shall meet line 8 of `E01` as the PRD states it. ← MCHSTP-CAP-1
 - E07-L03 (PRD `E07` line 3): This epic shall meet line 3 of `E07` as the PRD states it. ← MCHSTP-CAP-7
 - E07-L04 (PRD `E07` line 4): This epic shall meet line 4 of `E07` as the PRD states it. ← MCHSTP-CAP-7
 
@@ -50,7 +51,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 
 | Story | Slice | Covers |
 | --- | --- | --- |
-| 213.1 | One model of a finding, one way to an exit value, in text and in JSON | MCHSTP-CAP-1, MCHSTP-CAP-7, E01-L04, E01-L05, E01-L06, E07-L04 |
+| 213.1 | One model of a finding, one way to an exit value, in text and in JSON | MCHSTP-CAP-1, MCHSTP-CAP-7, E01-L04, E01-L05, E01-L06, E01-L08, E07-L04 |
 | 213.2 | The lists file is read, and a wrong row is refused by its line | MCHSTP-CAP-1, E01-L02, E01-L03 |
 | 213.3 | One line starts the product, which finds its own programs | MCHSTP-CAP-1, E01-L01, E01-L07 |
 | 213.4 | A command that writes needs a person at a terminal | MCHSTP-CAP-7, E07-L03 |

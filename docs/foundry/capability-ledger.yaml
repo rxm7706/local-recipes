@@ -5672,7 +5672,7 @@ capabilities:
   - id: MCHSTP-CAP-6
     spec: pyforge-machine-setup
     station: pyforge-steward
-    heading: 'WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)'
+    heading: 'WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)'
     path: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md
     mode: A-only
     expiry: "flip"

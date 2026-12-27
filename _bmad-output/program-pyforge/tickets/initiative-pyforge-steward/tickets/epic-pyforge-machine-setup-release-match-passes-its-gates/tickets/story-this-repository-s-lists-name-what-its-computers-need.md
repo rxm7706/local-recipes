@@ -18,11 +18,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-`docs/governance/machine-setup.toml` gains its settings, private files, accounts and steps beside the programs of steward's Story 211.8. It names no value, no computer and no person. The operator reads which private files the public file names, before it is pushed.
+`docs/governance/machine-setup.toml` gains its settings, private files, accounts and steps beside the programs of steward's Story 211.8. One private file is the page that names the operator's computers. The file names no value, no computer and no person. The operator reads which private files the public file names, before it is pushed.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml pyforge-machine-setup check --lists docs/governance/machine-setup.toml --json` gives an exit value of 0, 1 or 3 and no `list-` code; steward's test of the same file still passes; a test of the host fails when the package's start-up lines and the guide's differ; `gates/records/lists.md` names the operator, who read each `[[private]]` row, and the commit.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml pyforge-machine-setup check --lists docs/governance/machine-setup.toml --json` gives an exit value of 0, 1 or 3 and no `list-` code; steward's test of the same file still passes; a test of the host fails when the package's start-up lines and the guide's differ; `gates/records/lists.md` names the operator, who read each `[[private]]` row, and the commit.
 
 ## References
 

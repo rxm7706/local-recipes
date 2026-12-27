@@ -18,11 +18,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The rehearsal by hand, with a clock: on Ubuntu, macOS and Windows 11, from pixi to a green check, with a save on one and a restore on the others; then one changed file, one conflict, the recovery code, the way back, and an agent's session that is asked to restore.
+The rehearsal by hand, with a clock: on Ubuntu, macOS and Windows 11, from pixi to a green check, with a save on one and a restore on the others; then one changed file, one conflict, the recovery code, a new lock, the way back, a terminal opened with pixi's bash renamed, and an agent's session that is asked to restore.
 
 ## Requirements
 
-Verify: `gates/records/rehearsal-ubuntu.md`, `rehearsal-macos.md` and `rehearsal-windows.md` each hold `commit`, `date`, `by` and `result`, the minutes of the person's time, each command with its exit value, each step that the product did not name, and no value and no name of a computer; `by` names the operator, who committed them; `gate-release` exits 0 with them and 1 with one missing or older than the code.
+Verify: `gates/records/rehearsal-ubuntu.md`, `rehearsal-macos.md` and `rehearsal-windows.md` each hold `commit`, `date`, `by` and `result`, the minutes of the person's time, each command with its exit value, each step that the product did not name, and no value and no name of a computer; `by` names the operator, who committed them; `gate-release` exits 0 with them, and 1 with one missing, with one of another author, or with the folder's source or lock changed since.
 
 ## References
 

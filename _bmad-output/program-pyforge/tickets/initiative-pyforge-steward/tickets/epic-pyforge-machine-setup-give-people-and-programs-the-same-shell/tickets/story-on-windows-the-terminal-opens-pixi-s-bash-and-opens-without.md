@@ -18,14 +18,14 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The table of start-up files for Windows, the terminal's fragment with a profile, the default profile by key, and the variable that tells Claude Code which bash to use.
+The table of start-up files for Windows, the terminal's fragment with the profile of the Shells trial, and the default profile by key. The variable that tells Claude Code which bash to use is a step for the person, because it lies in the registry.
 
 ## Requirements
 
 - E04-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 - E04-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `windows-latest`: each listed start of bash finds the four programs; the fragment and the default profile are valid and their command starts bash from a home whose path holds a space; the terminal's own settings keep their comments and other keys; with pixi's bash missing the command prompt's profile is still there; `shell-not-default` is given before and not after.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `windows-latest`: each listed start of bash finds the four programs; the fragment and the default profile are valid and their command starts bash from a home whose path holds a space; the terminal's own settings keep their comments and other keys; with pixi's bash missing and broken the profile's own command opens the system's shell and ends at 0; `shell-not-default` is given before and not after.
 
 ## References
 

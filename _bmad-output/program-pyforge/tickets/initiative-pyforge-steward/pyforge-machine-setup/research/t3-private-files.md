@@ -192,8 +192,7 @@ Fit (I): **passphrase plus recovery key**: a long-lived post-quantum identity wr
 
 - Is the OpenSSH client present on the target Windows 11, with working `ssh-keygen -Y`?
 - Does the `age` prompt work in every Windows terminal (mintty)?
-- Are Anthropic keys found in secret gists deactivated? Its article says public repositories.
-- Gist total size limit, and fate of forks after deletion: not checked.
+- For each store above: its total size limit, what stays after a deletion, and whether it scans for keys and deactivates them. Not checked.
 - Scope of Anaconda's "new key invalidates the old".
 - macOS swap encryption specifically; upstream date of GnuPG 2.5.24; 1Password CLI licence and conda availability under other names.
 - The advisory sweep searched NVD from 2026-09-01 and checked earlier IDs singly; it may miss some.

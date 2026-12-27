@@ -3,7 +3,7 @@ id: 3
 type: story
 title: "Save writes one new archive after both secrets are typed back"
 parent: epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive
-covers: [MCHSTP-CAP-5, E05-L01, E05-L03, E05-L07, E05-L08]
+covers: [MCHSTP-CAP-5, E05-L01, E05-L07, E05-L08, E05-L10]
 invariants: [INV-4, INV-8]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, 2, "213.4", "214.2"]
@@ -18,16 +18,16 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-`save --first` and `save ARCHIVE`: the manifest, the content, the new file and the state of this computer. The place for the new file is outside every checkout.
+`save --first` and `save ARCHIVE`: the manifest, the content, the new file, which is opened again before it gets its name, and the state of this computer. The place for the new file is outside every checkout.
 
 ## Requirements
 
 - E05-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
-- E05-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L07: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L08: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
+- E05-L10: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system through a terminal; stopped before the secrets are typed back, no archive exists; the manifest equals the list and each missing file is named; an existing file is never written over; a place in a checkout gives `place-public`; marker values are in no output, argument, environment or file outside their places, also when the command is stopped half-way.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system through a terminal; stopped before the secrets are typed back, no archive exists; three wrong answers give `typed-wrong`; the manifest holds the fields of the PRD, and each missing file is named; two saves in one minute have two names; a full disk and a stop at each step leave no file with an archive's name that does not open; a place in a checkout gives `place-public`, and content over 64 MB `too-large`; a second save with nothing changed writes nothing; marker values are in no output, argument, environment or file outside their places, also when the command is stopped half-way.
 
 ## References
 

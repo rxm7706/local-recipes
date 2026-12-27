@@ -22,7 +22,7 @@ On `ubuntu-latest`, `macos-latest` and `windows-latest`, the locked `mise` from 
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 on each system only when each written file has the expected bytes, the second run changes none, a setting planted in the person's own `mise` file plays no part, the package's command starts, and the program that was there before still starts; it ends at 1 with one expected byte changed. `gates/records/trial-engine.toml` holds the versions, the commit, each row's result and, for a row that failed, the operator's answer to the spine's question.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 on each system only when each written file has the expected bytes, the second run changes none, a setting planted in the person's own `mise` file and in a file of a parent folder plays no part, a `cask` row is judged with a network and not without, only the listed commands are on the path, the package's command starts, and the program that was there before still starts; it ends at 1 with one expected byte changed. `gates/records/trial-engine.toml` holds the versions, the commit, each row's result and, for a row that failed, the operator's answer to the spine's question.
 
 ## References
 

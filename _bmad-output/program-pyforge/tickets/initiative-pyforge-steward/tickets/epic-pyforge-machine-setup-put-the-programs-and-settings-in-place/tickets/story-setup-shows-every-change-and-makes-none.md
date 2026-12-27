@@ -25,7 +25,7 @@ The plan gives actions beside findings. The preview prints each program with its
 - E03-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 - E03-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; the preview of a trial home names each change that `check` implies and no other; the home is byte for byte the same afterwards; a file that is not valid gives `file-unreadable`, exits 2 and names the line; a home as listed exits 0 and says that there is nothing to do.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; the preview of a trial home names each change that `check` implies and no other; the home is byte for byte the same afterwards; a file that is not valid gives `file-unreadable`, exits 2 and names the line; a home as listed exits 0 and prints `Nothing to change.`; a home with changes exits 1; a version that goes down is marked `lower`.
 
 ## References
 

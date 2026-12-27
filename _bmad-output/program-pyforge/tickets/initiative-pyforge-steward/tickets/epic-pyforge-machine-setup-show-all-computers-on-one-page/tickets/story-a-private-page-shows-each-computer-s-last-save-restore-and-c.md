@@ -25,7 +25,7 @@ An outline of `E11`.
 - E11-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-11
 - E11-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-11
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; from a fixture archive with three computers' records the page names each one; it meets WCAG 2.2 AA by the check that the revisit names; a place in a checkout is refused.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; from a fixture archive with three computers' records the page names each one; it meets WCAG 2.2 AA by the check that the revisit names; a place in a checkout is refused.
 
 ## References
 

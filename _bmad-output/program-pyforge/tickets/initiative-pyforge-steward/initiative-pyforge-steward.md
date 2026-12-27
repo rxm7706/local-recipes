@@ -458,7 +458,7 @@ pyforge-steward, converted from its v6 planning folder.
 - MCHSTP-CAP-3: WHEN a person says yes to a preview, the product shall put the listed programs and settings in place and change nothing else. (E03)
 - MCHSTP-CAP-4: The product shall make bash the default shell and let people and programs find the same four programs first on each system. (E04)
 - MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
-- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)
 - MCHSTP-CAP-7: The product shall ship a skill with which an agent checks, and refuse each write that no person started. (E07)
 - MCHSTP-CAP-8: WHEN a repository has no lists, the product shall write a first file that `check` accepts. (E08)
 - MCHSTP-CAP-9: WHEN a computer has only pixi, one line shall start a named version of the product with no checkout. (E09)

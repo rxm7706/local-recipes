@@ -1,12 +1,12 @@
 ---
-id: 2
+id: 3
 type: story
 title: "Restore writes each private file closed to others, whole or not at all"
 parent: epic-pyforge-machine-setup-restore-the-private-files-on-the-next-computer
-covers: [MCHSTP-CAP-6, E06-L01, E06-L02, E06-L05, E06-L08]
+covers: [MCHSTP-CAP-6, E06-L01, E06-L02, E06-L08, E06-L09]
 invariants: [INV-8, INV-10, INV-11]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
-after: [1, "217.4", "215.3"]
+after: [2, "217.2", "215.3"]
 surface: ["src/domains/pyforge-machine-setup/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 refined: false
 hitl: false
@@ -18,16 +18,16 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-Each file is made closed to others in its own folder and moved over the old one, after a copy. Named keys are merged into a settings file. The state is written last.
+Each file is made closed to others beside its place, or in git's own folder for a place in a checkout, and moved over the old one, after a copy. Named keys are merged into a settings file. The state is written last.
 
 ## Requirements
 
 - E06-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
 - E06-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
-- E06-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
 - E06-L08: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
+- E06-L09: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each file has the manifest's hash or the named keys; its mode is `0600`, or its access list names the person and the system's administrators only, during and after the write; stopped after each file in turn, the next run gives the full result; a file that changed here is left and named; a second run writes nothing.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each file has the manifest's hash or the named keys; its mode is `0600`, or its access list names the person and the system's administrators only, during and after the write; a folder that was there keeps its rights; a place that git tracks or does not ignore, also behind a link, gives `place-not-ignored` with nothing written; stopped after each step in turn, `git status` of the checkout shows nothing new, and the next run gives the full result and leaves no unfinished file; a second run writes nothing, the state included.
 
 ## References
 

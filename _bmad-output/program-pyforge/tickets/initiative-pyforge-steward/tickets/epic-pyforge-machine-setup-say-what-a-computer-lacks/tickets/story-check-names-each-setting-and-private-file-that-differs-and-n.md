@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-Settings are compared by file and key. Private files are compared with the state of the last save or restore here, and looked at for who can read them and whether git ignores them. The state file is read here and written by later Stories.
+Settings are compared by file and key. Private files are compared with what the last archive used here held, and looked at for who can read them and whether git tracks or ignores them. The state file is read here and written by later Stories.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ Settings are compared by file and key. Private files are compared with the state
 - E02-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 - E02-L08: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-2
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each code of the two groups has a trial home; marker values in every file are in no output; a file in a checkout that git does not ignore gives `private-exposed`; an empty file gives `private-changed`; a state file that is missing, cut short or newer gives `never-saved`; each run ends with the line on the last save or restore.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; each code of the two groups has a trial home; marker values in every file are in no output; a file in a checkout that git tracks or does not ignore gives `private-exposed`, also through a link; an empty file gives `private-changed`; for a `settings` file another key that changed gives nothing; with private files there, a state file that is missing, cut short or newer gives `private-unknown` and exit 3; each run ends with the line on the last save or restore.
 
 ## References
 

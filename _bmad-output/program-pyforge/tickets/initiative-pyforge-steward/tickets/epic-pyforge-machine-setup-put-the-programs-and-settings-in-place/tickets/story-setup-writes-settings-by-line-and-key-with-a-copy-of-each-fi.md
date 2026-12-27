@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The rows of `[[setting]]` go to `mise` in folders of the product. A copy of each file goes first to the person's own state folder. At the end the steps and sign-ins that are left are listed in order.
+The rows of `[[setting]]` go to `mise` in folders of the product. A copy of each file goes first to the person's own state folder; the first copy of a file is kept for good. At the end the steps and sign-ins that are left are listed in order.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ The rows of `[[setting]]` go to `mise` in folders of the product. A copy of each
 - E03-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 - E03-L07: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The contract lane exits 0 on each system: the changed paths equal the preview's; comments, other keys, Windows line endings and a link in place of the file are as before; the copy holds the earlier bytes and only the person can read it; a file that changed after the preview gives `changed-meanwhile` with nothing written; a second run writes nothing and exits 0 or 1 as `check` does.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The contract lane exits 0 on each system: the changed paths equal the preview's; comments, other keys, Windows line endings and a link in place of the file are as before; the copy holds the earlier bytes and only the person can read it, and after four more writing runs the first copy is still there; a disk that is full gives `write-failed` with done and not done; marker values in the settings files are in no output; a file that changed after the preview gives `changed-meanwhile` with nothing written; a second run writes nothing and exits 0 or 1 as `check` does.
 
 ## References
 

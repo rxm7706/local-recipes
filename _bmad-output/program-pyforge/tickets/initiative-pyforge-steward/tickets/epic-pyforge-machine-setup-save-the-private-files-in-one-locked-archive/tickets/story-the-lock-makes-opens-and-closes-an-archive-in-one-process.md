@@ -24,7 +24,7 @@ The module `lock` with its three functions, the words and the code, and the arch
 
 - E05-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; either secret opens the archive, and the `age` program opens it by the guide's three steps; one changed byte in each block, a file cut short, a forged block and a wrong secret each raise one refusal and give no content; two archives of the same content differ; a scan finds no process start in the module.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system; either secret opens the archive, and the `age` program opens it by the guide's three steps; one changed byte in each block, a file cut short, a forged block and a wrong secret each raise one refusal and give no content; two archives of the same content differ; the folder's test archive with published secrets opens to its expected bytes; a scan finds no process start in the module.
 
 ## References
 

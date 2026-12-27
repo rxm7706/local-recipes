@@ -18,14 +18,14 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The reader of schema 1: typed rows, or refusals with table, name and line. It refuses an unknown schema, key, source, system or kind, a `settings` row without `keys`, a value that looks like a secret, a computer's name and an absolute home folder.
+The reader of schema 1: typed rows, or refusals with table, name and line, which a second reading of the text finds. It refuses an unknown schema, key, source, system or kind, a row without a `name`, an exact version for `brew` or `cask`, two rows that name one package of a system at two versions, a `settings` row without `keys` or for a file that is not JSON, JSON with comments or TOML, a value that looks like a secret, this computer's name and an absolute home folder.
 
 ## Requirements
 
 - E01-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 - E01-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each refusal has a fixture that ends at 2 with `list-wrong`, `list-value` or `lists-missing` and names the row; a refused value is in no output; an empty list and a list for other systems only do not end at 0; an accepted list of each row kind gives its typed rows.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each refusal has a fixture that ends at 2 with `list-wrong`, `list-value` or `lists-missing` and names the row; a refused value is in no output; a file that is no TOML names its line; an empty list and a list for other systems only end at 2; an accepted list of each row kind gives its typed rows.
 
 ## References
 

@@ -3,7 +3,7 @@ id: 1
 type: story
 title: "One model of a finding, one way to an exit value, in text and in JSON"
 parent: epic-pyforge-machine-setup-start-on-a-computer-that-has-only-pixi
-covers: [MCHSTP-CAP-1, MCHSTP-CAP-7, E01-L04, E01-L05, E01-L06, E07-L04]
+covers: [MCHSTP-CAP-1, MCHSTP-CAP-7, E01-L04, E01-L05, E01-L06, E01-L08, E07-L04]
 invariants: [INV-12]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["212.2", "212.3", "212.4", "212.5"]
@@ -18,16 +18,17 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The closed list of codes with kind, text and next step as the design system writes them, the exit value that follows from the kinds, text and JSON from one model, and the escape of text from outside.
+The closed list of codes with kind, word, text, next step and who may take it, as the design system writes them; the exit value that follows from the kinds; the endings; text and JSON from one model; and the escape of text from outside.
 
 ## Requirements
 
 - E01-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 - E01-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 - E01-L06: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
+- E01-L08: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 - E07-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-7
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; every code of the design's table has a fixture and a code outside it fails; a table of kinds gives 0, 1, 2, 3 and 130; an escape sequence, NUL and invalid UTF-8 come out escaped; a closed pipe gives no message; a fixture of each code is equal in text and JSON.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; every code of the design's table has a fixture and a code outside it fails; each ending of the design's table that needs no write gives its words and value; a fault thrown at the edge of each module, with a marker value in its message, gives `unexpected`, exits 2 and shows no marker; Ctrl-C and a closed pipe exit 130, the second with no message; an escape sequence, NUL and invalid UTF-8 come out escaped; a fixture of each code is equal in text and JSON.
 
 ## References
 

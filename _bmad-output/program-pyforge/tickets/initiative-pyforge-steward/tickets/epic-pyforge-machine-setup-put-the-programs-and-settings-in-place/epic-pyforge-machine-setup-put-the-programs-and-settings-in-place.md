@@ -44,13 +44,15 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - E03-L05 (PRD `E03` line 5): This epic shall meet line 5 of `E03` as the PRD states it. ← MCHSTP-CAP-3
 - E03-L06 (PRD `E03` line 6): This epic shall meet line 6 of `E03` as the PRD states it. ← MCHSTP-CAP-3
 - E03-L07 (PRD `E03` line 7): This epic shall meet line 7 of `E03` as the PRD states it. ← MCHSTP-CAP-3
+- E03-L08 (PRD `E03` line 8): This epic shall meet line 8 of `E03` as the PRD states it. ← MCHSTP-CAP-3
+- E03-L09 (PRD `E03` line 9): This epic shall meet line 9 of `E03` as the PRD states it. ← MCHSTP-CAP-3
 
 ## Story Coverage Matrix
 
 | Story | Slice | Covers |
 | --- | --- | --- |
 | 215.1 | Setup shows every change and makes none | MCHSTP-CAP-3, E03-L01, E03-L05 |
-| 215.2 | Setup installs each program from the source that its list names | MCHSTP-CAP-3, E03-L03, E03-L06 |
+| 215.2 | Setup installs each program from the source that its list names | MCHSTP-CAP-3, E03-L03, E03-L06, E03-L08, E03-L09 |
 | 215.3 | Setup writes settings by line and key, with a copy of each file first | MCHSTP-CAP-3, E03-L02, E03-L04, E03-L07 |
 
 ## Done when

@@ -51,8 +51,9 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 - MCHSTP-CAP-3: WHEN a person says yes to a preview, the product shall put the listed programs and settings in place and change nothing else. (E03)
 - MCHSTP-CAP-4: The product shall make bash the default shell and let people and programs find the same four programs first on each system. (E04)
 - MCHSTP-CAP-5: WHEN a person saves, the product shall write the listed private files into one new archive that only their passphrase or recovery code opens. (E05)
-- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others and leave each file that changed here. (E06)
+- MCHSTP-CAP-6: WHEN a person restores an archive, the product shall write its files closed to others, and none over a file that changed here. (E06)
 - MCHSTP-CAP-7: The product shall ship a skill with which an agent checks, and refuse each write that no person started. (E07)
+- E01-L09 (PRD `E01` line 9): This epic shall meet line 9 of `E01` as the PRD states it. ← MCHSTP-CAP-1
 
 ## Story Coverage Matrix
 
@@ -60,7 +61,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 | --- | --- | --- |
 | 220.1 | Release Match's gates run on the folder | MCHSTP-CAP-1 |
 | 220.2 | This repository's lists name what its computers need | MCHSTP-CAP-2 |
-| 220.3 | A new person can start from the README | MCHSTP-CAP-1 |
+| 220.3 | A new person can start from the README | MCHSTP-CAP-1, E01-L09 |
 | 220.4 | The operator sets up one computer of each system with it | MCHSTP-CAP-1, MCHSTP-CAP-2, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5, MCHSTP-CAP-6, MCHSTP-CAP-7 |
 | 220.5 | Release Match is tagged and put on no channel | MCHSTP-CAP-1 |
 

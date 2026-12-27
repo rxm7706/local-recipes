@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "One module says what may travel, and trust never does"
 parent: epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive
-covers: [MCHSTP-CAP-5, E05-L04, E05-L05]
+covers: [MCHSTP-CAP-5, MCHSTP-CAP-6, E05-L04, E05-L05, E06-L10]
 invariants: [INV-7]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: ["213.2"]
@@ -18,14 +18,15 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The dated table of trust keys from `research/t4-harness-settings.md`, the named keys of a settings file, and the marker for the home folder's path.
+The dated table of trust keys from `research/t4-harness-settings.md`, the named keys of a settings file, read and merged in JSON, JSON with comments and TOML, and the marker for the home folder's path.
 
 ## Requirements
 
 - E05-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L05: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
+- E06-L10: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-6
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each line of the table is refused in a `keys` list, in a whole file and in a `[[setting]]` row with `trust-key`; a key that the row does not name does not travel; a home path of each system comes back as the other's home; a table older than 180 days gives `table-old`.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each line of the table is refused in a `keys` list, in a whole file, in a `[[setting]]` row and in an archive made by hand with `trust-key`; the same key name in another program's file is let through; a table of edits gives the expected bytes, with every other key, comment and line end as before; a file that cannot be read as its kind gives `file-unreadable`; a key that the row does not name does not travel; a home path of each system comes back as the other's home; a table older than 180 days gives `table-old`.
 
 ## References
 

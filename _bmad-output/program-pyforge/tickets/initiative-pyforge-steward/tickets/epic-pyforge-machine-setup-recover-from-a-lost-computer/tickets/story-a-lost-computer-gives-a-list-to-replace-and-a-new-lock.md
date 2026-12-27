@@ -26,7 +26,7 @@ An outline of `E10`.
 - E10-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-10
 - E10-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-10
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; every account and private file of a fixture list is named with its page; the new archive opens with the new secrets and with neither old one; an entry is marked as replaced only on the person's word.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; every account and private file of a fixture list is named with its page; the new archive opens with the new secrets and with neither old one; an entry is marked as replaced only on the person's word.
 
 ## References
 

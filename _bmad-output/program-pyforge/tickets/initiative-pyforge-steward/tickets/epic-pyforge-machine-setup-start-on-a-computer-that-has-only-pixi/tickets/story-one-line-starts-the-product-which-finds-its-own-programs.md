@@ -18,14 +18,14 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The command with its four verbs and options, each verb refusing until its Story is built, and the engine module's search for `mise` in the product's environment and for the `pixi` that started it.
+The command with its four verbs and options, each verb refusing until its Story is built, and the engine module's search for `mise` in the product's environment and for the `pixi` that started it. A `pixi` below the floor gives `tool-missing`.
 
 ## Requirements
 
 - E01-L01: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 - E01-L07: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-1
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On each system, with a path emptied down to pixi and the system's folders, the README's line prints the help and exits 0; a planted `mise` first on the path is not started; a verb that is not built exits 2; an unknown option exits 2 with `usage`; the product opens no connection in the sandbox lane on Linux.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. On each system, with a path emptied down to pixi and the system's folders, the README's line prints the help and exits 0; a planted `mise` first on the path is not started; a verb that is not built exits 2; an unknown option and two that do not go together exit 2 with `usage`; each next step is the whole line that a person can type; the product opens no connection in the sandbox lane on Linux.
 
 ## References
 

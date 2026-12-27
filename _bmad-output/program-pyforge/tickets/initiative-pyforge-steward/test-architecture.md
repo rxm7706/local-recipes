@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: steward
-source_fingerprint: 60a66b10396e84cf
-story_count: 1096
+source_fingerprint: 617a1d5593f6775f
+story_count: 1097
 test_file_count: 218
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-steward`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 1096
+- **Stories parsed:** 1097
 - **Epics parsed:** 225
 - **Test files inventoried:** 218 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `60a66b10396e84cf`
+- **Source fingerprint:** `617a1d5593f6775f`
 
 ## Risk Assessment
 
@@ -239,7 +239,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 - Epic 214: Say what a computer lacks (pyforge-machine-setup E02; MCHSTP-CAP-2)
 - Epic 215: Put the programs and settings in place (pyforge-machine-setup E03; MCHSTP-CAP-3)
 - Epic 216: Give people and programs the same shell (pyforge-machine-setup E04; MCHSTP-CAP-4)
-- Epic 217: Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5)
+- Epic 217: Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)
 - Epic 218: Restore the private files on the next computer (pyforge-machine-setup E06; MCHSTP-CAP-6)
 - Epic 219: Let an agent check and a person write (pyforge-machine-setup E07; MCHSTP-CAP-7)
 - Epic 221: Write a second repository's lists (pyforge-machine-setup E08; MCHSTP-CAP-8)
@@ -1572,9 +1572,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 217.1 | The lock makes, opens and closes an archive in one process | none observed |
 | 217.2 | One module says what may travel, and trust never does | none observed |
 | 217.3 | Save writes one new archive after both secrets are typed back | none observed |
-| 217.4 | A file that changed on two computers is named, and the person chooses | none observed |
+| 217.4 | A save goes on only from the archive that this computer last used | none observed |
 | 218.1 | Restore opens an archive and refuses a wrong one before it writes | none observed |
-| 218.2 | Restore writes each private file closed to others, whole or not at all | none observed |
+| 218.2 | Restore decides each file by one table and asks where both changed | none observed |
+| 218.3 | Restore writes each private file closed to others, whole or not at all | none observed |
 | 219.1 | The skill ships in the package and setup places it | none observed |
 | 220.1 | Release Match's gates run on the folder | none observed |
 | 220.2 | This repository's lists name what its computers need | none observed |

@@ -18,7 +18,7 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The package's `path.sh` and its table of start-up files for Ubuntu. The lines start bash's own program file, not pixi's launcher.
+The package's `path.sh` and its table of start-up files for Ubuntu, in the guide's folder and with the guide's lines. They start bash's own program file, not pixi's launcher.
 
 ## Requirements
 
@@ -26,7 +26,7 @@ The package's `path.sh` and its table of start-up files for Ubuntu. The lines st
 - E04-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 - E04-L06: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-4
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `ubuntu-latest`: a terminal, a login, `bash -lc` and `bash -ic` from an emptied environment find the four programs in pixi's folders; inside `pixi run` the environment's Python is first and `CONDA_PREFIX` is unchanged; an early return, two files that call each other, a hidden `.profile` and a second run give the same result; each start fails without the lines.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-shells` exits 0 on `ubuntu-latest`: a terminal, a login, `bash -lc` and `bash -ic` from an emptied environment find the four programs in pixi's folders; inside `pixi run` the environment's Python is first and `CONDA_PREFIX` is unchanged; an early return, two files that call each other, a hidden `.profile`, a home that was set up by the guide and a second run give the same result, and the last two change nothing; each start fails without the lines.
 
 ## References
 

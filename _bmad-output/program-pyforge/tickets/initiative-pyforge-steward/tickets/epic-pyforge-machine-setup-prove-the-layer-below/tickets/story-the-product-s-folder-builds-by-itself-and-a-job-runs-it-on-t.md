@@ -22,7 +22,7 @@ The folder `src/domains/pyforge-machine-setup/` with its package, its own `pixi.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system, and `gh pr checks` lists the three jobs as pass; the same command exits 0 in a copy of the folder alone in an empty place; a module loaded from the source folder fails a test; an import of `pyforge` fails a scan; `git ls-files` names the folder's `pixi.lock`; `SECURITY.md` names GitHub's private reports and 14 days.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0 on each system, and `gh pr checks` lists the three jobs as pass; the same command exits 0 in a copy of the folder alone in an empty place; the command started in another folder looks for the lists from there; a module loaded from the source folder fails a test; an import of `pyforge` fails a scan; `git ls-files` names the folder's `pixi.lock`; `SECURITY.md` names GitHub's private reports and 14 days.
 
 ## References
 

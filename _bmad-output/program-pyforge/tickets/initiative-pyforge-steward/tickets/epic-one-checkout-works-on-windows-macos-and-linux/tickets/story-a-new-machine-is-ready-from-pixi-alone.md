@@ -16,7 +16,7 @@ surface: ["docs/how-to/set-up-macos-windows-or-linux.md", "src/shared/packages/p
 
 ## Description
 
-A person installs pixi by hand; `bash`, `git`, `gh` and Python then come from pixi, and the clone needs no sign-in. Windows needs two switches first, or links become text files. `steward init` gains a row for each setting. A tracked list names every other program with its source and its install command for each system.
+A person installs pixi by hand; `bash`, `git`, `gh` and Python then come from pixi, and the clone needs no sign-in. Windows needs two switches first, or links become text files. `steward init` gains a row for each setting. A tracked list names every other program with its source, package and version for each system.
 
 ## Requirements
 
@@ -25,14 +25,15 @@ A person installs pixi by hand; `bash`, `git`, `gh` and Python then come from pi
 - **STEWRD-REQ-91 — real links:** IF a tracked link is not a link in the working tree, THEN `steward init` shall report it and print the remedy.
 - **STEWRD-REQ-91 — place:** IF the main checkout is not at the standard path that `docs/governance/machine-readiness.yaml` names, THEN `steward init` shall advise it.
 - **STEWRD-REQ-91 — guide:** `docs/how-to/set-up-macos-windows-or-linux.md` shall go from pixi to a clone at the standard path, with the Windows switches and the git identity before the clone.
-- **STEWRD-REQ-95 — programs:** `docs/governance/machine-setup.toml` shall give each program its page, its install command for Ubuntu, macOS and Windows, and the profile that needs it.
+- **STEWRD-REQ-95 — programs:** `docs/governance/machine-setup.toml` shall give each program its page, the profiles that need it, and for each system its source, package, version and commands.
 - **STEWRD-REQ-95 — one source:** A readiness row that tells how to install a listed program shall point to the list, and repeat no command.
 - **STEWRD-REQ-95 — complete:** IF `steward init` looks for a program that the list lacks, THEN the list's test shall fail and name it.
 - **STEWRD-REQ-93 — proof:** WHEN `checkout-portability` runs, it shall fail unless `steward init --json` reports each setting as it is, before and after the setting is made.
 
 ## Invariants & Boundaries
 
-- The list's programs are written in the form that the product `pyforge-machine-setup` reads (its PRD, section The lists), so that one file serves both. The product adds its other tables to the same file later.
+- The list's programs are written in the form that the product `pyforge-machine-setup` reads (its PRD, section The lists), so that one file serves both. It refuses a field that its schema lacks. The product adds its other tables to the same file later.
+- The head of the file gives the install command for each source once: `pixi`, `apt`, `brew`, `cask` and `winget`. On Windows `bash` is a command of the package `git`.
 - The list replaces the table of programs in the guide, which then points to it. The note of the readiness row that says "or the OS package manager" goes.
 - The two settings that need an administrator, and the identity of git, are required rows; the others here are advisory.
 - The place row is advisory: it never changes the exit code. It judges the main checkout and not a worktree, so it asks git for the common folder.

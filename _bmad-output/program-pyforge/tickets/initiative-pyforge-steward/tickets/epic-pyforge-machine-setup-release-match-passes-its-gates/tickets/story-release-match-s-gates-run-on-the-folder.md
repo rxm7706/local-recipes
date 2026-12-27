@@ -6,7 +6,7 @@ parent: epic-pyforge-machine-setup-release-match-passes-its-gates
 covers: [MCHSTP-CAP-1]
 invariants: [INV-1, INV-2, INV-3, INV-4, INV-5, INV-6, INV-7, INV-8, INV-9, INV-10, INV-11, INV-12, INV-13, INV-14, INV-15, INV-16]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
-after: ["215.2", "216.4", "218.2", "219.1"]
+after: ["215.2", "216.4", "218.3", "219.1"]
 surface: ["src/domains/pyforge-machine-setup/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", ".github/workflows/pyforge-machine-setup.yml", ".gitignore", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "scripts/pixi_version_registry.py"]
 refined: false
 hitl: false
@@ -18,11 +18,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The gates of the test design as one command and as jobs: lines and invariants, a fixture for every code, priority 0, branch coverage, the false-green set, the marker values, the sandbox, the supply checks, the risks and the records. They read only files of the folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml` and `gates/records/`. A test needs the markers of the test design; this Story adds each that is missing.
+The gates of the test design as one command and as jobs, each row of its table *Quality gates* and each way of its table *Ways a gate can pass having judged nothing*. They read only files of the folder: `gates/lines.toml`, `gates/risks.toml`, `gates/waivers.toml` and `gates/records/`. A test needs the markers of the test design; this Story adds each that is missing.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml gate-release` exits 0, and exits 1 with each of these shown once: one test removed, one line taken out of `gates/lines.toml`, a marker that names no line, one fixture of a code removed, coverage below the floor, each protection of the false-green set taken out, a marker value printed, a command that opens a socket in the sandbox, a lane that collects no test, a system's job skipped, a trial's record missing or older than the code, a waiver past its date, and a publishing step added to the workflow. `gh pr checks` lists the three systems' jobs as pass.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml gate-release` exits 0, and exits 1 with each of these shown once: one test removed, one line taken out of `gates/lines.toml`, a marker that names no line, one fixture of a code or of an ending removed, a skipped test with no written reason, coverage below the floor, each protection of the false-green set taken out, a marker value printed in clear and in base64, a command that opens a socket or writes outside its places in the sandbox, a lane that collects no test, a system's job skipped, a stand-in of another version, a trial's record missing or for another version of `mise`, a waiver past its date, a waiver for R-01, and a publishing step added to the workflow. `gh pr checks` lists the three systems' jobs as pass.
 
 ## References
 

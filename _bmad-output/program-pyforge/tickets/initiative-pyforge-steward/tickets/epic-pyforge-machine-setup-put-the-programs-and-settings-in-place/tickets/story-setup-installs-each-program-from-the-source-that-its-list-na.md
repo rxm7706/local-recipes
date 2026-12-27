@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Setup installs each program from the source that its list names"
 parent: epic-pyforge-machine-setup-put-the-programs-and-settings-in-place
-covers: [MCHSTP-CAP-3, E03-L03, E03-L06]
+covers: [MCHSTP-CAP-3, E03-L03, E03-L06, E03-L08, E03-L09]
 invariants: [INV-2, INV-14]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [1, "213.4"]
@@ -18,14 +18,16 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-Programs from conda-forge go to `pixi global install`, one environment for each, and the others to `mise`. A name that another environment already exposes is refused before the first install.
+Programs from conda-forge go to `pixi global install`, one environment for each package, with only the listed commands on the path, and the others to `mise`, one call for each. The three cases of a taken name are refused before the first install. A program that fails does not stop the others.
 
 ## Requirements
 
 - E03-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 - E03-L06: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
+- E03-L08: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
+- E03-L09: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-3
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The contract lane, `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-contract`, exits 0 on each system: one listed program from conda-forge and one from the system's installer are there afterwards at the listed version, a program and an environment that the list does not name still start, a taken name is refused with nothing installed, and an installer that fails gives `tool-failed` with what was done and not done; a scan finds no call of `sync`, `uninstall`, `remove`, `prune` or `unapply`.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The contract lane, `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test-contract`, exits 0 on each system: one listed program from conda-forge and one from the system's installer are there afterwards at the listed version with no other command on the path, a program and an environment that the list does not name still start, each case of a taken name gives `name-taken` with nothing installed, an installer that fails gives `tool-failed`, exits 2 and names what was done while the rest is installed, and a run that was stopped is finished by the next one; a scan finds no call of `sync`, `uninstall`, `remove`, `prune` or `unapply`.
 
 ## References
 

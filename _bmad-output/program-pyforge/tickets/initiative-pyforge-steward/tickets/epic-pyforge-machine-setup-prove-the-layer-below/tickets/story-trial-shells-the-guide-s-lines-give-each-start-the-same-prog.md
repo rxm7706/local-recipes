@@ -18,11 +18,11 @@ flag-exempt: standalone-product   # this Story builds a product that stands alon
 
 ## Description
 
-The lines of `docs/how-to/set-up-macos-windows-or-linux.md` are written into trial homes on the three systems, and each start of a shell that the spine lists is run from an emptied environment. On Windows a terminal fragment and the default profile are written, and the marker that each installed harness gives a child process is looked for.
+The lines of `docs/how-to/set-up-macos-windows-or-linux.md` are written into trial homes on the three systems, and each start of a shell that the spine lists is run from an emptied environment. On Windows the forms of a terminal profile that start pixi's bash, or `cmd` when that is missing or broken, are tried, and one is chosen. The marker that each installed harness gives a child process is looked for.
 
 ## Requirements
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when each start of bash names pixi's four programs, with pixi's bash missing and broken each start still ends at 0 with the system's shell, and the same starts before the lines are written fail. `gates/records/trial-shells.toml` holds each start's result and each harness marker that was found, or that none was.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. The job ends at 0 only when each start of bash names pixi's four programs, with pixi's bash missing and broken each start still ends at 0 with the system's shell, on Windows by the profile's own command, and the same starts before the lines are written fail. `gates/records/trial-shells.toml` holds each start's result, the profile's form, and each harness marker that was found, or that none was.
 
 ## References
 

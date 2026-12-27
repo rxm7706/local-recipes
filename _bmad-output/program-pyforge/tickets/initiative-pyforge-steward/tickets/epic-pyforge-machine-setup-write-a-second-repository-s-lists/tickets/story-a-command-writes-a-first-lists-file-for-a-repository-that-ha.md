@@ -27,7 +27,7 @@ An outline of `E08`. It is cut into Stories at the revisit of release Share.
 - E08-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-8
 - E08-L04: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-8
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; on a fixture repository the written file is read by `check`; two repositories that name different versions are both named; the archive of one does not restore into the other.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; on a fixture repository the written file is read by `check`; two repositories that name different versions are both named; the archive of one does not restore into the other.
 
 ## References
 
