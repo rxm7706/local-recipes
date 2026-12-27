@@ -166,7 +166,7 @@ Supervised start to finish by **Marshal**, opened and closed by **Herald**:
 | Station | Reached by | What it refuses |
 | --- | --- | --- |
 | **Herald** | `herald deck currency` | publishing to claude.ai — that is the operator's act |
-| **Marshal** | `marshal factory spin` | authoring the verdicts it sequences on |
+| **Marshal** | `marshal factory loop` | authoring the verdicts it sequences on |
 | **Atlas** | `pyforge atlas run` | exposing its internals — the pipeline names are the contract |
 | **Warden** | `warden scan` | a second gate: the command line is the sole verdict |
 | **Mason** | `mason recipe build` | replacing the craft skill; shipping without a yes |

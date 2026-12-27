@@ -120,7 +120,7 @@ From one story's journey to the whole relay — every step gated, every failure 
 
 **spec** → **dispatch** (fresh worktree, journal first) → **gate** (run PAUSES) → **build** (declared tier, team memory injected) → **review** (adversarial · edge-case · verification-gap) → **verify** (against the merged tree) → **land** (checks, merge, plan marked done).
 
-**Flow A** one story — `marshal factory dispatch` · **Flow B** an epic, loop-gated — `marshal factory spin` · **Flow C** the fleet — `marshal factory drain`. **Autonomy changes who approves, never what is checked.**
+**Flow A** one story — `marshal factory dispatch` · **Flow B** an epic, loop-gated — `marshal factory loop` · **Flow C** the fleet — `marshal factory drain`. **Autonomy changes who approves, never what is checked.**
 
 ---
 
@@ -156,7 +156,7 @@ What it is, the law it obeys, and how to hold it.
 
 ## The marshal CLI
 
-`marshal init <slug>` · `preflight <slug>` · `homes` · `config` · `gate evaluate` · `factory dispatch` · `factory spin` · `factory drain` · `factory challenge` · `land` · `status` · `watch` · `check` · `adapters conform` · `context advisory` · `seed check`
+`marshal init <slug>` · `preflight <slug>` · `homes` · `config` · `gate evaluate` · `factory dispatch` · `factory loop` · `factory drain` · `factory challenge` · `land` · `status` · `watch` · `check` · `adapters conform` · `context advisory` · `seed check`
 
 Coded `MRS-*` envelopes · frozen exit domain `{0,1,2,3,4,130}` · **one harness seam**, import-linter-enforced · teardown refuses unmerged work · every verb path, flag and exit code in `contract.md` · **wrap, never absorb**.
 
@@ -166,7 +166,7 @@ Coded `MRS-*` envelopes · frozen exit domain `{0,1,2,3,4,130}` · **one harness
 
 **Skills execute · the harness governs (not a skill) · verdicts stay independent** — and Marshal **sequences on verdicts it never authors**.
 
-Station line → `init` · pre-launch → `preflight` · isolation audit → `homes` · one story → `factory dispatch` · an epic → `factory spin` · the fleet → `factory drain` · a cold read → `factory challenge` · CI gate → `gate evaluate` · the last mile → `land` · retire → `teardown`.
+Station line → `init` · pre-launch → `preflight` · isolation audit → `homes` · one story → `factory dispatch` · an epic → `factory loop` · the fleet → `factory drain` · a cold read → `factory challenge` · CI gate → `gate evaluate` · the last mile → `land` · retire → `teardown`.
 
 ---
 

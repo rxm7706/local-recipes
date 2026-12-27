@@ -44,7 +44,7 @@ One story down the line: the spec, the dispatch into a fresh worktree, an option
 
 ## Scene 11 — Three ways work flows
 
-One story through the measured front door, factory dispatch; an epic through a loop home, factory spin; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
+One story through the measured front door, factory dispatch; an epic through a loop home, factory loop; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
 
 ## Scene 12 — Graduated autonomy
 

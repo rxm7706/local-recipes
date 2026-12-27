@@ -47,7 +47,7 @@ What a procedural orchestrator costs, and the declared dataflow Atlas is.
 
 ## The problem
 
-The legacy `cf_atlas` orchestrator — still in the conda-forge-expert skill until recorded parity retires it — **ships real signal, but the cost is chronic.** Every phase hand-wires its own checkpointing, TTL and backoff; lineage is implicit; a coarse timeout can drop a phase and still score the run green.
+The legacy `conda_forge_atlas` orchestrator — still in the conda-forge-expert skill until recorded parity retires it — **ships real signal, but the cost is chronic.** Every phase hand-wires its own checkpointing, TTL and backoff; lineage is implicit; a coarse timeout can drop a phase and still score the run green.
 
 Agents cannot safely extend a procedural monolith. **Agent-maintainability, not speed,** is why Atlas is a DAG.
 
