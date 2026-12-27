@@ -321,7 +321,7 @@ jobs:
     if: |
       needs.detect-recipes.outputs.has_recipes == 'true' &&
       (github.event.inputs.platforms == 'both' || github.event.inputs.platforms == 'osx-arm64' || github.event.inputs.platforms == '')
-    runs-on: macos-14  # ARM64 runner
+    runs-on: macos-latest  # ARM64 runner
     strategy:
       fail-fast: false
       matrix:
