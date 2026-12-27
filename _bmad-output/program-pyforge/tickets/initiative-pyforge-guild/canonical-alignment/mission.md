@@ -111,6 +111,8 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
 - `26460cbee 48 docs pages take today's verified date`
 - `644e95ae2 The mission file records the docs verification`
 - `6acd09681 Spec-surface stamps for the re-dated docs pages`
+- `aad359cc7 The mission file takes the final checks`
+- `87c64b1f7 Three dated records keep their words, and the record check covers every record`
 
 ### Additions
 - `docs/governance/canonical-names.toml`
@@ -135,6 +137,7 @@ rulings. Where it and another file disagree, it wins. A term with no row is rais
   spec surface allowlist.
 - A dated record that cites the earlier capability prefix still resolves: `ad_citation_check.py` derives those
   forms from the naming rules into `docs/foundry/capability-id-map.yaml`.
+- The record check holds every file the name check lets keep old names; a test keeps the two lists together.
 - The two checks: the record check lets a wiki link follow a renamed Dream and changes nothing else; the name
   check reads no compiled skill version that the skill's `active` link does not name.
 - Recipe tasks and the MCP server take the atlas store's name (`build-conda-forge-atlas`,
@@ -267,10 +270,10 @@ for kind in ("other change: read each", "added", "deleted or moved past rename d
 Expected summary when this file was written:
 
 ```
-  764  only the ruled names differ
+  762  only the ruled names differ
   155  moved, only the ruled names differ
   103  derived by a generator
-   80  other change: read each
+   79  other change: read each
    69  moved, content unchanged
    50  ticket: a Notes line added
    46  docs: ruled names and the verified date differ
@@ -305,7 +308,6 @@ deleted path has its moved twin. Read every file listed as another change. They 
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/story-a-deck-tells-what-the-product-is-and-that-nothing-of-it-is-b.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/tickets/epic-the-pyforge-pipeline-workbench-product-gets-a-public-face/tickets/tickets.toml`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/architecture-pyforge-marshal-2026-07-25/architecture-pyforge-marshal-2026-07-25.md`
-- `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/parallel-fan-out-readiness-assessment.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prd-pyforge-marshal-2026-07-25/prd-pyforge-marshal-2026-07-25.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/test-architecture.md`
 - `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/initiative-pyforge-steward.md`
@@ -378,6 +380,10 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
 - Removal of the outside design-tool round trip and of the BMAD 6 move machinery, after the operator sees each list.
 - The first attempt's retirements (13 capabilities, 38 Stories): nothing is retired until the operator says yes
   to each.
+- Older version folders of the eight station skills (52 version folders today, one per skill in use): the first
+  attempt deleted the older ones. Nothing here is deleted until the operator says so.
+- The gate runs `record-loss-check` without `--strict`, so a reworded record line passes it. Making it strict
+  needs a ruling and one exception: the memlog tool rewrites a memlog's `updated:` line on every write.
 - Removing the pre-cut-over tag from the protected refs: needs a patch the operator applies.
 - pixi 0.87.0 and the estate refresh. A first attempt's lane reported (not re-verified): Python 3.14.11 solves in
   33 of 34 environments, blocked in `local-recipes` by `dbt-core`, `dbt-duckdb`, `dbt-postgres` and
@@ -427,6 +433,8 @@ gone; every `v6_key` and `ledger_key` equals `main`'s.
 
 ### Errors found while building the second attempt, and fixed
 
+- It reworded 16 lines in three dated records (a readiness assessment, a research note, a design-thinking note):
+  the record check's list was narrower than the name check's. Restored; the two lists are now tied by a test.
 - The rename script missed an identifier written after a minus sign; the commit hook caught it.
 - The script's removal of the old skill was refused by git without a message, because it had just edited the
   files; a second step removed it.
