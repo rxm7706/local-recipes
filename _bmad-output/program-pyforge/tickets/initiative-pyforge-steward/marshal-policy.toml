@@ -2544,6 +2544,7 @@ verify_commands = [
   "docs/governance/ci-surfaces.yaml",
   "docs/reference/github-workflows.md",
   "scripts/pixi_version_registry.py",
+  "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/marshal-policy.toml",
 ]
 "213" = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md",

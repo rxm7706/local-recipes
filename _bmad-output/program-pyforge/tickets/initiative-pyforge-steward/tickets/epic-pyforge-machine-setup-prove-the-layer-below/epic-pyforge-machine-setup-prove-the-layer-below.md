@@ -3,7 +3,7 @@ type: epic
 title: "Prove the layer below (pyforge-machine-setup Match; MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-1, MCHSTP-CAP-3, MCHSTP-CAP-4, MCHSTP-CAP-5]
-invariants: [INV-1, INV-2, INV-3, INV-8, INV-15, INV-16]
+invariants: [INV-1, INV-2, INV-8, INV-15, INV-16]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -27,7 +27,6 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 - INV-1 — Stands alone: This epic shall keep the rule as the PRD states it.
 - INV-2 — Thin: This epic shall keep the rule as the PRD states it.
-- INV-3 — Looking changes nothing: This epic shall keep the rule as the PRD states it.
 - INV-8 — Never in clear: This epic shall keep the rule as the PRD states it.
 - INV-15 — Licence: This epic shall keep the rule as the PRD states it.
 - INV-16 — Released from its folder: This epic shall keep the rule as the PRD states it.

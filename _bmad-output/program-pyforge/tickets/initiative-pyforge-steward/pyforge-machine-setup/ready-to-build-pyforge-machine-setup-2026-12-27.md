@@ -49,14 +49,14 @@ follows `docs/reference/agent-brief-template.md` and works in a worktree of its 
 pixi run -e pyforge-guild marshal factory dispatch pyforge-steward 212.1 --hold-landing
 ```
 
-`--hold-landing` opens a draft pull request, on which the product's own jobs run. Stories 212.1 to 212.5, 215.2, 216.1 to 216.4 and 220.1 are
-proved by jobs on macOS or Windows, so each is built that way. Whoever merges reads with `gh pr checks` that these jobs ran.
+`--hold-landing` opens a draft pull request, on which the product's own jobs run. Every Story of Epics 212 to 220 is built that way, because nearly each one is
+proved on macOS and Windows too, and no local gate runs there. Whoever merges reads with `gh pr checks` that these jobs ran.
 
 ## What a Story needs before it can be dispatched
 
 Each Story file declares its `surface`, and steward's `marshal-policy.toml` has an entry for each epic 212 to 225. Four paths are missing from
 the entries, because no tracked file stands behind them yet: `src/domains/pyforge-machine-setup/**` and `.github/workflows/pyforge-machine-setup.yml`, which Story 212.1
-creates, and `docs/governance/machine-setup.toml` with its schema, which steward’s Story 211.8 creates. The branch that creates a path adds it to the entries of the epics that use it.
+creates, and `docs/governance/machine-setup.toml` with its schema, which steward’s Story 211.8 creates. The branch that creates a path adds it to the entries of the epics that use it; Story 212.1 has the policy file in its surface for that.
 
 A Story that adds or changes a job also changes `docs/governance/ci-surfaces.yaml`, `docs/reference/github-workflows.md`, `scripts/pixi_version_registry.py` and
 steward's memlog. The surfaces of 212.1 and 220.1 hold them, and those of the trials hold what a trial changes.
@@ -66,7 +66,7 @@ steward's memlog. The surfaces of 212.1 and 220.1 hold them, and those of the tr
 | Story | Act | Who |
 |---|---|---|
 | 212.1 | GitHub's private vulnerability reports are on (done for the first product, 2026-12-25) | none |
-| 212.1 | The repository's actions policy allows the product's workflow | The operator |
+| 212.1 | The repository's actions policy allows the product's workflow (it allows all actions, read on 2026-12-27) | none |
 | Before 213.1 | Set up one computer by the guide, with a clock, so that the rehearsal has a figure to be compared with (press release, second stop rule) | The operator |
 | 212.2 to 212.5 | Only where a trial fails: an answer to the question that the spine puts beside it | The operator |
 | 220.2 | Read which private files a public file will name, and sign `gates/records/lists.md` | The operator |

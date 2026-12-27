@@ -40,4 +40,4 @@ Verify: Red first: each test that this Story adds is run and shown failing befor
 
 ## Notes
 
-- Nothing is open. The Story waits for the operator’s approval of its wording and for the Stories named in `after`.
+- Unknown: The operator, before this Story starts: how many minutes did one computer take by the guide alone? The rehearsal of 220.4 is compared with that figure, and the figure cannot be taken afterwards.

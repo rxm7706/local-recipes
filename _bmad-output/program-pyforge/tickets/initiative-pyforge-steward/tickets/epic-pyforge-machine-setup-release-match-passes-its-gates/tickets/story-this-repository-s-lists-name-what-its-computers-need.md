@@ -6,7 +6,7 @@ parent: epic-pyforge-machine-setup-release-match-passes-its-gates
 covers: [MCHSTP-CAP-2]
 invariants: [INV-13]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
-after: ["211.8", "211.9", "213.2", "217.2"]
+after: ["211.8", "211.9", "214.1", "214.2", "214.3", "216.1", "216.2", "216.3", "217.2"]
 surface: ["src/domains/pyforge-machine-setup/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json", "docs/governance/machine-setup.toml", "docs/governance/machine-setup.schema.json", "docs/how-to/set-up-macos-windows-or-linux.md", "src/shared/packages/pyforge-steward/tests/**"]
 refined: false
 hitl: true

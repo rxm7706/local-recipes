@@ -22,7 +22,7 @@ The rehearsal by hand, with a clock: on Ubuntu, macOS and Windows 11, from pixi 
 
 ## Requirements
 
-Verify: `gates/records/rehearsal-ubuntu.md`, `rehearsal-macos.md` and `rehearsal-windows.md` each hold `commit`, `date`, `by` and `result`, the minutes of the person's time, each command with its exit value, each step that the product did not name, and no value and no name of a computer; `by` names the operator, who committed them; `gate-release` exits 0 with them, and 1 with one missing, with one of another author, or with the folder's source or lock changed since.
+Verify: `gates/records/rehearsal-ubuntu.md`, `rehearsal-macos.md` and `rehearsal-windows.md` each hold `commit`, `date`, `by` and `result`, the minutes of the person's time, each command with its exit value, each step that the product did not name, one line each for the conflict, the recovery code, the new lock, the way back, the terminal without bash and the agent's session, and no value and no name of a computer; `by` names the operator, who committed them; `gate-release` exits 0 with them, and 1 with one missing or without one of these lines, with one of another author, or with the folder's source or lock changed since.
 
 ## References
 

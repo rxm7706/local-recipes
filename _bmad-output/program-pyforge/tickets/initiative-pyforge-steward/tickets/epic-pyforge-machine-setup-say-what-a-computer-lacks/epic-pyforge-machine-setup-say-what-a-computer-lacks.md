@@ -3,7 +3,7 @@ type: epic
 title: "Say what a computer lacks (pyforge-machine-setup E02; MCHSTP-CAP-2)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-2]
-invariants: [INV-3, INV-5, INV-14]
+invariants: [INV-3, INV-5]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -27,7 +27,6 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 - INV-3 — Looking changes nothing: This epic shall keep the rule as the PRD states it.
 - INV-5 — No value shown: This epic shall keep the rule as the PRD states it.
-- INV-14 — Only adds: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 

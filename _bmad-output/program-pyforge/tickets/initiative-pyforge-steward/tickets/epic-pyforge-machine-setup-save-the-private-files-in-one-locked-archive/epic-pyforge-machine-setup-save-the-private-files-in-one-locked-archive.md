@@ -3,7 +3,7 @@ type: epic
 title: "Save the private files in one locked archive (pyforge-machine-setup E05; MCHSTP-CAP-5, MCHSTP-CAP-6)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-5, MCHSTP-CAP-6]
-invariants: [INV-4, INV-5, INV-7, INV-8, INV-9]
+invariants: [INV-4, INV-5, INV-7, INV-8, INV-9, INV-10]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -30,6 +30,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 - INV-7 — Trust never travels: This epic shall keep the rule as the PRD states it.
 - INV-8 — Never in clear: This epic shall keep the rule as the PRD states it.
 - INV-9 — Refuse before the first write: This epic shall keep the rule as the PRD states it.
+- INV-10 — Twice is once: This epic shall keep the rule as the PRD states it.
 
 ## Requirements
 
@@ -56,7 +57,7 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 | 217.1 | The lock makes, opens and closes an archive in one process | MCHSTP-CAP-5, E05-L02 |
 | 217.2 | One module says what may travel, and trust never does | MCHSTP-CAP-5, MCHSTP-CAP-6, E05-L04, E05-L05, E06-L10 |
 | 217.3 | Save writes one new archive after both secrets are typed back | MCHSTP-CAP-5, E05-L01, E05-L07, E05-L08, E05-L10 |
-| 217.4 | A save goes on only from the archive that this computer last used | MCHSTP-CAP-5, E05-L03, E05-L06, E05-L09 |
+| 217.4 | A save goes on only from the archive that this computer last used | MCHSTP-CAP-5, E05-L02, E05-L03, E05-L06, E05-L09 |
 
 ## Done when
 

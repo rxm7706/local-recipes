@@ -46,8 +46,8 @@ Each line below, but the copy of the parent's line, binds the epic to what the P
 | Story | Slice | Covers |
 | --- | --- | --- |
 | 216.1 | Setup writes the start-up lines on Ubuntu and keeps an active environment first | MCHSTP-CAP-4, E04-L01, E04-L02, E04-L06 |
-| 216.2 | On macOS a terminal gets pixi's bash, and opens without it | MCHSTP-CAP-4, E04-L03, E04-L04 |
-| 216.3 | On Windows the terminal opens pixi's bash, and opens without it | MCHSTP-CAP-4, E04-L03, E04-L04 |
+| 216.2 | On macOS a terminal gets pixi's bash, and opens without it | MCHSTP-CAP-4, E04-L02, E04-L03, E04-L04, E04-L06 |
+| 216.3 | On Windows the terminal opens pixi's bash, and opens without it | MCHSTP-CAP-4, E04-L02, E04-L03, E04-L04, E04-L06 |
 | 216.4 | Check starts each shell, and the way back is walked | MCHSTP-CAP-4, E04-L05, E04-L07 |
 
 ## Done when

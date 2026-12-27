@@ -3,7 +3,7 @@ type: epic
 title: "Restore the private files on the next computer (pyforge-machine-setup E06; MCHSTP-CAP-6)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-6]
-invariants: [INV-4, INV-5, INV-8, INV-9, INV-10, INV-11]
+invariants: [INV-4, INV-5, INV-7, INV-8, INV-9, INV-10, INV-11]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -27,6 +27,7 @@ The rules whose check first comes due here. Rule and check stand in the PRD, sec
 
 - INV-4 — A person writes: This epic shall keep the rule as the PRD states it.
 - INV-5 — No value shown: This epic shall keep the rule as the PRD states it.
+- INV-7 — Trust never travels: This epic shall keep the rule as the PRD states it.
 - INV-8 — Never in clear: This epic shall keep the rule as the PRD states it.
 - INV-9 — Refuse before the first write: This epic shall keep the rule as the PRD states it.
 - INV-10 — Twice is once: This epic shall keep the rule as the PRD states it.

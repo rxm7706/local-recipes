@@ -3,7 +3,7 @@ id: 4
 type: story
 title: "A save goes on only from the archive that this computer last used"
 parent: epic-pyforge-machine-setup-save-the-private-files-in-one-locked-archive
-covers: [MCHSTP-CAP-5, E05-L03, E05-L06, E05-L09]
+covers: [MCHSTP-CAP-5, E05-L02, E05-L03, E05-L06, E05-L09]
 invariants: [INV-9]
 context: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md]
 after: [3]
@@ -22,11 +22,12 @@ What each file of the new archive holds, by the PRD's first table; the refusal o
 
 ## Requirements
 
+- E05-L02: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L03: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L06: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 - E05-L09: This Story shall meet the line as the PRD states it. ← MCHSTP-CAP-5
 
-Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; each row of the first table has a fixture, and the new manifest equals the old one with the changes named; a newer archive, an older one, one that another computer made from the same archive, and a lost state file give `restore-first` with nothing written; a file that the lists no longer name stays until `--drop`; after `--new-lock` neither old secret opens the new file, no file is missing from it, and the text says that old copies still open.
+Verify: Red first: each test that this Story adds is run and shown failing before the change that makes it pass, and a test that passes before that change is no proof of this Story. `pixi run --frozen --manifest-path src/domains/pyforge-machine-setup/pixi.toml test` exits 0; after `save ARCHIVE` both old secrets open the new file and the old file is unchanged; each row of the first table has a fixture, and the new manifest equals the old one with the changes named; a newer archive, an older one, one that another computer made from the same archive, and a lost state file give `restore-first` with nothing written; a file that the lists no longer name stays until `--drop`; after `--new-lock` neither old secret opens the new file, no file is missing from it, and the text says that old copies still open.
 
 ## References
 

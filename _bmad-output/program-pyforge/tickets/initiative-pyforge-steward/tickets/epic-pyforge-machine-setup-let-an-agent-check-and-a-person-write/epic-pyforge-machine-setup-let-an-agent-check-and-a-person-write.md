@@ -3,7 +3,7 @@ type: epic
 title: "Let an agent check and a person write (pyforge-machine-setup E07; MCHSTP-CAP-7)"
 parent: initiative-pyforge-steward
 covers: [MCHSTP-CAP-7]
-invariants: [INV-4, INV-5]
+invariants: [INV-5]
 sources: [docs/dreams/pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/prd-pyforge-machine-setup-2026-12-27/prd-pyforge-machine-setup-2026-12-27.md]
 companions: [_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/arch-spine-pyforge-machine-setup-2026-12-27/arch-spine-pyforge-machine-setup-2026-12-27.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/ux-system-pyforge-machine-setup-2026-12-27/ux-system-pyforge-machine-setup.md, _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-machine-setup/test-design-pyforge-machine-setup-2026-12-27/test-design-pyforge-machine-setup.md]
 after: []
@@ -25,7 +25,6 @@ In each harness that the estate uses, an agent answers from `check` and asks the
 
 The rules whose check first comes due here. Rule and check stand in the PRD, section Invariants, and every other rule there holds too.
 
-- INV-4 — A person writes: This epic shall keep the rule as the PRD states it.
 - INV-5 — No value shown: This epic shall keep the rule as the PRD states it.
 
 ## Requirements

@@ -86,26 +86,26 @@ Each line of `E01` to `E07` and each invariant has at least one test, marked `co
 | p1 | INV-1, INV-2, INV-6, INV-10, INV-12, INV-13, INV-16; the other lines of E01 to E07 |
 | p2 | INV-15; the wording of each message; times |
 
-Which Story owes the test of a line stands in that Story's `covers`. The invariants:
+Which Story owes the test of a line stands in that Story's `covers`. The invariants, all of which Story 220.1 runs again:
 
 | Invariant | Test | Level | Story |
 |---|---|---|---|
-| INV-1 Alone | The folder copied alone builds and passes; a scan of the package for `pyforge` | Command | 212.1 |
-| INV-2 Thin | A scan for process starts against the closed list | Unit | 215.2, 220.1 |
-| INV-3 Looking changes nothing | Names, sizes, times and contents of the trial home before and after | Command | 214.1, 214.2, 215.1 |
-| INV-4 A person writes | Commands against ways to start them | Unit, command | 213.4 |
-| INV-5 No value shown | Marker values through every command | Command | 214.2, 217.3, 220.1 |
-| INV-6 Offline | The sandbox with no network, on Linux | Command | 213.3, 220.1 |
-| INV-7 Trust never travels | Each line of the table, in all uses | Unit | 217.2 |
-| INV-8 Never in clear | A sandbox that records every file which the command and its children write | Command | 217.3, 218.3, 220.1 |
-| INV-9 Refuse whole | Each refusal with ten other changes waiting | Command | 215.1, 215.3, 217.4, 218.1 |
+| INV-1 Stands alone | The folder copied alone builds and passes; a scan of the package for `pyforge` | Command | 212.1 |
+| INV-2 Thin | A scan for process starts against the closed list | Unit | 212.2, 215.2, 220.1 |
+| INV-3 Looking changes nothing | Names, sizes, times and contents of the trial home before and after | Command | 214.1, 214.2, 215.1, 220.1 |
+| INV-4 A person writes | Commands against ways to start them, once for the rule and again for each command that writes | Unit, command | 213.4, 215.2, 215.3, 217.3, 218.3, 220.4 |
+| INV-5 No value shown | Marker values through every command | Command | 214.2, 214.3, 217.1, 217.3, 218.3, 219.1, 220.1 |
+| INV-6 Nothing sent | The sandbox with no network, on Linux | Command | 213.3, 220.1 |
+| INV-7 Trust never travels | Each line of the table in all uses, and one line through each command | Unit, command | 217.2, 215.3, 217.3, 218.3 |
+| INV-8 Never in clear | A sandbox that records every file which the command and its children write | Command | 212.4, 217.3, 218.3, 220.1 |
+| INV-9 Refuse before the first write | Each refusal with ten other changes waiting, on the command that writes | Command | 215.3, 217.4, 218.3 |
 | INV-10 Twice is once | A second run of each writing command | Command | 215.3, 217.3, 218.3 |
 | INV-11 A way back | The copies after each write and after four more runs | Command | 215.3, 216.1, 218.3 |
-| INV-12 Every system says so | Each code and each system that is not known | Unit | 213.1, 216.2, 216.3 |
+| INV-12 Same answer everywhere | One table of states and expected codes, on the three systems | Unit, command | 213.1, 213.3, 216.2, 216.3 |
 | INV-13 Lists hold no value | A fixture for each kind of value | Unit | 213.2, 220.2 |
 | INV-14 Only adds | A home with other programs, lines and files | Contract | 215.2 |
 | INV-15 Licence | A scan of the built package | Command | 212.1, 220.1 |
-| INV-16 Published nowhere unasked | A scan of the workflow | Unit | 212.1, 220.1, 220.5 |
+| INV-16 Released from its folder | The built package's file list; a scan of the workflow for a publishing step | Unit | 212.1, 220.1, 220.5 |
 
 ### The false-green set
 
