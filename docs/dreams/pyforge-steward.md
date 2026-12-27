@@ -13555,7 +13555,7 @@ Owner `spec-pyforge-steward` (the Constraints of this station's ticket).
 
 ## 2026-12-26 — One checkout works the same on Windows, macOS and Linux
 
-The operator codes on an Ubuntu box, a Windows 11 box and a Mac. A folder pair that differs only in case, a line
+The operator codes on Ubuntu, Windows 11 and macOS. A folder pair that differs only in case, a line
 ending that changes on one system, or a path that is too long gives each of them a different checkout of the same
 commit. Steward Story 126.1 removed one such pair on 2026-11-18, `CTranslate2`, and added no guard; three more pairs
 stand in the tree today.

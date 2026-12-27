@@ -143,8 +143,8 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-93 (FR-94): WHEN a pull request changes how the repository is checked out, CI shall prove a clean checkout on GitHub's free macOS and Windows runners. ← STEWRD-CAP-217
 - STEWRD-REQ-94 (FR-95): Shell automation shall be bash, run on each system by the bash that the pixi environment holds. ← STEWRD-CAP-217
 - STEWRD-REQ-95 (FR-96): A tracked list shall name each program a machine needs, where it comes from and how it is installed on each system. ← STEWRD-CAP-217
-- STEWRD-REQ-96 (FR-97): Each machine shall take bash, git, gh and Python from conda-forge through pixi, at the versions the repository tracks. ← STEWRD-CAP-217
-- STEWRD-REQ-97 (FR-98): On each system, bash shall be the default shell, finding pixi's bash, git, gh and Python first for people and programs. ← STEWRD-CAP-217
+- STEWRD-REQ-96 (FR-97): A machine set up by the guide shall take bash, git, gh and Python from conda-forge through pixi, at the tracked versions. ← STEWRD-CAP-217
+- STEWRD-REQ-97 (FR-98): On a machine set up by the guide, bash shall be the default shell and find pixi's four programs first for people and programs. ← STEWRD-CAP-217
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.

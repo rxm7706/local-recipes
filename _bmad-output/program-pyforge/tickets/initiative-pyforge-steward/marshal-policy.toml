@@ -2457,6 +2457,7 @@ verify_commands = [
   "_bmad-output/program-pyforge/tickets/initiative-pyforge-herald/.memlog.md",
 ]
 "211" = [  # One checkout works the same on Windows, macOS and Linux (STEWRD-CAP-217), added 2026-12-27.
+  "docs/how-to/set-up-macos-windows-or-linux.md",
   ".gitattributes",
   "src/platform/.gitattributes",
   ".gitignore",

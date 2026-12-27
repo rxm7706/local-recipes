@@ -32,7 +32,7 @@ Ten pixi tasks and one activation script need bash or another POSIX tool. Each s
 
 - Must not change: a task's name, or its result on Linux.
 - The packages go into the `interpreter` feature, the only one that all 34 environments list. On Linux and macOS they are `bash`, `coreutils`, `sed`, `grep`, `gawk` and `findutils`; on Windows they are the `git` package. An environment with no Windows build gets nothing there.
-- Five environments also hold `m2-bash` 5.2 on Windows: `cfe`, `local-recipes`, `build`, `win` and `pyforge-foundry-full`. This Story raises it to 5.3, so that each bash there is the same version, and names the one that runs.
+- Five environments also hold `m2-bash` 5.2 on Windows: `cfe`, `local-recipes`, `build`, `win` and `pyforge-foundry-full`. Both packages install `Library/usr/bin/bash.exe` and `sh.exe`, and the one written last wins (their file lists, read 2026-12-27). So where a recipe tool needs `m2-bash`, that environment takes bash from `m2-bash` at 5.3 and does not get `git`; every other environment takes it from `git`.
 - The Linux packages add about 8 MB of download to each environment, so to each container image too.
 - `#!/bin/bash` stays in `.scripts/logging_utils.sh`, which is conda-forge's own, and in the two scripts of `src/platform/utility/`, which run where there is no pixi. `.claude/hooks/session-start.sh` is in the patch of Story 211.7.
 - Windows looks in its system folder before the path when Python starts a bare `bash`, and finds the one of its Linux subsystem. Four places start it so today: mason's `cfe.py`, the skill's `build_bmad_suite.py`, and steward's `preflight_ci.py` and `preflight_suite_reduction.py`.
@@ -48,6 +48,7 @@ Ten pixi tasks and one activation script need bash or another POSIX tool. Each s
 | found by code | a scan for a process call that starts a bare `bash`; the resolver with a Windows path | none; the environment's bash | a meta-test and a unit test, red first |
 | UTF-8 | `pixi run` in each environment | `PYTHONUTF8` is 1 | the meta-test, read from the manifest |
 | first line | each tracked shell script outside `recipes/` and the named exceptions | `#!/usr/bin/env bash` | the meta-test, red first |
+| one owner | the installed `bash.exe` of each of the five environments on `windows-latest`, and the package that lists it | one package owns the file, and it prints 5.3 | the workflow |
 | found first | `bash --version` through `pixi run` on Linux, macOS and Windows, in `pyforge-guild` and in `cfe` | version 5.3, from the environment's folder | `checkout-portability` |
 | no twin | a batch file added outside the list | the test fails | the meta-test |
 | activation | `cfe` activated on `windows-latest` | the same variable names as on Linux | the workflow |

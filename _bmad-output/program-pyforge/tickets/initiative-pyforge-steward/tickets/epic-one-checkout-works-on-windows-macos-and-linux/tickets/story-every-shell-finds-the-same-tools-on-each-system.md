@@ -9,7 +9,7 @@ refined: false
 hitl: false
 risk: medium
 flag-exempt: no-new-user-surface   # rows of steward init, tracked versions and a guide
-surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py", "src/shared/packages/pyforge-steward/tests/**", "docs/governance/machine-readiness.yaml", "docs/governance/machine-readiness.schema.json", "docs/governance/machine-programs.yaml", "docs/governance/machine-programs.schema.json", "pixi.toml", "pixi.lock", "environment.yaml", "tests/**", "docs/tutorials/onboard-a-machine.md", "docs/how-to/bootstrap-a-machine-with-steward.md", "docs/how-to/refresh-the-estate.md", "docs/how-to/pixi-tasks.md", "docs/reference/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", ".github/workflows/checkout-portability.yml", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
+surface: ["docs/how-to/set-up-macos-windows-or-linux.md", "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py", "src/shared/packages/pyforge-steward/tests/**", "docs/governance/machine-readiness.yaml", "docs/governance/machine-readiness.schema.json", "docs/governance/machine-setup.toml", "docs/governance/machine-setup.schema.json", "pixi.toml", "pixi.lock", "environment.yaml", "tests/**", "docs/tutorials/onboard-a-machine.md", "docs/how-to/bootstrap-a-machine-with-steward.md", "docs/how-to/refresh-the-estate.md", "docs/how-to/pixi-tasks.md", "docs/reference/**", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/oracle-map.md", ".github/workflows/checkout-portability.yml", "docs/governance/ci-surfaces.yaml", "docs/reference/github-workflows.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/.memlog.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-plan.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/**/*-result.md", "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/.memlog.md", "scripts/.spec-surface-baseline.json"]
 ---
 
 # every shell finds the same tools on each system
@@ -20,14 +20,15 @@ Ubuntu, macOS and Windows each ship their own bash, git or Python, in their own 
 
 ## Requirements
 
-- **STEWRD-REQ-96 — versions:** `docs/governance/machine-programs.yaml` shall hold the version of `git`, `gh`, Python and `bash`, equal to the one in `pixi.lock`.
+- **STEWRD-REQ-96 — versions:** `docs/governance/machine-setup.toml` shall hold the version of `git`, `gh`, Python and `bash`, equal to the one in `pixi.lock`.
 - **STEWRD-REQ-96 — one version:** IF two pixi environments hold different versions of one of these programs, THEN a test shall fail and name them.
 - **STEWRD-REQ-96 — source:** `steward init` shall report each of the four that is not pixi's, or is not at the tracked version.
 - **STEWRD-REQ-97 — default:** `steward init` shall report whether bash is the default: the login shell on Ubuntu and macOS, and Windows Terminal's default profile on Windows.
 - **STEWRD-REQ-97 — each start:** `steward init` shall start each kind of shell that its data file lists for the system, and report each one that finds another copy first.
 - **STEWRD-REQ-97 — inside an environment:** WHEN a login shell starts inside `pixi run`, the environment's programs shall stay first.
-- **STEWRD-REQ-97 — guide:** `docs/tutorials/onboard-a-machine.md` shall say, for each system, how bash becomes the default, how to go back, and which start-up files put pixi's programs first.
+- **STEWRD-REQ-97 — guide:** `docs/how-to/set-up-macos-windows-or-linux.md` shall say, for each system, how bash becomes the default, how to go back, and which start-up files put pixi's programs first.
 - **STEWRD-REQ-93 — proof:** WHEN `checkout-portability` runs, it shall fail unless each start of bash on that system finds the four programs in pixi's folder.
+- **STEWRD-REQ-93 — shown red:** WHEN the same job runs before the guide's start-up lines are written, the check shall fail.
 
 ## Invariants & Boundaries
 
@@ -40,7 +41,10 @@ Ubuntu, macOS and Windows each ship their own bash, git or Python, in their own 
 - pixi's launcher `~/.pixi/bin/bash` loses the login start (measured 2026-12-27); a login uses `~/.pixi/envs/bash/bin/bash`.
 - Windows has no login shell. A Windows Terminal profile starts pixi's bash and is its default. Windows puts the machine's path before the user's, so a copy installed for all users, or the Linux subsystem's `bash`, comes first in PowerShell, in `cmd` and in a program started from the desktop. The row reports that, and no machine-wide path is changed.
 - Python on Windows: the row does not count the Microsoft Store's stand-in for `python3` as a Python.
-- This Story checks and explains. Writing the start-up files is the work of the product (docs/dreams/pyforge-machine-setup.md); until then the operator's first archive writes them.
+- This Story checks and explains. A person writes the start-up lines by the guide. Writing them by command is the work of the product (docs/dreams/pyforge-machine-setup.md).
+- The row `source` is required for the desktop profile and is judged inside bash. The rows `default` and `each start` are advisory: a Mac that keeps zsh, or a Windows machine with Git for all users, is still ready.
+- The workflow starts each shell from an emptied environment, because a runner's own path already holds copies of these programs.
+- The versions in the guide's commands are read from the list by a test, so that they cannot part.
 - No row prints the value of a variable.
 
 ## Verification
@@ -51,9 +55,10 @@ Ubuntu, macOS and Windows each ship their own bash, git or Python, in their own 
 | source | a path with a system copy first; pixi's at another version; pixi's | the row fails and names the copy; fails and names both versions; ok | steward's unit tests, red first |
 | each start | a trial home whose terminal finds pixi's programs and whose `bash -lc` does not | the row fails and names that start | the same tests |
 | default | a login shell of zsh, and of bash; a Terminal settings file with and without the profile | the row fails; ok | the same tests |
-| hand-over | an older bash as login shell, with pixi's bash present, missing and broken | 5.3; the older one; the older one | the same tests |
+| hand-over | `/bin/bash` 3.2 as login shell, with pixi's bash present, missing and broken | 5.3; 3.2; 3.2 | the workflow on `macos-latest`; the unit tests use a stand-in that prints an older version |
 | own environment | `steward init` through `pixi run`, with a system copy first on the system's path | the row still names the copy | the same tests |
 | inside an environment | the guide's lines in a trial home, then `bash -lc` inside an environment, by its own bash and by pixi's launcher | the environment's programs are first | the same tests |
+| shown red | the same starts before the guide's lines are written | the check fails and names each start | the workflow |
 | proof | each start of bash on `ubuntu-latest`, `macos-latest` and `windows-latest` | pixi's four programs, at the tracked versions | the workflow |
 | report | PowerShell on `windows-latest`, which has Git and Python for all users | the row names those copies | the workflow |
 

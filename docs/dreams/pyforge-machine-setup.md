@@ -11,7 +11,7 @@ fold-exemption: different-lifecycle   # the lead session's reading, as for the t
 # Any computer is ready to work on a repository after one command
 
 > **Seed Dream.** Captured on 2026-12-27 from the operator's words in one working session. `pyforge-machine-setup` is the
-> working name of this Dream only; what the product is called is open question 1.
+> working name; the operator has used it since without choosing it (open question 1).
 
 **Words used here.** The *operator* is the person who commissions this product. The *estate* is the operator's own
 repositories; this one, `local-recipes`, is public and holds the estate's plans. *Steward* is the station of the estate that
@@ -121,31 +121,49 @@ day. Building it found four faults that the product must not repeat:
 `docs/governance/machine-baseline.toml` states what a harness's settings must not allow. `steward keys` encrypts with `age`,
 which the lock holds for the three systems. Epic 211 brings the same bash to each system and a list of programs.
 
+## Operator rulings
+
+Each was put on 2026-12-27 as a question with choices. The answer stands word for word, with the line of the choice.
+
+1. **What the product is.** Asked after a trial of `mise` on Linux, of three choices: "Thin layer on mise (Recommended)", whose line read
+   "mise installs programs and writes files. The product adds your lists, the private archive, the sign-in check, the
+   trust-setting filter and the agent skill. A trial on macOS and Windows comes first." Unasked, the operator added: "mise is
+   available on conda-forge so fits well with pixi".
+2. **How the archive is locked.** Of three choices: "Passphrase + recovery key (Recommended)", whose line read "One passphrase
+   opens it on any of your computers. A recovery key, printed and kept offline, opens it if you forget the passphrase."
+3. **What the first release holds.** Of three choices: "Set up, check, save, restore (Recommended)", whose line read "The full round
+   on Ubuntu, macOS and Windows for this repository's lists, with the agent skill. Later: a second repository and a view of all
+   computers."
+4. **Where the first release is published.** Offered the estate's own channel, or that channel and PyPI, the operator answered in their
+   own words: "nowhere for now".
+
+What the lead session reads in them, for the operator's yes with the plan: the first release runs from a checkout of this public
+repository, and publishing it anywhere is a later release's work (ruling 4). The trial of ruling 1 is the first epic, and
+every other Story of the first release waits on it.
+
 ## So the product
 
-These are the lead session's proposals. The PRD and the architecture settle them.
+These are the lead session's proposals, as the rulings above leave them. The PRD and the architecture settle them.
 
-- **It holds the engine, and each repository holds its lists.** One list names the programs, one the private files. A list
-  holds names, places and commands, and never a value.
-- **Four commands:** set a computer up, check it, save its private files, and show what differs since the last save.
-- **It runs from pixi alone,** before any clone, and its steps on the computer are bash on each system.
-- **Private files travel in one archive, encrypted on the computer that saves them.** Its address alone then shows
-  nothing. Encryption is the lead's addition to word 3.
+- **It is a thin layer.** `pixi` brings the programs it can, `mise` brings the rest and writes settings, `age`'s format locks the archive. The
+  product holds what none of them does: the check of one repository's needs, the sign-ins, the refusal of trust settings, the one
+  archive, and the skill.
+- **Each repository holds one file of lists:** programs, settings, private files, accounts, and steps for a person. It holds names,
+  places and commands, and never a value.
+- **Four commands:** `check`, `setup`, `save` and `restore`.
+- **Private files travel in one archive, locked on the computer that saves them.** Its address alone then shows nothing. The
+  person moves the archive; the product sends it nowhere.
 - **bash, git, gh and Python come from conda-forge,** each at the version the repository's list names, and never from the system
   (word 11).
-- **bash is the default shell and finds the same tools,** for a person and for a program (words 12 and 13). The product writes a
-  marked block into each start-up file that the system reads, and never replaces the file: bash's on Ubuntu; bash's and zsh's on
-  macOS; bash's and a terminal profile on Windows. On macOS and Windows it makes bash the default, and says how to go back.
+- **bash is the default shell and finds the same tools,** for a person and for a program (words 12 and 13). The product adds marked
+  lines to each start-up file that the system reads, and never replaces the file. The guide says how to go back.
 - **The target computers are named in a private page** that travels in the archive (word 14). A repository's lists name systems,
   never computers.
-- **The list names each account a repository needs,** and the check says which sign-in is missing or refused, without its value.
-- **It shows each change first, writes only when told to,** keeps a copy of what it replaces outside any checkout, and does
+- **It shows each change first, writes only when a person says so,** keeps a copy of what it replaces outside any checkout, and does
   nothing when it runs a second time.
-- **It never carries** a browser sign-in, a folder trust or a switched-off safety prompt. The env files travel with the keys
-  they hold.
+- **It never carries** a browser sign-in, a folder trust or a switched-off safety prompt.
 - **It ships a skill** that every harness loads. An agent runs the check and the preview; a person runs each command that
   writes, because the files hold keys and the settings that limit the agent itself.
-- **Steward uses it here:** `steward init` reports its check, and `bmad-agent-steward` offers its procedures.
 
 ## Boundaries
 
@@ -158,21 +176,19 @@ These are the lead session's proposals. The PRD and the architecture settle them
 
 ## Open questions
 
-Each has the lead session's pick. None is a ruling.
+Each has the lead session's pick. None is a ruling. None stops a Story of the first release from starting.
 
-1. **The name.** Pick: `pyforge-machine-setup`, plain words with the brand's prefix, as the archive's own name says it.
-2. **What the first release holds.** Pick: set up, check, save and the skill, on the three systems, for this repository's lists. Each
-   computer is held to the lists and to the last save, which keeps them alike. Later: a view of all computers at once, and a
-   second repository.
-3. **Does the guard of Epic 211 move into it?** The guard refuses names, line endings and paths that one system cannot hold, and
+1. **The name.** Pick: `pyforge-machine-setup`. It is free on PyPI, conda-forge, npm and crates.io (checked 2026-12-27; the naming study
+   under steward's initiative). The operator confirms it with the plan.
+2. **Does the guard of Epic 211 move into it?** The guard refuses names, line endings and paths that one system cannot hold, and
    any repository could use it. Pick: not in the first release; it is one script here until a second repository asks.
-4. **Where the archive is kept.** Pick: the place of word 3, behind one seam, so that another store can follow.
-5. **Is there a tool that already does this?** `chezmoi`, `mise`, `Ansible` and Nix's `home-manager` each cover a part. The research
-   step compares them first. If one of them fits, the product becomes a thin layer over it or is not built.
-6. **Where it is published.** Pick: the `selfexplainml` channel first, because pixi installs from it with no sign-in.
+3. **Where it is published, and when.** Ruling 4 leaves this open. The operator answers it before release Share starts.
+4. **Does the product fetch the archive from the place of word 3?** Pick: not in the first release. The person moves it.
+
+Two earlier questions are answered: what the first release holds (ruling 3), and whether a tool already does this (ruling 1).
 
 ## What comes next
 
-The first archive is tried on each of the operator's systems now, and what breaks is written here. Then the nine steps of
-`docs/how-to/plan-and-build-a-pyforge-product.md`, of which this Dream is the first. Question 5 is answered
-first, because its answer can end the rest. Nothing is built before the operator approves the first release's Stories.
+The nine steps of `docs/how-to/plan-and-build-a-pyforge-product.md` are written under steward's initiative, in the folder
+`pyforge-machine-setup`, and go to `main` in one pull request (word 16). The build comes later, on the operator's yes for the release, in
+the harness the operator picks. Until then the operator's first archive is tried by hand, and what breaks is written there.

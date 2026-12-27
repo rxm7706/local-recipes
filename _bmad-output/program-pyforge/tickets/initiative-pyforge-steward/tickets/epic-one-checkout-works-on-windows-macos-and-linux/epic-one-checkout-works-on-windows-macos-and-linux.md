@@ -29,8 +29,8 @@ The operator works on a Windows, macOS or Linux machine from the same commit wit
 - STEWRD-REQ-93 (FR-94): WHEN a pull request changes how the repository is checked out, CI shall prove a clean checkout on GitHub's free macOS and Windows runners. ← STEWRD-CAP-217
 - STEWRD-REQ-94 (FR-95): Shell automation shall be bash, run on each system by the bash that the pixi environment holds. ← STEWRD-CAP-217
 - STEWRD-REQ-95 (FR-96): A tracked list shall name each program a machine needs, where it comes from and how it is installed on each system. ← STEWRD-CAP-217
-- STEWRD-REQ-96 (FR-97): Each machine shall take bash, git, gh and Python from conda-forge through pixi, at the versions the repository tracks. ← STEWRD-CAP-217
-- STEWRD-REQ-97 (FR-98): On each system, bash shall be the default shell, finding pixi's bash, git, gh and Python first for people and programs. ← STEWRD-CAP-217
+- STEWRD-REQ-96 (FR-97): A machine set up by the guide shall take bash, git, gh and Python from conda-forge through pixi, at the tracked versions. ← STEWRD-CAP-217
+- STEWRD-REQ-97 (FR-98): On a machine set up by the guide, bash shall be the default shell and find pixi's four programs first for people and programs. ← STEWRD-CAP-217
 
 ## Story Coverage Matrix
 
@@ -68,11 +68,13 @@ The operator works on a Windows, macOS or Linux machine from the same commit wit
 
 ## Notes
 
+A person makes REQ-96 and REQ-97 true by following `docs/how-to/set-up-macos-windows-or-linux.md`; `steward init` reports what is not so yet. Nothing in this epic writes a start-up file.
+
 Questions put to the operator with this plan. The Stories are written on the lead's pick, which is not a ruling:
 
 - a. The path limit: 242, today's longest, or 219 with a list of the 43 longer paths that may only shrink. Pick: 242.
 - b. A push from Windows: the pre-push hook runs the checkout guard and says that the full preflight did not run; the merge still waits for a full preflight on Linux or macOS. Story 211.7 carries it, with a line in `AGENTS.md`. Pick: yes.
 - c. The session guard lets a command through when `python3` is missing. Claude Code can be told to block instead, by a line in `.claude/settings.json` that only the operator lands (Story 211.7). Pick: land it.
 - d. The `conda-forge-expert` scripts read files without naming an encoding in 57 places. `PYTHONUTF8=1` covers them. Pick: no edits.
-- e. Settled by the operator on 2026-12-27: bash is the default shell on macOS and Windows too (Story 211.9).
+- e. Bash as the default shell on macOS and Windows too (Story 211.9). The operator asked on 2026-12-27 how to change it; that the epic therefore holds each machine to it is the lead's reading. Pick: yes.
 - f. The GNU tools: Ubuntu 26.04 ships a rewrite of the core tools in Rust, and `mawk`. The pixi environments bring the GNU ones on Linux too, beside the four programs the operator named (Story 211.4). Pick: yes.
