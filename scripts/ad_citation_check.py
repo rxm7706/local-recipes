@@ -75,6 +75,9 @@ target at all -- `daf:CAP-2` (closed, not absorbed), `fnr:CAP-6`, a seventh
 capability of the regenerate Spec (it defines five) and a fourth of the
 capability-ledger Spec (it defines three) -- and, with nine ids no requirement
 line defines, are baselined once, each with its file:line and the reason.
+
+A renamed prefix leaves such forms too: a record cites `<old>-CAP-n`, and the naming rules in
+`docs/governance/canonical-names.toml` say what `<old>` became. The same step derives those forms.
 """
 
 from __future__ import annotations
@@ -85,6 +88,7 @@ import json
 import pathlib
 import re
 import sys
+import tomllib
 
 import yaml
 
@@ -106,6 +110,11 @@ _ID_MAP_RELPATH = "docs/foundry/capability-id-map.yaml"
 #: The ninth initiative: it holds four governance Specs and no spine (see the module docstring).
 _GUILD = "guild"
 
+#: The ruling a renamed prefix is derived from: the `[[term]]` row whose ``pattern`` is the old prefix and whose
+#: ``use`` is the new one. A record that cites `<old>-CAP-n` keeps its words and still resolves.
+_NAMES_RELPATH = "docs/governance/canonical-names.toml"
+_PREFIX_TERM = "product-id-prefix"
+
 #: The record `dated_forms` is derived from: steward's remode table, "The Unifying rename", whose rows say each
 #: `pap:CAP-n` of the v0 ledger is the unifying strategy's `UNIFY-CAP-n`.
 _REMODE_STATION = "steward"
@@ -117,6 +126,7 @@ _DATED_FORMS_NOTE = (
     "# `--repair` rewrite the dated records that hold it). Derived, never typed, by",
     "# `python scripts/ad_citation_check.py --write-dated-forms` from the remode table's \"The Unifying rename\";",
     "# `--repair` ignores this key and `write_map` keeps it with the rest of the head (marshal Story 139.19).",
+    "# A renamed prefix adds `<old>-CAP-n` for each row of the new one, from docs/governance/canonical-names.toml.",
 )
 
 #: Known-broken bare citations, recorded 2026-09-08 so the debt is visible and
@@ -279,6 +289,26 @@ def _read_id_map(root: pathlib.Path) -> dict:
     return data
 
 
+def _renamed_prefix_forms(root: pathlib.Path, rows: set[str]) -> list[dict[str, str]]:
+    """``<old>-CAP-n`` for each ``<new>-CAP-n`` row of the map, when the naming rules rule a prefix rename.
+
+    No rules file, or no prefix row in it, is no rename. A ``pattern`` that is not a plain prefix is a
+    ``ValueError``: nothing can be derived from it."""
+    path = root / _NAMES_RELPATH
+    if not path.is_file():
+        return []
+    text = path.read_text(encoding="utf-8")
+    term = next((t for t in tomllib.loads(text).get("term", []) if t.get("id") == _PREFIX_TERM), None)
+    if term is None:
+        return []
+    old, new = str(term.get("pattern")), str(term.get("use"))
+    if not all(re.fullmatch(r"[A-Z][A-Z0-9]{0,5}", p) for p in (old, new)):
+        raise ValueError(f"{_NAMES_RELPATH}: `{_PREFIX_TERM}` must rule one plain prefix to another, not {old!r}")
+    line = next(i for i, row in enumerate(text.splitlines(), 1) if row.startswith("pattern") and old in row)
+    numbers = sorted(int(found[1]) for row in rows if (found := re.fullmatch(rf"{new}-CAP-(\d+)", row)))
+    return [{"form": f"{old}-CAP-{n}", "id": f"{new}-CAP-{n}", "source": f"{_NAMES_RELPATH}:{line}"} for n in numbers]
+
+
 def derive_dated_forms(root: pathlib.Path) -> list[dict[str, str]]:
     """The forms steward's remode table maps to the unifying strategy's capabilities: ``pap:CAP-n`` is ``UNIFY-CAP-n``.
 
@@ -307,7 +337,7 @@ def derive_dated_forms(root: pathlib.Path) -> list[dict[str, str]]:
         out.append({"form": f"pap:CAP-{n}", "id": target, "source": where})
     if not out:
         raise ValueError(f"{record.relative_to(root)} holds no `pap:CAP-n` row under `## {_REMODE_HEADING}`")
-    return out
+    return out + _renamed_prefix_forms(root, rows)
 
 
 def write_dated_forms(root: pathlib.Path, forms: list[dict[str, str]]) -> bool:
@@ -690,6 +720,8 @@ def main() -> int:
                             f"does not define -- qualify it (`<spine>:CAP-{n}`) or fix the id"
                         )
                 for prefix, kind, raw in _PREFIXED_CITE.findall(line):
+                    if f"{prefix}-{kind}-{raw}" in cited_as:
+                        continue  # a dated form of a renamed prefix
                     if prefix not in prefixes:
                         cap_unresolvable.append(
                             f"{slug}: {rel} cites {prefix}-{kind}-{raw}, and the table of prefixes in "

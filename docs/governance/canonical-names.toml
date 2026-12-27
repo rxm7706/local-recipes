@@ -129,6 +129,10 @@ text = "cf-atlas-cve-audit-20260523-170057.md"
 path = "_bmad-output/program-pyforge/tickets/initiative-pyforge-marshal/prfaq-cfe-atlas-kedro-migration/prfaq-cfe-atlas-kedro-migration.md"
 text = "domain-cf-atlas-domain-triad-research-2026-07"
 
+[[check.quote]]
+path = "docs/foundry/capability-id-map.yaml"
+text = 'form: "DJKDRO-CAP-'
+
 [[term]]
 id = "product-working-name"
 state_only = true
