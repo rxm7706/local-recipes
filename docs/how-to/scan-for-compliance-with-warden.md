@@ -24,7 +24,7 @@ Use the `warden scan` CLI to check a project's Python, conda and pixi manifests 
 - You want to know whether engines and feeds are present across a checkout, with other pre-flight checks. `pyforge doctor check` wraps warden's self-check; see [How to diagnose with doctor](diagnose-with-doctor.md).
 
 :::note
-**Prerequisites.** Run from the repository root, in warden's own environment, `-e pyforge-warden`; the session default `pyforge-guild` does not carry it. `warden scan …` and `pyforge warden scan …` are the same command. Warden scans offline: the OSV database and the KEV, EPSS and end-of-life feeds must already be on disk for their axes to be assessed.
+**Prerequisites.** Run from the repository root, in the session default `pyforge-guild` or warden's own environment, `-e pyforge-warden`. `warden scan …` and `pyforge warden scan …` are the same command. Warden scans offline: the OSV database and the KEV, EPSS and end-of-life feeds must already be on disk for their axes to be assessed.
 :::
 
 :::caution[Important]

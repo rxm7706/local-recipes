@@ -11797,3 +11797,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-25 — ingested from a bullet by scripts/deferred_work_intake.py
   status: open
+
+### DW-steward-22-2-1: Epic 22 and Story 22.1 cover STEWRD-REQ-13, a requirement about `steward provision --runner bmad-loop` (`initiative-pyforge-steward.md:63`) that has nothing to do with the command grammar (`tickets/tickets.toml:161`, `tickets/epic-one-command-grammar/tickets/tickets.toml`), a mapping carried over from the v6 epics; Story 22.2 no longer repeats it.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/epic-one-command-grammar/tickets/story-warden-runs-from-the-session-default-environment-result.md`
+  summary: Epic 22 and Story 22.1 cover STEWRD-REQ-13, which is about `steward provision --runner bmad-loop`, not the command grammar.
+  evidence: The independent review of Story 22.2 on 2026-12-27 found the cover inherited from Epic 22 (`tickets/tickets.toml:161`) and Story 22.1. Correcting a done epic's covers moves its traceability, so it waits for `bmad-agent-po`. Severity: low.
+  location: _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/tickets/tickets.toml:161
+  origin: review of steward Story 22.2, 2026-12-27
+  severity: low
+  promoted: 2026-12-27
+  status: open

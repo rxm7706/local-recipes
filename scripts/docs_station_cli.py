@@ -13,10 +13,10 @@ Scope, deliberately (recorded here, not silently -- mirrors
 ``docs_currency.py``'s own "Design deviation" precedent): this script's own
 pixi task (``docs-station-cli``) is registered under ``guild-tasks``, so it
 is only ever meant to run under ``-e pyforge-guild`` -- the environment
-that carries `doctor`/`herald`/`marshal`/`scribe`/`steward` directly.
-Rather than shelling out across three OTHER heavy, possibly-uninstalled
-pixi environments (`pyforge-atlas`, `pyforge-mason`, `pyforge-warden`) to
-capture their `--help` too -- slow, and a real risk of `detectors-ci`
+that carries `doctor`/`herald`/`marshal`/`mason`/`scribe`/`steward`/`warden`
+directly. Rather than shelling out to the OTHER heavy, possibly-uninstalled
+pixi environment (`pyforge-atlas`) to
+capture its `--help` too -- slow, and a real risk of `detectors-ci`
 hanging or failing to install an environment it doesn't need for anything
 else -- a station not importable via `shutil.which` in the CURRENT process
 gets a short, honest, deterministic note instead of a captured `--help`

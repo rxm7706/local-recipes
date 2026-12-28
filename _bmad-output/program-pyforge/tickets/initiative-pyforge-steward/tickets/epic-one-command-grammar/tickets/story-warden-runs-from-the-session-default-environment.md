@@ -3,7 +3,7 @@ id: 2
 type: story
 title: "Warden runs from the session default environment"
 parent: epic-one-command-grammar
-covers: [STEWRD-REQ-13, UNIFY-CAP-5]
+covers: [UNIFY-CAP-5]
 after: []
 hitl: false
 risk: medium

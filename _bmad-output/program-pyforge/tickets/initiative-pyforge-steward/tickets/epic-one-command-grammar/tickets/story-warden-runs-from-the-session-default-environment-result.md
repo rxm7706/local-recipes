@@ -7,7 +7,7 @@ baseline_revision: "81be35933bd52c2097e62b9e38ad185f3d1148c6"
 
 # 22.2 result
 
-STEWRD-REQ-13 and UNIFY-CAP-5. Minted 2026-12-27 on the operator's approval of the CLI, MCP and cheat-sheet design (the
+UNIFY-CAP-5. Minted 2026-12-27 on the operator's approval of the CLI, MCP and cheat-sheet design (the
 steward Dream's entry of that date). `T` is `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py`.
 
 ## Verification & AC Proof
@@ -23,4 +23,15 @@ steward Dream's entry of that date). `T` is `src/shared/packages/pyforge-steward
 
 ## Review
 
-Owed: an independent review by a session that did not build this Story.
+**Review 1, 2026-12-27, an independent session: FAIL.** Every clause of the verify line held; the change left pages that
+say warden is not in `pyforge-guild`. Each finding and what it got:
+
+| Finding | Severity | Answer |
+| --- | --- | --- |
+| `docs/reference/agents-md-on-trigger.md:162`, `docs/how-to/station-cli-operations.md:24`, `docs/how-to/scan-for-compliance-with-warden.md:27`, `docs/how-to/diagnose-with-doctor.md:27,127` say the guild lacks warden | medium | rewritten; `docs-site/src/content/docs` is a link to `docs/`, so the site copies are the same files |
+| `tests/scripts/test_json_output_spellings.py:4-6,56` says the guild carries five stations and lacks warden | low | the wording now says the guild carries warden and warden's own suite owns its check |
+| `scripts/docs_station_cli.py:16-18` names warden and mason as outside the guild | low | now names atlas alone |
+| The Story covered STEWRD-REQ-13, inherited from Epic 22 | low | dropped from this Story; the epic's and Story 22.1's cover is `DW-steward-22-2-1` |
+| pycosat's linux-64 purl changed from `compressed-mapping` to `hash-mapping` in the re-lock | low | kept: pixi's own metadata, version and build unchanged |
+
+Owed: review 2 by a session that did not build this Story.
