@@ -1,0 +1,170 @@
+[
+  {
+    "id": "01-cover",
+    "label": "Cover",
+    "notes": "One line: Governed Analytics gives the estate&#x27;s data teams notebooks, published apps, pipelines and dashboards next to governed data, inside a regulated OpenShift estate, and ships as a core another estate can take unchanged. Nothing is taken on trust: no Helm, no privilege, no public pull, every package from a lock, every journey proven first.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "02-act-i-the-problem",
+    "label": "Act I — The problem",
+    "notes": "Act I: why a product, and what shape it takes. The problem, the dual mandate, and the thirteen invariants every Story is held to.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "03-the-problem",
+    "label": "The problem",
+    "notes": "Data teams need notebooks, apps, pipelines and dashboards beside governed data. The open-source parts arrive as Helm charts that want privileges, public images and in-cluster databases. Scheduling, identity, code and artifacts already live in AutoSys, the corporate IdP, GitHub Enterprise and JFrog. And nobody approves what nobody can inventory.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "04-the-dual-mandate",
+    "label": "The dual mandate",
+    "notes": "Two mandates at once. Run in this estate — OpenShift under restricted-v2, managed PostgreSQL, StorageGRID S3, managed Redis, JFrog, GitHub Enterprise, AutoSys, the corporate IdP. And ship a core another estate takes unchanged, with every estate value in one overlay. Three profiles over one core: base, estate and desktop.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "05-thirteen-invariants",
+    "label": "Thirteen invariants",
+    "notes": "Each invariant passes or fails, with its check named beside it. Zero privilege, zero Helm, no public pulls, externalized state, user code isolated, core and overlay, switches runtime only, pristine upstream, listed images, one identity, no secret in the tree, acceptance first, configuration not a fork.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "06-act-ii-the-cast",
+    "label": "Act II — The cast",
+    "notes": "Act II: the cast. Who it serves, what runs where, and the PyForge stations that build it.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "07-who-it-serves",
+    "label": "Who it serves",
+    "notes": "Eight personas, each a test user in the suite: Priya the data scientist, Dev the data engineer, Lena the BI analyst, Omar the platform operator, Ade the security reviewer, Kai the ML engineer using agents, Rin the second estate&#x27;s architect, and Desi the product developer. One more user has no group and must be denied everywhere.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "08-what-runs-where",
+    "label": "What runs where",
+    "notes": "The logical tenancy. Services in platform-core, user code in platform-compute. One database and role per workload, one S3 prefix and key per consumer, one route per service behind a group check. The desktop runs every Wave 1–2 workload as a local process on one computer.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "09-the-guild-that-builds-it",
+    "label": "The Guild that builds it",
+    "notes": "The product is built by the same factory as every PyForge station. Steward owns its Spec and the worktrees; Marshal runs each Story through the measured front door; Mason builds the recipes for the package inventory; Warden scans; Doctor diagnoses; Scribe keeps the decisions; Herald tells it; Atlas maps the dependencies.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "10-act-iii-running-the-line",
+    "label": "Act III — Running the line",
+    "notes": "Act III: mechanics, in time.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "11-one-journey",
+    "label": "One journey",
+    "notes": "Priya signs in through oauth2-proxy and the corporate IdP, sees only the tiles her groups allow, picks a team environment, and the hub starts her pod in compute as workload-runner with no API token. The scenario proves the pod cannot reach the Kubernetes API. She commits with outputs stripped and publishes an app shared with her group.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "12-the-supply-chain",
+    "label": "The supply chain",
+    "notes": "From recipe to image. conda-forge feedstocks, local CEP-13 recipes and the JFrog remotes feed rattler-build; packages land in a local channel on S3 indexed by rattler-index; each image takes a pixi lock; one Containerfile builds every image on UBI9 with pixi; every image writes its package manifest. A lock below a security floor fails the build by name.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "13-identity",
+    "label": "Identity",
+    "notes": "Browsers through the corporate IdP everywhere, with PKCE. CLIs by the device grant. Machines, such as AutoSys, by client credentials. A flat groups claim decides every tile, role and share. Keycloak only as an overlay component or a test IdP.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "14-pipelines-and-lineage",
+    "label": "Pipelines and lineage",
+    "notes": "AutoSys keeps the calendar and starts runs; Airflow 3 runs DAGs from an S3 archive bundle; tasks run as compute pods under the KubernetesExecutor; the optional proxy&#x27;s idempotency key makes a retry start one run; lineage lands in S3 as one object per event.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "15-eight-managed-services",
+    "label": "Eight managed services",
+    "notes": "Eight managed services and nothing else: managed PostgreSQL, StorageGRID S3, managed Redis, OpenShift, JFrog, GitHub Enterprise, AutoSys, and the corporate IdP. Redis is shared by database index: the portal on zero and one, Superset on two, nebi on three only with more than one worker.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "16-act-iv-the-product",
+    "label": "Act IV — The product",
+    "notes": "Act IV: what the product decides and how it proves itself.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "17-twenty-eight-decisions",
+    "label": "Twenty-eight decisions",
+    "notes": "Twenty-eight architecture decisions, all adopted; the first eleven are the operator&#x27;s locked defaults: plain manifests with no Helm, generic OIDC, Airflow 3 with the KubernetesExecutor, two namespaces, JFrog and S3 and zot each in its place, an S3 lineage sink, rattler-build to a pixi lock, Superset from a hybrid lock, a split proxy, AutoSys as the clock, and GitHub Enterprise first for notebook git.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "18-runtime-switches",
+    "label": "Runtime switches",
+    "notes": "Eight runtime switches, application code only, each off by default in production with a working off path and a cleanup rule. Namespaces, IdP, Keycloak, storage and the AutoSys option are overlay components, and the desktop is a profile: never a switch.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "19-how-it-is-proven",
+    "label": "How it is proven",
+    "notes": "One suite, four targets. Local runs every scenario the desktop can prove. CI runs unit, contract and integration tests and the browser journeys against a test IdP. A MicroShift container proves real restricted-v2 admission of every render. The deployed estate runs read-only journeys after every deploy. Every scenario carries its switch state, and is shown red before it goes green.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "20-the-desktop-profile",
+    "label": "The desktop profile",
+    "notes": "Every Wave 1–2 service on one computer from pixi alone, started by process-compose. SQLite for each metadata store, local caches, a folder for storage, a folder channel by rattler-index, lineage to files. Sign-in by a seeded admin or the portal as a local OIDC provider behind a switch the estate refuses. Linux and macOS natively, Windows through WSL2, within eight gigabytes.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "21-threats",
+    "label": "Threats",
+    "notes": "The threat model holds twenty-two findings across six trust boundaries. The critical two: user code reading platform secrets through a service-account token, and the scheduler&#x27;s own advisories. High: notebook pods reaching platform databases, email spoofing, forged triggers, apps shared publicly, dependency confusion, Superset&#x27;s default secret, and a desktop setting reaching the estate.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "22-act-v-who-it-serves",
+    "label": "Act V — Who it serves",
+    "notes": "Act V: who it serves and where it runs.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "23-what-each-leader-gets",
+    "label": "What each leader gets",
+    "notes": "The head of data gets teams that start the day they ask. The platform owner gets deploys that can be defended. The CISO gets evidence, not assurances. The architecture board gets a product, not a fork: a second estate brings up its overlay with zero lines changed outside it.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "24-enterprise-scale-and-seams",
+    "label": "Enterprise scale and seams",
+    "notes": "Unprivileged by construction, air-gapped by default, portable by contract. The seams: overlay components for Keycloak, single-namespace mode, the git remote, the AutoSys proxy and the lineage receiver; overlay values checked by schema; portal plugins behind switches; one settings reader; the package manifest; the trigger contract.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "25-act-vi-the-road-ahead",
+    "label": "Act VI — The road ahead",
+    "notes": "Act VI: the road ahead.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "26-the-wave-road",
+    "label": "The wave road",
+    "notes": "Wave 0 locks the supply chain, builds the harness and proves admission, behind the companion recipes. Then 1A the channel and bundles, 1B the gateway and catalogue, 1C skills, 1D the portal and inventory, 1E the optional git remote; 2A notebooks and apps, 2B pipelines and lineage, 2C the optional AutoSys proxy, 2D dashboards. The desktop profile spans 1A to 2D. Follow-on: 3A agent frames, 3B provenance.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "27-now-next-and-later",
+    "label": "Now, next and later",
+    "notes": "Now: planned and reviewed: every capability ready, none shipped. Next: the operator approves each Story&#x27;s wording and rules on the product&#x27;s home, the version form, CI containers, test identities and each feedstock bump; then Wave 0 runs through marshal factory dispatch, behind the companion recipes. Later: agent frames and provenance.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "28-one-core-any-estate",
+    "label": "One core, any estate",
+    "notes": "Close on the creed: one core, any estate, nothing taken on trust. Reach the estate&#x27;s services, never replace them; build every image from a lock; prove every journey with every switch off and on; keep every estate&#x27;s values in its overlay.",
+    "bg": "#ec3013"
+  }
+]
