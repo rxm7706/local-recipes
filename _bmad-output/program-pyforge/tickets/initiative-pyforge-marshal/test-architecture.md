@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: marshal
-source_fingerprint: 7b0de384513dc9f0
-story_count: 639
+source_fingerprint: 34f1e16d4e092ebe
+story_count: 640
 test_file_count: 352
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-marshal`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 639
+- **Stories parsed:** 640
 - **Epics parsed:** 141
 - **Test files inventoried:** 352 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7b0de384513dc9f0`
+- **Source fingerprint:** `34f1e16d4e092ebe`
 
 ## Risk Assessment
 
@@ -899,6 +899,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 70.2 | Seed check honours recorded skips, and every verb records directory entries | none observed |
 | 71.1 | The front door names the environment a roster station runs in | none observed |
 | 71.2 | The front door runs a roster station that is not installed here in its own en... | none observed |
+| 71.3 | The front door treats every station as installed in an environment that insta... | none observed |
 | 72.1 | The dispatch supervisor reads merge facts from origin/main | none observed |
 | 73.1 | A follow-up review run is judged and landed by its own branch | none observed |
 | 73.2 | A drain schedules the follow-up review a landed story recommended | none observed |

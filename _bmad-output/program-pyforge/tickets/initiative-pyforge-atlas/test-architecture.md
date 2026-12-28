@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: atlas
-source_fingerprint: 7ed5997c2f15860b
-story_count: 198
-test_file_count: 199
+source_fingerprint: df0fb3da0de1de88
+story_count: 199
+test_file_count: 200
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-atlas`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 198
+- **Stories parsed:** 199
 - **Epics parsed:** 59
-- **Test files inventoried:** 199 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 200 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `7ed5997c2f15860b`
+- **Source fingerprint:** `df0fb3da0de1de88`
 
 ## Risk Assessment
 
@@ -267,6 +267,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_board_projections.py` | unit | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_board_wiring.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_cap18_kedro_hook_map.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_cli_front.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_cve_watcher_staleness.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_app.py` | unit | 54.2 |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_dashboard_data.py` | unit | none observed |
@@ -426,6 +427,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 32.1 | The DAG export builds in CI, and a failed build fails its task | none observed |
 | 33.1 | The atlas CLI reaches the verbs its contracts name, from any directory | none observed |
 | 33.2 | The spine counts twelve pipelines, and the MCP face names its eight as the MC... | none observed |
+| 33.3 | Atlas installs as its front alone, and its pipeline engine is an extra | none observed |
 | 34.1 | endoflife.date and the SPDX list arrive as records the seed-gap reports read | none observed |
 | 34.2 | The Phase C mapping fills from the conda-forge bot's name mapping | none observed |
 | 34.3 | Dependencies, feedstock health and maintainers read the bot's split graph repos | none observed |
