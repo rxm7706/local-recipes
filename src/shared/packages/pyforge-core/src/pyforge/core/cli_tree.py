@@ -149,11 +149,11 @@ def _intercept_help() -> None:
 
 
 def _invoke(func: Callable[..., Any], prog: str, argv: Sequence[str]) -> object:
-    sys.argv = [prog, *argv]
     try:
         takes_args = bool(inspect.signature(func).parameters)
     except TypeError, ValueError:
         takes_args = False
+    saved_argv, sys.argv = sys.argv, [prog, *argv]
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         try:
             func(list(argv)) if takes_args else func()
@@ -161,6 +161,8 @@ def _invoke(func: Callable[..., Any], prog: str, argv: Sequence[str]) -> object:
             return got.obj
         except BaseException as exc:  # noqa: BLE001 -- SystemExit included: a CLI that exits never reached help
             return exc
+        finally:
+            sys.argv = saved_argv
     return None
 
 

@@ -10,6 +10,7 @@ import argparse
 import contextlib
 import importlib
 import os
+import sys
 import textwrap
 from pathlib import Path
 
@@ -195,9 +196,11 @@ def test_the_walk_in_this_process_reads_the_same_tree_and_refuses_a_tree_too_dee
     _module(tmp_path, "fixture_inproc_mute", "def main():\n    print('hello')\n")
     monkeypatch.syspath_prepend(str(tmp_path))
 
+    argv_before = list(sys.argv)
     func, prog = cli_tree._load("fixture_inproc:main")
     tree = cli_tree.walk_entry(func, prog)
     assert [c.path for c in tree.leaves()] == [("status",), ("keys", "list"), ("keys", "rotate-all")]
+    assert sys.argv == argv_before
     assert cli_tree.main(["fixture_inproc:main"]) == 0
     assert '"rotate-all"' in capsys.readouterr().out
     assert cli_tree.main(["fixture_inproc_mute:main"]) == 2

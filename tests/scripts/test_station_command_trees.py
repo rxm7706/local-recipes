@@ -129,3 +129,64 @@ def test_the_grammar_names_a_command_too_deep_off_kebab_case_or_without_help() -
         "demo Status: 'Status' is not kebab-case",
         "demo silent: no help line",
     ]
+
+
+_REAL_FRONTS = """
+import click
+import typer
+
+
+@click.group(help="A click front.")
+def front():
+    pass
+
+
+@front.group(help="Keys.")
+def keys():
+    pass
+
+
+@keys.command("rotate-all", help="Rotate every key.")
+def rotate_all():
+    pass
+
+
+app = typer.Typer(help="A typer front.")
+notes = typer.Typer(help="Notes.")
+app.add_typer(notes, name="notes")
+
+
+@notes.command("list", help="List notes.")
+def list_notes():
+    pass
+
+
+@app.command("status", help="Show status.")
+def status():
+    pass
+
+
+def click_main():
+    front()
+
+
+def typer_main():
+    app()
+"""
+
+
+def test_a_real_click_or_typer_front_is_walked_through_its_intercepted_help(
+    tmp_path,
+) -> None:
+    (tmp_path / "fixture_fronts.py").write_text(_REAL_FRONTS, encoding="utf-8")
+
+    click_tree = walk_script("fixture_fronts:click_main", cwd=tmp_path)
+    typer_tree = walk_script("fixture_fronts:typer_main", cwd=tmp_path)
+
+    assert [(c.path, c.help) for c in click_tree.leaves()] == [
+        (("keys", "rotate-all"), "Rotate every key.")
+    ]
+    assert [(c.path, c.help) for c in typer_tree.leaves()] == [
+        (("notes", "list"), "List notes."),
+        (("status",), "Show status."),
+    ]
