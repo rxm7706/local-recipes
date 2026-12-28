@@ -7,6 +7,7 @@ covers: [DOCTOR-CAP-84]
 after: []
 hitl: false
 risk: low
+flag-exempt: detector-or-gate   # not gated: an added output option on an existing command, its text unchanged, and a generated docs page; a flag would make either exist on some machines only
 ---
 
 # The cheat sheet lists every command and every MCP tool, and doctor's kill switch takes --format and --json
