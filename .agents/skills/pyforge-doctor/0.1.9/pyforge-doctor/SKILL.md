@@ -17,7 +17,7 @@ description: >
 
 Compiles `src/shared/packages/pyforge-doctor/` (PyPI `pyforge-doctor` 0.1.0) as an
 agentskills.io content skill for the **doctor** station. Source: local path
-`src/shared/packages/pyforge-doctor` @ commit `272b6e8a87` (`source_ref: local`).
+`src/shared/packages/pyforge-doctor` @ commit `066438394d` (`source_ref: local`).
 Forge tier: **Forge** (SKF `skf-extract-public-api` over ast-grep 0.45.3; T1).
 First compiled from `865b95dc951c` (Story 29.1); recompiled in place at 0.1.0 on
 2026-11-12 (steward Story 29.5, with the EGM audit of 2026-11-05's DOC-R-F2 carried)
@@ -119,6 +119,10 @@ Updated to 0.1.9 on 2026-12-27 by `skf-update-skill` at the same tier, from the 
 `272b6e8a87`: `__main__.py` moved, no export was added, moved or removed, every citation still
 lands, and the public contract is cited at its v7 ticket-tree path,
 `_bmad-output/program-pyforge/tickets/initiative-pyforge-doctor/contract.md`.
+Re-anchored in place at 0.1.9 on 2026-12-28 after doctor Story 30.7 (spec-pyforge-doctor DOCTOR-CAP-84),
+from the source at `066438394d` and the tree as it stands: `main` moved in `__main__.py` by 5 lines, no
+export was added or removed, and every citation into that file follows it; `flags kill-switch` takes
+`--json` and `--format`.
 
 ## Description
 
@@ -166,26 +170,30 @@ partitions, ranks and names a root cause; without it, findings are reported but 
 partitioned.
 
 **Backlog intake** (`doctor backlog-intake <identifier> [path]`)
-[SRC:src/pyforge/doctor/__main__.py:L295-L313] [SRC:src/pyforge/doctor/__main__.py:L935-L949]:
+[SRC:src/pyforge/doctor/__main__.py:L295-L313] [SRC:src/pyforge/doctor/__main__.py:L952-L966]:
 scans every station's tracked `deferred-work-ledger.md`, fleet wide, for entries
 naming one epic (`13`) or story (`13.1` or `13-1`, optionally prefixed `Epic ` or
 `Story `); the identifier is validated before any scan, and `path` defaults to `.`.
 
 **Flags kill-switch** (`doctor flags kill-switch --flag KEY --reason TEXT
-[--flags-path PATH]`) [SRC:src/pyforge/doctor/__main__.py:L315-L338]
-[SRC:src/pyforge/doctor/__main__.py:L891-L932]: Doctor's one actuator. It edits the
+[--flags-path PATH] [--json]`) [SRC:src/pyforge/doctor/__main__.py:L315-L343]
+[SRC:src/pyforge/doctor/__main__.py:L896-L949]: Doctor's one actuator. It edits the
 flag tree itself (`flags.json`, resolved through `django_pyforge.flags` unless
 `--flags-path` names it), disables one flag and records the kill-switch metric with
 the reason. The tree is replaced whole in one step, its own mode kept, never
 rewritten in place [SRC:src/pyforge/doctor/actuators/flag_kill_switch.py:L25-L51].
 On success it prints one result line that carries the reason, exit 0:
 `disabled <flag> in <path> (<previous> -> DISABLED); reason: <reason>` (whitespace
-runs in the reason fold to one space, so the result stays one line).
+runs in the reason fold to one space, so the result stays one line). Under `--json`
+(or `--format json`) it prints one JSON object of that line's data instead, with the keys
+`flag`, `path`, `previous`, `new` and `reason`.
 The kill-switch refuses by name on stderr at exit 2, the tree untouched, when
 `--flags-path` is absent and `django_pyforge` cannot be imported, when the tree
 cannot be resolved or is not a file, when the key is not in the tree, and when the
 tree's directory cannot take the replacement (or the tree cannot be read):
-`doctor flags kill-switch: cannot replace <path>: <error>`. It writes: run it only on
+`doctor flags kill-switch: cannot replace <path>: <error>`. Under `--json` each refusal
+is one JSON line on stderr instead, `{"tool": "doctor", "error": "KillSwitchRefused",
+"message": <the text line>}`, still at exit 2. It writes: run it only on
 the operator's ask. It is never part of `check` or `monitor`.
 
 **Sources dispatcher** (`python -m pyforge.doctor.sources <source> [--json]`)
@@ -253,7 +261,7 @@ The runner runs one verb: `doctor diagnose --target <target> --json` in
 ## Common Workflows
 
 **Pre-flight:** `pyforge doctor check [path] [--json]` → `main` dispatches
-`_run_check` [AST:src/pyforge/doctor/__main__.py:L512] [SRC:src/pyforge/doctor/__main__.py:L710].
+`_run_check` [AST:src/pyforge/doctor/__main__.py:L517] [SRC:src/pyforge/doctor/__main__.py:L715].
 
 **Fleet pulse:** `pyforge doctor monitor --fleet [--watch AXIS[,AXIS…]]`
 [SRC:src/pyforge/doctor/__main__.py:L214-L227].
@@ -271,7 +279,7 @@ That process exit is operability, not a GitHub PR gate.
 
 | Function | Purpose | Key params |
 |---|---|---|
-| `main` | CLI entry (`doctor` console script) [AST:src/pyforge/doctor/__main__.py:L512] | `argv` |
+| `main` | CLI entry (`doctor` console script) [AST:src/pyforge/doctor/__main__.py:L517] | `argv` |
 | `exit_code_for` | Project findings to exit `0` or `2` (the domain is `{0, 2, 130}`; `130` is set at the CLI boundary, never here) [AST:src/pyforge/doctor/verdict.py:L51] | `findings` / `DoctorReport` |
 | `main` | Sources dispatcher entry (`python -m pyforge.doctor.sources`) [AST:src/pyforge/doctor/sources/__main__.py:L342] | `argv` |
 | `is_gather_failure` | True when a finding says its source's own gather did not complete [AST:src/pyforge/doctor/models.py:L502] | `finding` |
@@ -280,7 +288,7 @@ That process exit is operability, not a GitHub PR gate.
 
 Public SKF extract (Forge, ast-grep), 10 exports:
 
-- `main` [AST:src/pyforge/doctor/__main__.py:L512]
+- `main` [AST:src/pyforge/doctor/__main__.py:L517]
 - `main` [AST:src/pyforge/doctor/sources/__main__.py:L342]
 - `exit_code_for` [AST:src/pyforge/doctor/verdict.py:L51]
 - `is_gather_failure` [AST:src/pyforge/doctor/models.py:L502]
@@ -352,7 +360,7 @@ doctor monitor --fleet [--watch AXIS[,AXIS...]] [--target MAINTAINER]
                [--source SOURCE] [--json] [--surface PATH]
 doctor diagnose --target TARGET [--prescribe] [--json]
 doctor backlog-intake <identifier> [path] [--json]
-doctor flags kill-switch --flag KEY --reason TEXT [--flags-path PATH]
+doctor flags kill-switch --flag KEY --reason TEXT [--flags-path PATH] [--json]
 python -m pyforge.doctor.sources <source> [--json] [--groundtruth] [--dreams]
              [--layers --project SLUG] [--base REV] [--head REV] [--fail-unevaluable]
              [--inv [INV ...]]
@@ -362,7 +370,7 @@ python -m pyforge.doctor.sources <source> [--json] [--groundtruth] [--dreams]
 
 Every verb that takes `--json` also takes `--format {text,json}`, and `--format json`
 is `--json`: the parser gains the twin spelling once it is built (pyforge-core's
-`align_json_options`, Story 144.1) [SRC:src/pyforge/doctor/__main__.py:L340], and the
+`align_json_options`, Story 144.1) [SRC:src/pyforge/doctor/__main__.py:L345], and the
 sources dispatcher's parser does the same (doctor Story 65.1)
 [SRC:src/pyforge/doctor/sources/__main__.py:L338].
 

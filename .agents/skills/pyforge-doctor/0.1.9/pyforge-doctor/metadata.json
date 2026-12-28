@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-doctor",
   "source_root": "src/shared/packages/pyforge-doctor",
-  "source_commit": "272b6e8a872544a9ab6be32efe7c9a233ca7096e",
+  "source_commit": "066438394dac2265cff5f010b6600423898c67eb",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

@@ -132,6 +132,9 @@ scope:
     Set to 831d4b80e8 on 2026-12-25, after a later change of the source; nothing else moved.
     Rebuilt 2026-12-27 as 0.1.9: the public contract is cited at its v7 ticket-tree path;
     no export was added, moved or removed. Carry: nothing else moved.
+    Re-anchored in place 2026-12-28 at 0.1.9 (after doctor Story 30.7,
+    spec-pyforge-doctor DOCTOR-CAP-84): main moved in __main__.py by 5 lines,
+    none added or removed. Carry: flags kill-switch takes --json and --format.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
