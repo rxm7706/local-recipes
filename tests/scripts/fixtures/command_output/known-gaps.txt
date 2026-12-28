@@ -1,7 +1,8 @@
 # The station commands that do not yet take both --format text|json and --json (steward Story 22.5, UNIFY-CAP-5).
-# This list only shrinks: tests/scripts/test_station_command_trees.py fails for a row whose command now takes both
-# flags, and for a command that lacks them and is neither here nor exempt. Each station's conversion Story removes
-# its own rows. One "station command" per line, sorted.
+# Each station's conversion Story removes its own rows. tests/scripts/test_station_command_trees.py fails for a row
+# whose command now takes both flags, for a command that lacks them and is neither here nor exempt, and for a row
+# that is repeated or out of order. A new command takes the flags or an exemption, never a row here: the check cannot
+# tell a new row from an old one, so that much is the reviewer's. One "station command" per line, sorted.
 doctor flags kill-switch
 herald deck pptx-fill
 herald deck pptx-native
@@ -21,10 +22,8 @@ herald success list
 herald success publish
 herald success review
 herald success validate
-marshal factory attach
 marshal factory challenge resolve
 marshal factory checkpoint
-marshal factory dispatch-attach
 marshal preserve push
 marshal preserve retire
 marshal preserve tag
@@ -44,6 +43,7 @@ steward ci resume
 steward ci vars
 steward cutover flip
 steward deploy nic down
+steward deploy nic kubeconfig
 steward deploy nic outputs
 steward deploy nic up
 steward deploy nic validate

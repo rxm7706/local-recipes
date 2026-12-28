@@ -217,13 +217,15 @@ OUTPUT_FLAGS = ("--format", "--json")
 KNOWN_GAPS = (
     Path(__file__).resolve().parent / "fixtures" / "command_output" / "known-gaps.txt"
 )
-#: A leaf whose output is not a report of its own, each with the reason.
+#: A leaf whose output is not a report of its own, each with the reason. Atlas's commands are read from its verb
+#: table, which records no options, so a new atlas command is exempt here or a known gap until that table carries them.
 OUTPUT_EXEMPT: dict[str, str] = {
     "atlas ipython": "An interactive shell: its output is a session, not a report.",
     "atlas package": "It hands its command line to Kedro, whose output is Kedro's own.",
     "atlas run": "It hands its command line to Kedro, whose output is Kedro's own.",
-    "marshal login": "An interactive login.",
-    "steward deploy nic kubeconfig": "It prints a kubeconfig, which kubectl reads as it stands.",
+    "marshal factory attach": "It execs bmad-loop attach on this terminal, interactive by design.",
+    "marshal factory dispatch-attach": "It execs tail on the session log, whose output is that log.",
+    "marshal login": "It prints only the bearer file's path, after an interactive browser login under --pkce.",
     "steward keys exec": "It runs another program, whose output is that program's own stream.",
 }
 
@@ -243,6 +245,20 @@ def output_findings(
         for station, tree in trees.items()
         for leaf in tree.leaves()
     }
+    groups = {
+        " ".join((station, *command.path))
+        for station, tree in trees.items()
+        for command in tree.walk()
+        if command.path and command.children
+    }
+
+    def absent(name: str) -> str:
+        return (
+            "it is a group, not a leaf"
+            if name in groups
+            else "no station has that command"
+        )
+
     findings: list[str] = []
     for name, leaf in leaves.items():
         missing = [flag for flag in OUTPUT_FLAGS if flag not in leaf.options]
@@ -266,12 +282,18 @@ def output_findings(
         if not reason.strip():
             findings.append(f"{name}: exempt with no reason")
         if name not in leaves:
-            findings.append(f"{name}: exempt, but no station has that command")
+            findings.append(f"{name}: exempt, but {absent(name)}")
     findings.extend(
-        f"{name}: a known gap, but no station has that command"
+        f"{name}: a known gap, but {absent(name)}"
         for name in gaps
         if name not in leaves
     )
+    findings.extend(
+        f"{name}: listed twice in {KNOWN_GAPS.name}"
+        for name in sorted({g for g in gaps if gaps.count(g) > 1})
+    )
+    if gaps != sorted(gaps):
+        findings.append(f"{KNOWN_GAPS.name}: its rows are not sorted")
     return findings
 
 
@@ -297,6 +319,9 @@ def test_the_output_check_names_an_unlisted_leaf_a_listed_leaf_that_conforms_and
             Command(("shell",), "Shell."),
             Command(("needless",), "Needless.", both),
             Command(("twice",), "Twice."),
+            Command(
+                ("keys",), "Keys.", children=(Command(("keys", "list"), "List.", both),)
+            ),
         ),
     )
     exempt = {
@@ -305,8 +330,16 @@ def test_the_output_check_names_an_unlisted_leaf_a_listed_leaf_that_conforms_and
         "demo needless": "Once had no flags.",
         "demo twice": "Both.",
         "demo gone": "Removed.",
+        "demo keys": "A group.",
     }
-    gaps = ["demo fixed", "demo waiting", "demo twice", "demo missing"]
+    gaps = [
+        "demo fixed",
+        "demo waiting",
+        "demo twice",
+        "demo missing",
+        "demo keys",
+        "demo waiting",
+    ]
 
     assert output_findings({"demo": tree}, exempt, gaps) == [
         "demo bare: lacks --format and --json; add them, or exempt it with a reason (the known gaps only shrink)",
@@ -316,5 +349,9 @@ def test_the_output_check_names_an_unlisted_leaf_a_listed_leaf_that_conforms_and
         "demo twice: both exempt and a known gap; keep one",
         "demo login: exempt with no reason",
         "demo gone: exempt, but no station has that command",
+        "demo keys: exempt, but it is a group, not a leaf",
         "demo missing: a known gap, but no station has that command",
+        "demo keys: a known gap, but it is a group, not a leaf",
+        f"demo waiting: listed twice in {KNOWN_GAPS.name}",
+        f"{KNOWN_GAPS.name}: its rows are not sorted",
     ]
