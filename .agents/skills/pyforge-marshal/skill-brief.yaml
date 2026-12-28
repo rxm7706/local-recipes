@@ -169,6 +169,12 @@ scope:
     models --write write in the station's initiative folder (`guild` in the
     guild's), and write no file for a slug that is neither a station's nor
     `guild`.
+    Re-anchored in place 2026-12-28 at 0.1.5 (steward Story 22.6,
+    UNIFY-CAP-5): no export added or removed, and the lines of
+    cli/challenge.py, cli/loop_run.py and cli/checkpoint.py moved. Carry:
+    factory checkpoint, factory challenge resolve and preserve tag, push and
+    retire take --format text|json and --json; their default output is
+    unchanged.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

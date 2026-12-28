@@ -162,7 +162,7 @@ writes named above: it commits on the story branch and pushes it, then lands the
 `dispatch-attach` then follows the session log, and `dispatch-resume` returns at once. Without a live run both refuse
 (`MRS-DISP-023`).
 
-**Factory checkpoint** (`marshal factory checkpoint <slug>`) [SRC:src/pyforge/marshal/cli/checkpoint.py:L31]: commits
+**Factory checkpoint** (`marshal factory checkpoint <slug>`) [SRC:src/pyforge/marshal/cli/checkpoint.py:L33]: commits
 what is uncommitted in the worktree of the station's latest dispatch run, or in its loop home where it finds no
 dispatch run or the latest one recorded no session, as one local `wip:` commit. It pushes nothing and leaves conda-forge-expert files out.
 
@@ -174,8 +174,8 @@ ticket tree through `pyforge.core.planning_store` and the prefix table of
 `docs/foundry/capability-id-map.yaml`: `mint` reviews an initiative ticket, `decompose` an
 initiative's `tickets.toml` with its epic files, `readiness` a story ticket's plan, `drift` an
 epic's tickets against its code, `rules` a rules file; `mint`, `decompose` and `readiness` refuse
-a target outside the `--project` station's initiative [AST:src/pyforge/marshal/cli/challenge.py:L488]
-[AST:src/pyforge/marshal/cli/challenge.py:L425]. A whole initiative ticket, `tickets.toml` or Dream outgrows one
+a target outside the `--project` station's initiative [AST:src/pyforge/marshal/cli/challenge.py:L489]
+[AST:src/pyforge/marshal/cli/challenge.py:L426]. A whole initiative ticket, `tickets.toml` or Dream outgrows one
 reviewer, so a review can take a slice: `--section SELECTOR` cuts one part of `--target` (a
 capability range of an initiative ticket written with its Spec's prefix, such as
 `MARSHL-CAP-298..MARSHL-CAP-303`, an epic range of an initiative's `tickets.toml` such as
@@ -185,11 +185,11 @@ slice is written under the run's own Tier-3 directory. `--audit` sweeps the repo
 every station, its skill (`rules`), its newest capability slice (`mint`) and the epic range that
 covers it (`decompose`), each with the Dream entry the slice cites — never a whole initiative
 ticket, `tickets.toml` or Dream (`--force` re-runs a station whose report exists)
-[AST:src/pyforge/marshal/cli/challenge.py:L953]. Dispatch runs the `readiness` stage, when its switches are on, on the file the ticket declares its
+[AST:src/pyforge/marshal/cli/challenge.py:L954]. Dispatch runs the `readiness` stage, when its switches are on, on the file the ticket declares its
 `surface` in (its story file, or its plan where the story file declares none) before its harness
-launches [AST:src/pyforge/marshal/cli/challenge.py:L1315] [AST:src/pyforge/marshal/cli/dispatch.py:L5599]. `challenge resolve --project P --report R --accept
+launches [AST:src/pyforge/marshal/cli/challenge.py:L1329] [AST:src/pyforge/marshal/cli/dispatch.py:L5599]. `challenge resolve --project P --report R --accept
 ID[:NOTE] --reject ID[:REASON]` writes the report and nothing else: it prints each accepted
-finding with its hand-off to `bmad-agent-po` and appends no memlog line [AST:src/pyforge/marshal/cli/challenge.py:L1096]. Off
+finding with its hand-off to `bmad-agent-po` and appends no memlog line [AST:src/pyforge/marshal/cli/challenge.py:L1097]. Off
 unless the flag `pyforge.marshal.egm_challenge` is on [SRC:src/pyforge/marshal/cli/challenge.py:L66];
 while it is off the verb stays listed and refuses with the usage code. Its prerequisites, cost,
 exit codes and report path are in the notes below.
