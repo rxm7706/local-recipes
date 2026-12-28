@@ -487,3 +487,11 @@ A ruled-out name comes back by hand, by a generator or by a merge unless somethi
 ## DOCTOR-CAP-118
 
 A reader can trust a dated record only if nothing was removed from it (station Dream entry of 2026-12-26). The check compares the working tree with the merge base over every kind of file the name check treats as a record. Success: `record-loss-check` exits 1 naming a record file that is deleted, emptied, replaced or moved to a path that is no record or with a line changed or removed, or a lost memlog entry line, deferral row id or Dream section heading, and exits 2 when the base is no commit or a record cannot be read; with `--strict` it also names each changed or removed record line.
+
+## DOCTOR-CAP-119
+
+A Story can cover an id its epic does not, and `tickets.py trace` stays quiet when the Story itself covers that id (station Dream entry of 2026-12-28). The check reads each initiative's declared ids and each epic's covers, and judges only an id the Story's own initiative declares. Success: `story-covers-check` exits 0 when every such cover sits in its epic's covers, exits 1 naming the Story and the id, and exits 2 when it cannot read the tree.
+
+## DOCTOR-CAP-120
+
+A requirement line can be minted longer than the specification linter allows, and the linter names it only after the line is written (station Dream entry of 2026-12-28). The Product Owner runs the linter on the initiative ticket before the memlog decision that writes the line. Success: `mint-lint-check` exits 0 when the Product Owner's facts require that run, exits 1 when they do not, and exits 2 when it cannot read the facts.

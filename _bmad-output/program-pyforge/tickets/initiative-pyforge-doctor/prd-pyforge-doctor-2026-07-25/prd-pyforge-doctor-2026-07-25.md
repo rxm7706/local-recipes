@@ -1,7 +1,7 @@
 ---
 title: Doctor (pyforge-doctor)
 created: 2026-07-25
-updated: '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
+updated: '2026-12-28'   # AMENDED 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120; see § Currency reconciliation — 2026-12-28). Prior '2026-12-25'   # AMENDED 2026-12-25 (DOCTOR-CAP-116 minted; FR-45 registered; see § Currency reconciliation — 2026-12-25 (knowledge packs)). Prior '2026-12-22'   # RE-STAMPED 2026-12-22 (FR-43 registered for DOCTOR-CAP-114; the section of this date)
 status: final
 currency_review: 'Reviewed 2026-09-24 — chain-currency sweep (doctor Story 30.3 landing).
   Story 30.2 (docs/map.yaml + the three docs-currency checks, hand-landed ''Merge
@@ -2057,3 +2057,11 @@ the initiative's `.memlog.md` record it. `DOCTOR-REQ-42` keeps its line and its 
 **FR space:** FR-45 registered. FR-44 is the number DOCTOR-REQ-44 carries on the initiative ticket (minted 2026-12-24); this PRD held no FR-44 heading when read on 2026-12-25, and this section adds none. FR-46 is the next free id. The FR-45 that this PRD's text on Epic 17 names (the `pyforge.core.hooks` contract) is the Unifying PRD's id, as the section of 2026-08-26 says; this PRD's own FR-45 is the one registered here.
 
 **Content changed:** FR-45 added; this section; `updated:`.
+
+## Currency reconciliation — 2026-12-28 (DOCTOR-CAP-117 through DOCTOR-CAP-120)
+
+*Chain-currency cascade (spec -> PRD).* The initiative memlog minted DOCTOR-CAP-117 and DOCTOR-CAP-118 on 2026-12-26, and DOCTOR-CAP-119 and DOCTOR-CAP-120 on 2026-12-28. None of the four lines minted a requirement line or an FR. DOCTOR-CAP-117 names each ruled-out name in a living file. DOCTOR-CAP-118 names each dated record a change takes out of the tree. DOCTOR-CAP-119 names each Story cover its own initiative declares and its epic does not cover. DOCTOR-CAP-120 has the Product Owner run the specification linter on the initiative ticket before a requirement line is written. No FR, NFR or arrow moves.
+
+**FR space:** unchanged. FR-46 is the next free id.
+
+**Content changed:** this section and `updated:`. No FR is added, renumbered, amended or removed.
