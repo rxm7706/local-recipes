@@ -480,8 +480,8 @@
    "docs/explanation/one-chain-lock-and-mop.md": "4eb9c13ab4313d2367fbc11121be48538dca84bc",
    "docs/explanation/platform-deployment-architecture.md": "7a2ac25f07c2e9e07020b6757637605446851b5e",
    "docs/explanation/platform-requirements.md": "c45bdc859d113fec2dd32e664c2ccc638292fc7f",
-   "docs/explanation/pyforge-ecosystem-architecture.md": "6fb28b117e4a3a112b066a4b3f6b574f7ca2bc1a",
-   "docs/explanation/pyforge-estate-overview.md": "92251e2f06479db0d5e13e8776eb67e869ac9dd1",
+   "docs/explanation/pyforge-ecosystem-architecture.md": "287df2e7251791cbc958dd9e5e0688e4a7428d33",
+   "docs/explanation/pyforge-estate-overview.md": "992c1ff0ba23034185d942b44a7401ba7d4f1eea",
    "docs/explanation/the-detector-framework.md": "33d470b16fb7c636dbdf2ed8c0e71045830b4b4f",
    "docs/explanation/the-tier-model-and-data-flow.md": "92d2701e184ce25619d37ac117ca69cd33536921",
    "docs/how-to/README.md": "0ef4acf540a10706c0940b040de2a78d02645faf",
@@ -525,18 +525,18 @@
    "docs/how-to/run-a-deferral-burn-down.md": "8048341059318147dc2571a9a6cc16a8d4f283f9",
    "docs/how-to/run-and-read-pr-preflight.md": "08eb5020a6fb7b74a8d5b8ab38edef7da9047a02",
    "docs/how-to/run-and-understand-detectors.md": "8592660f482b681f7b3f36915cf20ae4545be691",
-   "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "0b1fc1dbf1862a4a33d25b159c5685142137691f",
+   "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "483e284060f874ca38bc8cd7ebb5d9df72af26c7",
    "docs/how-to/run-herald-live-backend-locally.md": "7f58710a3fcd419a2fee9dfedcb04dc63f573b93",
    "docs/how-to/scan-for-compliance-with-warden.md": "dd88dc1916a9b4362283d3b017628d3dd82c2523",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "ac566b3c28107bc6b4de93305abc43066e5e6ff7",
    "docs/how-to/set-up-macos-windows-or-linux.md": "354cf63cc3d94a7f25454c2688dfc128e876cbca",
-   "docs/how-to/station-cli-operations.md": "c67c41f8a266879ab715bf4fbba7fcc1db3327aa",
+   "docs/how-to/station-cli-operations.md": "3c14d978de9b686828a07689bb143237c156006b",
    "docs/how-to/track-upstream-todos.md": "5b68847f04bb8aeb291ae61ae9fe84747bbfe398",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "5c5e462fc3739e8034ee59d50a7ae4ac8e352372",
    "docs/how-to/troubleshoot-herald-moments.md": "95537f4d7205d607ef43e973f89747c62f2bae06",
    "docs/how-to/troubleshooting-recipe-builds.md": "868be4541867b6f11b7953e74d21b012d9fadbd2",
    "docs/how-to/upgrade-bmad-core.md": "3da70380d408105eb5933439616dfda61e6f724d",
-   "docs/how-to/use-claude-duet-with-pyforge.md": "6402840b93194beff66d3ab8e00fcc699f7b54f9",
+   "docs/how-to/use-claude-duet-with-pyforge.md": "5ea2d1ad7619f6702bf071dd8b88169c449bdf75",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "a79f9158a3b9c564d8a527e1485aba1d1a7c41b7",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "1f0e8c035c1e85df5670b1c7cd52f3d0180d2c8f",
    "docs/how-to/work-from-a-fresh-clone.md": "b2af43ddfcb6f3d502b0e5ca6902dc3859be2b68",
@@ -857,7 +857,7 @@
    "tests/scripts/test_canonical_names_check.py": "83f731483ce32c7a23dda6142597a0d00dbdfedd",
    "tests/scripts/test_record_loss_check.py": "dcbe1b795dd28fe101ebeed44018ed1e756281da"
   },
-  "memlog": "8eb14f5e345d732c2a1fe759a355606f31033a04"
+  "memlog": "c046ff2a8c2b191b6fb8c8d97f5d191448c1e4ca"
  },
  "guild/coverage-gate-independence": {
   "files": {
