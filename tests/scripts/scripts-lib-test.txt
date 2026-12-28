@@ -52,6 +52,7 @@ tests/scripts/test_realization_register_check.py
 tests/scripts/test_sbom_laptop_gate.py
 tests/scripts/test_session_denial_forms.py
 tests/scripts/test_solve_group_edge_check.py
+tests/scripts/test_spent_bmad_v7_scripts_have_left.py
 tests/scripts/test_spec_surface_allowlist_skill_lines.py
 tests/scripts/test_spec_surface_prune.py
 tests/scripts/test_station_tests_shard_counts.py
