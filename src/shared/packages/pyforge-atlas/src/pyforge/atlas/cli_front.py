@@ -11,11 +11,12 @@ from __future__ import annotations
 
 import importlib.util
 import os
-import subprocess
 import sys
+from pathlib import Path
 
 from pyforge.core.dispatch import FRONT_DOOR_RERUN_FLAG_KEY, RERUN_GUARD_ENV, rerun_argv
 from pyforge.core.flags import UnknownEnvironmentError, kill_switch_on
+from pyforge.core.process import PosixProcess, ProcessError
 
 ENGINE_MODULE = "kedro"
 ENGINE_EXTRA = "kedro"
@@ -83,5 +84,12 @@ def answer(cli_args: list[str]) -> int:
     print(
         f"pyforge-atlas: the pipeline engine is not installed here; running it in -e {ENGINE_ENVIRONMENT}",
         file=sys.stderr,
+        flush=True,
     )
-    return subprocess.run(rerun, check=False, env={**os.environ, RERUN_GUARD_ENV: "1"}).returncode
+    sys.stdout.flush()
+    try:
+        result = PosixProcess().run(rerun, cwd=Path.cwd(), inherit_stdio=True, env={**os.environ, RERUN_GUARD_ENV: "1"})
+    except ProcessError as exc:
+        print(f"pyforge-atlas: {exc}", file=sys.stderr)
+        return 1
+    return result.returncode

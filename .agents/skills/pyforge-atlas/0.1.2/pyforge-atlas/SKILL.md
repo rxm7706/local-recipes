@@ -35,8 +35,8 @@ scope the brief names, with the requirement and capability ids cited in qualifie
 On 2026-12-25 `source_commit` moved to `fadac60cea`, the last commit that changed this package's source. The
 commit it named at the build is not in this repository's history, which was restarted on 2026-12-20. No export
 moved; the five citations of `provenance.py` follow its lines (atlas Stories 10.7 and 10.8).
-30 exports documented: 15 the extract matched (`main` and `discover_cli_verbs` in
-`__main__.py`, `build_server` in `mcp/server.py`, the six `mcp/tools.py` functions and
+30 exports documented: 15 the extract matched (`main` in `__main__.py`,
+`discover_cli_verbs` in `engine_kedro.py` since atlas Story 33.3, `build_server` in `mcp/server.py`, the six `mcp/tools.py` functions and
 `AtlasMCPError`, and `provenance.py`'s `ProvenanceInfo` with its four functions) and 15
 read by eye (the thirteen MCP tools, which are nested in `build_server`, `PIPELINE_NAMES`
 and `__version__`); § *Full API Reference* and § *Full Type Definitions* list them.
@@ -75,15 +75,16 @@ pixi run -e pyforge-atlas pyforge atlas run --pipelines core,vcs_health
 ```
 
 `pyforge atlas …` is unified dispatch onto the `pyforge-atlas` console script
-[SRC:pyproject.toml:L85]. `--version` is intercepted before Kedro import
+[SRC:pyproject.toml:L95-L96]. `--version` is intercepted before Kedro import
 and prints `pyforge-atlas <version>` [SRC:src/pyforge/atlas/__main__.py:L51-L53].
-Any other argv goes to Kedro's project command group (`run`, `ipython`,
+With the `kedro` extra installed, any other argv goes to Kedro's project command group (`run`, `ipython`,
 `package`) after `bootstrap_project(PROJECT_ROOT)`; each command runs with the
 atlas member dir as its cwd, the root the MCP face uses, and the caller's cwd
 comes back afterwards [SRC:src/pyforge/atlas/engine_kedro.py:L118-L132], so a
 relative path passed to `run` resolves against the member dir: pass absolute
 paths [SRC:README.md:L39-L43]. A bare `pyforge atlas` lists the commands and
-runs nothing.
+runs nothing. Without the extra, as in `-e pyforge-guild`, the front lists the same commands and runs a verb in
+`-e pyforge-atlas` [SRC:src/pyforge/atlas/cli_front.py:L59-L95].
 
 <!-- [MANUAL:additional-notes] -->
 <!-- spec-pyforge-unifying-strategy:CAP-15: personas consult this skill; they must not freelance the filesystem. -->
@@ -163,7 +164,7 @@ is the implementation, not the tool name (AD-7)
 Public SKF extract over the brief's scope (Forge tier, ast-grep): `main`
 [AST:src/pyforge/atlas/__main__.py:L14] and `discover_cli_verbs`, `build_server`, the
 `mcp/tools.py` functions and `provenance.py` (§ *Full API Reference*). Console script:
-`pyforge-atlas = pyforge.atlas.__main__:main` [SRC:pyproject.toml:L85].
+`pyforge-atlas = pyforge.atlas.__main__:main` [SRC:pyproject.toml:L95-L96].
 The thirteen MCP tools register in `build_server` [AST:src/pyforge/atlas/mcp/server.py:L49];
 the package re-exports the `mcp/tools.py` functions they delegate to
 [SRC:src/pyforge/atlas/mcp/__init__.py:L31-L50].
@@ -223,10 +224,13 @@ The 13 functions the extract found and the 13 MCP tools read by eye, as the sour
 declares them, for reading the code. Other stations, personas and `src/platform/` do not
 import them: `pyforge atlas …` and the station MCP face are the contract (§ *Usage*).
 
-### `__main__.py`
+### `engine_kedro.py`
 
 - `discover_cli_verbs() -> frozenset[str]` — Return Kedro project command names for
   `pyforge.atlas` at runtime. [AST:src/pyforge/atlas/engine_kedro.py:L20]
+
+### `__main__.py`
+
 - `main(*args, **kwargs) -> Any` — the console script's entry; the source gives it no
   docstring. [AST:src/pyforge/atlas/__main__.py:L14]
 

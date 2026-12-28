@@ -125,6 +125,25 @@ def test_a_verb_runs_in_the_atlas_environment_when_it_is_installed(tmp_path: Pat
     assert "running it in -e pyforge-atlas" in done.stderr
 
 
+def test_a_re_run_that_cannot_launch_fails_in_one_line(tmp_path: Path) -> None:
+    """pyforge-core's process port starts the child: a pixi that cannot launch is one line and exit 1, never a
+    traceback."""
+    (tmp_path / "pixi.toml").write_text("[workspace]\n", encoding="utf-8")
+    (tmp_path / ".pixi" / "envs" / "pyforge-atlas" / "conda-meta").mkdir(parents=True)
+    broken_pixi = tmp_path / "pixi"
+    broken_pixi.write_text(f"#!{tmp_path / 'no-such-interpreter'}\n", encoding="utf-8")
+    broken_pixi.chmod(0o755)
+    environ = {
+        "PIXI_WORKSPACE_ROOT": str(tmp_path),
+        "PIXI_WORKSPACE_MANIFEST": str(tmp_path / "pixi.toml"),
+        "PIXI_EXE": str(broken_pixi),
+    }
+    done = _front(["run"], env=environ, cwd=tmp_path)
+    assert done.returncode == 1, done.stderr
+    assert "Traceback" not in done.stderr
+    assert done.stderr.strip().splitlines()[-1].startswith("pyforge-atlas: ")
+
+
 def _imports_the_engine(module: Path) -> bool:
     """Whether ``module`` imports Kedro anywhere, inside a function included."""
     for node in ast.walk(ast.parse(module.read_text(encoding="utf-8"))):
