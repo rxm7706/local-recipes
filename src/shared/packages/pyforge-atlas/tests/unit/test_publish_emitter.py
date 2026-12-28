@@ -127,8 +127,11 @@ def test_the_entry_point_emits_the_seed_and_names_each_chunk(
     assert json.loads((target / "manifest.json").read_text())["datasets"]["core_feedstock_health"]["row_count"] == 3
 
 
-def test_the_entry_point_defaults_to_the_packaged_seed() -> None:
-    assert publish_main._DEFAULT_SEED.is_file()
+def test_the_entry_point_defaults_to_the_packaged_seed(tmp_path: Path) -> None:
+    seeded = len(pd.read_csv(publish_main._DEFAULT_SEED))
+
+    assert publish_main.main(["--target", str(tmp_path)]) == 0
+    assert emitter.verify_manifest(tmp_path)["datasets"]["core_feedstock_health"]["row_count"] == seeded > 0
 
 
 def test_the_entry_point_exits_1_without_a_seed(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
